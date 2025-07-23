@@ -365,12 +365,129 @@
 
   <!-- JS: керуємо кліком і наведенням -->
    <script>
+    // ============ API ФУНКЦІЇ ============
+    
+    // Функція для роботи з API
+    async function apiRequest(method, data = null) {
+      try {
+        const config = {
+          method,
+          headers: {
+            'Content-Type': 'application/json',
+          }
+        };
+        
+        if (data && method !== 'GET') {
+          config.body = JSON.stringify(data);
+        }
+        
+        const response = await fetch('/api/menu', config);
+        
+        if (!response.ok) {
+          throw new Error(`HTTP error! status: ${response.status}`);
+        }
+        
+        return method === 'DELETE' ? null : await response.json();
+      } catch (error) {
+        console.error('API Error:', error);
+        showNotification('Помилка з\'єднання з сервером', 'error');
+        return null;
+      }
+    }
+
+    // Завантаження даних з сервера
+    async function loadMenuFromServer() {
+      const menuData = await apiRequest('GET');
+      if (menuData) {
+        populateMenuFromData(menuData);
+      }
+    }
+
+    // Збереження позиції на сервер
+    async function saveMenuItem(id, title, category) {
+      return await apiRequest('POST', { id, title, category });
+    }
+
+    // Оновлення позиції на сервері
+    async function updateMenuItem(id, title) {
+      return await apiRequest('PUT', { id, title });
+    }
+
+    // Видалення позиції з сервера
+    async function deleteMenuItem(id) {
+      return await apiRequest('DELETE', { id });
+    }
+
+    // Заповнення меню даними з сервера
+    function populateMenuFromData(menuData) {
+      document.querySelectorAll('.section').forEach(section => {
+        const category = section.classList.contains('breakfast') ? 'breakfast' :
+                        section.classList.contains('lunch') ? 'lunch' :
+                        section.classList.contains('drinks') ? 'drinks' :
+                        section.classList.contains('fruits') ? 'fruits' : 'extras';
+        
+        const ul = section.querySelector('ul');
+        ul.innerHTML = ''; // Очищуємо існуючі елементи
+        
+        // Додаємо позиції з сервера для цієї категорії
+        Object.entries(menuData).forEach(([id, item]) => {
+          if (item.category === category) {
+            const li = document.createElement('li');
+            li.textContent = item.title;
+            li.setAttribute('data-id', id);
+            initListItem(li);
+            ul.appendChild(li);
+          }
+        });
+      });
+    }
+
+    // Показ повідомлень користувачу
+    function showNotification(message, type = 'info') {
+      const notification = document.createElement('div');
+      notification.style.cssText = `
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        padding: 12px 20px;
+        border-radius: 8px;
+        color: white;
+        font-weight: 600;
+        z-index: 10000;
+        animation: slideIn 0.3s ease;
+        background: ${type === 'error' ? '#ff5252' : type === 'success' ? '#4caf50' : '#2196f3'};
+      `;
+      notification.textContent = message;
+      
+      document.body.appendChild(notification);
+      
+      setTimeout(() => {
+        notification.remove();
+      }, 3000);
+    }
+
+    // Генерація унікального ID
+    function generateId() {
+      return Date.now().toString(36) + Math.random().toString(36).substr(2);
+    }
+
+    // ============ ОСНОВНИЙ КОД ============
+
     document.querySelectorAll('.section').forEach(section => {
       const ul = section.querySelector('ul');
       
       // ✨ Створюємо локальну змінну-прапорець для кожної секції
       let wasOpenedForAdding = false;
       let isEditingInline = false;
+
+      // Отримуємо категорію секції
+      const getCategory = () => {
+        if (section.classList.contains('breakfast')) return 'breakfast';
+        if (section.classList.contains('lunch')) return 'lunch';
+        if (section.classList.contains('drinks')) return 'drinks';
+        if (section.classList.contains('fruits')) return 'fruits';
+        return 'extras';
+      };
 
       // додаємо chevron у заголовок
       const chevron = document.createElement('img');
@@ -461,8 +578,8 @@
           <svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zm3.46-9.12L12 12.54l2.54-2.66 1.42 1.38L13.46 14l2.5 2.6-1.42 1.38L12 15.46l-2.54 2.52-1.42-1.38L10.54 14l-2.5-2.74 1.42-1.38zM15.5 4l-1-1h-5l-1 1H5v2h14V4z"/></svg>`;
         li.appendChild(delBtn);
 
-        /* ---------- inline-редагування ---------- */
-        editBtn.addEventListener('click', e => {
+        /* ---------- inline-редагування з API ---------- */
+        editBtn.addEventListener('click', async e => {
           e.stopPropagation();
           if (li.querySelector('input.edit-input')) return;
 
@@ -474,26 +591,52 @@
           span.style.display = 'none';
           li.insertBefore(input, span);
           input.focus();
+          isEditingInline = true;
 
-          const finish = () => {
+          const finish = async () => {
             const val = input.value.trim();
-            if (val) span.textContent = val;
+            if (val && val !== span.textContent) {
+              const itemId = li.getAttribute('data-id');
+              if (itemId) {
+                const result = await updateMenuItem(itemId, val);
+                if (result) {
+                  span.textContent = val;
+                  showNotification('Позицію оновлено', 'success');
+                }
+              } else {
+                span.textContent = val;
+              }
+            }
             span.style.display = '';
             input.remove();
+            isEditingInline = false;
             fixHeight();
           };
 
           input.addEventListener('blur', finish);
-          input.addEventListener('keydown', ev => {
-            if (ev.key === 'Enter' || ev.key === 'Escape') input.blur();
+          input.addEventListener('keydown', async ev => {
+            if (ev.key === 'Enter' || ev.key === 'Escape') {
+              await finish();
+            }
           });
         });
 
-        /* ---------- миттєве видалення ---------- */
-        delBtn.addEventListener('click', e => {
+        /* ---------- видалення з API ---------- */
+        delBtn.addEventListener('click', async e => {
           e.stopPropagation();
-          li.remove();
-          fixHeight();
+          
+          const itemId = li.getAttribute('data-id');
+          if (itemId) {
+            const result = await deleteMenuItem(itemId);
+            if (result !== null) {
+              li.remove();
+              showNotification('Позицію видалено', 'success');
+              fixHeight();
+            }
+          } else {
+            li.remove();
+            fixHeight();
+          }
         });
 
         function fixHeight() {
@@ -505,7 +648,13 @@
         }
       }
 
-      Array.from(ul.children).forEach(li => initListItem(li));
+      // Ініціалізуємо існуючі елементи з ID
+      Array.from(ul.children).forEach((li, index) => {
+        if (!li.getAttribute('data-id')) {
+          li.setAttribute('data-id', `initial-${getCategory()}-${index}`);
+        }
+        initListItem(li);
+      });
 
       // Встановлюємо початкову висоту для згорнутих списків
       ul.style.maxHeight = '120px';
@@ -529,8 +678,8 @@
         input.value = '';
       }
 
-      // --- Оновлена логіка кліку з розумним закриттям картки ---
-      addBtn.addEventListener('click', e => {
+      // --- Оновлена логіка кліку з API збереженням ---
+      addBtn.addEventListener('click', async e => {
         e.stopPropagation();
         const isAddingMode = controls.classList.contains('adding-mode');
 
@@ -539,24 +688,35 @@
           const val = input.value.trim();
 
           if (val) {
-            // ✨ Якщо щось введено — додаємо елемент і залишаємо картку відкритою
+            // ✨ Перевіряємо на дублікати
             const exists = Array.from(ul.querySelectorAll('.item-text'))
               .some(span => span.textContent.toLowerCase() === val.toLowerCase());
             if (exists) {
-              alert('Така позиція вже існує у цьому списку!');
+              showNotification('Така позиція вже існує у цьому списку!', 'error');
               return;
             }
-            const li = document.createElement('li');
-            li.textContent = val;
-            initListItem(li);
-            ul.appendChild(li);
-            // Оновлюємо висоту, якщо картка відкрита
-            if (section.classList.contains('open')) {
-              ul.style.maxHeight = ul.scrollHeight + 'px';
+
+            // Зберігаємо на сервер
+            const itemId = generateId();
+            const result = await saveMenuItem(itemId, val, getCategory());
+            
+            if (result) {
+              const li = document.createElement('li');
+              li.textContent = val;
+              li.setAttribute('data-id', itemId);
+              initListItem(li);
+              ul.appendChild(li);
+              
+              // Оновлюємо висоту, якщо картка відкрита
+              if (section.classList.contains('open')) {
+                ul.style.maxHeight = ul.scrollHeight + 'px';
+              }
+              
+              showNotification('Позицію додано', 'success');
             }
             
             cancelAddMode(); // Скидаємо поле вводу
-            wasOpenedForAdding = false; // Місію виконано, прапорець скидаємо, картка не закриється
+            wasOpenedForAdding = false; // Місію виконано
 
           } else {
             // ✨ Якщо нічого не введено — перевіряємо, чи треба закривати картку
@@ -575,7 +735,6 @@
 
         } else {
           // --- ЛОГІКА ВХОДУ В РЕЖИМ ДОДАВАННЯ ---
-          // (Ця частина залишається без змін)
           if (!section.classList.contains('open')) {
             wasOpenedForAdding = true; 
             section.classList.add('open');
@@ -591,6 +750,27 @@
         }
       });
     });
+
+    // Завантажуємо дані при старті сторінки
+    document.addEventListener('DOMContentLoaded', () => {
+      loadMenuFromServer();
+    });
+
+    // Додаємо стилі для анімації повідомлень
+    const style = document.createElement('style');
+    style.textContent = `
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+    `;
+    document.head.appendChild(style);
   </script>
 </body>
 </html>
