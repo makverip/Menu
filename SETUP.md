@@ -1,0 +1,169 @@
+# 🔧 Налаштування змінних середовища
+
+## 📋 Необхідні змінні
+
+Для роботи API потрібні наступні змінні середовища:
+
+```bash
+UPSTASH_REDIS_REST_URL=https://your-redis-url.upstash.io
+UPSTASH_REDIS_REST_TOKEN=your_redis_token_here
+```
+
+## 🚀 Отримання облікових даних Upstash
+
+### 1. Реєстрація та створення бази даних
+
+1. Перейдіть на [https://console.upstash.com/](https://console.upstash.com/)
+2. Зареєструйтеся або увійдіть в систему
+3. Натисніть **"Create Database"**
+4. Введіть назву бази даних (наприклад: `menu-app`)
+5. Виберіть регіон найближчий до ваших користувачів
+6. Натисніть **"Create"**
+
+### 2. Копіювання облікових даних
+
+1. На сторінці вашої бази даних знайдіть розділ **"REST API"**
+2. Скопіюйте:
+   - **UPSTASH_REDIS_REST_URL** - URL для підключення
+   - **UPSTASH_REDIS_REST_TOKEN** - токен авторизації
+
+## ⚙️ Налаштування у Vercel
+
+### Через веб-інтерфейс:
+
+1. Відкрийте ваш проект у [Vercel Dashboard](https://vercel.com/dashboard)
+2. Перейдіть в **Settings**
+3. Оберіть **Environment Variables**
+4. Додайте змінні:
+
+```
+Name: UPSTASH_REDIS_REST_URL
+Value: https://your-redis-url.upstash.io
+
+Name: UPSTASH_REDIS_REST_TOKEN  
+Value: your_redis_token_here
+```
+
+5. Натисніть **Add** для кожної змінної
+6. **Redeploy** проект для застосування змін
+
+### Через Vercel CLI:
+
+```bash
+vercel env add UPSTASH_REDIS_REST_URL
+# Введіть значення URL
+
+vercel env add UPSTASH_REDIS_REST_TOKEN  
+# Введіть значення токена
+
+# Перевірка змінних
+vercel env ls
+
+# Redeploy з новими змінними
+vercel --prod
+```
+
+## 🏠 Локальна розробка
+
+### 1. Створіть файл `.env.local`:
+
+```bash
+# .env.local
+UPSTASH_REDIS_REST_URL=https://your-redis-url.upstash.io
+UPSTASH_REDIS_REST_TOKEN=your_redis_token_here
+```
+
+### 2. Додайте до .gitignore:
+
+```bash
+# Вже додано у .gitignore
+.env.local
+.env
+```
+
+### 3. Локальний запуск:
+
+```bash
+# Встановіть залежності  
+npm install
+
+# Запустіть локальний сервер
+npm run dev
+```
+
+## 🔍 Перевірка конфігурації
+
+### 1. Тест API в браузері:
+
+Відкрийте у браузері:
+```
+https://your-app.vercel.app/api/menu
+```
+
+Повинен повернути JSON об'єкт (можливо порожній `{}`).
+
+### 2. Перевірка в консолі браузера:
+
+```javascript
+// Тест GET запиту
+fetch('/api/menu')
+  .then(r => r.json())
+  .then(console.log);
+
+// Тест POST запиту  
+fetch('/api/menu', {
+  method: 'POST',
+  headers: {'Content-Type': 'application/json'},
+  body: JSON.stringify({
+    id: 'test-' + Date.now(),
+    title: 'Тестова страва',
+    category: 'breakfast'
+  })
+}).then(r => console.log(r.status));
+```
+
+## 🚨 Вирішення проблем
+
+### Помилка "UPSTASH_REDIS_REST_URL is not defined"
+
+- ✅ Перевірте правильність назв змінних
+- ✅ Переконайтеся що змінні додані в Vercel
+- ✅ Зробіть redeploy після додавання змінних
+
+### Помилка 401 Unauthorized
+
+- ✅ Перевірте правильність UPSTASH_REDIS_REST_TOKEN
+- ✅ Переконайтеся що токен не містить зайвих пробілів
+
+### Помилка 500 Internal Server Error
+
+- ✅ Перевірте логи у Vercel Dashboard → Functions
+- ✅ Переконайтеся що база Redis активна у Upstash
+
+### API не відповідає
+
+- ✅ Перевірте що файл `api/menu.js` існує
+- ✅ Переконайтеся у правильності структури проекту
+
+## 📊 Моніторинг використання
+
+### Upstash Dashboard:
+- Кількість запитів
+- Розмір даних
+- Пропускна здатність
+
+### Vercel Analytics:
+- Кількість викликів функцій
+- Час виконання
+- Помилки
+
+## 💡 Поради з оптимізації
+
+1. **Кешування**: Upstash автоматично кешує дані
+2. **Ліміти**: Безкоштовний план має обмеження на кількість запитів
+3. **Регіон**: Виберіть регіон ближче до ваших користувачів
+4. **Backup**: Upstash автоматично створює резервні копії
+
+---
+
+**💬 Потрібна допомога?** Перевірте [документацію Upstash](https://docs.upstash.com/) або [підтримку Vercel](https://vercel.com/support).

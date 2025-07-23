@@ -1,0 +1,27 @@
+{
+  "name": "menu-website",
+  "version": "1.0.0",
+  "description": "Інтерактивне меню з можливістю редагування",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve .",
+    "build": "echo 'Build completed'",
+    "start": "npx serve ."
+  },
+  "keywords": [
+    "menu",
+    "food",
+    "interactive",
+    "html",
+    "css",
+    "javascript"
+  ],
+  "author": "Ваше ім'я",
+  "license": "MIT",
+  "devDependencies": {
+    "serve": "^14.0.0"
+  },
+  "dependencies": {
+    "@upstash/redis": "^1.35.1"
+  }
+}
