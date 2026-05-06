@@ -1,182 +1,181 @@
-# 🍽️ Інтерактивне Меню з API
+# 🍽️ Interactive Menu with API
 
-Красивий та функціональний веб-сайт меню з можливістю інтерактивного редагування та збереження даних в хмарі.
+A beautiful and functional menu website with interactive editing capabilities and cloud data storage.
 
-## ✨ Функціональність
+## ✨ Features
 
-- 🍽️ **Інтерактивні секції меню** (Сніданок, Обід, Напої, Фрукти)
-- ✏️ **Додавання нових позицій** до меню з автозбереженням
-- 🗑️ **Видалення існуючих позицій** з миттєвим оновленням
-- 📝 **Редагування назв страв** в режимі реального часу
-- 📱 **Адаптивний дизайн** для мобільних пристроїв
-- 🎨 **Сучасний UI** з плавними анімаціями
-- ☁️ **Хмарне збереження** через Upstash Redis
-- 👥 **Спільний доступ** - зміни видні всім користувачам
-- 🔄 **Синхронізація в реальному часі**
+- 🍽️ **Interactive menu sections** (Breakfast, Lunch, Drinks, Fruits)
+- ✏️ **Add new items** to menu with auto-save
+- 🗑️ **Delete existing items** with instant updates
+- 📝 **Edit dish names** in real-time
+- 📱 **Responsive design** for mobile devices
+- 🎨 **Modern UI** with smooth animations
+- ☁️ **Cloud storage** via Upstash Redis
+- 👥 **Shared access** - changes visible to all users
+- 🔄 **Real-time synchronization**
 
-## 🚀 Розгортання на Vercel
+## 🚀 Deployment on Vercel
 
-### Крок 1: Налаштування Upstash Redis
+### Step 1: Set Up Upstash Redis
 
-1. Зайдіть на [https://console.upstash.com/](https://console.upstash.com/)
-2. Створіть новий Redis Database
-3. Скопіюйте **UPSTASH_REDIS_REST_URL** та **UPSTASH_REDIS_REST_TOKEN**
+1. Go to [https://console.upstash.com/](https://console.upstash.com/)
+2. Create a new Redis Database
+3. Copy **UPSTASH_REDIS_REST_URL** and **UPSTASH_REDIS_REST_TOKEN**
 
-### Крок 2: Автоматичне розгортання через Git
+### Step 2: Automatic Deployment via Git
 
-1. **Створіть новий репозиторій на GitHub**
-2. **Завантажте файли проекту** до репозиторію:
+1. **Create a new repository on GitHub**
+2. **Upload project files** to repository:
    ```bash
    git clone YOUR_REPO_URL
    cd your-repo-name
-   # Скопіюйте всі файли з папки menu
+   # Copy all files from menu folder
    git add .
    git commit -m "Initial commit"
    git push
    ```
 
-3. **Зайдіть на [vercel.com](https://vercel.com)**
-4. **Підключіть ваш GitHub акаунт**
-5. **Імпортуйте проект:**
-   - Framework Preset: **Other** або **Static Site**
-   - Build Command: залиште порожнім
-   - Output Directory: залиште як є
+3. **Go to [vercel.com](https://vercel.com)**
+4. **Connect your GitHub account**
+5. **Import project:**
+   - Framework Preset: **Other** or **Static Site**
+   - Build Command: leave empty
+   - Output Directory: leave as is
 
-6. **Додайте змінні середовища в Vercel:**
-   - Перейдіть в **Settings → Environment Variables**
-   - Додайте:
+6. **Add environment variables in Vercel:**
+   - Go to **Settings → Environment Variables**
+   - Add:
      ```
      UPSTASH_REDIS_REST_URL = your_redis_url_here
      UPSTASH_REDIS_REST_TOKEN = your_redis_token_here
      ```
 
-7. **Deploy** - Vercel автоматично розгорне проект
+7. **Deploy** - Vercel will automatically deploy your project
 
-### Крок 3: Ручне розгортання через Vercel CLI
+### Step 3: Manual Deployment via Vercel CLI
 
 ```bash
-# Встановлення Vercel CLI
+# Install Vercel CLI
 npm i -g vercel
 
-# У папці проекту
+# In project folder
 vercel
 
-# Для production
+# For production
 vercel --prod
 ```
 
-## 🛠️ Локальний запуск
+## 🛠️ Local Setup
 
-### З Node.js:
+### With Node.js:
 ```bash
 npm install
 npm run dev
 ```
 
-### Простий спосіб:
-Відкрийте `index.html` безпосередньо в браузері
+### Simple way:
+Open `index.html` directly in your browser
 
-## 📁 Структура проекту
+## 📁 Project Structure
 
 ```
 menu/
-├── index.html              # 🏠 Головна сторінка
+├── index.html              # 🏠 Main page
 ├── api/
-│   └── menu.js             # 🔌 API для роботи з Redis
-├── package.json            # 📦 Налаштування проекту
-├── vercel.json             # ⚙️ Конфігурація Vercel
-├── .env.example            # 📋 Приклад змінних середовища
-├── .gitignore              # 🚫 Файли для ігнорування Git
-└── README.md              # 📖 Документація
+│   └── menu.js             # 🔌 API for Redis operations
+├── package.json            # 📦 Project settings
+├── vercel.json             # ⚙️ Vercel configuration
+├── .env.example            # 📋 Environment variables example
+├── .gitignore              # 🚫 Files to ignore in Git
+└── README.md               # 📖 Documentation
 ```
 
-## 🔧 Технології
+## 🔧 Technologies
 
-- **Frontend:** HTML5, CSS3 (з CSS змінними та Grid), Vanilla JavaScript
+- **Frontend:** HTML5, CSS3 (with CSS variables and Grid), Vanilla JavaScript
 - **Backend API:** Vercel Serverless Functions
-- **База даних:** Upstash Redis (безсерверна)
-- **Хостинг:** Vercel
-- **Шрифти:** Google Fonts (Comfortaa)
+- **Database:** Upstash Redis (serverless)
+- **Hosting:** Vercel
+- **Fonts:** Google Fonts (Comfortaa)
 
-## 📱 Браузерна підтримка
+## 📱 Browser Support
 
-Підтримуються всі сучасні браузери:
+All modern browsers are supported:
 - ✅ Chrome/Edge 60+
 - ✅ Firefox 55+
 - ✅ Safari 12+
 - ✅ Mobile browsers
 
-## 🔌 API Документація
+## 🔌 API Documentation
 
-### Отримати всі позиції меню
+### Get all menu items
 ```javascript
 GET /api/menu
-Response: { "id1": { "title": "Назва", "category": "breakfast" }, ... }
+Response: { "id1": { "title": "Dish Name", "category": "breakfast" }, ... }
 ```
 
-### Додати нову позицію
+### Add new item
 ```javascript
 POST /api/menu
-Body: { "id": "unique_id", "title": "Назва страви", "category": "breakfast" }
+Body: { "id": "unique_id", "title": "Dish Name", "category": "breakfast" }
 ```
 
-### Оновити позицію
+### Update item
 ```javascript
 PUT /api/menu
-Body: { "id": "existing_id", "title": "Нова назва" }
+Body: { "id": "existing_id", "title": "New Name" }
 ```
 
-### Видалити позицію
+### Delete item
 ```javascript
 DELETE /api/menu
 Body: { "id": "existing_id" }
 ```
 
-## 🎯 Використання
+## 🎯 Usage
 
-1. **Клікніть на секцію** щоб відкрити/закрити
-2. **Натисніть кнопку "+"** щоб додати нову позицію
-3. **Введіть назву** та натисніть ✓ для збереження
-4. **Клікніть на ✏️** щоб редагувати існуючу позицію
-5. **Клікніть на 🗑️** щоб видалити позицію
+1. **Click on a section** to expand/collapse
+2. **Press the "+" button** to add a new item
+3. **Enter the name** and press ✓ to save
+4. **Click on ✏️** to edit an existing item
+5. **Click on 🗑️** to delete an item
 
-## 🔄 Синхронізація
+## 🔄 Synchronization
 
-- Всі зміни **автоматично зберігаються** в хмарі
-- Дані **спільні для всіх користувачів**
-- При оновленні сторінки дані **завантажуються з сервера**
+- All changes **automatically saved** to cloud
+- Data **shared across all users**
+- **Data loaded from server** on page refresh
 
-## 🚨 Відомі обмеження
+## 🚨 Known Limitations
 
-- Немає автентифікації - будь-хто може редагувати
-- Обмеження Redis за планом Upstash
-- Потребує активного з'єднання з інтернетом
+- No authentication - anyone can edit
+- Redis plan limitations (Upstash)
+- Requires active internet connection
 
-## 🔮 Майбутні покращення
+## 🔮 Future Improvements
 
-- 🔐 Система користувачів та ролей
-- 📊 Статистика використання меню
-- 🔔 Push-сповіщення про зміни
-- 📤 Експорт/імпорт меню
-- 🎨 Кастомізація тем
-- 📷 Додавання фото до страв
+- 🔐 User authentication and roles
+- 📊 Menu usage statistics
+- 🔔 Push notifications for changes
+- 📤 Menu export/import
+- 🎨 Theme customization
+- 📷 Add photos to dishes
 
-## 📞 Підтримка
+## 📞 Support
 
-Якщо у вас виникли проблеми:
+If you encounter issues:
 
-1. **Перевірте змінні середовища** в Vercel
-2. **Перевірте логи** в Vercel Dashboard
-3. **Відкрийте консоль браузера** для JS помилок
-4. **Перевірте з'єднання** з Upstash Redis
+1. **Check environment variables** in Vercel
+2. **Check logs** in Vercel Dashboard
+3. **Open browser console** for JavaScript errors
+4. **Check connection** to Upstash Redis
 
-## 📄 Ліцензія
+## 📄 License
 
-MIT License - можете вільно використовувати для особистих та комерційних проектів.
+MIT License - free to use for personal and commercial projects.
 
 ---
 
-**Створено з ❤️ для зручного керування меню**
+**Created with ❤️ for convenient menu management**
 
-🌟 **Поставте зірочку на GitHub, якщо проект вам сподобався!**
-# Menu
+🌟 **Star this repository on GitHub if you liked it!**
