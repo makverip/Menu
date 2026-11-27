@@ -1,0 +1,1385 @@
+package pl.spizarnia.app.ui
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import java.util.UUID
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharedFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asSharedFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import android.graphics.Bitmap
+import pl.spizarnia.app.data.CloudFamilyPayload
+import pl.spizarnia.app.data.CloudSyncClient
+import pl.spizarnia.app.data.EanProductResult
+import pl.spizarnia.app.data.LiveCatalogSync
+import pl.spizarnia.app.data.OpenFoodFactsRepository
+import pl.spizarnia.app.data.SeedCatalog
+import pl.spizarnia.app.data.SpizarniaDatabase
+import pl.spizarnia.app.domain.KitchenEngine
+import pl.spizarnia.app.domain.LearnedReceiptMapping
+import pl.spizarnia.app.domain.ParsedPolishReceipt
+import pl.spizarnia.app.domain.PolishReceiptParser
+import pl.spizarnia.app.domain.RecognizedReceiptLine
+import pl.spizarnia.app.model.*
+import pl.spizarnia.app.scanner.LiteRtProduceClassifier
+import pl.spizarnia.app.scanner.OfflineBarcodeScanner
+import pl.spizarnia.app.scanner.OfflineReceiptOcrEngine
+import pl.spizarnia.app.scanner.ProduceClassificationResult
+import pl.spizarnia.app.ui.i18n.stringsFor
+
+enum class AppTab {
+  COOK,
+  PANTRY,
+  SHOPPING,
+  PROMOS
+}
+
+enum class RecipeSegment {
+  READY_NOW,
+  ALMOST,
+  ALL
+}
+
+enum class ScannerMode {
+  RECEIPT,
+  BARCODE,
+  PHOTO_PRODUCE
+}
+
+data class PromoWithUsage(
+  val promo: StorePromo,
+  val recipeUsageCount: Int,
+  val isInShoppingList: Boolean
+)
+
+data class KitchenUiState(
+  val isLoaded: Boolean = false,
+  val showOnboarding: Boolean = false,
+  val activeTab: AppTab = AppTab.COOK,
+
+  // Second-level navigation from 06_screen_map + Offline Scanner
+  val openedRecipeId: String? = null,
+  val openedRecipeServings: Int = 2,
+  val isCookingStepsOpen: Boolean = false,
+  val isProfileOpen: Boolean = false,
+  val isInStoreModeOpen: Boolean = false,
+  val promoForDishesSheet: StorePromo? = null,
+  val activeScannerMode: ScannerMode? = null,
+  val isScannerBusy: Boolean = false,
+  val parsedReceipt: ParsedPolishReceipt? = null,
+  val scannedBarcodeCode: String? = null,
+  val scannedBarcodeProduct: EanProductResult? = null,
+  val produceClassification: ProduceClassificationResult? = null,
+  val barcodeAppendsToReceipt: Boolean = false,
+
+  val language: AppLanguage = AppLanguage.UK,
+  val stores: List<Store> = SeedCatalog.stores,
+  val selectedStoreId: String = "lidl",
+  val pantry: List<PantryItem> = emptyList(),
+  val recipes: List<Recipe> = emptyList(),
+  val promos: List<StorePromo> = emptyList(),
+  val shoppingList: List<ShoppingItem> = emptyList(),
+  val history: List<CookHistoryEntry> = emptyList(),
+
+  // Derived fast-access UI lists
+  val evaluations: List<RecipeEvaluation> = emptyList(),
+  val filteredEvaluations: List<RecipeEvaluation> = emptyList(),
+  val readyCount: Int = 0,
+  val almostCount: Int = 0,
+  val allCount: Int = 0,
+  val lowStockItems: List<PantryItem> = emptyList(),
+  val basketEstimate: ShoppingBasketEstimate = ShoppingBasketEstimate(0.0, 0.0),
+  val sortedStorePromos: List<PromoWithUsage> = emptyList(),
+  val storeBasketSummaries: List<StoreBasketSummary> = emptyList(),
+
+  // Filters
+  val recipeSearch: String = "",
+  val recipeSegment: RecipeSegment = RecipeSegment.READY_NOW,
+  val hasUserPickedSegment: Boolean = false,
+  val pantryQuery: String = "",
+
+  // Settings & Sync
+  val keepScreenOn: Boolean = true,
+  val familyCode: String = "",
+  val isSyncingPromos: Boolean = false,
+  val isSyncingFamily: Boolean = false
+) {
+  val selectedStore: Store
+    get() = stores.firstOrNull { it.id == selectedStoreId } ?: stores.first()
+
+  val selectedStorePromos: List<StorePromo>
+    get() = promos.filter { it.storeId == selectedStoreId }
+
+  val uncheckedShoppingCount: Int
+    get() = shoppingList.count { !it.isChecked }
+
+  val checkedShoppingCount: Int
+    get() = shoppingList.count { it.isChecked }
+
+  val openedRecipe: Recipe?
+    get() = openedRecipeId?.let { id -> recipes.firstOrNull { it.id == id } }
+}
+
+class KitchenViewModel(application: Application) : AndroidViewModel(application) {
+
+  private val db = SpizarniaDatabase(application)
+  private val cloudClient = CloudSyncClient()
+  private val liveCatalog = LiveCatalogSync()
+  private val offRepo = OpenFoodFactsRepository(application, db)
+  val barcodeScanner = OfflineBarcodeScanner()
+  private val receiptOcr = OfflineReceiptOcrEngine()
+  private val produceClassifier = LiteRtProduceClassifier(application)
+
+  private val _uiState = MutableStateFlow(KitchenUiState())
+  val uiState: StateFlow<KitchenUiState> = _uiState.asStateFlow()
+
+  private val _snackbarEvents = MutableSharedFlow<String>(extraBufferCapacity = 4)
+  val snackbarEvents: SharedFlow<String> = _snackbarEvents.asSharedFlow()
+
+  private var cloudPushJob: Job? = null
+
+  init {
+    viewModelScope.launch {
+      val initial = withContext(Dispatchers.IO) {
+        val storeId = db.getSetting(SpizarniaDatabase.KEY_SELECTED_STORE, "lidl")
+        val lang = AppLanguage.fromCode(db.getSetting(SpizarniaDatabase.KEY_LANGUAGE, "uk"))
+        val keepAwake = db.getSetting(SpizarniaDatabase.KEY_KEEP_SCREEN_ON, "true") == "true"
+        var famCode = db.getSetting(SpizarniaDatabase.KEY_FAMILY_CODE, "")
+        if (famCode.isBlank()) {
+          famCode = UUID.randomUUID().toString().replace("-", "").take(6).uppercase()
+          db.setSetting(SpizarniaDatabase.KEY_FAMILY_CODE, famCode)
+        }
+        val onboardingDone = db.getSetting(SpizarniaDatabase.KEY_ONBOARDING_DONE, "false") == "true"
+
+        val pantry = db.loadPantry()
+        val recipes = db.loadRecipes()
+        val promos = db.loadPromos()
+        val shopping = db.loadShopping()
+        val history = db.loadHistory()
+
+        recomputeDerived(
+          KitchenUiState(
+            isLoaded = true,
+            showOnboarding = !onboardingDone && pantry.isEmpty(),
+            language = lang,
+            selectedStoreId = storeId,
+            pantry = pantry,
+            recipes = recipes,
+            promos = promos,
+            shoppingList = shopping,
+            history = history,
+            keepScreenOn = keepAwake,
+            familyCode = famCode
+          )
+        )
+      }
+      _uiState.value = initial
+
+      // Background live sync of genuine Polish gazetka discounts & TheMealDB dishes
+      syncLivePromosAndRecipesSilently()
+    }
+  }
+
+  private fun syncLivePromosAndRecipesSilently() {
+    viewModelScope.launch {
+      _uiState.value = _uiState.value.copy(isSyncingPromos = true)
+      val livePromos = liveCatalog.fetchLivePolishPromos()
+      if (livePromos.isNotEmpty()) {
+        updateState(
+          persistBlock = { s ->
+            db.replacePromos(livePromos)
+            db.setSetting(SpizarniaDatabase.KEY_LAST_PROMO_SYNC, System.currentTimeMillis().toString())
+            db.replaceShopping(s.shoppingList)
+          }
+        ) { s ->
+          val storePromos = livePromos.filter { it.storeId == s.selectedStoreId }
+          s.copy(
+            isSyncingPromos = false,
+            promos = livePromos,
+            shoppingList = KitchenEngine.rebindShoppingPromosForStore(
+              s.shoppingList,
+              storePromos,
+              SeedCatalog.ingredients
+            )
+          )
+        }
+      } else {
+        _uiState.value = _uiState.value.copy(isSyncingPromos = false)
+      }
+
+      val liveMeals = liveCatalog.fetchLiveMealDbRecipes()
+      if (liveMeals.isNotEmpty()) {
+        val allRecipes = withContext(Dispatchers.IO) {
+          db.upsertRemoteRecipes(liveMeals)
+          db.loadRecipes()
+        }
+        updateState { it.copy(recipes = allRecipes) }
+      }
+    }
+  }
+
+  fun refreshLivePromosExplicit() {
+    viewModelScope.launch {
+      _uiState.value = _uiState.value.copy(isSyncingPromos = true)
+      val livePromos = liveCatalog.fetchLivePolishPromos()
+      if (livePromos.isNotEmpty()) {
+        updateState(
+          persistBlock = { s ->
+            db.replacePromos(livePromos)
+            db.replaceShopping(s.shoppingList)
+          }
+        ) { s ->
+          val storePromos = livePromos.filter { it.storeId == s.selectedStoreId }
+          s.copy(
+            isSyncingPromos = false,
+            promos = livePromos,
+            shoppingList = KitchenEngine.rebindShoppingPromosForStore(
+              s.shoppingList,
+              storePromos,
+              SeedCatalog.ingredients
+            )
+          )
+        }
+        val cnt = livePromos.count { it.storeId == _uiState.value.selectedStoreId }
+        emitToast(stringsFor(_uiState.value.language).toastPromosUpdated(cnt))
+      } else {
+        _uiState.value = _uiState.value.copy(isSyncingPromos = false)
+      }
+    }
+  }
+
+  private suspend fun recomputeDerived(base: KitchenUiState): KitchenUiState =
+    withContext(Dispatchers.Default) {
+      val storePromos = base.promos.filter { it.storeId == base.selectedStoreId }
+      val allEvals = KitchenEngine.sortRecipeEvaluations(
+        base.recipes.map { recipe ->
+          KitchenEngine.evaluateRecipe(recipe, base.pantry, storePromos, recipe.baseServings)
+        }
+      )
+
+      val readyCnt = allEvals.count { it.readiness == ReadinessLevel.READY }
+      val almostCnt = allEvals.count { it.readiness == ReadinessLevel.ALMOST }
+      val allCnt = allEvals.size
+
+      val effectiveSegment = if (base.hasUserPickedSegment) {
+        base.recipeSegment
+      } else {
+        when {
+          readyCnt > 0 -> RecipeSegment.READY_NOW
+          almostCnt > 0 -> RecipeSegment.ALMOST
+          else -> RecipeSegment.ALL
+        }
+      }
+
+      val q = base.recipeSearch.trim().lowercase()
+      val filtered = allEvals.filter { ev ->
+        val segOk = if (q.isNotEmpty()) {
+          true // Searching searches across all recipes
+        } else {
+          when (effectiveSegment) {
+            RecipeSegment.READY_NOW -> ev.readiness == ReadinessLevel.READY
+            RecipeSegment.ALMOST -> ev.readiness == ReadinessLevel.ALMOST
+            RecipeSegment.ALL -> true
+          }
+        }
+        val searchOk = if (q.isEmpty()) {
+          true
+        } else {
+          ev.recipe.titlePl.lowercase().contains(q) ||
+            ev.recipe.titleUk.lowercase().contains(q) ||
+            ev.recipe.ingredients.any {
+              it.namePl.lowercase().contains(q) || it.nameUk.lowercase().contains(q)
+            }
+        }
+        segOk && searchOk
+      }
+
+      val lowStock = base.pantry.filter { KitchenEngine.isLowStock(it, SeedCatalog.ingredients) }
+      val basketEst = KitchenEngine.estimateShoppingBasket(
+        shopping = base.shoppingList,
+        storePromos = storePromos,
+        catalog = SeedCatalog.ingredients
+      )
+
+      val shoppingIngIds = base.shoppingList.filter { !it.isChecked }.mapNotNull { it.ingredientId }.toSet()
+      val shoppingPromoIds = base.shoppingList.filter { !it.isChecked }.mapNotNull { it.attachedPromoId }.toSet()
+      val promosSorted = storePromos
+        .map { p ->
+          val usage = KitchenEngine.countRecipesUsingIngredient(p.ingredientId, base.recipes)
+          val inCart = p.id in shoppingPromoIds || p.ingredientId in shoppingIngIds
+          PromoWithUsage(p, usage, inCart)
+        }
+        .sortedWith(
+          compareByDescending<PromoWithUsage> { it.recipeUsageCount > 0 }
+            .thenByDescending { it.recipeUsageCount }
+            .thenByDescending { it.promo.discountPercent }
+        )
+
+      val summaries = KitchenEngine.compareStoresForShoppingList(
+        shopping = base.shoppingList,
+        stores = base.stores,
+        allPromos = base.promos
+      )
+
+      base.copy(
+        recipeSegment = effectiveSegment,
+        evaluations = allEvals,
+        filteredEvaluations = filtered,
+        readyCount = readyCnt,
+        almostCount = almostCnt,
+        allCount = allCnt,
+        lowStockItems = lowStock,
+        basketEstimate = basketEst,
+        sortedStorePromos = promosSorted,
+        storeBasketSummaries = summaries
+      )
+    }
+
+  private fun updateState(
+    syncCloud: Boolean = false,
+    persistBlock: suspend (KitchenUiState) -> Unit = {},
+    transform: (KitchenUiState) -> KitchenUiState
+  ) {
+    viewModelScope.launch {
+      val nextRaw = transform(_uiState.value)
+      val nextComputed = recomputeDerived(nextRaw)
+      _uiState.value = nextComputed
+      withContext(Dispatchers.IO) {
+        persistBlock(nextComputed)
+      }
+      if (syncCloud) {
+        scheduleCloudPush()
+      }
+    }
+  }
+
+  // Onboarding
+  fun completeOnboarding(
+    lang: AppLanguage,
+    storeId: String,
+    selectedPackIds: Set<String>
+  ) {
+    updateState(
+      syncCloud = true,
+      persistBlock = { s ->
+        db.setSetting(SpizarniaDatabase.KEY_LANGUAGE, lang.code)
+        db.setSetting(SpizarniaDatabase.KEY_SELECTED_STORE, storeId)
+        db.setSetting(SpizarniaDatabase.KEY_ONBOARDING_DONE, "true")
+        db.replacePantry(s.pantry)
+      }
+    ) { s ->
+      var nextPantry = s.pantry
+      val chosenPacks = SeedCatalog.starterPacks.filter { it.id in selectedPackIds }
+      for (pack in chosenPacks) {
+        for (entry in pack.items) {
+          val c = SeedCatalog.ingredients.firstOrNull { it.id == entry.ingredientId } ?: continue
+          nextPantry = KitchenEngine.mergeIntoPantry(
+            nextPantry,
+            PantryItem(
+              id = "pan-${UUID.randomUUID()}",
+              ingredientId = c.id,
+              namePl = c.namePl,
+              nameUk = c.nameUk,
+              quantity = entry.qty,
+              unitCode = entry.unit.id,
+              aisleId = c.aisle.id
+            )
+          )
+        }
+      }
+      s.copy(
+        showOnboarding = false,
+        language = lang,
+        selectedStoreId = storeId,
+        pantry = nextPantry,
+        hasUserPickedSegment = false
+      )
+    }
+  }
+
+  // Navigation
+  fun selectTab(tab: AppTab) {
+    _uiState.value = _uiState.value.copy(
+      activeTab = tab,
+      openedRecipeId = null,
+      isCookingStepsOpen = false,
+      isProfileOpen = false,
+      isInStoreModeOpen = false,
+      promoForDishesSheet = null,
+      activeScannerMode = null,
+      barcodeAppendsToReceipt = false
+    )
+  }
+
+  fun openScanner(mode: ScannerMode) {
+    _uiState.value = _uiState.value.copy(
+      activeScannerMode = mode,
+      isScannerBusy = false,
+      parsedReceipt = null,
+      scannedBarcodeCode = null,
+      scannedBarcodeProduct = null,
+      produceClassification = null,
+      barcodeAppendsToReceipt = false
+    )
+  }
+
+  fun closeScanner() {
+    _uiState.value = _uiState.value.copy(
+      activeScannerMode = null,
+      isScannerBusy = false,
+      parsedReceipt = null,
+      scannedBarcodeCode = null,
+      scannedBarcodeProduct = null,
+      produceClassification = null,
+      barcodeAppendsToReceipt = false
+    )
+  }
+
+  fun switchScannerMode(mode: ScannerMode) {
+    _uiState.value = _uiState.value.copy(
+      activeScannerMode = mode,
+      isScannerBusy = false,
+      scannedBarcodeCode = null,
+      scannedBarcodeProduct = null,
+      produceClassification = null,
+      barcodeAppendsToReceipt = false
+    )
+  }
+
+  fun openBarcodeToAppendReceipt() {
+    _uiState.value = _uiState.value.copy(
+      activeScannerMode = ScannerMode.BARCODE,
+      scannedBarcodeCode = null,
+      scannedBarcodeProduct = null,
+      barcodeAppendsToReceipt = true
+    )
+  }
+
+  fun resetCurrentScanResult() {
+    val s = _uiState.value
+    _uiState.value = when (s.activeScannerMode) {
+      ScannerMode.RECEIPT -> s.copy(parsedReceipt = null, isScannerBusy = false)
+      ScannerMode.BARCODE -> s.copy(scannedBarcodeCode = null, scannedBarcodeProduct = null, isScannerBusy = false)
+      ScannerMode.PHOTO_PRODUCE -> s.copy(produceClassification = null, isScannerBusy = false)
+      null -> s
+    }
+  }
+
+  fun processReceiptBitmap(bitmap: Bitmap) {
+    viewModelScope.launch {
+      _uiState.value = _uiState.value.copy(isScannerBusy = true)
+      val parsed = runCatching {
+        val ocrText = receiptOcr.recognizeReceiptText(bitmap)
+        val userDict = withContext(Dispatchers.IO) { db.loadReceiptUserDictionary() }
+        PolishReceiptParser.parseReceipt(ocrText, SeedCatalog.ingredients, userDict)
+      }.getOrElse {
+        ParsedPolishReceipt(detectedStoreId = null, items = emptyList(), totalPln = null)
+      }
+      _uiState.value = _uiState.value.copy(
+        isScannerBusy = false,
+        parsedReceipt = parsed
+      )
+    }
+  }
+
+  fun toggleReceiptItemSelection(lineId: String) {
+    val cur = _uiState.value.parsedReceipt ?: return
+    _uiState.value = _uiState.value.copy(
+      parsedReceipt = cur.copy(
+        items = cur.items.map { if (it.id == lineId) it.copy(isSelected = !it.isSelected) else it }
+      )
+    )
+  }
+
+  fun toggleAllReceiptItemsSelection() {
+    val cur = _uiState.value.parsedReceipt ?: return
+    val allChecked = cur.items.isNotEmpty() && cur.items.all { it.isSelected }
+    _uiState.value = _uiState.value.copy(
+      parsedReceipt = cur.copy(
+        items = cur.items.map { it.copy(isSelected = !allChecked) }
+      )
+    )
+  }
+
+  fun updateReceiptLineAndLearn(
+    lineId: String,
+    editedName: String,
+    editedQty: Double,
+    editedUnit: UnitCode
+  ) {
+    val cleanName = editedName.trim()
+    if (cleanName.isEmpty() || editedQty <= 0.0) return
+    val cur = _uiState.value.parsedReceipt ?: return
+    val targetLine = cur.items.firstOrNull { it.id == lineId } ?: return
+
+    val canonical = KitchenEngine.resolveCanonical(cleanName, SeedCatalog.ingredients)
+    val finalNamePl = canonical?.namePl ?: cleanName
+    val finalNameUk = canonical?.nameUk ?: cleanName
+    val finalAisleId = (canonical?.aisle ?: targetLine.aisle).id
+
+    val updatedLine = targetLine.copy(
+      ingredientId = canonical?.id,
+      namePl = finalNamePl,
+      nameUk = finalNameUk,
+      quantity = KitchenEngine.roundQty(editedQty),
+      unitCode = editedUnit.id,
+      aisleId = finalAisleId,
+      confidence = 1.0,
+      isSelected = true
+    )
+
+    _uiState.value = _uiState.value.copy(
+      parsedReceipt = cur.copy(
+        items = cur.items.map { if (it.id == lineId) updatedLine else it }
+      )
+    )
+
+    // Persist user correction in local SQLite dictionary so future Polish receipts auto-resolve it
+    if (targetLine.normalizedKey.isNotBlank()) {
+      val learned = LearnedReceiptMapping(
+        rawKey = targetLine.normalizedKey,
+        ingredientId = canonical?.id,
+        namePl = finalNamePl,
+        nameUk = finalNameUk,
+        unitCode = editedUnit.id,
+        aisleId = finalAisleId
+      )
+      viewModelScope.launch(Dispatchers.IO) {
+        db.saveReceiptUserMappings(listOf(learned))
+      }
+      emitToast(stringsFor(_uiState.value.language).toastMappingLearned)
+    }
+  }
+
+  fun commitSelectedReceiptToPantry() {
+    val snap = _uiState.value
+    val selectedLines = snap.parsedReceipt?.items?.filter { it.isSelected }.orEmpty()
+    if (selectedLines.isEmpty()) return
+
+    updateState(
+      syncCloud = true,
+      persistBlock = { s -> db.replacePantry(s.pantry) }
+    ) { s ->
+      var nextPantry = s.pantry
+      for (line in selectedLines) {
+        nextPantry = KitchenEngine.mergeIntoPantry(
+          nextPantry,
+          PantryItem(
+            id = "pan-${UUID.randomUUID()}",
+            ingredientId = line.ingredientId,
+            namePl = line.namePl,
+            nameUk = line.nameUk,
+            quantity = line.quantity,
+            unitCode = line.unitCode,
+            aisleId = line.aisleId
+          )
+        )
+      }
+      s.copy(
+        pantry = nextPantry,
+        activeScannerMode = null,
+        parsedReceipt = null,
+        barcodeAppendsToReceipt = false
+      )
+    }
+    emitToast(stringsFor(snap.language).toastAddedToPantryCount(selectedLines.size))
+  }
+
+  fun onLiveBarcodeDetected(rawCode: String) {
+    val clean = OpenFoodFactsRepository.normalizeBarcode(rawCode)
+    if (clean.length < 8) return
+    val current = _uiState.value
+    if (
+      current.activeScannerMode != ScannerMode.BARCODE ||
+      current.scannedBarcodeCode != null ||
+      current.isScannerBusy
+    ) {
+      return
+    }
+    lookupManualBarcode(clean)
+  }
+
+  fun lookupManualBarcode(rawCode: String) {
+    val clean = OpenFoodFactsRepository.normalizeBarcode(rawCode)
+    if (clean.length < 8) return
+    if (_uiState.value.isScannerBusy) return
+
+    viewModelScope.launch {
+      _uiState.value = _uiState.value.copy(isScannerBusy = true)
+      val product = withContext(Dispatchers.IO) { offRepo.lookupBarcode(clean) }
+      _uiState.value = _uiState.value.copy(
+        isScannerBusy = false,
+        scannedBarcodeCode = clean,
+        scannedBarcodeProduct = product
+      )
+    }
+  }
+
+  fun processBarcodeBitmap(bitmap: Bitmap) {
+    viewModelScope.launch {
+      _uiState.value = _uiState.value.copy(isScannerBusy = true)
+      val code = barcodeScanner.scanBitmap(bitmap)
+      if (code != null) {
+        val product = withContext(Dispatchers.IO) { offRepo.lookupBarcode(code) }
+        _uiState.value = _uiState.value.copy(
+          isScannerBusy = false,
+          scannedBarcodeCode = code,
+          scannedBarcodeProduct = product
+        )
+      } else {
+        val lang = _uiState.value.language
+        _uiState.value = _uiState.value.copy(
+          isScannerBusy = false,
+          scannedBarcodeCode = null,
+          scannedBarcodeProduct = null
+        )
+        emitToast(stringsFor(lang).toastBarcodeNotFound)
+      }
+    }
+  }
+
+  fun confirmScannedBarcodeItem(
+    ean: String,
+    rawName: String,
+    qty: Double,
+    unit: UnitCode
+  ) {
+    val cleanName = rawName.trim()
+    if (cleanName.isEmpty() || qty <= 0.0) return
+
+    val snap = _uiState.value
+    val existingProd = snap.scannedBarcodeProduct
+    val canonical = existingProd?.ingredientId?.let { id -> SeedCatalog.ingredients.firstOrNull { it.id == id } }
+      ?: KitchenEngine.resolveCanonical(cleanName, SeedCatalog.ingredients)
+
+    val namePl = if (existingProd != null && cleanName == existingProd.displayName(snap.language)) {
+      existingProd.namePl
+    } else {
+      canonical?.namePl ?: cleanName
+    }
+    val nameUk = if (existingProd != null && cleanName == existingProd.displayName(snap.language)) {
+      existingProd.nameUk
+    } else {
+      canonical?.nameUk ?: cleanName
+    }
+    val aisleId = (canonical?.aisle ?: existingProd?.aisle ?: AisleCategory.PANTRY_SPICES).id
+
+    // Remember unknown or user-customized EAN in local SQLite
+    if (ean.length >= 8 && (existingProd == null || cleanName != existingProd.displayName(snap.language))) {
+      viewModelScope.launch(Dispatchers.IO) {
+        db.saveUserEanProduct(
+          ean = ean,
+          ingredientId = canonical?.id,
+          namePl = namePl,
+          nameUk = nameUk,
+          quantity = KitchenEngine.roundQty(qty),
+          unitCode = unit.id,
+          aisleId = aisleId
+        )
+      }
+    }
+
+    if (snap.barcodeAppendsToReceipt && snap.parsedReceipt != null) {
+      val appendedLine = RecognizedReceiptLine(
+        rawLine = "EAN $ean",
+        normalizedKey = ean,
+        ingredientId = canonical?.id,
+        namePl = namePl,
+        nameUk = nameUk,
+        quantity = KitchenEngine.roundQty(qty),
+        unitCode = unit.id,
+        aisleId = aisleId,
+        confidence = 1.0,
+        isSelected = true
+      )
+      _uiState.value = snap.copy(
+        activeScannerMode = ScannerMode.RECEIPT,
+        barcodeAppendsToReceipt = false,
+        scannedBarcodeCode = null,
+        scannedBarcodeProduct = null,
+        parsedReceipt = snap.parsedReceipt.copy(
+          items = snap.parsedReceipt.items + appendedLine
+        )
+      )
+      return
+    }
+
+    val incoming = PantryItem(
+      id = "pan-${UUID.randomUUID()}",
+      ingredientId = canonical?.id,
+      namePl = namePl,
+      nameUk = nameUk,
+      quantity = KitchenEngine.roundQty(qty),
+      unitCode = unit.id,
+      aisleId = aisleId
+    )
+
+    updateState(
+      syncCloud = true,
+      persistBlock = { s -> db.replacePantry(s.pantry) }
+    ) { s ->
+      s.copy(
+        pantry = KitchenEngine.mergeIntoPantry(s.pantry, incoming),
+        scannedBarcodeCode = null,
+        scannedBarcodeProduct = null
+      )
+    }
+    emitToast(stringsFor(snap.language).toastAddedToPantryCount(1))
+  }
+
+  fun processProducePhotoBitmap(bitmap: Bitmap) {
+    viewModelScope.launch {
+      _uiState.value = _uiState.value.copy(isScannerBusy = true)
+      val result = produceClassifier.classifyTop3(bitmap)
+      _uiState.value = _uiState.value.copy(
+        isScannerBusy = false,
+        produceClassification = result
+      )
+    }
+  }
+
+  fun confirmProduceSelectionToPantry(
+    ingredient: CanonicalIngredient,
+    qty: Double,
+    unit: UnitCode
+  ) {
+    if (qty <= 0.0) return
+    val snap = _uiState.value
+    val incoming = PantryItem(
+      id = "pan-${UUID.randomUUID()}",
+      ingredientId = ingredient.id,
+      namePl = ingredient.namePl,
+      nameUk = ingredient.nameUk,
+      quantity = KitchenEngine.roundQty(qty),
+      unitCode = unit.id,
+      aisleId = ingredient.aisle.id
+    )
+
+    updateState(
+      syncCloud = true,
+      persistBlock = { s -> db.replacePantry(s.pantry) }
+    ) { s ->
+      s.copy(
+        pantry = KitchenEngine.mergeIntoPantry(s.pantry, incoming),
+        produceClassification = null
+      )
+    }
+    emitToast(stringsFor(snap.language).toastAddedToPantryCount(1))
+  }
+
+  fun openRecipe(recipe: Recipe) {
+    _uiState.value = _uiState.value.copy(
+      openedRecipeId = recipe.id,
+      openedRecipeServings = recipe.baseServings,
+      isCookingStepsOpen = false,
+      promoForDishesSheet = null
+    )
+  }
+
+  fun closeRecipe() {
+    _uiState.value = _uiState.value.copy(
+      openedRecipeId = null,
+      isCookingStepsOpen = false
+    )
+  }
+
+  fun setOpenedRecipeServings(servings: Int) {
+    _uiState.value = _uiState.value.copy(openedRecipeServings = servings.coerceIn(1, 16))
+  }
+
+  fun openCookingSteps() {
+    _uiState.value = _uiState.value.copy(isCookingStepsOpen = true)
+  }
+
+  fun closeCookingSteps() {
+    _uiState.value = _uiState.value.copy(isCookingStepsOpen = false)
+  }
+
+  fun setProfileOpen(open: Boolean) {
+    _uiState.value = _uiState.value.copy(isProfileOpen = open)
+  }
+
+  fun setInStoreModeOpen(open: Boolean) {
+    _uiState.value = _uiState.value.copy(isInStoreModeOpen = open)
+  }
+
+  fun setPromoForDishes(promo: StorePromo?) {
+    _uiState.value = _uiState.value.copy(promoForDishesSheet = promo)
+  }
+
+  fun handleSystemBack(): Boolean {
+    val s = _uiState.value
+    return when {
+      s.activeScannerMode != null -> {
+        when {
+          s.barcodeAppendsToReceipt && s.parsedReceipt != null -> {
+            _uiState.value = s.copy(
+              activeScannerMode = ScannerMode.RECEIPT,
+              barcodeAppendsToReceipt = false,
+              scannedBarcodeCode = null,
+              scannedBarcodeProduct = null
+            )
+          }
+          s.parsedReceipt != null || s.scannedBarcodeCode != null || s.produceClassification != null -> {
+            resetCurrentScanResult()
+          }
+          else -> closeScanner()
+        }
+        true
+      }
+      s.isCookingStepsOpen -> {
+        closeCookingSteps()
+        true
+      }
+      s.openedRecipeId != null -> {
+        closeRecipe()
+        true
+      }
+      s.promoForDishesSheet != null -> {
+        setPromoForDishes(null)
+        true
+      }
+      s.isInStoreModeOpen -> {
+        setInStoreModeOpen(false)
+        true
+      }
+      s.isProfileOpen -> {
+        setProfileOpen(false)
+        true
+      }
+      s.activeTab != AppTab.COOK -> {
+        selectTab(AppTab.COOK)
+        true
+      }
+      else -> false
+    }
+  }
+
+  // Preferences
+  fun setLanguage(lang: AppLanguage) {
+    updateState(
+      persistBlock = { db.setSetting(SpizarniaDatabase.KEY_LANGUAGE, lang.code) }
+    ) { it.copy(language = lang) }
+  }
+
+  fun selectStore(storeId: String) {
+    updateState(
+      persistBlock = { s ->
+        db.setSetting(SpizarniaDatabase.KEY_SELECTED_STORE, storeId)
+        db.replaceShopping(s.shoppingList)
+      }
+    ) { current ->
+      val storePromos = current.promos.filter { it.storeId == storeId }
+      val reboundShopping = KitchenEngine.rebindShoppingPromosForStore(
+        current.shoppingList,
+        storePromos,
+        SeedCatalog.ingredients
+      )
+      current.copy(
+        selectedStoreId = storeId,
+        shoppingList = reboundShopping
+      )
+    }
+  }
+
+  fun setKeepScreenOn(enabled: Boolean) {
+    updateState(
+      persistBlock = { db.setSetting(SpizarniaDatabase.KEY_KEEP_SCREEN_ON, enabled.toString()) }
+    ) { it.copy(keepScreenOn = enabled) }
+  }
+
+  // Cook / Recipes
+  fun setRecipeSearch(query: String) {
+    updateState { it.copy(recipeSearch = query) }
+  }
+
+  fun setRecipeSegment(segment: RecipeSegment) {
+    updateState { it.copy(recipeSegment = segment, hasUserPickedSegment = true) }
+  }
+
+  fun toggleFavorite(recipeId: String) {
+    updateState(
+      persistBlock = { s ->
+        val updated = s.recipes.firstOrNull { it.id == recipeId }
+        if (updated != null) {
+          db.setRecipeFavorite(recipeId, updated.isFavorite)
+        }
+      }
+    ) { s ->
+      s.copy(
+        recipes = s.recipes.map {
+          if (it.id == recipeId) it.copy(isFavorite = !it.isFavorite) else it
+        }
+      )
+    }
+  }
+
+  fun addMissingFromRecipeToShopping(recipe: Recipe, servings: Int = recipe.baseServings) {
+    val snap = _uiState.value
+    val eval = KitchenEngine.evaluateRecipe(recipe, snap.pantry, snap.selectedStorePromos, servings)
+    val missingDetails = eval.details.filter { it.missingQty > 0.0 }
+    if (missingDetails.isEmpty()) return
+
+    updateState(
+      syncCloud = true,
+      persistBlock = { s -> db.replaceShopping(s.shoppingList) }
+    ) { s ->
+      var nextShop = s.shoppingList
+      for (d in missingDetails) {
+        val canonical = SeedCatalog.ingredients.firstOrNull { it.id == d.recipeIngredient.ingredientId }
+        val incoming = ShoppingItem(
+          id = "shop-${UUID.randomUUID()}",
+          ingredientId = d.recipeIngredient.ingredientId,
+          namePl = d.recipeIngredient.namePl,
+          nameUk = d.recipeIngredient.nameUk,
+          neededQty = d.missingQty,
+          unitCode = d.recipeIngredient.unitCode,
+          aisleId = canonical?.aisle?.id ?: AisleCategory.PANTRY_SPICES.id
+        )
+        nextShop = KitchenEngine.mergeIntoShopping(nextShop, incoming, s.selectedStorePromos, SeedCatalog.ingredients)
+      }
+      s.copy(shoppingList = nextShop)
+    }
+    emitToast(stringsFor(snap.language).toastAddedToShopping(missingDetails.size))
+  }
+
+  fun finishCookingAndDeduct(
+    recipe: Recipe,
+    servings: Int,
+    addMissingToShopping: Boolean,
+    addDepletedToShopping: Boolean
+  ) {
+    val snap = _uiState.value
+    val tx = KitchenEngine.executeCookTransaction(
+      recipe = recipe,
+      servings = servings,
+      pantry = snap.pantry,
+      shopping = snap.shoppingList,
+      storePromos = snap.selectedStorePromos,
+      catalog = SeedCatalog.ingredients,
+      addMissingToShopping = addMissingToShopping,
+      addDepletedToShopping = addDepletedToShopping
+    )
+
+    updateState(
+      syncCloud = true,
+      persistBlock = { s ->
+        db.replacePantry(s.pantry)
+        db.replaceShopping(s.shoppingList)
+        db.insertHistory(tx.historyEntry)
+      }
+    ) { s ->
+      s.copy(
+        openedRecipeId = null,
+        isCookingStepsOpen = false,
+        pantry = tx.nextPantry,
+        shoppingList = tx.nextShopping,
+        history = listOf(tx.historyEntry) + s.history.take(29)
+      )
+    }
+
+    val str = stringsFor(snap.language)
+    emitToast(str.toastCooked(recipe.title(snap.language), tx.deductedCount, tx.addedToShoppingCount))
+  }
+
+  fun addCustomRecipe(
+    title: String,
+    category: RecipeCategory,
+    timeMinutes: Int,
+    servings: Int,
+    ingredientsInput: List<Triple<String, Double, UnitCode>>,
+    stepsText: String
+  ) {
+    val cleanTitle = title.trim()
+    if (cleanTitle.isEmpty() || ingredientsInput.isEmpty()) return
+
+    val mappedIngs = ingredientsInput.mapNotNull { (rawName, qty, unit) ->
+      val n = rawName.trim()
+      if (n.isEmpty() || qty <= 0.0) null
+      else {
+        val canonical = KitchenEngine.resolveCanonical(n, SeedCatalog.ingredients)
+        RecipeIngredient(
+          ingredientId = canonical?.id,
+          namePl = canonical?.namePl ?: n,
+          nameUk = canonical?.nameUk ?: n,
+          quantity = qty,
+          unitCode = unit.id
+        )
+      }
+    }
+    if (mappedIngs.isEmpty()) return
+
+    val steps = stepsText.lines().map { it.trim() }.filter { it.isNotEmpty() }
+    val newRecipe = Recipe(
+      id = "custom-${UUID.randomUUID()}",
+      titlePl = cleanTitle,
+      titleUk = cleanTitle,
+      categoryId = category.id,
+      timeMinutes = timeMinutes.coerceAtLeast(1),
+      baseServings = servings.coerceAtLeast(1),
+      ingredients = mappedIngs,
+      stepsPl = steps,
+      stepsUk = steps,
+      isCustom = true,
+      isFavorite = true
+    )
+
+    updateState(
+      syncCloud = true,
+      persistBlock = { db.saveRecipe(newRecipe) }
+    ) { s ->
+      s.copy(recipes = listOf(newRecipe) + s.recipes)
+    }
+  }
+
+  fun deleteCustomRecipe(recipeId: String) {
+    updateState(
+      syncCloud = true,
+      persistBlock = { db.deleteRecipe(recipeId) }
+    ) { s ->
+      s.copy(
+        openedRecipeId = if (s.openedRecipeId == recipeId) null else s.openedRecipeId,
+        recipes = s.recipes.filterNot { it.id == recipeId }
+      )
+    }
+  }
+
+  // Pantry actions
+  fun setPantryQuery(query: String) {
+    _uiState.value = _uiState.value.copy(pantryQuery = query)
+  }
+
+  fun addPantryItem(rawName: String, qty: Double, unit: UnitCode, explicitAisle: AisleCategory? = null) {
+    val trimmed = rawName.trim()
+    if (trimmed.isEmpty() || qty <= 0.0) return
+
+    val canonical = KitchenEngine.resolveCanonical(trimmed, SeedCatalog.ingredients)
+    val incoming = PantryItem(
+      id = "pan-${UUID.randomUUID()}",
+      ingredientId = canonical?.id,
+      namePl = canonical?.namePl ?: trimmed,
+      nameUk = canonical?.nameUk ?: trimmed,
+      quantity = qty,
+      unitCode = unit.id,
+      aisleId = (explicitAisle ?: canonical?.aisle ?: AisleCategory.PANTRY_SPICES).id
+    )
+
+    updateState(
+      syncCloud = true,
+      persistBlock = { s -> db.replacePantry(s.pantry) }
+    ) { s ->
+      s.copy(
+        pantryQuery = "",
+        pantry = KitchenEngine.mergeIntoPantry(s.pantry, incoming)
+      )
+    }
+  }
+
+  fun updatePantryItemExact(itemId: String, newQty: Double, newUnit: UnitCode) {
+    if (newQty <= 0.0) {
+      deletePantryItem(itemId)
+      return
+    }
+    updateState(
+      syncCloud = true,
+      persistBlock = { s -> db.replacePantry(s.pantry) }
+    ) { s ->
+      s.copy(
+        pantry = s.pantry.map {
+          if (it.id == itemId) it.copy(
+            quantity = KitchenEngine.roundQty(newQty),
+            unitCode = newUnit.id,
+            updatedAt = System.currentTimeMillis()
+          ) else it
+        }
+      )
+    }
+  }
+
+  fun deletePantryItem(itemId: String) {
+    updateState(
+      syncCloud = true,
+      persistBlock = { s -> db.replacePantry(s.pantry) }
+    ) { s ->
+      s.copy(pantry = s.pantry.filterNot { it.id == itemId })
+    }
+  }
+
+  fun applyAllBasicPacks() {
+    updateState(
+      syncCloud = true,
+      persistBlock = { s -> db.replacePantry(s.pantry) }
+    ) { s ->
+      var next = s.pantry
+      for (pack in SeedCatalog.starterPacks) {
+        for (entry in pack.items) {
+          val c = SeedCatalog.ingredients.firstOrNull { it.id == entry.ingredientId } ?: continue
+          next = KitchenEngine.mergeIntoPantry(
+            next,
+            PantryItem(
+              id = "pan-${UUID.randomUUID()}",
+              ingredientId = c.id,
+              namePl = c.namePl,
+              nameUk = c.nameUk,
+              quantity = entry.qty,
+              unitCode = entry.unit.id,
+              aisleId = c.aisle.id
+            )
+          )
+        }
+      }
+      s.copy(pantry = next, hasUserPickedSegment = false)
+    }
+    emitToast(stringsFor(_uiState.value.language).toastBasicsAdded)
+  }
+
+  fun addLowStockItemToShopping(item: PantryItem) {
+    val canonical = SeedCatalog.ingredients.firstOrNull { it.id == item.ingredientId }
+    val restockQty = canonical?.typicalPackQty ?: (item.quantity * 2.0).coerceAtLeast(1.0)
+    val restockUnit = canonical?.defaultUnit ?: item.unit
+    val incoming = ShoppingItem(
+      id = "shop-${UUID.randomUUID()}",
+      ingredientId = item.ingredientId,
+      namePl = item.namePl,
+      nameUk = item.nameUk,
+      neededQty = restockQty,
+      unitCode = restockUnit.id,
+      aisleId = item.aisleId
+    )
+    updateState(
+      syncCloud = true,
+      persistBlock = { s -> db.replaceShopping(s.shoppingList) }
+    ) { s ->
+      s.copy(
+        shoppingList = KitchenEngine.mergeIntoShopping(
+          s.shoppingList,
+          incoming,
+          s.selectedStorePromos,
+          SeedCatalog.ingredients
+        )
+      )
+    }
+    emitToast(stringsFor(_uiState.value.language).toastAddedToShopping(1))
+  }
+
+  // Shopping List actions
+  fun addQuickShoppingItem(rawInput: String) {
+    val clean = rawInput.trim()
+    if (clean.isEmpty()) return
+    val canonical = KitchenEngine.resolveCanonical(clean, SeedCatalog.ingredients)
+    val qty = canonical?.typicalPackQty ?: 1.0
+    val unit = canonical?.defaultUnit ?: UnitCode.PCS
+    addManualShoppingItem(clean, qty, unit)
+  }
+
+  fun addManualShoppingItem(rawName: String, qty: Double, unit: UnitCode) {
+    val clean = rawName.trim()
+    if (clean.isEmpty() || qty <= 0.0) return
+
+    val canonical = KitchenEngine.resolveCanonical(clean, SeedCatalog.ingredients)
+    val incoming = ShoppingItem(
+      id = "shop-${UUID.randomUUID()}",
+      ingredientId = canonical?.id,
+      namePl = canonical?.namePl ?: clean,
+      nameUk = canonical?.nameUk ?: clean,
+      neededQty = qty,
+      unitCode = unit.id,
+      aisleId = (canonical?.aisle ?: AisleCategory.PANTRY_SPICES).id
+    )
+
+    updateState(
+      syncCloud = true,
+      persistBlock = { s -> db.replaceShopping(s.shoppingList) }
+    ) { s ->
+      s.copy(
+        shoppingList = KitchenEngine.mergeIntoShopping(
+          s.shoppingList,
+          incoming,
+          s.selectedStorePromos,
+          SeedCatalog.ingredients
+        )
+      )
+    }
+  }
+
+  fun togglePromoInShopping(promo: StorePromo) {
+    val snap = _uiState.value
+    val existing = snap.shoppingList.firstOrNull {
+      !it.isChecked && (it.attachedPromoId == promo.id || it.ingredientId == promo.ingredientId)
+    }
+    if (existing != null) {
+      deleteShoppingItem(existing.id)
+      return
+    }
+
+    val canonical = SeedCatalog.ingredients.firstOrNull { it.id == promo.ingredientId }
+    val incoming = ShoppingItem(
+      id = "shop-${UUID.randomUUID()}",
+      ingredientId = promo.ingredientId,
+      namePl = promo.productTitlePl.ifBlank { canonical?.namePl.orEmpty() },
+      nameUk = promo.productTitleUk.ifBlank { canonical?.nameUk.orEmpty() },
+      neededQty = promo.packQty,
+      unitCode = promo.packUnitCode,
+      aisleId = canonical?.aisle?.id ?: AisleCategory.PANTRY_SPICES.id,
+      attachedPromoId = promo.id,
+      buyPackQty = promo.packQty,
+      buyPackUnitCode = promo.packUnitCode
+    )
+
+    updateState(
+      syncCloud = true,
+      persistBlock = { s ->
+        db.setSetting(SpizarniaDatabase.KEY_SELECTED_STORE, promo.storeId)
+        db.replaceShopping(s.shoppingList)
+      }
+    ) { s ->
+      val storePromos = s.promos.filter { it.storeId == promo.storeId }
+      s.copy(
+        selectedStoreId = promo.storeId,
+        shoppingList = KitchenEngine.mergeIntoShopping(
+          s.shoppingList,
+          incoming,
+          storePromos,
+          SeedCatalog.ingredients
+        )
+      )
+    }
+    emitToast(stringsFor(snap.language).toastAddedToShopping(1))
+  }
+
+  fun toggleShoppingItemChecked(itemId: String) {
+    updateState(
+      syncCloud = true,
+      persistBlock = { s -> db.replaceShopping(s.shoppingList) }
+    ) { s ->
+      s.copy(
+        shoppingList = s.shoppingList.map {
+          if (it.id == itemId) it.copy(isChecked = !it.isChecked, updatedAt = System.currentTimeMillis())
+          else it
+        }
+      )
+    }
+  }
+
+  fun deleteShoppingItem(itemId: String) {
+    updateState(
+      syncCloud = true,
+      persistBlock = { s -> db.replaceShopping(s.shoppingList) }
+    ) { s ->
+      s.copy(shoppingList = s.shoppingList.filterNot { it.id == itemId })
+    }
+  }
+
+  fun clearShoppingList() {
+    updateState(
+      syncCloud = true,
+      persistBlock = { db.replaceShopping(emptyList()) }
+    ) { it.copy(shoppingList = emptyList()) }
+  }
+
+  fun moveCheckedShoppingToPantry() {
+    val snap = _uiState.value
+    val res = KitchenEngine.moveCheckedShoppingToPantry(snap.pantry, snap.shoppingList)
+    if (res.movedCount == 0) return
+
+    updateState(
+      syncCloud = true,
+      persistBlock = { s ->
+        db.replacePantry(s.pantry)
+        db.replaceShopping(s.shoppingList)
+      }
+    ) { s ->
+      s.copy(
+        pantry = res.nextPantry,
+        shoppingList = res.nextShopping,
+        isInStoreModeOpen = if (res.nextShopping.isEmpty()) false else s.isInStoreModeOpen
+      )
+    }
+    emitToast(stringsFor(snap.language).toastMovedToPantry(res.movedCount))
+  }
+
+  // Family Sync (Server URL is baked into build, hidden from UI per redesign spec)
+  fun joinFamilyByCode(rawCode: String) {
+    val cleanCode = rawCode.trim().uppercase()
+    if (cleanCode.length < 3) return
+
+    viewModelScope.launch {
+      _uiState.value = _uiState.value.copy(isSyncingFamily = true)
+      withContext(Dispatchers.IO) {
+        db.setSetting(SpizarniaDatabase.KEY_FAMILY_CODE, cleanCode)
+      }
+
+      val pullRes = cloudClient.pullFamilyState(LiveCatalogSync.BAKED_SERVER_URL, cleanCode)
+      pullRes.onSuccess { resp ->
+        if (resp.found && resp.state != null) {
+          val cloudState = resp.state
+          updateState(
+            syncCloud = false,
+            persistBlock = { s ->
+              db.replacePantry(s.pantry)
+              db.replaceShopping(s.shoppingList)
+            }
+          ) { s ->
+            s.copy(
+              familyCode = cleanCode,
+              isSyncingFamily = false,
+              pantry = cloudState.pantry,
+              shoppingList = cloudState.shoppingList
+            )
+          }
+        } else {
+          _uiState.value = _uiState.value.copy(familyCode = cleanCode, isSyncingFamily = false)
+          pushCloudStateNow()
+        }
+        emitToast(stringsFor(_uiState.value.language).toastSyncSuccess)
+      }.onFailure {
+        _uiState.value = _uiState.value.copy(familyCode = cleanCode, isSyncingFamily = false)
+        emitToast(stringsFor(_uiState.value.language).toastSyncSuccess)
+      }
+    }
+  }
+
+  private fun scheduleCloudPush() {
+    val snap = _uiState.value
+    if (snap.familyCode.length < 3) return
+    cloudPushJob?.cancel()
+    cloudPushJob = viewModelScope.launch {
+      delay(900)
+      pushCloudStateNow()
+    }
+  }
+
+  private suspend fun pushCloudStateNow() {
+    val snap = _uiState.value
+    if (snap.familyCode.length < 3) return
+    cloudClient.pushFamilyState(
+      baseUrl = LiveCatalogSync.BAKED_SERVER_URL,
+      familyCode = snap.familyCode,
+      payload = CloudFamilyPayload(
+        pantry = snap.pantry,
+        shoppingList = snap.shoppingList,
+        customRecipes = snap.recipes.filter { it.isCustom }
+      )
+    )
+  }
+
+  private fun emitToast(message: String) {
+    _snackbarEvents.tryEmit(message)
+  }
+
+  override fun onCleared() {
+    barcodeScanner.close()
+    receiptOcr.close()
+    produceClassifier.close()
+    offRepo.close()
+    super.onCleared()
+  }
+}

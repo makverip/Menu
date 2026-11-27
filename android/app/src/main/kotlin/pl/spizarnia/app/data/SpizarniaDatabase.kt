@@ -1,0 +1,683 @@
+package pl.spizarnia.app.data
+
+import android.content.ContentValues
+import android.content.Context
+import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteOpenHelper
+import java.util.UUID
+import kotlinx.serialization.builtins.ListSerializer
+import kotlinx.serialization.builtins.serializer
+import kotlinx.serialization.json.Json
+import pl.spizarnia.app.domain.LearnedReceiptMapping
+import pl.spizarnia.app.model.*
+
+class SpizarniaDatabase(context: Context) :
+  SQLiteOpenHelper(context.applicationContext, DB_NAME, null, DB_VERSION) {
+
+  private val json = Json { ignoreUnknownKeys = true }
+
+  override fun onConfigure(db: SQLiteDatabase) {
+    super.onConfigure(db)
+    db.setForeignKeyConstraintsEnabled(true)
+    db.enableWriteAheadLogging()
+  }
+
+  override fun onCreate(db: SQLiteDatabase) {
+    db.execSQL(
+      """
+      CREATE TABLE app_settings (
+        key TEXT PRIMARY KEY NOT NULL,
+        value TEXT NOT NULL
+      )
+      """.trimIndent()
+    )
+
+    db.execSQL(
+      """
+      CREATE TABLE pantry_items (
+        id TEXT PRIMARY KEY NOT NULL,
+        ingredient_id TEXT,
+        name_pl TEXT NOT NULL,
+        name_uk TEXT NOT NULL,
+        quantity REAL NOT NULL,
+        unit_code TEXT NOT NULL,
+        aisle_id TEXT NOT NULL,
+        updated_at INTEGER NOT NULL
+      )
+      """.trimIndent()
+    )
+    db.execSQL("CREATE INDEX idx_pantry_ingredient ON pantry_items(ingredient_id)")
+
+    db.execSQL(
+      """
+      CREATE TABLE recipes (
+        id TEXT PRIMARY KEY NOT NULL,
+        title_pl TEXT NOT NULL,
+        title_uk TEXT NOT NULL,
+        category_id TEXT NOT NULL,
+        time_minutes INTEGER NOT NULL,
+        base_servings INTEGER NOT NULL,
+        emoji TEXT NOT NULL DEFAULT '',
+        steps_pl_json TEXT NOT NULL,
+        steps_uk_json TEXT NOT NULL,
+        is_custom INTEGER NOT NULL DEFAULT 0,
+        is_favorite INTEGER NOT NULL DEFAULT 0,
+        image_url TEXT NOT NULL DEFAULT ''
+      )
+      """.trimIndent()
+    )
+
+    db.execSQL(
+      """
+      CREATE TABLE recipe_ingredients (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        recipe_id TEXT NOT NULL REFERENCES recipes(id) ON DELETE CASCADE,
+        ingredient_id TEXT,
+        name_pl TEXT NOT NULL,
+        name_uk TEXT NOT NULL,
+        quantity REAL NOT NULL,
+        unit_code TEXT NOT NULL
+      )
+      """.trimIndent()
+    )
+    db.execSQL("CREATE INDEX idx_rec_ing_recipe ON recipe_ingredients(recipe_id)")
+
+    db.execSQL(
+      """
+      CREATE TABLE store_promos (
+        id TEXT PRIMARY KEY NOT NULL,
+        store_id TEXT NOT NULL,
+        ingredient_id TEXT NOT NULL,
+        product_title_pl TEXT NOT NULL,
+        product_title_uk TEXT NOT NULL,
+        pack_qty REAL NOT NULL,
+        pack_unit_code TEXT NOT NULL,
+        promo_price REAL NOT NULL,
+        regular_price REAL NOT NULL,
+        discount_percent INTEGER NOT NULL,
+        valid_label TEXT NOT NULL,
+        image_url TEXT NOT NULL DEFAULT ''
+      )
+      """.trimIndent()
+    )
+    db.execSQL("CREATE INDEX idx_promos_store ON store_promos(store_id)")
+    db.execSQL("CREATE INDEX idx_promos_ingredient ON store_promos(ingredient_id)")
+
+    db.execSQL(
+      """
+      CREATE TABLE shopping_items (
+        id TEXT PRIMARY KEY NOT NULL,
+        ingredient_id TEXT,
+        name_pl TEXT NOT NULL,
+        name_uk TEXT NOT NULL,
+        needed_qty REAL NOT NULL,
+        unit_code TEXT NOT NULL,
+        aisle_id TEXT NOT NULL,
+        attached_promo_id TEXT,
+        buy_pack_qty REAL NOT NULL,
+        buy_pack_unit_code TEXT NOT NULL,
+        is_checked INTEGER NOT NULL DEFAULT 0,
+        updated_at INTEGER NOT NULL
+      )
+      """.trimIndent()
+    )
+
+    db.execSQL(
+      """
+      CREATE TABLE cook_history (
+        id TEXT PRIMARY KEY NOT NULL,
+        recipe_id TEXT NOT NULL,
+        title_pl TEXT NOT NULL,
+        title_uk TEXT NOT NULL,
+        emoji TEXT NOT NULL DEFAULT '',
+        servings INTEGER NOT NULL,
+        cooked_at INTEGER NOT NULL,
+        image_url TEXT NOT NULL DEFAULT ''
+      )
+      """.trimIndent()
+    )
+
+    createScannerTables(db)
+
+    seedInitialData(db)
+  }
+
+  private fun createScannerTables(db: SQLiteDatabase) {
+    db.execSQL(
+      """
+      CREATE TABLE IF NOT EXISTS receipt_user_dictionary (
+        raw_key TEXT PRIMARY KEY NOT NULL,
+        ingredient_id TEXT,
+        name_pl TEXT NOT NULL,
+        name_uk TEXT NOT NULL,
+        unit_code TEXT NOT NULL,
+        aisle_id TEXT NOT NULL,
+        updated_at INTEGER NOT NULL
+      )
+      """.trimIndent()
+    )
+
+    db.execSQL(
+      """
+      CREATE TABLE IF NOT EXISTS user_ean_products (
+        ean TEXT PRIMARY KEY NOT NULL,
+        ingredient_id TEXT,
+        name_pl TEXT NOT NULL,
+        name_uk TEXT NOT NULL,
+        quantity REAL NOT NULL,
+        unit_code TEXT NOT NULL,
+        aisle_id TEXT NOT NULL,
+        updated_at INTEGER NOT NULL
+      )
+      """.trimIndent()
+    )
+  }
+
+  override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
+    if (oldVersion < 2) {
+      runCatching { db.execSQL("ALTER TABLE recipes ADD COLUMN image_url TEXT NOT NULL DEFAULT ''") }
+      runCatching { db.execSQL("ALTER TABLE store_promos ADD COLUMN image_url TEXT NOT NULL DEFAULT ''") }
+      runCatching { db.execSQL("ALTER TABLE cook_history ADD COLUMN image_url TEXT NOT NULL DEFAULT ''") }
+      putSettingInternal(db, KEY_ONBOARDING_DONE, "true")
+    }
+    if (oldVersion < 3) {
+      createScannerTables(db)
+      // Refresh all built-in recipes & cook_history with verified dish photos
+      for (recipe in SeedCatalog.defaultRecipes) {
+        insertRecipePreservingFavorite(db, recipe)
+        val histCv = ContentValues().apply { put("image_url", recipe.imageUrl) }
+        db.update("cook_history", histCv, "recipe_id = ?", arrayOf(recipe.id))
+      }
+      for (promo in SeedCatalog.defaultPromos) {
+        insertPromoInternal(db, promo)
+      }
+    }
+  }
+
+  private fun seedInitialData(db: SQLiteDatabase) {
+    putSettingInternal(db, KEY_SELECTED_STORE, "lidl")
+    putSettingInternal(db, KEY_LANGUAGE, AppLanguage.UK.code)
+    putSettingInternal(db, KEY_KEEP_SCREEN_ON, "true")
+    putSettingInternal(db, KEY_ONBOARDING_DONE, "false")
+    val defaultCode = UUID.randomUUID().toString().replace("-", "").take(6).uppercase()
+    putSettingInternal(db, KEY_FAMILY_CODE, defaultCode)
+
+    for (recipe in SeedCatalog.defaultRecipes) {
+      insertRecipeInternal(db, recipe)
+    }
+    for (promo in SeedCatalog.defaultPromos) {
+      insertPromoInternal(db, promo)
+    }
+  }
+
+  private fun putSettingInternal(db: SQLiteDatabase, key: String, value: String) {
+    val cv = ContentValues().apply {
+      put("key", key)
+      put("value", value)
+    }
+    db.insertWithOnConflict("app_settings", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+  }
+
+  fun getSetting(key: String, defaultValue: String = ""): String {
+    readableDatabase.rawQuery(
+      "SELECT value FROM app_settings WHERE key = ?",
+      arrayOf(key)
+    ).use { cursor ->
+      return if (cursor.moveToFirst()) cursor.getString(0) else defaultValue
+    }
+  }
+
+  fun setSetting(key: String, value: String) {
+    putSettingInternal(writableDatabase, key, value)
+  }
+
+  fun loadPantry(): List<PantryItem> {
+    val list = ArrayList<PantryItem>()
+    readableDatabase.rawQuery(
+      "SELECT id, ingredient_id, name_pl, name_uk, quantity, unit_code, aisle_id, updated_at FROM pantry_items ORDER BY name_pl COLLATE NOCASE ASC",
+      null
+    ).use { c ->
+      while (c.moveToNext()) {
+        list.add(
+          PantryItem(
+            id = c.getString(0),
+            ingredientId = c.getString(1),
+            namePl = c.getString(2),
+            nameUk = c.getString(3),
+            quantity = c.getDouble(4),
+            unitCode = c.getString(5),
+            aisleId = c.getString(6),
+            updatedAt = c.getLong(7)
+          )
+        )
+      }
+    }
+    return list
+  }
+
+  fun replacePantry(items: List<PantryItem>) {
+    val db = writableDatabase
+    db.beginTransaction()
+    try {
+      db.delete("pantry_items", null, null)
+      for (item in items) {
+        val cv = ContentValues().apply {
+          put("id", item.id)
+          put("ingredient_id", item.ingredientId)
+          put("name_pl", item.namePl)
+          put("name_uk", item.nameUk)
+          put("quantity", item.quantity)
+          put("unit_code", item.unitCode)
+          put("aisle_id", item.aisleId)
+          put("updated_at", item.updatedAt)
+        }
+        db.insert("pantry_items", null, cv)
+      }
+      db.setTransactionSuccessful()
+    } finally {
+      db.endTransaction()
+    }
+  }
+
+  fun loadShopping(): List<ShoppingItem> {
+    val list = ArrayList<ShoppingItem>()
+    readableDatabase.rawQuery(
+      """
+      SELECT id, ingredient_id, name_pl, name_uk, needed_qty, unit_code, aisle_id,
+             attached_promo_id, buy_pack_qty, buy_pack_unit_code, is_checked, updated_at
+      FROM shopping_items
+      """.trimIndent(),
+      null
+    ).use { c ->
+      while (c.moveToNext()) {
+        list.add(
+          ShoppingItem(
+            id = c.getString(0),
+            ingredientId = c.getString(1),
+            namePl = c.getString(2),
+            nameUk = c.getString(3),
+            neededQty = c.getDouble(4),
+            unitCode = c.getString(5),
+            aisleId = c.getString(6),
+            attachedPromoId = c.getString(7),
+            buyPackQty = c.getDouble(8),
+            buyPackUnitCode = c.getString(9),
+            isChecked = c.getInt(10) != 0,
+            updatedAt = c.getLong(11)
+          )
+        )
+      }
+    }
+    return list
+  }
+
+  fun replaceShopping(items: List<ShoppingItem>) {
+    val db = writableDatabase
+    db.beginTransaction()
+    try {
+      db.delete("shopping_items", null, null)
+      for (item in items) {
+        val cv = ContentValues().apply {
+          put("id", item.id)
+          put("ingredient_id", item.ingredientId)
+          put("name_pl", item.namePl)
+          put("name_uk", item.nameUk)
+          put("needed_qty", item.neededQty)
+          put("unit_code", item.unitCode)
+          put("aisle_id", item.aisleId)
+          put("attached_promo_id", item.attachedPromoId)
+          put("buy_pack_qty", item.buyPackQty)
+          put("buy_pack_unit_code", item.buyPackUnitCode)
+          put("is_checked", if (item.isChecked) 1 else 0)
+          put("updated_at", item.updatedAt)
+        }
+        db.insert("shopping_items", null, cv)
+      }
+      db.setTransactionSuccessful()
+    } finally {
+      db.endTransaction()
+    }
+  }
+
+  fun loadRecipes(): List<Recipe> {
+    val db = readableDatabase
+    val ingredientsByRecipe = HashMap<String, MutableList<RecipeIngredient>>()
+
+    db.rawQuery(
+      "SELECT recipe_id, ingredient_id, name_pl, name_uk, quantity, unit_code FROM recipe_ingredients ORDER BY id ASC",
+      null
+    ).use { c ->
+      while (c.moveToNext()) {
+        val recId = c.getString(0)
+        val ing = RecipeIngredient(
+          ingredientId = c.getString(1),
+          namePl = c.getString(2),
+          nameUk = c.getString(3),
+          quantity = c.getDouble(4),
+          unitCode = c.getString(5)
+        )
+        ingredientsByRecipe.getOrPut(recId) { ArrayList() }.add(ing)
+      }
+    }
+
+    val list = ArrayList<Recipe>()
+    db.rawQuery(
+      """
+      SELECT id, title_pl, title_uk, category_id, time_minutes, base_servings,
+             emoji, steps_pl_json, steps_uk_json, is_custom, is_favorite, image_url
+      FROM recipes
+      ORDER BY is_custom DESC, title_pl COLLATE NOCASE ASC
+      """.trimIndent(),
+      null
+    ).use { c ->
+      val strListSer = ListSerializer(String.serializer())
+      while (c.moveToNext()) {
+        val id = c.getString(0)
+        val stepsPl = runCatching { json.decodeFromString(strListSer, c.getString(7)) }.getOrDefault(emptyList())
+        val stepsUk = runCatching { json.decodeFromString(strListSer, c.getString(8)) }.getOrDefault(emptyList())
+        list.add(
+          Recipe(
+            id = id,
+            titlePl = c.getString(1),
+            titleUk = c.getString(2),
+            categoryId = c.getString(3),
+            timeMinutes = c.getInt(4),
+            baseServings = c.getInt(5),
+            emoji = c.getString(6),
+            ingredients = ingredientsByRecipe[id] ?: emptyList(),
+            stepsPl = stepsPl,
+            stepsUk = stepsUk,
+            isCustom = c.getInt(9) != 0,
+            isFavorite = c.getInt(10) != 0,
+            imageUrl = c.getString(11).orEmpty()
+          )
+        )
+      }
+    }
+    return list
+  }
+
+  private fun insertRecipeInternal(db: SQLiteDatabase, recipe: Recipe) {
+    val strListSer = ListSerializer(String.serializer())
+    val cv = ContentValues().apply {
+      put("id", recipe.id)
+      put("title_pl", recipe.titlePl)
+      put("title_uk", recipe.titleUk)
+      put("category_id", recipe.categoryId)
+      put("time_minutes", recipe.timeMinutes)
+      put("base_servings", recipe.baseServings)
+      put("emoji", recipe.emoji)
+      put("steps_pl_json", json.encodeToString(strListSer, recipe.stepsPl))
+      put("steps_uk_json", json.encodeToString(strListSer, recipe.stepsUk))
+      put("is_custom", if (recipe.isCustom) 1 else 0)
+      put("is_favorite", if (recipe.isFavorite) 1 else 0)
+      put("image_url", recipe.imageUrl)
+    }
+    db.insertWithOnConflict("recipes", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+    db.delete("recipe_ingredients", "recipe_id = ?", arrayOf(recipe.id))
+
+    for (ing in recipe.ingredients) {
+      val ingCv = ContentValues().apply {
+        put("recipe_id", recipe.id)
+        put("ingredient_id", ing.ingredientId)
+        put("name_pl", ing.namePl)
+        put("name_uk", ing.nameUk)
+        put("quantity", ing.quantity)
+        put("unit_code", ing.unitCode)
+      }
+      db.insert("recipe_ingredients", null, ingCv)
+    }
+  }
+
+  private fun insertRecipePreservingFavorite(db: SQLiteDatabase, recipe: Recipe) {
+    var existingFav = recipe.isFavorite
+    db.rawQuery("SELECT is_favorite FROM recipes WHERE id = ?", arrayOf(recipe.id)).use { c ->
+      if (c.moveToFirst()) existingFav = c.getInt(0) != 0
+    }
+    insertRecipeInternal(db, recipe.copy(isFavorite = existingFav))
+  }
+
+  fun upsertRemoteRecipes(remoteRecipes: List<Recipe>) {
+    if (remoteRecipes.isEmpty()) return
+    val db = writableDatabase
+    db.beginTransaction()
+    try {
+      for (r in remoteRecipes) {
+        insertRecipePreservingFavorite(db, r)
+      }
+      db.setTransactionSuccessful()
+    } finally {
+      db.endTransaction()
+    }
+  }
+
+  fun saveRecipe(recipe: Recipe) {
+    val db = writableDatabase
+    db.beginTransaction()
+    try {
+      insertRecipeInternal(db, recipe)
+      db.setTransactionSuccessful()
+    } finally {
+      db.endTransaction()
+    }
+  }
+
+  fun deleteRecipe(recipeId: String) {
+    writableDatabase.delete("recipes", "id = ? AND is_custom = 1", arrayOf(recipeId))
+  }
+
+  fun setRecipeFavorite(recipeId: String, favorite: Boolean) {
+    val cv = ContentValues().apply { put("is_favorite", if (favorite) 1 else 0) }
+    writableDatabase.update("recipes", cv, "id = ?", arrayOf(recipeId))
+  }
+
+  fun loadPromos(): List<StorePromo> {
+    val list = ArrayList<StorePromo>()
+    readableDatabase.rawQuery(
+      """
+      SELECT id, store_id, ingredient_id, product_title_pl, product_title_uk,
+             pack_qty, pack_unit_code, promo_price, regular_price, discount_percent, valid_label, image_url
+      FROM store_promos
+      ORDER BY discount_percent DESC
+      """.trimIndent(),
+      null
+    ).use { c ->
+      while (c.moveToNext()) {
+        list.add(
+          StorePromo(
+            id = c.getString(0),
+            storeId = c.getString(1),
+            ingredientId = c.getString(2),
+            productTitlePl = c.getString(3),
+            productTitleUk = c.getString(4),
+            packQty = c.getDouble(5),
+            packUnitCode = c.getString(6),
+            promoPrice = c.getDouble(7),
+            regularPrice = c.getDouble(8),
+            discountPercent = c.getInt(9),
+            validLabel = c.getString(10),
+            imageUrl = c.getString(11).orEmpty()
+          )
+        )
+      }
+    }
+    return list
+  }
+
+  private fun insertPromoInternal(db: SQLiteDatabase, promo: StorePromo) {
+    val cv = ContentValues().apply {
+      put("id", promo.id)
+      put("store_id", promo.storeId)
+      put("ingredient_id", promo.ingredientId)
+      put("product_title_pl", promo.productTitlePl)
+      put("product_title_uk", promo.productTitleUk)
+      put("pack_qty", promo.packQty)
+      put("pack_unit_code", promo.packUnitCode)
+      put("promo_price", promo.promoPrice)
+      put("regular_price", promo.regularPrice)
+      put("discount_percent", promo.discountPercent)
+      put("valid_label", promo.validLabel)
+      put("image_url", promo.imageUrl)
+    }
+    db.insertWithOnConflict("store_promos", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+  }
+
+  fun replacePromos(promos: List<StorePromo>) {
+    if (promos.isEmpty()) return
+    val db = writableDatabase
+    db.beginTransaction()
+    try {
+      db.delete("store_promos", null, null)
+      for (promo in promos) {
+        insertPromoInternal(db, promo)
+      }
+      db.setTransactionSuccessful()
+    } finally {
+      db.endTransaction()
+    }
+  }
+
+  fun loadHistory(): List<CookHistoryEntry> {
+    val list = ArrayList<CookHistoryEntry>()
+    readableDatabase.rawQuery(
+      "SELECT id, recipe_id, title_pl, title_uk, emoji, servings, cooked_at, image_url FROM cook_history ORDER BY cooked_at DESC LIMIT 30",
+      null
+    ).use { c ->
+      while (c.moveToNext()) {
+        list.add(
+          CookHistoryEntry(
+            id = c.getString(0),
+            recipeId = c.getString(1),
+            titlePl = c.getString(2),
+            titleUk = c.getString(3),
+            emoji = c.getString(4),
+            servings = c.getInt(5),
+            cookedAt = c.getLong(6),
+            imageUrl = c.getString(7).orEmpty()
+          )
+        )
+      }
+    }
+    return list
+  }
+
+  fun insertHistory(entry: CookHistoryEntry) {
+    val cv = ContentValues().apply {
+      put("id", entry.id)
+      put("recipe_id", entry.recipeId)
+      put("title_pl", entry.titlePl)
+      put("title_uk", entry.titleUk)
+      put("emoji", entry.emoji)
+      put("servings", entry.servings)
+      put("cooked_at", entry.cookedAt)
+      put("image_url", entry.imageUrl)
+    }
+    writableDatabase.insertWithOnConflict("cook_history", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+  }
+
+  fun loadReceiptUserDictionary(): Map<String, LearnedReceiptMapping> {
+    val map = LinkedHashMap<String, LearnedReceiptMapping>()
+    readableDatabase.rawQuery(
+      "SELECT raw_key, ingredient_id, name_pl, name_uk, unit_code, aisle_id FROM receipt_user_dictionary ORDER BY updated_at DESC",
+      null
+    ).use { c ->
+      while (c.moveToNext()) {
+        val key = c.getString(0)
+        map[key] = LearnedReceiptMapping(
+          rawKey = key,
+          ingredientId = c.getString(1),
+          namePl = c.getString(2),
+          nameUk = c.getString(3),
+          unitCode = c.getString(4),
+          aisleId = c.getString(5)
+        )
+      }
+    }
+    return map
+  }
+
+  fun saveReceiptUserMappings(mappings: List<LearnedReceiptMapping>) {
+    if (mappings.isEmpty()) return
+    val db = writableDatabase
+    val now = System.currentTimeMillis()
+    db.beginTransaction()
+    try {
+      for (m in mappings) {
+        if (m.rawKey.isBlank()) continue
+        val cv = ContentValues().apply {
+          put("raw_key", m.rawKey)
+          put("ingredient_id", m.ingredientId)
+          put("name_pl", m.namePl)
+          put("name_uk", m.nameUk)
+          put("unit_code", m.unitCode)
+          put("aisle_id", m.aisleId)
+          put("updated_at", now)
+        }
+        db.insertWithOnConflict("receipt_user_dictionary", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+      }
+      db.setTransactionSuccessful()
+    } finally {
+      db.endTransaction()
+    }
+  }
+
+  fun findUserEanProduct(ean: String): EanProductResult? {
+    readableDatabase.rawQuery(
+      "SELECT ean, ingredient_id, name_pl, name_uk, quantity, unit_code, aisle_id FROM user_ean_products WHERE ean = ? LIMIT 1",
+      arrayOf(ean)
+    ).use { c ->
+      if (c.moveToFirst()) {
+        return EanProductResult(
+          ean = c.getString(0),
+          ingredientId = c.getString(1),
+          namePl = c.getString(2),
+          nameUk = c.getString(3),
+          brand = "",
+          quantity = c.getDouble(4),
+          unitCode = c.getString(5),
+          aisleId = c.getString(6),
+          fromOpenFoodFacts = false
+        )
+      }
+    }
+    return null
+  }
+
+  fun saveUserEanProduct(
+    ean: String,
+    ingredientId: String?,
+    namePl: String,
+    nameUk: String,
+    quantity: Double,
+    unitCode: String,
+    aisleId: String
+  ) {
+    val cleanEan = ean.filter { it.isDigit() }
+    if (cleanEan.length < 8) return
+    val cv = ContentValues().apply {
+      put("ean", cleanEan)
+      put("ingredient_id", ingredientId)
+      put("name_pl", namePl)
+      put("name_uk", nameUk)
+      put("quantity", quantity)
+      put("unit_code", unitCode)
+      put("aisle_id", aisleId)
+      put("updated_at", System.currentTimeMillis())
+    }
+    writableDatabase.insertWithOnConflict("user_ean_products", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+  }
+
+  companion object {
+    private const val DB_NAME = "spizarnia.db"
+    private const val DB_VERSION = 3
+
+    const val KEY_SELECTED_STORE = "selected_store"
+    const val KEY_LANGUAGE = "language"
+    const val KEY_FAMILY_CODE = "family_code"
+    const val KEY_API_BASE_URL = "api_base_url"
+    const val KEY_KEEP_SCREEN_ON = "keep_screen_on"
+    const val KEY_ONBOARDING_DONE = "onboarding_done"
+    const val KEY_LAST_PROMO_SYNC = "last_promo_sync"
+    const val KEY_LAST_RECIPE_SYNC = "last_recipe_sync"
+  }
+}

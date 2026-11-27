@@ -1,181 +1,49 @@
-# 🍽️ Interactive Menu with API
+# 🍲 Spiżarnia — Co na obiad, Spiżarnia i Promocje
 
-A beautiful and functional menu website with interactive editing capabilities and cloud data storage.
-
-## ✨ Features
-
-- 🍽️ **Interactive menu sections** (Breakfast, Lunch, Drinks, Fruits)
-- ✏️ **Add new items** to menu with auto-save
-- 🗑️ **Delete existing items** with instant updates
-- 📝 **Edit dish names** in real-time
-- 📱 **Responsive design** for mobile devices
-- 🎨 **Modern UI** with smooth animations
-- ☁️ **Cloud storage** via Upstash Redis
-- 👥 **Shared access** - changes visible to all users
-- 🔄 **Real-time synchronization**
-
-## 🚀 Deployment on Vercel
-
-### Step 1: Set Up Upstash Redis
-
-1. Go to [https://console.upstash.com/](https://console.upstash.com/)
-2. Create a new Redis Database
-3. Copy **UPSTASH_REDIS_REST_URL** and **UPSTASH_REDIS_REST_TOKEN**
-
-### Step 2: Automatic Deployment via Git
-
-1. **Create a new repository on GitHub**
-2. **Upload project files** to repository:
-   ```bash
-   git clone YOUR_REPO_URL
-   cd your-repo-name
-   # Copy all files from menu folder
-   git add .
-   git commit -m "Initial commit"
-   git push
-   ```
-
-3. **Go to [vercel.com](https://vercel.com)**
-4. **Connect your GitHub account**
-5. **Import project:**
-   - Framework Preset: **Other** or **Static Site**
-   - Build Command: leave empty
-   - Output Directory: leave as is
-
-6. **Add environment variables in Vercel:**
-   - Go to **Settings → Environment Variables**
-   - Add:
-     ```
-     UPSTASH_REDIS_REST_URL = your_redis_url_here
-     UPSTASH_REDIS_REST_TOKEN = your_redis_token_here
-     ```
-
-7. **Deploy** - Vercel will automatically deploy your project
-
-### Step 3: Manual Deployment via Vercel CLI
-
-```bash
-# Install Vercel CLI
-npm i -g vercel
-
-# In project folder
-vercel
-
-# For production
-vercel --prod
-```
-
-## 🛠️ Local Setup
-
-### With Node.js:
-```bash
-npm install
-npm run dev
-```
-
-### Simple way:
-Open `index.html` directly in your browser
-
-## 📁 Project Structure
-
-```
-menu/
-├── index.html              # 🏠 Main page
-├── api/
-│   └── menu.js             # 🔌 API for Redis operations
-├── package.json            # 📦 Project settings
-├── vercel.json             # ⚙️ Vercel configuration
-├── .env.example            # 📋 Environment variables example
-├── .gitignore              # 🚫 Files to ignore in Git
-└── README.md               # 📖 Documentation
-```
-
-## 🔧 Technologies
-
-- **Frontend:** HTML5, CSS3 (with CSS variables and Grid), Vanilla JavaScript
-- **Backend API:** Vercel Serverless Functions
-- **Database:** Upstash Redis (serverless)
-- **Hosting:** Vercel
-- **Fonts:** Google Fonts (Comfortaa)
-
-## 📱 Browser Support
-
-All modern browsers are supported:
-- ✅ Chrome/Edge 60+
-- ✅ Firefox 55+
-- ✅ Safari 12+
-- ✅ Mobile browsers
-
-## 🔌 API Documentation
-
-### Get all menu items
-```javascript
-GET /api/menu
-Response: { "id1": { "title": "Dish Name", "category": "breakfast" }, ... }
-```
-
-### Add new item
-```javascript
-POST /api/menu
-Body: { "id": "unique_id", "title": "Dish Name", "category": "breakfast" }
-```
-
-### Update item
-```javascript
-PUT /api/menu
-Body: { "id": "existing_id", "title": "New Name" }
-```
-
-### Delete item
-```javascript
-DELETE /api/menu
-Body: { "id": "existing_id" }
-```
-
-## 🎯 Usage
-
-1. **Click on a section** to expand/collapse
-2. **Press the "+" button** to add a new item
-3. **Enter the name** and press ✓ to save
-4. **Click on ✏️** to edit an existing item
-5. **Click on 🗑️** to delete an item
-
-## 🔄 Synchronization
-
-- All changes **automatically saved** to cloud
-- Data **shared across all users**
-- **Data loaded from server** on page refresh
-
-## 🚨 Known Limitations
-
-- No authentication - anyone can edit
-- Redis plan limitations (Upstash)
-- Requires active internet connection
-
-## 🔮 Future Improvements
-
-- 🔐 User authentication and roles
-- 📊 Menu usage statistics
-- 🔔 Push notifications for changes
-- 📤 Menu export/import
-- 🎨 Theme customization
-- 📷 Add photos to dishes
-
-## 📞 Support
-
-If you encounter issues:
-
-1. **Check environment variables** in Vercel
-2. **Check logs** in Vercel Dashboard
-3. **Open browser console** for JavaScript errors
-4. **Check connection** to Upstash Redis
-
-## 📄 License
-
-MIT License - free to use for personal and commercial projects.
+Rodzinny asystent kuchenny na rynek polski (**Android Native + Backend API**):
+wpisz produkty, które masz w domu, od razu zobacz gotowe przepisy, automatycznie odejmuj zużyte składniki podczas gotowania i generuj listę zakupów opartą na aktualnych promocjach (**Biedronka, Lidl, Kaufland, Auchan, Dino**).
 
 ---
 
-**Created with ❤️ for convenient menu management**
+## 📱 Natywna aplikacja Android (`android/`)
 
-🌟 **Star this repository on GitHub if you liked it!**
+Zbudowana w 100% natywnie (zero WebView / zero warstwy przeglądarkowej — płynne **60/120 FPS** i błyskawiczny start offline):
+
+- **Stack:** Kotlin 2.3, Jetpack Compose (Material 3), natywna relacyjna baza **SQLite (WAL)**, `kotlinx.serialization`, Coroutines + `StateFlow`.
+- **Pakiet (`applicationId`):** `pl.spizarnia.app` (`minSdk = 26`, `targetSdk = 36`).
+- **Języki interfejsu:** 🇵🇱 **Polski** (domyślny) + 🇺🇦 **Ukraiński** (przełącznik 1 kliknięciem w nagłówku).
+- **Kluczowe moduły MVP:**
+  1. **🍳 Przepisy:** automatyczne sortowanie dań według zawartości Twojej spiżarni (`🟢 Gotowe teraz`, `🔥 Okazje w sklepie`, `🟡 Brakuje 1–2`), przeliczanie porcji, własne przepisy rodzinne oraz odliczanie zużytych składników ze spiżarni.
+  2. **🧺 Spiżarnia:** szybkie dodawanie produktów z autouzupełnianiem, pakiety startowe 1 kliknięciem (*Podstawa w domu*, *Śniadania*, *Obiady*), konwersja jednostek (`g` ↔ `kg`, `ml` ↔ `l`).
+  3. **🛒 Zakupy (Tryb sklepowy):** porównanie koszyka między sieciami (**Biedronka, Lidl, Kaufland, Auchan, Dino**), automatyczne podpinanie promocji i realnej wielkości opakowań (np. kostka masła `200 g`), grupowanie według alejek sklepowych, blokada wygaszania ekranu oraz przenoszenie kupionych produktów prosto do spiżarni.
+  4. **🏷️ Promocje:** aktualne oferty w polskich sieciach z przyciskiem *„Dania z tym produktem”*, ulubione menu rodziny oraz historia gotowania.
+
+### Budowanie aplikacji Android
+```bash
+cd android
+./gradlew testDebugUnitTest assembleDebug
+```
+Wygenerowany plik instalacyjny APK znajdziesz w:
+`android/app/build/outputs/apk/debug/app-debug.apk`
+
+Aby zbudować paczkę `.aab` do Google Play Console:
+```bash
+cd android
+./gradlew bundleRelease
+```
+
+---
+
+## ☁️ Backend API (Vercel + Upstash Redis)
+
+Lekki serverless backend obsługujący aktualizację promocji oraz opcjonalną synchronizację między telefonami domowników:
+
+- `GET /api/promos` (`?store=biedronka|lidl|kaufland|auchan|dino`) — zwraca znormalizowany feed promocji w `PLN (zł)`.
+- `PUT /api/promos` — aktualizacja tygodniowych promocji w Upstash Redis (chronione nagłówkiem `Authorization: Bearer <PROMO_ADMIN_TOKEN>`).
+- `GET / PUT /api/family?code=DOM-123` — synchronizacja spiżarni i listy zakupów rodziny po wspólnym kodzie pokoju.
+
+### Testy backendu i silnika webowego
+```bash
+npm install
+npm test
+```

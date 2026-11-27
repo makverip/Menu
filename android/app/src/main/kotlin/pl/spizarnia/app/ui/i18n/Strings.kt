@@ -1,0 +1,509 @@
+package pl.spizarnia.app.ui.i18n
+
+import pl.spizarnia.app.model.AppLanguage
+
+interface AppStrings {
+  val appName: String
+  val tabCook: String
+  val tabPantry: String
+  val tabShopping: String
+  val tabPromos: String
+
+  // Onboarding
+  val onboardingTitle: String
+  val onboardingSubtitle: String
+  val onboardingLangLabel: String
+  val onboardingStoreLabel: String
+  val onboardingBasicsLabel: String
+  val onboardingStartBtn: String
+
+  // 1 · Cook
+  val cookTitle: String
+  fun cookSubtitle(pantryCount: Int, readyCount: Int): String
+  val searchDishOrProductHint: String
+  fun segReadyNow(count: Int): String
+  fun segAlmost(count: Int): String
+  fun segAll(count: Int): String
+  val badgeAllAtHome: String
+  fun badgeMissingCount(count: Int): String
+  val alsoReadySection: String
+  val almostReadySection: String
+  val allDishesSection: String
+  fun minutesShort(min: Int): String
+  fun servingsShort(count: Int): String
+  val emptyPantryTitle: String
+  val emptyPantryBody: String
+  val fillBasicsCta: String
+  val goToPantryCta: String
+  val noRecipesFound: String
+
+  // 1.1 · Recipe Detail & 1.2 · Cooking Now
+  val servingsLabel: String
+  fun ingredientsCountHeader(have: Int, total: Int): String
+  val startCookingBtn: String
+  val deductsAfterCookingHint: String
+  fun addMissingToListBtn(count: Int): String
+  val cookingNowTitle: String
+  fun stepProgress(current: Int, total: Int): String
+  val nextStepBtn: String
+  val finishAndDeductBtn: String
+  val optAddDepletedLabel: String
+  val optAddMissingLabel: String
+  val deleteCustomRecipeBtn: String
+
+  // 2 · Pantry & Add Product
+  val pantryTitle: String
+  fun pantryCountSubtitle(count: Int): String
+  val pantryInputHint: String
+  val runningLowSection: String
+  fun remainingQty(qty: String): String
+  val toListBtn: String
+  val addProductTitle: String
+  val productNameLabel: String
+  val qtyLabel: String
+  val unitLabel: String
+  val saveProductBtn: String
+  val deleteBtn: String
+  val cancelBtn: String
+  val emptyPantryHint: String
+
+  // 3 · Shopping & In-Store Mode
+  val shoppingTitle: String
+  val estimatedTotalLabel: String
+  fun savingsLabel(amount: String): String
+  val addShoppingInputHint: String
+  fun inCartHeader(count: Int): String
+  val iAmInStoreBtn: String
+  val exitStoreModeBtn: String
+  val inStoreModeSubtitle: String
+  fun moveBoughtToPantryBtn(count: Int): String
+  val emptyShoppingTitle: String
+  val emptyShoppingBody: String
+  val clearListBtn: String
+  val shareListBtn: String
+  fun packsNote(packs: Int, promoLabel: String): String
+
+  // 4 · Promos & Dishes With Product
+  val promosTitle: String
+  val promosSubtitle: String
+  val refreshLivePromosBtn: String
+  val liveBlixSourceLabel: String
+  fun forYourDishesCount(count: Int): String
+  fun dishesWithIngredientTitle(name: String): String
+
+  // 5 · Profile
+  val profileTitle: String
+  val sharedPantryTitle: String
+  val sharedPantrySubtitle: String
+  val yourFamilyCodeLabel: String
+  val shareCodeBtn: String
+  val haveCodeJoinBtn: String
+  val enterFamilyCodeTitle: String
+  val joinBtn: String
+  val myStoreRow: String
+  val languageRow: String
+  val keepScreenOnRow: String
+  val keepScreenOnHint: String
+  val favoriteDishesRow: String
+  val cookHistoryRow: String
+  val addOwnRecipeRow: String
+  val emptyFavoritesHint: String
+  val emptyHistoryHint: String
+
+  // Custom Recipe Sheet
+  val newRecipeTitle: String
+  val recipeNameLabel: String
+  val timeMinLabel: String
+  val addIngredientRowBtn: String
+  val stepsInputHint: String
+  val saveRecipeBtn: String
+
+  // Offline Scanner (Receipt OCR · EAN Barcode · Produce Photo LiteRT)
+  val scanQuickReceiptBtn: String
+  val scanQuickBarcodeBtn: String
+  val scanQuickPhotoBtn: String
+  val scannerTitle: String
+  val scannerOfflineSubtitle: String
+  val segScanReceipt: String
+  val segScanBarcode: String
+  val segScanPhoto: String
+  val cameraPermissionTitle: String
+  val cameraPermissionBody: String
+  val grantCameraBtn: String
+  val capturePhotoBtn: String
+  val pickFromGalleryBtn: String
+  val scanningInProgress: String
+  val scanAgainBtn: String
+
+  // Receipt review
+  val receiptReviewTitle: String
+  fun receiptReviewSubtitle(selected: Int, total: Int): String
+  val receiptSelectAllBtn: String
+  val receiptAddBarcodeBtn: String
+  val receiptEmptyResult: String
+  val receiptEditItemTitle: String
+  val receiptLearnedHint: String
+  fun addRecognizedToPantryBtn(count: Int): String
+
+  // Barcode EAN + ODbL
+  val barcodeHintText: String
+  val barcodeManualPlaceholder: String
+  val barcodeLookupBtn: String
+  val barcodeFoundLabel: String
+  val barcodeUnknownLabel: String
+  val addToPantrySingleBtn: String
+  val odblAttributionNote: String
+  val openDataLicensesRow: String
+  val openDataLicensesBody: String
+
+  // Photo Produce Top-3 (LiteRT int8)
+  val photoProduceHint: String
+  fun photoTop3Title(ms: Long): String
+  val photoTapCorrectHint: String
+
+  // Toasts
+  val toastBasicsAdded: String
+  fun toastAddedToShopping(count: Int): String
+  fun toastAddedToPantryCount(count: Int): String
+  fun toastCooked(title: String, deducted: Int, toShop: Int): String
+  fun toastMovedToPantry(count: Int): String
+  fun toastPromosUpdated(count: Int): String
+  val toastSyncSuccess: String
+  val toastMappingLearned: String
+  val toastBarcodeNotFound: String
+}
+
+object UkStrings : AppStrings {
+  override val appName = "Spiżarnia"
+  override val tabCook = "Готувати"
+  override val tabPantry = "Комора"
+  override val tabShopping = "Список"
+  override val tabPromos = "Акції"
+
+  override val onboardingTitle = "Spiżarnia"
+  override val onboardingSubtitle = "Впишіть продукти вдома — ми підкажемо страви й зберемо список зі знижками."
+  override val onboardingLangLabel = "Мова"
+  override val onboardingStoreLabel = "Мій основний магазин"
+  override val onboardingBasicsLabel = "Що вже є вдома?"
+  override val onboardingStartBtn = "Почати"
+
+  override val cookTitle = "Що приготуємо?"
+  override fun cookSubtitle(pantryCount: Int, readyCount: Int) =
+    "Вдома $pantryCount продуктів · $readyCount страви можна зараз"
+  override val searchDishOrProductHint = "Страва або продукт"
+  override fun segReadyNow(count: Int) = "Можна зараз · $count"
+  override fun segAlmost(count: Int) = "Майже · $count"
+  override fun segAll(count: Int) = "Усі · $count"
+  override val badgeAllAtHome = "Є все вдома"
+  override fun badgeMissingCount(count: Int) = "Бракує $count"
+  override val alsoReadySection = "Теж можна зараз"
+  override val almostReadySection = "Бракує 1–2 продуктів"
+  override val allDishesSection = "Усі рецепти"
+  override fun minutesShort(min: Int) = "$min хв"
+  override fun servingsShort(count: Int) = when {
+    count == 1 -> "1 порція"
+    count in 2..4 -> "$count порції"
+    else -> "$count порцій"
+  }
+  override val emptyPantryTitle = "Комора поки порожня"
+  override val emptyPantryBody = "Оберіть базові продукти вдома за 2 секунди — одразу побачите страви на сьогодні."
+  override val fillBasicsCta = "Додати базові продукти"
+  override val goToPantryCta = "Відкрити комору"
+  override val noRecipesFound = "За цим запитом страв не знайдено"
+
+  override val servingsLabel = "Порції"
+  override fun ingredientsCountHeader(have: Int, total: Int) = "Інгредієнти · $have з $total"
+  override val startCookingBtn = "Почати готувати"
+  override val deductsAfterCookingHint = "Після приготування продукти спишуться з комори"
+  override fun addMissingToListBtn(count: Int) = "Докупити у список · $count"
+  override val cookingNowTitle = "Готую зараз"
+  override fun stepProgress(current: Int, total: Int) = "Крок $current з $total"
+  override val nextStepBtn = "Наступний крок"
+  override val finishAndDeductBtn = "Готово — списати з комори"
+  override val optAddDepletedLabel = "Додати у список продукти, що закінчаться"
+  override val optAddMissingLabel = "Додати бракуючі продукти у список"
+  override val deleteCustomRecipeBtn = "Видалити власний рецепт"
+
+  override val pantryTitle = "Комора"
+  override fun pantryCountSubtitle(count: Int) = "$count продуктів вдома"
+  override val pantryInputHint = "Додати або знайти продукт"
+  override val runningLowSection = "Закінчується"
+  override fun remainingQty(qty: String) = "залишилось $qty"
+  override val toListBtn = "У список"
+  override val addProductTitle = "Додати продукт"
+  override val productNameLabel = "Назва продукту"
+  override val qtyLabel = "Кількість"
+  override val unitLabel = "Одиниця"
+  override val saveProductBtn = "Готово"
+  override val deleteBtn = "Видалити"
+  override val cancelBtn = "Скасувати"
+  override val emptyPantryHint = "Додайте продукти через поле зверху або оберіть стартовий набір."
+
+  override val shoppingTitle = "Список"
+  override val estimatedTotalLabel = "Орієнтовно"
+  override fun savingsLabel(amount: String) = "економія $amount"
+  override val addShoppingInputHint = "Додати продукт"
+  override fun inCartHeader(count: Int) = "У кошику · $count"
+  override val iAmInStoreBtn = "Я в магазині"
+  override val exitStoreModeBtn = "Вийти з режиму"
+  override val inStoreModeSubtitle = "Великі пункти · екран не гасне"
+  override fun moveBoughtToPantryBtn(count: Int) = "Розкласти в комору · $count"
+  override val emptyShoppingTitle = "Список покупок порожній"
+  override val emptyShoppingBody = "Додайте продукти вручну, з рецепту або прямо з розділу акцій."
+  override val clearListBtn = "Очистити список"
+  override val shareListBtn = "Надіслати список"
+  override fun packsNote(packs: Int, promoLabel: String) =
+    if (packs > 1) "$packs уп · $promoLabel" else promoLabel
+
+  override val promosTitle = "Акції тижня"
+  override val promosSubtitle = "Спершу — те, що є у ваших рецептах"
+  override val refreshLivePromosBtn = "Оновити газетки"
+  override val liveBlixSourceLabel = "Справжні ціни з актуальних газеток Польщі"
+  override fun forYourDishesCount(count: Int) =
+    if (count == 1) "Для 1 вашої страви" else "Для $count ваших страв"
+  override fun dishesWithIngredientTitle(name: String) = "Страви з продуктом: $name"
+
+  override val profileTitle = "Профіль"
+  override val sharedPantryTitle = "Спільна комора"
+  override val sharedPantrySubtitle = "Список і продукти — на всіх телефонах сім'ї"
+  override val yourFamilyCodeLabel = "Код вашої сім'ї"
+  override val shareCodeBtn = "Поділитися"
+  override val haveCodeJoinBtn = "У мене є код — приєднатися"
+  override val enterFamilyCodeTitle = "Введіть код сім'ї"
+  override val joinBtn = "Приєднатися"
+  override val myStoreRow = "Мій магазин"
+  override val languageRow = "Мова"
+  override val keepScreenOnRow = "Не гасити екран у магазині"
+  override val keepScreenOnHint = "Вмикається кнопкою «Я в магазині»"
+  override val favoriteDishesRow = "Улюблені страви"
+  override val cookHistoryRow = "Історія приготування"
+  override val addOwnRecipeRow = "Додати власний рецепт"
+  override val emptyFavoritesHint = "Натисніть серце на сторінці рецепту, щоб зберегти страву."
+  override val emptyHistoryHint = "Тут з'являться страви після приготування."
+
+  override val newRecipeTitle = "Новий рецепт"
+  override val recipeNameLabel = "Назва страви"
+  override val timeMinLabel = "Час (хв)"
+  override val addIngredientRowBtn = "Додати інгредієнт"
+  override val stepsInputHint = "Кроки приготування (кожен з нового рядка)"
+  override val saveRecipeBtn = "Зберегти рецепт"
+
+  override val scanQuickReceiptBtn = "Чек PL"
+  override val scanQuickBarcodeBtn = "Штрихкод"
+  override val scanQuickPhotoBtn = "За фото"
+  override val scannerTitle = "Офлайн-сканер"
+  override val scannerOfflineSubtitle = "Працює на телефоні без інтернету й сторонніх API"
+  override val segScanReceipt = "Чек PL"
+  override val segScanBarcode = "Штрихкод"
+  override val segScanPhoto = "Овочі / фото"
+  override val cameraPermissionTitle = "Потрібен доступ до камери"
+  override val cameraPermissionBody = "Дозвольте камеру для живого сканування або виберіть готове фото з галереї."
+  override val grantCameraBtn = "Дозволити камеру"
+  override val capturePhotoBtn = "Зробити знімок"
+  override val pickFromGalleryBtn = "З галереї"
+  override val scanningInProgress = "Розпізнаємо на пристрої…"
+  override val scanAgainBtn = "Сканувати ще"
+
+  override val receiptReviewTitle = "Що розпізнано з чека"
+  override fun receiptReviewSubtitle(selected: Int, total: Int) = "Обрано $selected з $total позицій · натисніть рядок, щоб виправити"
+  override val receiptSelectAllBtn = "Усі"
+  override val receiptAddBarcodeBtn = "+ Штрихкод"
+  override val receiptEmptyResult = "Товари між заголовком і SUMA PLN не знайдено. Спробуйте чіткіше фото чека."
+  override val receiptEditItemTitle = "Виправити позицію чека"
+  override val receiptLearnedHint = "Виправлення запам'ятається у локальному словнику телефона"
+  override fun addRecognizedToPantryBtn(count: Int) = "Додати в комору · $count"
+
+  override val barcodeHintText = "Наведіть камеру на штрихкод EAN-13 / EAN-8 пакування"
+  override val barcodeManualPlaceholder = "Або введіть код EAN вручну"
+  override val barcodeLookupBtn = "Знайти"
+  override val barcodeFoundLabel = "Знайдено в локальній базі Польщі"
+  override val barcodeUnknownLabel = "Новий код EAN — вкажіть назву, і додаток її запам'ятає"
+  override val addToPantrySingleBtn = "Додати в комору"
+  override val odblAttributionNote = "Дані EAN: Open Food Facts (pl.openfoodfacts.org) · ліцензія ODbL 1.0"
+  override val openDataLicensesRow = "Відкриті дані та моделі"
+  override val openDataLicensesBody = "• База польських товарів за штрихкодом EAN походить із проєкту Open Food Facts (pl.openfoodfacts.org) і поширюється за ліцензією Open Database License (ODbL 1.0).\n• Розпізнавання продуктів за фото: локальна модель EfficientNet-Lite0 int8 (LiteRT · Apache License 2.0).\n• Сканування чеків і штрихкодів виконується повністю офлайн на пристрої.\n• Фото страв: Wikimedia Commons (CC BY, CC BY-SA, CC0); автор і ліцензія вказані під кожним фото."
+
+  override val photoProduceHint = "Сфотографуйте фрукт чи овоч без пакування — модель підкаже топ-3 варіанти"
+  override fun photoTop3Title(ms: Long) = "Топ-3 варіанти · $ms мс офлайн"
+  override val photoTapCorrectHint = "Торкніться правильного продукту перед додаванням"
+
+  override val toastBasicsAdded = "Продукти додано в комору"
+  override fun toastAddedToShopping(count: Int) = "Додано у список: $count"
+  override fun toastAddedToPantryCount(count: Int) = "Додано в комору: $count прод."
+  override fun toastCooked(title: String, deducted: Int, toShop: Int) =
+    "«$title» готово · списано $deducted прод." + if (toShop > 0) " · у список: $toShop" else ""
+  override fun toastMovedToPantry(count: Int) = "Розкладено в комору: $count прод."
+  override fun toastPromosUpdated(count: Int) = "Оновлено $count акцій із газеток"
+  override val toastSyncSuccess = "Сімейну комору синхронізовано"
+  override val toastMappingLearned = "Виправлення збережено в локальному словнику"
+  override val toastBarcodeNotFound = "Штрихкод EAN на фото не розпізнано"
+}
+
+object PlStrings : AppStrings {
+  override val appName = "Spiżarnia"
+  override val tabCook = "Gotuj"
+  override val tabPantry = "Spiżarnia"
+  override val tabShopping = "Lista"
+  override val tabPromos = "Promocje"
+
+  override val onboardingTitle = "Spiżarnia"
+  override val onboardingSubtitle = "Zapisz produkty w domu — podpowiemy dania i ułożymy listę z promocjami."
+  override val onboardingLangLabel = "Język"
+  override val onboardingStoreLabel = "Mój główny sklep"
+  override val onboardingBasicsLabel = "Co masz już w domu?"
+  override val onboardingStartBtn = "Zaczynamy"
+
+  override val cookTitle = "Co dziś gotujemy?"
+  override fun cookSubtitle(pantryCount: Int, readyCount: Int) =
+    "W domu $pantryCount produktów · $readyCount dań gotowych teraz"
+  override val searchDishOrProductHint = "Danie lub produkt"
+  override fun segReadyNow(count: Int) = "Teraz · $count"
+  override fun segAlmost(count: Int) = "Prawie · $count"
+  override fun segAll(count: Int) = "Wszystkie · $count"
+  override val badgeAllAtHome = "Wszystko w domu"
+  override fun badgeMissingCount(count: Int) = "Brakuje $count"
+  override val alsoReadySection = "Też gotowe teraz"
+  override val almostReadySection = "Brakuje 1–2 składników"
+  override val allDishesSection = "Wszystkie przepisy"
+  override fun minutesShort(min: Int) = "$min min"
+  override fun servingsShort(count: Int) = when {
+    count == 1 -> "1 porcja"
+    count in 2..4 -> "$count porcje"
+    else -> "$count porcji"
+  }
+  override val emptyPantryTitle = "Spiżarnia jest pusta"
+  override val emptyPantryBody = "Wybierz podstawowe produkty w 2 sekundy — od razu zobaczysz gotowe obiady."
+  override val fillBasicsCta = "Dodaj podstawowe produkty"
+  override val goToPantryCta = "Otwórz spiżarnię"
+  override val noRecipesFound = "Brak przepisów dla tego wyszukiwania"
+
+  override val servingsLabel = "Porcje"
+  override fun ingredientsCountHeader(have: Int, total: Int) = "Składniki · $have z $total"
+  override val startCookingBtn = "Zacznij gotować"
+  override val deductsAfterCookingHint = "Po ugotowaniu składniki zostaną odjęte ze spiżarni"
+  override fun addMissingToListBtn(count: Int) = "Brakujące na listę · $count"
+  override val cookingNowTitle = "Gotuję teraz"
+  override fun stepProgress(current: Int, total: Int) = "Krok $current z $total"
+  override val nextStepBtn = "Następny krok"
+  override val finishAndDeductBtn = "Gotowe — odejmij ze spiżarni"
+  override val optAddDepletedLabel = "Dodaj na listę produkty, które się skończą"
+  override val optAddMissingLabel = "Dodaj brakujące składniki na listę"
+  override val deleteCustomRecipeBtn = "Usuń własny przepis"
+
+  override val pantryTitle = "Spiżarnia"
+  override fun pantryCountSubtitle(count: Int) = "$count produktów w domu"
+  override val pantryInputHint = "Dodaj lub znajdź produkt"
+  override val runningLowSection = "Kończy się"
+  override fun remainingQty(qty: String) = "zostało $qty"
+  override val toListBtn = "Na listę"
+  override val addProductTitle = "Dodaj produkt"
+  override val productNameLabel = "Nazwa produktu"
+  override val qtyLabel = "Ilość"
+  override val unitLabel = "Jednostka"
+  override val saveProductBtn = "Gotowe"
+  override val deleteBtn = "Usuń"
+  override val cancelBtn = "Anuluj"
+  override val emptyPantryHint = "Dodaj produkty powyżej lub wybierz zestaw startowy."
+
+  override val shoppingTitle = "Lista"
+  override val estimatedTotalLabel = "Szacunkowo"
+  override fun savingsLabel(amount: String) = "oszczędność $amount"
+  override val addShoppingInputHint = "Dodaj produkt"
+  override fun inCartHeader(count: Int) = "W koszyku · $count"
+  override val iAmInStoreBtn = "Jestem w sklepie"
+  override val exitStoreModeBtn = "Zamknij tryb sklepowy"
+  override val inStoreModeSubtitle = "Duże wiersze · ekran nie gaśnie"
+  override fun moveBoughtToPantryBtn(count: Int) = "Rozpakuj do spiżarni · $count"
+  override val emptyShoppingTitle = "Lista zakupów jest pusta"
+  override val emptyShoppingBody = "Dodaj produkty ręcznie, z przepisu lub z zakładki promocji."
+  override val clearListBtn = "Wyczyść listę"
+  override val shareListBtn = "Udostępnij listę"
+  override fun packsNote(packs: Int, promoLabel: String) =
+    if (packs > 1) "$packs op. · $promoLabel" else promoLabel
+
+  override val promosTitle = "Promocje tygodnia"
+  override val promosSubtitle = "Najpierw składniki z Twoich przepisów"
+  override val refreshLivePromosBtn = "Odśwież gazetki"
+  override val liveBlixSourceLabel = "Prawdziwe ceny z aktualnych gazetek w Polsce"
+  override fun forYourDishesCount(count: Int) =
+    if (count == 1) "Do 1 Twojego dania" else "Do $count Twoich dań"
+  override fun dishesWithIngredientTitle(name: String) = "Dania ze składnikiem: $name"
+
+  override val profileTitle = "Profil"
+  override val sharedPantryTitle = "Wspólna spiżarnia"
+  override val sharedPantrySubtitle = "Lista i zapasy na wszystkich telefonach rodziny"
+  override val yourFamilyCodeLabel = "Kod Twojej rodziny"
+  override val shareCodeBtn = "Udostępnij"
+  override val haveCodeJoinBtn = "Mam kod — dołącz"
+  override val enterFamilyCodeTitle = "Wpisz kod rodziny"
+  override val joinBtn = "Dołącz"
+  override val myStoreRow = "Mój sklep"
+  override val languageRow = "Język"
+  override val keepScreenOnRow = "Nie wygaszaj ekranu w sklepie"
+  override val keepScreenOnHint = "Włącza się przyciskiem „Jestem w sklepie”"
+  override val favoriteDishesRow = "Ulubione dania"
+  override val cookHistoryRow = "Historia gotowania"
+  override val addOwnRecipeRow = "Dodaj własny przepis"
+  override val emptyFavoritesHint = "Kliknij serduszko w przepisie, aby zapisać danie."
+  override val emptyHistoryHint = "Historia pojawi się po ugotowaniu pierwszego dania."
+
+  override val newRecipeTitle = "Nowy przepis"
+  override val recipeNameLabel = "Nazwa dania"
+  override val timeMinLabel = "Czas (min)"
+  override val addIngredientRowBtn = "Dodaj składnik"
+  override val stepsInputHint = "Kroki przygotowania (każdy w nowej linii)"
+  override val saveRecipeBtn = "Zapisz przepis"
+
+  override val scanQuickReceiptBtn = "Paragon"
+  override val scanQuickBarcodeBtn = "Kod EAN"
+  override val scanQuickPhotoBtn = "Zdjęcie"
+  override val scannerTitle = "Skaner offline"
+  override val scannerOfflineSubtitle = "Działa w 100% na telefonie bez sieci i obcych API"
+  override val segScanReceipt = "Paragon"
+  override val segScanBarcode = "Kod EAN"
+  override val segScanPhoto = "Owoce / foto"
+  override val cameraPermissionTitle = "Wymagany dostęp do aparatu"
+  override val cameraPermissionBody = "Zezwól na użycie aparatu do skanowania na żywo lub wybierz zdjęcie z galerii."
+  override val grantCameraBtn = "Zezwól na aparat"
+  override val capturePhotoBtn = "Zrób zdjęcie"
+  override val pickFromGalleryBtn = "Z galerii"
+  override val scanningInProgress = "Rozpoznawanie na urządzeniu…"
+  override val scanAgainBtn = "Skanuj ponownie"
+
+  override val receiptReviewTitle = "Rozpoznane z paragonu"
+  override fun receiptReviewSubtitle(selected: Int, total: Int) = "Zaznaczono $selected z $total pozycji · kliknij wiersz, aby poprawić"
+  override val receiptSelectAllBtn = "Wszystkie"
+  override val receiptAddBarcodeBtn = "+ Kod EAN"
+  override val receiptEmptyResult = "Nie znaleziono produktów między nagłówkiem a SUMA PLN. Spróbuj wyraźniejszego zdjęcia."
+  override val receiptEditItemTitle = "Popraw pozycję z paragonu"
+  override val receiptLearnedHint = "Poprawka zostanie zapamiętana w lokalnym słowniku telefonu"
+  override fun addRecognizedToPantryBtn(count: Int) = "Dodaj do spiżarni · $count"
+
+  override val barcodeHintText = "Skieruj aparat na kod kreskowy EAN-13 / EAN-8 opakowania"
+  override val barcodeManualPlaceholder = "Lub wpisz kod EAN ręcznie"
+  override val barcodeLookupBtn = "Szukaj"
+  override val barcodeFoundLabel = "Znaleziono w lokalnej bazie produktów z Polski"
+  override val barcodeUnknownLabel = "Nowy kod EAN — wpisz nazwę, a aplikacja ją zapamięta"
+  override val addToPantrySingleBtn = "Dodaj do spiżarni"
+  override val odblAttributionNote = "Dane EAN: Open Food Facts (pl.openfoodfacts.org) · licencja ODbL 1.0"
+  override val openDataLicensesRow = "Otwarte dane i modele"
+  override val openDataLicensesBody = "• Baza polskich produktów po kodach EAN pochodzi z projektu Open Food Facts (pl.openfoodfacts.org) i jest udostępniana na licencji Open Database License (ODbL 1.0).\n• Rozpoznawanie owoców i warzyw ze zdjęcia: lokalny model EfficientNet-Lite0 int8 (LiteRT · Apache License 2.0).\n• Skanowanie paragonów i kodów działa całkowicie offline na urządzeniu.\n• Zdjęcia dań: Wikimedia Commons (CC BY, CC BY-SA, CC0); autor i licencja podane pod każdym zdjęciem."
+
+  override val photoProduceHint = "Zrób zdjęcie owocu lub warzywa luzem — model wskaże top-3 propozycje"
+  override fun photoTop3Title(ms: Long) = "Top-3 propozycje · $ms ms offline"
+  override val photoTapCorrectHint = "Dotknij właściwego produktu przed dodaniem"
+
+  override val toastBasicsAdded = "Dodano produkty do spiżarni"
+  override fun toastAddedToShopping(count: Int) = "Dodano na listę: $count"
+  override fun toastAddedToPantryCount(count: Int) = "Dodano do spiżarni: $count prod."
+  override fun toastCooked(title: String, deducted: Int, toShop: Int) =
+    "Ugotowano „$title” · odjęto $deducted prod." + if (toShop > 0) " · na listę: $toShop" else ""
+  override fun toastMovedToPantry(count: Int) = "Przeniesiono do spiżarni: $count prod."
+  override fun toastPromosUpdated(count: Int) = "Pobrano $count aktualnych promocji"
+  override val toastSyncSuccess = "Wspólna spiżarnia zsynchronizowana"
+  override val toastMappingLearned = "Poprawka zapisana w lokalnym słowniku"
+  override val toastBarcodeNotFound = "Nie wykryto kodu EAN na zdjęciu"
+}
+
+fun stringsFor(lang: AppLanguage): AppStrings =
+  if (lang == AppLanguage.PL) PlStrings else UkStrings

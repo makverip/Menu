@@ -1,0 +1,182 @@
+[
+  {
+    "asset": "recipes/rec_chicken_mushroom_rice.webp",
+    "title": "File:Zürcher Geschnetzeltes at Zur rote Buech.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Z%C3%BCrcher_Geschnetzeltes_at_Zur_rote_Buech.jpg",
+    "author": "Jpatokal",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_buckwheat_chicken.webp",
+    "title": "File:Гречневая каша.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%93%D1%80%D0%B5%D1%87%D0%BD%D0%B5%D0%B2%D0%B0%D1%8F_%D0%BA%D0%B0%D1%88%D0%B0.jpg",
+    "author": "Laitr Keiows",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_syrnyky.webp",
+    "title": "File:Syrniki.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Syrniki.jpg",
+    "author": "Juerg Vollmer from Zürich, Switzerland ; cut by Off-shell",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_scrambled_tomatoes.webp",
+    "title": "File:Hunan cuisine, stir-fried tomato with eggs.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hunan_cuisine,_stir-fried_tomato_with_eggs.jpg",
+    "author": "Huangdan2060",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_oatmeal_banana.webp",
+    "title": "File:Banana Oatmeal Breakfast Bowl (44302857265).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Banana_Oatmeal_Breakfast_Bowl_(44302857265).jpg",
+    "author": "Ella Olsson from Stockholm, Sweden",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_nalesniki.webp",
+    "title": "File:Crepes dsc07085.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Crepes_dsc07085.jpg",
+    "author": "David Monniaux",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_french_toast.webp",
+    "title": "File:FrenchToast.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:FrenchToast.JPG",
+    "author": "Jonathunder",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_avocado_toast.webp",
+    "title": "File:Smashed Avocado On Toast (with one poached egg) - Jonny's 2026-01-06.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Smashed_Avocado_On_Toast_(with_one_poached_egg)_-_Jonny%27s_2026-01-06.jpg",
+    "author": "Andy Li",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_kotlet_ziemniaki.webp",
+    "title": "File:Mięso z gęsi, kotlet z piersi kurczaka, ziemniaki, ogórek kiszony, mizeria - 2024.01.15.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mi%C4%99so_z_g%C4%99si,_kotlet_z_piersi_kurczaka,_ziemniaki,_og%C3%B3rek_kiszony,_mizeria_-_2024.01.15.jpg",
+    "author": "Aw58",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_spaghetti_bolognese.webp",
+    "title": "File:Spaghetti Bolognese - Figaros, Brighton 2023-10-06.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Spaghetti_Bolognese_-_Figaros,_Brighton_2023-10-06.jpg",
+    "author": "Andy Li",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_carbonara.webp",
+    "title": "File:Espaguetis carbonara.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Espaguetis_carbonara.jpg",
+    "author": "Javier Somoza",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_zupa_pomidorowa.webp",
+    "title": "File:Zupa pomidorowa - 08.04.2026.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Zupa_pomidorowa_-_08.04.2026.jpg",
+    "author": "Aw58",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_borscht.webp",
+    "title": "File:Borscht served.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Borscht_served.jpg",
+    "author": "liz west from Boxborough, MA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_pierogi.webp",
+    "title": "File:Wareniki.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Wareniki.JPG",
+    "author": "Brücke-Osteuropa",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_placki_ziemniaczane.webp",
+    "title": "File:Деруни зі сметаною.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B5%D1%80%D1%83%D0%BD%D0%B8_%D0%B7%D1%96_%D1%81%D0%BC%D0%B5%D1%82%D0%B0%D0%BD%D0%BE%D1%8E.jpg",
+    "author": "Slava0576",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_golabki.webp",
+    "title": "File:Golubzi5.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Golubzi5.jpg",
+    "author": "Loyna",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_bigos.webp",
+    "title": "File:Bigos (1).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bigos_(1).jpg",
+    "author": "Dr. Bernd Gross",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_rice_apples.webp",
+    "title": "File:Milchreis.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Milchreis.jpg",
+    "author": "Alice Wiegand",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_fresh_salad.webp",
+    "title": "File:Tomato Cucumber Salat.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tomato_Cucumber_Salat.jpg",
+    "author": "Kagor",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_berry_smoothie.webp",
+    "title": "File:Strawberry smoothie with perls.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Strawberry_smoothie_with_perls.jpg",
+    "author": "Anidae",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  }
+]

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Lid: rect x=40 y=30 w=28 h=7 rx=3 -->
+    <path
+        android:fillColor="#F5F5F5"
+        android:pathData="M43,30H65A3,3 0,0 1,68 33V34A3,3 0,0 1,65 37H43A3,3 0,0 1,40 34V33A3,3 0,0 1,43 30Z" />
+    <!-- Jar body outline: rect x=35 y=40 w=38 h=38 rx=10 -->
+    <path
+        android:fillColor="#00000000"
+        android:strokeColor="#F5F5F5"
+        android:strokeWidth="3.5"
+        android:pathData="M45,40H63A10,10 0,0 1,73 50V68A10,10 0,0 1,63 78H45A10,10 0,0 1,35 68V50A10,10 0,0 1,45 40Z" />
+    <!-- Green stock fill: rect x=41 y=57 w=26 h=15 rx=5 -->
+    <path
+        android:fillColor="#3FD37A"
+        android:pathData="M46,57H62A5,5 0,0 1,67 62V67A5,5 0,0 1,62 72H46A5,5 0,0 1,41 67V62A5,5 0,0 1,46 57Z" />
+</vector>

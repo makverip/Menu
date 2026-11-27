@@ -1,22 +1,24 @@
 {
   "name": "menu-website",
-  "version": "1.0.0",
-  "description": "Інтерактивне меню з можливістю редагування",
-  "main": "index.html",
+  "version": "2.0.0",
+  "description": "Сімейна Кухня & Меню: облік продуктів, підбір рецептів, автоматичне списання і список покупок",
+  "type": "module",
+  "main": "public/index.html",
   "scripts": {
-    "dev": "npx serve .",
+    "dev": "npx serve public",
     "build": "echo 'Build completed'",
-    "start": "npx serve ."
+    "start": "npx serve public",
+    "test": "node --test tests/engine.test.js tests/promos.test.js"
   },
   "keywords": [
     "menu",
-    "food",
-    "interactive",
-    "html",
-    "css",
-    "javascript"
+    "recipes",
+    "pantry",
+    "shopping-list",
+    "pwa",
+    "food"
   ],
-  "author": "Ваше ім'я",
+  "author": "makverip",
   "license": "MIT",
   "devDependencies": {
     "serve": "^14.0.0"

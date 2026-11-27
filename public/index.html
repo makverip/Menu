@@ -2,775 +2,386 @@
 <html lang="uk">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Меню</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#2D7A4F" />
+  <meta name="description" content="Сімейна Кухня & Меню: вводьте продукти вдома, знаходьте готові рецепти, списуйте при готуванні та автоматично формуйте список покупок." />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <title>Кухня &amp; Меню — Що приготувати вдома</title>
 
-  <!-- Google Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="manifest" href="/manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+  <link rel="apple-touch-icon" href="/icon.svg" />
 
-  <style>
-    :root{
-      /* Палітра */
-      --bg-main:#f7f1e1;
-      --yellow-soft:#f9e7bc;
-      --text:#333;
-      --border:#e5ddd1;
-      --shadow:rgba(0,0,0,0.05);
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-      /* Кольорові маркери списків */
-      --dot-drinks:#5bc0eb;
-      --dot-breakfast:#ffd166;
-      --dot-lunch:#4caf50;
-      --dot-fruit:#ff6f91;
-      
-      /* Базовий крок відступів */
-      --space:8px;
-    }
-
-    *{box-sizing:border-box;}
-    body{
-      margin:0;
-      padding:20px;
-      font-family:"Comfortaa",sans-serif;
-      background:var(--bg-main);
-      color:var(--text);
-    }
-
-    h1.menu-title{
-      text-align:center;
-      font-size:3rem;
-      margin:0 0 40px;
-      text-shadow:1px 1px 3px rgba(0,0,0,0.1);
-    }
-
-    /* Сітка */
-    .menu-grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-      gap:calc(var(--space)*5);
-      max-width:900px;
-      margin:0 auto;
-    }
-    .left-stack,.right-stack{display:grid;gap:calc(var(--space)*5);}
-
-    /* Секція — покращена анімація й курсор */
-    .section{
-      background:#fff;
-      border:1px solid var(--border);
-      border-radius:8px;
-      padding:calc(var(--space)*3) calc(var(--space)*4);
-      box-shadow:0 1px 4px var(--shadow);
-      display:flex;
-      flex-direction:column;
-      gap:calc(var(--space)*2);
-      position:relative;
-      overflow:hidden;
-      cursor:pointer;
-
-      /* плавні зміни */
-      transition:transform .3s ease, box-shadow .3s ease;
-    }
-    .section.open{
-      transform:translateY(-6px);
-      /* ⬇️ висота нижнього відступу, що з'являється тільки у відкритої картки */
-      --bottom-gap: 60px;           /* регульований запас під ✎ / 🗑 */
-      padding-bottom: var(--bottom-gap);
-    }
-    .yellow-card{background:rgba(249,231,188,0.6);}
-
-    .section-header{
-      display:flex;
-      align-items:center;
-      gap:14px;
-      font-size:1.6rem;
-      font-weight:600;
-      position:relative;
-      z-index:2;   /* щоб заголовок не з'їжджав під списком */
-    }
-    .section-header img{
-      width:40px;height:40px;object-fit:contain;
-      border-radius:8px;
-      box-shadow:0 0 3px rgba(0,0,0,.1);
-    }
-
-    .section-header{
-      display:flex;
-      align-items:center;
-      gap:14px;
-      font-size:1.6rem;
-      font-weight:600;
-      position:relative;
-      z-index:2;   /* щоб заголовок не з'їжджав під списком */
-    }
-    .section-header span{
-      font-size:1.2rem;
-      letter-spacing:0.5px;
-      text-transform:uppercase;
-    }
-    .section-header img{
-      width:40px;height:40px;object-fit:contain;
-      border-radius:8px;
-      box-shadow:0 0 3px rgba(0,0,0,.1);
-    }
-    .section-header .chevron{
-      width:20px;height:20px;margin-left:auto;
-      transition:transform .3s;
-    }
-    .section.open .chevron{transform:rotate(180deg);}
-
-    /* Списки – покращена читабельність */
-    ul{
-      list-style:none;
-      margin:0;padding:0;
-      padding-bottom: 50px; /* Відступ для плаваючої кнопки */
-      transition:max-height .4s ease;
-      line-height:1.5;
-    }
-    li{
-      font-size:1.15rem;
-      margin:8px 0;
-      padding-left:26px;
-      position:relative;
-    }
-    li::before{
-      content:'';width:10px;height:10px;border-radius:50%;
-      position:absolute;left:0;top:8px;
-    }
-    .drinks   li::before{background:var(--dot-drinks);}
-    .breakfast li::before{background:var(--dot-breakfast);}
-    .lunch    li::before{background:var(--dot-lunch);}
-    .fruits   li::before{background:var(--dot-fruit);}
-
-    /* Додатки залишаємо без анімацій */
-    .extras{
-      max-width:420px;
-      margin:60px auto 0;
-      padding-top:12px;
-      border-top:1px solid #dcdcdc;
-      font-weight:600;
-    }
-
-    /* Плаваюча кнопка в правому нижньому куті */
-    .section-controls {
-      position: absolute;
-      bottom: calc(var(--space) * 2); /* 16px */
-      right: calc(var(--space) * 2);  /* 16px */
-      z-index: 5; /* Щоб кнопка була над списком */
-      display: flex;
-      gap: var(--space);
-      align-items: center;
-    }
-
-    /* Приховане поле вводу з анімацією */
-    .section-controls input[type="text"] {
-      width: 0;
-      padding: 6px 0;
-      border: none;
-      border-bottom: 2px solid var(--dot-lunch);
-      background: transparent;
-      opacity: 0;
-      transition: width .3s ease, opacity .3s ease, padding .3s ease;
-      font-size: 1rem;
-    }
-
-    /* Коли поле активне — показуємо його */
-    .section-controls.adding-mode input[type="text"] {
-      width: 150px;
-      opacity: 1;
-      padding: 6px 8px;
-    }
-    .toggle-add{
-      background:#4caf50;
-      color:#fff;
-      font-size:1.4rem;
-      width:40px;height:40px;
-      display:flex;align-items:center;justify-content:center;
-      border:none;
-      border-radius:50%;
-      box-shadow:0 2px 4px rgba(0,0,0,.15);
-      transition:background .2s;
-      cursor:pointer;
-    }
-    .toggle-add:hover{background:#43a047;}
-    .toggle-add.adding{background:#2196f3;}
-    .toggle-add.adding:hover{background:#1e88e5;}
-    
-    li .edit-btn,
-    li .del-btn {
-      background: none;
-      border: none;
-      cursor: pointer;
-      padding: 0;
-      width: 16px;
-      height: 16px;
-      display: none; /* приховані за замовчуванням */
-      align-items: center;
-      justify-content: center;
-      margin-left: 6px;
-      color: #666;
-      transition: color .2s;
-    }
-    
-    /* Показуємо кнопки лише в режимі редагування */
-    .section.editing li .edit-btn,
-    .section.editing li .del-btn {
-      display: inline-flex;
-    }
-    
-    li .edit-btn svg,
-    li .del-btn svg {
-      width: 100%;
-      height: 100%;
-      fill: currentColor;
-    }
-    
-    li .edit-btn:hover{color:#ffd166;}
-    li .del-btn:hover {color:#ff5252;}
-
-    /* Стилі для inline-редагування */
-    .edit-input{
-      font-family: inherit;
-      font-size: 1.05rem;
-      padding: 2px 4px;
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      width: calc(100% - 10px);   /* щоб не вилізало за межі li */
-    }
-
-    /* підлаштовуємо відступ під висоту кнопок+інпута */
-    .section.editing ul {
-      padding-bottom: 80px;
-    }
-
-    /* Адаптивність для мобільних пристроїв */
-    @media (max-width: 768px) {
-      body {
-        padding: 10px;
-      }
-      
-      h1.menu-title {
-        font-size: 2.5rem;
-        margin: 0 0 30px;
-      }
-      
-      .menu-grid {
-        grid-template-columns: 1fr;
-        gap: calc(var(--space) * 3);
-      }
-      
-      .section-header {
-        font-size: 1.4rem;
-      }
-      
-      .section-header span {
-        font-size: 1.1rem;
-      }
-      
-      li {
-        font-size: 1.1rem;
-      }
-      
-      .section-controls.adding-mode input[type="text"] {
-        width: 120px;
-      }
-    }
-
-    @media (max-width: 480px) {
-      h1.menu-title {
-        font-size: 2rem;
-      }
-      
-      .section {
-        padding: calc(var(--space) * 2) calc(var(--space) * 3);
-      }
-      
-      .section-header {
-        font-size: 1.3rem;
-      }
-      
-      .section-header img {
-        width: 35px;
-        height: 35px;
-      }
-      
-      li {
-        font-size: 1rem;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="/styles.css" />
 </head>
-
 <body>
-  <h1 class="menu-title">Меню</h1>
-
-  <div class="menu-grid">
-    <!-- ЛІВА колонка -->
-    <div class="left-stack">
-      <section class="section yellow-card breakfast">
-        <div class="section-header">
-          <img src="https://cdn-icons-png.flaticon.com/256/4486/4486721.png" alt="Сніданок">
-          <span>Сніданок</span>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="app-header">
+      <div class="brand">
+        <div class="brand-icon" aria-hidden="true">🍲</div>
+        <div>
+          <h1 class="brand-title">Кухня &amp; Меню</h1>
+          <p class="brand-subtitle" id="headerStats">Завантаження...</p>
         </div>
-        <ul>
-          <li>Вівсянка</li><li>Жарені яйця з чимось</li><li>Сирники</li>
-          <li>Йогурт з фруктами</li><li>Білий сир зі сметаною</li>
-          <li>Хліб в яйці — солодке/солоне</li><li>Млинці або панкейки</li>
-        </ul>
+      </div>
+
+      <div class="header-actions">
+        <button type="button" class="sync-pill" id="openSyncBtn" title="Сімейна синхронізація">
+          <span class="sync-dot" id="syncDot"></span>
+          <span id="syncLabel">Локально</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Desktop Navigation -->
+    <nav class="desktop-nav" aria-label="Основна навігація">
+      <button type="button" class="nav-tab active" data-tab="recipes">
+        <span>🍳</span> Що приготувати
+        <span class="tab-badge" id="badgeRecipesDesktop">0</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="pantry">
+        <span>🧺</span> Комора
+        <span class="tab-badge secondary" id="badgePantryDesktop">0</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="shopping">
+        <span>🛒</span> Покупки
+        <span class="tab-badge warn" id="badgeShoppingDesktop">0</span>
+      </button>
+      <button type="button" class="nav-tab" data-tab="menu">
+        <span>📋</span> Меню сім'ї
+      </button>
+    </nav>
+
+    <!-- Main Views -->
+    <main class="app-main">
+      <!-- TAB 1: RECIPES -->
+      <section class="tab-view active" id="view-recipes" aria-labelledby="tab-recipes">
+        <div class="toolbar-card">
+          <div class="search-row">
+            <div class="search-input-wrap">
+              <span class="search-icon">🔍</span>
+              <input type="search" id="recipeSearch" placeholder="Пошук страви або інгредієнта..." autocomplete="off" />
+            </div>
+            <button type="button" class="btn btn-primary" id="openNewRecipeBtn">+ Рецепт</button>
+          </div>
+
+          <div class="filter-row" id="readinessFilters">
+            <button type="button" class="chip active" data-readiness="all">Усі рецепти</button>
+            <button type="button" class="chip" data-readiness="ready">🟢 Можна зараз <span class="chip-count" id="countReady">0</span></button>
+            <button type="button" class="chip" data-readiness="almost">🟡 Бракує 1–2 <span class="chip-count" id="countAlmost">0</span></button>
+          </div>
+
+          <div class="filter-row scroll-x" id="recipeCategoryFilters"></div>
+        </div>
+
+        <div id="emptyPantryBanner" class="onboarding-banner hidden">
+          <div class="onboarding-text">
+            <h2>Комора поки порожня 🧺</h2>
+            <p>Заповніть типові продукти в 1 клік або додайте свої — і ми одразу підкажемо, що можна приготувати без зайвих роздумів.</p>
+          </div>
+          <div class="onboarding-actions">
+            <button type="button" class="btn btn-primary" id="quickFillAllBtn">✨ Заповнити базові продукти</button>
+            <button type="button" class="btn btn-outline" id="goToPantryBtn">Додати вручну</button>
+          </div>
+        </div>
+
+        <div class="recipes-grid" id="recipesGrid"></div>
       </section>
 
-      <section class="section yellow-card lunch">
-        <div class="section-header">
-          <img src="https://cdn-icons-png.flaticon.com/512/3467/3467779.png" alt="Обід">
-          <span>Обід</span>
-        </div>
-        <ul>
-          <li>Рис</li><li>Гречка</li><li>М'ясо</li><li>Вареники</li>
-        </ul>
-      </section>
-    </div>
+      <!-- TAB 2: PANTRY -->
+      <section class="tab-view" id="view-pantry" aria-labelledby="tab-pantry">
+        <div class="toolbar-card">
+          <h2 class="section-heading">Швидко додати продукт</h2>
+          <form id="pantryAddForm" class="quick-form">
+            <div class="form-row-main">
+              <input
+                type="text"
+                id="pantryNameInput"
+                list="commonProductsDatalist"
+                placeholder="Наприклад: Яйця, Гречка, Молоко..."
+                aria-label="Назва продукту для комори"
+                required
+                autocomplete="off"
+              />
+              <datalist id="commonProductsDatalist"></datalist>
+            </div>
+            <div class="form-row-meta">
+              <input type="number" id="pantryQtyInput" value="1" min="0.1" step="any" required aria-label="Кількість" />
+              <select id="pantryUnitSelect" aria-label="Одиниця виміру"></select>
+              <select id="pantryCategorySelect" aria-label="Категорія"></select>
+              <button type="submit" class="btn btn-primary">Додати</button>
+            </div>
+          </form>
 
-    <!-- ПРАВА колонка -->
-    <div class="right-stack">
-      <section class="section drinks">
-        <div class="section-header">
-          <img src="https://st2.depositphotos.com/47577860/46115/v/450/depositphotos_461152234-stock-illustration-ice-tea-beverage-icon.jpg" alt="Напої">
-          <span>Напої</span>
+          <div class="starter-packs">
+            <span class="starter-label">Швидкий старт:</span>
+            <div class="starter-chips" id="starterPackChips"></div>
+          </div>
         </div>
-        <ul>
-          <li>Лате</li><li>Молоко</li><li>Чай</li><li>Вода</li>
-        </ul>
+
+        <div class="pantry-controls">
+          <div class="search-input-wrap compact">
+            <span class="search-icon">🔍</span>
+            <input type="search" id="pantrySearch" placeholder="Фільтр у коморі..." autocomplete="off" />
+          </div>
+          <div class="filter-row scroll-x" id="pantryCategoryFilters"></div>
+        </div>
+
+        <div class="pantry-list" id="pantryList"></div>
       </section>
 
-      <section class="section fruits">
-        <div class="section-header">
-          <img src="https://cdn-icons-png.flaticon.com/512/3082/3082025.png" alt="Фрукти">
-          <span>Фрукти</span>
+      <!-- TAB 3: SHOPPING LIST -->
+      <section class="tab-view" id="view-shopping" aria-labelledby="tab-shopping">
+        <div class="toolbar-card">
+          <div class="shopping-header-row">
+            <div>
+              <h2 class="section-heading">Список покупок</h2>
+              <p class="muted-text" id="shoppingSummaryText">0 позицій</p>
+            </div>
+            <div class="shopping-header-actions">
+              <button type="button" class="btn btn-outline btn-sm" id="shareShoppingBtn" title="Копіювати або надіслати список">📤 Надіслати</button>
+              <button type="button" class="btn btn-ghost btn-sm" id="clearShoppingBtn">Очистити</button>
+            </div>
+          </div>
+
+          <form id="shoppingAddForm" class="quick-form compact-top">
+            <div class="form-row-main">
+              <input
+                type="text"
+                id="shoppingNameInput"
+                list="commonProductsDatalist"
+                placeholder="Додати продукт до списку..."
+                aria-label="Назва продукту для списку покупок"
+                required
+                autocomplete="off"
+              />
+            </div>
+            <div class="form-row-meta">
+              <input type="number" id="shoppingQtyInput" value="1" min="0.1" step="any" required aria-label="Кількість" />
+              <select id="shoppingUnitSelect" aria-label="Одиниця"></select>
+              <button type="submit" class="btn btn-primary">+ В список</button>
+            </div>
+          </form>
+
+          <div id="moveToPantryBar" class="move-pantry-bar hidden">
+            <span>Куплено: <strong id="checkedCountLabel">0</strong></span>
+            <button type="button" class="btn btn-primary" id="moveCheckedToPantryBtn">
+              🧺 Перенести куплене в комору
+            </button>
+          </div>
         </div>
-        <ul>
-          <li>Полуниця</li><li>Авокадо</li><li>Банани</li><li>Черешні</li>
-          <li>Яблука</li><li>Ківі</li><li>Мандарини (по сезону)</li>
-        </ul>
+
+        <div class="shopping-list" id="shoppingListContainer"></div>
       </section>
+
+      <!-- TAB 4: FAMILY MENU & HISTORY -->
+      <section class="tab-view" id="view-menu" aria-labelledby="tab-menu">
+        <div class="menu-split">
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>⭐ Сімейне меню (Улюблене)</h2>
+              <p class="muted-text">Швидкий доступ до улюблених страв вашої сім'ї</p>
+            </div>
+            <div id="favoriteRecipesList" class="mini-recipe-list"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-header">
+              <h2>🕒 Нещодавно готували</h2>
+              <p class="muted-text">Історія приготованих страв зі списанням продуктів</p>
+            </div>
+            <div id="cookedHistoryList" class="history-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Mobile Bottom Tab Bar -->
+    <nav class="mobile-nav" aria-label="Мобільна навігація">
+      <button type="button" class="mobile-tab active" data-tab="recipes">
+        <span class="mobile-tab-icon">🍳</span>
+        <span class="mobile-tab-label">Рецепти</span>
+        <span class="mobile-badge" id="badgeRecipesMobile">0</span>
+      </button>
+      <button type="button" class="mobile-tab" data-tab="pantry">
+        <span class="mobile-tab-icon">🧺</span>
+        <span class="mobile-tab-label">Комора</span>
+        <span class="mobile-badge secondary" id="badgePantryMobile">0</span>
+      </button>
+      <button type="button" class="mobile-tab" data-tab="shopping">
+        <span class="mobile-tab-icon">🛒</span>
+        <span class="mobile-tab-label">Покупки</span>
+        <span class="mobile-badge warn" id="badgeShoppingMobile">0</span>
+      </button>
+      <button type="button" class="mobile-tab" data-tab="menu">
+        <span class="mobile-tab-icon">📋</span>
+        <span class="mobile-tab-label">Меню</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- MODAL: RECIPE DETAIL & COOK -->
+  <div class="modal-backdrop hidden" id="recipeModal" role="dialog" aria-modal="true" aria-labelledby="modalRecipeTitle">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <div class="modal-title-group">
+          <span class="modal-emoji" id="modalRecipeEmoji">🍳</span>
+          <div>
+            <h2 id="modalRecipeTitle">Назва рецепту</h2>
+            <p class="muted-text" id="modalRecipeMeta">20 хв</p>
+          </div>
+        </div>
+        <div class="modal-top-actions">
+          <button type="button" class="icon-btn" id="modalFavoriteBtn" title="Додати в Сімейне меню">🤍</button>
+          <button type="button" class="icon-btn" id="modalCloseBtn" aria-label="Закрити">✕</button>
+        </div>
+      </div>
+
+      <div class="modal-body">
+        <div class="servings-bar">
+          <span>Кількість порцій:</span>
+          <div class="stepper">
+            <button type="button" id="servingsMinusBtn" aria-label="Менше порцій">−</button>
+            <strong id="servingsValue">2</strong>
+            <button type="button" id="servingsPlusBtn" aria-label="Більше порцій">+</button>
+          </div>
+        </div>
+
+        <h3 class="sub-heading">Інгредієнти та наявність у коморі</h3>
+        <ul class="ingredient-check-list" id="modalIngredientsList"></ul>
+
+        <div class="cook-options-box">
+          <label class="checkbox-row">
+            <input type="checkbox" id="optAddMissing" checked />
+            <span>Автоматично додати <strong>бракуючі</strong> продукти у Список покупок</span>
+          </label>
+          <label class="checkbox-row">
+            <input type="checkbox" id="optAddDepleted" checked />
+            <span>Додати у покупки продукти, які <strong>закінчаться до 0</strong> після готування</span>
+          </label>
+        </div>
+
+        <div id="modalStepsSection">
+          <h3 class="sub-heading">Приготування</h3>
+          <ol class="steps-list" id="modalStepsList"></ol>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button type="button" class="btn btn-danger-ghost hidden" id="modalDeleteCustomBtn">🗑️ Видалити</button>
+        <button type="button" class="btn btn-outline" id="modalAddMissingOnlyBtn">🛒 Бракуюче в список</button>
+        <button type="button" class="btn btn-primary" id="modalCookBtn">🍳 Приготувати (списати)</button>
+      </div>
     </div>
   </div>
 
-  <!-- Додатки -->
-  <section class="section extras">
-    <div class="section-header">
-      <img src="https://cdn.jsdelivr.net/gh/feathericons/feather/icons/plus-circle.svg" alt="Додатки">
-      <span>Додатки</span>
+  <!-- MODAL: ADD CUSTOM RECIPE -->
+  <div class="modal-backdrop hidden" id="newRecipeModal" role="dialog" aria-modal="true" aria-labelledby="newRecipeTitleHeading">
+    <div class="modal-sheet">
+      <div class="modal-header">
+        <h2 id="newRecipeTitleHeading">Свій сімейний рецепт</h2>
+        <button type="button" class="icon-btn" id="newRecipeCloseBtn" aria-label="Закрити">✕</button>
+      </div>
+      <form id="newRecipeForm" class="modal-body">
+        <div class="field-group">
+          <label for="newRecTitle">Назва страви</label>
+          <input type="text" id="newRecTitle" placeholder="Наприклад: Сирна запіканка" required />
+        </div>
+
+        <div class="field-row-3">
+          <div class="field-group">
+            <label for="newRecCategory">Категорія</label>
+            <select id="newRecCategory">
+              <option value="breakfast">🍳 Сніданок</option>
+              <option value="lunch">🍲 Обід / Вечеря</option>
+              <option value="snack">🥗 Перекус</option>
+              <option value="drink">☕ Напої</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="newRecTime">Час (хв)</label>
+            <input type="number" id="newRecTime" value="20" min="1" max="300" required />
+          </div>
+          <div class="field-group">
+            <label for="newRecServings">Порцій</label>
+            <input type="number" id="newRecServings" value="2" min="1" max="20" required />
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label>Іконка</label>
+          <div class="emoji-picker" id="emojiPicker">
+            <button type="button" class="emoji-opt active" data-emoji="🍽️">🍽️</button>
+            <button type="button" class="emoji-opt" data-emoji="🍳">🍳</button>
+            <button type="button" class="emoji-opt" data-emoji="🍲">🍲</button>
+            <button type="button" class="emoji-opt" data-emoji="🥗">🥗</button>
+            <button type="button" class="emoji-opt" data-emoji="🍝">🍝</button>
+            <button type="button" class="emoji-opt" data-emoji="🥞">🥞</button>
+            <button type="button" class="emoji-opt" data-emoji="🍰">🍰</button>
+            <button type="button" class="emoji-opt" data-emoji="🥤">🥤</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <div class="row-between">
+            <label>Інгредієнти</label>
+            <button type="button" class="btn btn-outline btn-sm" id="addIngredientRowBtn">+ Додати рядок</button>
+          </div>
+          <div id="newRecipeIngredientsContainer" class="dynamic-ing-list"></div>
+        </div>
+
+        <div class="field-group">
+          <label for="newRecSteps">Кроки приготування (кожен крок з нового рядка)</label>
+          <textarea id="newRecSteps" rows="3" placeholder="1. Змішати інгредієнти...&#10;2. Запікати 25 хвилин..."></textarea>
+        </div>
+
+        <div class="modal-footer flush">
+          <button type="button" class="btn btn-ghost" id="newRecipeCancelBtn">Скасувати</button>
+          <button type="submit" class="btn btn-primary">Зберегти рецепт</button>
+        </div>
+      </form>
     </div>
-    <ul><li>Тушковані гриби, помідори</li><li>Соус (різне)</li></ul>
-  </section>
+  </div>
 
-  <!-- JS: керуємо кліком і наведенням -->
-   <script>
-    // ============ API ФУНКЦІЇ ============
-    
-    // Функція для роботи з API
-    async function apiRequest(method, data = null) {
-      try {
-        const config = {
-          method,
-          headers: {
-            'Content-Type': 'application/json',
-          }
-        };
-        
-        if (data && method !== 'GET') {
-          config.body = JSON.stringify(data);
-        }
-        
-        const response = await fetch('/api/menu', config);
-        
-        if (!response.ok) {
-          throw new Error(`HTTP error! status: ${response.status}`);
-        }
-        
-        return method === 'DELETE' ? null : await response.json();
-      } catch (error) {
-        console.error('API Error:', error);
-        showNotification('Помилка з\'єднання з сервером', 'error');
-        return null;
-      }
-    }
+  <!-- MODAL: FAMILY SYNC -->
+  <div class="modal-backdrop hidden" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
+    <div class="modal-sheet compact-sheet">
+      <div class="modal-header">
+        <h2 id="syncModalTitle">👨‍👩‍👧 Сімейна синхронізація</h2>
+        <button type="button" class="icon-btn" id="syncCloseBtn" aria-label="Закрити">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-text">
+          Введіть спільний код сім'ї, щоб комора та список покупок оновлювались на всіх телефонах (через Vercel + Upstash Redis). Без коду дані надійно зберігаються локально на пристрої.
+        </p>
 
-    // Завантаження даних з сервера
-    async function loadMenuFromServer() {
-      const menuData = await apiRequest('GET');
-      if (menuData) {
-        populateMenuFromData(menuData);
-      }
-    }
+        <div class="field-group">
+          <label for="familyCodeInput">Код сім'ї</label>
+          <div class="code-input-row">
+            <input type="text" id="familyCodeInput" placeholder="Напр.: IVANOV7" maxlength="24" />
+            <button type="button" class="btn btn-outline" id="generateCodeBtn">Випадковий</button>
+          </div>
+        </div>
 
-    // Збереження позиції на сервер
-    async function saveMenuItem(id, title, category) {
-      return await apiRequest('POST', { id, title, category });
-    }
+        <div id="syncStatusBox" class="sync-status-box"></div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-ghost" id="disconnectSyncBtn">Працювати локально</button>
+        <button type="button" class="btn btn-primary" id="connectSyncBtn">Підключити та синхронізувати</button>
+      </div>
+    </div>
+  </div>
 
-    // Оновлення позиції на сервері
-    async function updateMenuItem(id, title) {
-      return await apiRequest('PUT', { id, title });
-    }
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
 
-    // Видалення позиції з сервера
-    async function deleteMenuItem(id) {
-      return await apiRequest('DELETE', { id });
-    }
-
-    // Заповнення меню даними з сервера
-    function populateMenuFromData(menuData) {
-      document.querySelectorAll('.section').forEach(section => {
-        const category = section.classList.contains('breakfast') ? 'breakfast' :
-                        section.classList.contains('lunch') ? 'lunch' :
-                        section.classList.contains('drinks') ? 'drinks' :
-                        section.classList.contains('fruits') ? 'fruits' : 'extras';
-        
-        const ul = section.querySelector('ul');
-        ul.innerHTML = ''; // Очищуємо існуючі елементи
-        
-        // Додаємо позиції з сервера для цієї категорії
-        Object.entries(menuData).forEach(([id, item]) => {
-          if (item.category === category) {
-            const li = document.createElement('li');
-            li.textContent = item.title;
-            li.setAttribute('data-id', id);
-            initListItem(li);
-            ul.appendChild(li);
-          }
-        });
-      });
-    }
-
-    // Показ повідомлень користувачу
-    function showNotification(message, type = 'info') {
-      const notification = document.createElement('div');
-      notification.style.cssText = `
-        position: fixed;
-        top: 20px;
-        right: 20px;
-        padding: 12px 20px;
-        border-radius: 8px;
-        color: white;
-        font-weight: 600;
-        z-index: 10000;
-        animation: slideIn 0.3s ease;
-        background: ${type === 'error' ? '#ff5252' : type === 'success' ? '#4caf50' : '#2196f3'};
-      `;
-      notification.textContent = message;
-      
-      document.body.appendChild(notification);
-      
-      setTimeout(() => {
-        notification.remove();
-      }, 3000);
-    }
-
-    // Генерація унікального ID
-    function generateId() {
-      return Date.now().toString(36) + Math.random().toString(36).substr(2);
-    }
-
-    // ============ ОСНОВНИЙ КОД ============
-
-    document.querySelectorAll('.section').forEach(section => {
-      const ul = section.querySelector('ul');
-      
-      // ✨ Створюємо локальну змінну-прапорець для кожної секції
-      let wasOpenedForAdding = false;
-      let isEditingInline = false;
-
-      // Отримуємо категорію секції
-      const getCategory = () => {
-        if (section.classList.contains('breakfast')) return 'breakfast';
-        if (section.classList.contains('lunch')) return 'lunch';
-        if (section.classList.contains('drinks')) return 'drinks';
-        if (section.classList.contains('fruits')) return 'fruits';
-        return 'extras';
-      };
-
-      // додаємо chevron у заголовок
-      const chevron = document.createElement('img');
-      chevron.className = 'chevron';
-      chevron.src = 'https://cdn.jsdelivr.net/gh/feathericons/feather/icons/chevron-down.svg';
-      section.querySelector('.section-header').appendChild(chevron);
-
-      // --- покращена логіка розгортання/анімації для всієї картки ---
-      const target = section;
-      target.addEventListener('click', e => {
-        // Запобігаємо спрацьовуванню, якщо клік був по кнопках всередині
-        if (e.target.closest('.section-controls, .edit-btn, .del-btn, .edit-input')) {
-            return;
-        }
-
-        // Блокуємо закриття, якщо редагується текст у списку
-        if (isEditingInline) {
-          return;
-        }
-
-        // ✨ 2. Зміна: якщо клік по картці в режимі додавання...
-        if (controls.classList.contains('adding-mode')) {
-            cancelAddMode(); // ...просто скасовуємо режим додавання
-            return;          // ...і нічого більше не робимо (не закриваємо картку)
-        }
-
-        // — Якщо акордеон: закриваємо всі інші —
-        document.querySelectorAll('.section').forEach(s => {
-          if (s !== section && s.classList.contains('open')) {
-            s.classList.remove('open');
-            s.querySelector('ul').style.maxHeight = '120px';
-            s.style.boxShadow = '0 1px 4px var(--shadow)';
-            s.style.zIndex = 'auto';
-          }
-        });
-
-        // — Переключаємо поточну —
-        const isOpen = section.classList.toggle('open');
-        
-        if (isOpen) {
-          ul.style.maxHeight = ul.scrollHeight + 'px';
-          section.style.boxShadow = '0 8px 16px rgba(0,0,0,.2)';
-          section.style.zIndex = 10;
-        } else {
-          ul.style.maxHeight = '120px';
-          section.style.boxShadow = '0 1px 4px var(--shadow)';
-          section.style.zIndex = 'auto';
-          // ✨ Скидаємо прапорець, якщо користувач закрив картку вручну
-          wasOpenedForAdding = false;
-        }
-      });
-
-      target.addEventListener('mousemove', e => {
-        const rect = target.getBoundingClientRect();
-        const offsetY = e.clientY - rect.top;
-        const moveY = Math.min(4, 4 - offsetY/rect.height*4);
-        if (!section.classList.contains('open')) {
-          section.style.transform = `translateY(-${moveY}px)`;
-        }
-      });
-
-      target.addEventListener('mouseleave', () => {
-        const isOpen = section.classList.contains('open');
-        section.style.transform = isOpen ? 'translateY(-6px)' : 'translateY(0)';
-      });
-
-      // --- Функція, що додає до кожного <li> кнопки редагування/видалення ---
-      function initListItem(li) {
-        const text = li.textContent.trim();
-        li.innerHTML = '';
-
-        const span = document.createElement('span');
-        span.className = 'item-text';
-        span.textContent = text;
-        li.appendChild(span);
-
-        // КНОПКА РЕДАГУВАННЯ
-        const editBtn = document.createElement('button');
-        editBtn.className = 'edit-btn';
-        editBtn.innerHTML = `
-          <svg viewBox="0 0 24 24"><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM20.71 7.04a1 1 0 0 0 0-1.41l-2.34-2.34a1 1 0 0 0-1.41 0l-1.83 1.83 3.75 3.75 1.83-1.83z"/></svg>`;
-        li.appendChild(editBtn);
-
-        // КНОПКА ВИДАЛЕННЯ
-        const delBtn = document.createElement('button');
-        delBtn.className = 'del-btn';
-        delBtn.innerHTML = `
-          <svg viewBox="0 0 24 24"><path d="M6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zm3.46-9.12L12 12.54l2.54-2.66 1.42 1.38L13.46 14l2.5 2.6-1.42 1.38L12 15.46l-2.54 2.52-1.42-1.38L10.54 14l-2.5-2.74 1.42-1.38zM15.5 4l-1-1h-5l-1 1H5v2h14V4z"/></svg>`;
-        li.appendChild(delBtn);
-
-        /* ---------- inline-редагування з API ---------- */
-        editBtn.addEventListener('click', async e => {
-          e.stopPropagation();
-          if (li.querySelector('input.edit-input')) return;
-
-          const input = document.createElement('input');
-          input.type = 'text';
-          input.value = span.textContent;
-          input.className = 'edit-input';
-
-          span.style.display = 'none';
-          li.insertBefore(input, span);
-          input.focus();
-          isEditingInline = true;
-
-          const finish = async () => {
-            const val = input.value.trim();
-            if (val && val !== span.textContent) {
-              const itemId = li.getAttribute('data-id');
-              if (itemId) {
-                const result = await updateMenuItem(itemId, val);
-                if (result) {
-                  span.textContent = val;
-                  showNotification('Позицію оновлено', 'success');
-                }
-              } else {
-                span.textContent = val;
-              }
-            }
-            span.style.display = '';
-            input.remove();
-            isEditingInline = false;
-            fixHeight();
-          };
-
-          input.addEventListener('blur', finish);
-          input.addEventListener('keydown', async ev => {
-            if (ev.key === 'Enter' || ev.key === 'Escape') {
-              await finish();
-            }
-          });
-        });
-
-        /* ---------- видалення з API ---------- */
-        delBtn.addEventListener('click', async e => {
-          e.stopPropagation();
-          
-          const itemId = li.getAttribute('data-id');
-          if (itemId) {
-            const result = await deleteMenuItem(itemId);
-            if (result !== null) {
-              li.remove();
-              showNotification('Позицію видалено', 'success');
-              fixHeight();
-            }
-          } else {
-            li.remove();
-            fixHeight();
-          }
-        });
-
-        function fixHeight() {
-          const parentUl = li.parentElement;
-          const parentSection = parentUl.closest('.section');
-          if (parentSection.classList.contains('open')) {
-            parentUl.style.maxHeight = parentUl.scrollHeight + 'px';
-          }
-        }
-      }
-
-      // Ініціалізуємо існуючі елементи з ID
-      Array.from(ul.children).forEach((li, index) => {
-        if (!li.getAttribute('data-id')) {
-          li.setAttribute('data-id', `initial-${getCategory()}-${index}`);
-        }
-        initListItem(li);
-      });
-
-      // Встановлюємо початкову висоту для згорнутих списків
-      ul.style.maxHeight = '120px';
-
-      const controls = document.createElement('div');
-      controls.className = 'section-controls';
-      const input = document.createElement('input');
-      input.type = 'text';
-      input.placeholder = 'Нова позиція';
-      const addBtn = document.createElement('button');
-      addBtn.className = 'toggle-add';
-      addBtn.innerHTML = '+';
-      controls.append(input, addBtn);
-      section.appendChild(controls);
-
-      // ✨ 1. Функція для скасування режиму додавання
-      function cancelAddMode() {
-        controls.classList.remove('adding-mode');
-        section.classList.remove('editing');
-        addBtn.innerHTML = '+';
-        input.value = '';
-      }
-
-      // --- Оновлена логіка кліку з API збереженням ---
-      addBtn.addEventListener('click', async e => {
-        e.stopPropagation();
-        const isAddingMode = controls.classList.contains('adding-mode');
-
-        if (isAddingMode) {
-          // --- ЛОГІКА ВИХОДУ З РЕЖИМУ ДОДАВАННЯ ---
-          const val = input.value.trim();
-
-          if (val) {
-            // ✨ Перевіряємо на дублікати
-            const exists = Array.from(ul.querySelectorAll('.item-text'))
-              .some(span => span.textContent.toLowerCase() === val.toLowerCase());
-            if (exists) {
-              showNotification('Така позиція вже існує у цьому списку!', 'error');
-              return;
-            }
-
-            // Зберігаємо на сервер
-            const itemId = generateId();
-            const result = await saveMenuItem(itemId, val, getCategory());
-            
-            if (result) {
-              const li = document.createElement('li');
-              li.textContent = val;
-              li.setAttribute('data-id', itemId);
-              initListItem(li);
-              ul.appendChild(li);
-              
-              // Оновлюємо висоту, якщо картка відкрита
-              if (section.classList.contains('open')) {
-                ul.style.maxHeight = ul.scrollHeight + 'px';
-              }
-              
-              showNotification('Позицію додано', 'success');
-            }
-            
-            cancelAddMode(); // Скидаємо поле вводу
-            wasOpenedForAdding = false; // Місію виконано
-
-          } else {
-            // ✨ Якщо нічого не введено — перевіряємо, чи треба закривати картку
-            cancelAddMode(); // Спершу скидаємо поле вводу
-
-            if (wasOpenedForAdding) {
-              // Картку відкрили лише для додавання, але нічого не додали -> закриваємо
-              section.classList.remove('open');
-              ul.style.maxHeight = '120px';
-              section.style.boxShadow = '0 1px 4px var(--shadow)';
-              section.style.zIndex = 'auto';
-              section.style.transform = 'translateY(0)';
-              wasOpenedForAdding = false; // Скидаємо прапорець
-            }
-          }
-
-        } else {
-          // --- ЛОГІКА ВХОДУ В РЕЖИМ ДОДАВАННЯ ---
-          if (!section.classList.contains('open')) {
-            wasOpenedForAdding = true; 
-            section.classList.add('open');
-            ul.style.maxHeight = ul.scrollHeight + 'px';
-            section.style.boxShadow = '0 8px 16px rgba(0,0,0,.2)';
-            section.style.zIndex = 10;
-          }
-          
-          controls.classList.add('adding-mode');
-          section.classList.add('editing');
-          addBtn.innerHTML = '✓';
-          input.focus();
-        }
-      });
-    });
-
-    // Завантажуємо дані при старті сторінки
-    document.addEventListener('DOMContentLoaded', () => {
-      loadMenuFromServer();
-    });
-
-    // Додаємо стилі для анімації повідомлень
-    const style = document.createElement('style');
-    style.textContent = `
-      @keyframes slideIn {
-        from {
-          transform: translateX(100%);
-          opacity: 0;
-        }
-        to {
-          transform: translateX(0);
-          opacity: 1;
-        }
-      }
-    `;
-    document.head.appendChild(style);
-  </script>
+  <script type="module" src="/app.js"></script>
 </body>
 </html>

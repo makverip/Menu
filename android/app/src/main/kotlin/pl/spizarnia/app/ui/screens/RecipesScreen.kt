@@ -1,0 +1,884 @@
+package pl.spizarnia.app.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import pl.spizarnia.app.domain.KitchenEngine
+import pl.spizarnia.app.model.*
+import pl.spizarnia.app.ui.KitchenUiState
+import pl.spizarnia.app.ui.KitchenViewModel
+import pl.spizarnia.app.ui.RecipeSegment
+import pl.spizarnia.app.ui.components.*
+import pl.spizarnia.app.ui.i18n.stringsFor
+import pl.spizarnia.app.ui.theme.*
+
+@Composable
+fun RecipesScreen(
+  state: KitchenUiState,
+  vm: KitchenViewModel
+) {
+  val lang = state.language
+  val str = stringsFor(lang)
+
+  LazyColumn(
+    modifier = Modifier
+      .fillMaxSize()
+      .background(BgPrimary),
+    contentPadding = PaddingValues(
+      start = 20.dp,
+      end = 20.dp,
+      top = 16.dp,
+      bottom = 108.dp
+    ),
+    verticalArrangement = Arrangement.spacedBy(18.dp)
+  ) {
+    // 1. Header: H1 + subtitle on left, 44dp Profile/Family circular button on right
+    item(key = "cook_header") {
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Column(
+          modifier = Modifier.weight(1f),
+          verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+          Text(
+            text = str.cookTitle,
+            style = MaterialTheme.typography.headlineLarge,
+            color = TextPrimary
+          )
+          Text(
+            text = str.cookSubtitle(state.pantry.size, state.readyCount),
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextSecondary
+          )
+        }
+        Spacer(Modifier.width(12.dp))
+        CircleIconButton(
+          icon = SpizarniaIcons.FamilyUsers,
+          contentDescription = str.profileTitle,
+          onClick = { vm.setProfileOpen(true) },
+          backgroundColor = BgInput,
+          iconTint = TextPrimary,
+          size = 44.dp
+        )
+      }
+    }
+
+    // 2. Search Input (52dp, #1C1C1C)
+    item(key = "cook_search") {
+      SpizarniaInputField(
+        value = state.recipeSearch,
+        onValueChange = vm::setRecipeSearch,
+        placeholder = str.searchDishOrProductHint,
+        leadingIcon = SpizarniaIcons.Search,
+        modifier = Modifier.fillMaxWidth()
+      )
+    }
+
+    // 3. 3-Segment Tab Bar (Можна зараз · N | Майже · M | Усі · K)
+    item(key = "cook_segments") {
+      val selectedIdx = when (state.recipeSegment) {
+        RecipeSegment.READY_NOW -> 0
+        RecipeSegment.ALMOST -> 1
+        RecipeSegment.ALL -> 2
+      }
+      SegmentedTabBar(
+        items = listOf(
+          str.segReadyNow(state.readyCount),
+          str.segAlmost(state.almostCount),
+          str.segAll(state.allCount)
+        ),
+        selectedIndex = selectedIdx,
+        onSelect = { idx ->
+          val seg = when (idx) {
+            0 -> RecipeSegment.READY_NOW
+            1 -> RecipeSegment.ALMOST
+            else -> RecipeSegment.ALL
+          }
+          vm.setRecipeSegment(seg)
+        }
+      )
+    }
+
+    // Empty pantry helper banner when user has 0 products
+    if (state.pantry.isEmpty()) {
+      item(key = "empty_pantry_card") {
+        Column(
+          modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(22.dp))
+            .background(BgCard)
+            .padding(22.dp),
+          verticalArrangement = Arrangement.spacedBy(14.dp)
+        ) {
+          Text(
+            text = str.emptyPantryTitle,
+            style = MaterialTheme.typography.titleLarge,
+            color = TextPrimary
+          )
+          Text(
+            text = str.emptyPantryBody,
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextSecondary
+          )
+          PrimaryGreenButton(
+            text = str.fillBasicsCta,
+            onClick = vm::applyAllBasicPacks,
+            modifier = Modifier.fillMaxWidth()
+          )
+        }
+      }
+    }
+
+    val list = state.filteredEvaluations
+    if (list.isEmpty()) {
+      item(key = "no_recipes") {
+        Box(
+          modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(18.dp))
+            .background(BgCard)
+            .padding(28.dp),
+          contentAlignment = Alignment.Center
+        ) {
+          Text(
+            text = str.noRecipesFound,
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextSecondary,
+            textAlign = TextAlign.Center
+          )
+        }
+      }
+    } else {
+      // Hero Recipe Card (first item in filtered list)
+      val hero = list.first()
+      item(key = "hero_${hero.recipe.id}") {
+        HeroRecipeCard(
+          eval = hero,
+          lang = lang,
+          onClick = { vm.openRecipe(hero.recipe) }
+        )
+      }
+
+      val rest = list.drop(1)
+      if (rest.isNotEmpty()) {
+        item(key = "rest_eyebrow") {
+          val sectionLabel = when {
+            state.recipeSearch.isNotBlank() -> str.allDishesSection
+            state.recipeSegment == RecipeSegment.READY_NOW -> str.alsoReadySection
+            state.recipeSegment == RecipeSegment.ALMOST -> str.almostReadySection
+            else -> str.allDishesSection
+          }
+          SectionEyebrow(
+            text = sectionLabel,
+            modifier = Modifier.padding(top = 4.dp)
+          )
+        }
+
+        items(rest, key = { it.recipe.id }) { ev ->
+          CompactRecipeRowCard(
+            eval = ev,
+            lang = lang,
+            onClick = { vm.openRecipe(ev.recipe) }
+          )
+        }
+      }
+    }
+  }
+}
+
+@Composable
+private fun HeroRecipeCard(
+  eval: RecipeEvaluation,
+  lang: AppLanguage,
+  onClick: () -> Unit
+) {
+  val str = stringsFor(lang)
+  Column(
+    modifier = Modifier
+      .fillMaxWidth()
+      .clip(RoundedCornerShape(22.dp))
+      .background(BgCard)
+      .clickable(onClick = onClick)
+  ) {
+    Box(
+      modifier = Modifier
+        .fillMaxWidth()
+        .height(210.dp)
+    ) {
+      AsyncNetworkImage(
+        url = eval.recipe.imageUrl,
+        contentDescription = eval.recipe.title(lang),
+        placeholderIconSize = 32.dp,
+        modifier = Modifier.fillMaxSize()
+      )
+
+      // Top-left readiness pill
+      Row(
+        modifier = Modifier
+          .align(Alignment.TopStart)
+          .padding(12.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        if (eval.readiness == ReadinessLevel.READY) {
+          SoftGreenPill(
+            text = str.badgeAllAtHome,
+            darkBackdrop = true
+          )
+        } else {
+          NeutralMetaPill(
+            text = str.badgeMissingCount(eval.missingCount),
+            darkBackdrop = true,
+            brightText = true
+          )
+        }
+        val topPromo = eval.details.mapNotNull { it.bestPromo }.maxByOrNull { it.discountPercent }
+        if (eval.missingCount > 0 && topPromo != null) {
+          DiscountBadge(percent = topPromo.discountPercent)
+        }
+      }
+    }
+
+    Column(
+      modifier = Modifier.padding(start = 18.dp, end = 18.dp, top = 16.dp, bottom = 18.dp),
+      verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+      Text(
+        text = eval.recipe.title(lang),
+        style = MaterialTheme.typography.titleLarge,
+        color = TextPrimary
+      )
+      Row(
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Row(
+          horizontalArrangement = Arrangement.spacedBy(6.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          Icon(
+            imageVector = SpizarniaIcons.Clock,
+            contentDescription = null,
+            tint = TextSecondary,
+            modifier = Modifier.size(16.dp)
+          )
+          Text(
+            text = str.minutesShort(eval.recipe.timeMinutes),
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextSecondary
+          )
+        }
+        Text(
+          text = str.servingsShort(eval.recipe.baseServings),
+          style = MaterialTheme.typography.bodyMedium,
+          color = TextSecondary
+        )
+        Text(
+          text = eval.recipe.category.title(lang),
+          style = MaterialTheme.typography.bodyMedium,
+          color = TextSecondary
+        )
+      }
+    }
+  }
+}
+
+@Composable
+fun CompactRecipeRowCard(
+  eval: RecipeEvaluation,
+  lang: AppLanguage,
+  onClick: () -> Unit
+) {
+  val str = stringsFor(lang)
+  Row(
+    modifier = Modifier
+      .fillMaxWidth()
+      .clip(RoundedCornerShape(18.dp))
+      .background(BgCard)
+      .clickable(onClick = onClick)
+      .padding(10.dp),
+    horizontalArrangement = Arrangement.spacedBy(14.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    AsyncNetworkImage(
+      url = eval.recipe.imageUrl,
+      contentDescription = eval.recipe.title(lang),
+      placeholderIconSize = 24.dp,
+      modifier = Modifier
+        .size(88.dp)
+        .clip(RoundedCornerShape(12.dp))
+    )
+
+    Column(
+      modifier = Modifier.weight(1f),
+      verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+      Text(
+        text = eval.recipe.title(lang),
+        style = MaterialTheme.typography.titleMedium,
+        color = TextPrimary,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis
+      )
+      val metaBase = "${str.minutesShort(eval.recipe.timeMinutes)} · ${str.servingsShort(eval.recipe.baseServings)} · ${eval.recipe.category.title(lang)}"
+      Text(
+        text = metaBase,
+        style = MaterialTheme.typography.bodySmall,
+        color = TextSecondary,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis
+      )
+      if (eval.readiness != ReadinessLevel.READY) {
+        Row(
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          Text(
+            text = str.badgeMissingCount(eval.missingCount),
+            fontFamily = InterFamily,
+            fontSize = 12.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = TextTertiary
+          )
+          val bestPromo = eval.details
+            .filter { it.missingQty > 0 }
+            .mapNotNull { it.bestPromo }
+            .maxByOrNull { it.discountPercent }
+          if (bestPromo != null) {
+            DiscountBadge(percent = bestPromo.discountPercent, compact = true)
+          }
+        }
+      }
+    }
+  }
+}
+
+/**
+ * Screen 1.1 · Рецепт (exact layout from 01_1_recipe.clean.html)
+ */
+@Composable
+fun RecipeDetailScreen(
+  recipe: Recipe,
+  state: KitchenUiState,
+  vm: KitchenViewModel
+) {
+  val lang = state.language
+  val str = stringsFor(lang)
+  val servings = state.openedRecipeServings
+  val eval = remember(recipe, state.pantry, state.selectedStorePromos, servings) {
+    KitchenEngine.evaluateRecipe(recipe, state.pantry, state.selectedStorePromos, servings)
+  }
+
+  Box(
+    modifier = Modifier
+      .fillMaxSize()
+      .background(BgPrimary)
+  ) {
+    Column(
+      modifier = Modifier
+        .fillMaxSize()
+        .verticalScroll(rememberScrollState())
+        .padding(bottom = 130.dp)
+    ) {
+      // Full-width 300dp dish photo with floating #0A0A0A Back & Heart buttons
+      Box(
+        modifier = Modifier
+          .fillMaxWidth()
+          .height(300.dp)
+      ) {
+        AsyncNetworkImage(
+          url = recipe.imageUrl,
+          contentDescription = recipe.title(lang),
+          placeholderIconSize = 36.dp,
+          modifier = Modifier.fillMaxSize()
+        )
+
+        val context = LocalContext.current
+        val photoCredit = remember(recipe.imageUrl) { PhotoCredits.captionFor(context, recipe.imageUrl) }
+        if (photoCredit != null) {
+          Text(
+            text = photoCredit,
+            fontSize = 10.sp,
+            color = TextPrimary.copy(alpha = 0.85f),
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier
+              .align(Alignment.BottomEnd)
+              .padding(end = 12.dp, bottom = 32.dp, start = 60.dp)
+              .clip(RoundedCornerShape(6.dp))
+              .background(BgPrimary.copy(alpha = 0.6f))
+              .padding(horizontal = 6.dp, vertical = 2.dp)
+          )
+        }
+
+        Row(
+          modifier = Modifier
+            .fillMaxWidth()
+            .statusBarsPadding()
+            .padding(horizontal = 16.dp, vertical = 12.dp),
+          horizontalArrangement = Arrangement.SpaceBetween
+        ) {
+          CircleIconButton(
+            icon = SpizarniaIcons.ChevronLeft,
+            contentDescription = str.cancelBtn,
+            onClick = vm::closeRecipe,
+            backgroundColor = BgPrimary.copy(alpha = 0.90f),
+            iconTint = TextPrimary
+          )
+          CircleIconButton(
+            icon = if (recipe.isFavorite) SpizarniaIcons.HeartFilled else SpizarniaIcons.HeartOutline,
+            contentDescription = str.favoriteDishesRow,
+            onClick = { vm.toggleFavorite(recipe.id) },
+            backgroundColor = BgPrimary.copy(alpha = 0.90f),
+            iconTint = if (recipe.isFavorite) AccentGreen else TextPrimary
+          )
+        }
+      }
+
+      // Overlapping rounded-top-24dp sheet body
+      Column(
+        modifier = Modifier
+          .offset(y = (-24).dp)
+          .fillMaxWidth()
+          .clip(RoundedCornerShape(topStart = 24.dp, topEnd = 24.dp))
+          .background(BgPrimary)
+          .padding(horizontal = 20.dp, vertical = 22.dp),
+        verticalArrangement = Arrangement.spacedBy(18.dp)
+      ) {
+        // Title + Time & Readiness pills
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+          Text(
+            text = recipe.title(lang),
+            style = MaterialTheme.typography.headlineMedium,
+            color = TextPrimary
+          )
+          Row(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically
+          ) {
+            NeutralMetaPill(
+              text = str.minutesShort(recipe.timeMinutes),
+              leadingIcon = SpizarniaIcons.Clock
+            )
+            if (eval.missingCount == 0) {
+              SoftGreenPill(text = str.badgeAllAtHome)
+            } else {
+              NeutralMetaPill(
+                text = str.badgeMissingCount(eval.missingCount),
+                brightText = true
+              )
+            }
+          }
+        }
+
+        // Servings Stepper Card (#141414, radius 16dp)
+        Row(
+          modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(16.dp))
+            .background(BgCard)
+            .padding(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+          horizontalArrangement = Arrangement.SpaceBetween,
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          Text(
+            text = str.servingsLabel,
+            fontFamily = InterFamily,
+            fontSize = 15.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = TextPrimary
+          )
+          Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp)
+          ) {
+            Box(
+              modifier = Modifier
+                .size(44.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(BgInput)
+                .clickable { vm.setOpenedRecipeServings(servings - 1) },
+              contentAlignment = Alignment.Center
+            ) {
+              Icon(
+                imageVector = SpizarniaIcons.Minus,
+                contentDescription = null,
+                tint = TextPrimary,
+                modifier = Modifier.size(20.dp)
+              )
+            }
+            Text(
+              text = servings.toString(),
+              fontFamily = ManropeFamily,
+              fontSize = 18.sp,
+              fontWeight = FontWeight.ExtraBold,
+              color = TextPrimary,
+              textAlign = TextAlign.Center,
+              modifier = Modifier.width(40.dp)
+            )
+            Box(
+              modifier = Modifier
+                .size(44.dp)
+                .clip(RoundedCornerShape(12.dp))
+                .background(BgInput)
+                .clickable { vm.setOpenedRecipeServings(servings + 1) },
+              contentAlignment = Alignment.Center
+            ) {
+              Icon(
+                imageVector = SpizarniaIcons.Plus,
+                contentDescription = null,
+                tint = TextPrimary,
+                modifier = Modifier.size(20.dp)
+              )
+            }
+          }
+        }
+
+        // Ingredients · X of Y
+        Column(modifier = Modifier.fillMaxWidth()) {
+          SectionEyebrow(
+            text = str.ingredientsCountHeader(eval.matchedCount, eval.totalCount),
+            modifier = Modifier.padding(bottom = 6.dp)
+          )
+          eval.details.forEachIndexed { idx, detail ->
+            val isAvailable = detail.missingQty <= 0.0
+            Row(
+              modifier = Modifier
+                .fillMaxWidth()
+                .heightIn(min = 46.dp)
+                .padding(vertical = 8.dp),
+              horizontalArrangement = Arrangement.SpaceBetween,
+              verticalAlignment = Alignment.CenterVertically
+            ) {
+              Row(
+                modifier = Modifier.weight(1f),
+                horizontalArrangement = Arrangement.spacedBy(10.dp),
+                verticalAlignment = Alignment.CenterVertically
+              ) {
+                Icon(
+                  imageVector = if (isAvailable) SpizarniaIcons.Check else SpizarniaIcons.Plus,
+                  contentDescription = null,
+                  tint = if (isAvailable) AccentGreen else TextTertiary,
+                  modifier = Modifier.size(18.dp)
+                )
+                Column {
+                  Text(
+                    text = detail.recipeIngredient.displayName(lang),
+                    style = MaterialTheme.typography.bodyLarge,
+                    color = if (isAvailable) TextPrimary else TextSecondary
+                  )
+                  val promo = detail.bestPromo
+                  if (!isAvailable && promo != null) {
+                    Text(
+                      text = "${state.selectedStore.name}: ${KitchenEngine.formatPln(promo.promoPrice)}",
+                      fontFamily = InterFamily,
+                      fontSize = 12.sp,
+                      fontWeight = FontWeight.SemiBold,
+                      color = SoftGreenText
+                    )
+                  }
+                }
+              }
+
+              Row(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+              ) {
+                if (!isAvailable && detail.bestPromo != null) {
+                  DiscountBadge(percent = detail.bestPromo.discountPercent, compact = true)
+                }
+                Text(
+                  text = KitchenEngine.formatQty(detail.neededQty, detail.recipeIngredient.unit, lang),
+                  style = MaterialTheme.typography.bodyMedium,
+                  color = TextSecondary
+                )
+              }
+            }
+            if (idx < eval.details.lastIndex) {
+              HorizontalDivider(thickness = 1.dp, color = LineSubtle)
+            }
+          }
+        }
+
+        // Secondary action if missing ingredients exist
+        if (eval.missingCount > 0) {
+          SecondaryGrayButton(
+            text = str.addMissingToListBtn(eval.missingCount),
+            leadingIcon = SpizarniaIcons.Plus,
+            onClick = { vm.addMissingFromRecipeToShopping(recipe, servings) },
+            modifier = Modifier.fillMaxWidth()
+          )
+        }
+
+        if (recipe.isCustom) {
+          Text(
+            text = str.deleteCustomRecipeBtn,
+            fontFamily = InterFamily,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = TextTertiary,
+            textDecoration = TextDecoration.Underline,
+            modifier = Modifier
+              .align(Alignment.CenterHorizontally)
+              .clickable { vm.deleteCustomRecipe(recipe.id) }
+              .padding(vertical = 6.dp)
+          )
+        }
+      }
+    }
+
+    // Sticky Bottom Primary Action Bar
+    Column(
+      modifier = Modifier
+        .align(Alignment.BottomCenter)
+        .fillMaxWidth()
+        .background(BgPrimary)
+        .navigationBarsPadding()
+    ) {
+      HorizontalDivider(thickness = 1.dp, color = LineSubtle)
+      Column(
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(horizontal = 20.dp, vertical = 14.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally
+      ) {
+        PrimaryGreenButton(
+          text = str.startCookingBtn,
+          onClick = vm::openCookingSteps,
+          height = 54.dp,
+          modifier = Modifier.fillMaxWidth()
+        )
+        Text(
+          text = str.deductsAfterCookingHint,
+          style = MaterialTheme.typography.bodySmall,
+          color = TextTertiary,
+          textAlign = TextAlign.Center
+        )
+      }
+    }
+  }
+}
+
+/**
+ * Screen 1.2 · Готую зараз (Step-by-step cooking -> deduct from pantry)
+ */
+@Composable
+fun CookingStepsScreen(
+  recipe: Recipe,
+  state: KitchenUiState,
+  vm: KitchenViewModel
+) {
+  val lang = state.language
+  val str = stringsFor(lang)
+  val steps = recipe.steps(lang).ifEmpty { listOf(recipe.title(lang)) }
+  var currentStep by remember(recipe.id) { mutableIntStateOf(0) }
+  var addDepleted by remember { mutableStateOf(true) }
+  var addMissing by remember { mutableStateOf(true) }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .background(BgPrimary)
+      .statusBarsPadding()
+      .navigationBarsPadding()
+  ) {
+    // Top Bar
+    Row(
+      modifier = Modifier
+        .fillMaxWidth()
+        .padding(horizontal = 20.dp, vertical = 14.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+      CircleIconButton(
+        icon = SpizarniaIcons.ChevronLeft,
+        contentDescription = str.cancelBtn,
+        onClick = vm::closeCookingSteps
+      )
+      Column(modifier = Modifier.weight(1f)) {
+        Text(
+          text = str.cookingNowTitle,
+          style = MaterialTheme.typography.headlineSmall,
+          color = TextPrimary
+        )
+        Text(
+          text = "${recipe.title(lang)} · ${str.servingsShort(state.openedRecipeServings)}",
+          style = MaterialTheme.typography.bodySmall,
+          color = TextSecondary,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis
+        )
+      }
+    }
+
+    Column(
+      modifier = Modifier
+        .weight(1f)
+        .verticalScroll(rememberScrollState())
+        .padding(horizontal = 20.dp, vertical = 8.dp),
+      verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+      // Progress indicator
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(6.dp)
+      ) {
+        steps.forEachIndexed { idx, _ ->
+          Box(
+            modifier = Modifier
+              .weight(1f)
+              .height(5.dp)
+              .clip(RoundedCornerShape(99.dp))
+              .background(if (idx <= currentStep) AccentGreen else BgInput)
+          )
+        }
+      }
+
+      SectionEyebrow(str.stepProgress(currentStep + 1, steps.size))
+
+      // Active Step Card
+      Column(
+        modifier = Modifier
+          .fillMaxWidth()
+          .clip(RoundedCornerShape(22.dp))
+          .background(BgCard)
+          .padding(24.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+      ) {
+        Text(
+          text = steps[currentStep],
+          fontFamily = InterFamily,
+          fontSize = 18.sp,
+          fontWeight = FontWeight.Medium,
+          lineHeight = 26.sp,
+          color = TextPrimary
+        )
+      }
+
+      // All steps overview
+      steps.forEachIndexed { idx, stepText ->
+        Row(
+          modifier = Modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(14.dp))
+            .background(if (idx == currentStep) BgInput else BgCard.copy(alpha = 0.5f))
+            .clickable { currentStep = idx }
+            .padding(14.dp),
+          horizontalArrangement = Arrangement.spacedBy(12.dp),
+          verticalAlignment = Alignment.Top
+        ) {
+          Text(
+            text = "${idx + 1}",
+            fontFamily = ManropeFamily,
+            fontWeight = FontWeight.ExtraBold,
+            fontSize = 14.sp,
+            color = if (idx <= currentStep) AccentGreen else TextTertiary
+          )
+          Text(
+            text = stepText,
+            style = MaterialTheme.typography.bodyMedium,
+            color = if (idx == currentStep) TextPrimary else TextSecondary
+          )
+        }
+      }
+
+      // Auto-shopping restock toggles
+      Column(
+        modifier = Modifier
+          .fillMaxWidth()
+          .clip(RoundedCornerShape(18.dp))
+          .background(BgCard)
+          .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(14.dp)
+      ) {
+        Row(
+          modifier = Modifier
+            .fillMaxWidth()
+            .clickable { addDepleted = !addDepleted },
+          horizontalArrangement = Arrangement.spacedBy(12.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          SpizarniaCheckbox(checked = addDepleted, onToggle = { addDepleted = !addDepleted })
+          Text(
+            text = str.optAddDepletedLabel,
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextPrimary
+          )
+        }
+        Row(
+          modifier = Modifier
+            .fillMaxWidth()
+            .clickable { addMissing = !addMissing },
+          horizontalArrangement = Arrangement.spacedBy(12.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          SpizarniaCheckbox(checked = addMissing, onToggle = { addMissing = !addMissing })
+          Text(
+            text = str.optAddMissingLabel,
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextPrimary
+          )
+        }
+      }
+    }
+
+    // Bottom Navigation of Steps / Finish
+    Column(
+      modifier = Modifier
+        .fillMaxWidth()
+        .background(BgPrimary)
+    ) {
+      HorizontalDivider(thickness = 1.dp, color = LineSubtle)
+      Row(
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(horizontal = 20.dp, vertical = 14.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+      ) {
+        if (currentStep < steps.lastIndex) {
+          SecondaryGrayButton(
+            text = str.nextStepBtn,
+            onClick = { currentStep++ },
+            modifier = Modifier.weight(1f)
+          )
+        }
+        PrimaryGreenButton(
+          text = str.finishAndDeductBtn,
+          onClick = {
+            vm.finishCookingAndDeduct(
+              recipe = recipe,
+              servings = state.openedRecipeServings,
+              addMissingToShopping = addMissing,
+              addDepletedToShopping = addDepleted
+            )
+          },
+          modifier = Modifier.weight(1.3f)
+        )
+      }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "Кухня & Меню — Сімейний помічник",
+  "short_name": "Кухня & Меню",
+  "description": "Ведіть запаси продуктів, знаходьте готові рецепти з того, що є вдома, і автоматично формуйте список покупок.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FAF6EE",
+  "theme_color": "#2D7A4F",
+  "lang": "uk",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

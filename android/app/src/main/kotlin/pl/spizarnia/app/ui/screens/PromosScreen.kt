@@ -1,0 +1,406 @@
+package pl.spizarnia.app.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import pl.spizarnia.app.data.SeedCatalog
+import pl.spizarnia.app.domain.KitchenEngine
+import pl.spizarnia.app.model.AppLanguage
+import pl.spizarnia.app.model.StorePromo
+import pl.spizarnia.app.ui.KitchenUiState
+import pl.spizarnia.app.ui.KitchenViewModel
+import pl.spizarnia.app.ui.PromoWithUsage
+import pl.spizarnia.app.ui.components.*
+import pl.spizarnia.app.ui.i18n.stringsFor
+import pl.spizarnia.app.ui.theme.*
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun PromosScreen(
+  state: KitchenUiState,
+  vm: KitchenViewModel
+) {
+  val lang = state.language
+  val str = stringsFor(lang)
+
+  val firstUnaddedPromoId = remember(state.sortedStorePromos) {
+    state.sortedStorePromos.firstOrNull { !it.isInShoppingList }?.promo?.id
+  }
+  val rows = remember(state.sortedStorePromos) {
+    state.sortedStorePromos.chunked(2)
+  }
+
+  LazyColumn(
+    modifier = Modifier
+      .fillMaxSize()
+      .background(BgPrimary),
+    contentPadding = PaddingValues(
+      start = 20.dp,
+      end = 20.dp,
+      top = 16.dp,
+      bottom = 108.dp
+    ),
+    verticalArrangement = Arrangement.spacedBy(18.dp)
+  ) {
+    // 1. Header: H1 "Акції тижня" + subtitle + Refresh gazetki button
+    item(key = "promos_header") {
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Column(
+          modifier = Modifier.weight(1f),
+          verticalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+          Text(
+            text = str.promosTitle,
+            style = MaterialTheme.typography.headlineLarge,
+            color = TextPrimary
+          )
+          Text(
+            text = str.promosSubtitle,
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextSecondary
+          )
+        }
+        Spacer(Modifier.width(10.dp))
+        Box(contentAlignment = Alignment.Center) {
+          if (state.isSyncingPromos) {
+            CircularProgressIndicator(
+              color = AccentGreen,
+              strokeWidth = 2.dp,
+              modifier = Modifier.size(28.dp)
+            )
+          } else {
+            CircleIconButton(
+              icon = SpizarniaIcons.Refresh,
+              contentDescription = str.refreshLivePromosBtn,
+              onClick = vm::refreshLivePromosExplicit
+            )
+          }
+        }
+      }
+    }
+
+    // 2. 5-Column Polish Supermarket Selector with Real Logos
+    item(key = "promos_store_tabs") {
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+      ) {
+        state.stores.forEach { store ->
+          val active = store.id == state.selectedStoreId
+          Column(
+            modifier = Modifier
+              .weight(1f)
+              .clip(RoundedCornerShape(14.dp))
+              .background(if (active) BgInput else Color.Transparent)
+              .border(
+                width = if (active) 2.dp else 0.dp,
+                color = if (active) TextPrimary else Color.Transparent,
+                shape = RoundedCornerShape(14.dp)
+              )
+              .clickable { vm.selectStore(store.id) }
+              .padding(vertical = 8.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(6.dp)
+          ) {
+            StoreLogoTile(
+              storeId = store.id,
+              storeName = store.name,
+              size = 48.dp,
+              cornerRadius = 14.dp
+            )
+            Text(
+              text = store.name,
+              fontFamily = InterFamily,
+              fontSize = 11.5.sp,
+              fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
+              color = if (active) TextPrimary else TextSecondary,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis
+            )
+          }
+        }
+      }
+    }
+
+    // 3. 2-Column Promo Product Grid
+    items(rows, key = { pair -> pair.joinToString("_") { it.promo.id } }) { pair ->
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(12.dp)
+      ) {
+        PromoGridCard(
+          entry = pair[0],
+          isPrimaryAccent = pair[0].promo.id == firstUnaddedPromoId,
+          lang = lang,
+          onCardClick = { vm.setPromoForDishes(pair[0].promo) },
+          onToggleCart = { vm.togglePromoInShopping(pair[0].promo) },
+          modifier = Modifier.weight(1f)
+        )
+        if (pair.size > 1) {
+          PromoGridCard(
+            entry = pair[1],
+            isPrimaryAccent = pair[1].promo.id == firstUnaddedPromoId,
+            lang = lang,
+            onCardClick = { vm.setPromoForDishes(pair[1].promo) },
+            onToggleCart = { vm.togglePromoInShopping(pair[1].promo) },
+            modifier = Modifier.weight(1f)
+          )
+        } else {
+          Spacer(Modifier.weight(1f))
+        }
+      }
+    }
+
+    item(key = "promos_source_caption") {
+      Text(
+        text = str.liveBlixSourceLabel,
+        style = MaterialTheme.typography.bodySmall,
+        color = TextTertiary
+      )
+    }
+  }
+
+  // Second-level Sheet: Страви з продуктом -> opens Рецепт
+  val activePromo = state.promoForDishesSheet
+  if (activePromo != null) {
+    PromoDishesBottomSheet(
+      promo = activePromo,
+      state = state,
+      vm = vm,
+      onDismiss = { vm.setPromoForDishes(null) }
+    )
+  }
+}
+
+@Composable
+private fun PromoGridCard(
+  entry: PromoWithUsage,
+  isPrimaryAccent: Boolean,
+  lang: AppLanguage,
+  onCardClick: () -> Unit,
+  onToggleCart: () -> Unit,
+  modifier: Modifier = Modifier
+) {
+  val promo = entry.promo
+  val str = stringsFor(lang)
+  val isTransparentPng = promo.imageUrl.endsWith(".png", ignoreCase = true)
+
+  Column(
+    modifier = modifier
+      .clip(RoundedCornerShape(18.dp))
+      .background(BgCard)
+      .clickable(onClick = onCardClick)
+  ) {
+    // 120dp Product Photo + White Discount Badge (-XX%)
+    Box(
+      modifier = Modifier
+        .fillMaxWidth()
+        .height(120.dp)
+        .background(if (!isTransparentPng && promo.imageUrl.isNotBlank()) PureWhite else BgPhotoSlot)
+    ) {
+      AsyncNetworkImage(
+        url = promo.imageUrl,
+        contentDescription = promo.productTitle(lang),
+        contentScale = ContentScale.Fit,
+        backgroundColor = if (!isTransparentPng && promo.imageUrl.isNotBlank()) PureWhite else BgPhotoSlot,
+        modifier = Modifier
+          .fillMaxSize()
+          .padding(if (promo.imageUrl.isNotBlank()) 8.dp else 0.dp)
+      )
+
+      DiscountBadge(
+        percent = promo.discountPercent,
+        modifier = Modifier
+          .align(Alignment.TopStart)
+          .padding(8.dp)
+      )
+    }
+
+    Column(
+      modifier = Modifier
+        .fillMaxWidth()
+        .padding(12.dp),
+      verticalArrangement = Arrangement.spacedBy(6.dp)
+    ) {
+      Text(
+        text = promo.productTitle(lang),
+        fontFamily = InterFamily,
+        fontSize = 14.sp,
+        fontWeight = FontWeight.SemiBold,
+        lineHeight = 18.sp,
+        color = TextPrimary,
+        minLines = 2,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis
+      )
+
+      if (entry.recipeUsageCount > 0) {
+        Text(
+          text = str.forYourDishesCount(entry.recipeUsageCount),
+          fontFamily = InterFamily,
+          fontSize = 12.sp,
+          fontWeight = FontWeight.SemiBold,
+          color = SoftGreenText,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis
+        )
+      } else {
+        Text(
+          text = promo.validLabel,
+          fontFamily = InterFamily,
+          fontSize = 12.sp,
+          color = TextSecondary,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis
+        )
+      }
+
+      Spacer(Modifier.height(2.dp))
+
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Column {
+          Text(
+            text = KitchenEngine.formatPln(promo.promoPrice),
+            fontFamily = ManropeFamily,
+            fontSize = 18.sp,
+            fontWeight = FontWeight.ExtraBold,
+            color = TextPrimary
+          )
+          if (promo.regularPrice > promo.promoPrice) {
+            Text(
+              text = KitchenEngine.formatPln(promo.regularPrice),
+              fontFamily = InterFamily,
+              fontSize = 12.sp,
+              color = TextTertiary,
+              textDecoration = TextDecoration.LineThrough
+            )
+          }
+        }
+
+        val btnBg = when {
+          entry.isInShoppingList -> BgInput
+          isPrimaryAccent -> AccentGreen
+          else -> BgInput
+        }
+        val iconTint = when {
+          entry.isInShoppingList -> AccentGreen
+          isPrimaryAccent -> OnAccentDark
+          else -> TextPrimary
+        }
+
+        Box(
+          modifier = Modifier
+            .size(40.dp)
+            .clip(RoundedCornerShape(12.dp))
+            .background(btnBg)
+            .clickable(onClick = onToggleCart),
+          contentAlignment = Alignment.Center
+        ) {
+          Icon(
+            imageVector = if (entry.isInShoppingList) SpizarniaIcons.Check else SpizarniaIcons.Plus,
+            contentDescription = str.toListBtn,
+            tint = iconTint,
+            modifier = Modifier.size(20.dp)
+          )
+        }
+      }
+    }
+  }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun PromoDishesBottomSheet(
+  promo: StorePromo,
+  state: KitchenUiState,
+  vm: KitchenViewModel,
+  onDismiss: () -> Unit
+) {
+  val lang = state.language
+  val str = stringsFor(lang)
+  val canonical = SeedCatalog.ingredients.firstOrNull { it.id == promo.ingredientId }
+  val ingLabel = canonical?.name(lang) ?: promo.productTitle(lang)
+
+  val matchingEvals = remember(promo.ingredientId, state.evaluations) {
+    state.evaluations.filter { ev ->
+      ev.recipe.ingredients.any { it.ingredientId == promo.ingredientId }
+    }
+  }
+
+  ModalBottomSheet(
+    onDismissRequest = onDismiss,
+    containerColor = BgPrimary,
+    contentColor = TextPrimary
+  ) {
+    Column(
+      modifier = Modifier
+        .fillMaxWidth()
+        .navigationBarsPadding()
+        .padding(horizontal = 20.dp, vertical = 10.dp),
+      verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+      Text(
+        text = str.dishesWithIngredientTitle(ingLabel),
+        style = MaterialTheme.typography.titleLarge,
+        color = TextPrimary
+      )
+
+      if (matchingEvals.isEmpty()) {
+        Text(
+          text = str.noRecipesFound,
+          style = MaterialTheme.typography.bodyMedium,
+          color = TextSecondary
+        )
+      } else {
+        LazyColumn(
+          modifier = Modifier.heightIn(max = 420.dp),
+          verticalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+          items(matchingEvals, key = { it.recipe.id }) { ev ->
+            CompactRecipeRowCard(
+              eval = ev,
+              lang = lang,
+              onClick = { vm.openRecipe(ev.recipe) }
+            )
+          }
+        }
+      }
+
+      PrimaryGreenButton(
+        text = "${str.toListBtn} · ${KitchenEngine.formatPln(promo.promoPrice)}",
+        leadingIcon = SpizarniaIcons.Plus,
+        onClick = {
+          vm.togglePromoInShopping(promo)
+          onDismiss()
+        },
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(bottom = 12.dp)
+      )
+    }
+  }
+}
