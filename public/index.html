@@ -359,14 +359,14 @@
       </div>
       <div class="modal-body">
         <p class="muted-text">
-          Введіть спільний код сім'ї, щоб комора та список покупок оновлювались на всіх телефонах (через Vercel + Upstash Redis). Без коду дані надійно зберігаються локально на пристрої.
+          Створіть нову сімейну кімнату або введіть код, який вам надіслали рідні, щоб комора та список покупок оновлювались на всіх телефонах (через Vercel + Upstash Redis). Без коду дані надійно зберігаються локально на пристрої.
         </p>
 
         <div class="field-group">
           <label for="familyCodeInput">Код сім'ї</label>
           <div class="code-input-row">
-            <input type="text" id="familyCodeInput" placeholder="Напр.: IVANOV7" maxlength="24" />
-            <button type="button" class="btn btn-outline" id="generateCodeBtn">Випадковий</button>
+            <input type="text" id="familyCodeInput" placeholder="ABCD-EFGH-JKMN" maxlength="14" autocomplete="off" autocapitalize="characters" />
+            <button type="button" class="btn btn-outline" id="generateCodeBtn">Створити нову</button>
           </div>
         </div>
 
@@ -374,7 +374,7 @@
       </div>
       <div class="modal-footer">
         <button type="button" class="btn btn-ghost" id="disconnectSyncBtn">Працювати локально</button>
-        <button type="button" class="btn btn-primary" id="connectSyncBtn">Підключити та синхронізувати</button>
+        <button type="button" class="btn btn-primary" id="connectSyncBtn">Приєднатися за кодом</button>
       </div>
     </div>
   </div>

@@ -8,7 +8,7 @@
     "dev": "npx serve public",
     "build": "echo 'Build completed'",
     "start": "npx serve public",
-    "test": "node --test tests/engine.test.js tests/promos.test.js tests/products.test.js tests/content.test.js"
+    "test": "node --test tests/engine.test.js tests/promos.test.js tests/products.test.js tests/content.test.js tests/family.test.js"
   },
   "keywords": [
     "menu",
@@ -24,6 +24,7 @@
     "serve": "^14.0.0"
   },
   "dependencies": {
+    "@upstash/ratelimit": "^2.2.3",
     "@upstash/redis": "^1.35.1"
   }
 }

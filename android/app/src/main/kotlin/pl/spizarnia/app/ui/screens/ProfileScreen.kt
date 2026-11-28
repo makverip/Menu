@@ -26,6 +26,7 @@ import androidx.compose.ui.unit.sp
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import pl.spizarnia.app.data.FamilyCode
 import pl.spizarnia.app.model.*
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
@@ -150,6 +151,8 @@ fun ProfileScreen(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
       ) {
+        val hasFamily = FamilyCode.isValid(state.familyCode)
+        val displayCode = FamilyCode.format(state.familyCode)
         Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
           Text(
             text = str.yourFamilyCodeLabel,
@@ -157,14 +160,23 @@ fun ProfileScreen(
             fontSize = 12.sp,
             color = TextTertiary
           )
-          Text(
-            text = state.familyCode,
-            fontFamily = ManropeFamily,
-            fontSize = 24.sp,
-            fontWeight = FontWeight.ExtraBold,
-            letterSpacing = 2.sp,
-            color = TextPrimary
-          )
+          if (hasFamily) {
+            Text(
+              text = displayCode,
+              fontFamily = ManropeFamily,
+              fontSize = 20.sp,
+              fontWeight = FontWeight.ExtraBold,
+              letterSpacing = 1.sp,
+              color = TextPrimary
+            )
+          } else {
+            Text(
+              text = str.noFamilyCodeHint,
+              fontFamily = InterFamily,
+              fontSize = 15.sp,
+              color = TextSecondary
+            )
+          }
         }
 
         Box(
@@ -172,11 +184,15 @@ fun ProfileScreen(
             .height(40.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(AccentGreen)
-            .clickable {
+            .clickable(enabled = !state.isSyncingFamily) {
+              if (!hasFamily) {
+                vm.createFamily()
+                return@clickable
+              }
               val msg = if (lang == AppLanguage.PL) {
-                "Dołącz do naszej wspólnej spiżarni w aplikacji Spiżarnia! Kod rodziny: ${state.familyCode}"
+                "Dołącz do naszej wspólnej spiżarni w aplikacji Spiżarnia! Kod rodziny: $displayCode"
               } else {
-                "Приєднуйся до нашої спільної комори в додатку Spiżarnia! Код сім'ї: ${state.familyCode}"
+                "Приєднуйся до нашої спільної комори в додатку Spiżarnia! Код сім'ї: $displayCode"
               }
               val intent = Intent(Intent.ACTION_SEND).apply {
                 type = "text/plain"
@@ -187,13 +203,21 @@ fun ProfileScreen(
             .padding(horizontal = 14.dp),
           contentAlignment = Alignment.Center
         ) {
-          Text(
-            text = str.shareCodeBtn,
-            fontFamily = InterFamily,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Bold,
-            color = OnAccentDark
-          )
+          if (state.isSyncingFamily) {
+            CircularProgressIndicator(
+              modifier = Modifier.size(18.dp),
+              strokeWidth = 2.dp,
+              color = OnAccentDark
+            )
+          } else {
+            Text(
+              text = if (hasFamily) str.shareCodeBtn else str.createFamilyBtn,
+              fontFamily = InterFamily,
+              fontSize = 14.sp,
+              fontWeight = FontWeight.Bold,
+              color = OnAccentDark
+            )
+          }
         }
       }
 
@@ -578,15 +602,15 @@ private fun JoinFamilyDialog(
     text = {
       SpizarniaInputField(
         value = code,
-        onValueChange = { code = it.uppercase().take(12) },
-        placeholder = "AB12CD",
+        onValueChange = { code = it.uppercase().take(FamilyCode.MAX_INPUT_LENGTH) },
+        placeholder = "ABCD-EFGH-JKMN",
         modifier = Modifier.fillMaxWidth()
       )
     },
     confirmButton = {
       PrimaryGreenButton(
         text = str.joinBtn,
-        enabled = code.trim().length >= 3,
+        enabled = FamilyCode.isValid(code),
         onClick = { onJoin(code) },
         height = 44.dp
       )

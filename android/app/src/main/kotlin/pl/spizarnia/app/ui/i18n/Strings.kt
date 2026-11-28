@@ -107,6 +107,8 @@ interface AppStrings {
   val sharedPantrySubtitle: String
   val yourFamilyCodeLabel: String
   val shareCodeBtn: String
+  val createFamilyBtn: String
+  val noFamilyCodeHint: String
   val haveCodeJoinBtn: String
   val enterFamilyCodeTitle: String
   val joinBtn: String
@@ -179,6 +181,9 @@ interface AppStrings {
   fun toastMovedToPantry(count: Int): String
   fun toastPromosUpdated(count: Int): String
   val toastSyncSuccess: String
+  val toastFamilyCreated: String
+  val toastFamilyNotFound: String
+  val toastSyncFailed: String
   val toastMappingLearned: String
   val toastBarcodeNotFound: String
   fun barcodeManufacturerHint(brand: String): String
@@ -303,6 +308,8 @@ object UkStrings : AppStrings {
   override val sharedPantrySubtitle = "Список і продукти — на всіх телефонах сім'ї"
   override val yourFamilyCodeLabel = "Код вашої сім'ї"
   override val shareCodeBtn = "Поділитися"
+  override val createFamilyBtn = "Створити код"
+  override val noFamilyCodeHint = "Ще немає спільної комори"
   override val haveCodeJoinBtn = "У мене є код — приєднатися"
   override val enterFamilyCodeTitle = "Введіть код сім'ї"
   override val joinBtn = "Приєднатися"
@@ -370,6 +377,9 @@ object UkStrings : AppStrings {
   override fun toastMovedToPantry(count: Int) = "Розкладено в комору: $count прод."
   override fun toastPromosUpdated(count: Int) = "Оновлено $count акцій із газеток"
   override val toastSyncSuccess = "Сімейну комору синхронізовано"
+  override val toastFamilyCreated = "Код сім'ї створено — поділіться ним з рідними"
+  override val toastFamilyNotFound = "Такого коду сім'ї не існує"
+  override val toastSyncFailed = "Немає зв'язку з сервером. Спробуйте пізніше"
   override val toastMappingLearned = "Виправлення збережено в локальному словнику"
   override val toastBarcodeNotFound = "Штрихкод EAN на фото не розпізнано"
   override fun barcodeManufacturerHint(brand: String) = "Виробник, імовірно: $brand. Допишіть назву — коли кілька людей назвуть товар так само, він з'явиться для всіх."
@@ -494,6 +504,8 @@ object PlStrings : AppStrings {
   override val sharedPantrySubtitle = "Lista i zapasy na wszystkich telefonach rodziny"
   override val yourFamilyCodeLabel = "Kod Twojej rodziny"
   override val shareCodeBtn = "Udostępnij"
+  override val createFamilyBtn = "Utwórz kod"
+  override val noFamilyCodeHint = "Brak wspólnej spiżarni"
   override val haveCodeJoinBtn = "Mam kod — dołącz"
   override val enterFamilyCodeTitle = "Wpisz kod rodziny"
   override val joinBtn = "Dołącz"
@@ -561,6 +573,9 @@ object PlStrings : AppStrings {
   override fun toastMovedToPantry(count: Int) = "Przeniesiono do spiżarni: $count prod."
   override fun toastPromosUpdated(count: Int) = "Pobrano $count aktualnych promocji"
   override val toastSyncSuccess = "Wspólna spiżarnia zsynchronizowana"
+  override val toastFamilyCreated = "Kod rodziny utworzony — udostępnij go bliskim"
+  override val toastFamilyNotFound = "Taki kod rodziny nie istnieje"
+  override val toastSyncFailed = "Brak połączenia z serwerem. Spróbuj później"
   override val toastMappingLearned = "Poprawka zapisana w lokalnym słowniku"
   override val toastBarcodeNotFound = "Nie wykryto kodu EAN na zdjęciu"
   override fun barcodeManufacturerHint(brand: String) = "Producent to prawdopodobnie $brand. Dopisz nazwę — gdy kilka osób nazwie produkt tak samo, pojawi się u wszystkich."

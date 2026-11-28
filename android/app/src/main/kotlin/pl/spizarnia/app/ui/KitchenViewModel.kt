@@ -21,6 +21,8 @@ import pl.spizarnia.app.data.CloudSyncClient
 import pl.spizarnia.app.data.CommunityClient
 import pl.spizarnia.app.data.ContentPackSync
 import pl.spizarnia.app.data.EanProductResult
+import pl.spizarnia.app.data.FamilyCode
+import pl.spizarnia.app.data.FamilyNotFoundException
 import pl.spizarnia.app.data.LiveCatalogSync
 import pl.spizarnia.app.data.OpenFoodFactsRepository
 import pl.spizarnia.app.data.SeedCatalog
@@ -167,11 +169,11 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         val storeId = db.getSetting(SpizarniaDatabase.KEY_SELECTED_STORE, "lidl")
         val lang = AppLanguage.fromCode(db.getSetting(SpizarniaDatabase.KEY_LANGUAGE, "uk"))
         val keepAwake = db.getSetting(SpizarniaDatabase.KEY_KEEP_SCREEN_ON, "true") == "true"
-        var famCode = db.getSetting(SpizarniaDatabase.KEY_FAMILY_CODE, "")
-        if (famCode.isBlank()) {
-          famCode = UUID.randomUUID().toString().replace("-", "").take(6).uppercase()
-          db.setSetting(SpizarniaDatabase.KEY_FAMILY_CODE, famCode)
-        }
+        // Family codes are issued by the server. Older builds generated short codes
+        // locally; the server no longer accepts those, so drop them (local-only mode).
+        val storedCode = db.getSetting(SpizarniaDatabase.KEY_FAMILY_CODE, "")
+        val famCode = FamilyCode.normalize(storedCode) ?: ""
+        if (famCode != storedCode) db.setSetting(SpizarniaDatabase.KEY_FAMILY_CODE, famCode)
         val onboardingDone = db.getSetting(SpizarniaDatabase.KEY_ONBOARDING_DONE, "false") == "true"
 
         val pantry = db.loadPantry()
@@ -1464,20 +1466,45 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   }
 
   // Family Sync (Server URL is baked into build, hidden from UI per redesign spec)
+  private fun currentCloudPayload(snap: KitchenUiState = _uiState.value) = CloudFamilyPayload(
+    pantry = snap.pantry,
+    shoppingList = snap.shoppingList,
+    customRecipes = snap.recipes.filter { it.isCustom }
+  )
+
+  /** Creates a new family on the server (which picks the code) and uploads this device's state. */
+  fun createFamily() {
+    if (_uiState.value.isSyncingFamily) return
+    viewModelScope.launch {
+      _uiState.value = _uiState.value.copy(isSyncingFamily = true)
+      val str = stringsFor(_uiState.value.language)
+      cloudClient.createFamily(LiveCatalogSync.BAKED_SERVER_URL, currentCloudPayload())
+        .onSuccess { code ->
+          withContext(Dispatchers.IO) { db.setSetting(SpizarniaDatabase.KEY_FAMILY_CODE, code) }
+          _uiState.value = _uiState.value.copy(familyCode = code, isSyncingFamily = false)
+          emitToast(str.toastFamilyCreated)
+        }
+        .onFailure { err ->
+          _uiState.value = _uiState.value.copy(isSyncingFamily = false)
+          emitToast(familyErrorToast(err))
+        }
+    }
+  }
+
+  /** Joins an existing family. The code is only saved once the server confirms it exists. */
   fun joinFamilyByCode(rawCode: String) {
-    val cleanCode = rawCode.trim().uppercase()
-    if (cleanCode.length < 3) return
+    val cleanCode = FamilyCode.normalize(rawCode)
+    if (cleanCode == null) {
+      emitToast(stringsFor(_uiState.value.language).toastFamilyNotFound)
+      return
+    }
+    if (_uiState.value.isSyncingFamily) return
 
     viewModelScope.launch {
       _uiState.value = _uiState.value.copy(isSyncingFamily = true)
-      withContext(Dispatchers.IO) {
-        db.setSetting(SpizarniaDatabase.KEY_FAMILY_CODE, cleanCode)
-      }
-
-      val pullRes = cloudClient.pullFamilyState(LiveCatalogSync.BAKED_SERVER_URL, cleanCode)
-      pullRes.onSuccess { resp ->
-        if (resp.found && resp.state != null) {
-          val cloudState = resp.state
+      cloudClient.pullFamilyState(LiveCatalogSync.BAKED_SERVER_URL, cleanCode)
+        .onSuccess { cloudState ->
+          withContext(Dispatchers.IO) { db.setSetting(SpizarniaDatabase.KEY_FAMILY_CODE, cleanCode) }
           updateState(
             syncCloud = false,
             persistBlock = { s ->
@@ -1492,21 +1519,22 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
               shoppingList = cloudState.shoppingList
             )
           }
-        } else {
-          _uiState.value = _uiState.value.copy(familyCode = cleanCode, isSyncingFamily = false)
-          pushCloudStateNow()
+          emitToast(stringsFor(_uiState.value.language).toastSyncSuccess)
         }
-        emitToast(stringsFor(_uiState.value.language).toastSyncSuccess)
-      }.onFailure {
-        _uiState.value = _uiState.value.copy(familyCode = cleanCode, isSyncingFamily = false)
-        emitToast(stringsFor(_uiState.value.language).toastSyncSuccess)
-      }
+        .onFailure { err ->
+          _uiState.value = _uiState.value.copy(isSyncingFamily = false)
+          emitToast(familyErrorToast(err))
+        }
     }
   }
 
+  private fun familyErrorToast(err: Throwable): String {
+    val str = stringsFor(_uiState.value.language)
+    return if (err is FamilyNotFoundException) str.toastFamilyNotFound else str.toastSyncFailed
+  }
+
   private fun scheduleCloudPush() {
-    val snap = _uiState.value
-    if (snap.familyCode.length < 3) return
+    if (!FamilyCode.isValid(_uiState.value.familyCode)) return
     cloudPushJob?.cancel()
     cloudPushJob = viewModelScope.launch {
       delay(900)
@@ -1516,16 +1544,13 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   private suspend fun pushCloudStateNow() {
     val snap = _uiState.value
-    if (snap.familyCode.length < 3) return
+    if (!FamilyCode.isValid(snap.familyCode)) return
     cloudClient.pushFamilyState(
       baseUrl = LiveCatalogSync.BAKED_SERVER_URL,
       familyCode = snap.familyCode,
-      payload = CloudFamilyPayload(
-        pantry = snap.pantry,
-        shoppingList = snap.shoppingList,
-        customRecipes = snap.recipes.filter { it.isCustom }
-      )
+      payload = currentCloudPayload(snap)
     )
+    // Failures are silent: data stays local and the next change retries.
   }
 
   private fun emitToast(message: String) {
