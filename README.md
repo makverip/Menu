@@ -40,7 +40,9 @@ Lekki serverless backend obsługujący aktualizację promocji oraz opcjonalną s
 
 - `GET /api/promos` (`?store=biedronka|lidl|kaufland|auchan|dino`) — zwraca znormalizowany feed promocji w `PLN (zł)`.
 - `PUT /api/promos` — aktualizacja tygodniowych promocji w Upstash Redis (chronione nagłówkiem `Authorization: Bearer <PROMO_ADMIN_TOKEN>`).
-- `GET / PUT /api/family?code=DOM-123` — synchronizacja spiżarni i listy zakupów rodziny po wspólnym kodzie pokoju.
+- `POST /api/family/create` (body `{ state? }`) — tworzy nową rodzinę; **kod generuje serwer** (12 znaków, kryptograficznie losowy, np. `ABCD-EFGH-JKMN`). Klient nie może wybrać własnego kodu.
+- `GET / PUT /api/family` (nagłówek `X-Family-Code: <kod>`, PUT body `{ state }`) — synchronizacja spiżarni i listy zakupów rodziny. `PUT` działa tylko dla istniejących kodów (nieznany kod → `404`).
+- Limity: 30 zapytań/min na IP dla `/api/family*` (dodatkowo 10 nowych rodzin/godz. na IP), stan rodziny maks. 100 KB (`413` powyżej). Logika w `lib/family.js`.
 
 ### Testy backendu i silnika webowego
 ```bash

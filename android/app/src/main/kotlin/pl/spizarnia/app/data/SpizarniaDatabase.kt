@@ -4,7 +4,6 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
-import java.util.UUID
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.builtins.serializer
 import kotlinx.serialization.json.Json
@@ -199,8 +198,8 @@ class SpizarniaDatabase(context: Context) :
     putSettingInternal(db, KEY_LANGUAGE, AppLanguage.UK.code)
     putSettingInternal(db, KEY_KEEP_SCREEN_ON, "true")
     putSettingInternal(db, KEY_ONBOARDING_DONE, "false")
-    val defaultCode = UUID.randomUUID().toString().replace("-", "").take(6).uppercase()
-    putSettingInternal(db, KEY_FAMILY_CODE, defaultCode)
+    // No family code until the user creates or joins a family (codes are server-issued).
+    putSettingInternal(db, KEY_FAMILY_CODE, "")
 
     for (recipe in SeedCatalog.defaultRecipes) {
       insertRecipeInternal(db, recipe)

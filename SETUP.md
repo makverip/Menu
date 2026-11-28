@@ -97,29 +97,25 @@ npm run dev
 
 Відкрийте у браузері:
 ```
-https://your-app.vercel.app/api/menu
+https://your-app.vercel.app/api/promos
 ```
 
-Повинен повернути JSON об'єкт (можливо порожній `{}`).
+Повинен повернути JSON з полем `promos`.
 
-### 2. Перевірка в консолі браузера:
+### 2. Перевірка сімейної синхронізації в консолі браузера:
 
 ```javascript
-// Тест GET запиту
-fetch('/api/menu')
+// Сервер сам генерує код сім'ї (клієнт не може обрати свій)
+const { code } = await fetch('/api/family/create', {
+  method: 'POST',
+  headers: { 'Content-Type': 'application/json' },
+  body: JSON.stringify({ state: { pantry: [] } }),
+}).then(r => r.json());
+
+// Код передається в заголовку, а не в URL
+fetch('/api/family', { headers: { 'X-Family-Code': code } })
   .then(r => r.json())
   .then(console.log);
-
-// Тест POST запиту  
-fetch('/api/menu', {
-  method: 'POST',
-  headers: {'Content-Type': 'application/json'},
-  body: JSON.stringify({
-    id: 'test-' + Date.now(),
-    title: 'Тестова страва',
-    category: 'breakfast'
-  })
-}).then(r => console.log(r.status));
 ```
 
 ## 🚨 Вирішення проблем
@@ -142,7 +138,7 @@ fetch('/api/menu', {
 
 ### API не відповідає
 
-- ✅ Перевірте що файл `api/menu.js` існує
+- ✅ Перевірте що файли `api/family/index.js`, `api/family/create.js` та `api/promos.js` існують
 - ✅ Переконайтеся у правильності структури проекту
 
 ## 📊 Моніторинг використання
