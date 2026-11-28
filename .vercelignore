@@ -1,0 +1,8 @@
+# Only the web app (public/) and serverless functions (api/) are deployed.
+android
+tools
+content
+tests
+dist
+*.html
+!public/**

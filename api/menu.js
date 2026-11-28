@@ -1,9 +1,10 @@
 // /api/menu.js
 import { Redis } from '@upstash/redis';
+import { redisCredentials } from '../lib/redis-env.js';
 
 const redis = new Redis({
-  url: process.env.UPSTASH_REDIS_REST_URL,
-  token: process.env.UPSTASH_REDIS_REST_TOKEN,
+  url: redisCredentials()?.url,
+  token: redisCredentials()?.token,
 });
 
 export default async function handler(req, res) {

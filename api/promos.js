@@ -1,4 +1,5 @@
 import { Redis } from '@upstash/redis';
+import { redisCredentials } from '../lib/redis-env.js';
 
 const STORES = ['biedronka', 'lidl', 'kaufland', 'auchan', 'dino'];
 
@@ -227,8 +228,8 @@ let memoryCache = { promos: null, fetchedAt: 0 };
 const CACHE_TTL_MS = 2 * 60 * 60 * 1000;
 
 function getRedisClient() {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  const url = redisCredentials()?.url;
+  const token = redisCredentials()?.token;
   if (!url || !token) return null;
   return new Redis({ url, token });
 }

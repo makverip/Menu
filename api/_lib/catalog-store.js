@@ -1,6 +1,7 @@
 import { Redis } from '@upstash/redis';
 import { computeConsensus } from './consensus.js';
 import { parseStored } from './security.js';
+import { redisCredentials } from '../../lib/redis-env.js';
 
 /**
  * Redis layout (Upstash):
@@ -17,8 +18,8 @@ export const AISLES = new Set(['veg_fruit', 'meat_fish', 'dairy_eggs', 'grains_b
 export const MAX_VOTERS_PER_EAN = 60;
 
 export function defaultRedis() {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  const url = redisCredentials()?.url;
+  const token = redisCredentials()?.token;
   if (!url || !token) return null;
   return new Redis({ url, token });
 }

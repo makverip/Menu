@@ -1,8 +1,9 @@
 import { Redis } from '@upstash/redis';
+import { redisCredentials } from '../lib/redis-env.js';
 
 function getRedisClient() {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
+  const url = redisCredentials()?.url;
+  const token = redisCredentials()?.token;
   if (!url || !token) return null;
   return new Redis({ url, token });
 }
