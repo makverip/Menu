@@ -68,7 +68,7 @@ class PolishReceiptParserTest {
   }
 
   @Test
-  fun `counted items use receipt count and multi-piece packs count pieces`() {
+  fun `counted packs use the printed size and multi-piece packs count pieces`() {
     val r = parse(
       """
       PARAGON FISKALNY
@@ -78,9 +78,10 @@ class PolishReceiptParserTest {
       SUMA PLN 30,08
       """
     )
+    // Two 200 g packs: stored in grams like a barcode scan of the same pack, so both merge into one row
     val butter = r.items.first { it.ingredientId == "butter" }
-    assertEquals("pcs", butter.unitCode)
-    assertEquals(2.0, butter.quantity, 0.001)
+    assertEquals("g", butter.unitCode)
+    assertEquals(400.0, butter.quantity, 0.001)
     val eggs = r.items.first { it.ingredientId == "eggs" }
     assertEquals("pcs", eggs.unitCode)
     assertEquals(10.0, eggs.quantity, 0.001)
@@ -106,7 +107,8 @@ class PolishReceiptParserTest {
     )
     val milk = r.items.single()
     assertEquals("milk", milk.ingredientId)
-    assertEquals(2.0, milk.quantity, 0.001)
+    assertEquals("ml", milk.unitCode)
+    assertEquals(2000.0, milk.quantity, 0.001)
     assertEquals(6.98, milk.lineTotalPln!!, 0.001)
   }
 

@@ -52,6 +52,7 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.domain.KitchenEngine
+import pl.spizarnia.app.domain.ReceiptSkipReason
 import pl.spizarnia.app.domain.RecognizedReceiptLine
 import pl.spizarnia.app.model.AppLanguage
 import pl.spizarnia.app.model.UnitCode
@@ -519,6 +520,49 @@ private fun ReceiptCaptureSection(
   }
 }
 
+/** "Hidden 3 items: food to go, household · Show" — lines kept out of the pantry, one tap to bring them back. */
+@Composable
+private fun HiddenReceiptItemsRow(
+  skipped: List<RecognizedReceiptLine>,
+  lang: AppLanguage,
+  onShow: () -> Unit
+) {
+  val str = stringsFor(lang)
+  val kinds = skipped.mapNotNull { it.skipReason }.distinct().sorted().joinToString(", ") { reason ->
+    when (reason) {
+      ReceiptSkipReason.READY_TO_EAT -> str.receiptHiddenReadyToEat
+      ReceiptSkipReason.NON_FOOD -> str.receiptHiddenNonFood
+      ReceiptSkipReason.ALCOHOL -> str.receiptHiddenAlcohol
+    }
+  }
+  Row(
+    modifier = Modifier
+      .fillMaxWidth()
+      .clip(RoundedCornerShape(11.dp))
+      .clickable(onClick = onShow)
+      .padding(vertical = 4.dp),
+    horizontalArrangement = Arrangement.spacedBy(8.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    Text(
+      text = str.receiptHiddenSummary(skipped.size, kinds),
+      fontFamily = InterFamily,
+      fontSize = 12.sp,
+      color = TextTertiary,
+      maxLines = 2,
+      overflow = TextOverflow.Ellipsis,
+      modifier = Modifier.weight(1f)
+    )
+    Text(
+      text = str.receiptShowHiddenBtn,
+      fontFamily = InterFamily,
+      fontSize = 12.sp,
+      fontWeight = FontWeight.SemiBold,
+      color = SoftGreenText
+    )
+  }
+}
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun ReceiptReviewSection(
@@ -658,6 +702,14 @@ private fun ReceiptReviewSection(
           )
         }
       }
+
+      if (parsed.skippedItems.isNotEmpty() && parsed.items.isNotEmpty()) {
+        HiddenReceiptItemsRow(
+          skipped = parsed.skippedItems,
+          lang = lang,
+          onShow = vm::showSkippedReceiptItems
+        )
+      }
     }
 
     Spacer(Modifier.height(8.dp))
@@ -679,11 +731,21 @@ private fun ReceiptReviewSection(
             .padding(22.dp),
           verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
+          // Everything on the receipt was hidden (e.g. only a croissant and a coffee to go): say so,
+          // so it doesn't look like the scan failed
+          val allHidden = parsed.skippedItems.isNotEmpty()
           Text(
-            text = str.receiptEmptyResult,
+            text = if (allHidden) str.receiptAllHidden(parsed.skippedItems.size) else str.receiptEmptyResult,
             style = MaterialTheme.typography.bodyMedium,
             color = TextSecondary
           )
+          if (allHidden) {
+            SecondaryGrayButton(
+              text = str.receiptShowHiddenBtn,
+              onClick = vm::showSkippedReceiptItems,
+              modifier = Modifier.fillMaxWidth()
+            )
+          }
           PrimaryGreenButton(
             text = str.scanAgainBtn,
             leadingIcon = SpizarniaIcons.Camera,

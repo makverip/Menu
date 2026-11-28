@@ -4,6 +4,7 @@ import java.text.Normalizer
 import java.util.UUID
 import kotlin.math.max
 import kotlin.math.min
+import pl.spizarnia.app.data.GroceryClassifier
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.CanonicalIngredient
 import pl.spizarnia.app.model.UnitCode
@@ -30,16 +31,29 @@ data class RecognizedReceiptLine(
   val unitPricePln: Double? = null,
   val lineTotalPln: Double? = null,
   val confidence: Double = 0.0,
-  val isSelected: Boolean = true
+  val isSelected: Boolean = true,
+  /** Set when the line was hidden from the review list as something nobody cooks with. */
+  val skipReason: ReceiptSkipReason? = null
 ) {
   val unit: UnitCode get() = UnitCode.fromAny(unitCode)
   val aisle: AisleCategory get() = AisleCategory.fromId(aisleId)
 }
 
+/** Why a receipt line is kept out of the pantry by default. */
+enum class ReceiptSkipReason {
+  /** Pastries, sweets, snacks, flavoured dairy desserts and food to go: eaten as bought, never cooked with. */
+  READY_TO_EAT,
+  /** Household chemistry, cosmetics, pet food, kitchenware, tobacco, press. */
+  NON_FOOD,
+  ALCOHOL
+}
+
 data class ParsedPolishReceipt(
   val detectedStoreId: String?,
   val items: List<RecognizedReceiptLine>,
-  val totalPln: Double?
+  val totalPln: Double?,
+  /** Lines hidden from [items]; the review screen can bring them back. */
+  val skippedItems: List<RecognizedReceiptLine> = emptyList()
 )
 
 object PolishReceiptParser {
@@ -179,11 +193,22 @@ object PolishReceiptParser {
     "buckwheat" to listOf("kasza grycz", "gryczana prazon", "kasza biala grycz"),
     "rice" to listOf("ryz bialy", "ryz basmati", "ryz jasmin", "ryz parboiled", "ryz dlugoz"),
     "pasta" to listOf("makaron spagh", "makaron swider", "makaron penne", "makaron kokard", "makaron nitki", "combino makaron", "lubella makaron"),
-    "flour" to listOf("maka pszen", "maka tortow", "maka poznan", "maka luksus", "maka krupcz"),
-    "bread" to listOf("chleb tost", "chleb balton", "chleb zytn", "chleb wiejsk", "chleb kroj", "chleb razow", "chleb slonecz"),
-    "rolls" to listOf("kajzerka", "bulka pszen", "bulka graham", "bulka poznan", "bulka wieloziarn", "ciabatta"),
-    "breadcrumbs" to listOf("bulka tarta"),
-    "pierogi_frozen" to listOf("pierogi rusk", "pierogi z mies", "pierogi z kapust", "nasze smaki pierogi"),
+    // Leading/trailing spaces mark word boundaries: " maka " is flour, never "makaron".
+    "flour" to listOf(
+      "maka pszen", "maka tortow", "maka poznan", "maka luksus", "maka krupcz", "maka chleb", "maka zytn",
+      "maka orkisz", "maka razow", "maka pelnoziarn", " maka "
+    ),
+    // Loaves: Polish receipts print the Ukrainian "батон" as BAGIETKA / WEKA / BUŁKA PARYSKA.
+    "bread" to listOf(
+      "chleb tost", "chleb balton", "chleb zytn", "chleb wiejsk", "chleb kroj", "chleb razow", "chleb slonecz",
+      "chleb", "baltonowsk", "bagietk", "polbagietk", " weka ", "bulka paryska", "pieczywo", "razowiec"
+    ),
+    "breadcrumbs" to listOf("bulka tarta", "bulki tarte"),
+    "rolls" to listOf(
+      "kajzerka", "bulka pszen", "bulka graham", "bulka poznan", "bulka wieloziarn", "ciabatta",
+      "kajzer", "grahamk", "bajgiel", "bagel", " bulka ", " bulki "
+    ),
+    "pierogi_frozen" to listOf("pierogi rusk", "pierogi z mies", "pierogi z kapust", "nasze smaki pierogi", "pierogi", "pierozk"),
     "oil" to listOf("olej rzepak", "olej kujawsk", "olej slonecz", "oliwa z oliw", "olej wyhorny"),
     "tomato_passata" to listOf("passata pomid", "przecier pomid", "koncentrat pomid", "przecier lowicz", "pudliszki koncentr"),
     "ketchup" to listOf("ketchup lagod", "ketchup pikant", "ketchup pudlisz", "ketchup kotlin", "ketchup roleski"),
@@ -228,6 +253,140 @@ object PolishReceiptParser {
     """(REKLAM[ÓO]WKA|TORBA\s+(?:FOLIOW|PAPIEROW|ZAKUP|EKO|BAWE|CHLODN)|SIATKA\s+ZAKUP|OP[ŁL]ATA\s+RECYKL|OP[ŁL]\.?\s*RECYKL|\bKAUCJA\b|DO[ŁL]ADOWANIE|KARTA\s+PODARUNK)""",
     RegexOption.IGNORE_CASE
   )
+
+  // ---- Food eaten as bought (pastries, sweets, snacks, food to go) ----
+  // All patterns run on normalizeReceiptKey() output: lowercase, no diacritics, words split by single spaces.
+
+  /**
+   * Sweet pastries and cakes, wherever the word sits ("7DAYS CROISSANT", "ROGALIK Z JABŁKIEM").
+   * Whole words where a longer word is a cooking product: "tortilla", "twaróg sernikowy", "bezalkoholowe".
+   */
+  private val sweetBakeryRx = Regex(
+    """\b(?:crois|rogal|drozdzowk|paczek|paczki|paczus|donut|muffin|babeczk|ptys|eklerk|jagodzian|szarlotk|""" +
+      """makowiec|strucl|brownie|torcik|ciastk|ciastecz|herbatnik|wafel|wafl|gofr|precel|precl|pierniczk)|""" +
+      """\b(?:sernik|sernika|tort|torty|keks|piernik|pierniki|beza|bezy)\b"""
+  )
+
+  /** Bread words: plain bread stays in the pantry unless it carries a sweet filling. */
+  private val breadWordRx = Regex("""\b(?:chleb|bulk|bulecz|bagietk|polbagietk|weka|kajzer|grahamk|ciabatt|bajgiel|bagel)""")
+  private val sweetFillingRx = Regex(
+    """\b(?:slodk|budyn|cynamon|z dzem|z marmolad|z serem|z jabl|jablkow|z jagod|jagodow|z czekolad|czekoladow|""" +
+      """kakaow|z kremem|z nadzien|nadziew|z owoc|owocow|z wisn|wisniow|z truskaw|truskawkow|z rodzynk|z kruszonk|""" +
+      """lukrow|waniliow|z nutell|drozdzow)"""
+  )
+
+  /** Sweets and salty snacks; chocolate counts only as the product itself, not "jogurt z czekoladą". */
+  private val snackRx = Regex(
+    """\b(?:chips|czips|prazynk|popcorn|nachos|krakers|paluszki slon|czekoladk|cukierk|lizak|zelk|draze|pralin|""" +
+      """bombonier|gum[ay] do zucia)|(?<!\bz )\bczekolada\b|""" +
+      """\b(?:baton|batonik|batoniki|batony|chrupki|lody|snickers|twix|bounty|kit ?kat|prince polo|grzeski|kinder|""" +
+      """milka|ferrero|raffaello|toffifee|merci|skittles|haribo|mentos|orbit|tic ?tac|pringles|lay ?s|crunchips|""" +
+      """cheetos|doritos|magnum|algida|grycan|zielona budka)\b"""
+  )
+
+  /** Ready meals and food or drinks to go. Nominative "pizza" only: "mąka do pizzy" stays flour. */
+  private val readyMealRx = Regex(
+    """\b(?:zapiekank[aiy]?|kanapk[aiy]?|hot ?dog|kebab|wrap z|sushi|salatk[aiy]?|surowk[aiy]?|pizza|zupa|zupka|""" +
+      """latte|cappuccino|americano|flat white|frappe)\b"""
+  )
+  private val toGoRx = Regex("""\bna wynos\b""")
+
+  /** Dairy desserts and flavoured yoghurts or kefirs; natural ones are cooking staples. */
+  private val dairyDessertRx = Regex(
+    """\b(?:serek homog|danio\b|deser\b|deserek|monte\b|jogurt pitny|actimel|danonk)|""" +
+      """\b(?:jogurt\w*|skyr\w*|kefir\w*|maslank\w*|serek|serki)\b.*\b(?:owoc|truskaw|brzoskw|wisn|malin|jagod|""" +
+      """borowk|wanil|czekolad|kakao|cytryn|mango|banan|kokos|stracciatel|karmel|musli|granol|zboz|pitn|smakow)"""
+  )
+
+  /** What a product is for ("przyprawa do piernika", "mąka do pizzy") is not what it is. */
+  private val purposeSplitRx = Regex("""\s(?:do|na)\s""")
+
+  /** Non-food the leaflet classifier does not cover: tobacco, lottery, press, tickets. */
+  private val extraNonFoodRx = Regex("""\b(?:papieros|tyton|heets|terea|iqos|marlboro|lotto|zdrapk|gazeta|czasopism|bilet)""")
+
+  // ---- Look-alike products that must not stand for a cooking ingredient ----
+
+  /** Per ingredient: names that look like it but are another product ("masło orzechowe" is not butter). */
+  private val excludedLookAlikes: Map<String, Regex> = mapOf(
+    "butter" to Regex("""\bmasl[oa] (?:orzech|arachid|shea|kakao)|\bmaslan"""),
+    "milk" to Regex(
+      """\bmleko (?:kokos|owsian|sojow|migdal|ryzow|roslin|zageszcz|skondens|w proszku|czekolad|kakao|truskaw|banan|wanil)|""" +
+        """\bmleczk|\bmleczn|\bnapoj"""
+    ),
+    "bread" to Regex("""\bkwas chleb|\bmaka\b|\bzakwas|\bprzypraw|\bchlebow"""),
+    "rolls" to Regex("""\bbulk[aiy] tart|\bmaka\b"""),
+    "hard_cheese" to Regex("""\bserek|\bsernik|\bserow"""),
+    "coffee" to Regex("""\bcukierk|\blatte\b|\bcappuccino\b"""),
+    "yogurt" to Regex("""\bjogurt pitny""")
+  )
+
+  /** Processed products named after a fruit or vegetable: tomato juice is not tomatoes, pumpkin seeds are not pumpkin. */
+  private val processedProduceRx = Regex(
+    """\b(?:sok|soki|nektar|napoj|syrop|dzem|konfitur|powidl|kompot|lemoniad|herbat\w*|zupa|zupka|sos|mus|musy|musik|""" +
+      """przecier|platki|galaretk|kisiel|budyn|przypraw\w*|aromat|pestk\w*|suszon\w*|kandyzow\w*|liofiliz\w*|chips\w*|chrupk\w*)\b"""
+  )
+
+  /** Words after which the name lists a filling or purpose: "pierogi z serem" are pierogi, not cheese. */
+  private val qualifierSplitRx = Regex("""\s(?:z|ze|w|we|na|do|o smaku)\s""")
+
+  private fun isExcludedLookAlike(ingredientId: String?, aisle: AisleCategory?, normKey: String): Boolean {
+    if (ingredientId == null) return false
+    if (excludedLookAlikes[ingredientId]?.containsMatchIn(normKey) == true) return true
+    return aisle == AisleCategory.VEG_FRUIT && processedProduceRx.containsMatchIn(normKey)
+  }
+
+  /** True for food that is eaten as bought and never cooked with. */
+  fun isReadyToEat(titleRaw: String): Boolean = isReadyToEatKey(normalizeReceiptKey(titleRaw))
+
+  private fun isReadyToEatKey(normKey: String): Boolean {
+    if (normKey.isBlank()) return false
+    if (toGoRx.containsMatchIn(normKey)) return true
+    val product = normKey.split(purposeSplitRx, limit = 2).first()
+    return sweetBakeryRx.containsMatchIn(product) ||
+      snackRx.containsMatchIn(product) ||
+      readyMealRx.containsMatchIn(product) ||
+      dairyDessertRx.containsMatchIn(product) ||
+      (breadWordRx.containsMatchIn(product) && sweetFillingRx.containsMatchIn(product))
+  }
+
+  /**
+   * Whether a receipt line should be hidden from the pantry review, and why. Plain bread and rolls are kept;
+   * a line that matches a known cooking product by its receipt abbreviation is never treated as non-food.
+   */
+  fun skipReasonFor(titleRaw: String, catalog: List<CanonicalIngredient>): ReceiptSkipReason? {
+    val normKey = normalizeReceiptKey(titleRaw)
+    if (normKey.isBlank()) return null
+    if (isReadyToEatKey(normKey)) return ReceiptSkipReason.READY_TO_EAT
+    if (extraNonFoodRx.containsMatchIn(normKey)) return ReceiptSkipReason.NON_FOOD
+    if (abbreviationRuleMatch(titleRaw, normKey, catalog) != null) return null
+    return when (GroceryClassifier.classify(titleRaw)) {
+      GroceryClassifier.Kind.NON_FOOD -> ReceiptSkipReason.NON_FOOD
+      GroceryClassifier.Kind.ALCOHOL -> ReceiptSkipReason.ALCOHOL
+      else -> null
+    }
+  }
+
+  private fun abbreviationRuleMatch(
+    titleRaw: String,
+    normKey: String,
+    catalog: List<CanonicalIngredient>
+  ): CanonicalIngredient? {
+    val exactFolded = foldPolishDiacritics(titleRaw).trim()
+    val padded = " $normKey "
+    for ((ingId, patterns) in receiptAbbreviationRules) {
+      if (patterns.none { pat -> exactFolded.contains(pat) || padded.contains(pat) }) continue
+      val c = catalog.firstOrNull { it.id == ingId } ?: continue
+      if (isExcludedLookAlike(c.id, c.aisle, normKey)) continue
+      return c
+    }
+    return null
+  }
+
+  private fun exactLearnedMapping(
+    titleRaw: String,
+    userDictionary: Map<String, LearnedReceiptMapping>
+  ): LearnedReceiptMapping? =
+    userDictionary[normalizeReceiptKey(titleRaw)] ?: userDictionary[foldPolishDiacritics(titleRaw).trim()]
 
   private val sumaAmountRx = Regex(
     """(?:SUMA\s*(?:PLN)?|RAZEM\s*(?:PLN)?|DO\s+ZAP[ŁL]ATY)\s*[:=]?\s*(\d+[.,]\d{2})""",
@@ -534,14 +693,23 @@ object PolishReceiptParser {
       }
     }
 
-    val resolvedItems = extracted.map { raw ->
-      resolveReceiptItem(raw, catalog, userDictionary)
+    val resolvedItems = ArrayList<RecognizedReceiptLine>(extracted.size)
+    val skippedItems = ArrayList<RecognizedReceiptLine>()
+    for (raw in extracted) {
+      // A name the user corrected by hand is never hidden, even if it looks like a pastry or snack
+      val reason = if (exactLearnedMapping(raw.titleRaw, userDictionary) != null) null else skipReasonFor(raw.titleRaw, catalog)
+      if (reason == null) {
+        resolvedItems += resolveReceiptItem(raw, catalog, userDictionary)
+      } else {
+        skippedItems += hiddenReceiptLine(raw, reason)
+      }
     }
 
     return ParsedPolishReceipt(
       detectedStoreId = detectedStore,
       items = resolvedItems,
-      totalPln = receiptTotal
+      totalPln = receiptTotal,
+      skippedItems = skippedItems
     )
   }
 
@@ -591,20 +759,48 @@ object PolishReceiptParser {
     return false
   }
 
+  // Multipacks: "JOGURT NAT. 4X150G", "WODA 6x1,5L"
+  private val multipackPrefixRx = Regex("""(\d{1,2})\s*[xX×*]\s*$""")
+
   private fun parseEmbeddedPackSize(titleRaw: String): Pair<Double, UnitCode>? {
     // Find last valid pack size in title (avoiding fat percentages because % isn't matched by embeddedPackRx)
     val matches = embeddedPackRx.findAll(titleRaw).toList()
     val m = matches.lastOrNull() ?: return null
     val num = m.groupValues[1].replace(',', '.').toDoubleOrNull() ?: return null
     if (num <= 0.0) return null
+    val packs = multipackPrefixRx.find(titleRaw.substring(0, m.range.first))
+      ?.groupValues?.get(1)?.toIntOrNull()?.takeIf { it in 2..48 } ?: 1
+    val total = num * packs
     return when (m.groupValues[2].lowercase().trimEnd('.')) {
-      "kg" -> KitchenEngine.roundQty(num * 1000.0) to UnitCode.GRAM
-      "g" -> KitchenEngine.roundQty(num) to UnitCode.GRAM
-      "l" -> KitchenEngine.roundQty(num * 1000.0) to UnitCode.MILLILITER
-      "ml" -> KitchenEngine.roundQty(num) to UnitCode.MILLILITER
-      "szt" -> KitchenEngine.roundQty(num) to UnitCode.PCS
+      "kg" -> KitchenEngine.roundQty(total * 1000.0) to UnitCode.GRAM
+      "g" -> KitchenEngine.roundQty(total) to UnitCode.GRAM
+      "l" -> KitchenEngine.roundQty(total * 1000.0) to UnitCode.MILLILITER
+      "ml" -> KitchenEngine.roundQty(total) to UnitCode.MILLILITER
+      "szt" -> KitchenEngine.roundQty(total) to UnitCode.PCS
       else -> null
     }
+  }
+
+  /**
+   * Weighed items keep their grams. Counted items multiply the printed pack size ("MASŁO 200G  2 x") when the
+   * product is kept in grams or millilitres, so a receipt and a barcode scan of the same pack store the same
+   * unit and merge into one pantry row. Products kept in pieces (bread, eggs, tomatoes) and names without a
+   * printed size keep the receipt's count.
+   */
+  private fun receiptQuantity(raw: RawExtractedItem, targetUnit: UnitCode?): Pair<Double, UnitCode> {
+    if (raw.isWeightedKg) {
+      // Sold by weight ("0,456 kg x 6,99"): keep the weighed amount in grams
+      return KitchenEngine.roundQty(raw.receiptMultiplier * 1000.0) to UnitCode.GRAM
+    }
+    // Sold by count ("2 x 3,49"): the receipt's quantity column says how many packs
+    val count = KitchenEngine.roundQty(raw.receiptMultiplier.coerceAtLeast(1.0))
+    val pack = parseEmbeddedPackSize(raw.titleRaw) ?: return count to UnitCode.PCS
+    // Multi-piece packs such as "JAJA L 10SZT": count the pieces inside
+    if (pack.second == UnitCode.PCS) return KitchenEngine.roundQty(pack.first * count) to UnitCode.PCS
+    if (targetUnit == null || KitchenEngine.areUnitsCompatible(targetUnit, pack.second)) {
+      return KitchenEngine.roundQty(pack.first * count) to pack.second
+    }
+    return count to UnitCode.PCS
   }
 
   data class MatchCandidate(
@@ -619,49 +815,47 @@ object PolishReceiptParser {
     userDictionary: Map<String, LearnedReceiptMapping> = emptyMap()
   ): MatchCandidate {
     val normKey = normalizeReceiptKey(titleRaw)
-    val exactFolded = foldPolishDiacritics(titleRaw).trim()
 
-    // 1. Check user's local learned corrections first (exact key, then prefix/substring)
-    userDictionary[normKey]?.let {
+    // 1. The user's own correction for exactly this name
+    exactLearnedMapping(titleRaw, userDictionary)?.let {
       return MatchCandidate(
         canonical = catalog.firstOrNull { c -> c.id == it.ingredientId },
         learned = it,
         confidence = 1.0
       )
     }
-    userDictionary[exactFolded]?.let {
-      return MatchCandidate(
-        canonical = catalog.firstOrNull { c -> c.id == it.ingredientId },
-        learned = it,
-        confidence = 1.0
-      )
-    }
-    for ((savedKey, mapping) in userDictionary) {
-      if (savedKey.length >= 5 && (normKey.contains(savedKey) || savedKey.contains(normKey))) {
-        return MatchCandidate(
-          canonical = catalog.firstOrNull { c -> c.id == mapping.ingredientId },
-          learned = mapping,
-          confidence = 0.97
-        )
+
+    // Pastries, sweets, snacks and food to go never stand for a cooking ingredient ("croissant maślany" is not kefir)
+    if (isReadyToEatKey(normKey)) return MatchCandidate(null, null, 0.0)
+
+    // 2. Corrections saved for a shorter or longer version of the name
+    if (normKey.isNotEmpty()) {
+      for ((savedKey, mapping) in userDictionary) {
+        if (savedKey.length >= 5 && (normKey.contains(savedKey) || savedKey.contains(normKey))) {
+          val c = catalog.firstOrNull { it.id == mapping.ingredientId }
+          if (isExcludedLookAlike(mapping.ingredientId, c?.aisle, normKey)) continue
+          return MatchCandidate(canonical = c, learned = mapping, confidence = 0.97)
+        }
       }
     }
 
-    // 2. Check built-in Polish receipt abbreviation stems
-    for ((ingId, patterns) in receiptAbbreviationRules) {
-      if (patterns.any { pat -> exactFolded.contains(pat) || normKey.contains(pat) }) {
-        val c = catalog.firstOrNull { it.id == ingId }
-        if (c != null) return MatchCandidate(canonical = c, learned = null, confidence = 0.93)
-      }
+    // 3. Built-in Polish receipt abbreviation stems
+    abbreviationRuleMatch(titleRaw, normKey, catalog)?.let {
+      return MatchCandidate(canonical = it, learned = null, confidence = 0.93)
     }
 
-    // 3. Fuzzy search (Trigram Sorensen-Dice + Word-level Normalized Levenshtein) over catalog
+    // 4. Fuzzy search (Trigram Sorensen-Dice + Word-level Normalized Levenshtein) over catalog.
+    //    Only the product part of the name counts: "pierogi z serem" are pierogi, not cheese.
     if (normKey.isEmpty()) return MatchCandidate(null, null, 0.0)
-    val receiptTokens = normKey.split(' ').filter { it.length >= 3 }
+    val productKey = normKey.split(qualifierSplitRx, limit = 2).first()
+      .takeIf { head -> head.split(' ').any { it.length >= 3 } } ?: normKey
+    val receiptTokens = productKey.split(' ').filter { it.length >= 3 }
 
     var bestCanonical: CanonicalIngredient? = null
     var bestScore = 0.0
 
     for (ing in catalog) {
+      if (isExcludedLookAlike(ing.id, ing.aisle, normKey)) continue
       val candidatePhrases = buildList {
         add(foldPolishDiacritics(ing.namePl))
         add(foldPolishDiacritics(ing.nameUk))
@@ -671,8 +865,8 @@ object PolishReceiptParser {
       for (phrase in candidatePhrases) {
         // Exact word containment check (e.g., "twarog", "banany", "awokado", "brokul")
         val phraseWords = phrase.split(' ').filter { it.length >= 3 }
-        val fullTrigram = trigramSimilarity(normKey, phrase)
-        val fullLev = normalizedLevenshteinSimilarity(normKey, phrase)
+        val fullTrigram = trigramSimilarity(productKey, phrase)
+        val fullLev = normalizedLevenshteinSimilarity(productKey, phrase)
 
         var tokenBest = 0.0
         if (receiptTokens.isNotEmpty() && phraseWords.isNotEmpty()) {
@@ -722,40 +916,9 @@ object PolishReceiptParser {
     val match = matchProductToCatalog(raw.titleRaw, catalog, userDictionary)
     val canonical = match.canonical
     val learned = match.learned
-    val embeddedPack = parseEmbeddedPackSize(raw.titleRaw)
-
-    val finalQty: Double
-    val finalUnit: UnitCode
-
-    when {
-      // Sold by weight ("0,456 kg x 6,99"): keep the weighed amount in grams
-      raw.isWeightedKg -> {
-        finalQty = KitchenEngine.roundQty(raw.receiptMultiplier * 1000.0)
-        finalUnit = UnitCode.GRAM
-      }
-      else -> {
-        // Sold by count ("2 x 3,49"): the receipt's quantity column is the truth.
-        val count = KitchenEngine.roundQty(raw.receiptMultiplier.coerceAtLeast(1.0))
-        val learnedUnit = learned?.let { UnitCode.fromAny(it.unitCode) }
-        when {
-          // User previously chose a weight/volume unit for this product and the pack size is printed
-          learnedUnit != null && learnedUnit != UnitCode.PCS && embeddedPack != null &&
-            KitchenEngine.areUnitsCompatible(learnedUnit, embeddedPack.second) -> {
-            finalQty = KitchenEngine.roundQty(embeddedPack.first * count)
-            finalUnit = embeddedPack.second
-          }
-          // Multi-piece packs such as "JAJA L 10SZT": count the pieces inside
-          embeddedPack != null && embeddedPack.second == UnitCode.PCS -> {
-            finalQty = KitchenEngine.roundQty(embeddedPack.first * count)
-            finalUnit = UnitCode.PCS
-          }
-          else -> {
-            finalQty = count
-            finalUnit = UnitCode.PCS
-          }
-        }
-      }
-    }
+    // The unit the user chose for this product before wins over the catalog's unit
+    val targetUnit = learned?.let { UnitCode.fromAny(it.unitCode) } ?: canonical?.defaultUnit
+    val (finalQty, finalUnit) = receiptQuantity(raw, targetUnit)
 
     val cleanFallbackName = prettifyRawReceiptTitle(raw.titleRaw)
     val namePl = learned?.namePl?.ifBlank { null }
@@ -780,15 +943,49 @@ object PolishReceiptParser {
       unitPricePln = raw.unitPricePln,
       lineTotalPln = raw.lineTotalPln,
       confidence = match.confidence,
-      isSelected = match.confidence >= 0.60
+      // Tick only real matches; weak look-alikes ("LODY ZIELONA" ~ "mielone") are suggested but left unticked
+      isSelected = learned != null || (canonical != null && match.confidence >= AUTO_SELECT_CONFIDENCE)
     )
   }
 
+  /** A line hidden from the review list. Shown again on request, unticked and under its own name. */
+  private fun hiddenReceiptLine(raw: RawExtractedItem, reason: ReceiptSkipReason): RecognizedReceiptLine {
+    val normKey = normalizeReceiptKey(raw.titleRaw)
+    val (qty, unit) = receiptQuantity(raw, targetUnit = null)
+    val name = prettifyRawReceiptTitle(raw.titleRaw)
+    return RecognizedReceiptLine(
+      rawLine = raw.rawSource,
+      normalizedKey = normKey.ifBlank { foldPolishDiacritics(raw.titleRaw).trim() },
+      ingredientId = null,
+      namePl = name,
+      nameUk = name,
+      quantity = qty.coerceAtLeast(0.1),
+      unitCode = unit.id,
+      aisleId = AisleCategory.PANTRY_SPICES.id,
+      unitPricePln = raw.unitPricePln,
+      lineTotalPln = raw.lineTotalPln,
+      confidence = 0.0,
+      isSelected = false,
+      skipReason = reason
+    )
+  }
+
+  /** Fuzzy matches below this are shown as a suggestion without the tick. Rule and dictionary hits are 0.93+. */
+  private const val AUTO_SELECT_CONFIDENCE = 0.70
+
+  // The pack size goes into the quantity, so it is left out of the name: "TOFU NATURALNE 180G" -> "Tofu naturalne"
+  private val namePackSizeRx = Regex(
+    """(?:\b\d{1,2}\s*[xX×*]\s*)?(?<![\d.,])\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l|szt\.?)(?![a-zA-ZĄĆĘŁŃÓŚŹŻąćęłńóśźż])|\b(?:LUZ|luz)\b""",
+    RegexOption.IGNORE_CASE
+  )
+
   private fun prettifyRawReceiptTitle(raw: String): String {
-    val cleaned = raw
-      .replace(Regex("""\s+[A-G]$"""), "")
+    val base = raw.replace(Regex("""\s+[A-G]$"""), "")
+    val cleaned = base
+      .replace(namePackSizeRx, " ")
       .replace(Regex("""\s+"""), " ")
       .trim()
+      .ifEmpty { base.replace(Regex("""\s+"""), " ").trim() }
     if (cleaned.isEmpty()) return raw
     return cleaned.lowercase().replaceFirstChar { it.titlecase() }
   }

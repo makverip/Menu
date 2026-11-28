@@ -567,6 +567,18 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     )
   }
 
+  /** Brings hidden lines (pastries, snacks, non-food) back into the review list, unticked. */
+  fun showSkippedReceiptItems() {
+    val cur = _uiState.value.parsedReceipt ?: return
+    if (cur.skippedItems.isEmpty()) return
+    _uiState.value = _uiState.value.copy(
+      parsedReceipt = cur.copy(
+        items = cur.items + cur.skippedItems.map { it.copy(isSelected = false) },
+        skippedItems = emptyList()
+      )
+    )
+  }
+
   fun toggleAllReceiptItemsSelection() {
     val cur = _uiState.value.parsedReceipt ?: return
     val allChecked = cur.items.isNotEmpty() && cur.items.all { it.isSelected }
