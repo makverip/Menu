@@ -159,6 +159,19 @@ class SpizarniaDatabase(context: Context) :
 
     db.execSQL(
       """
+      CREATE TABLE IF NOT EXISTS community_ean_products (
+        ean TEXT PRIMARY KEY NOT NULL,
+        name TEXT NOT NULL,
+        quantity REAL NOT NULL,
+        unit_code TEXT NOT NULL,
+        ingredient_id TEXT,
+        aisle_id TEXT NOT NULL
+      ) WITHOUT ROWID
+      """.trimIndent()
+    )
+
+    db.execSQL(
+      """
       CREATE TABLE IF NOT EXISTS user_ean_products (
         ean TEXT PRIMARY KEY NOT NULL,
         ingredient_id TEXT,
@@ -192,6 +205,12 @@ class SpizarniaDatabase(context: Context) :
         insertPromoInternal(db, promo)
       }
     }
+    if (oldVersion < 4) {
+      createScannerTables(db)
+    }
+    // Built-in recipes may have been re-seeded above: re-apply the signed content pack on next sync.
+    putSettingInternal(db, KEY_CONTENT_PACK_VERSION, "0")
+    putSettingInternal(db, KEY_CONTENT_PACK_CHECKED_AT, "0")
   }
 
   private fun seedInitialData(db: SQLiteDatabase) {
@@ -621,6 +640,99 @@ class SpizarniaDatabase(context: Context) :
     }
   }
 
+  /**
+   * Applies a signature-verified content pack in one transaction.
+   * [photoUrls] maps pack photo paths to verified local `file://` URLs.
+   * User-created recipes are never overwritten or removed by a pack.
+   */
+  fun applyContentPack(pack: ContentPack, photoUrls: Map<String, String>, photoUrlPrefix: String) {
+    val db = writableDatabase
+    db.beginTransaction()
+    try {
+      // Photos dropped from the pack: fall back to the built-in photo instead of a missing file.
+      val live = photoUrls.values.toSet()
+      val stale = ArrayList<String>()
+      db.rawQuery("SELECT id, image_url FROM recipes WHERE image_url LIKE ?", arrayOf("$photoUrlPrefix%")).use { c ->
+        while (c.moveToNext()) if (c.getString(1) !in live) stale.add(c.getString(0))
+      }
+      for (id in stale) {
+        val fallback = SeedCatalog.defaultRecipes.firstOrNull { it.id == id }?.imageUrl.orEmpty()
+        val cv = ContentValues().apply { put("image_url", fallback) }
+        db.update("recipes", cv, "id = ?", arrayOf(id))
+        db.update("cook_history", cv, "recipe_id = ?", arrayOf(id))
+      }
+      val customIds = HashSet<String>()
+      db.rawQuery("SELECT id FROM recipes WHERE is_custom = 1", null).use { c ->
+        while (c.moveToNext()) customIds.add(c.getString(0))
+      }
+      for (pr in pack.recipes) {
+        if (pr.recipe.id in customIds) continue
+        val withPhoto = pr.recipe.copy(isCustom = false, imageUrl = photoUrls[pr.photo].orEmpty())
+        insertRecipePreservingFavorite(db, withPhoto)
+      }
+      for (o in pack.photoOverrides) {
+        val url = photoUrls[o.photo] ?: continue
+        val cv = ContentValues().apply { put("image_url", url) }
+        db.update("recipes", cv, "id = ? AND is_custom = 0", arrayOf(o.recipeId))
+        db.update("cook_history", cv, "recipe_id = ?", arrayOf(o.recipeId))
+      }
+      for (id in pack.removedRecipeIds) {
+        db.delete("recipes", "id = ? AND is_custom = 0", arrayOf(id))
+      }
+      db.delete("community_ean_products", null, null)
+      val stmt = db.compileStatement(
+        "INSERT OR REPLACE INTO community_ean_products (ean, name, quantity, unit_code, ingredient_id, aisle_id) VALUES (?,?,?,?,?,?)"
+      )
+      for (b in pack.barcodes) {
+        stmt.clearBindings()
+        stmt.bindString(1, b.ean)
+        stmt.bindString(2, b.name)
+        stmt.bindDouble(3, b.quantity)
+        stmt.bindString(4, b.unit)
+        if (b.ingredientId.isBlank()) stmt.bindNull(5) else stmt.bindString(5, b.ingredientId)
+        stmt.bindString(6, b.aisleId)
+        stmt.executeInsert()
+      }
+      putSettingInternal(db, KEY_CONTENT_PACK_VERSION, pack.version.toString())
+      db.setTransactionSuccessful()
+    } finally {
+      db.endTransaction()
+    }
+  }
+
+  fun cacheCommunityEanProduct(p: EanProductResult) {
+    val cv = ContentValues().apply {
+      put("ean", p.ean)
+      put("name", p.namePl)
+      put("quantity", p.quantity)
+      put("unit_code", p.unitCode)
+      put("ingredient_id", p.ingredientId)
+      put("aisle_id", p.aisleId)
+    }
+    writableDatabase.insertWithOnConflict("community_ean_products", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+  }
+
+  fun findCommunityEanProduct(ean: String): EanProductResult? {
+    readableDatabase.rawQuery(
+      "SELECT ean, name, quantity, unit_code, ingredient_id, aisle_id FROM community_ean_products WHERE ean = ? LIMIT 1",
+      arrayOf(ean)
+    ).use { c ->
+      if (!c.moveToFirst()) return null
+      val name = c.getString(1)
+      return EanProductResult(
+        ean = c.getString(0),
+        ingredientId = c.getString(4),
+        namePl = name,
+        nameUk = name,
+        brand = "",
+        quantity = c.getDouble(2),
+        unitCode = c.getString(3),
+        aisleId = c.getString(5),
+        fromOpenFoodFacts = false
+      )
+    }
+  }
+
   fun findUserEanProduct(ean: String): EanProductResult? {
     readableDatabase.rawQuery(
       "SELECT ean, ingredient_id, name_pl, name_uk, quantity, unit_code, aisle_id FROM user_ean_products WHERE ean = ? LIMIT 1",
@@ -669,7 +781,7 @@ class SpizarniaDatabase(context: Context) :
 
   companion object {
     private const val DB_NAME = "spizarnia.db"
-    private const val DB_VERSION = 3
+    private const val DB_VERSION = 4
 
     const val KEY_SELECTED_STORE = "selected_store"
     const val KEY_LANGUAGE = "language"
@@ -679,5 +791,7 @@ class SpizarniaDatabase(context: Context) :
     const val KEY_ONBOARDING_DONE = "onboarding_done"
     const val KEY_LAST_PROMO_SYNC = "last_promo_sync"
     const val KEY_LAST_RECIPE_SYNC = "last_recipe_sync"
+    const val KEY_CONTENT_PACK_VERSION = "content_pack_version"
+    const val KEY_CONTENT_PACK_CHECKED_AT = "content_pack_checked_at"
   }
 }

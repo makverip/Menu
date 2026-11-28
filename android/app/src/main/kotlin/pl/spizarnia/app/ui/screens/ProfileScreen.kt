@@ -29,6 +29,7 @@ import java.util.Locale
 import pl.spizarnia.app.model.*
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
+import pl.spizarnia.app.data.CommunityClient
 import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
@@ -51,6 +52,7 @@ fun ProfileScreen(
 
   var subView by remember { mutableStateOf(ProfileSubView.MAIN) }
   var showJoinDialog by remember { mutableStateOf(false) }
+  var showSuggestDialog by remember { mutableStateOf(false) }
   var showStoreSheet by remember { mutableStateOf(false) }
   var showLangSheet by remember { mutableStateOf(false) }
   var showNewRecipeSheet by remember { mutableStateOf(false) }
@@ -296,6 +298,13 @@ fun ProfileScreen(
         trailingValue = null,
         onClick = { showNewRecipeSheet = true }
       )
+      HorizontalDivider(thickness = 1.dp, color = LineSubtle)
+      ProfileActionRow(
+        icon = SpizarniaIcons.ChevronRight,
+        title = str.suggestNewRecipeCta,
+        trailingValue = null,
+        onClick = { showSuggestDialog = true }
+      )
     }
 
     // 4. Open data & models attribution (Open Food Facts ODbL 1.0, LiteRT Apache 2.0)
@@ -318,6 +327,18 @@ fun ProfileScreen(
         color = TextSecondary
       )
     }
+  }
+
+  if (showSuggestDialog) {
+    SuggestionDialog(
+      lang = lang,
+      kinds = listOf(CommunityClient.SuggestionKind.NEW_RECIPE, CommunityClient.SuggestionKind.OTHER),
+      onDismiss = { showSuggestDialog = false },
+      onSend = { kind, text ->
+        vm.submitSuggestion(kind, text, null)
+        showSuggestDialog = false
+      }
+    )
   }
 
   if (showJoinDialog) {

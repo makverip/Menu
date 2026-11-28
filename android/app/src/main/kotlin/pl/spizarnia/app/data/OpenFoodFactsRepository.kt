@@ -85,9 +85,14 @@ class OpenFoodFactsRepository(
       appDb.findUserEanProduct(code)?.let { return it }
     }
 
-    // 2. Bundled Open Food Facts Poland SQLite catalog (ODbL 1.0)
-    val db = ensureBundledDb() ?: return null
+    // 2. Community barcodes from the signed content pack (names several phones agreed on)
     for (code in candidateCodes) {
+      appDb.findCommunityEanProduct(code)?.let { return withCanonical(it).copy(ean = clean) }
+    }
+
+    // 3. Bundled Open Food Facts Poland SQLite catalog (ODbL 1.0)
+    val db = ensureBundledDb()
+    if (db != null) for (code in candidateCodes) {
       val row = runCatching {
         db.rawQuery(
           "SELECT ean, name_pl, brand, quantity, unit_code, ingredient_id, aisle_id FROM ean_products WHERE ean = ? LIMIT 1",
@@ -136,7 +141,7 @@ class OpenFoodFactsRepository(
       if (row != null) return row
     }
 
-    // 3. Online fallbacks: Open Food Facts first, then the shared Spiżarnia catalog
+    // 4. Online fallbacks: Open Food Facts first, then the shared Spiżarnia catalog
     //    (names other households gave to barcodes Open Food Facts does not know).
     //    The result is cached locally so the same product works offline next time.
     for (code in candidateCodes) {
@@ -156,18 +161,9 @@ class OpenFoodFactsRepository(
     }
 
     fetchCommunity(clean)?.let { community ->
-      runCatching {
-        appDb.saveUserEanProduct(
-          ean = clean,
-          ingredientId = community.ingredientId,
-          namePl = community.namePl,
-          nameUk = community.nameUk,
-          quantity = community.quantity,
-          unitCode = community.unitCode,
-          aisleId = community.aisleId
-        )
-      }
-      return community
+      // Cached with the pack data (not as the user's own entry) so moderation can still replace it.
+      runCatching { appDb.cacheCommunityEanProduct(community) }
+      return withCanonical(community)
     }
 
     return null
@@ -202,7 +198,10 @@ class OpenFoodFactsRepository(
     return null
   }
 
-  /** Shares a user-named product with other households (barcode + product data only). */
+  /**
+   * Shares a user-named product with other households: a vote signed by this phone's
+   * Keystore key. It becomes visible to others only after several devices agree.
+   */
   fun contributeToCommunity(
     ean: String,
     name: String,
@@ -210,32 +209,15 @@ class OpenFoodFactsRepository(
     unitCode: String,
     ingredientId: String?,
     aisleId: String
-  ) {
+  ): CommunityClient.SendResult {
     val clean = normalizeBarcode(ean)
-    if (clean.length < 8 || name.isBlank()) return
-    runCatching {
-      val payload = kotlinx.serialization.json.buildJsonObject {
-        put("ean", kotlinx.serialization.json.JsonPrimitive(clean))
-        put("name", kotlinx.serialization.json.JsonPrimitive(name.trim()))
-        put("quantity", kotlinx.serialization.json.JsonPrimitive(quantity))
-        put("unit", kotlinx.serialization.json.JsonPrimitive(unitCode))
-        put("ingredientId", kotlinx.serialization.json.JsonPrimitive(ingredientId.orEmpty()))
-        put("aisleId", kotlinx.serialization.json.JsonPrimitive(aisleId))
-      }.toString()
-      val conn = (URL("$communityBaseUrl/api/products").openConnection() as HttpURLConnection).apply {
-        requestMethod = "POST"
-        doOutput = true
-        connectTimeout = 4000
-        readTimeout = 5000
-        setRequestProperty("Content-Type", "application/json")
-      }
-      try {
-        conn.outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
-        conn.responseCode
-      } finally {
-        conn.disconnect()
-      }
-    }
+    if (clean.length < 8 || name.isBlank()) return CommunityClient.SendResult.Rejected
+    return CommunityClient(communityBaseUrl).voteBarcode(clean, name, quantity, unitCode, ingredientId, aisleId)
+  }
+
+  private fun withCanonical(p: EanProductResult): EanProductResult {
+    val canonical = p.ingredientId?.let { id -> SeedCatalog.ingredients.firstOrNull { it.id == id } } ?: return p
+    return p.copy(ingredientId = canonical.id, aisleId = canonical.aisle.id)
   }
 
   private fun fetchCommunity(code: String): EanProductResult? = runCatching {

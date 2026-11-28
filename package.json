@@ -8,7 +8,7 @@
     "dev": "npx serve public",
     "build": "echo 'Build completed'",
     "start": "npx serve public",
-    "test": "node --test tests/engine.test.js tests/promos.test.js tests/products.test.js"
+    "test": "node --test tests/engine.test.js tests/promos.test.js tests/products.test.js tests/content.test.js"
   },
   "keywords": [
     "menu",

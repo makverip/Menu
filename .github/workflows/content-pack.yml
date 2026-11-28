@@ -1,0 +1,59 @@
+name: Content pack
+
+# Recipes, recipe photos and community barcodes reach the app only through this workflow:
+# pull requests are validated without any secrets; main is built, signed and published to GitHub Pages.
+on:
+  push:
+    branches: [main]
+    paths: ['content/**', 'tools/content/**', '.github/workflows/content-pack.yml']
+  pull_request:
+    paths: ['content/**', 'tools/content/**']
+  schedule:
+    - cron: '17 3 * * *' # daily: picks up barcodes that reached consensus
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: content-pack-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/content/build-pack.mjs --check
+
+  publish:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Build and sign pack
+        run: node tools/content/build-pack.mjs --out dist/content
+        env:
+          CONTENT_SIGNING_KEY: ${{ secrets.CONTENT_SIGNING_KEY }}
+          ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
+          PRODUCTS_EXPORT_URL: ${{ vars.PRODUCTS_EXPORT_URL }}
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist/content
+      - id: deploy
+        uses: actions/deploy-pages@v4

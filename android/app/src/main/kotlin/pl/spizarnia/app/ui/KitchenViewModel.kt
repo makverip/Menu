@@ -18,11 +18,14 @@ import kotlinx.coroutines.withContext
 import android.graphics.Bitmap
 import pl.spizarnia.app.data.CloudFamilyPayload
 import pl.spizarnia.app.data.CloudSyncClient
+import pl.spizarnia.app.data.CommunityClient
+import pl.spizarnia.app.data.ContentPackSync
 import pl.spizarnia.app.data.EanProductResult
 import pl.spizarnia.app.data.LiveCatalogSync
 import pl.spizarnia.app.data.OpenFoodFactsRepository
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.data.SpizarniaDatabase
+import pl.spizarnia.app.ui.components.PhotoCredits
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.domain.LearnedReceiptMapping
 import pl.spizarnia.app.domain.ParsedPolishReceipt
@@ -135,6 +138,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   private val cloudClient = CloudSyncClient()
   private val liveCatalog = LiveCatalogSync()
   private val offRepo = OpenFoodFactsRepository(application, db)
+  private val contentPack = ContentPackSync(application, db)
+  private val community = CommunityClient()
   val barcodeScanner = OfflineBarcodeScanner()
   private val receiptOcr = OfflineReceiptOcrEngine()
   private val produceClassifier = LiteRtProduceClassifier(application)
@@ -224,6 +229,36 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         }
         updateState { it.copy(recipes = allRecipes) }
       }
+
+      // Signed content pack: recipe / photo changes and community barcodes (applied last, so it wins)
+      if (contentPack.sync() is ContentPackSync.Result.Applied) {
+        PhotoCredits.invalidate()
+        val packRecipes = withContext(Dispatchers.IO) { db.loadRecipes() }
+        updateState { it.copy(recipes = packRecipes) }
+      }
+    }
+  }
+
+  /** Sends a change request (wrong photo, recipe fix, new dish) to the moderation queue. */
+  fun submitSuggestion(kind: CommunityClient.SuggestionKind, text: String, recipeId: String?) {
+    val clean = text.trim()
+    val str = stringsFor(_uiState.value.language)
+    if (clean.length < 3) {
+      emitToast(str.suggestionTooShort)
+      return
+    }
+    viewModelScope.launch {
+      val result = withContext(Dispatchers.IO) {
+        community.suggest(kind, clean, recipeId, _uiState.value.language.code)
+      }
+      emitToast(
+        when (result) {
+          CommunityClient.SendResult.Sent -> str.suggestionSent
+          CommunityClient.SendResult.Rejected -> str.suggestionRejected
+          CommunityClient.SendResult.RateLimited -> str.suggestionRateLimited
+          CommunityClient.SendResult.Failed -> str.suggestionFailed
+        }
+      )
     }
   }
 

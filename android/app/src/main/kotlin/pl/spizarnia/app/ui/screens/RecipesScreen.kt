@@ -29,6 +29,7 @@ import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.RecipeSegment
 import pl.spizarnia.app.ui.ScannerMode
+import pl.spizarnia.app.data.CommunityClient
 import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
@@ -393,6 +394,8 @@ fun RecipeDetailScreen(
     KitchenEngine.evaluateRecipe(recipe, state.pantry, state.selectedStorePromos, servings)
   }
 
+  var showSuggestDialog by remember { mutableStateOf(false) }
+
   Box(
     modifier = Modifier
       .fillMaxSize()
@@ -647,8 +650,37 @@ fun RecipeDetailScreen(
               .clickable { vm.deleteCustomRecipe(recipe.id) }
               .padding(vertical = 6.dp)
           )
+        } else {
+          Text(
+            text = str.suggestChangeCta,
+            fontFamily = InterFamily,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = TextTertiary,
+            textDecoration = TextDecoration.Underline,
+            modifier = Modifier
+              .align(Alignment.CenterHorizontally)
+              .clickable { showSuggestDialog = true }
+              .padding(vertical = 6.dp)
+          )
         }
       }
+    }
+
+    if (showSuggestDialog) {
+      SuggestionDialog(
+        lang = lang,
+        kinds = listOf(
+          CommunityClient.SuggestionKind.RECIPE_PHOTO,
+          CommunityClient.SuggestionKind.RECIPE_FIX,
+          CommunityClient.SuggestionKind.OTHER
+        ),
+        onDismiss = { showSuggestDialog = false },
+        onSend = { kind, text ->
+          vm.submitSuggestion(kind, text, recipe.id)
+          showSuggestDialog = false
+        }
+      )
     }
 
     // Sticky Bottom Primary Action Bar

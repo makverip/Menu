@@ -2,6 +2,7 @@ package pl.spizarnia.app.ui.components
 
 import android.content.Context
 import org.json.JSONArray
+import pl.spizarnia.app.data.ContentPackSync
 
 /**
  * Author + licence captions for bundled recipe photos (Wikimedia Commons, CC BY / CC BY-SA / CC0).
@@ -10,10 +11,29 @@ import org.json.JSONArray
 object PhotoCredits {
   @Volatile private var cache: Map<String, String>? = null
 
-  /** Returns "© Author · CC BY-SA 4.0 · Wikimedia Commons" for an `asset:///recipes/...` URL, or null. */
+  @Volatile private var packCache: Map<String, String>? = null
+
+  /** Returns "© Author · CC BY-SA 4.0 · Wikimedia Commons" for a bundled or content-pack photo, or null. */
   fun captionFor(context: Context, imageUrl: String?): String? {
-    if (imageUrl == null || !imageUrl.startsWith(ASSET_PREFIX)) return null
+    if (imageUrl == null) return null
+    if (imageUrl.startsWith("file://")) return loadPack(context)[imageUrl]
+    if (!imageUrl.startsWith(ASSET_PREFIX)) return null
     return load(context)[imageUrl.removePrefix(ASSET_PREFIX)]
+  }
+
+  /** Called after a new signed content pack was applied. */
+  fun invalidate() {
+    packCache = null
+  }
+
+  private fun loadPack(context: Context): Map<String, String> {
+    packCache?.let { return it }
+    val parsed = runCatching {
+      val o = org.json.JSONObject(java.io.File(context.filesDir, ContentPackSync.CREDITS_FILE).readText(Charsets.UTF_8))
+      o.keys().asSequence().associateWith { o.getString(it) }
+    }.getOrDefault(emptyMap())
+    packCache = parsed
+    return parsed
   }
 
   private fun load(context: Context): Map<String, String> {

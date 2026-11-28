@@ -167,3 +167,16 @@ fetch('/api/menu', {
 ---
 
 **💬 Потрібна допомога?** Перевірте [документацію Upstash](https://docs.upstash.com/) або [підтримку Vercel](https://vercel.com/support).
+
+## 🛡️ Спільний каталог, пропозиції та модерація
+
+Додаткові змінні у Vercel:
+
+```
+ADMIN_TOKEN=<випадковий рядок, щонайменше 24 символи>   # /admin.html та експорт штрихкодів
+NETWORK_SALT=<випадковий рядок>                          # необов'язково
+GITHUB_ISSUES_TOKEN=<fine-grained token: Issues write>   # необов'язково
+GITHUB_ISSUES_REPO=makverip/Menu                         # необов'язково
+```
+
+Підписаний пакет зі стравами, фото й штрихкодами та налаштування GitHub описані в [content/README.md](content/README.md).

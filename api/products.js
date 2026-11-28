@@ -1,102 +1,88 @@
-import { Redis } from '@upstash/redis';
+import {
+  MAX_VOTERS_PER_EAN,
+  defaultRedis,
+  getAccepted,
+  recomputeEan,
+  sanitizeEan,
+  sanitizeProduct,
+  touchDevice,
+} from './_lib/catalog-store.js';
+import { isAdmin, networkKey, parseStored, setCors, textRejectionReason, verifyDeviceEnvelope, withinLimit } from './_lib/security.js';
+
+export { sanitizeEan, sanitizeProduct };
 
 /**
  * Shared Spiżarnia product catalog for barcodes that Open Food Facts does not know.
  *
- * GET  /api/products?ean=5900000000000  -> { found, product }
- * POST /api/products { ean, name, quantity, unit, ingredientId, aisleId }
- *
- * Every submitted name is a vote; the most voted name wins, so one bad entry
- * cannot overwrite what other households confirmed. Only the barcode and product
- * data are stored — no user or family identifiers.
+ * GET  /api/products?ean=5900000000000   -> { found, product }   (only names several phones agreed on)
+ * GET  /api/products?export=1            -> { products }         (admin token; used to build the signed pack)
+ * POST /api/products  signed envelope    -> { ok, accepted }
+ *      payload: { ean, name, quantity, unit, ingredientId, aisleId, ts }
  */
 
-const UNITS = new Set(['g', 'kg', 'ml', 'l', 'pcs', 'pack']);
-const AISLES = new Set(['veg_fruit', 'meat_fish', 'dairy_eggs', 'grains_bakery', 'pantry_spices', 'drinks']);
-const WRITES_PER_IP_PER_DAY = 200;
+const DAY = 60 * 60 * 24;
+const LIMITS = { perDevice: 300, perNetwork: 1000, newDevicesPerNetwork: 5 };
 
-function defaultRedis() {
-  const url = process.env.UPSTASH_REDIS_REST_URL;
-  const token = process.env.UPSTASH_REDIS_REST_TOKEN;
-  if (!url || !token) return null;
-  return new Redis({ url, token });
-}
-
-export function sanitizeEan(raw) {
-  const digits = String(raw || '').replace(/\D/g, '');
-  return [8, 12, 13, 14].includes(digits.length) ? digits : '';
-}
-
-export function sanitizeProduct(body) {
-  const name = String(body?.name || '').replace(/\s+/g, ' ').trim().slice(0, 120);
-  if (name.length < 2) return null;
-  const quantity = Number(body?.quantity);
-  const unit = UNITS.has(body?.unit) ? body.unit : 'pcs';
-  const ingredientId = /^[a-z0-9_]{2,40}$/.test(String(body?.ingredientId || '')) ? body.ingredientId : '';
-  const aisleId = AISLES.has(body?.aisleId) ? body.aisleId : 'pantry_spices';
-  return {
-    name,
-    quantity: Number.isFinite(quantity) && quantity > 0 && quantity < 100000 ? Math.round(quantity * 100) / 100 : 1,
-    unit,
-    ingredientId,
-    aisleId,
-  };
-}
-
-function clientIp(req) {
-  const fwd = String(req.headers?.['x-forwarded-for'] || '');
-  return (fwd.split(',')[0] || req.socket?.remoteAddress || 'unknown').trim().slice(0, 64);
-}
-
-export function createProductsHandler(getRedis = defaultRedis) {
+export function createProductsHandler(getRedis = defaultRedis, now = () => Date.now()) {
   return async function handler(req, res) {
-    res.setHeader('Access-Control-Allow-Origin', '*');
-    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, OPTIONS');
-    res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+    setCors(res);
     if (req.method === 'OPTIONS') return res.status(200).end();
 
     const redis = getRedis();
     if (!redis) return res.status(503).json({ error: 'Product catalog is not configured' });
 
-    const ean = sanitizeEan(req.query?.ean || req.body?.ean);
-    if (!ean) return res.status(400).json({ error: 'Invalid EAN' });
-
     try {
       if (req.method === 'GET') {
-        const votes = (await redis.hgetall(`ean:${ean}:votes`)) || {};
-        const entries = Object.entries(votes);
-        if (entries.length === 0) return res.status(200).json({ found: false });
-        entries.sort((a, b) => Number(b[1]) - Number(a[1]));
-        const [bestKey, bestVotes] = entries[0];
-        const product = (await redis.hgetall(`ean:${ean}:p:${bestKey}`)) || {};
-        return res.status(200).json({
-          found: true,
-          product: {
-            ean,
-            name: product.name || bestKey,
-            quantity: Number(product.quantity) || 1,
-            unit: product.unit || 'pcs',
-            ingredientId: product.ingredientId || '',
-            aisleId: product.aisleId || 'pantry_spices',
-            votes: Number(bestVotes) || 1,
-          },
-        });
+        if (req.query?.export) {
+          if (!isAdmin(req)) return res.status(401).json({ error: 'Unauthorized' });
+          const all = (await redis.hgetall('community:accepted')) || {};
+          const products = Object.entries(all)
+            .map(([ean, v]) => ({ ...(parseStored(v) || {}), ean }))
+            .filter((p) => p.name);
+          return res.status(200).json({ products });
+        }
+        const ean = sanitizeEan(req.query?.ean);
+        if (!ean) return res.status(400).json({ error: 'Invalid EAN' });
+        const product = await getAccepted(redis, ean);
+        if (!product?.name) return res.status(200).json({ found: false });
+        return res.status(200).json({ found: true, product: { ...product, ean } });
       }
 
       if (req.method === 'POST') {
-        const product = sanitizeProduct(req.body);
+        const env = verifyDeviceEnvelope(req.body, now());
+        if (env.error) return res.status(401).json({ error: env.error });
+        const { deviceId, payload } = env;
+
+        const ean = sanitizeEan(payload.ean);
+        if (!ean) return res.status(400).json({ error: 'Invalid EAN' });
+        const product = sanitizeProduct(payload);
         if (!product) return res.status(400).json({ error: 'Invalid product' });
+        const rejected = textRejectionReason(product.name);
+        if (rejected) return res.status(422).json({ error: 'Name rejected', reason: rejected });
 
-        const day = new Date().toISOString().slice(0, 10);
-        const rlKey = `rl:products:${clientIp(req)}:${day}`;
-        const writes = await redis.incr(rlKey);
-        if (writes === 1) await redis.expire(rlKey, 60 * 60 * 26);
-        if (writes > WRITES_PER_IP_PER_DAY) return res.status(429).json({ error: 'Too many submissions' });
+        const net = networkKey(req);
+        const day = new Date(now()).toISOString().slice(0, 10);
+        const dev = await touchDevice(redis, deviceId);
+        if (dev.blocked) return res.status(403).json({ error: 'Device blocked' });
+        if (dev.isNew && !(await withinLimit(redis, `rl:newdev:${net}:${day}`, LIMITS.newDevicesPerNetwork, DAY))) {
+          return res.status(429).json({ error: 'Too many new devices' });
+        }
+        if (!(await withinLimit(redis, `rl:pdev:${deviceId}:${day}`, LIMITS.perDevice, DAY))) {
+          return res.status(429).json({ error: 'Too many submissions' });
+        }
+        if (!(await withinLimit(redis, `rl:pnet:${net}:${day}`, LIMITS.perNetwork, DAY))) {
+          return res.status(429).json({ error: 'Too many submissions' });
+        }
 
-        const nameKey = product.name.toLowerCase();
-        await redis.hincrby(`ean:${ean}:votes`, nameKey, 1);
-        await redis.hset(`ean:${ean}:p:${nameKey}`, product);
-        return res.status(200).json({ ok: true });
+        const votesKey = `ean:${ean}:v`;
+        const already = await redis.hget(votesKey, deviceId);
+        if (!already && (await redis.hlen(votesKey)) >= MAX_VOTERS_PER_EAN) {
+          return res.status(200).json({ ok: true, accepted: Boolean(await getAccepted(redis, ean)) });
+        }
+        await redis.hset(votesKey, { [deviceId]: JSON.stringify({ ...product, net, ts: now() }) });
+        await redis.sadd(`dev:${deviceId}:eans`, ean);
+        const result = await recomputeEan(redis, ean);
+        return res.status(200).json({ ok: true, accepted: Boolean(result.accepted) });
       }
 
       return res.status(405).json({ error: 'Method not allowed' });

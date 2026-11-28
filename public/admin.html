@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; connect-src 'self'; img-src 'self'; frame-ancestors 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Spiżarnia · модерація</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { max-width: 960px; margin: 24px auto; padding: 0 16px; line-height: 1.45; }
+    h1 { font-size: 22px; } h2 { font-size: 17px; margin-top: 28px; }
+    input, textarea, select, button { font: inherit; padding: 6px 10px; border-radius: 8px; border: 1px solid #8886; }
+    button { cursor: pointer; background: #2e7d32; color: #fff; border: 0; }
+    button.secondary { background: #8883; color: inherit; } button.danger { background: #c62828; }
+    .row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin: 8px 0; }
+    .card { border: 1px solid #8884; border-radius: 12px; padding: 12px; margin: 10px 0; }
+    .meta { font-size: 13px; opacity: .7; } .text { white-space: pre-wrap; margin: 6px 0; }
+    table { border-collapse: collapse; width: 100%; font-size: 14px; } td, th { border-bottom: 1px solid #8883; padding: 4px 6px; text-align: left; }
+    #status { min-height: 1.4em; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h1>Spiżarnia · модерація</h1>
+  <p class="meta">Токен адміністратора зберігається лише в цій вкладці (sessionStorage) і передається тільки на /api/admin цього ж сайту.</p>
+  <div class="row">
+    <input id="token" type="password" placeholder="ADMIN_TOKEN" autocomplete="off" size="40">
+    <button id="saveToken">Увійти</button>
+    <button id="logout" class="secondary">Вийти</button>
+  </div>
+  <div id="status"></div>
+
+  <h2>Пропозиції користувачів</h2>
+  <div class="row"><button id="loadSuggestions">Оновити</button></div>
+  <div id="suggestions"></div>
+
+  <h2>Штрихкод</h2>
+  <div class="row">
+    <input id="ean" placeholder="EAN" inputmode="numeric" size="16">
+    <button id="loadEan">Показати голоси</button>
+    <button id="banEan" class="danger">Заблокувати назву</button>
+    <button id="clearEan" class="secondary">Зняти рішення адміна</button>
+  </div>
+  <div id="eanDetails"></div>
+  <div class="row">
+    <input id="lockName" placeholder="Правильна назва" size="32">
+    <input id="lockQty" placeholder="К-сть" size="6" inputmode="decimal">
+    <select id="lockUnit"><option>g</option><option>ml</option><option>pcs</option><option>kg</option><option>l</option></select>
+    <select id="lockAisle">
+      <option value="dairy_eggs">dairy_eggs</option><option value="veg_fruit">veg_fruit</option><option value="meat_fish">meat_fish</option>
+      <option value="grains_bakery">grains_bakery</option><option value="pantry_spices">pantry_spices</option><option value="drinks">drinks</option>
+    </select>
+    <button id="lockEan">Зафіксувати назву</button>
+  </div>
+  <script src="/admin.js"></script>
+</body>
+</html>

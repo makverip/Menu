@@ -171,6 +171,20 @@ interface AppStrings {
   val toastMappingLearned: String
   val toastBarcodeNotFound: String
   fun barcodeManufacturerHint(brand: String): String
+  val suggestChangeCta: String
+  val suggestNewRecipeCta: String
+  val suggestTitle: String
+  val suggestKindPhoto: String
+  val suggestKindFix: String
+  val suggestKindNew: String
+  val suggestKindOther: String
+  val suggestHint: String
+  val suggestSend: String
+  val suggestionTooShort: String
+  val suggestionSent: String
+  val suggestionRejected: String
+  val suggestionRateLimited: String
+  val suggestionFailed: String
 }
 
 object UkStrings : AppStrings {
@@ -336,7 +350,21 @@ object UkStrings : AppStrings {
   override val toastSyncSuccess = "Сімейну комору синхронізовано"
   override val toastMappingLearned = "Виправлення збережено в локальному словнику"
   override val toastBarcodeNotFound = "Штрихкод EAN на фото не розпізнано"
-  override fun barcodeManufacturerHint(brand: String) = "Виробник, імовірно: $brand. Допишіть назву — вона збережеться для всіх користувачів."
+  override fun barcodeManufacturerHint(brand: String) = "Виробник, імовірно: $brand. Допишіть назву — коли кілька людей назвуть товар так само, він з'явиться для всіх."
+  override val suggestChangeCta = "Запропонувати зміну"
+  override val suggestNewRecipeCta = "Запропонувати страву"
+  override val suggestTitle = "Що змінити?"
+  override val suggestKindPhoto = "Фото не відповідає"
+  override val suggestKindFix = "Помилка в рецепті"
+  override val suggestKindNew = "Нова страва"
+  override val suggestKindOther = "Інше"
+  override val suggestHint = "Опишіть зміну. Без посилань і контактів — пропозицію перегляне модератор, ваші дані не передаються."
+  override val suggestSend = "Надіслати"
+  override val suggestionTooShort = "Напишіть хоча б кілька слів"
+  override val suggestionSent = "Дякуємо! Пропозицію надіслано модератору"
+  override val suggestionRejected = "Текст не прийнято: приберіть посилання, контакти чи лайку"
+  override val suggestionRateLimited = "Забагато пропозицій сьогодні — спробуйте завтра"
+  override val suggestionFailed = "Не вдалося надіслати. Перевірте інтернет"
 }
 
 object PlStrings : AppStrings {
@@ -502,7 +530,21 @@ object PlStrings : AppStrings {
   override val toastSyncSuccess = "Wspólna spiżarnia zsynchronizowana"
   override val toastMappingLearned = "Poprawka zapisana w lokalnym słowniku"
   override val toastBarcodeNotFound = "Nie wykryto kodu EAN na zdjęciu"
-  override fun barcodeManufacturerHint(brand: String) = "Producent to prawdopodobnie $brand. Dopisz nazwę — zapisze się dla wszystkich użytkowników."
+  override fun barcodeManufacturerHint(brand: String) = "Producent to prawdopodobnie $brand. Dopisz nazwę — gdy kilka osób nazwie produkt tak samo, pojawi się u wszystkich."
+  override val suggestChangeCta = "Zaproponuj zmianę"
+  override val suggestNewRecipeCta = "Zaproponuj danie"
+  override val suggestTitle = "Co zmienić?"
+  override val suggestKindPhoto = "Zdjęcie nie pasuje"
+  override val suggestKindFix = "Błąd w przepisie"
+  override val suggestKindNew = "Nowe danie"
+  override val suggestKindOther = "Inne"
+  override val suggestHint = "Opisz zmianę. Bez linków i kontaktów — propozycję sprawdzi moderator, Twoje dane nie są przesyłane."
+  override val suggestSend = "Wyślij"
+  override val suggestionTooShort = "Napisz choć kilka słów"
+  override val suggestionSent = "Dziękujemy! Propozycja trafiła do moderatora"
+  override val suggestionRejected = "Tekst odrzucony: usuń linki, kontakty lub wulgaryzmy"
+  override val suggestionRateLimited = "Za dużo propozycji dzisiaj — spróbuj jutro"
+  override val suggestionFailed = "Nie udało się wysłać. Sprawdź internet"
 }
 
 fun stringsFor(lang: AppLanguage): AppStrings =
