@@ -9,6 +9,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -19,6 +20,7 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import pl.spizarnia.app.data.GroceryClassifier
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.model.AppLanguage
@@ -39,11 +41,23 @@ fun PromosScreen(
   val lang = state.language
   val str = stringsFor(lang)
 
-  val firstUnaddedPromoId = remember(state.sortedStorePromos) {
-    state.sortedStorePromos.firstOrNull { !it.isInShoppingList }?.promo?.id
+  var search by rememberSaveable { mutableStateOf("") }
+  val visiblePromos = remember(state.sortedStorePromos, search) {
+    val q = GroceryClassifier.normalize(search.trim())
+    if (q.isEmpty()) {
+      state.sortedStorePromos
+    } else {
+      state.sortedStorePromos.filter { entry ->
+        GroceryClassifier.normalize(entry.promo.productTitlePl).contains(q) ||
+          GroceryClassifier.normalize(entry.promo.productTitleUk).contains(q)
+      }
+    }
   }
-  val rows = remember(state.sortedStorePromos) {
-    state.sortedStorePromos.chunked(2)
+  val firstUnaddedPromoId = remember(visiblePromos) {
+    visiblePromos.firstOrNull { !it.isInShoppingList }?.promo?.id
+  }
+  val rows = remember(visiblePromos) {
+    visiblePromos.chunked(2)
   }
 
   LazyColumn(
@@ -142,7 +156,25 @@ fun PromosScreen(
       }
     }
 
-    // 3. 2-Column Promo Product Grid
+    // 3. Product search (a store's leaflets hold hundreds of grocery offers) + count
+    item(key = "promos_search") {
+      Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        SpizarniaInputField(
+          value = search,
+          onValueChange = { search = it },
+          placeholder = str.promoSearchHint,
+          leadingIcon = SpizarniaIcons.Search,
+          modifier = Modifier.fillMaxWidth()
+        )
+        Text(
+          text = if (visiblePromos.isEmpty() && search.isNotBlank()) str.noPromosFound else str.promosShownCount(visiblePromos.size),
+          style = MaterialTheme.typography.bodySmall,
+          color = TextSecondary
+        )
+      }
+    }
+
+    // 4. 2-Column Promo Product Grid
     items(rows, key = { pair -> pair.joinToString("_") { it.promo.id } }) { pair ->
       Row(
         modifier = Modifier.fillMaxWidth(),
@@ -282,15 +314,26 @@ private fun PromoGridCard(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
       ) {
-        Column {
-          Text(
-            text = KitchenEngine.formatPln(promo.promoPrice),
-            fontFamily = ManropeFamily,
-            fontSize = 18.sp,
-            fontWeight = FontWeight.ExtraBold,
-            color = TextPrimary
-          )
-          if (promo.regularPrice > promo.promoPrice) {
+        Column(modifier = Modifier.weight(1f, fill = false)) {
+          if (promo.hasPrice) {
+            Text(
+              text = KitchenEngine.formatPln(promo.promoPrice),
+              fontFamily = ManropeFamily,
+              fontSize = 18.sp,
+              fontWeight = FontWeight.ExtraBold,
+              color = TextPrimary
+            )
+          } else {
+            Text(
+              text = str.priceInLeaflet,
+              fontFamily = InterFamily,
+              fontSize = 13.sp,
+              fontWeight = FontWeight.SemiBold,
+              color = TextSecondary,
+              maxLines = 2
+            )
+          }
+          if (promo.hasPrice && promo.regularPrice > promo.promoPrice) {
             Text(
               text = KitchenEngine.formatPln(promo.regularPrice),
               fontFamily = InterFamily,
@@ -346,6 +389,8 @@ private fun PromoDishesBottomSheet(
   val ingLabel = canonical?.name(lang) ?: promo.productTitle(lang)
 
   val matchingEvals = remember(promo.ingredientId, state.evaluations) {
+    // Products outside the recipe catalog (blank ingredientId) aren't linked to any dish.
+    if (promo.ingredientId.isBlank()) return@remember emptyList()
     state.evaluations.filter { ev ->
       ev.recipe.ingredients.any { it.ingredientId == promo.ingredientId }
     }
@@ -391,7 +436,7 @@ private fun PromoDishesBottomSheet(
       }
 
       PrimaryGreenButton(
-        text = "${str.toListBtn} · ${KitchenEngine.formatPln(promo.promoPrice)}",
+        text = if (promo.hasPrice) "${str.toListBtn} · ${KitchenEngine.formatPln(promo.promoPrice)}" else str.toListBtn,
         leadingIcon = SpizarniaIcons.Plus,
         onClick = {
           vm.togglePromoInShopping(promo)

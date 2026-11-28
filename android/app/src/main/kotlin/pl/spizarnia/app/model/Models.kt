@@ -187,6 +187,8 @@ data class StorePromo(
   val imageUrl: String = ""
 ) {
   val packUnit: UnitCode get() = UnitCode.fromAny(packUnitCode)
+  /** False for leaflet deals Blix lists without a price (e.g. "1+1 gratis"); the price is only in the leaflet. */
+  val hasPrice: Boolean get() = promoPrice > 0.0
   val savingsAmount: Double get() = (regularPrice - promoPrice).coerceAtLeast(0.0)
   fun productTitle(lang: AppLanguage): String =
     if (lang == AppLanguage.PL) productTitlePl.ifBlank { productTitleUk } else productTitleUk.ifBlank { productTitlePl }

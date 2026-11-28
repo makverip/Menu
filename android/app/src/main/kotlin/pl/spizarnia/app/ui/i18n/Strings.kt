@@ -96,6 +96,10 @@ interface AppStrings {
   val liveBlixSourceLabel: String
   fun forYourDishesCount(count: Int): String
   fun dishesWithIngredientTitle(name: String): String
+  val promoSearchHint: String
+  val priceInLeaflet: String
+  val noPromosFound: String
+  fun promosShownCount(count: Int): String
 
   // 5 · Profile
   val profileTitle: String
@@ -289,6 +293,10 @@ object UkStrings : AppStrings {
   override fun forYourDishesCount(count: Int) =
     if (count == 1) "Для 1 вашої страви" else "Для $count ваших страв"
   override fun dishesWithIngredientTitle(name: String) = "Страви з продуктом: $name"
+  override val promoSearchHint = "Пошук продукту в акціях"
+  override val priceInLeaflet = "Ціна в газетці"
+  override val noPromosFound = "У цьому магазині немає акцій на такий продукт"
+  override fun promosShownCount(count: Int) = "Акцій на продукти: $count"
 
   override val profileTitle = "Профіль"
   override val sharedPantryTitle = "Спільна комора"
@@ -476,6 +484,10 @@ object PlStrings : AppStrings {
   override fun forYourDishesCount(count: Int) =
     if (count == 1) "Do 1 Twojego dania" else "Do $count Twoich dań"
   override fun dishesWithIngredientTitle(name: String) = "Dania ze składnikiem: $name"
+  override val promoSearchHint = "Szukaj produktu w promocjach"
+  override val priceInLeaflet = "Cena w gazetce"
+  override val noPromosFound = "Brak promocji na ten produkt w tym sklepie"
+  override fun promosShownCount(count: Int) = "Promocje na produkty: $count"
 
   override val profileTitle = "Profil"
   override val sharedPantryTitle = "Wspólna spiżarnia"

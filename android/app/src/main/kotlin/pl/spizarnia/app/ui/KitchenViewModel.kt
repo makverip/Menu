@@ -38,6 +38,9 @@ import pl.spizarnia.app.scanner.OfflineReceiptOcrEngine
 import pl.spizarnia.app.scanner.ProduceClassificationResult
 import pl.spizarnia.app.ui.i18n.stringsFor
 
+private const val KEY_PROMO_FEED_FORMAT = "promo_feed_format"
+private const val PROMO_REFRESH_INTERVAL_MS = 3L * 60 * 60 * 1000
+
 enum class AppTab {
   COOK,
   PANTRY,
@@ -200,32 +203,24 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     }
   }
 
+  /**
+   * Reading every leaflet of five stores is a few MB, so the launch-time sync reuses promos fetched in
+   * the last few hours. The refresh button always fetches.
+   */
+  private suspend fun promosNeedRefresh(): Boolean = withContext(Dispatchers.IO) {
+    val format = db.getSetting(KEY_PROMO_FEED_FORMAT, "")
+    val lastSync = db.getSetting(SpizarniaDatabase.KEY_LAST_PROMO_SYNC, "0").toLongOrNull() ?: 0L
+    format != LiveCatalogSync.PROMO_FEED_FORMAT || System.currentTimeMillis() - lastSync > PROMO_REFRESH_INTERVAL_MS
+  }
+
+  private fun markPromosSynced() {
+    db.setSetting(SpizarniaDatabase.KEY_LAST_PROMO_SYNC, System.currentTimeMillis().toString())
+    db.setSetting(KEY_PROMO_FEED_FORMAT, LiveCatalogSync.PROMO_FEED_FORMAT)
+  }
+
   private fun syncLivePromosAndRecipesSilently() {
     viewModelScope.launch {
-      _uiState.value = _uiState.value.copy(isSyncingPromos = true)
-      val livePromos = liveCatalog.fetchLivePolishPromos()
-      if (livePromos.isNotEmpty()) {
-        updateState(
-          persistBlock = { s ->
-            db.replacePromos(livePromos)
-            db.setSetting(SpizarniaDatabase.KEY_LAST_PROMO_SYNC, System.currentTimeMillis().toString())
-            db.replaceShopping(s.shoppingList)
-          }
-        ) { s ->
-          val storePromos = livePromos.filter { it.storeId == s.selectedStoreId }
-          s.copy(
-            isSyncingPromos = false,
-            promos = livePromos,
-            shoppingList = KitchenEngine.rebindShoppingPromosForStore(
-              s.shoppingList,
-              storePromos,
-              SeedCatalog.ingredients
-            )
-          )
-        }
-      } else {
-        _uiState.value = _uiState.value.copy(isSyncingPromos = false)
-      }
+      if (promosNeedRefresh()) syncLivePromosSilently()
 
       val liveMeals = liveCatalog.fetchLiveMealDbRecipes()
       if (liveMeals.isNotEmpty()) {
@@ -268,6 +263,33 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     }
   }
 
+  private suspend fun syncLivePromosSilently() {
+    _uiState.value = _uiState.value.copy(isSyncingPromos = true)
+    val livePromos = liveCatalog.fetchLivePolishPromos()
+    if (livePromos.isNotEmpty()) {
+      updateState(
+        persistBlock = { s ->
+          db.replacePromos(livePromos)
+          markPromosSynced()
+          db.replaceShopping(s.shoppingList)
+        }
+      ) { s ->
+        val storePromos = livePromos.filter { it.storeId == s.selectedStoreId }
+        s.copy(
+          isSyncingPromos = false,
+          promos = livePromos,
+          shoppingList = KitchenEngine.rebindShoppingPromosForStore(
+            s.shoppingList,
+            storePromos,
+            SeedCatalog.ingredients
+          )
+        )
+      }
+    } else {
+      _uiState.value = _uiState.value.copy(isSyncingPromos = false)
+    }
+  }
+
   fun refreshLivePromosExplicit() {
     viewModelScope.launch {
       _uiState.value = _uiState.value.copy(isSyncingPromos = true)
@@ -276,6 +298,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         updateState(
           persistBlock = { s ->
             db.replacePromos(livePromos)
+            markPromosSynced()
             db.replaceShopping(s.shoppingList)
           }
         ) { s ->
@@ -356,12 +379,13 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       val promosSorted = storePromos
         .map { p ->
           val usage = KitchenEngine.countRecipesUsingIngredient(p.ingredientId, base.recipes)
-          val inCart = p.id in shoppingPromoIds || p.ingredientId in shoppingIngIds
+          val inCart = p.id in shoppingPromoIds || (p.ingredientId.isNotBlank() && p.ingredientId in shoppingIngIds)
           PromoWithUsage(p, usage, inCart)
         }
         .sortedWith(
           compareByDescending<PromoWithUsage> { it.recipeUsageCount > 0 }
             .thenByDescending { it.recipeUsageCount }
+            .thenByDescending { it.promo.hasPrice }
             .thenByDescending { it.promo.discountPercent }
         )
 
@@ -1343,8 +1367,10 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   fun togglePromoInShopping(promo: StorePromo) {
     val snap = _uiState.value
+    // Promos for products outside the recipe catalog have a blank ingredientId; match those by promo id only.
+    val promoIngredientId = promo.ingredientId.ifBlank { null }
     val existing = snap.shoppingList.firstOrNull {
-      !it.isChecked && (it.attachedPromoId == promo.id || it.ingredientId == promo.ingredientId)
+      !it.isChecked && (it.attachedPromoId == promo.id || (promoIngredientId != null && it.ingredientId == promoIngredientId))
     }
     if (existing != null) {
       deleteShoppingItem(existing.id)
@@ -1354,7 +1380,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     val canonical = SeedCatalog.ingredients.firstOrNull { it.id == promo.ingredientId }
     val incoming = ShoppingItem(
       id = "shop-${UUID.randomUUID()}",
-      ingredientId = promo.ingredientId,
+      ingredientId = promoIngredientId,
       namePl = promo.productTitlePl.ifBlank { canonical?.namePl.orEmpty() },
       nameUk = promo.productTitleUk.ifBlank { canonical?.nameUk.orEmpty() },
       neededQty = promo.packQty,
