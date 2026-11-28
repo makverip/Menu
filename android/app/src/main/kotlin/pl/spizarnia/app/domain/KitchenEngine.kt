@@ -441,6 +441,66 @@ object KitchenEngine {
     return mutable
   }
 
+  fun findActiveShoppingMatch(
+    shopping: List<ShoppingItem>,
+    ingredientId: String?,
+    namePl: String,
+    nameUk: String
+  ): ShoppingItem? {
+    val active = shopping.filter { !it.isChecked }
+    if (!ingredientId.isNullOrBlank()) {
+      active.firstOrNull { it.ingredientId == ingredientId }?.let { return it }
+    }
+    val targetPl = cleanToken(namePl)
+    val targetUk = cleanToken(nameUk)
+    return active.firstOrNull { item ->
+      val sPl = cleanToken(item.namePl)
+      val sUk = cleanToken(item.nameUk)
+      (targetPl.isNotEmpty() && (sPl == targetPl || sUk == targetPl)) ||
+        (targetUk.isNotEmpty() && (sPl == targetUk || sUk == targetUk))
+    }
+  }
+
+  /**
+   * Ensures [incoming] is present in [shopping] with at least [incoming.neededQty],
+   * without duplicating or summing if the user already added it from the recipe screen.
+   */
+  fun ensureIngredientInShopping(
+    shopping: List<ShoppingItem>,
+    incoming: ShoppingItem,
+    storePromos: List<StorePromo>,
+    catalog: List<CanonicalIngredient>
+  ): Pair<List<ShoppingItem>, Boolean> {
+    val existing = findActiveShoppingMatch(
+      shopping = shopping,
+      ingredientId = incoming.ingredientId,
+      namePl = incoming.namePl,
+      nameUk = incoming.nameUk
+    )
+    if (existing == null) {
+      val next = shopping + attachPromoAndPackSize(incoming, storePromos, catalog)
+      return next to true
+    }
+
+    if (areUnitsCompatible(existing.unit, incoming.unit)) {
+      val existingBase = toBaseUnit(existing.neededQty, existing.unit)
+      val incomingBase = toBaseUnit(incoming.neededQty, incoming.unit)
+      if (incomingBase > existingBase) {
+        val toppedUp = attachPromoAndPackSize(
+          existing.copy(
+            neededQty = fromBaseUnit(incomingBase, existing.unit),
+            updatedAt = System.currentTimeMillis()
+          ),
+          storePromos,
+          catalog
+        )
+        val next = shopping.map { if (it.id == existing.id) toppedUp else it }
+        return next to true
+      }
+    }
+    return shopping to false
+  }
+
   fun rebindShoppingPromosForStore(
     shopping: List<ShoppingItem>,
     storePromos: List<StorePromo>,
@@ -543,8 +603,14 @@ object KitchenEngine {
           unitCode = detail.recipeIngredient.unitCode,
           aisleId = canonical?.aisle?.id ?: AisleCategory.PANTRY_SPICES.id
         )
-        nextShopping = mergeIntoShopping(nextShopping, incoming, storePromos, catalog)
-        addedToShopping++
+        val (updatedShopping, wasAdded) = ensureIngredientInShopping(
+          nextShopping,
+          incoming,
+          storePromos,
+          catalog
+        )
+        nextShopping = updatedShopping
+        if (wasAdded) addedToShopping++
       }
     }
 

@@ -127,4 +127,43 @@ class KitchenEngineTest {
     val mushroomRecipeCount = KitchenEngine.countRecipesUsingIngredient("mushrooms", SeedCatalog.defaultRecipes)
     assertTrue(mushroomRecipeCount >= 2)
   }
+
+  @Test
+  fun `ensureIngredientInShopping avoids duplicates and tops up smaller quantities`() {
+    val biedronkaPromos = SeedCatalog.defaultPromos.filter { it.storeId == "biedronka" }
+    val onion1 = ShoppingItem("s1", "onion", "Cebula", "Цибуля", 1.0, "pcs", AisleCategory.VEG_FRUIT.id)
+
+    val (listAfterFirst, addedFirst) = KitchenEngine.ensureIngredientInShopping(
+      emptyList(),
+      onion1,
+      biedronkaPromos,
+      SeedCatalog.ingredients
+    )
+    assertTrue(addedFirst)
+    assertEquals(1, listAfterFirst.size)
+    assertNotNull(KitchenEngine.findActiveShoppingMatch(listAfterFirst, "onion", "Cebula", "Цибуля"))
+
+    // Calling again with same quantity should be a no-op (no duplicate, no doubling)
+    val (listAfterSecond, addedSecond) = KitchenEngine.ensureIngredientInShopping(
+      listAfterFirst,
+      onion1,
+      biedronkaPromos,
+      SeedCatalog.ingredients
+    )
+    assertTrue(!addedSecond)
+    assertEquals(1, listAfterSecond.size)
+    assertEquals(1.0, listAfterSecond.first().neededQty, 0.01)
+
+    // Calling with larger neededQty (e.g., user increased recipe servings to need 3 pcs) tops up to 3.0, not 4.0
+    val onion3 = onion1.copy(id = "s2", neededQty = 3.0)
+    val (listAfterTopUp, addedTopUp) = KitchenEngine.ensureIngredientInShopping(
+      listAfterSecond,
+      onion3,
+      biedronkaPromos,
+      SeedCatalog.ingredients
+    )
+    assertTrue(addedTopUp)
+    assertEquals(1, listAfterTopUp.size)
+    assertEquals(3.0, listAfterTopUp.first().neededQty, 0.01)
+  }
 }

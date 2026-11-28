@@ -1,6 +1,7 @@
 package pl.spizarnia.app.ui.screens
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -16,7 +17,9 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
@@ -25,6 +28,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.model.*
+import pl.spizarnia.app.ui.AppTab
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.RecipeSegment
@@ -389,6 +393,7 @@ fun RecipeDetailScreen(
 ) {
   val lang = state.language
   val str = stringsFor(lang)
+  val haptics = LocalHapticFeedback.current
   val servings = state.openedRecipeServings
   val eval = remember(recipe, state.pantry, state.selectedStorePromos, servings) {
     KitchenEngine.evaluateRecipe(recipe, state.pantry, state.selectedStorePromos, servings)
@@ -569,11 +574,30 @@ fun RecipeDetailScreen(
           )
           eval.details.forEachIndexed { idx, detail ->
             val isAvailable = detail.missingQty <= 0.0
+            val inShopping = !isAvailable && KitchenEngine.findActiveShoppingMatch(
+              shopping = state.shoppingList,
+              ingredientId = detail.recipeIngredient.ingredientId,
+              namePl = detail.recipeIngredient.namePl,
+              nameUk = detail.recipeIngredient.nameUk
+            ) != null
+            val ingName = detail.recipeIngredient.displayName(lang)
+
             Row(
               modifier = Modifier
                 .fillMaxWidth()
-                .heightIn(min = 46.dp)
-                .padding(vertical = 8.dp),
+                .heightIn(min = 50.dp)
+                .clip(RoundedCornerShape(10.dp))
+                .then(
+                  if (!isAvailable) {
+                    Modifier.clickable {
+                      haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                      vm.toggleRecipeIngredientInShopping(detail)
+                    }
+                  } else {
+                    Modifier
+                  }
+                )
+                .padding(vertical = 7.dp),
               horizontalArrangement = Arrangement.SpaceBetween,
               verticalAlignment = Alignment.CenterVertically
             ) {
@@ -582,22 +606,62 @@ fun RecipeDetailScreen(
                 horizontalArrangement = Arrangement.spacedBy(10.dp),
                 verticalAlignment = Alignment.CenterVertically
               ) {
-                Icon(
-                  imageVector = if (isAvailable) SpizarniaIcons.Check else SpizarniaIcons.Plus,
-                  contentDescription = null,
-                  tint = if (isAvailable) AccentGreen else TextTertiary,
-                  modifier = Modifier.size(18.dp)
-                )
-                Column {
+                if (isAvailable) {
+                  Box(
+                    modifier = Modifier.size(34.dp),
+                    contentAlignment = Alignment.Center
+                  ) {
+                    Icon(
+                      imageVector = SpizarniaIcons.Check,
+                      contentDescription = null,
+                      tint = AccentGreen,
+                      modifier = Modifier.size(18.dp)
+                    )
+                  }
+                } else {
+                  Box(
+                    modifier = Modifier
+                      .size(34.dp)
+                      .clip(RoundedCornerShape(10.dp))
+                      .background(if (inShopping) SoftGreenBg else BgInput)
+                      .border(
+                        width = 1.dp,
+                        color = if (inShopping) AccentGreen.copy(alpha = 0.45f) else LineRegular,
+                        shape = RoundedCornerShape(10.dp)
+                      ),
+                    contentAlignment = Alignment.Center
+                  ) {
+                    Icon(
+                      imageVector = if (inShopping) SpizarniaIcons.Check else SpizarniaIcons.Plus,
+                      contentDescription = if (inShopping) {
+                        str.removeIngredientFromListContentDesc(ingName)
+                      } else {
+                        str.addIngredientToListContentDesc(ingName)
+                      },
+                      tint = if (inShopping) AccentGreen else TextPrimary,
+                      modifier = Modifier.size(17.dp)
+                    )
+                  }
+                }
+                Column(modifier = Modifier.padding(end = 8.dp)) {
                   Text(
-                    text = detail.recipeIngredient.displayName(lang),
+                    text = ingName,
                     style = MaterialTheme.typography.bodyLarge,
-                    color = if (isAvailable) TextPrimary else TextSecondary
+                    color = if (isAvailable || inShopping) TextPrimary else TextSecondary
                   )
                   val promo = detail.bestPromo
-                  if (!isAvailable && promo != null) {
+                  val subLine = when {
+                    !isAvailable && inShopping && promo != null ->
+                      "${str.inShoppingBadge} · ${state.selectedStore.name}: ${KitchenEngine.formatPln(promo.promoPrice)}"
+                    !isAvailable && inShopping ->
+                      str.inShoppingBadge
+                    !isAvailable && promo != null ->
+                      "${state.selectedStore.name}: ${KitchenEngine.formatPln(promo.promoPrice)}"
+                    else -> null
+                  }
+                  if (subLine != null) {
                     Text(
-                      text = "${state.selectedStore.name}: ${KitchenEngine.formatPln(promo.promoPrice)}",
+                      text = subLine,
                       fontFamily = InterFamily,
                       fontSize = 12.sp,
                       fontWeight = FontWeight.SemiBold,
@@ -629,12 +693,52 @@ fun RecipeDetailScreen(
 
         // Secondary action if missing ingredients exist
         if (eval.missingCount > 0) {
-          SecondaryGrayButton(
-            text = str.addMissingToListBtn(eval.missingCount),
-            leadingIcon = SpizarniaIcons.Plus,
-            onClick = { vm.addMissingFromRecipeToShopping(recipe, servings) },
-            modifier = Modifier.fillMaxWidth()
-          )
+          val remainingMissingCount = eval.details.count { d ->
+            d.missingQty > 0.0 && KitchenEngine.findActiveShoppingMatch(
+              shopping = state.shoppingList,
+              ingredientId = d.recipeIngredient.ingredientId,
+              namePl = d.recipeIngredient.namePl,
+              nameUk = d.recipeIngredient.nameUk
+            ) == null
+          }
+          if (remainingMissingCount > 0) {
+            SecondaryGrayButton(
+              text = str.addMissingToListBtn(remainingMissingCount),
+              leadingIcon = SpizarniaIcons.Plus,
+              onClick = { vm.addMissingFromRecipeToShopping(recipe, servings) },
+              modifier = Modifier.fillMaxWidth()
+            )
+          } else {
+            Row(
+              modifier = Modifier
+                .fillMaxWidth()
+                .height(52.dp)
+                .clip(RoundedCornerShape(14.dp))
+                .background(SoftGreenBg)
+                .border(1.dp, AccentGreen.copy(alpha = 0.35f), RoundedCornerShape(14.dp))
+                .clickable { vm.selectTab(AppTab.SHOPPING) }
+                .padding(horizontal = 16.dp),
+              horizontalArrangement = Arrangement.Center,
+              verticalAlignment = Alignment.CenterVertically
+            ) {
+              Icon(
+                imageVector = SpizarniaIcons.Check,
+                contentDescription = null,
+                tint = SoftGreenText,
+                modifier = Modifier.size(18.dp)
+              )
+              Spacer(Modifier.width(6.dp))
+              Text(
+                text = str.allMissingInListBtn(eval.missingCount),
+                fontFamily = InterFamily,
+                fontWeight = FontWeight.SemiBold,
+                fontSize = 15.sp,
+                color = SoftGreenText,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+              )
+            }
+          }
         }
 
         if (recipe.isCustom) {

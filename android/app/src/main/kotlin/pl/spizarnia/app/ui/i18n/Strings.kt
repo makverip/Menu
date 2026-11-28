@@ -42,6 +42,10 @@ interface AppStrings {
   val startCookingBtn: String
   val deductsAfterCookingHint: String
   fun addMissingToListBtn(count: Int): String
+  fun allMissingInListBtn(count: Int): String
+  val inShoppingBadge: String
+  fun addIngredientToListContentDesc(name: String): String
+  fun removeIngredientFromListContentDesc(name: String): String
   val cookingNowTitle: String
   fun stepProgress(current: Int, total: Int): String
   val nextStepBtn: String
@@ -65,6 +69,9 @@ interface AppStrings {
   val deleteBtn: String
   val cancelBtn: String
   val emptyPantryHint: String
+  fun incrementQtyContentDesc(name: String): String
+  fun toastPantryDeleted(name: String): String
+  val undoBtn: String
 
   // 3 · Shopping & In-Store Mode
   val shoppingTitle: String
@@ -229,6 +236,10 @@ object UkStrings : AppStrings {
   override val startCookingBtn = "Почати готувати"
   override val deductsAfterCookingHint = "Після приготування продукти спишуться з комори"
   override fun addMissingToListBtn(count: Int) = "Докупити у список · $count"
+  override fun allMissingInListBtn(count: Int) = "У списку покупок · $count"
+  override val inShoppingBadge = "У списку"
+  override fun addIngredientToListContentDesc(name: String) = "Додати у список: $name"
+  override fun removeIngredientFromListContentDesc(name: String) = "Прибрати зі списку: $name"
   override val cookingNowTitle = "Готую зараз"
   override fun stepProgress(current: Int, total: Int) = "Крок $current з $total"
   override val nextStepBtn = "Наступний крок"
@@ -251,6 +262,9 @@ object UkStrings : AppStrings {
   override val deleteBtn = "Видалити"
   override val cancelBtn = "Скасувати"
   override val emptyPantryHint = "Додайте продукти через поле зверху або відскануйте чек чи штрихкод."
+  override fun incrementQtyContentDesc(name: String) = "Додати кількість: $name"
+  override fun toastPantryDeleted(name: String) = "Видалено: $name"
+  override val undoBtn = "Повернути"
 
   override val shoppingTitle = "Список"
   override val estimatedTotalLabel = "Орієнтовно"
@@ -409,6 +423,10 @@ object PlStrings : AppStrings {
   override val startCookingBtn = "Zacznij gotować"
   override val deductsAfterCookingHint = "Po ugotowaniu składniki zostaną odjęte ze spiżarni"
   override fun addMissingToListBtn(count: Int) = "Brakujące na listę · $count"
+  override fun allMissingInListBtn(count: Int) = "Na liście zakupów · $count"
+  override val inShoppingBadge = "Na liście"
+  override fun addIngredientToListContentDesc(name: String) = "Dodaj na listę: $name"
+  override fun removeIngredientFromListContentDesc(name: String) = "Usuń z listy: $name"
   override val cookingNowTitle = "Gotuję teraz"
   override fun stepProgress(current: Int, total: Int) = "Krok $current z $total"
   override val nextStepBtn = "Następny krok"
@@ -431,6 +449,9 @@ object PlStrings : AppStrings {
   override val deleteBtn = "Usuń"
   override val cancelBtn = "Anuluj"
   override val emptyPantryHint = "Dodaj produkty powyżej albo zeskanuj paragon lub kod kreskowy."
+  override fun incrementQtyContentDesc(name: String) = "Zwiększ ilość: $name"
+  override fun toastPantryDeleted(name: String) = "Usunięto: $name"
+  override val undoBtn = "Cofnij"
 
   override val shoppingTitle = "Lista"
   override val estimatedTotalLabel = "Szacunkowo"

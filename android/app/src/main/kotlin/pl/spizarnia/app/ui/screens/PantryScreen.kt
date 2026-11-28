@@ -1,7 +1,13 @@
 package pl.spizarnia.app.ui.screens
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.Spring
+import androidx.compose.animation.core.spring
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -12,11 +18,24 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.input.pointer.util.VelocityTracker
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.roundToInt
+import kotlinx.coroutines.launch
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.model.AisleCategory
@@ -238,23 +257,13 @@ fun PantryScreen(
               modifier = Modifier.padding(bottom = 4.dp)
             )
             itemsInAisle.forEachIndexed { idx, item ->
-              Row(
-                modifier = Modifier
-                  .fillMaxWidth()
-                  .height(48.dp)
-                  .clickable { editingItem = item },
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
-              ) {
-                Text(
-                  text = item.displayName(lang),
-                  style = MaterialTheme.typography.bodyLarge,
-                  color = TextPrimary
-                )
-                Text(
-                  text = KitchenEngine.formatQty(item.quantity, item.unit, lang),
-                  style = MaterialTheme.typography.bodyMedium,
-                  color = TextSecondary
+              key(item.id) {
+                SwipeablePantryRow(
+                  item = item,
+                  lang = lang,
+                  onEdit = { editingItem = item },
+                  onIncrement = { vm.incrementPantryItem(item.id) },
+                  onSwipeDelete = { vm.deletePantryItemWithUndo(item) }
                 )
               }
               if (idx < itemsInAisle.lastIndex) {
@@ -291,11 +300,181 @@ fun PantryScreen(
       },
       onDelete = editingItem?.let { target ->
         {
-          vm.deletePantryItem(target.id)
+          vm.deletePantryItemWithUndo(target)
           editingItem = null
         }
       }
     )
+  }
+}
+
+@Composable
+private fun SwipeablePantryRow(
+  item: PantryItem,
+  lang: AppLanguage,
+  onEdit: () -> Unit,
+  onIncrement: () -> Unit,
+  onSwipeDelete: () -> Unit
+) {
+  val str = stringsFor(lang)
+  val density = LocalDensity.current
+  val haptics = LocalHapticFeedback.current
+  val scope = rememberCoroutineScope()
+
+  val dismissThresholdPx = with(density) { 104.dp.toPx() }
+  val offsetX = remember { Animatable(0f) }
+  var rowWidthPx by remember { mutableFloatStateOf(0f) }
+  var crossedThreshold by remember { mutableStateOf(false) }
+
+  val progress = (offsetX.value / dismissThresholdPx).coerceIn(0f, 1f)
+  val deleteBg = lerp(Color(0xFF2B1216), Color(0xFFD63B4B), progress)
+  val deleteFg = lerp(Color(0xFFFF7A88), PureWhite, progress)
+
+  Box(
+    modifier = Modifier
+      .fillMaxWidth()
+      .height(54.dp)
+      .onSizeChanged { rowWidthPx = it.width.toFloat() }
+      .clip(RoundedCornerShape(12.dp))
+  ) {
+    // Swipe right (Start -> End) delete background
+    if (offsetX.value > 1f) {
+      Row(
+        modifier = Modifier
+          .matchParentSize()
+          .background(deleteBg)
+          .padding(start = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+      ) {
+        Icon(
+          imageVector = SpizarniaIcons.Trash,
+          contentDescription = str.deleteBtn,
+          tint = deleteFg,
+          modifier = Modifier
+            .size(18.dp)
+            .graphicsLayer {
+              val s = 0.86f + 0.18f * progress
+              scaleX = s
+              scaleY = s
+            }
+        )
+        Text(
+          text = str.deleteBtn,
+          fontFamily = InterFamily,
+          fontSize = 13.sp,
+          fontWeight = FontWeight.SemiBold,
+          color = deleteFg
+        )
+      }
+    }
+
+    // Foreground row: tap name/qty to open edit sheet, tap '+' on right to increment
+    Row(
+      modifier = Modifier
+        .matchParentSize()
+        .offset { IntOffset(offsetX.value.roundToInt(), 0) }
+        .background(BgPrimary)
+        .pointerInput(item.id) {
+          val velocityTracker = VelocityTracker()
+          detectHorizontalDragGestures(
+            onDragStart = {
+              crossedThreshold = false
+              velocityTracker.resetTracking()
+            },
+            onHorizontalDrag = { change, dragAmount ->
+              change.consume()
+              velocityTracker.addPosition(change.uptimeMillis, change.position)
+              val next = (offsetX.value + dragAmount).coerceAtLeast(0f)
+              val nowCrossed = next >= dismissThresholdPx
+              if (nowCrossed != crossedThreshold) {
+                crossedThreshold = nowCrossed
+                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+              }
+              scope.launch { offsetX.snapTo(next) }
+            },
+            onDragCancel = {
+              crossedThreshold = false
+              scope.launch {
+                offsetX.animateTo(0f, spring(stiffness = Spring.StiffnessMediumLow))
+              }
+            },
+            onDragEnd = {
+              val velocityX = velocityTracker.calculateVelocity().x
+              val minFlingOffsetPx = dismissThresholdPx * 0.42f
+              val shouldDelete = offsetX.value >= dismissThresholdPx ||
+                (velocityX > 1100f && offsetX.value >= minFlingOffsetPx)
+              if (shouldDelete) {
+                val targetOut = if (rowWidthPx > 0f) rowWidthPx else dismissThresholdPx * 3f
+                scope.launch {
+                  offsetX.animateTo(targetOut, tween(durationMillis = 165))
+                  onSwipeDelete()
+                }
+              } else {
+                crossedThreshold = false
+                scope.launch {
+                  offsetX.animateTo(0f, spring(stiffness = Spring.StiffnessMediumLow))
+                }
+              }
+            }
+          )
+        },
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      Row(
+        modifier = Modifier
+          .weight(1f)
+          .fillMaxHeight()
+          .clickable(onClick = onEdit)
+          .padding(end = 4.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Text(
+          text = item.displayName(lang),
+          style = MaterialTheme.typography.bodyLarge,
+          color = TextPrimary,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
+          modifier = Modifier
+            .weight(1f)
+            .padding(end = 12.dp)
+        )
+        Text(
+          text = KitchenEngine.formatQty(item.quantity, item.unit, lang),
+          style = MaterialTheme.typography.bodyMedium,
+          color = TextSecondary,
+          maxLines = 1
+        )
+      }
+
+      Box(
+        modifier = Modifier
+          .fillMaxHeight()
+          .width(42.dp)
+          .clickable {
+            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+            onIncrement()
+          },
+        contentAlignment = Alignment.CenterEnd
+      ) {
+        Box(
+          modifier = Modifier
+            .size(34.dp)
+            .clip(RoundedCornerShape(10.dp))
+            .background(BgInput)
+            .border(1.dp, LineRegular, RoundedCornerShape(10.dp)),
+          contentAlignment = Alignment.Center
+        ) {
+          Icon(
+            imageVector = SpizarniaIcons.Plus,
+            contentDescription = str.incrementQtyContentDesc(item.displayName(lang)),
+            tint = TextPrimary,
+            modifier = Modifier.size(17.dp)
+          )
+        }
+      }
+    }
   }
 }
 

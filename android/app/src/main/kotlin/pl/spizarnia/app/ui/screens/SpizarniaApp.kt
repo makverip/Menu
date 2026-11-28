@@ -36,8 +36,16 @@ fun SpizarniaApp(
   val snackbarHostState = remember { SnackbarHostState() }
 
   LaunchedEffect(vm) {
-    vm.snackbarEvents.collect { msg ->
-      snackbarHostState.showSnackbar(msg, duration = SnackbarDuration.Short)
+    vm.snackbarEvents.collect { evt ->
+      snackbarHostState.currentSnackbarData?.dismiss()
+      val res = snackbarHostState.showSnackbar(
+        message = evt.text,
+        actionLabel = evt.actionLabel,
+        duration = SnackbarDuration.Short
+      )
+      if (res == SnackbarResult.ActionPerformed) {
+        evt.onAction?.invoke()
+      }
     }
   }
 
@@ -153,6 +161,7 @@ fun SpizarniaApp(
       Snackbar(
         containerColor = BgInput,
         contentColor = TextPrimary,
+        actionColor = AccentGreen,
         shape = RoundedCornerShape(14.dp),
         snackbarData = data
       )
