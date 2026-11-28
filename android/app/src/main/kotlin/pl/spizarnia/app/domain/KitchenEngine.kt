@@ -123,8 +123,9 @@ object KitchenEngine {
     storePromos: List<StorePromo>
   ): StorePromo? {
     if (ingredientId.isNullOrBlank()) return null
+    // Price-less leaflet deals can't be used for cost estimates.
     return storePromos
-      .filter { it.ingredientId == ingredientId }
+      .filter { it.ingredientId == ingredientId && it.hasPrice }
       .maxByOrNull { it.discountPercent }
   }
 
@@ -146,7 +147,7 @@ object KitchenEngine {
     storePromos: List<StorePromo>,
     catalog: List<CanonicalIngredient>
   ): Pair<Double, StorePromo?> {
-    val promo = item.attachedPromoId?.let { pid -> storePromos.firstOrNull { it.id == pid } }
+    val promo = item.attachedPromoId?.let { pid -> storePromos.firstOrNull { it.id == pid && it.hasPrice } }
       ?: bestPromoForIngredient(item.ingredientId, storePromos)
     if (promo != null) {
       val packs = packsNeededForMissing(item.neededQty, item.unit, promo)
@@ -385,7 +386,9 @@ object KitchenEngine {
     storePromos: List<StorePromo>,
     catalog: List<CanonicalIngredient>
   ): ShoppingItem {
-    val promo = bestPromoForIngredient(item.ingredientId, storePromos)
+    // A promo the user picked explicitly stays attached; it may be a product that isn't a recipe ingredient.
+    val promo = item.attachedPromoId?.let { pid -> storePromos.firstOrNull { it.id == pid } }
+      ?: bestPromoForIngredient(item.ingredientId, storePromos)
     if (promo != null) {
       val packs = packsNeededForMissing(item.neededQty, item.unit, promo)
       return item.copy(
