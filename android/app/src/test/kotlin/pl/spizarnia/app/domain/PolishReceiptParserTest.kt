@@ -58,8 +58,56 @@ class PolishReceiptParserTest {
     assertTrue("got $ids", "hard_cheese" in ids)
     assertTrue("got $ids", "banana" in ids)
     val banana = r.items.first { it.ingredientId == "banana" }
-    // 0,845 kg on a scale must not become "0.845 pcs"
-    assertTrue("unit=${banana.unitCode} qty=${banana.quantity}", banana.quantity >= 0.8)
+    // Weighed produce keeps the weight from the receipt
+    assertEquals("g", banana.unitCode)
+    assertEquals(845.0, banana.quantity, 0.001)
+    // Counted item keeps the count from the receipt, not an invented gram amount
+    val cheese = r.items.first { it.ingredientId == "hard_cheese" }
+    assertEquals("pcs", cheese.unitCode)
+    assertEquals(1.0, cheese.quantity, 0.001)
+  }
+
+  @Test
+  fun `counted items use receipt count and multi-piece packs count pieces`() {
+    val r = parse(
+      """
+      PARAGON FISKALNY
+      MASLO EXTRA 200G         2 * 7,49  14,98 C
+      JAJA ŚWIEŻE L 10SZT      1 * 9,99   9,99 C
+      POMIDORY LUZ  0,512 * 9,99  5,11 C
+      SUMA PLN 30,08
+      """
+    )
+    val butter = r.items.first { it.ingredientId == "butter" }
+    assertEquals("pcs", butter.unitCode)
+    assertEquals(2.0, butter.quantity, 0.001)
+    val eggs = r.items.first { it.ingredientId == "eggs" }
+    assertEquals("pcs", eggs.unitCode)
+    assertEquals(10.0, eggs.quantity, 0.001)
+    val tomatoes = r.items.first { it.ingredientId == "tomatoes" }
+    assertEquals("g", tomatoes.unitCode)
+    assertEquals(512.0, tomatoes.quantity, 0.001)
+  }
+
+  @Test
+  fun `ocr noise in price columns is repaired`() {
+    assertEquals("MLEKO 2 * 3,49 6,98 C", PolishReceiptParser.normalizeOcrLine("MLEKO 2 * 3 ,49 6, 98 C"))
+    assertEquals("CHLEB 1 * 0,99 0,99 A", PolishReceiptParser.normalizeOcrLine("CHLEB 1 * O,99 0,99 A"))
+    assertEquals("MASLO 1 * 1,49", PolishReceiptParser.normalizeOcrLine("MASLO 1 * l,49"))
+    // Words are left alone
+    assertEquals("SER GOUDA PL", PolishReceiptParser.normalizeOcrLine("SER GOUDA PL"))
+
+    val r = parse(
+      """
+      PARAGON FISKALNY
+      MLEKO UHT 3,2% 1L   2 * 3 ,49   6,98 C
+      SUMA PLN 6,98
+      """
+    )
+    val milk = r.items.single()
+    assertEquals("milk", milk.ingredientId)
+    assertEquals(2.0, milk.quantity, 0.001)
+    assertEquals(6.98, milk.lineTotalPln!!, 0.001)
   }
 
   @Test

@@ -3,6 +3,14 @@ package pl.spizarnia.app.data
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
 import java.io.File
+import java.net.HttpURLConnection
+import java.net.URL
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.contentOrNull
+import kotlinx.serialization.json.jsonArray
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import pl.spizarnia.app.domain.PolishReceiptParser
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.AppLanguage
@@ -36,6 +44,9 @@ class OpenFoodFactsRepository(
   private fun ensureBundledDb(): SQLiteDatabase? = synchronized(lock) {
     bundledDb?.takeIf { it.isOpen }?.let { return it }
     val targetFile = File(context.filesDir, LOCAL_DB_FILENAME)
+    // Drop copies of older bundled extracts so an app update ships the new database
+    context.filesDir.listFiles { f -> f.name.startsWith("off_poland_ean") && f.name != LOCAL_DB_FILENAME }
+      ?.forEach { runCatching { it.delete() } }
     if (!targetFile.exists() || targetFile.length() < 4096L) {
       val tmpFile = File(context.filesDir, "$LOCAL_DB_FILENAME.tmp")
       val copied = runCatching {
@@ -93,7 +104,8 @@ class OpenFoodFactsRepository(
             val canonical = if (!ingIdDb.isNullOrBlank()) {
               SeedCatalog.ingredients.firstOrNull { it.id == ingIdDb }
             } else {
-              PolishReceiptParser.matchProductToCatalog(namePlRaw, SeedCatalog.ingredients).canonical
+              PolishReceiptParser.matchProductToCatalog(namePlRaw, SeedCatalog.ingredients)
+                .takeIf { it.confidence >= STRICT_NAME_MATCH }?.canonical
             }
 
             val finalNameUk = if (canonical != null) {
@@ -123,7 +135,104 @@ class OpenFoodFactsRepository(
       if (row != null) return row
     }
 
+    // 3. Online fallback: Open Food Facts product API, only when the bundled extract has no match.
+    //    The result is cached locally so the same product works offline next time.
+    for (code in candidateCodes) {
+      val online = fetchOnline(code) ?: continue
+      runCatching {
+        appDb.saveUserEanProduct(
+          ean = clean,
+          ingredientId = online.ingredientId,
+          namePl = online.namePl,
+          nameUk = online.nameUk,
+          quantity = online.quantity,
+          unitCode = online.unitCode,
+          aisleId = online.aisleId
+        )
+      }
+      return online.copy(ean = clean)
+    }
+
     return null
+  }
+
+  private fun fetchOnline(code: String): EanProductResult? = runCatching {
+    val conn = (URL("$OFF_PRODUCT_URL$code.json?fields=$OFF_FIELDS").openConnection() as HttpURLConnection).apply {
+      connectTimeout = 4000
+      readTimeout = 5000
+      setRequestProperty("User-Agent", OFF_USER_AGENT)
+      setRequestProperty("Accept", "application/json")
+    }
+    try {
+      if (conn.responseCode != 200) return@runCatching null
+      val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+      val root = json.parseToJsonElement(body).jsonObject
+      val product = root["product"]?.jsonObject ?: return@runCatching null
+      productFromOff(code, product)
+    } finally {
+      conn.disconnect()
+    }
+  }.getOrNull()
+
+  private fun productFromOff(code: String, p: JsonObject): EanProductResult? {
+    fun str(key: String) = p[key]?.jsonPrimitive?.contentOrNull?.trim().orEmpty()
+    val name = str("product_name_pl").ifBlank { str("product_name") }.ifBlank { str("generic_name_pl") }
+      .replace(Regex("\\s+"), " ")
+    if (name.length < 2) return null
+    val brand = str("brands").substringBefore(',').trim()
+    val tags = p["categories_tags"]?.jsonArray?.mapNotNull { it.jsonPrimitive.contentOrNull }.orEmpty().toSet()
+    val ingredientId = categoryMap().ingredientFor(tags)
+      ?: PolishReceiptParser.matchProductToCatalog(name, SeedCatalog.ingredients)
+        .takeIf { it.confidence >= STRICT_NAME_MATCH }?.canonical?.id
+    val canonical = SeedCatalog.ingredients.firstOrNull { it.id == ingredientId }
+    val (qty, unit) = parseOffQuantity(str("quantity"))
+    val displayName = if (brand.isNotBlank() && !name.contains(brand, ignoreCase = true)) "$name ($brand)" else name
+    return EanProductResult(
+      ean = code,
+      ingredientId = canonical?.id,
+      namePl = displayName,
+      nameUk = canonical?.let { c -> if (brand.isNotBlank()) "${c.nameUk} ($brand)" else c.nameUk } ?: displayName,
+      brand = brand,
+      quantity = if (qty > 0.0) qty else (canonical?.typicalPackQty ?: 1.0),
+      unitCode = unit ?: canonical?.defaultUnit?.id ?: UnitCode.PCS.id,
+      aisleId = canonical?.aisle?.id ?: categoryMap().aisleFor(tags),
+      fromOpenFoodFacts = true
+    )
+  }
+
+  private class CategoryMap(
+    val rules: List<Triple<String, Set<String>, Set<String>>>,
+    val aisles: List<Pair<String, Set<String>>>
+  ) {
+    fun ingredientFor(tags: Set<String>): String? =
+      rules.firstOrNull { (_, any, none) -> tags.any { it in any } && tags.none { it in none } }?.first
+
+    fun aisleFor(tags: Set<String>): String =
+      aisles.firstOrNull { (_, any) -> tags.any { it in any } }?.first ?: AisleCategory.PANTRY_SPICES.id
+  }
+
+  @Volatile private var categoryMapCache: CategoryMap? = null
+
+  private fun categoryMap(): CategoryMap {
+    categoryMapCache?.let { return it }
+    val parsed = runCatching {
+      val root = json.parseToJsonElement(
+        context.assets.open(CATEGORY_MAP_ASSET).bufferedReader(Charsets.UTF_8).use { it.readText() }
+      ).jsonObject
+      fun set(o: JsonObject, k: String) = o[k]?.jsonArray?.map { it.jsonPrimitive.content }.orEmpty().toSet()
+      CategoryMap(
+        rules = root["rules"]!!.jsonArray.map { r ->
+          val o = r.jsonObject
+          Triple(o["id"]!!.jsonPrimitive.content, set(o, "any"), set(o, "none"))
+        },
+        aisles = root["aisles"]!!.jsonArray.map { r ->
+          val o = r.jsonObject
+          o["aisle"]!!.jsonPrimitive.content to set(o, "any")
+        }
+      )
+    }.getOrDefault(CategoryMap(emptyList(), emptyList()))
+    categoryMapCache = parsed
+    return parsed
   }
 
   fun bundledRecordCount(): Int {
@@ -142,9 +251,37 @@ class OpenFoodFactsRepository(
     }
   }
 
+  private val json = Json { ignoreUnknownKeys = true }
+
   companion object {
     const val ASSET_DB_NAME = "off_poland_ean.db"
-    private const val LOCAL_DB_FILENAME = "off_poland_ean_v2.db"
+    // Bump when the bundled extract is rebuilt so devices replace their copy
+    private const val LOCAL_DB_FILENAME = "off_poland_ean_v3.db"
+    private const val CATEGORY_MAP_ASSET = "off_category_map.json"
+    private const val STRICT_NAME_MATCH = 0.85
+
+    private const val OFF_PRODUCT_URL = "https://world.openfoodfacts.org/api/v2/product/"
+    private const val OFF_FIELDS = "product_name,product_name_pl,generic_name_pl,brands,quantity,categories_tags"
+    private const val OFF_USER_AGENT = "Spizarnia-Android/1.0 (pantry app; Open Food Facts ODbL)"
+
+    private val offQtyRx = Regex(
+      """(?:(\d+)\s*[x×*]\s*)?(\d+(?:[.,]\d+)?)\s*(kg|g|gr|ml|cl|l|szt|pcs|sztuk)\b""",
+      RegexOption.IGNORE_CASE
+    )
+
+    /** "500 g" -> 500 g, "1,5 l" -> 1500 ml, "10 szt" -> 10 pcs. Mirrors tools/build_off_poland_db.py. */
+    fun parseOffQuantity(raw: String): Pair<Double, String?> {
+      val m = offQtyRx.find(raw) ?: return 0.0 to null
+      val num = m.groupValues[2].replace(',', '.').toDoubleOrNull() ?: return 0.0 to null
+      return when (m.groupValues[3].lowercase()) {
+        "kg" -> num * 1000.0 to UnitCode.GRAM.id
+        "g", "gr" -> num to UnitCode.GRAM.id
+        "l" -> num * 1000.0 to UnitCode.MILLILITER.id
+        "cl" -> num * 10.0 to UnitCode.MILLILITER.id
+        "ml" -> num to UnitCode.MILLILITER.id
+        else -> num to UnitCode.PCS.id
+      }
+    }
 
     const val ODBL_SOURCE_URL = "https://pl.openfoodfacts.org"
     const val ODBL_LICENSE_NAME = "Open Database License (ODbL 1.0)"

@@ -227,14 +227,6 @@ fun PantryScreen(
             style = MaterialTheme.typography.bodyMedium,
             color = TextSecondary
           )
-          if (state.pantry.isEmpty()) {
-            SecondaryGrayButton(
-              text = str.fillBasicsCta,
-              leadingIcon = SpizarniaIcons.Plus,
-              onClick = vm::applyAllBasicPacks,
-              modifier = Modifier.fillMaxWidth()
-            )
-          }
         }
       }
     } else {

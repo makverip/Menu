@@ -1,43 +1,28 @@
 {
-  "model": "EfficientNet-Lite0-int8-Polish-Produce",
-  "license": "Apache-2.0",
-  "input_size": 224,
-  "num_classes": 52,
-  "val_top1_accuracy": 0.8144,
-  "val_top3_accuracy": 0.9341,
+  "embedder": "MediaPipe image_embedder MobileNetV3-Large float32 (Apache-2.0), input 224x224 RGB in [0,1]",
+  "head": "MLP 1280-512-34 (ReLU) on L2-normalised embeddings, file format SPH2",
+  "training_data": "GroceryStoreDataset (MIT) + Wikimedia Commons thumbnails, with bad-camera augmentation",
   "classes": [
     "apples",
     "avocado",
-    "bacon_ham",
     "banana",
     "beetroot",
     "bell_pepper",
     "berries",
-    "bread",
     "broccoli",
-    "buckwheat",
-    "butter",
     "cabbage",
     "carrot",
     "cauliflower",
-    "chicken_fillet",
-    "coffee",
     "corn",
     "cucumber",
-    "eggs",
     "garlic",
     "ginger",
     "grapes",
-    "hard_cheese",
     "herbs",
-    "juice",
-    "kefir",
     "kiwi",
     "lemon",
     "lettuce",
     "mandarin",
-    "milk",
-    "mozzarella",
     "mushrooms",
     "onion",
     "orange",
@@ -48,15 +33,19 @@
     "potatoes",
     "pumpkin",
     "radish",
-    "rice",
-    "rolls",
-    "sausage",
-    "sour_cream",
     "spinach",
     "tomatoes",
-    "twarog",
     "watermelon",
-    "yogurt",
     "zucchini"
-  ]
+  ],
+  "eval": {
+    "GroceryStoreDataset_test_bad_camera": {
+      "top1": 0.742,
+      "top3": 0.911
+    },
+    "GroceryStoreDataset_test_clean": {
+      "top1": 0.832,
+      "top3": 0.973
+    }
+  }
 }

@@ -4,7 +4,6 @@ import java.text.Normalizer
 import java.util.UUID
 import kotlin.math.max
 import kotlin.math.min
-import kotlin.math.roundToInt
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.CanonicalIngredient
 import pl.spizarnia.app.model.UnitCode
@@ -200,26 +199,6 @@ object PolishReceiptParser {
     "juice" to listOf("sok jablk", "sok pomaran", "sok 100", "sok tymbark", "sok hortex", "sok riviva")
   )
 
-  // Average piece weight in grams for Polish LUZ (weighted) produce whose canonical defaultUnit is PCS
-  private val avgPieceGramsById: Map<String, Double> = mapOf(
-    "banana" to 165.0,
-    "apples" to 180.0,
-    "pear" to 175.0,
-    "tomatoes" to 150.0,
-    "cucumber" to 210.0,
-    "bell_pepper" to 185.0,
-    "onion" to 110.0,
-    "carrot" to 105.0,
-    "beetroot" to 170.0,
-    "garlic" to 55.0,
-    "zucchini" to 280.0,
-    "lemon" to 120.0,
-    "orange" to 210.0,
-    "peach" to 150.0,
-    "avocado" to 180.0,
-    "kiwi" to 85.0
-  )
-
   private val headerMarkerRx = Regex(
     """PARAG[O0]N\s+F[I1L]SKALNY|^\s*F[I1L]SKALNY\s*$""",
     RegexOption.IGNORE_CASE
@@ -401,7 +380,7 @@ object PolishReceiptParser {
     catalog: List<CanonicalIngredient>,
     userDictionary: Map<String, LearnedReceiptMapping> = emptyMap()
   ): ParsedPolishReceipt {
-    val allLines = rawText.lines().map { it.trim() }.filter { it.isNotBlank() }
+    val allLines = rawText.lines().map { normalizeOcrLine(it.trim()) }.filter { it.isNotBlank() }
     if (allLines.isEmpty()) {
       return ParsedPolishReceipt(detectedStoreId = null, items = emptyList(), totalPln = null)
     }
@@ -566,6 +545,31 @@ object PolishReceiptParser {
     )
   }
 
+  private val splitDecimalRx = Regex("""(?<=\d)\s*([.,])\s+(?=\d{2}(?!\d))|(?<=\d)\s+([.,])\s*(?=\d{2}(?!\d))""")
+  private val noisyNumberRx = Regex("""(?<![A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż])[0-9OoIlS]{1,4}[.,][0-9OoIlS]{2,3}(?![A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż])""")
+
+  /**
+   * Repairs typical OCR damage in price/quantity columns of crumpled or low-contrast receipts:
+   * "3 ,49" / "3, 49" -> "3,49" and look-alike letters inside numbers ("O,99" -> "0,99", "l,49" -> "1,49").
+   */
+  fun normalizeOcrLine(line: String): String {
+    if (line.isEmpty()) return line
+    var out = splitDecimalRx.replace(line) { m -> m.groupValues[1].ifEmpty { m.groupValues[2] } }
+    out = noisyNumberRx.replace(out) { m ->
+      val token = m.value
+      if (token.none { it.isDigit() }) token
+      else token.map {
+        when (it) {
+          'O', 'o' -> '0'
+          'I', 'l' -> '1'
+          'S' -> '5'
+          else -> it
+        }
+      }.joinToString("")
+    }
+    return out
+  }
+
   private fun stripTrailingVat(s: String): String =
     s.trim().replace(Regex("""\s+[A-G]$"""), "").trim()
 
@@ -724,36 +728,32 @@ object PolishReceiptParser {
     val finalUnit: UnitCode
 
     when {
+      // Sold by weight ("0,456 kg x 6,99"): keep the weighed amount in grams
       raw.isWeightedKg -> {
-        val grams = KitchenEngine.roundQty(raw.receiptMultiplier * 1000.0)
-        val targetUnit = learned?.let { UnitCode.fromAny(it.unitCode) } ?: canonical?.defaultUnit
-        if (targetUnit == UnitCode.PCS && canonical != null && canonical.id in avgPieceGramsById) {
-          val avgG = avgPieceGramsById.getValue(canonical.id)
-          finalQty = max(1, (grams / avgG).roundToInt()).toDouble()
-          finalUnit = UnitCode.PCS
-        } else {
-          finalQty = grams
-          finalUnit = UnitCode.GRAM
-        }
-      }
-      embeddedPack != null -> {
-        val (packAmt, packUnit) = embeddedPack
-        finalQty = KitchenEngine.roundQty(packAmt * raw.receiptMultiplier)
-        finalUnit = packUnit
-      }
-      learned != null -> {
-        val u = UnitCode.fromAny(learned.unitCode)
-        val basePack = canonical?.typicalPackQty ?: 1.0
-        finalQty = KitchenEngine.roundQty(basePack * raw.receiptMultiplier)
-        finalUnit = u
-      }
-      canonical != null -> {
-        finalQty = KitchenEngine.roundQty(canonical.typicalPackQty * raw.receiptMultiplier)
-        finalUnit = canonical.defaultUnit
+        finalQty = KitchenEngine.roundQty(raw.receiptMultiplier * 1000.0)
+        finalUnit = UnitCode.GRAM
       }
       else -> {
-        finalQty = KitchenEngine.roundQty(raw.receiptMultiplier.coerceAtLeast(1.0))
-        finalUnit = UnitCode.PCS
+        // Sold by count ("2 x 3,49"): the receipt's quantity column is the truth.
+        val count = KitchenEngine.roundQty(raw.receiptMultiplier.coerceAtLeast(1.0))
+        val learnedUnit = learned?.let { UnitCode.fromAny(it.unitCode) }
+        when {
+          // User previously chose a weight/volume unit for this product and the pack size is printed
+          learnedUnit != null && learnedUnit != UnitCode.PCS && embeddedPack != null &&
+            KitchenEngine.areUnitsCompatible(learnedUnit, embeddedPack.second) -> {
+            finalQty = KitchenEngine.roundQty(embeddedPack.first * count)
+            finalUnit = embeddedPack.second
+          }
+          // Multi-piece packs such as "JAJA L 10SZT": count the pieces inside
+          embeddedPack != null && embeddedPack.second == UnitCode.PCS -> {
+            finalQty = KitchenEngine.roundQty(embeddedPack.first * count)
+            finalUnit = UnitCode.PCS
+          }
+          else -> {
+            finalQty = count
+            finalUnit = UnitCode.PCS
+          }
+        }
       }
     }
 

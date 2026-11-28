@@ -14,7 +14,6 @@ interface AppStrings {
   val onboardingSubtitle: String
   val onboardingLangLabel: String
   val onboardingStoreLabel: String
-  val onboardingBasicsLabel: String
   val onboardingStartBtn: String
 
   // 1 · Cook
@@ -33,7 +32,7 @@ interface AppStrings {
   fun servingsShort(count: Int): String
   val emptyPantryTitle: String
   val emptyPantryBody: String
-  val fillBasicsCta: String
+  val scanReceiptCta: String
   val goToPantryCta: String
   val noRecipesFound: String
 
@@ -160,9 +159,9 @@ interface AppStrings {
   val photoProduceHint: String
   fun photoTop3Title(ms: Long): String
   val photoTapCorrectHint: String
+  val photoOtherProduct: String
 
   // Toasts
-  val toastBasicsAdded: String
   fun toastAddedToShopping(count: Int): String
   fun toastAddedToPantryCount(count: Int): String
   fun toastCooked(title: String, deducted: Int, toShop: Int): String
@@ -184,7 +183,6 @@ object UkStrings : AppStrings {
   override val onboardingSubtitle = "Впишіть продукти вдома — ми підкажемо страви й зберемо список зі знижками."
   override val onboardingLangLabel = "Мова"
   override val onboardingStoreLabel = "Мій основний магазин"
-  override val onboardingBasicsLabel = "Що вже є вдома?"
   override val onboardingStartBtn = "Почати"
 
   override val cookTitle = "Що приготуємо?"
@@ -206,8 +204,8 @@ object UkStrings : AppStrings {
     else -> "$count порцій"
   }
   override val emptyPantryTitle = "Комора поки порожня"
-  override val emptyPantryBody = "Оберіть базові продукти вдома за 2 секунди — одразу побачите страви на сьогодні."
-  override val fillBasicsCta = "Додати базові продукти"
+  override val emptyPantryBody = "Відскануйте чек або штрихкоди — продукти потраплять у комору, і ви одразу побачите страви на сьогодні."
+  override val scanReceiptCta = "Сканувати чек"
   override val goToPantryCta = "Відкрити комору"
   override val noRecipesFound = "За цим запитом страв не знайдено"
 
@@ -237,7 +235,7 @@ object UkStrings : AppStrings {
   override val saveProductBtn = "Готово"
   override val deleteBtn = "Видалити"
   override val cancelBtn = "Скасувати"
-  override val emptyPantryHint = "Додайте продукти через поле зверху або оберіть стартовий набір."
+  override val emptyPantryHint = "Додайте продукти через поле зверху або відскануйте чек чи штрихкод."
 
   override val shoppingTitle = "Список"
   override val estimatedTotalLabel = "Орієнтовно"
@@ -321,13 +319,13 @@ object UkStrings : AppStrings {
   override val addToPantrySingleBtn = "Додати в комору"
   override val odblAttributionNote = "Дані EAN: Open Food Facts (pl.openfoodfacts.org) · ліцензія ODbL 1.0"
   override val openDataLicensesRow = "Відкриті дані та моделі"
-  override val openDataLicensesBody = "• База польських товарів за штрихкодом EAN походить із проєкту Open Food Facts (pl.openfoodfacts.org) і поширюється за ліцензією Open Database License (ODbL 1.0).\n• Розпізнавання продуктів за фото: локальна модель EfficientNet-Lite0 int8 (LiteRT · Apache License 2.0).\n• Сканування чеків і штрихкодів виконується повністю офлайн на пристрої.\n• Фото страв: Wikimedia Commons (CC BY, CC BY-SA, CC0); автор і ліцензія вказані під кожним фото."
+  override val openDataLicensesBody = "• База польських товарів за штрихкодом EAN походить із проєкту Open Food Facts (pl.openfoodfacts.org) і поширюється за ліцензією Open Database License (ODbL 1.0).\n• Розпізнавання овочів і фруктів за фото: локальна модель MobileNetV3-Large (MediaPipe · LiteRT · Apache License 2.0), донавчена на GroceryStoreDataset (MIT) і фото з Wikimedia Commons.\n• Сканування чеків і штрихкодів виконується повністю офлайн на пристрої.\n• Фото страв: Wikimedia Commons (CC BY, CC BY-SA, CC0); автор і ліцензія вказані під кожним фото."
 
   override val photoProduceHint = "Сфотографуйте фрукт чи овоч без пакування — модель підкаже топ-3 варіанти"
   override fun photoTop3Title(ms: Long) = "Топ-3 варіанти · $ms мс офлайн"
-  override val photoTapCorrectHint = "Торкніться правильного продукту перед додаванням"
+  override val photoTapCorrectHint = "Торкніться правильного продукту — застосунок запам'ятає ваш вибір"
+  override val photoOtherProduct = "Інший продукт…"
 
-  override val toastBasicsAdded = "Продукти додано в комору"
   override fun toastAddedToShopping(count: Int) = "Додано у список: $count"
   override fun toastAddedToPantryCount(count: Int) = "Додано в комору: $count прод."
   override fun toastCooked(title: String, deducted: Int, toShop: Int) =
@@ -350,7 +348,6 @@ object PlStrings : AppStrings {
   override val onboardingSubtitle = "Zapisz produkty w domu — podpowiemy dania i ułożymy listę z promocjami."
   override val onboardingLangLabel = "Język"
   override val onboardingStoreLabel = "Mój główny sklep"
-  override val onboardingBasicsLabel = "Co masz już w domu?"
   override val onboardingStartBtn = "Zaczynamy"
 
   override val cookTitle = "Co dziś gotujemy?"
@@ -372,8 +369,8 @@ object PlStrings : AppStrings {
     else -> "$count porcji"
   }
   override val emptyPantryTitle = "Spiżarnia jest pusta"
-  override val emptyPantryBody = "Wybierz podstawowe produkty w 2 sekundy — od razu zobaczysz gotowe obiady."
-  override val fillBasicsCta = "Dodaj podstawowe produkty"
+  override val emptyPantryBody = "Zeskanuj paragon albo kody kreskowe — produkty trafią do spiżarni, a od razu zobaczysz dania na dziś."
+  override val scanReceiptCta = "Zeskanuj paragon"
   override val goToPantryCta = "Otwórz spiżarnię"
   override val noRecipesFound = "Brak przepisów dla tego wyszukiwania"
 
@@ -403,7 +400,7 @@ object PlStrings : AppStrings {
   override val saveProductBtn = "Gotowe"
   override val deleteBtn = "Usuń"
   override val cancelBtn = "Anuluj"
-  override val emptyPantryHint = "Dodaj produkty powyżej lub wybierz zestaw startowy."
+  override val emptyPantryHint = "Dodaj produkty powyżej albo zeskanuj paragon lub kod kreskowy."
 
   override val shoppingTitle = "Lista"
   override val estimatedTotalLabel = "Szacunkowo"
@@ -487,13 +484,13 @@ object PlStrings : AppStrings {
   override val addToPantrySingleBtn = "Dodaj do spiżarni"
   override val odblAttributionNote = "Dane EAN: Open Food Facts (pl.openfoodfacts.org) · licencja ODbL 1.0"
   override val openDataLicensesRow = "Otwarte dane i modele"
-  override val openDataLicensesBody = "• Baza polskich produktów po kodach EAN pochodzi z projektu Open Food Facts (pl.openfoodfacts.org) i jest udostępniana na licencji Open Database License (ODbL 1.0).\n• Rozpoznawanie owoców i warzyw ze zdjęcia: lokalny model EfficientNet-Lite0 int8 (LiteRT · Apache License 2.0).\n• Skanowanie paragonów i kodów działa całkowicie offline na urządzeniu.\n• Zdjęcia dań: Wikimedia Commons (CC BY, CC BY-SA, CC0); autor i licencja podane pod każdym zdjęciem."
+  override val openDataLicensesBody = "• Baza polskich produktów po kodach EAN pochodzi z projektu Open Food Facts (pl.openfoodfacts.org) i jest udostępniana na licencji Open Database License (ODbL 1.0).\n• Rozpoznawanie owoców i warzyw ze zdjęcia: lokalny model MobileNetV3-Large (MediaPipe · LiteRT · Apache License 2.0), douczony na GroceryStoreDataset (MIT) i zdjęciach z Wikimedia Commons.\n• Skanowanie paragonów i kodów działa całkowicie offline na urządzeniu.\n• Zdjęcia dań: Wikimedia Commons (CC BY, CC BY-SA, CC0); autor i licencja podane pod każdym zdjęciem."
 
   override val photoProduceHint = "Zrób zdjęcie owocu lub warzywa luzem — model wskaże top-3 propozycje"
   override fun photoTop3Title(ms: Long) = "Top-3 propozycje · $ms ms offline"
-  override val photoTapCorrectHint = "Dotknij właściwego produktu przed dodaniem"
+  override val photoTapCorrectHint = "Dotknij właściwego produktu — aplikacja zapamięta wybór"
+  override val photoOtherProduct = "Inny produkt…"
 
-  override val toastBasicsAdded = "Dodano produkty do spiżarni"
   override fun toastAddedToShopping(count: Int) = "Dodano na listę: $count"
   override fun toastAddedToPantryCount(count: Int) = "Dodano do spiżarni: $count prod."
   override fun toastCooked(title: String, deducted: Int, toShop: Int) =

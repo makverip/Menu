@@ -34,9 +34,6 @@ fun OnboardingScreen(
 ) {
   var lang by remember { mutableStateOf(initialLanguage) }
   var storeId by remember { mutableStateOf(initialStoreId) }
-  var selectedPacks by remember {
-    mutableStateOf(setOf("pack_basics", "pack_dinner"))
-  }
   val str = stringsFor(lang)
 
   Column(
@@ -126,49 +123,6 @@ fun OnboardingScreen(
           }
         }
       }
-
-      // 3. Basic Pantry Starter Packs
-      Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        SectionEyebrow(str.onboardingBasicsLabel)
-        for (pack in SeedCatalog.starterPacks) {
-          val checked = pack.id in selectedPacks
-          val toggle = {
-            selectedPacks = if (checked) selectedPacks - pack.id else selectedPacks + pack.id
-          }
-          Row(
-            modifier = Modifier
-              .fillMaxWidth()
-              .clip(RoundedCornerShape(18.dp))
-              .background(BgCard)
-              .border(
-                width = 1.dp,
-                color = if (checked) AccentGreen.copy(alpha = 0.5f) else LineSubtle,
-                shape = RoundedCornerShape(18.dp)
-              )
-              .clickable(onClick = toggle)
-              .padding(16.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(14.dp)
-          ) {
-            SpizarniaCheckbox(checked = checked, onToggle = toggle)
-            Column(
-              modifier = Modifier.weight(1f),
-              verticalArrangement = Arrangement.spacedBy(3.dp)
-            ) {
-              Text(
-                text = pack.title(lang),
-                style = MaterialTheme.typography.titleMedium,
-                color = TextPrimary
-              )
-              Text(
-                text = pack.subtitle(lang),
-                style = MaterialTheme.typography.bodySmall,
-                color = TextSecondary
-              )
-            }
-          }
-        }
-      }
     }
 
     // Sticky Bottom CTA
@@ -180,7 +134,7 @@ fun OnboardingScreen(
     ) {
       PrimaryGreenButton(
         text = str.onboardingStartBtn,
-        onClick = { onComplete(lang, storeId, selectedPacks) },
+        onClick = { onComplete(lang, storeId, emptySet()) },
         height = 54.dp,
         modifier = Modifier.fillMaxWidth()
       )

@@ -28,6 +28,7 @@ import pl.spizarnia.app.model.*
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.RecipeSegment
+import pl.spizarnia.app.ui.ScannerMode
 import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
@@ -144,8 +145,8 @@ fun RecipesScreen(
             color = TextSecondary
           )
           PrimaryGreenButton(
-            text = str.fillBasicsCta,
-            onClick = vm::applyAllBasicPacks,
+            text = str.scanReceiptCta,
+            onClick = { vm.openScanner(ScannerMode.RECEIPT) },
             modifier = Modifier.fillMaxWidth()
           )
         }

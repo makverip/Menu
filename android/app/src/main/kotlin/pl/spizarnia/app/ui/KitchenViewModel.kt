@@ -753,6 +753,10 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   ) {
     if (qty <= 0.0) return
     val snap = _uiState.value
+    // On-device learning: remember this photo's embedding under the confirmed product
+    snap.produceClassification?.embedding?.let { emb ->
+      viewModelScope.launch { produceClassifier.rememberExample(emb, ingredient.id) }
+    }
     val incoming = PantryItem(
       id = "pan-${UUID.randomUUID()}",
       ingredientId = ingredient.id,
@@ -1111,34 +1115,6 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     ) { s ->
       s.copy(pantry = s.pantry.filterNot { it.id == itemId })
     }
-  }
-
-  fun applyAllBasicPacks() {
-    updateState(
-      syncCloud = true,
-      persistBlock = { s -> db.replacePantry(s.pantry) }
-    ) { s ->
-      var next = s.pantry
-      for (pack in SeedCatalog.starterPacks) {
-        for (entry in pack.items) {
-          val c = SeedCatalog.ingredients.firstOrNull { it.id == entry.ingredientId } ?: continue
-          next = KitchenEngine.mergeIntoPantry(
-            next,
-            PantryItem(
-              id = "pan-${UUID.randomUUID()}",
-              ingredientId = c.id,
-              namePl = c.namePl,
-              nameUk = c.nameUk,
-              quantity = entry.qty,
-              unitCode = entry.unit.id,
-              aisleId = c.aisle.id
-            )
-          )
-        }
-      }
-      s.copy(pantry = next, hasUserPickedSegment = false)
-    }
-    emitToast(stringsFor(_uiState.value.language).toastBasicsAdded)
   }
 
   fun addLowStockItemToShopping(item: PantryItem) {

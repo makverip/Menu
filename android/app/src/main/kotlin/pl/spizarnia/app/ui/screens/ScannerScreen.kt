@@ -288,7 +288,10 @@ private fun CameraViewfinderBox(
 
       if (imageCaptureRef != null) {
         val capture = ImageCapture.Builder()
-          .setCaptureMode(ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY)
+          .setCaptureMode(
+            if (mode == ScannerMode.RECEIPT) ImageCapture.CAPTURE_MODE_MAXIMIZE_QUALITY
+            else ImageCapture.CAPTURE_MODE_MINIMIZE_LATENCY
+          )
           .build()
         imageCaptureRef.value = capture
         useCases.add(capture)
@@ -1209,7 +1212,9 @@ private fun ProduceTop3ResultSection(
 ) {
   val str = stringsFor(lang)
   var selectedIdx by remember(result) { mutableIntStateOf(0) }
-  val chosen = result.top3.getOrNull(selectedIdx)?.ingredient
+  var otherPick by remember(result) { mutableStateOf<pl.spizarnia.app.model.CanonicalIngredient?>(null) }
+  var showOtherList by remember(result) { mutableStateOf(false) }
+  val chosen = otherPick ?: result.top3.getOrNull(selectedIdx)?.ingredient
 
   var unit by remember(chosen?.id) {
     mutableStateOf(chosen?.defaultUnit ?: UnitCode.PCS)
@@ -1240,7 +1245,7 @@ private fun ProduceTop3ResultSection(
     }
 
     result.top3.forEachIndexed { idx, pred ->
-      val active = idx == selectedIdx
+      val active = otherPick == null && idx == selectedIdx
       val pct = (pred.confidence * 100f).roundToInt().coerceIn(1, 99)
       Row(
         modifier = Modifier
@@ -1252,14 +1257,14 @@ private fun ProduceTop3ResultSection(
             color = if (active) TextPrimary else LineRegular,
             shape = RoundedCornerShape(18.dp)
           )
-          .clickable { selectedIdx = idx }
+          .clickable { selectedIdx = idx; otherPick = null }
           .padding(horizontal = 16.dp, vertical = 14.dp),
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically
       ) {
         SpizarniaCheckbox(
           checked = active,
-          onToggle = { selectedIdx = idx },
+          onToggle = { selectedIdx = idx; otherPick = null },
           size = 24.dp
         )
 
@@ -1290,6 +1295,67 @@ private fun ProduceTop3ResultSection(
             fontSize = 13.sp,
             color = if (active) SoftGreenText else TextSecondary
           )
+        }
+      }
+    }
+
+    // None of the three is right: pick from every fruit/vegetable the model knows.
+    // The pick is remembered on the device, so this photo style is recognised next time.
+    if (result.allCandidates.isNotEmpty()) {
+      val other = otherPick
+      Row(
+        modifier = Modifier
+          .fillMaxWidth()
+          .clip(RoundedCornerShape(18.dp))
+          .background(if (other != null) BgInput else BgCard)
+          .border(
+            width = if (other != null) 1.5.dp else 1.dp,
+            color = if (other != null) TextPrimary else LineRegular,
+            shape = RoundedCornerShape(18.dp)
+          )
+          .clickable { showOtherList = !showOtherList }
+          .padding(horizontal = 16.dp, vertical = 14.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp),
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Icon(SpizarniaIcons.EditPen, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(22.dp))
+        Text(
+          text = other?.name(lang) ?: str.photoOtherProduct,
+          style = MaterialTheme.typography.titleMedium,
+          color = TextPrimary,
+          modifier = Modifier.weight(1f)
+        )
+        Icon(
+          if (showOtherList) SpizarniaIcons.ChevronUp else SpizarniaIcons.ChevronDown,
+          contentDescription = null,
+          tint = TextSecondary
+        )
+      }
+      if (showOtherList) {
+        FlowRow(
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          verticalArrangement = Arrangement.spacedBy(8.dp),
+          modifier = Modifier.fillMaxWidth()
+        ) {
+          for (ing in result.allCandidates.sortedBy { it.name(lang) }) {
+            val active = otherPick?.id == ing.id
+            Box(
+              modifier = Modifier
+                .clip(RoundedCornerShape(12.dp))
+                .background(if (active) TextPrimary else BgInput)
+                .clickable {
+                  otherPick = ing
+                  showOtherList = false
+                }
+                .padding(horizontal = 12.dp, vertical = 8.dp)
+            ) {
+              Text(
+                text = ing.name(lang),
+                style = MaterialTheme.typography.bodyMedium,
+                color = if (active) OnAccentDark else TextPrimary
+              )
+            }
+          }
         }
       }
     }

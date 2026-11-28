@@ -18,11 +18,15 @@ import com.google.mlkit.vision.common.InputImage
 import com.google.mlkit.vision.text.Text
 import com.google.mlkit.vision.text.TextRecognition
 import com.google.mlkit.vision.text.latin.TextRecognizerOptions
+import java.io.DataInputStream
+import java.io.DataOutputStream
+import java.io.File
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.tan
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
@@ -30,7 +34,6 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import org.tensorflow.lite.DataType
 import org.tensorflow.lite.Interpreter
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.model.CanonicalIngredient
@@ -42,7 +45,9 @@ data class ProducePrediction(
 
 data class ProduceClassificationResult(
   val top3: List<ProducePrediction>,
-  val inferenceTimeMs: Long
+  val inferenceTimeMs: Long,
+  val embedding: FloatArray? = null,
+  val allCandidates: List<CanonicalIngredient> = emptyList()
 )
 
 object BitmapLoader {
@@ -176,42 +181,126 @@ class OfflineReceiptOcrEngine {
     runCatching { recognizer.close() }
   }
 
+  private class OcrPass(val text: String, val score: Double, val medianAngle: Float?, val bitmap: Bitmap)
+
+  /**
+   * Robust receipt OCR for real-world phone photos:
+   * 1. straighten the photo using the dominant text-line angle reported by ML Kit
+   *    (fixes sideways / upside-down gallery images and tilted shots),
+   * 2. if the result still looks weak, brute-force the other 90° orientations and a
+   *    contrast-stretched grayscale copy (faded or crumpled thermal paper),
+   * 3. keep whichever pass reads most like a receipt (price columns, PARAGON/SUMA markers).
+   */
   suspend fun recognizeReceiptText(bitmap: Bitmap): String = withContext(Dispatchers.Default) {
-    val inputImage = InputImage.fromBitmap(bitmap, 0)
-    val visionText = recognizer.process(inputImage).await()
-    reconstructSpatialRows(visionText)
+    val base = downscale(bitmap, MAX_OCR_SIDE)
+    var best = runPass(base)
+
+    val angle = best.medianAngle
+    if (angle != null && abs(angle) >= 1.5f) {
+      val straightened = rotate(base, -angle)
+      val pass = runPass(straightened)
+      if (pass.score >= best.score) best = pass
+    }
+
+    if (best.score < GOOD_RECEIPT_SCORE) {
+      for (deg in intArrayOf(90, 180, 270)) {
+        val pass = runPass(rotate(best.bitmap, deg.toFloat()))
+        if (pass.score > best.score) best = pass
+        if (best.score >= GOOD_RECEIPT_SCORE) break
+      }
+    }
+
+    if (best.score < GOOD_RECEIPT_SCORE) {
+      val pass = runPass(enhanceContrast(best.bitmap))
+      if (pass.score > best.score) best = pass
+    }
+
+    best.text
+  }
+
+  private suspend fun runPass(bmp: Bitmap): OcrPass {
+    val visionText = runCatching { recognizer.process(InputImage.fromBitmap(bmp, 0)).await() }.getOrNull()
+      ?: return OcrPass("", 0.0, null, bmp)
+    val text = reconstructSpatialRows(visionText)
+    return OcrPass(text, receiptLikeness(text), medianLineAngle(visionText), bmp)
+  }
+
+  /** Length-weighted median of ML Kit line angles (degrees, clockwise). */
+  private fun medianLineAngle(visionText: Text): Float? {
+    val samples = ArrayList<Pair<Float, Int>>()
+    for (block in visionText.textBlocks) for (line in block.lines) {
+      val w = line.text.length
+      if (w >= 4) samples.add(normalizeAngle(line.angle) to w)
+    }
+    if (samples.size < 3) return null
+    samples.sortBy { it.first }
+    val half = samples.sumOf { it.second } / 2.0
+    var acc = 0.0
+    for ((a, w) in samples) {
+      acc += w
+      if (acc >= half) return a
+    }
+    return samples.last().first
+  }
+
+  private fun normalizeAngle(a: Float): Float {
+    var x = a % 360f
+    if (x > 180f) x -= 360f
+    if (x <= -180f) x += 360f
+    return x
+  }
+
+  private fun receiptLikeness(text: String): Double {
+    var score = 0.0
+    for (line in text.lineSequence()) {
+      val t = line.trim()
+      if (t.isEmpty()) continue
+      if (priceRx.containsMatchIn(t)) score += 2.0
+      if (t.count { it.isLetter() } >= 3) score += 0.5
+    }
+    if (markerRx.containsMatchIn(text)) score += 6.0
+    return score
   }
 
   /**
-   * Reconstructs horizontal physical receipt lines from ML Kit TextBlocks so left-aligned
-   * product names and right-aligned "qty * price = total VAT" columns stay on the same row.
+   * Rebuilds physical receipt rows from ML Kit lines so the left-aligned product name and the
+   * right-aligned "qty x price total VAT" column end up on one row. Each line's own angle is
+   * used to predict where its neighbours sit, which keeps rows together on curled paper.
    */
   private fun reconstructSpatialRows(visionText: Text): String {
-    data class PositionedLine(
+    class PositionedLine(
       val text: String,
-      val left: Int,
+      val left: Float,
+      val right: Float,
+      val centerX: Float,
       val centerY: Float,
-      val height: Float
+      val height: Float,
+      val slope: Float
     )
 
     val allLines = ArrayList<PositionedLine>()
+    val unplaced = ArrayList<String>()
     for (block in visionText.textBlocks) {
       for (line in block.lines) {
         val t = line.text.trim()
         if (t.isEmpty()) continue
         val box = line.boundingBox
-        if (box != null && box.height() > 0) {
-          allLines.add(
-            PositionedLine(
-              text = t,
-              left = box.left,
-              centerY = (box.top + box.bottom) * 0.5f,
-              height = box.height().toFloat()
-            )
-          )
-        } else {
-          allLines.add(PositionedLine(text = t, left = 0, centerY = Float.MAX_VALUE, height = 24f))
+        if (box == null || box.height() <= 0) {
+          unplaced.add(t)
+          continue
         }
+        val slope = tan(Math.toRadians(normalizeAngle(line.angle).toDouble().coerceIn(-30.0, 30.0))).toFloat()
+        allLines.add(
+          PositionedLine(
+            text = t,
+            left = box.left.toFloat(),
+            right = box.right.toFloat(),
+            centerX = box.exactCenterX(),
+            centerY = box.exactCenterY(),
+            height = box.height().toFloat().coerceAtLeast(8f),
+            slope = slope
+          )
+        )
       }
     }
 
@@ -221,29 +310,92 @@ class OfflineReceiptOcrEngine {
 
     val rows = ArrayList<MutableList<PositionedLine>>()
     for (pl in allLines) {
-      if (pl.centerY == Float.MAX_VALUE || rows.isEmpty()) {
-        rows.add(mutableListOf(pl))
-        continue
+      var target: MutableList<PositionedLine>? = null
+      var bestDist = Float.MAX_VALUE
+      // Compare against the few most recent rows: on curled paper neighbouring rows interleave in Y
+      for (r in rows.size - 1 downTo max(0, rows.size - 4)) {
+        val row = rows[r]
+        val anchor = row.minByOrNull { abs(it.centerX - pl.centerX) } ?: continue
+        val predictedY = anchor.centerY + anchor.slope * (pl.centerX - anchor.centerX)
+        val dist = abs(pl.centerY - predictedY)
+        val tolerance = 0.6f * (row.map { it.height }.average().toFloat() + pl.height) / 2f
+        val overlapsHorizontally = row.any { it.left < pl.right && pl.left < it.right }
+        if (dist <= tolerance && !overlapsHorizontally && dist < bestDist) {
+          bestDist = dist
+          target = row
+        }
       }
-      val currentRow = rows.last()
-      val avgY = currentRow.map { it.centerY }.average().toFloat()
-      val avgH = currentRow.map { it.height }.average().toFloat().coerceAtLeast(12f)
-      if (abs(pl.centerY - avgY) <= avgH * 0.55f) {
-        currentRow.add(pl)
-      } else {
-        rows.add(mutableListOf(pl))
-      }
+      if (target != null) target.add(pl) else rows.add(mutableListOf(pl))
     }
 
-    return rows.joinToString("\n") { row ->
+    val body = rows.joinToString("\n") { row ->
       row.sortedBy { it.left }.joinToString("   ") { it.text }
     }
+    return if (unplaced.isEmpty()) body else body + "\n" + unplaced.joinToString("\n")
+  }
+
+  private fun downscale(src: Bitmap, maxSide: Int): Bitmap {
+    val longest = max(src.width, src.height)
+    if (longest <= maxSide) return src
+    val f = maxSide.toFloat() / longest
+    return Bitmap.createScaledBitmap(src, (src.width * f).toInt().coerceAtLeast(1), (src.height * f).toInt().coerceAtLeast(1), true)
+  }
+
+  private fun rotate(src: Bitmap, degrees: Float): Bitmap {
+    if (abs(degrees) < 0.01f) return src
+    val m = Matrix().apply { postRotate(degrees) }
+    return runCatching { Bitmap.createBitmap(src, 0, 0, src.width, src.height, m, true) }.getOrDefault(src)
+  }
+
+  /** Grayscale + 2%..98% percentile stretch: brings out faded thermal print and shadowed creases. */
+  private fun enhanceContrast(src: Bitmap): Bitmap {
+    val w = src.width
+    val h = src.height
+    val px = IntArray(w * h)
+    src.getPixels(px, 0, w, 0, 0, w, h)
+    val hist = IntArray(256)
+    val gray = IntArray(px.size)
+    for (i in px.indices) {
+      val c = px[i]
+      val g = ((c shr 16 and 0xFF) * 299 + (c shr 8 and 0xFF) * 587 + (c and 0xFF) * 114) / 1000
+      gray[i] = g
+      hist[g]++
+    }
+    val lowCut = px.size * 0.02
+    val highCut = px.size * 0.98
+    var acc = 0
+    var lo = 0
+    var hi = 255
+    for (v in 0..255) {
+      acc += hist[v]
+      if (acc <= lowCut) lo = v
+      if (acc <= highCut) hi = v
+    }
+    val span = (hi - lo).coerceAtLeast(16)
+    for (i in px.indices) {
+      val v = ((gray[i] - lo) * 255 / span).coerceIn(0, 255)
+      px[i] = (0xFF shl 24) or (v shl 16) or (v shl 8) or v
+    }
+    return Bitmap.createBitmap(px, w, h, Bitmap.Config.ARGB_8888)
+  }
+
+  companion object {
+    private const val MAX_OCR_SIDE = 2600
+    private const val GOOD_RECEIPT_SCORE = 14.0
+    private val priceRx = Regex("""\d+\s?[.,]\s?\d{2}\b""")
+    private val markerRx = Regex("""PARAG[O0]N|SUMA|PTU|FISKALN""", RegexOption.IGNORE_CASE)
   }
 }
 
 /**
- * Offline LiteRT (formerly TensorFlow Lite, Apache 2.0) int8 classifier fine-tuned on
- * 55+ everyday fruits, vegetables, and fresh grocery items bought in Poland.
+ * Offline fruit & vegetable recognizer.
+ *
+ * - Embedder: MediaPipe image_embedder MobileNetV3-Large (float32, Apache 2.0) run with LiteRT.
+ * - Head: softmax regression trained on GroceryStoreDataset (MIT) + Wikimedia Commons photos with
+ *   "bad phone camera" augmentation (blur, noise, low light, colour cast, JPEG, off-centre framing).
+ * - Test-time augmentation: three centre crops are averaged, so imprecise framing matters less.
+ * - On-device learning: every confirmed pick is stored as an embedding example; nearest-neighbour
+ *   matches against those examples boost the right class the next time (per household, offline).
  */
 class LiteRtProduceClassifier(private val context: Context) {
 
@@ -251,135 +403,208 @@ class LiteRtProduceClassifier(private val context: Context) {
   private val lock = Any()
   private var interpreter: Interpreter? = null
   private var classIds: List<String> = emptyList()
+  // Optional hidden layer (SPH2 = MLP head); empty for the linear SPH1 head
+  private var hiddenW: Array<FloatArray> = emptyArray()
+  private var hiddenB: FloatArray = FloatArray(0)
+  private var headW: Array<FloatArray> = emptyArray()
+  private var headB: FloatArray = FloatArray(0)
+  private var userExamples: MutableList<Pair<String, FloatArray>>? = null
 
-  private fun ensureLoaded(): Pair<Interpreter, List<String>>? = synchronized(lock) {
-    val existing = interpreter
-    if (existing != null && classIds.isNotEmpty()) {
-      return existing to classIds
-    }
-
+  private fun ensureLoaded(): Interpreter? = synchronized(lock) {
+    interpreter?.let { return it }
     return runCatching {
-      val labelsText = context.assets.open(LABELS_ASSET_PATH).bufferedReader().use { it.readText() }
-      val labelsObj = json.parseToJsonElement(labelsText).jsonObject
-      val parsedClasses = labelsObj["classes"]?.jsonArray
-        ?.map { it.jsonPrimitive.content }
-        .orEmpty()
+      val labelsObj = json.parseToJsonElement(
+        context.assets.open(LABELS_ASSET_PATH).bufferedReader().use { it.readText() }
+      ).jsonObject
+      val parsedClasses = labelsObj["classes"]?.jsonArray?.map { it.jsonPrimitive.content }.orEmpty()
       if (parsedClasses.isEmpty()) return@runCatching null
+
+      val head = ByteBuffer.wrap(context.assets.open(HEAD_ASSET_PATH).use { it.readBytes() })
+        .order(ByteOrder.LITTLE_ENDIAN)
+      val magic = String(ByteArray(4).also { head.get(it) }, Charsets.US_ASCII)
+      when (magic) {
+        "SPH1" -> {
+          val c = head.int
+          val d = head.int
+          if (c != parsedClasses.size || d != EMBED_DIM) return@runCatching null
+          hiddenW = emptyArray()
+          hiddenB = FloatArray(0)
+          headW = Array(c) { FloatArray(d) { head.float } }
+          headB = FloatArray(c) { head.float }
+        }
+        "SPH2" -> {
+          val c = head.int
+          val d = head.int
+          val h = head.int
+          if (c != parsedClasses.size || d != EMBED_DIM) return@runCatching null
+          hiddenW = Array(h) { FloatArray(d) { head.float } }
+          hiddenB = FloatArray(h) { head.float }
+          headW = Array(c) { FloatArray(h) { head.float } }
+          headB = FloatArray(c) { head.float }
+        }
+        else -> return@runCatching null
+      }
 
       val modelBytes = context.assets.open(MODEL_ASSET_PATH).use { it.readBytes() }
       val modelBuffer = ByteBuffer.allocateDirect(modelBytes.size).order(ByteOrder.nativeOrder())
       modelBuffer.put(modelBytes)
       modelBuffer.rewind()
-
-      val opts = Interpreter.Options().apply {
-        setNumThreads(4)
-      }
-      val interp = Interpreter(modelBuffer, opts)
-      interpreter = interp
+      val interp = Interpreter(modelBuffer, Interpreter.Options().apply { setNumThreads(4) })
       classIds = parsedClasses
-      interp to parsedClasses
+      interpreter = interp
+      interp
     }.getOrNull()
   }
 
-  suspend fun classifyTop3(bitmap: Bitmap): ProduceClassificationResult? =
-    withContext(Dispatchers.Default) {
-      val (interp, labels) = ensureLoaded() ?: return@withContext null
-      val t0 = SystemClock.elapsedRealtime()
+  /** All classes the model knows, for the "other product" picker. */
+  fun knownIngredients(): List<CanonicalIngredient> {
+    ensureLoaded()
+    val byId = SeedCatalog.ingredients.associateBy { it.id }
+    return classIds.mapNotNull { byId[it] }.sortedBy { it.namePl }
+  }
 
-      // Center-crop square and resize to 224x224
-      val side = min(bitmap.width, bitmap.height)
-      if (side <= 4) return@withContext null
-      val x0 = (bitmap.width - side) / 2
-      val y0 = (bitmap.height - side) / 2
-      val square = Bitmap.createBitmap(bitmap, x0, y0, side, side)
-      val scaled = Bitmap.createScaledBitmap(square, INPUT_SIZE, INPUT_SIZE, true)
+  suspend fun classifyTop3(bitmap: Bitmap): ProduceClassificationResult? = withContext(Dispatchers.Default) {
+    val interp = ensureLoaded() ?: return@withContext null
+    if (min(bitmap.width, bitmap.height) <= 8) return@withContext null
+    val t0 = SystemClock.elapsedRealtime()
 
-      val pixels = IntArray(INPUT_SIZE * INPUT_SIZE)
-      scaled.getPixels(pixels, 0, INPUT_SIZE, 0, 0, INPUT_SIZE, INPUT_SIZE)
+    val numClasses = classIds.size
+    val probs = FloatArray(numClasses)
+    val meanEmb = FloatArray(EMBED_DIM)
+    for (frac in TTA_CROPS) {
+      val e = synchronized(lock) { embed(interp, centerCrop(bitmap, frac)) }
+      for (i in e.indices) meanEmb[i] += e[i]
+      val p = softmax(logits(e))
+      for (c in 0 until numClasses) probs[c] += p[c] / TTA_CROPS.size
+    }
+    l2Normalize(meanEmb)
 
-      val probs: FloatArray = synchronized(lock) {
-        val inTensor = interp.getInputTensor(0)
-        val inType = inTensor.dataType()
-        val inputBuffer: ByteBuffer = when (inType) {
-          DataType.UINT8 -> {
-            ByteBuffer.allocateDirect(INPUT_SIZE * INPUT_SIZE * 3).order(ByteOrder.nativeOrder()).apply {
-              for (px in pixels) {
-                put(((px shr 16) and 0xFF).toByte())
-                put(((px shr 8) and 0xFF).toByte())
-                put((px and 0xFF).toByte())
-              }
-              rewind()
-            }
-          }
-          DataType.INT8 -> {
-            ByteBuffer.allocateDirect(INPUT_SIZE * INPUT_SIZE * 3).order(ByteOrder.nativeOrder()).apply {
-              for (px in pixels) {
-                put((((px shr 16) and 0xFF) - 128).toByte())
-                put((((px shr 8) and 0xFF) - 128).toByte())
-                put(((px and 0xFF) - 128).toByte())
-              }
-              rewind()
-            }
-          }
-          else -> {
-            ByteBuffer.allocateDirect(INPUT_SIZE * INPUT_SIZE * 3 * 4).order(ByteOrder.nativeOrder()).apply {
-              for (px in pixels) {
-                putFloat((((px shr 16) and 0xFF) - 127.5f) / 127.5f)
-                putFloat((((px shr 8) and 0xFF) - 127.5f) / 127.5f)
-                putFloat(((px and 0xFF) - 127.5f) / 127.5f)
-              }
-              rewind()
-            }
-          }
-        }
+    // Household examples: nearest neighbour similarity per class
+    val examples = loadExamples()
+    if (examples.isNotEmpty()) {
+      val bestSim = HashMap<String, Float>()
+      for ((label, v) in examples) {
+        val s = dot(v, meanEmb)
+        if (s > (bestSim[label] ?: -1f)) bestSim[label] = s
+      }
+      for (c in 0 until numClasses) {
+        val s = bestSim[classIds[c]] ?: continue
+        if (s > KNN_MIN_SIM) probs[c] += KNN_WEIGHT * (s - KNN_MIN_SIM) / (1f - KNN_MIN_SIM)
+      }
+      val sum = probs.sum()
+      if (sum > 0f) for (c in 0 until numClasses) probs[c] /= sum
+    }
 
-        val outTensor = interp.getOutputTensor(0)
-        val numClasses = outTensor.shape().last()
-        val outType = outTensor.dataType()
-        val qParams = outTensor.quantizationParams()
-        val scale = if (qParams.scale > 0f) qParams.scale else (1f / 256f)
-        val zp = qParams.zeroPoint
+    val catalogById = SeedCatalog.ingredients.associateBy { it.id }
+    val top = probs.indices
+      .filter { classIds[it] in catalogById }
+      .sortedByDescending { probs[it] }
+      .take(3)
+      .map { ProducePrediction(ingredient = catalogById.getValue(classIds[it]), confidence = probs[it].coerceIn(0f, 1f)) }
 
-        when (outType) {
-          DataType.UINT8 -> {
-            val outBuf = ByteBuffer.allocateDirect(numClasses).order(ByteOrder.nativeOrder())
-            interp.run(inputBuffer, outBuf)
-            outBuf.rewind()
-            FloatArray(numClasses) { ((outBuf.get().toInt() and 0xFF) - zp) * scale }
-          }
-          DataType.INT8 -> {
-            val outBuf = ByteBuffer.allocateDirect(numClasses).order(ByteOrder.nativeOrder())
-            interp.run(inputBuffer, outBuf)
-            outBuf.rewind()
-            FloatArray(numClasses) { (outBuf.get().toInt() - zp) * scale }
-          }
-          else -> {
-            val outArr = Array(1) { FloatArray(numClasses) }
-            interp.run(inputBuffer, outArr)
-            outArr[0]
+    ProduceClassificationResult(
+      top3 = top,
+      inferenceTimeMs = max(1L, SystemClock.elapsedRealtime() - t0),
+      embedding = meanEmb,
+      allCandidates = knownIngredients()
+    )
+  }
+
+  /** Remember the user's confirmed answer for this photo so similar photos rank it higher next time. */
+  suspend fun rememberExample(embedding: FloatArray, ingredientId: String) = withContext(Dispatchers.IO) {
+    if (embedding.size != EMBED_DIM) return@withContext
+    synchronized(lock) {
+      val list = loadExamples()
+      list.add(ingredientId to embedding.copyOf())
+      // keep the newest MAX_EXAMPLES_PER_CLASS per class
+      val perClass = HashMap<String, Int>()
+      val kept = list.asReversed().filter { (l, _) ->
+        val n = (perClass[l] ?: 0) + 1
+        perClass[l] = n
+        n <= MAX_EXAMPLES_PER_CLASS
+      }.asReversed()
+      list.clear()
+      list.addAll(kept)
+      runCatching {
+        DataOutputStream(File(context.filesDir, EXAMPLES_FILE).outputStream().buffered()).use { out ->
+          out.writeInt(EXAMPLES_FORMAT)
+          out.writeInt(list.size)
+          for ((l, v) in list) {
+            out.writeUTF(l)
+            for (x in v) out.writeFloat(x)
           }
         }
       }
-
-      val elapsedMs = max(1L, SystemClock.elapsedRealtime() - t0)
-      val catalogById = SeedCatalog.ingredients.associateBy { it.id }
-
-      val top = probs.indices
-        .filter { it < labels.size && labels[it] in catalogById }
-        .sortedByDescending { probs[it] }
-        .take(3)
-        .map { idx ->
-          ProducePrediction(
-            ingredient = catalogById.getValue(labels[idx]),
-            confidence = probs[idx].coerceIn(0f, 1f)
-          )
-        }
-
-      ProduceClassificationResult(
-        top3 = top,
-        inferenceTimeMs = elapsedMs
-      )
     }
+  }
+
+  private fun loadExamples(): MutableList<Pair<String, FloatArray>> = synchronized(lock) {
+    userExamples?.let { return it }
+    val list = ArrayList<Pair<String, FloatArray>>()
+    runCatching {
+      val f = File(context.filesDir, EXAMPLES_FILE)
+      if (f.exists()) {
+        DataInputStream(f.inputStream().buffered()).use { inp ->
+          if (inp.readInt() == EXAMPLES_FORMAT) {
+            repeat(inp.readInt()) {
+              val l = inp.readUTF()
+              list.add(l to FloatArray(EMBED_DIM) { inp.readFloat() })
+            }
+          }
+        }
+      }
+    }
+    userExamples = list
+    return list
+  }
+
+  private fun logits(e: FloatArray): FloatArray {
+    val features = if (hiddenW.isEmpty()) e else FloatArray(hiddenW.size) { j -> max(0f, dot(hiddenW[j], e) + hiddenB[j]) }
+    return FloatArray(headW.size) { c -> dot(headW[c], features) + headB[c] }
+  }
+
+  private fun embed(interp: Interpreter, square: Bitmap): FloatArray {
+    val scaled = Bitmap.createScaledBitmap(square, INPUT_SIZE, INPUT_SIZE, true)
+    val pixels = IntArray(INPUT_SIZE * INPUT_SIZE)
+    scaled.getPixels(pixels, 0, INPUT_SIZE, 0, 0, INPUT_SIZE, INPUT_SIZE)
+    val input = ByteBuffer.allocateDirect(INPUT_SIZE * INPUT_SIZE * 3 * 4).order(ByteOrder.nativeOrder())
+    for (px in pixels) {
+      input.putFloat(((px shr 16) and 0xFF) / 255f)
+      input.putFloat(((px shr 8) and 0xFF) / 255f)
+      input.putFloat((px and 0xFF) / 255f)
+    }
+    input.rewind()
+    val out = Array(1) { FloatArray(EMBED_DIM) }
+    interp.run(input, out)
+    return l2Normalize(out[0])
+  }
+
+  private fun centerCrop(src: Bitmap, frac: Float): Bitmap {
+    val side = (min(src.width, src.height) * frac).toInt().coerceAtLeast(8)
+    return Bitmap.createBitmap(src, (src.width - side) / 2, (src.height - side) / 2, side, side)
+  }
+
+  private fun dot(a: FloatArray, b: FloatArray): Float {
+    var s = 0f
+    for (i in a.indices) s += a[i] * b[i]
+    return s
+  }
+
+  private fun l2Normalize(v: FloatArray): FloatArray {
+    var n = 0f
+    for (x in v) n += x * x
+    val inv = 1f / kotlin.math.sqrt(n.coerceAtLeast(1e-12f))
+    for (i in v.indices) v[i] *= inv
+    return v
+  }
+
+  private fun softmax(z: FloatArray): FloatArray {
+    val m = z.maxOrNull() ?: 0f
+    var sum = 0f
+    val out = FloatArray(z.size) { kotlin.math.exp(z[it] - m).also { e -> sum += e } }
+    for (i in out.indices) out[i] /= sum
+    return out
+  }
 
   fun close() {
     synchronized(lock) {
@@ -390,8 +615,16 @@ class LiteRtProduceClassifier(private val context: Context) {
 
   companion object {
     private const val INPUT_SIZE = 224
-    const val MODEL_ASSET_PATH = "ml/polish_produce_efficientnet_lite0_int8.tflite"
-    const val LABELS_ASSET_PATH = "ml/polish_produce_labels.json"
-    const val MODEL_LICENSE = "EfficientNet-Lite0 int8 (LiteRT · Apache 2.0)"
+    private const val EMBED_DIM = 1280
+    private val TTA_CROPS = floatArrayOf(1.0f, 0.75f, 0.55f)
+    private const val KNN_MIN_SIM = 0.70f
+    private const val KNN_WEIGHT = 1.5f
+    private const val MAX_EXAMPLES_PER_CLASS = 25
+    private const val EXAMPLES_FILE = "produce_examples.bin"
+    private const val EXAMPLES_FORMAT = 1
+    const val MODEL_ASSET_PATH = "ml/produce_embedder_mnv3_large.tflite"
+    const val HEAD_ASSET_PATH = "ml/produce_head.bin"
+    const val LABELS_ASSET_PATH = "ml/produce_labels.json"
+    const val MODEL_LICENSE = "MobileNetV3-Large embedder (LiteRT · Apache 2.0)"
   }
 }
