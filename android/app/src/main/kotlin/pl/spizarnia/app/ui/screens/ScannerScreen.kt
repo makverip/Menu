@@ -903,6 +903,7 @@ private fun BarcodeScannerSection(
     BarcodeConfirmCard(
       ean = scannedEan,
       product = state.scannedBarcodeProduct,
+      hint = state.scannedBarcodeHint,
       appendsToReceipt = state.barcodeAppendsToReceipt,
       lang = lang,
       onScanAgain = vm::resetCurrentScanResult,
@@ -1009,6 +1010,7 @@ private fun BarcodeScannerSection(
 private fun BarcodeConfirmCard(
   ean: String,
   product: pl.spizarnia.app.data.EanProductResult?,
+  hint: pl.spizarnia.app.data.OpenFoodFactsRepository.ManufacturerHint?,
   appendsToReceipt: Boolean,
   lang: AppLanguage,
   onScanAgain: () -> Unit,
@@ -1016,7 +1018,8 @@ private fun BarcodeConfirmCard(
 ) {
   val str = stringsFor(lang)
   var name by remember(ean, product) {
-    mutableStateOf(product?.displayName(lang).orEmpty())
+    // Unknown product: start with the manufacturer's brand so only the product name needs typing
+    mutableStateOf(product?.displayName(lang) ?: hint?.brand?.let { "$it " }.orEmpty())
   }
 
   val matchedCanonical = remember(name) {
@@ -1080,6 +1083,13 @@ private fun BarcodeConfirmCard(
           style = MaterialTheme.typography.bodySmall,
           color = TextSecondary
         )
+        if (hint != null) {
+          Text(
+            text = str.barcodeManufacturerHint(hint.brand),
+            style = MaterialTheme.typography.bodySmall,
+            color = TextPrimary
+          )
+        }
       } else if (product.brand.isNotBlank()) {
         Text(
           text = product.brand,

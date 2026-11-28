@@ -1,8 +1,8 @@
 """
 Build android/app/src/main/assets/off_poland_ean.db from Open Food Facts (ODbL 1.0).
 
-Streams the official Open Food Facts CSV export and keeps products sold in Poland
-(countries tag "Poland" or GS1 Poland prefix 590),
+Streams the official Open Food Facts CSV export (or a local copy: build_off_poland_db.py FILE.csv.gz) and keeps
+products sold in Poland, at chains present in Poland, and imports of Polish-market brands,
 maps OFF categories to Spiżarnia canonical ingredients using assets/off_category_map.json,
 and writes a compact SQLite table keyed by EAN.
 
@@ -74,50 +74,83 @@ def parse_quantity(raw):
 DUMP_URL = "https://static.openfoodfacts.org/data/en.openfoodfacts.org.products.csv.gz"
 
 
-def iter_dump_rows(session):
-    """Stream the official OFF CSV export (~1.5 GB gz) and yield rows without storing it on disk."""
+PL_CHAINS = ("biedronka", "lidl", "kaufland", "auchan", "carrefour", "dino", "netto", "aldi", "zabka", "żabka",
+             "lewiatan", "stokrotka", "intermarche", "polomarket", "spar", "freshmarket", "selgros", "makro")
+NEIGHBOURS = ("en:poland", "en:germany", "en:czech-republic", "en:slovakia", "en:lithuania", "en:ukraine", "en:austria")
+MIN_PL_PRODUCTS_PER_BRAND = 3
+
+
+def iter_dump_rows(session, path=None):
+    """Yield rows of the OFF CSV export, streamed from the web (~1.5 GB gz) or read from a local .csv.gz/.tsv.gz."""
     import csv
     import gzip
     import io
     csv.field_size_limit(10**8)
+    if path:
+        with gzip.open(path, "rt", encoding="utf-8", errors="replace", newline="") as f:
+            yield from csv.DictReader(f, delimiter="\t", quoting=csv.QUOTE_NONE)
+        return
     with session.get(DUMP_URL, stream=True, timeout=120) as r:
         r.raise_for_status()
         r.raw.decode_content = False
         text = io.TextIOWrapper(gzip.GzipFile(fileobj=r.raw), encoding="utf-8", errors="replace", newline="")
-        reader = csv.DictReader(text, delimiter="	", quoting=csv.QUOTE_NONE)
-        for row in reader:
-            yield row
+        yield from csv.DictReader(text, delimiter="\t", quoting=csv.QUOTE_NONE)
 
 
-def is_polish(row):
-    code = row.get("code") or ""
-    return code.startswith("590") or "en:poland" in (row.get("countries_tags") or "")
+def to_row(p):
+    code = re.sub(r"\D", "", str(p.get("code", "")))
+    if len(code) not in (8, 12, 13, 14):
+        return None
+    name = re.sub(r"\s+", " ", (p.get("product_name") or p.get("generic_name") or "").strip())
+    if len(name) < 2:
+        return None
+    tags = [t for t in (p.get("categories_tags") or "").split(",") if t]
+    qty, unit = parse_quantity(p.get("quantity", ""))
+    brand = (p.get("brands") or "").split(",")[0].strip()
+    return (code, name[:120], brand[:60], qty, unit, map_ingredient(tags), map_aisle(tags))
 
 
 def main():
+    """
+    Keeps what Polish shoppers actually scan:
+      A. products sold in Poland (countries tag Poland or GS1 Poland prefix 590)
+      B. products listed for chains present in Poland (Lidl, Kaufland, Aldi, Auchan, ... private labels)
+      C. products from neighbouring countries of brands that have >= 3 products sold in Poland (imports)
+    """
     s = requests.Session()
     s.headers["User-Agent"] = UA
+    src = sys.argv[1] if len(sys.argv) > 1 else None
 
     rows = {}
+    pl_brand_counts = {}
+    neighbour_rows = []
     seen = 0
-    for p in iter_dump_rows(s):
+    for p in iter_dump_rows(s, src):
         seen += 1
         if seen % 500000 == 0:
             print(f"scanned {seen} products, kept {len(rows)}", flush=True)
-        if not is_polish(p):
-            continue
-        code = re.sub(r"\D", "", str(p.get("code", "")))
-        if len(code) not in (8, 12, 13, 14):
-            continue
-        name = (p.get("product_name") or p.get("generic_name") or "").strip()
-        name = re.sub(r"\s+", " ", name)
-        if len(name) < 2:
-            continue
-        tags = [t for t in (p.get("categories_tags") or "").split(",") if t]
-        qty, unit = parse_quantity(p.get("quantity", ""))
-        brand = (p.get("brands") or "").split(",")[0].strip()
-        rows[code] = (code, name[:120], brand[:60], qty, unit, map_ingredient(tags), map_aisle(tags))
-    print(f"scanned {seen} products, kept {len(rows)} Polish", flush=True)
+        code = p.get("code") or ""
+        countries = p.get("countries_tags") or ""
+        stores = (p.get("stores") or "").lower()
+        is_pl = code.startswith("590") or "en:poland" in countries
+        if is_pl:
+            for b in (p.get("brands_tags") or "").split(","):
+                if b:
+                    pl_brand_counts[b] = pl_brand_counts.get(b, 0) + 1
+        if is_pl or any(c in stores for c in PL_CHAINS):
+            row = to_row(p)
+            if row:
+                rows[row[0]] = row
+        elif any(c in countries for c in NEIGHBOURS) and p.get("brands_tags"):
+            row = to_row(p)
+            if row:
+                neighbour_rows.append((set(p["brands_tags"].split(",")), row))
+
+    strong = {b for b, n in pl_brand_counts.items() if n >= MIN_PL_PRODUCTS_PER_BRAND}
+    for brands, row in neighbour_rows:
+        if row[0] not in rows and brands & strong:
+            rows[row[0]] = row
+    print(f"scanned {seen} products, kept {len(rows)} ({len(strong)} Polish-market brands)", flush=True)
 
     tmp = DB_PATH + ".tmp"
     if os.path.exists(tmp):

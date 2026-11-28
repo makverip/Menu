@@ -170,6 +170,7 @@ interface AppStrings {
   val toastSyncSuccess: String
   val toastMappingLearned: String
   val toastBarcodeNotFound: String
+  fun barcodeManufacturerHint(brand: String): String
 }
 
 object UkStrings : AppStrings {
@@ -335,6 +336,7 @@ object UkStrings : AppStrings {
   override val toastSyncSuccess = "Сімейну комору синхронізовано"
   override val toastMappingLearned = "Виправлення збережено в локальному словнику"
   override val toastBarcodeNotFound = "Штрихкод EAN на фото не розпізнано"
+  override fun barcodeManufacturerHint(brand: String) = "Виробник, імовірно: $brand. Допишіть назву — вона збережеться для всіх користувачів."
 }
 
 object PlStrings : AppStrings {
@@ -500,6 +502,7 @@ object PlStrings : AppStrings {
   override val toastSyncSuccess = "Wspólna spiżarnia zsynchronizowana"
   override val toastMappingLearned = "Poprawka zapisana w lokalnym słowniku"
   override val toastBarcodeNotFound = "Nie wykryto kodu EAN na zdjęciu"
+  override fun barcodeManufacturerHint(brand: String) = "Producent to prawdopodobnie $brand. Dopisz nazwę — zapisze się dla wszystkich użytkowników."
 }
 
 fun stringsFor(lang: AppLanguage): AppStrings =

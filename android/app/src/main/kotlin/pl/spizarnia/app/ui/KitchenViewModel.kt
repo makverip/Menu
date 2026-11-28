@@ -77,6 +77,7 @@ data class KitchenUiState(
   val parsedReceipt: ParsedPolishReceipt? = null,
   val scannedBarcodeCode: String? = null,
   val scannedBarcodeProduct: EanProductResult? = null,
+  val scannedBarcodeHint: OpenFoodFactsRepository.ManufacturerHint? = null,
   val produceClassification: ProduceClassificationResult? = null,
   val barcodeAppendsToReceipt: Boolean = false,
 
@@ -615,10 +616,12 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     viewModelScope.launch {
       _uiState.value = _uiState.value.copy(isScannerBusy = true)
       val product = withContext(Dispatchers.IO) { offRepo.lookupBarcode(clean) }
+      val hint = if (product == null) withContext(Dispatchers.IO) { offRepo.manufacturerHint(clean) } else null
       _uiState.value = _uiState.value.copy(
         isScannerBusy = false,
         scannedBarcodeCode = clean,
-        scannedBarcodeProduct = product
+        scannedBarcodeProduct = product,
+        scannedBarcodeHint = hint
       )
     }
   }
@@ -629,10 +632,12 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       val code = barcodeScanner.scanBitmap(bitmap)
       if (code != null) {
         val product = withContext(Dispatchers.IO) { offRepo.lookupBarcode(code) }
+        val hint = if (product == null) withContext(Dispatchers.IO) { offRepo.manufacturerHint(code) } else null
         _uiState.value = _uiState.value.copy(
           isScannerBusy = false,
           scannedBarcodeCode = code,
-          scannedBarcodeProduct = product
+          scannedBarcodeProduct = product,
+          scannedBarcodeHint = hint
         )
       } else {
         val lang = _uiState.value.language
@@ -684,6 +689,17 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
           unitCode = unit.id,
           aisleId = aisleId
         )
+        // Product unknown to Open Food Facts: share the name so other households get it automatically
+        if (existingProd == null || !existingProd.fromOpenFoodFacts) {
+          offRepo.contributeToCommunity(
+            ean = ean,
+            name = cleanName,
+            quantity = KitchenEngine.roundQty(qty),
+            unitCode = unit.id,
+            ingredientId = canonical?.id,
+            aisleId = aisleId
+          )
+        }
       }
     }
 

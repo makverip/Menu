@@ -35,7 +35,8 @@ data class EanProductResult(
 
 class OpenFoodFactsRepository(
   private val context: Context,
-  private val appDb: SpizarniaDatabase
+  private val appDb: SpizarniaDatabase,
+  private val communityBaseUrl: String = LiveCatalogSync.BAKED_SERVER_URL
 ) {
 
   private val lock = Any()
@@ -135,7 +136,8 @@ class OpenFoodFactsRepository(
       if (row != null) return row
     }
 
-    // 3. Online fallback: Open Food Facts product API, only when the bundled extract has no match.
+    // 3. Online fallbacks: Open Food Facts first, then the shared Spiżarnia catalog
+    //    (names other households gave to barcodes Open Food Facts does not know).
     //    The result is cached locally so the same product works offline next time.
     for (code in candidateCodes) {
       val online = fetchOnline(code) ?: continue
@@ -153,8 +155,118 @@ class OpenFoodFactsRepository(
       return online.copy(ean = clean)
     }
 
+    fetchCommunity(clean)?.let { community ->
+      runCatching {
+        appDb.saveUserEanProduct(
+          ean = clean,
+          ingredientId = community.ingredientId,
+          namePl = community.namePl,
+          nameUk = community.nameUk,
+          quantity = community.quantity,
+          unitCode = community.unitCode,
+          aisleId = community.aisleId
+        )
+      }
+      return community
+    }
+
     return null
   }
+
+  /** Brand / aisle guess for an unknown barcode from other products of the same GS1 company prefix. */
+  data class ManufacturerHint(val brand: String, val aisleId: String?, val sampleCount: Int)
+
+  fun manufacturerHint(rawCode: String): ManufacturerHint? {
+    val clean = normalizeBarcode(rawCode)
+    if (clean.length != 13) return null
+    val db = ensureBundledDb() ?: return null
+    for (len in intArrayOf(9, 8, 7)) {
+      val prefix = clean.take(len)
+      val rows = runCatching {
+        db.rawQuery(
+          "SELECT brand, aisle_id FROM ean_products WHERE ean >= ? AND ean < ? LIMIT 200",
+          arrayOf(prefix, prefix + "~")
+        ).use { c ->
+          buildList { while (c.moveToNext()) add(c.getString(0).orEmpty().trim() to c.getString(1).orEmpty()) }
+        }
+      }.getOrDefault(emptyList())
+      if (rows.size < 3) continue
+      val brands = rows.map { it.first }.filter { it.isNotBlank() }.groupingBy { it.lowercase() }.eachCount()
+      val top = brands.maxByOrNull { it.value } ?: continue
+      if (top.value * 10 < rows.size * 6) continue // need a clear majority (60%)
+      val brand = rows.first { it.first.lowercase() == top.key }.first
+      val aisles = rows.groupingBy { it.second }.eachCount()
+      val aisle = aisles.maxByOrNull { it.value }?.takeIf { it.value * 10 >= rows.size * 6 }?.key
+      return ManufacturerHint(brand, aisle, rows.size)
+    }
+    return null
+  }
+
+  /** Shares a user-named product with other households (barcode + product data only). */
+  fun contributeToCommunity(
+    ean: String,
+    name: String,
+    quantity: Double,
+    unitCode: String,
+    ingredientId: String?,
+    aisleId: String
+  ) {
+    val clean = normalizeBarcode(ean)
+    if (clean.length < 8 || name.isBlank()) return
+    runCatching {
+      val payload = kotlinx.serialization.json.buildJsonObject {
+        put("ean", kotlinx.serialization.json.JsonPrimitive(clean))
+        put("name", kotlinx.serialization.json.JsonPrimitive(name.trim()))
+        put("quantity", kotlinx.serialization.json.JsonPrimitive(quantity))
+        put("unit", kotlinx.serialization.json.JsonPrimitive(unitCode))
+        put("ingredientId", kotlinx.serialization.json.JsonPrimitive(ingredientId.orEmpty()))
+        put("aisleId", kotlinx.serialization.json.JsonPrimitive(aisleId))
+      }.toString()
+      val conn = (URL("$communityBaseUrl/api/products").openConnection() as HttpURLConnection).apply {
+        requestMethod = "POST"
+        doOutput = true
+        connectTimeout = 4000
+        readTimeout = 5000
+        setRequestProperty("Content-Type", "application/json")
+      }
+      try {
+        conn.outputStream.use { it.write(payload.toByteArray(Charsets.UTF_8)) }
+        conn.responseCode
+      } finally {
+        conn.disconnect()
+      }
+    }
+  }
+
+  private fun fetchCommunity(code: String): EanProductResult? = runCatching {
+    val conn = (URL("$communityBaseUrl/api/products?ean=$code").openConnection() as HttpURLConnection).apply {
+      connectTimeout = 4000
+      readTimeout = 5000
+      setRequestProperty("Accept", "application/json")
+    }
+    try {
+      if (conn.responseCode != 200) return@runCatching null
+      val root = json.parseToJsonElement(conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }).jsonObject
+      if (root["found"]?.jsonPrimitive?.contentOrNull != "true") return@runCatching null
+      val p = root["product"]?.jsonObject ?: return@runCatching null
+      fun str(k: String) = p[k]?.jsonPrimitive?.contentOrNull.orEmpty()
+      val name = str("name").ifBlank { return@runCatching null }
+      val canonical = SeedCatalog.ingredients.firstOrNull { it.id == str("ingredientId") }
+      EanProductResult(
+        ean = code,
+        ingredientId = canonical?.id,
+        namePl = name,
+        nameUk = name,
+        brand = "",
+        quantity = str("quantity").toDoubleOrNull()?.takeIf { it > 0.0 } ?: 1.0,
+        unitCode = str("unit").ifBlank { UnitCode.PCS.id },
+        aisleId = canonical?.aisle?.id ?: str("aisleId").ifBlank { AisleCategory.PANTRY_SPICES.id },
+        fromOpenFoodFacts = false
+      )
+    } finally {
+      conn.disconnect()
+    }
+  }.getOrNull()
 
   private fun fetchOnline(code: String): EanProductResult? = runCatching {
     val conn = (URL("$OFF_PRODUCT_URL$code.json?fields=$OFF_FIELDS").openConnection() as HttpURLConnection).apply {
@@ -256,7 +368,7 @@ class OpenFoodFactsRepository(
   companion object {
     const val ASSET_DB_NAME = "off_poland_ean.db"
     // Bump when the bundled extract is rebuilt so devices replace their copy
-    private const val LOCAL_DB_FILENAME = "off_poland_ean_v3.db"
+    private const val LOCAL_DB_FILENAME = "off_poland_ean_v4.db"
     private const val CATEGORY_MAP_ASSET = "off_category_map.json"
     private const val STRICT_NAME_MATCH = 0.85
 
