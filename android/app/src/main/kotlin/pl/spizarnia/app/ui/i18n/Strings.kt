@@ -163,6 +163,12 @@ interface AppStrings {
   val receiptEmptyResult: String
   val receiptEditItemTitle: String
   val receiptLearnedHint: String
+  fun receiptHiddenSummary(count: Int, kinds: String): String
+  val receiptHiddenReadyToEat: String
+  val receiptHiddenNonFood: String
+  val receiptHiddenAlcohol: String
+  val receiptShowHiddenBtn: String
+  fun receiptAllHidden(count: Int): String
   fun addRecognizedToPantryBtn(count: Int): String
 
   // Barcode EAN + ODbL
@@ -369,6 +375,13 @@ object UkStrings : AppStrings {
   override val receiptEmptyResult = "Товари між заголовком і SUMA PLN не знайдено. Спробуйте чіткіше фото чека."
   override val receiptEditItemTitle = "Виправити позицію чека"
   override val receiptLearnedHint = "Виправлення запам'ятається у локальному словнику телефона"
+  override fun receiptHiddenSummary(count: Int, kinds: String) = "Приховано $count поз.: $kinds"
+  override val receiptHiddenReadyToEat = "готова їжа й снеки"
+  override val receiptHiddenNonFood = "побут"
+  override val receiptHiddenAlcohol = "алкоголь"
+  override val receiptShowHiddenBtn = "Показати"
+  override fun receiptAllHidden(count: Int) =
+    "На чеку лише готова їжа, снеки чи побутові товари ($count поз.), тому в комору нічого не потрапить. Їх можна показати й додати вручну."
   override fun addRecognizedToPantryBtn(count: Int) = "Додати в комору · $count"
 
   override val barcodeHintText = "Наведіть камеру на штрихкод EAN-13 / EAN-8 пакування"
@@ -573,6 +586,13 @@ object PlStrings : AppStrings {
   override val receiptEmptyResult = "Nie znaleziono produktów między nagłówkiem a SUMA PLN. Spróbuj wyraźniejszego zdjęcia."
   override val receiptEditItemTitle = "Popraw pozycję z paragonu"
   override val receiptLearnedHint = "Poprawka zostanie zapamiętana w lokalnym słowniku telefonu"
+  override fun receiptHiddenSummary(count: Int, kinds: String) = "Ukryto $count poz.: $kinds"
+  override val receiptHiddenReadyToEat = "gotowe jedzenie i przekąski"
+  override val receiptHiddenNonFood = "chemia i dom"
+  override val receiptHiddenAlcohol = "alkohol"
+  override val receiptShowHiddenBtn = "Pokaż"
+  override fun receiptAllHidden(count: Int) =
+    "Na paragonie jest tylko gotowe jedzenie, przekąski lub artykuły niespożywcze ($count poz.), więc nic nie trafi do spiżarni. Możesz je pokazać i dodać ręcznie."
   override fun addRecognizedToPantryBtn(count: Int) = "Dodaj do spiżarni · $count"
 
   override val barcodeHintText = "Skieruj aparat na kod kreskowy EAN-13 / EAN-8 opakowania"
