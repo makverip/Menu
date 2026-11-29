@@ -11,8 +11,9 @@ import { createHash, createPrivateKey, createPublicKey, sign, verify } from 'nod
  */
 
 export const PACK_FORMAT = 1;
-export const UNITS = new Set(['g', 'kg', 'ml', 'l', 'pcs', 'tbsp', 'tsp']);
-export const CATEGORIES = new Set(['breakfast', 'lunch', 'snack']);
+export const UNITS = new Set(['g', 'kg', 'ml', 'l', 'pcs', 'tbsp', 'tsp', 'pack']);
+export const CATEGORIES = new Set(['breakfast', 'soup', 'lunch', 'snack']);
+export const CUISINES = new Set(['ukrainian', 'polish', 'italian', 'asian', 'mexican', 'mediterranean', 'georgian', 'home_classic']);
 export const AISLES = new Set(['veg_fruit', 'meat_fish', 'dairy_eggs', 'grains_bakery', 'pantry_spices', 'drinks']);
 export const MAX_PHOTO_BYTES = 700 * 1024;
 
@@ -92,11 +93,14 @@ export function validateRecipe(r, i, readPhoto, errors, photos) {
       unitCode: ing?.unitCode,
     };
   });
+  const cuisineId = r.cuisineId ? String(r.cuisineId) : 'home_classic';
+  if (!CUISINES.has(cuisineId)) errors.push(`${where}: cuisineId must be one of ${[...CUISINES].join(', ')}`);
   const out = {
     id: r.id,
     titlePl: text(r.titlePl, 2, 120, `${where}.titlePl`, errors),
     titleUk: text(r.titleUk, 2, 120, `${where}.titleUk`, errors),
     categoryId: r.categoryId,
+    cuisineId,
     timeMinutes,
     baseServings,
     emoji: typeof r.emoji === 'string' ? r.emoji.slice(0, 8) : '',

@@ -107,6 +107,7 @@ data class KitchenUiState(
   // Derived fast-access UI lists
   val evaluations: List<RecipeEvaluation> = emptyList(),
   val filteredEvaluations: List<RecipeEvaluation> = emptyList(),
+  val totalReadyCount: Int = 0,
   val readyCount: Int = 0,
   val almostCount: Int = 0,
   val allCount: Int = 0,
@@ -115,10 +116,14 @@ data class KitchenUiState(
   val sortedStorePromos: List<PromoWithUsage> = emptyList(),
   val storeBasketSummaries: List<StoreBasketSummary> = emptyList(),
 
-  // Filters
+  // Filters & Sorting
   val recipeSearch: String = "",
   val recipeSegment: RecipeSegment = RecipeSegment.READY_NOW,
   val hasUserPickedSegment: Boolean = false,
+  val selectedCuisines: Set<RecipeCuisine> = emptySet(),
+  val selectedTimeFilter: RecipeTimeFilter = RecipeTimeFilter.ANY,
+  val selectedCategory: RecipeCategory = RecipeCategory.ALL,
+  val recipeSortOrder: RecipeSortOrder = RecipeSortOrder.PANTRY_BEST,
   val pantryQuery: String = "",
 
   // Settings & Sync
@@ -141,6 +146,12 @@ data class KitchenUiState(
 
   val openedRecipe: Recipe?
     get() = openedRecipeId?.let { id -> recipes.firstOrNull { it.id == id } }
+
+  val activeRecipeFilterCount: Int
+    get() = selectedCuisines.size +
+      (if (selectedTimeFilter != RecipeTimeFilter.ANY) 1 else 0) +
+      (if (selectedCategory != RecipeCategory.ALL) 1 else 0) +
+      (if (recipeSortOrder != RecipeSortOrder.PANTRY_BEST) 1 else 0)
 }
 
 class KitchenViewModel(application: Application) : AndroidViewModel(application) {
@@ -224,16 +235,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     viewModelScope.launch {
       if (promosNeedRefresh()) syncLivePromosSilently()
 
-      val liveMeals = liveCatalog.fetchLiveMealDbRecipes()
-      if (liveMeals.isNotEmpty()) {
-        val allRecipes = withContext(Dispatchers.IO) {
-          db.upsertRemoteRecipes(liveMeals)
-          db.loadRecipes()
-        }
-        updateState { it.copy(recipes = allRecipes) }
-      }
-
-      // Signed content pack: recipe / photo changes and community barcodes (applied last, so it wins)
+      // Signed content pack: recipe / photo changes and community barcodes
       if (contentPack.sync() is ContentPackSync.Result.Applied) {
         PhotoCredits.invalidate()
         val packRecipes = withContext(Dispatchers.IO) { db.loadRecipes() }
@@ -327,14 +329,35 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     withContext(Dispatchers.Default) {
       val storePromos = base.promos.filter { it.storeId == base.selectedStoreId }
       val allEvals = KitchenEngine.sortRecipeEvaluations(
-        base.recipes.map { recipe ->
+        evaluations = base.recipes.map { recipe ->
           KitchenEngine.evaluateRecipe(recipe, base.pantry, storePromos, recipe.baseServings)
-        }
+        },
+        sortOrder = base.recipeSortOrder
       )
+      val totalReadyCnt = allEvals.count { it.readiness == ReadinessLevel.READY }
 
-      val readyCnt = allEvals.count { it.readiness == ReadinessLevel.READY }
-      val almostCnt = allEvals.count { it.readiness == ReadinessLevel.ALMOST }
-      val allCnt = allEvals.size
+      val q = base.recipeSearch.trim().lowercase()
+      val facetFiltered = allEvals.filter { ev ->
+        val cuisineOk = base.selectedCuisines.isEmpty() || ev.recipe.cuisine in base.selectedCuisines
+        val timeOk = base.selectedTimeFilter.matches(ev.recipe.timeMinutes)
+        val catOk = base.selectedCategory == RecipeCategory.ALL || ev.recipe.category == base.selectedCategory
+        val searchOk = if (q.isEmpty()) {
+          true
+        } else {
+          ev.recipe.titlePl.lowercase().contains(q) ||
+            ev.recipe.titleUk.lowercase().contains(q) ||
+            ev.recipe.cuisine.titlePl.lowercase().contains(q) ||
+            ev.recipe.cuisine.titleUk.lowercase().contains(q) ||
+            ev.recipe.ingredients.any {
+              it.namePl.lowercase().contains(q) || it.nameUk.lowercase().contains(q)
+            }
+        }
+        cuisineOk && timeOk && catOk && searchOk
+      }
+
+      val readyCnt = facetFiltered.count { it.readiness == ReadinessLevel.READY }
+      val almostCnt = facetFiltered.count { it.readiness == ReadinessLevel.ALMOST }
+      val allCnt = facetFiltered.size
 
       val effectiveSegment = if (base.hasUserPickedSegment) {
         base.recipeSegment
@@ -346,27 +369,16 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         }
       }
 
-      val q = base.recipeSearch.trim().lowercase()
-      val filtered = allEvals.filter { ev ->
-        val segOk = if (q.isNotEmpty()) {
-          true // Searching searches across all recipes
-        } else {
+      val filtered = if (q.isNotEmpty()) {
+        facetFiltered
+      } else {
+        facetFiltered.filter { ev ->
           when (effectiveSegment) {
             RecipeSegment.READY_NOW -> ev.readiness == ReadinessLevel.READY
             RecipeSegment.ALMOST -> ev.readiness == ReadinessLevel.ALMOST
             RecipeSegment.ALL -> true
           }
         }
-        val searchOk = if (q.isEmpty()) {
-          true
-        } else {
-          ev.recipe.titlePl.lowercase().contains(q) ||
-            ev.recipe.titleUk.lowercase().contains(q) ||
-            ev.recipe.ingredients.any {
-              it.namePl.lowercase().contains(q) || it.nameUk.lowercase().contains(q)
-            }
-        }
-        segOk && searchOk
       }
 
       val lowStock = base.pantry.filter { KitchenEngine.isLowStock(it, SeedCatalog.ingredients) }
@@ -401,6 +413,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         recipeSegment = effectiveSegment,
         evaluations = allEvals,
         filteredEvaluations = filtered,
+        totalReadyCount = totalReadyCnt,
         readyCount = readyCnt,
         almostCount = almostCnt,
         allCount = allCnt,
@@ -990,6 +1003,57 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   fun setRecipeSegment(segment: RecipeSegment) {
     updateState { it.copy(recipeSegment = segment, hasUserPickedSegment = true) }
+  }
+
+  fun toggleRecipeCuisine(cuisine: RecipeCuisine) {
+    updateState { s ->
+      val next = if (cuisine == RecipeCuisine.ALL) {
+        emptySet()
+      } else if (cuisine in s.selectedCuisines) {
+        s.selectedCuisines - cuisine
+      } else {
+        s.selectedCuisines + cuisine
+      }
+      s.copy(selectedCuisines = next, hasUserPickedSegment = false)
+    }
+  }
+
+  fun setRecipeTimeFilter(filter: RecipeTimeFilter) {
+    updateState { s ->
+      val next = if (s.selectedTimeFilter == filter && filter != RecipeTimeFilter.ANY) {
+        RecipeTimeFilter.ANY
+      } else {
+        filter
+      }
+      s.copy(selectedTimeFilter = next, hasUserPickedSegment = false)
+    }
+  }
+
+  fun setRecipeCategoryFilter(category: RecipeCategory) {
+    updateState { s ->
+      val next = if (s.selectedCategory == category && category != RecipeCategory.ALL) {
+        RecipeCategory.ALL
+      } else {
+        category
+      }
+      s.copy(selectedCategory = next, hasUserPickedSegment = false)
+    }
+  }
+
+  fun setRecipeSortOrder(order: RecipeSortOrder) {
+    updateState { it.copy(recipeSortOrder = order) }
+  }
+
+  fun resetRecipeFilters() {
+    updateState {
+      it.copy(
+        selectedCuisines = emptySet(),
+        selectedTimeFilter = RecipeTimeFilter.ANY,
+        selectedCategory = RecipeCategory.ALL,
+        recipeSortOrder = RecipeSortOrder.PANTRY_BEST,
+        hasUserPickedSegment = false
+      )
+    }
   }
 
   fun toggleFavorite(recipeId: String) {

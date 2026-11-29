@@ -50,14 +50,19 @@ object SeedCatalog {
     CanonicalIngredient("yogurt", "Jogurt naturalny", "Йогурт", listOf("jogurt", "jogurt grecki", "skyr"), AisleCategory.DAIRY_EGGS, UnitCode.GRAM, 400.0, lowStockBaseQty = 120.0, referencePackPricePln = 4.99),
     CanonicalIngredient("kefir", "Kefir / Maślanka", "Кефір", listOf("kefir", "maślanka", "кефір", "маслянка"), AisleCategory.DAIRY_EGGS, UnitCode.GRAM, 400.0, lowStockBaseQty = 150.0, referencePackPricePln = 3.49),
     CanonicalIngredient("mozzarella", "Mozzarella", "Моцарела", listOf("ser mozzarella"), AisleCategory.DAIRY_EGGS, UnitCode.GRAM, 125.0, lowStockBaseQty = 60.0, referencePackPricePln = 4.79),
+    CanonicalIngredient("parmesan", "Parmezan / Grana Padano", "Пармезан", listOf("parmezan", "grana padano", "parmigiano", "пармезан"), AisleCategory.DAIRY_EGGS, UnitCode.GRAM, 150.0, lowStockBaseQty = 40.0, referencePackPricePln = 11.99),
+    CanonicalIngredient("feta_cheese", "Ser feta / sałatkowy", "Сир фета", listOf("feta", "favita", "ser grecki", "ser sałatkowy", "фета", "бринза"), AisleCategory.DAIRY_EGGS, UnitCode.GRAM, 200.0, lowStockBaseQty = 70.0, referencePackPricePln = 6.49),
+    CanonicalIngredient("cream_cheese", "Serek śmietankowy", "Крем-сир вершковий", listOf("almette", "philadelphia", "twój smak", "serek kanapkowy", "крем-сир", "філадельфія"), AisleCategory.DAIRY_EGGS, UnitCode.GRAM, 150.0, lowStockBaseQty = 50.0, referencePackPricePln = 4.99),
 
     // Meat, Cold cuts & Fish
     CanonicalIngredient("chicken_fillet", "Pierś z kurczaka", "Куряче філе", listOf("filet z kurczaka", "filet z piersi kurczaka", "kurczak", "філе курки", "курка"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 500.0, lowStockBaseQty = 180.0, referencePackPricePln = 13.49),
     CanonicalIngredient("minced_meat", "Mięso mielone", "Фарш", listOf("mielone", "mięso mielone wieprzowe", "фарш свинячо-яловичий"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 500.0, lowStockBaseQty = 180.0, referencePackPricePln = 12.49),
     CanonicalIngredient("bacon_ham", "Boczek lub szynka", "Бекон або шинка", listOf("boczek", "szynka", "polędwica", "бекон", "шинка"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 200.0, lowStockBaseQty = 70.0, referencePackPricePln = 8.99),
     CanonicalIngredient("pork_loin", "Schab wieprzowy", "Свинячий биток", listOf("schab", "свинина", "łopatka", "karkówka"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 500.0, lowStockBaseQty = 180.0, referencePackPricePln = 13.99),
-    CanonicalIngredient("sausage", "Kiełbasa", "Ковбаса", listOf("kiełbasa śląska", "parówki", "kabanosy", "сосиски", "сардельки"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 400.0, lowStockBaseQty = 120.0, referencePackPricePln = 11.99),
-    CanonicalIngredient("salmon_fish", "Łosoś / Ryba", "Лосось / Риба", listOf("łosoś", "filet z dorsza", "ryba", "тунець", "лосось", "риба"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 250.0, lowStockBaseQty = 100.0, referencePackPricePln = 16.99),
+    CanonicalIngredient("beef_meat", "Wołowina", "Яловичина", listOf("wołowina gulaszowa", "udziec wołowy", "antrykot", "яловичина", "телятина"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 500.0, lowStockBaseQty = 180.0, referencePackPricePln = 22.99),
+    CanonicalIngredient("sausage", "Kiełbasa", "Ковбаса", listOf("kiełbasa śląska", "biała kiełbasa", "parówki", "kabanosy", "сосиски", "сардельки"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 400.0, lowStockBaseQty = 120.0, referencePackPricePln = 11.99),
+    CanonicalIngredient("salmon_fish", "Łosoś / Ryba", "Лосось / Риба", listOf("łosoś", "filet z dorsza", "ryba", "лосось", "риба"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 250.0, lowStockBaseQty = 100.0, referencePackPricePln = 16.99),
+    CanonicalIngredient("tuna_canned", "Tuńczyk w puszce", "Тунець консервований", listOf("tuńczyk", "tuńczyk w sosie własnym", "tuńczyk w oleju", "тунець"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 160.0, lowStockBaseQty = 80.0, referencePackPricePln = 6.99),
 
     // Veg & Fruit (50+ Polish market coverage)
     CanonicalIngredient("potatoes", "Ziemniaki", "Картопля", listOf("kartofle", "картоплі", "ziemniaki jadalne", "ziemniaki młode"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 1500.0, lowStockBaseQty = 400.0, referencePackPricePln = 5.99),
@@ -68,8 +73,11 @@ object SeedCatalog {
     CanonicalIngredient("bell_pepper", "Papryka", "Перець солодкий", listOf("papryka czerwona", "papryka żółta", "болгарський перець", "перець"), AisleCategory.VEG_FRUIT, UnitCode.PCS, 2.0, lowStockBaseQty = 1.0, referencePackPricePln = 6.99),
     CanonicalIngredient("mushrooms", "Pieczarki", "Печериці", listOf("grzyby", "гриби", "шампіньйони", "гриби печериці"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 500.0, lowStockBaseQty = 150.0, referencePackPricePln = 7.49),
     CanonicalIngredient("beetroot", "Buraki", "Буряк", listOf("burak", "buraki czerwone"), AisleCategory.VEG_FRUIT, UnitCode.PCS, 3.0, lowStockBaseQty = 1.0, referencePackPricePln = 3.99),
-    CanonicalIngredient("cabbage", "Kapusta", "Капуста", listOf("kapusta biała", "kapusta kiszona", "kapusta pekińska"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 800.0, lowStockBaseQty = 250.0, referencePackPricePln = 5.49),
+    CanonicalIngredient("cabbage", "Kapusta", "Капуста", listOf("kapusta biała", "kapusta młoda", "kapusta pekińska"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 800.0, lowStockBaseQty = 250.0, referencePackPricePln = 5.49),
+    CanonicalIngredient("sauerkraut", "Kapusta kiszona", "Квашена капуста", listOf("kiszona kapusta", "квашена капуста"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 500.0, lowStockBaseQty = 150.0, referencePackPricePln = 4.99),
+    CanonicalIngredient("pickles", "Ogórki kiszone", "Квашені огірки", listOf("ogórek kiszony", "солоні огірки", "квашені огірки"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 400.0, lowStockBaseQty = 120.0, referencePackPricePln = 6.49),
     CanonicalIngredient("garlic", "Czosnek", "Часник", listOf("ząbek czosnku", "główka czosnku"), AisleCategory.VEG_FRUIT, UnitCode.PCS, 2.0, lowStockBaseQty = 1.0, referencePackPricePln = 3.49),
+    CanonicalIngredient("chili_pepper", "Papryczka chili", "Перець чилі", listOf("chili", "chilli", "papryczka ostra", "чилі", "гострий перець"), AisleCategory.VEG_FRUIT, UnitCode.PCS, 2.0, lowStockBaseQty = 1.0, referencePackPricePln = 3.49),
     CanonicalIngredient("herbs", "Zielenina", "Зелень", listOf("koperek", "szczypiorek", "natka", "natka pietruszki", "кріп", "петрушка", "зелена цибуля"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 50.0, lowStockBaseQty = 15.0, referencePackPricePln = 2.99),
     CanonicalIngredient("zucchini", "Cukinia", "Кабачок / Цукіні", listOf("kabaczek", "цукіні", "кабачок"), AisleCategory.VEG_FRUIT, UnitCode.PCS, 2.0, lowStockBaseQty = 1.0, referencePackPricePln = 5.49),
     CanonicalIngredient("broccoli", "Brokuł", "Броколі", listOf("brokuły", "броколі"), AisleCategory.VEG_FRUIT, UnitCode.PCS, 1.0, lowStockBaseQty = 1.0, referencePackPricePln = 5.99),
@@ -85,6 +93,7 @@ object SeedCatalog {
     CanonicalIngredient("apples", "Jabłka", "Яблука", listOf("jabłko", "яблуко", "jabłka gala", "jabłka ligol", "jabłka szampion"), AisleCategory.VEG_FRUIT, UnitCode.PCS, 5.0, lowStockBaseQty = 2.0, referencePackPricePln = 4.99),
     CanonicalIngredient("pear", "Gruszki", "Груші", listOf("gruszka", "груша", "gruszki konferencja"), AisleCategory.VEG_FRUIT, UnitCode.PCS, 4.0, lowStockBaseQty = 1.0, referencePackPricePln = 6.49),
     CanonicalIngredient("lemon", "Cytryna", "Лимон", listOf("cytryny", "лимони"), AisleCategory.VEG_FRUIT, UnitCode.PCS, 2.0, lowStockBaseQty = 1.0, referencePackPricePln = 3.99),
+    CanonicalIngredient("lime", "Limonka", "Лайм", listOf("limonki", "лайм"), AisleCategory.VEG_FRUIT, UnitCode.PCS, 2.0, lowStockBaseQty = 1.0, referencePackPricePln = 3.99),
     CanonicalIngredient("orange", "Pomarańcze", "Апельсини", listOf("pomarańcza", "апельсин"), AisleCategory.VEG_FRUIT, UnitCode.PCS, 4.0, lowStockBaseQty = 1.0, referencePackPricePln = 6.99),
     CanonicalIngredient("mandarin", "Mandarynki", "Мандарини", listOf("mandarynka", "klementynki", "мандарин"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 500.0, lowStockBaseQty = 150.0, referencePackPricePln = 6.49),
     CanonicalIngredient("berries", "Borówki / Truskawki", "Лохина або полуниця", listOf("truskawki", "borówki", "borówka amerykańska", "maliny", "полуниця", "ягоди", "лохина", "малини"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 250.0, lowStockBaseQty = 100.0, referencePackPricePln = 11.99),
@@ -105,6 +114,10 @@ object SeedCatalog {
     CanonicalIngredient("rolls", "Bułki", "Булочки", listOf("kajzerka", "bułka kajzerka", "bułka pszenna", "bułka grahamka", "булка", "кайзерка"), AisleCategory.GRAINS_BAKERY, UnitCode.PCS, 4.0, lowStockBaseQty = 1.0, referencePackPricePln = 3.20),
     CanonicalIngredient("pierogi_frozen", "Pierogi", "Вареники", listOf("pierogi ruskie", "вареники заморожені", "pierogi z mięsem"), AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 400.0, lowStockBaseQty = 150.0, referencePackPricePln = 8.99),
     CanonicalIngredient("breadcrumbs", "Bułka tarta", "Панірувальні сухарі", listOf("сухарі"), AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 400.0, lowStockBaseQty = 100.0, referencePackPricePln = 3.99),
+    CanonicalIngredient("tortilla", "Tortilla pszenna", "Тортилья / Лаваш", listOf("tortille", "wrap", "лаваш", "тортилья"), AisleCategory.GRAINS_BAKERY, UnitCode.PCS, 6.0, lowStockBaseQty = 2.0, referencePackPricePln = 5.99),
+    CanonicalIngredient("rice_noodles", "Makaron ryżowy / azjatycki", "Рисова локшина / Удон", listOf("makaron ryżowy", "udon", "chow mein", "рисова локшина", "локшина удон"), AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 200.0, lowStockBaseQty = 100.0, referencePackPricePln = 5.99),
+    CanonicalIngredient("gnocchi", "Gnocchi / Kopytka", "Ньокі / Копитка", listOf("gnocchi", "kopytka", "ньокі", "копитка"), AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 500.0, lowStockBaseQty = 150.0, referencePackPricePln = 5.49),
+    CanonicalIngredient("cornmeal", "Kasza kukurydziana", "Кукурудзяна крупа", listOf("polenta", "кукурудзяна крупа", "полента"), AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 400.0, lowStockBaseQty = 120.0, referencePackPricePln = 4.29),
 
     // Pantry & Spices
     CanonicalIngredient("oil", "Olej", "Олія", listOf("olej rzepakowy", "oliwa", "oliwa z oliwek", "olej słonecznikowy", "соняшникова олія"), AisleCategory.PANTRY_SPICES, UnitCode.MILLILITER, 1000.0, lowStockBaseQty = 200.0, referencePackPricePln = 9.49),
@@ -113,6 +126,18 @@ object SeedCatalog {
     CanonicalIngredient("sugar", "Cukier", "Цукор", listOf("cukier biały", "cukier kryształ"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 1000.0, lowStockBaseQty = 200.0, referencePackPricePln = 4.49),
     CanonicalIngredient("honey", "Miód", "Мед", listOf("miód wielokwiatowy", "miód lipowy"), AisleCategory.PANTRY_SPICES, UnitCode.TBSP, 15.0, lowStockBaseQty = 3.0, referencePackPricePln = 16.99),
     CanonicalIngredient("tomato_passata", "Passata pomidorowa", "Томатна пасата", listOf("passata", "przecier pomidorowy", "koncentrat pomidorowy", "томатна паста"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 500.0, lowStockBaseQty = 150.0, referencePackPricePln = 5.99),
+    CanonicalIngredient("canned_tomatoes", "Pomidory krojone w puszce", "Томати у власному соку", listOf("pomidory pelati", "pomidory w puszce", "томати консервовані", "пелаті"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 400.0, lowStockBaseQty = 200.0, referencePackPricePln = 4.49),
+    CanonicalIngredient("canned_beans", "Fasola konserwowa", "Квасоля консервована", listOf("fasola czerwona", "fasola biała", "червона квасоля", "квасоля"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 400.0, lowStockBaseQty = 150.0, referencePackPricePln = 3.99),
+    CanonicalIngredient("chickpeas", "Ciecierzyca", "Нут консервований", listOf("ciecierzyca w puszce", "нут"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 400.0, lowStockBaseQty = 150.0, referencePackPricePln = 4.29),
+    CanonicalIngredient("soy_sauce", "Sos sojowy", "Соєвий соус", listOf("jasny sos sojowy", "соєвий соус"), AisleCategory.PANTRY_SPICES, UnitCode.MILLILITER, 150.0, lowStockBaseQty = 40.0, referencePackPricePln = 6.99),
+    CanonicalIngredient("coconut_milk", "Mleczko kokosowe", "Кокосове молоко", listOf("mleko kokosowe", "кокосове молоко"), AisleCategory.PANTRY_SPICES, UnitCode.MILLILITER, 400.0, lowStockBaseQty = 150.0, referencePackPricePln = 6.49),
+    CanonicalIngredient("pesto", "Sos pesto", "Соус песто", listOf("pesto zielone", "pesto alla genovese", "песто"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 190.0, lowStockBaseQty = 60.0, referencePackPricePln = 6.99),
+    CanonicalIngredient("olives", "Oliwki", "Оливки", listOf("oliwki czarne", "oliwki zielone", "оливки", "маслини"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 150.0, lowStockBaseQty = 50.0, referencePackPricePln = 5.49),
+    CanonicalIngredient("zurek_starter", "Zakwas na żurek", "Закваска на журек", listOf("zakwas żytni", "żurek w butelce", "закваска на журек"), AisleCategory.PANTRY_SPICES, UnitCode.MILLILITER, 500.0, lowStockBaseQty = 200.0, referencePackPricePln = 3.99),
+    CanonicalIngredient("sesame", "Sezam", "Кунжут", listOf("ziarna sezamu", "кунжут"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 100.0, lowStockBaseQty = 25.0, referencePackPricePln = 3.99),
+    CanonicalIngredient("walnuts", "Orzechy włoskie", "Волоські горіхи", listOf("orzechy", "горіхи", "грецькі горіхи"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 150.0, lowStockBaseQty = 40.0, referencePackPricePln = 8.99),
+    CanonicalIngredient("curry_paste_spice", "Przyprawa lub pasta curry", "Карі (спеція або паста)", listOf("curry", "pasta curry", "карі"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 50.0, lowStockBaseQty = 15.0, referencePackPricePln = 4.49),
+    CanonicalIngredient("cocoa", "Kakao", "Какао", listOf("kakao ciemne", "какао-порошок"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 150.0, lowStockBaseQty = 40.0, referencePackPricePln = 6.99),
     CanonicalIngredient("ketchup", "Ketchup", "Кетчуп", listOf("ketchup łagodny", "ketchup pikantny", "кетчуп"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 450.0, lowStockBaseQty = 120.0, referencePackPricePln = 6.49),
     CanonicalIngredient("mayo", "Majonez", "Майонез", listOf("majonez dekoracyjny", "majonez kielecki", "майонез"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 400.0, lowStockBaseQty = 100.0, referencePackPricePln = 8.49),
     CanonicalIngredient("mustard", "Musztarda", "Гірчиця", listOf("musztarda sarepska", "musztarda stołowa", "гірчиця"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 200.0, lowStockBaseQty = 60.0, referencePackPricePln = 3.49),
@@ -176,7 +201,7 @@ object SeedCatalog {
     )
   )
 
-  private fun ri(id: String, qty: Double, unit: UnitCode): RecipeIngredient {
+  internal fun ri(id: String, qty: Double, unit: UnitCode): RecipeIngredient {
     val c = ingredients.first { it.id == id }
     return RecipeIngredient(
       ingredientId = c.id,
@@ -187,12 +212,13 @@ object SeedCatalog {
     )
   }
 
-  val defaultRecipes: List<Recipe> = listOf(
+  private val coreRecipes: List<Recipe> = listOf(
     Recipe(
       id = "rec_chicken_mushroom_rice",
       titlePl = "Kurczak z pieczarkami w sosie śmietanowym",
       titleUk = "Курка з грибами у сметанному соусі",
       categoryId = RecipeCategory.LUNCH_DINNER.id,
+      cuisineId = RecipeCuisine.HOME_CLASSIC.id,
       timeMinutes = 30,
       baseServings = 2,
       imageUrl = "asset:///recipes/rec_chicken_mushroom_rice.webp",
@@ -223,6 +249,7 @@ object SeedCatalog {
       titlePl = "Kasza gryczana z kurczakiem i warzywami",
       titleUk = "Гречка з курячим філе та овочами",
       categoryId = RecipeCategory.LUNCH_DINNER.id,
+      cuisineId = RecipeCuisine.UKRAINIAN.id,
       timeMinutes = 35,
       baseServings = 3,
       imageUrl = "asset:///recipes/rec_buckwheat_chicken.webp",
@@ -251,6 +278,7 @@ object SeedCatalog {
       titlePl = "Placuszki twarogowe (Serniczki)",
       titleUk = "Домашні сирники",
       categoryId = RecipeCategory.BREAKFAST.id,
+      cuisineId = RecipeCuisine.UKRAINIAN.id,
       timeMinutes = 25,
       baseServings = 2,
       imageUrl = "asset:///recipes/rec_syrnyky.webp",
@@ -329,6 +357,7 @@ object SeedCatalog {
       titlePl = "Domowe naleśniki klasyczne",
       titleUk = "Домашні тонкі млинці",
       categoryId = RecipeCategory.BREAKFAST.id,
+      cuisineId = RecipeCuisine.POLISH.id,
       timeMinutes = 20,
       baseServings = 3,
       imageUrl = "asset:///recipes/rec_nalesniki.webp",
@@ -399,6 +428,7 @@ object SeedCatalog {
       titlePl = "Kotlet z kurczaka z ziemniakami i mizerią",
       titleUk = "Курячі відбивні з картоплею та мізерією",
       categoryId = RecipeCategory.LUNCH_DINNER.id,
+      cuisineId = RecipeCuisine.POLISH.id,
       timeMinutes = 35,
       baseServings = 3,
       imageUrl = "asset:///recipes/rec_kotlet_ziemniaki.webp",
@@ -427,6 +457,7 @@ object SeedCatalog {
       titlePl = "Spaghetti Bolognese domowe",
       titleUk = "Спагеті Болоньєзе по-домашньому",
       categoryId = RecipeCategory.LUNCH_DINNER.id,
+      cuisineId = RecipeCuisine.ITALIAN.id,
       timeMinutes = 30,
       baseServings = 4,
       imageUrl = "asset:///recipes/rec_spaghetti_bolognese.webp",
@@ -452,9 +483,10 @@ object SeedCatalog {
     ),
     Recipe(
       id = "rec_carbonara",
-      titlePl = "Szybki makaron z boczkiem i serem",
-      titleUk = "Швидка паста з беконом та сиром",
+      titlePl = "Szybki makaron Carbonara z boczkiem i serem",
+      titleUk = "Швидка паста Карбонара з беконом та сиром",
       categoryId = RecipeCategory.LUNCH_DINNER.id,
+      cuisineId = RecipeCuisine.ITALIAN.id,
       timeMinutes = 20,
       baseServings = 2,
       imageUrl = "asset:///recipes/rec_carbonara.webp",
@@ -480,7 +512,8 @@ object SeedCatalog {
       id = "rec_zupa_pomidorowa",
       titlePl = "Domowa zupa pomidorowa z makaronem",
       titleUk = "Домашній томатний суп з локшиною",
-      categoryId = RecipeCategory.LUNCH_DINNER.id,
+      categoryId = RecipeCategory.SOUP.id,
+      cuisineId = RecipeCuisine.POLISH.id,
       timeMinutes = 35,
       baseServings = 4,
       imageUrl = "asset:///recipes/rec_zupa_pomidorowa.webp",
@@ -505,9 +538,10 @@ object SeedCatalog {
     ),
     Recipe(
       id = "rec_borscht",
-      titlePl = "Barszcz domowy z warzywami i kurczakiem",
+      titlePl = "Barszcz ukraiński z warzywami i kurczakiem",
       titleUk = "Домашній борщ на курці",
-      categoryId = RecipeCategory.LUNCH_DINNER.id,
+      categoryId = RecipeCategory.SOUP.id,
+      cuisineId = RecipeCuisine.UKRAINIAN.id,
       timeMinutes = 50,
       baseServings = 4,
       imageUrl = "asset:///recipes/rec_borscht.webp",
@@ -537,6 +571,7 @@ object SeedCatalog {
       titlePl = "Pierogi z masłem i podsmażoną cebulką",
       titleUk = "Вареники з вершковим маслом і сметаною",
       categoryId = RecipeCategory.LUNCH_DINNER.id,
+      cuisineId = RecipeCuisine.UKRAINIAN.id,
       timeMinutes = 15,
       baseServings = 2,
       imageUrl = "asset:///recipes/rec_pierogi.webp",
@@ -560,6 +595,7 @@ object SeedCatalog {
       titlePl = "Chrupiące placki ziemniaczane ze śmietaną",
       titleUk = "Хрусткі деруни зі сметаною",
       categoryId = RecipeCategory.LUNCH_DINNER.id,
+      cuisineId = RecipeCuisine.UKRAINIAN.id,
       timeMinutes = 25,
       baseServings = 3,
       imageUrl = "asset:///recipes/rec_placki_ziemniaczane.webp",
@@ -587,6 +623,7 @@ object SeedCatalog {
       titlePl = "Gołąbki domowe w sosie pomidorowym",
       titleUk = "Голубці домашні у томатному соусі",
       categoryId = RecipeCategory.LUNCH_DINNER.id,
+      cuisineId = RecipeCuisine.UKRAINIAN.id,
       timeMinutes = 55,
       baseServings = 4,
       imageUrl = "asset:///recipes/rec_golabki.webp",
@@ -611,9 +648,10 @@ object SeedCatalog {
     Recipe(
       id = "rec_bigos",
       titlePl = "Bigos domowy z kiełbasą i pieczarkami",
-      titleUk = "Тушкована капуста з ковбасками та грибами",
+      titleUk = "Бігос домашній із ковбасками та грибами",
       categoryId = RecipeCategory.LUNCH_DINNER.id,
-      timeMinutes = 45,
+      cuisineId = RecipeCuisine.POLISH.id,
+      timeMinutes = 60,
       baseServings = 4,
       imageUrl = "asset:///recipes/rec_bigos.webp",
       ingredients = listOf(
@@ -639,6 +677,7 @@ object SeedCatalog {
       titlePl = "Ryż zapiekany z jabłkami i śmietaną",
       titleUk = "Солодкий рис із яблуками та сметаною",
       categoryId = RecipeCategory.SNACK.id,
+      cuisineId = RecipeCuisine.POLISH.id,
       timeMinutes = 25,
       baseServings = 3,
       imageUrl = "asset:///recipes/rec_rice_apples.webp",
@@ -705,6 +744,10 @@ object SeedCatalog {
       )
     )
   )
+
+  val defaultRecipes: List<Recipe> by lazy {
+    coreRecipes + WorldRecipesEastEurope.recipes + WorldRecipesInternational.recipes
+  }
 
   val defaultPromos: List<StorePromo> = listOf(
     // Biedronka

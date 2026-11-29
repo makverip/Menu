@@ -35,6 +35,14 @@ interface AppStrings {
   val scanReceiptCta: String
   val goToPantryCta: String
   val noRecipesFound: String
+  val filtersBtn: String
+  val filterSheetTitle: String
+  val sortSectionLabel: String
+  val timeSectionLabel: String
+  val cuisineSectionLabel: String
+  val mealTypeSectionLabel: String
+  val resetFiltersBtn: String
+  fun showFilteredDishesBtn(count: Int): String
 
   // 1.1 · Recipe Detail & 1.2 · Cooking Now
   val servingsLabel: String
@@ -239,6 +247,14 @@ object UkStrings : AppStrings {
   override val scanReceiptCta = "Сканувати чек"
   override val goToPantryCta = "Відкрити комору"
   override val noRecipesFound = "За цим запитом страв не знайдено"
+  override val filtersBtn = "Фільтри"
+  override val filterSheetTitle = "Фільтри та сортування"
+  override val sortSectionLabel = "Сортування"
+  override val timeSectionLabel = "Час приготування"
+  override val cuisineSectionLabel = "Кухня світу"
+  override val mealTypeSectionLabel = "Тип страви"
+  override val resetFiltersBtn = "Скинути"
+  override fun showFilteredDishesBtn(count: Int) = "Показати страви · $count"
 
   override val servingsLabel = "Порції"
   override fun ingredientsCountHeader(have: Int, total: Int) = "Інгредієнти · $have з $total"
@@ -435,6 +451,14 @@ object PlStrings : AppStrings {
   override val scanReceiptCta = "Zeskanuj paragon"
   override val goToPantryCta = "Otwórz spiżarnię"
   override val noRecipesFound = "Brak przepisów dla tego wyszukiwania"
+  override val filtersBtn = "Filtry"
+  override val filterSheetTitle = "Filtry i sortowanie"
+  override val sortSectionLabel = "Sortowanie"
+  override val timeSectionLabel = "Czas przygotowania"
+  override val cuisineSectionLabel = "Kuchnia świata"
+  override val mealTypeSectionLabel = "Rodzaj dania"
+  override val resetFiltersBtn = "Wyczyść"
+  override fun showFilteredDishesBtn(count: Int) = "Pokaż dania · $count"
 
   override val servingsLabel = "Porcje"
   override fun ingredientsCountHeader(have: Int, total: Int) = "Składniki · $have z $total"

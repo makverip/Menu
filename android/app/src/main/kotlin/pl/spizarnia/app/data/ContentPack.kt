@@ -63,7 +63,11 @@ object ContentPackParser {
   private val PHOTO_RX = Regex("^photos/[0-9a-f]{64}\\.(webp|jpg|png)$")
   private val EAN_RX = Regex("^(\\d{8}|\\d{12,14})$")
   private val UNITS = setOf("g", "kg", "ml", "l", "pcs", "tbsp", "tsp", "pack")
-  private val CATEGORIES = setOf("breakfast", "lunch", "snack")
+  private val CATEGORIES = setOf("breakfast", "soup", "lunch", "snack")
+  private val CUISINES = setOf(
+    "ukrainian", "polish", "italian", "asian",
+    "mexican", "mediterranean", "georgian", "home_classic"
+  )
   private val json = Json { ignoreUnknownKeys = true }
 
   private fun JsonObject.str(k: String) = this[k]?.jsonPrimitive?.contentOrNull.orEmpty()
@@ -101,6 +105,7 @@ object ContentPackParser {
       }
       if (ingredients.isEmpty()) return@mapNotNull null
       fun steps(k: String) = o.arr(k).mapNotNull { it.jsonPrimitive.contentOrNull?.take(600) }.take(30)
+      val cuisineId = o.str("cuisineId").takeIf { it in CUISINES } ?: "home_classic"
       val recipe = Recipe(
         id = id,
         titlePl = o.str("titlePl").take(120),
@@ -111,7 +116,8 @@ object ContentPackParser {
         emoji = o.str("emoji").take(8),
         ingredients = ingredients,
         stepsPl = steps("stepsPl"),
-        stepsUk = steps("stepsUk")
+        stepsUk = steps("stepsUk"),
+        cuisineId = cuisineId
       )
       PackRecipe(recipe, photo, o.str("photoCredit").take(200))
     }

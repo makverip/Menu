@@ -61,7 +61,8 @@ class SpizarniaDatabase(context: Context) :
         steps_uk_json TEXT NOT NULL,
         is_custom INTEGER NOT NULL DEFAULT 0,
         is_favorite INTEGER NOT NULL DEFAULT 0,
-        image_url TEXT NOT NULL DEFAULT ''
+        image_url TEXT NOT NULL DEFAULT '',
+        cuisine_id TEXT NOT NULL DEFAULT 'home_classic'
       )
       """.trimIndent()
     )
@@ -206,6 +207,18 @@ class SpizarniaDatabase(context: Context) :
     }
     if (oldVersion < 4) {
       createScannerTables(db)
+    }
+    if (oldVersion < 5) {
+      runCatching {
+        db.execSQL("ALTER TABLE recipes ADD COLUMN cuisine_id TEXT NOT NULL DEFAULT 'home_classic'")
+      }
+      // Remove incomplete legacy MealDB entries so only full bilingual curated recipes remain
+      db.delete("recipes", "id LIKE 'mealdb_%' AND is_custom = 0", null)
+      for (recipe in SeedCatalog.defaultRecipes) {
+        insertRecipePreservingFavorite(db, recipe)
+        val histCv = ContentValues().apply { put("image_url", recipe.imageUrl) }
+        db.update("cook_history", histCv, "recipe_id = ?", arrayOf(recipe.id))
+      }
     }
     // Built-in recipes may have been re-seeded above: re-apply the signed content pack on next sync.
     putSettingInternal(db, KEY_CONTENT_PACK_VERSION, "0")
@@ -382,7 +395,7 @@ class SpizarniaDatabase(context: Context) :
     db.rawQuery(
       """
       SELECT id, title_pl, title_uk, category_id, time_minutes, base_servings,
-             emoji, steps_pl_json, steps_uk_json, is_custom, is_favorite, image_url
+             emoji, steps_pl_json, steps_uk_json, is_custom, is_favorite, image_url, cuisine_id
       FROM recipes
       ORDER BY is_custom DESC, title_pl COLLATE NOCASE ASC
       """.trimIndent(),
@@ -407,7 +420,8 @@ class SpizarniaDatabase(context: Context) :
             stepsUk = stepsUk,
             isCustom = c.getInt(9) != 0,
             isFavorite = c.getInt(10) != 0,
-            imageUrl = c.getString(11).orEmpty()
+            imageUrl = c.getString(11).orEmpty(),
+            cuisineId = c.getString(12).orEmpty().ifBlank { RecipeCuisine.HOME_CLASSIC.id }
           )
         )
       }
@@ -430,6 +444,7 @@ class SpizarniaDatabase(context: Context) :
       put("is_custom", if (recipe.isCustom) 1 else 0)
       put("is_favorite", if (recipe.isFavorite) 1 else 0)
       put("image_url", recipe.imageUrl)
+      put("cuisine_id", recipe.cuisineId)
     }
     db.insertWithOnConflict("recipes", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
     db.delete("recipe_ingredients", "recipe_id = ?", arrayOf(recipe.id))
@@ -780,7 +795,7 @@ class SpizarniaDatabase(context: Context) :
 
   companion object {
     private const val DB_NAME = "spizarnia.db"
-    private const val DB_VERSION = 4
+    private const val DB_VERSION = 5
 
     const val KEY_SELECTED_STORE = "selected_store"
     const val KEY_LANGUAGE = "language"

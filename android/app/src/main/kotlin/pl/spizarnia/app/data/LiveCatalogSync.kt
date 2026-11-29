@@ -75,8 +75,33 @@ class LiveCatalogSync {
     OfferRule("oatmeal", 500.0, "g", 4.99, "Вівсянка", listOf(rx("p[łl]atki owsiane")), listOf(rx("ciastk"), rx("baton"))),
     OfferRule("flour", 1000.0, "g", 3.99, "Борошно", listOf(rx("\\bm[ąa]ka\\b"))),
     OfferRule("pierogi_frozen", 400.0, "g", 8.99, "Вареники", listOf(rx("\\bpierogi\\b"))),
-    OfferRule("oil", 1000.0, "ml", 9.89, "Олія", listOf(rx("olej rzepakow"), rx("olej s[łl]onecznikow"), rx("olej kujawski")), listOf(rx("silnik"))),
+    OfferRule("oil", 1000.0, "ml", 9.89, "Олія", listOf(rx("olej rzepakow"), rx("olej s[łl]onecznikow"), rx("olej kujawski"), rx("oliwa z oliwek")), listOf(rx("silnik"))),
     OfferRule("tomato_passata", 500.0, "g", 6.29, "Томатна пасата", listOf(rx("passata"), rx("przecier pomidorow"), rx("koncentrat pomidorow"))),
+    OfferRule("canned_tomatoes", 400.0, "g", 4.49, "Томати у власному соку", listOf(rx("pomidory krojone"), rx("pomidory pelati"), rx("pomidory ca[łl]e w puszce"))),
+    OfferRule("parmesan", 150.0, "g", 11.99, "Пармезан", listOf(rx("parmigiano"), rx("parmezan"), rx("grana padano"))),
+    OfferRule("feta_cheese", 200.0, "g", 6.49, "Сир фета", listOf(rx("ser feta"), rx("ser sa[łl]atkow"), rx("\\bfavita\\b"))),
+    OfferRule("cream_cheese", 150.0, "g", 4.99, "Крем-сир", listOf(rx("serek [śs]mietankow"), rx("\\balmette\\b"), rx("\\bphiladelphia\\b"), rx("tw[óo]j smak"))),
+    OfferRule("tuna_canned", 160.0, "g", 6.99, "Тунець консервований", listOf(rx("\\btu[ńn]czyk\\b")), listOf(rx("karm"), rx("kot"))),
+    OfferRule("salmon_fish", 250.0, "g", 16.99, "Лосось / Риба", listOf(rx("\\b[łl]oso[śs]\\b"), rx("filet z dorsza"), rx("filet z miruny")), listOf(rx("karm"))),
+    OfferRule("beef_meat", 500.0, "g", 22.99, "Яловичина", listOf(rx("wo[łl]owin"), rx("udziec wo[łl]ow"), rx("gulaszowe wo[łl]ow")), listOf(rx("karm"), rx("mielon"))),
+    OfferRule("soy_sauce", 150.0, "ml", 6.99, "Соєвий соус", listOf(rx("sos sojow"))),
+    OfferRule("coconut_milk", 400.0, "ml", 6.49, "Кокосове молоко", listOf(rx("mleczko kokosow"), rx("mleko kokosow"))),
+    OfferRule("tortilla", 6.0, "pcs", 5.99, "Тортилья", listOf(rx("\\btortill"), rx("wrapy pszenne"))),
+    OfferRule("rice_noodles", 200.0, "g", 5.99, "Рисова локшина", listOf(rx("makaron ry[żz]ow"), rx("makaron udon"), rx("makaron chow mein"))),
+    OfferRule("gnocchi", 500.0, "g", 5.49, "Ньокі / Копитка", listOf(rx("\\bgnocchi\\b"), rx("\\bkopytka\\b"))),
+    OfferRule("cornmeal", 400.0, "g", 4.29, "Кукурудзяна крупа", listOf(rx("kasza kukurydzian"), rx("\\bpolenta\\b"))),
+    OfferRule("canned_beans", 400.0, "g", 3.99, "Квасоля консервована", listOf(rx("fasola czerwona"), rx("fasola bia[łl]a"))),
+    OfferRule("chickpeas", 400.0, "g", 4.29, "Нут", listOf(rx("ciecierzyc"))),
+    OfferRule("pesto", 190.0, "g", 6.99, "Соус песто", listOf(rx("\\bpesto\\b"))),
+    OfferRule("olives", 150.0, "g", 5.49, "Оливки", listOf(rx("\\boliwki\\b"))),
+    OfferRule("pickles", 400.0, "g", 6.49, "Квашені огірки", listOf(rx("og[óo]rki kiszon"))),
+    OfferRule("sauerkraut", 500.0, "g", 4.99, "Квашена капуста", listOf(rx("kapusta kiszon"))),
+    OfferRule("zurek_starter", 500.0, "ml", 3.99, "Закваска на журек", listOf(rx("zakwas na [żz]urek"), rx("[żz]urek domowy"))),
+    OfferRule("bell_pepper", 2.0, "pcs", 6.99, "Перець солодкий", listOf(rx("papryka czerwon"), rx("papryka [żz][óo][łl]t")), listOf(rx("chips"), rx("mielon"))),
+    OfferRule("broccoli", 1.0, "pcs", 5.99, "Броколі", listOf(rx("\\bbroku[łl]\\b"))),
+    OfferRule("spinach", 200.0, "g", 5.49, "Шпинат", listOf(rx("\\bszpinak\\b"))),
+    OfferRule("cream_30", 250.0, "ml", 5.99, "Вершки", listOf(rx("[śs]mietanka 30"), rx("[śs]mietanka 36"), rx("[śs]mietanka krem[óo]wk"))),
+    OfferRule("walnuts", 150.0, "g", 8.99, "Горіхи", listOf(rx("orzechy w[łl]oski"), rx("orzechy nerkowc"))),
     OfferRule("coffee", 250.0, "g", 19.99, "Кава", listOf(rx("kawa mielona"), rx("kawa ziarnista")), listOf(rx("rozpuszczaln"), rx("nap[óo]j")))
   )
 
@@ -320,131 +345,6 @@ class LiveCatalogSync {
       validLabel = validLabel,
       imageUrl = offer.imageUrl
     )
-  }
-
-  private data class MealIngMap(val id: String, val pl: String, val uk: String, val qty: Double, val unit: String)
-
-  private val mealDbIngMap = mapOf(
-    "chicken" to MealIngMap("chicken_fillet", "Pierś z kurczaka", "Куряче філе", 400.0, "g"),
-    "chicken breast" to MealIngMap("chicken_fillet", "Pierś z kurczaka", "Куряче філе", 400.0, "g"),
-    "chicken breasts" to MealIngMap("chicken_fillet", "Pierś z kurczaka", "Куряче філе", 400.0, "g"),
-    "minced beef" to MealIngMap("minced_meat", "Mięso mielone", "Фарш", 400.0, "g"),
-    "minced pork" to MealIngMap("minced_meat", "Mięso mielone", "Фарш", 400.0, "g"),
-    "pork" to MealIngMap("pork_loin", "Schab wieprzowy", "Свинина", 400.0, "g"),
-    "bacon" to MealIngMap("bacon_ham", "Boczek", "Бекон", 150.0, "g"),
-    "kielbasa" to MealIngMap("sausage", "Kiełbasa", "Ковбаса", 300.0, "g"),
-    "sausages" to MealIngMap("sausage", "Kiełbasa", "Ковбаски", 300.0, "g"),
-    "butter" to MealIngMap("butter", "Masło", "Масло вершкове", 30.0, "g"),
-    "milk" to MealIngMap("milk", "Mleko", "Молоко", 250.0, "ml"),
-    "eggs" to MealIngMap("eggs", "Jajka", "Яйця", 2.0, "pcs"),
-    "egg" to MealIngMap("eggs", "Jajka", "Яйця", 1.0, "pcs"),
-    "sour cream" to MealIngMap("sour_cream", "Śmietana", "Сметана", 100.0, "g"),
-    "cheese" to MealIngMap("hard_cheese", "Ser żółty", "Сир твердий", 80.0, "g"),
-    "potatoes" to MealIngMap("potatoes", "Ziemniaki", "Картопля", 500.0, "g"),
-    "mushrooms" to MealIngMap("mushrooms", "Pieczarki", "Печериці", 300.0, "g"),
-    "onion" to MealIngMap("onion", "Cebula", "Цибуля", 1.0, "pcs"),
-    "onions" to MealIngMap("onion", "Cebula", "Цибуля", 1.0, "pcs"),
-    "carrots" to MealIngMap("carrot", "Marchew", "Морква", 1.0, "pcs"),
-    "carrot" to MealIngMap("carrot", "Marchew", "Морква", 1.0, "pcs"),
-    "cabbage" to MealIngMap("cabbage", "Kapusta", "Капуста", 400.0, "g"),
-    "beetroot" to MealIngMap("beetroot", "Buraki", "Буряк", 2.0, "pcs"),
-    "tomatoes" to MealIngMap("tomatoes", "Pomidory", "Помідори", 2.0, "pcs"),
-    "cucumber" to MealIngMap("cucumber", "Ogórki", "Огірки", 2.0, "pcs"),
-    "garlic" to MealIngMap("garlic", "Czosnek", "Часник", 1.0, "pcs"),
-    "flour" to MealIngMap("flour", "Mąka pszenna", "Борошно", 250.0, "g"),
-    "spaghetti" to MealIngMap("pasta", "Makaron", "Макарони", 300.0, "g"),
-    "pasta" to MealIngMap("pasta", "Makaron", "Макарони", 300.0, "g"),
-    "rice" to MealIngMap("rice", "Ryż", "Рис", 250.0, "g"),
-    "tomato puree" to MealIngMap("tomato_passata", "Passata pomidorowa", "Томатна пасата", 200.0, "g"),
-    "olive oil" to MealIngMap("oil", "Olej", "Олія", 20.0, "ml"),
-    "vegetable oil" to MealIngMap("oil", "Olej", "Олія", 20.0, "ml"),
-    "honey" to MealIngMap("honey", "Miód", "Мед", 1.0, "tbsp"),
-    "apples" to MealIngMap("apples", "Jabłka", "Яблука", 2.0, "pcs")
-  )
-
-  private val localizedMealTitles = mapOf(
-    "53018" to ("Bigos myśliwski tradycyjny" to "Бігос мисливський традиційний"),
-    "53021" to ("Gołąbki w sosie pomidorowym" to "Голубці по-польськи"),
-    "53305" to ("Gołąbki duszone w kapuście" to "Голубці тушковані в капусті"),
-    "53309" to ("Sałatka ze świeżych ogórków" to "Хрусткий салат зі свіжих огірків"),
-    "53304" to ("Domowe babeczki maślane" to "Домашні вершкові кекси"),
-    "53307" to ("Surówka z buraków i kapusty" to "Салат із буряка та капусти"),
-    "53310" to ("Chałka drożdżowa maślana" to "Домашня плетена хала"),
-    "53312" to ("Surówka z młodej kapusty" to "Свіжий салат із капусти"),
-    "53313" to ("Placuszki buraczane" to "Бурякові оладки зі сметаною"),
-    "53314" to ("Pierogi z kiszoną kapustą" to "Вареники з квашеною капустою"),
-    "53315" to ("Czerwona kapusta duszona z kabanosem" to "Тушкована капуста з кабаносами"),
-    "53316" to ("Naleśniki buraczane z serem" to "Бурякові млинці з сиром"),
-    "52846" to ("Zapiekanka z kurczakiem i pieczarkami" to "Запіканка з куркою та печерицями")
-  )
-
-  suspend fun fetchLiveMealDbRecipes(): List<Recipe> = withContext(Dispatchers.IO) {
-    runCatching {
-      val ids = LinkedHashSet<String>()
-      ids.add("52846")
-      for (area in listOf("Polish", "Ukrainian")) {
-        val body = httpGet("https://www.themealdb.com/api/json/v1/1/filter.php?a=$area", 4500) ?: continue
-        val meals = json.parseToJsonElement(body).jsonObject["meals"]?.jsonArray ?: continue
-        for (m in meals.take(8)) {
-          val id = m.jsonObject["idMeal"]?.jsonPrimitive?.content.orEmpty()
-          if (id.isNotEmpty() && id in localizedMealTitles.keys) ids.add(id)
-        }
-      }
-
-      coroutineScope {
-        ids.take(8).map { mealId ->
-          async {
-            val detailBody = httpGet("https://www.themealdb.com/api/json/v1/1/lookup.php?i=$mealId", 4500)
-              ?: return@async null
-            val m = json.parseToJsonElement(detailBody).jsonObject["meals"]
-              ?.jsonArray?.firstOrNull()?.jsonObject ?: return@async null
-
-            val ings = ArrayList<RecipeIngredient>()
-            val seenIng = HashSet<String>()
-            for (i in 1..20) {
-              val rawIng = m["strIngredient$i"]?.jsonPrimitive?.content?.trim()?.lowercase().orEmpty()
-              if (rawIng.isEmpty()) continue
-              val mapped = mealDbIngMap[rawIng] ?: continue
-              if (seenIng.add(mapped.id)) {
-                ings.add(
-                  RecipeIngredient(
-                    ingredientId = mapped.id,
-                    namePl = mapped.pl,
-                    nameUk = mapped.uk,
-                    quantity = mapped.qty,
-                    unitCode = mapped.unit
-                  )
-                )
-              }
-            }
-            if (ings.size < 2) return@async null
-
-            val rawTitle = m["strMeal"]?.jsonPrimitive?.content?.trim().orEmpty()
-            val (tPl, tUk) = localizedMealTitles[mealId] ?: (rawTitle to rawTitle)
-            val thumb = m["strMealThumb"]?.jsonPrimitive?.content?.trim().orEmpty()
-            val instr = m["strInstructions"]?.jsonPrimitive?.content.orEmpty()
-            val steps = instr.split(Regex("""\r?\n|\.\s+"""))
-              .map { it.trim() }
-              .filter { it.length > 14 }
-              .take(5)
-              .map { if (it.endsWith(".")) it else "$it." }
-
-            Recipe(
-              id = "mealdb_$mealId",
-              titlePl = tPl,
-              titleUk = tUk,
-              categoryId = "lunch",
-              timeMinutes = 35,
-              baseServings = 3,
-              ingredients = ings,
-              stepsPl = steps,
-              stepsUk = steps,
-              imageUrl = thumb
-            )
-          }
-        }.awaitAll().filterNotNull()
-      }
-    }.getOrDefault(emptyList())
   }
 
   companion object {

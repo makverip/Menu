@@ -84,8 +84,9 @@ enum class RecipeCategory(
 ) {
   ALL("all", "Wszystkie", "Усі"),
   BREAKFAST("breakfast", "Śniadanie", "Сніданок"),
+  SOUP("soup", "Zupa", "Суп"),
   LUNCH_DINNER("lunch", "Obiad", "Обід"),
-  SNACK("snack", "Przekąska", "Перекус");
+  SNACK("snack", "Sałatka / Przekąska", "Салат / Перекус");
 
   fun title(lang: AppLanguage): String = if (lang == AppLanguage.PL) titlePl else titleUk
 
@@ -93,6 +94,72 @@ enum class RecipeCategory(
     fun fromId(id: String?): RecipeCategory =
       entries.firstOrNull { it.id == id } ?: LUNCH_DINNER
   }
+}
+
+enum class RecipeCuisine(
+  val id: String,
+  val titlePl: String,
+  val titleUk: String,
+  val shortPl: String = titlePl,
+  val shortUk: String = titleUk
+) {
+  ALL("all", "Wszystkie kuchnie", "Усі кухні", "Wszystkie", "Усі"),
+  UKRAINIAN("ukrainian", "Ukraińska", "Українська"),
+  POLISH("polish", "Polska", "Польська"),
+  ITALIAN("italian", "Włoska", "Італійська"),
+  ASIAN("asian", "Azjatycka", "Азійська"),
+  MEXICAN("mexican", "Meksykańska", "Мексиканська"),
+  MEDITERRANEAN("mediterranean", "Śródziemnomorska", "Середземноморська", "Śródziemn.", "Середземн."),
+  GEORGIAN("georgian", "Gruzińska i wschodnia", "Грузинська та східна", "Gruzińska", "Грузинська"),
+  HOME_CLASSIC("home_classic", "Domowa klasyka", "Домашня класика", "Klasyka", "Класика");
+
+  fun title(lang: AppLanguage): String = if (lang == AppLanguage.PL) titlePl else titleUk
+  fun shortTitle(lang: AppLanguage): String = if (lang == AppLanguage.PL) shortPl else shortUk
+
+  companion object {
+    val selectableCuisines: List<RecipeCuisine>
+      get() = entries.filter { it != ALL }
+
+    fun fromId(id: String?): RecipeCuisine =
+      entries.firstOrNull { it.id == id && it != ALL } ?: HOME_CLASSIC
+  }
+}
+
+enum class RecipeTimeFilter(
+  val id: String,
+  val titlePl: String,
+  val titleUk: String,
+  val chipPl: String,
+  val chipUk: String
+) {
+  ANY("any", "Dowolny czas", "Будь-який час", "Dowolny", "Будь-який"),
+  UNDER_15("u15", "Do 15 min", "До 15 хв", "≤ 15 min", "≤ 15 хв"),
+  UNDER_30("u30", "Do 30 min", "До 30 хв", "≤ 30 min", "≤ 30 хв"),
+  UNDER_45("u45", "Do 45 min", "До 45 хв", "≤ 45 min", "≤ 45 хв"),
+  OVER_45("o45", "Powyżej 45 min", "Понад 45 хв", "45+ min", "45+ хв");
+
+  fun title(lang: AppLanguage): String = if (lang == AppLanguage.PL) titlePl else titleUk
+  fun chipLabel(lang: AppLanguage): String = if (lang == AppLanguage.PL) chipPl else chipUk
+
+  fun matches(minutes: Int): Boolean = when (this) {
+    ANY -> true
+    UNDER_15 -> minutes <= 15
+    UNDER_30 -> minutes <= 30
+    UNDER_45 -> minutes <= 45
+    OVER_45 -> minutes > 45
+  }
+}
+
+enum class RecipeSortOrder(
+  val id: String,
+  val titlePl: String,
+  val titleUk: String
+) {
+  PANTRY_BEST("pantry", "Według składników w domu i promocji", "За продуктами вдома та знижками"),
+  FASTEST("fastest", "Najszybsze najpierw", "Найшвидші спочатку"),
+  MAX_SAVINGS("savings", "Największa oszczędność na promocjach", "Найбільша вигода за акціями");
+
+  fun title(lang: AppLanguage): String = if (lang == AppLanguage.PL) titlePl else titleUk
 }
 
 data class CanonicalIngredient(
@@ -153,9 +220,11 @@ data class Recipe(
   val stepsUk: List<String>,
   val isCustom: Boolean = false,
   val isFavorite: Boolean = false,
-  val imageUrl: String = ""
+  val imageUrl: String = "",
+  val cuisineId: String = RecipeCuisine.HOME_CLASSIC.id
 ) {
   val category: RecipeCategory get() = RecipeCategory.fromId(categoryId)
+  val cuisine: RecipeCuisine get() = RecipeCuisine.fromId(cuisineId)
   fun title(lang: AppLanguage): String =
     if (lang == AppLanguage.PL) titlePl.ifBlank { titleUk } else titleUk.ifBlank { titlePl }
   fun steps(lang: AppLanguage): List<String> =

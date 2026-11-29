@@ -340,20 +340,38 @@ object KitchenEngine {
     )
   }
 
-  fun sortRecipeEvaluations(evaluations: List<RecipeEvaluation>): List<RecipeEvaluation> {
-    return evaluations.sortedWith(
-      compareBy<RecipeEvaluation> {
-        when (it.readiness) {
-          ReadinessLevel.READY -> 0
-          ReadinessLevel.ALMOST -> 1
-          ReadinessLevel.MISSING -> 2
+  fun sortRecipeEvaluations(
+    evaluations: List<RecipeEvaluation>,
+    sortOrder: RecipeSortOrder = RecipeSortOrder.PANTRY_BEST
+  ): List<RecipeEvaluation> {
+    return when (sortOrder) {
+      RecipeSortOrder.PANTRY_BEST -> evaluations.sortedWith(
+        compareBy<RecipeEvaluation> {
+          when (it.readiness) {
+            ReadinessLevel.READY -> 0
+            ReadinessLevel.ALMOST -> 1
+            ReadinessLevel.MISSING -> 2
+          }
         }
-      }
-        .thenByDescending { if (it.readiness != ReadinessLevel.READY) it.promoMatchCount else 0 }
-        .thenByDescending { it.matchPercent }
-        .thenByDescending { it.estimatedPromoSavings }
-        .thenBy { it.recipe.timeMinutes }
-    )
+          .thenBy { it.missingCount }
+          .thenByDescending { if (it.readiness != ReadinessLevel.READY) it.promoMatchCount else 0 }
+          .thenByDescending { it.matchPercent }
+          .thenByDescending { it.estimatedPromoSavings }
+          .thenBy { it.recipe.timeMinutes }
+      )
+      RecipeSortOrder.FASTEST -> evaluations.sortedWith(
+        compareBy<RecipeEvaluation> { it.recipe.timeMinutes }
+          .thenBy { it.missingCount }
+          .thenByDescending { it.matchPercent }
+          .thenByDescending { it.promoMatchCount }
+      )
+      RecipeSortOrder.MAX_SAVINGS -> evaluations.sortedWith(
+        compareByDescending<RecipeEvaluation> { it.estimatedPromoSavings }
+          .thenByDescending { it.promoMatchCount }
+          .thenBy { it.missingCount }
+          .thenBy { it.recipe.timeMinutes }
+      )
+    }
   }
 
   fun mergeIntoPantry(

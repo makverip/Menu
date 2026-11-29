@@ -691,18 +691,21 @@ private fun NewCustomRecipeSheet(
       SegmentedTabBar(
         items = listOf(
           RecipeCategory.BREAKFAST.title(lang),
+          RecipeCategory.SOUP.title(lang),
           RecipeCategory.LUNCH_DINNER.title(lang),
           RecipeCategory.SNACK.title(lang)
         ),
         selectedIndex = when (category) {
           RecipeCategory.BREAKFAST -> 0
-          RecipeCategory.SNACK -> 2
-          else -> 1
+          RecipeCategory.SOUP -> 1
+          RecipeCategory.SNACK -> 3
+          else -> 2
         },
         onSelect = { idx ->
           category = when (idx) {
             0 -> RecipeCategory.BREAKFAST
-            2 -> RecipeCategory.SNACK
+            1 -> RecipeCategory.SOUP
+            3 -> RecipeCategory.SNACK
             else -> RecipeCategory.LUNCH_DINNER
           }
         }

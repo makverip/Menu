@@ -5,18 +5,23 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
@@ -45,6 +50,7 @@ fun RecipesScreen(
 ) {
   val lang = state.language
   val str = stringsFor(lang)
+  var showFilterSheet by remember { mutableStateOf(false) }
 
   LazyColumn(
     modifier = Modifier
@@ -75,7 +81,7 @@ fun RecipesScreen(
             color = TextPrimary
           )
           Text(
-            text = str.cookSubtitle(state.pantry.size, state.readyCount),
+            text = str.cookSubtitle(state.pantry.size, state.totalReadyCount),
             style = MaterialTheme.typography.bodyMedium,
             color = TextSecondary
           )
@@ -103,29 +109,117 @@ fun RecipesScreen(
       )
     }
 
-    // 3. 3-Segment Tab Bar (Можна зараз · N | Майже · M | Усі · K)
+    // 3. 3-Segment Tab Bar + Quick Cuisine & Time Filter Strip
     item(key = "cook_segments") {
-      val selectedIdx = when (state.recipeSegment) {
-        RecipeSegment.READY_NOW -> 0
-        RecipeSegment.ALMOST -> 1
-        RecipeSegment.ALL -> 2
-      }
-      SegmentedTabBar(
-        items = listOf(
-          str.segReadyNow(state.readyCount),
-          str.segAlmost(state.almostCount),
-          str.segAll(state.allCount)
-        ),
-        selectedIndex = selectedIdx,
-        onSelect = { idx ->
-          val seg = when (idx) {
-            0 -> RecipeSegment.READY_NOW
-            1 -> RecipeSegment.ALMOST
-            else -> RecipeSegment.ALL
-          }
-          vm.setRecipeSegment(seg)
+      Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+        val selectedIdx = when (state.recipeSegment) {
+          RecipeSegment.READY_NOW -> 0
+          RecipeSegment.ALMOST -> 1
+          RecipeSegment.ALL -> 2
         }
-      )
+        SegmentedTabBar(
+          items = listOf(
+            str.segReadyNow(state.readyCount),
+            str.segAlmost(state.almostCount),
+            str.segAll(state.allCount)
+          ),
+          selectedIndex = selectedIdx,
+          onSelect = { idx ->
+            val seg = when (idx) {
+              0 -> RecipeSegment.READY_NOW
+              1 -> RecipeSegment.ALMOST
+              else -> RecipeSegment.ALL
+            }
+            vm.setRecipeSegment(seg)
+          }
+        )
+
+        LazyRow(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          // Leading Filter & Sort Sheet trigger button
+          item(key = "chip_open_filters") {
+            val activeCnt = state.activeRecipeFilterCount
+            val hasFilters = activeCnt > 0
+            Row(
+              modifier = Modifier
+                .height(36.dp)
+                .clip(RoundedCornerShape(11.dp))
+                .background(if (hasFilters) SoftGreenBg else BgInput)
+                .border(
+                  width = 1.dp,
+                  color = if (hasFilters) AccentGreen.copy(alpha = 0.55f) else LineRegular,
+                  shape = RoundedCornerShape(11.dp)
+                )
+                .clickable { showFilterSheet = true }
+                .padding(horizontal = 12.dp),
+              horizontalArrangement = Arrangement.spacedBy(6.dp),
+              verticalAlignment = Alignment.CenterVertically
+            ) {
+              Icon(
+                imageVector = SpizarniaIcons.Sliders,
+                contentDescription = str.filtersBtn,
+                tint = if (hasFilters) SoftGreenText else TextPrimary,
+                modifier = Modifier.size(16.dp)
+              )
+              Text(
+                text = str.filtersBtn,
+                fontFamily = InterFamily,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = if (hasFilters) SoftGreenText else TextPrimary
+              )
+              if (hasFilters) {
+                Box(
+                  modifier = Modifier
+                    .defaultMinSize(minWidth = 18.dp, minHeight = 18.dp)
+                    .clip(CircleShape)
+                    .background(AccentGreen)
+                    .padding(horizontal = 5.dp),
+                  contentAlignment = Alignment.Center
+                ) {
+                  Text(
+                    text = activeCnt.toString(),
+                    fontFamily = ManropeFamily,
+                    fontSize = 11.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = OnAccentDark
+                  )
+                }
+              }
+            }
+          }
+
+          // Quick Time chips (≤ 15 хв, ≤ 30 хв)
+          items(
+            items = listOf(RecipeTimeFilter.UNDER_15, RecipeTimeFilter.UNDER_30),
+            key = { "qtime_${it.id}" }
+          ) { tf ->
+            val active = state.selectedTimeFilter == tf
+            QuickFilterChip(
+              label = tf.chipLabel(lang),
+              active = active,
+              leadingIcon = SpizarniaIcons.Clock,
+              onClick = { vm.setRecipeTimeFilter(tf) }
+            )
+          }
+
+          // Quick Cuisine chips
+          items(
+            items = RecipeCuisine.selectableCuisines,
+            key = { "qcuis_${it.id}" }
+          ) { cuisine ->
+            val active = cuisine in state.selectedCuisines
+            QuickFilterChip(
+              label = cuisine.shortTitle(lang),
+              active = active,
+              onClick = { vm.toggleRecipeCuisine(cuisine) }
+            )
+          }
+        }
+      }
     }
 
     // Empty pantry helper banner when user has 0 products
@@ -161,13 +255,14 @@ fun RecipesScreen(
     val list = state.filteredEvaluations
     if (list.isEmpty()) {
       item(key = "no_recipes") {
-        Box(
+        Column(
           modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
             .background(BgCard)
-            .padding(28.dp),
-          contentAlignment = Alignment.Center
+            .padding(24.dp),
+          horizontalAlignment = Alignment.CenterHorizontally,
+          verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
           Text(
             text = str.noRecipesFound,
@@ -175,6 +270,13 @@ fun RecipesScreen(
             color = TextSecondary,
             textAlign = TextAlign.Center
           )
+          if (state.activeRecipeFilterCount > 0) {
+            SecondaryGrayButton(
+              text = str.resetFiltersBtn,
+              onClick = vm::resetRecipeFilters,
+              height = 42.dp
+            )
+          }
         }
       }
     } else {
@@ -211,6 +313,211 @@ fun RecipesScreen(
           )
         }
       }
+    }
+  }
+
+  if (showFilterSheet) {
+    RecipeFilterBottomSheet(
+      state = state,
+      vm = vm,
+      onDismiss = { showFilterSheet = false }
+    )
+  }
+}
+
+@Composable
+private fun QuickFilterChip(
+  label: String,
+  active: Boolean,
+  leadingIcon: androidx.compose.ui.graphics.vector.ImageVector? = null,
+  onClick: () -> Unit
+) {
+  Row(
+    modifier = Modifier
+      .height(36.dp)
+      .clip(RoundedCornerShape(11.dp))
+      .background(if (active) TextPrimary else BgCard)
+      .border(
+        width = 1.dp,
+        color = if (active) TextPrimary else LineRegular,
+        shape = RoundedCornerShape(11.dp)
+      )
+      .clickable(onClick = onClick)
+      .padding(horizontal = 12.dp),
+    horizontalArrangement = Arrangement.spacedBy(5.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    if (leadingIcon != null) {
+      Icon(
+        imageVector = leadingIcon,
+        contentDescription = null,
+        tint = if (active) OnAccentDark else TextSecondary,
+        modifier = Modifier.size(14.dp)
+      )
+    }
+    Text(
+      text = label,
+      fontFamily = InterFamily,
+      fontSize = 13.sp,
+      fontWeight = FontWeight.SemiBold,
+      color = if (active) OnAccentDark else TextSecondary,
+      maxLines = 1
+    )
+  }
+}
+
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+private fun RecipeFilterBottomSheet(
+  state: KitchenUiState,
+  vm: KitchenViewModel,
+  onDismiss: () -> Unit
+) {
+  val lang = state.language
+  val str = stringsFor(lang)
+
+  ModalBottomSheet(
+    onDismissRequest = onDismiss,
+    containerColor = BgCard,
+    contentColor = TextPrimary
+  ) {
+    Column(
+      modifier = Modifier
+        .fillMaxWidth()
+        .navigationBarsPadding()
+        .verticalScroll(rememberScrollState())
+        .padding(horizontal = 20.dp, vertical = 8.dp),
+      verticalArrangement = Arrangement.spacedBy(18.dp)
+    ) {
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Text(
+          text = str.filterSheetTitle,
+          style = MaterialTheme.typography.titleLarge,
+          color = TextPrimary
+        )
+        if (state.activeRecipeFilterCount > 0) {
+          Text(
+            text = str.resetFiltersBtn,
+            fontFamily = InterFamily,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = SoftGreenText,
+            modifier = Modifier
+              .clip(RoundedCornerShape(8.dp))
+              .clickable(onClick = vm::resetRecipeFilters)
+              .padding(horizontal = 8.dp, vertical = 4.dp)
+          )
+        }
+      }
+
+      // 1. Sort Order
+      Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        SectionEyebrow(text = str.sortSectionLabel)
+        RecipeSortOrder.entries.forEach { order ->
+          val selected = state.recipeSortOrder == order
+          Row(
+            modifier = Modifier
+              .fillMaxWidth()
+              .clip(RoundedCornerShape(12.dp))
+              .background(if (selected) SoftGreenBg else BgInput)
+              .border(
+                width = 1.dp,
+                color = if (selected) AccentGreen.copy(alpha = 0.5f) else Color.Transparent,
+                shape = RoundedCornerShape(12.dp)
+              )
+              .clickable { vm.setRecipeSortOrder(order) }
+              .padding(horizontal = 14.dp, vertical = 12.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+          ) {
+            Text(
+              text = order.title(lang),
+              fontFamily = InterFamily,
+              fontSize = 14.5.sp,
+              fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+              color = if (selected) SoftGreenText else TextPrimary,
+              modifier = Modifier.weight(1f)
+            )
+            if (selected) {
+              Icon(
+                imageVector = SpizarniaIcons.Check,
+                contentDescription = null,
+                tint = AccentGreen,
+                modifier = Modifier.size(18.dp)
+              )
+            }
+          }
+        }
+      }
+
+      // 2. Cooking Time
+      Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        SectionEyebrow(text = str.timeSectionLabel)
+        FlowRow(
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+          RecipeTimeFilter.entries.forEach { tf ->
+            val active = state.selectedTimeFilter == tf
+            QuickFilterChip(
+              label = tf.title(lang),
+              active = active,
+              onClick = { vm.setRecipeTimeFilter(tf) }
+            )
+          }
+        }
+      }
+
+      // 3. Cuisine
+      Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        SectionEyebrow(text = str.cuisineSectionLabel)
+        FlowRow(
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+          QuickFilterChip(
+            label = RecipeCuisine.ALL.title(lang),
+            active = state.selectedCuisines.isEmpty(),
+            onClick = { vm.toggleRecipeCuisine(RecipeCuisine.ALL) }
+          )
+          RecipeCuisine.selectableCuisines.forEach { cuisine ->
+            QuickFilterChip(
+              label = cuisine.title(lang),
+              active = cuisine in state.selectedCuisines,
+              onClick = { vm.toggleRecipeCuisine(cuisine) }
+            )
+          }
+        }
+      }
+
+      // 4. Meal Type
+      Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        SectionEyebrow(text = str.mealTypeSectionLabel)
+        FlowRow(
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+          RecipeCategory.entries.forEach { cat ->
+            QuickFilterChip(
+              label = cat.title(lang),
+              active = state.selectedCategory == cat,
+              onClick = { vm.setRecipeCategoryFilter(cat) }
+            )
+          }
+        }
+      }
+
+      PrimaryGreenButton(
+        text = str.showFilteredDishesBtn(state.filteredEvaluations.size),
+        onClick = onDismiss,
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(top = 4.dp, bottom = 12.dp)
+      )
     }
   }
 }
@@ -303,9 +610,16 @@ private fun HeroRecipeCard(
           color = TextSecondary
         )
         Text(
-          text = eval.recipe.category.title(lang),
+          text = eval.recipe.cuisine.shortTitle(lang),
           style = MaterialTheme.typography.bodyMedium,
           color = TextSecondary
+        )
+        Text(
+          text = eval.recipe.category.title(lang),
+          style = MaterialTheme.typography.bodyMedium,
+          color = TextSecondary,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis
         )
       }
     }
@@ -349,7 +663,7 @@ fun CompactRecipeRowCard(
         maxLines = 2,
         overflow = TextOverflow.Ellipsis
       )
-      val metaBase = "${str.minutesShort(eval.recipe.timeMinutes)} · ${str.servingsShort(eval.recipe.baseServings)} · ${eval.recipe.category.title(lang)}"
+      val metaBase = "${str.minutesShort(eval.recipe.timeMinutes)} · ${eval.recipe.cuisine.shortTitle(lang)} · ${eval.recipe.category.title(lang)}"
       Text(
         text = metaBase,
         style = MaterialTheme.typography.bodySmall,
@@ -491,6 +805,9 @@ fun RecipeDetailScreen(
             NeutralMetaPill(
               text = str.minutesShort(recipe.timeMinutes),
               leadingIcon = SpizarniaIcons.Clock
+            )
+            NeutralMetaPill(
+              text = recipe.cuisine.shortTitle(lang)
             )
             if (eval.missingCount == 0) {
               SoftGreenPill(text = str.badgeAllAtHome)

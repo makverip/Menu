@@ -178,5 +178,608 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_uk_grechanyky.webp",
+    "title": "File:07533 Buckwheat burgers aka Hreczki.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:07533_Buckwheat_burgers_aka_Hreczki.jpg",
+    "author": "Silar",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_uk_kapusniak.webp",
+    "title": "File:Cabbage Soup Kapuśniak 01.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Cabbage_Soup_Kapu%C5%9Bniak_01.JPG",
+    "author": "Silar",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_uk_banosh.webp",
+    "title": "File:Banosh in restaurant Bohrach&Banosh-Uzhhorod Zakarpatska.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Banosh_in_restaurant_Bohrach%26Banosh-Uzhhorod_Zakarpatska.jpg",
+    "author": "Galvm",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_uk_nalysnyky_twarog.webp",
+    "title": "File:Naleśniki z serem - 13.11.2023.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Nale%C5%9Bniki_z_serem_-_13.11.2023.jpg",
+    "author": "Aw58",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_uk_chicken_kyiv_cutlets.webp",
+    "title": "File:Torzhok Pozharsky cutlets 016 0494.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Torzhok_Pozharsky_cutlets_016_0494.jpg",
+    "author": "Ludvig14",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_uk_stewed_potatoes_pork.webp",
+    "title": "File:Schweinsbraten-1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Schweinsbraten-1.jpg",
+    "author": "Rainer Zenz",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_uk_vinaigrette.webp",
+    "title": "File:Vinegret cleaned.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Vinegret_cleaned.jpg",
+    "author": "Loyna (original image) ; processed by Off-shell",
+    "license": "CC BY-SA 2.5",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.5",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_pl_zurek.webp",
+    "title": "File:06011 sour cream soup with eggs and sausages.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:06011_sour_cream_soup_with_eggs_and_sausages.JPG",
+    "author": "Silar",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_pl_ogorkowa.webp",
+    "title": "File:Cucumber soup-2387.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cucumber_soup-2387.jpg",
+    "author": "Raimond Spekking",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_pl_schabowy.webp",
+    "title": "File:Kotlet schabowy, ziemniaki i sałata - 2024.01.10.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kotlet_schabowy,_ziemniaki_i_sa%C5%82ata_-_2024.01.10.jpg",
+    "author": "Aw58",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_pl_kopytka.webp",
+    "title": "File:Kopytka in tomato sauce.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kopytka_in_tomato_sauce.jpg",
+    "author": "MOs810",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_pl_leczo.webp",
+    "title": "File:Hungarian Lecsó (7837303170).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hungarian_Lecs%C3%B3_(7837303170).jpg",
+    "author": "Top Budapest",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_pl_fasolka.webp",
+    "title": "File:Fasolka po bretońsku 2020 śląsk 01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fasolka_po_breto%C5%84sku_2020_%C5%9Bl%C4%85sk_01.jpg",
+    "author": "Abraham",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_pl_racuchy.webp",
+    "title": "File:Racuchy z jabłkami - 28.08.2026.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Racuchy_z_jab%C5%82kami_-_28.08.2026.jpg",
+    "author": "Aw58",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_pl_zapiekanka.webp",
+    "title": "File:Polish zapiekanka, June 2021.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Polish_zapiekanka,_June_2021.jpg",
+    "author": "MichalPL",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_it_pasta_alfredo.webp",
+    "title": "File:Chicken fettuccine alfredo.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_fettuccine_alfredo.JPG",
+    "author": "Dllu",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_it_arrabbiata.webp",
+    "title": "File:Penne Arrabbiata.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Penne_Arrabbiata.jpg",
+    "author": "Petar Milošević",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_it_pasta_pesto.webp",
+    "title": "File:Pasta al pesto nisseno.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pasta_al_pesto_nisseno.jpg",
+    "author": "Auregann",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_it_risotto_mushrooms.webp",
+    "title": "File:Risotto ai funghi porcini.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Risotto_ai_funghi_porcini.JPG",
+    "author": "Number55",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_it_gnocchi_tomato.webp",
+    "title": "File:Gnocchi alla sorrentina.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gnocchi_alla_sorrentina.jpg",
+    "author": "Davide Zambelli",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_it_caprese.webp",
+    "title": "File:Insalata caprese in Israel.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Insalata_caprese_in_Israel.jpg",
+    "author": "בר",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_it_bruschetta.webp",
+    "title": "File:Bruschetta with tomato and basil dishes.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bruschetta_with_tomato_and_basil_dishes.jpg",
+    "author": "CNEcija12345",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_it_frittata.webp",
+    "title": "File:Ejjeh.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Ejjeh.jpg",
+    "author": "Esoterisme",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_it_minestrone.webp",
+    "title": "File:Minestrone soup.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Minestrone_soup.jpg",
+    "author": "Katrin Morenz from Aachen, Deutschland",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_it_lasagna_skillet.webp",
+    "title": "File:Lasagna bolognese dish with minced meat, Brisbane.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lasagna_bolognese_dish_with_minced_meat,_Brisbane.jpg",
+    "author": "Kgbo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_as_chicken_teriyaki.webp",
+    "title": "File:Donburi Rice bowl of Chicken Teriyaki with Tomato.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Donburi_Rice_bowl_of_Chicken_Teriyaki_with_Tomato.jpg",
+    "author": "TechnoKittyCat",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_as_fried_rice.webp",
+    "title": "File:Fried rice with chicken and egg.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Fried_rice_with_chicken_and_egg.jpg",
+    "author": "daSupremo",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_as_wok_noodles.webp",
+    "title": "File:Chicken Chow mein 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Chow_mein_1.jpg",
+    "author": "Gaurav Dhwaj Khadka",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_as_thai_curry.webp",
+    "title": "File:Red Curry with Chicken - Little Thai, Brighton 2024-03-01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Red_Curry_with_Chicken_-_Little_Thai,_Brighton_2024-03-01.jpg",
+    "author": "Andy Li",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_as_quick_ramen.webp",
+    "title": "File:Chicken ramen egg pocket.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_ramen_egg_pocket.jpg",
+    "author": "Ninosan",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_as_tom_kha.webp",
+    "title": "File:Tom kha gai2.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tom_kha_gai2.jpg",
+    "author": "lydiajoy1",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_as_cucumber_salad.webp",
+    "title": "File:Pine and Crane DTLA - smashed cucumber salad.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pine_and_Crane_DTLA_-_smashed_cucumber_salad.jpg",
+    "author": "Benoît Prieur",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_as_honey_garlic_salmon.webp",
+    "title": "File:Grilled Teriyaki Salmon (10900376705).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Grilled_Teriyaki_Salmon_(10900376705).jpg",
+    "author": "Prayitno / Thank you for (12 millions +) view from Los Angeles, USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_as_beef_broccoli.webp",
+    "title": "File:Broccoli beef (5457397534).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Broccoli_beef_(5457397534).jpg",
+    "author": "jeffreyw",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_as_tamagoyaki.webp",
+    "title": "File:鳥焼き居酒屋 (39394233682).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E9%B3%A5%E7%84%BC%E3%81%8D%E5%B1%85%E9%85%92%E5%B1%8B_(39394233682).jpg",
+    "author": "極地狐",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_as_crispy_pork_rice.webp",
+    "title": "File:Spicy Pork Bulgogi, L'Arbre de Sel, Montparnasse, Paris 001.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Spicy_Pork_Bulgogi,_L%27Arbre_de_Sel,_Montparnasse,_Paris_001.jpg",
+    "author": "Guilhem Vellut from Paris, France",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_mx_quesadilla_chicken.webp",
+    "title": "File:Quesadilla - La Casa Restaurant - April 2023 - Sarah Stierch.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Quesadilla_-_La_Casa_Restaurant_-_April_2023_-_Sarah_Stierch.jpg",
+    "author": "Missvain",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_mx_tacos_beef.webp",
+    "title": "File:001 Tacos de carnitas, carne asada y al pastor.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:001_Tacos_de_carnitas,_carne_asada_y_al_pastor.jpg",
+    "author": "Larry Miller",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_mx_chili_con_carne.webp",
+    "title": "File:Chili con carne with pasta.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chili_con_carne_with_pasta.jpg",
+    "author": "JIP",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_mx_burrito_bowl.webp",
+    "title": "File:Steak burrito bowl at La Casa Restaurant in Sonoma, California - Sarah Stierch 03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Steak_burrito_bowl_at_La_Casa_Restaurant_in_Sonoma,_California_-_Sarah_Stierch_03.jpg",
+    "author": "Missvain",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_mx_fajitas.webp",
+    "title": "File:Chicken fajitas - La Hacienda - Sarah Stierch.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_fajitas_-_La_Hacienda_-_Sarah_Stierch.jpg",
+    "author": "Missvain",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_mx_huevos_rancheros.webp",
+    "title": "File:Huevos rancheros.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Huevos_rancheros.jpg",
+    "author": "1000b",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_mx_guacamole_toast.webp",
+    "title": "File:El tango guacamole.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:El_tango_guacamole.jpg",
+    "author": "stu_spivack",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_mx_tortilla_soup.webp",
+    "title": "File:Sopa Azteca.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Sopa_Azteca.jpg",
+    "author": "camposart",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_mx_breakfast_burrito.webp",
+    "title": "File:Bacon Kale Breakfast Burrito (8429773809).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Bacon_Kale_Breakfast_Burrito_(8429773809).jpg",
+    "author": "Cajsa Lilliehook from Portland",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_mx_corn_bean_salad.webp",
+    "title": "File:Corn and black bean salad.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Corn_and_black_bean_salad.jpg",
+    "author": "Daniel Sone (Photographer)",
+    "license": "Public domain",
+    "licenseUrl": null,
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_md_greek_salad.webp",
+    "title": "File:Horiatiki salad.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Horiatiki_salad.jpg",
+    "author": "Scudsvlad",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_md_shakshuka.webp",
+    "title": "File:Shakshuka by Calliopejen1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Shakshuka_by_Calliopejen1.jpg",
+    "author": "Calliopejen1",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_md_baked_salmon.webp",
+    "title": "File:Baked salmon with dill and lemon.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Baked_salmon_with_dill_and_lemon.jpg",
+    "author": "MOs810",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_md_chickpea_bowl.webp",
+    "title": "File:Chickpea salami salad or hummus.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chickpea_salami_salad_or_hummus.jpg",
+    "author": "CNEcija12345",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_md_tuna_pasta.webp",
+    "title": "File:Pasta al ragù di tonno rosso.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pasta_al_rag%C3%B9_di_tonno_rosso.jpg",
+    "author": "Civa61",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_md_lemon_herb_chicken.webp",
+    "title": "File:Grilled Chicken Steak with Mashed Potatoes.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Grilled_Chicken_Steak_with_Mashed_Potatoes.jpg",
+    "author": "Sannidhishetty",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_md_hummus_plate.webp",
+    "title": "File:Hummus and olive oil.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Hummus_and_olive_oil.jpg",
+    "author": "TorbeyCharbel",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_md_spanish_tortilla.webp",
+    "title": "File:Tortilla española con patatas y cebolla.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tortilla_espa%C3%B1ola_con_patatas_y_cebolla.jpg",
+    "author": "Juan Emilio Prades Bel",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_md_pumpkin_cream_soup.webp",
+    "title": "File:Pumpkin Cream Soup.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pumpkin_Cream_Soup.jpg",
+    "author": "SoHome Jacaranda Lilau, So Home Recreation Club (蘇戶康樂會) / PropLuxurians Health Society (楹豐元氣學會)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_md_spinach_feta_wrap.webp",
+    "title": "File:Gözleme Break (6335105588).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:G%C3%B6zleme_Break_(6335105588).jpg",
+    "author": "William Neuheisel from DC, US",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_ge_chkmeruli.webp",
+    "title": "File:格鲁吉亚蒜酱鸡肉.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%E6%A0%BC%E9%B2%81%E5%90%89%E4%BA%9A%E8%92%9C%E9%85%B1%E9%B8%A1%E8%82%89.jpg",
+    "author": "三猎",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_ge_chakhokhbili.webp",
+    "title": "File:Чахохбили 2.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A7%D0%B0%D1%85%D0%BE%D1%85%D0%B1%D0%B8%D0%BB%D0%B8_2.JPG",
+    "author": "Victor Vizu",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "http://creativecommons.org/licenses/by-sa/3.0/",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_ge_lazy_khachapuri.webp",
+    "title": "File:Khachapuri with nuts.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Khachapuri_with_nuts.jpg",
+    "author": "Ekkatterrinna",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_ge_lobio.webp",
+    "title": "File:Lobio with summer savory and ajika.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lobio_with_summer_savory_and_ajika.jpg",
+    "author": "Georgian Recipes at Georgia About",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_ge_kharcho.webp",
+    "title": "File:Kharcho meat soup.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kharcho_meat_soup.jpg",
+    "author": "A.Savin",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_ge_home_shawarma.webp",
+    "title": "File:Chicken Shawarma Wrap - Lavash 2024-09-11.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Shawarma_Wrap_-_Lavash_2024-09-11.jpg",
+    "author": "Andy Li",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_ge_gavazma_salad.webp",
+    "title": "File:Traditional Georgian salad with walnuts.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Traditional_Georgian_salad_with_walnuts.jpg",
+    "author": "Georgian Recipes at Georgia About",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_ge_chirbuli.webp",
+    "title": "File:Carbonara Scrambled Eggs on Toasted Sourdough - T @ Hove 2023-10-22.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Carbonara_Scrambled_Eggs_on_Toasted_Sourdough_-_T_@_Hove_2023-10-22.jpg",
+    "author": "Andy Li",
+    "license": "CC0",
+    "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_hc_tuna_melt.webp",
+    "title": "File:Tuna melt sandwich with fries.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Tuna_melt_sandwich_with_fries.jpg",
+    "author": "kweez mcG from London, UK",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_hc_cottage_bowl.webp",
+    "title": "File:Cottagecheese200px.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Cottagecheese200px.jpg",
+    "author": "FASTILY (TALK)",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_hc_choco_banana_pancakes.webp",
+    "title": "File:Banana Chocolate Pancake.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Banana_Chocolate_Pancake.jpg",
+    "author": "Sumit Surai",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
   }
 ]
