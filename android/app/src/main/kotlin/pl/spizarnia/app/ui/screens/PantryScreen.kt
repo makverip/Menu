@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
+import pl.spizarnia.app.data.ProductEmoji
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.model.AisleCategory
@@ -48,6 +49,9 @@ import pl.spizarnia.app.ui.ScannerMode
 import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
+
+/** Shown in the add sheet until the typed name matches a known product. */
+private const val NEW_PRODUCT_EMOJI = "🛒"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -189,6 +193,8 @@ fun PantryScreen(
               horizontalArrangement = Arrangement.SpaceBetween,
               verticalAlignment = Alignment.CenterVertically
             ) {
+              ProductThumb(item = lowItem, size = 40.dp)
+              Spacer(Modifier.width(12.dp))
               Column(modifier = Modifier.weight(1f)) {
                 Text(
                   text = lowItem.displayName(lang),
@@ -282,6 +288,7 @@ fun PantryScreen(
       initialName = editingItem?.displayName(lang) ?: state.pantryQuery,
       initialQty = editingItem?.quantity,
       initialUnit = editingItem?.unit,
+      editingItem = editingItem,
       isEditing = editingItem != null,
       lang = lang,
       onDismiss = {
@@ -333,7 +340,7 @@ private fun SwipeablePantryRow(
   Box(
     modifier = Modifier
       .fillMaxWidth()
-      .height(54.dp)
+      .height(58.dp)
       .onSizeChanged { rowWidthPx = it.width.toFloat() }
       .clip(RoundedCornerShape(12.dp))
   ) {
@@ -430,6 +437,8 @@ private fun SwipeablePantryRow(
         horizontalArrangement = Arrangement.SpaceBetween,
         verticalAlignment = Alignment.CenterVertically
       ) {
+        ProductThumb(item = item, size = 40.dp)
+        Spacer(Modifier.width(12.dp))
         Text(
           text = item.displayName(lang),
           style = MaterialTheme.typography.bodyLarge,
@@ -484,6 +493,7 @@ private fun PantryProductSheet(
   initialName: String,
   initialQty: Double?,
   initialUnit: UnitCode?,
+  editingItem: PantryItem?,
   isEditing: Boolean,
   lang: AppLanguage,
   onDismiss: () -> Unit,
@@ -495,6 +505,17 @@ private fun PantryProductSheet(
 
   val matchedCanonical = remember(name) {
     KitchenEngine.resolveCanonical(name, SeedCatalog.ingredients)
+  }
+  // Live preview of the tile the product will get in the pantry list
+  val previewAisle = editingItem?.aisle ?: matchedCanonical?.aisle ?: AisleCategory.PANTRY_SPICES
+  val previewEmoji = remember(name, matchedCanonical?.id, editingItem?.id) {
+    if (editingItem != null) {
+      ProductEmoji.resolve(editingItem.ingredientId, editingItem.namePl, editingItem.nameUk, editingItem.aisle)
+    } else {
+      ProductEmoji.forIngredientId(matchedCanonical?.id)
+        ?: ProductEmoji.forName(name)
+        ?: NEW_PRODUCT_EMOJI
+    }
   }
   var unit by remember {
     mutableStateOf(initialUnit ?: matchedCanonical?.defaultUnit ?: UnitCode.GRAM)
@@ -526,11 +547,19 @@ private fun PantryProductSheet(
         .padding(horizontal = 20.dp, vertical = 12.dp),
       verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-      Text(
-        text = if (isEditing) name else str.addProductTitle,
-        style = MaterialTheme.typography.titleLarge,
-        color = TextPrimary
-      )
+      Row(
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        ProductThumb(emoji = previewEmoji, aisle = previewAisle, size = 48.dp)
+        Text(
+          text = if (isEditing) name else str.addProductTitle,
+          style = MaterialTheme.typography.titleLarge,
+          color = TextPrimary,
+          maxLines = 2,
+          overflow = TextOverflow.Ellipsis
+        )
+      }
 
       if (!isEditing) {
         SpizarniaInputField(

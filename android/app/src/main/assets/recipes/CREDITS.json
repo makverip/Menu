@@ -781,5 +781,230 @@
     "license": "CC BY-SA 4.0",
     "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
     "changes": "cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_as_chicken_congee.jpg",
+    "title": "File:St Regis Singapore Chicken congee (3694127914).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:St_Regis_Singapore_Chicken_congee_(3694127914).jpg",
+    "author": "Matt @ PEK from Taipei, Taiwan",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_as_gilgeori_toast.jpg",
+    "title": "File:Gilgeori toast 1.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gilgeori_toast_1.jpg",
+    "author": "gildedgingerbread",
+    "license": "CC BY 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_as_scallion_pancakes.jpg",
+    "title": "File:Plate of scallion pancakes.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Plate_of_scallion_pancakes.jpg",
+    "author": "Infrogmation of New Orleans",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_ge_chvishtari.jpg",
+    "title": "File:Mchadi and Imeretian cheese.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mchadi_and_Imeretian_cheese.jpg",
+    "author": "Georgian Recipes at Georgia About",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_ge_ojakhuri.jpg",
+    "title": "File:Оджахури.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B4%D0%B6%D0%B0%D1%85%D1%83%D1%80%D0%B8.jpg",
+    "author": "Pannet",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_ge_chashushuli.jpg",
+    "title": "File:Chashushuli 01.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chashushuli_01.jpg",
+    "author": "Pannet",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_ge_lula_kebab.jpg",
+    "title": "File:Lula kebab.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Lula_kebab.jpg",
+    "author": "Lesya Dolyk",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_ge_chikhirtma.jpg",
+    "title": "File:Chikhirtma.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chikhirtma.jpg",
+    "author": "Lamro",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_ge_pkhali.jpg",
+    "title": "File:Spinach pkhali.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Spinach_pkhali.jpg",
+    "author": "Georgian Recipes at Georgia About",
+    "license": "CC BY 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_hc_mac_cheese.jpg",
+    "title": "File:Macaroni and cheese (3).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Macaroni_and_cheese_(3).jpg",
+    "author": "@joefoodie from USA",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_hc_oven_chicken_veg.jpg",
+    "title": "File:Roasted chicken with vegetables.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Roasted_chicken_with_vegetables.jpg",
+    "author": "Phoebe",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_hc_fish_mash.jpg",
+    "title": "File:Kokkikartano fish fillet at the office.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Kokkikartano_fish_fillet_at_the_office.jpg",
+    "author": "JIP",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_hc_chicken_noodle_soup.jpg",
+    "title": "File:Chicken noodle soup (cropped).jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_noodle_soup_(cropped).jpg",
+    "author": "Eli Hodapp from Naperville, United States",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_it_pappa_pomodoro.jpg",
+    "title": "File:Pappa al pomodoro.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Pappa_al_pomodoro.jpg",
+    "author": "fugzu from Pistoia, Italia",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_it_panzanella.jpg",
+    "title": "File:Panzanella of sorts.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Panzanella_of_sorts.jpg",
+    "author": "Glen MacLarty",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_md_souvlaki_tzatziki.jpg",
+    "title": "File:Chicken souvlaki pita with french fries.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_souvlaki_pita_with_french_fries.jpg",
+    "author": "Breawycker",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_md_gemista.jpg",
+    "title": "File:Gemista.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gemista.jpg",
+    "author": "Photo and cooking: Badseed",
+    "license": "CC BY-SA 3.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_md_chicken_paella.jpg",
+    "title": "File:Chicken Paella.JPG",
+    "source": "https://commons.wikimedia.org/wiki/File:Chicken_Paella.JPG",
+    "author": "Ansel",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_md_gazpacho.jpg",
+    "title": "File:Gazpacho con su guarnición - jlastras.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Gazpacho_con_su_guarnici%C3%B3n_-_jlastras.jpg",
+    "author": "Javier Lastras from España/Spain",
+    "license": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_mx_chilaquiles.jpg",
+    "title": "File:Chilaquiles caseros.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Chilaquiles_caseros.jpg",
+    "author": "Alejandra Mendoza Santillan",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_mx_enchiladas.jpg",
+    "title": "File:Enchiladas con salsa roja.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Enchiladas_con_salsa_roja.jpg",
+    "author": "Dahyana Yasada R. R.",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_mx_picadillo.jpg",
+    "title": "File:Mexican picadillo.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Mexican_picadillo.jpg",
+    "author": "Gravin mant",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_mx_bean_soup.jpg",
+    "title": "File:Black bean soup.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Black_bean_soup.jpg",
+    "author": "newton64",
+    "license": "CC BY-SA 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_pl_jajecznica_boczek.jpg",
+    "title": "File:Jajecznica na boczku i kiełbasie - 2024.01.07.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:Jajecznica_na_boczku_i_kie%C5%82basie_-_2024.01.07.jpg",
+    "author": "Aw58",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
+  },
+  {
+    "asset": "recipes/rec_uk_olivier.jpg",
+    "title": "File:Салат Оливье 03.jpg",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%A1%D0%B0%D0%BB%D0%B0%D1%82_%D0%9E%D0%BB%D0%B8%D0%B2%D1%8C%D0%B5_03.jpg",
+    "author": "Pannet",
+    "license": "CC BY-SA 4.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+    "changes": "cropped to 4:3, resized to 720x540, saved as JPEG"
   }
 ]

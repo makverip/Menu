@@ -220,6 +220,12 @@ class SpizarniaDatabase(context: Context) :
         db.update("cook_history", histCv, "recipe_id = ?", arrayOf(recipe.id))
       }
     }
+    if (oldVersion < 6) {
+      // Recipes added to even out the cuisines; other built-in rows are left as they are.
+      for (recipe in WorldRecipesExtra.recipes) {
+        insertRecipePreservingFavorite(db, recipe)
+      }
+    }
     // Built-in recipes may have been re-seeded above: re-apply the signed content pack on next sync.
     putSettingInternal(db, KEY_CONTENT_PACK_VERSION, "0")
     putSettingInternal(db, KEY_CONTENT_PACK_CHECKED_AT, "0")
@@ -795,7 +801,7 @@ class SpizarniaDatabase(context: Context) :
 
   companion object {
     private const val DB_NAME = "spizarnia.db"
-    private const val DB_VERSION = 5
+    private const val DB_VERSION = 6
 
     const val KEY_SELECTED_STORE = "selected_store"
     const val KEY_LANGUAGE = "language"

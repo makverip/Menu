@@ -746,7 +746,7 @@ object SeedCatalog {
   )
 
   val defaultRecipes: List<Recipe> by lazy {
-    coreRecipes + WorldRecipesEastEurope.recipes + WorldRecipesInternational.recipes
+    coreRecipes + WorldRecipesEastEurope.recipes + WorldRecipesInternational.recipes + WorldRecipesExtra.recipes
   }
 
   val defaultPromos: List<StorePromo> = listOf(
