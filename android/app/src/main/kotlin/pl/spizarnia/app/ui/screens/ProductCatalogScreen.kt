@@ -1,0 +1,820 @@
+package pl.spizarnia.app.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.FocusRequester
+import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import pl.spizarnia.app.data.ProductVisuals
+import pl.spizarnia.app.data.SeedCatalog
+import pl.spizarnia.app.domain.KitchenEngine
+import pl.spizarnia.app.model.AisleCategory
+import pl.spizarnia.app.model.AppLanguage
+import pl.spizarnia.app.model.CatalogItemVariant
+import pl.spizarnia.app.model.CatalogSourceKind
+import pl.spizarnia.app.model.CatalogTarget
+import pl.spizarnia.app.model.UnitCode
+import pl.spizarnia.app.ui.KitchenUiState
+import pl.spizarnia.app.ui.KitchenViewModel
+import pl.spizarnia.app.ui.components.*
+import pl.spizarnia.app.ui.i18n.stringsFor
+import pl.spizarnia.app.ui.theme.*
+
+/**
+ * Full-screen grocery-delivery catalog: search the bundled 155k-product Polish extract, browse by
+ * department, and add packs with a `− N +` counter without ever leaving the screen.
+ */
+@Composable
+fun ProductCatalogScreen(
+  state: KitchenUiState,
+  vm: KitchenViewModel
+) {
+  val lang = state.language
+  val str = stringsFor(lang)
+  val target = state.activeCatalogTarget ?: return
+
+  var qtyDialogFor by remember { mutableStateOf<CatalogItemVariant?>(null) }
+  val searchFocus = remember { FocusRequester() }
+  LaunchedEffect(target) { runCatching { searchFocus.requestFocus() } }
+
+  val isBrowsing = state.catalogQuery.isBlank() &&
+    state.catalogSelectedAisle == null &&
+    !state.catalogOnlyPromos &&
+    state.catalogStoreFilter == null
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .background(BgPrimary)
+      .statusBarsPadding()
+  ) {
+    // 1. Top bar: back · title · search
+    Column(
+      modifier = Modifier
+        .fillMaxWidth()
+        .padding(horizontal = 16.dp)
+        .padding(top = 8.dp, bottom = 10.dp),
+      verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+      Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+      ) {
+        CircleIconButton(
+          icon = SpizarniaIcons.ChevronLeft,
+          contentDescription = str.cancelBtn,
+          onClick = vm::closeCatalog,
+          size = 40.dp
+        )
+        Text(
+          text = if (target == CatalogTarget.SHOPPING) str.catalogAddToListTitle else str.catalogAddToPantryTitle,
+          style = MaterialTheme.typography.headlineSmall,
+          color = TextPrimary,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis
+        )
+      }
+      SpizarniaInputField(
+        value = state.catalogQuery,
+        onValueChange = vm::setCatalogQuery,
+        placeholder = str.catalogSearchHint,
+        leadingIcon = SpizarniaIcons.Search,
+        keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+        textFieldModifier = Modifier.focusRequester(searchFocus),
+        modifier = Modifier.fillMaxWidth()
+      )
+    }
+
+    // 2. Filter strip: promos toggle + store pills with mini logos
+    LazyRow(
+      modifier = Modifier.fillMaxWidth(),
+      contentPadding = PaddingValues(horizontal = 16.dp),
+      horizontalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+      item(key = "filter_promos") {
+        CatalogFilterChip(
+          label = str.catalogPromosFilter,
+          active = state.catalogOnlyPromos,
+          onClick = vm::toggleCatalogOnlyPromos
+        )
+      }
+      item(key = "filter_all_stores") {
+        CatalogFilterChip(
+          label = str.catalogAllStoresFilter,
+          active = state.catalogStoreFilter == null,
+          onClick = { vm.setCatalogStoreFilter(null) }
+        )
+      }
+      items(state.stores, key = { "filter_${it.id}" }) { store ->
+        CatalogFilterChip(
+          label = store.name,
+          active = state.catalogStoreFilter == store.id,
+          storeId = store.id,
+          onClick = {
+            vm.setCatalogStoreFilter(if (state.catalogStoreFilter == store.id) null else store.id)
+          }
+        )
+      }
+    }
+
+    if (state.catalogSelectedAisle != null) {
+      Row(
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(horizontal = 16.dp, vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Row(
+          modifier = Modifier
+            .height(32.dp)
+            .clip(CircleShape)
+            .background(BgInput)
+            .clickable { vm.setCatalogSelectedAisle(null) }
+            .padding(start = 8.dp, end = 12.dp),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(4.dp)
+        ) {
+          Icon(
+            imageVector = SpizarniaIcons.Close,
+            contentDescription = null,
+            tint = TextSecondary,
+            modifier = Modifier.size(14.dp)
+          )
+          Text(
+            text = state.catalogSelectedAisle.title(lang),
+            fontFamily = InterFamily,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = TextPrimary,
+            maxLines = 1
+          )
+        }
+      }
+    }
+
+    Box(modifier = Modifier.weight(1f)) {
+      LazyColumn(
+        modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 24.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+      ) {
+        if (isBrowsing) {
+          val frequent = state.customProducts
+          if (frequent.isNotEmpty()) {
+            item(key = "frequent_section") {
+              Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                SectionEyebrow(text = str.catalogFrequentSection)
+                LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                  items(frequent.take(12), key = { it.key }) { variant ->
+                    FrequentProductTile(
+                      variant = variant,
+                      lang = lang,
+                      onAdd = { vm.incrementCatalogVariant(variant) }
+                    )
+                  }
+                }
+              }
+            }
+          }
+
+          item(key = "categories_section") {
+            Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+              SectionEyebrow(text = str.catalogCategoriesSection)
+              val aisles = AisleCategory.entries.sortedBy { it.orderIndex }
+              aisles.chunked(3).forEach { row ->
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                  row.forEach { aisle ->
+                    AisleTile(
+                      aisle = aisle,
+                      lang = lang,
+                      onClick = { vm.setCatalogSelectedAisle(aisle) },
+                      modifier = Modifier.weight(1f)
+                    )
+                  }
+                  repeat(3 - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+              }
+            }
+          }
+
+          item(key = "top_deals_header") {
+            SectionEyebrow(text = str.catalogTopDealsSection)
+          }
+        }
+
+        if (state.catalogResults.isEmpty() && !state.isSearchingCatalog) {
+          item(key = "catalog_empty") {
+            Text(
+              text = str.catalogNoResults,
+              style = MaterialTheme.typography.bodyMedium,
+              color = TextSecondary,
+              modifier = Modifier.padding(vertical = 20.dp)
+            )
+          }
+        }
+
+        items(state.catalogResults, key = { it.key }) { variant ->
+          CatalogVariantRow(
+            variant = variant,
+            packCount = state.catalogPackCount(variant),
+            currentPacksForNudge = state.catalogPackCount(variant),
+            lang = lang,
+            onIncrement = { vm.incrementCatalogVariant(variant) },
+            onDecrement = { vm.decrementCatalogVariant(variant) },
+            onCounterTap = { qtyDialogFor = variant },
+            onNudge = { requiredPacks ->
+              vm.setCatalogVariantExactQty(
+                variant,
+                variant.packQty * requiredPacks,
+                variant.packUnit
+              )
+            }
+          )
+        }
+      }
+
+      if (state.isSearchingCatalog) {
+        LinearProgressIndicator(
+          color = AccentGreen,
+          trackColor = BgInput,
+          modifier = Modifier
+            .align(Alignment.TopCenter)
+            .fillMaxWidth()
+            .height(2.dp)
+        )
+      }
+    }
+
+    // 5. Sticky bottom bar, Glovo / Lisek style
+    Column(
+      modifier = Modifier
+        .fillMaxWidth()
+        .background(BgCard)
+        .navigationBarsPadding()
+    ) {
+      HorizontalDivider(thickness = 1.dp, color = LineRegular)
+      Row(
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(horizontal = 16.dp, vertical = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Text(
+          text = if (target == CatalogTarget.SHOPPING) {
+            str.catalogShoppingFooter(
+              state.uncheckedShoppingCount,
+              KitchenEngine.formatPln(state.basketEstimate.estimatedTotalPln)
+            )
+          } else {
+            str.catalogPantryFooter(state.pantry.size)
+          },
+          fontFamily = InterFamily,
+          fontSize = 13.5.sp,
+          fontWeight = FontWeight.SemiBold,
+          color = TextSecondary,
+          maxLines = 2,
+          modifier = Modifier.weight(1f)
+        )
+        PrimaryGreenButton(
+          text = str.catalogDoneBtn,
+          onClick = vm::closeCatalog,
+          height = 46.dp
+        )
+      }
+    }
+  }
+
+  val dialogVariant = qtyDialogFor
+  if (dialogVariant != null) {
+    CatalogExactQtySheet(
+      variant = dialogVariant,
+      initial = state.catalogExactAmount(dialogVariant),
+      lang = lang,
+      onDismiss = { qtyDialogFor = null },
+      onApply = { qty, unit ->
+        vm.setCatalogVariantExactQty(dialogVariant, qty, unit)
+        qtyDialogFor = null
+      }
+    )
+  }
+}
+
+@Composable
+private fun CatalogFilterChip(
+  label: String,
+  active: Boolean,
+  onClick: () -> Unit,
+  storeId: String? = null
+) {
+  Row(
+    modifier = Modifier
+      .height(36.dp)
+      .clip(CircleShape)
+      .background(if (active) TextPrimary else BgInput)
+      .clickable(onClick = onClick)
+      .padding(start = if (storeId != null) 4.dp else 14.dp, end = 14.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(6.dp)
+  ) {
+    if (storeId != null) {
+      StoreLogoTile(
+        storeId = storeId,
+        storeName = label,
+        size = 28.dp,
+        padding = 3.dp,
+        isCircular = true
+      )
+    }
+    Text(
+      text = label,
+      fontFamily = InterFamily,
+      fontSize = 13.5.sp,
+      fontWeight = FontWeight.SemiBold,
+      color = if (active) OnAccentDark else TextSecondary,
+      maxLines = 1
+    )
+  }
+}
+
+@Composable
+private fun AisleTile(
+  aisle: AisleCategory,
+  lang: AppLanguage,
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier
+) {
+  val emoji = remember(aisle) {
+    ProductVisuals.emojiFor(ProductVisuals.resolveKey(null, null, null, aisle))
+  }
+  Column(
+    modifier = modifier
+      .height(92.dp)
+      .clip(RoundedCornerShape(16.dp))
+      .background(BgCard)
+      .clickable(onClick = onClick)
+      .padding(horizontal = 8.dp, vertical = 10.dp),
+    horizontalAlignment = Alignment.CenterHorizontally,
+    verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)
+  ) {
+    Text(text = emoji, fontSize = 26.sp)
+    Text(
+      text = aisle.title(lang),
+      fontFamily = InterFamily,
+      fontSize = 11.5.sp,
+      fontWeight = FontWeight.SemiBold,
+      lineHeight = 14.sp,
+      color = TextPrimary,
+      textAlign = TextAlign.Center,
+      maxLines = 2,
+      overflow = TextOverflow.Ellipsis
+    )
+  }
+}
+
+@Composable
+private fun FrequentProductTile(
+  variant: CatalogItemVariant,
+  lang: AppLanguage,
+  onAdd: () -> Unit
+) {
+  val visualKey = remember(variant.key) {
+    ProductVisuals.resolveKey(variant.ingredientId, variant.namePl, variant.nameUk, variant.aisle)
+  }
+  Column(
+    modifier = Modifier
+      .width(96.dp)
+      .clip(RoundedCornerShape(16.dp))
+      .background(BgCard)
+      .clickable(onClick = onAdd)
+      .padding(10.dp),
+    horizontalAlignment = Alignment.CenterHorizontally,
+    verticalArrangement = Arrangement.spacedBy(6.dp)
+  ) {
+    ProductThumb(
+      imageUrl = variant.imageUrl,
+      visualKey = visualKey,
+      aisle = variant.aisle,
+      size = 48.dp
+    )
+    Text(
+      text = variant.displayName(lang),
+      fontFamily = InterFamily,
+      fontSize = 11.5.sp,
+      fontWeight = FontWeight.Medium,
+      lineHeight = 14.sp,
+      color = TextPrimary,
+      textAlign = TextAlign.Center,
+      maxLines = 2,
+      overflow = TextOverflow.Ellipsis
+    )
+  }
+}
+
+@Composable
+private fun CatalogVariantRow(
+  variant: CatalogItemVariant,
+  packCount: Int,
+  currentPacksForNudge: Int,
+  lang: AppLanguage,
+  onIncrement: () -> Unit,
+  onDecrement: () -> Unit,
+  onCounterTap: () -> Unit,
+  onNudge: (Int) -> Unit
+) {
+  val str = stringsFor(lang)
+  val promo = variant.promo
+  val visualKey = remember(variant.key) {
+    ProductVisuals.resolveKey(variant.ingredientId, variant.namePl, variant.nameUk, variant.aisle)
+  }
+  val store = remember(variant.storeId) {
+    variant.storeId?.let { id -> SeedCatalog.stores.firstOrNull { it.id == id } }
+  }
+
+  Row(
+    modifier = Modifier
+      .fillMaxWidth()
+      .clip(RoundedCornerShape(16.dp))
+      .background(BgCard)
+      .padding(10.dp),
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    ProductThumb(
+      imageUrl = variant.imageUrl,
+      visualKey = visualKey,
+      aisle = variant.aisle,
+      size = 56.dp
+    )
+
+    Column(
+      modifier = Modifier.weight(1f),
+      verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+      Text(
+        text = variant.displayName(lang),
+        fontFamily = InterFamily,
+        fontSize = 14.5.sp,
+        fontWeight = FontWeight.SemiBold,
+        lineHeight = 18.sp,
+        color = TextPrimary,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis
+      )
+      Text(
+        text = str.catalogPackLabel(KitchenEngine.formatQty(variant.packQty, variant.packUnit, lang)),
+        fontFamily = InterFamily,
+        fontSize = 12.sp,
+        color = TextTertiary,
+        maxLines = 1
+      )
+
+      if (promo != null) {
+        Row(
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+          if (store != null) {
+            StoreLogoTile(
+              storeId = store.id,
+              storeName = store.name,
+              size = 18.dp,
+              padding = 2.dp,
+              isCircular = true
+            )
+            Text(
+              text = store.name,
+              fontFamily = InterFamily,
+              fontSize = 12.sp,
+              fontWeight = FontWeight.Medium,
+              color = TextSecondary,
+              maxLines = 1
+            )
+          }
+          PromoBadgeChip(text = promo.badgeText(lang), compact = true)
+        }
+        if (promo.loyaltyCard.isNotBlank()) {
+          Text(
+            text = promo.loyaltyCard,
+            fontFamily = InterFamily,
+            fontSize = 11.5.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = SoftGreenText,
+            maxLines = 1
+          )
+        }
+        Row(
+          verticalAlignment = Alignment.Bottom,
+          horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+          if (promo.hasPrice) {
+            Text(
+              text = KitchenEngine.formatPln(promo.promoPrice),
+              fontFamily = ManropeFamily,
+              fontSize = 15.sp,
+              fontWeight = FontWeight.ExtraBold,
+              color = TextPrimary
+            )
+            if (promo.regularPrice > promo.promoPrice) {
+              Text(
+                text = KitchenEngine.formatPln(promo.regularPrice),
+                fontFamily = InterFamily,
+                fontSize = 12.sp,
+                color = TextTertiary,
+                textDecoration = TextDecoration.LineThrough
+              )
+            }
+          } else {
+            Text(
+              text = str.priceInLeaflet,
+              fontFamily = InterFamily,
+              fontSize = 12.sp,
+              fontWeight = FontWeight.SemiBold,
+              color = TextSecondary,
+              maxLines = 1
+            )
+          }
+        }
+      } else {
+        val subtitle = when (variant.sourceKind) {
+          CatalogSourceKind.BRANDED_PRODUCT -> variant.brand.ifBlank { str.noPromoTag }
+          CatalogSourceKind.CANONICAL_GENERIC -> str.anyBrandAutoPromoSubtitle
+          CatalogSourceKind.USER_CUSTOM -> str.ownEntrySubtitle
+          CatalogSourceKind.STORE_PROMO -> ""
+        }
+        Row(
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+          Text(
+            text = subtitle,
+            fontFamily = InterFamily,
+            fontSize = 12.sp,
+            color = TextSecondary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
+            modifier = Modifier.weight(1f, fill = false)
+          )
+          if (variant.sourceKind == CatalogSourceKind.BRANDED_PRODUCT && variant.brand.isNotBlank()) {
+            NeutralMetaPill(text = str.noPromoTag)
+          }
+        }
+        if (variant.sourceKind == CatalogSourceKind.CANONICAL_GENERIC && variant.estimatedPricePln > 0.0) {
+          Text(
+            text = "~${KitchenEngine.formatPln(variant.estimatedPricePln)}",
+            fontFamily = ManropeFamily,
+            fontSize = 14.sp,
+            fontWeight = FontWeight.Bold,
+            color = TextPrimary
+          )
+        }
+      }
+    }
+
+    Column(
+      horizontalAlignment = Alignment.End,
+      verticalArrangement = Arrangement.spacedBy(4.dp)
+    ) {
+      DeliveryCounter(
+        count = packCount,
+        onIncrement = onIncrement,
+        onDecrement = onDecrement,
+        onCountTap = onCounterTap
+      )
+      // "Add one more and the till honours the deal" — the whole reason multi-buys get missed.
+      val minBuy = promo?.minBuyQty ?: 0
+      if (promo?.isMultiBuy == true && currentPacksForNudge in 1 until minBuy) {
+        Text(
+          text = str.catalogMinBuyNudge(minBuy),
+          fontFamily = InterFamily,
+          fontSize = 11.sp,
+          fontWeight = FontWeight.SemiBold,
+          color = SoftGreenText,
+          maxLines = 1,
+          modifier = Modifier
+            .clip(CircleShape)
+            .background(SoftGreenBg)
+            .clickable { onNudge(minBuy) }
+            .padding(horizontal = 8.dp, vertical = 3.dp)
+        )
+      }
+    }
+  }
+}
+
+@Composable
+private fun DeliveryCounter(
+  count: Int,
+  onIncrement: () -> Unit,
+  onDecrement: () -> Unit,
+  onCountTap: () -> Unit
+) {
+  if (count <= 0) {
+    Box(
+      modifier = Modifier
+        .size(40.dp)
+        .clip(RoundedCornerShape(13.dp))
+        .background(AccentGreen)
+        .clickable(onClick = onIncrement),
+      contentAlignment = Alignment.Center
+    ) {
+      Icon(
+        imageVector = SpizarniaIcons.Plus,
+        contentDescription = null,
+        tint = OnAccentDark,
+        modifier = Modifier.size(20.dp)
+      )
+    }
+    return
+  }
+  Row(
+    modifier = Modifier
+      .height(40.dp)
+      .clip(RoundedCornerShape(13.dp))
+      .background(BgInput)
+      .border(1.5.dp, AccentGreen, RoundedCornerShape(13.dp)),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    Box(
+      modifier = Modifier
+        .fillMaxHeight()
+        .width(34.dp)
+        .clickable(onClick = onDecrement),
+      contentAlignment = Alignment.Center
+    ) {
+      Icon(
+        imageVector = SpizarniaIcons.Minus,
+        contentDescription = null,
+        tint = AccentGreen,
+        modifier = Modifier.size(16.dp)
+      )
+    }
+    Box(
+      modifier = Modifier
+        .fillMaxHeight()
+        .widthIn(min = 26.dp)
+        .clickable(onClick = onCountTap),
+      contentAlignment = Alignment.Center
+    ) {
+      Text(
+        text = count.toString(),
+        fontFamily = ManropeFamily,
+        fontSize = 15.sp,
+        fontWeight = FontWeight.ExtraBold,
+        color = TextPrimary
+      )
+    }
+    Box(
+      modifier = Modifier
+        .fillMaxHeight()
+        .width(34.dp)
+        .clickable(onClick = onIncrement),
+      contentAlignment = Alignment.Center
+    ) {
+      Icon(
+        imageVector = SpizarniaIcons.Plus,
+        contentDescription = null,
+        tint = AccentGreen,
+        modifier = Modifier.size(16.dp)
+      )
+    }
+  }
+}
+
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun CatalogExactQtySheet(
+  variant: CatalogItemVariant,
+  initial: Pair<Double, UnitCode>?,
+  lang: AppLanguage,
+  onDismiss: () -> Unit,
+  onApply: (Double, UnitCode) -> Unit
+) {
+  val str = stringsFor(lang)
+  var unit by remember { mutableStateOf(initial?.second ?: variant.packUnit) }
+  var qtyText by remember {
+    val start = initial?.first ?: variant.packQty
+    mutableStateOf(if (start % 1.0 == 0.0) start.toInt().toString() else start.toString())
+  }
+
+  ModalBottomSheet(
+    onDismissRequest = onDismiss,
+    containerColor = BgCard,
+    contentColor = TextPrimary
+  ) {
+    Column(
+      modifier = Modifier
+        .fillMaxWidth()
+        .navigationBarsPadding()
+        .padding(horizontal = 20.dp, vertical = 10.dp),
+      verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+      Text(
+        text = str.catalogExactQtyTitle,
+        style = MaterialTheme.typography.titleLarge,
+        color = TextPrimary
+      )
+      Text(
+        text = variant.displayName(lang),
+        style = MaterialTheme.typography.bodyMedium,
+        color = TextSecondary,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis
+      )
+
+      SpizarniaInputField(
+        value = qtyText,
+        onValueChange = { qtyText = it },
+        placeholder = str.qtyLabel,
+        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
+        trailingClear = false,
+        modifier = Modifier.fillMaxWidth()
+      )
+
+      UnitPickerRow(selected = unit, lang = lang, onSelect = { unit = it })
+
+      Row(
+        modifier = Modifier
+          .fillMaxWidth()
+          .padding(bottom = 12.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+      ) {
+        SecondaryGrayButton(
+          text = str.cancelBtn,
+          onClick = onDismiss,
+          modifier = Modifier.weight(1f)
+        )
+        PrimaryGreenButton(
+          text = str.saveProductBtn,
+          onClick = { onApply(qtyText.replace(',', '.').toDoubleOrNull() ?: variant.packQty, unit) },
+          modifier = Modifier.weight(1.4f)
+        )
+      }
+    }
+  }
+}
+
+/** The six units a shopper actually writes on a list: г · кг · мл · л · шт · уп. */
+@Composable
+fun UnitPickerRow(
+  selected: UnitCode,
+  lang: AppLanguage,
+  onSelect: (UnitCode) -> Unit,
+  modifier: Modifier = Modifier
+) {
+  val units = listOf(
+    UnitCode.GRAM,
+    UnitCode.KILOGRAM,
+    UnitCode.MILLILITER,
+    UnitCode.LITER,
+    UnitCode.PCS,
+    UnitCode.PACK
+  )
+  Row(
+    modifier = modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.spacedBy(6.dp)
+  ) {
+    units.forEach { u ->
+      val active = u == selected
+      Box(
+        modifier = Modifier
+          .weight(1f)
+          .height(40.dp)
+          .clip(RoundedCornerShape(10.dp))
+          .background(if (active) TextPrimary else BgInput)
+          .clickable { onSelect(u) },
+        contentAlignment = Alignment.Center
+      ) {
+        Text(
+          text = u.label(lang),
+          fontFamily = InterFamily,
+          fontSize = 12.5.sp,
+          fontWeight = FontWeight.SemiBold,
+          color = if (active) OnAccentDark else TextSecondary,
+          maxLines = 1
+        )
+      }
+    }
+  }
+}

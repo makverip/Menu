@@ -32,6 +32,7 @@ import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.domain.LearnedReceiptMapping
 import pl.spizarnia.app.domain.ParsedPolishReceipt
 import pl.spizarnia.app.domain.PolishReceiptParser
+import pl.spizarnia.app.domain.ProductSearchEngine
 import pl.spizarnia.app.domain.RecognizedReceiptLine
 import pl.spizarnia.app.model.*
 import pl.spizarnia.app.scanner.LiteRtProduceClassifier
@@ -42,6 +43,15 @@ import pl.spizarnia.app.ui.i18n.stringsFor
 
 private const val KEY_PROMO_FEED_FORMAT = "promo_feed_format"
 private const val PROMO_REFRESH_INTERVAL_MS = 3L * 60 * 60 * 1000
+private const val KEY_MULTI_STORE_SPLIT = "multi_store_split_enabled"
+private const val KEY_SPLIT_ALLOWED_STORES = "split_allowed_stores"
+
+/** Long enough to skip the keystrokes of a fast typist, short enough to feel instant. */
+private const val CATALOG_SEARCH_DEBOUNCE_MS = 140L
+private const val CATALOG_MIN_QUERY_LENGTH = 2
+private const val CATALOG_BROWSE_PROMO_LIMIT = 24
+private const val CATALOG_BROWSE_STAPLE_LIMIT = 24
+private const val CATALOG_IMAGE_PREFETCH = 12
 
 enum class AppTab {
   COOK,
@@ -116,6 +126,24 @@ data class KitchenUiState(
   val sortedStorePromos: List<PromoWithUsage> = emptyList(),
   val storeBasketSummaries: List<StoreBasketSummary> = emptyList(),
 
+  // Full-screen delivery-style product catalog
+  val activeCatalogTarget: CatalogTarget? = null,
+  val catalogQuery: String = "",
+  val catalogStoreFilter: String? = null,
+  val catalogOnlyPromos: Boolean = false,
+  val catalogSelectedAisle: AisleCategory? = null,
+  val catalogResults: List<CatalogItemVariant> = emptyList(),
+  val isSearchingCatalog: Boolean = false,
+  /** Products the user typed themselves before, offered again at the top of the catalog. */
+  val customProducts: List<CatalogItemVariant> = emptyList(),
+
+  // Multi-store split shopping
+  val isMultiStoreSplitEnabled: Boolean = false,
+  val splitAllowedStoreIds: Set<String> = setOf("biedronka", "lidl", "kaufland"),
+  /** null = the "all stores" tab; otherwise the store whose basket is shown. */
+  val activeShoppingStoreTab: String? = null,
+  val multiStorePlan: MultiStoreSplitPlan? = null,
+
   // Filters & Sorting
   val recipeSearch: String = "",
   val recipeSegment: RecipeSegment = RecipeSegment.READY_NOW,
@@ -146,6 +174,64 @@ data class KitchenUiState(
 
   val openedRecipe: Recipe?
     get() = openedRecipeId?.let { id -> recipes.firstOrNull { it.id == id } }
+
+  /** Items shown on the shopping screen once a specific store tab is selected in split mode. */
+  val shoppingItemsForActiveTab: List<ShoppingItem>
+    get() {
+      val tab = activeShoppingStoreTab ?: return shoppingList
+      val plan = multiStorePlan ?: return shoppingList.filter { it.assignedStoreId == tab }
+      return plan.reassignedItems.filter { it.isChecked || it.assignedStoreId == tab }
+    }
+
+  /** The list [activeCatalogTarget] is filling, used by the catalog's `− N +` counters. */
+  private fun catalogCurrentAmount(variant: CatalogItemVariant): Pair<Double, UnitCode>? =
+    when (activeCatalogTarget) {
+      CatalogTarget.SHOPPING -> findCatalogShoppingMatch(variant)?.let { it.neededQty to it.unit }
+      CatalogTarget.PANTRY -> findCatalogPantryMatch(variant)?.let { it.quantity to it.unit }
+      null -> null
+    }
+
+  fun findCatalogShoppingMatch(variant: CatalogItemVariant): ShoppingItem? {
+    val promoId = variant.promo?.id
+    if (promoId != null) {
+      return shoppingList.firstOrNull { !it.isChecked && it.attachedPromoId == promoId }
+    }
+    if (variant.sourceKind == CatalogSourceKind.BRANDED_PRODUCT ||
+      variant.sourceKind == CatalogSourceKind.USER_CUSTOM
+    ) {
+      val target = KitchenEngine.cleanToken(variant.namePl)
+      return shoppingList.firstOrNull {
+        !it.isChecked && KitchenEngine.cleanToken(it.namePl) == target
+      }
+    }
+    return KitchenEngine.findActiveShoppingMatch(
+      shopping = shoppingList,
+      ingredientId = variant.ingredientId,
+      namePl = variant.namePl,
+      nameUk = variant.nameUk
+    )
+  }
+
+  fun findCatalogPantryMatch(variant: CatalogItemVariant): PantryItem? =
+    KitchenEngine.findPantryMatch(
+      pantry = pantry,
+      ingredientId = variant.ingredientId,
+      namePl = variant.namePl,
+      nameUk = variant.nameUk
+    )
+
+  /** Whole packs of [variant] already in the target list; 0 when it is not there yet. */
+  fun catalogPackCount(variant: CatalogItemVariant): Int {
+    val (qty, unit) = catalogCurrentAmount(variant) ?: return 0
+    if (qty <= 0.0) return 0
+    val packBase = variant.packQty * variant.packUnit.factorToBase
+    if (packBase <= 0.0 || unit.group != variant.packUnit.group) return 1
+    return Math.round(qty * unit.factorToBase / packBase).toInt().coerceAtLeast(1)
+  }
+
+  /** Exact amount in the target list, for the counter's "tap the number" dialog. */
+  fun catalogExactAmount(variant: CatalogItemVariant): Pair<Double, UnitCode>? =
+    catalogCurrentAmount(variant)
 
   val activeRecipeFilterCount: Int
     get() = selectedCuisines.size +
@@ -187,11 +273,20 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         if (famCode != storedCode) db.setSetting(SpizarniaDatabase.KEY_FAMILY_CODE, famCode)
         val onboardingDone = db.getSetting(SpizarniaDatabase.KEY_ONBOARDING_DONE, "false") == "true"
 
+        val splitEnabled = db.getSetting(KEY_MULTI_STORE_SPLIT, "false") == "true"
+        val splitStores = db.getSetting(KEY_SPLIT_ALLOWED_STORES, "")
+          .split(',')
+          .map { it.trim() }
+          .filter { it.isNotEmpty() }
+          .toSet()
+          .ifEmpty { SeedCatalog.stores.map { it.id }.toSet() }
+
         val pantry = db.loadPantry()
         val recipes = db.loadRecipes()
         val promos = db.loadPromos()
         val shopping = db.loadShopping()
         val history = db.loadHistory()
+        val customProducts = db.loadUserCustomProducts()
 
         recomputeDerived(
           KitchenUiState(
@@ -199,6 +294,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
             showOnboarding = !onboardingDone && pantry.isEmpty(),
             language = lang,
             selectedStoreId = storeId,
+            customProducts = customProducts,
+            isMultiStoreSplitEnabled = splitEnabled,
+            splitAllowedStoreIds = splitStores,
             pantry = pantry,
             recipes = recipes,
             promos = promos,
@@ -396,11 +494,14 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
           val inCart = p.id in shoppingPromoIds || (p.ingredientId.isNotBlank() && p.ingredientId in shoppingIngIds)
           PromoWithUsage(p, usage, inCart)
         }
+        // A "2+2 gratis" row carries no percentage and no price, yet it is half off: rank every
+        // deal by what the shopper really saves so multi-buys are not buried at the bottom.
         .sortedWith(
           compareByDescending<PromoWithUsage> { it.recipeUsageCount > 0 }
             .thenByDescending { it.recipeUsageCount }
-            .thenByDescending { it.promo.hasPrice }
-            .thenByDescending { it.promo.discountPercent }
+            .thenByDescending { it.promo.effectiveDiscountPercent }
+            .thenByDescending { it.promo.hasPrice || it.promo.isMultiBuy }
+            .thenBy { it.promo.productTitlePl }
         )
 
       val summaries = KitchenEngine.compareStoresForShoppingList(
@@ -408,6 +509,22 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         stores = base.stores,
         allPromos = base.promos
       )
+
+      val plan = if (base.isMultiStoreSplitEnabled) {
+        KitchenEngine.optimizeMultiStoreSplit(
+          shopping = base.shoppingList,
+          stores = base.stores,
+          allowedStoreIds = base.splitAllowedStoreIds,
+          allPromos = base.promos,
+          catalog = SeedCatalog.ingredients,
+          fallbackPrimaryStoreId = base.selectedStoreId
+        )
+      } else {
+        null
+      }
+      // A tab for a store that is no longer in the plan would show an empty list forever.
+      val activeTab = base.activeShoppingStoreTab
+        ?.takeIf { tab -> plan?.allocations?.any { it.store.id == tab } == true }
 
       base.copy(
         recipeSegment = effectiveSegment,
@@ -420,7 +537,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         lowStockItems = lowStock,
         basketEstimate = basketEst,
         sortedStorePromos = promosSorted,
-        storeBasketSummaries = summaries
+        storeBasketSummaries = summaries,
+        multiStorePlan = plan,
+        activeShoppingStoreTab = activeTab
       )
     }
 
@@ -927,9 +1046,441 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     _uiState.value = _uiState.value.copy(promoForDishesSheet = promo)
   }
 
+  // ------------------------------------------------------------------ full-screen catalog
+
+  fun openCatalog(target: CatalogTarget) {
+    _uiState.value = _uiState.value.copy(
+      activeCatalogTarget = target,
+      catalogQuery = "",
+      catalogSelectedAisle = null,
+      catalogOnlyPromos = false,
+      catalogStoreFilter = null,
+      catalogResults = emptyList(),
+      isSearchingCatalog = false
+    )
+    viewModelScope.launch {
+      val saved = withContext(Dispatchers.IO) { db.loadUserCustomProducts() }
+      _uiState.value = _uiState.value.copy(customProducts = saved)
+      refreshCatalog(immediate = true)
+    }
+  }
+
+  fun closeCatalog() {
+    catalogSearchJob?.cancel()
+    catalogSearchJob = null
+    _uiState.value = _uiState.value.copy(
+      activeCatalogTarget = null,
+      catalogQuery = "",
+      catalogSelectedAisle = null,
+      catalogOnlyPromos = false,
+      catalogStoreFilter = null,
+      catalogResults = emptyList(),
+      isSearchingCatalog = false
+    )
+  }
+
+  fun setCatalogQuery(q: String) {
+    if (_uiState.value.catalogQuery == q) return
+    _uiState.value = _uiState.value.copy(
+      catalogQuery = q,
+      isSearchingCatalog = q.trim().length >= CATALOG_MIN_QUERY_LENGTH
+    )
+    refreshCatalog()
+  }
+
+  fun setCatalogStoreFilter(storeId: String?) {
+    _uiState.value = _uiState.value.copy(catalogStoreFilter = storeId)
+    refreshCatalog(immediate = true)
+  }
+
+  fun toggleCatalogOnlyPromos() {
+    _uiState.value = _uiState.value.copy(catalogOnlyPromos = !_uiState.value.catalogOnlyPromos)
+    refreshCatalog(immediate = true)
+  }
+
+  fun setCatalogSelectedAisle(aisle: AisleCategory?) {
+    _uiState.value = _uiState.value.copy(catalogSelectedAisle = aisle)
+    refreshCatalog(immediate = true)
+  }
+
+  private var catalogSearchJob: Job? = null
+
+  private fun refreshCatalog(immediate: Boolean = false) {
+    if (_uiState.value.activeCatalogTarget == null) return
+    catalogSearchJob?.cancel()
+    catalogSearchJob = viewModelScope.launch {
+      if (!immediate) delay(CATALOG_SEARCH_DEBOUNCE_MS)
+      runCatalogSearch()
+    }
+  }
+
+  /**
+   * Everything the catalog shows is assembled offline from the bundled 155k-product extract, the
+   * leaflet promos and the user's own saved products, so the list is on screen before the next
+   * keystroke. Only the missing photos are then filled in over the network, in place.
+   */
+  private suspend fun runCatalogSearch() {
+    val snapshot = _uiState.value
+    val rawQuery = snapshot.catalogQuery.trim()
+
+    val results = if (rawQuery.length >= CATALOG_MIN_QUERY_LENGTH) {
+      val (cleanName, naturalQty) = ProductSearchEngine.parseNaturalInput(rawQuery)
+      val searchText = cleanName.ifBlank { rawQuery }
+      val built = withContext(Dispatchers.IO) {
+        val branded = offRepo.searchBundledProductsByQuery(searchText, limit = 24)
+        val saved = db.loadUserCustomProducts()
+        ProductSearchEngine.buildCatalogResults(
+          query = searchText,
+          storeFilter = snapshot.catalogStoreFilter,
+          onlyPromos = snapshot.catalogOnlyPromos,
+          allPromos = snapshot.promos,
+          catalog = SeedCatalog.ingredients,
+          brandedMatches = branded,
+          customProducts = saved,
+          lang = snapshot.language
+        )
+      }
+      val withQty = if (naturalQty == null) {
+        built
+      } else {
+        // "Булочки для бургерів 4 шт" — the typed amount belongs to the hand-written row.
+        built.map { v ->
+          if (v.sourceKind == CatalogSourceKind.USER_CUSTOM && v.key.startsWith("custom:")) {
+            v.copy(packQty = naturalQty.first, packUnit = naturalQty.second)
+          } else {
+            v
+          }
+        }
+      }
+      val aisle = snapshot.catalogSelectedAisle
+      if (aisle == null) withQty else withQty.filter { it.aisle == aisle }
+    } else {
+      withContext(Dispatchers.Default) { buildCatalogBrowseRows(snapshot) }
+    }
+
+    if (_uiState.value.activeCatalogTarget == null) return
+    _uiState.value = _uiState.value.copy(catalogResults = results, isSearchingCatalog = false)
+
+    // Real Open Food Facts photos pop in afterwards and stay cached in SQLite forever.
+    val missingEans = results.take(CATALOG_IMAGE_PREFETCH)
+      .filter { it.imageUrl.isBlank() }
+      .mapNotNull { it.ean?.takeIf { e -> e.isNotBlank() } }
+    if (missingEans.isEmpty()) return
+
+    val photos = withContext(Dispatchers.IO) { offRepo.enrichProductImagesOnline(missingEans) }
+    if (photos.isEmpty() || _uiState.value.activeCatalogTarget == null) return
+    _uiState.value = _uiState.value.copy(
+      catalogResults = _uiState.value.catalogResults.map { v ->
+        val url = v.ean?.let { photos[it] }.orEmpty()
+        if (v.imageUrl.isBlank() && url.isNotBlank()) v.copy(imageUrl = url) else v
+      }
+    )
+  }
+
+  /** The catalog with an empty search box: the user's own products, the best deals, the staples. */
+  private fun buildCatalogBrowseRows(s: KitchenUiState): List<CatalogItemVariant> {
+    val aisle = s.catalogSelectedAisle
+    val promoRows = s.promos
+      .asSequence()
+      .filter { s.catalogStoreFilter == null || it.storeId == s.catalogStoreFilter }
+      .map { catalogVariantOf(it) }
+      .filter { aisle == null || it.aisle == aisle }
+      .sortedWith(
+        compareByDescending<CatalogItemVariant> { it.promo?.effectiveDiscountPercent ?: 0 }
+          .thenByDescending { it.promo?.isMultiBuy == true }
+      )
+      .toList()
+
+    if (s.catalogOnlyPromos || s.catalogStoreFilter != null) {
+      return promoRows
+    }
+
+    val generics = SeedCatalog.ingredients
+      .asSequence()
+      .filter { aisle == null || it.aisle == aisle }
+      .map { ing ->
+        CatalogItemVariant(
+          key = "generic:${ing.id}",
+          sourceKind = CatalogSourceKind.CANONICAL_GENERIC,
+          ingredientId = ing.id,
+          namePl = ing.namePl,
+          nameUk = ing.nameUk,
+          aisle = ing.aisle,
+          packQty = ing.typicalPackQty,
+          packUnit = ing.defaultUnit,
+          estimatedPricePln = ing.referencePackPricePln,
+          imageUrl = ing.imageUrl
+        )
+      }
+
+    if (aisle != null) {
+      return promoRows + generics.toList()
+    }
+    return (
+      s.customProducts.take(8) +
+        promoRows.take(CATALOG_BROWSE_PROMO_LIMIT) +
+        generics.take(CATALOG_BROWSE_STAPLE_LIMIT).toList()
+      ).distinctBy { it.key }
+  }
+
+  private fun catalogVariantOf(promo: StorePromo): CatalogItemVariant {
+    val canonical = SeedCatalog.ingredients.firstOrNull { it.id == promo.ingredientId }
+    return CatalogItemVariant(
+      key = "promo:${promo.id}",
+      sourceKind = CatalogSourceKind.STORE_PROMO,
+      ingredientId = promo.ingredientId.ifBlank { null },
+      namePl = promo.productTitlePl,
+      nameUk = promo.productTitleUk.ifBlank { promo.productTitlePl },
+      aisle = canonical?.aisle ?: AisleCategory.PANTRY_SPICES,
+      packQty = promo.packQty,
+      packUnit = promo.packUnit,
+      storeId = promo.storeId,
+      promo = promo,
+      estimatedPricePln = if (promo.hasPrice) promo.promoPrice else canonical?.referencePackPricePln ?: 0.0,
+      imageUrl = promo.imageUrl
+    )
+  }
+
+  // ------------------------------------------------------------------ catalog `− N +` counters
+
+  fun incrementCatalogVariant(variant: CatalogItemVariant) {
+    val current = _uiState.value.catalogPackCount(variant)
+    setCatalogVariantPacks(variant, current + 1)
+  }
+
+  fun decrementCatalogVariant(variant: CatalogItemVariant) {
+    val current = _uiState.value.catalogPackCount(variant)
+    setCatalogVariantPacks(variant, current - 1)
+  }
+
+  /** Writes [packs] packs of [variant] into the list the catalog is filling, without closing it. */
+  private fun setCatalogVariantPacks(variant: CatalogItemVariant, packs: Int) {
+    val target = _uiState.value.activeCatalogTarget ?: return
+    if (variant.sourceKind == CatalogSourceKind.USER_CUSTOM && packs > 0) {
+      rememberUserCustomProduct(variant)
+    }
+    updateState(
+      syncCloud = true,
+      persistBlock = { s ->
+        when (target) {
+          CatalogTarget.SHOPPING -> db.replaceShopping(s.shoppingList)
+          CatalogTarget.PANTRY -> db.replacePantry(s.pantry)
+        }
+      }
+    ) { s ->
+      when (target) {
+        CatalogTarget.SHOPPING -> s.copy(shoppingList = shoppingWithPacks(s, variant, packs))
+        CatalogTarget.PANTRY -> s.copy(pantry = pantryWithPacks(s, variant, packs))
+      }
+    }
+  }
+
+  fun setCatalogVariantExactQty(variant: CatalogItemVariant, qty: Double, unit: UnitCode) {
+    val target = _uiState.value.activeCatalogTarget ?: return
+    if (qty <= 0.0) {
+      setCatalogVariantPacks(variant, 0)
+      return
+    }
+    if (variant.sourceKind == CatalogSourceKind.USER_CUSTOM) rememberUserCustomProduct(variant)
+    val rounded = KitchenEngine.roundQty(qty)
+    updateState(
+      syncCloud = true,
+      persistBlock = { s ->
+        when (target) {
+          CatalogTarget.SHOPPING -> db.replaceShopping(s.shoppingList)
+          CatalogTarget.PANTRY -> db.replacePantry(s.pantry)
+        }
+      }
+    ) { s ->
+      when (target) {
+        CatalogTarget.SHOPPING -> {
+          val existing = s.findCatalogShoppingMatch(variant)
+          val updated = catalogShoppingItem(variant, existing).copy(
+            neededQty = rounded,
+            unitCode = unit.id,
+            buyPackQty = rounded,
+            buyPackUnitCode = unit.id
+          )
+          s.copy(
+            shoppingList = if (existing == null) s.shoppingList + updated
+            else s.shoppingList.map { if (it.id == existing.id) updated else it }
+          )
+        }
+        CatalogTarget.PANTRY -> {
+          val existing = s.findCatalogPantryMatch(variant)
+          val updated = catalogPantryItem(variant, existing).copy(
+            quantity = rounded,
+            unitCode = unit.id
+          )
+          s.copy(
+            pantry = if (existing == null) s.pantry + updated
+            else s.pantry.map { if (it.id == existing.id) updated else it }
+          )
+        }
+      }
+    }
+  }
+
+  private fun shoppingWithPacks(
+    s: KitchenUiState,
+    variant: CatalogItemVariant,
+    packs: Int
+  ): List<ShoppingItem> {
+    val existing = s.findCatalogShoppingMatch(variant)
+    if (packs <= 0) {
+      return if (existing == null) s.shoppingList else s.shoppingList.filterNot { it.id == existing.id }
+    }
+    val qty = KitchenEngine.roundQty(variant.packQty * packs)
+    var updated = catalogShoppingItem(variant, existing).copy(
+      neededQty = qty,
+      unitCode = variant.packUnit.id,
+      buyPackQty = qty,
+      buyPackUnitCode = variant.packUnit.id
+    )
+    // A generic catalog row is the one kind that should still hunt for the best current deal.
+    if (variant.sourceKind == CatalogSourceKind.CANONICAL_GENERIC) {
+      updated = KitchenEngine.attachPromoAndPackSize(updated, s.selectedStorePromos, SeedCatalog.ingredients)
+    }
+    return if (existing == null) s.shoppingList + updated
+    else s.shoppingList.map { if (it.id == existing.id) updated else it }
+  }
+
+  /**
+   * The shopping row a catalog variant becomes. A deal the user picked by hand pins its own store,
+   * so adding a Biedronka promo and then a Lidl one keeps both — the optimizer leaves them alone.
+   */
+  private fun catalogShoppingItem(
+    variant: CatalogItemVariant,
+    existing: ShoppingItem?
+  ): ShoppingItem {
+    val promo = variant.promo
+    val base = existing ?: ShoppingItem(
+      id = "shop-${UUID.randomUUID()}",
+      ingredientId = variant.ingredientId,
+      namePl = variant.namePl,
+      nameUk = variant.nameUk.ifBlank { variant.namePl },
+      neededQty = variant.packQty,
+      unitCode = variant.packUnit.id,
+      aisleId = variant.aisle.id
+    )
+    return base.copy(
+      ingredientId = variant.ingredientId ?: base.ingredientId,
+      namePl = variant.namePl,
+      nameUk = variant.nameUk.ifBlank { variant.namePl },
+      aisleId = variant.aisle.id,
+      isChecked = false,
+      updatedAt = System.currentTimeMillis(),
+      attachedPromoId = promo?.id,
+      assignedStoreId = promo?.storeId ?: base.assignedStoreId,
+      isStoreLocked = if (promo != null) true else base.isStoreLocked,
+      imageUrl = variant.imageUrl.ifBlank { base.imageUrl }
+    )
+  }
+
+  private fun pantryWithPacks(
+    s: KitchenUiState,
+    variant: CatalogItemVariant,
+    packs: Int
+  ): List<PantryItem> {
+    val existing = s.findCatalogPantryMatch(variant)
+    if (packs <= 0) {
+      return if (existing == null) s.pantry else s.pantry.filterNot { it.id == existing.id }
+    }
+    val qty = KitchenEngine.roundQty(variant.packQty * packs)
+    val updated = catalogPantryItem(variant, existing).copy(
+      quantity = qty,
+      unitCode = variant.packUnit.id
+    )
+    return if (existing == null) s.pantry + updated
+    else s.pantry.map { if (it.id == existing.id) updated else it }
+  }
+
+  private fun catalogPantryItem(variant: CatalogItemVariant, existing: PantryItem?): PantryItem {
+    val base = existing ?: PantryItem(
+      id = "pan-${UUID.randomUUID()}",
+      ingredientId = variant.ingredientId,
+      namePl = variant.namePl,
+      nameUk = variant.nameUk.ifBlank { variant.namePl },
+      quantity = variant.packQty,
+      unitCode = variant.packUnit.id,
+      aisleId = variant.aisle.id
+    )
+    return base.copy(
+      ingredientId = variant.ingredientId ?: base.ingredientId,
+      namePl = variant.namePl,
+      nameUk = variant.nameUk.ifBlank { variant.namePl },
+      aisleId = variant.aisle.id,
+      updatedAt = System.currentTimeMillis(),
+      imageUrl = variant.imageUrl.ifBlank { base.imageUrl }
+    )
+  }
+
+  /** Keeps a hand-typed product 1:1 so the next shop offers it again with one tap. */
+  private fun rememberUserCustomProduct(variant: CatalogItemVariant) {
+    val id = variant.key.substringAfter(':').ifBlank { return }
+    viewModelScope.launch {
+      withContext(Dispatchers.IO) {
+        db.saveUserCustomProduct(
+          id = id,
+          namePl = variant.namePl,
+          nameUk = variant.nameUk.ifBlank { variant.namePl },
+          unitCode = variant.packUnit.id,
+          typicalQty = variant.packQty,
+          aisleId = variant.aisle.id,
+          imageUrl = variant.imageUrl
+        )
+      }
+      val saved = withContext(Dispatchers.IO) { db.loadUserCustomProducts() }
+      _uiState.value = _uiState.value.copy(customProducts = saved)
+    }
+  }
+
+  // ------------------------------------------------------------------ multi-store split
+
+  fun setMultiStoreSplitEnabled(enabled: Boolean) {
+    updateState(
+      persistBlock = { db.setSetting(KEY_MULTI_STORE_SPLIT, enabled.toString()) }
+    ) { s ->
+      s.copy(
+        isMultiStoreSplitEnabled = enabled,
+        activeShoppingStoreTab = if (enabled) s.activeShoppingStoreTab else null
+      )
+    }
+  }
+
+  fun toggleSplitAllowedStore(storeId: String) {
+    updateState(
+      persistBlock = { s -> db.setSetting(KEY_SPLIT_ALLOWED_STORES, s.splitAllowedStoreIds.joinToString(",")) }
+    ) { s ->
+      val next = if (storeId in s.splitAllowedStoreIds) {
+        // At least one shop has to stay, otherwise there is nothing to split across.
+        (s.splitAllowedStoreIds - storeId).ifEmpty { s.splitAllowedStoreIds }
+      } else {
+        s.splitAllowedStoreIds + storeId
+      }
+      s.copy(splitAllowedStoreIds = next)
+    }
+  }
+
+  fun setActiveShoppingStoreTab(storeId: String?) {
+    _uiState.value = _uiState.value.copy(activeShoppingStoreTab = storeId)
+  }
+
   fun handleSystemBack(): Boolean {
     val s = _uiState.value
     return when {
+      s.activeCatalogTarget != null -> {
+        when {
+          s.catalogQuery.isNotEmpty() -> setCatalogQuery("")
+          s.catalogSelectedAisle != null -> setCatalogSelectedAisle(null)
+          s.catalogOnlyPromos || s.catalogStoreFilter != null -> {
+            _uiState.value = s.copy(catalogOnlyPromos = false, catalogStoreFilter = null)
+            refreshCatalog(immediate = true)
+          }
+          else -> closeCatalog()
+        }
+        true
+      }
       s.activeScannerMode != null -> {
         when {
           s.barcodeAppendsToReceipt && s.parsedReceipt != null -> {
@@ -1466,28 +2017,147 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       aisleId = canonical?.aisle?.id ?: AisleCategory.PANTRY_SPICES.id,
       attachedPromoId = promo.id,
       buyPackQty = promo.packQty,
-      buyPackUnitCode = promo.packUnitCode
+      buyPackUnitCode = promo.packUnitCode,
+      // The user picked this shop's deal explicitly, so the item stays with it. Pinning per item
+      // (instead of switching the whole app over) is what lets a Biedronka and a Lidl deal coexist.
+      assignedStoreId = promo.storeId,
+      isStoreLocked = true,
+      imageUrl = promo.imageUrl
     )
 
     updateState(
       syncCloud = true,
-      persistBlock = { s ->
-        db.setSetting(SpizarniaDatabase.KEY_SELECTED_STORE, promo.storeId)
-        db.replaceShopping(s.shoppingList)
-      }
+      persistBlock = { s -> db.replaceShopping(s.shoppingList) }
     ) { s ->
-      val storePromos = s.promos.filter { it.storeId == promo.storeId }
-      s.copy(
-        selectedStoreId = promo.storeId,
-        shoppingList = KitchenEngine.mergeIntoShopping(
-          s.shoppingList,
-          incoming,
-          storePromos,
-          SeedCatalog.ingredients
-        )
-      )
+      s.copy(shoppingList = s.shoppingList + incoming)
     }
     emitToast(stringsFor(snap.language).toastAddedToShopping(1))
+  }
+
+  // ------------------------------------------------------------------ shopping row editing
+
+  /** One step of this row: a promo pack, the catalog pack, or the unit's own sensible step. */
+  private fun stepFor(s: KitchenUiState, item: ShoppingItem): Pair<Double, UnitCode> {
+    val promo = item.attachedPromoId?.let { pid -> s.promos.firstOrNull { it.id == pid } }
+    if (promo != null && promo.packQty > 0.0) return promo.packQty to promo.packUnit
+    val canonical = SeedCatalog.ingredients.firstOrNull { it.id == item.ingredientId }
+    if (canonical != null && canonical.typicalPackQty > 0.0 &&
+      KitchenEngine.areUnitsCompatible(item.unit, canonical.defaultUnit)
+    ) {
+      return canonical.typicalPackQty to canonical.defaultUnit
+    }
+    return item.unit.smartStep to item.unit
+  }
+
+  fun incrementShoppingItemPacks(itemId: String) {
+    val s = _uiState.value
+    val item = s.shoppingList.firstOrNull { it.id == itemId } ?: return
+    val (stepQty, stepUnit) = stepFor(s, item)
+    val stepInItemUnit = if (KitchenEngine.areUnitsCompatible(item.unit, stepUnit)) {
+      KitchenEngine.fromBaseUnit(KitchenEngine.toBaseUnit(stepQty, stepUnit), item.unit)
+    } else {
+      item.unit.smartStep
+    }
+    updateShoppingItemQty(itemId, item.neededQty + stepInItemUnit, item.unit)
+  }
+
+  fun decrementShoppingItemPacks(itemId: String) {
+    val s = _uiState.value
+    val item = s.shoppingList.firstOrNull { it.id == itemId } ?: return
+    val (stepQty, stepUnit) = stepFor(s, item)
+    val stepInItemUnit = if (KitchenEngine.areUnitsCompatible(item.unit, stepUnit)) {
+      KitchenEngine.fromBaseUnit(KitchenEngine.toBaseUnit(stepQty, stepUnit), item.unit)
+    } else {
+      item.unit.smartStep
+    }
+    val next = item.neededQty - stepInItemUnit
+    if (next <= 0.01) {
+      deleteShoppingItemWithUndo(item)
+      return
+    }
+    updateShoppingItemQty(itemId, next, item.unit)
+  }
+
+  private fun updateShoppingItemQty(itemId: String, qty: Double, unit: UnitCode) {
+    updateState(
+      syncCloud = true,
+      persistBlock = { s -> db.replaceShopping(s.shoppingList) }
+    ) { s ->
+      s.copy(
+        shoppingList = s.shoppingList.map { item ->
+          if (item.id != itemId) return@map item
+          val rounded = KitchenEngine.roundQty(qty)
+          val promo = item.attachedPromoId?.let { pid -> s.promos.firstOrNull { it.id == pid } }
+          val packs = promo?.let { KitchenEngine.packsNeededForMissing(rounded, unit, it) } ?: 1
+          item.copy(
+            neededQty = rounded,
+            unitCode = unit.id,
+            buyPackQty = if (promo != null) KitchenEngine.roundQty(promo.packQty * packs) else rounded,
+            buyPackUnitCode = if (promo != null) promo.packUnitCode else unit.id,
+            updatedAt = System.currentTimeMillis()
+          )
+        }
+      )
+    }
+  }
+
+  /** One tap tops the basket up to the packs the till wants for "2+2 gratis" / "przy zakupie 2". */
+  fun applyMultiBuyNudge(itemId: String, requiredPacks: Int) {
+    if (requiredPacks <= 0) return
+    val s = _uiState.value
+    val item = s.shoppingList.firstOrNull { it.id == itemId } ?: return
+    val promo = item.attachedPromoId?.let { pid -> s.promos.firstOrNull { it.id == pid } } ?: return
+    updateShoppingItemQty(itemId, promo.packQty * requiredPacks, promo.packUnit)
+  }
+
+  fun updateShoppingItemDetails(
+    itemId: String,
+    newQty: Double,
+    newUnit: UnitCode,
+    assignedStoreId: String?,
+    lockStore: Boolean
+  ) {
+    if (newQty <= 0.0) {
+      _uiState.value.shoppingList.firstOrNull { it.id == itemId }?.let { deleteShoppingItemWithUndo(it) }
+      return
+    }
+    updateShoppingItemQty(itemId, newQty, newUnit)
+    updateState(
+      syncCloud = true,
+      persistBlock = { s -> db.replaceShopping(s.shoppingList) }
+    ) { s ->
+      s.copy(
+        shoppingList = s.shoppingList.map {
+          if (it.id == itemId) {
+            it.copy(assignedStoreId = assignedStoreId, isStoreLocked = lockStore && assignedStoreId != null)
+          } else {
+            it
+          }
+        }
+      )
+    }
+  }
+
+  fun deleteShoppingItemWithUndo(item: ShoppingItem) {
+    val lang = _uiState.value.language
+    val str = stringsFor(lang)
+    deleteShoppingItem(item.id)
+    _snackbarEvents.tryEmit(
+      SnackbarMessage(
+        text = str.toastShoppingDeleted(item.displayName(lang)),
+        actionLabel = str.undoBtn,
+        onAction = { restoreShoppingItem(item) }
+      )
+    )
+  }
+
+  fun restoreShoppingItem(item: ShoppingItem) {
+    updateState(
+      syncCloud = true,
+      persistBlock = { s -> db.replaceShopping(s.shoppingList) }
+    ) { s ->
+      if (s.shoppingList.any { it.id == item.id }) s else s.copy(shoppingList = s.shoppingList + item)
+    }
   }
 
   fun toggleShoppingItemChecked(itemId: String) {

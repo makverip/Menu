@@ -8,6 +8,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
@@ -35,8 +36,10 @@ import kotlinx.coroutines.withContext
 import pl.spizarnia.app.data.ProductVisuals
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.PantryItem
+import pl.spizarnia.app.model.ShoppingItem
 import pl.spizarnia.app.ui.theme.BgInput
 import pl.spizarnia.app.ui.theme.LineRegular
+import pl.spizarnia.app.ui.theme.PureWhite
 
 /** Product pictures bundled in assets/products/<key>.webp (one studio style, see tools/product-pack). */
 private object ProductImagePack {
@@ -154,6 +157,48 @@ fun ProductThumb(
   }
 }
 
+/**
+ * Tile that prefers the real product photo stored with the item (bundled Open Food Facts extract,
+ * a leaflet cut-out or a picture fetched online and cached in SQLite) and only falls back to the
+ * bundled pack / emoji when there is no picture at all.
+ */
+@Composable
+fun ProductThumb(
+  imageUrl: String,
+  visualKey: String,
+  aisle: AisleCategory,
+  modifier: Modifier = Modifier,
+  size: Dp = 40.dp
+) {
+  if (imageUrl.isBlank()) {
+    ProductThumb(visualKey = visualKey, aisle = aisle, modifier = modifier, size = size)
+    return
+  }
+  // Catalog photos are shot on white or shipped with a transparent background, so the tile keeps a
+  // clean light surface instead of the dark card colour.
+  val corner = RoundedCornerShape(size * 0.28f)
+  Box(
+    modifier = modifier
+      .size(size)
+      .clip(corner)
+      .background(PureWhite)
+      .border(1.dp, LineRegular, corner)
+      .clearAndSetSemantics { },
+    contentAlignment = Alignment.Center
+  ) {
+    AsyncNetworkImage(
+      url = imageUrl,
+      contentDescription = null,
+      contentScale = ContentScale.Fit,
+      backgroundColor = PureWhite,
+      placeholderIconSize = size * 0.4f,
+      modifier = Modifier
+        .fillMaxSize()
+        .padding(size * 0.08f)
+    )
+  }
+}
+
 @Composable
 fun ProductThumb(
   item: PantryItem,
@@ -163,5 +208,29 @@ fun ProductThumb(
   val key = remember(item.ingredientId, item.namePl, item.nameUk, item.aisleId) {
     ProductVisuals.resolveKey(item.ingredientId, item.namePl, item.nameUk, item.aisle)
   }
-  ProductThumb(visualKey = key, aisle = item.aisle, modifier = modifier, size = size)
+  ProductThumb(
+    imageUrl = item.imageUrl,
+    visualKey = key,
+    aisle = item.aisle,
+    modifier = modifier,
+    size = size
+  )
+}
+
+@Composable
+fun ProductThumb(
+  item: ShoppingItem,
+  modifier: Modifier = Modifier,
+  size: Dp = 40.dp
+) {
+  val key = remember(item.ingredientId, item.namePl, item.nameUk, item.aisleId) {
+    ProductVisuals.resolveKey(item.ingredientId, item.namePl, item.nameUk, item.aisle)
+  }
+  ProductThumb(
+    imageUrl = item.imageUrl,
+    visualKey = key,
+    aisle = item.aisle,
+    modifier = modifier,
+    size = size
+  )
 }

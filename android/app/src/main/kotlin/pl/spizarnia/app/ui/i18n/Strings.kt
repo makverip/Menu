@@ -96,6 +96,39 @@ interface AppStrings {
   val clearListBtn: String
   val shareListBtn: String
   fun packsNote(packs: Int, promoLabel: String): String
+  fun toastShoppingDeleted(name: String): String
+  val addFromCatalogCta: String
+  val editShoppingItemTitle: String
+  val pinToStoreLabel: String
+  val autoStoreOption: String
+  val singleStoreModeTab: String
+  val splitStoreModeTab: String
+  val splitTotalLabel: String
+  val splitPickStoresTitle: String
+  fun splitExtraSavings(amount: String): String
+  fun allStoresTab(count: Int): String
+  fun multiBuyNudgeChip(label: String, extraPacks: Int): String
+
+  // 3.1 · Full-screen product catalog
+  val catalogAddToListTitle: String
+  val catalogAddToPantryTitle: String
+  val catalogSearchHint: String
+  val catalogPromosFilter: String
+  val catalogAllStoresFilter: String
+  val catalogFrequentSection: String
+  val catalogCategoriesSection: String
+  val catalogTopDealsSection: String
+  val catalogNoResults: String
+  val catalogDoneBtn: String
+  val catalogExactQtyTitle: String
+  val noPromoTag: String
+  val anyBrandAutoPromoSubtitle: String
+  val ownEntrySubtitle: String
+  fun catalogPackLabel(qty: String): String
+  fun catalogMinBuyNudge(packs: Int): String
+  fun catalogShoppingFooter(count: Int, total: String): String
+  fun catalogPantryFooter(count: Int): String
+  val pantrySearchHint: String
 
   // 4 · Promos & Dishes With Product
   val promosTitle: String
@@ -312,6 +345,39 @@ object UkStrings : AppStrings {
   override val shareListBtn = "Надіслати список"
   override fun packsNote(packs: Int, promoLabel: String) =
     if (packs > 1) "$packs уп · $promoLabel" else promoLabel
+  override fun toastShoppingDeleted(name: String) = "Прибрано зі списку: $name"
+  override val addFromCatalogCta = "Додати продукти з каталогу"
+  override val editShoppingItemTitle = "Позиція списку"
+  override val pinToStoreLabel = "Магазин"
+  override val autoStoreOption = "Авто"
+  override val singleStoreModeTab = "В 1 магазині"
+  override val splitStoreModeTab = "Поділити по знижках"
+  override val splitTotalLabel = "Разом по магазинах"
+  override val splitPickStoresTitle = "Куди готові заїхати"
+  override fun splitExtraSavings(amount: String) =
+    "Вигідніше ще на $amount ніж в одному магазині!"
+  override fun allStoresTab(count: Int) = "Усі ($count)"
+  override fun multiBuyNudgeChip(label: String, extraPacks: Int) = "💡 $label · +$extraPacks"
+
+  override val catalogAddToListTitle = "Додати до списку"
+  override val catalogAddToPantryTitle = "Додати в комору"
+  override val catalogSearchHint = "Що шукаємо?"
+  override val catalogPromosFilter = "🔥 Акції"
+  override val catalogAllStoresFilter = "Усі"
+  override val catalogFrequentSection = "Часто додаєте"
+  override val catalogCategoriesSection = "Категорії"
+  override val catalogTopDealsSection = "🔥 Найкращі акції тижня"
+  override val catalogNoResults = "Нічого не знайшли — додайте свій запис нижче"
+  override val catalogDoneBtn = "Готово"
+  override val catalogExactQtyTitle = "Точна кількість"
+  override val noPromoTag = "Без акції"
+  override val anyBrandAutoPromoSubtitle = "Будь-яка марка · автопідбір акції"
+  override val ownEntrySubtitle = "Власний запис (1:1)"
+  override fun catalogPackLabel(qty: String) = qty
+  override fun catalogMinBuyNudge(packs: Int) = "Акція від $packs шт"
+  override fun catalogShoppingFooter(count: Int, total: String) = "У списку: $count поз. · ~$total"
+  override fun catalogPantryFooter(count: Int) = "У коморі: $count продуктів"
+  override val pantrySearchHint = "Пошук у коморі…"
 
   override val promosTitle = "Акції тижня"
   override val promosSubtitle = "Спершу — те, що є у ваших рецептах"
@@ -523,6 +589,39 @@ object PlStrings : AppStrings {
   override val shareListBtn = "Udostępnij listę"
   override fun packsNote(packs: Int, promoLabel: String) =
     if (packs > 1) "$packs op. · $promoLabel" else promoLabel
+  override fun toastShoppingDeleted(name: String) = "Usunięto z listy: $name"
+  override val addFromCatalogCta = "Dodaj produkty z katalogu"
+  override val editShoppingItemTitle = "Pozycja listy"
+  override val pinToStoreLabel = "Sklep"
+  override val autoStoreOption = "Auto"
+  override val singleStoreModeTab = "W 1 sklepie"
+  override val splitStoreModeTab = "Podziel wg promocji"
+  override val splitTotalLabel = "Razem w sklepach"
+  override val splitPickStoresTitle = "Do których sklepów wejdziesz"
+  override fun splitExtraSavings(amount: String) =
+    "Taniej o kolejne $amount niż w jednym sklepie!"
+  override fun allStoresTab(count: Int) = "Wszystkie ($count)"
+  override fun multiBuyNudgeChip(label: String, extraPacks: Int) = "💡 $label · +$extraPacks"
+
+  override val catalogAddToListTitle = "Dodaj na listę"
+  override val catalogAddToPantryTitle = "Dodaj do spiżarni"
+  override val catalogSearchHint = "Czego szukasz?"
+  override val catalogPromosFilter = "🔥 Promocje"
+  override val catalogAllStoresFilter = "Wszystkie"
+  override val catalogFrequentSection = "Często dodajesz"
+  override val catalogCategoriesSection = "Kategorie"
+  override val catalogTopDealsSection = "🔥 Najlepsze promocje tygodnia"
+  override val catalogNoResults = "Nic nie znaleziono — dodaj własny wpis poniżej"
+  override val catalogDoneBtn = "Gotowe"
+  override val catalogExactQtyTitle = "Dokładna ilość"
+  override val noPromoTag = "Bez promocji"
+  override val anyBrandAutoPromoSubtitle = "Dowolna marka · auto-dobór promocji"
+  override val ownEntrySubtitle = "Własny wpis (1:1)"
+  override fun catalogPackLabel(qty: String) = qty
+  override fun catalogMinBuyNudge(packs: Int) = "Promocja od $packs szt."
+  override fun catalogShoppingFooter(count: Int, total: String) = "Na liście: $count poz. · ~$total"
+  override fun catalogPantryFooter(count: Int) = "W spiżarni: $count produktów"
+  override val pantrySearchHint = "Szukaj w spiżarni…"
 
   override val promosTitle = "Promocje tygodnia"
   override val promosSubtitle = "Najpierw składniki z Twoich przepisów"

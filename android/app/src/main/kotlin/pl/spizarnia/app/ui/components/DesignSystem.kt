@@ -219,6 +219,42 @@ fun DiscountBadge(
   }
 }
 
+/**
+ * Leaflet badge in its own words: "2+2 GRATIS", "2-й −70%", "Від 2 шт", "−33%".
+ *
+ * Unlike [DiscountBadge] this never needs a percentage, so multi-buy mechanics whose
+ * `discountPercent` is 0 still get a badge.
+ */
+@Composable
+fun PromoBadgeChip(
+  text: String,
+  isAccent: Boolean = false,
+  compact: Boolean = false,
+  modifier: Modifier = Modifier
+) {
+  if (text.isBlank()) return
+  Box(
+    modifier = modifier
+      .clip(RoundedCornerShape(if (compact) 6.dp else 8.dp))
+      .background(if (isAccent) AccentGreen else TextPrimary)
+      .padding(
+        horizontal = if (compact) 6.dp else 8.dp,
+        vertical = if (compact) 2.dp else 3.dp
+      ),
+    contentAlignment = Alignment.Center
+  ) {
+    Text(
+      text = text,
+      fontFamily = ManropeFamily,
+      fontWeight = FontWeight.ExtraBold,
+      fontSize = if (compact) 11.sp else 12.5.sp,
+      color = OnAccentDark,
+      maxLines = 1,
+      overflow = TextOverflow.Ellipsis
+    )
+  }
+}
+
 @Composable
 fun SoftGreenPill(
   text: String,
@@ -300,7 +336,9 @@ fun SpizarniaInputField(
   singleLine: Boolean = true,
   keyboardOptions: KeyboardOptions = KeyboardOptions.Default,
   keyboardActions: KeyboardActions = KeyboardActions.Default,
-  trailingClear: Boolean = true
+  trailingClear: Boolean = true,
+  /** Applied to the inner text field, so callers can request focus or observe focus changes. */
+  textFieldModifier: Modifier = Modifier
 ) {
   Row(
     modifier = modifier
@@ -346,7 +384,9 @@ fun SpizarniaInputField(
         cursorBrush = SolidColor(AccentGreen),
         keyboardOptions = keyboardOptions,
         keyboardActions = keyboardActions,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier
+          .fillMaxWidth()
+          .then(textFieldModifier)
       )
     }
     if (trailingClear && value.isNotEmpty()) {
