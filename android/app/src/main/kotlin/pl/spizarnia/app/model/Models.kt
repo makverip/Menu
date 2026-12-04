@@ -67,7 +67,10 @@ enum class AisleCategory(
   DAIRY_EGGS("dairy_eggs", 3, "Nabiał i jajka", "Молочне та яйця"),
   GRAINS_BAKERY("grains_bakery", 4, "Kasze, makarony i mąka", "Крупи та борошно"),
   PANTRY_SPICES("pantry_spices", 5, "Spiżarnia, oleje i sosy", "Бакалія та соуси"),
-  DRINKS("drinks", 6, "Napoje", "Напої");
+  FROZEN("frozen", 6, "Mrożonki i dania gotowe", "Заморожене та готові страви"),
+  SWEETS_SNACKS("sweets_snacks", 7, "Słodycze i przekąski", "Солодощі та снеки"),
+  DRINKS("drinks", 8, "Napoje", "Напої"),
+  HOUSEHOLD("household", 9, "Dom i chemia", "Дім та хімія");
 
   fun title(lang: AppLanguage): String = if (lang == AppLanguage.PL) titlePl else titleUk
 
@@ -171,7 +174,9 @@ data class CanonicalIngredient(
   val defaultUnit: UnitCode,
   val typicalPackQty: Double,
   val lowStockBaseQty: Double = typicalPackQty * defaultUnit.factorToBase * 0.35,
-  val referencePackPricePln: Double = 5.99
+  val referencePackPricePln: Double = 5.99,
+  /** Optional catalog photo (Open Food Facts or a bundled asset); empty means "use the emoji/pack tile". */
+  val imageUrl: String = ""
 ) {
   fun name(lang: AppLanguage): String = if (lang == AppLanguage.PL) namePl else nameUk
 }
@@ -185,7 +190,8 @@ data class PantryItem(
   val quantity: Double,
   val unitCode: String,
   val aisleId: String,
-  val updatedAt: Long = System.currentTimeMillis()
+  val updatedAt: Long = System.currentTimeMillis(),
+  val imageUrl: String = ""
 ) {
   val unit: UnitCode get() = UnitCode.fromAny(unitCode)
   val aisle: AisleCategory get() = AisleCategory.fromId(aisleId)
@@ -240,6 +246,22 @@ data class Store(
   fun subtitle(lang: AppLanguage): String = if (lang == AppLanguage.PL) subtitlePl else subtitleUk
 }
 
+/** How a leaflet deal is actually charged at the till. */
+@Serializable
+enum class PromoMechanicType {
+  /** One item, one promo price. */
+  SINGLE_DISCOUNT,
+
+  /** "Przy zakupie 2 szt." / "Każda z 2 sztuk: 3,49 zł" — [StorePromo.promoPrice] is the unit price from [StorePromo.minBuyQty] packs up. */
+  MULTI_BUY_PRICE,
+
+  /** "1+1 gratis", "2+2 gratis" — [StorePromo.minBuyQty] = buyX + freeY, [StorePromo.freeQty] = freeY. */
+  BUY_X_GET_Y_FREE,
+
+  /** "Drugi produkt 70% taniej" — [StorePromo.secondDiscountPercent] applies to the second pack only. */
+  SECOND_PERCENT_OFF
+}
+
 @Serializable
 data class StorePromo(
   val id: String,
@@ -253,12 +275,63 @@ data class StorePromo(
   val regularPrice: Double,
   val discountPercent: Int,
   val validLabel: String = "Gazetka tygodnia",
-  val imageUrl: String = ""
+  val imageUrl: String = "",
+  val mechanicType: PromoMechanicType = PromoMechanicType.SINGLE_DISCOUNT,
+  /** Packs the basket must hold before the deal applies (2 for "przy zakupie 2 szt.", 4 for "2+2 gratis"). */
+  val minBuyQty: Int = 1,
+  /** Packs out of [minBuyQty] that are free (2 for "2+2 gratis"). */
+  val freeQty: Int = 0,
+  /** Discount on the second pack only, for [PromoMechanicType.SECOND_PERCENT_OFF]. */
+  val secondDiscountPercent: Int = 0,
+  val promoBadgePl: String = "",
+  val promoBadgeUk: String = "",
+  /** "Moja Biedronka", "Lidl Plus", "Kaufland Card" — empty when the deal needs no card. */
+  val loyaltyCard: String = "",
+  /** "Limit dzienny 6 szt." and similar leaflet small print. */
+  val limitLabel: String = ""
 ) {
   val packUnit: UnitCode get() = UnitCode.fromAny(packUnitCode)
+
   /** False for leaflet deals Blix lists without a price (e.g. "1+1 gratis"); the price is only in the leaflet. */
   val hasPrice: Boolean get() = promoPrice > 0.0
+
   val savingsAmount: Double get() = (regularPrice - promoPrice).coerceAtLeast(0.0)
+
+  /** True when the till only honours the deal from several packs up. */
+  val isMultiBuy: Boolean get() = minBuyQty > 1 || mechanicType != PromoMechanicType.SINGLE_DISCOUNT
+
+  /**
+   * Discount the shopper really gets once the whole multi-buy set is in the basket:
+   * 50% for "2+2 gratis", 35% for "drugi 70% taniej".
+   */
+  val effectiveDiscountPercent: Int
+    get() = when {
+      discountPercent > 0 -> discountPercent
+      mechanicType == PromoMechanicType.BUY_X_GET_Y_FREE -> (freeQty * 100) / minBuyQty.coerceAtLeast(1)
+      mechanicType == PromoMechanicType.SECOND_PERCENT_OFF -> secondDiscountPercent / 2
+      else -> 0
+    }
+
+  fun badgeText(lang: AppLanguage): String {
+    val custom = if (lang == AppLanguage.PL) promoBadgePl else promoBadgeUk
+    if (custom.isNotBlank()) return custom
+    val pl = lang == AppLanguage.PL
+    return when (mechanicType) {
+      PromoMechanicType.BUY_X_GET_Y_FREE -> {
+        val buyX = (minBuyQty - freeQty).coerceAtLeast(1)
+        if (pl) "$buyX+$freeQty GRATIS" else "$buyX+$freeQty БЕЗКОШТОВНО"
+      }
+      PromoMechanicType.SECOND_PERCENT_OFF ->
+        if (pl) "2. -$secondDiscountPercent%" else "2-й -$secondDiscountPercent%"
+      PromoMechanicType.MULTI_BUY_PRICE ->
+        if (pl) "Od $minBuyQty szt." else "Від $minBuyQty шт"
+      PromoMechanicType.SINGLE_DISCOUNT -> {
+        val pct = effectiveDiscountPercent
+        if (pct > 0) "-$pct%" else ""
+      }
+    }
+  }
+
   fun productTitle(lang: AppLanguage): String =
     if (lang == AppLanguage.PL) productTitlePl.ifBlank { productTitleUk } else productTitleUk.ifBlank { productTitlePl }
 }
@@ -276,7 +349,12 @@ data class ShoppingItem(
   val buyPackQty: Double = neededQty,
   val buyPackUnitCode: String = unitCode,
   val isChecked: Boolean = false,
-  val updatedAt: Long = System.currentTimeMillis()
+  val updatedAt: Long = System.currentTimeMillis(),
+  /** Store the multi-store split picked for this item, or the store the user pinned it to. */
+  val assignedStoreId: String? = null,
+  /** True when the user pinned the store by hand, so the optimizer must leave it alone. */
+  val isStoreLocked: Boolean = false,
+  val imageUrl: String = ""
 ) {
   val unit: UnitCode get() = UnitCode.fromAny(unitCode)
   val buyPackUnit: UnitCode get() = UnitCode.fromAny(buyPackUnitCode)
@@ -367,4 +445,66 @@ data class StoreBasketSummary(
 data class ShoppingBasketEstimate(
   val estimatedTotalPln: Double,
   val estimatedSavingsPln: Double
+)
+
+/** Which list the full-screen catalog is adding to. */
+enum class CatalogTarget { SHOPPING, PANTRY }
+
+/** Where a catalog row came from, which decides how it is priced and pictured. */
+enum class CatalogSourceKind { STORE_PROMO, BRANDED_PRODUCT, CANONICAL_GENERIC, USER_CUSTOM }
+
+/** One row of the full-screen delivery-style catalog. */
+data class CatalogItemVariant(
+  /** Stable key for the lazy list; unique across all source kinds. */
+  val key: String,
+  val sourceKind: CatalogSourceKind,
+  val ingredientId: String?,
+  val ean: String? = null,
+  val namePl: String,
+  val nameUk: String,
+  val brand: String = "",
+  val aisle: AisleCategory,
+  val packQty: Double,
+  val packUnit: UnitCode,
+  val storeId: String? = null,
+  val promo: StorePromo? = null,
+  /** Promo or reference price; 0.0 when a branded shelf item has no known price. */
+  val estimatedPricePln: Double = 0.0,
+  val imageUrl: String = ""
+) {
+  fun displayName(lang: AppLanguage): String =
+    if (lang == AppLanguage.PL) namePl.ifBlank { nameUk } else nameUk.ifBlank { namePl }
+}
+
+/** "Add 3 more packs and each costs 3,49 zł instead of 4,99 zł." */
+data class MultiBuyNudge(
+  val requiredPacks: Int,
+  val currentPacks: Int,
+  val extraPacksNeeded: Int,
+  val unitPromoPricePln: Double,
+  val potentialSavingsPln: Double,
+  val badgeLabelPl: String,
+  val badgeLabelUk: String
+) {
+  fun badgeLabel(lang: AppLanguage): String =
+    if (lang == AppLanguage.PL) badgeLabelPl else badgeLabelUk
+}
+
+data class StoreSplitAllocation(
+  val store: Store,
+  val items: List<ShoppingItem>,
+  val subtotalPln: Double,
+  val savingsPln: Double,
+  val promoMatchCount: Int
+)
+
+data class MultiStoreSplitPlan(
+  val allocations: List<StoreSplitAllocation>,
+  val totalSplitCostPln: Double,
+  val totalSplitSavingsPln: Double,
+  val bestSingleStore: Store?,
+  val bestSingleStoreCostPln: Double,
+  val extraSavingsVsSingleStorePln: Double,
+  /** The whole list in its original order: active items carry the store the plan picked, checked ones are untouched. */
+  val reassignedItems: List<ShoppingItem>
 )

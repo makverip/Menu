@@ -1,45 +1,43 @@
 import { Redis } from '@upstash/redis';
 import { redisCredentials } from '../lib/redis-env.js';
+import {
+  matchOfferToIngredient,
+  selectGroceries,
+  normalize as normalizeOfferName,
+  isNonFoodLeaflet,
+  parsePromoBannerText,
+} from '../tools/promos/promo-mechanics.mjs';
 
 const STORES = ['biedronka', 'lidl', 'kaufland', 'auchan', 'dino'];
 
-const INGREDIENT_MATCHERS = [
-  { id: 'chicken_fillet', packQty: 500, unit: 'g', refPrice: 13.49, nameUk: 'Куряче філе', include: [/filet z piersi/i, /pier[śs] z kurczaka/i, /mi[ęe]so z piersi kurczaka/i], exclude: [/karm/i, /pies/i, /kot/i, /zupk/i] },
-  { id: 'minced_meat', packQty: 500, unit: 'g', refPrice: 12.49, nameUk: 'Фарш м\'ясний', include: [/mi[ęe]so mielone/i, /mielon[ae] z [łl]opatki/i, /mielon[ae] wieprzow/i], exclude: [/karm/i] },
-  { id: 'pork_loin', packQty: 500, unit: 'g', refPrice: 14.99, nameUk: 'Свинина свіжа', include: [/schab wieprzow/i, /[łl]opatka wieprzow/i, /kark[óo]wka wieprzow/i], exclude: [/karm/i] },
-  { id: 'bacon_ham', packQty: 200, unit: 'g', refPrice: 8.99, nameUk: 'Шинка / Бекон', include: [/boczek/i, /szynka/i, /pol[ęe]dwica sopocka/i], exclude: [/karm/i, /chips/i] },
-  { id: 'sausage', packQty: 400, unit: 'g', refPrice: 11.99, nameUk: 'Ковбаски / Сосиски', include: [/kie[łl]basa/i, /par[óo]wki/i, /kabanos/i], exclude: [/karm/i] },
-  { id: 'butter', packQty: 200, unit: 'g', refPrice: 7.49, nameUk: 'Масло вершкове 82%', include: [/\bmas[łl]o\b/i], exclude: [/orzechow/i, /migda[łl]/i, /cia[łl]a/i, /kosmet/i, /maselnicz/i] },
-  { id: 'milk', packQty: 1000, unit: 'ml', refPrice: 3.99, nameUk: 'Молоко свіже 1 л', include: [/\bmleko\b/i], exclude: [/kokosow/i, /zag[ęe]szcz/i, /proszk/i, /modyfikow/i, /czekolad/i, /do cia[łl]a/i, /czyszcz/i] },
-  { id: 'eggs', packQty: 10, unit: 'pcs', refPrice: 10.49, nameUk: 'Яйця курячі 10 шт', include: [/\bjaja\b/i, /\bjajka\b/i], exclude: [/czekolad/i, /kinder/i, /niespodzian/i, /majonez/i, /makaron/i] },
-  { id: 'twarog', packQty: 250, unit: 'g', refPrice: 5.49, nameUk: 'Сир кисломолочний', include: [/twar[óo]g/i, /ser bia[łl]y/i, /serek wiejski/i], exclude: [/sernik/i] },
-  { id: 'hard_cheese', packQty: 300, unit: 'g', refPrice: 11.99, nameUk: 'Сир твердий', include: [/ser gouda/i, /ser edamski/i, /ser morski/i, /ser kr[óo]lewski/i, /ser [żz][óo][łl]ty/i, /ser w plastrach/i], exclude: [/topion/i, /ple[śs]niow/i] },
-  { id: 'mozzarella', packQty: 125, unit: 'g', refPrice: 4.99, nameUk: 'Моцарела', include: [/mozzarella/i], exclude: [/pizza/i] },
-  { id: 'sour_cream', packQty: 330, unit: 'g', refPrice: 5.99, nameUk: 'Сметана', include: [/[śs]mietana\s*1[28]%/i, /[śs]mietana/i], exclude: [/lod/i, /chips/i, /sos/i] },
-  { id: 'yogurt', packQty: 400, unit: 'g', refPrice: 5.49, nameUk: 'Йогурт натуральний', include: [/jogurt naturalny/i, /jogurt grecki/i, /skyr/i], exclude: [/pitny/i] },
-  { id: 'potatoes', packQty: 1500, unit: 'g', refPrice: 6.49, nameUk: 'Картопля', include: [/\bziemniaki\b/i], exclude: [/chips/i, /frytk/i, /puree/i] },
-  { id: 'tomatoes', packQty: 4, unit: 'pcs', refPrice: 8.99, nameUk: 'Помідори свіжі', include: [/\bpomidory\b/i, /\bpomidor\b/i], exclude: [/passata/i, /koncentrat/i, /ketchup/i, /sos/i, /zupa/i, /pusz/i, /suszon/i] },
-  { id: 'cucumber', packQty: 3, unit: 'pcs', refPrice: 6.49, nameUk: 'Огірки свіжі', include: [/\bog[óo]rki\b/i, /\bog[óo]rek\b/i], exclude: [/kiszon/i, /konserwow/i, /korniszon/i] },
-  { id: 'mushrooms', packQty: 500, unit: 'g', refPrice: 7.49, nameUk: 'Печериці свіжі', include: [/\bpieczarki\b/i], exclude: [/marynowan/i, /sos/i, /zupa/i] },
-  { id: 'onion', packQty: 4, unit: 'pcs', refPrice: 4.49, nameUk: 'Цибуля', include: [/\bcebula\b/i], exclude: [/chips/i, /pra[żz]on/i] },
-  { id: 'carrot', packQty: 4, unit: 'pcs', refPrice: 4.29, nameUk: 'Морква', include: [/\bmarchew/i], exclude: [/sok/i, /nektar/i] },
-  { id: 'cabbage', packQty: 800, unit: 'g', refPrice: 5.49, nameUk: 'Капуста свіжа', include: [/\bkapusta\b/i], exclude: [/kiszon/i] },
-  { id: 'avocado', packQty: 1, unit: 'pcs', refPrice: 5.99, nameUk: 'Авокадо', include: [/\bawokado\b/i], exclude: [/olej/i, /krem/i] },
-  { id: 'banana', packQty: 4, unit: 'pcs', refPrice: 6.99, nameUk: 'Банани', include: [/\bbanany\b/i, /\bbanan\b/i], exclude: [/sok/i, /nektar/i, /mus/i, /chips/i] },
-  { id: 'apples', packQty: 5, unit: 'pcs', refPrice: 4.99, nameUk: 'Яблука польські', include: [/\bjab[łl]ka\b/i], exclude: [/sok/i, /ocet/i, /mus/i] },
-  { id: 'berries', packQty: 250, unit: 'g', refPrice: 11.99, nameUk: 'Лохина / Полуниця', include: [/bor[óo]wk/i, /truskawk/i, /malin/i], exclude: [/d[żz]em/i, /sok/i, /jogurt/i, /herbat/i, /[żz]elk/i, /cukierk/i, /galaretk/i, /kisiel/i, /syrop/i] },
-  { id: 'pasta', packQty: 500, unit: 'g', refPrice: 6.49, nameUk: 'Макарони / Паста', include: [/\bmakaron\b/i, /\bspaghetti\b/i], exclude: [/makaronik/i, /zupk/i] },
-  { id: 'rice', packQty: 400, unit: 'g', refPrice: 6.29, nameUk: 'Рис', include: [/\bry[żz]\b/i], exclude: [/wafle/i, /nap[óo]j/i, /mleko/i] },
-  { id: 'buckwheat', packQty: 400, unit: 'g', refPrice: 5.99, nameUk: 'Гречка', include: [/kasza gryczana/i], exclude: [] },
-  { id: 'oatmeal', packQty: 500, unit: 'g', refPrice: 4.99, nameUk: 'Вівсяні пластівці', include: [/p[łl]atki owsiane/i], exclude: [/ciastk/i, /baton/i] },
-  { id: 'flour', packQty: 1000, unit: 'g', refPrice: 3.99, nameUk: 'Борошно пшеничне', include: [/\bm[ąa]ka\b/i], exclude: [] },
-  { id: 'pierogi_frozen', packQty: 400, unit: 'g', refPrice: 8.99, nameUk: 'Вареники / Pierogi', include: [/\bpierogi\b/i], exclude: [] },
-  { id: 'oil', packQty: 1000, unit: 'ml', refPrice: 9.89, nameUk: 'Олія ріпакова / соняшникова', include: [/olej rzepakow/i, /olej s[łl]onecznikow/i, /olej kujawski/i], exclude: [/silnik/i] },
-  { id: 'tomato_passata', packQty: 500, unit: 'g', refPrice: 6.29, nameUk: 'Томатна пасата', include: [/passata/i, /przecier pomidorow/i, /koncentrat pomidorow/i], exclude: [] },
-  { id: 'coffee', packQty: 250, unit: 'g', refPrice: 19.99, nameUk: 'Кава мелена / зернова', include: [/kawa mielona/i, /kawa ziarnista/i], exclude: [/rozpuszczaln/i, /nap[óo]j/i] },
-];
+/** Fields every v3 promo must carry, even ones scraped before the mechanic-aware parser existed. */
+const V3_FIELD_DEFAULTS = {
+  mechanicType: 'SINGLE_DISCOUNT',
+  minBuyQty: 1,
+  freeQty: 0,
+  secondDiscountPercent: 0,
+  promoBadgePl: '',
+  promoBadgeUk: '',
+  loyaltyCard: '',
+  limitLabel: '',
+};
 
-const DEFAULT_POLISH_PROMOS = [
+function withV3Defaults(promo) {
+  return {
+    ...V3_FIELD_DEFAULTS,
+    ...promo,
+    mechanicType: promo?.mechanicType || 'SINGLE_DISCOUNT',
+    minBuyQty: promo?.minBuyQty ?? 1,
+    freeQty: promo?.freeQty ?? 0,
+    secondDiscountPercent: promo?.secondDiscountPercent ?? 0,
+    promoBadgePl: promo?.promoBadgePl || '',
+    promoBadgeUk: promo?.promoBadgeUk || '',
+    loyaltyCard: promo?.loyaltyCard || '',
+    limitLabel: promo?.limitLabel || '',
+  };
+}
+
+const RAW_DEFAULT_POLISH_PROMOS = [
   {
     id: 'pr_bied_chicken',
     storeId: 'biedronka',
@@ -67,6 +65,52 @@ const DEFAULT_POLISH_PROMOS = [
     discountPercent: 33,
     validLabel: 'Przy zakupie 2 szt.',
     imageUrl: 'https://imgproxy.blix.pl/product_occurrence//234dc2c1-9323-4eac-9b2a-0de19e7571f8.jpg',
+    mechanicType: 'MULTI_BUY_PRICE',
+    minBuyQty: 2,
+    promoBadgePl: 'Przy zakupie 2 szt.',
+    promoBadgeUk: 'При покупці 2 шт',
+  },
+  {
+    id: 'pr_bied_milk_2plus2',
+    storeId: 'biedronka',
+    ingredientId: 'milk',
+    productTitlePl: 'Mleko UHT 3,2% Łaciate 1 l',
+    productTitleUk: 'Молоко Łaciate 3,2% 1 л',
+    packQty: 1000,
+    packUnitCode: 'ml',
+    promoPrice: 1.99,
+    regularPrice: 3.99,
+    discountPercent: 50,
+    validLabel: 'Z kartą Moja Biedronka',
+    imageUrl: 'https://www.themealdb.com/images/ingredients/Milk.png',
+    mechanicType: 'BUY_X_GET_Y_FREE',
+    minBuyQty: 4,
+    freeQty: 2,
+    promoBadgePl: '2+2 GRATIS',
+    promoBadgeUk: '2+2 БЕЗКОШТОВНО',
+    loyaltyCard: 'Moja Biedronka',
+    limitLabel: 'Limit dzienny 6 szt.',
+  },
+  {
+    id: 'pr_bied_parowki_drugi70',
+    storeId: 'biedronka',
+    ingredientId: 'sausage',
+    productTitlePl: 'Parówki drobiowe Berlinki 300 g',
+    productTitleUk: 'Сосиски Berlinki 300 г',
+    packQty: 300,
+    packUnitCode: 'g',
+    promoPrice: 4.54,
+    regularPrice: 6.99,
+    discountPercent: 35,
+    validLabel: 'Drugi -70%',
+    imageUrl: 'https://www.themealdb.com/images/ingredients/Sausage.png',
+    mechanicType: 'SECOND_PERCENT_OFF',
+    minBuyQty: 2,
+    secondDiscountPercent: 70,
+    promoBadgePl: 'Drugi -70%',
+    promoBadgeUk: 'Другий -70%',
+    loyaltyCard: 'Moja Biedronka',
+    limitLabel: 'Limit dzienny 3 szt.',
   },
   {
     id: 'pr_bied_banana',
@@ -224,6 +268,8 @@ const DEFAULT_POLISH_PROMOS = [
   },
 ];
 
+const DEFAULT_POLISH_PROMOS = RAW_DEFAULT_POLISH_PROMOS.map(withV3Defaults);
+
 let memoryCache = { promos: null, fetchedAt: 0 };
 const CACHE_TTL_MS = 2 * 60 * 60 * 1000;
 
@@ -232,15 +278,6 @@ function getRedisClient() {
   const token = redisCredentials()?.token;
   if (!url || !token) return null;
   return new Redis({ url, token });
-}
-
-function matchOfferToIngredient(offerName) {
-  if (!offerName) return null;
-  for (const m of INGREDIENT_MATCHERS) {
-    if (m.exclude.some((rx) => rx.test(offerName))) continue;
-    if (m.include.some((rx) => rx.test(offerName))) return m;
-  }
-  return null;
 }
 
 function formatValidLabel(dateEndObj) {
@@ -252,6 +289,15 @@ function formatValidLabel(dateEndObj) {
   return 'Gazetka tygodnia';
 }
 
+const MAX_LEAFLETS_PER_STORE = 8;
+const MAX_PRICE_GROSZE = 6500;
+
+/**
+ * All grocery promotions currently in a store's Blix leaflets — not only ones that map to a known
+ * recipe ingredient (unmapped groceries are kept with `ingredientId: ''`, like the Android app's
+ * LiveCatalogSync), and not stopping early once a handful of matches are found. Multi-buy offers
+ * that Blix lists with `price: null` / `price: 0` are kept too.
+ */
 export async function scrapeLiveBlixPromosForStore(storeId) {
   const headers = {
     'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
@@ -264,7 +310,7 @@ export async function scrapeLiveBlixPromosForStore(storeId) {
   if (!storeRes.ok) return [];
   const storeHtml = await storeRes.text();
 
-  // Extract leaflet links with surrounding context so we skip wine/non-food catalogs
+  // Extract leaflet links with surrounding context so we skip wine/toys/non-food catalogs
   const urlRegex = new RegExp(
     `(?:https://blix\\.pl)?(/sklep/${storeId}/gazetka/\\d+/)`,
     'gi'
@@ -276,14 +322,16 @@ export async function scrapeLiveBlixPromosForStore(storeId) {
     if (seen.has(url)) continue;
     seen.add(url);
     const idx = m.index || 0;
-    const ctx = storeHtml.slice(Math.max(0, idx - 120), Math.min(storeHtml.length, idx + 320)).toLowerCase();
-    const isNonFood = /wina|wino|alkohol|przemys[łl]|zabawk|moda|ogrod|narz[ęe]dz|kwiat/i.test(ctx);
+    const ctx = storeHtml.slice(Math.max(0, idx - 120), Math.min(storeHtml.length, idx + 320));
+    const isNonFood =
+      /wina|wino|alkohol|przemys[łl]|zabawk|moda|ogrod|narz[ęe]dz|kwiat/i.test(ctx) || isNonFoodLeaflet(ctx);
     candidates.push({ url, score: isNonFood ? 1 : 0 });
   }
   candidates.sort((a, b) => a.score - b.score);
 
-  const collected = new Map();
-  for (const cand of candidates.slice(0, 5)) {
+  const collected = [];
+  const dedupe = new Set();
+  for (const cand of candidates.slice(0, MAX_LEAFLETS_PER_STORE)) {
     const lRes = await fetch(cand.url, { headers, signal: AbortSignal.timeout(4500) });
     if (!lRes.ok) continue;
     const lHtml = await lRes.text();
@@ -291,50 +339,65 @@ export async function scrapeLiveBlixPromosForStore(storeId) {
     if (!match) continue;
     const offers = JSON.parse(match[1]);
 
-    for (const o of offers) {
-      const priceGrosze = Number(o?.price || 0);
-      if (priceGrosze <= 50 || priceGrosze > 6500) continue;
-      const matcher = matchOfferToIngredient(o.name);
-      if (!matcher) continue;
+    const keep = selectGroceries(offers.map((o) => o?.name || ''));
+    offers.forEach((o, i) => {
+      if (!keep[i] || !o?.name) return;
+      const priceGrosze = Number(o.price || 0);
+      // Blix lists multi-buy deals (2+2 GRATIS, etc.) with price 0/null — still a real promotion.
+      if (priceGrosze < 0 || priceGrosze > MAX_PRICE_GROSZE) return;
 
+      const dedupeKey = `${normalizeOfferName(o.name)}|${Math.round(priceGrosze)}`;
+      if (dedupe.has(dedupeKey)) return;
+      dedupe.add(dedupeKey);
+
+      const matcher = matchOfferToIngredient(o.name);
       const promoPrice = Math.round(priceGrosze) / 100;
       let discountPercent = Number(o.percentDiscount || 0);
       let regularPrice = promoPrice;
-      if (discountPercent > 0 && discountPercent < 80) {
-        regularPrice = Math.round((promoPrice / (1 - discountPercent / 100)) * 100) / 100;
-      } else if (promoPrice < matcher.refPrice * 0.92) {
-        regularPrice = matcher.refPrice;
-        discountPercent = Math.round(((regularPrice - promoPrice) / regularPrice) * 100);
-      } else {
-        regularPrice = Math.round(promoPrice * 1.22 * 100) / 100;
-        discountPercent = 18;
+      if (promoPrice > 0) {
+        if (discountPercent > 0 && discountPercent < 80) {
+          regularPrice = Math.round((promoPrice / (1 - discountPercent / 100)) * 100) / 100;
+        } else if (matcher && promoPrice < matcher.refPrice * 0.92) {
+          regularPrice = matcher.refPrice;
+          discountPercent = Math.round(((regularPrice - promoPrice) / regularPrice) * 100);
+        } else {
+          regularPrice = Math.round(promoPrice * 1.22 * 100) / 100;
+          discountPercent = 18;
+        }
+        discountPercent = Math.max(0, Math.min(90, discountPercent));
       }
 
-      const existing = collected.get(matcher.id);
-      if (!existing || promoPrice < existing.promoPrice) {
-        const brandSuffix = o.brandName && !o.name.toLowerCase().includes(o.brandName.toLowerCase())
-          ? ` ${o.brandName}`
-          : '';
-        collected.set(matcher.id, {
-          id: `live_${storeId}_${matcher.id}_${o.leafletId || 0}`,
-          storeId,
-          ingredientId: matcher.id,
-          productTitlePl: `${o.name}${brandSuffix}`.trim(),
-          productTitleUk: `${matcher.nameUk} · ${o.name}`.slice(0, 64),
-          packQty: matcher.packQty,
-          packUnitCode: matcher.unit,
-          promoPrice,
-          regularPrice,
-          discountPercent: Math.max(10, Math.min(70, discountPercent)),
-          validLabel: formatValidLabel(o.dateEnd),
-          imageUrl: o.image || '',
-        });
-      }
-    }
-    if (collected.size >= 10) break;
+      const mechanics = parsePromoBannerText(o.name, priceGrosze, discountPercent);
+      const brandSuffix = o.brandName && !o.name.toLowerCase().includes(o.brandName.toLowerCase())
+        ? ` ${o.brandName}`
+        : '';
+
+      collected.push(withV3Defaults({
+        id: `live_${storeId}_${matcher?.id || 'grocery'}_${o.leafletId || 0}_${dedupe.size}`,
+        storeId,
+        ingredientId: matcher?.id || '',
+        productTitlePl: `${o.name}${brandSuffix}`.trim().slice(0, 80),
+        productTitleUk: matcher ? `${matcher.nameUk} · ${o.name}`.slice(0, 64) : `${o.name}${brandSuffix}`.trim().slice(0, 80),
+        packQty: matcher?.packQty ?? 1,
+        packUnitCode: matcher?.unit ?? 'pcs',
+        promoPrice,
+        regularPrice,
+        discountPercent,
+        validLabel: formatValidLabel(o.dateEnd),
+        imageUrl: o.image || '',
+        mechanicType: mechanics.mechanicType,
+        minBuyQty: mechanics.minBuyQty,
+        freeQty: mechanics.freeQty,
+        secondDiscountPercent: mechanics.secondDiscountPercent,
+        promoBadgePl: mechanics.promoBadgePl,
+        promoBadgeUk: mechanics.promoBadgeUk,
+        loyaltyCard: mechanics.loyaltyCard,
+        limitLabel: mechanics.limitLabel,
+      }));
+    });
   }
 
-  return [...collected.values()];
+  return collected;
 }
 
 async function getHybridPolishPromos(liveEnabled = true) {
@@ -351,10 +414,8 @@ async function getHybridPolishPromos(liveEnabled = true) {
       STORES.map(async (storeId) => {
         try {
           const live = await scrapeLiveBlixPromosForStore(storeId);
-          const fallbacks = DEFAULT_POLISH_PROMOS.filter((p) => p.storeId === storeId);
-          if (live.length >= 4) return live;
-          const liveIds = new Set(live.map((x) => x.ingredientId));
-          return [...live, ...fallbacks.filter((f) => !liveIds.has(f.ingredientId))];
+          if (live.length > 0) return live;
+          return DEFAULT_POLISH_PROMOS.filter((p) => p.storeId === storeId);
         } catch {
           return DEFAULT_POLISH_PROMOS.filter((p) => p.storeId === storeId);
         }
@@ -388,11 +449,11 @@ export default async function handler(req, res) {
     if (req.method === 'GET') {
       let promos = null;
       if (redis && req.query?.refresh !== '1') {
-        const raw = await redis.get('spizarnia:promos_pl_v2');
+        const raw = await redis.get('spizarnia:promos_pl_v3');
         if (raw) {
           const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
           if (Array.isArray(parsed) && parsed.length > 0) {
-            promos = parsed;
+            promos = parsed.map(withV3Defaults);
           }
         }
       }
@@ -400,7 +461,7 @@ export default async function handler(req, res) {
       if (!promos) {
         promos = await getHybridPolishPromos(forceLive);
         if (redis && promos.length > 0) {
-          await redis.set('spizarnia:promos_pl_v2', JSON.stringify(promos), { ex: 7200 });
+          await redis.set('spizarnia:promos_pl_v3', JSON.stringify(promos), { ex: 7200 });
         }
       }
 
@@ -409,6 +470,7 @@ export default async function handler(req, res) {
       }
 
       return res.status(200).json({
+        version: 3,
         country: 'PL',
         currency: 'PLN',
         source: forceLive ? 'blix-live+hybrid' : 'curated',
@@ -430,8 +492,9 @@ export default async function handler(req, res) {
       if (!Array.isArray(promos)) {
         return res.status(400).json({ error: 'Expected promos array' });
       }
-      await redis.set('spizarnia:promos_pl_v2', JSON.stringify(promos));
-      return res.status(200).json({ success: true, count: promos.length });
+      const enriched = promos.map(withV3Defaults);
+      await redis.set('spizarnia:promos_pl_v3', JSON.stringify(enriched));
+      return res.status(200).json({ success: true, count: enriched.length });
     }
 
     return res.status(405).json({ error: 'Method not allowed' });

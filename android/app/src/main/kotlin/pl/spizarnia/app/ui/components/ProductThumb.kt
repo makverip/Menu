@@ -75,7 +75,10 @@ private fun aisleTint(aisle: AisleCategory): Pair<Color, Color> = when (aisle) {
   AisleCategory.DAIRY_EGGS -> Color(0xFF172030) to Color(0xFF212C40)
   AisleCategory.GRAINS_BAKERY -> Color(0xFF2A2214) to Color(0xFF3A2F1C)
   AisleCategory.PANTRY_SPICES -> Color(0xFF241C26) to Color(0xFF332838)
+  AisleCategory.FROZEN -> Color(0xFF13222B) to Color(0xFF1B303C)
+  AisleCategory.SWEETS_SNACKS -> Color(0xFF2B1D14) to Color(0xFF3C291C)
   AisleCategory.DRINKS -> Color(0xFF132428) to Color(0xFF1C3338)
+  AisleCategory.HOUSEHOLD -> Color(0xFF1C2024) to Color(0xFF282E34)
 }
 
 /**

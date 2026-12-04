@@ -1,0 +1,310 @@
+package pl.spizarnia.app.domain
+
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import pl.spizarnia.app.data.SeedCatalog
+import pl.spizarnia.app.model.AisleCategory
+import pl.spizarnia.app.model.AppLanguage
+import pl.spizarnia.app.model.PromoMechanicType
+import pl.spizarnia.app.model.ShoppingItem
+import pl.spizarnia.app.model.StorePromo
+import pl.spizarnia.app.model.UnitCode
+
+class PromoAndMultiStoreTest {
+
+  private val catalog = SeedCatalog.ingredients
+  private val stores = SeedCatalog.stores.filter { it.id == "biedronka" || it.id == "lidl" }
+
+  // ------------------------------------------------------------------ multi-buy arithmetic
+
+  /** Biedronka "2+2 gratis": four packs in the basket, two of them paid. */
+  private val twoPlusTwo = StorePromo(
+    id = "pr_2p2", storeId = "biedronka", ingredientId = "yogurt",
+    productTitlePl = "Jogurt Zott 150 g 2+2 gratis", productTitleUk = "Йогурт Zott 150 г",
+    packQty = 150.0, packUnitCode = UnitCode.GRAM.id,
+    promoPrice = 0.0, regularPrice = 5.00, discountPercent = 0,
+    mechanicType = PromoMechanicType.BUY_X_GET_Y_FREE, minBuyQty = 4, freeQty = 2
+  )
+
+  /** "Drugi produkt 70% taniej". */
+  private val secondSeventy = StorePromo(
+    id = "pr_2nd70", storeId = "lidl", ingredientId = "coffee",
+    productTitlePl = "Kawa Jacobs 250 g — drugi produkt 70% taniej", productTitleUk = "Кава Jacobs 250 г",
+    packQty = 250.0, packUnitCode = UnitCode.GRAM.id,
+    promoPrice = 0.0, regularPrice = 10.00, discountPercent = 0,
+    mechanicType = PromoMechanicType.SECOND_PERCENT_OFF, minBuyQty = 2, secondDiscountPercent = 70
+  )
+
+  /** "Każda z 2 sztuk: 3,49 zł" against a 4,99 zł single price. */
+  private val eachOfTwo = StorePromo(
+    id = "pr_each2", storeId = "biedronka", ingredientId = "butter",
+    productTitlePl = "Masło Mlekovita 200 g — każda z 2 sztuk", productTitleUk = "Масло Mlekovita 200 г",
+    packQty = 200.0, packUnitCode = UnitCode.GRAM.id,
+    promoPrice = 3.49, regularPrice = 4.99, discountPercent = 30,
+    mechanicType = PromoMechanicType.MULTI_BUY_PRICE, minBuyQty = 2
+  )
+
+  private fun cost(packs: Int, promo: StorePromo, fallback: Double = 0.0) =
+    KitchenEngine.calculatePromoCost(packs, promo, fallback)
+
+  @Test
+  fun `two plus two gratis only pays off once all four packs are in the basket`() {
+    // 1, 2 and 3 packs are charged in full: the till gives nothing away early.
+    assertEquals(5.00, cost(1, twoPlusTwo).totalPln, 0.001)
+    assertEquals(0.00, cost(1, twoPlusTwo).savingsPln, 0.001)
+    assertEquals(10.00, cost(2, twoPlusTwo).totalPln, 0.001)
+    assertEquals(0.00, cost(2, twoPlusTwo).savingsPln, 0.001)
+    assertEquals(15.00, cost(3, twoPlusTwo).totalPln, 0.001)
+    assertEquals(0.00, cost(3, twoPlusTwo).savingsPln, 0.001)
+
+    // Four packs: pay for two, two are free.
+    val four = cost(4, twoPlusTwo)
+    assertEquals(10.00, four.totalPln, 0.001)
+    assertEquals(10.00, four.savingsPln, 0.001)
+    assertNull("A complete set needs no nudge", four.nudge)
+  }
+
+  @Test
+  fun `two plus two gratis nudges towards the free packs`() {
+    val two = cost(2, twoPlusTwo).nudge
+    assertNotNull(two)
+    assertEquals(4, two!!.requiredPacks)
+    assertEquals(2, two.currentPacks)
+    assertEquals(2, two.extraPacksNeeded)
+    // Those two extra packs cost nothing, which is the whole point of the hint.
+    assertEquals(10.00, two.potentialSavingsPln, 0.001)
+
+    val three = cost(3, twoPlusTwo).nudge!!
+    assertEquals(1, three.extraPacksNeeded)
+    assertEquals(5.00, three.potentialSavingsPln, 0.001)
+
+    assertEquals(50, twoPlusTwo.effectiveDiscountPercent)
+    assertEquals("2+2 GRATIS", twoPlusTwo.badgeText(AppLanguage.PL))
+    assertTrue(twoPlusTwo.isMultiBuy)
+  }
+
+  @Test
+  fun `second product seventy percent off is a 35 percent deal on the pair`() {
+    val one = cost(1, secondSeventy)
+    assertEquals(10.00, one.totalPln, 0.001)
+    assertEquals(0.00, one.savingsPln, 0.001)
+    assertEquals(7.00, one.nudge!!.potentialSavingsPln, 0.001)
+    assertEquals(3.00, one.nudge!!.unitPromoPricePln, 0.001)
+
+    val two = cost(2, secondSeventy)
+    assertEquals(13.00, two.totalPln, 0.001)
+    assertEquals(7.00, two.savingsPln, 0.001)
+    assertNull(two.nudge)
+
+    assertEquals(23.00, cost(3, secondSeventy).totalPln, 0.001)
+    assertEquals(7.00, cost(3, secondSeventy).savingsPln, 0.001)
+    assertEquals(26.00, cost(4, secondSeventy).totalPln, 0.001)
+    assertEquals(14.00, cost(4, secondSeventy).savingsPln, 0.001)
+
+    assertEquals(35, secondSeventy.effectiveDiscountPercent)
+    assertEquals("2. -70%", secondSeventy.badgeText(AppLanguage.PL))
+  }
+
+  @Test
+  fun `each of two packs costs the regular price when only one is on the list`() {
+    val one = cost(1, eachOfTwo)
+    assertEquals("A single pack is rung up at 4,99 zł, not 3,49 zł", 4.99, one.totalPln, 0.001)
+    assertEquals(0.00, one.savingsPln, 0.001)
+    val nudge = one.nudge!!
+    assertEquals(2, nudge.requiredPacks)
+    assertEquals(1, nudge.extraPacksNeeded)
+    assertEquals(3.49, nudge.unitPromoPricePln, 0.001)
+    assertEquals(3.00, nudge.potentialSavingsPln, 0.001)
+
+    assertEquals(6.98, cost(2, eachOfTwo).totalPln, 0.001)
+    assertEquals(3.00, cost(2, eachOfTwo).savingsPln, 0.001)
+    assertEquals(10.47, cost(3, eachOfTwo).totalPln, 0.001)
+    assertEquals(4.50, cost(3, eachOfTwo).savingsPln, 0.001)
+    assertEquals(13.96, cost(4, eachOfTwo).totalPln, 0.001)
+    assertEquals(6.00, cost(4, eachOfTwo).savingsPln, 0.001)
+
+    assertEquals("Od 2 szt.", eachOfTwo.badgeText(AppLanguage.PL))
+  }
+
+  @Test
+  fun `a price-less leaflet deal falls back to the catalog reference price`() {
+    val noPrices = twoPlusTwo.copy(regularPrice = 0.0)
+    val reference = KitchenEngine.referencePackPrice("yogurt", catalog)
+    assertTrue(reference > 0.0)
+    assertEquals(2 * reference, cost(4, noPrices, reference).savingsPln, 0.02)
+  }
+
+  @Test
+  fun `bestPromoForIngredient ranks multi-buy deals by their effective discount`() {
+    val weakSingle = StorePromo(
+      id = "pr_single", storeId = "biedronka", ingredientId = "yogurt",
+      productTitlePl = "Jogurt -20%", productTitleUk = "Йогурт -20%",
+      packQty = 150.0, packUnitCode = UnitCode.GRAM.id,
+      promoPrice = 4.00, regularPrice = 5.00, discountPercent = 20
+    )
+    val best = KitchenEngine.bestPromoForIngredient("yogurt", listOf(weakSingle, twoPlusTwo), catalog)
+    assertEquals("2+2 gratis is 50% off and must win over -20%", "pr_2p2", best?.id)
+  }
+
+  // ------------------------------------------------------------------ multi-store split
+
+  private fun promo(
+    id: String,
+    storeId: String,
+    ingredientId: String,
+    packQty: Double,
+    unit: UnitCode,
+    promoPrice: Double,
+    regularPrice: Double
+  ) = StorePromo(
+    id = id, storeId = storeId, ingredientId = ingredientId,
+    productTitlePl = id, productTitleUk = id,
+    packQty = packQty, packUnitCode = unit.id,
+    promoPrice = promoPrice, regularPrice = regularPrice,
+    discountPercent = (((regularPrice - promoPrice) / regularPrice) * 100).toInt()
+  )
+
+  private fun item(
+    id: String,
+    ingredientId: String,
+    qty: Double,
+    unit: UnitCode,
+    aisle: AisleCategory,
+    store: String? = null,
+    locked: Boolean = false
+  ) = ShoppingItem(
+    id = id, ingredientId = ingredientId, namePl = ingredientId, nameUk = ingredientId,
+    neededQty = qty, unitCode = unit.id, aisleId = aisle.id,
+    assignedStoreId = store, isStoreLocked = locked
+  )
+
+  private val basket = listOf(
+    item("s_chicken", "chicken_fillet", 500.0, UnitCode.GRAM, AisleCategory.MEAT_FISH),
+    item("s_butter", "butter", 200.0, UnitCode.GRAM, AisleCategory.DAIRY_EGGS),
+    item("s_rice", "rice", 400.0, UnitCode.GRAM, AisleCategory.GRAINS_BAKERY),
+    item("s_eggs", "eggs", 10.0, UnitCode.PCS, AisleCategory.DAIRY_EGGS, store = "lidl", locked = true),
+    item("s_done", "pasta", 500.0, UnitCode.GRAM, AisleCategory.GRAINS_BAKERY).copy(isChecked = true)
+  )
+
+  @Test
+  fun `the split sends each item to the shop that saves most and groups the rest`() {
+    val promos = listOf(
+      // Chicken is far cheaper in Lidl.
+      promo("p_lidl_chicken", "lidl", "chicken_fillet", 500.0, UnitCode.GRAM, 9.00, 15.00),
+      promo("p_bied_chicken", "biedronka", "chicken_fillet", 500.0, UnitCode.GRAM, 13.00, 14.00),
+      // Butter is only on offer in Biedronka, and by more than 2 zł.
+      promo("p_bied_butter", "biedronka", "butter", 200.0, UnitCode.GRAM, 4.99, 7.49),
+      // Eggs are cheaper in Biedronka, but the user pinned them to Lidl.
+      promo("p_bied_eggs", "biedronka", "eggs", 10.0, UnitCode.PCS, 6.99, 9.99),
+      promo("p_lidl_eggs", "lidl", "eggs", 10.0, UnitCode.PCS, 9.49, 9.99)
+    )
+
+    val plan = KitchenEngine.optimizeMultiStoreSplit(
+      shopping = basket,
+      stores = stores,
+      allowedStoreIds = setOf("biedronka", "lidl"),
+      allPromos = promos,
+      catalog = catalog,
+      fallbackPrimaryStoreId = "biedronka"
+    )
+
+    val byStore = plan.allocations.associateBy { it.store.id }
+    assertEquals(setOf("biedronka", "lidl"), byStore.keys)
+
+    fun storeOf(itemId: String) = plan.allocations.first { a -> a.items.any { it.id == itemId } }.store.id
+    assertEquals("lidl", storeOf("s_chicken"))
+    assertEquals("biedronka", storeOf("s_butter"))
+    assertEquals("A pinned item never moves, even though Biedronka is cheaper", "lidl", storeOf("s_eggs"))
+    // Rice has no promo anywhere, so it joins the shop that already saves the most.
+    assertEquals("lidl", storeOf("s_rice"))
+
+    // Checked items stay in the list untouched and out of every allocation.
+    assertTrue(plan.allocations.none { a -> a.items.any { it.id == "s_done" } })
+    val done = plan.reassignedItems.first { it.id == "s_done" }
+    assertTrue(done.isChecked)
+    assertNull(done.assignedStoreId)
+    assertEquals(basket.size, plan.reassignedItems.size)
+
+    // Every active item comes back carrying its store.
+    assertEquals("lidl", plan.reassignedItems.first { it.id == "s_chicken" }.assignedStoreId)
+    assertEquals("biedronka", plan.reassignedItems.first { it.id == "s_butter" }.assignedStoreId)
+
+    assertEquals(6.00 + 0.50, byStore.getValue("lidl").savingsPln, 0.01)
+    assertEquals(2.50, byStore.getValue("biedronka").savingsPln, 0.01)
+    assertEquals(9.00, plan.totalSplitSavingsPln, 0.01)
+
+    // Doing everything in one shop costs more than the split.
+    assertNotNull(plan.bestSingleStore)
+    assertTrue(
+      "Split ${plan.totalSplitCostPln} should beat single store ${plan.bestSingleStoreCostPln}",
+      plan.bestSingleStoreCostPln > plan.totalSplitCostPln
+    )
+    assertEquals(
+      plan.bestSingleStoreCostPln - plan.totalSplitCostPln,
+      plan.extraSavingsVsSingleStorePln,
+      0.02
+    )
+  }
+
+  @Test
+  fun `a shop worth under two zlotys is folded back into the main one`() {
+    val promos = listOf(
+      promo("p_lidl_chicken", "lidl", "chicken_fillet", 500.0, UnitCode.GRAM, 9.00, 15.00),
+      // Biedronka only saves 80 groszy on butter — not worth a second stop.
+      promo("p_bied_butter", "biedronka", "butter", 200.0, UnitCode.GRAM, 6.69, 7.49),
+      promo("p_lidl_eggs", "lidl", "eggs", 10.0, UnitCode.PCS, 8.99, 9.99)
+    )
+
+    val plan = KitchenEngine.optimizeMultiStoreSplit(
+      shopping = basket.filterNot { it.id == "s_eggs" } +
+        item("s_eggs", "eggs", 10.0, UnitCode.PCS, AisleCategory.DAIRY_EGGS),
+      stores = stores,
+      allowedStoreIds = setOf("biedronka", "lidl"),
+      allPromos = promos,
+      catalog = catalog,
+      fallbackPrimaryStoreId = "biedronka"
+    )
+
+    assertEquals("One stop only", listOf("lidl"), plan.allocations.map { it.store.id })
+    assertTrue(plan.allocations.first().items.any { it.id == "s_butter" })
+    // Butter saves nothing in Lidl, so the plan's savings are Lidl's alone.
+    assertEquals(6.00 + 1.00, plan.totalSplitSavingsPln, 0.01)
+    assertEquals(0.00, plan.extraSavingsVsSingleStorePln, 0.01)
+  }
+
+  @Test
+  fun `only the stores the user allows are used`() {
+    val promos = listOf(
+      promo("p_lidl_chicken", "lidl", "chicken_fillet", 500.0, UnitCode.GRAM, 9.00, 15.00),
+      promo("p_bied_butter", "biedronka", "butter", 200.0, UnitCode.GRAM, 4.99, 7.49)
+    )
+    val plan = KitchenEngine.optimizeMultiStoreSplit(
+      shopping = basket.filterNot { it.id == "s_eggs" },
+      stores = stores,
+      allowedStoreIds = setOf("biedronka"),
+      allPromos = promos,
+      catalog = catalog,
+      fallbackPrimaryStoreId = "biedronka"
+    )
+    assertEquals(listOf("biedronka"), plan.allocations.map { it.store.id })
+    assertEquals(2.50, plan.totalSplitSavingsPln, 0.01)
+  }
+
+  @Test
+  fun `an empty or fully checked list produces an empty plan`() {
+    val plan = KitchenEngine.optimizeMultiStoreSplit(
+      shopping = basket.filter { it.isChecked },
+      stores = stores,
+      allowedStoreIds = setOf("biedronka", "lidl"),
+      allPromos = emptyList(),
+      catalog = catalog,
+      fallbackPrimaryStoreId = "biedronka"
+    )
+    assertTrue(plan.allocations.isEmpty())
+    assertEquals(0.0, plan.totalSplitCostPln, 0.001)
+    assertEquals(1, plan.reassignedItems.size)
+  }
+}

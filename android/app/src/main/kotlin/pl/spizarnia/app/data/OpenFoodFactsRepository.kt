@@ -12,6 +12,7 @@ import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import pl.spizarnia.app.domain.PolishReceiptParser
+import pl.spizarnia.app.domain.ProductSearchEngine
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.AppLanguage
 import pl.spizarnia.app.model.UnitCode
@@ -25,7 +26,9 @@ data class EanProductResult(
   val quantity: Double,
   val unitCode: String,
   val aisleId: String,
-  val fromOpenFoodFacts: Boolean
+  val fromOpenFoodFacts: Boolean,
+  /** Open Food Facts front photo, cached per EAN so it shows offline once fetched. */
+  val imageUrl: String = ""
 ) {
   val unit: UnitCode get() = UnitCode.fromAny(unitCode)
   val aisle: AisleCategory get() = AisleCategory.fromId(aisleId)
@@ -41,6 +44,12 @@ class OpenFoodFactsRepository(
 
   private val lock = Any()
   private var bundledDb: SQLiteDatabase? = null
+
+  /**
+   * The bundled extract gained an `img_rev` column (the Open Food Facts photo revision) after v4.
+   * Checked once per open so the same code works with both the shipped v4 database and a rebuilt one.
+   */
+  @Volatile private var bundledHasImgRev: Boolean = false
 
   private fun ensureBundledDb(): SQLiteDatabase? = synchronized(lock) {
     bundledDb?.takeIf { it.isOpen }?.let { return it }
@@ -66,9 +75,22 @@ class OpenFoodFactsRepository(
         targetFile.absolutePath,
         null,
         SQLiteDatabase.OPEN_READONLY or SQLiteDatabase.NO_LOCALIZED_COLLATORS
-      ).also { bundledDb = it }
+      ).also {
+        bundledDb = it
+        bundledHasImgRev = hasColumn(it, "ean_products", "img_rev")
+      }
     }.getOrNull()
   }
+
+  private fun hasColumn(db: SQLiteDatabase, table: String, column: String): Boolean = runCatching {
+    db.rawQuery("PRAGMA table_info($table)", null).use { c ->
+      val nameIdx = c.getColumnIndex("name")
+      while (c.moveToNext()) {
+        if (c.getString(nameIdx).equals(column, ignoreCase = true)) return@runCatching true
+      }
+      false
+    }
+  }.getOrDefault(false)
 
   fun lookupBarcode(rawCode: String): EanProductResult? {
     val clean = normalizeBarcode(rawCode)
@@ -281,6 +303,9 @@ class OpenFoodFactsRepository(
     val canonical = SeedCatalog.ingredients.firstOrNull { it.id == ingredientId }
     val (qty, unit) = parseOffQuantity(str("quantity"))
     val displayName = if (brand.isNotBlank() && !name.contains(brand, ignoreCase = true)) "$name ($brand)" else name
+    val photo = str("image_front_small_url").ifBlank { str("image_front_url") }
+    // Cached even when empty, so a product without a photo is not re-queried on every search.
+    runCatching { appDb.cacheProductImage(code, photo) }
     return EanProductResult(
       ean = code,
       ingredientId = canonical?.id,
@@ -290,7 +315,8 @@ class OpenFoodFactsRepository(
       quantity = if (qty > 0.0) qty else (canonical?.typicalPackQty ?: 1.0),
       unitCode = unit ?: canonical?.defaultUnit?.id ?: UnitCode.PCS.id,
       aisleId = canonical?.aisle?.id ?: categoryMap().aisleFor(tags),
-      fromOpenFoodFacts = true
+      fromOpenFoodFacts = true,
+      imageUrl = photo
     )
   }
 
@@ -329,6 +355,185 @@ class OpenFoodFactsRepository(
     return parsed
   }
 
+  /**
+   * Branded Polish products whose name matches [polishOrLatinTokens] (already translated from
+   * Ukrainian by [ProductSearchEngine.searchStems]).
+   *
+   * SQL only narrows the rows: `LOWER()` in SQLite is ASCII-only, so "ŁOWICZ" would never match
+   * "łowicz". The real filtering and ranking is done in Kotlin on diacritic-folded text.
+   */
+  fun searchBundledProductsByQuery(query: String, limit: Int = 24): List<EanProductResult> {
+    val groups = ProductSearchEngine.polishStemGroups(query)
+    if (groups.isEmpty()) return emptyList()
+    return searchBundledByGroups(groups, limit)
+  }
+
+  fun searchBundledProducts(polishOrLatinTokens: List<String>, limit: Int = 24): List<EanProductResult> {
+    val stems = polishOrLatinTokens.map { ProductSearchEngine.foldDiacritics(it).trim() }
+      .filter { it.length >= 2 && it.all { ch -> ch in 'a'..'z' || ch.isDigit() } }
+      .distinct()
+      .take(6)
+    if (stems.isEmpty()) return emptyList()
+    return searchBundledByGroups(stems.map { listOf(it) }, limit)
+  }
+
+  private fun likePatternsForStem(stem: String): Set<String> {
+    val escaped = escapeLike(stem)
+    val wildcardConsonants = escaped.replace(Regex("[lszcn]"), "_")
+    return buildSet {
+      add(escaped)
+      add(escaped.replaceFirstChar { it.uppercase() })
+      add(escaped.uppercase())
+      if (wildcardConsonants != escaped) {
+        add(wildcardConsonants)
+        add(wildcardConsonants.replaceFirstChar { it.uppercase() })
+      }
+    }
+  }
+
+  private fun searchBundledByGroups(groups: List<List<String>>, limit: Int): List<EanProductResult> {
+    val trimmedGroups = groups.take(4).map { it.take(4) }.filter { it.isNotEmpty() }
+    if (trimmedGroups.isEmpty()) return emptyList()
+    val db = ensureBundledDb() ?: return emptyList()
+    val imgRevCol = if (bundledHasImgRev) ", img_rev" else ", NULL"
+
+    fun queryWithJoiner(joiner: String, sqlLimit: Int): List<BundledRow> {
+      val args = ArrayList<String>()
+      val groupClauses = trimmedGroups.map { group ->
+        val sub = ArrayList<String>()
+        for (stem in group) {
+          for (pat in likePatternsForStem(stem)) {
+            sub.add("name_pl LIKE ? ESCAPE '\\'")
+            args.add("%$pat%")
+            sub.add("brand LIKE ? ESCAPE '\\'")
+            args.add("%$pat%")
+          }
+        }
+        "(${sub.joinToString(" OR ")})"
+      }
+      val where = groupClauses.joinToString(" $joiner ")
+      return runCatching {
+        db.rawQuery(
+          "SELECT ean, name_pl, brand, quantity, unit_code, ingredient_id, aisle_id$imgRevCol " +
+            "FROM ean_products WHERE $where " +
+            "ORDER BY CASE WHEN ean LIKE '590%' THEN 0 ELSE 1 END LIMIT $sqlLimit",
+          args.toTypedArray()
+        ).use { c ->
+          buildList {
+            while (c.moveToNext()) {
+              add(
+                BundledRow(
+                  ean = c.getString(0).orEmpty(),
+                  namePl = c.getString(1).orEmpty(),
+                  brand = c.getString(2).orEmpty(),
+                  quantity = c.getDouble(3),
+                  unitCode = c.getString(4).orEmpty(),
+                  ingredientId = c.getString(5),
+                  aisleId = c.getString(6).orEmpty(),
+                  imgRev = if (c.isNull(7)) null else c.getString(7)
+                )
+              )
+            }
+          }
+        }
+      }.getOrDefault(emptyList())
+    }
+
+    val strictRows = queryWithJoiner("AND", (limit * 8).coerceAtMost(300))
+    val rows = if (strictRows.size >= 5 || trimmedGroups.size == 1) {
+      strictRows
+    } else {
+      (strictRows + queryWithJoiner("OR", (limit * 10).coerceAtMost(400))).distinctBy { it.ean }
+    }
+    if (rows.isEmpty()) return emptyList()
+
+    val scored = rows.mapNotNull { row ->
+      val folded = ProductSearchEngine.foldDiacritics("${row.namePl} ${row.brand}")
+      val groupHits = trimmedGroups.count { grp -> grp.any { folded.contains(it) } }
+      if (groupHits == 0) null else row to groupHits
+    }.sortedWith(
+      compareByDescending<Pair<BundledRow, Int>> { it.second }
+        .thenBy { if (it.first.ean.startsWith("590")) 0 else 1 }
+        .thenBy { it.first.namePl.length }
+    ).take(limit)
+    if (scored.isEmpty()) return emptyList()
+
+    val cached = runCatching { appDb.getCachedProductImages(scored.map { it.first.ean }) }
+      .getOrDefault(emptyMap())
+
+    return scored.map { (row, _) ->
+      val canonical = row.ingredientId?.takeIf { it.isNotBlank() }
+        ?.let { id -> SeedCatalog.ingredients.firstOrNull { it.id == id } }
+      EanProductResult(
+        ean = row.ean,
+        ingredientId = canonical?.id ?: row.ingredientId,
+        namePl = row.namePl,
+        nameUk = canonical?.nameUk ?: row.namePl,
+        brand = row.brand,
+        quantity = if (row.quantity > 0.0) row.quantity else (canonical?.typicalPackQty ?: 1.0),
+        unitCode = row.unitCode.ifBlank { canonical?.defaultUnit?.id ?: UnitCode.PCS.id },
+        aisleId = canonical?.aisle?.id ?: row.aisleId.ifBlank { AisleCategory.PANTRY_SPICES.id },
+        fromOpenFoodFacts = true,
+        imageUrl = ProductSearchEngine.buildOffImageUrl(row.ean, row.imgRev)
+          .ifBlank { cached[row.ean].orEmpty() }
+      )
+    }
+  }
+
+  private data class BundledRow(
+    val ean: String,
+    val namePl: String,
+    val brand: String,
+    val quantity: Double,
+    val unitCode: String,
+    val ingredientId: String?,
+    val aisleId: String,
+    val imgRev: String?
+  )
+
+  /**
+   * Fills in photos for the EANs currently on screen that have none yet, in one short batched call.
+   * Misses are cached as an empty URL too, so the same products are never queried twice.
+   */
+  fun enrichProductImagesOnline(eans: List<String>): Map<String, String> {
+    val cached = runCatching { appDb.getCachedProductImages(eans) }.getOrDefault(emptyMap())
+    val todo = eans.map { normalizeBarcode(it) }
+      .filter { it.length >= 8 && it !in cached }
+      .distinct()
+      .take(ONLINE_IMAGE_BATCH)
+    if (todo.isEmpty()) return cached
+
+    val fetched = runCatching {
+      val url = "$OFF_SEARCH_URL?code=${todo.joinToString(",")}&fields=code,image_front_small_url,image_front_url"
+      val conn = (URL(url).openConnection() as HttpURLConnection).apply {
+        connectTimeout = IMAGE_TIMEOUT_MS
+        readTimeout = IMAGE_TIMEOUT_MS
+        setRequestProperty("User-Agent", OFF_USER_AGENT)
+        setRequestProperty("Accept", "application/json")
+      }
+      try {
+        if (conn.responseCode != 200) return@runCatching emptyMap()
+        val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+        val products = json.parseToJsonElement(body).jsonObject["products"]?.jsonArray.orEmpty()
+        products.mapNotNull { el ->
+          val o = el.jsonObject
+          fun str(k: String) = o[k]?.jsonPrimitive?.contentOrNull?.trim().orEmpty()
+          val code = str("code").ifBlank { return@mapNotNull null }
+          code to str("image_front_small_url").ifBlank { str("image_front_url") }
+        }.toMap()
+      } finally {
+        conn.disconnect()
+      }
+    }.getOrDefault(emptyMap())
+
+    val resolved = todo.associateWith { fetched[it].orEmpty() }
+    runCatching { appDb.cacheProductImages(resolved) }
+    return cached + resolved
+  }
+
+  private fun escapeLike(raw: String): String =
+    raw.replace("\\", "\\\\").replace("%", "\\%").replace("_", "\\_")
+
   fun bundledRecordCount(): Int {
     val db = ensureBundledDb() ?: return 0
     return runCatching {
@@ -353,9 +558,17 @@ class OpenFoodFactsRepository(
     private const val LOCAL_DB_FILENAME = "off_poland_ean_v4.db"
     private const val CATEGORY_MAP_ASSET = "off_category_map.json"
     private const val STRICT_NAME_MATCH = 0.85
+    private const val ONLINE_IMAGE_BATCH = 8
+    private const val IMAGE_TIMEOUT_MS = 3500
+
+    /** See [ProductSearchEngine.buildOffImageUrl]; kept here because callers reach for the repository. */
+    fun buildOffImageUrl(ean: String, imgRev: String?): String =
+      ProductSearchEngine.buildOffImageUrl(ean, imgRev)
 
     private const val OFF_PRODUCT_URL = "https://world.openfoodfacts.org/api/v2/product/"
-    private const val OFF_FIELDS = "product_name,product_name_pl,generic_name_pl,brands,quantity,categories_tags"
+    private const val OFF_SEARCH_URL = "https://world.openfoodfacts.org/api/v2/search"
+    private const val OFF_FIELDS =
+      "code,product_name,product_name_pl,generic_name_pl,brands,quantity,categories_tags,image_front_small_url,image_front_url"
     private const val OFF_USER_AGENT = "Spizarnia-Android/1.0 (pantry app; Open Food Facts ODbL)"
 
     private val offQtyRx = Regex(

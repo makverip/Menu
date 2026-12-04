@@ -1,0 +1,56 @@
+name: Promo enrichment
+
+# Multi-buy leaflet banners (2+2 GRATIS, DRUGI 70% TANIEJ, KAŻDA Z 2 SZTUK, ...) for Biedronka,
+# Lidl, Kaufland, Auchan and Dino are OCR'd here and pushed straight to the live `/api/promos`
+# feed (Vercel + Upstash Redis). This never touches GitHub Pages — that's content-pack.yml's job,
+# and this workflow only writes its own artifact + dist/promos/promos-v3.json.
+on:
+  push:
+    branches: [main]
+    paths: ['tools/promos/**', '.github/workflows/promos-enrich.yml']
+  schedule:
+    - cron: '23 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: promos-enrich
+  cancel-in-progress: true
+
+jobs:
+  enrich:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Install Tesseract OCR (Polish + English)
+        run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-pol
+
+      # Persisted across runs so only newly published banners get OCR'd (actions/cache never
+      # overwrites an exact key hit, so the key includes the run id and restores from the latest
+      # prefix match instead — the standard pattern for a cache that must keep being updated).
+      - name: Cache OCR results
+        uses: actions/cache@v4
+        with:
+          path: .cache/promo-ocr-cache.json
+          key: promo-ocr-cache-${{ github.run_id }}
+          restore-keys: |
+            promo-ocr-cache-
+
+      - name: Scrape leaflets, OCR banners, write enriched v3 feed
+        run: node tools/promos/enrich-promos.mjs --out dist/promos/promos-v3.json
+        env:
+          PROMO_PUSH_URL: ${{ vars.PROMO_PUSH_URL || 'https://menu-spizarnia.vercel.app/api/promos' }}
+          PROMO_ADMIN_TOKEN: ${{ secrets.PROMO_ADMIN_TOKEN }}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: promos-v3
+          path: dist/promos/promos-v3.json
+          retention-days: 7
+          if-no-files-found: error

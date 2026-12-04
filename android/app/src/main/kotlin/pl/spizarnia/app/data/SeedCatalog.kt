@@ -37,7 +37,8 @@ object SeedCatalog {
     )
   )
 
-  val ingredients: List<CanonicalIngredient> = listOf(
+  /** Staples the built-in recipes are written against. Shop-only products live in [ExtendedCatalog]. */
+  private val coreIngredients: List<CanonicalIngredient> = listOf(
     // Dairy & Eggs
     CanonicalIngredient("eggs", "Jajka", "Яйця", listOf("jaja", "jajko", "яйце", "курячі яйця", "jaja ściółkowe", "jaja wolny wybieg"), AisleCategory.DAIRY_EGGS, UnitCode.PCS, 10.0, lowStockBaseQty = 3.0, referencePackPricePln = 9.99),
     CanonicalIngredient("milk", "Mleko", "Молоко", listOf("mleko 3.2%", "mleko 2%", "mleko uht", "mleko świeże"), AisleCategory.DAIRY_EGGS, UnitCode.MILLILITER, 1000.0, lowStockBaseQty = 350.0, referencePackPricePln = 3.89),
@@ -148,6 +149,9 @@ object SeedCatalog {
     CanonicalIngredient("water", "Woda mineralna", "Вода мінеральна", listOf("woda niegazowana", "woda gazowana", "woda źródlana", "вода"), AisleCategory.DRINKS, UnitCode.MILLILITER, 1500.0, lowStockBaseQty = 500.0, referencePackPricePln = 2.29),
     CanonicalIngredient("juice", "Sok owocowy", "Сік", listOf("sok jabłkowy", "sok pomarańczowy", "nektar", "сік"), AisleCategory.DRINKS, UnitCode.MILLILITER, 1000.0, lowStockBaseQty = 300.0, referencePackPricePln = 5.49)
   )
+
+  /** The one catalog the whole app reads: recipe staples plus the wider shop assortment. */
+  val ingredients: List<CanonicalIngredient> = coreIngredients + ExtendedCatalog.ingredients
 
   val starterPacks: List<StarterPack> = listOf(
     StarterPack(

@@ -45,7 +45,11 @@ object ProductVisuals {
     "sesame" to "🌾", "walnuts" to "🌰", "curry_paste_spice" to "🍛", "cocoa" to "🍫", "ketchup" to "🍅",
     "mayo" to "🧴", "mustard" to "🧴",
     // Drinks
-    "coffee" to "☕", "tea" to "🍵", "water" to "💧", "juice" to "🧃"
+    "coffee" to "☕", "tea" to "🍵", "water" to "💧", "juice" to "🧃",
+    // Wider shop assortment (ExtendedCatalog)
+    "burger_buns" to "🍔", "hotdog_buns" to "🌭", "garlic_sauce" to "🧄", "burger_sauce" to "🍔",
+    "bbq_sauce" to "🍖", "cheddar" to "🧀", "burger_patties" to "🥩", "almond_milk" to "🥛",
+    "oat_milk" to "🥛"
   )
 
   /** Products the catalog does not have, recognised only by keyword. */
@@ -65,7 +69,10 @@ object ProductVisuals {
     aisleKey(AisleCategory.DAIRY_EGGS) to "🥛",
     aisleKey(AisleCategory.GRAINS_BAKERY) to "🌾",
     aisleKey(AisleCategory.PANTRY_SPICES) to "🥫",
-    aisleKey(AisleCategory.DRINKS) to "🥤"
+    aisleKey(AisleCategory.FROZEN) to "🧊",
+    aisleKey(AisleCategory.SWEETS_SNACKS) to "🍫",
+    aisleKey(AisleCategory.DRINKS) to "🥤",
+    aisleKey(AisleCategory.HOUSEHOLD) to "🧽"
   )
 
   /**
@@ -75,6 +82,16 @@ object ProductVisuals {
    * such as "ser" or "sos".
    */
   private val keywordRules: List<Pair<String, List<String>>> = listOf(
+    // Compound products first: "sos czosnkowy" is a sauce, not garlic, and "napój owsiany" is not milk
+    "garlic_sauce" to listOf("sos czosnkowy", "czosnkowy sos", "часниковий соус", "соус часников"),
+    "burger_sauce" to listOf("sos do burger", "sos burger", "бургерний соус", "соус бургер"),
+    "bbq_sauce" to listOf("sos bbq", "=bbq", "barbecue", "barbeque", "барбекю"),
+    "burger_patties" to listOf("burgery wołow", "burger wołow", "kotlety do burger", "котлети для бургер"),
+    "burger_buns" to listOf("bułki do burger", "bułki burgerow", "bułki hamburger", "булочки для бургер"),
+    "hotdog_buns" to listOf("bułki do hot", "bułki hot dog", "булочки для хот"),
+    "cheddar" to listOf("cheddar", "чедер", "чеддер"),
+    "almond_milk" to listOf("napój migdałowy", "mleko migdałowe", "мигдальне молоко", "мигдалеве молоко"),
+    "oat_milk" to listOf("napój owsiany", "mleko owsiane", "вівсяне молоко"),
     // Sweets & bakery first: "przyprawa do pizzy", "herbatniki", "ciasto" must not fall into other rules
     "ice_cream" to listOf("lody", "морозив"),
     "pudding" to listOf("deser", "budyń", "pudding", "пудинг", "десерт"),

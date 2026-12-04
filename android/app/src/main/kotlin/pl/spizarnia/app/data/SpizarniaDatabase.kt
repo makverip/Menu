@@ -41,7 +41,8 @@ class SpizarniaDatabase(context: Context) :
         quantity REAL NOT NULL,
         unit_code TEXT NOT NULL,
         aisle_id TEXT NOT NULL,
-        updated_at INTEGER NOT NULL
+        updated_at INTEGER NOT NULL,
+        image_url TEXT NOT NULL DEFAULT ''
       )
       """.trimIndent()
     )
@@ -96,7 +97,15 @@ class SpizarniaDatabase(context: Context) :
         regular_price REAL NOT NULL,
         discount_percent INTEGER NOT NULL,
         valid_label TEXT NOT NULL,
-        image_url TEXT NOT NULL DEFAULT ''
+        image_url TEXT NOT NULL DEFAULT '',
+        mechanic_type TEXT NOT NULL DEFAULT 'SINGLE_DISCOUNT',
+        min_buy_qty INTEGER NOT NULL DEFAULT 1,
+        free_qty INTEGER NOT NULL DEFAULT 0,
+        second_discount_percent INTEGER NOT NULL DEFAULT 0,
+        promo_badge_pl TEXT NOT NULL DEFAULT '',
+        promo_badge_uk TEXT NOT NULL DEFAULT '',
+        loyalty_card TEXT NOT NULL DEFAULT '',
+        limit_label TEXT NOT NULL DEFAULT ''
       )
       """.trimIndent()
     )
@@ -117,7 +126,10 @@ class SpizarniaDatabase(context: Context) :
         buy_pack_qty REAL NOT NULL,
         buy_pack_unit_code TEXT NOT NULL,
         is_checked INTEGER NOT NULL DEFAULT 0,
-        updated_at INTEGER NOT NULL
+        updated_at INTEGER NOT NULL,
+        assigned_store_id TEXT,
+        is_store_locked INTEGER NOT NULL DEFAULT 0,
+        image_url TEXT NOT NULL DEFAULT ''
       )
       """.trimIndent()
     )
@@ -138,8 +150,39 @@ class SpizarniaDatabase(context: Context) :
     )
 
     createScannerTables(db)
+    createCatalogTables(db)
 
     seedInitialData(db)
+  }
+
+  private fun createCatalogTables(db: SQLiteDatabase) {
+    // Resolved Open Food Facts photos, so a product picture loads instantly and offline next time.
+    // An empty image_url is a cached "this product has no photo" and stops repeated lookups.
+    db.execSQL(
+      """
+      CREATE TABLE IF NOT EXISTS cached_product_images (
+        ean TEXT PRIMARY KEY NOT NULL,
+        image_url TEXT NOT NULL,
+        updated_at INTEGER NOT NULL
+      ) WITHOUT ROWID
+      """.trimIndent()
+    )
+
+    db.execSQL(
+      """
+      CREATE TABLE IF NOT EXISTS user_custom_products (
+        id TEXT PRIMARY KEY NOT NULL,
+        name_pl TEXT NOT NULL,
+        name_uk TEXT NOT NULL,
+        unit_code TEXT NOT NULL,
+        typical_qty REAL NOT NULL,
+        aisle_id TEXT NOT NULL,
+        image_url TEXT NOT NULL DEFAULT '',
+        usage_count INTEGER NOT NULL DEFAULT 1,
+        updated_at INTEGER NOT NULL
+      )
+      """.trimIndent()
+    )
   }
 
   private fun createScannerTables(db: SQLiteDatabase) {
@@ -226,6 +269,12 @@ class SpizarniaDatabase(context: Context) :
         insertRecipePreservingFavorite(db, recipe)
       }
     }
+    if (oldVersion < 7) {
+      createCatalogTables(db)
+      for (sql in V7_COLUMNS) {
+        runCatching { db.execSQL(sql) }
+      }
+    }
     // Built-in recipes may have been re-seeded above: re-apply the signed content pack on next sync.
     putSettingInternal(db, KEY_CONTENT_PACK_VERSION, "0")
     putSettingInternal(db, KEY_CONTENT_PACK_CHECKED_AT, "0")
@@ -271,7 +320,7 @@ class SpizarniaDatabase(context: Context) :
   fun loadPantry(): List<PantryItem> {
     val list = ArrayList<PantryItem>()
     readableDatabase.rawQuery(
-      "SELECT id, ingredient_id, name_pl, name_uk, quantity, unit_code, aisle_id, updated_at FROM pantry_items ORDER BY name_pl COLLATE NOCASE ASC",
+      "SELECT id, ingredient_id, name_pl, name_uk, quantity, unit_code, aisle_id, updated_at, image_url FROM pantry_items ORDER BY name_pl COLLATE NOCASE ASC",
       null
     ).use { c ->
       while (c.moveToNext()) {
@@ -284,7 +333,8 @@ class SpizarniaDatabase(context: Context) :
             quantity = c.getDouble(4),
             unitCode = c.getString(5),
             aisleId = c.getString(6),
-            updatedAt = c.getLong(7)
+            updatedAt = c.getLong(7),
+            imageUrl = c.getString(8).orEmpty()
           )
         )
       }
@@ -307,6 +357,7 @@ class SpizarniaDatabase(context: Context) :
           put("unit_code", item.unitCode)
           put("aisle_id", item.aisleId)
           put("updated_at", item.updatedAt)
+          put("image_url", item.imageUrl)
         }
         db.insert("pantry_items", null, cv)
       }
@@ -321,7 +372,8 @@ class SpizarniaDatabase(context: Context) :
     readableDatabase.rawQuery(
       """
       SELECT id, ingredient_id, name_pl, name_uk, needed_qty, unit_code, aisle_id,
-             attached_promo_id, buy_pack_qty, buy_pack_unit_code, is_checked, updated_at
+             attached_promo_id, buy_pack_qty, buy_pack_unit_code, is_checked, updated_at,
+             assigned_store_id, is_store_locked, image_url
       FROM shopping_items
       """.trimIndent(),
       null
@@ -340,7 +392,10 @@ class SpizarniaDatabase(context: Context) :
             buyPackQty = c.getDouble(8),
             buyPackUnitCode = c.getString(9),
             isChecked = c.getInt(10) != 0,
-            updatedAt = c.getLong(11)
+            updatedAt = c.getLong(11),
+            assignedStoreId = c.getString(12),
+            isStoreLocked = c.getInt(13) != 0,
+            imageUrl = c.getString(14).orEmpty()
           )
         )
       }
@@ -367,6 +422,9 @@ class SpizarniaDatabase(context: Context) :
           put("buy_pack_unit_code", item.buyPackUnitCode)
           put("is_checked", if (item.isChecked) 1 else 0)
           put("updated_at", item.updatedAt)
+          put("assigned_store_id", item.assignedStoreId)
+          put("is_store_locked", if (item.isStoreLocked) 1 else 0)
+          put("image_url", item.imageUrl)
         }
         db.insert("shopping_items", null, cv)
       }
@@ -515,7 +573,9 @@ class SpizarniaDatabase(context: Context) :
     readableDatabase.rawQuery(
       """
       SELECT id, store_id, ingredient_id, product_title_pl, product_title_uk,
-             pack_qty, pack_unit_code, promo_price, regular_price, discount_percent, valid_label, image_url
+             pack_qty, pack_unit_code, promo_price, regular_price, discount_percent, valid_label, image_url,
+             mechanic_type, min_buy_qty, free_qty, second_discount_percent,
+             promo_badge_pl, promo_badge_uk, loyalty_card, limit_label
       FROM store_promos
       ORDER BY discount_percent DESC
       """.trimIndent(),
@@ -535,7 +595,16 @@ class SpizarniaDatabase(context: Context) :
             regularPrice = c.getDouble(8),
             discountPercent = c.getInt(9),
             validLabel = c.getString(10),
-            imageUrl = c.getString(11).orEmpty()
+            imageUrl = c.getString(11).orEmpty(),
+            mechanicType = runCatching { PromoMechanicType.valueOf(c.getString(12).orEmpty()) }
+              .getOrDefault(PromoMechanicType.SINGLE_DISCOUNT),
+            minBuyQty = c.getInt(13).coerceAtLeast(1),
+            freeQty = c.getInt(14),
+            secondDiscountPercent = c.getInt(15),
+            promoBadgePl = c.getString(16).orEmpty(),
+            promoBadgeUk = c.getString(17).orEmpty(),
+            loyaltyCard = c.getString(18).orEmpty(),
+            limitLabel = c.getString(19).orEmpty()
           )
         )
       }
@@ -557,6 +626,14 @@ class SpizarniaDatabase(context: Context) :
       put("discount_percent", promo.discountPercent)
       put("valid_label", promo.validLabel)
       put("image_url", promo.imageUrl)
+      put("mechanic_type", promo.mechanicType.name)
+      put("min_buy_qty", promo.minBuyQty)
+      put("free_qty", promo.freeQty)
+      put("second_discount_percent", promo.secondDiscountPercent)
+      put("promo_badge_pl", promo.promoBadgePl)
+      put("promo_badge_uk", promo.promoBadgeUk)
+      put("loyalty_card", promo.loyaltyCard)
+      put("limit_label", promo.limitLabel)
     }
     db.insertWithOnConflict("store_promos", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
   }
@@ -799,9 +876,134 @@ class SpizarniaDatabase(context: Context) :
     writableDatabase.insertWithOnConflict("user_ean_products", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
   }
 
+  // --------------------------------------------------------------- product photo cache
+
+  /** Resolved photo URLs for [eans]; an entry with an empty value means "checked, has no photo". */
+  fun getCachedProductImages(eans: List<String>): Map<String, String> {
+    val clean = eans.filter { it.isNotBlank() }.distinct()
+    if (clean.isEmpty()) return emptyMap()
+    val placeholders = clean.joinToString(",") { "?" }
+    val map = LinkedHashMap<String, String>()
+    readableDatabase.rawQuery(
+      "SELECT ean, image_url FROM cached_product_images WHERE ean IN ($placeholders)",
+      clean.toTypedArray()
+    ).use { c ->
+      while (c.moveToNext()) map[c.getString(0)] = c.getString(1).orEmpty()
+    }
+    return map
+  }
+
+  fun cacheProductImage(ean: String, imageUrl: String) {
+    if (ean.isBlank()) return
+    cacheProductImages(mapOf(ean to imageUrl))
+  }
+
+  fun cacheProductImages(images: Map<String, String>) {
+    if (images.isEmpty()) return
+    val db = writableDatabase
+    val now = System.currentTimeMillis()
+    db.beginTransaction()
+    try {
+      for ((ean, url) in images) {
+        if (ean.isBlank()) continue
+        val cv = ContentValues().apply {
+          put("ean", ean)
+          put("image_url", url)
+          put("updated_at", now)
+        }
+        db.insertWithOnConflict("cached_product_images", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+      }
+      db.setTransactionSuccessful()
+    } finally {
+      db.endTransaction()
+    }
+  }
+
+  // --------------------------------------------------------------- user's own products
+
+  /** Products the user typed themselves, most used first, offered again in the catalog. */
+  fun loadUserCustomProducts(): List<CatalogItemVariant> {
+    val list = ArrayList<CatalogItemVariant>()
+    readableDatabase.rawQuery(
+      """
+      SELECT id, name_pl, name_uk, unit_code, typical_qty, aisle_id, image_url
+      FROM user_custom_products
+      ORDER BY usage_count DESC, updated_at DESC
+      """.trimIndent(),
+      null
+    ).use { c ->
+      while (c.moveToNext()) {
+        list.add(
+          CatalogItemVariant(
+            key = "custom-saved:${c.getString(0)}",
+            sourceKind = CatalogSourceKind.USER_CUSTOM,
+            ingredientId = null,
+            namePl = c.getString(1),
+            nameUk = c.getString(2),
+            aisle = AisleCategory.fromId(c.getString(5)),
+            packQty = c.getDouble(4),
+            packUnit = UnitCode.fromAny(c.getString(3)),
+            imageUrl = c.getString(6).orEmpty()
+          )
+        )
+      }
+    }
+    return list
+  }
+
+  /** Saves a hand-typed product, bumping its usage counter when it is already known. */
+  fun saveUserCustomProduct(
+    id: String,
+    namePl: String,
+    nameUk: String,
+    unitCode: String,
+    typicalQty: Double,
+    aisleId: String,
+    imageUrl: String = ""
+  ) {
+    if (id.isBlank() || (namePl.isBlank() && nameUk.isBlank())) return
+    val db = writableDatabase
+    var usage = 1
+    db.rawQuery("SELECT usage_count FROM user_custom_products WHERE id = ?", arrayOf(id)).use { c ->
+      if (c.moveToFirst()) usage = c.getInt(0) + 1
+    }
+    val cv = ContentValues().apply {
+      put("id", id)
+      put("name_pl", namePl.ifBlank { nameUk })
+      put("name_uk", nameUk.ifBlank { namePl })
+      put("unit_code", unitCode)
+      put("typical_qty", typicalQty)
+      put("aisle_id", aisleId)
+      put("image_url", imageUrl)
+      put("usage_count", usage)
+      put("updated_at", System.currentTimeMillis())
+    }
+    db.insertWithOnConflict("user_custom_products", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+  }
+
+  fun deleteUserCustomProduct(id: String) {
+    writableDatabase.delete("user_custom_products", "id = ?", arrayOf(id))
+  }
+
   companion object {
     private const val DB_NAME = "spizarnia.db"
-    private const val DB_VERSION = 6
+    private const val DB_VERSION = 7
+
+    /** Added in v7; each runs on its own so a column that already exists cannot stop the rest. */
+    private val V7_COLUMNS = listOf(
+      "ALTER TABLE store_promos ADD COLUMN mechanic_type TEXT NOT NULL DEFAULT 'SINGLE_DISCOUNT'",
+      "ALTER TABLE store_promos ADD COLUMN min_buy_qty INTEGER NOT NULL DEFAULT 1",
+      "ALTER TABLE store_promos ADD COLUMN free_qty INTEGER NOT NULL DEFAULT 0",
+      "ALTER TABLE store_promos ADD COLUMN second_discount_percent INTEGER NOT NULL DEFAULT 0",
+      "ALTER TABLE store_promos ADD COLUMN promo_badge_pl TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE store_promos ADD COLUMN promo_badge_uk TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE store_promos ADD COLUMN loyalty_card TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE store_promos ADD COLUMN limit_label TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE shopping_items ADD COLUMN assigned_store_id TEXT",
+      "ALTER TABLE shopping_items ADD COLUMN is_store_locked INTEGER NOT NULL DEFAULT 0",
+      "ALTER TABLE shopping_items ADD COLUMN image_url TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE pantry_items ADD COLUMN image_url TEXT NOT NULL DEFAULT ''"
+    )
 
     const val KEY_SELECTED_STORE = "selected_store"
     const val KEY_LANGUAGE = "language"
