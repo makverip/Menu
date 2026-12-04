@@ -9,8 +9,10 @@ import pl.spizarnia.app.model.UnitCode
  * the shopping list: burger buns, ready sauces, plant drinks, frozen food, sweets, household goods.
  *
  * Kept apart from [SeedCatalog.coreIngredients] (which backs the built-in recipes) so this list can
- * grow to the full shop assortment without touching the recipe catalog. Both are merged into
- * [SeedCatalog.ingredients], which stays the single catalog the whole app reads.
+ * grow to the full shop assortment without touching the recipe catalog. The bulk of the shop
+ * assortment (bakery, pantry, dairy, meat, frozen, produce, sweets, drinks, household) lives in
+ * [ExtendedCatalogFood] and [ExtendedCatalogHome]; all three are merged into [SeedCatalog.ingredients],
+ * which stays the single catalog the whole app reads.
  *
  * This object must never read [SeedCatalog]: SeedCatalog builds its own list from this one.
  */
@@ -71,5 +73,5 @@ object ExtendedCatalog {
       listOf("mleko owsiane", "napój roślinny owsiany", "вівсяний напій", "вівсяне молоко"),
       AisleCategory.DAIRY_EGGS, UnitCode.MILLILITER, 1000.0, lowStockBaseQty = 300.0, referencePackPricePln = 6.99
     )
-  )
+  ) + ExtendedCatalogFood.ingredients + ExtendedCatalogHome.ingredients
 }

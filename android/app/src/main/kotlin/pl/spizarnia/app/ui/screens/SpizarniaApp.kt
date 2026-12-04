@@ -65,6 +65,7 @@ fun SpizarniaApp(
   }
 
   val interceptBack = state.activeScannerMode != null ||
+    state.activeCatalogTarget != null ||
     state.isCookingStepsOpen ||
     state.openedRecipeId != null ||
     state.promoForDishesSheet != null ||
@@ -109,6 +110,9 @@ fun SpizarniaApp(
     when {
       state.activeScannerMode != null -> {
         ScannerScreen(state = state, vm = vm)
+      }
+      state.activeCatalogTarget != null -> {
+        ProductCatalogScreen(state = state, vm = vm)
       }
       state.isCookingStepsOpen && activeRecipe != null -> {
         CookingStepsScreen(recipe = activeRecipe, state = state, vm = vm)

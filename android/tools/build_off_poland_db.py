@@ -48,6 +48,17 @@ def map_aisle(tags):
 
 QTY_RX = re.compile(r"(?:(\d+)\s*[x×*]\s*)?(\d+(?:[.,]\d+)?)\s*(kg|g|gr|ml|cl|l|szt|pcs|sztuk)\b", re.I)
 
+IMG_REV_RX = re.compile(r"/products/[0-9/]+/([a-z0-9_]+\.\d+)\.\d+\.jpg$", re.I)
+
+
+def extract_img_rev(p):
+    """'.../products/590.../front_pl.3.400.jpg' -> 'front_pl.3'; empty string if no match."""
+    for key in ("image_small_url", "image_url", "image_front_small_url"):
+        m = IMG_REV_RX.search(p.get(key) or "")
+        if m:
+            return m.group(1)
+    return ""
+
 
 def parse_quantity(raw):
     """'500 g' -> (500,'g'); '1,5 l' -> (1500,'ml'); '6 x 1,5 l' -> (1500,'ml') per pack; '10 szt' -> (10,'pcs')."""
@@ -107,7 +118,8 @@ def to_row(p):
     tags = [t for t in (p.get("categories_tags") or "").split(",") if t]
     qty, unit = parse_quantity(p.get("quantity", ""))
     brand = (p.get("brands") or "").split(",")[0].strip()
-    return (code, name[:120], brand[:60], qty, unit, map_ingredient(tags), map_aisle(tags))
+    img_rev = extract_img_rev(p)
+    return (code, name[:120], brand[:60], qty, unit, map_ingredient(tags), map_aisle(tags), img_rev)
 
 
 def main():
@@ -165,10 +177,11 @@ def main():
         quantity REAL NOT NULL,
         unit_code TEXT NOT NULL,
         ingredient_id TEXT,
-        aisle_id TEXT NOT NULL
+        aisle_id TEXT NOT NULL,
+        img_rev TEXT NOT NULL DEFAULT ''
       ) WITHOUT ROWID;
     """)
-    db.executemany("INSERT INTO ean_products VALUES (?,?,?,?,?,?,?)", rows.values())
+    db.executemany("INSERT INTO ean_products VALUES (?,?,?,?,?,?,?,?)", rows.values())
     mapped = sum(1 for r in rows.values() if r[5])
     meta = {
         "source": "Open Food Facts (https://world.openfoodfacts.org)",

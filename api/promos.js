@@ -68,7 +68,7 @@ const RAW_DEFAULT_POLISH_PROMOS = [
     mechanicType: 'MULTI_BUY_PRICE',
     minBuyQty: 2,
     promoBadgePl: 'Przy zakupie 2 szt.',
-    promoBadgeUk: 'При покупці 2 шт',
+    promoBadgeUk: 'При купівлі 2 шт',
   },
   {
     id: 'pr_bied_milk_2plus2',

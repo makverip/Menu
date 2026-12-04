@@ -11,7 +11,6 @@ import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -41,6 +40,7 @@ import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.AppLanguage
+import pl.spizarnia.app.model.CatalogTarget
 import pl.spizarnia.app.model.PantryItem
 import pl.spizarnia.app.model.UnitCode
 import pl.spizarnia.app.ui.KitchenUiState
@@ -59,7 +59,6 @@ fun PantryScreen(
   val lang = state.language
   val str = stringsFor(lang)
 
-  var showAddSheet by remember { mutableStateOf(false) }
   var editingItem by remember { mutableStateOf<PantryItem?>(null) }
 
   val q = state.pantryQuery.trim().lowercase()
@@ -107,7 +106,7 @@ fun PantryScreen(
       }
     }
 
-    // Input + 52x52 #3FD37A Plus button (the single green button on Pantry screen)
+    // Search field (filters the pantry) + 52x52 #3FD37A Plus button -> full-screen catalog
     item(key = "pantry_input_row") {
       Row(
         modifier = Modifier.fillMaxWidth(),
@@ -117,9 +116,9 @@ fun PantryScreen(
         SpizarniaInputField(
           value = state.pantryQuery,
           onValueChange = vm::setPantryQuery,
-          placeholder = str.pantryInputHint,
-          keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-          keyboardActions = KeyboardActions(onDone = { showAddSheet = true }),
+          placeholder = str.pantrySearchHint,
+          leadingIcon = SpizarniaIcons.Search,
+          keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
           modifier = Modifier.weight(1f)
         )
         Box(
@@ -127,12 +126,12 @@ fun PantryScreen(
             .size(52.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(AccentGreen)
-            .clickable { showAddSheet = true },
+            .clickable { vm.openCatalog(CatalogTarget.PANTRY) },
           contentAlignment = Alignment.Center
         ) {
           Icon(
             imageVector = SpizarniaIcons.Plus,
-            contentDescription = str.addProductTitle,
+            contentDescription = str.catalogAddToPantryTitle,
             tint = OnAccentDark,
             modifier = Modifier.size(22.dp)
           )
@@ -279,34 +278,24 @@ fun PantryScreen(
     }
   }
 
-  // Second-level sheet: Додати продукт / Редагувати продукт
-  if (showAddSheet || editingItem != null) {
+  // Second-level sheet: Редагувати продукт (adding now happens in the full-screen catalog)
+  val editTarget = editingItem
+  if (editTarget != null) {
     PantryProductSheet(
-      initialName = editingItem?.displayName(lang) ?: state.pantryQuery,
-      initialQty = editingItem?.quantity,
-      initialUnit = editingItem?.unit,
-      editingItem = editingItem,
-      isEditing = editingItem != null,
+      initialName = editTarget.displayName(lang),
+      initialQty = editTarget.quantity,
+      initialUnit = editTarget.unit,
+      editingItem = editTarget,
+      isEditing = true,
       lang = lang,
-      onDismiss = {
-        showAddSheet = false
+      onDismiss = { editingItem = null },
+      onSave = { _, qty, unit ->
+        vm.updatePantryItemExact(editTarget.id, qty, unit)
         editingItem = null
       },
-      onSave = { name, qty, unit ->
-        val editTarget = editingItem
-        if (editTarget != null) {
-          vm.updatePantryItemExact(editTarget.id, qty, unit)
-        } else {
-          vm.addPantryItem(name, qty, unit)
-        }
-        showAddSheet = false
+      onDelete = {
+        vm.deletePantryItemWithUndo(editTarget)
         editingItem = null
-      },
-      onDelete = editingItem?.let { target ->
-        {
-          vm.deletePantryItemWithUndo(target)
-          editingItem = null
-        }
       }
     )
   }

@@ -236,6 +236,7 @@ private fun PromoGridCard(
   val promo = entry.promo
   val str = stringsFor(lang)
   val isTransparentPng = promo.imageUrl.endsWith(".png", ignoreCase = true)
+  val badge = promo.badgeText(lang)
 
   Column(
     modifier = modifier
@@ -260,12 +261,16 @@ private fun PromoGridCard(
           .padding(if (promo.imageUrl.isNotBlank()) 8.dp else 0.dp)
       )
 
-      DiscountBadge(
-        percent = promo.discountPercent,
-        modifier = Modifier
-          .align(Alignment.TopStart)
-          .padding(8.dp)
-      )
+      // Leaflet badge in its own words, so "2+2 GRATIS" / "Від 2 шт" show even at 0%.
+      if (badge.isNotBlank()) {
+        PromoBadgeChip(
+          text = badge,
+          isAccent = promo.isMultiBuy,
+          modifier = Modifier
+            .align(Alignment.TopStart)
+            .padding(8.dp)
+        )
+      }
     }
 
     Column(
@@ -307,6 +312,29 @@ private fun PromoGridCard(
         )
       }
 
+      // Leaflet small print the shopper needs at the shelf: loyalty card and daily limit.
+      if (promo.loyaltyCard.isNotBlank()) {
+        Text(
+          text = promo.loyaltyCard,
+          fontFamily = InterFamily,
+          fontSize = 11.5.sp,
+          fontWeight = FontWeight.SemiBold,
+          color = SoftGreenText,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis
+        )
+      }
+      if (promo.limitLabel.isNotBlank()) {
+        Text(
+          text = promo.limitLabel,
+          fontFamily = InterFamily,
+          fontSize = 11.5.sp,
+          color = TextTertiary,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis
+        )
+      }
+
       Spacer(Modifier.height(2.dp))
 
       Row(
@@ -322,6 +350,25 @@ private fun PromoGridCard(
               fontSize = 18.sp,
               fontWeight = FontWeight.ExtraBold,
               color = TextPrimary
+            )
+          } else if (badge.isNotBlank()) {
+            // No price in the leaflet, but the mechanic itself is the headline: "2+2 GRATIS".
+            Text(
+              text = badge,
+              fontFamily = ManropeFamily,
+              fontSize = 16.sp,
+              fontWeight = FontWeight.ExtraBold,
+              color = TextPrimary,
+              maxLines = 2,
+              overflow = TextOverflow.Ellipsis
+            )
+            Text(
+              text = str.priceInLeaflet,
+              fontFamily = InterFamily,
+              fontSize = 11.5.sp,
+              color = TextTertiary,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis
             )
           } else {
             Text(
@@ -408,6 +455,61 @@ private fun PromoDishesBottomSheet(
         .padding(horizontal = 20.dp, vertical = 10.dp),
       verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
+      // The whole leaflet cut-out, big enough to read the mechanic and the small print.
+      if (promo.imageUrl.isNotBlank()) {
+        Box(
+          modifier = Modifier
+            .fillMaxWidth()
+            .height(180.dp)
+            .clip(RoundedCornerShape(18.dp))
+            .background(PureWhite)
+        ) {
+          AsyncNetworkImage(
+            url = promo.imageUrl,
+            contentDescription = promo.productTitle(lang),
+            contentScale = ContentScale.Fit,
+            backgroundColor = PureWhite,
+            modifier = Modifier
+              .fillMaxSize()
+              .padding(10.dp)
+          )
+        }
+      }
+
+      val badge = promo.badgeText(lang)
+      if (badge.isNotBlank() || promo.loyaltyCard.isNotBlank() || promo.limitLabel.isNotBlank()) {
+        Row(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          PromoBadgeChip(text = badge, isAccent = promo.isMultiBuy)
+          Column(modifier = Modifier.weight(1f)) {
+            if (promo.loyaltyCard.isNotBlank()) {
+              Text(
+                text = promo.loyaltyCard,
+                fontFamily = InterFamily,
+                fontSize = 13.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = SoftGreenText,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+              )
+            }
+            if (promo.limitLabel.isNotBlank()) {
+              Text(
+                text = promo.limitLabel,
+                fontFamily = InterFamily,
+                fontSize = 12.sp,
+                color = TextTertiary,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis
+              )
+            }
+          }
+        }
+      }
+
       Text(
         text = str.dishesWithIngredientTitle(ingLabel),
         style = MaterialTheme.typography.titleLarge,

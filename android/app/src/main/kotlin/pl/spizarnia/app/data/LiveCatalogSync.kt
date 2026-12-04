@@ -17,6 +17,7 @@ import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.JsonArray
 import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
@@ -26,6 +27,7 @@ import kotlinx.serialization.json.longOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import pl.spizarnia.app.model.PromoMechanicType
 import pl.spizarnia.app.model.Recipe
 import pl.spizarnia.app.model.RecipeIngredient
 import pl.spizarnia.app.model.StorePromo
@@ -33,6 +35,7 @@ import pl.spizarnia.app.model.StorePromo
 class LiveCatalogSync {
 
   private val json = Json { ignoreUnknownKeys = true }
+  private val knownCatalogIds: Set<String> = SeedCatalog.ingredients.mapTo(HashSet()) { it.id }
 
   private data class OfferRule(
     val ingredientId: String,
@@ -102,7 +105,50 @@ class LiveCatalogSync {
     OfferRule("spinach", 200.0, "g", 5.49, "Шпинат", listOf(rx("\\bszpinak\\b"))),
     OfferRule("cream_30", 250.0, "ml", 5.99, "Вершки", listOf(rx("[śs]mietanka 30"), rx("[śs]mietanka 36"), rx("[śs]mietanka krem[óo]wk"))),
     OfferRule("walnuts", 150.0, "g", 8.99, "Горіхи", listOf(rx("orzechy w[łl]oski"), rx("orzechy nerkowc"))),
-    OfferRule("coffee", 250.0, "g", 19.99, "Кава", listOf(rx("kawa mielona"), rx("kawa ziarnista")), listOf(rx("rozpuszczaln"), rx("nap[óo]j")))
+    OfferRule("coffee", 250.0, "g", 19.99, "Кава", listOf(rx("kawa mielona"), rx("kawa ziarnista")), listOf(rx("rozpuszczaln"), rx("nap[óo]j"))),
+
+    // Wider shop assortment (ExtendedCatalog / ExtendedCatalogFood / ExtendedCatalogHome): leaflets
+    // regularly discount these too, so a blank ingredientId from the server feed should still resolve.
+    OfferRule("burger_buns", 4.0, "pcs", 6.99, "Булочки для бургерів", listOf(rx("bu[łl]k[ai] (?:do|na) burger"))),
+    OfferRule("hotdog_buns", 4.0, "pcs", 5.49, "Булочки для хот-догів", listOf(rx("bu[łl]k[ai] (?:do|na) hot ?dog"))),
+    OfferRule("garlic_sauce", 300.0, "g", 7.49, "Соус часниковий", listOf(rx("sos czosnkow"))),
+    OfferRule("burger_sauce", 300.0, "g", 7.99, "Соус бургерний", listOf(rx("sos (?:do )?burger"))),
+    OfferRule("bbq_sauce", 300.0, "g", 7.99, "Соус барбекю", listOf(rx("sos bbq"), rx("sos barbecue"))),
+    OfferRule("cheddar", 150.0, "g", 9.49, "Сир чедер", listOf(rx("\\bcheddar\\b"))),
+    OfferRule("burger_patties", 400.0, "g", 18.99, "Котлети для бургерів", listOf(rx("burgery wo[łl]owe"), rx("kotlet[ya]? (?:do|na) burger"))),
+    OfferRule("almond_milk", 1000.0, "ml", 8.49, "Мигдальне молоко", listOf(rx("mleko migda[łl]owe"), rx("nap[óo]j migda[łl]owy"))),
+    OfferRule("oat_milk", 1000.0, "ml", 6.99, "Вівсяне молоко", listOf(rx("mleko owsiane"), rx("nap[óo]j owsiany"))),
+    OfferRule("toilet_paper", 8.0, "pcs", 14.99, "Туалетний папір", listOf(rx("papier toalet"))),
+    OfferRule("paper_towels", 2.0, "pcs", 6.99, "Паперові рушники", listOf(rx("r[ęe]cznik[ia]? papierow"))),
+    OfferRule("trash_bags_35l", 1.0, "pcs", 7.99, "Пакети для сміття", listOf(rx("worki na [śs]mieci"))),
+    OfferRule("dish_soap", 900.0, "ml", 7.99, "Засіб для миття посуду", listOf(rx("p[łl]yn do (?:mycia )?naczy[nń]"))),
+    OfferRule("laundry_capsules", 1.0, "pcs", 29.99, "Капсули для прання", listOf(rx("kapsu[łl]ki do prania"))),
+    OfferRule("dishwasher_tablets", 1.0, "pcs", 24.99, "Капсули для посудомийки", listOf(rx("kapsu[łl]ki do zmywark"), rx("tabletki do zmywark"))),
+    OfferRule("frozen_fries", 1000.0, "g", 7.99, "Заморожена картопля фрі", listOf(rx("frytki mro[żz]on"))),
+    OfferRule("frozen_pizza", 400.0, "g", 10.99, "Заморожена піца", listOf(rx("pizza mro[żz]on"))),
+    OfferRule("chicken_nuggets", 250.0, "g", 9.49, "Курячі нагетси", listOf(rx("nuggetsy"))),
+    OfferRule("fish_fingers", 250.0, "g", 9.99, "Рибні палички", listOf(rx("paluszki rybn"))),
+    OfferRule("pelmeni_dumplings", 400.0, "g", 10.99, "Пельмені", listOf(rx("pielmieni"))),
+    OfferRule("vanilla_ice_cream", 500.0, "g", 9.99, "Морозиво", listOf(rx("\\blody\\b")), listOf(rx("balsam"))),
+    OfferRule("milk_chocolate", 100.0, "g", 5.99, "Молочний шоколад", listOf(rx("czekolada mleczna"))),
+    OfferRule("dark_chocolate", 100.0, "g", 6.49, "Чорний шоколад", listOf(rx("czekolada gorzka"))),
+    OfferRule("potato_chips_salted", 150.0, "g", 6.99, "Солоні чіпси", listOf(rx("\\bchipsy\\b"))),
+    OfferRule("cola_drink", 1000.0, "ml", 5.99, "Кола", listOf(rx("\\bcola\\b"))),
+    OfferRule("whole_bean_coffee", 1000.0, "g", 34.99, "Кава в зернах", listOf(rx("kawa ziarnista"))),
+    OfferRule("smoked_salmon", 100.0, "g", 15.99, "Копчений лосось", listOf(rx("[łl]oso[śs] w[ęe]dzony"))),
+    OfferRule("fresh_salmon", 300.0, "g", 22.99, "Свіже філе лосося", listOf(rx("[łl]oso[śs] [śs]wie[żz]y"))),
+    OfferRule("chicken_thighs", 600.0, "g", 9.49, "Курячі стегна", listOf(rx("udka z kurczaka"))),
+    OfferRule("chicken_wings", 600.0, "g", 10.99, "Курячі крильця", listOf(rx("skrzyde[łl]ka"))),
+    OfferRule("chicken_drumsticks", 600.0, "g", 9.99, "Курячі гомілки", listOf(rx("pa[łl]ki z kurczaka"))),
+    OfferRule("pork_ribs", 600.0, "g", 16.99, "Свинячі реберця", listOf(rx("[żz]eberka wieprzow"))),
+    OfferRule("pork_neck", 500.0, "g", 15.99, "Свиняча шия", listOf(rx("kark[óo]wka wieprzow"))),
+    OfferRule("brie_cheese", 150.0, "g", 11.99, "Брі", listOf(rx("\\bbrie\\b"))),
+    OfferRule("mascarpone", 250.0, "g", 9.99, "Маскарпоне", listOf(rx("mascarpone"))),
+    OfferRule("hummus", 200.0, "g", 7.99, "Хумус", listOf(rx("hummus"))),
+    OfferRule("peanut_butter", 350.0, "g", 12.99, "Арахісова паста", listOf(rx("mas[łl]o orzechowe"))),
+    OfferRule("strawberry_jam", 280.0, "g", 6.49, "Джем з суниці", listOf(rx("d[żz]em truskawkow"))),
+    OfferRule("sweet_potato", 800.0, "g", 7.99, "Батат", listOf(rx("\\bbataty\\b"))),
+    OfferRule("mango_fruit", 1.0, "pcs", 7.99, "Манго", listOf(rx("\\bmango\\b")))
   )
 
   private val windowOffersRx = Regex("""window\.offers\s*=\s*(\[[^\r\n]*\])""")
@@ -169,8 +215,86 @@ class LiveCatalogSync {
     return null
   }
 
+  /**
+   * Fetches the server-enriched v3 multi-buy feed (`/api/promos?live=1`): OCR-decoded Biedronka/Lidl
+   * `BUY_X_GET_Y_FREE` / `SECOND_PERCENT_OFF` / `MULTI_BUY_PRICE` deals, already classified and deduped
+   * server-side. Returns null on any network/parse failure so the caller falls back to direct scraping.
+   */
+  private fun fetchServerPromoFeed(): List<StorePromo>? {
+    val body = httpGet("$BAKED_SERVER_URL/api/promos?live=1", timeoutMs = 7500) ?: return null
+    val root = runCatching { json.parseToJsonElement(body).jsonObject }.getOrNull() ?: return null
+    val arr = (root["promos"] as? JsonArray) ?: return null
+    return arr.mapNotNull { el -> (el as? JsonObject)?.let(::parseServerPromo) }
+  }
+
+  internal fun parseServerPromo(obj: JsonObject): StorePromo? {
+    val storeId = obj.string("storeId")
+    if (storeId.isEmpty()) return null
+    val titlePl = obj.string("productTitlePl")
+    val titleUk = obj.string("productTitleUk")
+    var ingredientId = obj.string("ingredientId")
+    if (ingredientId.isBlank() || ingredientId !in knownCatalogIds) {
+      // The server's own matcher may not yet know ids we only added to SeedCatalog on-device
+      // (burger_buns, garlic_sauce, cheddar, toilet_paper, frozen_fries, ...); try our rules too.
+      ingredientId = matchRule(titlePl)?.ingredientId ?: matchRule(titleUk)?.ingredientId.orEmpty()
+    }
+    val mechanicType = PromoMechanicType.entries.firstOrNull { it.name == obj.string("mechanicType") }
+      ?: PromoMechanicType.SINGLE_DISCOUNT
+    return StorePromo(
+      id = obj.string("id").ifBlank { "live_${storeId}_${titlePl.hashCode()}" },
+      storeId = storeId,
+      ingredientId = ingredientId,
+      productTitlePl = titlePl,
+      productTitleUk = titleUk,
+      packQty = (obj["packQty"] as? JsonPrimitive)?.doubleOrNull ?: 1.0,
+      packUnitCode = obj.string("packUnitCode").ifBlank { "pcs" },
+      promoPrice = (obj["promoPrice"] as? JsonPrimitive)?.doubleOrNull ?: 0.0,
+      regularPrice = (obj["regularPrice"] as? JsonPrimitive)?.doubleOrNull ?: 0.0,
+      discountPercent = (obj["discountPercent"] as? JsonPrimitive)?.intOrNull ?: 0,
+      validLabel = obj.string("validLabel").ifBlank { "Gazetka tygodnia" },
+      imageUrl = obj.string("imageUrl"),
+      mechanicType = mechanicType,
+      minBuyQty = (obj["minBuyQty"] as? JsonPrimitive)?.intOrNull ?: 1,
+      freeQty = (obj["freeQty"] as? JsonPrimitive)?.intOrNull ?: 0,
+      secondDiscountPercent = (obj["secondDiscountPercent"] as? JsonPrimitive)?.intOrNull ?: 0,
+      promoBadgePl = obj.string("promoBadgePl"),
+      promoBadgeUk = obj.string("promoBadgeUk"),
+      loyaltyCard = obj.string("loyaltyCard"),
+      limitLabel = obj.string("limitLabel")
+    )
+  }
+
   suspend fun fetchLivePolishPromos(): List<StorePromo> = withContext(Dispatchers.IO) {
     val storeIds = SeedCatalog.stores.map { it.id }
+
+    val serverFeed = runCatching { fetchServerPromoFeed() }.getOrNull()
+    if (serverFeed != null && serverFeed.size >= MIN_RICH_SERVER_FEED_SIZE) {
+      val byStore = serverFeed.groupBy { it.storeId }
+      val perStore = coroutineScope {
+        storeIds.map { storeId ->
+          async {
+            val fromServer = byStore[storeId].orEmpty()
+            if (fromServer.size >= 4) {
+              fromServer
+            } else {
+              val servedIngIds = fromServer.map { it.ingredientId }.filter { it.isNotBlank() }.toSet()
+              val direct = runCatching { scrapeBlixStore(storeId) }.getOrDefault(emptyList())
+                .filterNot { it.ingredientId in servedIngIds }
+              val supplemented = fromServer + direct
+              if (supplemented.size >= 4) {
+                supplemented
+              } else {
+                val haveIds = supplemented.map { it.ingredientId }.filter { it.isNotBlank() }.toSet()
+                supplemented + SeedCatalog.defaultPromos.filter { it.storeId == storeId && it.ingredientId !in haveIds }
+              }
+            }
+          }
+        }.awaitAll()
+      }
+      return@withContext perStore.flatten()
+    }
+
+    // Server feed unreachable or only a curated default set: fall back to scraping Blix directly.
     val perStore = coroutineScope {
       storeIds.map { storeId ->
         async {
@@ -222,7 +346,7 @@ class LiveCatalogSync {
     for (offers in offersPerLeaflet) {
       val keep = GroceryClassifier.selectGroceries(offers.map { it.name })
       offers.forEachIndexed { i, offer ->
-        if (!keep[i]) return@forEachIndexed
+        if (!keep[i] && matchRule(offer.name) == null) return@forEachIndexed
         if (offer.end != null && offer.end.isBefore(now)) return@forEachIndexed
         if (offer.start != null && offer.start.isAfter(now.plusDays(UPCOMING_DAYS))) return@forEachIndexed
         // Price 0 = Blix lists the deal without a price (multi-buy etc.); it's still a promotion, so keep it.
@@ -300,8 +424,48 @@ class LiveCatalogSync {
       null
     }
 
+  internal data class MultiBuyHints(
+    val mechanicType: PromoMechanicType,
+    val minBuyQty: Int,
+    val freeQty: Int,
+    val secondDiscountPercent: Int,
+    val promoBadgePl: String,
+    val promoBadgeUk: String
+  )
+
+  private val buyXGetYRx = Regex("""(\d+)\s*\+\s*(\d+)\s*(?:szt\.?\s*)?gratis""", RegexOption.IGNORE_CASE)
+  private val secondPercentOffRx1 = Regex("""drug[aiy]?\w*\s*(?:produkt\s*)?-?\s*(\d{2})\s*%\s*(?:ta[nń]iej)?""", RegexOption.IGNORE_CASE)
+  private val secondPercentOffRx2 = Regex("""2\.?\s*produkt\s*-?(\d{2})\s*%""", RegexOption.IGNORE_CASE)
+  private val multiBuyPriceRx = Regex("""(?:przy zakupie|ka[żz]d[ąa] z|kup)\s*(\d+)\s*(?:szt|opak|butel|pusz)""", RegexOption.IGNORE_CASE)
+
+  /** Parses "1+1 gratis", "2+2 gratis", "drugi produkt 70% taniej", "przy zakupie 2 szt." from a leaflet title. */
+  internal fun parseMultiBuyHints(name: String): MultiBuyHints? {
+    val buyXGetY = buyXGetYRx.find(name)
+    if (buyXGetY != null) {
+      val x = buyXGetY.groupValues[1].toIntOrNull() ?: 1
+      val y = buyXGetY.groupValues[2].toIntOrNull() ?: 0
+      return MultiBuyHints(PromoMechanicType.BUY_X_GET_Y_FREE, x + y, y, 0, "$x+$y GRATIS", "$x+$y БЕЗКОШТОВНО")
+    }
+    val secondOff = secondPercentOffRx1.find(name) ?: secondPercentOffRx2.find(name)
+    if (secondOff != null) {
+      val pct = secondOff.groupValues[1].toIntOrNull() ?: 0
+      if (pct in 1..90) {
+        return MultiBuyHints(PromoMechanicType.SECOND_PERCENT_OFF, 2, 0, pct, "Drugi -$pct%", "Другий -$pct%")
+      }
+    }
+    val multiBuy = multiBuyPriceRx.find(name)
+    if (multiBuy != null) {
+      val qty = multiBuy.groupValues[1].toIntOrNull() ?: 1
+      if (qty >= 2) {
+        return MultiBuyHints(PromoMechanicType.MULTI_BUY_PRICE, qty, 0, 0, "Przy zakupie $qty szt.", "При купівлі $qty шт")
+      }
+    }
+    return null
+  }
+
   private fun toStorePromo(storeId: String, offer: RawOffer, dedupeKey: String, now: LocalDateTime): StorePromo {
     val rule = matchRule(offer.name)
+    val multiBuy = parseMultiBuyHints(offer.name)
     val promoPrice = kotlin.math.round(offer.priceGrosze) / 100.0
 
     // Blix rarely publishes the regular price. Show a discount only when there is a real basis for it
@@ -343,7 +507,13 @@ class LiveCatalogSync {
       regularPrice = regularPrice,
       discountPercent = discountPct.coerceIn(0, 90),
       validLabel = validLabel,
-      imageUrl = offer.imageUrl
+      imageUrl = offer.imageUrl,
+      mechanicType = multiBuy?.mechanicType ?: PromoMechanicType.SINGLE_DISCOUNT,
+      minBuyQty = multiBuy?.minBuyQty ?: 1,
+      freeQty = multiBuy?.freeQty ?: 0,
+      secondDiscountPercent = multiBuy?.secondDiscountPercent ?: 0,
+      promoBadgePl = multiBuy?.promoBadgePl.orEmpty(),
+      promoBadgeUk = multiBuy?.promoBadgeUk.orEmpty()
     )
   }
 
@@ -351,11 +521,14 @@ class LiveCatalogSync {
     const val BAKED_SERVER_URL = "https://menu-spizarnia.vercel.app"
 
     /** Bumped when the promo feed changes shape, so cached promos from an older app version are refetched. */
-    const val PROMO_FEED_FORMAT = "all-groceries-v1"
+    const val PROMO_FEED_FORMAT = "all-groceries-v3-multibuy"
 
     /** Leaflets starting within this many days are included (labelled "Od dd.MM"). */
     private const val UPCOMING_DAYS = 3L
     private const val MAX_LEAFLETS_PER_STORE = 20
     private const val MAX_PRICE_GROSZE = 50_000.0
+
+    /** Below this many promos across all stores, the server feed is just curated defaults, not a live scrape. */
+    private const val MIN_RICH_SERVER_FEED_SIZE = 30
   }
 }

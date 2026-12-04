@@ -458,7 +458,7 @@ object UkStrings : AppStrings {
   override val addToPantrySingleBtn = "Додати в комору"
   override val odblAttributionNote = "Дані EAN: Open Food Facts (pl.openfoodfacts.org) · ліцензія ODbL 1.0"
   override val openDataLicensesRow = "Відкриті дані та моделі"
-  override val openDataLicensesBody = "• База польських товарів за штрихкодом EAN походить із проєкту Open Food Facts (pl.openfoodfacts.org) і поширюється за ліцензією Open Database License (ODbL 1.0).\n• Розпізнавання овочів і фруктів за фото: локальна модель MobileNetV3-Large (MediaPipe · LiteRT · Apache License 2.0), донавчена на GroceryStoreDataset (MIT) і фото з Wikimedia Commons.\n• Сканування чеків і штрихкодів виконується повністю офлайн на пристрої.\n• Фото страв: Wikimedia Commons (CC BY, CC BY-SA, CC0); автор і ліцензія вказані під кожним фото."
+  override val openDataLicensesBody = "• База польських товарів за штрихкодом EAN походить із проєкту Open Food Facts (pl.openfoodfacts.org) і поширюється за ліцензією Open Database License (ODbL 1.0).\n• Фотографії товарів з Open Food Facts: © учасники Open Food Facts (https://world.openfoodfacts.org), ліцензія Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0).\n• Розпізнавання овочів і фруктів за фото: локальна модель MobileNetV3-Large (MediaPipe · LiteRT · Apache License 2.0), донавчена на GroceryStoreDataset (MIT) і фото з Wikimedia Commons.\n• Сканування чеків і штрихкодів виконується повністю офлайн на пристрої.\n• Фото страв: Wikimedia Commons (CC BY, CC BY-SA, CC0); автор і ліцензія вказані під кожним фото."
 
   override val photoProduceHint = "Сфотографуйте фрукт чи овоч без пакування — модель підкаже топ-3 варіанти"
   override fun photoTop3Title(ms: Long) = "Топ-3 варіанти · $ms мс офлайн"
@@ -702,7 +702,7 @@ object PlStrings : AppStrings {
   override val addToPantrySingleBtn = "Dodaj do spiżarni"
   override val odblAttributionNote = "Dane EAN: Open Food Facts (pl.openfoodfacts.org) · licencja ODbL 1.0"
   override val openDataLicensesRow = "Otwarte dane i modele"
-  override val openDataLicensesBody = "• Baza polskich produktów po kodach EAN pochodzi z projektu Open Food Facts (pl.openfoodfacts.org) i jest udostępniana na licencji Open Database License (ODbL 1.0).\n• Rozpoznawanie owoców i warzyw ze zdjęcia: lokalny model MobileNetV3-Large (MediaPipe · LiteRT · Apache License 2.0), douczony na GroceryStoreDataset (MIT) i zdjęciach z Wikimedia Commons.\n• Skanowanie paragonów i kodów działa całkowicie offline na urządzeniu.\n• Zdjęcia dań: Wikimedia Commons (CC BY, CC BY-SA, CC0); autor i licencja podane pod każdym zdjęciem."
+  override val openDataLicensesBody = "• Baza polskich produktów po kodach EAN pochodzi z projektu Open Food Facts (pl.openfoodfacts.org) i jest udostępniana na licencji Open Database License (ODbL 1.0).\n• Zdjęcia produktów z Open Food Facts: © współtwórcy Open Food Facts (https://world.openfoodfacts.org), licencja Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0).\n• Rozpoznawanie owoców i warzyw ze zdjęcia: lokalny model MobileNetV3-Large (MediaPipe · LiteRT · Apache License 2.0), douczony na GroceryStoreDataset (MIT) i zdjęciach z Wikimedia Commons.\n• Skanowanie paragonów i kodów działa całkowicie offline na urządzeniu.\n• Zdjęcia dań: Wikimedia Commons (CC BY, CC BY-SA, CC0); autor i licencja podane pod każdym zdjęciem."
 
   override val photoProduceHint = "Zrób zdjęcie owocu lub warzywa luzem — model wskaże top-3 propozycje"
   override fun photoTop3Title(ms: Long) = "Top-3 propozycje · $ms ms offline"
