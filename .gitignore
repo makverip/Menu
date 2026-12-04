@@ -45,3 +45,6 @@ android/local.properties
 *.aab
 
 .env*
+
+# Raw generated product pictures (the app uses the built WebP pack)
+tools/product-pack/raw/

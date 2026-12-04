@@ -36,7 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
-import pl.spizarnia.app.data.ProductEmoji
+import pl.spizarnia.app.data.ProductVisuals
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.model.AisleCategory
@@ -49,9 +49,6 @@ import pl.spizarnia.app.ui.ScannerMode
 import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
-
-/** Shown in the add sheet until the typed name matches a known product. */
-private const val NEW_PRODUCT_EMOJI = "🛒"
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -508,13 +505,11 @@ private fun PantryProductSheet(
   }
   // Live preview of the tile the product will get in the pantry list
   val previewAisle = editingItem?.aisle ?: matchedCanonical?.aisle ?: AisleCategory.PANTRY_SPICES
-  val previewEmoji = remember(name, matchedCanonical?.id, editingItem?.id) {
+  val previewKey = remember(name, matchedCanonical?.id, editingItem?.id) {
     if (editingItem != null) {
-      ProductEmoji.resolve(editingItem.ingredientId, editingItem.namePl, editingItem.nameUk, editingItem.aisle)
+      ProductVisuals.resolveKey(editingItem.ingredientId, editingItem.namePl, editingItem.nameUk, editingItem.aisle)
     } else {
-      ProductEmoji.forIngredientId(matchedCanonical?.id)
-        ?: ProductEmoji.forName(name)
-        ?: NEW_PRODUCT_EMOJI
+      ProductVisuals.resolveKey(matchedCanonical?.id, name, null, previewAisle)
     }
   }
   var unit by remember {
@@ -551,7 +546,7 @@ private fun PantryProductSheet(
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.CenterVertically
       ) {
-        ProductThumb(emoji = previewEmoji, aisle = previewAisle, size = 48.dp)
+        ProductThumb(visualKey = previewKey, aisle = previewAisle, size = 48.dp)
         Text(
           text = if (isEditing) name else str.addProductTitle,
           style = MaterialTheme.typography.titleLarge,
