@@ -47,10 +47,33 @@ class LiveCatalogSync {
     val exclude: List<Regex> = emptyList()
   )
 
+  /**
+   * Deli/processed variants of the same word: "Schab pieczony", "Szynka w plastrach",
+   * "Kiełbasa z karkówki" are ready-to-eat products sold per 100 g, never raw meat priced per kg.
+   */
+  private val processedMeat = listOf(
+    rx("pieczon"), rx("w[ęe]dzon"), rx("plastr"), rx("w[ęe]dlin"),
+    rx("kabanos"), rx("par[óo]wk"), rx("kie[łl]bas"), rx("pasztet")
+  )
+
+  private val berryExcludes = listOf(
+    rx("d[żz]em"), rx("sok"), rx("jogurt"), rx("herbat"), rx("[żz]elk"), rx("cukierk"),
+    rx("galaretk"), rx("kisiel"), rx("syrop"), rx("serek"), rx("danio"), rx("budy[nń]"),
+    rx("lody"), rx("nap[óo]j"), rx("mus\\b"), rx("smoothie"), rx("kaszk"), rx("od[żz]ywk"),
+    rx("piwo"), rx("izotonik"), rx("mro[źz]n"), rx("mro[żz]on"), rx("pierog"), rx("ciast"),
+    rx("wafel"), rx("p[łl]atk"), rx("p[łl]yn"), rx("balsam"), rx("krem"), rx("deser")
+  )
+
+  /** Fresh meat and loose produce are sold by weight: one "pack" is 1 kg, so "9,99 zł/kg" stays 9,99 zł. */
   private val rules = listOf(
-    OfferRule("chicken_fillet", 500.0, "g", 13.49, "Куряче філе", listOf(rx("filet z piersi"), rx("pier[śs] z kurczaka"), rx("mi[ęe]so z piersi kurczaka")), listOf(rx("karm"), rx("pies"), rx("kot"), rx("zupk"))),
+    OfferRule("chicken_fillet", 1000.0, "g", 24.99, "Куряче філе", listOf(rx("filet z piersi"), rx("pier[śs] z kurczaka"), rx("mi[ęe]so z piersi kurczaka")), listOf(rx("karm"), rx("pies"), rx("kot"), rx("zupk")) + processedMeat),
     OfferRule("minced_meat", 500.0, "g", 12.49, "Фарш", listOf(rx("mi[ęe]so mielone"), rx("mielon[ae] z [łl]opatki"), rx("mielon[ae] wieprzow")), listOf(rx("karm"))),
-    OfferRule("pork_loin", 500.0, "g", 14.99, "Свинина свіжа", listOf(rx("schab wieprzow"), rx("[łl]opatka wieprzow"), rx("kark[óo]wka wieprzow")), listOf(rx("karm"))),
+    OfferRule("pork_loin", 1000.0, "g", 18.99, "Свинина свіжа", listOf(rx("\\bschab\\b")), listOf(rx("karm")) + processedMeat),
+    OfferRule("pork_shoulder", 1000.0, "g", 15.99, "Свиняча лопатка", listOf(rx("[łl]opatka wieprzow")), listOf(rx("karm"), rx("mielon")) + processedMeat),
+    OfferRule("pork_knuckle", 1000.0, "g", 12.99, "Свиняча голяшка", listOf(rx("golonka")), listOf(rx("karm")) + processedMeat),
+    OfferRule("veal_meat", 1000.0, "g", 49.99, "Телятина", listOf(rx("ciel[ęe]cin")), listOf(rx("karm")) + processedMeat),
+    OfferRule("whole_chicken", 1000.0, "g", 11.99, "Курка ціла", listOf(rx("kurczak ca[łl]y"), rx("kurczak [śs]wie[żz]y ca[łl]y")), listOf(rx("karm")) + processedMeat),
+    OfferRule("turkey_breast_fillet", 1000.0, "g", 29.99, "Філе індички", listOf(rx("filet z indyka"), rx("pier[śs] z indyka")), listOf(rx("karm")) + processedMeat),
     OfferRule("bacon_ham", 200.0, "g", 8.99, "Бекон / Шинка", listOf(rx("\\bboczek\\b"), rx("\\bszynka\\b"), rx("pol[ęe]dwica sopocka")), listOf(rx("karm"), rx("chips"))),
     OfferRule("sausage", 400.0, "g", 11.99, "Ковбаса / Сосиски", listOf(rx("kie[łl]basa"), rx("par[óo]wki"), rx("kabanos")), listOf(rx("karm"))),
     OfferRule("butter", 200.0, "g", 7.49, "Масло вершкове", listOf(rx("\\bmas[łl]o\\b")), listOf(rx("orzechow"), rx("migda[łl]"), rx("cia[łl]a"), rx("kosmet"), rx("maselnicz"))),
@@ -61,17 +84,23 @@ class LiveCatalogSync {
     OfferRule("mozzarella", 125.0, "g", 4.99, "Моцарела", listOf(rx("mozzarella")), listOf(rx("pizza"))),
     OfferRule("sour_cream", 330.0, "g", 5.99, "Сметана", listOf(rx("[śs]mietana")), listOf(rx("lod"), rx("chips"), rx("sos"))),
     OfferRule("yogurt", 400.0, "g", 5.49, "Йогурт", listOf(rx("jogurt naturalny"), rx("jogurt grecki"), rx("\\bskyr\\b")), listOf(rx("pitny"))),
-    OfferRule("potatoes", 1500.0, "g", 6.49, "Картопля", listOf(rx("\\bziemniaki\\b")), listOf(rx("chips"), rx("frytk"), rx("puree"))),
-    OfferRule("tomatoes", 4.0, "pcs", 8.99, "Помідори", listOf(rx("\\bpomidory\\b"), rx("\\bpomidor\\b")), listOf(rx("passata"), rx("koncentrat"), rx("ketchup"), rx("sos"), rx("zupa"), rx("pusz"), rx("suszon"))),
-    OfferRule("cucumber", 3.0, "pcs", 6.49, "Огірки", listOf(rx("\\bog[óo]rki\\b"), rx("\\bog[óo]rek\\b")), listOf(rx("kiszon"), rx("konserwow"), rx("korniszon"))),
+    OfferRule("potatoes", 1000.0, "g", 3.49, "Картопля", listOf(rx("\\bziemniaki\\b")), listOf(rx("chips"), rx("frytk"), rx("puree"))),
+    OfferRule("cherry_tomatoes", 250.0, "g", 5.99, "Помідори чері", listOf(rx("pomidorki"), rx("pomidory koktajlow"), rx("pomidory papryczkow")), listOf(rx("pusz"), rx("suszon"), rx("sos"))),
+    OfferRule("tomatoes", 1000.0, "g", 8.99, "Помідори", listOf(rx("\\bpomidory\\b"), rx("\\bpomidor\\b")), listOf(rx("passata"), rx("koncentrat"), rx("ketchup"), rx("sos"), rx("zupa"), rx("pusz"), rx("suszon"), rx("koktajlow"), rx("papryczkow"))),
+    OfferRule("cucumber", 1000.0, "g", 6.49, "Огірки", listOf(rx("\\bog[óo]rki\\b"), rx("\\bog[óo]rek\\b")), listOf(rx("kiszon"), rx("konserwow"), rx("korniszon"))),
     OfferRule("mushrooms", 500.0, "g", 7.49, "Печериці", listOf(rx("\\bpieczarki\\b")), listOf(rx("marynowan"), rx("sos"), rx("zupa"))),
-    OfferRule("onion", 4.0, "pcs", 4.49, "Цибуля", listOf(rx("\\bcebula\\b")), listOf(rx("chips"), rx("pra[żz]on"))),
-    OfferRule("carrot", 4.0, "pcs", 4.29, "Морква", listOf(rx("\\bmarchew")), listOf(rx("sok"), rx("nektar"))),
-    OfferRule("cabbage", 800.0, "g", 5.49, "Капуста", listOf(rx("\\bkapusta\\b")), listOf(rx("kiszon"))),
+    OfferRule("oyster_mushrooms", 400.0, "g", 9.99, "Гливи", listOf(rx("boczniak")), listOf(rx("marynowan"), rx("sos"))),
+    OfferRule("onion", 1000.0, "g", 4.49, "Цибуля", listOf(rx("\\bcebula\\b")), listOf(rx("chips"), rx("pra[żz]on"))),
+    OfferRule("carrot", 1000.0, "g", 4.29, "Морква", listOf(rx("\\bmarchew")), listOf(rx("sok"), rx("nektar"))),
+    OfferRule("cabbage", 1000.0, "g", 5.49, "Капуста", listOf(rx("\\bkapusta\\b")), listOf(rx("kiszon"))),
     OfferRule("avocado", 1.0, "pcs", 5.99, "Авокадо", listOf(rx("\\bawokado\\b")), listOf(rx("olej"), rx("krem"))),
-    OfferRule("banana", 4.0, "pcs", 6.99, "Банани", listOf(rx("\\bbanany\\b"), rx("\\bbanan\\b")), listOf(rx("sok"), rx("nektar"), rx("mus"), rx("chips"))),
-    OfferRule("apples", 5.0, "pcs", 4.99, "Яблука", listOf(rx("\\bjab[łl]ka\\b")), listOf(rx("sok"), rx("ocet"), rx("mus"))),
-    OfferRule("berries", 250.0, "g", 11.99, "Лохина / Полуниця", listOf(rx("bor[óo]wk"), rx("truskawk"), rx("malin")), listOf(rx("d[żz]em"), rx("sok"), rx("jogurt"), rx("herbat"), rx("[żz]elk"), rx("cukierk"), rx("galaretk"), rx("kisiel"), rx("syrop"))),
+    OfferRule("banana", 1000.0, "g", 6.99, "Банани", listOf(rx("\\bbanany\\b"), rx("\\bbanan\\b")), listOf(rx("sok"), rx("nektar"), rx("mus"), rx("chips"))),
+    OfferRule("apples", 1000.0, "g", 4.99, "Яблука", listOf(rx("\\bjab[łl]ka\\b")), listOf(rx("sok"), rx("ocet"), rx("mus"))),
+
+    // Fresh berries only: the word also names juices, yoghurts, jellies, ice cream, beer and cosmetics.
+    OfferRule("berries", 250.0, "g", 11.99, "Полуниця", listOf(rx("truskawk")), berryExcludes),
+    OfferRule("berries", 250.0, "g", 11.99, "Лохина", listOf(rx("bor[óo]wk")), berryExcludes),
+    OfferRule("berries", 250.0, "g", 11.99, "Малина", listOf(rx("malin")), berryExcludes),
     OfferRule("pasta", 500.0, "g", 6.49, "Макарони", listOf(rx("\\bmakaron\\b"), rx("\\bspaghetti\\b")), listOf(rx("makaronik"), rx("zupk"))),
     OfferRule("rice", 400.0, "g", 6.29, "Рис", listOf(rx("\\bry[żz]\\b")), listOf(rx("wafle"), rx("nap[óo]j"), rx("mleko"))),
     OfferRule("buckwheat", 400.0, "g", 5.99, "Гречка", listOf(rx("kasza gryczana"))),
@@ -86,7 +115,7 @@ class LiveCatalogSync {
     OfferRule("cream_cheese", 150.0, "g", 4.99, "Крем-сир", listOf(rx("serek [śs]mietankow"), rx("\\balmette\\b"), rx("\\bphiladelphia\\b"), rx("tw[óo]j smak"))),
     OfferRule("tuna_canned", 160.0, "g", 6.99, "Тунець консервований", listOf(rx("\\btu[ńn]czyk\\b")), listOf(rx("karm"), rx("kot"))),
     OfferRule("salmon_fish", 250.0, "g", 16.99, "Лосось / Риба", listOf(rx("\\b[łl]oso[śs]\\b"), rx("filet z dorsza"), rx("filet z miruny")), listOf(rx("karm"))),
-    OfferRule("beef_meat", 500.0, "g", 22.99, "Яловичина", listOf(rx("wo[łl]owin"), rx("udziec wo[łl]ow"), rx("gulaszowe wo[łl]ow")), listOf(rx("karm"), rx("mielon"))),
+    OfferRule("beef_meat", 1000.0, "g", 39.99, "Яловичина", listOf(rx("wo[łl]owin"), rx("udziec wo[łl]ow"), rx("gulaszowe wo[łl]ow")), listOf(rx("karm"), rx("mielon")) + processedMeat),
     OfferRule("soy_sauce", 150.0, "ml", 6.99, "Соєвий соус", listOf(rx("sos sojow"))),
     OfferRule("coconut_milk", 400.0, "ml", 6.49, "Кокосове молоко", listOf(rx("mleczko kokosow"), rx("mleko kokosow"))),
     OfferRule("tortilla", 6.0, "pcs", 5.99, "Тортилья", listOf(rx("\\btortill"), rx("wrapy pszenne"))),
@@ -100,8 +129,7 @@ class LiveCatalogSync {
     OfferRule("pickles", 400.0, "g", 6.49, "Квашені огірки", listOf(rx("og[óo]rki kiszon"))),
     OfferRule("sauerkraut", 500.0, "g", 4.99, "Квашена капуста", listOf(rx("kapusta kiszon"))),
     OfferRule("zurek_starter", 500.0, "ml", 3.99, "Закваска на журек", listOf(rx("zakwas na [żz]urek"), rx("[żz]urek domowy"))),
-    OfferRule("bell_pepper", 2.0, "pcs", 6.99, "Перець солодкий", listOf(rx("papryka czerwon"), rx("papryka [żz][óo][łl]t")), listOf(rx("chips"), rx("mielon"))),
-    OfferRule("broccoli", 1.0, "pcs", 5.99, "Броколі", listOf(rx("\\bbroku[łl]\\b"))),
+    OfferRule("bell_pepper", 1000.0, "g", 9.99, "Перець солодкий", listOf(rx("papryka czerwon"), rx("papryka [żz][óo][łl]t")), listOf(rx("chips"), rx("mielon"))),
     OfferRule("spinach", 200.0, "g", 5.49, "Шпинат", listOf(rx("\\bszpinak\\b"))),
     OfferRule("cream_30", 250.0, "ml", 5.99, "Вершки", listOf(rx("[śs]mietanka 30"), rx("[śs]mietanka 36"), rx("[śs]mietanka krem[óo]wk"))),
     OfferRule("walnuts", 150.0, "g", 8.99, "Горіхи", listOf(rx("orzechy w[łl]oski"), rx("orzechy nerkowc"))),
@@ -137,18 +165,67 @@ class LiveCatalogSync {
     OfferRule("whole_bean_coffee", 1000.0, "g", 34.99, "Кава в зернах", listOf(rx("kawa ziarnista"))),
     OfferRule("smoked_salmon", 100.0, "g", 15.99, "Копчений лосось", listOf(rx("[łl]oso[śs] w[ęe]dzony"))),
     OfferRule("fresh_salmon", 300.0, "g", 22.99, "Свіже філе лосося", listOf(rx("[łl]oso[śs] [śs]wie[żz]y"))),
-    OfferRule("chicken_thighs", 600.0, "g", 9.49, "Курячі стегна", listOf(rx("udka z kurczaka"))),
-    OfferRule("chicken_wings", 600.0, "g", 10.99, "Курячі крильця", listOf(rx("skrzyde[łl]ka"))),
-    OfferRule("chicken_drumsticks", 600.0, "g", 9.99, "Курячі гомілки", listOf(rx("pa[łl]ki z kurczaka"))),
-    OfferRule("pork_ribs", 600.0, "g", 16.99, "Свинячі реберця", listOf(rx("[żz]eberka wieprzow"))),
-    OfferRule("pork_neck", 500.0, "g", 15.99, "Свиняча шия", listOf(rx("kark[óo]wka wieprzow"))),
+    OfferRule("chicken_thighs", 1000.0, "g", 12.99, "Курячі стегна", listOf(rx("udka z kurczaka"), rx("udo z kurczaka")), processedMeat),
+    OfferRule("chicken_wings", 1000.0, "g", 15.99, "Курячі крильця", listOf(rx("skrzyde[łl]ka")), processedMeat),
+    OfferRule("chicken_drumsticks", 1000.0, "g", 12.99, "Курячі гомілки", listOf(rx("pa[łl]ki z kurczaka"), rx("podudzia z kurczaka")), processedMeat),
+    OfferRule("pork_ribs", 1000.0, "g", 19.99, "Свинячі реберця", listOf(rx("[żz]eberka")), processedMeat),
+    OfferRule("pork_neck", 1000.0, "g", 17.99, "Свиняча шия", listOf(rx("kark[óo]wk")), processedMeat),
     OfferRule("brie_cheese", 150.0, "g", 11.99, "Брі", listOf(rx("\\bbrie\\b"))),
     OfferRule("mascarpone", 250.0, "g", 9.99, "Маскарпоне", listOf(rx("mascarpone"))),
     OfferRule("hummus", 200.0, "g", 7.99, "Хумус", listOf(rx("hummus"))),
     OfferRule("peanut_butter", 350.0, "g", 12.99, "Арахісова паста", listOf(rx("mas[łl]o orzechowe"))),
     OfferRule("strawberry_jam", 280.0, "g", 6.49, "Джем з суниці", listOf(rx("d[żz]em truskawkow"))),
-    OfferRule("sweet_potato", 800.0, "g", 7.99, "Батат", listOf(rx("\\bbataty\\b"))),
-    OfferRule("mango_fruit", 1.0, "pcs", 7.99, "Манго", listOf(rx("\\bmango\\b")))
+    OfferRule("sweet_potato", 1000.0, "g", 9.99, "Батат", listOf(rx("\\bbataty\\b"), rx("\\bbatat\\b"))),
+    OfferRule("mango_fruit", 1.0, "pcs", 7.99, "Манго", listOf(rx("\\bmango\\b")), listOf(rx("sok"), rx("nap[óo]j"), rx("jogurt"), rx("mus"))),
+
+    // Loose fruit & vegetables priced per kilo (1 000 g) or per piece, plus the pantry and bakery
+    // basics that fill a weekly leaflet. Exclusions keep juices, jams, sweets and cleaners out.
+    OfferRule("pear", 1000.0, "g", 6.49, "Груші", listOf(rx("\\bgruszk")), listOf(rx("sok"), rx("nap[óo]j"), rx("mus"), rx("piwo"), rx("deser"))),
+    OfferRule("plum", 1000.0, "g", 7.99, "Сливи", listOf(rx("\\b[śs]liwk")), listOf(rx("suszon"), rx("powid[łl]"), rx("d[żz]em"), rx("czekolad"), rx("schab"), rx("piernicz"))),
+    OfferRule("peach", 1000.0, "g", 8.99, "Персики", listOf(rx("brzoskwin"), rx("nektarynk")), listOf(rx("sok"), rx("nektar"), rx("nap[óo]j"), rx("pusz"), rx("jogurt"), rx("serek"))),
+    OfferRule("grapes", 1000.0, "g", 12.99, "Виноград", listOf(rx("winogron")), listOf(rx("sok"), rx("olej"), rx("nap[óo]j"))),
+    OfferRule("watermelon", 1000.0, "g", 4.99, "Кавун / Диня", listOf(rx("\\barbuz\\b"), rx("\\bmelon\\b")), listOf(rx("nap[óo]j"), rx("[żz]elk"), rx("gum"))),
+    OfferRule("mandarin", 1000.0, "g", 7.99, "Мандарини", listOf(rx("mandarynk"), rx("klementynk")), listOf(rx("sok"), rx("nap[óo]j"), rx("[żz]elk"))),
+    OfferRule("orange", 1000.0, "g", 6.99, "Апельсини", listOf(rx("pomara[ńn]cz")), listOf(rx("sok"), rx("nektar"), rx("nap[óo]j"), rx("herbat"), rx("delicj"), rx("galaretk"), rx("ciast"), rx("piwo"), rx("serek"), rx("izotonik"), rx("fanta"), rx("kaczka"))),
+    OfferRule("lemon", 1000.0, "g", 7.99, "Лимони", listOf(rx("\\bcytryn")), listOf(rx("sok"), rx("nektar"), rx("nap[óo]j"), rx("herbat"), rx("galaretk"), rx("p[łl]yn"), rx("bref"), rx("frosch"), rx("izotonik"), rx("kwasek"), rx("cytrynki z"))),
+    OfferRule("lime", 1.0, "pcs", 2.49, "Лайм", listOf(rx("\\blimonk")), listOf(rx("sok"), rx("nap[óo]j"), rx("piwo"), rx("p[łl]yn"))),
+    OfferRule("grapefruit_fruit", 1.0, "pcs", 3.99, "Грейпфрут", listOf(rx("grejpfrut")), listOf(rx("sok"), rx("nap[óo]j"), rx("izotonik"))),
+    OfferRule("pomelo_fruit", 1.0, "pcs", 7.99, "Помело", listOf(rx("\\bpomelo\\b")), listOf(rx("sok"), rx("nap[óo]j"))),
+    OfferRule("pomegranate_fruit", 1.0, "pcs", 6.99, "Гранат", listOf(rx("\\bgranat(?:y)?\\b")), listOf(rx("p[łl]yn"), rx("balsam"), rx("sok"), rx("nektar"), rx("nap[óo]j"), rx("herbat"))),
+    OfferRule("persimmon_fruit", 1.0, "pcs", 4.99, "Хурма", listOf(rx("\\bkaki\\b"), rx("persymon"))),
+    OfferRule("kiwi", 1.0, "pcs", 1.99, "Ківі", listOf(rx("\\bkiwi\\b")), listOf(rx("sok"), rx("nap[óo]j"), rx("[żz]elk"))),
+    OfferRule("pineapple", 1.0, "pcs", 8.99, "Ананас", listOf(rx("\\bananas\\b")), listOf(rx("pusz"), rx("kawa[łl]k"), rx("plastr"), rx("sok"), rx("sos"))),
+    OfferRule("beetroot", 1000.0, "g", 3.99, "Буряк", listOf(rx("\\bburaki\\b"), rx("\\bburak\\b")), listOf(rx("sok"), rx("barszcz"), rx("chips"), rx("zakwas"))),
+    OfferRule("zucchini", 1000.0, "g", 7.99, "Кабачок", listOf(rx("\\bcukinia\\b"), rx("\\bcukini")), listOf(rx("mro[żz]on"))),
+    OfferRule("pumpkin", 1000.0, "g", 4.99, "Гарбуз", listOf(rx("\\bdynia\\b"), rx("\\bdyni\\b")), listOf(rx("pestk"), rx("olej"))),
+    OfferRule("ginger", 1000.0, "g", 14.99, "Імбир", listOf(rx("\\bimbir")), listOf(rx("herbat"), rx("mielon"), rx("piwo"), rx("nap[óo]j"), rx("cytrynki"))),
+    OfferRule("radish", 200.0, "g", 2.99, "Редиска", listOf(rx("rzodkiewk")), listOf(rx("sa[łl]atk"))),
+    OfferRule("corn", 400.0, "g", 4.49, "Кукурудза", listOf(rx("kukurydz")), listOf(rx("chrupk"), rx("p[łl]atk"), rx("m[ąa]k"), rx("kasz"), rx("popcorn"), rx("chips"), rx("tortill"))),
+    OfferRule("salad_mix", 150.0, "g", 5.99, "Салатний мікс", listOf(rx("mix sa[łl]at"), rx("mieszanka sa[łl]at"))),
+    OfferRule("lettuce", 1.0, "pcs", 4.49, "Салат листовий", listOf(rx("\\bsa[łl]ata\\b"), rx("sa[łl]ata lodowa"), rx("sa[łl]ata mas[łl]ana")), listOf(rx("sa[łl]atk"))),
+    OfferRule("broccoli", 1.0, "pcs", 5.99, "Броколі", listOf(rx("\\bbroku[łl]")), listOf(rx("mro[żz]on"), rx("mro[źz]n"))),
+    OfferRule("cauliflower", 1.0, "pcs", 6.99, "Цвітна капуста", listOf(rx("kalafior")), listOf(rx("mro[żz]on"), rx("mro[źz]n"))),
+    OfferRule("garlic", 1.0, "pcs", 3.49, "Часник", listOf(rx("\\bczosnek\\b")), listOf(rx("granulow"), rx("suszon"), rx("sos"), rx("majonez"), rx("ser "), rx("bagiet"))),
+    OfferRule("leek_vegetable", 1.0, "pcs", 3.49, "Порей", listOf(rx("\\bpor\\b"), rx("\\bpory\\b"))),
+    OfferRule("celeriac", 1.0, "pcs", 4.49, "Коренева селера", listOf(rx("seler korzeniow"), rx("\\bseler\\b")), listOf(rx("naciow"), rx("sok"))),
+    OfferRule("eggplant_vegetable", 1.0, "pcs", 5.49, "Баклажан", listOf(rx("bak[łl]a[żz]an")), listOf(rx("pasta"), rx("mro[żz]on"))),
+    OfferRule("asparagus_vegetable", 500.0, "g", 14.99, "Спаржа", listOf(rx("szparag")), listOf(rx("fasolk"))),
+    OfferRule("herbs", 1.0, "pcs", 2.49, "Зелень", listOf(rx("\\bkoperek\\b"), rx("szczypiorek"), rx("natka pietruszki"))),
+
+    // Pantry & bakery basics with their standard Polish pack sizes
+    OfferRule("powdered_sugar", 400.0, "g", 3.49, "Цукрова пудра", listOf(rx("cukier puder"))),
+    OfferRule("sugar", 1000.0, "g", 4.49, "Цукор", listOf(rx("cukier bia[łl]y"), rx("cukier kryszta[łl]"))),
+    OfferRule("cocoa", 150.0, "g", 6.99, "Какао", listOf(rx("\\bkakao\\b")), listOf(rx("ciast"), rx("wafel"), rx("czekolad"), rx("kulki"), rx("nap[óo]j"), rx("rogal"), rx("croissant"))),
+    OfferRule("mayo", 400.0, "g", 7.99, "Майонез", listOf(rx("\\bmajonez\\b"))),
+    OfferRule("ketchup", 450.0, "g", 6.49, "Кетчуп", listOf(rx("\\bketchup\\b"))),
+    OfferRule("mustard", 200.0, "g", 3.99, "Гірчиця", listOf(rx("\\bmusztarda\\b"))),
+    OfferRule("honey", 400.0, "g", 16.99, "Мед", listOf(rx("\\bmi[óo]d\\b")), listOf(rx("pitny"), rx("herbat"), rx("orzeszk"), rx("chleb"))),
+    OfferRule("salt", 1000.0, "g", 2.49, "Сіль", listOf(rx("s[óo]l kuchenna"), rx("s[óo]l warzona"), rx("s[óo]l morska")), listOf(rx("zmywark"), rx("k[ąa]piel"))),
+    OfferRule("breadcrumbs", 400.0, "g", 3.99, "Панірувальні сухарі", listOf(rx("bu[łl]ka tarta"))),
+    OfferRule("bread", 500.0, "g", 4.99, "Хліб", listOf(rx("\\bchleb\\b"), rx("tost mas[łl]any"), rx("tost pszenny")), listOf(rx("kwas"), rx("pieczywo chrupk"))),
+    OfferRule("rolls", 1.0, "pcs", 0.99, "Булочки", listOf(rx("\\bkajzerk"), rx("bu[łl]ka pszenna"), rx("bu[łl]ka pozna[ńn]ska"), rx("bu[łl]ka poranna"))),
+    OfferRule("croissant", 1.0, "pcs", 3.49, "Круасан", listOf(rx("\\bcroissant"), rx("\\brogalik"))),
+    OfferRule("baguette", 1.0, "pcs", 2.99, "Багет", listOf(rx("\\bbagietk")))
   )
 
   private val windowOffersRx = Regex("""window\.offers\s*=\s*(\[[^\r\n]*\])""")
@@ -341,8 +418,10 @@ class LiveCatalogSync {
       }.awaitAll()
     }
 
-    val seen = HashSet<String>()
-    val promos = ArrayList<StorePromo>()
+    // One product per store, keyed by its name alone. The same item appears in several leaflets, often
+    // once without a price ("Majonez dekoracyjny Winiary" at 0) and once with it (9,97 zł) — always keep
+    // the priced copy, and the cheapest one when several are priced.
+    val byName = LinkedHashMap<String, StorePromo>()
     for (offers in offersPerLeaflet) {
       val keep = GroceryClassifier.selectGroceries(offers.map { it.name })
       offers.forEachIndexed { i, offer ->
@@ -351,13 +430,16 @@ class LiveCatalogSync {
         if (offer.start != null && offer.start.isAfter(now.plusDays(UPCOMING_DAYS))) return@forEachIndexed
         // Price 0 = Blix lists the deal without a price (multi-buy etc.); it's still a promotion, so keep it.
         if (offer.priceGrosze < 0.0 || offer.priceGrosze > MAX_PRICE_GROSZE) return@forEachIndexed
-        // The same product is often in two leaflets (e.g. "Od czwartku" and its counter-service variant).
-        val dedupeKey = GroceryClassifier.normalize(offer.name) + "|" + offer.priceGrosze.roundToInt()
-        if (!seen.add(dedupeKey)) return@forEachIndexed
-        promos.add(toStorePromo(storeId, offer, dedupeKey, now))
+        val key = GroceryClassifier.normalize(offer.name)
+        val candidate = toStorePromo(storeId, offer, key + "|" + offer.priceGrosze.roundToInt(), now)
+        val existing = byName[key]
+        val better = existing == null ||
+          (candidate.promoPrice > 0.0 && existing.promoPrice <= 0.0) ||
+          (candidate.promoPrice > 0.0 && existing.promoPrice > 0.0 && candidate.promoPrice < existing.promoPrice)
+        if (better) byName[key] = candidate
       }
     }
-    return promos
+    return byName.values.toList()
   }
 
   private fun findCurrentLeaflets(storeId: String, storeHtml: String, now: LocalDateTime): List<LeafletRef> {
@@ -463,6 +545,40 @@ class LiveCatalogSync {
     return null
   }
 
+  private val per100gRx = Regex("""\bza\s*100\s*g\b|/\s*100\s*g\b""", RegexOption.IGNORE_CASE)
+  private val perKgRx = Regex("""\bna\s+wag[ęe]\b|\bza\s*1?\s*kg\b|/\s*kg\b""", RegexOption.IGNORE_CASE)
+
+  /**
+   * Pack size for counter products whose name carries no "500 g": "Schab … 9,99 zł/kg" is one
+   * kilogram, "… za 100 g" is a deli portion. A meat/fish/cheese offer under ~6,50 zł with no size
+   * at all is a 100 g counter price too — nobody sells a kilo of ham for 4 zł.
+   */
+  private fun weighedPackSize(name: String, rule: OfferRule?, promoPrice: Double): Pair<Double, String>? = when {
+    per100gRx.containsMatchIn(name) -> 100.0 to "g"
+    perKgRx.containsMatchIn(name) -> 1000.0 to "g"
+    rule != null && rule.ingredientId in COUNTER_PRICED_IDS && promoPrice in 0.01..6.49 -> 100.0 to "g"
+    else -> null
+  }
+
+  /** The catalog ingredient and real pack size behind a leaflet title. */
+  internal data class OfferResolution(
+    val ingredientId: String,
+    val packQty: Double,
+    val unitCode: String
+  )
+
+  /** How a leaflet row is read: which ingredient it is and how much product one price buys. */
+  internal fun resolveOffer(name: String, promoPrice: Double = 0.0): OfferResolution {
+    val rule = matchRule(name)
+    val pack = GroceryClassifier.parsePackSize(name)
+    val weighed = if (pack == null) weighedPackSize(name, rule, promoPrice) else null
+    return OfferResolution(
+      ingredientId = rule?.ingredientId.orEmpty(),
+      packQty = pack?.qty ?: weighed?.first ?: rule?.packQty ?: 1.0,
+      unitCode = pack?.unitCode ?: weighed?.second ?: rule?.unitCode ?: "pcs"
+    )
+  }
+
   private fun toStorePromo(storeId: String, offer: RawOffer, dedupeKey: String, now: LocalDateTime): StorePromo {
     val rule = matchRule(offer.name)
     val multiBuy = parseMultiBuyHints(offer.name)
@@ -491,7 +607,7 @@ class LiveCatalogSync {
       else -> "Gazetka tygodnia"
     }
 
-    val pack = GroceryClassifier.parsePackSize(offer.name)
+    val resolved = resolveOffer(offer.name, promoPrice)
     val crc = CRC32().apply { update(dedupeKey.toByteArray()) }.value.toString(16)
 
     return StorePromo(
@@ -501,8 +617,8 @@ class LiveCatalogSync {
       ingredientId = rule?.ingredientId.orEmpty(),
       productTitlePl = fullPl.take(80),
       productTitleUk = if (rule != null) "${rule.ukPrefix} · ${offer.name.take(36)}" else fullPl.take(80),
-      packQty = pack?.qty ?: rule?.packQty ?: 1.0,
-      packUnitCode = pack?.unitCode ?: rule?.unitCode ?: "pcs",
+      packQty = resolved.packQty,
+      packUnitCode = resolved.unitCode,
       promoPrice = promoPrice,
       regularPrice = regularPrice,
       discountPercent = discountPct.coerceIn(0, 90),
@@ -521,12 +637,20 @@ class LiveCatalogSync {
     const val BAKED_SERVER_URL = "https://menu-spizarnia.vercel.app"
 
     /** Bumped when the promo feed changes shape, so cached promos from an older app version are refetched. */
-    const val PROMO_FEED_FORMAT = "all-groceries-v3-multibuy"
+    const val PROMO_FEED_FORMAT = "all-groceries-v4-weighed-produce"
 
     /** Leaflets starting within this many days are included (labelled "Od dd.MM"). */
     private const val UPCOMING_DAYS = 3L
     private const val MAX_LEAFLETS_PER_STORE = 20
     private const val MAX_PRICE_GROSZE = 50_000.0
+
+    /** Ingredients a Polish counter prices per 100 g when the leaflet shows a small number. */
+    private val COUNTER_PRICED_IDS = setOf(
+      "pork_loin", "pork_neck", "pork_shoulder", "pork_ribs", "pork_knuckle", "beef_meat",
+      "veal_meat", "minced_meat", "bacon_ham", "sausage", "chicken_fillet", "chicken_thighs",
+      "chicken_wings", "chicken_drumsticks", "whole_chicken", "turkey_breast_fillet",
+      "salmon_fish", "smoked_salmon", "fresh_salmon", "hard_cheese", "parmesan", "cheddar"
+    )
 
     /** Below this many promos across all stores, the server feed is just curated defaults, not a live scrape. */
     private const val MIN_RICH_SERVER_FEED_SIZE = 30

@@ -365,7 +365,7 @@ class OpenFoodFactsRepository(
   fun searchBundledProductsByQuery(query: String, limit: Int = 24): List<EanProductResult> {
     val groups = ProductSearchEngine.polishStemGroups(query)
     if (groups.isEmpty()) return emptyList()
-    return searchBundledByGroups(groups, limit)
+    return searchBundledByGroups(groups, limit, ProductSearchEngine.latinTypedStems(query))
   }
 
   fun searchBundledProducts(polishOrLatinTokens: List<String>, limit: Int = 24): List<EanProductResult> {
@@ -374,7 +374,8 @@ class OpenFoodFactsRepository(
       .distinct()
       .take(6)
     if (stems.isEmpty()) return emptyList()
-    return searchBundledByGroups(stems.map { listOf(it) }, limit)
+    // These tokens come from Latin/Polish text the caller already has, so brands are fair game.
+    return searchBundledByGroups(stems.map { listOf(it) }, limit, stems.toSet())
   }
 
   private fun likePatternsForStem(stem: String): Set<String> {
@@ -391,7 +392,16 @@ class OpenFoodFactsRepository(
     }
   }
 
-  private fun searchBundledByGroups(groups: List<List<String>>, limit: Int): List<EanProductResult> {
+  /**
+   * [brandStems] are the stems that may also match the `brand` column. Stems auto-translated from
+   * Ukrainian are deliberately excluded: "молоко" becomes "mleko", which is a prefix of the brand
+   * "Mlekovita" and would otherwise turn a milk search into a Skyr/cheese search.
+   */
+  private fun searchBundledByGroups(
+    groups: List<List<String>>,
+    limit: Int,
+    brandStems: Set<String>
+  ): List<EanProductResult> {
     val trimmedGroups = groups.take(4).map { it.take(4) }.filter { it.isNotEmpty() }
     if (trimmedGroups.isEmpty()) return emptyList()
     val db = ensureBundledDb() ?: return emptyList()
@@ -405,8 +415,10 @@ class OpenFoodFactsRepository(
           for (pat in likePatternsForStem(stem)) {
             sub.add("name_pl LIKE ? ESCAPE '\\'")
             args.add("%$pat%")
-            sub.add("brand LIKE ? ESCAPE '\\'")
-            args.add("%$pat%")
+            if (stem in brandStems) {
+              sub.add("brand LIKE ? ESCAPE '\\'")
+              args.add("%$pat%")
+            }
           }
         }
         "(${sub.joinToString(" OR ")})"
@@ -448,8 +460,7 @@ class OpenFoodFactsRepository(
     if (rows.isEmpty()) return emptyList()
 
     val scored = rows.mapNotNull { row ->
-      val folded = ProductSearchEngine.foldDiacritics("${row.namePl} ${row.brand}")
-      val groupHits = trimmedGroups.count { grp -> grp.any { folded.contains(it) } }
+      val groupHits = countGroupHits(row.namePl, row.brand, trimmedGroups, brandStems)
       if (groupHits == 0) null else row to groupHits
     }.sortedWith(
       compareByDescending<Pair<BundledRow, Int>> { it.second }
@@ -553,12 +564,42 @@ class OpenFoodFactsRepository(
   private val json = Json { ignoreUnknownKeys = true }
 
   companion object {
+
+    /**
+     * How many of the typed words a bundled row satisfies. A stem matches the product name always,
+     * and the brand only when the user typed it in Latin letters: "молоко" translates to the stem
+     * "mleko", which is a prefix of the brand "Mlekovita" and must not turn a milk search into a
+     * Skyr search.
+     */
+    fun countGroupHits(
+      namePl: String,
+      brand: String,
+      groups: List<List<String>>,
+      brandStems: Set<String>
+    ): Int {
+      val foldedName = ProductSearchEngine.foldDiacritics(namePl)
+      val foldedBrand = ProductSearchEngine.foldDiacritics(brand)
+      return groups.count { group ->
+        group.any { stem ->
+          foldedName.contains(stem) || (stem in brandStems && foldedBrand.contains(stem))
+        }
+      }
+    }
+
+    /** Whether a bundled row is a search hit at all for [query] (every typed word must land). */
+    fun matchesQuery(namePl: String, brand: String, query: String): Boolean {
+      val groups = ProductSearchEngine.polishStemGroups(query).take(4).map { it.take(4) }
+      if (groups.isEmpty()) return false
+      return countGroupHits(namePl, brand, groups, ProductSearchEngine.latinTypedStems(query)) > 0
+    }
+
     const val ASSET_DB_NAME = "off_poland_ean.db"
     // Bump when the bundled extract is rebuilt so devices replace their copy
     private const val LOCAL_DB_FILENAME = "off_poland_ean_v4.db"
     private const val CATEGORY_MAP_ASSET = "off_category_map.json"
     private const val STRICT_NAME_MATCH = 0.85
-    private const val ONLINE_IMAGE_BATCH = 8
+    /** One screenful of the catalog grid: covers every visible tile in a single OFF call. */
+    private const val ONLINE_IMAGE_BATCH = 24
     private const val IMAGE_TIMEOUT_MS = 3500
 
     /** See [ProductSearchEngine.buildOffImageUrl]; kept here because callers reach for the repository. */

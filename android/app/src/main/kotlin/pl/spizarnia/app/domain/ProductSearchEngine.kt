@@ -123,7 +123,8 @@ object ProductSearchEngine {
    */
   private val uaToPlStems: List<Pair<String, List<String>>> = listOf(
     // Dairy & eggs
-    "молок" to listOf("mlek"),
+    // "mlek" would also pull in the brand Mlekovita and "czekolada mleczna"; milk is "mleko"/"mleka".
+    "молок" to listOf("mleko", "mleka"),
     "молоч" to listOf("mlecz", "nabial"),
     "масл" to listOf("maslo", "masla"),
     "вершков" to listOf("smietank", "kremow"),
@@ -400,6 +401,15 @@ object ProductSearchEngine {
       group.filter { stem -> stem.length >= 2 && stem.all { ch -> ch in 'a'..'z' || ch.isDigit() } }
     }.filter { it.isNotEmpty() }
   }
+
+  /**
+   * The words the user actually typed in Latin letters. Only these may be matched against a product
+   * *brand*: an auto-translated stem must not, or "молоко" → "mleko" would find every Mlekovita item.
+   */
+  fun latinTypedStems(query: String): Set<String> =
+    significantWords(query)
+      .filter { w -> w.length >= 2 && w.all { ch -> ch in 'a'..'z' || ch.isDigit() } }
+      .toSet()
 
   private fun stemsPerWord(query: String): Pair<List<String>, List<List<String>>> {
     val words = significantWords(query)

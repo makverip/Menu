@@ -100,9 +100,13 @@ fun ScannerScreen(
   ) { uri: Uri? ->
     if (uri != null) {
       scope.launch {
+        // The spinner starts the instant a picture is picked — decoding a 12 MP photo is not free.
+        vm.setScannerBusy(true)
         val maxDim = if (mode == ScannerMode.RECEIPT) 2200 else 1280
         val bmp = BitmapLoader.decodeOrientedBitmap(context, uri, maxDimPx = maxDim)
-        if (bmp != null) {
+        if (bmp == null) {
+          vm.setScannerBusy(false)
+        } else {
           when (mode) {
             ScannerMode.RECEIPT -> vm.processReceiptBitmap(bmp)
             ScannerMode.BARCODE -> vm.processBarcodeBitmap(bmp)

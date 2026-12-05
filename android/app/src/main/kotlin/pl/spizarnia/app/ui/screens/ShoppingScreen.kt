@@ -705,8 +705,18 @@ private fun SwipeableShoppingRow(
   val visualKey = remember(item.ingredientId, item.namePl, item.nameUk, item.aisleId) {
     ProductVisuals.resolveKey(item.ingredientId, item.namePl, item.nameUk, item.aisle)
   }
+  // "Молоко 1 л · Mleko UHT Łaciate 3,2%": the short half is the row title, the Polish shelf name
+  // belongs on the detail line below it.
+  val fullName = item.displayName(lang)
+  val shortName = remember(fullName) { fullName.substringBefore(" · ").trim().ifBlank { fullName } }
+  val detailName = remember(fullName) {
+    if (fullName.contains(" · ")) fullName.substringAfter(" · ").trim() else ""
+  }
   val promoTitle = promo?.productTitle(lang).orEmpty()
-  val showPromoSubtitle = promoTitle.isNotBlank() && promoTitle != item.displayName(lang)
+  val subtitleText = when {
+    promoTitle.isNotBlank() && promoTitle != fullName && promoTitle != shortName -> promoTitle
+    else -> detailName
+  }
 
   val rowHeight = when {
     nudge != null -> if (largeTouch) 100.dp else 94.dp
@@ -723,10 +733,12 @@ private fun SwipeableShoppingRow(
   val deleteBg = lerp(Color(0xFF2B1216), Color(0xFFD63B4B), progress)
   val deleteFg = lerp(Color(0xFFFF7A88), PureWhite, progress)
 
+  // The row grows with its content — three lines or a nudge chip must never be clipped — but keeps
+  // the comfortable tap height as a floor.
   Box(
     modifier = Modifier
       .fillMaxWidth()
-      .height(rowHeight)
+      .defaultMinSize(minHeight = rowHeight)
       .onSizeChanged { rowWidthPx = it.width.toFloat() }
       .clip(RoundedCornerShape(12.dp))
   ) {
@@ -763,7 +775,7 @@ private fun SwipeableShoppingRow(
 
     Row(
       modifier = Modifier
-        .matchParentSize()
+        .fillMaxWidth()
         .offset { IntOffset(offsetX.value.roundToInt(), 0) }
         .background(BgPrimary)
         .pointerInput(item.id) {
@@ -826,14 +838,13 @@ private fun SwipeableShoppingRow(
       Column(
         modifier = Modifier
           .weight(1f)
-          .fillMaxHeight()
           .clickable(onClick = onOpenEdit)
-          .padding(vertical = 8.dp),
-        verticalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterVertically)
+          .padding(vertical = 10.dp),
+        verticalArrangement = Arrangement.spacedBy(3.dp)
       ) {
         // Always what the user added — the promo wording goes on the line below.
         Text(
-          text = item.displayName(lang),
+          text = shortName,
           fontFamily = InterFamily,
           fontSize = if (largeTouch) 16.5.sp else 15.sp,
           fontWeight = FontWeight.Medium,
@@ -843,9 +854,10 @@ private fun SwipeableShoppingRow(
           overflow = TextOverflow.Ellipsis
         )
 
+        // Line 2 is only ever "[logo] Shop · 1 кг", so it can safely ellipsise.
         Row(
           verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(6.dp)
+          horizontalArrangement = Arrangement.spacedBy(5.dp)
         ) {
           if (assignedStore != null) {
             StoreLogoTile(
@@ -855,36 +867,43 @@ private fun SwipeableShoppingRow(
               padding = 2.dp,
               isCircular = true
             )
-            Text(
-              text = assignedStore.name,
-              fontFamily = InterFamily,
-              fontSize = 11.5.sp,
-              fontWeight = FontWeight.SemiBold,
-              color = TextSecondary,
-              maxLines = 1
-            )
           }
           Text(
-            text = KitchenEngine.formatQty(item.buyPackQty, item.buyPackUnit, lang),
-            fontFamily = InterFamily,
-            fontSize = 12.sp,
-            color = TextSecondary,
-            maxLines = 1
-          )
-          if (badge.isNotBlank()) {
-            PromoBadgeChip(text = badge, compact = true)
-          }
-        }
-
-        if (showPromoSubtitle) {
-          Text(
-            text = promoTitle,
+            text = listOfNotNull(
+              assignedStore?.name,
+              KitchenEngine.formatQty(item.buyPackQty, item.buyPackUnit, lang)
+            ).joinToString(" · "),
             fontFamily = InterFamily,
             fontSize = 11.5.sp,
-            color = TextTertiary,
+            fontWeight = FontWeight.Medium,
+            color = TextSecondary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis
           )
+        }
+
+        // Line 3 gives the badge its own uncompressed slot: squeezed between the thumb and the
+        // stepper it used to collapse into an 8 dp white sliver, hiding "−37%" / "2+2 GRATIS".
+        if (badge.isNotBlank() || subtitleText.isNotBlank()) {
+          Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(6.dp)
+          ) {
+            if (badge.isNotBlank()) {
+              PromoBadgeChip(text = badge, compact = true)
+            }
+            if (subtitleText.isNotBlank()) {
+              Text(
+                text = subtitleText,
+                fontFamily = InterFamily,
+                fontSize = 11.5.sp,
+                color = TextTertiary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+                modifier = Modifier.weight(1f)
+              )
+            }
+          }
         }
 
         if (nudge != null) {
@@ -919,7 +938,19 @@ private fun SwipeableShoppingRow(
           onDecrement = onDecrement,
           onLabelTap = onOpenEdit
         )
-        if (estPrice > 0.0) {
+        // A leaflet item with no printed price: never pass a generic shelf estimate off as the
+        // discount the shop promised.
+        val isUnpricedPromo = promo != null && !promo.hasPrice && !promo.isMultiBuy
+        if (isUnpricedPromo) {
+          Text(
+            text = if (estPrice > 0.0) "~${KitchenEngine.formatPln(estPrice)}" else str.priceInLeaflet,
+            fontFamily = if (estPrice > 0.0) ManropeFamily else InterFamily,
+            fontSize = if (estPrice > 0.0) 13.5.sp else 11.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = if (estPrice > 0.0) TextSecondary else SoftGreenText,
+            maxLines = 1
+          )
+        } else if (estPrice > 0.0) {
           Text(
             text = KitchenEngine.formatPln(estPrice),
             fontFamily = ManropeFamily,

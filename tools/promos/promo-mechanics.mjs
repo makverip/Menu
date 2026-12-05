@@ -281,17 +281,24 @@ export function parsePackSize(productName) {
 // classify()/selectGroceries() keeps them — matching the Android app's LiveCatalogSync.
 // ---------------------------------------------------------------------------
 
+// Deli/cold-cut & cooked-meat terms that must NOT match raw-meat matchers (e.g. "Schab pieczony" is
+// a ready-to-eat roast, not raw pork loin on promo).
+const DELI_EXCLUDE_RX = /pieczon|w[ęe]dzon|plastr|w[ęe]dlin|kabanos|par[óo]w|kie[łl]bas/i;
+
 export const INGREDIENT_MATCHERS = [
   // meat & poultry
-  { id: 'chicken_fillet', packQty: 500, unit: 'g', refPrice: 13.49, nameUk: 'Куряче філе', include: [/filet z piersi/i, /pier[śs] z kurczaka/i, /mi[ęe]so z piersi kurczaka/i], exclude: [/karm/i, /pies/i, /kot/i, /zupk/i] },
-  { id: 'chicken_wings', packQty: 500, unit: 'g', refPrice: 10.99, nameUk: "Крильця курячі", include: [/skrzyd[łl]k[ao]/i, /skrzyd[łl]a z kurczaka/i], exclude: [/karm/i] },
-  { id: 'chicken_drumsticks', packQty: 500, unit: 'g', refPrice: 9.99, nameUk: 'Гомілка куряча', include: [/podudzi/i], exclude: [/karm/i] },
-  { id: 'whole_chicken', packQty: 1500, unit: 'g', refPrice: 15.99, nameUk: 'Курка ціла', include: [/kurczak(?: cal| grillow| z rusztu)/i, /\bkurczak\b/i], exclude: [/filet/i, /piers/i, /karm/i, /zupk/i] },
-  { id: 'turkey_breast_fillet', packQty: 500, unit: 'g', refPrice: 15.99, nameUk: 'Індичка', include: [/\bindyk/i, /z indyka/i], exclude: [/karm/i] },
+  { id: 'chicken_fillet', packQty: 1000, unit: 'g', refPrice: 13.49, nameUk: 'Куряче філе', include: [/filet z piersi/i, /pier[śs] z kurczaka/i, /mi[ęe]so z piersi kurczaka/i], exclude: [/karm/i, /pies/i, /kot/i, /zupk/i, DELI_EXCLUDE_RX] },
+  { id: 'chicken_wings', packQty: 1000, unit: 'g', refPrice: 10.99, nameUk: "Крильця курячі", include: [/skrzyd[łl]k[ao]/i, /skrzyd[łl]a z kurczaka/i], exclude: [/karm/i, DELI_EXCLUDE_RX] },
+  { id: 'chicken_drumsticks', packQty: 1000, unit: 'g', refPrice: 9.99, nameUk: 'Гомілка куряча', include: [/podudzi/i], exclude: [/karm/i, DELI_EXCLUDE_RX] },
+  { id: 'whole_chicken', packQty: 1000, unit: 'g', refPrice: 15.99, nameUk: 'Курка ціла', include: [/kurczak(?: cal| grillow| z rusztu)/i, /\bkurczak\b/i], exclude: [/filet/i, /piers/i, /karm/i, /zupk/i, DELI_EXCLUDE_RX] },
+  { id: 'turkey_breast_fillet', packQty: 1000, unit: 'g', refPrice: 15.99, nameUk: 'Індичка', include: [/\bindyk/i, /z indyka/i], exclude: [/karm/i, DELI_EXCLUDE_RX] },
   { id: 'minced_meat', packQty: 500, unit: 'g', refPrice: 12.49, nameUk: "Фарш м'ясний", include: [/mi[ęe]so mielone/i, /mielon[ae] z [łl]opatki/i, /mielon[ae] wieprzow/i], exclude: [/karm/i] },
-  { id: 'pork_loin', packQty: 500, unit: 'g', refPrice: 14.99, nameUk: 'Свинина свіжа', include: [/schab wieprzow/i, /[łl]opatka wieprzow/i, /kark[óo]wka wieprzow/i], exclude: [/karm/i] },
-  { id: 'beef_meat', packQty: 500, unit: 'g', refPrice: 22.99, nameUk: 'Яловичина', include: [/wo[łl]owin/i, /udziec wo[łl]ow/i, /gulaszow[ae] wo[łl]ow/i], exclude: [/karm/i, /mielon/i] },
-  { id: 'veal_meat', packQty: 500, unit: 'g', refPrice: 24.99, nameUk: 'Телятина', include: [/ciel[ęe]cin/i], exclude: [/karm/i] },
+  { id: 'pork_loin', packQty: 1000, unit: 'g', refPrice: 14.99, nameUk: 'Свинина свіжа', include: [/schab wieprzow/i], exclude: [/karm/i, DELI_EXCLUDE_RX] },
+  { id: 'pork_neck', packQty: 1000, unit: 'g', refPrice: 15.99, nameUk: 'Свиняча шия', include: [/kark[óo]wka wieprzow/i], exclude: [/karm/i, DELI_EXCLUDE_RX] },
+  { id: 'pork_shoulder', packQty: 1000, unit: 'g', refPrice: 13.99, nameUk: 'Свиняча лопатка', include: [/[łl]opatka wieprzow/i], exclude: [/karm/i, DELI_EXCLUDE_RX] },
+  { id: 'pork_ribs', packQty: 1000, unit: 'g', refPrice: 16.99, nameUk: 'Свинячі реберця', include: [/[żz]eberka wieprzow/i], exclude: [/karm/i, DELI_EXCLUDE_RX] },
+  { id: 'beef_meat', packQty: 1000, unit: 'g', refPrice: 22.99, nameUk: 'Яловичина', include: [/wo[łl]owin/i, /udziec wo[łl]ow/i, /gulaszow[ae] wo[łl]ow/i], exclude: [/karm/i, /mielon/i, DELI_EXCLUDE_RX] },
+  { id: 'veal_meat', packQty: 1000, unit: 'g', refPrice: 24.99, nameUk: 'Телятина', include: [/ciel[ęe]cin/i], exclude: [/karm/i, DELI_EXCLUDE_RX] },
   { id: 'bacon_ham', packQty: 200, unit: 'g', refPrice: 8.99, nameUk: 'Шинка / Бекон', include: [/boczek/i, /szynka/i, /pol[ęe]dwica sopocka/i], exclude: [/karm/i, /chips/i] },
   { id: 'pork_ham_cooked', packQty: 150, unit: 'g', refPrice: 7.49, nameUk: 'Шинка в нарізці', include: [/szynka w plastrach/i, /szynka plastry/i], exclude: [/karm/i] },
   { id: 'sausage', packQty: 400, unit: 'g', refPrice: 11.99, nameUk: 'Ковбаски / Сосиски', include: [/kie[łl]basa/i, /par[óo]wki/i, /kabanos/i], exclude: [/karm/i] },
@@ -320,36 +327,53 @@ export const INGREDIENT_MATCHERS = [
   { id: 'parmesan', packQty: 150, unit: 'g', refPrice: 11.99, nameUk: 'Пармезан', include: [/parmigiano/i, /parmezan/i, /grana padano/i], exclude: [] },
   { id: 'feta_cheese', packQty: 200, unit: 'g', refPrice: 6.49, nameUk: 'Сир фета', include: [/ser feta/i, /ser sa[łl]atkow/i], exclude: [] },
   { id: 'cream_cheese', packQty: 150, unit: 'g', refPrice: 4.99, nameUk: 'Крем-сир', include: [/serek [śs]mietankow/i, /\balmette\b/i, /\bphiladelphia\b/i], exclude: [] },
+  { id: 'mascarpone', packQty: 250, unit: 'g', refPrice: 9.99, nameUk: 'Маскарпоне', include: [/mascarpone/i], exclude: [/ciast/i] },
   { id: 'sour_cream', packQty: 330, unit: 'g', refPrice: 5.99, nameUk: 'Сметана', include: [/[śs]mietana\s*1[28]%/i, /[śs]mietana/i], exclude: [/lod/i, /chips/i, /sos/i] },
   { id: 'cream_30', packQty: 250, unit: 'ml', refPrice: 5.99, nameUk: 'Вершки 30%', include: [/[śs]mietanka 30/i, /[śs]mietanka 36/i, /[śs]mietanka krem[óo]wk/i], exclude: [] },
   { id: 'yogurt', packQty: 400, unit: 'g', refPrice: 5.49, nameUk: 'Йогурт натуральний', include: [/jogurt naturalny/i, /jogurt grecki/i, /skyr/i], exclude: [/pitny/i] },
   // vegetables
-  { id: 'potatoes', packQty: 1500, unit: 'g', refPrice: 6.49, nameUk: 'Картопля', include: [/\bziemniaki\b/i], exclude: [/chips/i, /frytk/i, /puree/i] },
-  { id: 'tomatoes', packQty: 4, unit: 'pcs', refPrice: 8.99, nameUk: 'Помідори свіжі', include: [/\bpomidory\b/i, /\bpomidor\b/i], exclude: [/passata/i, /koncentrat/i, /ketchup/i, /sos/i, /zupa/i, /pusz/i, /suszon/i] },
+  { id: 'potatoes', packQty: 1000, unit: 'g', refPrice: 6.49, nameUk: 'Картопля', include: [/\bziemniaki\b/i], exclude: [/chips/i, /frytk/i, /puree/i] },
+  { id: 'tomatoes', packQty: 1000, unit: 'g', refPrice: 8.99, nameUk: 'Помідори свіжі', include: [/\bpomidory\b/i, /\bpomidor\b/i], exclude: [/passata/i, /koncentrat/i, /ketchup/i, /sos/i, /zupa/i, /pusz/i, /suszon/i] },
   { id: 'cherry_tomatoes', packQty: 250, unit: 'g', refPrice: 7.99, nameUk: 'Помідори чері', include: [/pomidor(?:y|ki) koktajlow/i, /pomidorki cherry/i], exclude: [] },
-  { id: 'cucumber', packQty: 3, unit: 'pcs', refPrice: 6.49, nameUk: 'Огірки свіжі', include: [/\bog[óo]rki\b/i, /\bog[óo]rek\b/i], exclude: [/kiszon/i, /konserwow/i, /korniszon/i] },
+  { id: 'cucumber', packQty: 1000, unit: 'g', refPrice: 6.49, nameUk: 'Огірки свіжі', include: [/\bog[óo]rki\b/i, /\bog[óo]rek\b/i], exclude: [/kiszon/i, /konserwow/i, /korniszon/i] },
   { id: 'mushrooms', packQty: 500, unit: 'g', refPrice: 7.49, nameUk: 'Печериці свіжі', include: [/\bpieczarki\b/i], exclude: [/marynowan/i, /sos/i, /zupa/i] },
-  { id: 'onion', packQty: 4, unit: 'pcs', refPrice: 4.49, nameUk: 'Цибуля', include: [/\bcebula\b/i], exclude: [/chips/i, /pra[żz]on/i] },
-  { id: 'garlic', packQty: 3, unit: 'pcs', refPrice: 3.49, nameUk: 'Часник', include: [/\bczosnek\b/i], exclude: [/sos/i, /granulowan/i] },
-  { id: 'carrot', packQty: 4, unit: 'pcs', refPrice: 4.29, nameUk: 'Морква', include: [/\bmarchew/i], exclude: [/sok/i, /nektar/i] },
-  { id: 'cabbage', packQty: 800, unit: 'g', refPrice: 5.49, nameUk: 'Капуста свіжа', include: [/\bkapusta\b/i], exclude: [/kiszon/i] },
-  { id: 'broccoli', packQty: 400, unit: 'g', refPrice: 6.99, nameUk: 'Броколі', include: [/\bbroku[łl]\b/i], exclude: [] },
-  { id: 'cauliflower', packQty: 800, unit: 'g', refPrice: 6.49, nameUk: 'Цвітна капуста', include: [/kalafior/i], exclude: [] },
-  { id: 'bell_pepper', packQty: 2, unit: 'pcs', refPrice: 6.99, nameUk: 'Перець солодкий', include: [/papryka czerwon/i, /papryka [żz][óo][łl]t/i], exclude: [/chips/i, /mielon/i] },
+  { id: 'onion', packQty: 1000, unit: 'g', refPrice: 4.49, nameUk: 'Цибуля', include: [/\bcebula\b/i], exclude: [/chips/i, /pra[żz]on/i] },
+  { id: 'garlic', packQty: 1, unit: 'pcs', refPrice: 3.49, nameUk: 'Часник', include: [/\bczosnek\b/i], exclude: [/sos/i, /granulowan/i] },
+  { id: 'carrot', packQty: 1000, unit: 'g', refPrice: 4.29, nameUk: 'Морква', include: [/\bmarchew/i], exclude: [/sok/i, /nektar/i] },
+  { id: 'cabbage', packQty: 1000, unit: 'g', refPrice: 5.49, nameUk: 'Капуста свіжа', include: [/\bkapusta\b/i], exclude: [/kiszon/i] },
+  { id: 'broccoli', packQty: 1, unit: 'pcs', refPrice: 6.99, nameUk: 'Броколі', include: [/\bbroku[łl]\b/i], exclude: [] },
+  { id: 'cauliflower', packQty: 1, unit: 'pcs', refPrice: 6.49, nameUk: 'Цвітна капуста', include: [/kalafior/i], exclude: [] },
+  { id: 'bell_pepper', packQty: 1000, unit: 'g', refPrice: 6.99, nameUk: 'Перець солодкий', include: [/papryka czerwon/i, /papryka [żz][óo][łl]t/i], exclude: [/chips/i, /mielon/i] },
   { id: 'spinach', packQty: 200, unit: 'g', refPrice: 5.49, nameUk: 'Шпинат', include: [/\bszpinak\b/i], exclude: [] },
   { id: 'lettuce', packQty: 1, unit: 'pcs', refPrice: 4.49, nameUk: 'Салат', include: [/sa[łl]ata/i], exclude: [/surowk/i] },
   { id: 'beetroot', packQty: 1000, unit: 'g', refPrice: 4.99, nameUk: 'Буряк', include: [/\bburak/i], exclude: [/kiszon/i] },
+  { id: 'zucchini', packQty: 1000, unit: 'g', refPrice: 5.49, nameUk: 'Кабачок / Цукіні', include: [/\bcukini/i, /\bkabaczek/i], exclude: [] },
+  { id: 'pumpkin', packQty: 1000, unit: 'g', refPrice: 5.99, nameUk: 'Гарбуз', include: [/\bdyni[a-z]*\b/i], exclude: [] },
+  { id: 'ginger', packQty: 1000, unit: 'g', refPrice: 3.99, nameUk: 'Імбир', include: [/\bimbir/i], exclude: [/herbat/i, /piernicz/i] },
+  { id: 'sweet_potato', packQty: 1000, unit: 'g', refPrice: 7.99, nameUk: 'Батат', include: [/\bbataty?\b/i], exclude: [] },
+  { id: 'leek_vegetable', packQty: 1, unit: 'pcs', refPrice: 4.49, nameUk: 'Порей', include: [/\bpor(?:y|u)?\b/i], exclude: [/sok/i] },
+  { id: 'celeriac', packQty: 1, unit: 'pcs', refPrice: 5.49, nameUk: 'Коренева селера', include: [/seler korzeniow/i], exclude: [] },
   // fruit
   { id: 'avocado', packQty: 1, unit: 'pcs', refPrice: 5.99, nameUk: 'Авокадо', include: [/\bawokado\b/i], exclude: [/olej/i, /krem/i] },
-  { id: 'banana', packQty: 4, unit: 'pcs', refPrice: 6.99, nameUk: 'Банани', include: [/\bbanany\b/i, /\bbanan\b/i], exclude: [/sok/i, /nektar/i, /mus/i, /chips/i] },
-  { id: 'apples', packQty: 5, unit: 'pcs', refPrice: 4.99, nameUk: 'Яблука польські', include: [/\bjab[łl]ka\b/i], exclude: [/sok/i, /ocet/i, /mus/i] },
-  { id: 'berries', packQty: 250, unit: 'g', refPrice: 11.99, nameUk: 'Лохина / Полуниця', include: [/bor[óo]wk/i, /truskawk/i, /malin/i], exclude: [/d[żz]em/i, /sok/i, /jogurt/i, /herbat/i, /[żz]elk/i, /cukierk/i, /galaretk/i, /kisiel/i, /syrop/i] },
-  { id: 'lemon', packQty: 500, unit: 'g', refPrice: 5.99, nameUk: 'Лимон', include: [/\bcytryn[ya]\b/i], exclude: [/sok/i, /herbat/i] },
-  { id: 'orange', packQty: 1000, unit: 'g', refPrice: 6.49, nameUk: 'Апельсини', include: [/pomarancz/i], exclude: [/sok/i, /nektar/i] },
-  { id: 'grapes', packQty: 500, unit: 'g', refPrice: 9.99, nameUk: 'Виноград', include: [/winogron/i], exclude: [/sok/i] },
-  { id: 'watermelon', packQty: 1, unit: 'pcs', refPrice: 12.99, nameUk: 'Кавун', include: [/arbuz/i], exclude: [] },
+  { id: 'banana', packQty: 1000, unit: 'g', refPrice: 6.99, nameUk: 'Банани', include: [/\bbanany\b/i, /\bbanan\b/i], exclude: [/sok/i, /nektar/i, /mus/i, /chips/i] },
+  { id: 'apples', packQty: 1000, unit: 'g', refPrice: 4.99, nameUk: 'Яблука польські', include: [/\bjab[łl]ka\b/i], exclude: [/sok/i, /ocet/i, /mus/i] },
+  { id: 'pear', packQty: 1000, unit: 'g', refPrice: 6.49, nameUk: 'Груші', include: [/\bgruszk/i], exclude: [/sok/i, /nap[óo]j/i, /mus/i, /piwo/i, /deser/i] },
+  { id: 'mandarin', packQty: 1000, unit: 'g', refPrice: 6.49, nameUk: 'Мандарини', include: [/mandarynk/i, /klementynk/i], exclude: [] },
+  { id: 'plum', packQty: 1000, unit: 'g', refPrice: 5.99, nameUk: 'Сливи', include: [/\b[śs]liwk/i], exclude: [/suszon/i, /powid[łl]/i, /d[żz]em/i, /czekolad/i, /schab/i, /piernicz/i] },
+  { id: 'peach', packQty: 1000, unit: 'g', refPrice: 6.99, nameUk: 'Персики', include: [/brzoskwin/i, /nektarynk/i], exclude: [/sok/i, /nektar/i, /nap[óo]j/i, /pusz/i, /jogurt/i, /serek/i] },
+  { id: 'berries', packQty: 250, unit: 'g', refPrice: 11.99, nameUk: 'Лохина / Полуниця', include: [/bor[óo]wk/i, /truskawk/i, /malin/i], exclude: [/d[żz]em/i, /sok/i, /jogurt/i, /herbat/i, /[żz]elk/i, /cukierk/i, /galaretk/i, /kisiel/i, /syrop/i, /serek/i, /budy[nń]/i, /\blody\b/i, /\bmus\b/i, /nap[óo]j/i, /p[łl]atk/i, /mro[źz]na/i] },
+  { id: 'lemon', packQty: 1000, unit: 'g', refPrice: 5.99, nameUk: 'Лимон', include: [/\bcytryn[ya]\b/i], exclude: [/sok/i, /herbat/i] },
+  { id: 'lime', packQty: 1, unit: 'pcs', refPrice: 3.99, nameUk: 'Лайм', include: [/\blimonk/i], exclude: [/sok/i] },
+  { id: 'orange', packQty: 1000, unit: 'g', refPrice: 6.49, nameUk: 'Апельсини', include: [/pomara[ńn]cz/i], exclude: [/sok/i, /nektar/i, /nap[óo]j/i, /herbat/i, /delicj/i, /galaretk/i, /ciast/i, /piwo/i, /serek/i, /izotonik/i, /fanta/i, /kaczka/i] },
+  { id: 'grapes', packQty: 1000, unit: 'g', refPrice: 9.99, nameUk: 'Виноград', include: [/winogron/i], exclude: [/sok/i] },
+  { id: 'watermelon', packQty: 1000, unit: 'g', refPrice: 12.99, nameUk: 'Кавун', include: [/arbuz/i], exclude: [] },
   { id: 'pineapple', packQty: 1, unit: 'pcs', refPrice: 8.99, nameUk: 'Ананас', include: [/ananas/i], exclude: [/sok/i] },
-  { id: 'kiwi', packQty: 4, unit: 'pcs', refPrice: 7.99, nameUk: 'Ківі', include: [/\bkiwi\b/i], exclude: [] },
+  { id: 'kiwi', packQty: 1, unit: 'pcs', refPrice: 7.99, nameUk: 'Ківі', include: [/\bkiwi\b/i], exclude: [] },
+  { id: 'mango_fruit', packQty: 1, unit: 'pcs', refPrice: 7.99, nameUk: 'Манго', include: [/\bmango\b/i], exclude: [] },
+  { id: 'pomegranate_fruit', packQty: 1, unit: 'pcs', refPrice: 8.99, nameUk: 'Гранат', include: [/\bgranat(?:y)?\b/i], exclude: [/p[łl]yn/i, /balsam/i, /sok/i, /nektar/i, /nap[óo]j/i, /herbat/i] },
+  { id: 'grapefruit_fruit', packQty: 1, unit: 'pcs', refPrice: 6.99, nameUk: 'Грейпфрут', include: [/grejpfrut/i, /grapefruit/i], exclude: [/sok/i] },
+  { id: 'pomelo_fruit', packQty: 1, unit: 'pcs', refPrice: 8.99, nameUk: 'Помело', include: [/\bpomelo\b/i], exclude: [] },
+  { id: 'persimmon_fruit', packQty: 1, unit: 'pcs', refPrice: 8.99, nameUk: 'Хурма', include: [/\bkaki\b/i, /persymon/i], exclude: [] },
   // pantry & grains
   { id: 'pasta', packQty: 500, unit: 'g', refPrice: 6.49, nameUk: 'Макарони / Паста', include: [/\bmakaron\b/i, /\bspaghetti\b/i], exclude: [/makaronik/i, /zupk/i] },
   { id: 'rice', packQty: 400, unit: 'g', refPrice: 6.29, nameUk: 'Рис', include: [/\bry[żz]\b/i], exclude: [/wafle/i, /nap[óo]j/i, /mleko/i] },
@@ -357,6 +381,8 @@ export const INGREDIENT_MATCHERS = [
   { id: 'oatmeal', packQty: 500, unit: 'g', refPrice: 4.99, nameUk: 'Вівсяні пластівці', include: [/p[łl]atki owsiane/i], exclude: [/ciastk/i, /baton/i] },
   { id: 'flour', packQty: 1000, unit: 'g', refPrice: 3.99, nameUk: 'Борошно пшеничне', include: [/\bm[ąa]ka\b/i], exclude: [] },
   { id: 'sugar', packQty: 1000, unit: 'g', refPrice: 4.49, nameUk: 'Цукор', include: [/\bcukier\b/i], exclude: [/cukierk/i, /puder/i] },
+  { id: 'powdered_sugar', packQty: 400, unit: 'g', refPrice: 3.99, nameUk: 'Цукрова пудра', include: [/cukier puder/i], exclude: [] },
+  { id: 'cocoa', packQty: 150, unit: 'g', refPrice: 6.99, nameUk: 'Какао', include: [/\bkakao\b/i], exclude: [/ciast/i, /wafel/i, /czekolad/i, /kulki/i, /nap[óo]j/i, /rogal/i, /croissant/i] },
   { id: 'vanilla_sugar', packQty: 16, unit: 'g', refPrice: 1.49, nameUk: 'Цукор ванільний', include: [/cukier wanilio/i], exclude: [] },
   { id: 'fresh_yeast', packQty: 100, unit: 'g', refPrice: 2.49, nameUk: 'Дріжджі', include: [/dro[żz]d[żz]e/i], exclude: [] },
   { id: 'baking_powder', packQty: 30, unit: 'g', refPrice: 1.99, nameUk: 'Розпушувач', include: [/proszek do pieczenia/i, /soda oczyszczona/i], exclude: [] },
@@ -425,11 +451,51 @@ export const INGREDIENT_MATCHERS = [
 /** First ingredient matcher whose include/exclude patterns match the offer name, or null. */
 export function matchOfferToIngredient(offerName) {
   if (!offerName) return null;
+  const norm = normalize(offerName);
   for (const m of INGREDIENT_MATCHERS) {
-    if (m.exclude.some((rx) => rx.test(offerName))) continue;
-    if (m.include.some((rx) => rx.test(offerName))) return m;
+    if (m.exclude.some((rx) => rx.test(offerName) || rx.test(norm))) continue;
+    if (m.include.some((rx) => rx.test(offerName) || rx.test(norm))) return m;
   }
   return null;
+}
+
+// Meat/fish/deli/hard-cheese ingredient ids — these are the ones Polish supermarkets commonly
+// price per 100 g at the deli counter when the promo price is low (<= 6.49 zł).
+const DELI_COUNTER_IDS = new Set([
+  'chicken_fillet', 'chicken_wings', 'chicken_drumsticks', 'whole_chicken', 'turkey_breast_fillet',
+  'minced_meat', 'pork_loin', 'pork_neck', 'pork_shoulder', 'pork_ribs', 'beef_meat', 'veal_meat',
+  'bacon_ham', 'pork_ham_cooked', 'sausage', 'pate_liver', 'burger_patties',
+  'salmon_fish', 'tuna_canned', 'herring_fish', 'fish_fingers', 'shrimp_seafood',
+  'hard_cheese',
+]);
+
+const PACK_PER_100G_RX = /\bza\s*100\s*g\b|\/\s*100\s*g\b/i;
+const PACK_PER_KG_RX = /\bna\s+wag[ęe]\b|\bza\s*1?\s*kg\b|\/\s*kg\b/i;
+
+/**
+ * Resolves the real pack size (qty + unit) for a promo offer: an explicit size in the offer name
+ * wins, then explicit per-100g/per-kg pricing cues, then deli-counter 100g pricing heuristics for
+ * low-priced meat/fish/deli/hard-cheese offers, falling back to the matcher's default pack size.
+ */
+export function resolvePromoPackSize(offerName, matcher, promoPricePln) {
+  const explicit = parsePackSize(offerName);
+  if (explicit) return explicit;
+
+  const name = String(offerName ?? '');
+  if (PACK_PER_100G_RX.test(name)) return { qty: 100, unitCode: 'g' };
+  if (PACK_PER_KG_RX.test(name)) return { qty: 1000, unitCode: 'g' };
+
+  if (
+    matcher &&
+    matcher.unit === 'g' &&
+    DELI_COUNTER_IDS.has(matcher.id) &&
+    Number(promoPricePln) > 0 &&
+    Number(promoPricePln) <= 6.49
+  ) {
+    return { qty: 100, unitCode: 'g' };
+  }
+
+  return { qty: matcher?.packQty ?? 1, unitCode: matcher?.unit ?? 'pcs' };
 }
 
 // ---------------------------------------------------------------------------

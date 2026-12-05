@@ -169,6 +169,69 @@ class PolishReceiptParserTest {
     assertEquals("rolls", r.items.single().ingredientId)
   }
 
+  /**
+   * A Moja Biedronka digital receipt: no "PARAGON FISKALNY" header, pack sizes wrapped onto their own
+   * line because the app truncates the name column, and "Discount" rows followed by the price actually
+   * paid. Parsing stays well under a fifth of a second so the review screen opens instantly.
+   */
+  @Test
+  fun `moja biedronka e-receipt parses with exact pack sizes and discounted totals`() {
+    val text = """
+      Moja Biedronka
+      NON-FISCAL RECEIPT
+      Tost Maślany   1 * 4,99   4,99 C
+      500g
+      MąkaT450PlonNat1   1 * 1,79   1,79 C
+      kg
+      Discount -0,30
+      1.49C
+      Kakao Decomor   1 * 12,99   12,99 A
+      150g
+      Discount -3,00
+      9.99A
+      MajonezWinary50   1 * 7,49   7,49 C
+      0ml
+      Cukier Puder   1 * 2,99   2,99 C
+      500g
+      SUMA PLN 26,95
+    """
+    parse(text) // warm up the parser's regexes, as they are on a device that already scanned once
+    val t0 = System.nanoTime()
+    val r = parse(text)
+    val elapsedMs = (System.nanoTime() - t0) / 1_000_000.0
+
+    assertEquals("biedronka", r.detectedStoreId)
+    assertEquals(26.95, r.totalPln!!, 0.001)
+    assertEquals(
+      listOf("bread", "flour", "cocoa", "mayo", "powdered_sugar"),
+      r.items.map { it.ingredientId }
+    )
+
+    fun item(id: String) = r.items.first { it.ingredientId == id }
+    // A toast loaf is a counted staple, so it keeps the receipt's count instead of 500 g of crumbs
+    assertEquals(1.0, item("bread").quantity, 0.001)
+    assertEquals("pcs", item("bread").unitCode)
+    // The wrapped sizes land on the quantity: "kg" -> 1 000 g, "150g" -> 150 g, "500g" -> 500 g
+    assertEquals(1000.0, item("flour").quantity, 0.001)
+    assertEquals("g", item("flour").unitCode)
+    assertEquals(150.0, item("cocoa").quantity, 0.001)
+    assertEquals("g", item("cocoa").unitCode)
+    assertEquals(500.0, item("powdered_sugar").quantity, 0.001)
+    assertEquals("g", item("powdered_sugar").unitCode)
+    // The app cut "Majonez Winiary 500 ml" mid-number, so "50" + "0ml" is put back together
+    assertEquals(500.0, item("mayo").quantity, 0.001)
+    assertEquals("ml", item("mayo").unitCode)
+
+    // Discounts: the lone amount under a "Discount" row is the price really paid
+    assertEquals(4.99, item("bread").lineTotalPln!!, 0.001)
+    assertEquals(1.49, item("flour").lineTotalPln!!, 0.001)
+    assertEquals(9.99, item("cocoa").lineTotalPln!!, 0.001)
+    assertEquals(7.49, item("mayo").lineTotalPln!!, 0.001)
+    assertEquals(2.99, item("powdered_sugar").lineTotalPln!!, 0.001)
+
+    assertTrue("Parsing took $elapsedMs ms, expected under 200 ms", elapsedMs < 200.0)
+  }
+
   @Test
   fun `empty text yields empty receipt`() {
     val r = parse("")

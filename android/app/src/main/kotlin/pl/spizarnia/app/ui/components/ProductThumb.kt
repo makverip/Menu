@@ -33,6 +33,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+import pl.spizarnia.app.data.CanonicalPhotoCatalog
 import pl.spizarnia.app.data.ProductVisuals
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.PantryItem
@@ -85,27 +86,49 @@ private fun aisleTint(aisle: AisleCategory): Pair<Color, Color> = when (aisle) {
 }
 
 /**
- * Square product tile: the studio photo from the product pack, or the key's emoji while the pack
- * has no picture for it. Purely decorative (the name is always next to it), so hidden from
- * screen readers.
+ * Square product tile: the studio photo from the product pack, the canonical online photo for
+ * products with no barcode, or the key's emoji when there is no picture at all. Purely decorative
+ * (the name is always next to it), so hidden from screen readers.
+ *
+ * With `fillContainer = true` the tile drops its own `.size(size)` and fills whatever box the
+ * caller gives it (the catalog's wide photo stage); `size` then only scales the corner radius,
+ * padding and emoji.
  */
 @Composable
 fun ProductThumb(
   visualKey: String,
   aisle: AisleCategory,
   modifier: Modifier = Modifier,
-  size: Dp = 40.dp
+  size: Dp = 40.dp,
+  fillContainer: Boolean = false
 ) {
   val context = LocalContext.current
-  val corner = RoundedCornerShape(size * 0.3f)
+  // A small tile is almost a circle; a wide photo stage keeps a card-like radius instead.
+  val corner = RoundedCornerShape(if (fillContainer) 14.dp else size * 0.3f)
   val hasPhoto = remember(visualKey) { ProductImagePack.has(context, visualKey) }
   val photo by produceState(initialValue = ProductImagePack.cached(visualKey), visualKey, hasPhoto) {
     // produceState keeps its value across key changes, so always replace it with this key's picture.
     value = if (hasPhoto) ProductImagePack.cached(visualKey) ?: ProductImagePack.load(context, visualKey) else null
   }
 
+  // Loose produce and weighed staples have no barcode, so no Open Food Facts picture: fall back to
+  // the canonical studio photo before giving up and showing the emoji.
+  val canonicalUrl = remember(visualKey, hasPhoto) {
+    if (hasPhoto) "" else CanonicalPhotoCatalog.photoUrlFor(visualKey)
+  }
+  if (canonicalUrl.isNotBlank()) {
+    NetworkPhotoStage(
+      url = canonicalUrl,
+      emojiKey = visualKey,
+      modifier = modifier,
+      size = size,
+      fillContainer = fillContainer
+    )
+    return
+  }
+
   val base = modifier
-    .size(size)
+    .thenSize(fillContainer, size)
     .clip(corner)
     .clearAndSetSemantics { }
 
@@ -157,29 +180,29 @@ fun ProductThumb(
   }
 }
 
+/** `.size(size)` unless the caller asked the tile to fill the box it was handed. */
+private fun Modifier.thenSize(fillContainer: Boolean, size: Dp): Modifier =
+  if (fillContainer) this else this.size(size)
+
 /**
- * Tile that prefers the real product photo stored with the item (bundled Open Food Facts extract,
- * a leaflet cut-out or a picture fetched online and cached in SQLite) and only falls back to the
- * bundled pack / emoji when there is no picture at all.
+ * One photo on a clean light stage, with the key's emoji showing through until the picture is
+ * decoded (or forever, when the phone is offline and the disk cache is empty) — so the tile is
+ * never an empty white box.
  */
 @Composable
-fun ProductThumb(
-  imageUrl: String,
-  visualKey: String,
-  aisle: AisleCategory,
-  modifier: Modifier = Modifier,
-  size: Dp = 40.dp
+private fun NetworkPhotoStage(
+  url: String,
+  emojiKey: String,
+  modifier: Modifier,
+  size: Dp,
+  fillContainer: Boolean
 ) {
-  if (imageUrl.isBlank()) {
-    ProductThumb(visualKey = visualKey, aisle = aisle, modifier = modifier, size = size)
-    return
-  }
   // Catalog photos are shot on white or shipped with a transparent background, so the tile keeps a
   // clean light surface instead of the dark card colour.
-  val corner = RoundedCornerShape(size * 0.28f)
+  val corner = RoundedCornerShape(if (fillContainer) 14.dp else size * 0.28f)
   Box(
     modifier = modifier
-      .size(size)
+      .thenSize(fillContainer, size)
       .clip(corner)
       .background(PureWhite)
       .border(1.dp, LineRegular, corner)
@@ -187,16 +210,59 @@ fun ProductThumb(
     contentAlignment = Alignment.Center
   ) {
     AsyncNetworkImage(
-      url = imageUrl,
+      url = url,
       contentDescription = null,
       contentScale = ContentScale.Fit,
       backgroundColor = PureWhite,
-      placeholderIconSize = size * 0.4f,
+      placeholderIconSize = 0.dp,
+      fallbackPlaceholder = {
+        Text(
+          text = ProductVisuals.emojiFor(emojiKey),
+          style = TextStyle(
+            fontSize = (size.value * 0.42f).sp,
+            lineHeight = (size.value * 0.5f).sp,
+            textAlign = TextAlign.Center
+          )
+        )
+      },
       modifier = Modifier
         .fillMaxSize()
         .padding(size * 0.08f)
     )
   }
+}
+
+/**
+ * Tile that prefers the real product photo stored with the item (bundled Open Food Facts extract,
+ * a leaflet cut-out or a picture fetched online and cached in SQLite) and only falls back to the
+ * bundled pack / canonical photo / emoji when there is no picture at all.
+ */
+@Composable
+fun ProductThumb(
+  imageUrl: String,
+  visualKey: String,
+  aisle: AisleCategory,
+  modifier: Modifier = Modifier,
+  size: Dp = 40.dp,
+  fillContainer: Boolean = false
+) {
+  if (imageUrl.isBlank()) {
+    ProductThumb(
+      visualKey = visualKey,
+      aisle = aisle,
+      modifier = modifier,
+      size = size,
+      fillContainer = fillContainer
+    )
+    return
+  }
+  NetworkPhotoStage(
+    url = imageUrl,
+    emojiKey = visualKey,
+    modifier = modifier,
+    size = size,
+    fillContainer = fillContainer
+  )
 }
 
 @Composable

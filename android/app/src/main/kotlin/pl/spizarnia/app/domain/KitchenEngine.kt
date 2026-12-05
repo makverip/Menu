@@ -137,9 +137,32 @@ object KitchenEngine {
     if (usable.isEmpty()) return null
     // A price-less deal is only usable if we can fall back to a reference price for the product.
     val hasReference = catalog.any { it.id == ingredientId && it.referencePackPricePln > 0.0 }
-    return usable
-      .filter { it.hasPrice || hasReference }
-      .maxByOrNull { it.effectiveDiscountPercent }
+    val candidates = usable.filter { it.hasPrice || hasReference }
+    if (candidates.isEmpty()) return null
+
+    // Leaflets mix "1,99 zł / 100 g" with "9,99 zł / 1 kg": the smaller złoty amount is the five
+    // times more expensive offer, so priced deals are compared per 100 g / 100 ml / piece.
+    val fallback = referencePackPrice(ingredientId, catalog)
+    val priced = candidates.mapNotNull { p -> promoUnitCost(p, fallback)?.let { p to it } }
+    if (priced.size == candidates.size && priced.size >= 2) {
+      val group = priced.first().first.packUnit.group
+      if (priced.all { it.first.packUnit.group == group }) {
+        return priced.minByOrNull { it.second }?.first
+      }
+    }
+    return candidates.maxByOrNull { it.effectiveDiscountPercent }
+  }
+
+  /** What one 100 g / 100 ml / piece really costs under this promo, or null without a usable price. */
+  private fun promoUnitCost(promo: StorePromo, fallbackRegularPrice: Double): Double? {
+    if (promo.packQty <= 0.0) return null
+    val packs = promo.minBuyQty.coerceAtLeast(1)
+    val perPack = calculatePromoCost(packs, promo, fallbackRegularPrice).totalPln / packs
+    if (perPack <= 0.0) return null
+    val packBase = toBaseUnit(promo.packQty, promo.packUnit)
+    if (packBase <= 0.0) return null
+    val scale = if (promo.packUnit.group == UnitGroup.COUNT) 1.0 else 100.0
+    return perPack / packBase * scale
   }
 
   /** What [packs] packs really cost at the till under [promo], plus the "add one more" hint. */
@@ -298,15 +321,59 @@ object KitchenEngine {
     storePromos: List<StorePromo>,
     catalog: List<CanonicalIngredient>
   ): Pair<Double, StorePromo?> {
-    val promo = item.attachedPromoId?.let { pid ->
-      storePromos.firstOrNull { it.id == pid && (it.hasPrice || it.isMultiBuy) }
-    } ?: bestPromoForIngredient(item.ingredientId, storePromos, catalog)
-    if (promo != null) {
-      val packs = packsNeededForMissing(item.neededQty, item.unit, promo)
-      val calc = calculatePromoCost(packs, promo, referencePackPrice(item.ingredientId, catalog))
-      return calc.totalPln to promo
+    val e = estimateShoppingItem(item, storePromos, catalog)
+    return e.pricePln to e.promo
+  }
+
+  private data class ItemEstimate(val pricePln: Double, val savingsPln: Double, val promo: StorePromo?)
+
+  private fun estimateShoppingItem(
+    item: ShoppingItem,
+    storePromos: List<StorePromo>,
+    catalog: List<CanonicalIngredient>
+  ): ItemEstimate {
+    val attached = item.attachedPromoId?.let { pid -> storePromos.firstOrNull { it.id == pid } }
+    if (attached != null && !attached.hasPrice && !attached.isMultiBuy) {
+      // The leaflet row carries no price (photo-only deal). Keep it attached so the badge and photo
+      // stay on the card, and bill the catalog shelf price instead.
+      return ItemEstimate(shelfPrice(item, catalog), 0.0, attached)
     }
-    return shelfPrice(item, catalog) to null
+    val promo = attached?.takeIf { it.hasPrice || it.isMultiBuy }
+      ?: bestPromoForIngredient(item.ingredientId, storePromos, catalog)
+      ?: return ItemEstimate(shelfPrice(item, catalog), 0.0, null)
+
+    val fallback = referencePackPrice(item.ingredientId, catalog)
+    weighedPromoCost(item, promo, catalog)?.let { cost ->
+      val reg = referenceUnitPrice(promo, fallback)
+      val share = cost / promo.promoPrice
+      return ItemEstimate(cost, roundQty((share * (reg - promo.promoPrice)).coerceAtLeast(0.0)), promo)
+    }
+    val packs = packsNeededForMissing(item.neededQty, item.unit, promo)
+    val calc = calculatePromoCost(packs, promo, fallback)
+    return ItemEstimate(calc.totalPln, calc.savingsPln, promo)
+  }
+
+  /**
+   * Loose meat and produce are cut to order, so the price is linear in the weight: 1,5 kg of a
+   * 9,99 zł/kg schab is 14,99 zł, not two whole kilos. Only plain per-weight discounts on the
+   * weighed aisles qualify — a "2+2 gratis" pack deal is still bought by the pack.
+   */
+  private fun weighedPromoCost(
+    item: ShoppingItem,
+    promo: StorePromo,
+    catalog: List<CanonicalIngredient>
+  ): Double? {
+    if (promo.mechanicType != PromoMechanicType.SINGLE_DISCOUNT || !promo.hasPrice) return null
+    if (promo.packUnit != UnitCode.GRAM || !areUnitsCompatible(item.unit, UnitCode.GRAM)) return null
+    if (promo.packQty != 1000.0 && promo.packQty != 100.0) return null
+    val aisle = catalog.firstOrNull { it.id == item.ingredientId }?.aisle ?: return null
+    if (aisle != AisleCategory.VEG_FRUIT && aisle != AisleCategory.MEAT_FISH) return null
+    val needBase = toBaseUnit(item.neededQty, item.unit)
+    if (needBase <= 0.0) return null
+    // Rounded half-up at the till: 1,5 kg × 9,99 zł/kg is 14,985 zł, which the shop charges as 14,99 zł.
+    // The epsilon absorbs the binary representation of 9,99, which lands just under 14,985.
+    val exact = needBase / promo.packQty * promo.promoPrice
+    return kotlin.math.round(exact * 100.0 + 1e-6) / 100.0
   }
 
   /** Catalog price of the packs this item needs, with no promo involved. */
@@ -328,12 +395,9 @@ object KitchenEngine {
     var total = 0.0
     var savings = 0.0
     for (item in shopping.filter { !it.isChecked }) {
-      val (price, promo) = estimateShoppingItemPrice(item, storePromos, catalog)
-      total += price
-      if (promo != null) {
-        val packs = packsNeededForMissing(item.neededQty, item.unit, promo)
-        savings += calculatePromoCost(packs, promo, referencePackPrice(item.ingredientId, catalog)).savingsPln
-      }
+      val estimate = estimateShoppingItem(item, storePromos, catalog)
+      total += estimate.pricePln
+      savings += estimate.savingsPln
     }
     return ShoppingBasketEstimate(
       estimatedTotalPln = roundQty(total),

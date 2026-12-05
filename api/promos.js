@@ -6,9 +6,11 @@ import {
   normalize as normalizeOfferName,
   isNonFoodLeaflet,
   parsePromoBannerText,
+  resolvePromoPackSize,
 } from '../tools/promos/promo-mechanics.mjs';
 
 const STORES = ['biedronka', 'lidl', 'kaufland', 'auchan', 'dino'];
+const PROMOS_REDIS_KEY = 'spizarnia:promos_pl_v4';
 
 /** Fields every v3 promo must carry, even ones scraped before the mechanic-aware parser existed. */
 const V3_FIELD_DEFAULTS = {
@@ -329,8 +331,12 @@ export async function scrapeLiveBlixPromosForStore(storeId) {
   }
   candidates.sort((a, b) => a.score - b.score);
 
-  const collected = [];
-  const dedupe = new Set();
+  // Several leaflets can be active for the same store at once (e.g. "Od czwartku", "Świąteczna
+  // Lista Zakupów", "Od poniedziałku"), and the same product can appear in more than one with
+  // different prices — including a multi-buy listing with price 0/null. Keep only the best priced
+  // offer per name across all leaflets: a positive price always beats a 0/null one, and between
+  // two positive prices the lower one wins.
+  const byName = new Map();
   for (const cand of candidates.slice(0, MAX_LEAFLETS_PER_STORE)) {
     const lRes = await fetch(cand.url, { headers, signal: AbortSignal.timeout(4500) });
     if (!lRes.ok) continue;
@@ -346,55 +352,65 @@ export async function scrapeLiveBlixPromosForStore(storeId) {
       // Blix lists multi-buy deals (2+2 GRATIS, etc.) with price 0/null — still a real promotion.
       if (priceGrosze < 0 || priceGrosze > MAX_PRICE_GROSZE) return;
 
-      const dedupeKey = `${normalizeOfferName(o.name)}|${Math.round(priceGrosze)}`;
-      if (dedupe.has(dedupeKey)) return;
-      dedupe.add(dedupeKey);
-
-      const matcher = matchOfferToIngredient(o.name);
-      const promoPrice = Math.round(priceGrosze) / 100;
-      let discountPercent = Number(o.percentDiscount || 0);
-      let regularPrice = promoPrice;
-      if (promoPrice > 0) {
-        if (discountPercent > 0 && discountPercent < 80) {
-          regularPrice = Math.round((promoPrice / (1 - discountPercent / 100)) * 100) / 100;
-        } else if (matcher && promoPrice < matcher.refPrice * 0.92) {
-          regularPrice = matcher.refPrice;
-          discountPercent = Math.round(((regularPrice - promoPrice) / regularPrice) * 100);
-        } else {
-          regularPrice = Math.round(promoPrice * 1.22 * 100) / 100;
-          discountPercent = 18;
-        }
-        discountPercent = Math.max(0, Math.min(90, discountPercent));
+      const key = normalizeOfferName(o.name);
+      const existing = byName.get(key);
+      if (existing) {
+        const isBetter =
+          (priceGrosze > 0 && existing.priceGrosze <= 0) ||
+          (priceGrosze > 0 && existing.priceGrosze > 0 && priceGrosze < existing.priceGrosze);
+        if (!isBetter) return;
       }
-
-      const mechanics = parsePromoBannerText(o.name, priceGrosze, discountPercent);
-      const brandSuffix = o.brandName && !o.name.toLowerCase().includes(o.brandName.toLowerCase())
-        ? ` ${o.brandName}`
-        : '';
-
-      collected.push(withV3Defaults({
-        id: `live_${storeId}_${matcher?.id || 'grocery'}_${o.leafletId || 0}_${dedupe.size}`,
-        storeId,
-        ingredientId: matcher?.id || '',
-        productTitlePl: `${o.name}${brandSuffix}`.trim().slice(0, 80),
-        productTitleUk: matcher ? `${matcher.nameUk} · ${o.name}`.slice(0, 64) : `${o.name}${brandSuffix}`.trim().slice(0, 80),
-        packQty: matcher?.packQty ?? 1,
-        packUnitCode: matcher?.unit ?? 'pcs',
-        promoPrice,
-        regularPrice,
-        discountPercent,
-        validLabel: formatValidLabel(o.dateEnd),
-        imageUrl: o.image || '',
-        mechanicType: mechanics.mechanicType,
-        minBuyQty: mechanics.minBuyQty,
-        freeQty: mechanics.freeQty,
-        secondDiscountPercent: mechanics.secondDiscountPercent,
-        promoBadgePl: mechanics.promoBadgePl,
-        promoBadgeUk: mechanics.promoBadgeUk,
-        loyaltyCard: mechanics.loyaltyCard,
-        limitLabel: mechanics.limitLabel,
-      }));
+      byName.set(key, { offer: o, priceGrosze });
     });
+  }
+
+  const collected = [];
+  for (const { offer: o, priceGrosze } of byName.values()) {
+    const matcher = matchOfferToIngredient(o.name);
+    const promoPrice = Math.round(priceGrosze) / 100;
+    let discountPercent = Number(o.percentDiscount || 0);
+    let regularPrice = promoPrice;
+    if (promoPrice > 0) {
+      if (discountPercent > 0 && discountPercent < 80) {
+        regularPrice = Math.round((promoPrice / (1 - discountPercent / 100)) * 100) / 100;
+      } else if (matcher && promoPrice < matcher.refPrice * 0.92) {
+        regularPrice = matcher.refPrice;
+        discountPercent = Math.round(((regularPrice - promoPrice) / regularPrice) * 100);
+      } else {
+        regularPrice = Math.round(promoPrice * 1.22 * 100) / 100;
+        discountPercent = 18;
+      }
+      discountPercent = Math.max(0, Math.min(90, discountPercent));
+    }
+
+    const mechanics = parsePromoBannerText(o.name, priceGrosze, discountPercent);
+    const brandSuffix = o.brandName && !o.name.toLowerCase().includes(o.brandName.toLowerCase())
+      ? ` ${o.brandName}`
+      : '';
+    const pack = resolvePromoPackSize(o.name, matcher, promoPrice);
+
+    collected.push(withV3Defaults({
+      id: `live_${storeId}_${matcher?.id || 'grocery'}_${o.leafletId || 0}_${collected.length}`,
+      storeId,
+      ingredientId: matcher?.id || '',
+      productTitlePl: `${o.name}${brandSuffix}`.trim().slice(0, 80),
+      productTitleUk: matcher ? `${matcher.nameUk} · ${o.name}`.slice(0, 64) : `${o.name}${brandSuffix}`.trim().slice(0, 80),
+      packQty: pack.qty,
+      packUnitCode: pack.unitCode,
+      promoPrice,
+      regularPrice,
+      discountPercent,
+      validLabel: formatValidLabel(o.dateEnd),
+      imageUrl: o.image || '',
+      mechanicType: mechanics.mechanicType,
+      minBuyQty: mechanics.minBuyQty,
+      freeQty: mechanics.freeQty,
+      secondDiscountPercent: mechanics.secondDiscountPercent,
+      promoBadgePl: mechanics.promoBadgePl,
+      promoBadgeUk: mechanics.promoBadgeUk,
+      loyaltyCard: mechanics.loyaltyCard,
+      limitLabel: mechanics.limitLabel,
+    }));
   }
 
   return collected;
@@ -449,7 +465,7 @@ export default async function handler(req, res) {
     if (req.method === 'GET') {
       let promos = null;
       if (redis && req.query?.refresh !== '1') {
-        const raw = await redis.get('spizarnia:promos_pl_v3');
+        const raw = await redis.get(PROMOS_REDIS_KEY);
         if (raw) {
           const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
           if (Array.isArray(parsed) && parsed.length > 0) {
@@ -461,7 +477,7 @@ export default async function handler(req, res) {
       if (!promos) {
         promos = await getHybridPolishPromos(forceLive);
         if (redis && promos.length > 0) {
-          await redis.set('spizarnia:promos_pl_v3', JSON.stringify(promos), { ex: 7200 });
+          await redis.set(PROMOS_REDIS_KEY, JSON.stringify(promos), { ex: 7200 });
         }
       }
 
@@ -493,7 +509,7 @@ export default async function handler(req, res) {
         return res.status(400).json({ error: 'Expected promos array' });
       }
       const enriched = promos.map(withV3Defaults);
-      await redis.set('spizarnia:promos_pl_v3', JSON.stringify(enriched));
+      await redis.set(PROMOS_REDIS_KEY, JSON.stringify(enriched));
       return res.status(200).json({ success: true, count: enriched.length });
     }
 

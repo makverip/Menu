@@ -154,7 +154,8 @@ fun AsyncNetworkImage(
   modifier: Modifier = Modifier,
   contentScale: ContentScale = ContentScale.Crop,
   placeholderIconSize: Dp = 28.dp,
-  backgroundColor: androidx.compose.ui.graphics.Color = BgPhotoSlot
+  backgroundColor: androidx.compose.ui.graphics.Color = BgPhotoSlot,
+  fallbackPlaceholder: (@Composable () -> Unit)? = null
 ) {
   val context = LocalContext.current
   var bitmap by remember(url) {
@@ -182,7 +183,9 @@ fun AsyncNetworkImage(
         contentScale = contentScale,
         modifier = Modifier.fillMaxSize()
       )
-    } else {
+    } else if (fallbackPlaceholder != null) {
+      fallbackPlaceholder()
+    } else if (placeholderIconSize > 0.dp) {
       Icon(
         imageVector = SpizarniaIcons.Camera,
         contentDescription = contentDescription,

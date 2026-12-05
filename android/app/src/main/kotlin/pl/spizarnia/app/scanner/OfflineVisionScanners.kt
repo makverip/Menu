@@ -30,6 +30,7 @@ import kotlin.math.tan
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.tasks.await
 import kotlinx.coroutines.withContext
+import kotlinx.coroutines.withTimeoutOrNull
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
@@ -219,8 +220,10 @@ class OfflineReceiptOcrEngine {
   }
 
   private suspend fun runPass(bmp: Bitmap): OcrPass {
-    val visionText = runCatching { recognizer.process(InputImage.fromBitmap(bmp, 0)).await() }.getOrNull()
-      ?: return OcrPass("", 0.0, null, bmp)
+    // ML Kit occasionally never settles its Task (low memory, huge bitmap): cap every pass.
+    val visionText = runCatching {
+      withTimeoutOrNull(OCR_PASS_TIMEOUT_MS) { recognizer.process(InputImage.fromBitmap(bmp, 0)).await() }
+    }.getOrNull() ?: return OcrPass("", 0.0, null, bmp)
     val text = reconstructSpatialRows(visionText)
     return OcrPass(text, receiptLikeness(text), medianLineAngle(visionText), bmp)
   }
@@ -382,8 +385,14 @@ class OfflineReceiptOcrEngine {
   companion object {
     private const val MAX_OCR_SIDE = 2600
     private const val GOOD_RECEIPT_SCORE = 14.0
+    private const val OCR_PASS_TIMEOUT_MS = 4500L
     private val priceRx = Regex("""\d+\s?[.,]\s?\d{2}\b""")
-    private val markerRx = Regex("""PARAG[O0]N|SUMA|PTU|FISKALN""", RegexOption.IGNORE_CASE)
+    // Digital app receipts (Moja Biedronka) carry no PARAGON/PTU header, only "NON-FISCAL RECEIPT"
+    // and Discount/Rabat rows — without them Pass 1 scores low and we burn 5 pointless passes.
+    private val markerRx = Regex(
+      """PARAG[O0]N|SUMA|PTU|FISKALN|NON-FISCAL\s+RECEIPT|RECEIPT|DISCOUNT|RABAT|OPUST""",
+      RegexOption.IGNORE_CASE
+    )
   }
 }
 

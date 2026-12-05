@@ -16,6 +16,7 @@ import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import android.graphics.Bitmap
+import pl.spizarnia.app.data.CanonicalPhotoCatalog
 import pl.spizarnia.app.data.CloudFamilyPayload
 import pl.spizarnia.app.data.CloudSyncClient
 import pl.spizarnia.app.data.CommunityClient
@@ -51,7 +52,8 @@ private const val CATALOG_SEARCH_DEBOUNCE_MS = 140L
 private const val CATALOG_MIN_QUERY_LENGTH = 2
 private const val CATALOG_BROWSE_PROMO_LIMIT = 24
 private const val CATALOG_BROWSE_STAPLE_LIMIT = 24
-private const val CATALOG_IMAGE_PREFETCH = 12
+/** A full two-column grid of tiles, so every visible row gets its real photo in one round trip. */
+private const val CATALOG_IMAGE_PREFETCH = 24
 
 enum class AppTab {
   COOK,
@@ -673,15 +675,31 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     }
   }
 
+  /** Lets the gallery picker show the spinner the instant a picture is chosen. */
+  fun setScannerBusy(busy: Boolean) {
+    _uiState.value = _uiState.value.copy(isScannerBusy = busy)
+  }
+
+  /**
+   * OCR plus parsing of a full receipt is heavy: it runs entirely off the main thread and gives up
+   * after 15 s, so a blurry photo can never freeze the screen or leave the spinner running.
+   */
   fun processReceiptBitmap(bitmap: Bitmap) {
     viewModelScope.launch {
       _uiState.value = _uiState.value.copy(isScannerBusy = true)
-      val parsed = runCatching {
-        val ocrText = receiptOcr.recognizeReceiptText(bitmap)
-        val userDict = withContext(Dispatchers.IO) { db.loadReceiptUserDictionary() }
-        PolishReceiptParser.parseReceipt(ocrText, SeedCatalog.ingredients, userDict)
-      }.getOrElse {
-        ParsedPolishReceipt(detectedStoreId = null, items = emptyList(), totalPln = null)
+      val empty = ParsedPolishReceipt(detectedStoreId = null, items = emptyList(), totalPln = null)
+      val parsed = try {
+        kotlinx.coroutines.withTimeoutOrNull(15_000L) {
+          withContext(Dispatchers.Default) {
+            val ocrText = receiptOcr.recognizeReceiptText(bitmap)
+            val userDict = withContext(Dispatchers.IO) { db.loadReceiptUserDictionary() }
+            PolishReceiptParser.parseReceipt(ocrText, SeedCatalog.ingredients, userDict)
+          }
+        } ?: empty
+      } catch (_: Throwable) {
+        empty
+      } finally {
+        _uiState.value = _uiState.value.copy(isScannerBusy = false)
       }
       _uiState.value = _uiState.value.copy(
         isScannerBusy = false,
@@ -1158,11 +1176,12 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       withContext(Dispatchers.Default) { buildCatalogBrowseRows(snapshot) }
     }
 
+    val withPhotos = withFallbackPhotos(results, snapshot)
     if (_uiState.value.activeCatalogTarget == null) return
-    _uiState.value = _uiState.value.copy(catalogResults = results, isSearchingCatalog = false)
+    _uiState.value = _uiState.value.copy(catalogResults = withPhotos, isSearchingCatalog = false)
 
     // Real Open Food Facts photos pop in afterwards and stay cached in SQLite forever.
-    val missingEans = results.take(CATALOG_IMAGE_PREFETCH)
+    val missingEans = withPhotos.take(CATALOG_IMAGE_PREFETCH)
       .filter { it.imageUrl.isBlank() }
       .mapNotNull { it.ean?.takeIf { e -> e.isNotBlank() } }
     if (missingEans.isEmpty()) return
@@ -1175,6 +1194,23 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         if (v.imageUrl.isBlank() && url.isNotBlank()) v.copy(imageUrl = url) else v
       }
     )
+  }
+
+  /**
+   * Fills in the rows that have no picture of their own — loose produce, weighed staples, every
+   * canonical generic — from the leaflet cut-out of a matching promo, otherwise from the canonical
+   * studio photo. Without this the grid shows plain emoji tiles for half the fruit aisle.
+   */
+  private fun withFallbackPhotos(
+    variants: List<CatalogItemVariant>,
+    s: KitchenUiState
+  ): List<CatalogItemVariant> = variants.map { v ->
+    if (v.imageUrl.isNotBlank()) return@map v
+    val promoPhoto = v.ingredientId?.let { id ->
+      s.promos.firstOrNull { it.ingredientId == id && it.imageUrl.isNotBlank() }?.imageUrl
+    }.orEmpty()
+    val url = promoPhoto.ifBlank { CanonicalPhotoCatalog.photoUrlFor(v.ingredientId) }
+    if (url.isBlank()) v else v.copy(imageUrl = url)
   }
 
   /** The catalog with an empty search box: the user's own products, the best deals, the staples. */

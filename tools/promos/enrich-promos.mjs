@@ -20,8 +20,8 @@ import {
   isNonFoodLeaflet,
   matchOfferToIngredient,
   normalize,
-  parsePackSize,
   parsePromoBannerText,
+  resolvePromoPackSize,
   selectGroceries,
 } from './promo-mechanics.mjs';
 
@@ -120,12 +120,18 @@ async function fetchLeafletOffers(url) {
   }
 }
 
-/** All grocery offers across a store's current/upcoming leaflets, deduped by name + price. */
+/**
+ * All grocery offers across a store's current/upcoming leaflets, deduped per product name.
+ * Biedronka in particular runs several active leaflets at once (e.g. "Od czwartku", "Świąteczna
+ * Lista Zakupów", "Od poniedziałku") and the same product can appear in more than one with
+ * different prices — including a multi-buy listing with price 0/null. Keep only the best priced
+ * offer per name: a positive price always beats a 0/null one, and between two positive prices the
+ * lower one wins.
+ */
 async function collectStoreOffers(storeId) {
   const leaflets = await fetchLeafletsForStore(storeId);
   const now = new Date();
-  const collected = [];
-  const seen = new Set();
+  const byName = new Map();
 
   for (const leaflet of leaflets) {
     const offers = await fetchLeafletOffers(leaflet.url);
@@ -142,15 +148,20 @@ async function collectStoreOffers(storeId) {
         if (end && end < now) return;
       }
 
-      const dedupeKey = `${normalize(o.name)}|${Math.round(priceGrosze)}`;
-      if (seen.has(dedupeKey)) return;
-      seen.add(dedupeKey);
+      const key = normalize(o.name);
+      const existing = byName.get(key);
+      if (existing) {
+        const isBetter =
+          (priceGrosze > 0 && existing.priceGrosze <= 0) ||
+          (priceGrosze > 0 && existing.priceGrosze > 0 && priceGrosze < existing.priceGrosze);
+        if (!isBetter) return;
+      }
 
-      collected.push({ storeId, leaflet, offer: o, priceGrosze });
+      byName.set(key, { storeId, leaflet, offer: o, priceGrosze });
     });
   }
 
-  return collected;
+  return [...byName.values()];
 }
 
 async function checkTesseractAvailable() {
@@ -242,7 +253,7 @@ function buildPromo(item, ocrText) {
       ? ` ${offer.brandName}`
       : '';
   const fullNamePl = `${offer.name}${brandSuffix}`.trim().slice(0, 80);
-  const pack = parsePackSize(offer.name);
+  const pack = resolvePromoPackSize(offer.name, matcher, promoPrice);
   const crc = sha1(`${storeId}|${offer.name}|${priceGrosze}`).slice(0, 10);
 
   return {
@@ -251,8 +262,8 @@ function buildPromo(item, ocrText) {
     ingredientId: matcher?.id || '',
     productTitlePl: fullNamePl,
     productTitleUk: matcher ? `${matcher.nameUk} · ${offer.name}`.slice(0, 64) : fullNamePl,
-    packQty: pack?.qty ?? matcher?.packQty ?? 1,
-    packUnitCode: pack?.unitCode ?? matcher?.unit ?? 'pcs',
+    packQty: pack.qty,
+    packUnitCode: pack.unitCode,
     promoPrice,
     regularPrice,
     discountPercent,

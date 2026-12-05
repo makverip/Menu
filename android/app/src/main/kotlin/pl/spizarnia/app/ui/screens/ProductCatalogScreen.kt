@@ -4,8 +4,11 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items as gridItems
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -17,6 +20,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
+import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -54,6 +59,7 @@ fun ProductCatalogScreen(
   val target = state.activeCatalogTarget ?: return
 
   var qtyDialogFor by remember { mutableStateOf<CatalogItemVariant?>(null) }
+  var zoomVariant by remember { mutableStateOf<CatalogItemVariant?>(null) }
   val searchFocus = remember { FocusRequester() }
   LaunchedEffect(target) { runCatching { searchFocus.requestFocus() } }
 
@@ -174,15 +180,19 @@ fun ProductCatalogScreen(
     }
 
     Box(modifier = Modifier.weight(1f)) {
-      LazyColumn(
+      // Two columns of photo tiles, the way Żabka Jush / Glovo / Bolt Market show a shelf: the
+      // picture is what the shopper recognises, so it gets the whole top half of the card.
+      LazyVerticalGrid(
+        columns = GridCells.Fixed(2),
         modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(start = 16.dp, end = 16.dp, top = 10.dp, bottom = 24.dp),
+        contentPadding = PaddingValues(start = 14.dp, end = 14.dp, top = 10.dp, bottom = 24.dp),
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
         verticalArrangement = Arrangement.spacedBy(10.dp)
       ) {
         if (isBrowsing) {
           val frequent = state.customProducts
           if (frequent.isNotEmpty()) {
-            item(key = "frequent_section") {
+            item(key = "frequent_section", span = { GridItemSpan(maxLineSpan) }) {
               Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 SectionEyebrow(text = str.catalogFrequentSection)
                 LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -198,7 +208,7 @@ fun ProductCatalogScreen(
             }
           }
 
-          item(key = "categories_section") {
+          item(key = "categories_section", span = { GridItemSpan(maxLineSpan) }) {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
               SectionEyebrow(text = str.catalogCategoriesSection)
               val aisles = AisleCategory.entries.sortedBy { it.orderIndex }
@@ -218,13 +228,13 @@ fun ProductCatalogScreen(
             }
           }
 
-          item(key = "top_deals_header") {
+          item(key = "top_deals_header", span = { GridItemSpan(maxLineSpan) }) {
             SectionEyebrow(text = str.catalogTopDealsSection)
           }
         }
 
         if (state.catalogResults.isEmpty() && !state.isSearchingCatalog) {
-          item(key = "catalog_empty") {
+          item(key = "catalog_empty", span = { GridItemSpan(maxLineSpan) }) {
             Text(
               text = str.catalogNoResults,
               style = MaterialTheme.typography.bodyMedium,
@@ -234,8 +244,8 @@ fun ProductCatalogScreen(
           }
         }
 
-        items(state.catalogResults, key = { it.key }) { variant ->
-          CatalogVariantRow(
+        gridItems(state.catalogResults, key = { it.key }) { variant ->
+          CatalogVariantTile(
             variant = variant,
             packCount = state.catalogPackCount(variant),
             currentPacksForNudge = state.catalogPackCount(variant),
@@ -243,6 +253,7 @@ fun ProductCatalogScreen(
             onIncrement = { vm.incrementCatalogVariant(variant) },
             onDecrement = { vm.decrementCatalogVariant(variant) },
             onCounterTap = { qtyDialogFor = variant },
+            onZoom = { zoomVariant = variant },
             onNudge = { requiredPacks ->
               vm.setCatalogVariantExactQty(
                 variant,
@@ -304,6 +315,19 @@ fun ProductCatalogScreen(
         )
       }
     }
+  }
+
+  val zoomTarget = zoomVariant
+  if (zoomTarget != null) {
+    CatalogPhotoZoomDialog(
+      variant = zoomTarget,
+      lang = lang,
+      onDismiss = { zoomVariant = null },
+      onAdd = {
+        vm.incrementCatalogVariant(zoomTarget)
+        zoomVariant = null
+      }
+    )
   }
 
   val dialogVariant = qtyDialogFor
@@ -432,8 +456,26 @@ private fun FrequentProductTile(
   }
 }
 
+/**
+ * "Молоко 1 л · Mleko UHT Łaciate 3,2%" is two names for one thing. When the detailed half just
+ * repeats the short one, keep only the short, tidy half.
+ */
+private fun tidyVariantName(name: String): String {
+  if (!name.contains(" · ")) return name
+  val head = name.substringBefore(" · ").trim()
+  val tail = name.substringAfter(" · ").trim()
+  if (head.isBlank() || tail.isBlank()) return name
+  val headWord = head.substringBefore(' ').lowercase()
+  return if (headWord.length >= 3 && tail.lowercase().startsWith(headWord)) head else name
+}
+
+/**
+ * One shelf tile: photo stage with the promo badge, the shop logo and the `− N +` counter floating
+ * over it, then price · name · pack size underneath. Tapping the photo opens it full size, tapping
+ * the text opens the exact-quantity sheet.
+ */
 @Composable
-private fun CatalogVariantRow(
+private fun CatalogVariantTile(
   variant: CatalogItemVariant,
   packCount: Int,
   currentPacksForNudge: Int,
@@ -441,6 +483,7 @@ private fun CatalogVariantRow(
   onIncrement: () -> Unit,
   onDecrement: () -> Unit,
   onCounterTap: () -> Unit,
+  onZoom: () -> Unit,
   onNudge: (Int) -> Unit
 ) {
   val str = stringsFor(lang)
@@ -451,157 +494,179 @@ private fun CatalogVariantRow(
   val store = remember(variant.storeId) {
     variant.storeId?.let { id -> SeedCatalog.stores.firstOrNull { it.id == id } }
   }
+  val displayName = remember(variant.key, lang) { tidyVariantName(variant.displayName(lang)) }
+  val inBasket = packCount > 0
 
-  Row(
+  Column(
     modifier = Modifier
       .fillMaxWidth()
-      .clip(RoundedCornerShape(16.dp))
+      .clip(RoundedCornerShape(18.dp))
       .background(BgCard)
-      .padding(10.dp),
-    horizontalArrangement = Arrangement.spacedBy(12.dp),
-    verticalAlignment = Alignment.CenterVertically
-  ) {
-    ProductThumb(
-      imageUrl = variant.imageUrl,
-      visualKey = visualKey,
-      aisle = variant.aisle,
-      size = 56.dp
-    )
-
-    Column(
-      modifier = Modifier.weight(1f),
-      verticalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-      Text(
-        text = variant.displayName(lang),
-        fontFamily = InterFamily,
-        fontSize = 14.5.sp,
-        fontWeight = FontWeight.SemiBold,
-        lineHeight = 18.sp,
-        color = TextPrimary,
-        maxLines = 2,
-        overflow = TextOverflow.Ellipsis
+      .border(
+        width = if (inBasket) 1.5.dp else 1.dp,
+        color = if (inBasket) AccentGreen else LineRegular,
+        shape = RoundedCornerShape(18.dp)
       )
-      Text(
-        text = str.catalogPackLabel(KitchenEngine.formatQty(variant.packQty, variant.packUnit, lang)),
-        fontFamily = InterFamily,
-        fontSize = 12.sp,
-        color = TextTertiary,
-        maxLines = 1
+  ) {
+    // 1. Photo stage — the half of the tile the shopper actually reads.
+    Box(
+      modifier = Modifier
+        .fillMaxWidth()
+        .height(138.dp)
+        .padding(6.dp)
+    ) {
+      ProductThumb(
+        imageUrl = variant.imageUrl,
+        visualKey = visualKey,
+        aisle = variant.aisle,
+        size = 126.dp,
+        fillContainer = true,
+        modifier = Modifier
+          .fillMaxSize()
+          .clickable(enabled = variant.imageUrl.isNotBlank(), onClick = onZoom)
       )
 
       if (promo != null) {
-        Row(
-          verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(6.dp)
+        PromoBadgeChip(
+          text = promo.badgeText(lang),
+          compact = true,
+          modifier = Modifier
+            .align(Alignment.TopStart)
+            .padding(6.dp)
+        )
+      }
+
+      if (store != null) {
+        Box(
+          modifier = Modifier
+            .align(Alignment.TopEnd)
+            .padding(6.dp)
         ) {
-          if (store != null) {
-            StoreLogoTile(
-              storeId = store.id,
-              storeName = store.name,
-              size = 18.dp,
-              padding = 2.dp,
-              isCircular = true
-            )
-            Text(
-              text = store.name,
-              fontFamily = InterFamily,
-              fontSize = 12.sp,
-              fontWeight = FontWeight.Medium,
-              color = TextSecondary,
-              maxLines = 1
-            )
-          }
-          PromoBadgeChip(text = promo.badgeText(lang), compact = true)
-        }
-        if (promo.loyaltyCard.isNotBlank()) {
-          Text(
-            text = promo.loyaltyCard,
-            fontFamily = InterFamily,
-            fontSize = 11.5.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = SoftGreenText,
-            maxLines = 1
-          )
-        }
-        Row(
-          verticalAlignment = Alignment.Bottom,
-          horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-          if (promo.hasPrice) {
-            Text(
-              text = KitchenEngine.formatPln(promo.promoPrice),
-              fontFamily = ManropeFamily,
-              fontSize = 15.sp,
-              fontWeight = FontWeight.ExtraBold,
-              color = TextPrimary
-            )
-            if (promo.regularPrice > promo.promoPrice) {
-              Text(
-                text = KitchenEngine.formatPln(promo.regularPrice),
-                fontFamily = InterFamily,
-                fontSize = 12.sp,
-                color = TextTertiary,
-                textDecoration = TextDecoration.LineThrough
-              )
-            }
-          } else {
-            Text(
-              text = str.priceInLeaflet,
-              fontFamily = InterFamily,
-              fontSize = 12.sp,
-              fontWeight = FontWeight.SemiBold,
-              color = TextSecondary,
-              maxLines = 1
-            )
-          }
-        }
-      } else {
-        val subtitle = when (variant.sourceKind) {
-          CatalogSourceKind.BRANDED_PRODUCT -> variant.brand.ifBlank { str.noPromoTag }
-          CatalogSourceKind.CANONICAL_GENERIC -> str.anyBrandAutoPromoSubtitle
-          CatalogSourceKind.USER_CUSTOM -> str.ownEntrySubtitle
-          CatalogSourceKind.STORE_PROMO -> ""
-        }
-        Row(
-          verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(6.dp)
-        ) {
-          Text(
-            text = subtitle,
-            fontFamily = InterFamily,
-            fontSize = 12.sp,
-            color = TextSecondary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f, fill = false)
-          )
-          if (variant.sourceKind == CatalogSourceKind.BRANDED_PRODUCT && variant.brand.isNotBlank()) {
-            NeutralMetaPill(text = str.noPromoTag)
-          }
-        }
-        if (variant.sourceKind == CatalogSourceKind.CANONICAL_GENERIC && variant.estimatedPricePln > 0.0) {
-          Text(
-            text = "~${KitchenEngine.formatPln(variant.estimatedPricePln)}",
-            fontFamily = ManropeFamily,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.Bold,
-            color = TextPrimary
+          StoreLogoTile(
+            storeId = store.id,
+            storeName = store.name,
+            size = 24.dp,
+            padding = 2.dp,
+            isCircular = true
           )
         }
       }
-    }
 
-    Column(
-      horizontalAlignment = Alignment.End,
-      verticalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-      DeliveryCounter(
+      DeliveryTileCounter(
         count = packCount,
         onIncrement = onIncrement,
         onDecrement = onDecrement,
-        onCountTap = onCounterTap
+        onCountTap = onCounterTap,
+        modifier = Modifier
+          .align(Alignment.BottomEnd)
+          .padding(4.dp)
       )
+    }
+
+    // 2. Price · name · pack size
+    Column(
+      modifier = Modifier
+        .fillMaxWidth()
+        .clickable(onClick = onCounterTap)
+        .padding(start = 10.dp, end = 10.dp, bottom = 10.dp, top = 2.dp),
+      verticalArrangement = Arrangement.spacedBy(3.dp)
+    ) {
+      Row(
+        verticalAlignment = Alignment.Bottom,
+        horizontalArrangement = Arrangement.spacedBy(5.dp)
+      ) {
+        if (promo != null && promo.hasPrice) {
+          Text(
+            text = KitchenEngine.formatPln(promo.promoPrice),
+            fontFamily = ManropeFamily,
+            fontSize = 15.5.sp,
+            fontWeight = FontWeight.ExtraBold,
+            color = TextPrimary,
+            maxLines = 1
+          )
+          if (promo.regularPrice > promo.promoPrice) {
+            Text(
+              text = KitchenEngine.formatPln(promo.regularPrice),
+              fontFamily = InterFamily,
+              fontSize = 11.5.sp,
+              color = TextTertiary,
+              textDecoration = TextDecoration.LineThrough,
+              maxLines = 1
+            )
+          }
+        } else if (promo != null) {
+          // A leaflet deal with no printed price: say what the badge says, never invent a number.
+          Text(
+            text = promo.badgeText(lang).ifBlank { str.priceInLeaflet },
+            fontFamily = InterFamily,
+            fontSize = 13.sp,
+            fontWeight = FontWeight.Bold,
+            color = SoftGreenText,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+          )
+        } else if (variant.estimatedPricePln > 0.0) {
+          Text(
+            text = "~${KitchenEngine.formatPln(variant.estimatedPricePln)}",
+            fontFamily = ManropeFamily,
+            fontSize = 14.5.sp,
+            fontWeight = FontWeight.Bold,
+            color = TextPrimary,
+            maxLines = 1
+          )
+        } else {
+          Text(
+            text = str.noPromoTag,
+            fontFamily = InterFamily,
+            fontSize = 12.sp,
+            color = TextTertiary,
+            maxLines = 1
+          )
+        }
+      }
+
+      Text(
+        text = displayName,
+        fontFamily = InterFamily,
+        fontSize = 13.sp,
+        fontWeight = FontWeight.SemiBold,
+        lineHeight = 16.5.sp,
+        color = TextPrimary,
+        maxLines = 2,
+        minLines = 2,
+        overflow = TextOverflow.Ellipsis
+      )
+
+      val packLabel = KitchenEngine.formatQty(variant.packQty, variant.packUnit, lang)
+      val originLabel = when {
+        store != null -> store.name
+        variant.brand.isNotBlank() -> variant.brand
+        variant.sourceKind == CatalogSourceKind.USER_CUSTOM -> str.ownEntrySubtitle
+        variant.sourceKind == CatalogSourceKind.CANONICAL_GENERIC ->
+          if (lang == AppLanguage.PL) "Auto-promocja" else "Авто-акція"
+        else -> ""
+      }
+      Text(
+        text = listOf(packLabel, originLabel).filter { it.isNotBlank() }.joinToString(" · "),
+        fontFamily = InterFamily,
+        fontSize = 11.5.sp,
+        color = TextSecondary,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis
+      )
+
+      if (promo?.loyaltyCard?.isNotBlank() == true) {
+        Text(
+          text = promo.loyaltyCard,
+          fontFamily = InterFamily,
+          fontSize = 11.sp,
+          fontWeight = FontWeight.SemiBold,
+          color = SoftGreenText,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis
+        )
+      }
+
       // "Add one more and the till honours the deal" — the whole reason multi-buys get missed.
       val minBuy = promo?.minBuyQty ?: 0
       if (promo?.isMultiBuy == true && currentPacksForNudge in 1 until minBuy) {
@@ -623,19 +688,25 @@ private fun CatalogVariantRow(
   }
 }
 
+/** The counter that floats over the photo: a green `+` button, or a `− N +` pill once in the basket. */
 @Composable
-private fun DeliveryCounter(
+private fun DeliveryTileCounter(
   count: Int,
   onIncrement: () -> Unit,
   onDecrement: () -> Unit,
-  onCountTap: () -> Unit
+  onCountTap: () -> Unit,
+  modifier: Modifier = Modifier
 ) {
+  val corner = RoundedCornerShape(12.dp)
   if (count <= 0) {
     Box(
-      modifier = Modifier
-        .size(40.dp)
-        .clip(RoundedCornerShape(13.dp))
+      modifier = modifier
+        .size(36.dp)
+        // A white product photo behind it would swallow a flat button.
+        .shadow(6.dp, corner)
+        .clip(corner)
         .background(AccentGreen)
+        .border(1.dp, OnAccentDark.copy(alpha = 0.12f), corner)
         .clickable(onClick = onIncrement),
       contentAlignment = Alignment.Center
     ) {
@@ -643,23 +714,24 @@ private fun DeliveryCounter(
         imageVector = SpizarniaIcons.Plus,
         contentDescription = null,
         tint = OnAccentDark,
-        modifier = Modifier.size(20.dp)
+        modifier = Modifier.size(18.dp)
       )
     }
     return
   }
   Row(
-    modifier = Modifier
-      .height(40.dp)
-      .clip(RoundedCornerShape(13.dp))
-      .background(BgInput)
-      .border(1.5.dp, AccentGreen, RoundedCornerShape(13.dp)),
+    modifier = modifier
+      .height(36.dp)
+      .shadow(6.dp, corner)
+      .clip(corner)
+      .background(BgCard.copy(alpha = 0.96f))
+      .border(1.5.dp, AccentGreen, corner),
     verticalAlignment = Alignment.CenterVertically
   ) {
     Box(
       modifier = Modifier
         .fillMaxHeight()
-        .width(34.dp)
+        .width(30.dp)
         .clickable(onClick = onDecrement),
       contentAlignment = Alignment.Center
     ) {
@@ -667,20 +739,20 @@ private fun DeliveryCounter(
         imageVector = SpizarniaIcons.Minus,
         contentDescription = null,
         tint = AccentGreen,
-        modifier = Modifier.size(16.dp)
+        modifier = Modifier.size(15.dp)
       )
     }
     Box(
       modifier = Modifier
         .fillMaxHeight()
-        .widthIn(min = 26.dp)
+        .widthIn(min = 22.dp)
         .clickable(onClick = onCountTap),
       contentAlignment = Alignment.Center
     ) {
       Text(
         text = count.toString(),
         fontFamily = ManropeFamily,
-        fontSize = 15.sp,
+        fontSize = 14.5.sp,
         fontWeight = FontWeight.ExtraBold,
         color = TextPrimary
       )
@@ -688,7 +760,7 @@ private fun DeliveryCounter(
     Box(
       modifier = Modifier
         .fillMaxHeight()
-        .width(34.dp)
+        .width(30.dp)
         .clickable(onClick = onIncrement),
       contentAlignment = Alignment.Center
     ) {
@@ -696,10 +768,106 @@ private fun DeliveryCounter(
         imageVector = SpizarniaIcons.Plus,
         contentDescription = null,
         tint = AccentGreen,
-        modifier = Modifier.size(16.dp)
+        modifier = Modifier.size(15.dp)
       )
     }
   }
+}
+
+/** The leaflet cut-out full size, so a blurry 60 px thumbnail is never the only look at a deal. */
+@Composable
+private fun CatalogPhotoZoomDialog(
+  variant: CatalogItemVariant,
+  lang: AppLanguage,
+  onDismiss: () -> Unit,
+  onAdd: () -> Unit
+) {
+  val store = remember(variant.storeId) {
+    variant.storeId?.let { id -> SeedCatalog.stores.firstOrNull { it.id == id } }
+  }
+  val promo = variant.promo
+  val addLabel = if (lang == AppLanguage.PL) "Dodaj" else "Додати"
+  val closeLabel = if (lang == AppLanguage.PL) "Zamknij" else "Закрити"
+
+  AlertDialog(
+    onDismissRequest = onDismiss,
+    containerColor = BgCard,
+    titleContentColor = TextPrimary,
+    textContentColor = TextSecondary,
+    title = {
+      Text(
+        text = variant.displayName(lang),
+        style = MaterialTheme.typography.titleMedium,
+        color = TextPrimary
+      )
+    },
+    text = {
+      Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+        Box(
+          modifier = Modifier
+            .fillMaxWidth()
+            .height(280.dp)
+            .clip(RoundedCornerShape(16.dp))
+            .background(PureWhite)
+        ) {
+          AsyncNetworkImage(
+            url = variant.imageUrl,
+            contentDescription = variant.displayName(lang),
+            contentScale = ContentScale.Fit,
+            backgroundColor = PureWhite,
+            modifier = Modifier
+              .fillMaxSize()
+              .padding(10.dp)
+          )
+        }
+
+        Row(
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+          if (store != null) {
+            StoreLogoTile(
+              storeId = store.id,
+              storeName = store.name,
+              size = 26.dp,
+              padding = 3.dp,
+              isCircular = true
+            )
+            Text(
+              text = store.name,
+              fontFamily = InterFamily,
+              fontSize = 13.sp,
+              fontWeight = FontWeight.SemiBold,
+              color = TextPrimary,
+              maxLines = 1
+            )
+          }
+          if (promo != null) {
+            PromoBadgeChip(text = promo.badgeText(lang), compact = true)
+          }
+        }
+
+        val price = when {
+          promo != null && promo.hasPrice -> KitchenEngine.formatPln(promo.promoPrice)
+          variant.estimatedPricePln > 0.0 -> "~${KitchenEngine.formatPln(variant.estimatedPricePln)}"
+          else -> stringsFor(lang).priceInLeaflet
+        }
+        Text(
+          text = "$price · ${KitchenEngine.formatQty(variant.packQty, variant.packUnit, lang)}",
+          fontFamily = ManropeFamily,
+          fontSize = 16.sp,
+          fontWeight = FontWeight.ExtraBold,
+          color = TextPrimary
+        )
+      }
+    },
+    confirmButton = {
+      PrimaryGreenButton(text = addLabel, onClick = onAdd, height = 44.dp)
+    },
+    dismissButton = {
+      SecondaryGrayButton(text = closeLabel, onClick = onDismiss, height = 44.dp)
+    }
+  )
 }
 
 @OptIn(ExperimentalMaterial3Api::class)

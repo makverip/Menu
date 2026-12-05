@@ -1,7 +1,11 @@
 import test from 'node:test';
 import { mock } from 'node:test';
 import assert from 'node:assert/strict';
-import { parsePromoBannerText } from '../tools/promos/promo-mechanics.mjs';
+import {
+  matchOfferToIngredient,
+  parsePromoBannerText,
+  resolvePromoPackSize,
+} from '../tools/promos/promo-mechanics.mjs';
 
 const fakeRedisStore = new Map();
 
@@ -227,4 +231,33 @@ test('parsePromoBannerText: returns null mechanic fields and falls back cleanly 
   assert.equal(result.mechanicType, null);
   assert.equal(result.promoPrice, 9.99);
   assert.equal(result.discountPercent, 20);
+});
+
+test('pork_loin matches raw "Schab wieprzowy" on promo but not "Schab pieczony" deli cold cuts', () => {
+  const rawName = 'Schab wieprzowy bez kości pakowany próżniowo Kraina Mięs';
+  const rawPriceGrosze = 999;
+  const matcher = matchOfferToIngredient(rawName);
+  assert.ok(matcher, 'expected a matcher for raw pork loin');
+  assert.equal(matcher.id, 'pork_loin');
+
+  const pack = resolvePromoPackSize(rawName, matcher, rawPriceGrosze / 100);
+  assert.equal(pack.qty, 1000);
+  assert.equal(pack.unitCode, 'g');
+  assert.equal(rawPriceGrosze / 100, 9.99);
+
+  const deliMatcher = matchOfferToIngredient('Schab pieczony na maśle Biedronka');
+  assert.notEqual(deliMatcher?.id, 'pork_loin');
+});
+
+test('matchOfferToIngredient: new produce & dairy/pantry matchers resolve to exact Android catalog ids', () => {
+  assert.equal(matchOfferToIngredient('Granat')?.id, 'pomegranate_fruit');
+  assert.equal(matchOfferToIngredient('Kaki')?.id, 'persimmon_fruit');
+  assert.equal(matchOfferToIngredient('Mandarynki')?.id, 'mandarin');
+  assert.equal(matchOfferToIngredient('Ser Mascarpone Galbani')?.id, 'mascarpone');
+  assert.equal(matchOfferToIngredient('Cukier puder')?.id, 'powdered_sugar');
+  assert.equal(matchOfferToIngredient('Kakao DecoMorreno')?.id, 'cocoa');
+});
+
+test('matchOfferToIngredient: "Serek Danio truskawka" does not match fresh berries', () => {
+  assert.notEqual(matchOfferToIngredient('Serek Danio truskawka')?.id, 'berries');
 });

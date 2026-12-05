@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import pl.spizarnia.app.data.LiveCatalogSync
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.model.*
 
@@ -126,6 +127,86 @@ class KitchenEngineTest {
 
     val mushroomRecipeCount = KitchenEngine.countRecipesUsingIngredient("mushrooms", SeedCatalog.defaultRecipes)
     assertTrue(mushroomRecipeCount >= 2)
+  }
+
+  @Test
+  fun `meat priced per kilo is billed by the weight actually bought`() {
+    // "Schab wieprzowy … Kraina Mięs  9,99 zł" is a per-kilogram counter price, so one kilo costs
+    // 9,99 zł — not two whole 500 g packs — and a kilo and a half costs 14,99 zł.
+    val resolved = LiveCatalogSync().resolveOffer(
+      "Schab wieprzowy bez kości pakowany próżniowo Kraina Mięs",
+      promoPrice = 9.99
+    )
+    assertEquals("pork_loin", resolved.ingredientId)
+    assertEquals(1000.0, resolved.packQty, 0.001)
+    assertEquals("g", resolved.unitCode)
+
+    val promo = StorePromo(
+      id = "pr_schab_kg",
+      storeId = "biedronka",
+      ingredientId = "pork_loin",
+      productTitlePl = "Schab wieprzowy bez kości pakowany próżniowo Kraina Mięs",
+      productTitleUk = "Свинячий биток",
+      packQty = resolved.packQty,
+      packUnitCode = resolved.unitCode,
+      promoPrice = 9.99,
+      regularPrice = 18.99,
+      discountPercent = 47
+    )
+    fun priceFor(qty: Double, unit: String) = KitchenEngine.estimateShoppingItemPrice(
+      ShoppingItem(
+        "s1", "pork_loin", "Schab wieprzowy", "Свинячий биток", qty, unit,
+        AisleCategory.MEAT_FISH.id, attachedPromoId = promo.id
+      ),
+      listOf(promo),
+      SeedCatalog.ingredients
+    ).first
+
+    assertEquals(9.99, priceFor(1.0, "kg"), 0.001)
+    assertEquals(9.99, priceFor(1000.0, "g"), 0.001)
+    assertEquals(14.99, priceFor(1.5, "kg"), 0.001)
+    assertEquals(5.0, priceFor(500.0, "g"), 0.01)
+  }
+
+  @Test
+  fun `a cheap 100 g deal never beats a whole kilo for the same money`() {
+    val per100g = StorePromo(
+      id = "pr_schab_100g", storeId = "biedronka", ingredientId = "pork_loin",
+      productTitlePl = "Schab pieczony za 100 g", productTitleUk = "",
+      packQty = 100.0, packUnitCode = "g", promoPrice = 1.99, regularPrice = 2.99, discountPercent = 33
+    )
+    val perKg = StorePromo(
+      id = "pr_schab_kg", storeId = "biedronka", ingredientId = "pork_loin",
+      productTitlePl = "Schab wieprzowy 1 kg", productTitleUk = "",
+      packQty = 1000.0, packUnitCode = "g", promoPrice = 9.99, regularPrice = 18.99, discountPercent = 47
+    )
+    val best = KitchenEngine.bestPromoForIngredient(
+      "pork_loin",
+      listOf(per100g, perKg),
+      SeedCatalog.ingredients
+    )
+    assertEquals("pr_schab_kg", best?.id)
+  }
+
+  @Test
+  fun `a price-less leaflet deal keeps its badge but is billed at the shelf price`() {
+    val noPrice = StorePromo(
+      id = "pr_no_price", storeId = "biedronka", ingredientId = "butter",
+      productTitlePl = "Masło Extra 200 g", productTitleUk = "",
+      packQty = 200.0, packUnitCode = "g", promoPrice = 0.0, regularPrice = 0.0, discountPercent = 0
+    )
+    val item = ShoppingItem(
+      "s1", "butter", "Masło", "Масло", 200.0, "g",
+      AisleCategory.DAIRY_EGGS.id, attachedPromoId = noPrice.id
+    )
+    val (price, promo) = KitchenEngine.estimateShoppingItemPrice(
+      item,
+      listOf(noPrice),
+      SeedCatalog.ingredients
+    )
+    assertEquals("pr_no_price", promo?.id)
+    assertTrue("Price-less deal must fall back to the shelf price, got $price", price > 0.0)
+    assertTrue(!(promo?.hasPrice ?: true))
   }
 
   @Test

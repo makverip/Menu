@@ -132,7 +132,9 @@ object PolishReceiptParser {
     ),
     "tomatoes" to listOf(
       "pomidor malin", "pomidory malin", "pomidor galazk", "pomidory galazk", "pomidor luz",
-      "pomidorki koktajl", "pomidorki paprycz", "pomidor czerw", "pomidor polsk"
+      "pomidorki koktajl", "pomidorki paprycz", "pomidor czerw", "pomidor polsk",
+      // Biedronka prints plum tomatoes as "Pomidor śliwk"
+      "pomidor sliwk", "pomidory sliwk"
     ),
     "cucumber" to listOf(
       "ogorek ziel", "ogorek dlug", "ogorek szklarn", "ogorki grunt", "ogorek grunt", "ogorek krotk", "ogorek luz"
@@ -164,7 +166,9 @@ object PolishReceiptParser {
     "zucchini" to listOf("cukinia ziel", "cukinia luz"),
     "broccoli" to listOf("brokul szt", "brokul swiez", "brokuly"),
     "cauliflower" to listOf("kalafior szt", "kalafior bial", "kalafior swiez"),
-    "lettuce" to listOf("salata maslow", "salata lodow", "salata rzymsk", "rukola", "roszponka", "mix salat"),
+    // Before "lettuce": a bag of baby leaves is its own product, not a head of lettuce.
+    "salad_mix" to listOf("salata baby", "mix salat"),
+    "lettuce" to listOf("salata maslow", "salata lodow", "salata rzymsk", "rukola", "roszponka"),
     "spinach" to listOf("szpinak baby", "szpinak swiez", "szpinak lisci"),
     "radish" to listOf("rzodkiewka pecz", "rzodkiewka czerw"),
     "corn" to listOf("kukurydza konserw", "kukurydza zlocist", "kolba kukurydz"),
@@ -201,7 +205,9 @@ object PolishReceiptParser {
     // Loaves: Polish receipts print the Ukrainian "батон" as BAGIETKA / WEKA / BUŁKA PARYSKA.
     "bread" to listOf(
       "chleb tost", "chleb balton", "chleb zytn", "chleb wiejsk", "chleb kroj", "chleb razow", "chleb slonecz",
-      "chleb", "baltonowsk", "bagietk", "polbagietk", " weka ", "bulka paryska", "pieczywo", "razowiec"
+      "chleb", "baltonowsk", "bagietk", "polbagietk", " weka ", "bulka paryska", "pieczywo", "razowiec",
+      // Biedronka's toast loaves print as "Tost Maślany" / "Tost pszenny"
+      "tost maslan", "tost pszen"
     ),
     "breadcrumbs" to listOf("bulka tarta", "bulki tarte"),
     "rolls" to listOf(
@@ -210,11 +216,17 @@ object PolishReceiptParser {
     ),
     "pierogi_frozen" to listOf("pierogi rusk", "pierogi z mies", "pierogi z kapust", "nasze smaki pierogi", "pierogi", "pierozk"),
     "oil" to listOf("olej rzepak", "olej kujawsk", "olej slonecz", "oliwa z oliw", "olej wyhorny"),
-    "tomato_passata" to listOf("passata pomid", "przecier pomid", "koncentrat pomid", "przecier lowicz", "pudliszki koncentr"),
+    "tomato_passata" to listOf(
+      "passata pomid", "przecier pomid", "koncentrat pomid", "przecier lowicz", "pudliszki koncentr",
+      "sos basil", "sos pomidor", "sos barilla", "sos bologn"
+    ),
     "ketchup" to listOf("ketchup lagod", "ketchup pikant", "ketchup pudlisz", "ketchup kotlin", "ketchup roleski"),
-    "mayo" to listOf("majonez dekor", "majonez kieleck", "majonez winiary", "majonez stołow"),
+    "mayo" to listOf("majonez dekor", "majonez kieleck", "majonez winiary", "majonez winary", "majonez stołow"),
     "mustard" to listOf("musztarda sarep", "musztarda stolow", "musztarda franc", "musztarda delik"),
+    // Before "sugar": icing sugar is its own product, and "cukier puder" must not read as plain sugar.
+    "powdered_sugar" to listOf("cukier puder"),
     "sugar" to listOf("cukier bialy", "cukier kryszt", "polski cukier", "cukier slodka"),
+    "cocoa" to listOf("kakao decomor", "kakao ciemne", "kakao natural", "kakao"),
     "salt" to listOf("sol warzon", "sol jodow", "sol kuchen", "sol morsk", "sol kamien"),
     "black_pepper" to listOf("pieprz czarn", "pieprz mielon", "pieprz ziarn"),
     "honey" to listOf("miod wielokw", "miod lipow", "miod rzepak", "miod akacj"),
@@ -224,8 +236,9 @@ object PolishReceiptParser {
     "juice" to listOf("sok jablk", "sok pomaran", "sok 100", "sok tymbark", "sok hortex", "sok riviva")
   )
 
+  // "NON-FISCAL RECEIPT" / "PARAGON NIEFISKALNY": the header of a Moja Biedronka digital e-receipt.
   private val headerMarkerRx = Regex(
-    """PARAG[O0]N\s+F[I1L]SKALNY|^\s*F[I1L]SKALNY\s*$""",
+    """PARAG[O0]N\s+F[I1L]SKALNY|^\s*F[I1L]SKALNY\s*$|NON-?F[I1L]SCAL\s+RECEIPT|PARAG[O0]N\s+N[I1L]EF[I1L]SKALNY""",
     RegexOption.IGNORE_CASE
   )
 
@@ -235,12 +248,31 @@ object PolishReceiptParser {
   )
 
   private val footerMarkerRx = Regex(
-    """(SPRZEDA[ŻZ]\s+OPODATK|^\s*SP\.?\s*OP\.?\s*[A-G]|^\s*PTU\s+[A-G]\b|^\s*SUMA\s+PTU\b|^\s*PODATEK\s+PTU\b|^\s*SUMA\s*(?:PLN|:|\d)|\bSUMA\s+PLN\b|^\s*RAZEM\b|\bDO\s+ZAP[ŁL]ATY\b|^\s*GOT[ÓO]WKA\b|^\s*KARTA\s+P[ŁL]AT|^\s*ROZLICZENIE\s+P[ŁL]AT|^\s*NIEFISKALNY\b)""",
+    """(SPRZEDA[ŻZ]\s+OPODATK|^\s*SP\.?\s*OP\.?\s*[A-G]|^\s*PTU\s+[A-G]\b|^\s*SUMA\s+PTU\b|^\s*PODATEK\s+PTU\b|^\s*SUMA\s*(?:PLN|:|\d)|\bSUMA\s+PLN\b|^\s*RAZEM\b|\bDO\s+ZAP[ŁL]ATY\b|^\s*GOT[ÓO]WKA\b|^\s*KARTA\s+P[ŁL]AT|^\s*ROZLICZENIE\s+P[ŁL]AT)""",
     RegexOption.IGNORE_CASE
   )
 
+  /**
+   * A bare "NIEFISKALNY" only ends the item list when nothing stronger does: on a Moja Biedronka
+   * e-receipt that word sits in the *header*, above the first product.
+   */
+  private val weakFooterMarkerRx = Regex("""^\s*NIEFISKALNY\b""", RegexOption.IGNORE_CASE)
+
   private val discountOrRebateRx = Regex(
-    """(^\s*OPUST\b|^\s*RABAT\b|^\s*ZNI[ŻZ]KA\b|^\s*PROMOCJA\b|CENA\s+PO\s+OPU|RABAT\s+LIDL|LIDL\s+PLUS|MOJA\s+BIEDRONKA|KAUFLAND\s+CARD|SKARBONKA|UPUST\b)""",
+    """(^\s*OPUST\b|^\s*RABAT\b|^\s*ZNI[ŻZ]KA\b|^\s*PROMOCJA\b|^\s*DISCOUNT\b|CENA\s+PO\s+OPU|RABAT\s+LIDL|LIDL\s+PLUS|MOJA\s+BIEDRONKA|KAUFLAND\s+CARD|SKARBONKA|UPUST\b)""",
+    RegexOption.IGNORE_CASE
+  )
+
+  /** A lone amount such as "1.49C" printed under a discount line: the price after the discount. */
+  private val standalonePriceRx = Regex("""^\s*(\d+[.,]\d{2})\s*[A-G]?\s*$""")
+
+  /**
+   * A wrapped pack-size tail of the previous item: the Moja Biedronka app breaks
+   * "Tost Maślany 500g" after the price column and prints "500g" on its own line
+   * (also "kg", "150g", "0ml", "400 g", "pak").
+   */
+  private val wrappedPackSuffixRx = Regex(
+    """^\d*\s*(?:kg|g|ml|l|szt\.?|pak|op\.?|opak\.?)$""",
     RegexOption.IGNORE_CASE
   )
 
@@ -371,7 +403,7 @@ object PolishReceiptParser {
     normKey: String,
     catalog: List<CanonicalIngredient>
   ): CanonicalIngredient? {
-    val exactFolded = foldPolishDiacritics(titleRaw).trim()
+    val exactFolded = foldPolishDiacritics(splitGluedWords(titleRaw)).trim()
     val padded = " $normKey "
     for ((ingId, patterns) in receiptAbbreviationRules) {
       if (patterns.none { pat -> exactFolded.contains(pat) || padded.contains(pat) }) continue
@@ -418,30 +450,105 @@ object PolishReceiptParser {
     RegexOption.IGNORE_CASE
   )
 
+  // ---- Precompiled patterns -------------------------------------------------------------------
+  // Every Regex used while parsing is a property: a 15-line receipt runs fuzzy matching over 492
+  // catalog entries, so a `Regex(...)` built inside a loop would be compiled hundreds of
+  // thousands of times and freeze the UI thread.
+
+  private val combiningMarksRx = Regex("""\p{Mn}+""")
+  private val trailingVatLowerRx = Regex("""\s+[a-g]$""")
+  private val trailingVatUpperRx = Regex("""\s+[A-G]$""")
+  private val percentageRx = Regex("""\b\d+(?:[.,]\d+)?\s*%""")
+  private val packWeightRx = Regex("""\b\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l|szt\.?|op\.?|opak\.?)\b""")
+  private val looseWeightWordRx = Regex("""\b(?:luz|na wage|waga)\b""")
+  private val nonKeyCharRx = Regex("""[^a-z0-9]+""")
+  private val whitespaceRx = Regex("""\s+""")
+  private val anyAmountRx = Regex("""(\d+[.,]\d{2})""")
+  private val dinoWordRx = Regex("""\bdino\b""")
+  private val fractionalKgWordRx = Regex("""\b(luz|na wage|waga)\b""")
+  private val kgInLineRx = Regex("""\d+[.,]\d+\s*kg\b""")
+  private val threeDecimalsRx = Regex("""^\d+[.,]\d{3}$""")
+
+  // CamelCase and glued word/digit boundaries, as printed by the Moja Biedronka app:
+  // "MąkaT450PlonNat1kg" -> "Mąka T450 Plon Nat 1kg", "MajonezWinary500ml" -> "Majonez Winary 500ml".
+  private val lowerUpperRx = Regex("""([a-ząćęłńóśźż])([A-ZĄĆĘŁŃÓŚŹŻ])""")
+  private val digitUpperRx = Regex("""(\d)([A-ZĄĆĘŁŃÓŚŹŻ])""")
+  private val lowerDigitRx = Regex("""([a-ząćęłńóśźż])(\d)""")
+
+  /** Splits names the printer glued together, so "SosBasilBarilla" reads as "Sos Basil Barilla". */
+  fun splitGluedWords(raw: String): String =
+    lowerDigitRx.replace(digitUpperRx.replace(lowerUpperRx.replace(raw, "$1 $2"), "$1 $2"), "$1 $2")
+
   fun foldPolishDiacritics(raw: String): String {
-    val replaced = raw.lowercase()
-      .replace('ł', 'l')
-      .replace('ø', 'o')
-    val decomposed = Normalizer.normalize(replaced, Normalizer.Form.NFD)
-    return decomposed.replace(Regex("\\p{Mn}+"), "")
+    val sb = StringBuilder(raw.length)
+    var hasNonAscii = false
+    for (ch in raw.lowercase()) {
+      val mapped = when (ch) {
+        'ł' -> 'l'
+        'ś' -> 's'
+        'ż', 'ź' -> 'z'
+        'ć' -> 'c'
+        'ń' -> 'n'
+        'ą' -> 'a'
+        'ę' -> 'e'
+        'ó', 'ø' -> 'o'
+        'á', 'à', 'ä', 'â', 'ã', 'å' -> 'a'
+        'é', 'è', 'ë', 'ê' -> 'e'
+        'í', 'ì', 'ï', 'î' -> 'i'
+        'ô', 'ö', 'ò', 'õ' -> 'o'
+        'ú', 'ù', 'ü', 'û' -> 'u'
+        'ý' -> 'y'
+        'ñ' -> 'n'
+        'ç' -> 'c'
+        'š' -> 's'
+        'ž' -> 'z'
+        else -> ch
+      }
+      if (mapped.code > 127) hasNonAscii = true
+      sb.append(mapped)
+    }
+    val folded = sb.toString()
+    // Only pay for Unicode decomposition when something non-ASCII (e.g. Cyrillic) is still there.
+    if (!hasNonAscii) return folded
+    return combiningMarksRx.replace(Normalizer.normalize(folded, Normalizer.Form.NFD), "")
   }
 
   /**
    * Produces a stable lookup key for user correction dictionary learning:
-   * folds Polish diacritics, removes percentages, weights, VAT codes, and extra punctuation.
+   * splits glued words, folds Polish diacritics, removes percentages, weights, VAT codes,
+   * and extra punctuation.
    */
   fun normalizeReceiptKey(rawProductTitle: String): String {
-    var s = foldPolishDiacritics(rawProductTitle)
+    var s = foldPolishDiacritics(splitGluedWords(rawProductTitle))
     // Remove trailing single VAT letter (A/B/C/D)
-    s = s.replace(Regex("""\s+[a-g]$"""), "")
+    s = s.replace(trailingVatLowerRx, "")
     // Remove percentages like 3,2% or 18%
-    s = s.replace(Regex("""\b\d+(?:[.,]\d+)?\s*%"""), " ")
+    s = s.replace(percentageRx, " ")
     // Remove pack weights like 500g, 1l, 1,5kg, 10szt
-    s = s.replace(Regex("""\b\d+(?:[.,]\d+)?\s*(?:kg|g|ml|l|szt\.?|op\.?|opak\.?)\b"""), " ")
+    s = s.replace(packWeightRx, " ")
     // Remove standalone LUZ / WAGA / KL M / KL L
-    s = s.replace(Regex("""\b(?:luz|na wage|waga)\b"""), " ")
-    s = s.replace(Regex("""[^a-z0-9]+"""), " ")
-    return s.trim().replace(Regex("""\s+"""), " ")
+    s = s.replace(looseWeightWordRx, " ")
+    s = s.replace(nonKeyCharRx, " ")
+    return s.trim().replace(whitespaceRx, " ")
+  }
+
+  private fun trigramCounts(s: String): Map<String, Int> {
+    if (s.isEmpty()) return emptyMap()
+    val padded = "  $s "
+    val counts = HashMap<String, Int>(padded.length * 2)
+    for (i in 0..padded.length - 3) {
+      val tri = padded.substring(i, i + 3)
+      counts[tri] = (counts[tri] ?: 0) + 1
+    }
+    return counts
+  }
+
+  /** Sørensen–Dice overlap of two already-built trigram bags. */
+  private fun diceFromCounts(a: Map<String, Int>, aTotal: Int, b: Map<String, Int>, bTotal: Int): Double {
+    if (aTotal == 0 || bTotal == 0) return 0.0
+    var intersection = 0
+    for ((k, va) in a) intersection += min(va, b[k] ?: 0)
+    return (2.0 * intersection) / (aTotal + bTotal).toDouble()
   }
 
   fun trigramSimilarity(aRaw: String, bRaw: String): Double {
@@ -449,35 +556,16 @@ object PolishReceiptParser {
     val b = foldPolishDiacritics(bRaw).trim()
     if (a.isEmpty() || b.isEmpty()) return 0.0
     if (a == b) return 1.0
-
-    fun trigrams(s: String): Map<String, Int> {
-      val padded = "  $s "
-      val counts = HashMap<String, Int>(padded.length)
-      for (i in 0..padded.length - 3) {
-        val tri = padded.substring(i, i + 3)
-        counts[tri] = (counts[tri] ?: 0) + 1
-      }
-      return counts
-    }
-
-    val ta = trigrams(a)
-    val tb = trigrams(b)
-    var intersection = 0
-    var totalA = 0
-    var totalB = 0
-    for ((k, va) in ta) {
-      totalA += va
-      val vb = tb[k] ?: 0
-      intersection += min(va, vb)
-    }
-    for (vb in tb.values) totalB += vb
-    val denom = totalA + totalB
-    return if (denom == 0) 0.0 else (2.0 * intersection) / denom.toDouble()
+    val ta = trigramCounts(a)
+    val tb = trigramCounts(b)
+    return diceFromCounts(ta, ta.values.sum(), tb, tb.values.sum())
   }
 
-  fun levenshteinDistance(aRaw: String, bRaw: String): Int {
-    val a = foldPolishDiacritics(aRaw).trim()
-    val b = foldPolishDiacritics(bRaw).trim()
+  fun levenshteinDistance(aRaw: String, bRaw: String): Int =
+    levenshteinOnFolded(foldPolishDiacritics(aRaw).trim(), foldPolishDiacritics(bRaw).trim())
+
+  /** [a] and [b] must already be folded and trimmed. */
+  private fun levenshteinOnFolded(a: String, b: String): Int {
     if (a == b) return 0
     if (a.isEmpty()) return b.length
     if (b.isEmpty()) return a.length
@@ -505,12 +593,25 @@ object PolishReceiptParser {
     return prev[s1.length]
   }
 
-  fun normalizedLevenshteinSimilarity(aRaw: String, bRaw: String): Double {
-    val a = foldPolishDiacritics(aRaw).trim()
-    val b = foldPolishDiacritics(bRaw).trim()
+  fun normalizedLevenshteinSimilarity(aRaw: String, bRaw: String): Double =
+    levenshteinSimilarityOnFolded(foldPolishDiacritics(aRaw).trim(), foldPolishDiacritics(bRaw).trim())
+
+  /** [a] and [b] must already be folded and trimmed. */
+  private fun levenshteinSimilarityOnFolded(a: String, b: String): Double {
     val maxLen = max(a.length, b.length)
     if (maxLen == 0) return 1.0
-    return 1.0 - (levenshteinDistance(a, b).toDouble() / maxLen.toDouble())
+    return 1.0 - (levenshteinOnFolded(a, b).toDouble() / maxLen.toDouble())
+  }
+
+  /**
+   * The highest [levenshteinSimilarityOnFolded] two strings of these lengths can reach: the edit
+   * distance is at least their length difference. Used to skip the O(n·m) matrix for pairs that
+   * cannot beat the best score found so far.
+   */
+  private fun levenshteinSimilarityCeiling(aLen: Int, bLen: Int): Double {
+    val maxLen = max(aLen, bLen)
+    if (maxLen == 0) return 1.0
+    return 1.0 - (kotlin.math.abs(aLen - bLen).toDouble() / maxLen.toDouble())
   }
 
   fun detectStoreFromReceipt(rawText: String): String? {
@@ -519,7 +620,7 @@ object PolishReceiptParser {
       folded.contains("jeronimo martins") || folded.contains("biedronka") -> "biedronka"
       folded.contains("lidl") -> "lidl"
       folded.contains("kaufland") -> "kaufland"
-      folded.contains("dino polska") || folded.contains("market dino") || Regex("""\bdino\b""").containsMatchIn(folded) -> "dino"
+      folded.contains("dino polska") || folded.contains("market dino") || dinoWordRx.containsMatchIn(folded) -> "dino"
       folded.contains("auchan") -> "auchan"
       else -> null
     }
@@ -527,7 +628,8 @@ object PolishReceiptParser {
 
   private data class RawExtractedItem(
     val rawSource: String,
-    val titleRaw: String,
+    /** Grows when the printer wrapped the pack size onto the next line ("Tost Maślany" + "500g"). */
+    var titleRaw: String,
     val receiptMultiplier: Double,
     val isWeightedKg: Boolean,
     val unitPricePln: Double?,
@@ -558,6 +660,14 @@ object PolishReceiptParser {
         break
       }
     }
+    if (footerIdx == allLines.size) {
+      for (i in startIdx until allLines.size) {
+        if (weakFooterMarkerRx.containsMatchIn(allLines[i])) {
+          footerIdx = i
+          break
+        }
+      }
+    }
 
     // Extract receipt total from footer (or anywhere after startIdx)
     var receiptTotal: Double? = null
@@ -572,6 +682,9 @@ object PolishReceiptParser {
     // 3. Parse item lines between startIdx and footerIdx (supporting 1-line & 2-line Polish items)
     val extracted = ArrayList<RawExtractedItem>()
     var pendingTitleLine: String? = null
+    // Set by an OPUST / RABAT / Discount line, so the lone "1.49C" printed under it on a
+    // Moja Biedronka e-receipt is read as the price after the discount, not as a new product.
+    var afterDiscountLine = false
 
     for (i in startIdx until footerIdx) {
       val line = allLines[i]
@@ -584,6 +697,7 @@ object PolishReceiptParser {
       // Handle STORNO / voided lines
       if (voidStornoRx.containsMatchIn(line)) {
         pendingTitleLine = null
+        afterDiscountLine = false
         val cleanedVoid = normalizeReceiptKey(line.replace(voidStornoRx, " "))
         if (cleanedVoid.isNotBlank()) {
           val matchIdx = extracted.indexOfLast {
@@ -598,10 +712,11 @@ object PolishReceiptParser {
         continue
       }
 
-      // Handle OPUST / RABAT / negative discount lines
+      // Handle OPUST / RABAT / Discount / negative discount lines
       if (discountOrRebateRx.containsMatchIn(line) || negativeAmountRx.containsMatchIn(line)) {
         pendingTitleLine = null
-        val negMatch = Regex("""(\d+[.,]\d{2})""").findAll(line).lastOrNull()
+        afterDiscountLine = true
+        val negMatch = anyAmountRx.findAll(line).lastOrNull()
         val discVal = negMatch?.groupValues?.get(1)?.replace(',', '.')?.toDoubleOrNull()
         if (discVal != null && extracted.isNotEmpty()) {
           val last = extracted.last()
@@ -612,9 +727,22 @@ object PolishReceiptParser {
         continue
       }
 
+      // A lone amount under a discount line ("1.49C"): the price actually paid. It is an absolute
+      // amount, so assigning it can never subtract the discount twice — and it is never a product.
+      val standalonePrice = standalonePriceRx.matchEntire(line)
+      if (standalonePrice != null) {
+        if (afterDiscountLine && extracted.isNotEmpty()) {
+          val paid = standalonePrice.groupValues[1].replace(',', '.').toDoubleOrNull()
+          if (paid != null && paid > 0.0) extracted.last().lineTotalPln = KitchenEngine.roundQty(paid)
+        }
+        afterDiscountLine = false
+        continue
+      }
+
       // Check if line is a pure 2nd-line qty * price continuation
       val contMatch = pureQtyPriceContinuationRx.matchEntire(line)
       if (contMatch != null) {
+        afterDiscountLine = false
         val pending = pendingTitleLine
         if (pending != null) {
           val mult = contMatch.groupValues[1].replace(',', '.').toDoubleOrNull() ?: 1.0
@@ -643,6 +771,7 @@ object PolishReceiptParser {
       val inlineMatch = inlineQtyPriceRx.matchEntire(line)
       if (inlineMatch != null) {
         pendingTitleLine = null
+        afterDiscountLine = false
         val rawTitle = stripTrailingVat(inlineMatch.groupValues[1].trim())
         if (rawTitle.length >= 2 && !nonFoodSkipRx.containsMatchIn(rawTitle)) {
           val multStr = inlineMatch.groupValues[2]
@@ -669,6 +798,7 @@ object PolishReceiptParser {
       val singlePriceMatch = trailingSinglePriceRx.matchEntire(line)
       if (singlePriceMatch != null) {
         pendingTitleLine = null
+        afterDiscountLine = false
         val rawTitle = stripTrailingVat(singlePriceMatch.groupValues[1].trim())
         val price = singlePriceMatch.groupValues[2].replace(',', '.').toDoubleOrNull()
         val hasLetters = rawTitle.count { it.isLetter() } >= 3
@@ -687,9 +817,18 @@ object PolishReceiptParser {
         continue
       }
 
+      // A wrapped pack-size tail of the item above ("Tost Maślany …" / "500g"): it belongs to that
+      // item's name, so the printed size still lands in the quantity instead of being lost.
+      if (extracted.isNotEmpty() && pendingTitleLine == null && wrappedPackSuffixRx.matches(line)) {
+        afterDiscountLine = false
+        extracted.last().let { it.titleRaw = joinWrappedSuffix(it.titleRaw, line) }
+        continue
+      }
+
       // Otherwise, if line has letters (at least 3) and isn't non-food, hold it as pending 1st line of a 2-line item
       if (line.count { it.isLetter() } >= 3 && !nonFoodSkipRx.containsMatchIn(line)) {
         pendingTitleLine = stripTrailingVat(line)
+        afterDiscountLine = false
       }
     }
 
@@ -739,15 +878,29 @@ object PolishReceiptParser {
   }
 
   private fun stripTrailingVat(s: String): String =
-    s.trim().replace(Regex("""\s+[A-G]$"""), "").trim()
+    s.trim().replace(trailingVatUpperRx, "").trim()
+
+  /**
+   * Glues a wrapped pack-size tail back onto the item's name. The printer breaks mid-token, so
+   * "MajonezWinary50" + "0ml" is one word again, while "Tost Maślany" + "500g" needs a space.
+   */
+  private fun joinWrappedSuffix(title: String, suffix: String): String {
+    val head = title.trimEnd()
+    val tail = suffix.trim()
+    if (head.isEmpty()) return tail
+    if (tail.isEmpty()) return head
+    val glued = (head.last().isDigit() && (tail.first().isDigit() || tail.first().isLetter())) ||
+      (head.last().isLetter() && tail.equals("pak", ignoreCase = true))
+    return if (glued) head + tail else "$head $tail"
+  }
 
   private fun isFractionalKg(multRaw: String, fullLine: String, titleRaw: String): Boolean {
     val foldedTitle = foldPolishDiacritics(titleRaw)
     val foldedLine = foldPolishDiacritics(fullLine)
-    if (Regex("""\b(luz|na wage|waga)\b""").containsMatchIn(foldedTitle)) return true
-    if (Regex("""\d+[.,]\d+\s*kg\b""").containsMatchIn(foldedLine)) return true
+    if (fractionalKgWordRx.containsMatchIn(foldedTitle)) return true
+    if (kgInLineRx.containsMatchIn(foldedLine)) return true
     // On Polish fiscal printers, 3 decimal places like "0,645" or "1,240" without 'szt' means kg weight
-    if (Regex("""^\d+[.,]\d{3}$""").matches(multRaw.trim())) {
+    if (threeDecimalsRx.matches(multRaw.trim())) {
       val v = multRaw.replace(',', '.').toDoubleOrNull() ?: 1.0
       // Note: some printers print "1,000 * 3,49" for 1 szt of packaged goods!
       // Only treat whole ".000" as kg if title explicitly says kg/luz/wag; fractional e.g. 0,645 is always kg!
@@ -787,7 +940,11 @@ object PolishReceiptParser {
    * unit and merge into one pantry row. Products kept in pieces (bread, eggs, tomatoes) and names without a
    * printed size keep the receipt's count.
    */
-  private fun receiptQuantity(raw: RawExtractedItem, targetUnit: UnitCode?): Pair<Double, UnitCode> {
+  private fun receiptQuantity(
+    raw: RawExtractedItem,
+    targetUnit: UnitCode?,
+    aisle: AisleCategory? = null
+  ): Pair<Double, UnitCode> {
     if (raw.isWeightedKg) {
       // Sold by weight ("0,456 kg x 6,99"): keep the weighed amount in grams
       return KitchenEngine.roundQty(raw.receiptMultiplier * 1000.0) to UnitCode.GRAM
@@ -798,6 +955,13 @@ object PolishReceiptParser {
     // Multi-piece packs such as "JAJA L 10SZT": count the pieces inside
     if (pack.second == UnitCode.PCS) return KitchenEngine.roundQty(pack.first * count) to UnitCode.PCS
     if (targetUnit == null || KitchenEngine.areUnitsCompatible(targetUnit, pack.second)) {
+      return KitchenEngine.roundQty(pack.first * count) to pack.second
+    }
+    // The receipt printed a weight or volume the catalog unit disagrees with. Trust the receipt for
+    // weighed produce ("Pomidor śliwk 500g" against a per-piece entry) and whenever the catalog
+    // also measures the product ("Majonez … 500ml" against a 400 g jar) — a half-kilo of tomatoes
+    // is not one tomato. Counted staples such as bread keep the receipt's count.
+    if (targetUnit != UnitCode.PCS || aisle == AisleCategory.VEG_FRUIT) {
       return KitchenEngine.roundQty(pack.first * count) to pack.second
     }
     return count to UnitCode.PCS

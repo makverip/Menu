@@ -128,7 +128,32 @@ class ProductSearchEngineTest {
 
     val milkStems = ProductSearchEngine.searchStems("вівсяне молоко")
     assertTrue("Expected 'owsian' in $milkStems", milkStems.contains("owsian"))
-    assertTrue("Expected 'mlek' in $milkStems", milkStems.contains("mlek"))
+    // "mleko"/"mleka", not the broader "mlek" that also matches the brand Mlekovita
+    assertTrue("Expected 'mleko' in $milkStems", milkStems.contains("mleko"))
+  }
+
+  @Test
+  fun `milk search finds milk, not everything made by Mlekovita`() {
+    // "молоко" translates to the stem "mleko", which is also a prefix of the brand "Mlekovita":
+    // an auto-translated stem may therefore only match the product name, never the brand.
+    assertTrue(
+      OpenFoodFactsRepository.matchesQuery("Mleko UHT 3,2%", "Mlekovita", "молоко")
+    )
+    assertTrue(
+      OpenFoodFactsRepository.matchesQuery("Mleko świeże 2%", "Łowicz", "молоко")
+    )
+    assertTrue(
+      "Skyr is not milk",
+      !OpenFoodFactsRepository.matchesQuery("Skyr naturalny", "Mlekovita", "молоко")
+    )
+    assertTrue(
+      "Milk chocolate is not milk",
+      !OpenFoodFactsRepository.matchesQuery("Czekolada mleczna", "Wedel", "молоко")
+    )
+    // Typing the brand in Latin letters still searches brands
+    assertTrue(
+      OpenFoodFactsRepository.matchesQuery("Skyr naturalny", "Mlekovita", "mlekovita")
+    )
   }
 
   @Test
