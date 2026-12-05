@@ -7,7 +7,7 @@ import {
   isNonFoodLeaflet,
   parsePromoBannerText,
   resolvePromoPackSize,
-} from '../tools/promos/promo-mechanics.mjs';
+} from '../lib/promo-mechanics.js';
 
 const STORES = ['biedronka', 'lidl', 'kaufland', 'auchan', 'dino'];
 const PROMOS_REDIS_KEY = 'spizarnia:promos_pl_v4';
@@ -337,10 +337,18 @@ export async function scrapeLiveBlixPromosForStore(storeId) {
   // offer per name across all leaflets: a positive price always beats a 0/null one, and between
   // two positive prices the lower one wins.
   const byName = new Map();
-  for (const cand of candidates.slice(0, MAX_LEAFLETS_PER_STORE)) {
-    const lRes = await fetch(cand.url, { headers, signal: AbortSignal.timeout(4500) });
-    if (!lRes.ok) continue;
-    const lHtml = await lRes.text();
+  const leafletPages = await Promise.all(
+    candidates.slice(0, 5).map(async (cand) => {
+      try {
+        const lRes = await fetch(cand.url, { headers, signal: AbortSignal.timeout(3500) });
+        return lRes.ok ? await lRes.text() : null;
+      } catch {
+        return null;
+      }
+    })
+  );
+  for (const lHtml of leafletPages) {
+    if (!lHtml) continue;
     const match = lHtml.match(/window\.offers\s*=\s*(\[[^\r\n]+\])/);
     if (!match) continue;
     const offers = JSON.parse(match[1]);
