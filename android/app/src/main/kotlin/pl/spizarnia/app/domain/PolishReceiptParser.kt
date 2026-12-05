@@ -61,15 +61,40 @@ object PolishReceiptParser {
   // Built-in Polish supermarket receipt abbreviation stems -> canonical ingredient ID
   // Covers Biedronka, Lidl, Kaufland, Dino, and Auchan thermal printer abbreviations.
   private val receiptAbbreviationRules: List<Pair<String, List<String>>> = listOf(
+    // ---- Fillets first: a weighed, unqualified "Filet" is chicken breast on every Polish POS,
+    // so the fish and turkey fillets must claim their names before that fallback runs.
+    "turkey_breast_fillet" to listOf(
+      "filet z indyk", "fil z indyk", "fil indyk", "indyk filet", "piers z indyk", "filet indyk"
+    ),
+    "pollock_fillet" to listOf("filet z mintaj", "fil mintaj", "mintaj filet", "mintaj fil"),
+    "salmon_fish" to listOf(
+      "filet z losos", "filet z dorsz", "filet z morszczuk", "filet z pstrag", "filet z makrel",
+      "filet z mirun", "filet z tilapi", "filet z halibut", "filet ryb"
+    ),
+    "herring_fish" to listOf(
+      "filet sledz", "plat sledz", "sledz w olej", "sledz po wiejsk", "sledzie ", "platki sledziow"
+    ),
     "chicken_fillet" to listOf(
       "filet z piersi kurcz", "fil z piersi kurcz", "fil piersi kurcz", "piers z kurcz",
-      "piers kurcz", "filet kurcz", "kraina mies filet", "rzeznik filet", "kurczak filet",
-      "mieso z piersi kurcz", "polfilet z kurcz"
+      "piers kurcz", "piersi kurcz", "filet kurcz", "fil kurcz", "fi p kurcz", "fil z piersi",
+      "kraina mies filet", "kr mies filet", "krmies filet", "agro filet", "rzeznik filet",
+      "kurczak filet", "mieso z piersi kurcz", "polfilet z kurcz", "filet mega pak", "filet pak",
+      " filet "
     ),
+    "chicken_drumsticks" to listOf("palki z kurcz", "palki kurcz", "podudzie z kurcz", "podudzia z kurcz"),
+    "chicken_thighs" to listOf("udka z kurcz", "udka kurcz", "udziec z kurcz", "cwiartka z kurcz"),
+    "chicken_wings" to listOf("skrzydelka z kurcz", "skrzydla z kurcz", "skrzydelka kurcz"),
+    "chicken_liver" to listOf("watrobka drobiow", "watrobka z kurcz", "watrobka kurcz"),
+    "minced_turkey" to listOf("mielone z indyk", "mielone indyk", "mieso miel z indyk"),
     "minced_meat" to listOf(
       "mieso miel", "mielone wieprz", "miel z lopatki", "mielone wolow", "mielone drobiow",
-      "rzeznik mielone", "kraina mies miel"
+      "rzeznik mielone", "kraina mies miel", "mielone miesz"
     ),
+    "beef_meat" to listOf(
+      "wolowina", "rostbef", "antrykot", "ligawa", "udziec wolow", "lopatka wolow", "pieczen wolow"
+    ),
+    "pork_ribs" to listOf("zeberka wieprz", "zeberka surow", "zeberka wedz"),
+    "pork_tenderloin" to listOf("poledwiczka wieprz", "poledwiczki wieprz", "poledwiczka surow"),
     "pork_loin" to listOf(
       "schab wieprz", "schab b/k", "schab bez kosci", "lopatka wieprz", "karkowka wieprz",
       "szynka wieprz swiez"
@@ -83,20 +108,37 @@ object PolishReceiptParser {
       "parowki z szynk", "parowki drobiow", "parowki wieprz", "kabanosy", "frankfurterki"
     ),
     "salmon_fish" to listOf(
-      "losos norwesk", "losos wedz", "filet z losos", "filet z dorsz", "filet z mintaj",
-      "tunczyk w sos", "tunczyk w olej", "makrela wedz", "sledz w olej", "plat sledziow"
+      "losos norwesk", "losos wedz", "losos atlant", "losos porcj",
+      "tunczyk w sos", "tunczyk w olej", "makrela wedz"
     ),
+    // Before "milk": a lactose-free carton is its own product on the shelf and in the pantry.
+    "lactose_free_milk" to listOf("mleko bez laktoz", "mleko bezlaktoz", "mleko lactose free"),
     "milk" to listOf(
       "mleko uht", "mleko swieze", "mleko pasteryz", "mleko laciate", "mleko pilos",
-      "mleko prawdziwe", "mleko wypasione", "mleko bez laktoz", "mleko polskie", "mleko wiejsk"
+      "mleko prawdziwe", "mleko wypasione", "mleko polskie", "mleko wiejsk", "mleko mlekovita",
+      "mleko mlekpol", "mleko lowick", "mleko 3 2", "mleko 2 0"
     ),
+    // Before "butter": clarified butter and ghee are a different jar than a block of butter.
+    "clarified_butter" to listOf("maslo klarow", "masl klarow", "maslo ghee", "ghee klarow"),
     "butter" to listOf(
-      "maslo ekstra", "maslo polskie", "maslo ose", "maslo smietank", "mlekovita maslo",
-      "laciate maslo", "pilos maslo", "maslo 82", "maslo 83"
+      "maslo ekstra", "maslo extra", "masl extra", "masl ekst", "msl ex", "maslo polskie",
+      "maslo polsk", "maslo ose", "maslo smietank", "mlekovita maslo", "laciate maslo",
+      "pilos maslo", "maslo 82", "maslo 83", "maslo mldol", "masl mldol", "maslo mlekov",
+      "maslo laciate", "maslo pilos", "maslo bez lakt", "maslo wyborow"
     ),
     "cottage_cheese" to listOf(
       "serek wiejski", "serek ziarnist", "piatnica serek wiej", "delikate serek wiej"
     ),
+    "mascarpone" to listOf("mascarpone", "serek mascarpone"),
+    // Before "hard_cheese": brined, blue and melted cheeses are not a block of Gouda.
+    "feta_cheese" to listOf("ser salatkow", "ser typu greck", "ser greck", "favita", "feta ", "feta w zalew"),
+    "parmesan" to listOf("parmezan", "grana padano", "parmigiano"),
+    "halloumi_cheese" to listOf("halloumi", "ser halloumi", "ser do grill"),
+    "brie_cheese" to listOf("ser brie", "brie "),
+    "camembert_cheese" to listOf("camembert", "ser camembert"),
+    "processed_cheese" to listOf("ser topion", "serek topion", "hochland", "ser topiony plastr"),
+    "cream_cheese" to listOf("serek smietank", "serek kanapkow", "almette", "philadelphia", "twarozek smietank"),
+    "cheddar" to listOf("ser cheddar", "cheddar plastr"),
     "twarog" to listOf(
       "twarog poltl", "twarog chud", "twarog tlust", "twarog sernik", "twarog krajank",
       "twarog klinek", "delikate twarog", "piatnica twarog", "pilos twarog", "ser bialy"
@@ -130,9 +172,13 @@ object PolishReceiptParser {
       "ziemniaki jadal", "ziemniaki myte", "ziemniaki wczesn", "ziemniaki mlode", "ziemniaki luz",
       "ziemniak luz", "ziemniaki siatk", "ziemniaki worek"
     ),
+    // Before "tomatoes": a punnet of cocktail tomatoes is its own product on the shelf.
+    "cherry_tomatoes" to listOf(
+      "pomidorki koktajl", "pomidor koktajl", "pomidorki cherry", "pomidory cherry", "pomidorki czereni"
+    ),
     "tomatoes" to listOf(
       "pomidor malin", "pomidory malin", "pomidor galazk", "pomidory galazk", "pomidor luz",
-      "pomidorki koktajl", "pomidorki paprycz", "pomidor czerw", "pomidor polsk",
+      "pomidorki paprycz", "pomidor czerw", "pomidor polsk", "pomidor lima", "pomidory luz",
       // Biedronka prints plum tomatoes as "Pomidor śliwk"
       "pomidor sliwk", "pomidory sliwk"
     ),
@@ -154,8 +200,9 @@ object PolishReceiptParser {
     "beetroot" to listOf(
       "burak czerw", "buraki czerw", "burak luz", "buraki gotow", "burak myty"
     ),
+    // "kapusta kiszona" belongs to sauerkraut, which claims it further down the list.
     "cabbage" to listOf(
-      "kapusta bial", "kapusta mlod", "kapusta pekinsk", "kapusta kiszon", "kapusta czerw"
+      "kapusta bial", "kapusta mlod", "kapusta pekinsk", "kapusta czerw", "kapusta glow"
     ),
     "garlic" to listOf(
       "czosnek polsk", "czosnek glowk", "czosnek siatk", "czosnek szt", "czosnek luz"
@@ -193,10 +240,32 @@ object PolishReceiptParser {
     "kiwi" to listOf("kiwi szt", "kiwi luz", "kiwi koszyk"),
     "pineapple" to listOf("ananas swiez", "ananas szt"),
     "watermelon" to listOf("arbuz luz", "arbuz bezpestk", "melon zolt", "melon ziel"),
+    "pomegranate_fruit" to listOf("granat szt", "granat owoc", "granaty szt"),
+    "persimmon_fruit" to listOf("kaki szt", "persymona", "szaron", "kaki owoc"),
+    "mango_fruit" to listOf("mango szt", "mango dojrz", "mango luz"),
+    "grapefruit_fruit" to listOf("grejpfrut", "grapefruit"),
+    "pomelo_fruit" to listOf("pomelo"),
+    "lime" to listOf("limonka", "limonki luz"),
+    "sweet_potato" to listOf("batat", "bataty", "slodki ziemniak"),
+    "leek_vegetable" to listOf("por szt", "por luz", "por mlod", "por polsk"),
+    "celeriac" to listOf("seler korzen", "seler luz", "seler bulw"),
+    "celery_stalk" to listOf("seler naciow"),
+    "parsley_root" to listOf("pietruszka korz", "pietruszka luz", "pietruszka szt"),
+    "eggplant_vegetable" to listOf("baklazan"),
     "oatmeal" to listOf("platki owsian", "platki gorsk", "platki blyskaw"),
     "buckwheat" to listOf("kasza grycz", "gryczana prazon", "kasza biala grycz"),
     "rice" to listOf("ryz bialy", "ryz basmati", "ryz jasmin", "ryz parboiled", "ryz dlugoz"),
-    "pasta" to listOf("makaron spagh", "makaron swider", "makaron penne", "makaron kokard", "makaron nitki", "combino makaron", "lubella makaron"),
+    // Biedronka prints "Makaron" as "Mak" ("MakSpagPastani500g"), which must never read as poppy seeds.
+    "pasta" to listOf(
+      "makaron", "spaghetti", "pastani",
+      "mak spag", "mak penne", "mak swid", "mak kokard", "mak nitk", "mak rurk", "mak pior",
+      "mak muszl", "mak fusil", "mak lasag", "mak tagliat", "mak lazank", "mak farfal",
+      "mak gniazd", "mak wstazk", "mak jaj", "mak durum", "mak pelnoz",
+      "combino mak", "combino spag", "combino penne", "lubella mak", "barilla spag", "barilla penne"
+    ),
+    "poppy_seeds" to listOf("mak niebieski", "mak do strucli", "mak mielon", "mak konopn", "mak piekar"),
+    // Before "flour": potato starch is also sold as "mąka ziemniaczana", but it is not flour.
+    "potato_starch" to listOf("maka ziemniacz", "skrobia ziemniacz", "krochmal"),
     // Leading/trailing spaces mark word boundaries: " maka " is flour, never "makaron".
     "flour" to listOf(
       "maka pszen", "maka tortow", "maka poznan", "maka luksus", "maka krupcz", "maka chleb", "maka zytn",
@@ -223,6 +292,40 @@ object PolishReceiptParser {
     "ketchup" to listOf("ketchup lagod", "ketchup pikant", "ketchup pudlisz", "ketchup kotlin", "ketchup roleski"),
     "mayo" to listOf("majonez dekor", "majonez kieleck", "majonez winiary", "majonez winary", "majonez stołow"),
     "mustard" to listOf("musztarda sarep", "musztarda stolow", "musztarda franc", "musztarda delik"),
+    // Ready sauces: a jar of "sos czosnkowy" is a product, never a head of garlic.
+    "garlic_sauce" to listOf("sos czosnk", "sos z czosnk", "dip czosnk", "kania czosnk"),
+    "burger_sauce" to listOf("sos burger", "sos ameryk", "sos do burger"),
+    "bbq_sauce" to listOf("sos bbq", "sos barbecue", "sos grill"),
+    "soy_sauce" to listOf("sos sojow", "sos soja", "kikkoman"),
+    "sweet_chili_sauce" to listOf("sos sweet chili", "sos slodko kwas", "sos chili slodk"),
+    "kebab_sauce" to listOf("sos kebab", "sos do kebab"),
+    "tartar_sauce" to listOf("sos tatarsk", "sos tartar"),
+    "pesto" to listOf("pesto ziel", "pesto czerw", "pesto alla genov", "pesto genov", "pesto bazyl"),
+    "hummus" to listOf("hummus klas", "hummus", "humus natural"),
+    "peanut_butter" to listOf("maslo orzech", "krem arachid", "maslo arachid", "masl orzech"),
+    "canned_tomatoes" to listOf("pomidory krojon", "pomidory pelati", "pomidory w puszc", "pomidory cale"),
+    "canned_beans" to listOf("fasola czerw", "fasola bial", "fasola konser", "fasolka w sos"),
+    "canned_green_peas" to listOf("groszek konser", "groszek zielon", "groszek w puszc"),
+    "chickpeas" to listOf("ciecierzyc", "cieciorka"),
+    "olives" to listOf("oliwki ziel", "oliwki czarn", "oliwki bez pestek", "oliwki z pestk"),
+    "pickles" to listOf("ogorki kisz", "ogorki kwasz", "ogorek kisz", "ogorki konser", "korniszon"),
+    "sauerkraut" to listOf("kapusta kiszon", "kapusta kwasz", "kapusta z beczk"),
+    "maple_syrup" to listOf("syrop klonow"),
+    "brown_sugar" to listOf("cukier trzcin", "cukier brazow", "cukier demerara"),
+    "vanilla_sugar" to listOf("cukier wanilin", "cukier waniliow", "cukier z wanili"),
+    "baking_powder" to listOf("proszek do piecz", "proszek do ciast"),
+    "baking_soda" to listOf("soda oczyszcz", "soda spozyw"),
+    "dry_yeast" to listOf("drozdze susz", "drozdze instant", "drozdze w prosz"),
+    "fresh_yeast" to listOf("drozdze swiez", "drozdze babuni", "drozdze prasow"),
+    "citric_acid" to listOf("kwasek cytryn", "kwas cytrynow"),
+    "gelatin" to listOf("zelatyna", "zelatyn wieprz"),
+    "pearl_barley" to listOf("kasza jeczm", "kasza perlow", "kasza wiejsk", "kasza mazursk"),
+    "millet_groats" to listOf("kasza jaglan"),
+    "semolina" to listOf("kasza manna"),
+    "couscous" to listOf("kasza kuskus", "kuskus"),
+    "bulgur" to listOf("kasza bulgur", "bulgur"),
+    "tortilla" to listOf("tortilla pszen", "tortilla wieloz", "placki tortilla", "tortille pszen"),
+    "frozen_fries" to listOf("frytki prost", "frytki karbow", "frytki mroz", "frytki do piek"),
     // Before "sugar": icing sugar is its own product, and "cukier puder" must not read as plain sugar.
     "powdered_sugar" to listOf("cukier puder"),
     "sugar" to listOf("cukier bialy", "cukier kryszt", "polski cukier", "cukier slodka"),
@@ -271,10 +374,40 @@ object PolishReceiptParser {
    * "Tost Maślany 500g" after the price column and prints "500g" on its own line
    * (also "kg", "150g", "0ml", "400 g", "pak").
    */
-  private val wrappedPackSuffixRx = Regex(
-    """^\d*\s*(?:kg|g|ml|l|szt\.?|pak|op\.?|opak\.?)$""",
+  /**
+   * That tail as ML Kit actually reads it: a standalone "0" comes back as "O", and a two-letter
+   * unit is often split ("k g", "m l", "o pak").
+   */
+  private val wrappedSuffixCandidateRx = Regex(
+    """^[0-9Oo]*(?:[.,][0-9Oo]+)?\s*(?:k\s*g|m\s*l|g|l|szt\.?|o\s*pak\.?|opak\.?|op\.?|pak)$""",
     RegexOption.IGNORE_CASE
   )
+
+  private val wrappedSuffixPartsRx = Regex(
+    """^([0-9Oo.,]*)(kg|ml|szt\.?|opak\.?|op\.?|pak|g|l)$""",
+    RegexOption.IGNORE_CASE
+  )
+
+  /** Units that count packs, where a leading "O" is a letter the printer meant, not a zero. */
+  private val countingPackUnits = setOf("pak", "op", "opak", "szt")
+
+  /**
+   * Cleans a short line that is the wrapped pack-size tail of the item above, or returns null when
+   * the line is an ordinary word. "Og" -> "0g", "O0g" -> "00g", "Oml" -> "0ml", "O,5l" -> "0,5l",
+   * "k g" -> "kg", "m l" -> "ml", "o pak" -> "opak"; "500g", "kg" and "pak" pass through unchanged.
+   */
+  fun normalizeWrappedSuffix(line: String): String? {
+    val trimmed = line.trim()
+    if (trimmed.isEmpty() || trimmed.length > 10) return null
+    if (!wrappedSuffixCandidateRx.matches(trimmed)) return null
+    // A split unit is one token again: the printer never puts a space inside "kg" on purpose.
+    val collapsed = whitespaceRx.replace(trimmed, "")
+    val parts = wrappedSuffixPartsRx.matchEntire(collapsed) ?: return null
+    val unit = parts.groupValues[2]
+    if (unit.lowercase().trimEnd('.') in countingPackUnits) return collapsed
+    val digits = parts.groupValues[1].map { if (it == 'O' || it == 'o') '0' else it }.joinToString("")
+    return digits + unit
+  }
 
   private val voidStornoRx = Regex(
     """(\bSTORNO\b|\bANULOWAN|\bWYCOFAN)""",
@@ -340,7 +473,22 @@ object PolishReceiptParser {
 
   /** Per ingredient: names that look like it but are another product ("masło orzechowe" is not butter). */
   private val excludedLookAlikes: Map<String, Regex> = mapOf(
-    "butter" to Regex("""\bmasl[oa] (?:orzech|arachid|shea|kakao)|\bmaslan"""),
+    "butter" to Regex(
+      """\bmasl[oa] ?(?:orzech|arachid|shea|kakao|kakaow|ghee|klarow)|\bmaslan|\bghee\b|""" +
+        """\btost masl|\bbulka masl|\brogal masl|\bciastk|\bherbatnik"""
+    ),
+    // A weighed "Filet" is chicken breast, but a named fish or turkey fillet never is.
+    "chicken_fillet" to Regex(
+      """\b(?:indyk|indi|losos|dorsz|mintaj|sledz|makrel|pstrag|morszczuk|mirun|tilapi|halibut|""" +
+        """ryb|karp|sandacz|tuncz|wieprz|wolow|kaczk|gesi|anchov)"""
+    ),
+    // "Mak" on a Biedronka receipt is nearly always "Makaron": poppy seeds say so by name.
+    "poppy_seeds" to Regex(
+      """\bmak(?:aron|\s*(?:spag|penne|swid|fusil|pior|rurk|kokard|nitk|muszl|lasag|tagliat|lazank|""" +
+        """farfal|gniazd|wstazk|pastani|lubella|barilla|combino|kuch\s*smak|durum|jaj|pelnoz|pszen|""" +
+        """ryzow|sojow|azjat|ramen|udon))|\bmaka\b|\bmakrel|\bmakaronik|\bmakowiec|\bbig\s*mac"""
+    ),
+    "plum" to Regex("""\bpomid|\bschab|\bsledz|\bherbat|\bczekolad|\bcukierk|\bpowidl"""),
     "milk" to Regex(
       """\bmleko (?:kokos|owsian|sojow|migdal|ryzow|roslin|zageszcz|skondens|w proszku|czekolad|kakao|truskaw|banan|wanil)|""" +
         """\bmleczk|\bmleczn|\bnapoj"""
@@ -356,6 +504,21 @@ object PolishReceiptParser {
   private val processedProduceRx = Regex(
     """\b(?:sok|soki|nektar|napoj|syrop|dzem|konfitur|powidl|kompot|lemoniad|herbat\w*|zupa|zupka|sos|mus|musy|musik|""" +
       """przecier|platki|galaretk|kisiel|budyn|przypraw\w*|aromat|pestk\w*|suszon\w*|kandyzow\w*|liofiliz\w*|chips\w*|chrupk\w*)\b"""
+  )
+
+  /**
+   * Private labels and manufacturer names that open a Polish receipt line before the product does
+   * ("Pilos Mleko UHT", "Pastani Makaron"). Everywhere else the first word *is* the product.
+   */
+  private val knownReceiptBrands = setOf(
+    "pilos", "pikok", "combino", "freshona", "belbake", "kania", "alesto", "vemondo", "delikate",
+    "swiatowid", "pastani", "culineo", "marinero", "fruvita", "riviva", "polaris", "govege", "klc",
+    "mlekovita", "mlekpol", "laciate", "piatnica", "lowicz", "winiary", "winary", "pudliszki",
+    "lubella", "sokolow", "tarczynski", "biedronka", "lidl", "kaufland", "auchan", "dino", "hortex",
+    "tymbark", "bakoma", "zott", "danone", "krasnystaw", "roleski", "kotlin", "decomorreno",
+    "decomor", "wedel", "milka", "knorr", "kamis", "prymat", "kucharek", "bonduelle", "dawtona",
+    "krakus", "barilla", "rzeznik", "crownfield", "hochland", "almette", "nestle", "jacobs",
+    "tchibo", "activia", "primo", "mrowka", "ryneczek"
   )
 
   /** Words after which the name lists a filling or purpose: "pierogi z serem" are pierogi, not cheese. */
@@ -398,12 +561,15 @@ object PolishReceiptParser {
     }
   }
 
+  /** Every ingredient the built-in abbreviation rules point at, so a test can check they all exist. */
+  fun abbreviationRuleIngredientIds(): List<String> = receiptAbbreviationRules.map { it.first }.distinct()
+
   private fun abbreviationRuleMatch(
     titleRaw: String,
     normKey: String,
     catalog: List<CanonicalIngredient>
   ): CanonicalIngredient? {
-    val exactFolded = foldPolishDiacritics(splitGluedWords(titleRaw)).trim()
+    val exactFolded = repairPolishReceiptOcr(foldPolishDiacritics(splitGluedWords(titleRaw))).trim()
     val padded = " $normKey "
     for ((ingId, patterns) in receiptAbbreviationRules) {
       if (patterns.none { pat -> exactFolded.contains(pat) || padded.contains(pat) }) continue
@@ -475,6 +641,68 @@ object PolishReceiptParser {
   private val digitUpperRx = Regex("""(\d)([A-ZĄĆĘŁŃÓŚŹŻ])""")
   private val lowerDigitRx = Regex("""([a-ząćęłńóśźż])(\d)""")
 
+  // ---- ML Kit Latin OCR repair on Polish product names ---------------------------------------
+  // ML Kit reads Polish diacritics with the nearest Latin shape ("ł" -> "t", "ą" -> "q"/"g") and
+  // drops a space into the middle of a word when the thermal print smears. Both wreck fuzzy
+  // matching ("Pomi dor śliwk" scored as "śliwki", the plum). Each pattern is a property: a single
+  // receipt runs this over hundreds of catalog comparisons.
+  private val ocrSpaceFixes: List<Pair<Regex, String>> = listOf(
+    Regex("""\bpomi\s+dor""") to "pomidor",
+    Regex("""\bd[lt]\s+ug""") to "dlug",
+    Regex("""\bpl\s+on\s*nat""") to "plon nat",
+    Regex("""\bml\s+dol""") to "mldol",
+    Regex("""\bog[o0]\s+rek""") to "ogorek",
+    Regex("""\bpie\s+czark""") to "pieczark",
+    Regex("""\bziem\s+niak""") to "ziemniak",
+    Regex("""\bkur\s+czak""") to "kurczak",
+    Regex("""\bma\s+karon""") to "makaron",
+    Regex("""\bswie\s+z""") to "swiez",
+    Regex("""\bsli\s+wk""") to "sliwk",
+    Regex("""\bsmiet\s+an""") to "smietan",
+    Regex("""\btwar\s+og""") to "twarog"
+  )
+
+  /** "ą" printed as "q" or "g": "MqkaT450" / "MgkaT450" are both "Mąka T450". */
+  private val ocrOgonekFixes: List<Pair<Regex, String>> = listOf(
+    Regex("""\bm[qg]k([aiy]?)\b""") to "mak$1",
+    Regex("""\bsl[qg]sk""") to "slask",
+    Regex("""\bp[qg]cz""") to "pacz",
+    Regex("""\bw[qg]tr""") to "watr",
+    Regex("""\bpi[qg]tnic""") to "piatnic",
+    Regex("""\bmosi[qg]dz""") to "mosiadz"
+  )
+
+  /** "ł" printed as "t": "Mast Extra" is "Masło Extra", "Ryż Biaty Dtugo" is "Ryż Biały Długo". */
+  private val ocrStrokeLFixes: List<Pair<Regex, String>> = listOf(
+    Regex(
+      """\bmas[tl](?=\s*(?:ekst|extra|ex\b|polsk|ose|smiet|klar|82|83|bez|mldol|ml\b|pilos|laci|mlekov))"""
+    ) to "maslo ",
+    Regex("""\bmastan""") to "maslan",
+    Regex("""\bbiat([yiae])\b""") to "bial$1",
+    Regex("""\bdtug""") to "dlug",
+    Regex("""\bbutk([aiy])\b""") to "bulk$1",
+    Regex("""\bjabtk""") to "jablk",
+    Regex("""\bkietb""") to "kielb",
+    Regex("""\bsatat""") to "salat",
+    Regex("""\bptatk""") to "platk",
+    Regex("""\bptyn\b""") to "plyn",
+    Regex("""\btosos""") to "losos",
+    Regex("""(?<=\bser |\bcebula |\bpapryka |\bmelon )zott([yiae])\b""") to "zolt$1"
+  )
+
+  /**
+   * Repairs ML Kit's systematic misreadings of Polish product names. [foldedAndSplit] must already
+   * be lower case with diacritics folded and glued words split.
+   */
+  fun repairPolishReceiptOcr(foldedAndSplit: String): String {
+    if (foldedAndSplit.isEmpty()) return foldedAndSplit
+    var s = foldedAndSplit
+    for ((rx, repl) in ocrSpaceFixes) s = rx.replace(s, repl)
+    for ((rx, repl) in ocrOgonekFixes) s = rx.replace(s, repl)
+    for ((rx, repl) in ocrStrokeLFixes) s = rx.replace(s, repl)
+    return s
+  }
+
   /** Splits names the printer glued together, so "SosBasilBarilla" reads as "Sos Basil Barilla". */
   fun splitGluedWords(raw: String): String =
     lowerDigitRx.replace(digitUpperRx.replace(lowerUpperRx.replace(raw, "$1 $2"), "$1 $2"), "$1 $2")
@@ -519,7 +747,7 @@ object PolishReceiptParser {
    * and extra punctuation.
    */
   fun normalizeReceiptKey(rawProductTitle: String): String {
-    var s = foldPolishDiacritics(splitGluedWords(rawProductTitle))
+    var s = repairPolishReceiptOcr(foldPolishDiacritics(splitGluedWords(rawProductTitle)))
     // Remove trailing single VAT letter (A/B/C/D)
     s = s.replace(trailingVatLowerRx, "")
     // Remove percentages like 3,2% or 18%
@@ -819,10 +1047,13 @@ object PolishReceiptParser {
 
       // A wrapped pack-size tail of the item above ("Tost Maślany …" / "500g"): it belongs to that
       // item's name, so the printed size still lands in the quantity instead of being lost.
-      if (extracted.isNotEmpty() && pendingTitleLine == null && wrappedPackSuffixRx.matches(line)) {
-        afterDiscountLine = false
-        extracted.last().let { it.titleRaw = joinWrappedSuffix(it.titleRaw, line) }
-        continue
+      if (extracted.isNotEmpty() && pendingTitleLine == null) {
+        val suffix = normalizeWrappedSuffix(line)
+        if (suffix != null) {
+          afterDiscountLine = false
+          extracted.last().let { it.titleRaw = joinWrappedSuffix(it.titleRaw, suffix) }
+          continue
+        }
       }
 
       // Otherwise, if line has letters (at least 3) and isn't non-food, hold it as pending 1st line of a 2-line item
@@ -846,7 +1077,8 @@ object PolishReceiptParser {
 
     return ParsedPolishReceipt(
       detectedStoreId = detectedStore,
-      items = resolvedItems,
+      // Hidden lines stay one per printed row, so the review screen's "N hidden" count is exact.
+      items = mergeDuplicateReceiptLines(resolvedItems),
       totalPln = receiptTotal,
       skippedItems = skippedItems
     )
@@ -884,13 +1116,23 @@ object PolishReceiptParser {
    * Glues a wrapped pack-size tail back onto the item's name. The printer breaks mid-token, so
    * "MajonezWinary50" + "0ml" is one word again, while "Tost Maślany" + "500g" needs a space.
    */
+  /** A name cut inside its unit: "…ugo1k" + "g" is "1kg", "…500m" + "l" is "500ml". */
+  private val cutUnitHeadRx = Regex("""\d\s*[kKmM]$""")
+
   private fun joinWrappedSuffix(title: String, suffix: String): String {
     val head = title.trimEnd()
     val tail = suffix.trim()
     if (head.isEmpty()) return tail
     if (tail.isEmpty()) return head
-    val glued = (head.last().isDigit() && (tail.first().isDigit() || tail.first().isLetter())) ||
-      (head.last().isLetter() && tail.equals("pak", ignoreCase = true))
+    val headLast = head.last()
+    val tailFirst = tail.first()
+    val glued =
+      // "50" + "0g" -> "500g", "1" + "kg" -> "1kg"
+      (headLast.isDigit() && (tailFirst.isDigit() || tailFirst.isLetter())) ||
+        // "…1k" + "g" -> "…1kg", "…500m" + "l" -> "…500ml"
+        (cutUnitHeadRx.containsMatchIn(head) && (tailFirst == 'g' || tailFirst == 'G' || tailFirst == 'l' || tailFirst == 'L')) ||
+        // "4sztO" + "pak" -> "4sztOpak"
+        (tail.equals("pak", ignoreCase = true) && (headLast.isLetter() || headLast == '0' || headLast == 'O'))
     return if (glued) head + tail else "$head $tail"
   }
 
@@ -915,13 +1157,17 @@ object PolishReceiptParser {
   // Multipacks: "JOGURT NAT. 4X150G", "WODA 6x1,5L"
   private val multipackPrefixRx = Regex("""(\d{1,2})\s*[xX×*]\s*$""")
 
+  /** "SalataBaby4szt0pak": the printer glued the pack word onto the piece count, hiding "4szt". */
+  private val gluedPackWordRx = Regex("""(?<=szt)[0O]?(?:opak|pak|op)\.?$""", RegexOption.IGNORE_CASE)
+
   private fun parseEmbeddedPackSize(titleRaw: String): Pair<Double, UnitCode>? {
+    val title = titleRaw.trimEnd().replace(gluedPackWordRx, "")
     // Find last valid pack size in title (avoiding fat percentages because % isn't matched by embeddedPackRx)
-    val matches = embeddedPackRx.findAll(titleRaw).toList()
+    val matches = embeddedPackRx.findAll(title).toList()
     val m = matches.lastOrNull() ?: return null
     val num = m.groupValues[1].replace(',', '.').toDoubleOrNull() ?: return null
     if (num <= 0.0) return null
-    val packs = multipackPrefixRx.find(titleRaw.substring(0, m.range.first))
+    val packs = multipackPrefixRx.find(title.substring(0, m.range.first))
       ?.groupValues?.get(1)?.toIntOrNull()?.takeIf { it in 2..48 } ?: 1
     val total = num * packs
     return when (m.groupValues[2].lowercase().trimEnd('.')) {
@@ -940,10 +1186,41 @@ object PolishReceiptParser {
    * unit and merge into one pantry row. Products kept in pieces (bread, eggs, tomatoes) and names without a
    * printed size keep the receipt's count.
    */
+  // The Moja Biedronka app cuts the name column at 16 characters, so the pack size can be left
+  // half-printed when its wrapped tail was cropped out of the photo: "…Dlugo1k" is 1 kg of rice,
+  // "…PlonNat1" a 1 kg bag of flour, "…MlDol20" a 200 g block of butter.
+  private val cutKiloTailRx = Regex("""[a-zA-Z]\s*(\d{1,2})\s*[kK]$""")
+  private val cutThousandTailRx = Regex("""[a-zA-Z]1$""")
+  private val cutHundredsTailRx = Regex("""[a-zA-Z\s](20|50)$""")
+
+  /**
+   * The pack size of a name whose last digits were cut off mid-number. Only fires on a trailing
+   * truncated number, so "SER GOUDA PLASTRY" never gains an invented weight.
+   */
+  private fun truncatedPackSize(
+    titleRaw: String,
+    canonical: CanonicalIngredient?
+  ): Pair<Double, UnitCode>? {
+    val title = titleRaw.trimEnd()
+    val unit = canonical?.defaultUnit?.takeIf { it == UnitCode.GRAM || it == UnitCode.MILLILITER }
+    cutKiloTailRx.find(title)?.let { m ->
+      val kilos = m.groupValues[1].toDoubleOrNull() ?: return@let
+      if (kilos in 1.0..5.0) return KitchenEngine.roundQty(kilos * 1000.0) to (unit ?: UnitCode.GRAM)
+    }
+    if (unit == null) return null
+    val pack = canonical.typicalPackQty
+    if (cutThousandTailRx.containsMatchIn(title) && pack == 1000.0) return 1000.0 to unit
+    val hundreds = cutHundredsTailRx.find(title)?.groupValues?.get(1)
+    if (hundreds == "20" && pack in 180.0..250.0) return 200.0 to unit
+    if (hundreds == "50" && pack in 400.0..500.0) return 500.0 to unit
+    return null
+  }
+
   private fun receiptQuantity(
     raw: RawExtractedItem,
     targetUnit: UnitCode?,
-    aisle: AisleCategory? = null
+    aisle: AisleCategory? = null,
+    canonical: CanonicalIngredient? = null
   ): Pair<Double, UnitCode> {
     if (raw.isWeightedKg) {
       // Sold by weight ("0,456 kg x 6,99"): keep the weighed amount in grams
@@ -951,7 +1228,9 @@ object PolishReceiptParser {
     }
     // Sold by count ("2 x 3,49"): the receipt's quantity column says how many packs
     val count = KitchenEngine.roundQty(raw.receiptMultiplier.coerceAtLeast(1.0))
-    val pack = parseEmbeddedPackSize(raw.titleRaw) ?: return count to UnitCode.PCS
+    val pack = parseEmbeddedPackSize(raw.titleRaw)
+      ?: truncatedPackSize(raw.titleRaw, canonical)
+      ?: return count to UnitCode.PCS
     // Multi-piece packs such as "JAJA L 10SZT": count the pieces inside
     if (pack.second == UnitCode.PCS) return KitchenEngine.roundQty(pack.first * count) to UnitCode.PCS
     if (targetUnit == null || KitchenEngine.areUnitsCompatible(targetUnit, pack.second)) {
@@ -965,6 +1244,103 @@ object PolishReceiptParser {
       return KitchenEngine.roundQty(pack.first * count) to pack.second
     }
     return count to UnitCode.PCS
+  }
+
+  // ---- Grouping the same product bought twice on one receipt ----------------------------------
+
+  /** How close two names must read before two rows count as the same product. */
+  private const val DUPLICATE_KEY_SIMILARITY = 0.85
+
+  /** Two rows of the same product are priced within this much of each other. */
+  private const val SIBLING_PRICE_TOLERANCE = 0.25
+
+  private fun sameProductName(a: String, b: String): Boolean {
+    if (a.isBlank() || b.isBlank()) return false
+    if (a == b) return true
+    return max(trigramSimilarity(a, b), normalizedLevenshteinSimilarity(a, b)) >= DUPLICATE_KEY_SIMILARITY
+  }
+
+  private fun pricesWithinTolerance(a: Double?, b: Double?): Boolean {
+    if (a == null || b == null || a <= 0.0 || b <= 0.0) return false
+    return kotlin.math.abs(a - b) / max(a, b) <= SIBLING_PRICE_TOLERANCE
+  }
+
+  /**
+   * Gives a row its pack size back from its own twin. Screen and paper OCR often reads the wrapped
+   * tail of one row ("MąkaT450PlonNat1" + "kg" -> 1 000 g) and loses it on the identical row below
+   * ("MgkaT450Pl onNat1" -> 1 pc), which would otherwise stop the two from merging.
+   */
+  private fun inferSiblingPackSizes(lines: List<RecognizedReceiptLine>): List<RecognizedReceiptLine> {
+    if (lines.size < 2) return lines
+    if (lines.none { it.unit == UnitCode.PCS && it.ingredientId != null }) return lines
+    return lines.map { line ->
+      if (line.ingredientId == null || line.unit != UnitCode.PCS) return@map line
+      val sibling = lines.firstOrNull { other ->
+        other.id != line.id &&
+          other.ingredientId == line.ingredientId &&
+          other.unit != UnitCode.PCS &&
+          (pricesWithinTolerance(line.unitPricePln, other.unitPricePln) ||
+            sameProductName(line.normalizedKey, other.normalizedKey) ||
+            max(
+              trigramSimilarity(line.normalizedKey, other.normalizedKey),
+              normalizedLevenshteinSimilarity(line.normalizedKey, other.normalizedKey)
+            ) >= 0.75)
+      } ?: return@map line
+      line.copy(
+        quantity = KitchenEngine.roundQty(line.quantity * sibling.quantity),
+        unitCode = sibling.unitCode
+      )
+    }
+  }
+
+  /**
+   * Collapses rows of the same product into one. Self-checkout tills and the Moja Biedronka app
+   * print two identical packs as two "1.0 x" rows, which must reach the pantry as one row of two.
+   */
+  fun mergeDuplicateReceiptLines(lines: List<RecognizedReceiptLine>): List<RecognizedReceiptLine> {
+    if (lines.size < 2) return lines
+    val prepared = inferSiblingPackSizes(lines)
+
+    // Bucket by product and measurement kind, then split each bucket by how the name actually
+    // reads: six different loaves are all "bread", but they are six products on the shelf.
+    val buckets = LinkedHashMap<String, MutableList<MutableList<RecognizedReceiptLine>>>()
+    val order = ArrayList<MutableList<RecognizedReceiptLine>>()
+    for (line in prepared) {
+      val bucketKey = when {
+        line.ingredientId != null -> "i:${line.ingredientId}|${line.unit.group}"
+        line.normalizedKey.isNotBlank() -> "k:${line.normalizedKey}|${line.unit.group}"
+        else -> "u:${line.id}"
+      }
+      val groups = buckets.getOrPut(bucketKey) { ArrayList() }
+      val existing = groups.firstOrNull { g ->
+        line.ingredientId == null || sameProductName(g[0].normalizedKey, line.normalizedKey)
+      }
+      if (existing != null) {
+        existing += line
+      } else {
+        val fresh = arrayListOf(line)
+        groups += fresh
+        order += fresh
+      }
+    }
+
+    return order.map { group ->
+      if (group.size == 1) return@map group[0]
+      val first = group[0]
+      var qty = 0.0
+      for (l in group) {
+        qty += if (l.unit == first.unit) l.quantity
+        else KitchenEngine.fromBaseUnit(KitchenEngine.toBaseUnit(l.quantity, l.unit), first.unit)
+      }
+      val hasTotal = group.any { it.lineTotalPln != null }
+      first.copy(
+        quantity = KitchenEngine.roundQty(qty),
+        lineTotalPln = if (hasTotal) KitchenEngine.roundQty(group.sumOf { it.lineTotalPln ?: 0.0 }) else null,
+        confidence = group.maxOf { it.confidence },
+        isSelected = group.any { it.isSelected },
+        rawLine = "${group.size}× ${first.rawLine}"
+      )
+    }
   }
 
   data class MatchCandidate(
@@ -1014,6 +1390,10 @@ object PolishReceiptParser {
     val productKey = normKey.split(qualifierSplitRx, limit = 2).first()
       .takeIf { head -> head.split(' ').any { it.length >= 3 } } ?: normKey
     val receiptTokens = productKey.split(' ').filter { it.length >= 3 }
+    // Private labels and big brands lead the name instead of the product ("Pilos Mleko UHT"),
+    // so for those the head-noun rule has to look past the first word.
+    val firstTokenIsBrand = receiptTokens.isNotEmpty() &&
+      knownReceiptBrands.any { receiptTokens[0].startsWith(it) }
 
     var bestCanonical: CanonicalIngredient? = null
     var bestScore = 0.0
@@ -1047,9 +1427,21 @@ object PolishReceiptParser {
           }
           tokenBest = sumBest / phraseWords.size.toDouble()
           // Bonus if single-word canonical name matches first/key receipt token closely (e.g. "cebula", "marchew")
+          // — but only when it is the receipt's own head noun. On a Polish till the first word is
+          // the product and the rest qualifies it, so "Pomidor śliwk" is a tomato, not a plum, and
+          // "Cebula czosnkowa" is an onion, not garlic. A leading brand ("Pilos Mleko") is skipped.
           if (phraseWords.size == 1 && phraseWords[0].length >= 4) {
-            val headSim = receiptTokens.maxOf { rt -> normalizedLevenshteinSimilarity(rt, phraseWords[0]) }
-            if (headSim >= 0.80) tokenBest = max(tokenBest, headSim * 0.96)
+            val headIdx = receiptTokens.indices.maxByOrNull { i ->
+              normalizedLevenshteinSimilarity(receiptTokens[i], phraseWords[0])
+            } ?: 0
+            val headSim = normalizedLevenshteinSimilarity(receiptTokens[headIdx], phraseWords[0])
+            if (headSim >= 0.80 && (headIdx == 0 || firstTokenIsBrand)) {
+              tokenBest = max(tokenBest, headSim * 0.96)
+            }
+          }
+          // The receipt's head noun is this entry's head noun: a small nudge over the look-alikes.
+          if (normalizedLevenshteinSimilarity(receiptTokens[0], phraseWords[0]) >= 0.82) {
+            tokenBest = min(1.0, tokenBest + 0.05)
           }
         }
 
@@ -1082,7 +1474,7 @@ object PolishReceiptParser {
     val learned = match.learned
     // The unit the user chose for this product before wins over the catalog's unit
     val targetUnit = learned?.let { UnitCode.fromAny(it.unitCode) } ?: canonical?.defaultUnit
-    val (finalQty, finalUnit) = receiptQuantity(raw, targetUnit)
+    val (finalQty, finalUnit) = receiptQuantity(raw, targetUnit, canonical?.aisle, canonical)
 
     val cleanFallbackName = prettifyRawReceiptTitle(raw.titleRaw)
     val namePl = learned?.namePl?.ifBlank { null }

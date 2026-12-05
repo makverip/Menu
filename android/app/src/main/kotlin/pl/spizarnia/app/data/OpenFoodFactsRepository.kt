@@ -15,6 +15,7 @@ import pl.spizarnia.app.domain.PolishReceiptParser
 import pl.spizarnia.app.domain.ProductSearchEngine
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.AppLanguage
+import pl.spizarnia.app.model.CanonicalIngredient
 import pl.spizarnia.app.model.UnitCode
 
 data class EanProductResult(
@@ -132,8 +133,7 @@ class OpenFoodFactsRepository(
             val canonical = if (!ingIdDb.isNullOrBlank()) {
               SeedCatalog.ingredients.firstOrNull { it.id == ingIdDb }
             } else {
-              PolishReceiptParser.matchProductToCatalog(namePlRaw, SeedCatalog.ingredients)
-                .takeIf { it.confidence >= STRICT_NAME_MATCH }?.canonical
+              resolveCanonicalFromOffName(namePlRaw)
             }
 
             val finalNameUk = if (canonical != null) {
@@ -146,14 +146,18 @@ class OpenFoodFactsRepository(
               namePlRaw
             }
 
+            // A row with no size must take BOTH the quantity and the unit from the catalog, or
+            // "250 g of soy sauce" with a stray unit_code = "pcs" becomes "250 шт".
+            val (packQty, packUnit) = resolvePackSize(qty, unitCode, canonical)
+
             EanProductResult(
               ean = ean,
               ingredientId = canonical?.id ?: ingIdDb,
               namePl = namePlRaw,
               nameUk = finalNameUk,
               brand = brand,
-              quantity = if (qty > 0.0) qty else (canonical?.typicalPackQty ?: 1.0),
-              unitCode = unitCode.ifBlank { canonical?.defaultUnit?.id ?: UnitCode.PCS.id },
+              quantity = packQty,
+              unitCode = packUnit,
               aisleId = canonical?.aisle?.id ?: aisleIdDb.ifBlank { AisleCategory.PANTRY_SPICES.id },
               fromOpenFoodFacts = true
             )
@@ -297,11 +301,11 @@ class OpenFoodFactsRepository(
     if (name.length < 2) return null
     val brand = str("brands").substringBefore(',').trim()
     val tags = p["categories_tags"]?.jsonArray?.mapNotNull { it.jsonPrimitive.contentOrNull }.orEmpty().toSet()
-    val ingredientId = categoryMap().ingredientFor(tags)
-      ?: PolishReceiptParser.matchProductToCatalog(name, SeedCatalog.ingredients)
-        .takeIf { it.confidence >= STRICT_NAME_MATCH }?.canonical?.id
-    val canonical = SeedCatalog.ingredients.firstOrNull { it.id == ingredientId }
+    val canonical = categoryMap().ingredientFor(tags)
+      ?.let { id -> SeedCatalog.ingredients.firstOrNull { it.id == id } }
+      ?: resolveCanonicalFromOffName(name)
     val (qty, unit) = parseOffQuantity(str("quantity"))
+    val (packQty, packUnit) = resolvePackSize(qty, unit, canonical)
     val displayName = if (brand.isNotBlank() && !name.contains(brand, ignoreCase = true)) "$name ($brand)" else name
     val photo = str("image_front_small_url").ifBlank { str("image_front_url") }
     // Cached even when empty, so a product without a photo is not re-queried on every search.
@@ -312,8 +316,8 @@ class OpenFoodFactsRepository(
       namePl = displayName,
       nameUk = canonical?.let { c -> if (brand.isNotBlank()) "${c.nameUk} ($brand)" else c.nameUk } ?: displayName,
       brand = brand,
-      quantity = if (qty > 0.0) qty else (canonical?.typicalPackQty ?: 1.0),
-      unitCode = unit ?: canonical?.defaultUnit?.id ?: UnitCode.PCS.id,
+      quantity = packQty,
+      unitCode = packUnit,
       aisleId = canonical?.aisle?.id ?: categoryMap().aisleFor(tags),
       fromOpenFoodFacts = true,
       imageUrl = photo
@@ -452,18 +456,24 @@ class OpenFoodFactsRepository(
     }
 
     val strictRows = queryWithJoiner("AND", (limit * 8).coerceAtMost(300))
-    val rows = if (strictRows.size >= 5 || trimmedGroups.size == 1) {
+    val allRows = if (strictRows.size >= 5 || trimmedGroups.size == 1) {
       strictRows
     } else {
       (strictRows + queryWithJoiner("OR", (limit * 10).coerceAtMost(400))).distinctBy { it.ean }
     }
+    val rows = allRows.filter {
+      isCuratedBundledRow(it.namePl, it.brand, it.ingredientId, trimmedGroups, brandStems)
+    }
     if (rows.isEmpty()) return emptyList()
 
+    // A real cached photo and a known pack size are what make a tile usable in the catalog grid.
     val scored = rows.mapNotNull { row ->
       val groupHits = countGroupHits(row.namePl, row.brand, trimmedGroups, brandStems)
       if (groupHits == 0) null else row to groupHits
     }.sortedWith(
       compareByDescending<Pair<BundledRow, Int>> { it.second }
+        .thenByDescending { !it.first.imgRev.isNullOrBlank() }
+        .thenByDescending { it.first.quantity > 0.0 }
         .thenBy { if (it.first.ean.startsWith("590")) 0 else 1 }
         .thenBy { it.first.namePl.length }
     ).take(limit)
@@ -584,6 +594,134 @@ class OpenFoodFactsRepository(
           foldedName.contains(stem) || (stem in brandStems && foldedBrand.contains(stem))
         }
       }
+    }
+
+    private val junkOffNameRx = Regex("^(?:test|testowy|xxx+|aaa+|unknown|produkt)\\b", RegexOption.IGNORE_CASE)
+
+    /** Foreign-language category words crowd-entered as a product name ("Légumes", "Gemüse"). */
+    private val foreignGenericOffNameRx =
+      Regex("l[ée]gumes|gem[üu]se|haltbare|fr[üu]chte|\\bobst\\b", RegexOption.IGNORE_CASE)
+
+    private val anyLetterRx = Regex("[\\p{IsLatin}\\p{IsCyrillic}]")
+
+    /**
+     * Whether a bundled Open Food Facts row is worth a tile of its own.
+     *
+     * The extract is crowd-entered and uneven: unbranded rows ("pomidor", "Pomidory", "czosnek")
+     * only duplicate our own clean generic tile with a worse photo, some names are test junk or a
+     * foreign-language category word, and a flavour tail can make a row look like a hit it is not
+     * ("Pomidory suszone z czosnkiem" for "часник").
+     */
+    fun isCuratedBundledRow(
+      namePl: String,
+      brand: String,
+      ingredientId: String?,
+      groups: List<List<String>>,
+      brandStems: Set<String>
+    ): Boolean {
+      if (brand.isBlank()) return false
+      val name = namePl.trim()
+      if (name.length < 3) return false
+      if (junkOffNameRx.containsMatchIn(name)) return false
+      if (!anyLetterRx.containsMatchIn(name)) return false
+      if (ingredientId.isNullOrBlank() && foreignGenericOffNameRx.containsMatchIn(name)) return false
+      if (groups.size == 1 &&
+        countGroupHits(ProductSearchEngine.primaryProductHead(name), brand, groups, brandStems) == 0
+      ) {
+        return false
+      }
+      return true
+    }
+
+    private class EnglishOffName(
+      val canonicalId: String,
+      val include: Regex,
+      val exclude: Regex? = null
+    )
+
+    private fun en(pattern: String) = Regex(pattern, RegexOption.IGNORE_CASE)
+
+    /**
+     * International groceries sold in Poland whose Open Food Facts row keeps its English name and
+     * no Polish category tag, so neither the category map nor the Polish name matcher can place
+     * them: "Maple Syrup" and "Premium soy sauce less salt" would stay English and "1 шт".
+     */
+    private val ENGLISH_OFF_NAMES: List<EnglishOffName> = listOf(
+      EnglishOffName(
+        "maple_syrup",
+        en("\\bmaple\\s+syr(?:up|op)\\b"),
+        en("\\bmaple\\s+(?:bacon|chicken)\\b|\\bchips?\\b|\\boatmeal\\b")
+      ),
+      EnglishOffName("soy_sauce", en("\\bsoy(?:a)?\\s+sauce\\b|\\btamari\\b|\\bshoyu\\b")),
+      EnglishOffName("sweet_chili_sauce", en("\\bsweet\\s+chill?i\\s+sauce\\b")),
+      EnglishOffName("sriracha_sauce", en("\\bsriracha\\b")),
+      EnglishOffName("teriyaki_sauce", en("\\bteriyaki\\b")),
+      EnglishOffName("oyster_sauce", en("\\boyster\\s+sauce\\b")),
+      EnglishOffName("worcestershire_sauce", en("\\bworcestershire\\b")),
+      EnglishOffName("bbq_sauce", en("\\bbbq\\s+sauce\\b|\\bbarbecue\\s+sauce\\b")),
+      EnglishOffName("garlic_sauce", en("\\bgarlic\\s+sauce\\b")),
+      EnglishOffName("peanut_butter", en("\\bpeanut\\s+butter\\b")),
+      EnglishOffName("coconut_milk", en("\\bcoconut\\s+milk\\b")),
+      EnglishOffName("oat_milk", en("\\boat\\s+(?:milk|drink)\\b")),
+      EnglishOffName("almond_milk", en("\\balmond\\s+(?:milk|drink)\\b")),
+      EnglishOffName("soy_milk", en("\\bsoy(?:a)?\\s+(?:milk|drink)\\b")),
+      EnglishOffName("coconut_oil", en("\\bcoconut\\s+oil\\b")),
+      EnglishOffName("sesame_oil", en("\\bsesame\\s+oil\\b")),
+      EnglishOffName("oil", en("\\b(?:olive|sunflower|rapeseed|canola)\\s+oil\\b")),
+      EnglishOffName("apple_cider_vinegar", en("\\bapple\\s+cider\\s+vinegar\\b")),
+      EnglishOffName("balsamic_vinegar", en("\\bbalsamic\\s+vinegar\\b")),
+      EnglishOffName("rice_vinegar", en("\\brice\\s+vinegar\\b")),
+      EnglishOffName("cream_cheese", en("\\bcream\\s+cheese\\b")),
+      EnglishOffName("cottage_cheese", en("\\bcottage\\s+cheese\\b")),
+      EnglishOffName("sour_cream", en("\\bsour\\s+cream\\b")),
+      EnglishOffName("butter", en("\\b(?:creamery|unsalted|salted)\\s+butter\\b")),
+      EnglishOffName("chickpeas", en("\\bchick\\s?peas\\b")),
+      EnglishOffName("baked_beans", en("\\bbaked\\s+beans\\b")),
+      EnglishOffName("canned_beans", en("\\b(?:kidney|cannellini|black|white)\\s+beans\\b")),
+      EnglishOffName("sun_dried_tomatoes", en("\\bsun[\\s-]?dried\\s+tomatoes\\b")),
+      EnglishOffName("canned_tomatoes", en("\\b(?:chopped|peeled|crushed)\\s+tomatoes\\b")),
+      EnglishOffName("tomato_passata", en("\\btomato\\s+passata\\b|\\bsieved\\s+tomatoes\\b")),
+      EnglishOffName("brown_sugar", en("\\bbrown\\s+sugar\\b")),
+      EnglishOffName("cane_sugar", en("\\bcane\\s+sugar\\b")),
+      EnglishOffName("powdered_sugar", en("\\b(?:powdered|icing)\\s+sugar\\b")),
+      EnglishOffName("baking_powder", en("\\bbaking\\s+powder\\b")),
+      EnglishOffName("baking_soda", en("\\bbaking\\s+soda\\b")),
+      EnglishOffName("chia_seeds", en("\\bchia\\s+seeds\\b")),
+      EnglishOffName("pumpkin_seeds", en("\\bpumpkin\\s+seeds\\b")),
+      EnglishOffName("sunflower_seeds", en("\\bsunflower\\s+seeds\\b"))
+    )
+
+    /**
+     * The catalog ingredient behind an Open Food Facts product name, including the English and
+     * international names that have no Polish equivalent in the extract.
+     */
+    fun resolveCanonicalFromOffName(nameRaw: String): CanonicalIngredient? {
+      val name = nameRaw.trim()
+      if (name.length < 3) return null
+      for (rule in ENGLISH_OFF_NAMES) {
+        if (rule.exclude?.containsMatchIn(name) == true) continue
+        if (!rule.include.containsMatchIn(name)) continue
+        SeedCatalog.ingredients.firstOrNull { it.id == rule.canonicalId }?.let { return it }
+      }
+      return PolishReceiptParser.matchProductToCatalog(name, SeedCatalog.ingredients)
+        .takeIf { it.confidence >= STRICT_NAME_MATCH }?.canonical
+    }
+
+    /**
+     * Pack size for an Open Food Facts row: the size parsed from the row when it has one, otherwise
+     * the catalog's typical pack — quantity AND unit together, never one without the other.
+     */
+    fun resolvePackSize(
+      qty: Double,
+      unitCode: String?,
+      canonical: CanonicalIngredient?
+    ): Pair<Double, String> {
+      if (qty > 0.0) {
+        return qty to unitCode?.takeIf { it.isNotBlank() }.orEmpty()
+          .ifBlank { canonical?.defaultUnit?.id ?: UnitCode.PCS.id }
+      }
+      if (canonical != null) return canonical.typicalPackQty to canonical.defaultUnit.id
+      return 1.0 to (unitCode?.takeIf { it.isNotBlank() } ?: UnitCode.PCS.id)
     }
 
     /** Whether a bundled row is a search hit at all for [query] (every typed word must land). */

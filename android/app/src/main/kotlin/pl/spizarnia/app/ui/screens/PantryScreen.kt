@@ -126,7 +126,7 @@ fun PantryScreen(
             .size(52.dp)
             .clip(RoundedCornerShape(14.dp))
             .background(AccentGreen)
-            .clickable { vm.openCatalog(CatalogTarget.PANTRY) },
+            .clickable { vm.openCatalog(CatalogTarget.PANTRY, state.pantryQuery) },
           contentAlignment = Alignment.Center
         ) {
           Icon(
@@ -166,74 +166,30 @@ fun PantryScreen(
       }
     }
 
-    // ЗАКІНЧУЄТЬСЯ (Low stock card)
-    if (q.isEmpty() && state.lowStockItems.isNotEmpty()) {
-      item(key = "running_low_card") {
+    if (groupedByAisle.isEmpty() && q.isNotEmpty()) {
+      // Searched for something the pantry does not have: offer it from the catalog, already typed.
+      item(key = "pantry_search_empty") {
         Column(
           modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(18.dp))
             .background(BgCard)
-            .padding(start = 16.dp, end = 8.dp, top = 12.dp, bottom = 8.dp)
+            .padding(20.dp),
+          verticalArrangement = Arrangement.spacedBy(14.dp)
         ) {
-          SectionEyebrow(
-            text = str.runningLowSection,
-            modifier = Modifier.padding(bottom = 4.dp)
+          Text(
+            text = str.pantryNothingFound,
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextSecondary
           )
-          state.lowStockItems.forEach { lowItem ->
-            Row(
-              modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 52.dp)
-                .padding(vertical = 4.dp),
-              horizontalArrangement = Arrangement.SpaceBetween,
-              verticalAlignment = Alignment.CenterVertically
-            ) {
-              ProductThumb(item = lowItem, size = 40.dp)
-              Spacer(Modifier.width(12.dp))
-              Column(modifier = Modifier.weight(1f)) {
-                Text(
-                  text = lowItem.displayName(lang),
-                  style = MaterialTheme.typography.bodyLarge,
-                  color = TextPrimary
-                )
-                Text(
-                  text = str.remainingQty(KitchenEngine.formatQty(lowItem.quantity, lowItem.unit, lang)),
-                  style = MaterialTheme.typography.bodySmall,
-                  color = TextSecondary
-                )
-              }
-              Row(
-                modifier = Modifier
-                  .height(40.dp)
-                  .clip(RoundedCornerShape(12.dp))
-                  .background(BgInput)
-                  .clickable { vm.addLowStockItemToShopping(lowItem) }
-                  .padding(horizontal = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-              ) {
-                Icon(
-                  imageVector = SpizarniaIcons.Plus,
-                  contentDescription = null,
-                  tint = TextPrimary,
-                  modifier = Modifier.size(18.dp)
-                )
-                Text(
-                  text = str.toListBtn,
-                  fontFamily = InterFamily,
-                  fontSize = 14.sp,
-                  fontWeight = FontWeight.SemiBold,
-                  color = TextPrimary
-                )
-              }
-            }
-          }
+          PrimaryGreenButton(
+            text = str.pantryAddFromCatalogBtn(state.pantryQuery.trim()),
+            onClick = { vm.openCatalog(CatalogTarget.PANTRY, state.pantryQuery) },
+            modifier = Modifier.fillMaxWidth()
+          )
         }
       }
-    }
-
-    if (groupedByAisle.isEmpty()) {
+    } else if (groupedByAisle.isEmpty()) {
       item(key = "empty_pantry_hint") {
         Column(
           modifier = Modifier
@@ -265,6 +221,7 @@ fun PantryScreen(
                   lang = lang,
                   onEdit = { editingItem = item },
                   onIncrement = { vm.incrementPantryItem(item.id) },
+                  onDecrement = { vm.decrementPantryItem(item.id) },
                   onSwipeDelete = { vm.deletePantryItemWithUndo(item) }
                 )
               }
@@ -307,6 +264,7 @@ private fun SwipeablePantryRow(
   lang: AppLanguage,
   onEdit: () -> Unit,
   onIncrement: () -> Unit,
+  onDecrement: () -> Unit,
   onSwipeDelete: () -> Unit
 ) {
   val str = stringsFor(lang)
@@ -362,7 +320,7 @@ private fun SwipeablePantryRow(
       }
     }
 
-    // Foreground row: tap name/qty to open edit sheet, tap '+' on right to increment
+    // Foreground row: tap the name to edit, `−` / `+` on the right step the quantity
     Row(
       modifier = Modifier
         .matchParentSize()
@@ -419,8 +377,7 @@ private fun SwipeablePantryRow(
           .weight(1f)
           .fillMaxHeight()
           .clickable(onClick = onEdit)
-          .padding(end = 4.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
+          .padding(end = 8.dp),
         verticalAlignment = Alignment.CenterVertically
       ) {
         ProductThumb(item = item, size = 40.dp)
@@ -431,44 +388,91 @@ private fun SwipeablePantryRow(
           color = TextPrimary,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis,
-          modifier = Modifier
-            .weight(1f)
-            .padding(end = 12.dp)
-        )
-        Text(
-          text = KitchenEngine.formatQty(item.quantity, item.unit, lang),
-          style = MaterialTheme.typography.bodyMedium,
-          color = TextSecondary,
-          maxLines = 1
+          modifier = Modifier.weight(1f)
         )
       }
 
-      Box(
-        modifier = Modifier
-          .fillMaxHeight()
-          .width(42.dp)
-          .clickable {
-            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-            onIncrement()
-          },
-        contentAlignment = Alignment.CenterEnd
-      ) {
-        Box(
-          modifier = Modifier
-            .size(34.dp)
-            .clip(RoundedCornerShape(10.dp))
-            .background(BgInput)
-            .border(1.dp, LineRegular, RoundedCornerShape(10.dp)),
-          contentAlignment = Alignment.Center
-        ) {
-          Icon(
-            imageVector = SpizarniaIcons.Plus,
-            contentDescription = str.incrementQtyContentDesc(item.displayName(lang)),
-            tint = TextPrimary,
-            modifier = Modifier.size(17.dp)
-          )
-        }
-      }
+      PantryQtyStepper(
+        label = KitchenEngine.formatQty(item.quantity, item.unit, lang),
+        decrementDesc = str.decrementQtyContentDesc(item.displayName(lang)),
+        incrementDesc = str.incrementQtyContentDesc(item.displayName(lang)),
+        onDecrement = {
+          haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+          onDecrement()
+        },
+        onIncrement = {
+          haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+          onIncrement()
+        },
+        onLabelTap = onEdit
+      )
+    }
+  }
+}
+
+/** `−  qty  +` pill, the same shape as the shopping list's stepper. */
+@Composable
+private fun PantryQtyStepper(
+  label: String,
+  decrementDesc: String,
+  incrementDesc: String,
+  onDecrement: () -> Unit,
+  onIncrement: () -> Unit,
+  onLabelTap: () -> Unit
+) {
+  Row(
+    modifier = Modifier
+      .height(36.dp)
+      .clip(RoundedCornerShape(11.dp))
+      .background(BgInput)
+      .border(1.dp, LineRegular, RoundedCornerShape(11.dp)),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    Box(
+      modifier = Modifier
+        .fillMaxHeight()
+        .width(32.dp)
+        .clickable(onClick = onDecrement),
+      contentAlignment = Alignment.Center
+    ) {
+      Icon(
+        imageVector = SpizarniaIcons.Minus,
+        contentDescription = decrementDesc,
+        tint = TextSecondary,
+        modifier = Modifier.size(15.dp)
+      )
+    }
+    Box(
+      modifier = Modifier
+        .fillMaxHeight()
+        .widthIn(min = 40.dp, max = 96.dp)
+        .clickable(onClick = onLabelTap)
+        .padding(horizontal = 2.dp),
+      contentAlignment = Alignment.Center
+    ) {
+      Text(
+        text = label,
+        fontFamily = ManropeFamily,
+        fontSize = 13.5.sp,
+        fontWeight = FontWeight.Bold,
+        color = TextPrimary,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis
+      )
+    }
+    Box(
+      modifier = Modifier
+        .fillMaxHeight()
+        .width(32.dp)
+        .clickable(onClick = onIncrement),
+      contentAlignment = Alignment.Center
+    ) {
+      Icon(
+        imageVector = SpizarniaIcons.Plus,
+        contentDescription = incrementDesc,
+        tint = AccentGreen,
+        modifier = Modifier.size(15.dp)
+      )
     }
   }
 }

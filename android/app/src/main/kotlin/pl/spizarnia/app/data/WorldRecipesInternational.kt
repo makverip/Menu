@@ -25,7 +25,7 @@ internal object WorldRecipesInternational {
         ri("mushrooms", 250.0, UnitCode.GRAM),
         ri("cream_30", 250.0, UnitCode.MILLILITER),
         ri("parmesan", 60.0, UnitCode.GRAM),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("butter", 25.0, UnitCode.GRAM)
       ),
       stepsPl = listOf(
@@ -53,7 +53,7 @@ internal object WorldRecipesInternational {
       ingredients = listOf(
         ri("pasta", 250.0, UnitCode.GRAM),
         ri("canned_tomatoes", 400.0, UnitCode.GRAM),
-        ri("garlic", 2.0, UnitCode.PCS),
+        ri("garlic", 2.0, UnitCode.CLOVE),
         ri("chili_pepper", 1.0, UnitCode.PCS),
         ri("parmesan", 40.0, UnitCode.GRAM),
         ri("oil", 25.0, UnitCode.MILLILITER),
@@ -115,7 +115,7 @@ internal object WorldRecipesInternational {
         ri("rice", 250.0, UnitCode.GRAM),
         ri("mushrooms", 300.0, UnitCode.GRAM),
         ri("onion", 1.0, UnitCode.PCS),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("butter", 40.0, UnitCode.GRAM),
         ri("parmesan", 60.0, UnitCode.GRAM),
         ri("oil", 15.0, UnitCode.MILLILITER)
@@ -147,7 +147,7 @@ internal object WorldRecipesInternational {
         ri("tomato_passata", 400.0, UnitCode.GRAM),
         ri("mozzarella", 125.0, UnitCode.GRAM),
         ri("parmesan", 40.0, UnitCode.GRAM),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("oil", 15.0, UnitCode.MILLILITER)
       ),
       stepsPl = listOf(
@@ -200,10 +200,10 @@ internal object WorldRecipesInternational {
       baseServings = 2,
       imageUrl = "asset:///recipes/rec_it_bruschetta.webp",
       ingredients = listOf(
-        ri("bread", 4.0, UnitCode.PCS),
+        ri("bread", 4.0, UnitCode.SLICE),
         ri("tomatoes", 2.0, UnitCode.PCS),
         ri("mozzarella", 100.0, UnitCode.GRAM),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("oil", 20.0, UnitCode.MILLILITER),
         ri("herbs", 10.0, UnitCode.GRAM)
       ),
@@ -295,7 +295,7 @@ internal object WorldRecipesInternational {
         ri("tomato_passata", 500.0, UnitCode.GRAM),
         ri("mozzarella", 125.0, UnitCode.GRAM),
         ri("onion", 1.0, UnitCode.PCS),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("cream_cheese", 80.0, UnitCode.GRAM),
         ri("oil", 15.0, UnitCode.MILLILITER)
       ),
@@ -328,7 +328,7 @@ internal object WorldRecipesInternational {
         ri("rice", 240.0, UnitCode.GRAM),
         ri("soy_sauce", 60.0, UnitCode.MILLILITER),
         ri("honey", 2.0, UnitCode.TBSP),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("ginger", 15.0, UnitCode.GRAM),
         ri("sesame", 15.0, UnitCode.GRAM),
         ri("oil", 20.0, UnitCode.MILLILITER)
@@ -360,7 +360,7 @@ internal object WorldRecipesInternational {
         ri("eggs", 3.0, UnitCode.PCS),
         ri("carrot", 1.0, UnitCode.PCS),
         ri("corn", 100.0, UnitCode.GRAM),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("soy_sauce", 35.0, UnitCode.MILLILITER),
         ri("herbs", 20.0, UnitCode.GRAM),
         ri("oil", 25.0, UnitCode.MILLILITER)
@@ -394,7 +394,7 @@ internal object WorldRecipesInternational {
         ri("carrot", 1.0, UnitCode.PCS),
         ri("soy_sauce", 45.0, UnitCode.MILLILITER),
         ri("ginger", 15.0, UnitCode.GRAM),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("sesame", 10.0, UnitCode.GRAM),
         ri("oil", 25.0, UnitCode.MILLILITER)
       ),
@@ -459,7 +459,7 @@ internal object WorldRecipesInternational {
         ri("eggs", 2.0, UnitCode.PCS),
         ri("soy_sauce", 45.0, UnitCode.MILLILITER),
         ri("ginger", 15.0, UnitCode.GRAM),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("sesame", 10.0, UnitCode.GRAM),
         ri("oil", 15.0, UnitCode.MILLILITER)
       ),
@@ -520,7 +520,7 @@ internal object WorldRecipesInternational {
       ingredients = listOf(
         ri("cucumber", 3.0, UnitCode.PCS),
         ri("soy_sauce", 25.0, UnitCode.MILLILITER),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("sesame", 12.0, UnitCode.GRAM),
         ri("lime", 1.0, UnitCode.PCS),
         ri("oil", 10.0, UnitCode.MILLILITER)
@@ -551,7 +551,7 @@ internal object WorldRecipesInternational {
         ri("broccoli", 1.0, UnitCode.PCS),
         ri("soy_sauce", 40.0, UnitCode.MILLILITER),
         ri("honey", 1.5, UnitCode.TBSP),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("sesame", 10.0, UnitCode.GRAM),
         ri("oil", 15.0, UnitCode.MILLILITER)
       ),
@@ -583,7 +583,7 @@ internal object WorldRecipesInternational {
         ri("rice", 220.0, UnitCode.GRAM),
         ri("soy_sauce", 50.0, UnitCode.MILLILITER),
         ri("ginger", 15.0, UnitCode.GRAM),
-        ri("garlic", 2.0, UnitCode.PCS),
+        ri("garlic", 2.0, UnitCode.CLOVE),
         ri("sugar", 10.0, UnitCode.GRAM),
         ri("oil", 25.0, UnitCode.MILLILITER)
       ),
@@ -643,7 +643,7 @@ internal object WorldRecipesInternational {
         ri("rice", 240.0, UnitCode.GRAM),
         ri("soy_sauce", 50.0, UnitCode.MILLILITER),
         ri("honey", 1.5, UnitCode.TBSP),
-        ri("garlic", 2.0, UnitCode.PCS),
+        ri("garlic", 2.0, UnitCode.CLOVE),
         ri("ginger", 15.0, UnitCode.GRAM),
         ri("chili_pepper", 1.0, UnitCode.PCS),
         ri("sesame", 12.0, UnitCode.GRAM),
@@ -744,7 +744,7 @@ internal object WorldRecipesInternational {
         ri("corn", 150.0, UnitCode.GRAM),
         ri("bell_pepper", 1.0, UnitCode.PCS),
         ri("onion", 1.0, UnitCode.PCS),
-        ri("garlic", 2.0, UnitCode.PCS),
+        ri("garlic", 2.0, UnitCode.CLOVE),
         ri("chili_pepper", 1.0, UnitCode.PCS),
         ri("oil", 15.0, UnitCode.MILLILITER)
       ),
@@ -869,7 +869,7 @@ internal object WorldRecipesInternational {
         ri("lime", 1.0, UnitCode.PCS),
         ri("onion", 0.5, UnitCode.PCS),
         ri("herbs", 15.0, UnitCode.GRAM),
-        ri("bread", 4.0, UnitCode.PCS),
+        ri("bread", 4.0, UnitCode.SLICE),
         ri("salt", 2.0, UnitCode.GRAM)
       ),
       stepsPl = listOf(
@@ -1019,7 +1019,7 @@ internal object WorldRecipesInternational {
         ri("canned_tomatoes", 400.0, UnitCode.GRAM),
         ri("bell_pepper", 1.0, UnitCode.PCS),
         ri("onion", 1.0, UnitCode.PCS),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("feta_cheese", 60.0, UnitCode.GRAM),
         ri("oil", 20.0, UnitCode.MILLILITER),
         ri("herbs", 15.0, UnitCode.GRAM)
@@ -1051,7 +1051,7 @@ internal object WorldRecipesInternational {
         ri("zucchini", 1.0, UnitCode.PCS),
         ri("tomatoes", 2.0, UnitCode.PCS),
         ri("lemon", 1.0, UnitCode.PCS),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("oil", 25.0, UnitCode.MILLILITER),
         ri("salt", 3.0, UnitCode.GRAM)
       ),
@@ -1110,7 +1110,7 @@ internal object WorldRecipesInternational {
         ri("tuna_canned", 160.0, UnitCode.GRAM),
         ri("canned_tomatoes", 400.0, UnitCode.GRAM),
         ri("olives", 70.0, UnitCode.GRAM),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("oil", 20.0, UnitCode.MILLILITER),
         ri("herbs", 15.0, UnitCode.GRAM)
       ),
@@ -1138,7 +1138,7 @@ internal object WorldRecipesInternational {
         ri("chicken_fillet", 500.0, UnitCode.GRAM),
         ri("potatoes", 750.0, UnitCode.GRAM),
         ri("lemon", 1.0, UnitCode.PCS),
-        ri("garlic", 2.0, UnitCode.PCS),
+        ri("garlic", 2.0, UnitCode.CLOVE),
         ri("oil", 35.0, UnitCode.MILLILITER),
         ri("herbs", 20.0, UnitCode.GRAM),
         ri("salt", 5.0, UnitCode.GRAM)
@@ -1166,7 +1166,7 @@ internal object WorldRecipesInternational {
       ingredients = listOf(
         ri("chickpeas", 400.0, UnitCode.GRAM),
         ri("lemon", 1.0, UnitCode.PCS),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("oil", 40.0, UnitCode.MILLILITER),
         ri("carrot", 1.0, UnitCode.PCS),
         ri("cucumber", 1.0, UnitCode.PCS),
@@ -1257,7 +1257,7 @@ internal object WorldRecipesInternational {
         ri("spinach", 120.0, UnitCode.GRAM),
         ri("feta_cheese", 100.0, UnitCode.GRAM),
         ri("eggs", 2.0, UnitCode.PCS),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("butter", 15.0, UnitCode.GRAM)
       ),
       stepsPl = listOf(

@@ -1,0 +1,92 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { matchOfferToIngredient, productHead } from '../lib/promo-mechanics.js';
+
+const id = (name) => matchOfferToIngredient(name)?.id ?? null;
+
+test('productHead drops the flavour / filling / seasoning tail a leaflet title tacks on', () => {
+  assert.equal(
+    productHead('Ser Koryciński swojski Zarzeccy: kozieradka, czosnek niedźwiedzi, pomidor, bazylia, czosnek'),
+    'Ser Koryciński swojski Zarzeccy'
+  );
+  assert.equal(productHead('Alpejskie Mleczko Milka o smaku czekoladowo-pomarańczowym'), 'Alpejskie Mleczko Milka');
+  assert.equal(productHead('Jogurt pitny smak truskawkowy'), 'Jogurt pitny');
+  assert.equal(productHead('Czekolada z dodatkiem orzechów'), 'Czekolada');
+  assert.equal(productHead('Rogalik nadzienie malinowe'), 'Rogalik');
+  assert.equal(productHead('Ciastko w polewie czekoladowej'), 'Ciastko');
+  assert.equal(productHead('Chleb z musztardą francuską Deluxe'), 'Chleb');
+  assert.equal(productHead('Bułka ze skyrem Lidl'), 'Bułka');
+});
+
+test('productHead keeps "z …" when it names the cut, oil or grain itself', () => {
+  assert.equal(productHead('Filet z piersi kurczaka'), 'Filet z piersi kurczaka');
+  assert.equal(productHead('Udka z kurczaka świeże'), 'Udka z kurczaka świeże');
+  assert.equal(productHead('Mięso mielone z łopatki'), 'Mięso mielone z łopatki');
+  assert.equal(productHead('Oliwa z oliwek extra virgin'), 'Oliwa z oliwek extra virgin');
+  assert.equal(productHead('Płatki z pszenicy Nestlé'), 'Płatki z pszenicy Nestlé');
+});
+
+test('a cheese whose name lists its seasoning is cheese, never a tomato or garlic', () => {
+  const offer = 'Ser Koryciński swojski Zarzeccy: kozieradka, czosnek niedźwiedzi, pomidor, bazylia, czosnek';
+  assert.equal(id(offer), 'hard_cheese');
+  assert.notEqual(id(offer), 'tomatoes');
+  assert.notEqual(id(offer), 'garlic');
+});
+
+test('regional Polish ripened cheeses all resolve to hard_cheese', () => {
+  for (const name of [
+    'Ser Podlaski Mlekovita',
+    'Ser Rycki Edam',
+    'Ser Liliput',
+    'Ser Maasdam w plastrach',
+    'Ser Radamer',
+    'Ser Tylżycki',
+    'Ser Dziugas',
+    'Ser Bursztyn',
+    'Ser Gouda w kawałku',
+    'Ser salami',
+    'Ser żółty w plastrach',
+  ]) {
+    assert.equal(id(name), 'hard_cheese', name);
+  }
+});
+
+test('flavoured bakery, snacks, sweets and teas never claim the fruit or condiment they name', () => {
+  assert.equal(id('Chleb z musztardą francuską Deluxe'), 'bread');
+  assert.notEqual(id('Chleb z musztardą francuską Deluxe'), 'mustard');
+
+  assert.notEqual(id('Bułka ze skyrem Lidl'), 'yogurt');
+
+  assert.equal(id('Chipsy miód na ostro Przysnacki'), 'potato_chips_salted');
+  assert.notEqual(id('Chipsy miód na ostro Przysnacki'), 'honey');
+
+  assert.equal(id('Alpejskie Mleczko Milka o smaku czekoladowo-pomarańczowym'), null);
+
+  assert.notEqual(id('Batonik owocowy banan-jabłko-aronia Lupilu'), 'banana');
+  assert.notEqual(id('Herbatka owocowo-ziołowa Herbapol Śliwka z Cynamonem'), 'plum');
+  assert.notEqual(id('Bagietka czosnkowa'), 'garlic');
+  assert.notEqual(id('Pomidory suszone z czosnkiem Łowicz'), 'garlic');
+});
+
+test('"Śledzie ze śliwką" is herring, not a plum', () => {
+  assert.equal(id('Śledzie ze śliwką'), 'herring_fish');
+  assert.notEqual(id('Śledzie ze śliwką'), 'plum');
+});
+
+test('kefir and buttermilk get their own matcher, flavoured ones are left out', () => {
+  assert.equal(id('Kefir 2% Piątnica 400 g'), 'kefir');
+  assert.equal(id('Maślanka naturalna Mlekovita 1000 g'), 'kefir');
+  assert.notEqual(id('Kefir truskawkowy Bakoma'), 'kefir');
+  assert.notEqual(id('Kefir o smaku malinowym'), 'kefir');
+});
+
+test('plain produce and condiments still match after the head is extracted', () => {
+  assert.equal(id('Pomidory malinowe luzem'), 'tomatoes');
+  assert.equal(id('Czosnek luzem'), 'garlic');
+  assert.equal(id('Miód wielokwiatowy Sądecki Bartnik'), 'honey');
+  assert.equal(id('Musztarda sarepska Roleski'), 'mustard');
+  assert.equal(id('Pomarańcze luzem'), 'orange');
+  assert.equal(id('Banany luzem'), 'banana');
+  assert.equal(id('Śliwki węgierki'), 'plum');
+  assert.equal(id('Filet z piersi kurczaka Kraina Mięs'), 'chicken_fillet');
+});

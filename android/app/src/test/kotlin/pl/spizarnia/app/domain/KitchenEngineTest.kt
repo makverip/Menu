@@ -48,10 +48,10 @@ class KitchenEngineTest {
   @Test
   fun `cook transaction deducts pantry, binds store promo pack, and restocks real pack weight`() {
     val recipe = SeedCatalog.defaultRecipes.first { it.id == "rec_french_toast" }
-    // Recipe needs: bread (4 pcs), eggs (2 pcs), milk (60 ml), butter (15 g)
-    // Pantry has bread (4 pcs -> will hit 0!), eggs (6 pcs -> 4 remain), milk (500 ml -> 440 remain), NO butter!
+    // Recipe needs: bread (4 kromki = 0.25 loaf), eggs (2 pcs), milk (60 ml), butter (15 g)
+    // Pantry has a quarter loaf (-> will hit 0!), eggs (6 pcs -> 4 remain), milk (500 ml -> 440 remain), NO butter!
     val initialPantry = listOf(
-      PantryItem("p1", "bread", "Chleb", "Хліб", 4.0, "pcs", AisleCategory.GRAINS_BAKERY.id),
+      PantryItem("p1", "bread", "Chleb", "Хліб", 0.25, "pcs", AisleCategory.GRAINS_BAKERY.id),
       PantryItem("p2", "eggs", "Jajka", "Яйця", 6.0, "pcs", AisleCategory.DAIRY_EGGS.id),
       PantryItem("p3", "milk", "Mleko", "Молоко", 500.0, "ml", AisleCategory.DAIRY_EGGS.id)
     )
@@ -246,5 +246,128 @@ class KitchenEngineTest {
     assertTrue(addedTopUp)
     assertEquals(1, listAfterTopUp.size)
     assertEquals(3.0, listAfterTopUp.first().neededQty, 0.01)
+  }
+
+  private fun recipeNeeding(vararg ingredients: RecipeIngredient): Recipe = Recipe(
+    id = "rec_unit_bridge",
+    titlePl = "Test",
+    titleUk = "Тест",
+    categoryId = RecipeCategory.LUNCH_DINNER.id,
+    cuisineId = RecipeCuisine.HOME_CLASSIC.id,
+    timeMinutes = 10,
+    baseServings = 2,
+    ingredients = ingredients.toList(),
+    stepsPl = listOf("—"),
+    stepsUk = listOf("—")
+  )
+
+  @Test
+  fun `whole loaves and heads of garlic satisfy a recipe asking for slices and cloves`() {
+    val recipe = recipeNeeding(
+      SeedCatalog.ri("bread", 4.0, UnitCode.SLICE),
+      SeedCatalog.ri("garlic", 3.0, UnitCode.CLOVE)
+    )
+    val pantry = listOf(
+      PantryItem("p1", "bread", "Chleb", "Хліб", 2.0, "pcs", AisleCategory.GRAINS_BAKERY.id),
+      PantryItem("p2", "garlic", "Czosnek", "Часник", 1.0, "pcs", AisleCategory.VEG_FRUIT.id)
+    )
+
+    val eval = KitchenEngine.evaluateRecipe(recipe, pantry, emptyList(), 2)
+
+    assertEquals(ReadinessLevel.READY, eval.readiness)
+    assertEquals(0, eval.missingCount)
+    val bread = eval.details.first { it.recipeIngredient.ingredientId == "bread" }
+    assertEquals(IngredientStatus.ENOUGH, bread.status)
+    // 2 loaves − 4 kromki = 1.75 loaves left
+    assertEquals(1.75, bread.willRemainQty, 0.001)
+    val garlic = eval.details.first { it.recipeIngredient.ingredientId == "garlic" }
+    assertEquals(IngredientStatus.ENOUGH, garlic.status)
+    assertEquals(0.7, garlic.willRemainQty, 0.001)
+  }
+
+  @Test
+  fun `bread kept in grams is bridged to slices exactly, not waved through as approximate`() {
+    val recipe = recipeNeeding(SeedCatalog.ri("bread", 4.0, UnitCode.SLICE))
+
+    // 500 g is a whole loaf: 4 kromki are 125 g, so 375 g remain.
+    val enough = KitchenEngine.evaluateRecipe(
+      recipe,
+      listOf(PantryItem("p1", "bread", "Chleb", "Хліб", 500.0, "g", AisleCategory.GRAINS_BAKERY.id)),
+      emptyList(),
+      2
+    ).details.first()
+    assertEquals(IngredientStatus.ENOUGH, enough.status)
+    assertEquals(375.0, enough.willRemainQty, 0.001)
+
+    // 50 g is not even two slices.
+    val partial = KitchenEngine.evaluateRecipe(
+      recipe,
+      listOf(PantryItem("p1", "bread", "Chleb", "Хліб", 50.0, "g", AisleCategory.GRAINS_BAKERY.id)),
+      emptyList(),
+      2
+    ).details.first()
+    assertEquals(IngredientStatus.PARTIAL, partial.status)
+    assertTrue("Expected a deficit in kromki, got ${partial.missingQty}", partial.missingQty > 2.0)
+  }
+
+  @Test
+  fun `an unbridgeable unit pair is still waved through as approximately enough`() {
+    val recipe = recipeNeeding(SeedCatalog.ri("milk", 200.0, UnitCode.MILLILITER))
+    val eval = KitchenEngine.evaluateRecipe(
+      recipe,
+      listOf(PantryItem("p1", "milk", "Mleko", "Молоко", 1.0, "pcs", AisleCategory.DAIRY_EGGS.id)),
+      emptyList(),
+      2
+    )
+    assertEquals(IngredientStatus.ENOUGH_APPROX, eval.details.first().status)
+  }
+
+  @Test
+  fun `missing slices and cloves reach the shopping list as whole loaves and heads`() {
+    val recipe = recipeNeeding(
+      SeedCatalog.ri("bread", 4.0, UnitCode.SLICE),
+      SeedCatalog.ri("garlic", 2.0, UnitCode.CLOVE)
+    )
+
+    val tx = KitchenEngine.executeCookTransaction(
+      recipe = recipe,
+      servings = 2,
+      pantry = emptyList(),
+      shopping = emptyList(),
+      storePromos = emptyList(),
+      catalog = SeedCatalog.ingredients
+    )
+
+    val bread = tx.nextShopping.first { it.ingredientId == "bread" }
+    assertEquals(1.0, bread.neededQty, 0.001)
+    assertEquals(UnitCode.PCS, bread.unit)
+    val garlic = tx.nextShopping.first { it.ingredientId == "garlic" }
+    assertEquals(1.0, garlic.neededQty, 0.001)
+    assertEquals(UnitCode.PCS, garlic.unit)
+  }
+
+  @Test
+  fun `UnitCode parses Polish and Ukrainian names of slices and cloves`() {
+    assertEquals(UnitCode.SLICE, UnitCode.fromAny("slice"))
+    assertEquals(UnitCode.SLICE, UnitCode.fromAny("kromka"))
+    assertEquals(UnitCode.SLICE, UnitCode.fromAny("kromki"))
+    assertEquals(UnitCode.SLICE, UnitCode.fromAny("скиб."))
+    assertEquals(UnitCode.CLOVE, UnitCode.fromAny("clove"))
+    assertEquals(UnitCode.CLOVE, UnitCode.fromAny("ząbek"))
+    assertEquals(UnitCode.CLOVE, UnitCode.fromAny("zabek"))
+    assertEquals(UnitCode.CLOVE, UnitCode.fromAny("зуб."))
+    assertEquals(UnitCode.CLOVE, UnitCode.fromAny("зубч."))
+    assertEquals("зубч.", UnitCode.CLOVE.labelUk)
+    // 16 kromki to a loaf, 10 ząbki to a head
+    assertEquals(1.0, KitchenEngine.toBaseUnit(16.0, UnitCode.SLICE), 0.001)
+    assertEquals(1.0, KitchenEngine.toBaseUnit(10.0, UnitCode.CLOVE), 0.001)
+  }
+
+  @Test
+  fun `one loaf of bread in the pantry is not reported as low stock`() {
+    val loaf = PantryItem("p1", "bread", "Chleb", "Хліб", 1.0, "pcs", AisleCategory.GRAINS_BAKERY.id)
+    val crust = loaf.copy(quantity = 0.2)
+    assertTrue(!KitchenEngine.isLowStock(loaf, SeedCatalog.ingredients))
+    assertTrue(KitchenEngine.isLowStock(crust, SeedCatalog.ingredients))
   }
 }

@@ -17,12 +17,16 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import pl.spizarnia.app.ui.AppTab
+import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
+import pl.spizarnia.app.ui.SnackbarMessage
+import pl.spizarnia.app.ui.components.UndoToastOverlay
 import pl.spizarnia.app.ui.components.SpizarniaIcons
 import pl.spizarnia.app.ui.components.SpizarniaJarLogoTile
 import pl.spizarnia.app.ui.i18n.stringsFor
@@ -33,20 +37,11 @@ fun SpizarniaApp(
   vm: KitchenViewModel = viewModel()
 ) {
   val state by vm.uiState.collectAsStateWithLifecycle()
-  val snackbarHostState = remember { SnackbarHostState() }
 
+  // One toast at a time: a newer message replaces the one on screen and restarts its countdown.
+  var activeToast by remember { mutableStateOf<SnackbarMessage?>(null) }
   LaunchedEffect(vm) {
-    vm.snackbarEvents.collect { evt ->
-      snackbarHostState.currentSnackbarData?.dismiss()
-      val res = snackbarHostState.showSnackbar(
-        message = evt.text,
-        actionLabel = evt.actionLabel,
-        duration = SnackbarDuration.Short
-      )
-      if (res == SnackbarResult.ActionPerformed) {
-        evt.onAction?.invoke()
-      }
-    }
+    vm.snackbarEvents.collect { evt -> activeToast = evt }
   }
 
   // Keep screen awake ONLY when user enters "Я в магазині" and setting is enabled
@@ -154,22 +149,35 @@ fun SpizarniaApp(
       }
     }
 
-    // Subtle monochrome snackbar at top so it never covers bottom primary buttons
-    SnackbarHost(
-      hostState = snackbarHostState,
+    // Telegram-style undo toast at the bottom, right above the navigation bar or the screen's
+    // sticky button, so it never covers what the user is about to tap.
+    UndoToastOverlay(
+      event = activeToast,
+      onDismiss = { activeToast = null },
+      closeContentDescription = str.closeBtn,
       modifier = Modifier
-        .align(Alignment.TopCenter)
-        .statusBarsPadding()
-        .padding(horizontal = 20.dp, vertical = 12.dp)
-    ) { data ->
-      Snackbar(
-        containerColor = BgInput,
-        contentColor = TextPrimary,
-        actionColor = AccentGreen,
-        shape = RoundedCornerShape(14.dp),
-        snackbarData = data
-      )
-    }
+        .align(Alignment.BottomCenter)
+        .navigationBarsPadding()
+        .imePadding()
+        .padding(start = 12.dp, end = 12.dp, bottom = toastBottomOffset(state))
+    )
+  }
+}
+
+/** Distance from the bottom edge (above the navigation bar inset) that clears each screen's controls. */
+private fun toastBottomOffset(state: KitchenUiState): Dp {
+  val onMainTabs = state.activeScannerMode == null &&
+    state.activeCatalogTarget == null &&
+    state.openedRecipe == null &&
+    !state.isProfileOpen &&
+    !state.isInStoreModeOpen
+  return when {
+    onMainTabs && state.activeTab == AppTab.SHOPPING && state.shoppingList.isNotEmpty() -> 148.dp
+    onMainTabs -> 82.dp
+    state.activeScannerMode != null || state.activeCatalogTarget != null -> 80.dp
+    // Recipe card: its sticky "start cooking" bar is ~108 dp tall.
+    state.openedRecipe != null && !state.isCookingStepsOpen -> 116.dp
+    else -> 20.dp
   }
 }
 

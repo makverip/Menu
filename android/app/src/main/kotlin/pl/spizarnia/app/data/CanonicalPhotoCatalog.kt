@@ -124,7 +124,7 @@ object CanonicalPhotoCatalog {
     "yogurt" to meal("Greek%20Yogurt"),
     "fruit_yogurt" to meal("Greek%20Yogurt"),
     "drinking_yogurt" to meal("Greek%20Yogurt"),
-    "kefir" to commons("Kefir_in_a_glass.JPG"),
+    "kefir" to meal("Buttermilk"),
     "cottage_cheese" to commons("Cottage_Cheese.jpg"),
     "twarog" to meal("Ricotta"),
     "hard_cheese" to meal("Gouda%20Cheese"),
@@ -148,7 +148,7 @@ object CanonicalPhotoCatalog {
     "condensed_milk" to meal("Condensed%20Milk"),
     "soy_milk" to meal("Soya%20Milk"),
     "almond_milk" to meal("Almond%20Milk"),
-    "oat_milk" to commons("Oat_milk_glass.jpg"),
+    "oat_milk" to meal("Almond%20Milk"),
     "coconut_milk" to meal("Coconut%20Milk"),
     "margarine" to meal("Butter"),
 
@@ -347,6 +347,25 @@ object CanonicalPhotoCatalog {
     "frozen_fries_crinkle" to meal("Fries"),
     "potato_wedges" to meal("Fries"),
 
+    // ── Look-alikes of products above, on the same already-verified studio photos ───────────────
+    "ayran_drink" to meal("Buttermilk"),
+    "skyr_fruit" to meal("Greek%20Yogurt"),
+    "curd_snack" to meal("Ricotta"),
+    "smoked_cheese" to meal("Gouda%20Cheese"),
+    "rice_drink" to meal("Almond%20Milk"),
+    "coconut_barista_drink" to meal("Coconut%20Milk"),
+    "poledwica_sopocka" to meal("Parma%20Ham"),
+    "frozen_green_beans" to meal("Asparagus"),
+    "frozen_forest_berries" to meal("Blackberries"),
+    "marinated_mushrooms" to meal("Mushrooms"),
+    "chanterelle_mushrooms" to meal("Mushrooms"),
+    "pickled_jalapenos" to meal("Chilli"),
+    "garlic_sauce" to meal("Mayonnaise"),
+    "kebab_sauce" to meal("Mayonnaise"),
+    "burger_sauce" to meal("Mayonnaise"),
+    "thousand_island_sauce" to meal("Mayonnaise"),
+    "potato_starch" to meal("Flour"),
+    "cornstarch" to meal("Flour"),
     // ── Household ───────────────────────────────────────────────────────────────────────────────
     "toilet_paper" to commons("Toilet_paper_roll.jpg"),
     "paper_towels" to commons("Roll_of_Paper_Towels.jpg")

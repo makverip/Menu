@@ -186,7 +186,9 @@ object ProductSearchEngine {
     // Vegetables
     "картопл" to listOf("ziemniak", "kartofl"),
     "цибул" to listOf("cebul"),
-    "часник" to listOf("czosnk", "czosnek"),
+    // Deliberately NOT "czosnk": that is a prefix of "czosnkowy", so "часник" used to find every
+    // garlic-flavoured sauce, bread and crisp. The adjective keeps its own entry below.
+    "часник" to listOf("czosnek", "czosnku"),
     "часников" to listOf("czosnkow"),
     "морк" to listOf("marchew", "marchw"),
     "помідор" to listOf("pomidor"),
@@ -322,6 +324,7 @@ object ProductSearchEngine {
     "хумус" to listOf("hummus"),
     "бріош" to listOf("brioche"),
     "піц" to listOf("pizz"),
+    "суп" to listOf("zupa", "zupy", "zupk"),
     "закваск" to listOf("zakwas"),
     "заморожен" to listOf("mrozon", "mrozonk"),
     // Drinks
@@ -374,6 +377,62 @@ object ProductSearchEngine {
     }
     return out.toList()
   }
+
+  // ---------------------------------------------------------------- primary product head
+
+  /**
+   * Prepositions that belong to the product's own name rather than to a flavour or filling:
+   * "Filet z kurczaka", "Mielone z łopatki", "Oliwa z oliwek", "Sok z aronii", "Філе з індички".
+   */
+  private val keptPrepositionRx = Regex(
+    "(?:filet|fileci|pier[śs]|piers|udka|udo|udziec|mi[ęe]so|mieso|mielone|mielona|mielon|" +
+      "oliwa|sok|soki|przecier|koncentrat|філе|сік|олія)\\s*$",
+    RegexOption.IGNORE_CASE
+  )
+
+  private val headSeparatorRx = Regex(
+    "\\s+(?:z|ze|w|we|o\\s+smaku|smak)\\s+",
+    RegexOption.IGNORE_CASE
+  )
+
+  /**
+   * The product a label is really about, without the flavour / filling / packaging tail after a
+   * colon or a "z …" / "w …" / "o smaku …" phrase. "Pomidory suszone z czosnkiem" is dried
+   * tomatoes, not garlic; "Śledź w sosie pomidorowym" is herring, not a tomato.
+   */
+  fun primaryProductHead(text: String): String {
+    val raw = text.trim()
+    val whole = raw.substringBefore(':').trim()
+    var from = 0
+    while (from <= whole.length) {
+      val m = headSeparatorRx.find(whole, from) ?: break
+      val before = whole.substring(0, m.range.first)
+      if (!keptPrepositionRx.containsMatchIn(before)) {
+        return before.trim().ifEmpty { whole }
+      }
+      from = m.range.last + 1
+    }
+    return whole.ifEmpty { raw }
+  }
+
+  /**
+   * Processed products that merely carry a produce or staple name. A one-word query for raw produce
+   * ("помідори", "часник") must not drag in soups, sauces, ketchup, juice, bread or crisps — unless
+   * the query itself asked for one ("помідоровий сік", "суп", "соус", "кетчуп").
+   */
+  private val processedFormRx = Regex(
+    "zup[aeky]|sos\\b|sosie|sosow|ketchup|\\bsok\\b|soku|sokow|nap[oó]j|napoj|chleb|bu[lł]k|bagiet|" +
+      "chips|chrupk|pasta|przecier|koncentrat|passat|d[zż]em|syrop|herbat|baton|cukierk|ciast|" +
+      "pizz|sa[lł]atk|przyprawa|mieszank|" +
+      // The Ukrainian title of a generic tile too: "Часниковий соус" must not answer "часник".
+      "соус|суп(?!ер)|кетчуп|сік|соку|хліб|булк|багет|чипс|сироп|джем|батон|піц|салат|приправ",
+    RegexOption.IGNORE_CASE
+  )
+
+  /** Whether the query itself names a processed form, which switches the guard off. */
+  private fun queryAsksForProcessedForm(queryWords: List<String>, stems: List<List<String>>): Boolean =
+    queryWords.any { processedFormRx.containsMatchIn(it) } ||
+      stems.any { group -> group.any { processedFormRx.containsMatchIn(it) } }
 
   private fun wordMatchesStem(word: String, stem: String): Boolean =
     word.startsWith(stem) || (stem.length >= 4 && stem.startsWith(word) && word.length >= 3)
@@ -498,6 +557,15 @@ object ProductSearchEngine {
     fun score(vararg texts: String): Int =
       texts.maxOfOrNull { matchScore(queryWords, stems, it) } ?: 0
 
+    // A single typed noun must land on the product itself, not inside a ": …" or "z …" flavour
+    // tail, and must not pull in a processed look-alike of the raw produce it names.
+    val singleNounQuery = queryWords.size == 1 && !queryAsksForProcessedForm(queryWords, stems)
+    fun isPrimaryProduct(vararg titles: String): Boolean {
+      if (!singleNounQuery) return true
+      val onPoint = titles.filter { matchScore(queryWords, stems, primaryProductHead(it)) > 0 }
+      return onPoint.isNotEmpty() && onPoint.any { !processedFormRx.containsMatchIn(foldDiacritics(it)) }
+    }
+
     // 1. Store deals, best discount first so the cheapest shop is obvious.
     val promoRows = allPromos
       .filter { storeFilter == null || it.storeId == storeFilter }
@@ -508,6 +576,7 @@ object ProductSearchEngine {
           canonical?.let { maxOf(score(it.namePl, it.nameUk), scoreAliases(queryWords, stems, it)) } ?: 0
         )
         if (queryWords.isNotEmpty() && hits == 0) return@mapNotNull null
+        if (!isPrimaryProduct(promo.productTitlePl, promo.productTitleUk)) return@mapNotNull null
         val strong = queryWords.isEmpty() || hits >= queryWords.size
         Triple(promo, canonical, strong)
       }
@@ -548,7 +617,9 @@ object ProductSearchEngine {
       val generics = catalog
         .mapNotNull { ing ->
           val hits = maxOf(score(ing.namePl, ing.nameUk), scoreAliases(queryWords, stems, ing))
-          if (queryWords.isNotEmpty() && hits == 0) null else ing to hits
+          if (queryWords.isNotEmpty() && hits == 0) return@mapNotNull null
+          if (!isPrimaryProduct(ing.namePl, ing.nameUk)) return@mapNotNull null
+          ing to hits
         }
         .sortedByDescending { it.second }
         .take(GENERIC_LIMIT)
@@ -571,7 +642,27 @@ object ProductSearchEngine {
       }
 
       // 4. Branded shelf products with their real Open Food Facts photo (never on promo).
+      //    Open Food Facts carries several barcode revisions of the same pack, so the same name +
+      //    brand + pack size is collapsed into one tile (the one that has a photo), and the list is
+      //    capped once the generic tile and the store deals already answered the query — a curated
+      //    grid, not a barcode dump.
+      val seenIdentities = results.mapTo(HashSet()) {
+        variantIdentity(it.namePl, it.brand, it.packQty, it.packUnit)
+      }
+      val curatedBranded = LinkedHashMap<String, EanProductResult>()
       for (p in brandedMatches) {
+        if (!isPrimaryProduct(p.namePl)) continue
+        val key = variantIdentity(p.namePl, p.brand, p.quantity, p.unit)
+        if (key in seenIdentities) continue
+        val kept = curatedBranded[key]
+        if (kept == null || (kept.imageUrl.isBlank() && p.imageUrl.isNotBlank())) {
+          curatedBranded[key] = p
+        }
+      }
+      val brandedLimit =
+        if (generics.isNotEmpty() || promoRows.isNotEmpty()) CURATED_BRANDED_LIMIT else curatedBranded.size
+
+      for (p in curatedBranded.values.take(brandedLimit)) {
         results.add(
           CatalogItemVariant(
             key = "ean:${p.ean}",
@@ -629,5 +720,15 @@ object ProductSearchEngine {
     ing: CanonicalIngredient
   ): Int = ing.aliases.maxOfOrNull { matchScore(queryWords, stems, it) } ?: 0
 
+  /**
+   * Identity of a shelf product for de-duplication: five barcode revisions of
+   * "Mleko UHT 3,2% Mlekovita 1 l" are one tile in the grid.
+   */
+  fun variantIdentity(namePl: String, brand: String, packQty: Double, packUnit: UnitCode): String =
+    "${normalizeName(namePl)}|${normalizeName(brand)}|${packQty.toInt()}|${packUnit.id}"
+
   private const val GENERIC_LIMIT = 6
+
+  /** Branded rows kept once the generic tile and the store deals already answered the query. */
+  private const val CURATED_BRANDED_LIMIT = 10
 }

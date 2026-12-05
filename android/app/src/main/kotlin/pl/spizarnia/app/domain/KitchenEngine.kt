@@ -55,6 +55,54 @@ object KitchenEngine {
     roundQty(baseQty / targetUnit.factorToBase)
 
   /**
+   * Grams of one whole piece for the few ingredients a recipe measures in slices or cloves while
+   * the pantry may hold them by weight: one loaf of bread is ~500 g, one head of garlic ~50 g.
+   */
+  private val gramsPerPiece: Map<String, Double> = mapOf(
+    "bread" to 500.0,
+    "garlic" to 50.0
+  )
+
+  /**
+   * [qty] expressed in [toUnit], bridging mass and count for the ingredients in [gramsPerPiece] so
+   * 500 g of bread in the pantry can answer a recipe asking for 4 kromki. Null when the two units
+   * cannot be related for this ingredient.
+   */
+  fun convertIngredientQty(
+    ingredientId: String?,
+    qty: Double,
+    fromUnit: UnitCode,
+    toUnit: UnitCode
+  ): Double? {
+    if (areUnitsCompatible(fromUnit, toUnit)) return fromBaseUnit(toBaseUnit(qty, fromUnit), toUnit)
+    val grams = gramsPerPiece[ingredientId ?: return null] ?: return null
+    val base = toBaseUnit(qty, fromUnit)
+    return when {
+      fromUnit.group == UnitGroup.MASS && toUnit.group == UnitGroup.COUNT ->
+        fromBaseUnit(base / grams, toUnit)
+      fromUnit.group == UnitGroup.COUNT && toUnit.group == UnitGroup.MASS ->
+        fromBaseUnit(base * grams, toUnit)
+      else -> null
+    }
+  }
+
+  /**
+   * Shopping quantity for a recipe amount: kromki and ząbki are culinary sub-counts, and nobody
+   * buys "4 kromki" in a shop — the list must say one loaf, one head of garlic.
+   */
+  fun toShoppingUnits(qty: Double, unit: UnitCode): Pair<Double, UnitCode> =
+    if (unit == UnitCode.SLICE || unit == UnitCode.CLOVE) {
+      max(1.0, ceil(toBaseUnit(qty, unit))) to UnitCode.PCS
+    } else {
+      qty to unit
+    }
+
+  private fun inShoppingUnits(item: ShoppingItem): ShoppingItem {
+    val (qty, unit) = toShoppingUnits(item.neededQty, item.unit)
+    return if (unit == item.unit) item else item.copy(neededQty = qty, unitCode = unit.id)
+  }
+
+  /**
    * The catalog entry [rawName] *is*, or null when the name is something else.
    *
    * Only two things count as the same product: the exact name (ignoring case, diacritics and
@@ -474,7 +522,14 @@ object KitchenEngine {
       }
 
       val haveUnit = pantryItem.unit
-      if (!areUnitsCompatible(haveUnit, needUnit)) {
+      val compatible = areUnitsCompatible(haveUnit, needUnit)
+      // Bread bought by weight (500 g) against "4 kromki", garlic in grams against "2 ząbki".
+      val bridgedHaveQty = if (compatible) {
+        null
+      } else {
+        convertIngredientQty(ing.ingredientId, pantryItem.quantity, haveUnit, needUnit)
+      }
+      if (!compatible && bridgedHaveQty == null) {
         coverageSum += 1.0
         matchedCount++
         details.add(
@@ -493,13 +548,23 @@ object KitchenEngine {
         continue
       }
 
+      // Both sides in the need-unit group's base, so the comparison is exact either way.
       val needBase = toBaseUnit(neededQty, needUnit)
-      val haveBase = toBaseUnit(pantryItem.quantity, haveUnit)
+      val haveBase = if (compatible) {
+        toBaseUnit(pantryItem.quantity, haveUnit)
+      } else {
+        toBaseUnit(bridgedHaveQty!!, needUnit)
+      }
 
       if (haveBase >= needBase) {
         coverageSum += 1.0
         matchedCount++
-        val remain = max(0.0, fromBaseUnit(haveBase - needBase, haveUnit))
+        val remain = if (compatible) {
+          max(0.0, fromBaseUnit(haveBase - needBase, haveUnit))
+        } else {
+          val remainInNeedUnit = fromBaseUnit(haveBase - needBase, needUnit)
+          max(0.0, convertIngredientQty(ing.ingredientId, remainInNeedUnit, needUnit, haveUnit) ?: 0.0)
+        }
         details.add(
           IngredientEval(
             recipeIngredient = ing,
@@ -658,10 +723,11 @@ object KitchenEngine {
 
   fun mergeIntoShopping(
     shopping: List<ShoppingItem>,
-    incoming: ShoppingItem,
+    incomingRaw: ShoppingItem,
     storePromos: List<StorePromo>,
     catalog: List<CanonicalIngredient>
   ): List<ShoppingItem> {
+    val incoming = inShoppingUnits(incomingRaw)
     val mutable = shopping.toMutableList()
     val idx = mutable.indexOfFirst { existing ->
       val sameId = !incoming.ingredientId.isNullOrBlank() && existing.ingredientId == incoming.ingredientId
@@ -711,10 +777,11 @@ object KitchenEngine {
    */
   fun ensureIngredientInShopping(
     shopping: List<ShoppingItem>,
-    incoming: ShoppingItem,
+    incomingRaw: ShoppingItem,
     storePromos: List<StorePromo>,
     catalog: List<CanonicalIngredient>
   ): Pair<List<ShoppingItem>, Boolean> {
+    val incoming = inShoppingUnits(incomingRaw)
     val existing = findActiveShoppingMatch(
       shopping = shopping,
       ingredientId = incoming.ingredientId,

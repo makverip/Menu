@@ -56,6 +56,17 @@ class LiveCatalogSync {
     rx("kabanos"), rx("par[óo]wk"), rx("kie[łl]bas"), rx("pasztet")
   )
 
+  /**
+   * Sweets, snacks, teas, cheeses and baked goods that merely *name* a fruit, vegetable or
+   * condiment: "Batonik … banan-jabłko" is not a banana and "Chipsy miód na ostro" is not honey.
+   * Matched against the full offer name, not its [productHead].
+   */
+  private val lookalikeExcludes = listOf(
+    rx("baton"), rx("mleczko"), rx("ptasie"), rx("alpejskie"), rx("chips"), rx("chrupk"),
+    rx("herbat"), rx("[śs]led[źz]"), rx("sledz"), rx("\\bser\\b"), rx("chleb"),
+    rx("bu[łl]k"), rx("bagiet")
+  )
+
   private val berryExcludes = listOf(
     rx("d[żz]em"), rx("sok"), rx("jogurt"), rx("herbat"), rx("[żz]elk"), rx("cukierk"),
     rx("galaretk"), rx("kisiel"), rx("syrop"), rx("serek"), rx("danio"), rx("budy[nń]"),
@@ -80,13 +91,25 @@ class LiveCatalogSync {
     OfferRule("milk", 1000.0, "ml", 3.99, "Молоко 1 л", listOf(rx("\\bmleko\\b")), listOf(rx("kokosow"), rx("zag[ęe]szcz"), rx("proszk"), rx("modyfikow"), rx("czekolad"), rx("cia[łl]a"), rx("czyszcz"))),
     OfferRule("eggs", 10.0, "pcs", 10.49, "Яйця 10 шт", listOf(rx("\\bjaja\\b"), rx("\\bjajka\\b")), listOf(rx("czekolad"), rx("kinder"), rx("niespodzian"), rx("majonez"), rx("makaron"))),
     OfferRule("twarog", 250.0, "g", 5.49, "Сир кисломолочний", listOf(rx("twar[óo]g"), rx("ser bia[łl]y"), rx("serek wiejski")), listOf(rx("sernik"))),
-    OfferRule("hard_cheese", 300.0, "g", 11.99, "Сир твердий", listOf(rx("ser gouda"), rx("ser edamski"), rx("ser morski"), rx("ser kr[óo]lewski"), rx("ser [żz][óo][łl]ty"), rx("ser w plastrach")), listOf(rx("topion"), rx("ple[śs]niow"))),
+    // Polish ripened cheeses are sold under their regional name ("Ser Koryciński", "Ser Tylżycki"):
+    // matching only "ser żółty" left them to be claimed by whatever their flavour list named.
+    OfferRule(
+      "hard_cheese", 300.0, "g", 11.99, "Сир твердий",
+      listOf(
+        rx("ser koryci[ńn]sk"), rx("ser podlask"), rx("ser rycki"), rx("ser liliput"),
+        rx("ser maasdam"), rx("ser radamer"), rx("ser tyl[żz]yck"), rx("ser dziugas"),
+        rx("ser bursztyn"), rx("ser gouda"), rx("ser edam"), rx("ser salami"), rx("ser morsk"),
+        rx("ser kr[óo]lewsk"), rx("ser [żz][óo][łl]t"), rx("ser w plastr"), rx("ser w kawa[łl]k")
+      ),
+      listOf(rx("topion"), rx("ple[śs]niow"))
+    ),
     OfferRule("mozzarella", 125.0, "g", 4.99, "Моцарела", listOf(rx("mozzarella")), listOf(rx("pizza"))),
     OfferRule("sour_cream", 330.0, "g", 5.99, "Сметана", listOf(rx("[śs]mietana")), listOf(rx("lod"), rx("chips"), rx("sos"))),
-    OfferRule("yogurt", 400.0, "g", 5.49, "Йогурт", listOf(rx("jogurt naturalny"), rx("jogurt grecki"), rx("\\bskyr\\b")), listOf(rx("pitny"))),
+    OfferRule("yogurt", 400.0, "g", 5.49, "Йогурт", listOf(rx("jogurt naturalny"), rx("jogurt grecki"), rx("\\bskyr\\b")), listOf(rx("pitny")) + lookalikeExcludes),
+    OfferRule("kefir", 400.0, "g", 3.49, "Кефір", listOf(rx("\\bkefir"), rx("ma[śs]lank")), listOf(rx("owocow"), rx("truskaw"), rx("malin"), rx("smak"))),
     OfferRule("potatoes", 1000.0, "g", 3.49, "Картопля", listOf(rx("\\bziemniaki\\b")), listOf(rx("chips"), rx("frytk"), rx("puree"))),
     OfferRule("cherry_tomatoes", 250.0, "g", 5.99, "Помідори чері", listOf(rx("pomidorki"), rx("pomidory koktajlow"), rx("pomidory papryczkow")), listOf(rx("pusz"), rx("suszon"), rx("sos"))),
-    OfferRule("tomatoes", 1000.0, "g", 8.99, "Помідори", listOf(rx("\\bpomidory\\b"), rx("\\bpomidor\\b")), listOf(rx("passata"), rx("koncentrat"), rx("ketchup"), rx("sos"), rx("zupa"), rx("pusz"), rx("suszon"), rx("koktajlow"), rx("papryczkow"))),
+    OfferRule("tomatoes", 1000.0, "g", 8.99, "Помідори", listOf(rx("\\bpomidory\\b"), rx("\\bpomidor\\b")), listOf(rx("passata"), rx("koncentrat"), rx("ketchup"), rx("sos"), rx("zupa"), rx("pusz"), rx("suszon"), rx("koktajlow"), rx("papryczkow")) + lookalikeExcludes),
     OfferRule("cucumber", 1000.0, "g", 6.49, "Огірки", listOf(rx("\\bog[óo]rki\\b"), rx("\\bog[óo]rek\\b")), listOf(rx("kiszon"), rx("konserwow"), rx("korniszon"))),
     OfferRule("mushrooms", 500.0, "g", 7.49, "Печериці", listOf(rx("\\bpieczarki\\b")), listOf(rx("marynowan"), rx("sos"), rx("zupa"))),
     OfferRule("oyster_mushrooms", 400.0, "g", 9.99, "Гливи", listOf(rx("boczniak")), listOf(rx("marynowan"), rx("sos"))),
@@ -94,7 +117,7 @@ class LiveCatalogSync {
     OfferRule("carrot", 1000.0, "g", 4.29, "Морква", listOf(rx("\\bmarchew")), listOf(rx("sok"), rx("nektar"))),
     OfferRule("cabbage", 1000.0, "g", 5.49, "Капуста", listOf(rx("\\bkapusta\\b")), listOf(rx("kiszon"))),
     OfferRule("avocado", 1.0, "pcs", 5.99, "Авокадо", listOf(rx("\\bawokado\\b")), listOf(rx("olej"), rx("krem"))),
-    OfferRule("banana", 1000.0, "g", 6.99, "Банани", listOf(rx("\\bbanany\\b"), rx("\\bbanan\\b")), listOf(rx("sok"), rx("nektar"), rx("mus"), rx("chips"))),
+    OfferRule("banana", 1000.0, "g", 6.99, "Банани", listOf(rx("\\bbanany\\b"), rx("\\bbanan\\b")), listOf(rx("sok"), rx("nektar"), rx("mus")) + lookalikeExcludes),
     OfferRule("apples", 1000.0, "g", 4.99, "Яблука", listOf(rx("\\bjab[łl]ka\\b")), listOf(rx("sok"), rx("ocet"), rx("mus"))),
 
     // Fresh berries only: the word also names juices, yoghurts, jellies, ice cream, beer and cosmetics.
@@ -181,12 +204,12 @@ class LiveCatalogSync {
     // Loose fruit & vegetables priced per kilo (1 000 g) or per piece, plus the pantry and bakery
     // basics that fill a weekly leaflet. Exclusions keep juices, jams, sweets and cleaners out.
     OfferRule("pear", 1000.0, "g", 6.49, "Груші", listOf(rx("\\bgruszk")), listOf(rx("sok"), rx("nap[óo]j"), rx("mus"), rx("piwo"), rx("deser"))),
-    OfferRule("plum", 1000.0, "g", 7.99, "Сливи", listOf(rx("\\b[śs]liwk")), listOf(rx("suszon"), rx("powid[łl]"), rx("d[żz]em"), rx("czekolad"), rx("schab"), rx("piernicz"))),
+    OfferRule("plum", 1000.0, "g", 7.99, "Сливи", listOf(rx("\\b[śs]liwk")), listOf(rx("suszon"), rx("powid[łl]"), rx("d[żz]em"), rx("czekolad"), rx("schab"), rx("piernicz")) + lookalikeExcludes),
     OfferRule("peach", 1000.0, "g", 8.99, "Персики", listOf(rx("brzoskwin"), rx("nektarynk")), listOf(rx("sok"), rx("nektar"), rx("nap[óo]j"), rx("pusz"), rx("jogurt"), rx("serek"))),
     OfferRule("grapes", 1000.0, "g", 12.99, "Виноград", listOf(rx("winogron")), listOf(rx("sok"), rx("olej"), rx("nap[óo]j"))),
     OfferRule("watermelon", 1000.0, "g", 4.99, "Кавун / Диня", listOf(rx("\\barbuz\\b"), rx("\\bmelon\\b")), listOf(rx("nap[óo]j"), rx("[żz]elk"), rx("gum"))),
     OfferRule("mandarin", 1000.0, "g", 7.99, "Мандарини", listOf(rx("mandarynk"), rx("klementynk")), listOf(rx("sok"), rx("nap[óo]j"), rx("[żz]elk"))),
-    OfferRule("orange", 1000.0, "g", 6.99, "Апельсини", listOf(rx("pomara[ńn]cz")), listOf(rx("sok"), rx("nektar"), rx("nap[óo]j"), rx("herbat"), rx("delicj"), rx("galaretk"), rx("ciast"), rx("piwo"), rx("serek"), rx("izotonik"), rx("fanta"), rx("kaczka"))),
+    OfferRule("orange", 1000.0, "g", 6.99, "Апельсини", listOf(rx("pomara[ńn]cz")), listOf(rx("sok"), rx("nektar"), rx("nap[óo]j"), rx("herbat"), rx("delicj"), rx("galaretk"), rx("ciast"), rx("piwo"), rx("serek"), rx("izotonik"), rx("fanta"), rx("kaczka")) + lookalikeExcludes),
     OfferRule("lemon", 1000.0, "g", 7.99, "Лимони", listOf(rx("\\bcytryn")), listOf(rx("sok"), rx("nektar"), rx("nap[óo]j"), rx("herbat"), rx("galaretk"), rx("p[łl]yn"), rx("bref"), rx("frosch"), rx("izotonik"), rx("kwasek"), rx("cytrynki z"))),
     OfferRule("lime", 1.0, "pcs", 2.49, "Лайм", listOf(rx("\\blimonk")), listOf(rx("sok"), rx("nap[óo]j"), rx("piwo"), rx("p[łl]yn"))),
     OfferRule("grapefruit_fruit", 1.0, "pcs", 3.99, "Грейпфрут", listOf(rx("grejpfrut")), listOf(rx("sok"), rx("nap[óo]j"), rx("izotonik"))),
@@ -205,7 +228,7 @@ class LiveCatalogSync {
     OfferRule("lettuce", 1.0, "pcs", 4.49, "Салат листовий", listOf(rx("\\bsa[łl]ata\\b"), rx("sa[łl]ata lodowa"), rx("sa[łl]ata mas[łl]ana")), listOf(rx("sa[łl]atk"))),
     OfferRule("broccoli", 1.0, "pcs", 5.99, "Броколі", listOf(rx("\\bbroku[łl]")), listOf(rx("mro[żz]on"), rx("mro[źz]n"))),
     OfferRule("cauliflower", 1.0, "pcs", 6.99, "Цвітна капуста", listOf(rx("kalafior")), listOf(rx("mro[żz]on"), rx("mro[źz]n"))),
-    OfferRule("garlic", 1.0, "pcs", 3.49, "Часник", listOf(rx("\\bczosnek\\b")), listOf(rx("granulow"), rx("suszon"), rx("sos"), rx("majonez"), rx("ser "), rx("bagiet"))),
+    OfferRule("garlic", 1.0, "pcs", 3.49, "Часник", listOf(rx("\\bczosnek\\b")), listOf(rx("granulow"), rx("suszon"), rx("sos"), rx("majonez")) + lookalikeExcludes),
     OfferRule("leek_vegetable", 1.0, "pcs", 3.49, "Порей", listOf(rx("\\bpor\\b"), rx("\\bpory\\b"))),
     OfferRule("celeriac", 1.0, "pcs", 4.49, "Коренева селера", listOf(rx("seler korzeniow"), rx("\\bseler\\b")), listOf(rx("naciow"), rx("sok"))),
     OfferRule("eggplant_vegetable", 1.0, "pcs", 5.49, "Баклажан", listOf(rx("bak[łl]a[żz]an")), listOf(rx("pasta"), rx("mro[żz]on"))),
@@ -218,8 +241,8 @@ class LiveCatalogSync {
     OfferRule("cocoa", 150.0, "g", 6.99, "Какао", listOf(rx("\\bkakao\\b")), listOf(rx("ciast"), rx("wafel"), rx("czekolad"), rx("kulki"), rx("nap[óo]j"), rx("rogal"), rx("croissant"))),
     OfferRule("mayo", 400.0, "g", 7.99, "Майонез", listOf(rx("\\bmajonez\\b"))),
     OfferRule("ketchup", 450.0, "g", 6.49, "Кетчуп", listOf(rx("\\bketchup\\b"))),
-    OfferRule("mustard", 200.0, "g", 3.99, "Гірчиця", listOf(rx("\\bmusztarda\\b"))),
-    OfferRule("honey", 400.0, "g", 16.99, "Мед", listOf(rx("\\bmi[óo]d\\b")), listOf(rx("pitny"), rx("herbat"), rx("orzeszk"), rx("chleb"))),
+    OfferRule("mustard", 200.0, "g", 3.99, "Гірчиця", listOf(rx("\\bmusztarda\\b")), lookalikeExcludes),
+    OfferRule("honey", 400.0, "g", 16.99, "Мед", listOf(rx("\\bmi[óo]d\\b")), listOf(rx("pitny"), rx("orzeszk")) + lookalikeExcludes),
     OfferRule("salt", 1000.0, "g", 2.49, "Сіль", listOf(rx("s[óo]l kuchenna"), rx("s[óo]l warzona"), rx("s[óo]l morska")), listOf(rx("zmywark"), rx("k[ąa]piel"))),
     OfferRule("breadcrumbs", 400.0, "g", 3.99, "Панірувальні сухарі", listOf(rx("bu[łl]ka tarta"))),
     OfferRule("bread", 500.0, "g", 4.99, "Хліб", listOf(rx("\\bchleb\\b"), rx("tost mas[łl]any"), rx("tost pszenny")), listOf(rx("kwas"), rx("pieczywo chrupk"))),
@@ -284,10 +307,46 @@ class LiveCatalogSync {
     }
   }
 
+  /**
+   * Anatomical cuts, oils and grains where "z …" names the product itself ("Filet z kurczaka",
+   * "Mielone z łopatki", "Oliwa z oliwek"), so that tail must survive [productHead].
+   */
+  private val cutHeadRx = rx(
+    "(?:filet|pier[śs]|piers|udka|udo|udziec|pa[łl]ki|podudzi|skrzyde[łl]|skrzyd[łl]|mi[ęe]so|mieso|" +
+      "mielon|stek|w[ąa]tr[óo]b|watrob|serca|[żz]o[łl][ąa]dk|zoladk|olej|oliwa|p[łl]atki|platki|" +
+      "m[ąa]ka|maka|kasza|kluski|makaron)\\w*\\s*$"
+  )
+  private val flavourTailRx = rx("\\b(?:o smaku|smak|z dodatkiem|nadzieni\\w*|w polewie)\\b.*$")
+  private val withTailRx = rx("\\s+(?:z|ze)\\s+.*$")
+
+  /**
+   * The product a leaflet title is really about, without the flavour / filling / seasoning list it
+   * tacks on. "Ser Koryciński swojski Zarzeccy: … pomidor, bazylia, czosnek" is a cheese, not a
+   * tomato, and "Chleb z musztardą francuską" is bread, not mustard.
+   */
+  internal fun productHead(name: String): String {
+    val raw = name.trim()
+    var head = raw.substringBefore(':').replace(flavourTailRx, "")
+    val withTail = withTailRx.find(head)
+    if (withTail != null && !cutHeadRx.containsMatchIn(head.substring(0, withTail.range.first))) {
+      head = head.substring(0, withTail.range.first)
+    }
+    return head.trim().ifEmpty { raw }
+  }
+
+  /**
+   * `include` is tested against the [productHead] only, so a flavour list can never claim the
+   * offer; `exclude` keeps looking at the full name, so "Schab ze śliwką" can still be ruled out.
+   */
   private fun matchRule(name: String): OfferRule? {
+    // Both spellings are tested because `\b` is ASCII-only in Java regex: "Śliwki" never starts a
+    // word boundary, so "sliwki" from the folded name is what the `\b[śs]liwk` pattern can see.
+    val norm = GroceryClassifier.normalize(name)
+    val head = productHead(name)
+    val normHead = productHead(norm)
     for (r in rules) {
-      if (r.exclude.any { it.containsMatchIn(name) }) continue
-      if (r.include.any { it.containsMatchIn(name) }) return r
+      if (r.exclude.any { it.containsMatchIn(name) || it.containsMatchIn(norm) }) continue
+      if (r.include.any { it.containsMatchIn(head) || it.containsMatchIn(normHead) }) return r
     }
     return null
   }
