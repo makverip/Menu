@@ -50,3 +50,5 @@ android/local.properties
 tools/product-pack/raw/
 
 .cache/
+
+__pycache__/
