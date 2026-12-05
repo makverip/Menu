@@ -8,15 +8,19 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDecoration
@@ -142,53 +146,40 @@ fun ProfileScreen(
       }
 
       // Family Code Box (#1C1C1C, radius 14dp) + Share (#3FD37A — only green button on Profile!)
-      Row(
-        modifier = Modifier
-          .fillMaxWidth()
-          .clip(RoundedCornerShape(14.dp))
-          .background(BgInput)
-          .padding(horizontal = 16.dp, vertical = 14.dp),
-        horizontalArrangement = Arrangement.SpaceBetween,
-        verticalAlignment = Alignment.CenterVertically
-      ) {
-        val hasFamily = FamilyCode.isValid(state.familyCode)
-        val displayCode = FamilyCode.format(state.familyCode)
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-          Text(
-            text = str.yourFamilyCodeLabel,
-            fontFamily = InterFamily,
-            fontSize = 12.sp,
-            color = TextTertiary
-          )
-          if (hasFamily) {
-            Text(
+      val hasFamily = FamilyCode.isValid(state.familyCode)
+      val displayCode = FamilyCode.format(state.familyCode)
+      val codeBoxModifier = Modifier
+        .fillMaxWidth()
+        .clip(RoundedCornerShape(14.dp))
+        .background(BgInput)
+        .padding(horizontal = 16.dp, vertical = 14.dp)
+
+      if (hasFamily) {
+        // The code ("ABCD-EFGH-JKMN") is too wide to sit beside the button on a phone: stack them.
+        Column(
+          modifier = codeBoxModifier,
+          verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+          Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            FamilyCodeLabel(str.yourFamilyCodeLabel)
+            // Always one line: shrinks only on very narrow screens or with a large system font.
+            BasicText(
               text = displayCode,
-              fontFamily = ManropeFamily,
-              fontSize = 20.sp,
-              fontWeight = FontWeight.ExtraBold,
-              letterSpacing = 1.sp,
-              color = TextPrimary
-            )
-          } else {
-            Text(
-              text = str.noFamilyCodeHint,
-              fontFamily = InterFamily,
-              fontSize = 15.sp,
-              color = TextSecondary
+              style = TextStyle(
+                fontFamily = ManropeFamily,
+                fontWeight = FontWeight.ExtraBold,
+                letterSpacing = 1.sp,
+                color = TextPrimary
+              ),
+              maxLines = 1,
+              softWrap = false,
+              autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = 20.sp, stepSize = 1.sp)
             )
           }
-        }
-
-        Box(
-          modifier = Modifier
-            .height(40.dp)
-            .clip(RoundedCornerShape(12.dp))
-            .background(AccentGreen)
-            .clickable(enabled = !state.isSyncingFamily) {
-              if (!hasFamily) {
-                vm.createFamily()
-                return@clickable
-              }
+          FamilyCodeButton(
+            text = str.shareCodeBtn,
+            isBusy = state.isSyncingFamily,
+            onClick = {
               val msg = if (lang == AppLanguage.PL) {
                 "Dołącz do naszej wspólnej spiżarni w aplikacji Spiżarnia! Kod rodziny: $displayCode"
               } else {
@@ -199,25 +190,34 @@ fun ProfileScreen(
                 putExtra(Intent.EXTRA_TEXT, msg)
               }
               context.startActivity(Intent.createChooser(intent, str.shareCodeBtn))
-            }
-            .padding(horizontal = 14.dp),
-          contentAlignment = Alignment.Center
+            },
+            modifier = Modifier.fillMaxWidth()
+          )
+        }
+      } else {
+        Row(
+          modifier = codeBoxModifier,
+          horizontalArrangement = Arrangement.spacedBy(12.dp),
+          verticalAlignment = Alignment.CenterVertically
         ) {
-          if (state.isSyncingFamily) {
-            CircularProgressIndicator(
-              modifier = Modifier.size(18.dp),
-              strokeWidth = 2.dp,
-              color = OnAccentDark
-            )
-          } else {
+          // weight(1f): the button is measured first, the hint wraps in whatever is left.
+          Column(
+            modifier = Modifier.weight(1f),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+          ) {
+            FamilyCodeLabel(str.yourFamilyCodeLabel)
             Text(
-              text = if (hasFamily) str.shareCodeBtn else str.createFamilyBtn,
+              text = str.noFamilyCodeHint,
               fontFamily = InterFamily,
-              fontSize = 14.sp,
-              fontWeight = FontWeight.Bold,
-              color = OnAccentDark
+              fontSize = 15.sp,
+              color = TextSecondary
             )
           }
+          FamilyCodeButton(
+            text = str.createFamilyBtn,
+            isBusy = state.isSyncingFamily,
+            onClick = { vm.createFamily() }
+          )
         }
       }
 
@@ -331,7 +331,7 @@ fun ProfileScreen(
       )
     }
 
-    // 4. Open data & models attribution (Open Food Facts ODbL 1.0, LiteRT Apache 2.0)
+    // 4. Data sources: the attribution required by the data licences (ODbL, CC BY-SA)
     Column(
       modifier = Modifier
         .fillMaxWidth()
@@ -426,6 +426,53 @@ fun ProfileScreen(
         showNewRecipeSheet = false
       }
     )
+  }
+}
+
+@Composable
+private fun FamilyCodeLabel(text: String) {
+  Text(
+    text = text,
+    fontFamily = InterFamily,
+    fontSize = 12.sp,
+    color = TextTertiary
+  )
+}
+
+@Composable
+private fun FamilyCodeButton(
+  text: String,
+  isBusy: Boolean,
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier
+) {
+  Box(
+    modifier = modifier
+      .heightIn(min = 40.dp)
+      .clip(RoundedCornerShape(12.dp))
+      .background(AccentGreen)
+      .clickable(enabled = !isBusy, onClick = onClick)
+      .padding(horizontal = 14.dp, vertical = 8.dp),
+    contentAlignment = Alignment.Center
+  ) {
+    // The hidden label stays under the spinner so the button keeps its width while syncing.
+    Text(
+      text = text,
+      fontFamily = InterFamily,
+      fontSize = 14.sp,
+      fontWeight = FontWeight.Bold,
+      color = OnAccentDark,
+      maxLines = 1,
+      softWrap = false,
+      modifier = Modifier.alpha(if (isBusy) 0f else 1f)
+    )
+    if (isBusy) {
+      CircularProgressIndicator(
+        modifier = Modifier.size(18.dp),
+        strokeWidth = 2.dp,
+        color = OnAccentDark
+      )
+    }
   }
 }
 

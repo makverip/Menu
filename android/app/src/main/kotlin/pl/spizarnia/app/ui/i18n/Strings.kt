@@ -175,12 +175,11 @@ interface AppStrings {
   val stepsInputHint: String
   val saveRecipeBtn: String
 
-  // Offline Scanner (Receipt OCR · EAN Barcode · Produce Photo LiteRT)
+  // Scanner (receipt, barcode, produce photo)
   val scanQuickReceiptBtn: String
   val scanQuickBarcodeBtn: String
   val scanQuickPhotoBtn: String
   val scannerTitle: String
-  val scannerOfflineSubtitle: String
   val segScanReceipt: String
   val segScanBarcode: String
   val segScanPhoto: String
@@ -219,9 +218,9 @@ interface AppStrings {
   val openDataLicensesRow: String
   val openDataLicensesBody: String
 
-  // Photo Produce Top-3 (LiteRT int8)
+  // Photo Produce Top-3
   val photoProduceHint: String
-  fun photoTop3Title(ms: Long): String
+  val photoTop3Title: String
   val photoTapCorrectHint: String
   val photoOtherProduct: String
 
@@ -429,8 +428,7 @@ object UkStrings : AppStrings {
   override val scanQuickReceiptBtn = "Чек PL"
   override val scanQuickBarcodeBtn = "Штрихкод"
   override val scanQuickPhotoBtn = "За фото"
-  override val scannerTitle = "Офлайн-сканер"
-  override val scannerOfflineSubtitle = "Працює на телефоні без інтернету й сторонніх API"
+  override val scannerTitle = "Сканер"
   override val segScanReceipt = "Чек PL"
   override val segScanBarcode = "Штрихкод"
   override val segScanPhoto = "Овочі / фото"
@@ -439,7 +437,7 @@ object UkStrings : AppStrings {
   override val grantCameraBtn = "Дозволити камеру"
   override val capturePhotoBtn = "Зробити знімок"
   override val pickFromGalleryBtn = "З галереї"
-  override val scanningInProgress = "Розпізнаємо на пристрої…"
+  override val scanningInProgress = "Розпізнаємо…"
   override val scanAgainBtn = "Сканувати ще"
 
   override val receiptReviewTitle = "Що розпізнано з чека"
@@ -465,11 +463,11 @@ object UkStrings : AppStrings {
   override val barcodeUnknownLabel = "Новий код EAN — вкажіть назву, і додаток її запам'ятає"
   override val addToPantrySingleBtn = "Додати в комору"
   override val odblAttributionNote = "Дані EAN: Open Food Facts (pl.openfoodfacts.org) · ліцензія ODbL 1.0"
-  override val openDataLicensesRow = "Відкриті дані та моделі"
-  override val openDataLicensesBody = "• База польських товарів за штрихкодом EAN походить із проєкту Open Food Facts (pl.openfoodfacts.org) і поширюється за ліцензією Open Database License (ODbL 1.0).\n• Фотографії товарів з Open Food Facts: © учасники Open Food Facts (https://world.openfoodfacts.org), ліцензія Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0).\n• Розпізнавання овочів і фруктів за фото: локальна модель MobileNetV3-Large (MediaPipe · LiteRT · Apache License 2.0), донавчена на GroceryStoreDataset (MIT) і фото з Wikimedia Commons.\n• Сканування чеків і штрихкодів виконується повністю офлайн на пристрої.\n• Фото страв: Wikimedia Commons (CC BY, CC BY-SA, CC0); автор і ліцензія вказані під кожним фото."
+  override val openDataLicensesRow = "Джерела даних"
+  override val openDataLicensesBody = "Дані про товари: © учасники Open Food Facts, ODbL 1.0.\nФото товарів: Open Food Facts, CC BY-SA 3.0.\nФото страв: Wikimedia Commons; автор і ліцензія вказані під кожним фото."
 
-  override val photoProduceHint = "Сфотографуйте фрукт чи овоч без пакування — модель підкаже топ-3 варіанти"
-  override fun photoTop3Title(ms: Long) = "Топ-3 варіанти · $ms мс офлайн"
+  override val photoProduceHint = "Сфотографуйте фрукт чи овоч без пакування — підкажемо топ-3 варіанти"
+  override val photoTop3Title = "Топ-3 варіанти"
   override val photoTapCorrectHint = "Торкніться правильного продукту — застосунок запам'ятає ваш вибір"
   override val photoOtherProduct = "Інший продукт…"
 
@@ -677,8 +675,7 @@ object PlStrings : AppStrings {
   override val scanQuickReceiptBtn = "Paragon"
   override val scanQuickBarcodeBtn = "Kod EAN"
   override val scanQuickPhotoBtn = "Zdjęcie"
-  override val scannerTitle = "Skaner offline"
-  override val scannerOfflineSubtitle = "Działa w 100% na telefonie bez sieci i obcych API"
+  override val scannerTitle = "Skaner"
   override val segScanReceipt = "Paragon"
   override val segScanBarcode = "Kod EAN"
   override val segScanPhoto = "Owoce / foto"
@@ -687,7 +684,7 @@ object PlStrings : AppStrings {
   override val grantCameraBtn = "Zezwól na aparat"
   override val capturePhotoBtn = "Zrób zdjęcie"
   override val pickFromGalleryBtn = "Z galerii"
-  override val scanningInProgress = "Rozpoznawanie na urządzeniu…"
+  override val scanningInProgress = "Rozpoznawanie…"
   override val scanAgainBtn = "Skanuj ponownie"
 
   override val receiptReviewTitle = "Rozpoznane z paragonu"
@@ -713,11 +710,11 @@ object PlStrings : AppStrings {
   override val barcodeUnknownLabel = "Nowy kod EAN — wpisz nazwę, a aplikacja ją zapamięta"
   override val addToPantrySingleBtn = "Dodaj do spiżarni"
   override val odblAttributionNote = "Dane EAN: Open Food Facts (pl.openfoodfacts.org) · licencja ODbL 1.0"
-  override val openDataLicensesRow = "Otwarte dane i modele"
-  override val openDataLicensesBody = "• Baza polskich produktów po kodach EAN pochodzi z projektu Open Food Facts (pl.openfoodfacts.org) i jest udostępniana na licencji Open Database License (ODbL 1.0).\n• Zdjęcia produktów z Open Food Facts: © współtwórcy Open Food Facts (https://world.openfoodfacts.org), licencja Creative Commons Attribution-ShareAlike 3.0 (CC BY-SA 3.0).\n• Rozpoznawanie owoców i warzyw ze zdjęcia: lokalny model MobileNetV3-Large (MediaPipe · LiteRT · Apache License 2.0), douczony na GroceryStoreDataset (MIT) i zdjęciach z Wikimedia Commons.\n• Skanowanie paragonów i kodów działa całkowicie offline na urządzeniu.\n• Zdjęcia dań: Wikimedia Commons (CC BY, CC BY-SA, CC0); autor i licencja podane pod każdym zdjęciem."
+  override val openDataLicensesRow = "Źródła danych"
+  override val openDataLicensesBody = "Dane o produktach: © współtwórcy Open Food Facts, ODbL 1.0.\nZdjęcia produktów: Open Food Facts, CC BY-SA 3.0.\nZdjęcia dań: Wikimedia Commons; autor i licencja podane pod każdym zdjęciem."
 
-  override val photoProduceHint = "Zrób zdjęcie owocu lub warzywa luzem — model wskaże top-3 propozycje"
-  override fun photoTop3Title(ms: Long) = "Top-3 propozycje · $ms ms offline"
+  override val photoProduceHint = "Zrób zdjęcie owocu lub warzywa luzem — podpowiemy top-3 propozycje"
+  override val photoTop3Title = "Top-3 propozycje"
   override val photoTapCorrectHint = "Dotknij właściwego produktu — aplikacja zapamięta wybór"
   override val photoOtherProduct = "Inny produkt…"
 
