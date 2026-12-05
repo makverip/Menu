@@ -3,6 +3,7 @@ package pl.spizarnia.app.data
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -259,5 +260,88 @@ class CatalogAndPromoSyncTest {
     assertEquals("", sync.resolveOffer("Rogal z kakao", 3.49).ingredientId)
     // Dishwasher salt is not food
     assertEquals("", sync.resolveOffer("Sól do zmywarki 1,5 kg", 9.99).ingredientId)
+  }
+
+  @Test
+  fun `productHead drops the flavour tail but keeps the cut a product is made of`() {
+    assertEquals(
+      "Ser Koryciński swojski Zarzeccy",
+      sync.productHead("Ser Koryciński swojski Zarzeccy: kozieradka, czosnek niedźwiedzi, pomidor, bazylia, czosnek")
+    )
+    assertEquals("Alpejskie Mleczko Milka", sync.productHead("Alpejskie Mleczko Milka o smaku czekoladowo-pomarańczowym"))
+    assertEquals("Chleb", sync.productHead("Chleb z musztardą francuską Deluxe"))
+    assertEquals("Bułka", sync.productHead("Bułka ze skyrem Lidl"))
+    assertEquals("Rogalik", sync.productHead("Rogalik nadzienie malinowe"))
+    assertEquals("Filet z piersi kurczaka", sync.productHead("Filet z piersi kurczaka"))
+    assertEquals("Mięso mielone z łopatki", sync.productHead("Mięso mielone z łopatki"))
+    assertEquals("Oliwa z oliwek extra virgin", sync.productHead("Oliwa z oliwek extra virgin"))
+  }
+
+  @Test
+  fun `a cheese whose name lists its seasoning is cheese, never a tomato or garlic`() {
+    val offer = "Ser Koryciński swojski Zarzeccy: kozieradka, czosnek niedźwiedzi, pomidor, bazylia, czosnek"
+    val resolved = sync.resolveOffer(offer, 6.49)
+    assertEquals("hard_cheese", resolved.ingredientId)
+    assertNotEquals("tomatoes", resolved.ingredientId)
+    assertNotEquals("garlic", resolved.ingredientId)
+  }
+
+  @Test
+  fun `regional polish ripened cheeses all resolve to hard cheese`() {
+    for (name in listOf(
+      "Ser Podlaski Mlekovita",
+      "Ser Rycki Edam",
+      "Ser Liliput",
+      "Ser Maasdam w plastrach",
+      "Ser Radamer",
+      "Ser Tylżycki",
+      "Ser Dziugas",
+      "Ser Bursztyn",
+      "Ser Gouda w kawałku",
+      "Ser żółty w plastrach"
+    )) {
+      assertEquals(name, "hard_cheese", sync.resolveOffer(name, 11.99).ingredientId)
+    }
+  }
+
+  @Test
+  fun `flavoured bakery, snacks, sweets and teas never claim the fruit or condiment they name`() {
+    assertEquals("bread", sync.resolveOffer("Chleb z musztardą francuską Deluxe", 5.99).ingredientId)
+    assertNotEquals("mustard", sync.resolveOffer("Chleb z musztardą francuską Deluxe", 5.99).ingredientId)
+
+    assertNotEquals("yogurt", sync.resolveOffer("Bułka ze skyrem Lidl", 1.99).ingredientId)
+
+    assertEquals("potato_chips_salted", sync.resolveOffer("Chipsy miód na ostro Przysnacki", 6.99).ingredientId)
+    assertNotEquals("honey", sync.resolveOffer("Chipsy miód na ostro Przysnacki", 6.99).ingredientId)
+
+    assertEquals("", sync.resolveOffer("Alpejskie Mleczko Milka o smaku czekoladowo-pomarańczowym", 9.99).ingredientId)
+
+    assertNotEquals("banana", sync.resolveOffer("Batonik owocowy banan-jabłko-aronia Lupilu", 2.49).ingredientId)
+    assertNotEquals("plum", sync.resolveOffer("Herbatka owocowo-ziołowa Herbapol Śliwka z Cynamonem", 7.99).ingredientId)
+    assertNotEquals("plum", sync.resolveOffer("Śledzie ze śliwką", 7.49).ingredientId)
+    assertNotEquals("garlic", sync.resolveOffer("Bagietka czosnkowa", 2.99).ingredientId)
+    assertNotEquals("garlic", sync.resolveOffer("Pomidory suszone z czosnkiem Łowicz", 8.99).ingredientId)
+  }
+
+  @Test
+  fun `kefir and buttermilk get their own rule, flavoured ones are left out`() {
+    assertEquals("kefir", sync.resolveOffer("Kefir 2% Piątnica 400 g", 3.49).ingredientId)
+    assertEquals(400.0, sync.resolveOffer("Kefir 2% Piątnica 400 g", 3.49).packQty, 0.001)
+    assertEquals("kefir", sync.resolveOffer("Maślanka naturalna Mlekovita 1000 g", 3.99).ingredientId)
+    assertEquals(1000.0, sync.resolveOffer("Maślanka naturalna Mlekovita 1000 g", 3.99).packQty, 0.001)
+    assertNotEquals("kefir", sync.resolveOffer("Kefir truskawkowy Bakoma", 2.99).ingredientId)
+    assertNotEquals("kefir", sync.resolveOffer("Kefir o smaku malinowym", 2.99).ingredientId)
+  }
+
+  @Test
+  fun `plain produce and condiments still resolve once the head is extracted`() {
+    assertEquals("tomatoes", sync.resolveOffer("Pomidory malinowe luzem", 8.99).ingredientId)
+    assertEquals("garlic", sync.resolveOffer("Czosnek luzem", 3.49).ingredientId)
+    assertEquals("orange", sync.resolveOffer("Pomarańcze luzem", 6.99).ingredientId)
+    assertEquals("banana", sync.resolveOffer("Banany luzem", 6.99).ingredientId)
+    assertEquals("plum", sync.resolveOffer("Śliwki węgierki", 7.99).ingredientId)
+    assertEquals("mustard", sync.resolveOffer("Musztarda sarepska Roleski", 3.99).ingredientId)
+    assertEquals("chicken_fillet", sync.resolveOffer("Filet z piersi kurczaka Kraina Mięs", 24.99).ingredientId)
+    assertEquals("minced_meat", sync.resolveOffer("Mięso mielone z łopatki wieprzowej", 12.49).ingredientId)
   }
 }

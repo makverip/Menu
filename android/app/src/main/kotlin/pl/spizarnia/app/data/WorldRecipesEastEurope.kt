@@ -190,7 +190,7 @@ internal object WorldRecipesEastEurope {
         ri("potatoes", 900.0, UnitCode.GRAM),
         ri("onion", 1.0, UnitCode.PCS),
         ri("carrot", 1.0, UnitCode.PCS),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("oil", 30.0, UnitCode.MILLILITER),
         ri("herbs", 20.0, UnitCode.GRAM)
       ),
@@ -257,7 +257,7 @@ internal object WorldRecipesEastEurope {
         ri("bacon_ham", 120.0, UnitCode.GRAM),
         ri("potatoes", 400.0, UnitCode.GRAM),
         ri("onion", 1.0, UnitCode.PCS),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("eggs", 4.0, UnitCode.PCS),
         ri("sour_cream", 80.0, UnitCode.GRAM)
       ),
@@ -385,7 +385,7 @@ internal object WorldRecipesEastEurope {
         ri("zucchini", 1.0, UnitCode.PCS),
         ri("onion", 1.0, UnitCode.PCS),
         ri("tomato_passata", 400.0, UnitCode.GRAM),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("oil", 20.0, UnitCode.MILLILITER)
       ),
       stepsPl = listOf(
@@ -416,7 +416,7 @@ internal object WorldRecipesEastEurope {
         ri("bacon_ham", 120.0, UnitCode.GRAM),
         ri("onion", 1.0, UnitCode.PCS),
         ri("tomato_passata", 350.0, UnitCode.GRAM),
-        ri("garlic", 1.0, UnitCode.PCS)
+        ri("garlic", 1.0, UnitCode.CLOVE)
       ),
       stepsPl = listOf(
         "Pokrój boczek i kiełbasę w kostkę, podsmaż w rondlu na średnim ogniu przez 6 minut, aż wytopi się tłuszcz.",
@@ -506,7 +506,7 @@ internal object WorldRecipesEastEurope {
       ingredients = listOf(
         ri("chicken_fillet", 500.0, UnitCode.GRAM),
         ri("cream_30", 250.0, UnitCode.MILLILITER),
-        ri("garlic", 2.0, UnitCode.PCS),
+        ri("garlic", 2.0, UnitCode.CLOVE),
         ri("butter", 30.0, UnitCode.GRAM),
         ri("herbs", 25.0, UnitCode.GRAM),
         ri("salt", 4.0, UnitCode.GRAM),
@@ -539,7 +539,7 @@ internal object WorldRecipesEastEurope {
         ri("canned_tomatoes", 400.0, UnitCode.GRAM),
         ri("onion", 2.0, UnitCode.PCS),
         ri("bell_pepper", 1.0, UnitCode.PCS),
-        ri("garlic", 2.0, UnitCode.PCS),
+        ri("garlic", 2.0, UnitCode.CLOVE),
         ri("butter", 25.0, UnitCode.GRAM),
         ri("herbs", 30.0, UnitCode.GRAM)
       ),
@@ -600,7 +600,7 @@ internal object WorldRecipesEastEurope {
         ri("walnuts", 60.0, UnitCode.GRAM),
         ri("onion", 1.0, UnitCode.PCS),
         ri("tomato_passata", 120.0, UnitCode.GRAM),
-        ri("garlic", 2.0, UnitCode.PCS),
+        ri("garlic", 2.0, UnitCode.CLOVE),
         ri("herbs", 25.0, UnitCode.GRAM),
         ri("oil", 20.0, UnitCode.MILLILITER)
       ),
@@ -632,7 +632,7 @@ internal object WorldRecipesEastEurope {
         ri("canned_tomatoes", 300.0, UnitCode.GRAM),
         ri("onion", 2.0, UnitCode.PCS),
         ri("walnuts", 50.0, UnitCode.GRAM),
-        ri("garlic", 2.0, UnitCode.PCS),
+        ri("garlic", 2.0, UnitCode.CLOVE),
         ri("herbs", 25.0, UnitCode.GRAM),
         ri("oil", 20.0, UnitCode.MILLILITER)
       ),
@@ -665,7 +665,7 @@ internal object WorldRecipesEastEurope {
         ri("tomatoes", 1.0, UnitCode.PCS),
         ri("pickles", 80.0, UnitCode.GRAM),
         ri("yogurt", 100.0, UnitCode.GRAM),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("oil", 15.0, UnitCode.MILLILITER)
       ),
       stepsPl = listOf(
@@ -725,7 +725,7 @@ internal object WorldRecipesEastEurope {
         ri("onion", 1.0, UnitCode.PCS),
         ri("walnuts", 35.0, UnitCode.GRAM),
         ri("butter", 20.0, UnitCode.GRAM),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("herbs", 20.0, UnitCode.GRAM)
       ),
       stepsPl = listOf(
@@ -753,7 +753,7 @@ internal object WorldRecipesEastEurope {
       baseServings = 2,
       imageUrl = "asset:///recipes/rec_hc_tuna_melt.webp",
       ingredients = listOf(
-        ri("bread", 4.0, UnitCode.PCS),
+        ri("bread", 4.0, UnitCode.SLICE),
         ri("tuna_canned", 160.0, UnitCode.GRAM),
         ri("hard_cheese", 80.0, UnitCode.GRAM),
         ri("mayo", 30.0, UnitCode.GRAM),
@@ -785,7 +785,7 @@ internal object WorldRecipesEastEurope {
         ri("radish", 80.0, UnitCode.GRAM),
         ri("cucumber", 1.0, UnitCode.PCS),
         ri("herbs", 15.0, UnitCode.GRAM),
-        ri("bread", 2.0, UnitCode.PCS),
+        ri("bread", 2.0, UnitCode.SLICE),
         ri("black_pepper", 1.0, UnitCode.GRAM)
       ),
       stepsPl = listOf(

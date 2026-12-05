@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -13,7 +14,11 @@ import kotlinx.coroutines.flow.SharedFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import android.graphics.Bitmap
 import pl.spizarnia.app.data.CanonicalPhotoCatalog
@@ -50,6 +55,9 @@ private const val KEY_SPLIT_ALLOWED_STORES = "split_allowed_stores"
 /** Long enough to skip the keystrokes of a fast typist, short enough to feel instant. */
 private const val CATALOG_SEARCH_DEBOUNCE_MS = 140L
 private const val CATALOG_MIN_QUERY_LENGTH = 2
+
+/** Host of the leaflet cut-outs: a price tag photo, right only for the deal it came from. */
+private const val LEAFLET_PHOTO_HOST = "blix.pl"
 private const val CATALOG_BROWSE_PROMO_LIMIT = 24
 private const val CATALOG_BROWSE_STAPLE_LIMIT = 24
 /** A full two-column grid of tiles, so every visible row gets its real photo in one round trip. */
@@ -83,7 +91,9 @@ data class PromoWithUsage(
 data class SnackbarMessage(
   val text: String,
   val actionLabel: String? = null,
-  val onAction: (() -> Unit)? = null
+  val onAction: (() -> Unit)? = null,
+  /** Unique per message, so a second "Повернути" right after the first restarts the countdown. */
+  val id: Long = System.nanoTime()
 )
 
 data class KitchenUiState(
@@ -262,7 +272,24 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   private var cloudPushJob: Job? = null
 
+  /**
+   * Asks for a fresh pass over the heavy derived lists (120 recipes × 2 600 promos × 5 stores).
+   * Conflated: a burst of taps collapses into one recomputation of the newest state, and the taps
+   * themselves are already visible because [updateState] writes `_uiState` synchronously.
+   */
+  private val derivedTrigger = MutableSharedFlow<Unit>(
+    replay = 1,
+    onBufferOverflow = BufferOverflow.DROP_OLDEST
+  )
+
+  /** Serializes database writes so a slow persist can never overwrite a newer state. */
+  private val persistMutex = Mutex()
+
   init {
+    viewModelScope.launch(Dispatchers.Default) {
+      derivedTrigger.collectLatest { recomputeAndMergeDerived() }
+    }
+
     viewModelScope.launch {
       val initial = withContext(Dispatchers.IO) {
         val storeId = db.getSetting(SpizarniaDatabase.KEY_SELECTED_STORE, "lidl")
@@ -283,10 +310,10 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
           .toSet()
           .ifEmpty { SeedCatalog.stores.map { it.id }.toSet() }
 
-        val pantry = db.loadPantry()
-        val recipes = db.loadRecipes()
         val promos = db.loadPromos()
-        val shopping = db.loadShopping()
+        val pantry = withoutLeafletPhotos(db.loadPantry())
+        val recipes = db.loadRecipes()
+        val shopping = withoutForeignLeafletPhotos(db.loadShopping(), promos)
         val history = db.loadHistory()
         val customProducts = db.loadUserCustomProducts()
 
@@ -545,18 +572,60 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       )
     }
 
+  /**
+   * Recomputes the derived lists from the current snapshot and folds **only** those fields back in.
+   * Everything the user owns — pantry, shopping list, filters, selected store — is taken from the
+   * state as it is at merge time, so a tap that landed while we were computing survives.
+   */
+  private suspend fun recomputeAndMergeDerived() {
+    val base = _uiState.value
+    val computed = recomputeDerived(base)
+    _uiState.update { latest ->
+      val plan = computed.multiStorePlan
+      // A tab for a store that is no longer in the plan would show an empty list forever — but only
+      // the plan we actually computed may retire it, never a plan from a different split setting.
+      val activeTab = if (latest.isMultiStoreSplitEnabled == base.isMultiStoreSplitEnabled &&
+        latest.activeShoppingStoreTab != null &&
+        plan?.allocations?.none { it.store.id == latest.activeShoppingStoreTab } == true
+      ) {
+        null
+      } else {
+        latest.activeShoppingStoreTab
+      }
+      latest.copy(
+        recipeSegment = computed.recipeSegment,
+        evaluations = computed.evaluations,
+        filteredEvaluations = computed.filteredEvaluations,
+        totalReadyCount = computed.totalReadyCount,
+        readyCount = computed.readyCount,
+        almostCount = computed.almostCount,
+        allCount = computed.allCount,
+        lowStockItems = computed.lowStockItems,
+        basketEstimate = computed.basketEstimate,
+        sortedStorePromos = computed.sortedStorePromos,
+        storeBasketSummaries = computed.storeBasketSummaries,
+        multiStorePlan = plan,
+        activeShoppingStoreTab = activeTab
+      )
+    }
+  }
+
+  /**
+   * Applies [transform] to the state **synchronously on the calling thread** (an atomic
+   * compare-and-set), so a checkbox, a `−`/`+` stepper or a catalog counter is redrawn on the very
+   * next frame and twenty taps in a row never lose one. The expensive derived lists are recomputed
+   * afterwards off the main thread, and persistence runs serialized on [persistMutex] against the
+   * newest state rather than the snapshot this call produced.
+   */
   private fun updateState(
     syncCloud: Boolean = false,
     persistBlock: suspend (KitchenUiState) -> Unit = {},
     transform: (KitchenUiState) -> KitchenUiState
   ) {
-    viewModelScope.launch {
-      val nextRaw = transform(_uiState.value)
-      val nextComputed = recomputeDerived(nextRaw)
-      _uiState.value = nextComputed
-      withContext(Dispatchers.IO) {
-        persistBlock(nextComputed)
-      }
+    _uiState.update(transform)
+    derivedTrigger.tryEmit(Unit)
+    viewModelScope.launch(Dispatchers.IO) {
+      persistMutex.withLock { persistBlock(_uiState.value) }
       if (syncCloud) {
         scheduleCloudPush()
       }
@@ -768,7 +837,10 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
     _uiState.value = _uiState.value.copy(
       parsedReceipt = cur.copy(
-        items = cur.items.map { if (it.id == lineId) updatedLine else it }
+        // Renaming a line can make it the same product as another row: show them as one.
+        items = PolishReceiptParser.mergeDuplicateReceiptLines(
+          cur.items.map { if (it.id == lineId) updatedLine else it }
+        )
       )
     )
 
@@ -951,7 +1023,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         scannedBarcodeCode = null,
         scannedBarcodeProduct = null,
         parsedReceipt = snap.parsedReceipt.copy(
-          items = snap.parsedReceipt.items + appendedLine
+          // Scanning a pack the receipt already lists adds to that row instead of making a new one.
+          items = PolishReceiptParser.mergeDuplicateReceiptLines(snap.parsedReceipt.items + appendedLine)
         )
       )
       return
@@ -1066,16 +1139,26 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   // ------------------------------------------------------------------ full-screen catalog
 
-  fun openCatalog(target: CatalogTarget) {
-    _uiState.value = _uiState.value.copy(
-      activeCatalogTarget = target,
-      catalogQuery = "",
-      catalogSelectedAisle = null,
-      catalogOnlyPromos = false,
-      catalogStoreFilter = null,
-      catalogResults = emptyList(),
-      isSearchingCatalog = false
-    )
+  /**
+   * Opens the full-screen catalog. [initialQuery] carries over what the user already typed (the
+   * pantry search box), so a product that is not in the pantry yet is one tap away instead of
+   * being typed twice.
+   */
+  fun openCatalog(target: CatalogTarget, initialQuery: String = "") {
+    val trimmed = initialQuery.trim()
+    _uiState.update { s ->
+      s.copy(
+        activeCatalogTarget = target,
+        catalogQuery = trimmed,
+        catalogSelectedAisle = null,
+        catalogOnlyPromos = false,
+        catalogStoreFilter = null,
+        catalogResults = emptyList(),
+        isSearchingCatalog = trimmed.length >= CATALOG_MIN_QUERY_LENGTH,
+        // The old filter would hide the product the user is about to add once they come back.
+        pantryQuery = if (target == CatalogTarget.PANTRY && trimmed.isNotEmpty()) "" else s.pantryQuery
+      )
+    }
     viewModelScope.launch {
       val saved = withContext(Dispatchers.IO) { db.loadUserCustomProducts() }
       _uiState.value = _uiState.value.copy(customProducts = saved)
@@ -1201,15 +1284,47 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
    * canonical generic — from the leaflet cut-out of a matching promo, otherwise from the canonical
    * studio photo. Without this the grid shows plain emoji tiles for half the fruit aisle.
    */
+  /**
+   * [imageUrl] unless it is a leaflet cut-out (blix.pl) and the row is not bound to a deal: such a
+   * picture shows a price tag of whatever product the leaflet was about, not this one.
+   */
+  private fun withoutForeignLeaflet(imageUrl: String, promo: StorePromo?): String =
+    if (promo == null && imageUrl.contains(LEAFLET_PHOTO_HOST)) "" else imageUrl
+
+  /**
+   * Shopping rows saved before generic tiles stopped borrowing leaflet photos: a row that is not
+   * bound to a deal for its own ingredient drops the cut-out and shows its studio photo again.
+   */
+  private fun withoutForeignLeafletPhotos(
+    shopping: List<ShoppingItem>,
+    promos: List<StorePromo>
+  ): List<ShoppingItem> {
+    val promoIngredient = promos.associate { it.id to it.ingredientId }
+    return shopping.map { item ->
+      val boundToOwnDeal = item.attachedPromoId != null &&
+        promoIngredient[item.attachedPromoId] == item.ingredientId
+      if (!boundToOwnDeal && item.imageUrl.contains(LEAFLET_PHOTO_HOST)) item.copy(imageUrl = "") else item
+    }
+  }
+
+  /** The pantry never shows a supermarket flyer price tag for a product it knows. */
+  private fun withoutLeafletPhotos(pantry: List<PantryItem>): List<PantryItem> = pantry.map { item ->
+    if (item.ingredientId != null && item.imageUrl.contains(LEAFLET_PHOTO_HOST)) item.copy(imageUrl = "") else item
+  }
+
+  /**
+   * Fills in a photo for rows that have none. A store deal shows its own leaflet cut-out; every
+   * other row gets the clean studio photo of its ingredient — never another product's leaflet
+   * price tag (a "Ser Koryciński … pomidor" cut-out once became the picture of plain tomatoes).
+   */
+  @Suppress("UNUSED_PARAMETER")
   private fun withFallbackPhotos(
     variants: List<CatalogItemVariant>,
     s: KitchenUiState
   ): List<CatalogItemVariant> = variants.map { v ->
     if (v.imageUrl.isNotBlank()) return@map v
-    val promoPhoto = v.ingredientId?.let { id ->
-      s.promos.firstOrNull { it.ingredientId == id && it.imageUrl.isNotBlank() }?.imageUrl
-    }.orEmpty()
-    val url = promoPhoto.ifBlank { CanonicalPhotoCatalog.photoUrlFor(v.ingredientId) }
+    val ownLeaflet = if (v.sourceKind == CatalogSourceKind.STORE_PROMO) v.promo?.imageUrl.orEmpty() else ""
+    val url = ownLeaflet.ifBlank { CanonicalPhotoCatalog.photoUrlFor(v.ingredientId) }
     if (url.isBlank()) v else v.copy(imageUrl = url)
   }
 
@@ -1409,7 +1524,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       attachedPromoId = promo?.id,
       assignedStoreId = promo?.storeId ?: base.assignedStoreId,
       isStoreLocked = if (promo != null) true else base.isStoreLocked,
-      imageUrl = variant.imageUrl.ifBlank { base.imageUrl }
+      imageUrl = withoutForeignLeaflet(variant.imageUrl.ifBlank { base.imageUrl }, promo)
     )
   }
 
@@ -1927,6 +2042,20 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     val target = _uiState.value.pantry.firstOrNull { it.id == itemId } ?: return
     val nextQty = KitchenEngine.roundQty(target.quantity + target.unit.smartStep)
     updatePantryItemExact(itemId, nextQty, target.unit)
+  }
+
+  /**
+   * One step down on the pantry stepper, the same step `+` adds. Going past zero removes the item
+   * with an undo, so a slip of the thumb costs one tap on "Повернути".
+   */
+  fun decrementPantryItem(itemId: String) {
+    val target = _uiState.value.pantry.firstOrNull { it.id == itemId } ?: return
+    val nextQty = target.quantity - target.unit.smartStep
+    if (nextQty <= 0.001) {
+      deletePantryItemWithUndo(target)
+    } else {
+      updatePantryItemExact(itemId, KitchenEngine.roundQty(nextQty), target.unit)
+    }
   }
 
   fun deletePantryItem(itemId: String) {

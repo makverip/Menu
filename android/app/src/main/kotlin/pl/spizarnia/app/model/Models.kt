@@ -32,6 +32,10 @@ enum class UnitCode(
   MILLILITER("ml", UnitGroup.VOLUME, 1.0, "ml", "мл", 100.0),
   LITER("l", UnitGroup.VOLUME, 1000.0, "l", "л", 0.5),
   PCS("pcs", UnitGroup.COUNT, 1.0, "szt.", "шт", 1.0),
+  /** Culinary sub-count of a loaf: a recipe asks for 4 slices, the shop sells whole loaves. */
+  SLICE("slice", UnitGroup.COUNT, 0.0625, "kromka", "скиб.", 1.0),
+  /** Culinary sub-count of a head of garlic: 10 cloves to one head. */
+  CLOVE("clove", UnitGroup.COUNT, 0.1, "ząbek", "зубч.", 1.0),
   TBSP("tbsp", UnitGroup.VOLUME, 15.0, "łyżka", "ст. л.", 1.0),
   TSP("tsp", UnitGroup.VOLUME, 5.0, "łyżeczka", "ч. л.", 1.0),
   PACK("pack", UnitGroup.PACK, 1.0, "opak.", "уп", 1.0);
@@ -47,6 +51,8 @@ enum class UnitCode(
         "ml", "мл" -> MILLILITER
         "l", "л" -> LITER
         "pcs", "szt", "szt.", "шт", "шт." -> PCS
+        "slice", "kromka", "kromki", "скиб", "скиб.", "скибочка" -> SLICE
+        "clove", "ząbek", "zabek", "ząbki", "zabki", "зубч", "зубч.", "зубчик", "зуб", "зуб.", "зубок" -> CLOVE
         "tbsp", "łyżka", "łyżki", "ст.л.", "ст. л.", "ст.л" -> TBSP
         "tsp", "łyżeczka", "ч.л.", "ч. л.", "ч.л" -> TSP
         "pack", "opak", "opak.", "уп", "уп." -> PACK

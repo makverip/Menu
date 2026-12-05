@@ -268,4 +268,133 @@ class ProductSearchEngineTest {
     val generic = results.firstOrNull { it.sourceKind == CatalogSourceKind.CANONICAL_GENERIC }
     assertNotNull("A generic option must be offered for multi-store matching", generic)
   }
+
+  // ------------------------------------------------------------------ primary product head
+
+  private fun branded(
+    ean: String,
+    namePl: String,
+    brand: String,
+    qty: Double = 250.0,
+    unit: String = "g",
+    imageUrl: String = "",
+    ingredientId: String? = null
+  ) = pl.spizarnia.app.data.EanProductResult(
+    ean = ean,
+    ingredientId = ingredientId,
+    namePl = namePl,
+    nameUk = namePl,
+    brand = brand,
+    quantity = qty,
+    unitCode = unit,
+    aisleId = pl.spizarnia.app.model.AisleCategory.VEG_FRUIT.id,
+    fromOpenFoodFacts = true,
+    imageUrl = imageUrl
+  )
+
+  @Test
+  fun `primaryProductHead drops the flavour tail but keeps cuts, oils and juices`() {
+    assertEquals("Pomidory suszone", ProductSearchEngine.primaryProductHead("Pomidory suszone z czosnkiem Łowicz"))
+    assertEquals(
+      "Ser Koryciński swojski Zarzeccy",
+      ProductSearchEngine.primaryProductHead("Ser Koryciński swojski Zarzeccy: kozieradka, pomidor, czosnek")
+    )
+    assertEquals("Śledź", ProductSearchEngine.primaryProductHead("Śledź w sosie pomidorowym"))
+    assertEquals("Filet z kurczaka", ProductSearchEngine.primaryProductHead("Filet z kurczaka"))
+    assertEquals("Oliwa z oliwek", ProductSearchEngine.primaryProductHead("Oliwa z oliwek"))
+    assertEquals("Sok z aronii", ProductSearchEngine.primaryProductHead("Sok z aronii"))
+    assertEquals("Czosnek", ProductSearchEngine.primaryProductHead("Czosnek"))
+  }
+
+  @Test
+  fun `garlic search finds garlic, not dried tomatoes, cheese, garlic bread or garlic sauce`() {
+    val promos = listOf(
+      promo("p_garlic", "biedronka", "garlic", "Czosnek luzem 2 szt."),
+      promo("p_tom", "lidl", "sun_dried_tomatoes", "Pomidory suszone z czosnkiem Łowicz"),
+      promo("p_cheese", "lidl", "hard_cheese", "Ser Koryciński swojski Zarzeccy: kozieradka, czosnek niedźwiedzi, pomidor, bazylia, czosnek"),
+      promo("p_bread", "kaufland", "bread", "Bagietka czosnkowa"),
+      promo("p_sauce", "biedronka", "garlic_sauce", "Sos czosnkowy Roleski 300 g")
+    )
+
+    val results = ProductSearchEngine.buildCatalogResults(
+      query = "часник",
+      storeFilter = null,
+      onlyPromos = false,
+      allPromos = promos,
+      catalog = catalog,
+      brandedMatches = listOf(
+        branded("590000000001", "Pomidory suszone z czosnkiem", "Łowicz"),
+        branded("590000000002", "Czosnek polski", "Kraina Warzyw", qty = 1.0, unit = "pcs")
+      ),
+      customProducts = emptyList(),
+      lang = AppLanguage.UK
+    )
+
+    assertEquals(listOf("p_garlic"), results.mapNotNull { it.promo?.id })
+    val generics = results.filter { it.sourceKind == CatalogSourceKind.CANONICAL_GENERIC }.map { it.ingredientId }
+    assertTrue("Plain garlic tile expected in $generics", "garlic" in generics)
+    assertTrue("Garlic sauce is not garlic: $generics", "garlic_sauce" !in generics)
+    val brandedNames = results.filter { it.sourceKind == CatalogSourceKind.BRANDED_PRODUCT }.map { it.namePl }
+    assertEquals(listOf("Czosnek polski"), brandedNames)
+  }
+
+  @Test
+  fun `garlic sauce is still found when the user asks for a sauce`() {
+    val results = ProductSearchEngine.buildCatalogResults(
+      query = "часниковий соус",
+      storeFilter = null,
+      onlyPromos = false,
+      allPromos = listOf(promo("p_sauce", "biedronka", "garlic_sauce", "Sos czosnkowy Roleski 300 g")),
+      catalog = catalog,
+      brandedMatches = emptyList(),
+      customProducts = emptyList(),
+      lang = AppLanguage.UK
+    )
+    assertEquals("p_sauce", results.first().promo?.id)
+  }
+
+  @Test
+  fun `tomato search de-duplicates barcode revisions and leaves out soups, sauces and juices`() {
+    val brandedRows = listOf(
+      branded("590000000010", "Pomidory cherry na gałązce", "Kraina Warzyw"),
+      branded("590000000011", "Pomidory cherry na gałązce", "Kraina Warzyw", imageUrl = "https://img/cherry.jpg"),
+      branded("590000000012", "Pomidory  CHERRY na gałązce", "kraina warzyw"),
+      branded("590000000013", "Zupa pomidorowa", "Winiary", qty = 500.0),
+      branded("590000000014", "Sos pomidorowy z bazylią", "Łowicz", qty = 500.0),
+      branded("590000000015", "Sok pomidorowy", "Tymbark", qty = 1000.0, unit = "ml"),
+      branded("590000000016", "Śledź w sosie pomidorowym", "Graal", qty = 170.0)
+    )
+
+    val results = ProductSearchEngine.buildCatalogResults(
+      query = "помідори",
+      storeFilter = null,
+      onlyPromos = false,
+      allPromos = emptyList(),
+      catalog = catalog,
+      brandedMatches = brandedRows,
+      customProducts = emptyList(),
+      lang = AppLanguage.UK
+    )
+
+    val brandedResults = results.filter { it.sourceKind == CatalogSourceKind.BRANDED_PRODUCT }
+    assertEquals(1, brandedResults.size)
+    assertEquals("The revision with a photo is the one kept", "https://img/cherry.jpg", brandedResults.single().imageUrl)
+    assertTrue(results.any { it.sourceKind == CatalogSourceKind.CANONICAL_GENERIC && it.ingredientId == "tomatoes" })
+  }
+
+  @Test
+  fun `branded rows are capped once generic tiles already answer the query`() {
+    val many = (1..25).map { i -> branded("5900000001%02d".format(i), "Pomidory malinowe odmiana $i", "Farma $i") }
+    val results = ProductSearchEngine.buildCatalogResults(
+      query = "помідори",
+      storeFilter = null,
+      onlyPromos = false,
+      allPromos = emptyList(),
+      catalog = catalog,
+      brandedMatches = many,
+      customProducts = emptyList(),
+      lang = AppLanguage.UK
+    )
+    assertEquals(10, results.count { it.sourceKind == CatalogSourceKind.BRANDED_PRODUCT })
+  }
 }

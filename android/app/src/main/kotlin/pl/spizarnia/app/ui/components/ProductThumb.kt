@@ -86,8 +86,8 @@ private fun aisleTint(aisle: AisleCategory): Pair<Color, Color> = when (aisle) {
 }
 
 /**
- * Square product tile: the studio photo from the product pack, the canonical online photo for
- * products with no barcode, or the key's emoji when there is no picture at all. Purely decorative
+ * Square product tile: the canonical studio photo on a white stage, the bundled product-pack render
+ * for keys without one, or the key's emoji when there is no picture at all. Purely decorative
  * (the name is always next to it), so hidden from screen readers.
  *
  * With `fillContainer = true` the tile drops its own `.size(size)` and fills whatever box the
@@ -105,17 +105,10 @@ fun ProductThumb(
   val context = LocalContext.current
   // A small tile is almost a circle; a wide photo stage keeps a card-like radius instead.
   val corner = RoundedCornerShape(if (fillContainer) 14.dp else size * 0.3f)
-  val hasPhoto = remember(visualKey) { ProductImagePack.has(context, visualKey) }
-  val photo by produceState(initialValue = ProductImagePack.cached(visualKey), visualKey, hasPhoto) {
-    // produceState keeps its value across key changes, so always replace it with this key's picture.
-    value = if (hasPhoto) ProductImagePack.cached(visualKey) ?: ProductImagePack.load(context, visualKey) else null
-  }
 
-  // Loose produce and weighed staples have no barcode, so no Open Food Facts picture: fall back to
-  // the canonical studio photo before giving up and showing the emoji.
-  val canonicalUrl = remember(visualKey, hasPhoto) {
-    if (hasPhoto) "" else CanonicalPhotoCatalog.photoUrlFor(visualKey)
-  }
+  // The canonical studio photo comes first, so every generic product sits on the same clean white
+  // stage; the dark bundled renders are only a fallback for keys that have no studio photo.
+  val canonicalUrl = remember(visualKey) { CanonicalPhotoCatalog.photoUrlFor(visualKey) }
   if (canonicalUrl.isNotBlank()) {
     NetworkPhotoStage(
       url = canonicalUrl,
@@ -125,6 +118,12 @@ fun ProductThumb(
       fillContainer = fillContainer
     )
     return
+  }
+
+  val hasPhoto = remember(visualKey) { ProductImagePack.has(context, visualKey) }
+  val photo by produceState(initialValue = ProductImagePack.cached(visualKey), visualKey, hasPhoto) {
+    // produceState keeps its value across key changes, so always replace it with this key's picture.
+    value = if (hasPhoto) ProductImagePack.cached(visualKey) ?: ProductImagePack.load(context, visualKey) else null
   }
 
   val base = modifier

@@ -111,7 +111,7 @@ object SeedCatalog {
     CanonicalIngredient("rice", "Ryż", "Рис", listOf("ryż biały", "ryż basmati", "ryż jaśminowy", "ryż parboiled"), AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 400.0, lowStockBaseQty = 120.0, referencePackPricePln = 5.99),
     CanonicalIngredient("pasta", "Makaron", "Макарони", listOf("spaghetti", "świderki", "penne", "спагеті", "паста"), AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 500.0, lowStockBaseQty = 150.0, referencePackPricePln = 5.49),
     CanonicalIngredient("flour", "Mąka pszenna", "Борошно", listOf("mąka", "mąka tortowa", "mąka poznańska"), AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 1000.0, lowStockBaseQty = 250.0, referencePackPricePln = 3.99),
-    CanonicalIngredient("bread", "Chleb / Tosty", "Хліб / Тости", listOf("pieczywo", "chleb tostowy", "chleb baltonowski", "chleb żytni", "хліб"), AisleCategory.GRAINS_BAKERY, UnitCode.PCS, 10.0, lowStockBaseQty = 3.0, referencePackPricePln = 4.99),
+    CanonicalIngredient("bread", "Chleb / Tosty", "Хліб / Тости", listOf("pieczywo", "chleb tostowy", "chleb baltonowski", "chleb żytni", "хліб"), AisleCategory.GRAINS_BAKERY, UnitCode.PCS, 1.0, lowStockBaseQty = 0.25, referencePackPricePln = 4.99),
     CanonicalIngredient("rolls", "Bułki", "Булочки", listOf("kajzerka", "bułka kajzerka", "bułka pszenna", "bułka grahamka", "булка", "кайзерка"), AisleCategory.GRAINS_BAKERY, UnitCode.PCS, 4.0, lowStockBaseQty = 1.0, referencePackPricePln = 3.20),
     CanonicalIngredient("pierogi_frozen", "Pierogi", "Вареники", listOf("pierogi ruskie", "вареники заморожені", "pierogi z mięsem"), AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 400.0, lowStockBaseQty = 150.0, referencePackPricePln = 8.99),
     CanonicalIngredient("breadcrumbs", "Bułka tarta", "Панірувальні сухарі", listOf("сухарі"), AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 400.0, lowStockBaseQty = 100.0, referencePackPricePln = 3.99),
@@ -164,7 +164,7 @@ object SeedCatalog {
         StarterPackEntry("eggs", 10.0, UnitCode.PCS),
         StarterPackEntry("milk", 1000.0, UnitCode.MILLILITER),
         StarterPackEntry("butter", 200.0, UnitCode.GRAM),
-        StarterPackEntry("bread", 8.0, UnitCode.PCS),
+        StarterPackEntry("bread", 1.0, UnitCode.PCS),
         StarterPackEntry("oil", 500.0, UnitCode.MILLILITER),
         StarterPackEntry("flour", 1000.0, UnitCode.GRAM),
         StarterPackEntry("salt", 500.0, UnitCode.GRAM),
@@ -390,7 +390,7 @@ object SeedCatalog {
       baseServings = 2,
       imageUrl = "asset:///recipes/rec_french_toast.webp",
       ingredients = listOf(
-        ri("bread", 4.0, UnitCode.PCS),
+        ri("bread", 4.0, UnitCode.SLICE),
         ri("eggs", 2.0, UnitCode.PCS),
         ri("milk", 60.0, UnitCode.MILLILITER),
         ri("butter", 15.0, UnitCode.GRAM)
@@ -413,7 +413,7 @@ object SeedCatalog {
       baseServings = 2,
       imageUrl = "asset:///recipes/rec_avocado_toast.webp",
       ingredients = listOf(
-        ri("bread", 4.0, UnitCode.PCS),
+        ri("bread", 4.0, UnitCode.SLICE),
         ri("avocado", 1.0, UnitCode.PCS),
         ri("eggs", 2.0, UnitCode.PCS),
         ri("salt", 2.0, UnitCode.GRAM)
@@ -470,7 +470,7 @@ object SeedCatalog {
         ri("minced_meat", 500.0, UnitCode.GRAM),
         ri("tomato_passata", 400.0, UnitCode.GRAM),
         ri("onion", 1.0, UnitCode.PCS),
-        ri("garlic", 1.0, UnitCode.PCS),
+        ri("garlic", 1.0, UnitCode.CLOVE),
         ri("hard_cheese", 80.0, UnitCode.GRAM),
         ri("oil", 15.0, UnitCode.MILLILITER)
       ),

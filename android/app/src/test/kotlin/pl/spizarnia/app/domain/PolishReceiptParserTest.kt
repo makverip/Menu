@@ -232,6 +232,340 @@ class PolishReceiptParserTest {
     assertTrue("Parsing took $elapsedMs ms, expected under 200 ms", elapsedMs < 200.0)
   }
 
+  /**
+   * The user's first real phone scan of a Moja Biedronka screen. Two packs of the same product are
+   * printed as two "1.0 x" rows, the pack sizes wrap at 16 characters and come back from ML Kit with
+   * "0" read as "O" and "kg" split into "k g", and Polish diacritics are read as the nearest Latin
+   * shape ("ą" as "q"/"g", "ł" as "t") with spaces dropped into the middle of words.
+   */
+  @Test
+  fun `real user screenshot 1 receipt groups duplicates and fixes pomidor sliwk and OCR maka`() {
+    val text = """
+      NON-FISCAL RECEIPT
+      Tost Maślany C 1.0 x 3,99 3,99C
+      500g
+      Tost Maślany C 1.0 x 3,99 3,99C
+      500g
+      Pomi dor śliwk C 1.0 x 8,99 8,99C
+      500g
+      MqkaT450PlonNat1 C 1.0 x 1,79 1,79C
+      kg
+      Discount -0,30
+      1.49C
+      MgkaT450Pl onNat1 C 1.0 x 1,79 1,79C
+      k g
+      Discount -0,30
+      1.49C
+      Kakao Decomor A 1.0 x 12,99 12,99A
+      150g
+      Discount -3,00
+      9.99A
+      SalataBaby4szt0 C 1.0 x 7,99 7,99C
+      pak
+      MajonezWinary50 B 1.0 x 10,99 10,99B
+      0ml
+      Cukier Puder B 1.0 x 2,49 2,49B
+      500g
+      Cukier Biały 1kg B 1.0 x 1,99 1,99B
+      Cukier Biały 1kg B 1.0 x 1,99 1,99B
+      SosBasilBarilla B 1.0 x 9,49 9,49B
+      400 g
+    """
+    parse(text) // warm up the regexes, as on a device that already scanned once
+    val t0 = System.nanoTime()
+    val r = parse(text)
+    val elapsedMs = (System.nanoTime() - t0) / 1_000_000.0
+
+    fun item(id: String) = r.items.first { it.ingredientId == id }
+
+    // Two identical toast loaves are one row of two, not two rows of one
+    val bread = item("bread")
+    assertEquals(2.0, bread.quantity, 0.001)
+    assertEquals("pcs", bread.unitCode)
+    assertEquals(7.98, bread.lineTotalPln!!, 0.001)
+    assertTrue(bread.isSelected)
+
+    // "Pomi dor śliwk" is a plum *tomato*, never a plum
+    val tomatoes = item("tomatoes")
+    assertEquals(500.0, tomatoes.quantity, 0.001)
+    assertEquals("g", tomatoes.unitCode)
+    assertTrue(tomatoes.isSelected)
+    assertTrue("got ${r.items.map { it.ingredientId }}", r.items.none { it.ingredientId == "plum" })
+
+    // "MqkaT450PlonNat1" + "kg" and "MgkaT450Pl onNat1" + "k g" are the same 1 kg bag of flour
+    val flour = item("flour")
+    assertEquals(2000.0, flour.quantity, 0.001)
+    assertEquals("g", flour.unitCode)
+    assertEquals(2.98, flour.lineTotalPln!!, 0.001)
+    assertTrue(flour.isSelected)
+
+    val sugar = item("sugar")
+    assertEquals(2000.0, sugar.quantity, 0.001)
+    assertEquals("g", sugar.unitCode)
+    assertEquals(3.98, sugar.lineTotalPln!!, 0.001)
+    assertTrue(sugar.isSelected)
+
+    // The wrapped tails still land on the quantity, noisy or not
+    assertEquals(150.0, item("cocoa").quantity, 0.001)
+    assertEquals(500.0, item("mayo").quantity, 0.001)
+    assertEquals("ml", item("mayo").unitCode)
+    assertEquals(500.0, item("powdered_sugar").quantity, 0.001)
+    assertEquals(4.0, item("salad_mix").quantity, 0.001)
+    assertEquals("pcs", item("salad_mix").unitCode)
+    assertEquals(400.0, item("tomato_passata").quantity, 0.001)
+
+    // 12 printed rows, 9 products
+    assertEquals("got ${r.items.map { "${it.ingredientId}=${it.quantity}" }}", 9, r.items.size)
+    assertTrue("Parsing took $elapsedMs ms, expected under 200 ms", elapsedMs < 200.0)
+  }
+
+  /**
+   * The user's second real phone scan: Biedronka's 16-character column shortens "Makaron" to "Mak"
+   * and "Masło Extra Mleczna Dolina" to "MasłExtraMlDol", a weighed "Filet" is chicken breast, and
+   * the wrapped "g" of "Ryż Biały Długoziarnisty 1kg" lands on its own line.
+   */
+  @Test
+  fun `real user screenshot 2 receipt fixes MakSpagPastani MastExtraMlDol Filet and RyzBiatyDlugo1k`() {
+    val r = parse(
+      """
+      NON-FISCAL RECEIPT
+      MakSpagPastani50 C 1.0 x 2,00 2,00C
+      Og
+      MastExtraMl Dol20 C 1.0 x 3,49 3,49C
+      Og
+      MastExtraMl Dol20 C 1.0 x 3,49 3,49C
+      Og
+      Filet C 1.71 x 24,90 42,58C
+      Discount -20,25
+      22.33C
+      RyżBiatyDł ugo1k C 1.0 x 2,59 2,59C
+      g
+      RyżBiatyDł ugo1k C 1.0 x 2,59 2,59C
+      g
+      """
+    )
+    fun item(id: String) = r.items.first { it.ingredientId == id }
+
+    // "Mak" is short for "Makaron", not the poppy seed
+    val pasta = item("pasta")
+    assertEquals(500.0, pasta.quantity, 0.001)
+    assertEquals("g", pasta.unitCode)
+    assertTrue(pasta.isSelected)
+    assertTrue("got ${r.items.map { it.ingredientId }}", r.items.none { it.ingredientId == "poppy_seeds" })
+
+    val butter = item("butter")
+    assertEquals(400.0, butter.quantity, 0.001)
+    assertEquals("g", butter.unitCode)
+    assertEquals(6.98, butter.lineTotalPln!!, 0.001)
+    assertTrue(butter.isSelected)
+
+    // A weighed, unqualified "Filet" is chicken breast on every Polish meat counter
+    val filet = item("chicken_fillet")
+    assertEquals(1710.0, filet.quantity, 0.001)
+    assertEquals("g", filet.unitCode)
+    assertEquals(22.33, filet.lineTotalPln!!, 0.001)
+    assertTrue(filet.isSelected)
+
+    val rice = item("rice")
+    assertEquals(2000.0, rice.quantity, 0.001)
+    assertEquals("g", rice.unitCode)
+    assertEquals(5.18, rice.lineTotalPln!!, 0.001)
+    assertTrue(rice.isSelected)
+
+    assertEquals("got ${r.items.map { "${it.ingredientId}=${it.quantity}" }}", 4, r.items.size)
+  }
+
+  @Test
+  fun `wrapped pack suffixes survive ML Kit noise`() {
+    assertEquals("0g", PolishReceiptParser.normalizeWrappedSuffix("Og"))
+    assertEquals("00g", PolishReceiptParser.normalizeWrappedSuffix("O0g"))
+    assertEquals("0ml", PolishReceiptParser.normalizeWrappedSuffix("Oml"))
+    assertEquals("0,5l", PolishReceiptParser.normalizeWrappedSuffix("O,5l"))
+    assertEquals("kg", PolishReceiptParser.normalizeWrappedSuffix("k g"))
+    assertEquals("ml", PolishReceiptParser.normalizeWrappedSuffix("m l"))
+    assertEquals("opak", PolishReceiptParser.normalizeWrappedSuffix("o pak"))
+    assertEquals("500g", PolishReceiptParser.normalizeWrappedSuffix("500g"))
+    assertEquals("400g", PolishReceiptParser.normalizeWrappedSuffix("400 g"))
+    assertEquals("pak", PolishReceiptParser.normalizeWrappedSuffix("pak"))
+    // Ordinary words are not pack sizes
+    assertNull(PolishReceiptParser.normalizeWrappedSuffix("Chleb"))
+    assertNull(PolishReceiptParser.normalizeWrappedSuffix("Mleko"))
+    assertNull(PolishReceiptParser.normalizeWrappedSuffix("Discount"))
+    assertNull(PolishReceiptParser.normalizeWrappedSuffix(""))
+  }
+
+  @Test
+  fun `ML Kit misreadings of Polish letters are repaired before matching`() {
+    fun key(raw: String) = PolishReceiptParser.normalizeReceiptKey(raw)
+    assertEquals("pomidor sliwk", key("Pomi dor śliwk"))
+    assertEquals("maka t450 plon nat", key("MqkaT450PlonNat1kg"))
+    assertEquals("maka t450 plon nat", key("MgkaT450Pl onNat1kg"))
+    assertEquals("ryz bialy dlugo", key("RyżBiatyDł ugo1kg"))
+    assertTrue(key("MastExtraMl Dol200g").startsWith("maslo extra mldol"))
+    assertEquals("tost maslany", key("Tost Mastany"))
+    assertEquals("kielbasa slaska", key("Kietbasa Slqska"))
+    // Plain words keep their shape
+    assertEquals("ser gouda pl", key("SER GOUDA PL"))
+    assertEquals("SER GOUDA PL", PolishReceiptParser.normalizeOcrLine("SER GOUDA PL"))
+  }
+
+  @Test
+  fun `every receipt abbreviation rule points to a valid SeedCatalog ingredient`() {
+    val known = catalog.map { it.id }.toSet()
+    val unknown = PolishReceiptParser.abbreviationRuleIngredientIds().filter { it !in known }
+    assertEquals("rules point at missing ingredients: $unknown", emptyList<String>(), unknown)
+  }
+
+  @Test
+  fun `polish POS abbreviations across the big five chains resolve to the right ingredient`() {
+    val expected = linkedMapOf(
+      // Fillets: the specific fish and bird win over the weighed "Filet" fallback
+      "Filet z łososia 400g" to "salmon_fish",
+      "Filet z indyka 500g" to "turkey_breast_fillet",
+      "Filet z mintaja mrożony" to "pollock_fillet",
+      "Filet KrMięs 1kg" to "chicken_fillet",
+      "Fil kurcz Pikok" to "chicken_fillet",
+      "Filet śledziowy w oleju" to "herring_fish",
+      // Mak / Makaron
+      "Mak niebieski 200g" to "poppy_seeds",
+      "MakPennePastani500g" to "pasta",
+      "Combino Spaghetti 500g" to "pasta",
+      // Produce head nouns
+      "Śliwki węgierki luz" to "plum",
+      "Pomidor śliwkowy 500g" to "tomatoes",
+      "Pomidorki koktajlowe 250g" to "cherry_tomatoes",
+      "Baklazan szt" to "eggplant_vegetable",
+      "Batat luz" to "sweet_potato",
+      "Seler naciowy szt" to "celery_stalk",
+      "Seler korzeniowy luz" to "celeriac",
+      "Pietruszka korzeń luz" to "parsley_root",
+      "Por szt" to "leek_vegetable",
+      "Limonka szt" to "lime",
+      "Grejpfrut czerwony luz" to "grapefruit_fruit",
+      // Dairy
+      "MasłExtraMlDol 200g" to "butter",
+      "Masło klarowane 500g" to "clarified_butter",
+      "Mleko bez laktozy UHT 1L" to "lactose_free_milk",
+      "Ser sałatkowy Pilos 270g" to "feta_cheese",
+      "Parmezan Grana Padano 100g" to "parmesan",
+      "Serek śmietankowy Almette" to "cream_cheese",
+      "Ser topiony Hochland plastry" to "processed_cheese",
+      "Mascarpone 250g" to "mascarpone",
+      // Meat counter
+      "Pałki z kurczaka KrMięs" to "chicken_drumsticks",
+      "Udka z kurczaka świeże" to "chicken_thighs",
+      "Skrzydełka z kurczaka" to "chicken_wings",
+      "Wątróbka drobiowa 400g" to "chicken_liver",
+      "Mielone z indyka 500g" to "minced_turkey",
+      "Żeberka wieprzowe surowe" to "pork_ribs",
+      "Polędwiczka wieprzowa" to "pork_tenderloin",
+      "Rostbef wołowy" to "beef_meat",
+      "Łopatka wieprzowa" to "pork_loin",
+      // Pantry & jars
+      "Sos czosnkowy Kania 300g" to "garlic_sauce",
+      "Sos sojowy Kikkoman" to "soy_sauce",
+      "Sos BBQ Roleski" to "bbq_sauce",
+      "Pesto alla Genovese 190g" to "pesto",
+      "Pomidory krojone 400g" to "canned_tomatoes",
+      "Groszek konserwowy 400g" to "canned_green_peas",
+      "Ciecierzyca konserwowa" to "chickpeas",
+      "Oliwki zielone bez pestek" to "olives",
+      "Ogórki kiszone 900g" to "pickles",
+      "Kapusta kiszona 500g" to "sauerkraut",
+      "Hummus klasyczny 200g" to "hummus",
+      "Syrop klonowy 250ml" to "maple_syrup",
+      "Cukier trzcinowy 500g" to "brown_sugar",
+      "Cukier wanilinowy 32g" to "vanilla_sugar",
+      "Proszek do pieczenia 30g" to "baking_powder",
+      "Soda oczyszczona 70g" to "baking_soda",
+      "Drożdże suszone 7g" to "dry_yeast",
+      "Drożdże świeże 100g" to "fresh_yeast",
+      "Kwasek cytrynowy 20g" to "citric_acid",
+      "Żelatyna wieprzowa 50g" to "gelatin",
+      "Mąka ziemniaczana 500g" to "potato_starch",
+      "Kasza jęczmienna wiejska" to "pearl_barley",
+      "Kasza jaglana 400g" to "millet_groats",
+      "Kasza manna 500g" to "semolina",
+      "Kuskus 400g" to "couscous",
+      "Bulgur 400g" to "bulgur",
+      "Frytki proste mrożone 750g" to "frozen_fries",
+      "Masło orzechowe 350g" to "peanut_butter"
+    )
+    val wrong = expected.entries.mapNotNull { (title, id) ->
+      val got = PolishReceiptParser.matchProductToCatalog(title, catalog).canonical?.id
+      if (got == id) null else "$title -> $got (expected $id)"
+    }
+    assertEquals(emptyList<String>(), wrong)
+  }
+
+  @Test
+  fun `duplicate rows merge but different products of the same ingredient stay apart`() {
+    val loaves = PolishReceiptParser.parseReceipt(
+      """
+      PARAGON FISKALNY
+      CHLEB PSZENNY 500G   1 * 4,99  4,99 C
+      CHLEB ZYTNI 500G     1 * 5,49  5,49 C
+      BAGIETKA PSZENNA     1 * 2,99  2,99 C
+      SUMA PLN 13,47
+      """.trimIndent(),
+      catalog
+    )
+    assertEquals(3, loaves.items.size)
+
+    val merged = PolishReceiptParser.parseReceipt(
+      """
+      PARAGON FISKALNY
+      CHLEB PSZENNY 500G   1 * 4,99  4,99 C
+      CHLEB PSZENNY 500G   1 * 4,99  4,99 C
+      SUMA PLN 9,98
+      """.trimIndent(),
+      catalog
+    )
+    val one = merged.items.single()
+    assertEquals(2.0, one.quantity, 0.001)
+    assertEquals(9.98, one.lineTotalPln!!, 0.001)
+    assertTrue(one.rawLine, one.rawLine.startsWith("2×"))
+  }
+
+  @Test
+  fun `a row that lost its wrapped pack size takes it from its twin`() {
+    // Only the first row's "150g" tail survived the photo; both are the same tin of cocoa.
+    val r = parse(
+      """
+      NON-FISCAL RECEIPT
+      Kakao Decomor A 1.0 x 12,99 12,99A
+      150g
+      Kakao Decomor A 1.0 x 12,99 12,99A
+      """
+    )
+    val cocoa = r.items.single()
+    assertEquals("cocoa", cocoa.ingredientId)
+    assertEquals(300.0, cocoa.quantity, 0.001)
+    assertEquals("g", cocoa.unitCode)
+    assertEquals(25.98, cocoa.lineTotalPln!!, 0.001)
+  }
+
+  @Test
+  fun `a cut 16-character pack size is read from the catalog pack`() {
+    val r = parse(
+      """
+      NON-FISCAL RECEIPT
+      MakSpagPastani50 C 1.0 x 2,00 2,00C
+      MastExtraMl Dol20 C 1.0 x 3,49 3,49C
+      MgkaT450Pl onNat1 C 1.0 x 1,79 1,79C
+      SER GOUDA PLASTRY C 1.0 x 5,99 5,99C
+      """
+    )
+    fun item(id: String) = r.items.first { it.ingredientId == id }
+    assertEquals(500.0, item("pasta").quantity, 0.001)
+    assertEquals(200.0, item("butter").quantity, 0.001)
+    assertEquals(1000.0, item("flour").quantity, 0.001)
+    // A name without trailing truncated digits never gains an invented weight
+    val cheese = item("hard_cheese")
+    assertEquals(1.0, cheese.quantity, 0.001)
+    assertEquals("pcs", cheese.unitCode)
+  }
+
   @Test
   fun `empty text yields empty receipt`() {
     val r = parse("")

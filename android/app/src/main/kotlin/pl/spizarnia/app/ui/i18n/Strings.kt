@@ -80,6 +80,10 @@ interface AppStrings {
   fun incrementQtyContentDesc(name: String): String
   fun toastPantryDeleted(name: String): String
   val undoBtn: String
+  val closeBtn: String
+  fun decrementQtyContentDesc(name: String): String
+  val pantryNothingFound: String
+  fun pantryAddFromCatalogBtn(query: String): String
 
   // 3 · Shopping & In-Store Mode
   val shoppingTitle: String
@@ -329,6 +333,10 @@ object UkStrings : AppStrings {
   override fun incrementQtyContentDesc(name: String) = "Додати кількість: $name"
   override fun toastPantryDeleted(name: String) = "Видалено: $name"
   override val undoBtn = "Повернути"
+  override val closeBtn = "Закрити"
+  override fun decrementQtyContentDesc(name: String) = "Зменшити кількість: $name"
+  override val pantryNothingFound = "У коморі такого ще немає."
+  override fun pantryAddFromCatalogBtn(query: String) = "+ Додати «$query» з каталогу"
 
   override val shoppingTitle = "Список"
   override val estimatedTotalLabel = "Орієнтовно"
@@ -573,6 +581,10 @@ object PlStrings : AppStrings {
   override fun incrementQtyContentDesc(name: String) = "Zwiększ ilość: $name"
   override fun toastPantryDeleted(name: String) = "Usunięto: $name"
   override val undoBtn = "Cofnij"
+  override val closeBtn = "Zamknij"
+  override fun decrementQtyContentDesc(name: String) = "Zmniejsz ilość: $name"
+  override val pantryNothingFound = "Tego jeszcze nie ma w spiżarni."
+  override fun pantryAddFromCatalogBtn(query: String) = "+ Dodaj «$query» z katalogu"
 
   override val shoppingTitle = "Lista"
   override val estimatedTotalLabel = "Szacunkowo"

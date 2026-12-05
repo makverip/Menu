@@ -61,7 +61,11 @@ fun ProductCatalogScreen(
   var qtyDialogFor by remember { mutableStateOf<CatalogItemVariant?>(null) }
   var zoomVariant by remember { mutableStateOf<CatalogItemVariant?>(null) }
   val searchFocus = remember { FocusRequester() }
-  LaunchedEffect(target) { runCatching { searchFocus.requestFocus() } }
+  // Opened with a query already typed (from the pantry search): show the tiles first and keep the
+  // keyboard down, so the "+" on the result is right there instead of under the keyboard.
+  LaunchedEffect(target) {
+    if (state.catalogQuery.isBlank()) runCatching { searchFocus.requestFocus() }
+  }
 
   val isBrowsing = state.catalogQuery.isBlank() &&
     state.catalogSelectedAisle == null &&
