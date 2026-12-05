@@ -2,7 +2,9 @@ name: Promo enrichment
 
 # Multi-buy leaflet banners (2+2 GRATIS, DRUGI 70% TANIEJ, KAŻDA Z 2 SZTUK, ...) for Biedronka,
 # Lidl, Kaufland, Auchan and Dino are OCR'd here and pushed straight to the live `/api/promos`
-# feed (Vercel + Upstash Redis). This never touches GitHub Pages — that's content-pack.yml's job,
+# feed (Vercel + Upstash Redis). Auchan's weekly gazetka is not on Blix at all: its image-only PDF
+# is OCR'd page by page with RapidOCR (free, CPU only) by tools/promos/pdf-leaflets.mjs and merged
+# in. This never touches GitHub Pages — that's content-pack.yml's job,
 # and this workflow only writes its own artifact + dist/promos/promos-v3.json.
 on:
   push:
@@ -22,6 +24,7 @@ concurrency:
 jobs:
   enrich:
     runs-on: ubuntu-latest
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -42,8 +45,33 @@ jobs:
           restore-keys: |
             promo-ocr-cache-
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tools/promos/pdf_leaflets/requirements.txt
+
+      - name: Install PDF leaflet OCR (PyMuPDF + RapidOCR)
+        run: pip install -r tools/promos/pdf_leaflets/requirements.txt
+
+      # One JSON of OCR boxes per leaflet PDF, so each leaflet is OCR'd once, not every 6 hours.
+      - name: Cache PDF leaflet OCR
+        uses: actions/cache@v4
+        with:
+          path: .cache/pdf-ocr
+          key: pdf-ocr-${{ github.run_id }}
+          restore-keys: |
+            pdf-ocr-
+
+      # A failure here must not hold back the Blix feed for every other store.
+      - name: OCR image-only PDF leaflets (Auchan)
+        continue-on-error: true
+        run: node tools/promos/pdf-leaflets.mjs --out dist/promos/pdf-offers.json
+        env:
+          PDF_OCR_PYTHON: python
+
       - name: Scrape leaflets, OCR banners, write enriched v3 feed
-        run: node tools/promos/enrich-promos.mjs --out dist/promos/promos-v3.json
+        run: node tools/promos/enrich-promos.mjs --out dist/promos/promos-v3.json --pdf-offers dist/promos/pdf-offers.json
         env:
           PROMO_PUSH_URL: ${{ vars.PROMO_PUSH_URL || 'https://menu-spizarnia.vercel.app/api/promos' }}
           PROMO_ADMIN_TOKEN: ${{ secrets.PROMO_ADMIN_TOKEN }}
@@ -51,6 +79,8 @@ jobs:
       - uses: actions/upload-artifact@v4
         with:
           name: promos-v3
-          path: dist/promos/promos-v3.json
+          path: |
+            dist/promos/promos-v3.json
+            dist/promos/pdf-offers.json
           retention-days: 7
           if-no-files-found: error

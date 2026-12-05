@@ -6,6 +6,10 @@
  *
  *   node tools/promos/enrich-promos.mjs --out dist/promos/promos-v3.json
  *   node tools/promos/enrich-promos.mjs --out dist/promos/promos-v3.json --no-ocr
+ *   node tools/promos/enrich-promos.mjs --out dist/promos/promos-v3.json --pdf-offers dist/promos/pdf-offers.json
+ *
+ * `--pdf-offers` adds the offers OCR'd from image-only PDF leaflets by pdf-leaflets.mjs (Auchan's
+ * weekly gazetka, which Blix does not index).
  *
  * When PROMO_PUSH_URL and PROMO_ADMIN_TOKEN are set, the enriched promos are also PUT to
  * `/api/promos` so the live Redis-backed feed picks them up without waiting for its own cache TTL.
@@ -24,6 +28,7 @@ import {
   resolvePromoPackSize,
   selectGroceries,
 } from './promo-mechanics.mjs';
+import { mergePdfLeafletItems } from './pdf-offer-extractor.mjs';
 
 const execFileAsync = promisify(execFile);
 
@@ -234,6 +239,11 @@ function buildPromo(item, ocrText) {
   let regularPrice = mechanics.regularPrice;
   let discountPercent = mechanics.discountPercent;
 
+  const knownRegular = Number(offer.regularPriceGrosze || 0) / 100;
+  if (regularPrice == null && knownRegular > 0 && knownRegular > promoPrice) {
+    // PDF leaflets print the pre-discount price next to the tag ("6,98*").
+    regularPrice = knownRegular;
+  }
   if (regularPrice == null) {
     if (discountFromBlix > 0 && discountFromBlix < 90 && promoPrice > 0) {
       regularPrice = Math.round((promoPrice / (1 - discountFromBlix / 100)) * 100) / 100;
@@ -319,7 +329,17 @@ async function main() {
       }
     })
   );
-  const allOffers = perStore.flat();
+  const pdfOffersPath = arg('--pdf-offers');
+  let pdfOffers = [];
+  if (pdfOffersPath) {
+    try {
+      pdfOffers = JSON.parse(await readFile(path.resolve(pdfOffersPath), 'utf8')).offers || [];
+    } catch (err) {
+      console.error(`Could not read ${pdfOffersPath}:`, err.message || err);
+    }
+  }
+  const allOffers = mergePdfLeafletItems(perStore.flat(), pdfOffers);
+  if (pdfOffers.length) console.log(`PDF leaflets: ${pdfOffers.length} offers read, ${allOffers.filter((i) => i.bannerText != null).length} grocery offers kept`);
 
   const ocrTextByItem = new Map();
   if (ocrAvailable) {
@@ -362,7 +382,7 @@ async function main() {
     console.log(`OCR: ${newOcrCalls} new calls, ${ocrTextByItem.size - newOcrCalls} cache hits reused`);
   }
 
-  const promos = allOffers.map((item) => buildPromo(item, ocrTextByItem.get(item) || ''));
+  const promos = allOffers.map((item) => buildPromo(item, item.bannerText ?? ocrTextByItem.get(item) ?? ''));
 
   const output = {
     version: 3,
