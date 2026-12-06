@@ -233,8 +233,13 @@ data class Recipe(
   val isCustom: Boolean = false,
   val isFavorite: Boolean = false,
   val imageUrl: String = "",
-  val cuisineId: String = RecipeCuisine.HOME_CLASSIC.id
+  val cuisineId: String = RecipeCuisine.HOME_CLASSIC.id,
+  /** A custom recipe the whole family sees and edits; false keeps it on this phone only. */
+  val sharedWithFamily: Boolean = false
 ) {
+  /** A photo taken or picked on this phone (stays here; never synced to the family). */
+  val hasLocalPhoto: Boolean get() = imageUrl.startsWith("file://")
+
   val category: RecipeCategory get() = RecipeCategory.fromId(categoryId)
   val cuisine: RecipeCuisine get() = RecipeCuisine.fromId(cuisineId)
   fun title(lang: AppLanguage): String =

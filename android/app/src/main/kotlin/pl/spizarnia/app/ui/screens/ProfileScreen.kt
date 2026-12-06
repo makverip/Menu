@@ -38,7 +38,8 @@ import pl.spizarnia.app.ui.theme.*
 private enum class ProfileSubView {
   MAIN,
   FAVORITES,
-  HISTORY
+  HISTORY,
+  MY_RECIPES
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -316,6 +317,16 @@ fun ProfileScreen(
         onClick = { subView = ProfileSubView.HISTORY }
       )
       HorizontalDivider(thickness = 1.dp, color = LineSubtle)
+      val myRecipeCount = state.recipes.count { it.isCustom }
+      if (myRecipeCount > 0) {
+        ProfileActionRow(
+          icon = SpizarniaIcons.EditPen,
+          title = str.myRecipesRow,
+          trailingValue = myRecipeCount.toString(),
+          onClick = { subView = ProfileSubView.MY_RECIPES }
+        )
+        HorizontalDivider(thickness = 1.dp, color = LineSubtle)
+      }
       ProfileActionRow(
         icon = SpizarniaIcons.Plus,
         title = str.addOwnRecipeRow,
@@ -418,11 +429,14 @@ fun ProfileScreen(
   }
 
   if (showNewRecipeSheet) {
-    NewCustomRecipeSheet(
+    CustomRecipeEditorSheet(
       lang = lang,
+      initial = null,
+      hasFamily = FamilyCode.isValid(state.familyCode),
       onDismiss = { showNewRecipeSheet = false },
-      onSave = { title, cat, mins, servs, ings, steps ->
-        vm.addCustomRecipe(title, cat, mins, servs, ings, steps)
+      onNotice = vm::showNotice,
+      onSave = { draft, photo ->
+        vm.saveCustomRecipe(draft, photo)
         showNewRecipeSheet = false
       }
     )
@@ -481,7 +495,11 @@ private fun ProfileLibrarySubScreen(
 ) {
   val lang = state.language
   val str = stringsFor(lang)
-  val title = if (subView == ProfileSubView.FAVORITES) str.favoriteDishesRow else str.cookHistoryRow
+  val title = when (subView) {
+    ProfileSubView.FAVORITES -> str.favoriteDishesRow
+    ProfileSubView.MY_RECIPES -> str.myRecipesRow
+    else -> str.cookHistoryRow
+  }
 
   Column(
     modifier = Modifier
@@ -509,7 +527,30 @@ private fun ProfileLibrarySubScreen(
       )
     }
 
-    if (subView == ProfileSubView.FAVORITES) {
+    if (subView == ProfileSubView.MY_RECIPES) {
+      val mine = state.evaluations.filter { it.recipe.isCustom }
+      if (mine.isEmpty()) {
+        Box(modifier = Modifier.padding(24.dp)) {
+          Text(str.emptyMyRecipesHint, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+        }
+      } else {
+        LazyColumn(
+          contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp),
+          verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+          items(mine, key = { it.recipe.id }) { ev ->
+            CompactRecipeRowCard(
+              eval = ev,
+              lang = lang,
+              onClick = {
+                vm.setProfileOpen(false)
+                vm.openRecipe(ev.recipe)
+              }
+            )
+          }
+        }
+      }
+    } else if (subView == ProfileSubView.FAVORITES) {
       val favs = state.evaluations.filter { it.recipe.isFavorite }
       if (favs.isEmpty()) {
         Box(modifier = Modifier.padding(24.dp)) {
@@ -625,171 +666,3 @@ private fun JoinFamilyDialog(
   )
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-private fun NewCustomRecipeSheet(
-  lang: AppLanguage,
-  onDismiss: () -> Unit,
-  onSave: (String, RecipeCategory, Int, Int, List<Triple<String, Double, UnitCode>>, String) -> Unit
-) {
-  val str = stringsFor(lang)
-  var title by remember { mutableStateOf("") }
-  var timeText by remember { mutableStateOf("25") }
-  var servingsText by remember { mutableStateOf("2") }
-  var category by remember { mutableStateOf(RecipeCategory.LUNCH_DINNER) }
-  var ingRows by remember {
-    mutableStateOf(
-      listOf(
-        Triple("", "300", UnitCode.GRAM),
-        Triple("", "2", UnitCode.PCS)
-      )
-    )
-  }
-  var stepsText by remember { mutableStateOf("") }
-
-  ModalBottomSheet(
-    onDismissRequest = onDismiss,
-    containerColor = BgCard,
-    contentColor = TextPrimary
-  ) {
-    Column(
-      modifier = Modifier
-        .fillMaxWidth()
-        .navigationBarsPadding()
-        .verticalScroll(rememberScrollState())
-        .padding(horizontal = 20.dp, vertical = 12.dp),
-      verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-      Text(str.newRecipeTitle, style = MaterialTheme.typography.titleLarge, color = TextPrimary)
-
-      SpizarniaInputField(
-        value = title,
-        onValueChange = { title = it },
-        placeholder = str.recipeNameLabel,
-        modifier = Modifier.fillMaxWidth()
-      )
-
-      Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-        SpizarniaInputField(
-          value = timeText,
-          onValueChange = { timeText = it },
-          placeholder = str.timeMinLabel,
-          keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-          trailingClear = false,
-          modifier = Modifier.weight(1f)
-        )
-        SpizarniaInputField(
-          value = servingsText,
-          onValueChange = { servingsText = it },
-          placeholder = str.servingsLabel,
-          keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-          trailingClear = false,
-          modifier = Modifier.weight(1f)
-        )
-      }
-
-      SegmentedTabBar(
-        items = listOf(
-          RecipeCategory.BREAKFAST.title(lang),
-          RecipeCategory.SOUP.title(lang),
-          RecipeCategory.LUNCH_DINNER.title(lang),
-          RecipeCategory.SNACK.title(lang)
-        ),
-        selectedIndex = when (category) {
-          RecipeCategory.BREAKFAST -> 0
-          RecipeCategory.SOUP -> 1
-          RecipeCategory.SNACK -> 3
-          else -> 2
-        },
-        onSelect = { idx ->
-          category = when (idx) {
-            0 -> RecipeCategory.BREAKFAST
-            1 -> RecipeCategory.SOUP
-            3 -> RecipeCategory.SNACK
-            else -> RecipeCategory.LUNCH_DINNER
-          }
-        }
-      )
-
-      ingRows.forEachIndexed { idx, (ingName, qtyStr, u) ->
-        Row(
-          horizontalArrangement = Arrangement.spacedBy(8.dp),
-          verticalAlignment = Alignment.CenterVertically
-        ) {
-          SpizarniaInputField(
-            value = ingName,
-            onValueChange = { next ->
-              ingRows = ingRows.toMutableList().also { it[idx] = Triple(next, qtyStr, u) }
-            },
-            placeholder = str.productNameLabel,
-            trailingClear = false,
-            modifier = Modifier.weight(1.5f)
-          )
-          SpizarniaInputField(
-            value = qtyStr,
-            onValueChange = { next ->
-              ingRows = ingRows.toMutableList().also { it[idx] = Triple(ingName, next, u) }
-            },
-            placeholder = str.qtyLabel,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-            trailingClear = false,
-            modifier = Modifier.weight(0.8f)
-          )
-          Box(
-            modifier = Modifier
-              .height(52.dp)
-              .clip(RoundedCornerShape(14.dp))
-              .background(BgInput)
-              .clickable {
-                val units = listOf(UnitCode.GRAM, UnitCode.MILLILITER, UnitCode.PCS)
-                val nextU = units[(units.indexOf(u) + 1) % units.size]
-                ingRows = ingRows.toMutableList().also { it[idx] = Triple(ingName, qtyStr, nextU) }
-              }
-              .padding(horizontal = 12.dp),
-            contentAlignment = Alignment.Center
-          ) {
-            Text(u.label(lang), color = TextPrimary, fontWeight = FontWeight.SemiBold)
-          }
-        }
-      }
-
-      SecondaryGrayButton(
-        text = str.addIngredientRowBtn,
-        leadingIcon = SpizarniaIcons.Plus,
-        onClick = { ingRows = ingRows + Triple("", "100", UnitCode.GRAM) },
-        height = 44.dp,
-        modifier = Modifier.fillMaxWidth()
-      )
-
-      SpizarniaInputField(
-        value = stepsText,
-        onValueChange = { stepsText = it },
-        placeholder = str.stepsInputHint,
-        singleLine = false,
-        modifier = Modifier.fillMaxWidth()
-      )
-
-      PrimaryGreenButton(
-        text = str.saveRecipeBtn,
-        enabled = title.isNotBlank() && ingRows.any { it.first.isNotBlank() },
-        onClick = {
-          val parsedIngs = ingRows.mapNotNull { (n, qStr, u) ->
-            val q = qStr.replace(',', '.').toDoubleOrNull() ?: 0.0
-            if (n.isBlank() || q <= 0.0) null else Triple(n, q, u)
-          }
-          onSave(
-            title,
-            category,
-            timeText.toIntOrNull() ?: 25,
-            servingsText.toIntOrNull() ?: 2,
-            parsedIngs,
-            stepsText
-          )
-        },
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(bottom = 14.dp)
-      )
-    }
-  }
-}

@@ -252,6 +252,31 @@ interface AppStrings {
   val suggestionRejected: String
   val suggestionRateLimited: String
   val suggestionFailed: String
+  val myRecipesRow: String
+  val editRecipeTitle: String
+  val editRecipeBtn: String
+  val recipeScopeLabel: String
+  val scopeOnlyMe: String
+  val scopeFamily: String
+  val scopeFamilyHint: String
+  val scopeFamilyNoFamilyHint: String
+  val scopeUnshareHint: String
+  val badgeFamilyRecipe: String
+  val badgeMyRecipe: String
+  val ingredientNotInCatalogHint: String
+  val removeIngredientCd: String
+  val unitPickerCd: String
+  val recipePhotoLabel: String
+  val takePhotoBtn: String
+  val pickPhotoBtn: String
+  val removePhotoBtn: String
+  val photoLocalHint: String
+  val cameraUnavailable: String
+  val deleteRecipeConfirmTitle: String
+  val deleteRecipeConfirmBody: String
+  val deleteSharedRecipeConfirmBody: String
+  val emptyMyRecipesHint: String
+  val toastRecipeSaved: String
 }
 
 object UkStrings : AppStrings {
@@ -500,6 +525,31 @@ object UkStrings : AppStrings {
   override val suggestionRejected = "Текст не прийнято: приберіть посилання, контакти чи лайку"
   override val suggestionRateLimited = "Забагато пропозицій сьогодні — спробуйте завтра"
   override val suggestionFailed = "Не вдалося надіслати. Перевірте інтернет"
+  override val myRecipesRow = "Мої рецепти"
+  override val editRecipeTitle = "Редагувати рецепт"
+  override val editRecipeBtn = "Редагувати"
+  override val recipeScopeLabel = "Хто бачить рецепт"
+  override val scopeOnlyMe = "Тільки я"
+  override val scopeFamily = "Моя сім'я"
+  override val scopeFamilyHint = "Рецепт бачать і можуть змінювати всі телефони вашої сім'ї."
+  override val scopeFamilyNoFamilyHint = "Рецепт з'явиться в сім'ї, щойно ви створите її або приєднаєтеся за кодом."
+  override val scopeUnshareHint = "Рецепт зникне з телефонів інших членів сім'ї."
+  override val badgeFamilyRecipe = "Сім'я"
+  override val badgeMyRecipe = "Мій рецепт"
+  override val ingredientNotInCatalogHint = "Інгредієнтів без позначки ✓ немає в каталозі, тож застосунок не враховує їх, коли перевіряє, чи все є вдома. Почніть вводити назву й виберіть продукт зі списку."
+  override val removeIngredientCd = "Прибрати інгредієнт"
+  override val unitPickerCd = "Одиниця"
+  override val recipePhotoLabel = "Фото страви"
+  override val takePhotoBtn = "Камера"
+  override val pickPhotoBtn = "Галерея"
+  override val removePhotoBtn = "Прибрати"
+  override val photoLocalHint = "Фото зберігається лише на цьому телефоні."
+  override val cameraUnavailable = "Немає доступу до камери"
+  override val deleteRecipeConfirmTitle = "Видалити рецепт?"
+  override val deleteRecipeConfirmBody = "Рецепт буде видалено з цього телефону."
+  override val deleteSharedRecipeConfirmBody = "Рецепт зникне на всіх телефонах вашої сім'ї."
+  override val emptyMyRecipesHint = "Тут будуть ваші рецепти і рецепти вашої сім'ї."
+  override val toastRecipeSaved = "Рецепт збережено"
 }
 
 object PlStrings : AppStrings {
@@ -748,6 +798,31 @@ object PlStrings : AppStrings {
   override val suggestionRejected = "Tekst odrzucony: usuń linki, kontakty lub wulgaryzmy"
   override val suggestionRateLimited = "Za dużo propozycji dzisiaj — spróbuj jutro"
   override val suggestionFailed = "Nie udało się wysłać. Sprawdź internet"
+  override val myRecipesRow = "Moje przepisy"
+  override val editRecipeTitle = "Edytuj przepis"
+  override val editRecipeBtn = "Edytuj"
+  override val recipeScopeLabel = "Kto widzi przepis"
+  override val scopeOnlyMe = "Tylko ja"
+  override val scopeFamily = "Moja rodzina"
+  override val scopeFamilyHint = "Przepis widzą i mogą zmieniać wszystkie telefony w Twojej rodzinie."
+  override val scopeFamilyNoFamilyHint = "Przepis pojawi się w rodzinie, gdy ją utworzysz lub dołączysz kodem."
+  override val scopeUnshareHint = "Przepis zniknie z telefonów pozostałych członków rodziny."
+  override val badgeFamilyRecipe = "Rodzina"
+  override val badgeMyRecipe = "Mój przepis"
+  override val ingredientNotInCatalogHint = "Składników bez znaczka ✓ nie ma w katalogu, więc aplikacja nie bierze ich pod uwagę, sprawdzając, czy wszystko jest w domu. Zacznij wpisywać nazwę i wybierz produkt z listy."
+  override val removeIngredientCd = "Usuń składnik"
+  override val unitPickerCd = "Jednostka"
+  override val recipePhotoLabel = "Zdjęcie dania"
+  override val takePhotoBtn = "Aparat"
+  override val pickPhotoBtn = "Galeria"
+  override val removePhotoBtn = "Usuń"
+  override val photoLocalHint = "Zdjęcie zostaje tylko na tym telefonie."
+  override val cameraUnavailable = "Brak dostępu do aparatu"
+  override val deleteRecipeConfirmTitle = "Usunąć przepis?"
+  override val deleteRecipeConfirmBody = "Przepis zostanie usunięty z tego telefonu."
+  override val deleteSharedRecipeConfirmBody = "Przepis zniknie ze wszystkich telefonów w Twojej rodzinie."
+  override val emptyMyRecipesHint = "Tu pojawią się Twoje przepisy i przepisy Twojej rodziny."
+  override val toastRecipeSaved = "Przepis zapisany"
 }
 
 fun stringsFor(lang: AppLanguage): AppStrings =

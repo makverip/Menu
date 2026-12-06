@@ -11,6 +11,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -39,6 +40,7 @@ import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.RecipeSegment
 import pl.spizarnia.app.ui.ScannerMode
 import pl.spizarnia.app.data.CommunityClient
+import pl.spizarnia.app.data.FamilyCode
 import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
@@ -584,6 +586,7 @@ private fun HeroRecipeCard(
         style = MaterialTheme.typography.titleLarge,
         color = TextPrimary
       )
+      CustomRecipeBadge(recipe = eval.recipe, lang = lang)
       Row(
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically
@@ -626,6 +629,38 @@ private fun HeroRecipeCard(
   }
 }
 
+/** "Family" or "My recipe" mark on a custom recipe; nothing for the built-in ones. */
+@Composable
+fun CustomRecipeBadge(recipe: Recipe, lang: AppLanguage, modifier: Modifier = Modifier) {
+  if (!recipe.isCustom) return
+  val str = stringsFor(lang)
+  Row(
+    modifier = modifier
+      .clip(RoundedCornerShape(8.dp))
+      .background(if (recipe.sharedWithFamily) SoftGreenBg else BgInput)
+      .padding(horizontal = 8.dp, vertical = 3.dp),
+    horizontalArrangement = Arrangement.spacedBy(4.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    if (recipe.sharedWithFamily) {
+      Icon(
+        imageVector = SpizarniaIcons.FamilyUsers,
+        contentDescription = null,
+        tint = SoftGreenText,
+        modifier = Modifier.size(12.dp)
+      )
+    }
+    Text(
+      text = if (recipe.sharedWithFamily) str.badgeFamilyRecipe else str.badgeMyRecipe,
+      fontFamily = InterFamily,
+      fontSize = 11.sp,
+      fontWeight = FontWeight.SemiBold,
+      color = if (recipe.sharedWithFamily) SoftGreenText else TextSecondary,
+      maxLines = 1
+    )
+  }
+}
+
 @Composable
 fun CompactRecipeRowCard(
   eval: RecipeEvaluation,
@@ -663,6 +698,7 @@ fun CompactRecipeRowCard(
         maxLines = 2,
         overflow = TextOverflow.Ellipsis
       )
+      CustomRecipeBadge(recipe = eval.recipe, lang = lang)
       val metaBase = "${str.minutesShort(eval.recipe.timeMinutes)} · ${eval.recipe.cuisine.shortTitle(lang)} · ${eval.recipe.category.title(lang)}"
       Text(
         text = metaBase,
@@ -714,6 +750,8 @@ fun RecipeDetailScreen(
   }
 
   var showSuggestDialog by remember { mutableStateOf(false) }
+  var showEditor by remember(recipe.id) { mutableStateOf(false) }
+  var showDeleteConfirm by remember(recipe.id) { mutableStateOf(false) }
 
   Box(
     modifier = Modifier
@@ -798,6 +836,7 @@ fun RecipeDetailScreen(
             style = MaterialTheme.typography.headlineMedium,
             color = TextPrimary
           )
+          CustomRecipeBadge(recipe = recipe, lang = lang)
           Row(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically
@@ -1059,18 +1098,33 @@ fun RecipeDetailScreen(
         }
 
         if (recipe.isCustom) {
-          Text(
-            text = str.deleteCustomRecipeBtn,
-            fontFamily = InterFamily,
-            fontSize = 14.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = TextTertiary,
-            textDecoration = TextDecoration.Underline,
-            modifier = Modifier
-              .align(Alignment.CenterHorizontally)
-              .clickable { vm.deleteCustomRecipe(recipe.id) }
-              .padding(vertical = 6.dp)
-          )
+          Row(
+            modifier = Modifier.align(Alignment.CenterHorizontally),
+            horizontalArrangement = Arrangement.spacedBy(24.dp)
+          ) {
+            Text(
+              text = str.editRecipeBtn,
+              fontFamily = InterFamily,
+              fontSize = 14.sp,
+              fontWeight = FontWeight.SemiBold,
+              color = TextSecondary,
+              textDecoration = TextDecoration.Underline,
+              modifier = Modifier
+                .clickable { showEditor = true }
+                .padding(vertical = 6.dp)
+            )
+            Text(
+              text = str.deleteCustomRecipeBtn,
+              fontFamily = InterFamily,
+              fontSize = 14.sp,
+              fontWeight = FontWeight.SemiBold,
+              color = TextTertiary,
+              textDecoration = TextDecoration.Underline,
+              modifier = Modifier
+                .clickable { showDeleteConfirm = true }
+                .padding(vertical = 6.dp)
+            )
+          }
         } else {
           Text(
             text = str.suggestChangeCta,
@@ -1086,6 +1140,45 @@ fun RecipeDetailScreen(
           )
         }
       }
+    }
+
+    if (showEditor) {
+      CustomRecipeEditorSheet(
+        lang = lang,
+        initial = recipe,
+        hasFamily = FamilyCode.isValid(state.familyCode),
+        onDismiss = { showEditor = false },
+        onNotice = vm::showNotice,
+        onSave = { draft, photo ->
+          vm.saveCustomRecipe(draft, photo)
+          showEditor = false
+        }
+      )
+    }
+
+    if (showDeleteConfirm) {
+      val sharedInFamily = recipe.sharedWithFamily && FamilyCode.isValid(state.familyCode)
+      AlertDialog(
+        onDismissRequest = { showDeleteConfirm = false },
+        containerColor = BgCard,
+        titleContentColor = TextPrimary,
+        textContentColor = TextSecondary,
+        title = { Text(str.deleteRecipeConfirmTitle, style = MaterialTheme.typography.titleLarge) },
+        text = { Text(if (sharedInFamily) str.deleteSharedRecipeConfirmBody else str.deleteRecipeConfirmBody) },
+        confirmButton = {
+          PrimaryGreenButton(
+            text = str.deleteBtn,
+            onClick = {
+              showDeleteConfirm = false
+              vm.deleteCustomRecipe(recipe.id)
+            },
+            height = 44.dp
+          )
+        },
+        dismissButton = {
+          SecondaryGrayButton(text = str.cancelBtn, onClick = { showDeleteConfirm = false }, height = 44.dp)
+        }
+      )
     }
 
     if (showSuggestDialog) {

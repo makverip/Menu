@@ -63,7 +63,8 @@ class SpizarniaDatabase(context: Context) :
         is_custom INTEGER NOT NULL DEFAULT 0,
         is_favorite INTEGER NOT NULL DEFAULT 0,
         image_url TEXT NOT NULL DEFAULT '',
-        cuisine_id TEXT NOT NULL DEFAULT 'home_classic'
+        cuisine_id TEXT NOT NULL DEFAULT 'home_classic',
+        shared_with_family INTEGER NOT NULL DEFAULT 0
       )
       """.trimIndent()
     )
@@ -275,6 +276,10 @@ class SpizarniaDatabase(context: Context) :
         runCatching { db.execSQL(sql) }
       }
     }
+    if (oldVersion < 8) {
+      // Existing custom recipes stay on this phone until their owner shares them with the family.
+      runCatching { db.execSQL("ALTER TABLE recipes ADD COLUMN shared_with_family INTEGER NOT NULL DEFAULT 0") }
+    }
     // Built-in recipes may have been re-seeded above: re-apply the signed content pack on next sync.
     putSettingInternal(db, KEY_CONTENT_PACK_VERSION, "0")
     putSettingInternal(db, KEY_CONTENT_PACK_CHECKED_AT, "0")
@@ -472,7 +477,8 @@ class SpizarniaDatabase(context: Context) :
     db.rawQuery(
       """
       SELECT id, title_pl, title_uk, category_id, time_minutes, base_servings,
-             emoji, steps_pl_json, steps_uk_json, is_custom, is_favorite, image_url, cuisine_id
+             emoji, steps_pl_json, steps_uk_json, is_custom, is_favorite, image_url, cuisine_id,
+             shared_with_family
       FROM recipes
       ORDER BY is_custom DESC, title_pl COLLATE NOCASE ASC
       """.trimIndent(),
@@ -498,7 +504,8 @@ class SpizarniaDatabase(context: Context) :
             isCustom = c.getInt(9) != 0,
             isFavorite = c.getInt(10) != 0,
             imageUrl = c.getString(11).orEmpty(),
-            cuisineId = c.getString(12).orEmpty().ifBlank { RecipeCuisine.HOME_CLASSIC.id }
+            cuisineId = c.getString(12).orEmpty().ifBlank { RecipeCuisine.HOME_CLASSIC.id },
+            sharedWithFamily = c.getInt(13) != 0
           )
         )
       }
@@ -522,6 +529,7 @@ class SpizarniaDatabase(context: Context) :
       put("is_favorite", if (recipe.isFavorite) 1 else 0)
       put("image_url", recipe.imageUrl)
       put("cuisine_id", recipe.cuisineId)
+      put("shared_with_family", if (recipe.sharedWithFamily) 1 else 0)
     }
     db.insertWithOnConflict("recipes", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
     db.delete("recipe_ingredients", "recipe_id = ?", arrayOf(recipe.id))
@@ -1000,7 +1008,7 @@ class SpizarniaDatabase(context: Context) :
 
   companion object {
     private const val DB_NAME = "spizarnia.db"
-    private const val DB_VERSION = 7
+    private const val DB_VERSION = 8
 
     /** Added in v7; each runs on its own so a column that already exists cannot stop the rest. */
     private val V7_COLUMNS = listOf(

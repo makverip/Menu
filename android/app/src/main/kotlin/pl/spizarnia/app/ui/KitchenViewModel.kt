@@ -3,6 +3,7 @@ package pl.spizarnia.app.ui
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import java.io.File
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -41,6 +42,8 @@ import pl.spizarnia.app.data.OpenFoodFactsRepository
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.data.SpizarniaDatabase
 import pl.spizarnia.app.ui.components.PhotoCredits
+import pl.spizarnia.app.domain.CustomRecipeBuilder
+import pl.spizarnia.app.domain.CustomRecipeDraft
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.domain.LearnedReceiptMapping
 import pl.spizarnia.app.domain.ParsedPolishReceipt
@@ -65,8 +68,11 @@ private const val FAMILY_POLL_INTERVAL_MS = 60_000L
 /** Merge-and-retry rounds per document before giving up until the next sync. */
 private const val FAMILY_SYNC_ATTEMPTS = 4
 
-/** Ids of recipes people write themselves (see addCustomRecipe). */
+/** Ids of recipes people write themselves (see saveCustomRecipe). */
 private const val CUSTOM_RECIPE_PREFIX = "custom-"
+
+/** Folder under files/ for dish photos taken or picked in the recipe editor. */
+private const val RECIPE_PHOTO_DIR = "recipe_photos"
 
 /** Long enough to skip the keystrokes of a fast typist, short enough to feel instant. */
 private const val CATALOG_SEARCH_DEBOUNCE_MS = 140L
@@ -266,6 +272,13 @@ data class KitchenUiState(
       (if (selectedTimeFilter != RecipeTimeFilter.ANY) 1 else 0) +
       (if (selectedCategory != RecipeCategory.ALL) 1 else 0) +
       (if (recipeSortOrder != RecipeSortOrder.PANTRY_BEST) 1 else 0)
+}
+
+/** What the recipe editor asks to do with the dish photo. */
+sealed interface RecipePhotoChange {
+  data object Keep : RecipePhotoChange
+  data object Remove : RecipePhotoChange
+  data class Replace(val bitmap: Bitmap) : RecipePhotoChange
 }
 
 class KitchenViewModel(application: Application) : AndroidViewModel(application) {
@@ -1945,57 +1958,42 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     emitToast(str.toastCooked(recipe.title(snap.language), tx.deductedCount, tx.addedToShoppingCount))
   }
 
-  fun addCustomRecipe(
-    title: String,
-    category: RecipeCategory,
-    timeMinutes: Int,
-    servings: Int,
-    ingredientsInput: List<Triple<String, Double, UnitCode>>,
-    stepsText: String
-  ) {
-    val cleanTitle = title.trim()
-    if (cleanTitle.isEmpty() || ingredientsInput.isEmpty()) return
+  /**
+   * Saves a recipe from the editor: a new one, or an edit of an existing custom recipe (the id in
+   * the draft). A new photo is stored on this phone only.
+   */
+  fun saveCustomRecipe(draft: CustomRecipeDraft, photo: RecipePhotoChange) {
+    val snap = _uiState.value
+    val existing = draft.recipeId?.let { id -> snap.recipes.firstOrNull { it.id == id && it.isCustom } }
+    if (draft.recipeId != null && existing == null) return // deleted meanwhile (e.g. on another phone)
+    val built = CustomRecipeBuilder.build(draft, existing, SeedCatalog.ingredients) {
+      "$CUSTOM_RECIPE_PREFIX${UUID.randomUUID()}"
+    } ?: return
 
-    val mappedIngs = ingredientsInput.mapNotNull { (rawName, qty, unit) ->
-      val n = rawName.trim()
-      if (n.isEmpty() || qty <= 0.0) null
-      else {
-        val canonical = KitchenEngine.resolveCanonical(n, SeedCatalog.ingredients)
-        RecipeIngredient(
-          ingredientId = canonical?.id,
-          namePl = canonical?.namePl ?: n,
-          nameUk = canonical?.nameUk ?: n,
-          quantity = qty,
-          unitCode = unit.id
-        )
+    viewModelScope.launch {
+      val imageUrl = when (photo) {
+        RecipePhotoChange.Keep -> built.imageUrl
+        RecipePhotoChange.Remove -> ""
+        is RecipePhotoChange.Replace ->
+          withContext(Dispatchers.IO) { writeRecipePhoto(built.id, photo.bitmap) } ?: built.imageUrl
       }
-    }
-    if (mappedIngs.isEmpty()) return
+      val recipe = built.copy(imageUrl = imageUrl)
+      if (existing != null && existing.imageUrl != imageUrl) deleteRecipePhotoFile(existing.imageUrl)
 
-    val steps = stepsText.lines().map { it.trim() }.filter { it.isNotEmpty() }
-    val newRecipe = Recipe(
-      id = "$CUSTOM_RECIPE_PREFIX${UUID.randomUUID()}",
-      titlePl = cleanTitle,
-      titleUk = cleanTitle,
-      categoryId = category.id,
-      timeMinutes = timeMinutes.coerceAtLeast(1),
-      baseServings = servings.coerceAtLeast(1),
-      ingredients = mappedIngs,
-      stepsPl = steps,
-      stepsUk = steps,
-      isCustom = true,
-      isFavorite = true
-    )
-
-    updateState(
-      syncCloud = true,
-      persistBlock = { db.saveRecipe(newRecipe) }
-    ) { s ->
-      s.copy(recipes = listOf(newRecipe) + s.recipes)
+      updateState(
+        syncCloud = true,
+        persistBlock = { s -> s.recipes.firstOrNull { it.id == recipe.id }?.let { db.saveRecipe(it) } }
+      ) { s ->
+        // Keep the favourite mark as it is now; the editor never changes it.
+        val favourite = s.recipes.firstOrNull { it.id == recipe.id }?.isFavorite ?: recipe.isFavorite
+        s.copy(recipes = listOf(recipe.copy(isFavorite = favourite)) + s.recipes.filterNot { it.id == recipe.id })
+      }
+      emitToast(stringsFor(_uiState.value.language).toastRecipeSaved)
     }
   }
 
   fun deleteCustomRecipe(recipeId: String) {
+    val removed = _uiState.value.recipes.firstOrNull { it.id == recipeId && it.isCustom } ?: return
     updateState(
       syncCloud = true,
       persistBlock = { db.deleteRecipe(recipeId) }
@@ -2005,6 +2003,24 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         recipes = s.recipes.filterNot { it.id == recipeId }
       )
     }
+    deleteRecipePhotoFile(removed.imageUrl)
+  }
+
+  /** Writes a dish photo under files/recipe_photos and returns its file:// URL (a new name each time). */
+  private fun writeRecipePhoto(recipeId: String, bitmap: Bitmap): String? = runCatching {
+    val dir = File(getApplication<Application>().filesDir, RECIPE_PHOTO_DIR).apply { mkdirs() }
+    val file = File(dir, "$recipeId-${System.currentTimeMillis()}.jpg")
+    file.outputStream().use { out -> bitmap.compress(Bitmap.CompressFormat.JPEG, 85, out) }
+    "file://${file.absolutePath}"
+  }.getOrNull()
+
+  /** Removes a photo this app stored; any other URL (or none) is left alone. */
+  private fun deleteRecipePhotoFile(imageUrl: String) {
+    if (!imageUrl.startsWith("file://")) return
+    val dir = File(getApplication<Application>().filesDir, RECIPE_PHOTO_DIR)
+    val file = File(imageUrl.removePrefix("file://"))
+    if (file.parentFile?.canonicalPath != dir.canonicalPath) return
+    viewModelScope.launch(Dispatchers.IO) { runCatching { file.delete() } }
   }
 
   // Pantry actions
@@ -2406,10 +2422,14 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   /** The custom recipes this phone shares with its family, in the form stored on the server. */
   private fun familyRecipesOf(s: KitchenUiState): List<Recipe> =
-    s.recipes.filter { it.isCustom }.map { it.forFamily() }
+    s.recipes.filter { it.isCustom && it.sharedWithFamily }.map { it.forFamily() }
 
-  /** Favourites are each person's own choice, so they never travel with a recipe. */
-  private fun Recipe.forFamily(): Recipe = copy(isFavorite = false, isCustom = true)
+  /**
+   * Favourites are each person's own choice and photos stay on the phone that took them, so
+   * neither travels with a recipe.
+   */
+  private fun Recipe.forFamily(): Recipe =
+    copy(isFavorite = false, isCustom = true, sharedWithFamily = true, imageUrl = "")
 
   private fun familyMainOf(s: KitchenUiState) = FamilyMainDoc(s.pantry, s.shoppingList)
 
@@ -2594,12 +2614,21 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         withContext(NonCancellable) {
           applyFamilyState(alsoSave = { familySync.saveRecipes(code, rev, doc) }) { s ->
             val merged = FamilyMerge.mergeRecipes(baseDoc, familyRecipesOf(s), doc)
-            val favourite = s.recipes.filter { it.isCustom }.associate { it.id to it.isFavorite }
-            val custom = merged.map { it.copy(isCustom = true, isFavorite = favourite[it.id] ?: true) }
-            val keptIds = custom.mapTo(HashSet()) { it.id }
+            val mine = s.recipes.filter { it.isCustom }.associateBy { it.id }
+            val shared = merged.map { m ->
+              val old = mine[m.id]
+              m.copy(
+                isFavorite = old?.isFavorite ?: true,
+                // This phone's own photo of the dish stays with it.
+                imageUrl = old?.imageUrl?.takeIf { old.hasLocalPhoto }.orEmpty()
+              )
+            }
+            val sharedIds = shared.mapTo(HashSet()) { it.id }
+            val rest = s.recipes.filterNot { it.isCustom && (it.sharedWithFamily || it.id in sharedIds) }
+            val stillThere = sharedIds + rest.map { it.id }
             s.copy(
-              recipes = custom + s.recipes.filterNot { it.isCustom },
-              openedRecipeId = s.openedRecipeId?.takeIf { id -> id in keptIds || s.recipes.none { it.id == id && it.isCustom } }
+              recipes = shared + rest,
+              openedRecipeId = s.openedRecipeId?.takeIf { it in stillThere }
             )
           }
         }
@@ -2649,9 +2678,13 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
           for (id in oldCustom.keys - newCustom.keys) db.deleteRecipe(id)
           alsoSave()
         }
+        for (id in oldCustom.keys - newCustom.keys) deleteRecipePhotoFile(oldCustom.getValue(id).imageUrl)
       }
     }
   }
+
+  /** Shows a short message at the bottom (used by screens for their own notices). */
+  fun showNotice(message: String) = emitToast(message)
 
   private fun emitToast(message: String) {
     _snackbarEvents.tryEmit(SnackbarMessage(text = message))
