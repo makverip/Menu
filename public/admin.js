@@ -31,8 +31,7 @@
   async function run(fn) {
     try {
       setStatus('…');
-      await fn();
-      setStatus('Готово');
+      if ((await fn()) !== 'keep') setStatus('Готово');
     } catch (e) {
       setStatus(e.message, true);
     }
@@ -44,16 +43,53 @@
     new_recipe: 'Новий рецепт',
     barcode: 'Штрихкод',
     other: 'Інше',
+    recipe_submission: 'Рецепт для всіх',
   };
 
+  const UNIT = { g: 'г', kg: 'кг', ml: 'мл', l: 'л', pcs: 'шт', tbsp: 'ст. л.', tsp: 'ч. л.', pack: 'уп', slice: 'скиб.', clove: 'зубч.' };
+
+  /** Preview of an offered recipe plus its editable JSON; the pull request takes the edited copy. */
+  function recipeBlock(s, publishing) {
+    const r = s.recipe;
+    const preview = el('div', {}, [
+      el('div', { className: 'text', textContent: `${r.titleUk}  /  ${r.titlePl}` }),
+      el('div', { className: 'meta', textContent: `${r.categoryId} · ${r.cuisineId} · ${r.timeMinutes} хв · ${r.baseServings} порц.` }),
+      el('ul', {}, r.ingredients.map((i) => el('li', { textContent: `${i.nameUk} / ${i.namePl} — ${i.quantity} ${UNIT[i.unitCode] || i.unitCode} (${i.ingredientId})` }))),
+      el('ol', {}, r.stepsUk.map((step, n) => el('li', { textContent: `${step}${r.stepsPl[n] && r.stepsPl[n] !== step ? `  /  ${r.stepsPl[n]}` : ''}` }))),
+    ]);
+    const editor = el('textarea', { className: 'json', rows: 14, spellcheck: false, value: JSON.stringify(r, null, 2) });
+    const hint = el('p', {
+      className: 'meta',
+      textContent: 'Перекладіть titlePl і stepsPl (або titleUk і stepsUk) перед PR. Фото додайте вже в гілці PR. ' +
+        (publishing ? '' : 'Публікація не налаштована: задайте GITHUB_CONTENT_TOKEN і GITHUB_CONTENT_REPO у Vercel.'),
+    });
+    const pr = el('button', { textContent: 'Створити PR', disabled: !publishing });
+    pr.onclick = () => run(async () => {
+      let recipe;
+      try { recipe = JSON.parse(editor.value); } catch { throw new Error('JSON рецепта не читається'); }
+      const out = await call({ action: 'createRecipePr', id: s.id, recipe });
+      setStatus(`PR створено: ${out.prUrl}`);
+      await loadSuggestions();
+      return 'keep';
+    });
+    const reject = el('button', { className: 'secondary', textContent: 'Відхилити' });
+    reject.onclick = () => run(async () => {
+      if (!confirm('Відхилити цей рецепт? Автор побачить статус «Відхилено».')) return;
+      await call({ action: 'rejectSuggestion', id: s.id });
+      await loadSuggestions();
+    });
+    return { body: [preview, editor, hint], buttons: [pr, reject] };
+  }
+
   async function loadSuggestions() {
-    const { items } = await call({ action: 'listSuggestions', limit: 100 });
+    const { items, publishing } = await call({ action: 'listSuggestions', limit: 100 });
     const box = $('suggestions');
     box.replaceChildren();
     if (!items.length) box.append(el('p', { className: 'meta', textContent: 'Немає нових пропозицій' }));
     for (const s of items) {
       const meta = [KIND[s.kind] || s.kind, s.recipeId && `рецепт ${s.recipeId}`, s.ean && `EAN ${s.ean}`, s.lang,
         new Date(s.createdAt).toLocaleString(), `пристрій ${String(s.deviceId).slice(0, 8)}`].filter(Boolean).join(' · ');
+      const offered = s.kind === 'recipe_submission' && s.recipe ? recipeBlock(s, publishing) : null;
       const done = el('button', { className: 'secondary', textContent: 'Опрацьовано' });
       done.onclick = () => run(async () => { await call({ action: 'resolveSuggestion', id: s.id }); await loadSuggestions(); });
       const block = el('button', { className: 'danger', textContent: 'Заблокувати пристрій' });
@@ -65,8 +101,8 @@
       });
       box.append(el('div', { className: 'card' }, [
         el('div', { className: 'meta', textContent: meta }),
-        el('div', { className: 'text', textContent: s.text }),
-        el('div', { className: 'row' }, [done, block]),
+        ...(offered ? offered.body : [el('div', { className: 'text', textContent: s.text })]),
+        el('div', { className: 'row' }, offered ? [...offered.buttons, block] : [done, block]),
       ]));
     }
   }

@@ -277,6 +277,28 @@ interface AppStrings {
   val deleteSharedRecipeConfirmBody: String
   val emptyMyRecipesHint: String
   val toastRecipeSaved: String
+  val offerRecipeBtn: String
+  val offerRecipeAgainBtn: String
+  val offerRecipeTitle: String
+  val offerRecipeBody: String
+  val offerRecipeConsent: String
+  val offerRecipeFixTitle: String
+  val offerRecipeFixFirst: String
+  val offerRecipeSent: String
+  val privacyLink: String
+  val problemTitle: String
+  val problemNoIngredients: String
+  val problemTooManyIngredients: String
+  fun problemNotInCatalog(names: String): String
+  val problemAmount: String
+  val problemNoSteps: String
+  val problemSteps: String
+  val problemTime: String
+  val problemServings: String
+  val submissionPending: String
+  val submissionAccepted: String
+  val submissionPublished: String
+  val submissionRejected: String
 }
 
 object UkStrings : AppStrings {
@@ -550,6 +572,28 @@ object UkStrings : AppStrings {
   override val deleteSharedRecipeConfirmBody = "Рецепт зникне на всіх телефонах вашої сім'ї."
   override val emptyMyRecipesHint = "Тут будуть ваші рецепти і рецепти вашої сім'ї."
   override val toastRecipeSaved = "Рецепт збережено"
+  override val offerRecipeBtn = "Запропонувати для всіх"
+  override val offerRecipeAgainBtn = "Запропонувати ще раз"
+  override val offerRecipeTitle = "Рецепт для всіх"
+  override val offerRecipeBody = "Назва, інгредієнти й кроки підуть на перевірку модератору. Якщо він схвалить, рецепт з'явиться в застосунку в усіх. Фото, ваше ім'я та сім'я не надсилаються."
+  override val offerRecipeConsent = "Погоджуюсь, що рецепт можуть опублікувати для всіх, відредагувати (переклад, оформлення) або відхилити"
+  override val offerRecipeFixTitle = "Що виправити перед відправкою"
+  override val offerRecipeFixFirst = "Спершу виправте рецепт"
+  override val offerRecipeSent = "Рецепт надіслано на перевірку"
+  override val privacyLink = "Які дані ми зберігаємо"
+  override val problemTitle = "Назва: від 2 до 120 символів"
+  override val problemNoIngredients = "Додайте хоча б один інгредієнт"
+  override val problemTooManyIngredients = "Не більше 40 інгредієнтів"
+  override fun problemNotInCatalog(names: String) = "Виберіть із підказок каталогу: $names"
+  override val problemAmount = "Вкажіть кількість кожного інгредієнта"
+  override val problemNoSteps = "Додайте хоча б один крок приготування"
+  override val problemSteps = "До 30 кроків, кожен від 2 до 600 символів"
+  override val problemTime = "Час приготування: від 1 до 600 хвилин"
+  override val problemServings = "Порцій: від 1 до 20"
+  override val submissionPending = "На розгляді"
+  override val submissionAccepted = "Прийнято, скоро буде в застосунку"
+  override val submissionPublished = "Додано для всіх"
+  override val submissionRejected = "Не прийнято"
 }
 
 object PlStrings : AppStrings {
@@ -823,6 +867,28 @@ object PlStrings : AppStrings {
   override val deleteSharedRecipeConfirmBody = "Przepis zniknie ze wszystkich telefonów w Twojej rodzinie."
   override val emptyMyRecipesHint = "Tu pojawią się Twoje przepisy i przepisy Twojej rodziny."
   override val toastRecipeSaved = "Przepis zapisany"
+  override val offerRecipeBtn = "Zaproponuj dla wszystkich"
+  override val offerRecipeAgainBtn = "Zaproponuj ponownie"
+  override val offerRecipeTitle = "Przepis dla wszystkich"
+  override val offerRecipeBody = "Nazwa, składniki i kroki trafią do moderatora. Jeśli je zatwierdzi, przepis pojawi się w aplikacji u wszystkich. Zdjęcie, Twoje imię ani rodzina nie są wysyłane."
+  override val offerRecipeConsent = "Zgadzam się, że przepis może zostać opublikowany dla wszystkich, zredagowany (tłumaczenie, forma) lub odrzucony"
+  override val offerRecipeFixTitle = "Co poprawić przed wysłaniem"
+  override val offerRecipeFixFirst = "Najpierw popraw przepis"
+  override val offerRecipeSent = "Przepis wysłany do sprawdzenia"
+  override val privacyLink = "Jakie dane przechowujemy"
+  override val problemTitle = "Nazwa: od 2 do 120 znaków"
+  override val problemNoIngredients = "Dodaj co najmniej jeden składnik"
+  override val problemTooManyIngredients = "Maksymalnie 40 składników"
+  override fun problemNotInCatalog(names: String) = "Wybierz z podpowiedzi katalogu: $names"
+  override val problemAmount = "Podaj ilość każdego składnika"
+  override val problemNoSteps = "Dodaj co najmniej jeden krok przygotowania"
+  override val problemSteps = "Do 30 kroków, każdy od 2 do 600 znaków"
+  override val problemTime = "Czas przygotowania: od 1 do 600 minut"
+  override val problemServings = "Porcji: od 1 do 20"
+  override val submissionPending = "W weryfikacji"
+  override val submissionAccepted = "Przyjęty, wkrótce w aplikacji"
+  override val submissionPublished = "Dodany dla wszystkich"
+  override val submissionRejected = "Nie przyjęty"
 }
 
 fun stringsFor(lang: AppLanguage): AppStrings =

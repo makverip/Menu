@@ -26,11 +26,14 @@ export function parseStored(value) {
   }
 }
 
-/** Verifies a signed envelope. Returns { deviceId, payload } or { error }. */
-export function verifyDeviceEnvelope(body, now = Date.now()) {
+/**
+ * Verifies a signed envelope. Returns { deviceId, payload } or { error }.
+ * `maxPayload` is in characters; a whole recipe offered for everyone needs more than a vote.
+ */
+export function verifyDeviceEnvelope(body, now = Date.now(), maxPayload = 4000) {
   if (!body || typeof body !== 'object') return { error: 'Missing body' };
   const { payload, publicKey, signature } = body;
-  if (typeof payload !== 'string' || payload.length > 4000) return { error: 'Invalid payload' };
+  if (typeof payload !== 'string' || payload.length > maxPayload) return { error: 'Invalid payload' };
   if (typeof publicKey !== 'string' || publicKey.length > 400) return { error: 'Invalid key' };
   if (typeof signature !== 'string' || signature.length > 200) return { error: 'Invalid signature' };
 

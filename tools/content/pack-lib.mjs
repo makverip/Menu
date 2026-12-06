@@ -1,4 +1,7 @@
 import { createHash, createPrivateKey, createPublicKey, sign, verify } from 'node:crypto';
+import { AISLES, CATEGORIES, CUISINES, ID_RX, UNITS, text, validateRecipeFields } from '../../lib/recipe-validate.js';
+
+export { AISLES, CATEGORIES, CUISINES, UNITS };
 
 /**
  * Signed content pack: the only way recipes, recipe photos and community barcodes reach phones.
@@ -11,13 +14,7 @@ import { createHash, createPrivateKey, createPublicKey, sign, verify } from 'nod
  */
 
 export const PACK_FORMAT = 1;
-export const UNITS = new Set(['g', 'kg', 'ml', 'l', 'pcs', 'tbsp', 'tsp', 'pack']);
-export const CATEGORIES = new Set(['breakfast', 'soup', 'lunch', 'snack']);
-export const CUISINES = new Set(['ukrainian', 'polish', 'italian', 'asian', 'mexican', 'mediterranean', 'georgian', 'home_classic']);
-export const AISLES = new Set(['veg_fruit', 'meat_fish', 'dairy_eggs', 'grains_bakery', 'pantry_spices', 'drinks']);
 export const MAX_PHOTO_BYTES = 700 * 1024;
-
-const ID_RX = /^[a-z0-9_]{3,60}$/;
 
 export function sha256Hex(buf) {
   return createHash('sha256').update(buf).digest('hex');
@@ -28,20 +25,6 @@ export function photoType(buf) {
   if (buf.length > 3 && buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return 'jpg';
   if (buf.length > 8 && buf.toString('hex', 0, 8) === '89504e470d0a1a0a') return 'png';
   return null;
-}
-
-function text(v, min, max, where, errors) {
-  const s = typeof v === 'string' ? v.trim() : '';
-  if (s.length < min || s.length > max) errors.push(`${where}: expected text of ${min}-${max} characters`);
-  return s;
-}
-
-function steps(v, where, errors) {
-  if (!Array.isArray(v) || v.length < 1 || v.length > 30) {
-    errors.push(`${where}: expected 1-30 steps`);
-    return [];
-  }
-  return v.map((s, i) => text(s, 2, 600, `${where}[${i}]`, errors));
 }
 
 /** Reads a photo through `readPhoto(relPath) -> Buffer` and returns its pack entry. */
@@ -68,48 +51,8 @@ function photoEntry(rel, readPhoto, where, errors, photos) {
 
 export function validateRecipe(r, i, readPhoto, errors, photos) {
   const where = `recipes[${i}]${r?.id ? ` (${r.id})` : ''}`;
-  if (!r || typeof r !== 'object') {
-    errors.push(`${where}: not an object`);
-    return null;
-  }
-  if (!ID_RX.test(String(r.id || ''))) errors.push(`${where}: id must match ${ID_RX}`);
-  if (!CATEGORIES.has(r.categoryId)) errors.push(`${where}: categoryId must be one of ${[...CATEGORIES].join(', ')}`);
-  const timeMinutes = Number(r.timeMinutes);
-  const baseServings = Number(r.baseServings);
-  if (!Number.isInteger(timeMinutes) || timeMinutes < 1 || timeMinutes > 600) errors.push(`${where}: timeMinutes 1-600`);
-  if (!Number.isInteger(baseServings) || baseServings < 1 || baseServings > 20) errors.push(`${where}: baseServings 1-20`);
-  if (!Array.isArray(r.ingredients) || r.ingredients.length < 1 || r.ingredients.length > 40) errors.push(`${where}: 1-40 ingredients`);
-  const ingredients = (r.ingredients || []).map((ing, j) => {
-    const w = `${where}.ingredients[${j}]`;
-    if (!ID_RX.test(String(ing?.ingredientId || ''))) errors.push(`${w}: ingredientId`);
-    const quantity = Number(ing?.quantity);
-    if (!(quantity > 0 && quantity < 100000)) errors.push(`${w}: quantity`);
-    if (!UNITS.has(ing?.unitCode)) errors.push(`${w}: unitCode must be one of ${[...UNITS].join(', ')}`);
-    return {
-      ingredientId: String(ing?.ingredientId || ''),
-      namePl: text(ing?.namePl, 1, 80, `${w}.namePl`, errors),
-      nameUk: text(ing?.nameUk, 1, 80, `${w}.nameUk`, errors),
-      quantity,
-      unitCode: ing?.unitCode,
-    };
-  });
-  const cuisineId = r.cuisineId ? String(r.cuisineId) : 'home_classic';
-  if (!CUISINES.has(cuisineId)) errors.push(`${where}: cuisineId must be one of ${[...CUISINES].join(', ')}`);
-  const out = {
-    id: r.id,
-    titlePl: text(r.titlePl, 2, 120, `${where}.titlePl`, errors),
-    titleUk: text(r.titleUk, 2, 120, `${where}.titleUk`, errors),
-    categoryId: r.categoryId,
-    cuisineId,
-    timeMinutes,
-    baseServings,
-    emoji: typeof r.emoji === 'string' ? r.emoji.slice(0, 8) : '',
-    ingredients,
-    stepsPl: steps(r.stepsPl, `${where}.stepsPl`, errors),
-    stepsUk: steps(r.stepsUk, `${where}.stepsUk`, errors),
-    photo: '',
-    photoCredit: '',
-  };
+  const out = validateRecipeFields(r, where, errors);
+  if (!out) return null;
   if (r.photo) {
     out.photo = photoEntry(r.photo, readPhoto, `${where}.photo`, errors, photos);
     out.photoCredit = text(r.photoCredit, 3, 200, `${where}.photoCredit (author · licence · source)`, errors);

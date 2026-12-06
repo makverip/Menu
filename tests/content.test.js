@@ -1,9 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
-import { createSuggestionsHandler, issueBody } from '../api/suggestions.js';
+import { createSuggestionsHandler } from '../api/suggestions.js';
 import { createAdminHandler } from '../api/admin.js';
 import { buildPack, signBytes, verifyBytes } from '../tools/content/pack-lib.mjs';
+import { githubContentClient } from '../lib/github-content.js';
 import { createDevice, createFakeRedis, createMockRes } from './helpers.js';
 
 const NOW = Date.UTC(2026, 10, 28, 12, 0, 0);
@@ -59,8 +60,7 @@ test('pack signature verifies and detects any change', () => {
 test('suggestions are signed, filtered, rate limited and listed for the admin', async () => {
   process.env.ADMIN_TOKEN = 'test-admin-token-0123456789abcdef';
   const redis = createFakeRedis();
-  const mirrored = [];
-  const handler = createSuggestionsHandler(() => redis, () => NOW, async (s) => mirrored.push(s));
+  const handler = createSuggestionsHandler(() => redis, () => NOW);
   const dev = createDevice();
   const send = async (payload, ip = '10.0.0.1') => {
     const res = createMockRes();
@@ -70,7 +70,7 @@ test('suggestions are signed, filtered, rate limited and listed for the admin', 
 
   const ok = await send({ kind: 'recipe_photo', recipeId: 'rec_bigos', text: 'Фото не відповідає страві', lang: 'uk' });
   assert.equal(ok.statusCode, 200);
-  assert.equal(mirrored.length, 1);
+  assert.equal((await send({ kind: 'other', text: 'x'.repeat(900), pad: 'y'.repeat(4000) })).statusCode, 400, 'text suggestions stay small');
   assert.equal((await send({ kind: 'hack', text: 'x' })).statusCode, 400);
   assert.equal((await send({ kind: 'other', text: 'see https://evil.example' })).statusCode, 422);
   for (let i = 0; i < 9; i++) await send({ kind: 'other', text: `idea ${i}` });
@@ -88,9 +88,116 @@ test('suggestions are signed, filtered, rate limited and listed for the admin', 
   delete process.env.ADMIN_TOKEN;
 });
 
-test('GitHub issue body cannot mention users or inject markup', () => {
-  const body = issueBody({ id: 's_1', kind: 'other', text: '@owner ``` <img src=x>', recipeId: '', ean: '', lang: '' });
-  assert.ok(!body.includes('@owner'));
-  assert.ok(!body.includes('<img'));
-  assert.equal(body.match(/```/g).length, 2);
+const offered = {
+  titleUk: 'Сирники бабусі',
+  categoryId: 'breakfast',
+  timeMinutes: 25,
+  baseServings: 2,
+  ingredients: [
+    { ingredientId: 'cottage_cheese', namePl: 'Twaróg', nameUk: 'Сир кисломолочний', quantity: 400, unitCode: 'g' },
+    { ingredientId: 'eggs', namePl: 'Jajka', nameUk: 'Яйця', quantity: 2, unitCode: 'pcs' },
+  ],
+  stepsUk: ['Змішати сир з яйцями.', 'Обсмажити з двох боків.'],
+};
+
+function adminCall(admin, body) {
+  return (async () => {
+    const res = createMockRes();
+    await admin({ method: 'POST', headers: { authorization: `Bearer ${process.env.ADMIN_TOKEN}` }, body }, res);
+    return res;
+  })();
+}
+
+test('a recipe offered for everyone is validated like the pack and waits for the moderator', async () => {
+  process.env.ADMIN_TOKEN = 'test-admin-token-0123456789abcdef';
+  const redis = createFakeRedis();
+  const handler = createSuggestionsHandler(() => redis, () => NOW);
+  const dev = createDevice();
+  const send = async (payload) => {
+    const res = createMockRes();
+    await handler({ method: 'POST', headers: { 'x-forwarded-for': '10.0.0.2' }, body: dev.envelope({ ts: NOW, kind: 'recipe_submission', lang: 'uk', ...payload }) }, res);
+    return res;
+  };
+  const statuses = async (ids) => {
+    const res = createMockRes();
+    await handler({ method: 'GET', headers: {}, query: { ids: ids.join(',') } }, res);
+    return res.body.statuses;
+  };
+
+  assert.equal((await send({ recipe: offered })).statusCode, 400, 'consent is required');
+  assert.equal((await send({ recipe: { ...offered, ingredients: [{ ...offered.ingredients[0], ingredientId: '' }] }, consent: true })).statusCode, 400, 'every ingredient must be a catalog product');
+  assert.equal((await send({ recipe: { ...offered, stepsUk: ['Пишіть на www.example.com'] }, consent: true })).statusCode, 422, 'no links');
+  assert.equal((await send({ recipe: { ...offered, timeMinutes: 900 }, consent: true })).statusCode, 400);
+
+  const ok = await send({ recipe: { ...offered, id: 'rec_bigos', photo: 'https://tracker.example/x.png' }, consent: true });
+  assert.equal(ok.statusCode, 200);
+  const id = ok.body.id;
+  assert.deepEqual(await statuses([id, 's_unknown_1', '../../etc']), { [id]: { status: 'pending' } });
+
+  const admin = createAdminHandler(() => redis, () => null, () => NOW);
+  const list = await adminCall(admin, { action: 'listSuggestions' });
+  const item = list.body.items.find((s) => s.id === id);
+  assert.equal(list.body.publishing, false);
+  assert.equal(item.status, 'pending');
+  assert.equal(item.text, 'Сирники бабусі');
+  assert.match(item.recipe.id, /^community_[a-z0-9_]+$/, 'the server picks the id, so a built-in recipe cannot be replaced');
+  assert.equal(item.recipe.titlePl, 'Сирники бабусі', 'one language fills the other for the moderator to translate');
+  assert.deepEqual(item.recipe.stepsPl, offered.stepsUk);
+  assert.equal(item.recipe.photo, undefined, 'users never send photos');
+
+  const noGithub = await adminCall(admin, { action: 'createRecipePr', id });
+  assert.equal(noGithub.statusCode, 503);
+
+  const prs = [];
+  const withGithub = createAdminHandler(() => redis, () => ({
+    async addRecipePullRequest(recipe, meta) { prs.push({ recipe, meta }); return { url: 'https://github.com/o/r/pull/7', branch: 'community/x' }; },
+  }), () => NOW);
+  const bad = await adminCall(withGithub, { action: 'createRecipePr', id, recipe: { ...item.recipe, categoryId: 'dessert' } });
+  assert.equal(bad.statusCode, 400, 'the moderator edit is validated too');
+  const edited = { ...item.recipe, titlePl: 'Serniczki babci', stepsPl: ['Wymieszaj twaróg z jajkami.', 'Smaż z obu stron.'] };
+  const pr = await adminCall(withGithub, { action: 'createRecipePr', id, recipe: edited });
+  assert.equal(pr.statusCode, 200);
+  assert.equal(prs.length, 1);
+  assert.equal(prs[0].recipe.titlePl, 'Serniczki babci');
+  assert.ok(!prs[0].meta.body.includes(item.deviceId), 'the pull request does not name the device');
+  assert.deepEqual(await statuses([id]), { [id]: { status: 'accepted', packRecipeId: item.recipe.id } });
+  assert.equal((await adminCall(admin, { action: 'listSuggestions' })).body.items.length, 0, 'done items leave the queue');
+
+  const second = await send({ recipe: offered, consent: true });
+  await adminCall(admin, { action: 'rejectSuggestion', id: second.body.id });
+  assert.deepEqual(await statuses([second.body.id]), { [second.body.id]: { status: 'rejected' } });
+  const third = await send({ recipe: offered, consent: true });
+  await adminCall(admin, { action: 'resolveSuggestion', id: third.body.id });
+  assert.equal((await statuses([third.body.id]))[third.body.id].status, 'rejected', 'closing an offer without a PR declines it');
+  delete process.env.ADMIN_TOKEN;
+});
+
+test('the GitHub client adds the recipe on a new branch and opens a pull request', async () => {
+  const calls = [];
+  const file = { recipes: [{ id: 'pl_zurek' }], photoOverrides: [], removedRecipeIds: [] };
+  const fetchImpl = async (url, init) => {
+    const path = url.replace('https://api.github.com/repos/o/r', '');
+    calls.push({ method: init.method, path, body: init.body ? JSON.parse(init.body) : null, auth: init.headers.Authorization });
+    const reply = (data, status = 200) => ({ ok: status < 300, status, json: async () => data });
+    if (init.method === 'GET' && path === '') return reply({ default_branch: 'main' });
+    if (init.method === 'GET' && path.startsWith('/contents/')) return reply({ sha: 'filesha', content: Buffer.from(JSON.stringify(file)).toString('base64') });
+    if (init.method === 'GET' && path.startsWith('/git/ref/')) return reply({ object: { sha: 'headsha' } });
+    if (init.method === 'POST' && path === '/git/refs') return reply({}, 201);
+    if (init.method === 'PUT') return reply({}, 200);
+    if (init.method === 'POST' && path === '/pulls') return reply({ html_url: 'https://github.com/o/r/pull/9' }, 201);
+    return reply({ message: 'unexpected' }, 500);
+  };
+  assert.equal(githubContentClient({ token: '', repo: 'o/r', fetchImpl }), null);
+  assert.equal(githubContentClient({ token: 't', repo: 'not a repo', fetchImpl }), null);
+  const gh = githubContentClient({ token: 'secret-token', repo: 'o/r', fetchImpl });
+  const out = await gh.addRecipePullRequest({ id: 'community_abc' }, { title: 'T', body: 'B' });
+  assert.equal(out.url, 'https://github.com/o/r/pull/9');
+  const put = calls.find((c) => c.method === 'PUT');
+  assert.equal(put.body.branch, 'community/community_abc');
+  assert.equal(put.body.sha, 'filesha');
+  const written = JSON.parse(Buffer.from(put.body.content, 'base64').toString('utf8'));
+  assert.deepEqual(written.recipes.map((r) => r.id), ['pl_zurek', 'community_abc']);
+  assert.deepEqual(calls.find((c) => c.path === '/git/refs').body, { ref: 'refs/heads/community/community_abc', sha: 'headsha' });
+  assert.ok(calls.every((c) => c.auth === 'Bearer secret-token'));
+  await assert.rejects(gh.addRecipePullRequest({ id: 'pl_zurek' }, { title: 'T', body: 'B' }), (e) => e.status === 409);
 });

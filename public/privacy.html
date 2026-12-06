@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Spiżarnia · конфіденційність / prywatność</title>
+  <style>
+    :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
+    body { max-width: 760px; margin: 24px auto; padding: 0 16px; line-height: 1.55; }
+    h1 { font-size: 24px; } h2 { font-size: 18px; margin-top: 28px; } h3 { font-size: 16px; margin-top: 20px; }
+    .meta { font-size: 14px; opacity: .7; }
+    hr { margin: 40px 0; border: 0; border-top: 1px solid #8884; }
+    nav a { margin-right: 12px; }
+  </style>
+</head>
+<body>
+  <h1>Spiżarnia: які дані ми зберігаємо</h1>
+  <p class="meta">Оновлено 6 грудня 2026 · <a href="#pl">Wersja polska</a></p>
+
+  <p>Застосунок працює без облікового запису: немає імені, e-mail, телефону чи пароля. Більшість даних
+  ніколи не покидає телефон.</p>
+
+  <h2>Лише на телефоні</h2>
+  <ul>
+    <li>Запаси, список покупок, історія приготування, обране.</li>
+    <li>Ваші рецепти з позначкою «Тільки я» і всі фото рецептів.</li>
+    <li>Фото чеків і штрихкодів: вони розпізнаються на самому телефоні й нікуди не надсилаються.</li>
+  </ul>
+
+  <h2>На нашому сервері</h2>
+  <p>Сервер працює на Vercel, дані зберігаються в Upstash Redis.</p>
+  <h3>Сім'я (лише якщо ви створили сім'ю або приєдналися до неї)</h3>
+  <ul>
+    <li>Запаси, список покупок і рецепти з позначкою «Моя сім'я». Фото рецептів і обране не надсилаються.</li>
+    <li>Доступ до цих даних має кожен, хто знає код сім'ї. Не діліться кодом з чужими людьми.</li>
+  </ul>
+  <h3>Пропозиції та рецепти «для всіх»</h3>
+  <ul>
+    <li>Текст пропозиції або назва, інгредієнти й кроки рецепта, мова, час і анонімний ідентифікатор телефону.</li>
+    <li>Рецепт надсилається лише після того, як ви поставите позначку згоди. Його перевіряє модератор: схвалений
+    рецепт публікується для всіх користувачів без імені автора, а модератор може його відредагувати
+    (переклад, оформлення). Відхилений рецепт видаляється з черги, телефон бачить лише статус.</li>
+  </ul>
+  <h3>Назви невідомих штрихкодів</h3>
+  <ul>
+    <li>Штрихкод, назва, кількість, одиниця, анонімний ідентифікатор телефону і час. Назва стає спільною лише
+    тоді, коли її підтвердять кілька телефонів з різних мереж.</li>
+  </ul>
+  <h3>Технічні дані</h3>
+  <ul>
+    <li><b>Анонімний ідентифікатор телефону</b> — хеш публічного ключа, створеного в Android Keystore.
+    Приватний ключ не покидає телефон. Ідентифікатор потрібен, щоб один телефон мав один голос і щоб
+    можна було заблокувати спам.</li>
+    <li><b>Мережа</b> — хеш (із сіллю) частини IP-адреси, для обмеження кількості запитів. Саму IP-адресу ми
+    не зберігаємо; хостинг (Vercel) може тимчасово вести власні технічні журнали.</li>
+  </ul>
+
+  <h2>Інші сервіси</h2>
+  <ul>
+    <li><b>Open Food Facts</b> — коли ви скануєте штрихкод, телефон надсилає туди сам штрихкод, щоб дізнатися назву продукту.</li>
+    <li><b>TheMealDB</b>, <b>Blix</b>, <b>Wikimedia Commons</b> — звідти завантажуються рецепти, акції магазинів і фото.
+    Ці сервіси бачать звичайний запит від телефону, але не отримують ваших даних із застосунку.</li>
+    <li>Реклами, аналітики й трекерів у застосунку немає.</li>
+  </ul>
+
+  <h2>Видалення</h2>
+  <ul>
+    <li>Видаліть застосунок або очистьте його дані, щоб стерти все, що зберігається на телефоні.</li>
+    <li>Щоб видалити дані сім'ї чи надіслані пропозиції з сервера, напишіть через «Запропонувати страву» → «Інше»
+    в профілі застосунку.</li>
+  </ul>
+
+  <hr>
+
+  <h1 id="pl">Spiżarnia: jakie dane przechowujemy</h1>
+  <p class="meta">Aktualizacja: 6 grudnia 2026</p>
+
+  <p>Aplikacja działa bez konta: nie ma imienia, e-maila, telefonu ani hasła. Większość danych nigdy nie
+  opuszcza telefonu.</p>
+
+  <h2>Tylko na telefonie</h2>
+  <ul>
+    <li>Zapasy, lista zakupów, historia gotowania, ulubione.</li>
+    <li>Twoje przepisy oznaczone „Tylko ja” i wszystkie zdjęcia przepisów.</li>
+    <li>Zdjęcia paragonów i kodów kreskowych: są rozpoznawane na telefonie i nigdzie nie są wysyłane.</li>
+  </ul>
+
+  <h2>Na naszym serwerze</h2>
+  <p>Serwer działa na Vercel, dane są przechowywane w Upstash Redis.</p>
+  <h3>Rodzina (tylko jeśli utworzysz rodzinę lub do niej dołączysz)</h3>
+  <ul>
+    <li>Zapasy, lista zakupów i przepisy oznaczone „Moja rodzina”. Zdjęcia przepisów i ulubione nie są wysyłane.</li>
+    <li>Dostęp do tych danych ma każdy, kto zna kod rodziny. Nie udostępniaj kodu obcym osobom.</li>
+  </ul>
+  <h3>Propozycje i przepisy „dla wszystkich”</h3>
+  <ul>
+    <li>Tekst propozycji albo nazwa, składniki i kroki przepisu, język, czas i anonimowy identyfikator telefonu.</li>
+    <li>Przepis jest wysyłany dopiero po zaznaczeniu zgody. Sprawdza go moderator: zatwierdzony przepis jest
+    publikowany dla wszystkich użytkowników bez imienia autora, a moderator może go zredagować (tłumaczenie,
+    forma). Odrzucony przepis jest usuwany z kolejki, telefon widzi tylko status.</li>
+  </ul>
+  <h3>Nazwy nieznanych kodów kreskowych</h3>
+  <ul>
+    <li>Kod kreskowy, nazwa, ilość, jednostka, anonimowy identyfikator telefonu i czas. Nazwa staje się wspólna
+    dopiero wtedy, gdy potwierdzi ją kilka telefonów z różnych sieci.</li>
+  </ul>
+  <h3>Dane techniczne</h3>
+  <ul>
+    <li><b>Anonimowy identyfikator telefonu</b> — skrót klucza publicznego utworzonego w Android Keystore.
+    Klucz prywatny nie opuszcza telefonu. Identyfikator pozwala, by jeden telefon miał jeden głos, i pomaga blokować spam.</li>
+    <li><b>Sieć</b> — skrót (z solą) części adresu IP, do limitów zapytań. Samego adresu IP nie przechowujemy;
+    hosting (Vercel) może tymczasowo prowadzić własne dzienniki techniczne.</li>
+  </ul>
+
+  <h2>Inne usługi</h2>
+  <ul>
+    <li><b>Open Food Facts</b> — po zeskanowaniu kodu telefon wysyła tam sam kod, aby poznać nazwę produktu.</li>
+    <li><b>TheMealDB</b>, <b>Blix</b>, <b>Wikimedia Commons</b> — stamtąd pobierane są przepisy, promocje sklepów i zdjęcia.
+    Te usługi widzą zwykłe zapytanie z telefonu, ale nie dostają Twoich danych z aplikacji.</li>
+    <li>W aplikacji nie ma reklam, analityki ani trackerów.</li>
+  </ul>
+
+  <h2>Usuwanie</h2>
+  <ul>
+    <li>Usuń aplikację lub wyczyść jej dane, aby skasować wszystko, co jest na telefonie.</li>
+    <li>Aby usunąć dane rodziny lub wysłane propozycje z serwera, napisz przez „Zaproponuj danie” → „Inne”
+    w profilu aplikacji.</li>
+  </ul>
+</body>
+</html>

@@ -41,6 +41,7 @@ import pl.spizarnia.app.ui.RecipeSegment
 import pl.spizarnia.app.ui.ScannerMode
 import pl.spizarnia.app.data.CommunityClient
 import pl.spizarnia.app.data.FamilyCode
+import pl.spizarnia.app.data.RecipeSubmission
 import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
@@ -752,6 +753,7 @@ fun RecipeDetailScreen(
   var showSuggestDialog by remember { mutableStateOf(false) }
   var showEditor by remember(recipe.id) { mutableStateOf(false) }
   var showDeleteConfirm by remember(recipe.id) { mutableStateOf(false) }
+  var showOfferDialog by remember(recipe.id) { mutableStateOf(false) }
 
   Box(
     modifier = Modifier
@@ -1125,6 +1127,32 @@ fun RecipeDetailScreen(
                 .padding(vertical = 6.dp)
             )
           }
+
+          val submission = state.recipeSubmissions[recipe.id]
+          val published = submission?.packRecipeId != null &&
+            state.recipes.any { it.id == submission.packRecipeId && !it.isCustom }
+          if (submission != null) {
+            SubmissionStatusChip(
+              submission = submission,
+              published = published,
+              lang = lang,
+              modifier = Modifier.align(Alignment.CenterHorizontally)
+            )
+          }
+          if (submission == null || submission.status == RecipeSubmission.STATUS_REJECTED) {
+            Text(
+              text = if (submission == null) str.offerRecipeBtn else str.offerRecipeAgainBtn,
+              fontFamily = InterFamily,
+              fontSize = 14.sp,
+              fontWeight = FontWeight.SemiBold,
+              color = SoftGreenText,
+              textDecoration = TextDecoration.Underline,
+              modifier = Modifier
+                .align(Alignment.CenterHorizontally)
+                .clickable { showOfferDialog = true }
+                .padding(vertical = 6.dp)
+            )
+          }
         } else {
           Text(
             text = str.suggestChangeCta,
@@ -1152,6 +1180,23 @@ fun RecipeDetailScreen(
         onSave = { draft, photo ->
           vm.saveCustomRecipe(draft, photo)
           showEditor = false
+        }
+      )
+    }
+
+    if (showOfferDialog) {
+      OfferRecipeDialog(
+        recipe = recipe,
+        lang = lang,
+        isSending = state.isSubmittingRecipe,
+        onDismiss = { showOfferDialog = false },
+        onEdit = {
+          showOfferDialog = false
+          showEditor = true
+        },
+        onSend = {
+          vm.offerRecipeForEveryone(recipe.id, consent = true)
+          showOfferDialog = false
         }
       )
     }

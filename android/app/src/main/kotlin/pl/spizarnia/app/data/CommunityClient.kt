@@ -8,9 +8,14 @@ import java.security.KeyPairGenerator
 import java.security.KeyStore
 import java.security.PrivateKey
 import java.security.Signature
+import java.net.URLEncoder
 import java.util.Base64
+import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.buildJsonObject
+import kotlinx.serialization.json.jsonObject
+import kotlinx.serialization.json.jsonPrimitive
 import kotlinx.serialization.json.put
 
 /**
@@ -70,6 +75,22 @@ class CommunityClient(private val baseUrl: String = LiveCatalogSync.BAKED_SERVER
     data object Failed : SendResult
   }
 
+  sealed interface SubmitResult {
+    /** [id] is what the phone asks about later to learn the moderator's decision. */
+    data class Sent(val id: String) : SubmitResult
+    data object Rejected : SubmitResult
+    data object RateLimited : SubmitResult
+    data object Failed : SubmitResult
+  }
+
+  @Serializable
+  data class SubmissionStatus(val status: String, val packRecipeId: String? = null)
+
+  @Serializable
+  private data class StatusesResponse(val statuses: Map<String, SubmissionStatus> = emptyMap())
+
+  private val json = Json { ignoreUnknownKeys = true }
+
   fun voteBarcode(ean: String, name: String, quantity: Double, unitCode: String, ingredientId: String?, aisleId: String): SendResult =
     post(
       "/api/products",
@@ -96,29 +117,81 @@ class CommunityClient(private val baseUrl: String = LiveCatalogSync.BAKED_SERVER
       }
     )
 
-  private fun post(path: String, payload: JsonObject): SendResult {
-    if (!baseUrl.startsWith("https://")) return SendResult.Failed
-    val body = DeviceIdentity.envelope(payload) ?: return SendResult.Failed
+  /**
+   * Offers a custom recipe ([recipe] from RecipeSubmissionRules.payload) for everyone. [consent] is
+   * the user's tick in the dialog; the server refuses an offer without it.
+   */
+  fun submitRecipe(recipe: JsonObject, lang: String, consent: Boolean): SubmitResult {
+    val (code, body) = exchange(
+      "/api/suggestions",
+      buildJsonObject {
+        put("kind", "recipe_submission")
+        put("recipe", recipe)
+        put("consent", consent)
+        put("lang", lang)
+        put("ts", System.currentTimeMillis())
+      }
+    ) ?: return SubmitResult.Failed
+    return when (code) {
+      200 -> body
+        ?.let { runCatching { json.parseToJsonElement(it).jsonObject["id"]?.jsonPrimitive?.content }.getOrNull() }
+        ?.let { SubmitResult.Sent(it) }
+        ?: SubmitResult.Failed
+      400, 422 -> SubmitResult.Rejected
+      429 -> SubmitResult.RateLimited
+      else -> SubmitResult.Failed
+    }
+  }
+
+  /** The moderator's decisions for these submissions, or null when the server can't be reached. */
+  fun fetchStatuses(ids: List<String>): Map<String, SubmissionStatus>? {
+    if (!baseUrl.startsWith("https://") || ids.isEmpty()) return emptyMap()
+    val query = URLEncoder.encode(ids.take(20).joinToString(","), "UTF-8")
+    return runCatching {
+      val conn = (URL("$baseUrl/api/suggestions?ids=$query").openConnection() as HttpURLConnection).apply {
+        connectTimeout = 5000
+        readTimeout = 7000
+        setRequestProperty("User-Agent", "Spizarnia-Android/1.0")
+      }
+      try {
+        if (conn.responseCode != 200) return@runCatching null
+        val text = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+        json.decodeFromString(StatusesResponse.serializer(), text).statuses
+      } finally {
+        conn.disconnect()
+      }
+    }.getOrNull()
+  }
+
+  private fun post(path: String, payload: JsonObject): SendResult =
+    when (exchange(path, payload)?.first) {
+      200 -> SendResult.Sent
+      400, 422 -> SendResult.Rejected
+      429 -> SendResult.RateLimited
+      else -> SendResult.Failed
+    }
+
+  /** Signed POST; returns the status code and, on 200, the response body. Null if it never got there. */
+  private fun exchange(path: String, payload: JsonObject): Pair<Int, String?>? {
+    if (!baseUrl.startsWith("https://")) return null
+    val body = DeviceIdentity.envelope(payload) ?: return null
     return runCatching {
       val conn = (URL(baseUrl + path).openConnection() as HttpURLConnection).apply {
         requestMethod = "POST"
         doOutput = true
         connectTimeout = 5000
-        readTimeout = 7000
+        readTimeout = 10000
         setRequestProperty("Content-Type", "application/json")
         setRequestProperty("User-Agent", "Spizarnia-Android/1.0")
       }
       try {
         conn.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
-        when (conn.responseCode) {
-          200 -> SendResult.Sent
-          400, 422 -> SendResult.Rejected
-          429 -> SendResult.RateLimited
-          else -> SendResult.Failed
-        }
+        val code = conn.responseCode
+        val text = if (code == 200) conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() } else null
+        code to text
       } finally {
         conn.disconnect()
       }
-    }.getOrDefault(SendResult.Failed)
+    }.getOrNull()
   }
 }

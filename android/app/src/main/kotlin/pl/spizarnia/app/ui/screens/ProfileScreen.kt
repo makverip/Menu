@@ -1,5 +1,6 @@
 package pl.spizarnia.app.ui.screens
 
+import androidx.compose.ui.platform.LocalUriHandler
 import android.content.Intent
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -360,6 +361,16 @@ fun ProfileScreen(
         text = str.openDataLicensesBody,
         style = MaterialTheme.typography.bodySmall,
         color = TextSecondary
+      )
+      val uriHandler = LocalUriHandler.current
+      Text(
+        text = str.privacyLink,
+        style = MaterialTheme.typography.bodySmall,
+        color = TextSecondary,
+        textDecoration = TextDecoration.Underline,
+        modifier = Modifier
+          .clickable { runCatching { uriHandler.openUri(PRIVACY_POLICY_URL) } }
+          .padding(vertical = 4.dp)
       )
     }
   }

@@ -39,6 +39,8 @@ import pl.spizarnia.app.data.FamilyRemote
 import pl.spizarnia.app.data.FamilySyncStore
 import pl.spizarnia.app.data.LiveCatalogSync
 import pl.spizarnia.app.data.OpenFoodFactsRepository
+import pl.spizarnia.app.data.RecipeSubmission
+import pl.spizarnia.app.data.RecipeSubmissionStore
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.data.SpizarniaDatabase
 import pl.spizarnia.app.ui.components.PhotoCredits
@@ -50,6 +52,7 @@ import pl.spizarnia.app.domain.ParsedPolishReceipt
 import pl.spizarnia.app.domain.PolishReceiptParser
 import pl.spizarnia.app.domain.ProductSearchEngine
 import pl.spizarnia.app.domain.RecognizedReceiptLine
+import pl.spizarnia.app.domain.RecipeSubmissionRules
 import pl.spizarnia.app.model.*
 import pl.spizarnia.app.scanner.LiteRtProduceClassifier
 import pl.spizarnia.app.scanner.OfflineBarcodeScanner
@@ -64,6 +67,8 @@ private const val KEY_SPLIT_ALLOWED_STORES = "split_allowed_stores"
 
 /** How often an open app asks the server for the family's changes. */
 private const val FAMILY_POLL_INTERVAL_MS = 60_000L
+/** How often an open app asks whether the moderator decided on recipes offered for everyone. */
+private const val SUBMISSION_CHECK_INTERVAL_MS = 30 * 60_000L
 
 /** Merge-and-retry rounds per document before giving up until the next sync. */
 private const val FAMILY_SYNC_ATTEMPTS = 4
@@ -192,7 +197,10 @@ data class KitchenUiState(
   val keepScreenOn: Boolean = true,
   val familyCode: String = "",
   val isSyncingPromos: Boolean = false,
-  val isSyncingFamily: Boolean = false
+  val isSyncingFamily: Boolean = false,
+  /** Custom recipes offered for everyone, by recipe id. */
+  val recipeSubmissions: Map<String, RecipeSubmission> = emptyMap(),
+  val isSubmittingRecipe: Boolean = false
 ) {
   val selectedStore: Store
     get() = stores.firstOrNull { it.id == selectedStoreId } ?: stores.first()
@@ -302,6 +310,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   private var cloudPushJob: Job? = null
   private var familyPollJob: Job? = null
   private val familySync = FamilySyncStore(db)
+  private val submissionStore = RecipeSubmissionStore(db)
+  private var lastSubmissionCheckAt = 0L
 
   /** One family sync round at a time: polls, pushes and joins never interleave. */
   private val familySyncMutex = Mutex()
@@ -350,6 +360,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         val shopping = withoutForeignLeafletPhotos(db.loadShopping(), promos)
         val history = db.loadHistory()
         val customProducts = db.loadUserCustomProducts()
+        val submissions = submissionStore.load().associateBy { it.recipeId }
 
         recomputeDerived(
           KitchenUiState(
@@ -366,7 +377,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
             shoppingList = shopping,
             history = history,
             keepScreenOn = keepAwake,
-            familyCode = famCode
+            familyCode = famCode,
+            recipeSubmissions = submissions
           )
         )
       }
@@ -2004,6 +2016,73 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       )
     }
     deleteRecipePhotoFile(removed.imageUrl)
+    if (recipeId in _uiState.value.recipeSubmissions) {
+      saveSubmissions(_uiState.value.recipeSubmissions - recipeId)
+    }
+  }
+
+  /**
+   * Offers a custom recipe for everyone. Only its title, ingredients and steps travel (no photo,
+   * no name, no family); it reaches other phones only if the moderator accepts it and merges it
+   * into the signed content pack.
+   */
+  fun offerRecipeForEveryone(recipeId: String, consent: Boolean) {
+    val snap = _uiState.value
+    val str = stringsFor(snap.language)
+    val recipe = snap.recipes.firstOrNull { it.id == recipeId && it.isCustom } ?: return
+    if (!consent || snap.isSubmittingRecipe) return
+    if (!RecipeSubmissionRules.check(recipe).canSend) {
+      emitToast(str.offerRecipeFixFirst)
+      return
+    }
+    _uiState.update { it.copy(isSubmittingRecipe = true) }
+    viewModelScope.launch {
+      val result = withContext(Dispatchers.IO) {
+        community.submitRecipe(RecipeSubmissionRules.payload(recipe), snap.language.code, consent = true)
+      }
+      _uiState.update { it.copy(isSubmittingRecipe = false) }
+      when (result) {
+        is CommunityClient.SubmitResult.Sent -> {
+          val entry = RecipeSubmission(recipeId = recipe.id, suggestionId = result.id, sentAt = System.currentTimeMillis())
+          saveSubmissions(_uiState.value.recipeSubmissions + (recipe.id to entry))
+          emitToast(str.offerRecipeSent)
+        }
+        CommunityClient.SubmitResult.Rejected -> emitToast(str.suggestionRejected)
+        CommunityClient.SubmitResult.RateLimited -> emitToast(str.suggestionRateLimited)
+        CommunityClient.SubmitResult.Failed -> emitToast(str.suggestionFailed)
+      }
+    }
+  }
+
+  /** Asks the server about offers still waiting; at most every [SUBMISSION_CHECK_INTERVAL_MS]. */
+  private suspend fun refreshSubmissionStatuses() {
+    val now = System.currentTimeMillis()
+    if (now - lastSubmissionCheckAt < SUBMISSION_CHECK_INTERVAL_MS) return
+    val snap = _uiState.value
+    val publishedIds = snap.recipes.asSequence().filter { !it.isCustom }.map { it.id }.toSet()
+    val waiting = snap.recipeSubmissions.values.filter {
+      it.status == RecipeSubmission.STATUS_PENDING ||
+        (it.status == RecipeSubmission.STATUS_ACCEPTED && it.packRecipeId !in publishedIds)
+    }
+    lastSubmissionCheckAt = now
+    if (waiting.isEmpty()) return
+    val remote = withContext(Dispatchers.IO) { community.fetchStatuses(waiting.map { it.suggestionId }) } ?: return
+    val current = _uiState.value.recipeSubmissions
+    var changed = false
+    val updated = current.mapValues { (_, sub) ->
+      val r = remote[sub.suggestionId] ?: return@mapValues sub
+      if (r.status == sub.status && r.packRecipeId == sub.packRecipeId) return@mapValues sub
+      changed = true
+      sub.copy(status = r.status, packRecipeId = r.packRecipeId ?: sub.packRecipeId)
+    }
+    if (changed) saveSubmissions(updated)
+  }
+
+  private fun saveSubmissions(items: Map<String, RecipeSubmission>) {
+    _uiState.update { it.copy(recipeSubmissions = items) }
+    viewModelScope.launch(Dispatchers.IO) {
+      persistMutex.withLock { submissionStore.save(_uiState.value.recipeSubmissions.values.sortedBy { it.sentAt }) }
+    }
   }
 
   /** Writes a dish photo under files/recipe_photos and returns its file:// URL (a new name each time). */
@@ -2518,6 +2597,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       uiState.first { it.isLoaded }
       while (true) {
         if (FamilyCode.isValid(_uiState.value.familyCode)) syncFamilyNow(pull = true)
+        refreshSubmissionStatuses()
         delay(FAMILY_POLL_INTERVAL_MS)
       }
     }
