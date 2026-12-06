@@ -137,20 +137,12 @@ fun ScannerScreen(
         contentDescription = str.cancelBtn,
         onClick = { vm.handleSystemBack() }
       )
-      Column(modifier = Modifier.weight(1f)) {
-        Text(
-          text = str.scannerTitle,
-          style = MaterialTheme.typography.headlineSmall,
-          color = TextPrimary
-        )
-        Text(
-          text = str.scannerOfflineSubtitle,
-          style = MaterialTheme.typography.bodySmall,
-          color = TextSecondary,
-          maxLines = 1,
-          overflow = TextOverflow.Ellipsis
-        )
-      }
+      Text(
+        text = str.scannerTitle,
+        style = MaterialTheme.typography.headlineSmall,
+        color = TextPrimary,
+        modifier = Modifier.weight(1f)
+      )
     }
 
     // Mode switcher (hidden while appending a barcode directly onto an active receipt review)
@@ -1309,7 +1301,7 @@ private fun ProduceTop3ResultSection(
   ) {
     Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
       Text(
-        text = str.photoTop3Title(result.inferenceTimeMs),
+        text = str.photoTop3Title,
         style = MaterialTheme.typography.titleLarge,
         color = TextPrimary
       )
