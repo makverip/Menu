@@ -6,6 +6,7 @@ import androidx.lifecycle.viewModelScope
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
 import kotlinx.coroutines.channels.BufferOverflow
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
@@ -15,6 +16,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
@@ -28,7 +30,12 @@ import pl.spizarnia.app.data.CommunityClient
 import pl.spizarnia.app.data.ContentPackSync
 import pl.spizarnia.app.data.EanProductResult
 import pl.spizarnia.app.data.FamilyCode
+import pl.spizarnia.app.data.FamilyMainDoc
+import pl.spizarnia.app.data.FamilyMerge
 import pl.spizarnia.app.data.FamilyNotFoundException
+import pl.spizarnia.app.data.FamilyPutOutcome
+import pl.spizarnia.app.data.FamilyRemote
+import pl.spizarnia.app.data.FamilySyncStore
 import pl.spizarnia.app.data.LiveCatalogSync
 import pl.spizarnia.app.data.OpenFoodFactsRepository
 import pl.spizarnia.app.data.SeedCatalog
@@ -51,6 +58,15 @@ private const val KEY_PROMO_FEED_FORMAT = "promo_feed_format"
 private const val PROMO_REFRESH_INTERVAL_MS = 3L * 60 * 60 * 1000
 private const val KEY_MULTI_STORE_SPLIT = "multi_store_split_enabled"
 private const val KEY_SPLIT_ALLOWED_STORES = "split_allowed_stores"
+
+/** How often an open app asks the server for the family's changes. */
+private const val FAMILY_POLL_INTERVAL_MS = 60_000L
+
+/** Merge-and-retry rounds per document before giving up until the next sync. */
+private const val FAMILY_SYNC_ATTEMPTS = 4
+
+/** Ids of recipes people write themselves (see addCustomRecipe). */
+private const val CUSTOM_RECIPE_PREFIX = "custom-"
 
 /** Long enough to skip the keystrokes of a fast typist, short enough to feel instant. */
 private const val CATALOG_SEARCH_DEBOUNCE_MS = 140L
@@ -271,6 +287,11 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   val snackbarEvents: SharedFlow<SnackbarMessage> = _snackbarEvents.asSharedFlow()
 
   private var cloudPushJob: Job? = null
+  private var familyPollJob: Job? = null
+  private val familySync = FamilySyncStore(db)
+
+  /** One family sync round at a time: polls, pushes and joins never interleave. */
+  private val familySyncMutex = Mutex()
 
   /**
    * Asks for a fresh pass over the heavy derived lists (120 recipes × 2 600 promos × 5 stores).
@@ -1953,7 +1974,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
     val steps = stepsText.lines().map { it.trim() }.filter { it.isNotEmpty() }
     val newRecipe = Recipe(
-      id = "custom-${UUID.randomUUID()}",
+      id = "$CUSTOM_RECIPE_PREFIX${UUID.randomUUID()}",
       titlePl = cleanTitle,
       titleUk = cleanTitle,
       categoryId = category.id,
@@ -2377,11 +2398,20 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   }
 
   // Family Sync (Server URL is baked into build, hidden from UI per redesign spec)
-  private fun currentCloudPayload(snap: KitchenUiState = _uiState.value) = CloudFamilyPayload(
-    pantry = snap.pantry,
-    shoppingList = snap.shoppingList,
-    customRecipes = snap.recipes.filter { it.isCustom }
-  )
+  //
+  // Every phone of a family keeps its own copy and talks to the server in rounds: fetch what changed,
+  // merge it with this phone's edits against the last copy both had seen (FamilyMerge), save the
+  // result here, then write it back only if nobody saved in between (the server's revision check).
+  // A refused write hands back the newer copy, which is merged and retried.
+
+  /** The custom recipes this phone shares with its family, in the form stored on the server. */
+  private fun familyRecipesOf(s: KitchenUiState): List<Recipe> =
+    s.recipes.filter { it.isCustom }.map { it.forFamily() }
+
+  /** Favourites are each person's own choice, so they never travel with a recipe. */
+  private fun Recipe.forFamily(): Recipe = copy(isFavorite = false, isCustom = true)
+
+  private fun familyMainOf(s: KitchenUiState) = FamilyMainDoc(s.pantry, s.shoppingList)
 
   /** Creates a new family on the server (which picks the code) and uploads this device's state. */
   fun createFamily() {
@@ -2389,11 +2419,21 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     viewModelScope.launch {
       _uiState.value = _uiState.value.copy(isSyncingFamily = true)
       val str = stringsFor(_uiState.value.language)
-      cloudClient.createFamily(LiveCatalogSync.BAKED_SERVER_URL, currentCloudPayload())
-        .onSuccess { code ->
-          withContext(Dispatchers.IO) { db.setSetting(SpizarniaDatabase.KEY_FAMILY_CODE, code) }
-          _uiState.value = _uiState.value.copy(familyCode = code, isSyncingFamily = false)
+      val uploaded = familyMainOf(_uiState.value)
+      cloudClient.createFamily(
+        LiveCatalogSync.BAKED_SERVER_URL,
+        CloudFamilyPayload(pantry = uploaded.pantry, shoppingList = uploaded.shoppingList)
+      )
+        .onSuccess { created ->
+          withContext(Dispatchers.IO) {
+            db.setSetting(SpizarniaDatabase.KEY_FAMILY_CODE, created.code)
+            familySync.clear()
+            familySync.saveMain(created.code, created.rev, uploaded)
+          }
+          _uiState.value = _uiState.value.copy(familyCode = created.code, isSyncingFamily = false)
           emitToast(str.toastFamilyCreated)
+          // Uploads this phone's recipes and anything edited while the family was being created.
+          syncFamilyNow(pull = true)
         }
         .onFailure { err ->
           _uiState.value = _uiState.value.copy(isSyncingFamily = false)
@@ -2402,7 +2442,10 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     }
   }
 
-  /** Joins an existing family. The code is only saved once the server confirms it exists. */
+  /**
+   * Joins an existing family. The code is only saved once the server confirms it exists. The
+   * family's pantry and shopping list replace this phone's; recipes from both sides are kept.
+   */
   fun joinFamilyByCode(rawCode: String) {
     val cleanCode = FamilyCode.normalize(rawCode)
     if (cleanCode == null) {
@@ -2413,24 +2456,28 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
     viewModelScope.launch {
       _uiState.value = _uiState.value.copy(isSyncingFamily = true)
-      cloudClient.pullFamilyState(LiveCatalogSync.BAKED_SERVER_URL, cleanCode)
-        .onSuccess { cloudState ->
-          withContext(Dispatchers.IO) { db.setSetting(SpizarniaDatabase.KEY_FAMILY_CODE, cleanCode) }
-          updateState(
-            syncCloud = false,
-            persistBlock = { s ->
-              db.replacePantry(s.pantry)
-              db.replaceShopping(s.shoppingList)
+      cloudClient.fetchFamily(LiveCatalogSync.BAKED_SERVER_URL, cleanCode)
+        .onSuccess { remote ->
+          val main = remote.main ?: FamilyMainDoc()
+          familySyncMutex.withLock {
+            withContext(NonCancellable) {
+              withContext(Dispatchers.IO) {
+                db.setSetting(SpizarniaDatabase.KEY_FAMILY_CODE, cleanCode)
+                familySync.clear()
+              }
+              applyFamilyState(alsoSave = { familySync.saveMain(cleanCode, remote.mainRev, main) }) { s ->
+                s.copy(
+                  familyCode = cleanCode,
+                  isSyncingFamily = false,
+                  pantry = main.pantry,
+                  shoppingList = main.shoppingList
+                )
+              }
             }
-          ) { s ->
-            s.copy(
-              familyCode = cleanCode,
-              isSyncingFamily = false,
-              pantry = cloudState.pantry,
-              shoppingList = cloudState.shoppingList
-            )
           }
           emitToast(stringsFor(_uiState.value.language).toastSyncSuccess)
+          // Merges the recipes (nothing in the base yet, so both sides' recipes stay) and uploads ours.
+          syncFamilyNow(pull = true)
         }
         .onFailure { err ->
           _uiState.value = _uiState.value.copy(isSyncingFamily = false)
@@ -2444,24 +2491,166 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     return if (err is FamilyNotFoundException) str.toastFamilyNotFound else str.toastSyncFailed
   }
 
+  /** Called by the UI while the app is on screen: fetches the family's changes now and every minute. */
+  fun onAppForeground() {
+    familyPollJob?.cancel()
+    familyPollJob = viewModelScope.launch {
+      uiState.first { it.isLoaded }
+      while (true) {
+        if (FamilyCode.isValid(_uiState.value.familyCode)) syncFamilyNow(pull = true)
+        delay(FAMILY_POLL_INTERVAL_MS)
+      }
+    }
+  }
+
+  fun onAppBackground() {
+    familyPollJob?.cancel()
+    familyPollJob = null
+  }
+
   private fun scheduleCloudPush() {
     if (!FamilyCode.isValid(_uiState.value.familyCode)) return
     cloudPushJob?.cancel()
     cloudPushJob = viewModelScope.launch {
       delay(900)
-      pushCloudStateNow()
+      syncFamilyNow(pull = false)
     }
   }
 
-  private suspend fun pushCloudStateNow() {
-    val snap = _uiState.value
-    if (!FamilyCode.isValid(snap.familyCode)) return
-    cloudClient.pushFamilyState(
-      baseUrl = LiveCatalogSync.BAKED_SERVER_URL,
-      familyCode = snap.familyCode,
-      payload = currentCloudPayload(snap)
-    )
-    // Failures are silent: data stays local and the next change retries.
+  /**
+   * One sync round for both family documents. With [pull] it first asks the server what changed;
+   * without it, it only writes this phone's edits (a refused write still brings the newer copy).
+   * Failures are silent: the data stays on the phone and the next round retries.
+   */
+  private suspend fun syncFamilyNow(pull: Boolean) {
+    familySyncMutex.withLock {
+      val code = _uiState.value.familyCode
+      if (!FamilyCode.isValid(code)) return
+      val (mainBase, recipesBase) = withContext(Dispatchers.IO) {
+        familySync.loadMain(code) to familySync.loadRecipes(code)
+      }
+      var remote: FamilyRemote? = null
+      if (pull || mainBase == null || recipesBase == null) {
+        val known = if (mainBase != null && recipesBase != null) mainBase.rev to recipesBase.rev else null
+        remote = cloudClient.fetchFamily(LiveCatalogSync.BAKED_SERVER_URL, code, known).getOrNull() ?: return
+      }
+      syncFamilyMain(code, mainBase, remote?.main?.let { remote.mainRev to it })
+      syncFamilyRecipes(code, recipesBase, remote?.recipes?.let { remote.recipesRev to it })
+    }
+  }
+
+  private suspend fun syncFamilyMain(
+    code: String,
+    startBase: FamilySyncStore.Base<FamilyMainDoc>?,
+    startRemote: Pair<Long, FamilyMainDoc>?
+  ) {
+    var base = startBase
+    var remote = startRemote
+    repeat(FAMILY_SYNC_ATTEMPTS) {
+      val incoming = remote
+      if (incoming != null && incoming.first != base?.rev) {
+        val (rev, doc) = incoming
+        val baseDoc = base?.doc ?: FamilyMainDoc()
+        withContext(NonCancellable) {
+          applyFamilyState(alsoSave = { familySync.saveMain(code, rev, doc) }) { s ->
+            s.copy(
+              pantry = FamilyMerge.mergePantry(baseDoc.pantry, s.pantry, doc.pantry),
+              shoppingList = FamilyMerge.mergeShopping(baseDoc.shoppingList, s.shoppingList, doc.shoppingList)
+            )
+          }
+        }
+        base = FamilySyncStore.Base(rev, doc)
+      }
+      remote = null
+      val current = base ?: return
+      val local = familyMainOf(_uiState.value)
+      if (FamilyMerge.sameMain(local, current.doc)) return
+      val outcome = cloudClient.putFamilyMain(LiveCatalogSync.BAKED_SERVER_URL, code, local, current.rev)
+        .getOrNull() ?: return
+      when (outcome) {
+        is FamilyPutOutcome.Saved -> {
+          withContext(NonCancellable + Dispatchers.IO) { familySync.saveMain(code, outcome.rev, local) }
+          return
+        }
+        is FamilyPutOutcome.Conflict -> remote = outcome.rev to outcome.current
+      }
+    }
+  }
+
+  private suspend fun syncFamilyRecipes(
+    code: String,
+    startBase: FamilySyncStore.Base<List<Recipe>>?,
+    startRemote: Pair<Long, List<Recipe>>?
+  ) {
+    var base = startBase
+    var remote = startRemote
+    repeat(FAMILY_SYNC_ATTEMPTS) {
+      val incoming = remote
+      if (incoming != null && incoming.first != base?.rev) {
+        val rev = incoming.first
+        // Only ids this app gives custom recipes: a family recipe can never replace a built-in one.
+        val doc = incoming.second.filter { it.id.startsWith(CUSTOM_RECIPE_PREFIX) }.map { it.forFamily() }
+        val baseDoc = base?.doc ?: emptyList()
+        withContext(NonCancellable) {
+          applyFamilyState(alsoSave = { familySync.saveRecipes(code, rev, doc) }) { s ->
+            val merged = FamilyMerge.mergeRecipes(baseDoc, familyRecipesOf(s), doc)
+            val favourite = s.recipes.filter { it.isCustom }.associate { it.id to it.isFavorite }
+            val custom = merged.map { it.copy(isCustom = true, isFavorite = favourite[it.id] ?: true) }
+            val keptIds = custom.mapTo(HashSet()) { it.id }
+            s.copy(
+              recipes = custom + s.recipes.filterNot { it.isCustom },
+              openedRecipeId = s.openedRecipeId?.takeIf { id -> id in keptIds || s.recipes.none { it.id == id && it.isCustom } }
+            )
+          }
+        }
+        base = FamilySyncStore.Base(rev, doc)
+      }
+      remote = null
+      val current = base ?: return
+      val local = familyRecipesOf(_uiState.value)
+      if (FamilyMerge.sameRecipes(local, current.doc)) return
+      val outcome = cloudClient.putFamilyRecipes(LiveCatalogSync.BAKED_SERVER_URL, code, local, current.rev)
+        .getOrNull() ?: return
+      when (outcome) {
+        is FamilyPutOutcome.Saved -> {
+          withContext(NonCancellable + Dispatchers.IO) { familySync.saveRecipes(code, outcome.rev, local) }
+          return
+        }
+        is FamilyPutOutcome.Conflict -> remote = outcome.rev to outcome.current
+      }
+    }
+  }
+
+  /**
+   * Applies a merge to the state and writes the shared lists to the database, together with
+   * [alsoSave] (the new sync base), before returning.
+   */
+  private suspend fun applyFamilyState(
+    alsoSave: () -> Unit = {},
+    transform: (KitchenUiState) -> KitchenUiState
+  ) {
+    var before: KitchenUiState
+    while (true) {
+      before = _uiState.value
+      if (_uiState.compareAndSet(before, transform(before))) break
+    }
+    derivedTrigger.tryEmit(Unit)
+    withContext(Dispatchers.IO) {
+      persistMutex.withLock {
+        val now = _uiState.value
+        val oldCustom = before.recipes.filter { it.isCustom }.associateBy { it.id }
+        val newCustom = now.recipes.filter { it.isCustom }.associateBy { it.id }
+        // The merged lists and the new sync base are saved together: if the phone dies halfway,
+        // neither is, and the next round repeats the same merge instead of counting it twice.
+        db.inTransaction {
+          db.replacePantry(now.pantry)
+          db.replaceShopping(now.shoppingList)
+          for ((id, recipe) in newCustom) if (oldCustom[id] != recipe) db.saveRecipe(recipe)
+          for (id in oldCustom.keys - newCustom.keys) db.deleteRecipe(id)
+          alsoSave()
+        }
+      }
+    }
   }
 
   private fun emitToast(message: String) {

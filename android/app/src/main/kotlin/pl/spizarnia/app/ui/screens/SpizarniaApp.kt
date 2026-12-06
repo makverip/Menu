@@ -20,6 +20,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import pl.spizarnia.app.ui.AppTab
@@ -37,6 +38,12 @@ fun SpizarniaApp(
   vm: KitchenViewModel = viewModel()
 ) {
   val state by vm.uiState.collectAsStateWithLifecycle()
+
+  // While the app is on screen, fetch the family's changes now and once a minute.
+  LifecycleStartEffect(vm) {
+    vm.onAppForeground()
+    onStopOrDispose { vm.onAppBackground() }
+  }
 
   // One toast at a time: a newer message replaces the one on screen and restarts its countdown.
   var activeToast by remember { mutableStateOf<SnackbarMessage?>(null) }

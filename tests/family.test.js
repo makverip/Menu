@@ -1,9 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
+  CAS_SCRIPT,
   CODE_ALPHABET,
   CODE_LENGTH,
+  MAX_RECIPES_BYTES,
   MAX_STATE_BYTES,
+  parseKnownRevs,
   clientIp,
   createFamilyCreateHandler,
   createFamilyHandler,
@@ -33,7 +36,8 @@ function createMockRes() {
   };
 }
 
-// Minimal in-memory stand-in for @upstash/redis get/set with NX/XX semantics.
+// Minimal in-memory stand-in for @upstash/redis: get/set with NX/XX, mget, and
+// the one Lua script the family API runs (compare-and-set of a document).
 function createFakeRedis() {
   const store = new Map();
   return {
@@ -41,11 +45,25 @@ function createFakeRedis() {
     async get(key) {
       return store.has(key) ? store.get(key) : null;
     },
+    async mget(...keys) {
+      return keys.map((k) => (store.has(k) ? store.get(k) : null));
+    },
     async set(key, value, opts = {}) {
       if (opts.nx && store.has(key)) return null;
       if (opts.xx && !store.has(key)) return null;
       store.set(key, value);
       return 'OK';
+    },
+    async eval(script, keys, args) {
+      assert.equal(script, CAS_SCRIPT);
+      const [docKey, revKey, familyKey] = keys;
+      const [json, baseRev] = args;
+      if (!store.has(familyKey)) return [-1];
+      const cur = Number(store.get(revKey) ?? 0);
+      if (baseRev !== '' && Number(baseRev) !== cur) return [0, cur, store.get(docKey) ?? ''];
+      store.set(docKey, json);
+      store.set(revKey, String(cur + 1));
+      return [1, cur + 1];
     },
   };
 }
@@ -283,4 +301,151 @@ test('returns 503 when Redis is not configured', async () => {
   const family = createFamilyHandler(() => ({ redis: null }));
   const res = await call(family, req('GET', { code: generateFamilyCode() }));
   assert.equal(res.statusCode, 503);
+});
+
+// --- Revisions and merging -------------------------------------------------
+
+async function newFamily(env, state = { pantry: [] }) {
+  const { body } = await call(env.create, req('POST', { body: { state } }));
+  return body.code;
+}
+
+test('create starts the family at revision 1', async () => {
+  const env = setup();
+  const res = await call(env.create, req('POST', { body: { state: {} } }));
+  assert.equal(res.body.rev, 1);
+  const got = await call(env.family, req('GET', { code: res.body.code }));
+  assert.equal(got.body.rev, 1);
+  assert.equal(got.body.recipesRev, 0);
+  assert.deepEqual(got.body.recipes, []);
+});
+
+test('PUT with the current baseRev succeeds and bumps the revision', async () => {
+  const env = setup();
+  const code = await newFamily(env);
+  const res = await call(env.family, req('PUT', { code, body: { state: { pantry: [{ id: 'a' }] }, baseRev: 1 } }));
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.rev, 2);
+  const got = await call(env.family, req('GET', { code }));
+  assert.equal(got.body.rev, 2);
+  assert.deepEqual(got.body.state.pantry, [{ id: 'a' }]);
+});
+
+test('PUT with a stale baseRev is refused with 409 and the current state, nothing is overwritten', async () => {
+  const env = setup();
+  const code = await newFamily(env);
+  // Phone A saves first.
+  await call(env.family, req('PUT', { code, body: { state: { pantry: [{ id: 'from-a' }] }, baseRev: 1 } }));
+  // Phone B still thinks the family is at revision 1.
+  const res = await call(env.family, req('PUT', { code, body: { state: { pantry: [{ id: 'from-b' }] }, baseRev: 1 } }));
+  assert.equal(res.statusCode, 409);
+  assert.equal(res.body.rev, 2);
+  assert.deepEqual(res.body.state.pantry, [{ id: 'from-a' }]);
+  const stored = JSON.parse(env.redis.store.get(`kitchen_family:${code}`));
+  assert.deepEqual(stored.pantry, [{ id: 'from-a' }]);
+  // B merges and retries against revision 2.
+  const retry = await call(
+    env.family,
+    req('PUT', { code, body: { state: { pantry: [{ id: 'from-a' }, { id: 'from-b' }] }, baseRev: 2 } })
+  );
+  assert.equal(retry.statusCode, 200);
+  assert.equal(retry.body.rev, 3);
+});
+
+test('PUT without baseRev (web app, older Android builds) still overwrites and bumps the revision', async () => {
+  const env = setup();
+  const code = await newFamily(env);
+  const res = await call(env.family, req('PUT', { code, body: { state: { pantry: [{ id: 'legacy' }] } } }));
+  assert.equal(res.statusCode, 200);
+  assert.equal(res.body.rev, 2);
+});
+
+test('PUT rejects a malformed baseRev and an unknown document', async () => {
+  const env = setup();
+  const code = await newFamily(env);
+  for (const baseRev of [-1, 1.5, 'x', {}]) {
+    const res = await call(env.family, req('PUT', { code, body: { state: {}, baseRev } }));
+    assert.equal(res.statusCode, 400, JSON.stringify(baseRev));
+  }
+  const res = await call(env.family, req('PUT', { code, body: { doc: 'secrets', state: {} } }));
+  assert.equal(res.statusCode, 400);
+});
+
+test('recipes live in their own document with their own revision', async () => {
+  const env = setup();
+  const code = await newFamily(env);
+  const recipes = [{ id: 'custom-1', titlePl: 'Zupa' }];
+  const put = await call(env.family, req('PUT', { code, body: { doc: 'recipes', state: { recipes }, baseRev: 0 } }));
+  assert.equal(put.statusCode, 200);
+  assert.equal(put.body.rev, 1);
+
+  const got = await call(env.family, req('GET', { code }));
+  assert.equal(got.body.rev, 1, 'main revision untouched');
+  assert.equal(got.body.recipesRev, 1);
+  assert.deepEqual(got.body.recipes, recipes);
+
+  const stale = await call(env.family, req('PUT', { code, body: { doc: 'recipes', state: { recipes: [] }, baseRev: 0 } }));
+  assert.equal(stale.statusCode, 409);
+  assert.deepEqual(stale.body.state.recipes, recipes);
+});
+
+test('recipes document is validated and capped separately from the pantry', async () => {
+  const env = setup();
+  const code = await newFamily(env);
+  for (const state of [undefined, {}, { recipes: 'x' }, { recipes: [{ title: 'no id' }] }]) {
+    const res = await call(env.family, req('PUT', { code, body: { doc: 'recipes', state } }));
+    assert.equal(res.statusCode, 400, JSON.stringify(state));
+  }
+  // Bigger than the pantry limit but under the recipes one: fine.
+  const roomy = { recipes: [{ id: 'r', note: 'x'.repeat(MAX_STATE_BYTES + 10) }] };
+  assert.equal((await call(env.family, req('PUT', { code, body: { doc: 'recipes', state: roomy } }))).statusCode, 200);
+  const huge = { recipes: [{ id: 'r', note: 'x'.repeat(MAX_RECIPES_BYTES) }] };
+  assert.equal((await call(env.family, req('PUT', { code, body: { doc: 'recipes', state: huge } }))).statusCode, 413);
+});
+
+test('writing recipes for a family that does not exist is refused', async () => {
+  const env = setup();
+  const res = await call(
+    env.family,
+    req('PUT', { code: generateFamilyCode(), body: { doc: 'recipes', state: { recipes: [] } } })
+  );
+  assert.equal(res.statusCode, 404);
+  assert.equal(env.redis.store.size, 0);
+});
+
+test('families saved by older apps offer their customRecipes until the recipes document exists', async () => {
+  const env = setup();
+  const code = await newFamily(env, { pantry: [], customRecipes: [{ id: 'custom-old' }] });
+  const got = await call(env.family, req('GET', { code }));
+  assert.equal(got.body.recipesRev, 0);
+  assert.deepEqual(got.body.recipes, [{ id: 'custom-old' }]);
+});
+
+test('a poll with known revisions skips unchanged documents', async () => {
+  const env = setup();
+  const code = await newFamily(env);
+  const same = await call(env.family, req('GET', { code, headers: { 'x-family-revs': '1,0' } }));
+  assert.equal(same.statusCode, 200);
+  assert.equal(same.body.stateUnchanged, true);
+  assert.equal(same.body.recipesUnchanged, true);
+  assert.equal(same.body.state, undefined);
+
+  await call(env.family, req('PUT', { code, body: { doc: 'recipes', state: { recipes: [{ id: 'r1' }] }, baseRev: 0 } }));
+  const changed = await call(env.family, req('GET', { code, headers: { 'x-family-revs': '1,0' } }));
+  assert.equal(changed.body.stateUnchanged, true);
+  assert.equal(changed.body.state, undefined);
+  assert.deepEqual(changed.body.recipes, [{ id: 'r1' }]);
+  assert.equal(changed.body.recipesRev, 1);
+
+  // A malformed header is ignored: full response.
+  const bad = await call(env.family, req('GET', { code, headers: { 'x-family-revs': 'x' } }));
+  assert.ok(bad.body.state);
+});
+
+test('parseKnownRevs accepts only "<main>,<recipes>"', () => {
+  assert.deepEqual(parseKnownRevs('5,3'), { main: 5, recipes: 3 });
+  assert.deepEqual(parseKnownRevs(' 0 , 0 '), { main: 0, recipes: 0 });
+  assert.equal(parseKnownRevs('5'), null);
+  assert.equal(parseKnownRevs('5,-1'), null);
+  assert.equal(parseKnownRevs(undefined), null);
 });

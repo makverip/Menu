@@ -342,6 +342,19 @@ class SpizarniaDatabase(context: Context) :
     return list
   }
 
+  /** Runs [block] in one transaction; the replace/save calls inside join it, so all land or none. */
+  fun <T> inTransaction(block: () -> T): T {
+    val db = writableDatabase
+    db.beginTransaction()
+    try {
+      val result = block()
+      db.setTransactionSuccessful()
+      return result
+    } finally {
+      db.endTransaction()
+    }
+  }
+
   fun replacePantry(items: List<PantryItem>) {
     val db = writableDatabase
     db.beginTransaction()
