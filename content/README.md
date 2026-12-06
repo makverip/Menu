@@ -12,6 +12,14 @@
 2. Відкрийте pull request: GitHub Actions перевірить формат (`node tools/content/build-pack.mjs --check`), секрети при цьому не використовуються.
 3. Після злиття в `main` workflow **Content pack** збере, підпише й опублікує пакет. Телефони підхоплять його протягом ~6 годин після запуску застосунку.
 
+### Де лежить пакет
+
+Пакет підписується лише в GitHub Actions: приватний ключ ніколи не потрапляє у Vercel. Workflow кладе готові файли
+в гілку `content-pack` (один коміт, без історії), а Vercel віддає їх за адресою `https://<домен>/content/…`
+(`api/content.js`, кеш CDN: пакет — 10 хв, фото — назавжди, бо назва = SHA-256). Поки репозиторій публічний,
+той самий пакет іде ще й на GitHub Pages. Застосунок пробує спершу Vercel, потім GitHub Pages; старі версії —
+навпаки, тож після закриття репозиторію вони теж перейдуть на Vercel.
+
 `recipes.json` описує **повний стан** змін (не різницю): якщо прибрати запис, зміна зникне з телефонів.
 
 ```json
@@ -80,11 +88,20 @@
 | GitHub → Settings → Secrets → Actions | `CONTENT_SIGNING_KEY` | вміст приватного ключа (PEM) |
 | GitHub → Settings → Secrets → Actions | `ADMIN_TOKEN` | той самий токен, що у Vercel |
 | GitHub → Settings → Variables → Actions | `PRODUCTS_EXPORT_URL` | `https://<ваш-домен-vercel>/api/products?export=1` |
-| GitHub → Settings → Pages | Source | **GitHub Actions** |
+| GitHub → Settings → Pages | Source | **GitHub Actions** (поки репозиторій публічний) |
 | Vercel → Environment Variables | `ADMIN_TOKEN` | випадковий рядок ≥ 24 символів |
 | Vercel → Environment Variables | `NETWORK_SALT` | випадковий рядок (необов'язково) |
-| Vercel → Environment Variables | `GITHUB_CONTENT_TOKEN` | fine-grained токен лише на цей репозиторій: Contents і Pull requests — Read and write (для «Створити PR») |
+| Vercel → Environment Variables | `GITHUB_CONTENT_TOKEN` | fine-grained токен лише на цей репозиторій: Contents і Pull requests — Read and write (для `/content` і «Створити PR») |
 | Vercel → Environment Variables | `GITHUB_CONTENT_REPO` | `власник/репозиторій`, напр. `makverip/Menu` |
+
+### Як зробити репозиторій приватним
+
+1. Задайте у Vercel `GITHUB_CONTENT_REPO` і `GITHUB_CONTENT_TOKEN` та задеплойте `main`.
+2. Запустіть workflow **Content pack** вручну (Actions → Content pack → Run workflow), щоб з'явилася гілка `content-pack`.
+3. Перевірте, що `https://<домен>/content/pack.json` відкривається.
+4. GitHub → Settings → General → Danger Zone → **Change visibility → Private**.
+5. GitHub → Settings → Secrets and variables → Actions → Variables: `PUBLISH_TO_PAGES` = `false`
+   (на безкоштовному плані GitHub Pages для приватних репозиторіїв недоступні).
 
 Ключ підпису створюють один раз: `node tools/content/keygen.mjs <шлях-поза-репозиторієм>.pem`.
 Приватний ключ **ніколи** не комітьте. Якщо він загубиться, створіть новий, а новий публічний ключ

@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
 import { createSuggestionsHandler } from '../api/suggestions.js';
 import { createAdminHandler } from '../api/admin.js';
+import { createContentHandler } from '../api/content.js';
 import { buildPack, signBytes, verifyBytes } from '../tools/content/pack-lib.mjs';
 import { githubContentClient } from '../lib/github-content.js';
 import { createDevice, createFakeRedis, createMockRes } from './helpers.js';
@@ -200,4 +201,44 @@ test('the GitHub client adds the recipe on a new branch and opens a pull request
   assert.deepEqual(calls.find((c) => c.path === '/git/refs').body, { ref: 'refs/heads/community/community_abc', sha: 'headsha' });
   assert.ok(calls.every((c) => c.auth === 'Bearer secret-token'));
   await assert.rejects(gh.addRecipePullRequest({ id: 'pl_zurek' }, { title: 'T', body: 'B' }), (e) => e.status === 409);
+});
+
+test('/content relays the signed pack from the content-pack branch and lets the CDN cache it', async () => {
+  const seen = [];
+  const files = { 'pack.json': '{"format":1}', 'pack.json.sig': 'c2ln' };
+  const fetchImpl = async (url, init) => {
+    seen.push({ url, auth: init.headers.Authorization, accept: init.headers.Accept });
+    const path = decodeURIComponent(new URL(url).pathname.replace('/repos/o/r/contents/', ''));
+    if (!(path in files)) return { ok: false, status: 404, arrayBuffer: async () => new ArrayBuffer(0) };
+    return { ok: true, status: 200, arrayBuffer: async () => new TextEncoder().encode(files[path]).buffer };
+  };
+  const handler = createContentHandler(fetchImpl, { GITHUB_CONTENT_REPO: 'o/r', GITHUB_CONTENT_TOKEN: 'tok' });
+  const get = async (path, method = 'GET') => {
+    const res = createMockRes();
+    res.sent = null;
+    res.end = function (b) { this.sent = b; return this; };
+    await handler({ method, query: { path } }, res);
+    return res;
+  };
+
+  const pack = await get('pack.json');
+  assert.equal(pack.statusCode, 200);
+  assert.equal(pack.sent.toString(), '{"format":1}');
+  assert.equal(pack.headers['Content-Type'], 'application/json');
+  assert.match(pack.headers['Cache-Control'], /s-maxage=600/);
+  assert.equal(seen[0].url, 'https://api.github.com/repos/o/r/contents/pack.json?ref=content-pack');
+  assert.equal(seen[0].auth, 'Bearer tok');
+  assert.equal(seen[0].accept, 'application/vnd.github.raw');
+
+  assert.equal((await get('pack.json.sig')).headers['Content-Type'], 'text/plain; charset=utf-8');
+  assert.equal((await get(`photos/${'a'.repeat(64)}.webp`)).statusCode, 404, 'missing on the branch');
+  const before = seen.length;
+  for (const bad of ['../secrets', 'content/recipes.json', 'photos/x.webp', 'pack.json?x', `photos/${'a'.repeat(64)}.svg`]) {
+    assert.equal((await get(bad)).statusCode, 404, bad);
+  }
+  assert.equal(seen.length, before, 'only pack files are ever requested from GitHub');
+  assert.equal((await get('pack.json', 'POST')).statusCode, 405);
+  const unconfigured = createMockRes();
+  await createContentHandler(fetchImpl, {})({ method: 'GET', query: { path: 'pack.json' } }, unconfigured);
+  assert.equal(unconfigured.statusCode, 503);
 });

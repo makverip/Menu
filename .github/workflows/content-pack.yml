@@ -1,13 +1,16 @@
 name: Content pack
 
 # Recipes, recipe photos and community barcodes reach the app only through this workflow:
-# pull requests are validated without any secrets; main is built, signed and published to GitHub Pages.
+# pull requests are validated without any secrets; main is built and signed here (the signing key
+# stays in GitHub) and published to the `content-pack` branch, which Vercel serves at /content
+# (api/content.js), and, while the repository is public, to GitHub Pages as well.
+# After making the repository private, set the Actions variable PUBLISH_TO_PAGES to "false".
 on:
   push:
     branches: [main]
-    paths: ['content/**', 'tools/content/**', '.github/workflows/content-pack.yml']
+    paths: ['content/**', 'tools/content/**', 'lib/recipe-validate.js', '.github/workflows/content-pack.yml']
   pull_request:
-    paths: ['content/**', 'tools/content/**']
+    paths: ['content/**', 'tools/content/**', 'lib/recipe-validate.js']
   schedule:
     - cron: '17 3 * * *' # daily: picks up barcodes that reached consensus
   workflow_dispatch:
@@ -34,7 +37,7 @@ jobs:
     if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
-      contents: read
+      contents: write # push the signed pack to the content-pack branch
       pages: write
       id-token: write
     environment:
@@ -51,9 +54,24 @@ jobs:
           CONTENT_SIGNING_KEY: ${{ secrets.CONTENT_SIGNING_KEY }}
           ADMIN_TOKEN: ${{ secrets.ADMIN_TOKEN }}
           PRODUCTS_EXPORT_URL: ${{ vars.PRODUCTS_EXPORT_URL }}
-      - uses: actions/configure-pages@v5
-      - uses: actions/upload-pages-artifact@v3
+      - name: Publish to the content-pack branch (served by Vercel at /content)
+        working-directory: dist/content
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          git init -q -b content-pack
+          git add -A
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -q -m "Content pack from ${GITHUB_SHA::7}"
+          # One commit, force-pushed: the branch holds only the latest signed pack, no history.
+          git push -q -f "https://x-access-token:${GH_TOKEN}@github.com/${GITHUB_REPOSITORY}.git" content-pack
+      - if: vars.PUBLISH_TO_PAGES != 'false'
+        uses: actions/configure-pages@v5
+      - if: vars.PUBLISH_TO_PAGES != 'false'
+        uses: actions/upload-pages-artifact@v3
         with:
           path: dist/content
-      - id: deploy
+      - if: vars.PUBLISH_TO_PAGES != 'false'
+        id: deploy
         uses: actions/deploy-pages@v4
