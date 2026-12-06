@@ -20,7 +20,11 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDecoration
@@ -345,8 +349,20 @@ fun ProfileScreen(
         style = MaterialTheme.typography.titleMedium,
         color = TextPrimary
       )
+      val licenseBody = str.openDataLicensesBody
+      val linkedBody = remember(licenseBody) {
+        val linkStyle = TextLinkStyles(
+          style = SpanStyle(color = AccentGreen, textDecoration = TextDecoration.Underline)
+        )
+        buildAnnotatedString {
+          append(licenseBody)
+          for (span in DataSourceLinks.spans(licenseBody)) {
+            addLink(LinkAnnotation.Url(span.url, linkStyle), span.start, span.end)
+          }
+        }
+      }
       Text(
-        text = str.openDataLicensesBody,
+        text = linkedBody,
         style = MaterialTheme.typography.bodySmall,
         color = TextSecondary
       )
