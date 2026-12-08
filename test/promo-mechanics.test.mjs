@@ -90,3 +90,13 @@ test('plain produce and condiments still match after the head is extracted', () 
   assert.equal(id('Śliwki węgierki'), 'plum');
   assert.equal(id('Filet z piersi kurczaka Kraina Mięs'), 'chicken_fillet');
 });
+
+test('"Śmietana 30%" / "36%" / "kremówka" is whipping cream, plain śmietana stays sour cream', () => {
+  assert.equal(id('Śmietana 30% Mlekovita lub 36% Piątnica 200 g'), 'cream_30');
+  assert.equal(id('Śmietana 36 % Łaciata 500 ml'), 'cream_30');
+  assert.equal(id('Śmietana kremówka 30% Piątnica'), 'cream_30');
+  assert.equal(id('Śmietanka 30% Łaciata 200 ml'), 'cream_30');
+  assert.equal(id('Śmietana 18% Piątnica 330 g'), 'sour_cream');
+  assert.equal(id('Śmietana 12% Mlekovita 400 g'), 'sour_cream');
+  assert.equal(id('Śmietana 18% 300 g'), 'sour_cream');
+});

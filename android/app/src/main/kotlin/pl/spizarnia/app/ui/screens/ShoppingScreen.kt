@@ -777,6 +777,7 @@ private fun SwipeableShoppingRow(
       modifier = Modifier
         .fillMaxWidth()
         .offset { IntOffset(offsetX.value.roundToInt(), 0) }
+        .clip(RoundedCornerShape(12.dp))
         .background(BgPrimary)
         .pointerInput(item.id) {
           val velocityTracker = VelocityTracker()
@@ -907,24 +908,35 @@ private fun SwipeableShoppingRow(
         }
 
         if (nudge != null) {
-          Text(
-            text = str.multiBuyNudgeChip(
-              if (lang == AppLanguage.PL) nudge.badgeLabelPl else nudge.badgeLabelUk,
-              nudge.extraPacksNeeded
-            ),
-            fontFamily = InterFamily,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = SoftGreenText,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+          Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
             modifier = Modifier
               .clip(CircleShape)
               .background(SoftGreenBg)
               .border(1.dp, SoftGreenText.copy(alpha = 0.35f), CircleShape)
               .clickable { onNudge(nudge.requiredPacks) }
               .padding(horizontal = 8.dp, vertical = 3.dp)
-          )
+          ) {
+            Icon(
+              imageVector = SpizarniaIcons.Sparkle,
+              contentDescription = null,
+              tint = SoftGreenText,
+              modifier = Modifier.size(11.dp)
+            )
+            Text(
+              text = str.multiBuyNudgeChip(
+                if (lang == AppLanguage.PL) nudge.badgeLabelPl else nudge.badgeLabelUk,
+                nudge.extraPacksNeeded
+              ),
+              fontFamily = InterFamily,
+              fontSize = 11.sp,
+              fontWeight = FontWeight.SemiBold,
+              color = SoftGreenText,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis
+            )
+          }
         }
       }
 

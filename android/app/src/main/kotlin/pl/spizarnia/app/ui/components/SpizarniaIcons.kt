@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.ui.theme.AccentGreen
 import pl.spizarnia.app.ui.theme.BgPrimary
 import pl.spizarnia.app.ui.theme.LineRegular
@@ -268,6 +269,108 @@ object SpizarniaIcons {
       "M16.5 3.5l4 4L8 20H4v-4z",
       "M14 6l4 4"
     )
+  }
+
+  val Flame: ImageVector by lazy {
+    linearIcon(
+      "Flame",
+      "M12 2.5c3 2.5 5.5 6 5.5 9.5a5.5 5.5 0 1 1-11 0c0-1.8 0.7-3.2 1.6-4.3c0.2 1.8 1.1 3 2.1 2.6c0.9-0.4 0.7-1.8 0.1-3c-0.9-1.8-0.5-3.5 1.7-4.8z"
+    )
+  }
+
+  val Sparkle: ImageVector by lazy {
+    linearIcon(
+      "Sparkle",
+      "M12 2L13.2 9.2L20 12L13.2 14.8L12 22L10.8 14.8L4 12L10.8 9.2Z"
+    )
+  }
+
+  val AisleVegFruit: ImageVector by lazy {
+    linearIcon(
+      "AisleVegFruit",
+      "M12 8.5c-3.2 0-5.3 2.3-5.3 5.5c0 3.1 2.3 6 5.3 6s5.3-2.9 5.3-6c0-3.2-2.1-5.5-5.3-5.5z",
+      "M12 8.5V6",
+      "M12 6.5c1-1.3 3-1.5 3-1.5s0 2-1.3 2.8"
+    )
+  }
+
+  val AisleMeatFish: ImageVector by lazy {
+    linearIcon(
+      "AisleMeatFish",
+      "M20 12c-2 3-5.5 5-9 5c-4 0-7.5-2-9-5c1.5-3 5-5 9-5c3.5 0 7 2 9 5z",
+      "M20 12l3-3v6z",
+      "M8 11a1 1 0 1 0 0.01 0z"
+    )
+  }
+
+  val AisleDairyEggs: ImageVector by lazy {
+    linearIcon(
+      "AisleDairyEggs",
+      "M10 2.5h4v2.5h-4z",
+      "M8.5 5h7a1.5 1.5 0 0 1 1.5 1.5v12a3 3 0 0 1-3 3h-4a3 3 0 0 1-3-3v-12A1.5 1.5 0 0 1 8.5 5z",
+      "M6 14h12"
+    )
+  }
+
+  val AisleGrainsBakery: ImageVector by lazy {
+    linearIcon(
+      "AisleGrainsBakery",
+      "M4 13a8 4 0 0 1 16 0v4a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3z",
+      "M8 12l1.5-3",
+      "M12 12l1.5-3.5",
+      "M16 12l1.5-3"
+    )
+  }
+
+  val AislePantrySpices: ImageVector by lazy { PantryJar }
+
+  val AisleFrozen: ImageVector by lazy {
+    linearIcon(
+      "AisleFrozen",
+      "M12 3v18",
+      "M4.5 7.5l15 9",
+      "M19.5 7.5l-15 9"
+    )
+  }
+
+  val AisleSweetsSnacks: ImageVector by lazy {
+    linearIcon(
+      "AisleSweetsSnacks",
+      "M4 5h16v14H4z",
+      "M4 9.33h16M4 14.67h16M9.33 5v14M14.67 5v14"
+    )
+  }
+
+  val AisleDrinks: ImageVector by lazy {
+    linearIcon(
+      "AisleDrinks",
+      "M6 8h12l-1.3 11.3a1.8 1.8 0 0 1-1.8 1.7h-5.8a1.8 1.8 0 0 1-1.8-1.7z",
+      "M14 8l1.5-5.5",
+      "M14 2.5l2 1"
+    )
+  }
+
+  val AisleHousehold: ImageVector by lazy {
+    linearIcon(
+      "AisleHousehold",
+      "M9 9h6v10a2 2 0 0 1-2 2h-2a2 2 0 0 1-2-2z",
+      "M10 9V6h2V4h3v2",
+      "M17 5l2-1",
+      "M18 7h2.5",
+      "M17 9l2 1"
+    )
+  }
+
+  fun forAisle(aisle: AisleCategory): ImageVector = when (aisle) {
+    AisleCategory.VEG_FRUIT -> AisleVegFruit
+    AisleCategory.MEAT_FISH -> AisleMeatFish
+    AisleCategory.DAIRY_EGGS -> AisleDairyEggs
+    AisleCategory.GRAINS_BAKERY -> AisleGrainsBakery
+    AisleCategory.PANTRY_SPICES -> AislePantrySpices
+    AisleCategory.FROZEN -> AisleFrozen
+    AisleCategory.SWEETS_SNACKS -> AisleSweetsSnacks
+    AisleCategory.DRINKS -> AisleDrinks
+    AisleCategory.HOUSEHOLD -> AisleHousehold
   }
 }
 

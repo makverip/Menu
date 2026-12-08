@@ -28,7 +28,7 @@ class RecipeCatalogIntegrityTest {
   @Test
   fun `all built-in recipes have valid canonical ingredients, compatible units, bilingual steps, and cuisines`() {
     val recipes = SeedCatalog.defaultRecipes
-    assertTrue("Expected at least 85 curated recipes, got ${recipes.size}", recipes.size >= 85)
+    assertTrue("Expected at least 140 curated recipes, got ${recipes.size}", recipes.size >= 140)
 
     val ids = HashSet<String>()
     val byCatalogId = SeedCatalog.ingredients.associateBy { it.id }
@@ -68,8 +68,16 @@ class RecipeCatalogIntegrityTest {
         assertTrue("Cuisine ${cuisine.id} has no ${cat.id} recipe", inCat >= 1)
       }
     }
-    val spread = perCuisine.values.max() - perCuisine.values.min()
-    assertTrue("Cuisines are unbalanced: $perCuisine", spread <= 2)
+    // The world cuisines stay equally deep so the picker never has a near-empty tab. "Domowa
+    // klasyka" is deliberately the deepest: it is the everyday pantry catalog, not a tenth cuisine.
+    val worldCuisines = perCuisine.filterKeys { it != RecipeCuisine.HOME_CLASSIC }
+    val spread = worldCuisines.values.max() - worldCuisines.values.min()
+    assertTrue("World cuisines are unbalanced: $worldCuisines", spread <= 2)
+    val homeClassic = perCuisine.getValue(RecipeCuisine.HOME_CLASSIC)
+    assertTrue(
+      "Domowa klasyka ($homeClassic) must stay the deepest cuisine, max world is ${worldCuisines.values.max()}",
+      homeClassic >= worldCuisines.values.max()
+    )
     for (cat in listOf(RecipeCategory.BREAKFAST, RecipeCategory.SOUP, RecipeCategory.LUNCH_DINNER, RecipeCategory.SNACK)) {
       val cnt = recipes.count { it.category == cat }
       assertTrue("Category ${cat.id} has too few recipes ($cnt)", cnt >= 8)

@@ -64,6 +64,56 @@ object KitchenEngine {
   )
 
   /**
+   * Nobody keeps tap water, salt and pepper on a shopping list, and nobody abandons a cutlet
+   * because the pantry screen has no "Sól" row. Recipes still list them so the steps read right,
+   * but a missing one must never make a dish look un-cookable.
+   */
+  private val assumedHouseholdStaples = setOf("water", "salt", "black_pepper")
+
+  /**
+   * Cooking fats that stand in for each other for frying and sautéing. A recipe written with
+   * "olej" is perfectly cookable in butter, which is what the user actually has — refusing it was
+   * the difference between "14 missing ingredients" and a usable dinner list.
+   */
+  private val fryingFatSubstitutes: Map<String, List<String>> = mapOf(
+    "oil" to listOf("butter", "clarified_butter"),
+    "butter" to listOf("clarified_butter", "oil"),
+    "clarified_butter" to listOf("butter", "oil")
+  )
+
+  /** Above this the fat is the dish (deep-frying, pastry), not a film on the pan, and no swap applies. */
+  private const val MAX_SUBSTITUTABLE_OIL_BASE = 60.0
+  private const val MAX_SUBSTITUTABLE_BUTTER_BASE = 50.0
+
+  /** A swap is only real if there is enough of the stand-in to fry in. */
+  private const val MIN_SUBSTITUTE_FAT_BASE = 20.0
+
+  /**
+   * The cooking fat in [pantry] that can replace [ingredientId] at [neededBase], or null.
+   */
+  private fun substituteFat(
+    ingredientId: String?,
+    neededBase: Double,
+    recipe: Recipe,
+    pantry: List<PantryItem>
+  ): PantryItem? {
+    val id = ingredientId ?: return null
+    val candidates = fryingFatSubstitutes[id] ?: return null
+    val limit = when (id) {
+      "oil" -> MAX_SUBSTITUTABLE_OIL_BASE
+      else -> MAX_SUBSTITUTABLE_BUTTER_BASE
+    }
+    if (neededBase > limit) return null
+    // Butter in a dessert is a flavour, not a frying medium: no olej instead of masło in a cake.
+    if (id != "oil" && recipe.category == RecipeCategory.SNACK) return null
+    for (alt in candidates) {
+      val item = pantry.firstOrNull { it.ingredientId == alt } ?: continue
+      if (toBaseUnit(item.quantity, item.unit) >= MIN_SUBSTITUTE_FAT_BASE) return item
+    }
+    return null
+  }
+
+  /**
    * [qty] expressed in [toUnit], bridging mass and count for the ingredients in [gramsPerPiece] so
    * 500 g of bread in the pantry can answer a recipe asking for 4 kromki. Null when the two units
    * cannot be related for this ingredient.
@@ -497,6 +547,47 @@ object KitchenEngine {
       val fallbackPrice = referencePackPrice(ing.ingredientId, catalog)
 
       if (pantryItem == null || pantryItem.quantity <= 0.0) {
+        // Water, salt and pepper are assumed present in every kitchen.
+        if (ing.ingredientId in assumedHouseholdStaples) {
+          coverageSum += 1.0
+          matchedCount++
+          details.add(
+            IngredientEval(
+              recipeIngredient = ing,
+              neededQty = neededQty,
+              pantryItem = null,
+              haveQty = neededQty,
+              haveUnit = needUnit,
+              missingQty = 0.0,
+              willRemainQty = 0.0,
+              status = IngredientStatus.ENOUGH_APPROX,
+              bestPromo = promo
+            )
+          )
+          continue
+        }
+
+        // Frying fat the recipe asks for, satisfied by whichever one is actually in the pantry.
+        val fat = substituteFat(ing.ingredientId, toBaseUnit(neededQty, needUnit), recipe, pantry)
+        if (fat != null) {
+          coverageSum += 1.0
+          matchedCount++
+          details.add(
+            IngredientEval(
+              recipeIngredient = ing,
+              neededQty = neededQty,
+              pantryItem = fat,
+              haveQty = fat.quantity,
+              haveUnit = fat.unit,
+              missingQty = 0.0,
+              willRemainQty = fat.quantity,
+              status = IngredientStatus.ENOUGH_APPROX,
+              bestPromo = promo
+            )
+          )
+          continue
+        }
+
         missingCount++
         if (promo != null) {
           promoMatchCount++

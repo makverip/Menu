@@ -29,7 +29,10 @@ data class EanProductResult(
   val aisleId: String,
   val fromOpenFoodFacts: Boolean,
   /** Open Food Facts front photo, cached per EAN so it shows offline once fetched. */
-  val imageUrl: String = ""
+  val imageUrl: String = "",
+  /** Community products only: label text other users read off the pack. */
+  val ingredients: String = "",
+  val nutrition: pl.spizarnia.app.domain.NutritionFacts? = null
 ) {
   val unit: UnitCode get() = UnitCode.fromAny(unitCode)
   val aisle: AisleCategory get() = AisleCategory.fromId(aisleId)
@@ -234,11 +237,16 @@ class OpenFoodFactsRepository(
     quantity: Double,
     unitCode: String,
     ingredientId: String?,
-    aisleId: String
+    aisleId: String,
+    label: pl.spizarnia.app.domain.ProductLabel? = null
   ): CommunityClient.SendResult {
     val clean = normalizeBarcode(ean)
     if (clean.length < 8 || name.isBlank()) return CommunityClient.SendResult.Rejected
-    return CommunityClient(communityBaseUrl).voteBarcode(clean, name, quantity, unitCode, ingredientId, aisleId)
+    return CommunityClient(communityBaseUrl).voteBarcode(
+      clean, name, quantity, unitCode, ingredientId, aisleId,
+      ingredients = label?.ingredients.orEmpty(),
+      nutrition = label?.nutrition?.takeIf { it.isUseful }?.toJson()
+    )
   }
 
   private fun withCanonical(p: EanProductResult): EanProductResult {
@@ -269,7 +277,15 @@ class OpenFoodFactsRepository(
         quantity = str("quantity").toDoubleOrNull()?.takeIf { it > 0.0 } ?: 1.0,
         unitCode = str("unit").ifBlank { UnitCode.PCS.id },
         aisleId = canonical?.aisle?.id ?: str("aisleId").ifBlank { AisleCategory.PANTRY_SPICES.id },
-        fromOpenFoodFacts = false
+        fromOpenFoodFacts = false,
+        ingredients = str("ingredients"),
+        nutrition = p["nutrition"]?.jsonObject?.let { n ->
+          fun num(k: String) = n[k]?.jsonPrimitive?.contentOrNull?.toDoubleOrNull()
+          pl.spizarnia.app.domain.NutritionFacts(
+            kcal = num("kcal"), fat = num("fat"), saturated = num("saturated"), carbs = num("carbs"),
+            sugars = num("sugars"), fiber = num("fiber"), protein = num("protein"), salt = num("salt")
+          ).takeIf { it.isUseful }
+        }
       )
     } finally {
       conn.disconnect()

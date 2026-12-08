@@ -8,6 +8,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import pl.spizarnia.app.model.PromoMechanicType
+import pl.spizarnia.app.model.StorePromo
 
 class CatalogAndPromoSyncTest {
 
@@ -55,6 +56,136 @@ class CatalogAndPromoSyncTest {
       }
       """.trimIndent()
     ).jsonObject
+
+  // ── Umbrella promo deduplication ────────────────────────────────────────────────────────────
+
+  private fun oilVariant(id: String, titlePl: String, titleUk: String, imageUrl: String) = StorePromo(
+    id = id,
+    storeId = "biedronka",
+    ingredientId = "oil",
+    productTitlePl = titlePl,
+    productTitleUk = titleUk,
+    packQty = 1000.0,
+    packUnitCode = "ml",
+    promoPrice = 0.0,
+    regularPrice = 0.0,
+    discountPercent = 0,
+    validLabel = "Do 10.12",
+    imageUrl = imageUrl,
+    mechanicType = PromoMechanicType.SECOND_PERCENT_OFF,
+    minBuyQty = 2,
+    secondDiscountPercent = 90,
+    promoBadgePl = "Drugi za 1 zł",
+    promoBadgeUk = "Другий за 1 zł"
+  )
+
+  /**
+   * Blix indexes every flavour printed inside the one "WSZYSTKIE OLEJE WYBORNY, 1 L — DRUGI ZA 1 ZŁ"
+   * box as its own offer row, across two pages of active leaflets — hence two cutouts for four rows.
+   */
+  private val cutoutA = "https://imgproxy.blix.pl/product_occurrence//8e1f-aaa.jpg?size=400"
+  private val cutoutB = "https://imgproxy.blix.pl/product_occurrence//7d2c-bbb.jpg"
+  private val wybornyRows = listOf(
+    oilVariant("w1", "Olej rzepakowy Wyborny z oliwą z oliwek 1 l", "Олія · Olej rzepakowy Wyborny z oliwą", cutoutA),
+    oilVariant("w2", "Olej rzepakowy Wyborny z pestek winogron 1 l", "Олія · Olej rzepakowy Wyborny z pestek", "$cutoutA&bucket=2000"),
+    oilVariant("w3", "Olej rzepakowy z oliwą z oliwek 5% 1 l", "Олія · Olej rzepakowy z oliwą z oliwek", cutoutB),
+    oilVariant("w4", "Olej rzepakowy z pestek winogron 1 l", "Олія · Olej rzepakowy z pestek winogron", cutoutB)
+  )
+
+  @Test
+  fun `the four Olej rzepakowy Wyborny variants collapse into one promo card`() {
+    val deduped = LiveCatalogSync.deduplicateUmbrellaPromos(wybornyRows)
+    assertEquals(1, deduped.size)
+    val promo = deduped.first()
+    assertEquals("Olej rzepakowy 1 l", promo.productTitlePl)
+    assertEquals("Олія · Olej rzepakowy 1 l", promo.productTitleUk)
+    assertEquals("oil", promo.ingredientId)
+    assertEquals(PromoMechanicType.SECOND_PERCENT_OFF, promo.mechanicType)
+    assertEquals(90, promo.secondDiscountPercent)
+    assertEquals(2, promo.minBuyQty)
+  }
+
+  @Test
+  fun `genuinely different promos survive deduplication`() {
+    val others = listOf(
+      StorePromo("kuj", "biedronka", "oil", "Olej Kujawski rzepakowy 1 l", "Олія · Olej Kujawski", 1000.0, "ml", 6.99, 9.89, 29, "Do 10.12", "https://www.themealdb.com/images/ingredients/Olive%20Oil.png"),
+      // the same generic TheMealDB fallback icon must never merge two different products
+      StorePromo("milk", "biedronka", "milk", "Mleko UHT 3,2% Łaciate 1 l", "Молоко · Łaciate", 1000.0, "ml", 3.49, 3.99, 12, "Do 10.12", "https://www.themealdb.com/images/ingredients/Milk.png"),
+      StorePromo("butter", "biedronka", "butter", "Masło Ekstra Mlekovita 200 g", "Масло · Mlekovita", 200.0, "g", 4.99, 7.49, 33, "Do 10.12", "https://www.themealdb.com/images/ingredients/Milk.png")
+    )
+    val deduped = LiveCatalogSync.deduplicateUmbrellaPromos(wybornyRows + others)
+    assertEquals(4, deduped.size)
+    assertEquals(listOf("w1", "kuj", "milk", "butter"), deduped.map { it.id })
+  }
+
+  @Test
+  fun `the same leaflet cutout in two different stores is never merged`() {
+    val deduped = LiveCatalogSync.deduplicateUmbrellaPromos(
+      listOf(wybornyRows[0], wybornyRows[0].copy(id = "w1b", storeId = "lidl"))
+    )
+    assertEquals(2, deduped.size)
+  }
+
+  @Test
+  fun `the representative of a collapsed group is the priced, deepest-discount entry`() {
+    // Both rows are the same leaflet crop, so they group even though only one carries a price.
+    val unpriced = oilVariant("u", "Olej rzepakowy Wyborny z oliwą z oliwek 1 l", "Олія · x", cutoutA)
+    val priced = unpriced.copy(id = "p", productTitlePl = "Olej rzepakowy Wyborny z pestek winogron 1 l", promoPrice = 7.99, discountPercent = 25)
+    val deduped = LiveCatalogSync.deduplicateUmbrellaPromos(listOf(unpriced, priced))
+    assertEquals(1, deduped.size)
+    assertEquals("p", deduped.first().id)
+    assertEquals(7.99, deduped.first().promoPrice, 0.001)
+    assertEquals("Olej rzepakowy Wyborny 1 l", deduped.first().productTitlePl)
+  }
+
+  @Test
+  fun `deduplicateUmbrellaPromos is a no-op on short inputs`() {
+    assertTrue(LiveCatalogSync.deduplicateUmbrellaPromos(emptyList()).isEmpty())
+    assertEquals(1, LiveCatalogSync.deduplicateUmbrellaPromos(listOf(wybornyRows[0])).size)
+  }
+
+  // ── Curated Auchan leaflet defaults ─────────────────────────────────────────────────────────
+
+  @Test
+  fun `Auchan ships the full December leaflet, not a handful of pantry items`() {
+    val auchan = SeedCatalog.defaultPromos.filter { it.storeId == "auchan" }
+    assertEquals(22, auchan.size)
+    val catalogIds = SeedCatalog.ingredients.mapTo(HashSet()) { it.id }
+    for (promo in auchan) {
+      assertTrue("${promo.id} has no ingredient id", promo.ingredientId.isNotBlank())
+      assertTrue("${promo.ingredientId} is not a catalog ingredient", promo.ingredientId in catalogIds)
+      assertTrue("${promo.id} has no photo", promo.imageUrl.startsWith("https://"))
+      assertTrue("${promo.id} has no price", promo.promoPrice > 0.0)
+      assertTrue("${promo.id} is not cheaper than its regular price", promo.regularPrice > promo.promoPrice)
+    }
+    assertEquals(22, auchan.map { it.id }.distinct().size)
+    // Deduplication must not swallow any of them: 22 genuinely different products
+    assertEquals(22, LiveCatalogSync.deduplicateUmbrellaPromos(auchan).size)
+  }
+
+  @Test
+  fun `the curated Auchan deals carry their real v3 mechanics`() {
+    val byId = SeedCatalog.defaultPromos.associateBy { it.id }
+
+    val cream = requireNotNull(byId["pr_auch_cream"])
+    assertEquals(PromoMechanicType.SECOND_PERCENT_OFF, cream.mechanicType)
+    assertEquals(60, cream.secondDiscountPercent)
+    assertEquals(2, cream.minBuyQty)
+    assertEquals(3.13, cream.promoPrice, 0.001)
+
+    val tomatoes = requireNotNull(byId["pr_auch_tomatoes"])
+    assertEquals(PromoMechanicType.MULTI_BUY_PRICE, tomatoes.mechanicType)
+    assertEquals(2, tomatoes.minBuyQty)
+
+    val apples = requireNotNull(byId["pr_auch_apples"])
+    assertEquals(PromoMechanicType.SINGLE_DISCOUNT, apples.mechanicType)
+    assertEquals(48, apples.discountPercent)
+    assertEquals(1000.0, apples.packQty, 0.001)
+
+    val laundry = requireNotNull(byId["pr_auch_laundry"])
+    assertEquals("Skarbonka", laundry.loyaltyCard)
+    assertEquals("Skarbonka", laundry.validLabel)
+  }
 
   @Test
   fun `v3 feed decodes BUY_X_GET_Y_FREE promos`() {
@@ -190,6 +321,21 @@ class CatalogAndPromoSyncTest {
     // Deli counter products share the word but are never raw meat sold by the kilo
     assertEquals("", sync.resolveOffer("Schab pieczony na maśle", 7.49).ingredientId)
     assertEquals("", sync.resolveOffer("Schab wędzony w plastrach", 5.99).ingredientId)
+  }
+
+  @Test
+  fun `whipping cream printed as smietana 30 or 36 percent is cream, not sour cream`() {
+    for (name in listOf(
+      "Śmietana 30% Mlekovita lub 36% Piątnica 200 g",
+      "Śmietana 36 % Łaciata 500 ml",
+      "Śmietana kremówka 30% Piątnica",
+      "Śmietanka 30% Łaciata 200 ml"
+    )) {
+      assertEquals(name, "cream_30", sync.resolveOffer(name, 4.48).ingredientId)
+    }
+    for (name in listOf("Śmietana 18% Piątnica 330 g", "Śmietana 12% Mlekovita 400 g", "Śmietana 18% 300 g")) {
+      assertEquals(name, "sour_cream", sync.resolveOffer(name, 5.49).ingredientId)
+    }
   }
 
   @Test

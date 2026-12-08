@@ -998,11 +998,17 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     }
   }
 
+  /** OCR of one label photo (front, ingredients or nutrition table), off the main thread. */
+  suspend fun readLabelPhoto(bitmap: Bitmap): String = withContext(Dispatchers.Default) {
+    receiptOcr.recognizeLabelText(bitmap)
+  }
+
   fun confirmScannedBarcodeItem(
     ean: String,
     rawName: String,
     qty: Double,
-    unit: UnitCode
+    unit: UnitCode,
+    label: pl.spizarnia.app.domain.ProductLabel? = null
   ) {
     val cleanName = rawName.trim()
     if (cleanName.isEmpty() || qty <= 0.0) return
@@ -1044,7 +1050,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
             quantity = KitchenEngine.roundQty(qty),
             unitCode = unit.id,
             ingredientId = canonical?.id,
-            aisleId = aisleId
+            aisleId = aisleId,
+            label = label?.takeUnless { it.isEmpty }
           )
         }
       }

@@ -125,6 +125,7 @@ fun ProductCatalogScreen(
         CatalogFilterChip(
           label = str.catalogPromosFilter,
           active = state.catalogOnlyPromos,
+          leadingIcon = SpizarniaIcons.Flame,
           onClick = vm::toggleCatalogOnlyPromos
         )
       }
@@ -354,7 +355,8 @@ private fun CatalogFilterChip(
   label: String,
   active: Boolean,
   onClick: () -> Unit,
-  storeId: String? = null
+  storeId: String? = null,
+  leadingIcon: androidx.compose.ui.graphics.vector.ImageVector? = null
 ) {
   Row(
     modifier = Modifier
@@ -375,6 +377,14 @@ private fun CatalogFilterChip(
         isCircular = true
       )
     }
+    if (leadingIcon != null) {
+      Icon(
+        imageVector = leadingIcon,
+        contentDescription = null,
+        tint = if (active) OnAccentDark else AccentGreen,
+        modifier = Modifier.size(15.dp)
+      )
+    }
     Text(
       text = label,
       fontFamily = InterFamily,
@@ -393,9 +403,7 @@ private fun AisleTile(
   onClick: () -> Unit,
   modifier: Modifier = Modifier
 ) {
-  val emoji = remember(aisle) {
-    ProductVisuals.emojiFor(ProductVisuals.resolveKey(null, null, null, aisle))
-  }
+  val accent = aisleAccentColor(aisle)
   Column(
     modifier = modifier
       .height(92.dp)
@@ -406,7 +414,21 @@ private fun AisleTile(
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)
   ) {
-    Text(text = emoji, fontSize = 26.sp)
+    Box(
+      modifier = Modifier
+        .size(42.dp)
+        .clip(RoundedCornerShape(13.dp))
+        .background(accent.copy(alpha = 0.14f))
+        .border(1.dp, accent.copy(alpha = 0.35f), RoundedCornerShape(13.dp)),
+      contentAlignment = Alignment.Center
+    ) {
+      Icon(
+        imageVector = SpizarniaIcons.forAisle(aisle),
+        contentDescription = null,
+        tint = accent,
+        modifier = Modifier.size(22.dp)
+      )
+    }
     Text(
       text = aisle.title(lang),
       fontFamily = InterFamily,
@@ -674,19 +696,30 @@ private fun CatalogVariantTile(
       // "Add one more and the till honours the deal" — the whole reason multi-buys get missed.
       val minBuy = promo?.minBuyQty ?: 0
       if (promo?.isMultiBuy == true && currentPacksForNudge in 1 until minBuy) {
-        Text(
-          text = str.catalogMinBuyNudge(minBuy),
-          fontFamily = InterFamily,
-          fontSize = 11.sp,
-          fontWeight = FontWeight.SemiBold,
-          color = SoftGreenText,
-          maxLines = 1,
+        Row(
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(4.dp),
           modifier = Modifier
             .clip(CircleShape)
             .background(SoftGreenBg)
             .clickable { onNudge(minBuy) }
             .padding(horizontal = 8.dp, vertical = 3.dp)
-        )
+        ) {
+          Icon(
+            imageVector = SpizarniaIcons.Sparkle,
+            contentDescription = null,
+            tint = SoftGreenText,
+            modifier = Modifier.size(11.dp)
+          )
+          Text(
+            text = str.catalogMinBuyNudge(minBuy),
+            fontFamily = InterFamily,
+            fontSize = 11.sp,
+            fontWeight = FontWeight.SemiBold,
+            color = SoftGreenText,
+            maxLines = 1
+          )
+        }
       }
     }
   }

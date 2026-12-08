@@ -149,3 +149,26 @@ test('admin can lock, ban, block a device and export; requires the token', async
   assert.equal((await lookup(products)).found, false);
   delete process.env.ADMIN_TOKEN;
 });
+
+test('label data: sanitizers keep only sane values', () => {
+  const p = sanitizeProduct({ name: 'Jogurt', ingredients: '  Mleko,   kultury bakterii  ', nutrition: { kcal: 60, protein: 4.5, fat: 'x', carbs: 500, junk: 1 } });
+  assert.equal(p.ingredients, 'Mleko, kultury bakterii');
+  assert.deepEqual(p.nutrition, { kcal: 60, protein: 4.5 });
+  assert.equal(sanitizeProduct({ name: 'Jogurt', nutrition: { kcal: 60 } }).nutrition, undefined);
+  assert.equal(sanitizeProduct({ name: 'Jogurt', ingredients: 'ab' }).ingredients, undefined);
+});
+
+test('label data reaches everyone only when phones agree on it', async () => {
+  const redis = createFakeRedis();
+  const h = createProductsHandler(() => redis, () => NOW);
+  const label = (ing, kcal) => ({ ingredients: ing, nutrition: { kcal, protein: 3.4, fat: 3.2, carbs: 4.8 } });
+  const ing = 'Mleko pasteryzowane, kultury bakterii jogurtowych, mleko w proszku';
+  const r1 = await vote(h, createDevice(), 'Jogurt Polski 400 g', '1.1.1.1', label(ing, 61));
+  assert.equal(r1.statusCode, 200);
+  await vote(h, createDevice(), 'Jogurt Polski 400 g', '2.2.2.2', label(ing.replace('pasteryzowane', 'pasteryzowane '), 61));
+  await vote(h, createDevice(), 'Jogurt Polski 400g', '3.3.3.3', label('Wrong text entirely about something else', 99));
+  const found = await lookup(h);
+  assert.equal(found.found, true);
+  assert.equal(found.product.ingredients, ing);
+  assert.equal(found.product.nutrition.kcal, 61);
+});

@@ -325,6 +325,7 @@ private fun SwipeablePantryRow(
       modifier = Modifier
         .matchParentSize()
         .offset { IntOffset(offsetX.value.roundToInt(), 0) }
+        .clip(RoundedCornerShape(12.dp))
         .background(BgPrimary)
         .pointerInput(item.id) {
           val velocityTracker = VelocityTracker()

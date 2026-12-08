@@ -6,6 +6,12 @@
  *
  *   node tools/promos/enrich-promos.mjs --out dist/promos/promos-v3.json
  *   node tools/promos/enrich-promos.mjs --out dist/promos/promos-v3.json --no-ocr
+ *   node tools/promos/enrich-promos.mjs --auchan-pdf https://…/2617_INTERNET.pdf
+ *
+ * Auchan is a special case: Blix serves `window.offers = []` for all of its leaflets, so its offers
+ * are OCR'd off the page images — from Auchan's own leaflet PDF (auto-discovered, or given with
+ * `--auchan-pdf` / the comma-separated `AUCHAN_PDF_URLS` env var) or, failing that, from the page
+ * JPEGs Blix still lists in `window.leaflet.pages`.
  *
  * When PROMO_PUSH_URL and PROMO_ADMIN_TOKEN are set, the enriched promos are also PUT to
  * `/api/promos` so the live Redis-backed feed picks them up without waiting for its own cache TTL.
@@ -17,6 +23,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { promisify } from 'node:util';
 import {
+  deduplicateUmbrellaPromos,
   isNonFoodLeaflet,
   matchOfferToIngredient,
   normalize,
@@ -24,11 +31,25 @@ import {
   resolvePromoPackSize,
   selectGroceries,
 } from './promo-mechanics.mjs';
+import {
+  discoverActiveAuchanPdfUrls,
+  extractBlixLeafletPageUrls,
+  extractJpegsFromPdfBuffer,
+  parseAuchanPageTsv,
+} from './auchan-pdf-parser.mjs';
 
 const execFileAsync = promisify(execFile);
 
 const STORES = ['biedronka', 'lidl', 'kaufland', 'auchan', 'dino'];
-const PRIORITY_OCR_STORES = new Set(['biedronka', 'lidl', 'kaufland']);
+const PRIORITY_OCR_STORES = new Set(['biedronka', 'lidl', 'kaufland', 'auchan']);
+
+/** Below this many Blix offers, Auchan is served `window.offers = []` and the PDF is the only source. */
+const AUCHAN_BLIX_OFFER_FLOOR = 10;
+const AUCHAN_PDF_MAX_BYTES = 80 * 1024 * 1024;
+const AUCHAN_PDF_TIMEOUT_MS = 30_000;
+const AUCHAN_MAX_PAGES = 60;
+/** Bumped when `parseAuchanPageTsv` changes shape, so cached pages are re-read. */
+const AUCHAN_TSV_CACHE_PREFIX = 'auchan-tsv-v1';
 const UPCOMING_DAYS = 3;
 const MAX_LEAFLETS_PER_STORE = 15;
 const MAX_PRICE_GROSZE = 50_000;
@@ -212,6 +233,128 @@ async function runPool(items, worker, concurrency) {
   await Promise.all(Array.from({ length: Math.min(concurrency, items.length) }, take));
 }
 
+// ---------------------------------------------------------------------------
+// Auchan: the leaflet PDF and the Blix page images
+// ---------------------------------------------------------------------------
+
+async function httpGetBuffer(url, timeoutMs, maxBytes) {
+  const res = await fetch(url, {
+    headers: { 'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36' },
+    signal: AbortSignal.timeout(timeoutMs),
+  });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const declared = Number(res.headers.get('content-length') || 0);
+  if (maxBytes && declared > maxBytes) throw new Error(`too large: ${declared} bytes`);
+  const buf = Buffer.from(await res.arrayBuffer());
+  if (maxBytes && buf.length > maxBytes) throw new Error(`too large: ${buf.length} bytes`);
+  return buf;
+}
+
+/** `tesseract <page.jpg> stdout -l pol+eng --psm 11 tsv` — sparse-text mode, with word boxes. */
+async function ocrPageTsv(jpegBuffer) {
+  const tmpFile = path.join(os.tmpdir(), `auchan-page-${sha1(jpegBuffer)}.jpg`);
+  await writeFile(tmpFile, jpegBuffer);
+  try {
+    const { stdout } = await execFileAsync(
+      'tesseract',
+      [tmpFile, 'stdout', '-l', 'pol+eng', '--psm', '11', 'tsv'],
+      { maxBuffer: 32 * 1024 * 1024 }
+    );
+    return stdout;
+  } finally {
+    await rm(tmpFile, { force: true });
+  }
+}
+
+/** The page JPEGs of every live Auchan leaflet PDF, newest catalogue first. */
+async function fetchAuchanPdfPages(explicitUrls) {
+  const urls = await discoverActiveAuchanPdfUrls({ explicitUrls });
+  const pages = [];
+  for (const url of urls) {
+    try {
+      const pdf = await httpGetBuffer(url, AUCHAN_PDF_TIMEOUT_MS, AUCHAN_PDF_MAX_BYTES);
+      const jpegs = extractJpegsFromPdfBuffer(pdf);
+      console.log(`[auchan] ${url} -> ${jpegs.length} page JPEGs`);
+      for (const jpeg of jpegs) pages.push(jpeg);
+    } catch (err) {
+      console.error(`[auchan] PDF ${url} failed:`, err.message || err);
+    }
+    if (pages.length >= AUCHAN_MAX_PAGES) break;
+  }
+  return pages.slice(0, AUCHAN_MAX_PAGES);
+}
+
+/** Fallback when no PDF is reachable: the same pages as served by Blix's own leaflet viewer. */
+async function fetchAuchanBlixPages() {
+  const leaflets = await fetchLeafletsForStore('auchan');
+  const pages = [];
+  let validLabel = 'Gazetka tygodnia';
+  for (const leaflet of leaflets) {
+    const html = await httpGetText(leaflet.url, 8000);
+    if (!html) continue;
+    const parsed = extractBlixLeafletPageUrls(html);
+    if (!parsed.offersEmpty || parsed.pageUrls.length === 0) continue;
+    if (parsed.validLabel) validLabel = parsed.validLabel;
+    for (const pageUrl of parsed.pageUrls) {
+      if (pages.length >= AUCHAN_MAX_PAGES) break;
+      try {
+        pages.push(await httpGetBuffer(pageUrl, 15_000, AUCHAN_PDF_MAX_BYTES));
+      } catch (err) {
+        console.error(`[auchan] page ${pageUrl} failed:`, err.message || err);
+      }
+    }
+    if (pages.length >= AUCHAN_MAX_PAGES) break;
+  }
+  console.log(`[auchan] ${pages.length} leaflet page images from Blix`);
+  return { pages, validLabel };
+}
+
+/**
+ * Auchan promos read off page images rather than `window.offers`. The TSV of each page is cached by
+ * the hash of the JPEG itself, so a re-run of an unchanged leaflet costs no tesseract calls at all.
+ */
+async function collectAuchanPdfPromos(cache, explicitUrls) {
+  let pages = await fetchAuchanPdfPages(explicitUrls);
+  let validLabel = 'Gazetka tygodnia';
+  if (pages.length === 0) {
+    const fromBlix = await fetchAuchanBlixPages();
+    pages = fromBlix.pages;
+    validLabel = fromBlix.validLabel;
+  }
+  if (pages.length === 0) return [];
+
+  const tsvByPage = new Array(pages.length).fill('');
+  let newOcrCalls = 0;
+  await runPool(
+    pages.map((jpeg, index) => ({ jpeg, index })),
+    async ({ jpeg, index }) => {
+      const key = `${AUCHAN_TSV_CACHE_PREFIX}:${sha1(jpeg)}`;
+      if (Object.prototype.hasOwnProperty.call(cache, key)) {
+        tsvByPage[index] = cache[key];
+        return;
+      }
+      try {
+        const tsv = await ocrPageTsv(jpeg);
+        cache[key] = tsv;
+        tsvByPage[index] = tsv;
+        newOcrCalls += 1;
+      } catch (err) {
+        console.error(`[auchan] OCR of page ${index + 1} failed:`, err.message || err);
+      }
+    },
+    OCR_CONCURRENCY
+  );
+
+  const promos = tsvByPage.flatMap((tsv, index) =>
+    tsv ? parseAuchanPageTsv(tsv, { pageNumber: index + 1, validLabel }) : []
+  );
+  console.log(
+    `[auchan] ${promos.length} promos from ${pages.length} pages (${newOcrCalls} new OCR calls, ` +
+      `${pages.length - newOcrCalls} cached)`
+  );
+  return promos;
+}
+
 function formatValidLabel(offer, now) {
   const startRaw = offer.dateStart?.date;
   const endRaw = offer.dateEnd?.date;
@@ -321,10 +464,35 @@ async function main() {
   );
   const allOffers = perStore.flat();
 
+  const auchanBlixOffers = allOffers.filter((o) => o.storeId === 'auchan').length;
+  const auchanExplicitPdfs = [arg('--auchan-pdf')].filter(Boolean);
+  // An explicitly named PDF is always read; otherwise only when Blix left Auchan all but empty.
+  const auchanNeedsPdf =
+    auchanExplicitPdfs.length > 0 ||
+    !!process.env.AUCHAN_PDF_URLS ||
+    auchanBlixOffers < AUCHAN_BLIX_OFFER_FLOOR;
+  if (auchanNeedsPdf && !ocrAvailable) {
+    console.warn(
+      `[auchan] only ${auchanBlixOffers} Blix offers and no tesseract — the leaflet PDF cannot be read.`
+    );
+  }
+
   const ocrTextByItem = new Map();
+  let auchanPdfPromos = [];
   if (ocrAvailable) {
     const cache = await loadOcrCache();
     let newOcrCalls = 0;
+
+    // Blix publishes `window.offers = []` for every Auchan leaflet while still serving the page
+    // images, and Auchan's own national leaflet PDF is a stack of raw JPEGs — so for Auchan the
+    // page pixels are the only place the offers exist at all.
+    if (auchanNeedsPdf) {
+      try {
+        auchanPdfPromos = await collectAuchanPdfPromos(cache, auchanExplicitPdfs);
+      } catch (err) {
+        console.error('[auchan] PDF/page extraction failed:', err.message || err);
+      }
+    }
 
     // OCR offers with a banner image first; zero-price offers and Biedronka/Lidl/Kaufland first,
     // since those are the stores/offers most likely to be multi-buy deals worth decoding.
@@ -362,7 +530,10 @@ async function main() {
     console.log(`OCR: ${newOcrCalls} new calls, ${ocrTextByItem.size - newOcrCalls} cache hits reused`);
   }
 
-  const promos = allOffers.map((item) => buildPromo(item, ocrTextByItem.get(item) || ''));
+  const promos = deduplicateUmbrellaPromos([
+    ...allOffers.map((item) => buildPromo(item, ocrTextByItem.get(item) || '')),
+    ...auchanPdfPromos,
+  ]);
 
   const output = {
     version: 3,

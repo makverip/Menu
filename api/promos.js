@@ -1,6 +1,8 @@
 import { Redis } from '@upstash/redis';
 import { redisCredentials } from '../lib/redis-env.js';
 import {
+  canonicalPhotoForIngredient,
+  deduplicateUmbrellaPromos,
   matchOfferToIngredient,
   selectGroceries,
   normalize as normalizeOfferName,
@@ -38,6 +40,63 @@ function withV3Defaults(promo) {
     limitLabel: promo?.limitLabel || '',
   };
 }
+
+/**
+ * The 22 real deals of Auchan's December 2026 national leaflet (`2617_INTERNET.pdf`, "Do 09.12"),
+ * transcribed from its pages. Written as a compact table because every row shares the same store,
+ * label style and canonical studio photo lookup.
+ *
+ * `[idSuffix, ingredientId, titlePl, titleUk, packQty, packUnitCode, promoPrice, regularPrice,
+ *   discountPercent, extras?]`
+ */
+const AUCHAN_DECEMBER_2026_ROWS = [
+  ['cream', 'cream_30', 'Śmietana 30% Mlekovita lub 36% Piątnica 200 g', 'Вершки 30% Mlekovita / 36% Piątnica 200 г', 200, 'g', 3.13, 4.48, 30,
+    { mechanicType: 'SECOND_PERCENT_OFF', minBuyQty: 2, secondDiscountPercent: 60, promoBadgePl: 'Drugi -60%', promoBadgeUk: 'Другий -60%' }],
+  ['ribs', 'pork_ribs', 'Żeberka wieprzowe paski 1 kg', 'Свинячі реберця смужки 1 кг', 1000, 'g', 17.89, 23.98, 25],
+  ['avocado', 'avocado', 'Awokado w siatce 700 g', 'Авокадо в сітці 700 г', 700, 'g', 9.79, 12.99, 24],
+  ['apples', 'apples', 'Jabłka Red Prince polskie 1 kg', 'Яблука Red Prince польські 1 кг', 1000, 'g', 2.95, 5.75, 48],
+  ['tomatoes', 'tomatoes', 'Pomidory podłużne Roma 500 g', 'Помідори Roma 500 г', 500, 'g', 4.99, 7.98, 37,
+    { mechanicType: 'MULTI_BUY_PRICE', minBuyQty: 2, promoBadgePl: 'Przy zakupie 2 opak.', promoBadgeUk: 'При купівлі 2 упак.' }],
+  ['pomelo', 'pomelo_fruit', 'Pomelo białe 1 kg', 'Помело біле 1 кг', 1000, 'g', 5.49, 7.99, 31],
+  ['lettuce', 'lettuce', 'Sałata rzymska mini 2 szt.', 'Салат романо міні 2 шт', 2, 'pcs', 3.95, 5.98, 33],
+  ['saladmix', 'salad_mix', 'Mix sałat z rukolą lub roszponką Auchan 140 g', 'Мікс салатів з рукколою Auchan 140 г', 140, 'g', 3.99, 5.29, 25],
+  ['beetroot', 'beetroot', 'Buraki gotowane Auchan 500 g', 'Буряк варений Auchan 500 г', 500, 'g', 3.49, 4.19, 16],
+  ['sauerkraut', 'sauerkraut', 'Bio kapusta kiszona Sątyrz 450 g', 'Біо капуста квашена Sątyrz 450 г', 450, 'g', 7.99, 9.99, 20,
+    { validLabel: 'Skarbonka', loyaltyCard: 'Skarbonka' }],
+  ['pickles', 'pickles', 'Ogórki kiszone Stefanek 600 g', 'Огірки квашені Stefanek 600 г', 600, 'g', 3.74, 4.99, 25,
+    { mechanicType: 'SECOND_PERCENT_OFF', minBuyQty: 2, secondDiscountPercent: 50, promoBadgePl: 'Drugi -50%', promoBadgeUk: 'Другий -50%' }],
+  ['juice', 'juice', 'Wszystkie soki tłoczone Cymes 1 l', 'Усі соки прямого віджиму Cymes 1 л', 1000, 'ml', 4.49, 5.99, 25,
+    { mechanicType: 'SECOND_PERCENT_OFF', minBuyQty: 2, secondDiscountPercent: 50, promoBadgePl: 'Drugi -50%', promoBadgeUk: 'Другий -50%' }],
+  ['salmonfresh', 'fresh_salmon', 'Polędwica z łososia świeża 100 g', 'Філе лосося свіже 100 г', 100, 'g', 9.99, 11.99, 16],
+  ['salmonsmoked', 'smoked_salmon', 'Łosoś porcja wędzona na gorąco Auchan 100 g', 'Лосось гарячого копчення Auchan 100 г', 100, 'g', 13.99, 16.49, 15],
+  ['herring', 'herring_fish', 'Filety śledziowe litewskie Dese 700 g', 'Філе оселедця литовське Dese 700 г', 700, 'g', 19.99, 24.99, 20],
+  ['shrimp', 'shrimp_seafood', 'Krewetki parzone średnie 100 g', 'Креветки варені середні 100 г', 100, 'g', 4.99, 6.59, 24],
+  ['poppy', 'poppy_seeds', 'Mak niebieski mielony Auchan 500 g', 'Мак синій мелений Auchan 500 г', 500, 'g', 11.99, 13.49, 11],
+  ['almonds', 'almonds', 'Migdały w płatkach lub mąka migdałowa Auchan 125 g', 'Мигдаль пластівцями Auchan 125 г', 125, 'g', 7.99, 8.99, 11],
+  ['apricots', 'dried_apricots', 'Morele suszone bez pestek Auchan 250 g', 'Абрикоси сушені без кісточок Auchan 250 г', 250, 'g', 15.99, 17.99, 11],
+  ['toiletpaper', 'toilet_paper', 'Papier toaletowy rumiankowy 3-warstwowy Auchan 10 rolek', 'Туалетний папір 3-шаровий Auchan 10 рулонів', 10, 'pcs', 11.99, 13.98, 14],
+  ['papertowels', 'paper_towels', 'Ręcznik kuchenny Regina 2 rolki', 'Рушник кухонний Regina 2 рулони', 2, 'pcs', 4.89, 6.49, 25],
+  ['laundry', 'laundry_capsules', 'Kapsułki lub płyn do prania Ariel 50 szt.', 'Капсули або гель для прання Ariel 50 шт', 50, 'pcs', 59.98, 99.98, 40,
+    { validLabel: 'Skarbonka', loyaltyCard: 'Skarbonka' }],
+];
+
+const AUCHAN_DECEMBER_2026_DEALS = AUCHAN_DECEMBER_2026_ROWS.map(
+  ([idSuffix, ingredientId, productTitlePl, productTitleUk, packQty, packUnitCode, promoPrice, regularPrice, discountPercent, extras = {}]) => ({
+    id: `pr_auch_${idSuffix}`,
+    storeId: 'auchan',
+    ingredientId,
+    productTitlePl,
+    productTitleUk,
+    packQty,
+    packUnitCode,
+    promoPrice,
+    regularPrice,
+    discountPercent,
+    validLabel: 'Do 09.12',
+    imageUrl: canonicalPhotoForIngredient(ingredientId),
+    ...extras,
+  })
+);
 
 const RAW_DEFAULT_POLISH_PROMOS = [
   {
@@ -198,62 +257,10 @@ const RAW_DEFAULT_POLISH_PROMOS = [
     validLabel: 'Kaufland Card',
     imageUrl: 'https://www.themealdb.com/images/ingredients/Spaghetti.png',
   },
-  {
-    id: 'pr_auch_buckwheat',
-    storeId: 'auchan',
-    ingredientId: 'buckwheat',
-    productTitlePl: 'Kasza gryczana prażona Kupiec 400 g',
-    productTitleUk: 'Гречка Kupiec 400 г',
-    packQty: 400,
-    packUnitCode: 'g',
-    promoPrice: 4.29,
-    regularPrice: 5.99,
-    discountPercent: 28,
-    validLabel: 'Skarbonka',
-    imageUrl: 'https://www.themealdb.com/images/ingredients/Buckwheat.png',
-  },
-  {
-    id: 'pr_auch_oil',
-    storeId: 'auchan',
-    ingredientId: 'oil',
-    productTitlePl: 'Olej Kujawski rzepakowy 1 l',
-    productTitleUk: 'Олія Kujawski 1 л',
-    packQty: 1000,
-    packUnitCode: 'ml',
-    promoPrice: 6.99,
-    regularPrice: 9.89,
-    discountPercent: 29,
-    validLabel: 'Hit cenowy',
-    imageUrl: 'https://www.themealdb.com/images/ingredients/Olive%20Oil.png',
-  },
-  {
-    id: 'pr_auch_rice',
-    storeId: 'auchan',
-    ingredientId: 'rice',
-    productTitlePl: 'Ryż Basmati Sonko 400 g',
-    productTitleUk: 'Рис Басматі Sonko 400 г',
-    packQty: 400,
-    packUnitCode: 'g',
-    promoPrice: 5.19,
-    regularPrice: 7.29,
-    discountPercent: 29,
-    validLabel: 'Skarbonka',
-    imageUrl: 'https://www.themealdb.com/images/ingredients/Rice.png',
-  },
-  {
-    id: 'pr_auch_yogurt',
-    storeId: 'auchan',
-    ingredientId: 'yogurt',
-    productTitlePl: 'Jogurt Grecki Bakoma 400 g',
-    productTitleUk: 'Грецький йогурт Bakoma 400 г',
-    packQty: 400,
-    packUnitCode: 'g',
-    promoPrice: 4.19,
-    regularPrice: 5.69,
-    discountPercent: 26,
-    validLabel: 'Gazetka tygodnia',
-    imageUrl: 'https://www.themealdb.com/images/ingredients/Greek%20Yogurt.png',
-  },
+  // Auchan's national hypermarket leaflet 2617_INTERNET.pdf (valid to 09.12.2026), read straight
+  // off the pages: Blix serves `window.offers = []` for every Auchan leaflet, so without these the
+  // store had nothing but four stale pantry items to show.
+  ...AUCHAN_DECEMBER_2026_DEALS,
   {
     id: 'pr_dino_chicken',
     storeId: 'dino',
@@ -421,7 +428,9 @@ export async function scrapeLiveBlixPromosForStore(storeId) {
     }));
   }
 
-  return collected;
+  // Blix indexes every flavour printed inside one multi-flavour promo box as its own offer, so
+  // "WSZYSTKIE OLEJE WYBORNY — DRUGI ZA 1 ZŁ" arrives here as four identical-looking rows.
+  return deduplicateUmbrellaPromos(collected);
 }
 
 async function getHybridPolishPromos(liveEnabled = true) {
@@ -488,6 +497,9 @@ export default async function handler(req, res) {
           await redis.set(PROMOS_REDIS_KEY, JSON.stringify(promos), { ex: 7200 });
         }
       }
+
+      // Also applied to promos served straight from Redis: those were cached before this existed.
+      promos = deduplicateUmbrellaPromos(promos);
 
       if (storeFilter) {
         promos = promos.filter((p) => p.storeId === storeFilter);
