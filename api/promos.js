@@ -3,6 +3,7 @@ import { redisCredentials } from '../lib/redis-env.js';
 import {
   canonicalPhotoForIngredient,
   deduplicateUmbrellaPromos,
+  isPromoExpired,
   matchOfferToIngredient,
   selectGroceries,
   normalize as normalizeOfferName,
@@ -298,6 +299,26 @@ function formatValidLabel(dateEndObj) {
   return 'Gazetka tygodnia';
 }
 
+/** "2026-12-09 01:13:47" in Warsaw: the same shape as Blix's `dateEnd.date`, so they compare as text. */
+function warsawNowStamp(now = new Date()) {
+  return new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Europe/Warsaw',
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+    hour: '2-digit',
+    minute: '2-digit',
+    second: '2-digit',
+    hourCycle: 'h23',
+  }).format(now);
+}
+
+/** Whether a Blix offer's own end date (`dateEnd.date`, Warsaw time) has already passed. */
+function offerHasEnded(offer, nowStamp) {
+  const raw = offer?.dateEnd?.date;
+  return typeof raw === 'string' && raw.length >= 19 && raw.slice(0, 19) < nowStamp;
+}
+
 const MAX_LEAFLETS_PER_STORE = 8;
 const MAX_PRICE_GROSZE = 6500;
 
@@ -344,6 +365,9 @@ export async function scrapeLiveBlixPromosForStore(storeId) {
   // offer per name across all leaflets: a positive price always beats a 0/null one, and between
   // two positive prices the lower one wins.
   const byName = new Map();
+  // Blix's store page still links leaflets that ended days ago; their offers must not be served
+  // (nor win the cheapest-copy contest below against the current leaflet's copy).
+  const nowStamp = warsawNowStamp();
   const leafletPages = await Promise.all(
     candidates.slice(0, 5).map(async (cand) => {
       try {
@@ -363,6 +387,7 @@ export async function scrapeLiveBlixPromosForStore(storeId) {
     const keep = selectGroceries(offers.map((o) => o?.name || ''));
     offers.forEach((o, i) => {
       if (!keep[i] || !o?.name) return;
+      if (offerHasEnded(o, nowStamp)) return;
       const priceGrosze = Number(o.price || 0);
       // Blix lists multi-buy deals (2+2 GRATIS, etc.) with price 0/null — still a real promotion.
       if (priceGrosze < 0 || priceGrosze > MAX_PRICE_GROSZE) return;
@@ -499,7 +524,8 @@ export default async function handler(req, res) {
       }
 
       // Also applied to promos served straight from Redis: those were cached before this existed.
-      promos = deduplicateUmbrellaPromos(promos);
+      // Ended deals go first, so a stale copy can never be picked to stand for a current group.
+      promos = deduplicateUmbrellaPromos(promos.filter((p) => !isPromoExpired(p)));
 
       if (storeFilter) {
         promos = promos.filter((p) => p.storeId === storeFilter);

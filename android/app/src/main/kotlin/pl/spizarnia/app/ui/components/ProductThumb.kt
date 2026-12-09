@@ -21,6 +21,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
@@ -82,7 +83,13 @@ private fun aisleTint(aisle: AisleCategory): Pair<Color, Color> = when (aisle) {
   AisleCategory.HOUSEHOLD -> Color(0xFF1C2024) to Color(0xFF282E34)
 }
 
-/** Per-department icon tint, bright enough to read against both the dark [aisleTint] tile and a white photo stage. */
+/**
+ * [aisleAccentColor] darkened for the white photo stage, where the pale greys and blues that read
+ * well on the dark tile all but vanish.
+ */
+fun aisleAccentOnLight(aisle: AisleCategory): Color = lerp(aisleAccentColor(aisle), Color.Black, 0.38f)
+
+/** Per-department icon tint for the dark [aisleTint] tile; see [aisleAccentOnLight] for white. */
 fun aisleAccentColor(aisle: AisleCategory): Color = when (aisle) {
   AisleCategory.VEG_FRUIT -> Color(0xFF6BD98A)
   AisleCategory.MEAT_FISH -> Color(0xFFE2767D)
@@ -226,8 +233,8 @@ private fun NetworkPhotoStage(
         Icon(
           imageVector = SpizarniaIcons.forAisle(aisle),
           contentDescription = null,
-          tint = aisleAccentColor(aisle),
-          modifier = Modifier.size(size * 0.42f)
+          tint = aisleAccentOnLight(aisle),
+          modifier = Modifier.size(size * 0.46f)
         )
       },
       modifier = Modifier

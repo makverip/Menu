@@ -408,6 +408,78 @@ test('the representative of a collapsed group is the priced, deepest-discount en
   assert.equal(deduped[0].productTitlePl, 'Sok Tymbark jabłko 1 l');
 });
 
+// The live Biedronka feed of 9 Dec 2026: Blix lists the "WSZYSTKIE OLEJE WYBORNY — DRUGI ZA 1 ZŁ"
+// box as a header row plus one row per flavour, each with its own crop and none with a price.
+const blindRow = (id, title, ingredientId, crop, extra = {}) => ({
+  storeId: 'biedronka',
+  id,
+  ingredientId,
+  productTitlePl: title,
+  productTitleUk: title,
+  promoPrice: 0,
+  regularPrice: 0,
+  discountPercent: 0,
+  validLabel: 'Do 06.12',
+  mechanicType: 'SINGLE_DISCOUNT',
+  minBuyQty: 1,
+  freeQty: 0,
+  secondDiscountPercent: 0,
+  imageUrl: `https://imgproxy.blix.pl/product_occurrence//${crop}.jpg`,
+  ...extra,
+});
+
+test('a box header row and its flavours, each with its own crop, collapse into one card', () => {
+  const deduped = deduplicateUmbrellaPromos([
+    blindRow('h', 'Oleje Wyborny', '', '01084b95'),
+    blindRow('a', 'Olej rzepakowy z oliwą z oliwek 5% Wyborny', 'oil', 'dc2ca131'),
+    blindRow('b', 'Olej słonecznikowy Wyborny', 'oil', 'd8f3c281'),
+    blindRow('c', 'Olej rzepakowy z pestek winogron Wyborny', 'oil', '99f6b938'),
+    blindRow('d', 'Olej rzepakowy Wyborny z pestek winogron', 'oil', '28304480'),
+  ]);
+  assert.equal(deduped.length, 1);
+  assert.equal(deduped[0].productTitlePl, 'Oleje Wyborny');
+  // the header row maps to no ingredient; the card stays linked to dishes through a variant
+  assert.equal(deduped[0].ingredientId, 'oil');
+});
+
+test('the same title words in another order are one offer', () => {
+  const deduped = deduplicateUmbrellaPromos([
+    blindRow('x', 'Ciasto Cytryniak Oskroba', '', 'f74a902a', { validLabel: 'Do 09.12' }),
+    blindRow('y', 'Ciasto Oskroba Cytryniak', '', 'a46e363a', { validLabel: 'Do 10.12' }),
+  ]);
+  assert.equal(deduped.length, 1);
+});
+
+test('unpriced look-alikes of different brands stay apart, even next to a box header', () => {
+  const deduped = deduplicateUmbrellaPromos([
+    blindRow('j1', 'Kawa ziarnista Krönung Jacobs', 'coffee', 'j1'),
+    blindRow('j2', 'Kawa ziarnista Café Crema Jacobs', 'coffee', 'j2'),
+    blindRow('d1', 'Kawa ziarnista Home Barista Caffe Crema Forte Dallmayr', 'coffee', 'd1'),
+    blindRow('n1', 'Kawa rozpuszczalna Classic Nescafé', '', 'n1'),
+    // "d'Or" is too short to count, so this header's brand is just "cafe" — still not Jacobs' "Café Crema"
+    blindRow('c0', "Kawy rozpuszczalne Cafe d'Or", '', 'c0'),
+    blindRow('c1', "Kawa mielona Parana Cafe d'Or", 'coffee', 'c1'),
+  ]);
+  assert.deepEqual(deduped.map((p) => p.id), ['j1', 'd1', 'n1', 'c1']);
+});
+
+test('a priced or multi-buy deal needs no brand match: the signature itself is the evidence', () => {
+  const deduped = deduplicateUmbrellaPromos([
+    blindRow('m1', 'Czekoladki Merci klasyczne', 'milk_chocolate', 'm1', { promoPrice: 15.89 }),
+    blindRow('m2', 'Czekoladki Merci świąteczne', 'milk_chocolate', 'm2', { promoPrice: 15.89 }),
+  ]);
+  assert.equal(deduped.length, 1);
+});
+
+test('a header only claims variants of its own store and leaflet run', () => {
+  const deduped = deduplicateUmbrellaPromos([
+    blindRow('h', 'Oleje Wyborny', '', 'h', { validLabel: 'Do 13.12' }),
+    blindRow('v', 'Olej słonecznikowy Wyborny', 'oil', 'v'),
+    blindRow('l', 'Olej słonecznikowy Wyborny', 'oil', 'l', { storeId: 'lidl', validLabel: 'Do 13.12' }),
+  ]);
+  assert.equal(deduped.length, 3);
+});
+
 test('deduplicateUmbrellaPromos is a no-op on short and empty inputs', () => {
   assert.deepEqual(deduplicateUmbrellaPromos([]), []);
   assert.deepEqual(deduplicateUmbrellaPromos(null), []);

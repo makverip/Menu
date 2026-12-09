@@ -2,10 +2,12 @@ package pl.spizarnia.app.data
 
 import java.net.HttpURLConnection
 import java.net.URL
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
+import java.time.temporal.ChronoUnit
 import java.util.Locale
 import java.util.zip.CRC32
 import kotlin.math.roundToInt
@@ -368,7 +370,11 @@ class LiveCatalogSync {
     val body = httpGet("$BAKED_SERVER_URL/api/promos?live=1", timeoutMs = 7500) ?: return null
     val root = runCatching { json.parseToJsonElement(body).jsonObject }.getOrNull() ?: return null
     val arr = (root["promos"] as? JsonArray) ?: return null
+    // The deployed feed may still carry offers of leaflets that already ended ("Do 06.12" on the
+    // 9th): those are no promotion any more, and they were the stale duplicates on the Promocje tab.
+    val today = LocalDate.now(warsaw)
     return arr.mapNotNull { el -> (el as? JsonObject)?.let(::parseServerPromo) }
+      .filterNot { isExpiredLabel(it.validLabel, today) }
   }
 
   internal fun parseServerPromo(obj: JsonObject): StorePromo? {
@@ -827,6 +833,76 @@ class LiveCatalogSync {
       return titles.minByOrNull { it.length } ?: representative.productTitlePl
     }
 
+    /** A deal the feed knows nothing about: no price and no multi-buy mechanic ("Cena w gazetce"). */
+    private fun isBlindDeal(p: StorePromo): Boolean =
+      p.promoPrice <= 0.0 && p.mechanicType == PromoMechanicType.SINGLE_DISCOUNT
+
+    /**
+     * Whether two titles that already share their two leading words also share the brand. Blix
+     * appends the brand as the last word ("Olej słonecznikowy Wyborny"), so either one's last word
+     * appearing in the other counts; so does the same third word, where a brand printed inside the
+     * name sits ("Lody familijne Carte D'Or Tiramisu" / "… Carte D'Or Pistachio"). A shared
+     * descriptor further on is not enough: "Kawa ziarnista Café Crema Jacobs" and "… Dallmayr …
+     * Crema" are two brands.
+     */
+    private fun sharesBrandTail(a: List<String>, b: List<String>): Boolean {
+      if (a.isEmpty() || b.isEmpty()) return false
+      if (a.last() in b || b.last() in a) return true
+      return a.size > 2 && b.size > 2 && a[2] == b[2]
+    }
+
+    private val pluralSuffixRx = Regex("^(?:e|y|i|a|ie)$")
+
+    /** "oleje" is the plural of "olej", "kawy" of "kawa", "soki" of "sok": the head of a box header. */
+    private fun isPluralHeadOf(header: String, variant: String): Boolean {
+      if (header == variant || variant.length < 3) return false
+      if (header.startsWith(variant)) return pluralSuffixRx.matches(header.substring(variant.length))
+      return header.length == variant.length &&
+        header.dropLast(1) == variant.dropLast(1) &&
+        header.last() in "eyia"
+    }
+
+    /**
+     * Rule (C), header half: [header] names a whole box ("Oleje Wyborny": plural head, at most one
+     * descriptor, then the brand) and [variant] is one product of that brand inside it, ending on it.
+     */
+    private fun isUmbrellaHeaderOf(
+      header: StorePromo,
+      headerWords: List<String>,
+      variant: StorePromo,
+      variantWords: List<String>
+    ): Boolean {
+      if (headerWords.size !in 2..3 || variantWords.size < 2) return false
+      if (!isPluralHeadOf(headerWords[0], variantWords[0])) return false
+      val brand = headerWords.last()
+      // the variant's own last word, where Blix puts the brand: "Kawy rozpuszczalne Cafe d'Or" boils
+      // down to the brand "cafe", which Jacobs' "Kawa ziarnista Café Crema Jacobs" also contains
+      if (brand.length < 3 || variantWords.last() != brand) return false
+      val ingHeader = header.ingredientId.trim()
+      val ingVariant = variant.ingredientId.trim()
+      return ingHeader.isEmpty() || ingVariant.isEmpty() || ingHeader == ingVariant
+    }
+
+    private val endLabelRx = Regex("^Do (\\d{1,2})\\.(\\d{1,2})$")
+
+    /**
+     * Whether a promo's "Do 06.12" label lies before [today] (Warsaw). The label carries no year, so
+     * it is read as the date nearest to today: "Do 31.12" seen on 2 January is last year's, "Do
+     * 05.01" seen on 28 December is next year's. A deal is still on for the whole of its last day.
+     * Labels that are no end date ("Skarbonka", "Od 11.12", "Gazetka tygodnia") never expire.
+     */
+    internal fun isExpiredLabel(validLabel: String, today: LocalDate): Boolean {
+      val m = endLabelRx.matchEntire(validLabel.trim()) ?: return false
+      val day = m.groupValues[1].toInt()
+      val month = m.groupValues[2].toInt()
+      fun dayOf(year: Int): LocalDate? = runCatching { LocalDate.of(year, month, day) }.getOrNull()
+      var end = dayOf(today.year) ?: return false
+      val gap = ChronoUnit.DAYS.between(today, end)
+      if (gap > 182) end = dayOf(today.year - 1) ?: return false
+      else if (gap < -182) end = dayOf(today.year + 1) ?: return false
+      return end.isBefore(today)
+    }
+
     /** Keeps the Ukrainian title's "Олія · …" prefix while its Polish suffix follows the new base. */
     private fun umbrellaTitleUk(representative: StorePromo, titlePl: String): String {
       val uk = representative.productTitleUk
@@ -844,7 +920,14 @@ class LiveCatalogSync {
      *   (A) they point at the very same leaflet cutout crop, or
      *   (B) they carry the same deal signature (price + mechanic + quantities) and name the same
      *       product line: same ingredient id plus the same leading two words, or — when neither
-     *       maps to an ingredient — just the same leading two words.
+     *       maps to an ingredient — just the same leading two words. A signature with no price and
+     *       no multi-buy says nothing, so there the brand must match too ([sharesBrandTail]), or
+     *   (C) they carry the same deal signature and either list the very same words in another
+     *       order, or one of them is the box's own header row — a plural head noun plus the brand
+     *       ("Oleje Wyborny", "Oleje smakowe Kujawski") — and the other is a singular variant of
+     *       that brand from the same leaflet run. Blix gives every variant its own crop URL and its
+     *       own second word, so (A) and (B) alone kept "Oleje Wyborny", "Olej słonecznikowy
+     *       Wyborny" and "Olej rzepakowy …" as three cards of one "drugi za 1 zł" box.
      *
      * Groups keep the position of their first member, so a stable feed stays stable.
      */
@@ -869,8 +952,11 @@ class LiveCatalogSync {
         if (ra != rb) parent[maxOf(ra, rb)] = minOf(ra, rb)
       }
 
+      val titleWords = promos.map { umbrellaTitleWords(it.productTitlePl) }
       val byCutout = HashMap<String, Int>()
-      val byCampaign = HashMap<String, Int>()
+      val byCampaign = HashMap<String, MutableList<Int>>()
+      val bySameWords = HashMap<String, Int>()
+      val byFamily = HashMap<String, MutableList<Int>>()
       promos.forEachIndexed { i, promo ->
         // (A) the very same leaflet crop — several variants printed inside one promo box
         val cutout = leafletCutoutKey(promo.imageUrl)
@@ -879,12 +965,35 @@ class LiveCatalogSync {
           val first = byCutout[key]
           if (first == null) byCutout[key] = i else union(first, i)
         }
-        // (B) the same campaign across variants and across leaflets
+        // (B) the same campaign across variants and across leaflets. When the feed knows nothing of
+        // the deal ("Cena w gazetce": no price, no multi-buy) the signature proves nothing, so the
+        // brand has to match too: "Kawa ziarnista Jacobs" and "Kawa ziarnista Dallmayr" are two deals.
         val leading = umbrellaLeadingKey(promo.productTitlePl)
         if (leading.isNotEmpty()) {
           val key = "${promo.storeId}|${dealSignature(promo)}|${promo.ingredientId.trim()}|$leading"
-          val first = byCampaign[key]
-          if (first == null) byCampaign[key] = i else union(first, i)
+          val bucket = byCampaign.getOrPut(key) { mutableListOf() }
+          if (bucket.isNotEmpty()) {
+            if (!isBlindDeal(promo)) union(bucket[0], i)
+            else for (j in bucket) if (sharesBrandTail(titleWords[j], titleWords[i])) union(j, i)
+          }
+          bucket.add(i)
+        }
+        // (C) the same words in another order, or the box's own header row and its variants
+        val words = titleWords[i]
+        if (words.size >= 2) {
+          val sameWordsKey = "${promo.storeId}|${dealSignature(promo)}|${words.toSortedSet().joinToString(" ")}"
+          val first = bySameWords[sameWordsKey]
+          if (first == null) bySameWords[sameWordsKey] = i else union(first, i)
+
+          val familyKey = "${promo.storeId}|${dealSignature(promo)}|${promo.validLabel.trim()}|${words[0].take(3)}"
+          val bucket = byFamily.getOrPut(familyKey) { mutableListOf() }
+          for (j in bucket) {
+            val other = titleWords[j]
+            if (isUmbrellaHeaderOf(promos[j], other, promo, words) || isUmbrellaHeaderOf(promo, words, promos[j], other)) {
+              union(j, i)
+            }
+          }
+          bucket.add(i)
         }
       }
 
@@ -893,13 +1002,15 @@ class LiveCatalogSync {
 
       return groups.values.map { group ->
         if (group.size == 1) return@map group.first()
-        // Richest entry of the group: priced first, then deepest discount, then a badge, then a photo.
+        // Richest entry of the group: priced first, then deepest discount, then a badge, then a photo,
+        // then a link to an ingredient (a box header row like "Oleje Wyborny" maps to none).
         val representative = group.maxWithOrNull(
           compareBy(
             { if (it.promoPrice > 0.0) 1 else 0 },
             { it.effectiveDiscountPercent },
             { if (it.promoBadgePl.isNotBlank()) 1 else 0 },
-            { if (it.imageUrl.isNotBlank()) 1 else 0 }
+            { if (it.imageUrl.isNotBlank()) 1 else 0 },
+            { if (it.ingredientId.isNotBlank()) 1 else 0 }
           )
         ) ?: group.first()
         val titlePl = umbrellaTitle(group, representative)

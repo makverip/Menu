@@ -126,6 +126,7 @@ fun ProductCatalogScreen(
           label = str.catalogPromosFilter,
           active = state.catalogOnlyPromos,
           leadingIcon = SpizarniaIcons.Flame,
+          leadingIconTint = PromoFlame,
           onClick = vm::toggleCatalogOnlyPromos
         )
       }
@@ -356,7 +357,8 @@ private fun CatalogFilterChip(
   active: Boolean,
   onClick: () -> Unit,
   storeId: String? = null,
-  leadingIcon: androidx.compose.ui.graphics.vector.ImageVector? = null
+  leadingIcon: androidx.compose.ui.graphics.vector.ImageVector? = null,
+  leadingIconTint: androidx.compose.ui.graphics.Color? = null
 ) {
   Row(
     modifier = Modifier
@@ -381,8 +383,8 @@ private fun CatalogFilterChip(
       Icon(
         imageVector = leadingIcon,
         contentDescription = null,
-        tint = if (active) OnAccentDark else AccentGreen,
-        modifier = Modifier.size(15.dp)
+        tint = leadingIconTint ?: if (active) OnAccentDark else AccentGreen,
+        modifier = Modifier.size(16.dp)
       )
     }
     Text(
@@ -426,7 +428,7 @@ private fun AisleTile(
         imageVector = SpizarniaIcons.forAisle(aisle),
         contentDescription = null,
         tint = accent,
-        modifier = Modifier.size(22.dp)
+        modifier = Modifier.size(26.dp)
       )
     }
     Text(

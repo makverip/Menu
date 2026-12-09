@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { matchOfferToIngredient, productHead } from '../lib/promo-mechanics.js';
+import { isPromoExpired, matchOfferToIngredient, productHead, warsawToday } from '../lib/promo-mechanics.js';
 
 const id = (name) => matchOfferToIngredient(name)?.id ?? null;
 
@@ -99,4 +99,22 @@ test('"Śmietana 30%" / "36%" / "kremówka" is whipping cream, plain śmietana s
   assert.equal(id('Śmietana 18% Piątnica 330 g'), 'sour_cream');
   assert.equal(id('Śmietana 12% Mlekovita 400 g'), 'sour_cream');
   assert.equal(id('Śmietana 18% 300 g'), 'sour_cream');
+});
+
+test('isPromoExpired: a "Do dd.mm" deal runs to the end of its last day, across the new year too', () => {
+  const today = { year: 2026, month: 12, day: 9 };
+  assert.equal(isPromoExpired({ validLabel: 'Do 06.12' }, today), true);
+  assert.equal(isPromoExpired({ validLabel: 'Do 08.12' }, today), true);
+  assert.equal(isPromoExpired({ validLabel: 'Do 09.12' }, today), false);
+  assert.equal(isPromoExpired({ validLabel: 'Do 16.12' }, today), false);
+  assert.equal(isPromoExpired({ validLabel: 'Do 31.12' }, { year: 2027, month: 1, day: 2 }), true);
+  assert.equal(isPromoExpired({ validLabel: 'Do 05.01' }, { year: 2026, month: 12, day: 28 }), false);
+  for (const label of ['Skarbonka', 'Od 11.12', 'Gazetka tygodnia', '', 'Do 31.02']) {
+    assert.equal(isPromoExpired({ validLabel: label }, today), false, label);
+  }
+});
+
+test('warsawToday: the calendar date in Warsaw, not in UTC', () => {
+  assert.deepEqual(warsawToday(new Date('2026-12-08T23:30:00Z')), { year: 2026, month: 12, day: 9 });
+  assert.deepEqual(warsawToday(new Date('2026-07-01T21:59:00Z')), { year: 2026, month: 7, day: 1 });
 });

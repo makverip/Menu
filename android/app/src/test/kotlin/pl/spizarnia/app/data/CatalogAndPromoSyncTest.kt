@@ -2,7 +2,9 @@ package pl.spizarnia.app.data
 
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
+import java.time.LocalDate
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
@@ -142,6 +144,105 @@ class CatalogAndPromoSyncTest {
   fun `deduplicateUmbrellaPromos is a no-op on short inputs`() {
     assertTrue(LiveCatalogSync.deduplicateUmbrellaPromos(emptyList()).isEmpty())
     assertEquals(1, LiveCatalogSync.deduplicateUmbrellaPromos(listOf(wybornyRows[0])).size)
+  }
+
+  /**
+   * A "Cena w gazetce" row of the live Biedronka feed of 9 Dec 2026: no price, no multi-buy, its
+   * own crop. Blix lists the "WSZYSTKIE OLEJE WYBORNY — DRUGI ZA 1 ZŁ" box as a header row plus one
+   * such row per flavour.
+   */
+  private fun blindRow(
+    id: String,
+    titlePl: String,
+    ingredientId: String,
+    crop: String,
+    validLabel: String = "Do 06.12",
+    storeId: String = "biedronka",
+    promoPrice: Double = 0.0
+  ) = StorePromo(
+    id, storeId, ingredientId, titlePl, titlePl, 1.0, "pcs", promoPrice, promoPrice, 0, validLabel,
+    "https://imgproxy.blix.pl/product_occurrence//$crop.jpg"
+  )
+
+  @Test
+  fun `a box header row and its flavours, each with its own crop, collapse into one card`() {
+    val deduped = LiveCatalogSync.deduplicateUmbrellaPromos(
+      listOf(
+        blindRow("h", "Oleje Wyborny", "", "01084b95"),
+        blindRow("a", "Olej rzepakowy z oliwą z oliwek 5% Wyborny", "oil", "dc2ca131"),
+        blindRow("b", "Olej słonecznikowy Wyborny", "oil", "d8f3c281"),
+        blindRow("c", "Olej rzepakowy z pestek winogron Wyborny", "oil", "99f6b938"),
+        blindRow("d", "Olej rzepakowy Wyborny z pestek winogron", "oil", "28304480")
+      )
+    )
+    assertEquals(1, deduped.size)
+    assertEquals("Oleje Wyborny", deduped.first().productTitlePl)
+    // the header row maps to no ingredient; the card stays linked to dishes through a variant
+    assertEquals("oil", deduped.first().ingredientId)
+  }
+
+  @Test
+  fun `the same title words in another order are one offer`() {
+    val deduped = LiveCatalogSync.deduplicateUmbrellaPromos(
+      listOf(
+        blindRow("x", "Ciasto Cytryniak Oskroba", "", "f74a902a", validLabel = "Do 09.12"),
+        blindRow("y", "Ciasto Oskroba Cytryniak", "", "a46e363a", validLabel = "Do 10.12")
+      )
+    )
+    assertEquals(1, deduped.size)
+  }
+
+  @Test
+  fun `unpriced look-alikes of different brands stay apart, even next to a box header`() {
+    val deduped = LiveCatalogSync.deduplicateUmbrellaPromos(
+      listOf(
+        blindRow("j1", "Kawa ziarnista Krönung Jacobs", "coffee", "j1"),
+        blindRow("j2", "Kawa ziarnista Café Crema Jacobs", "coffee", "j2"),
+        blindRow("d1", "Kawa ziarnista Home Barista Caffe Crema Forte Dallmayr", "coffee", "d1"),
+        blindRow("n1", "Kawa rozpuszczalna Classic Nescafé", "", "n1"),
+        // "d'Or" is too short to count, so this header's brand is just "cafe" — still not Jacobs' "Café Crema"
+        blindRow("c0", "Kawy rozpuszczalne Cafe d'Or", "", "c0"),
+        blindRow("c1", "Kawa mielona Parana Cafe d'Or", "coffee", "c1")
+      )
+    )
+    assertEquals(listOf("j1", "d1", "n1", "c1"), deduped.map { it.id })
+  }
+
+  @Test
+  fun `a priced deal needs no brand match - the signature itself is the evidence`() {
+    val deduped = LiveCatalogSync.deduplicateUmbrellaPromos(
+      listOf(
+        blindRow("m1", "Czekoladki Merci klasyczne", "milk_chocolate", "m1", promoPrice = 15.89),
+        blindRow("m2", "Czekoladki Merci świąteczne", "milk_chocolate", "m2", promoPrice = 15.89)
+      )
+    )
+    assertEquals(1, deduped.size)
+  }
+
+  @Test
+  fun `a header only claims variants of its own store and leaflet run`() {
+    val deduped = LiveCatalogSync.deduplicateUmbrellaPromos(
+      listOf(
+        blindRow("h", "Oleje Wyborny", "", "h", validLabel = "Do 13.12"),
+        blindRow("v", "Olej słonecznikowy Wyborny", "oil", "v"),
+        blindRow("l", "Olej słonecznikowy Wyborny", "oil", "l", validLabel = "Do 13.12", storeId = "lidl")
+      )
+    )
+    assertEquals(3, deduped.size)
+  }
+
+  @Test
+  fun `a Do dd-mm deal runs to the end of its last day, across the new year too`() {
+    val today = LocalDate.of(2026, 12, 9)
+    assertTrue(LiveCatalogSync.isExpiredLabel("Do 06.12", today))
+    assertTrue(LiveCatalogSync.isExpiredLabel("Do 08.12", today))
+    assertFalse(LiveCatalogSync.isExpiredLabel("Do 09.12", today))
+    assertFalse(LiveCatalogSync.isExpiredLabel("Do 16.12", today))
+    assertTrue(LiveCatalogSync.isExpiredLabel("Do 31.12", LocalDate.of(2027, 1, 2)))
+    assertFalse(LiveCatalogSync.isExpiredLabel("Do 05.01", LocalDate.of(2026, 12, 28)))
+    for (label in listOf("Skarbonka", "Od 11.12", "Gazetka tygodnia", "", "Do 31.02")) {
+      assertFalse(label, LiveCatalogSync.isExpiredLabel(label, today))
+    }
   }
 
   // ── Curated Auchan leaflet defaults ─────────────────────────────────────────────────────────
