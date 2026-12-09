@@ -28,6 +28,7 @@ import {
   matchOfferToIngredient,
   normalize,
   parsePromoBannerText,
+  resolveLeafletPricing,
   resolvePromoPackSize,
   selectGroceries,
 } from './promo-mechanics.mjs';
@@ -371,25 +372,10 @@ function buildPromo(item, ocrText) {
   const matcher = matchOfferToIngredient(offer.name);
   const discountFromBlix = Number(offer.percentDiscount || 0);
   const mechanics = parsePromoBannerText(ocrText || '', priceGrosze, discountFromBlix);
-
-  const promoPriceFromBlix = priceGrosze > 0 ? Math.round(priceGrosze) / 100 : 0;
-  let promoPrice = mechanics.promoPrice ?? promoPriceFromBlix;
-  let regularPrice = mechanics.regularPrice;
-  let discountPercent = mechanics.discountPercent;
-
-  if (regularPrice == null) {
-    if (discountFromBlix > 0 && discountFromBlix < 90 && promoPrice > 0) {
-      regularPrice = Math.round((promoPrice / (1 - discountFromBlix / 100)) * 100) / 100;
-    } else if (matcher && promoPrice > 0 && promoPrice < matcher.refPrice * 0.92) {
-      regularPrice = matcher.refPrice;
-    } else {
-      regularPrice = promoPrice;
-    }
-  }
-  if (!discountPercent && regularPrice > 0 && promoPrice > 0) {
-    discountPercent = Math.round((1 - promoPrice / regularPrice) * 100);
-  }
-  discountPercent = Math.max(0, Math.min(90, discountPercent || 0));
+  // Only what the leaflet box says (its "przed obniżką" price, a multi-buy) or Blix's own
+  // percentage — never the catalog reference price, which made "-90%" out of 0,99 zł/100 g.
+  const pricing = resolveLeafletPricing({ priceGrosze, blixPercent: discountFromBlix, mechanics });
+  const { promoPrice, regularPrice, discountPercent, discountSource } = pricing;
 
   const brandSuffix =
     offer.brandName && !offer.name.toLowerCase().includes(String(offer.brandName).toLowerCase())
@@ -410,14 +396,15 @@ function buildPromo(item, ocrText) {
     promoPrice,
     regularPrice,
     discountPercent,
+    discountSource,
     validLabel: formatValidLabel(offer, new Date()),
     imageUrl: offer.image || '',
     mechanicType: mechanics.mechanicType || 'SINGLE_DISCOUNT',
     minBuyQty: mechanics.minBuyQty ?? 1,
     freeQty: mechanics.freeQty ?? 0,
     secondDiscountPercent: mechanics.secondDiscountPercent ?? 0,
-    promoBadgePl: mechanics.promoBadgePl || '',
-    promoBadgeUk: mechanics.promoBadgeUk || '',
+    promoBadgePl: mechanics.promoBadgePl || pricing.promoBadgePl || '',
+    promoBadgeUk: mechanics.promoBadgeUk || pricing.promoBadgeUk || '',
     loyaltyCard: mechanics.loyaltyCard || '',
     limitLabel: mechanics.limitLabel || '',
   };

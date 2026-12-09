@@ -296,9 +296,8 @@ class SpizarniaDatabase(context: Context) :
     for (recipe in SeedCatalog.defaultRecipes) {
       insertRecipeInternal(db, recipe)
     }
-    for (promo in SeedCatalog.defaultPromos) {
-      insertPromoInternal(db, promo)
-    }
+    // No promos until the first sync: SeedCatalog.defaultPromos are samples with made-up prices, and
+    // on a first launch without internet they stayed on screen as if they were this week's leaflet.
   }
 
   private fun putSettingInternal(db: SQLiteDatabase, key: String, value: String) {

@@ -591,4 +591,49 @@ class CatalogAndPromoSyncTest {
     assertEquals("chicken_fillet", sync.resolveOffer("Filet z piersi kurczaka Kraina Mięs", 24.99).ingredientId)
     assertEquals("minced_meat", sync.resolveOffer("Mięso mielone z łopatki wieprzowej", 12.49).ingredientId)
   }
+
+  // ── Discounts only from the leaflet ──────────────────────────────────────────────────────────
+
+  private fun serverPromo(json: String): StorePromo =
+    sync.parseServerPromo(Json.parseToJsonElement(json).jsonObject)!!
+
+  @Test
+  fun `a server promo that does not say where its discount came from keeps its price and loses the discount`() {
+    // What the old server sent for Olej Wyborny: 12,89 zł "-18%" off a made-up 15,73 zł.
+    val flat = serverPromo(
+      """{"id":"live_a","storeId":"biedronka","productTitlePl":"Olej rzepakowy Wyborny 1 l","productTitleUk":"",
+         "packQty":1000,"packUnitCode":"ml","promoPrice":12.89,"regularPrice":15.73,"discountPercent":18}"""
+    )
+    assertEquals(12.89, flat.promoPrice, 0.001)
+    assertEquals(12.89, flat.regularPrice, 0.001)
+    assertEquals(0, flat.discountPercent)
+    assertEquals(0, flat.effectiveDiscountPercent)
+
+    val printed = serverPromo(
+      """{"id":"pr_auch_cream","storeId":"auchan","productTitlePl":"Śmietana 30% 200 g","productTitleUk":"",
+         "packQty":200,"packUnitCode":"g","promoPrice":3.13,"regularPrice":4.48,"discountPercent":30,
+         "discountSource":"leaflet"}"""
+    )
+    assertEquals(30, printed.discountPercent)
+    assertEquals(4.48, printed.regularPrice, 0.001)
+  }
+
+  @Test
+  fun `a 1,00 zl token price is a za 1 zl przy zakupie deal with no pack price`() {
+    // Biedronka 7.12-13.12: "DRUGI ZA 1 zł" Grana Padano, 16,19 zł before the deal; Blix says 1,00 zł.
+    val grana = serverPromo(
+      """{"id":"live_b","storeId":"biedronka","productTitlePl":"Ser Grana Padano Gusto Bello","productTitleUk":"",
+         "packQty":150,"packUnitCode":"g","promoPrice":1.0,"regularPrice":11.99,"discountPercent":90}"""
+    )
+    assertEquals(0.0, grana.promoPrice, 0.001)
+    assertFalse(grana.hasPrice)
+    assertEquals(0, grana.discountPercent)
+    assertEquals("Za 1 zł przy zakupie", grana.promoBadgePl)
+    assertEquals("За 1 zł при покупці", grana.promoBadgeUk)
+
+    assertEquals("Za 1 zł przy zakupie" to "За 1 zł при покупці", LiveCatalogSync.tokenPriceBadge(100.0))
+    assertEquals("Za 1 gr przy zakupie" to "За 1 gr при покупці", LiveCatalogSync.tokenPriceBadge(1.0))
+    assertNull(LiveCatalogSync.tokenPriceBadge(99.0))
+    assertNull(LiveCatalogSync.tokenPriceBadge(149.0))
+  }
 }

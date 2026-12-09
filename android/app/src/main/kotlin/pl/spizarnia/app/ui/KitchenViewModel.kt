@@ -582,7 +582,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       val summaries = KitchenEngine.compareStoresForShoppingList(
         shopping = base.shoppingList,
         stores = base.stores,
-        allPromos = base.promos
+        allPromos = base.promos,
+        catalog = SeedCatalog.ingredients
       )
 
       val plan = if (base.isMultiStoreSplitEnabled) {
@@ -1384,16 +1385,26 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   /** The catalog with an empty search box: the user's own products, the best deals, the staples. */
   private fun buildCatalogBrowseRows(s: KitchenUiState): List<CatalogItemVariant> {
     val aisle = s.catalogSelectedAisle
-    val promoRows = s.promos
+    val candidates = s.promos
       .asSequence()
       .filter { s.catalogStoreFilter == null || it.storeId == s.catalogStoreFilter }
       .map { catalogVariantOf(it) }
       .filter { aisle == null || it.aisle == aisle }
-      .sortedWith(
-        compareByDescending<CatalogItemVariant> { it.promo?.effectiveDiscountPercent ?: 0 }
-          .thenByDescending { it.promo?.isMultiBuy == true }
-      )
       .toList()
+    // Each deal's place in its own store's leaflet, so stores take turns instead of the first one in
+    // the feed filling the whole screen.
+    val seenPerStore = HashMap<String?, Int>()
+    val turnOf = candidates.map { v -> seenPerStore.merge(v.storeId, 1, Int::plus) ?: 1 }
+    val promoRows = candidates.indices
+      .sortedWith(
+        // Deals the leaflet states a discount for come first. Blix prints no regular prices, so the
+        // rest have nothing to rank them by: priced ones ahead of "cena w gazetce" boxes, stores in turn.
+        compareByDescending<Int> { candidates[it].promo?.effectiveDiscountPercent ?: 0 }
+          .thenByDescending { candidates[it].promo?.isMultiBuy == true }
+          .thenByDescending { candidates[it].promo?.hasPrice == true }
+          .thenBy { turnOf[it] }
+      )
+      .map { candidates[it] }
 
     if (s.catalogOnlyPromos || s.catalogStoreFilter != null) {
       return promoRows

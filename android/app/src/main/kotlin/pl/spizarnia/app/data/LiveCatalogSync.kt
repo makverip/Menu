@@ -390,7 +390,7 @@ class LiveCatalogSync {
     }
     val mechanicType = PromoMechanicType.entries.firstOrNull { it.name == obj.string("mechanicType") }
       ?: PromoMechanicType.SINGLE_DISCOUNT
-    return StorePromo(
+    val served = StorePromo(
       id = obj.string("id").ifBlank { "live_${storeId}_${titlePl.hashCode()}" },
       storeId = storeId,
       ingredientId = ingredientId,
@@ -412,6 +412,7 @@ class LiveCatalogSync {
       loyaltyCard = obj.string("loyaltyCard"),
       limitLabel = obj.string("limitLabel")
     )
+    return withProvenDiscount(served, obj.string("discountSource"))
   }
 
   suspend fun fetchLivePolishPromos(): List<StorePromo> = withContext(Dispatchers.IO) {
@@ -430,13 +431,9 @@ class LiveCatalogSync {
               val servedIngIds = fromServer.map { it.ingredientId }.filter { it.isNotBlank() }.toSet()
               val direct = runCatching { scrapeBlixStore(storeId) }.getOrDefault(emptyList())
                 .filterNot { it.ingredientId in servedIngIds }
-              val supplemented = fromServer + direct
-              if (supplemented.size >= MIN_PROMOS_PER_STORE) {
-                supplemented
-              } else {
-                val haveIds = supplemented.map { it.ingredientId }.filter { it.isNotBlank() }.toSet()
-                supplemented + SeedCatalog.defaultPromos.filter { it.storeId == storeId && it.ingredientId !in haveIds }
-              }
+              // Only leaflet data: SeedCatalog.defaultPromos are samples with made-up prices, and
+              // mixed in here they passed for this week's deals of a store Blix could not be read for.
+              fromServer + direct
             }
           }
         }.awaitAll()
@@ -444,19 +441,11 @@ class LiveCatalogSync {
       return@withContext deduplicateUmbrellaPromos(perStore.flatten())
     }
 
-    // Server feed unreachable or only a curated default set: fall back to scraping Blix directly.
+    // Server feed unreachable or near empty: read Blix directly. A store it cannot be read for has
+    // no promos rather than sample ones.
     val perStore = coroutineScope {
       storeIds.map { storeId ->
-        async {
-          val live = runCatching { scrapeBlixStore(storeId) }.getOrDefault(emptyList())
-          val fallbacks = SeedCatalog.defaultPromos.filter { it.storeId == storeId }
-          if (live.size >= MIN_PROMOS_PER_STORE) {
-            live
-          } else {
-            val liveIngIds = live.map { it.ingredientId }.filter { it.isNotBlank() }.toSet()
-            live + fallbacks.filterNot { it.ingredientId in liveIngIds }
-          }
-        }
+        async { runCatching { scrapeBlixStore(storeId) }.getOrDefault(emptyList()) }
       }.awaitAll()
     }
     deduplicateUmbrellaPromos(perStore.flatten())
@@ -655,18 +644,18 @@ class LiveCatalogSync {
   private fun toStorePromo(storeId: String, offer: RawOffer, dedupeKey: String, now: LocalDateTime): StorePromo {
     val rule = matchRule(offer.name)
     val multiBuy = parseMultiBuyHints(offer.name)
-    val promoPrice = kotlin.math.round(offer.priceGrosze) / 100.0
+    val token = if (multiBuy == null) tokenPriceBadge(offer.priceGrosze) else null
+    // "DRUGI ZA 1 ZŁ": Blix's 1,00 zł is the second pack's price, not this one's.
+    val promoPrice = if (token != null) 0.0 else kotlin.math.round(offer.priceGrosze) / 100.0
 
-    // Blix rarely publishes the regular price. Show a discount only when there is a real basis for it
-    // (Blix's own percentage, or a reference shelf price for a known ingredient); never invent one.
+    // Blix publishes no regular price, and its own percentage has been 0 on every offer so far. A
+    // discount is shown only when Blix gives one: the rule's reference price is a guess for a typical
+    // pack of that kind of product and turned 0,99 zł/100 g sausages into "-90%".
     var discountPct = 0
     var regularPrice = promoPrice
-    if (offer.percentDiscount in 1..90) {
+    if (promoPrice > 0.0 && offer.percentDiscount in 1..89) {
       discountPct = offer.percentDiscount
       regularPrice = kotlin.math.round((promoPrice / (1.0 - discountPct / 100.0)) * 100.0) / 100.0
-    } else if (rule != null && promoPrice > 0.0 && promoPrice < rule.refPrice * 0.92) {
-      regularPrice = rule.refPrice
-      discountPct = (((regularPrice - promoPrice) / regularPrice) * 100.0).roundToInt()
     }
 
     val brand = offer.brand
@@ -701,8 +690,8 @@ class LiveCatalogSync {
       minBuyQty = multiBuy?.minBuyQty ?: 1,
       freeQty = multiBuy?.freeQty ?: 0,
       secondDiscountPercent = multiBuy?.secondDiscountPercent ?: 0,
-      promoBadgePl = multiBuy?.promoBadgePl.orEmpty(),
-      promoBadgeUk = multiBuy?.promoBadgeUk.orEmpty()
+      promoBadgePl = multiBuy?.promoBadgePl ?: token?.first.orEmpty(),
+      promoBadgeUk = multiBuy?.promoBadgeUk ?: token?.second.orEmpty()
     )
   }
 
@@ -710,7 +699,44 @@ class LiveCatalogSync {
     const val BAKED_SERVER_URL = "https://menu-spizarnia.vercel.app"
 
     /** Bumped when the promo feed changes shape, so cached promos from an older app version are refetched. */
-    const val PROMO_FEED_FORMAT = "all-groceries-v5-auchan-pdf-deduped"
+    const val PROMO_FEED_FORMAT = "all-groceries-v6-proven-discounts"
+
+    /**
+     * Blix prices a "DRUGI ZA 1 ZŁ" box at the token price itself (Ser Grana Padano Gusto Bello 200 g
+     * at 1,00 zł, 16,19 zł before the deal) and a "… za 1 grosz" box at 0,01 zł. Leaflet prices end in
+     * ,99 / ,49: on 9.12.2026 the only offers priced at exactly 1,00 zł were such boxes, and Dino's
+     * "Kufel z przyprawami Tyskie" for 1 zł with a beer — hence the wording of the badge.
+     */
+    internal fun tokenPriceBadge(priceGrosze: Double): Pair<String, String>? =
+      when (priceGrosze.roundToInt()) {
+        100 -> "Za 1 zł przy zakupie" to "За 1 zł при покупці"
+        1 -> "Za 1 gr przy zakupie" to "За 1 gr при покупці"
+        else -> null
+      }
+
+    /**
+     * A server promo as the app may show it. The feed says where a discount came from
+     * (`discountSource`: "leaflet" when the leaflet printed it, "mechanic" for the arithmetic of a
+     * "2+2 gratis"); a promo that does not say is from a server older than that, which made discounts
+     * up — a flat "-18%" on three quarters of the feed and "-90%" from a reference price — so it keeps
+     * its price and loses the discount. A token 1,00 zł price becomes the price-less deal it is.
+     */
+    internal fun withProvenDiscount(promo: StorePromo, discountSource: String): StorePromo {
+      if (discountSource.isNotBlank()) return promo
+      val token = if (promo.mechanicType == PromoMechanicType.SINGLE_DISCOUNT) {
+        tokenPriceBadge(promo.promoPrice * 100.0)
+      } else null
+      if (token != null) {
+        return promo.copy(
+          promoPrice = 0.0,
+          regularPrice = 0.0,
+          discountPercent = 0,
+          promoBadgePl = promo.promoBadgePl.ifBlank { token.first },
+          promoBadgeUk = promo.promoBadgeUk.ifBlank { token.second }
+        )
+      }
+      return promo.copy(regularPrice = promo.promoPrice, discountPercent = 0)
+    }
 
     /** Leaflets starting within this many days are included (labelled "Od dd.MM"). */
     private const val UPCOMING_DAYS = 3L
@@ -725,14 +751,10 @@ class LiveCatalogSync {
       "salmon_fish", "smoked_salmon", "fresh_salmon", "hard_cheese", "parmesan", "cheddar"
     )
 
-    /** Below this many promos across all stores, the server feed is just curated defaults, not a live scrape. */
+    /** Below this many promos across all stores, the server could not read Blix: read it here instead. */
     private const val MIN_RICH_SERVER_FEED_SIZE = 30
 
-    /**
-     * Below this many promos for one store, the feed is not really covering it and direct scraping
-     * or the curated defaults are mixed in. Auchan's curated set alone is 22 deals, so the old
-     * threshold of 4 stopped as soon as the four stale pantry items came back.
-     */
+    /** Below this many promos for one store, the feed is not really covering it and Blix is read here too. */
     private const val MIN_PROMOS_PER_STORE = 12
 
     // ── Umbrella promo deduplication ──────────────────────────────────────────────────────────

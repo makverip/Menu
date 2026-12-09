@@ -9,11 +9,14 @@ import {
   normalize as normalizeOfferName,
   isNonFoodLeaflet,
   parsePromoBannerText,
+  resolveLeafletPricing,
   resolvePromoPackSize,
+  withProvenDiscount,
 } from '../lib/promo-mechanics.js';
 
 const STORES = ['biedronka', 'lidl', 'kaufland', 'auchan', 'dino'];
-const PROMOS_REDIS_KEY = 'spizarnia:promos_pl_v4';
+// v5: discounts carry their source (see resolveLeafletPricing); v4 copies held made-up ones.
+const PROMOS_REDIS_KEY = 'spizarnia:promos_pl_v5';
 
 /** Fields every v3 promo must carry, even ones scraped before the mechanic-aware parser existed. */
 const V3_FIELD_DEFAULTS = {
@@ -25,6 +28,8 @@ const V3_FIELD_DEFAULTS = {
   promoBadgeUk: '',
   loyaltyCard: '',
   limitLabel: '',
+  /** 'leaflet' | 'mechanic' | '' — where `discountPercent` comes from; see resolveLeafletPricing. */
+  discountSource: '',
 };
 
 function withV3Defaults(promo) {
@@ -93,6 +98,8 @@ const AUCHAN_DECEMBER_2026_DEALS = AUCHAN_DECEMBER_2026_ROWS.map(
     promoPrice,
     regularPrice,
     discountPercent,
+    // Transcribed from the PDF with its own "poza promocją" prices.
+    discountSource: 'leaflet',
     validLabel: 'Do 09.12',
     imageUrl: canonicalPhotoForIngredient(ingredientId),
     ...extras,
@@ -407,23 +414,15 @@ export async function scrapeLiveBlixPromosForStore(storeId) {
   const collected = [];
   for (const { offer: o, priceGrosze } of byName.values()) {
     const matcher = matchOfferToIngredient(o.name);
-    const promoPrice = Math.round(priceGrosze) / 100;
-    let discountPercent = Number(o.percentDiscount || 0);
-    let regularPrice = promoPrice;
-    if (promoPrice > 0) {
-      if (discountPercent > 0 && discountPercent < 80) {
-        regularPrice = Math.round((promoPrice / (1 - discountPercent / 100)) * 100) / 100;
-      } else if (matcher && promoPrice < matcher.refPrice * 0.92) {
-        regularPrice = matcher.refPrice;
-        discountPercent = Math.round(((regularPrice - promoPrice) / regularPrice) * 100);
-      } else {
-        regularPrice = Math.round(promoPrice * 1.22 * 100) / 100;
-        discountPercent = 18;
-      }
-      discountPercent = Math.max(0, Math.min(90, discountPercent));
-    }
-
-    const mechanics = parsePromoBannerText(o.name, priceGrosze, discountPercent);
+    // Blix gives a price and nothing else: no regular price and, so far, no percentage. A discount
+    // is shown only when there is one to show — see resolveLeafletPricing.
+    const mechanics = parsePromoBannerText(o.name, priceGrosze, Number(o.percentDiscount || 0));
+    const pricing = resolveLeafletPricing({
+      priceGrosze,
+      blixPercent: Number(o.percentDiscount || 0),
+      mechanics,
+    });
+    const { promoPrice, regularPrice, discountPercent, discountSource } = pricing;
     const brandSuffix = o.brandName && !o.name.toLowerCase().includes(o.brandName.toLowerCase())
       ? ` ${o.brandName}`
       : '';
@@ -440,14 +439,15 @@ export async function scrapeLiveBlixPromosForStore(storeId) {
       promoPrice,
       regularPrice,
       discountPercent,
+      discountSource,
       validLabel: formatValidLabel(o.dateEnd),
       imageUrl: o.image || '',
       mechanicType: mechanics.mechanicType,
       minBuyQty: mechanics.minBuyQty,
       freeQty: mechanics.freeQty,
       secondDiscountPercent: mechanics.secondDiscountPercent,
-      promoBadgePl: mechanics.promoBadgePl,
-      promoBadgeUk: mechanics.promoBadgeUk,
+      promoBadgePl: mechanics.promoBadgePl || pricing.promoBadgePl,
+      promoBadgeUk: mechanics.promoBadgeUk || pricing.promoBadgeUk,
       loyaltyCard: mechanics.loyaltyCard,
       limitLabel: mechanics.limitLabel,
     }));
@@ -467,15 +467,16 @@ async function getHybridPolishPromos(liveEnabled = true) {
     return DEFAULT_POLISH_PROMOS;
   }
 
+  // A store Blix could not be read for contributes nothing: the curated set is sample data with
+  // made-up prices, and served as the live feed it would pass for this week's leaflet (the app
+  // takes any feed of 30+ promos at face value). With too little here, the app reads Blix itself.
   try {
     const perStoreResults = await Promise.all(
       STORES.map(async (storeId) => {
         try {
-          const live = await scrapeLiveBlixPromosForStore(storeId);
-          if (live.length > 0) return live;
-          return DEFAULT_POLISH_PROMOS.filter((p) => p.storeId === storeId);
+          return await scrapeLiveBlixPromosForStore(storeId);
         } catch {
-          return DEFAULT_POLISH_PROMOS.filter((p) => p.storeId === storeId);
+          return [];
         }
       })
     );
@@ -485,9 +486,9 @@ async function getHybridPolishPromos(liveEnabled = true) {
       return merged;
     }
   } catch {
-    // Fallback cleanly
+    // Nothing live to serve.
   }
-  return DEFAULT_POLISH_PROMOS;
+  return [];
 }
 
 export default async function handler(req, res) {
@@ -525,7 +526,10 @@ export default async function handler(req, res) {
 
       // Also applied to promos served straight from Redis: those were cached before this existed.
       // Ended deals go first, so a stale copy can never be picked to stand for a current group.
-      promos = deduplicateUmbrellaPromos(promos.filter((p) => !isPromoExpired(p)));
+      // A discount nobody can vouch for (an older cache, a push from an older enricher) is dropped.
+      promos = deduplicateUmbrellaPromos(
+        promos.map(withProvenDiscount).filter((p) => !isPromoExpired(p))
+      );
 
       if (storeFilter) {
         promos = promos.filter((p) => p.storeId === storeFilter);
