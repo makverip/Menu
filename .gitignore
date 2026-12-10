@@ -44,6 +44,12 @@ android/local.properties
 *.apk
 *.aab
 
+# Release signing: the upload key and its passwords never go into git
+# (android/keystore.properties.example is the committed template)
+keystore.properties
+*.jks
+*.keystore
+
 .env*
 
 # Raw generated product pictures (the app uses the built WebP pack)

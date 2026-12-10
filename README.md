@@ -31,6 +31,35 @@ Aby zbudować paczkę `.aab` do Google Play Console:
 cd android
 ./gradlew bundleRelease
 ```
+Wynik: `android/app/build/outputs/bundle/release/app-release.aab`. Bez klucza (patrz niżej) paczka jest **niepodpisana** i Google Play ją odrzuci — build nadal przechodzi, więc debug i CI działają bez sekretów.
+
+### Podpisywanie wersji release (Google Play)
+
+Repozytorium jest publiczne: **klucz i hasła nigdy nie trafiają do gita** (`keystore.properties`, `*.jks`, `*.keystore` są w `.gitignore`). Aplikacja korzysta z **Play App Signing**: Google przechowuje właściwy klucz podpisywania aplikacji, a Ty podpisujesz paczki tylko swoim **kluczem przesyłania (upload key)**. Zgubiony upload key można zresetować w Play Console; zgubionego klucza aplikacji — nie, dlatego zostawiamy go Google.
+
+1. **Utwórz upload key** (`keytool` jest w JDK) — poza repozytorium, np. w `%USERPROFILE%\keys`:
+   ```bash
+   keytool -genkeypair -v -keystore spizarnia-upload.jks -storetype PKCS12 -alias upload -keyalg RSA -keysize 2048 -validity 10000
+   ```
+   `keytool` zapyta o hasło i dane certyfikatu (imię, organizacja, kraj `PL`). W formacie PKCS12 hasło klucza jest takie samo jak hasło magazynu. Zrób kopię zapasową pliku `.jks` i hasła (np. w menedżerze haseł).
+2. **Wskaż klucz Gradle'owi** — skopiuj `android/keystore.properties.example` do `android/keystore.properties` i uzupełnij `storeFile` (ścieżka względem `android/` lub bezwzględna, na Windows z `/`), `storePassword`, `keyAlias`, `keyPassword`. Na CI zamiast pliku ustaw zmienne środowiskowe `SPIZARNIA_UPLOAD_STORE_FILE`, `SPIZARNIA_UPLOAD_STORE_PASSWORD`, `SPIZARNIA_UPLOAD_KEY_ALIAS`, `SPIZARNIA_UPLOAD_KEY_PASSWORD` (mają pierwszeństwo przed plikiem). Gdy brakuje części wartości, Gradle wypisze ostrzeżenie i zbuduje paczkę niepodpisaną.
+3. **Zbuduj i sprawdź podpis:**
+   ```bash
+   cd android
+   ./gradlew bundleRelease
+   keytool -printcert -jarfile app/build/outputs/bundle/release/app-release.aab
+   ```
+   Odcisk SHA-256 musi odpowiadać Twojemu upload key.
+4. **Włącz Play App Signing** — w Play Console utwórz aplikację, a przy pierwszym wydaniu (np. *Testy wewnętrzne*) w sekcji podpisywania aplikacji wybierz klucz generowany przez Google i prześlij podpisany `.aab`. Pierwsza przesłana paczka rejestruje Twój upload key. Ustawienia i certyfikaty (SHA-1/SHA-256 klucza aplikacji, potrzebne np. dla zewnętrznych API) znajdziesz potem w *Integralność aplikacji → Podpisywanie aplikacji*.
+5. **Zgubiony lub wyciekły upload key** — wygeneruj nowy (krok 1), wyeksportuj certyfikat `keytool -export -rfc -keystore spizarnia-upload.jks -alias upload -file upload_certificate.pem` i poproś o reset klucza przesyłania w *Podpisywanie aplikacji* w Play Console.
+
+Każde kolejne wydanie wymaga wyższego `versionCode` w `android/app/build.gradle.kts`.
+
+**Rozmiar APK do instalacji ręcznej:** uniwersalny APK waży ok. 120 MB, bo zawiera biblioteki natywne także dla emulatorów x86/x86_64. Google Play z paczki `.aab` dostarcza telefonowi tylko jego architekturę, więc dla Play nic nie trzeba zmieniać. Do instalacji poza Play (sideload) można zbudować mniejszy APK tylko dla telefonów ARM (debug: ok. 75 MB zamiast 120 MB):
+```bash
+./gradlew assembleRelease -Pspizarnia.abiFilters=arm64-v8a,armeabi-v7a
+```
+(APK release bez skonfigurowanego klucza będzie niepodpisany i nie da się go zainstalować; z `assembleDebug` filtr też działa.)
 
 ---
 
