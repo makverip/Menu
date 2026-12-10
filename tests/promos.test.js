@@ -312,3 +312,66 @@ test('matchOfferToIngredient: new produce & dairy/pantry matchers resolve to exa
 test('matchOfferToIngredient: "Serek Danio truskawka" does not match fresh berries', () => {
   assert.notEqual(matchOfferToIngredient('Serek Danio truskawka')?.id, 'berries');
 });
+
+test('PUT /api/promos with readings lays the leaflet box over the served promo', async () => {
+  const cutout = 'c47ebfb4-664e-448f-8731-cd9df0098ddd';
+  const putPromos = createMockRes();
+  await promosHandler(
+    {
+      method: 'PUT',
+      query: {},
+      headers: { authorization: 'Bearer test-admin-token' },
+      body: {
+        promos: [
+          {
+            id: 'live_pasztet', storeId: 'biedronka', ingredientId: '', productTitlePl: 'Pasztet z całego kurczaka Sokołów',
+            productTitleUk: 'Паштет', packQty: 100, packUnitCode: 'g', promoPrice: 2.49, regularPrice: 2.49,
+            discountPercent: 0, discountSource: '', validLabel: 'Gazetka tygodnia',
+            imageUrl: `https://imgproxy.blix.pl/product_occurrence//${cutout}.jpg`,
+          },
+        ],
+      },
+    },
+    putPromos
+  );
+  assert.equal(putPromos.statusCode, 200);
+
+  // Pushed by the promos-enrich workflow with the moderation token, which the API also accepts.
+  process.env.ADMIN_TOKEN = 'moderation-token-of-at-least-24-chars';
+  const putReadings = createMockRes();
+  await promosHandler(
+    {
+      method: 'PUT',
+      query: {},
+      headers: { authorization: `Bearer ${process.env.ADMIN_TOKEN}` },
+      body: {
+        readings: {
+          // "21% TANIEJ — cena za 100 g przed obniżką 3,19"
+          [cutout]: { printedPercent: 21, discountPercent: 21, promoPrice: 2.49, regularPrice: 3.19 },
+          'not-a-cutout': { printedPercent: 50, promoPrice: 1 },
+          '0b8b4ffc-0000-4000-8000-000000000000': { printedPercent: 0 },
+        },
+      },
+    },
+    putReadings
+  );
+  delete process.env.ADMIN_TOKEN;
+  assert.equal(putReadings.statusCode, 200);
+  assert.equal(putReadings.body.readings, 1);
+
+  const getRes = createMockRes();
+  await promosHandler({ method: 'GET', query: {}, headers: {} }, getRes);
+  const pasztet = getRes.body.promos.find((p) => p.id === 'live_pasztet');
+  assert.equal(pasztet.discountPercent, 21);
+  assert.equal(pasztet.regularPrice, 3.19);
+  assert.equal(pasztet.discountSource, 'leaflet');
+});
+
+test('PUT /api/promos refuses readings without a valid token', async () => {
+  const res = createMockRes();
+  await promosHandler(
+    { method: 'PUT', query: {}, headers: { authorization: 'Bearer nope' }, body: { readings: {} } },
+    res
+  );
+  assert.equal(res.statusCode, 401);
+});

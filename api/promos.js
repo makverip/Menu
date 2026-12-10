@@ -1,5 +1,7 @@
 import { Redis } from '@upstash/redis';
 import { redisCredentials } from '../lib/redis-env.js';
+import { isAdmin } from './_lib/security.js';
+import { applyLeafletReadings, sanitizeLeafletReading } from '../lib/leaflet-box.js';
 import {
   canonicalPhotoForIngredient,
   deduplicateUmbrellaPromos,
@@ -17,6 +19,14 @@ import {
 const STORES = ['biedronka', 'lidl', 'kaufland', 'auchan', 'dino'];
 // v5: discounts carry their source (see resolveLeafletPricing); v4 copies held made-up ones.
 const PROMOS_REDIS_KEY = 'spizarnia:promos_pl_v5';
+/**
+ * What the promos-enrich workflow read off the leaflet cutouts (lib/leaflet-box.js), keyed by
+ * cutout uuid. Kept apart from the feed so the feed stays fresh from Blix whether or not the
+ * workflow runs; readings expire with the leaflets they were read from.
+ */
+const READINGS_REDIS_KEY = 'spizarnia:leaflet_readings_v1';
+const READINGS_TTL_SECONDS = 14 * 24 * 60 * 60;
+const MAX_READINGS = 20_000;
 
 /** Fields every v3 promo must carry, even ones scraped before the mechanic-aware parser existed. */
 const V3_FIELD_DEFAULTS = {
@@ -491,6 +501,17 @@ async function getHybridPolishPromos(liveEnabled = true) {
   return [];
 }
 
+async function loadReadings(redis) {
+  try {
+    const raw = await redis.get(READINGS_REDIS_KEY);
+    if (!raw) return null;
+    return typeof raw === 'string' ? JSON.parse(raw) : raw;
+  } catch (err) {
+    console.error('Leaflet readings unreadable:', err.message || err);
+    return null;
+  }
+}
+
 export default async function handler(req, res) {
   res.setHeader('Access-Control-Allow-Origin', '*');
   res.setHeader('Access-Control-Allow-Methods', 'GET, PUT, OPTIONS');
@@ -526,9 +547,11 @@ export default async function handler(req, res) {
 
       // Also applied to promos served straight from Redis: those were cached before this existed.
       // Ended deals go first, so a stale copy can never be picked to stand for a current group.
-      // A discount nobody can vouch for (an older cache, a push from an older enricher) is dropped.
+      // A discount nobody can vouch for (an older cache, a push from an older enricher) is dropped;
+      // then the leaflet boxes add the ones they print.
+      const readings = redis ? await loadReadings(redis) : null;
       promos = deduplicateUmbrellaPromos(
-        promos.map(withProvenDiscount).filter((p) => !isPromoExpired(p))
+        applyLeafletReadings(promos.map(withProvenDiscount), readings).filter((p) => !isPromoExpired(p))
       );
 
       if (storeFilter) {
@@ -546,20 +569,32 @@ export default async function handler(req, res) {
     }
 
     if (req.method === 'PUT') {
-      const adminToken = process.env.PROMO_ADMIN_TOKEN;
+      // PROMO_ADMIN_TOKEN when set, else the moderation ADMIN_TOKEN both GitHub and Vercel already hold.
+      const promoToken = process.env.PROMO_ADMIN_TOKEN;
       const authHeader = req.headers.authorization || '';
-      if (!adminToken || authHeader !== `Bearer ${adminToken}`) {
+      const authorized = (!!promoToken && authHeader === `Bearer ${promoToken}`) || isAdmin(req);
+      if (!authorized) {
         return res.status(401).json({ error: 'Unauthorized' });
       }
       if (!redis) {
         return res.status(503).json({ error: 'Redis is not configured' });
       }
-      const { promos } = req.body || {};
-      if (!Array.isArray(promos)) {
-        return res.status(400).json({ error: 'Expected promos array' });
+      const { promos, readings } = req.body || {};
+      if (readings && typeof readings === 'object' && !Array.isArray(readings)) {
+        const kept = {};
+        for (const [id, raw] of Object.entries(readings).slice(0, MAX_READINGS)) {
+          const reading = /^[0-9a-f-]{36}$/.test(id) ? sanitizeLeafletReading(raw) : null;
+          if (reading) kept[id] = reading;
+        }
+        await redis.set(READINGS_REDIS_KEY, JSON.stringify(kept), { ex: READINGS_TTL_SECONDS });
+        return res.status(200).json({ success: true, readings: Object.keys(kept).length });
       }
+      if (!Array.isArray(promos)) {
+        return res.status(400).json({ error: 'Expected promos array or readings object' });
+      }
+      // A whole feed replaces the live one for a while, never for good: the leaflets move on.
       const enriched = promos.map(withV3Defaults);
-      await redis.set(PROMOS_REDIS_KEY, JSON.stringify(enriched));
+      await redis.set(PROMOS_REDIS_KEY, JSON.stringify(enriched), { ex: 6 * 60 * 60 });
       return res.status(200).json({ success: true, count: enriched.length });
     }
 
