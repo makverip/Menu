@@ -55,6 +55,11 @@ object PackSignature {
   }.getOrDefault(false)
 }
 
+/**
+ * Parses pack.json. Format 1 carries recipe v2 fields next to the v1 ones (the content tools
+ * generate categoryId and stepsPl / stepsUk for older apps), so the format number never changes
+ * for them; see [RecipeV2Parser].
+ */
 object ContentPackParser {
   const val SUPPORTED_FORMAT = 1
   private const val MAX_RECIPES = 2000
@@ -96,12 +101,14 @@ object ContentPackParser {
       if (!ID_RX.matches(id) || o.str("categoryId") !in CATEGORIES) return@mapNotNull null
       val photo = o.str("photo")
       if (!photoOk(photo)) return@mapNotNull null
+      val ingredientObjects = ArrayList<JsonObject>()
       val ingredients = o.arr("ingredients").mapNotNull { ie ->
         val io = ie.obj() ?: return@mapNotNull null
         val unit = io.str("unitCode")
         val qty = io.num("quantity")
         if (!ID_RX.matches(io.str("ingredientId")) || unit !in UNITS || qty <= 0.0) null
         else RecipeIngredient(io.str("ingredientId"), io.str("namePl").take(80), io.str("nameUk").take(80), qty, unit)
+          .also { ingredientObjects += io }
       }
       if (ingredients.isEmpty()) return@mapNotNull null
       fun steps(k: String) = o.arr(k).mapNotNull { it.jsonPrimitive.contentOrNull?.take(600) }.take(30)
@@ -119,7 +126,10 @@ object ContentPackParser {
         stepsUk = steps("stepsUk"),
         cuisineId = cuisineId
       )
-      PackRecipe(recipe, photo, o.str("photoCredit").take(200))
+      // Recipe v2 fields (structured steps, taxonomy): unknown or broken values are dropped, not the recipe.
+      // Step photos are not delivered by packs yet, so they are dropped too.
+      val v2 = RecipeV2Parser.apply(recipe, o, ingredientObjects)
+      PackRecipe(v2, photo, o.str("photoCredit").take(200))
     }
 
     val overrides = root.arr("photoOverrides").mapNotNull { el ->

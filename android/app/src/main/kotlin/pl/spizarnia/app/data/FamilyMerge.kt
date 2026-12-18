@@ -127,7 +127,12 @@ object FamilyMerge {
     )
   }
 
-  /** Recipes carry no edit time, so a field both phones changed goes to the server's copy. */
+  /**
+   * Recipes carry no edit time, so a field both phones changed goes to the server's copy.
+   * Every synced field is listed (RecipeMergeFieldsTest fails when a new Recipe field is missing);
+   * isFavorite, isCustom and sharedWithFamily stay as this phone has them (as before v2), and
+   * ingredient v2 fields travel inside [Recipe.ingredients].
+   */
   fun mergeRecipe(b: Recipe?, l: Recipe, r: Recipe): Recipe {
     if (b == null) return r
     val p = Pick(b, l, r, preferLocal = false)
@@ -142,9 +147,25 @@ object FamilyMerge {
       stepsPl = p.of { it.stepsPl },
       stepsUk = p.of { it.stepsUk },
       imageUrl = p.of { it.imageUrl },
-      cuisineId = p.of { it.cuisineId }
+      cuisineId = p.of { it.cuisineId },
+      // Recipe v2
+      schema = p.of { it.schema },
+      courseId = p.of { it.courseId },
+      mealTimes = p.of { it.mealTimes },
+      tags = p.of { it.tags },
+      difficulty = p.of { it.difficulty },
+      activeMinutes = p.of { it.activeMinutes },
+      prepAhead = p.of { it.prepAhead },
+      yieldMode = p.of { it.yieldMode },
+      yieldCount = p.of { it.yieldCount },
+      seasonMonths = p.of { it.seasonMonths },
+      popularity = p.of { it.popularity },
+      steps = p.of { it.steps }
     )
   }
+
+  /** Recipe fields [mergeRecipe] deliberately keeps from the local copy. */
+  val RECIPE_FIELDS_KEPT_LOCAL: Set<String> = setOf("id", "isFavorite", "isCustom", "sharedWithFamily")
 
   /** Per-field three-way choice: the side that changed a field wins; both changed → [preferLocal]. */
   private class Pick<T>(

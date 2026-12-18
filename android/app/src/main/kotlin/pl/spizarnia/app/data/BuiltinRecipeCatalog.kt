@@ -71,7 +71,13 @@ object BuiltinRecipeCatalog {
     val skipped = ArrayList<String>()
     val ids = HashSet<String>()
     entries.forEachIndexed { i, el ->
-      val recipe = runCatching { json.decodeFromJsonElement(Recipe.serializer(), el) }.getOrElse { e ->
+      val recipe = runCatching {
+        val o = el as JsonObject
+        // v1 fields decode strictly; v2 fields are read leniently, so a broken one is dropped, not the recipe.
+        val v1 = json.decodeFromJsonElement(Recipe.serializer(), RecipeV2Parser.stripV2(o))
+        val ingredientObjects = (o["ingredients"] as? JsonArray).orEmpty().map { it as? JsonObject ?: JsonObject(emptyMap()) }
+        RecipeV2Parser.apply(v1, o, ingredientObjects) { it.startsWith("asset:///recipes/") }
+      }.getOrElse { e ->
         skipped.add("#$i: ${e.message?.take(200)}")
         return@forEachIndexed
       }

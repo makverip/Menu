@@ -119,3 +119,33 @@
 Ключ підпису створюють один раз: `node tools/content/keygen.mjs <шлях-поза-репозиторієм>.pem`.
 Приватний ключ **ніколи** не комітьте. Якщо він загубиться, створіть новий, а новий публічний ключ
 доведеться випустити в оновленні застосунку.
+
+## Рецепт v2: структуровані кроки й таксономія
+
+Нові поля необов'язкові, `format: 1` пакета не змінюється. Словники (тип страви, прийоми їжі, теги, дії, посуд,
+вогонь, режими духовки, масштабування, вихід, розділи) лежать у `content/schema/vocab.json`; застосунок має ту саму
+копію в `RecipeVocab.kt` (тест звіряє їх). Повний приклад: `test/fixtures/pack-v2.json` (`source`).
+
+- Рецепт: `schema: 2`, `courseId`, `mealTimes`, `tags`, `difficulty` (1–3), `activeMinutes`, `prepAhead`
+  (`[{textPl, textUk, minutesBefore}]`), `yieldMode` (`portions|pieces|pan`) і `yieldCount`, `seasonMonths`,
+  `popularity` (0–100), `steps`.
+- Інгредієнт: `key` (коли той самий продукт іде у два місця), `section`, `optional`, `scaling`
+  (`linear|fixed|to_taste`), `notePl/noteUk`.
+- Крок: `{ id, action, textPl, textUk, uses: [{key, part}], timer: {minSec, maxSec, labelPl, labelUk}, heat,
+  oven: {celsius, mode, preheat}, tools, background, after, sectionPl/Uk, cuePl/Uk }`.
+- Токени в тексті кроку: `{i:key}`, `{i:key|відмінкова форма}`, `{q:1800 ml}`.
+
+Автор пише лише `courseId` і `steps`: `categoryId` і `stepsPl/stepsUk` для старих версій застосунку генеруються
+(`lib/recipe-render.js`) і в пакеті, і у вбудованому каталозі («Podsmaż cebulę (2 szt.)»).
+
+Перевірка (`lib/recipe-validate.js`): невідоме значення словника відкидається з попередженням (рецепт лишається);
+помилки — токен із неіснуючим `key`, різні токени в PL і UK, таймер поза 5 с – 24 год або `maxSec < minSec`,
+духовка поза 50–300 °C, `after` не на попередній крок, понад 40 кроків. Попередження — інгредієнт не використано
+в жодному кроці, сума `part` ≠ 1 (±0,05), тривалість у тексті без таймера.
+
+Перевірити окремі файли каталогу, не чіпаючи asset (зручно, коли кілька людей конвертують рецепти паралельно):
+
+```
+node tools/content/build-catalog.mjs --validate                       # усі файли
+node tools/content/build-catalog.mjs --validate --only rec_bigos,rec_borscht
+```

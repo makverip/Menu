@@ -43,7 +43,11 @@ async function main() {
   const barcodes = checkOnly ? [] : await loadBarcodes();
   const version = Number(process.env.PACK_VERSION) || Math.floor(Date.now() / 1000);
 
-  const { pack, photos, errors } = buildPack(source, barcodes, (rel) => readFileSync(join(CONTENT, rel)), version);
+  const { pack, photos, errors, warnings } = buildPack(source, barcodes, (rel) => readFileSync(join(CONTENT, rel)), version);
+  if (warnings.length) {
+    console.warn(`Content pack has ${warnings.length} warning(s):`);
+    for (const w of warnings) console.warn(`  - ${w}`);
+  }
   if (errors.length) {
     console.error(`Content pack has ${errors.length} problem(s):`);
     for (const e of errors) console.error(`  - ${e}`);

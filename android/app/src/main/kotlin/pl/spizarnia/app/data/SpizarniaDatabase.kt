@@ -2,18 +2,15 @@ package pl.spizarnia.app.data
 
 import android.content.ContentValues
 import android.content.Context
+import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
-import kotlinx.serialization.builtins.ListSerializer
-import kotlinx.serialization.builtins.serializer
-import kotlinx.serialization.json.Json
 import pl.spizarnia.app.domain.LearnedReceiptMapping
 import pl.spizarnia.app.model.*
 
 class SpizarniaDatabase(context: Context) :
   SQLiteOpenHelper(context.applicationContext, DB_NAME, null, DB_VERSION) {
 
-  private val json = Json { ignoreUnknownKeys = true }
   private val appContext: Context = context.applicationContext
 
   /** The bundled built-in recipes (assets/recipes/catalog.json), read once per process. */
@@ -68,7 +65,9 @@ class SpizarniaDatabase(context: Context) :
         is_favorite INTEGER NOT NULL DEFAULT 0,
         image_url TEXT NOT NULL DEFAULT '',
         cuisine_id TEXT NOT NULL DEFAULT 'home_classic',
-        shared_with_family INTEGER NOT NULL DEFAULT 0
+        shared_with_family INTEGER NOT NULL DEFAULT 0,
+        course_id TEXT NOT NULL DEFAULT '',
+        detail_json TEXT NOT NULL DEFAULT ''
       )
       """.trimIndent()
     )
@@ -82,11 +81,18 @@ class SpizarniaDatabase(context: Context) :
         name_pl TEXT NOT NULL,
         name_uk TEXT NOT NULL,
         quantity REAL NOT NULL,
-        unit_code TEXT NOT NULL
+        unit_code TEXT NOT NULL,
+        ing_key TEXT NOT NULL DEFAULT '',
+        section TEXT NOT NULL DEFAULT '',
+        optional INTEGER NOT NULL DEFAULT 0,
+        scaling TEXT NOT NULL DEFAULT 'linear',
+        note_pl TEXT NOT NULL DEFAULT '',
+        note_uk TEXT NOT NULL DEFAULT ''
       )
       """.trimIndent()
     )
     db.execSQL("CREATE INDEX idx_rec_ing_recipe ON recipe_ingredients(recipe_id)")
+    createCookingSessionTable(db)
 
     db.execSQL(
       """
@@ -270,9 +276,36 @@ class SpizarniaDatabase(context: Context) :
       // Existing custom recipes stay on this phone until their owner shares them with the family.
       runCatching { db.execSQL("ALTER TABLE recipes ADD COLUMN shared_with_family INTEGER NOT NULL DEFAULT 0") }
     }
+    if (oldVersion < 9) {
+      // Recipe v2: course, structured steps and the other new fields; cooking-mode session.
+      for (sql in V9_COLUMNS) {
+        runCatching { db.execSQL(sql) }
+      }
+      createCookingSessionTable(db)
+    }
     // The schema changed: re-apply the signed content pack on next sync.
     putSettingInternal(db, KEY_CONTENT_PACK_VERSION, "0")
     putSettingInternal(db, KEY_CONTENT_PACK_CHECKED_AT, "0")
+  }
+
+  /**
+   * The cooking mode's single active session (recipe v2). One row at most (id = 1); [timers_json]
+   * holds the running timers. Created with DB version 9; nothing reads or writes it yet.
+   */
+  private fun createCookingSessionTable(db: SQLiteDatabase) {
+    db.execSQL(
+      """
+      CREATE TABLE IF NOT EXISTS cooking_session (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        recipe_id TEXT NOT NULL,
+        servings INTEGER NOT NULL,
+        step_index INTEGER NOT NULL DEFAULT 0,
+        started_at INTEGER NOT NULL,
+        timers_json TEXT NOT NULL DEFAULT '[]',
+        updated_at INTEGER NOT NULL
+      )
+      """.trimIndent()
+    )
   }
 
   private fun seedInitialData(db: SQLiteDatabase) {
@@ -495,93 +528,62 @@ class SpizarniaDatabase(context: Context) :
     val ingredientsByRecipe = HashMap<String, MutableList<RecipeIngredient>>()
 
     db.rawQuery(
-      "SELECT recipe_id, ingredient_id, name_pl, name_uk, quantity, unit_code FROM recipe_ingredients ORDER BY id ASC",
+      "SELECT ${RecipeRows.INGREDIENT_SELECT.joinToString()} FROM recipe_ingredients ORDER BY id ASC",
       null
     ).use { c ->
       while (c.moveToNext()) {
-        val recId = c.getString(0)
-        val ing = RecipeIngredient(
-          ingredientId = c.getString(1),
-          namePl = c.getString(2),
-          nameUk = c.getString(3),
-          quantity = c.getDouble(4),
-          unitCode = c.getString(5)
-        )
-        ingredientsByRecipe.getOrPut(recId) { ArrayList() }.add(ing)
+        val row = c.rowMap()
+        val recId = row["recipe_id"] as? String ?: continue
+        ingredientsByRecipe.getOrPut(recId) { ArrayList() }.add(RecipeRows.ingredientFromRow(row))
       }
     }
 
     val list = ArrayList<Recipe>()
     db.rawQuery(
-      """
-      SELECT id, title_pl, title_uk, category_id, time_minutes, base_servings,
-             emoji, steps_pl_json, steps_uk_json, is_custom, is_favorite, image_url, cuisine_id,
-             shared_with_family
-      FROM recipes
-      ORDER BY is_custom DESC, title_pl COLLATE NOCASE ASC
-      """.trimIndent(),
+      "SELECT ${RecipeRows.RECIPE_SELECT.joinToString()} FROM recipes ORDER BY is_custom DESC, title_pl COLLATE NOCASE ASC",
       null
     ).use { c ->
-      val strListSer = ListSerializer(String.serializer())
       while (c.moveToNext()) {
-        val id = c.getString(0)
-        val stepsPl = runCatching { json.decodeFromString(strListSer, c.getString(7)) }.getOrDefault(emptyList())
-        val stepsUk = runCatching { json.decodeFromString(strListSer, c.getString(8)) }.getOrDefault(emptyList())
-        list.add(
-          Recipe(
-            id = id,
-            titlePl = c.getString(1),
-            titleUk = c.getString(2),
-            categoryId = c.getString(3),
-            timeMinutes = c.getInt(4),
-            baseServings = c.getInt(5),
-            emoji = c.getString(6),
-            ingredients = ingredientsByRecipe[id] ?: emptyList(),
-            stepsPl = stepsPl,
-            stepsUk = stepsUk,
-            isCustom = c.getInt(9) != 0,
-            isFavorite = c.getInt(10) != 0,
-            imageUrl = c.getString(11).orEmpty(),
-            cuisineId = c.getString(12).orEmpty().ifBlank { RecipeCuisine.HOME_CLASSIC.id },
-            sharedWithFamily = c.getInt(13) != 0
-          )
-        )
+        val row = c.rowMap()
+        val id = row["id"] as? String ?: continue
+        list.add(RecipeRows.recipeFromRow(row, ingredientsByRecipe[id] ?: emptyList()))
       }
     }
     return list
   }
 
-  private fun insertRecipeInternal(db: SQLiteDatabase, recipe: Recipe) {
-    val strListSer = ListSerializer(String.serializer())
-    val cv = ContentValues().apply {
-      put("id", recipe.id)
-      put("title_pl", recipe.titlePl)
-      put("title_uk", recipe.titleUk)
-      put("category_id", recipe.categoryId)
-      put("time_minutes", recipe.timeMinutes)
-      put("base_servings", recipe.baseServings)
-      put("emoji", recipe.emoji)
-      put("steps_pl_json", json.encodeToString(strListSer, recipe.stepsPl))
-      put("steps_uk_json", json.encodeToString(strListSer, recipe.stepsUk))
-      put("is_custom", if (recipe.isCustom) 1 else 0)
-      put("is_favorite", if (recipe.isFavorite) 1 else 0)
-      put("image_url", recipe.imageUrl)
-      put("cuisine_id", recipe.cuisineId)
-      put("shared_with_family", if (recipe.sharedWithFamily) 1 else 0)
-    }
-    db.insertWithOnConflict("recipes", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
-    db.delete("recipe_ingredients", "recipe_id = ?", arrayOf(recipe.id))
-
-    for (ing in recipe.ingredients) {
-      val ingCv = ContentValues().apply {
-        put("recipe_id", recipe.id)
-        put("ingredient_id", ing.ingredientId)
-        put("name_pl", ing.namePl)
-        put("name_uk", ing.nameUk)
-        put("quantity", ing.quantity)
-        put("unit_code", ing.unitCode)
+  /** The current row as column name → String / Long / Double / null. */
+  private fun Cursor.rowMap(): Map<String, Any?> {
+    val out = HashMap<String, Any?>(columnCount * 2)
+    for (i in 0 until columnCount) {
+      out[getColumnName(i)] = when (getType(i)) {
+        Cursor.FIELD_TYPE_NULL -> null
+        Cursor.FIELD_TYPE_INTEGER -> getLong(i)
+        Cursor.FIELD_TYPE_FLOAT -> getDouble(i)
+        else -> getString(i)
       }
-      db.insert("recipe_ingredients", null, ingCv)
+    }
+    return out
+  }
+
+  private fun Map<String, Any?>.toContentValues(): ContentValues = ContentValues(size).also { cv ->
+    for ((k, v) in this) {
+      when (v) {
+        null -> cv.putNull(k)
+        is String -> cv.put(k, v)
+        is Int -> cv.put(k, v)
+        is Long -> cv.put(k, v)
+        is Double -> cv.put(k, v)
+        else -> cv.put(k, v.toString())
+      }
+    }
+  }
+
+  private fun insertRecipeInternal(db: SQLiteDatabase, recipe: Recipe) {
+    db.insertWithOnConflict("recipes", null, RecipeRows.recipeColumns(recipe).toContentValues(), SQLiteDatabase.CONFLICT_REPLACE)
+    db.delete("recipe_ingredients", "recipe_id = ?", arrayOf(recipe.id))
+    for (ing in recipe.ingredients) {
+      db.insert("recipe_ingredients", null, RecipeRows.ingredientColumns(recipe.id, ing).toContentValues())
     }
   }
 
@@ -1046,7 +1048,19 @@ class SpizarniaDatabase(context: Context) :
 
   companion object {
     private const val DB_NAME = "spizarnia.db"
-    private const val DB_VERSION = 8
+    private const val DB_VERSION = 9
+
+    /** Added in v9 (recipe v2); each runs on its own so a column that already exists cannot stop the rest. */
+    private val V9_COLUMNS = listOf(
+      "ALTER TABLE recipes ADD COLUMN course_id TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE recipes ADD COLUMN detail_json TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE recipe_ingredients ADD COLUMN ing_key TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE recipe_ingredients ADD COLUMN section TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE recipe_ingredients ADD COLUMN optional INTEGER NOT NULL DEFAULT 0",
+      "ALTER TABLE recipe_ingredients ADD COLUMN scaling TEXT NOT NULL DEFAULT 'linear'",
+      "ALTER TABLE recipe_ingredients ADD COLUMN note_pl TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE recipe_ingredients ADD COLUMN note_uk TEXT NOT NULL DEFAULT ''"
+    )
 
     /** Added in v7; each runs on its own so a column that already exists cannot stop the rest. */
     private val V7_COLUMNS = listOf(

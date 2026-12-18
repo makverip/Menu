@@ -44,7 +44,7 @@ test('built-in catalog asset: 112 unique recipes and a matching content hash', (
 
 test('bundler orders by _index.json, then by id, and passes unknown fields through', () => {
   const files = {
-    'b_recipe.json': recipe('b_recipe', { schema: 2, tags: ['kids'], steps: [{ id: 's1' }] }),
+    'b_recipe.json': recipe('b_recipe', { schema: 2, tags: ['kids'], futureField: { x: 1 } }),
     'a_recipe.json': recipe('a_recipe'),
     'c_recipe.json': recipe('c_recipe'),
   };
@@ -53,7 +53,7 @@ test('bundler orders by _index.json, then by id, and passes unknown fields throu
   assert.deepEqual(recipes.map((r) => r.id), ['c_recipe', 'a_recipe', 'b_recipe']);
   assert.deepEqual(recipes[2].tags, ['kids']);
   assert.equal(recipes[2].schema, 2);
-  assert.deepEqual(recipes[2].steps, [{ id: 's1' }]);
+  assert.deepEqual(recipes[2].futureField, { x: 1 });
   const parsed = JSON.parse(renderAsset(recipes));
   assert.deepEqual(parsed.recipes, recipes);
   assert.equal(parsed.contentHash, contentHash(recipes));

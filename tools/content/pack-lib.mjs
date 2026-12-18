@@ -1,5 +1,6 @@
 import { createHash, createPrivateKey, createPublicKey, sign, verify } from 'node:crypto';
-import { AISLES, CATEGORIES, CUISINES, ID_RX, UNITS, text, validateRecipeFields } from '../../lib/recipe-validate.js';
+import { AISLES, CATEGORIES, CUISINES, ID_RX, UNITS, text, validateRecipeV2Full } from '../../lib/recipe-validate.js';
+import { loadVocab } from './vocab.mjs';
 
 export { AISLES, CATEGORIES, CUISINES, UNITS };
 
@@ -49,9 +50,13 @@ function photoEntry(rel, readPhoto, where, errors, photos) {
   return name;
 }
 
-export function validateRecipe(r, i, readPhoto, errors, photos) {
+/**
+ * Validates one pack recipe. A v2 recipe (steps / courseId) gets its old fields generated
+ * (categoryId, stepsPl, stepsUk: lib/recipe-render.js) so apps with the v1 parser still read it.
+ */
+export function validateRecipe(r, i, readPhoto, errors, photos, warnings = [], vocab = loadVocab()) {
   const where = `recipes[${i}]${r?.id ? ` (${r.id})` : ''}`;
-  const out = validateRecipeFields(r, where, errors);
+  const out = validateRecipeV2Full(r, where, errors, warnings, vocab);
   if (!out) return null;
   if (r.photo) {
     out.photo = photoEntry(r.photo, readPhoto, `${where}.photo`, errors, photos);
@@ -86,12 +91,15 @@ function validateBarcode(b, i, errors) {
 /**
  * source: { recipes, photoOverrides, removedRecipeIds } (content/recipes.json)
  * barcodes: [{ ean, name, quantity, unit, ingredientId, aisleId }]
- * Returns { pack, photos, errors }; photos maps the published path to { bytes, ... }.
+ * Returns { pack, photos, errors, warnings }; photos maps the published path to { bytes, ... }.
  */
-export function buildPack(source, barcodes, readPhoto, version) {
+export function buildPack(source, barcodes, readPhoto, version, vocab = loadVocab()) {
   const errors = [];
+  const warnings = [];
   const photos = {};
-  const recipes = (source?.recipes || []).map((r, i) => validateRecipe(r, i, readPhoto, errors, photos)).filter(Boolean);
+  const recipes = (source?.recipes || [])
+    .map((r, i) => validateRecipe(r, i, readPhoto, errors, photos, warnings, vocab))
+    .filter(Boolean);
   const ids = new Set();
   for (const r of recipes) {
     if (ids.has(r.id)) errors.push(`recipes: duplicate id ${r.id}`);
@@ -132,7 +140,7 @@ export function buildPack(source, barcodes, readPhoto, version) {
     barcodes: cleanBarcodes,
     photos: Object.fromEntries(Object.entries(photos).map(([k, v]) => [k, { sha256: v.sha256, size: v.size }])),
   };
-  return { pack, photos, errors };
+  return { pack, photos, errors, warnings };
 }
 
 export function signBytes(bytes, privateKeyPem) {

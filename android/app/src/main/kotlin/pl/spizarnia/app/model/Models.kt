@@ -211,9 +211,29 @@ data class RecipeIngredient(
   val namePl: String,
   val nameUk: String,
   val quantity: Double,
-  val unitCode: String
+  val unitCode: String,
+  // Recipe v2 (every field has a default, so v1 JSON and family-sync JSON still decode).
+  /** Unique within the recipe; blank means [ingredientId]. Needed when one product is used twice. */
+  val key: String = "",
+  /** Ingredient group: dough | filling | sauce | topping | marinade | dressing | serve, or blank. */
+  val section: String = "",
+  val optional: Boolean = false,
+  /** linear | fixed | to_taste. */
+  val scaling: String = SCALING_LINEAR,
+  val notePl: String = "",
+  val noteUk: String = ""
 ) {
   val unit: UnitCode get() = UnitCode.fromAny(unitCode)
+  /** The key steps use for this ingredient: [key], else [ingredientId]. */
+  val effectiveKey: String get() = key.ifBlank { ingredientId.orEmpty() }
+  fun note(lang: AppLanguage): String =
+    if (lang == AppLanguage.PL) notePl.ifBlank { noteUk } else noteUk.ifBlank { notePl }
+
+  companion object {
+    const val SCALING_LINEAR = "linear"
+    const val SCALING_FIXED = "fixed"
+    const val SCALING_TO_TASTE = "to_taste"
+  }
   fun displayName(lang: AppLanguage): String =
     if (lang == AppLanguage.PL) namePl.ifBlank { nameUk } else nameUk.ifBlank { namePl }
 }
@@ -235,7 +255,28 @@ data class Recipe(
   val imageUrl: String = "",
   val cuisineId: String = RecipeCuisine.HOME_CLASSIC.id,
   /** A custom recipe the whole family sees and edits; false keeps it on this phone only. */
-  val sharedWithFamily: Boolean = false
+  val sharedWithFamily: Boolean = false,
+  // Recipe v2 (content/schema/vocab.json; every field has a default so v1 JSON still decodes).
+  /** 1 = text steps only, 2 = structured [steps]. */
+  val schema: Int = 1,
+  /** Dish type (RecipeVocab.COURSES); blank → derived from [categoryId], see [effectiveCourseId]. */
+  val courseId: String = "",
+  val mealTimes: List<String> = emptyList(),
+  val tags: List<String> = emptyList(),
+  /** 1–3, 0 = unknown. */
+  val difficulty: Int = 0,
+  /** Hands-on minutes ([timeMinutes] stays the total); 0 = unknown. */
+  val activeMinutes: Int = 0,
+  val prepAhead: List<PrepAhead> = emptyList(),
+  /** portions | pieces | pan. */
+  val yieldMode: String = YIELD_PORTIONS,
+  /** Pieces or pans the base recipe makes; 0 = [baseServings] portions. */
+  val yieldCount: Int = 0,
+  val seasonMonths: List<Int> = emptyList(),
+  /** 0–100, for sorting. */
+  val popularity: Int = 0,
+  /** Structured steps; empty → the cooking mode uses [stepsPl] / [stepsUk]. */
+  val steps: List<RecipeStep> = emptyList()
 ) {
   /** A photo taken or picked on this phone (stays here; never synced to the family). */
   val hasLocalPhoto: Boolean get() = imageUrl.startsWith("file://")
@@ -246,7 +287,71 @@ data class Recipe(
     if (lang == AppLanguage.PL) titlePl.ifBlank { titleUk } else titleUk.ifBlank { titlePl }
   fun steps(lang: AppLanguage): List<String> =
     if (lang == AppLanguage.PL) stepsPl.ifEmpty { stepsUk } else stepsUk.ifEmpty { stepsPl }
+
+  /** [courseId], or the course an old recipe's [categoryId] stands for. */
+  val effectiveCourseId: String get() = courseId.ifBlank { RecipeVocab.courseForCategory(categoryId) }
+  val hasStructuredSteps: Boolean get() = steps.isNotEmpty()
+  fun ingredientByKey(key: String): RecipeIngredient? = ingredients.firstOrNull { it.effectiveKey == key }
+
+  companion object {
+    const val YIELD_PORTIONS = "portions"
+    const val YIELD_PIECES = "pieces"
+    const val YIELD_PAN = "pan"
+  }
 }
+
+/** One structured step of a v2 recipe. Text may hold tokens: see pl.spizarnia.app.domain.StepTokens. */
+@Serializable
+data class RecipeStep(
+  /** Stable within the recipe ("s1"…); [after] refers to it. */
+  val id: String = "",
+  /** RecipeVocab.ACTIONS; blank when unknown. */
+  val action: String = "",
+  val textPl: String = "",
+  val textUk: String = "",
+  val uses: List<StepUse> = emptyList(),
+  val timer: StepTimer? = null,
+  /** low | medium | high, or blank. */
+  val heat: String = "",
+  val oven: OvenSetting? = null,
+  val tools: List<String> = emptyList(),
+  /** Runs on its own (simmering, rising): the cook may move on while its timer runs. */
+  val background: Boolean = false,
+  /** Ids of earlier steps this one waits for. */
+  val after: List<String> = emptyList(),
+  val sectionPl: String = "",
+  val sectionUk: String = "",
+  /** What "done" looks like ("aż cebula się zeszkli"). */
+  val cuePl: String = "",
+  val cueUk: String = "",
+  val photo: String = ""
+) {
+  fun text(lang: AppLanguage): String = if (lang == AppLanguage.PL) textPl.ifBlank { textUk } else textUk.ifBlank { textPl }
+  fun cue(lang: AppLanguage): String = if (lang == AppLanguage.PL) cuePl.ifBlank { cueUk } else cueUk.ifBlank { cuePl }
+  fun section(lang: AppLanguage): String =
+    if (lang == AppLanguage.PL) sectionPl.ifBlank { sectionUk } else sectionUk.ifBlank { sectionPl }
+}
+
+/** An ingredient a step uses: [part] of the recipe quantity (the parts of one key add up to 1). */
+@Serializable
+data class StepUse(val key: String, val part: Double = 1.0)
+
+/** A timer of [minSec] (a range when [maxSec] > [minSec]: signal at the minimum, reminder at the maximum). */
+@Serializable
+data class StepTimer(
+  val minSec: Int,
+  val maxSec: Int = minSec,
+  val labelPl: String = "",
+  val labelUk: String = ""
+)
+
+/** Oven setting; [mode] is RecipeVocab.OVEN_MODES. */
+@Serializable
+data class OvenSetting(val celsius: Int, val mode: String = "top_bottom", val preheat: Boolean = true)
+
+/** Something to do before cooking starts ("soak the beans overnight"). */
+@Serializable
+data class PrepAhead(val textPl: String, val textUk: String, val minutesBefore: Int)
 
 data class Store(
   val id: String,

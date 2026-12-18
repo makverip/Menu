@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "courses": [
+    { "id": "breakfast", "categoryId": "breakfast", "pl": "Śniadanie", "uk": "Сніданок" },
+    { "id": "sandwich", "categoryId": "breakfast", "pl": "Kanapki i tosty", "uk": "Канапки й тости" },
+    { "id": "soup", "categoryId": "soup", "pl": "Zupa", "uk": "Суп" },
+    { "id": "main", "categoryId": "lunch", "pl": "Danie główne", "uk": "Друга страва" },
+    { "id": "side", "categoryId": "lunch", "pl": "Dodatek", "uk": "Гарнір" },
+    { "id": "salad", "categoryId": "snack", "pl": "Sałatka", "uk": "Салат" },
+    { "id": "snack", "categoryId": "snack", "pl": "Przekąska", "uk": "Закуска / перекус" },
+    { "id": "dessert", "categoryId": "snack", "pl": "Deser", "uk": "Десерт" },
+    { "id": "baking", "categoryId": "snack", "pl": "Wypieki", "uk": "Випічка" },
+    { "id": "drink", "categoryId": "snack", "pl": "Napój", "uk": "Напій" },
+    { "id": "sauce", "categoryId": "snack", "pl": "Sosy i dodatki", "uk": "Соуси й заготовки" }
+  ],
+  "mealTimes": ["breakfast", "second_breakfast", "lunch", "dinner", "snack"],
+  "tags": [
+    "vegetarian", "vegan", "gluten_free", "lactose_free", "high_protein", "light",
+    "quick", "one_pot", "sheet_pan", "no_cook", "few_ingredients", "make_ahead", "freezer_friendly",
+    "kids", "lunchbox", "budget", "party", "leftovers",
+    "oven", "no_oven", "air_fryer", "multicooker", "blender", "grill",
+    "wigilia", "wielkanoc", "tlusty_czwartek", "rizdvo", "velykden", "grill_season",
+    "indian", "korean", "japanese", "greek", "spanish", "american", "jewish", "french"
+  ],
+  "actions": [
+    "prep", "wash", "peel", "chop", "slice", "dice", "grate", "mix", "whisk", "knead",
+    "roll", "shape", "coat", "marinate", "soak", "season", "spread", "assemble", "pour",
+    "fry", "saute", "stew", "boil", "simmer", "blanch", "steam", "bake", "roast", "grill",
+    "toast", "blend", "mash", "drain", "cool", "rest", "serve"
+  ],
+  "tools": [
+    "pan", "pot", "saucepan", "wok", "grill_pan", "oven", "baking_tray", "baking_dish", "cake_tin",
+    "bowl", "cutting_board", "grater", "sieve", "whisk", "blender", "mixer", "toaster", "microwave",
+    "multicooker", "air_fryer"
+  ],
+  "heat": ["low", "medium", "high"],
+  "ovenModes": ["top_bottom", "fan", "grill", "fan_grill"],
+  "scaling": ["linear", "fixed", "to_taste"],
+  "yieldModes": ["portions", "pieces", "pan"],
+  "sections": ["dough", "filling", "sauce", "topping", "marinade", "dressing", "serve"]
+}
