@@ -47,7 +47,11 @@ import pl.spizarnia.app.ui.components.PhotoCredits
 import pl.spizarnia.app.domain.CookingSessionState
 import pl.spizarnia.app.domain.CookingTimers
 import pl.spizarnia.app.domain.CustomRecipeBuilder
+import pl.spizarnia.app.domain.PrepAheadPlan
 import pl.spizarnia.app.domain.StepView
+import pl.spizarnia.app.timers.TimerAlarmScheduler
+import pl.spizarnia.app.timers.TimerNotifications
+import pl.spizarnia.app.timers.TimerRuntime
 import pl.spizarnia.app.domain.CustomRecipeDraft
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.domain.LearnedReceiptMapping
@@ -196,8 +200,12 @@ data class KitchenUiState(
   val recipeSortOrder: RecipeSortOrder = RecipeSortOrder.PANTRY_BEST,
   val pantryQuery: String = "",
 
-  // Cooking mode: the single active session (persisted in `cooking_session`), restored on start.
+  // Cooking mode: the single active session (owned by CookingSessionStore, mirrored here).
   val cookingSession: CookingSessionState? = null,
+  /** The notification permission was explained and asked for once; the app never asks again by itself. */
+  val notificationsAsked: Boolean = false,
+  /** The "allow alarms and reminders" hint was dismissed or followed (shown once per install). */
+  val exactAlarmHintDone: Boolean = false,
 
   // Settings & Sync
   val keepScreenOn: Boolean = true,
@@ -303,7 +311,13 @@ sealed interface RecipePhotoChange {
 
 class KitchenViewModel(application: Application) : AndroidViewModel(application) {
 
-  private val db = SpizarniaDatabase(application)
+  private val db = SpizarniaDatabase.shared(application)
+
+  /** The cooking session's one owner, shared with the timer notifications, alarms and service. */
+  private val cookingStore = TimerRuntime.store(application)
+
+  /** A notification asked to open something before the state was loaded. */
+  private var pendingLaunch: LaunchRequest? = null
   private val cloudClient = CloudSyncClient()
   private val liveCatalog = LiveCatalogSync()
   private val offRepo = OpenFoodFactsRepository(application, db)
@@ -376,12 +390,17 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         val keepAwakeCooking = db.getSetting(SpizarniaDatabase.KEY_KEEP_SCREEN_ON_COOKING, "true") == "true"
 
         // A cooking session survives process death; drop it if its dish is gone meanwhile.
-        var cooking = db.loadCookingSession()
+        var cooking = cookingStore.load()
         if (cooking != null && recipes.none { it.id == cooking!!.recipeId }) {
-          db.clearCookingSession()
+          cookingStore.replace(null)
           db.setSetting(SpizarniaDatabase.KEY_COOKING_MODE_OPEN, "false")
           cooking = null
+        } else {
+          // A fresh process: alarms, notifications and the service follow the stored session again.
+          cookingStore.resync()
         }
+        val notificationsAsked = db.getSetting(SpizarniaDatabase.KEY_NOTIFICATIONS_ASKED, "false") == "true"
+        val exactAlarmHintDone = db.getSetting(SpizarniaDatabase.KEY_EXACT_ALARM_HINT_DONE, "false") == "true"
         // The cooking mode was on screen when the process died: open it again on the same page.
         val reopenCooking = cooking != null && onboardingDone &&
           db.getSetting(SpizarniaDatabase.KEY_COOKING_MODE_OPEN, "false") == "true"
@@ -389,6 +408,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         recomputeDerived(
           KitchenUiState(
             cookingSession = cooking,
+            notificationsAsked = notificationsAsked,
+            exactAlarmHintDone = exactAlarmHintDone,
             keepScreenOnCooking = keepAwakeCooking,
             openedRecipeId = if (reopenCooking) cooking!!.recipeId else null,
             openedRecipeServings = cooking?.servings ?: 2,
@@ -412,6 +433,17 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         )
       }
       _uiState.value = initial
+
+      // The session can also change outside the screen (a notification's "Stop" / "+1 min").
+      viewModelScope.launch {
+        cookingStore.state.collect { session ->
+          _uiState.update { if (it.cookingSession == session) it else it.copy(cookingSession = session) }
+        }
+      }
+      pendingLaunch?.let {
+        pendingLaunch = null
+        applyLaunchRequest(it)
+      }
 
       // Background live sync of genuine Polish gazetka discounts & TheMealDB dishes
       syncLivePromosAndRecipesSilently()
@@ -1205,8 +1237,44 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     val existing = snap.cookingSession?.takeIf { it.recipeId == recipe.id }
     val session = existing?.let { CookingTimers.withServings(it, snap.openedRecipeServings, now) }
       ?: CookingTimers.newSession(recipe.id, snap.openedRecipeServings, now)
+    cookingStore.replace(session)
     _uiState.update { it.copy(isCookingStepsOpen = true, cookingSession = session) }
-    persistCookingSession(session, modeOpen = true)
+    persistCookingModeOpen()
+  }
+
+  /** What a notification asks the app to open (see MainActivity). */
+  sealed interface LaunchRequest {
+    /** The cooking mode; on the page of step [stepIndex] (0-based) when given, else where the cook left it. */
+    data class Cooking(val stepIndex: Int?) : LaunchRequest
+
+    /** A recipe card (the "you can cook now" reminder of a dish prepared ahead). */
+    data class OpenRecipe(val recipeId: String) : LaunchRequest
+  }
+
+  fun handleLaunchRequest(request: LaunchRequest) {
+    if (!_uiState.value.isLoaded) {
+      pendingLaunch = request
+      return
+    }
+    applyLaunchRequest(request)
+  }
+
+  private fun applyLaunchRequest(request: LaunchRequest) {
+    // Whatever full-screen tool is open would hide the target: close it.
+    _uiState.update {
+      it.copy(activeScannerMode = null, activeCatalogTarget = null, isProfileOpen = false, isInStoreModeOpen = false)
+    }
+    when (request) {
+      is LaunchRequest.Cooking -> {
+        if (_uiState.value.cookingSession == null) return
+        resumeCookingSession()
+        request.stepIndex?.let { setCookingPage(it + 1) }
+      }
+      is LaunchRequest.OpenRecipe -> {
+        val recipe = _uiState.value.recipes.firstOrNull { it.id == request.recipeId } ?: return
+        openRecipe(recipe)
+      }
+    }
   }
 
   /** The "Kontynuuj: <dish>, krok N" banner: back into the mode where the cook left it. */
@@ -1244,8 +1312,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   /** "Zakończ i wyłącz timery": the session and every timer are gone. */
   fun endCookingSession() {
+    cookingStore.replace(null)
     _uiState.update { it.copy(isCookingStepsOpen = false, cookingSession = null) }
-    persistCookingSession(null, modeOpen = false)
+    persistCookingModeOpen()
   }
 
   fun setCookingPage(page: Int) = mutateCookingSession { s, now -> CookingTimers.withStep(s, page, now) }
@@ -1288,31 +1357,56 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     ) { it.copy(keepScreenOnCooking = enabled) }
   }
 
+  /**
+   * Every change of the session goes through [cookingStore] (it persists the row and re-syncs the
+   * alarm, notifications and service); the screen gets the new state right away.
+   */
   private fun mutateCookingSession(change: (CookingSessionState, Long) -> CookingSessionState) {
-    val now = System.currentTimeMillis()
-    var changed: CookingSessionState? = null
-    _uiState.update { s ->
-      val session = s.cookingSession ?: return@update s
-      val next = change(session, now)
-      changed = next
-      if (next == session) s else s.copy(cookingSession = next)
-    }
-    changed?.let { persistCookingSession(it, modeOpen = _uiState.value.isCookingStepsOpen) }
+    val next = cookingStore.mutate(change)
+    _uiState.update { if (it.cookingSession == next) it else it.copy(cookingSession = next) }
   }
 
-  /**
-   * Writes the session row (null clears it). Every change of the session goes through here, so
-   * stage 4 (background timers: foreground service, notifications, exact alarms) can hook in.
-   */
-  private fun persistCookingSession(session: CookingSessionState?, modeOpen: Boolean) {
+  /** "true" while the mode is on screen with a session, so a restart after process death reopens it. */
+  private fun persistCookingModeOpen() {
     viewModelScope.launch(Dispatchers.IO) {
       persistMutex.withLock {
-        // Write the newest state, not this call's snapshot, so a slow write never goes backwards.
-        val latest = _uiState.value.cookingSession
-        if (latest == null) db.clearCookingSession() else db.saveCookingSession(latest)
-        db.setSetting(SpizarniaDatabase.KEY_COOKING_MODE_OPEN, (modeOpen && latest != null).toString())
+        // The newest state, not this call's snapshot, so a slow write never goes backwards.
+        val s = _uiState.value
+        db.setSetting(SpizarniaDatabase.KEY_COOKING_MODE_OPEN, (s.isCookingStepsOpen && s.cookingSession != null).toString())
       }
     }
+  }
+
+  /** The permission explanation was shown (and maybe answered): never asked again by the app itself. */
+  fun markNotificationsAsked() {
+    if (_uiState.value.notificationsAsked) return
+    updateState(
+      persistBlock = { db.setSetting(SpizarniaDatabase.KEY_NOTIFICATIONS_ASKED, "true") }
+    ) { it.copy(notificationsAsked = true) }
+  }
+
+  /** The "allow alarms and reminders" hint was closed or followed: not shown again. */
+  fun markExactAlarmHintDone() {
+    if (_uiState.value.exactAlarmHintDone) return
+    updateState(
+      persistBlock = { db.setSetting(SpizarniaDatabase.KEY_EXACT_ALARM_HINT_DONE, "true") }
+    ) { it.copy(exactAlarmHintDone = true) }
+  }
+
+  /** Permissions or settings may have changed while the app was away: re-schedule with what is allowed now. */
+  fun resyncCookingTimers() = cookingStore.resync()
+
+  /**
+   * "Remind me in N h" on the "prepare ahead" sheet: one notification after the longest lead time
+   * of the recipe's [Recipe.prepAhead] items, through the same alarm path as the timers.
+   */
+  fun schedulePrepReminder(recipe: Recipe) {
+    val app = getApplication<Application>()
+    val minutes = PrepAheadPlan.leadMinutes(recipe.prepAhead) ?: return
+    val at = PrepAheadPlan.reminderAt(recipe.prepAhead, System.currentTimeMillis()) ?: return
+    TimerAlarmScheduler.schedulePrepReminder(app, recipe.id, at)
+    val str = stringsFor(_uiState.value.language)
+    emitToast(if (TimerNotifications.enabled(app)) str.prepReminderSetToast(minutes) else str.prepReminderNoNotifToast)
   }
 
   fun setProfileOpen(open: Boolean) {
@@ -2102,6 +2196,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     val previousPantry = snap.pantry
     val previousShopping = snap.shoppingList
 
+    // The dish is done: its session and timers end (a session of another dish is left alone).
+    if (cookingStore.current()?.recipeId == recipe.id) cookingStore.replace(null)
     updateState(
       syncCloud = true,
       persistBlock = { s ->
@@ -2113,13 +2209,13 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       s.copy(
         openedRecipeId = null,
         isCookingStepsOpen = false,
-        cookingSession = if (s.cookingSession?.recipeId == recipe.id) null else s.cookingSession,
+        cookingSession = cookingStore.current(),
         pantry = tx.nextPantry,
         shoppingList = tx.nextShopping,
         history = listOf(tx.historyEntry) + s.history.take(29)
       )
     }
-    persistCookingSession(null, modeOpen = false)
+    persistCookingModeOpen()
 
     val str = stringsFor(snap.language)
     _snackbarEvents.tryEmit(

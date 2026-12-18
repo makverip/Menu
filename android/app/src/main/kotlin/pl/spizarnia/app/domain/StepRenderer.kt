@@ -164,28 +164,61 @@ object StepRenderer {
 /** Preheat hint: the first oven step and roughly how long until the cook gets there. */
 data class OvenHint(val stepIndex: Int, val oven: OvenSetting, val minutesUntil: Int)
 
+/** "Switch the oven on now": shown on step [stepIndex], with the settings of the first oven step. */
+data class OvenReminder(val stepIndex: Int, val oven: OvenSetting)
+
 /** Small pure helpers over a recipe's [StepView]s (plan §B3: parallel work, oven preheating). */
 object CookingFlow {
   /** A step with no timer still takes the cook a moment. */
   private const val UNTIMED_STEP_MINUTES = 3
+
+  /** How long an oven takes to heat up when neither the vocabulary nor the recipe says otherwise. */
+  const val DEFAULT_PREHEAT_MINUTES = 12
+
+  /**
+   * Rough length of one step for planning: its timer, a few minutes when it has none, nothing for
+   * a background step (it runs while the cook does the next ones).
+   */
+  private fun stepSeconds(s: StepView): Int {
+    val t = s.timers.firstOrNull()
+    return when {
+      s.background -> 0
+      t != null -> t.minSec
+      else -> UNTIMED_STEP_MINUTES * 60
+    }
+  }
+
+  private fun firstPreheatStep(steps: List<StepView>): Int =
+    steps.indexOfFirst { it.oven != null && it.oven.preheat }
 
   /**
    * The first step that needs a preheated oven, and the minutes of work before it: the timers of
    * the earlier foreground steps (background ones run meanwhile) plus a few minutes per untimed step.
    */
   fun ovenHint(steps: List<StepView>): OvenHint? {
-    val first = steps.indexOfFirst { it.oven != null && it.oven.preheat }
+    val first = firstPreheatStep(steps)
     if (first < 0) return null
-    var seconds = 0
-    for (s in steps.subList(0, first)) {
-      val t = s.timers.firstOrNull()
-      seconds += when {
-        s.background -> 0
-        t != null -> t.minSec
-        else -> UNTIMED_STEP_MINUTES * 60
-      }
-    }
+    val seconds = steps.subList(0, first).sumOf { stepSeconds(it) }
     return OvenHint(first, steps[first].oven!!, (seconds + 59) / 60)
+  }
+
+  /**
+   * The step during which the oven should be switched on: going back from the first oven step, the
+   * first step from which the work until the oven reaches [preheatMinutes]. When all the work
+   * before it is shorter, the very first step. Null without an oven step, or when the oven step is
+   * the first one (the "Przygotuj" page already says to heat it right away).
+   */
+  fun ovenReminder(steps: List<StepView>, preheatMinutes: Int = DEFAULT_PREHEAT_MINUTES): OvenReminder? {
+    val first = firstPreheatStep(steps)
+    if (first <= 0) return null
+    val oven = steps[first].oven!!
+    val needed = preheatMinutes.coerceAtLeast(1) * 60
+    var seconds = 0
+    for (j in first - 1 downTo 0) {
+      seconds += stepSeconds(steps[j])
+      if (seconds >= needed) return OvenReminder(j, oven)
+    }
+    return OvenReminder(0, oven)
   }
 
   /**

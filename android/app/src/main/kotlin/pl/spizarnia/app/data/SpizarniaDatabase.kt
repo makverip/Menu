@@ -793,6 +793,12 @@ class SpizarniaDatabase(context: Context) :
     writableDatabase.delete("cooking_session", "id = 1", null)
   }
 
+  /** A dish's name in both languages (PL, UK) for the timer notifications, or null if it is gone. */
+  fun loadRecipeTitle(recipeId: String): Pair<String, String>? =
+    readableDatabase.rawQuery("SELECT title_pl, title_uk FROM recipes WHERE id = ?", arrayOf(recipeId)).use { c ->
+      if (c.moveToFirst()) c.getString(0).orEmpty() to c.getString(1).orEmpty() else null
+    }
+
   fun loadReceiptUserDictionary(): Map<String, LearnedReceiptMapping> {
     val map = LinkedHashMap<String, LearnedReceiptMapping>()
     readableDatabase.rawQuery(
@@ -1128,6 +1134,22 @@ class SpizarniaDatabase(context: Context) :
     const val KEY_KEEP_SCREEN_ON_COOKING = "keep_screen_on_cooking"
     /** "true" while the cooking mode is on screen, so a restart after process death reopens it. */
     const val KEY_COOKING_MODE_OPEN = "cooking_mode_open"
+    /** "true" once the app explained and asked for POST_NOTIFICATIONS (asked once, never again by itself). */
+    const val KEY_NOTIFICATIONS_ASKED = "cooking_notifications_asked"
+    /** "true" once the "allow alarms and reminders" hint was dismissed or followed (once per install). */
+    const val KEY_EXACT_ALARM_HINT_DONE = "cooking_exact_alarm_hint_done"
+
+    @Volatile
+    private var shared: SpizarniaDatabase? = null
+
+    /**
+     * The process-wide instance: the ViewModel, the timer receiver and the foreground service share
+     * one helper, so two of them never open (and upgrade) the file at the same time.
+     */
+    fun shared(context: Context): SpizarniaDatabase =
+      shared ?: synchronized(this) {
+        shared ?: SpizarniaDatabase(context.applicationContext).also { shared = it }
+      }
     const val KEY_ONBOARDING_DONE = "onboarding_done"
     const val KEY_LAST_PROMO_SYNC = "last_promo_sync"
     const val KEY_LAST_RECIPE_SYNC = "last_recipe_sync"

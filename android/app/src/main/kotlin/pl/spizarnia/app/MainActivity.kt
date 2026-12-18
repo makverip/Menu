@@ -1,15 +1,23 @@
 package pl.spizarnia.app
 
+import android.content.Intent
 import android.graphics.Color
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
+import pl.spizarnia.app.timers.TimerNotifications
+import pl.spizarnia.app.timers.TimerRuntime
+import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.screens.SpizarniaApp
 import pl.spizarnia.app.ui.theme.SpizarniaTheme
 
 class MainActivity : ComponentActivity() {
+  /** The same instance SpizarniaApp gets from viewModel() (same owner, same key). */
+  private val vm: KitchenViewModel by viewModels()
+
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     enableEdgeToEdge(
@@ -18,7 +26,41 @@ class MainActivity : ComponentActivity() {
     )
     setContent {
       SpizarniaTheme {
-        SpizarniaApp()
+        SpizarniaApp(vm = vm)
+      }
+    }
+    // A notification tap that launched the app; not again after a rotation or from Recents.
+    val fromHistory = intent.flags and Intent.FLAG_ACTIVITY_LAUNCHED_FROM_HISTORY != 0
+    if (savedInstanceState == null && !fromHistory) handleLaunchIntent(intent)
+  }
+
+  override fun onNewIntent(intent: Intent) {
+    super.onNewIntent(intent)
+    setIntent(intent)
+    handleLaunchIntent(intent)
+  }
+
+  override fun onStart() {
+    super.onStart()
+    // The in-app alert takes over the ringing from the notifications (one sound at a time).
+    TimerRuntime.setAppVisible(this, true)
+  }
+
+  override fun onStop() {
+    // A rotation is not leaving: no notification blip while the activity is recreated.
+    if (!isChangingConfigurations) TimerRuntime.setAppVisible(this, false)
+    super.onStop()
+  }
+
+  private fun handleLaunchIntent(intent: Intent?) {
+    when (intent?.getStringExtra(TimerNotifications.EXTRA_OPEN)) {
+      TimerNotifications.OPEN_COOKING -> {
+        val step = intent.getIntExtra(TimerNotifications.EXTRA_STEP_INDEX, -1)
+        vm.handleLaunchRequest(KitchenViewModel.LaunchRequest.Cooking(step.takeIf { it >= 0 }))
+      }
+      TimerNotifications.OPEN_RECIPE -> {
+        val id = intent.getStringExtra(TimerNotifications.EXTRA_RECIPE_ID) ?: return
+        vm.handleLaunchRequest(KitchenViewModel.LaunchRequest.OpenRecipe(id))
       }
     }
   }

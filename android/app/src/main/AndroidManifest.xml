@@ -5,6 +5,13 @@
     <uses-permission android:name="android.permission.CAMERA" />
     <!-- Cooking-mode timer alert (in-app). -->
     <uses-permission android:name="android.permission.VIBRATE" />
+    <!-- Cooking timers that ring with the app in the background (docs/play-foreground-service.md). -->
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
+    <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <!-- Granted by the user in system settings; USE_EXACT_ALARM is deliberately not used (Play policy). -->
+    <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
 
     <application
@@ -23,6 +30,21 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!-- Kitchen countdown timers: ongoing notification while a timer runs or rings. -->
+        <service
+            android:name=".timers.CookingTimerService"
+            android:exported="false"
+            android:foregroundServiceType="specialUse">
+            <property
+                android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
+                android:value="Kitchen countdown timer started by the user for a cooking step (e.g. boil pasta 10 min). Runs only while a timer counts down or rings, shows the remaining time and rings when it ends, also with the screen off." />
+        </service>
+
+        <!-- Wake-up alarm of the timers, notification actions (Stop, +1 min), prepare-ahead reminder. -->
+        <receiver
+            android:name=".timers.CookingTimerReceiver"
+            android:exported="false" />
 
         <!-- Hands the camera app a file to write a recipe photo into (cache/camera only). -->
         <provider

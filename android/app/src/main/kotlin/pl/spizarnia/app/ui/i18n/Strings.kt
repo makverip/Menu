@@ -363,6 +363,35 @@ interface AppStrings {
   fun ingredientChipCd(name: String, amount: String): String
   fun toolName(id: String): String
   fun actionName(id: String): String
+
+  // 1.3 · Background timers, notifications, prepare ahead, oven reminder
+  /** "8 год", "30 хв", "1 год 30 хв". */
+  fun durationShort(minutes: Int): String
+  val notifChannelCooking: String
+  val notifChannelTimer: String
+  /** Ring notification text ("Час вийшов"). */
+  val timerNotifDoneText: String
+  /** Ongoing notification text when there is no label. */
+  val timerNotifRunningText: String
+  fun prepReadyNotifTitle(dish: String): String
+  val prepReadyNotifText: String
+  val notifAskTitle: String
+  val notifAskBody: String
+  val notifAskAllowBtn: String
+  val notifAskLaterBtn: String
+  val notifOffLine: String
+  val notifOffBtn: String
+  val exactAlarmHint: String
+  val exactAlarmBtn: String
+  fun ovenTurnOnBanner(celsius: Int, mode: String): String
+  val prepAheadBlockTitle: String
+  fun prepAheadLead(minutes: Int): String
+  val prepAheadAskTitle: String
+  val prepAheadAskBody: String
+  val prepAheadYesBtn: String
+  fun prepAheadRemindBtn(minutes: Int): String
+  fun prepReminderSetToast(minutes: Int): String
+  val prepReminderNoNotifToast: String
 }
 
 object UkStrings : AppStrings {
@@ -794,6 +823,41 @@ object UkStrings : AppStrings {
     "serve" -> "Подавайте"
     else -> ""
   }
+
+  override fun durationShort(minutes: Int): String {
+    val h = minutes / 60
+    val m = minutes % 60
+    return when {
+      h == 0 -> "$m хв"
+      m == 0 -> "$h год"
+      else -> "$h год $m хв"
+    }
+  }
+  override val notifChannelCooking = "Готування"
+  override val notifChannelTimer = "Таймер"
+  override val timerNotifDoneText = "Час вийшов"
+  override val timerNotifRunningText = "Таймер працює"
+  override fun prepReadyNotifTitle(dish: String) = "Можна готувати: $dish"
+  override val prepReadyNotifText = "Торкніться, щоб відкрити рецепт"
+  override val notifAskTitle = "Дозволити сповіщення?"
+  override val notifAskBody =
+    "Щоб таймер задзвонив, навіть коли телефон заблоковано або застосунок згорнуто, дозвольте сповіщення. Без них таймер дзвонить лише у відкритому застосунку."
+  override val notifAskAllowBtn = "Дозволити"
+  override val notifAskLaterBtn = "Не зараз"
+  override val notifOffLine = "Сповіщення вимкнено: таймер задзвонить лише у відкритому застосунку"
+  override val notifOffBtn = "Увімкнути"
+  override val exactAlarmHint =
+    "Щоб таймер дзвонив точно вчасно, навіть коли телефон спить, дозвольте застосунку «Будильники й нагадування»."
+  override val exactAlarmBtn = "Відкрити налаштування"
+  override fun ovenTurnOnBanner(celsius: Int, mode: String) = "Увімкніть духовку: $celsius°C, ${ovenModeName(mode)}"
+  override val prepAheadBlockTitle = "Підготуйте заздалегідь"
+  override fun prepAheadLead(minutes: Int) = "за ${durationShort(minutes)}"
+  override val prepAheadAskTitle = "Чи зроблено?"
+  override val prepAheadAskBody = "Для цієї страви дещо треба підготувати заздалегідь:"
+  override val prepAheadYesBtn = "Так, починаємо"
+  override fun prepAheadRemindBtn(minutes: Int) = "Нагадати через ${durationShort(minutes)}"
+  override fun prepReminderSetToast(minutes: Int) = "Нагадаю через ${durationShort(minutes)}"
+  override val prepReminderNoNotifToast = "Сповіщення вимкнено: нагадування не з'явиться"
 }
 
 object PlStrings : AppStrings {
@@ -1225,6 +1289,41 @@ object PlStrings : AppStrings {
     "serve" -> "Podawaj"
     else -> ""
   }
+
+  override fun durationShort(minutes: Int): String {
+    val h = minutes / 60
+    val m = minutes % 60
+    return when {
+      h == 0 -> "$m min"
+      m == 0 -> "$h godz."
+      else -> "$h godz. $m min"
+    }
+  }
+  override val notifChannelCooking = "Gotowanie"
+  override val notifChannelTimer = "Minutnik"
+  override val timerNotifDoneText = "Czas minął"
+  override val timerNotifRunningText = "Minutnik działa"
+  override fun prepReadyNotifTitle(dish: String) = "Można gotować: $dish"
+  override val prepReadyNotifText = "Dotknij, aby otworzyć przepis"
+  override val notifAskTitle = "Zezwolić na powiadomienia?"
+  override val notifAskBody =
+    "Aby minutnik zadzwonił także przy zablokowanym telefonie albo zminimalizowanej aplikacji, zezwól na powiadomienia. Bez nich minutnik dzwoni tylko w otwartej aplikacji."
+  override val notifAskAllowBtn = "Zezwól"
+  override val notifAskLaterBtn = "Nie teraz"
+  override val notifOffLine = "Powiadomienia wyłączone: minutnik zadzwoni tylko w otwartej aplikacji"
+  override val notifOffBtn = "Włącz"
+  override val exactAlarmHint =
+    "Aby minutnik dzwonił punktualnie także wtedy, gdy telefon śpi, zezwól aplikacji na „Alarmy i przypomnienia”."
+  override val exactAlarmBtn = "Otwórz ustawienia"
+  override fun ovenTurnOnBanner(celsius: Int, mode: String) = "Włącz piekarnik: $celsius°C, ${ovenModeName(mode)}"
+  override val prepAheadBlockTitle = "Przygotuj wcześniej"
+  override fun prepAheadLead(minutes: Int) = "${durationShort(minutes)} wcześniej"
+  override val prepAheadAskTitle = "Czy to już zrobione?"
+  override val prepAheadAskBody = "To danie wymaga wcześniejszego przygotowania:"
+  override val prepAheadYesBtn = "Tak, zaczynamy"
+  override fun prepAheadRemindBtn(minutes: Int) = "Przypomnij za ${durationShort(minutes)}"
+  override fun prepReminderSetToast(minutes: Int) = "Przypomnę za ${durationShort(minutes)}"
+  override val prepReminderNoNotifToast = "Powiadomienia wyłączone: przypomnienie się nie pojawi"
 }
 
 fun stringsFor(lang: AppLanguage): AppStrings =

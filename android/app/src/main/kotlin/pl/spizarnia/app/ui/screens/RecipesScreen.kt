@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.sp
 import pl.spizarnia.app.domain.CookingSessionState
 import pl.spizarnia.app.domain.CookingTimers
 import pl.spizarnia.app.domain.KitchenEngine
+import pl.spizarnia.app.domain.PrepAheadPlan
 import pl.spizarnia.app.model.*
 import pl.spizarnia.app.ui.AppTab
 import pl.spizarnia.app.ui.KitchenUiState
@@ -765,6 +766,12 @@ fun RecipeDetailScreen(
   var showEditor by remember(recipe.id) { mutableStateOf(false) }
   var showDeleteConfirm by remember(recipe.id) { mutableStateOf(false) }
   var showOfferDialog by remember(recipe.id) { mutableStateOf(false) }
+  var showPrepAsk by remember(recipe.id) { mutableStateOf(false) }
+  // A dish that needs preparing ahead asks "is it done?" first, unless its session is already on.
+  val startCooking: () -> Unit = {
+    val continuing = state.cookingSession?.recipeId == recipe.id
+    if (recipe.prepAhead.isNotEmpty() && !continuing) showPrepAsk = true else vm.openCookingSteps()
+  }
 
   Box(
     modifier = Modifier
@@ -933,6 +940,10 @@ fun RecipeDetailScreen(
               )
             }
           }
+        }
+
+        if (recipe.prepAhead.isNotEmpty()) {
+          PrepAheadBlock(items = recipe.prepAhead, lang = lang)
         }
 
         // Ingredients · X of Y
@@ -1237,6 +1248,22 @@ fun RecipeDetailScreen(
       )
     }
 
+    if (showPrepAsk) {
+      PrepAheadSheet(
+        items = recipe.prepAhead,
+        lang = lang,
+        onStart = {
+          showPrepAsk = false
+          vm.openCookingSteps()
+        },
+        onRemind = {
+          showPrepAsk = false
+          vm.schedulePrepReminder(recipe)
+        },
+        onDismiss = { showPrepAsk = false }
+      )
+    }
+
     if (showSuggestDialog) {
       SuggestionDialog(
         lang = lang,
@@ -1271,7 +1298,7 @@ fun RecipeDetailScreen(
       ) {
         PrimaryGreenButton(
           text = str.startCookingBtn,
-          onClick = vm::openCookingSteps,
+          onClick = startCooking,
           height = 54.dp,
           modifier = Modifier.fillMaxWidth()
         )
@@ -1343,5 +1370,100 @@ private fun ResumeCookingBanner(
       tint = SoftGreenText,
       modifier = Modifier.size(20.dp)
     )
+  }
+}
+
+private fun prepText(item: PrepAhead, lang: AppLanguage): String =
+  if (lang == AppLanguage.PL) item.textPl.ifBlank { item.textUk } else item.textUk.ifBlank { item.textPl }
+
+/** "Підготуйте заздалегідь": what the dish needs hours before (soak, marinate overnight), with the lead time. */
+@Composable
+private fun PrepAheadBlock(items: List<PrepAhead>, lang: AppLanguage) {
+  val str = stringsFor(lang)
+  Column(
+    modifier = Modifier
+      .fillMaxWidth()
+      .clip(RoundedCornerShape(16.dp))
+      .background(BgCard)
+      .padding(horizontal = 16.dp, vertical = 12.dp),
+    verticalArrangement = Arrangement.spacedBy(10.dp)
+  ) {
+    SectionEyebrow(text = str.prepAheadBlockTitle)
+    for (item in items.sortedByDescending { it.minutesBefore }) {
+      PrepAheadRow(item, lang)
+    }
+  }
+}
+
+@Composable
+private fun PrepAheadRow(item: PrepAhead, lang: AppLanguage) {
+  val str = stringsFor(lang)
+  Row(
+    modifier = Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.spacedBy(10.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    Icon(
+      imageVector = CookingIcons.Timer,
+      contentDescription = null,
+      tint = SoftGreenText,
+      modifier = Modifier.size(20.dp)
+    )
+    Text(
+      text = prepText(item, lang),
+      style = MaterialTheme.typography.bodyMedium,
+      color = TextPrimary,
+      modifier = Modifier.weight(1f)
+    )
+    Text(
+      text = str.prepAheadLead(item.minutesBefore),
+      fontFamily = InterFamily,
+      fontSize = 13.sp,
+      fontWeight = FontWeight.SemiBold,
+      color = SoftGreenText
+    )
+  }
+}
+
+/**
+ * "Чи зроблено?" before cooking a dish that needs preparing ahead: start anyway, be reminded in N h
+ * (the longest lead time), or cancel.
+ */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+private fun PrepAheadSheet(
+  items: List<PrepAhead>,
+  lang: AppLanguage,
+  onStart: () -> Unit,
+  onRemind: () -> Unit,
+  onDismiss: () -> Unit
+) {
+  val str = stringsFor(lang)
+  val lead = PrepAheadPlan.leadMinutes(items)
+  ModalBottomSheet(onDismissRequest = onDismiss, containerColor = BgCard) {
+    Column(
+      modifier = Modifier
+        .fillMaxWidth()
+        .navigationBarsPadding()
+        .padding(start = 20.dp, end = 20.dp, bottom = 24.dp),
+      verticalArrangement = Arrangement.spacedBy(14.dp)
+    ) {
+      Text(text = str.prepAheadAskTitle, style = MaterialTheme.typography.titleLarge, color = TextPrimary)
+      Text(text = str.prepAheadAskBody, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+      for (item in items.sortedByDescending { it.minutesBefore }) {
+        PrepAheadRow(item, lang)
+      }
+      Spacer(Modifier.height(4.dp))
+      PrimaryGreenButton(text = str.prepAheadYesBtn, onClick = onStart, height = 54.dp, modifier = Modifier.fillMaxWidth())
+      if (lead != null) {
+        SecondaryGrayButton(
+          text = str.prepAheadRemindBtn(lead),
+          onClick = onRemind,
+          leadingIcon = CookingIcons.Timer,
+          modifier = Modifier.fillMaxWidth()
+        )
+      }
+      SecondaryGrayButton(text = str.cancelBtn, onClick = onDismiss, modifier = Modifier.fillMaxWidth())
+    }
   }
 }

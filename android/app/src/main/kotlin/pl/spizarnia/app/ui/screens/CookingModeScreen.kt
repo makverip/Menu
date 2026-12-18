@@ -1,14 +1,24 @@
 package pl.spizarnia.app.ui.screens
 
+import android.Manifest
 import android.content.Context
+import android.content.Intent
 import android.media.AudioAttributes
 import android.media.Ringtone
 import android.media.RingtoneManager
+import android.net.Uri
 import android.os.Build
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.provider.Settings
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LifecycleResumeEffect
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -69,7 +79,11 @@ import pl.spizarnia.app.domain.CookingTimer
 import pl.spizarnia.app.domain.CookingTimers
 import pl.spizarnia.app.domain.DeductionLine
 import pl.spizarnia.app.domain.KitchenEngine
+import pl.spizarnia.app.domain.OvenReminder
 import pl.spizarnia.app.domain.RenderedSegment
+import pl.spizarnia.app.timers.TimerAlarmScheduler
+import pl.spizarnia.app.timers.TimerNotifications
+import pl.spizarnia.app.timers.TimerTexts
 import pl.spizarnia.app.domain.StepRenderer
 import pl.spizarnia.app.domain.StepView
 import pl.spizarnia.app.model.*
@@ -136,6 +150,20 @@ fun CookingModeScreen(
   var showOverview by remember { mutableStateOf(false) }
   var showServings by remember { mutableStateOf(false) }
   var showExit by remember { mutableStateOf(false) }
+
+  // Background timers: the notification permission is explained and asked for once, on the first
+  // timer the cook starts (Android 13+); refused, the timer still rings in the open app.
+  val notificationsOn = rememberNotificationsEnabled()
+  var showNotifAsk by remember { mutableStateOf(false) }
+  val notifPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+    vm.resyncCookingTimers()
+  }
+  val onTimerStarted: () -> Unit = {
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !state.notificationsAsked && !notificationsOn) {
+      showNotifAsk = true
+    }
+  }
+  val ovenReminder = remember(steps) { CookingFlow.ovenReminder(steps) }
 
   LaunchedEffect(pagerState) {
     snapshotFlow { pagerState.settledPage }.distinctUntilChanged().collect { vm.setCookingPage(it) }
@@ -279,12 +307,22 @@ fun CookingModeScreen(
           str = str,
           lang = lang,
           vm = vm,
+          ovenReminder = ovenReminder,
+          onTimerStarted = onTimerStarted,
           onPrev = { goTo(page - 1) },
           onNext = { goTo(page + 1) },
           onGoToStep = { goTo(it + 1) }
         )
       }
     }
+
+    TimerPermissionNotices(
+      state = state,
+      session = session,
+      notificationsOn = notificationsOn,
+      str = str,
+      onExactHintDone = vm::markExactAlarmHintDone
+    )
 
     // Timers dock: every running timer, tap jumps to its step.
     if (session.timers.isNotEmpty()) {
@@ -373,6 +411,47 @@ fun CookingModeScreen(
       str = str,
       onChange = vm::setCookingServings,
       onDismiss = { showServings = false }
+    )
+  }
+
+  if (showNotifAsk) {
+    AlertDialog(
+      onDismissRequest = {
+        showNotifAsk = false
+        vm.markNotificationsAsked()
+      },
+      containerColor = BgCard,
+      titleContentColor = TextPrimary,
+      textContentColor = TextSecondary,
+      icon = { Icon(CookingIcons.Timer, contentDescription = null, tint = SoftGreenText, modifier = Modifier.size(32.dp)) },
+      title = { Text(str.notifAskTitle, style = MaterialTheme.typography.titleLarge) },
+      text = {
+        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+          Text(str.notifAskBody)
+          BigButton(
+            text = str.notifAskAllowBtn,
+            onClick = {
+              showNotifAsk = false
+              vm.markNotificationsAsked()
+              if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+              }
+            },
+            primary = true,
+            modifier = Modifier.fillMaxWidth()
+          )
+          BigButton(
+            text = str.notifAskLaterBtn,
+            onClick = {
+              showNotifAsk = false
+              vm.markNotificationsAsked()
+            },
+            primary = false,
+            modifier = Modifier.fillMaxWidth()
+          )
+        }
+      },
+      confirmButton = {}
     )
   }
 
@@ -605,6 +684,8 @@ private fun StepPage(
   str: AppStrings,
   lang: AppLanguage,
   vm: KitchenViewModel,
+  ovenReminder: OvenReminder?,
+  onTimerStarted: () -> Unit,
   onPrev: () -> Unit,
   onNext: () -> Unit,
   onGoToStep: (Int) -> Unit
@@ -644,6 +725,16 @@ private fun StepPage(
         tint = SoftGreenText,
         background = SoftGreenBg,
         onClick = { onGoToStep(t.stepIndex) }
+      )
+    }
+
+    // The oven needs ~12 minutes before the first oven step: switch it on during this one.
+    if (ovenReminder != null && ovenReminder.stepIndex == step.index) {
+      NoticeCard(
+        icon = CookingIcons.Oven,
+        text = str.ovenTurnOnBanner(ovenReminder.oven.celsius, ovenReminder.oven.mode),
+        tint = CookAmber,
+        background = CookAmberBg
       )
     }
 
@@ -777,6 +868,7 @@ private fun StepPage(
           onClick = {
             val stepNo = step.index + 1
             vm.startCookingTimer(step, i, PlStrings.timerDefaultLabel(stepNo), UkStrings.timerDefaultLabel(stepNo))
+            onTimerStarted()
           },
           primary = true,
           icon = CookingIcons.Timer,
@@ -1060,13 +1152,20 @@ private fun RunningTimerCard(
 }
 
 /**
- * Full-screen in-app alert for the earliest finished timer, with sound and vibration until
- * "Stop" or "+1 min". The others wait in line behind it, so two alerts never overwrite each other.
- * Shown over every screen of the app (SpizarniaApp), not only the cooking mode.
+ * Full-screen in-app alert for the earliest ringing timer, with sound and vibration until
+ * "Stop" or "+1 min" (or 5 minutes without a reaction). The others wait in line behind it, so two
+ * alerts never overwrite each other. Shown over every screen of the app (SpizarniaApp), not only
+ * the cooking mode. It sounds while the app is on screen; once the app goes away the ring
+ * notification takes over, unless [ringInBackground] (notifications are off: the alert is the
+ * only sound left, as before background timers).
  */
 @Composable
 fun CookingTimerAlert(
   timer: CookingTimer,
+  dish: String,
+  ringStart: Long,
+  isReminder: Boolean,
+  ringInBackground: Boolean,
   waiting: Int,
   lang: AppLanguage,
   onStop: () -> Unit,
@@ -1074,9 +1173,9 @@ fun CookingTimerAlert(
   onOpenStep: () -> Unit
 ) {
   val str = stringsFor(lang)
-  AlarmEffect(key = "${timer.id}:${timer.endsAtEpochMs}")
+  AlarmEffect(key = "${timer.id}:$ringStart", ringInBackground = ringInBackground)
   BackHandler(enabled = true) { onStop() }
-  val label = timer.label(lang).ifBlank { str.timerDefaultLabel(timer.stepIndex + 1) }
+  val label = TimerTexts.ringTitle(dish, timer, lang)
   Box(
     modifier = Modifier
       .fillMaxSize()
@@ -1103,7 +1202,7 @@ fun CookingTimerAlert(
         Icon(CookingIcons.TimerDone, contentDescription = null, tint = CookRed, modifier = Modifier.size(72.dp))
       }
       Text(
-        text = if (timer.isReminder) str.timerReminderTitle else str.timerDoneTitle,
+        text = if (isReminder) str.timerReminderTitle else str.timerDoneTitle,
         fontFamily = ManropeFamily,
         fontSize = 32.sp,
         fontWeight = FontWeight.ExtraBold,
@@ -1129,16 +1228,42 @@ fun CookingTimerAlert(
   }
 }
 
-/** Alarm sound (looping where the OS allows) and vibration while an alert is on screen. */
+/**
+ * Alarm sound (looping where the OS allows) and vibration while an alert is shown and the app is
+ * started. Follows the lifecycle directly (Compose does not recompose a stopped activity): on
+ * ON_STOP it goes quiet so the ring notification is the only sound, unless [ringInBackground].
+ */
 @Composable
-private fun AlarmEffect(key: String) {
+private fun AlarmEffect(key: String, ringInBackground: Boolean) {
   val context = LocalContext.current
-  DisposableEffect(key) {
-    val ringtone = startAlarmSound(context)
-    val vibrator = startVibration(context)
-    onDispose {
+  val lifecycleOwner = LocalLifecycleOwner.current
+  val keepInBackground by rememberUpdatedState(ringInBackground)
+  DisposableEffect(key, lifecycleOwner) {
+    var ringtone: Ringtone? = null
+    var vibrator: Vibrator? = null
+    fun start() {
+      if (ringtone != null || vibrator != null) return
+      ringtone = startAlarmSound(context)
+      vibrator = startVibration(context)
+    }
+    fun stop() {
       runCatching { ringtone?.stop() }
       runCatching { vibrator?.cancel() }
+      ringtone = null
+      vibrator = null
+    }
+    val observer = LifecycleEventObserver { _, event ->
+      when (event) {
+        Lifecycle.Event.ON_START -> start()
+        Lifecycle.Event.ON_STOP -> if (!keepInBackground) stop()
+        else -> Unit
+      }
+    }
+    // addObserver replays ON_START when the activity is already started.
+    lifecycleOwner.lifecycle.addObserver(observer)
+    onDispose {
+      lifecycleOwner.lifecycle.removeObserver(observer)
+      stop()
     }
   }
 }
@@ -1182,6 +1307,124 @@ fun rememberCookingClock(active: Boolean): Long {
     }
   }
   return now
+}
+
+/** Whether the app may post notifications; checked again every time the app comes back (settings). */
+@Composable
+fun rememberNotificationsEnabled(): Boolean {
+  val context = LocalContext.current
+  var enabled by remember { mutableStateOf(TimerNotifications.enabled(context)) }
+  LifecycleResumeEffect(context) {
+    enabled = TimerNotifications.enabled(context)
+    onPauseOrDispose { }
+  }
+  return enabled
+}
+
+/** Whether exact alarms are allowed ("Alarms & reminders"); checked again on every resume. */
+@Composable
+private fun rememberExactAlarmsAllowed(): Boolean {
+  val context = LocalContext.current
+  var allowed by remember { mutableStateOf(TimerAlarmScheduler.canScheduleExact(context)) }
+  LifecycleResumeEffect(context) {
+    allowed = TimerAlarmScheduler.canScheduleExact(context)
+    onPauseOrDispose { }
+  }
+  return allowed
+}
+
+/** Opens the app's notification settings (the cook turned notifications off). */
+private fun openNotificationSettings(context: Context) {
+  val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
+    .putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)
+    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+  runCatching { context.startActivity(intent) }
+}
+
+/** Opens "Alarms & reminders" for this app (Android 12+). */
+private fun openExactAlarmSettings(context: Context) {
+  if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) return
+  val intent = Intent(Settings.ACTION_REQUEST_SCHEDULE_EXACT_ALARM, Uri.parse("package:${context.packageName}"))
+    .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+  runCatching { context.startActivity(intent) }
+}
+
+/**
+ * Honest lines above the timers dock: notifications are off (the timer rings only in the open
+ * app), and once per install the calm hint to allow exact alarms.
+ */
+@Composable
+private fun TimerPermissionNotices(
+  state: KitchenUiState,
+  session: CookingSessionState,
+  notificationsOn: Boolean,
+  str: AppStrings,
+  onExactHintDone: () -> Unit
+) {
+  val context = LocalContext.current
+  val exactAllowed = rememberExactAlarmsAllowed()
+  val anyRunning = session.timers.any { !it.isPaused }
+  val showNotifOff = session.timers.isNotEmpty() && !notificationsOn &&
+    (state.notificationsAsked || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU)
+  val showExact = anyRunning && !exactAllowed && !state.exactAlarmHintDone &&
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+  if (!showNotifOff && !showExact) return
+  Column(
+    modifier = Modifier
+      .fillMaxWidth()
+      .padding(horizontal = 12.dp, vertical = 4.dp),
+    verticalArrangement = Arrangement.spacedBy(6.dp)
+  ) {
+    if (showNotifOff) {
+      Row(
+        modifier = Modifier
+          .fillMaxWidth()
+          .clip(RoundedCornerShape(14.dp))
+          .background(CookAmberBg)
+          .padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+      ) {
+        Text(
+          text = str.notifOffLine,
+          fontFamily = InterFamily,
+          fontSize = 13.sp,
+          color = CookAmber,
+          modifier = Modifier.weight(1f)
+        )
+        SmallAction(str.notifOffBtn) { openNotificationSettings(context) }
+      }
+    }
+    if (showExact) {
+      Row(
+        modifier = Modifier
+          .fillMaxWidth()
+          .clip(RoundedCornerShape(14.dp))
+          .background(BgCard)
+          .padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+      ) {
+        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+          Text(text = str.exactAlarmHint, fontFamily = InterFamily, fontSize = 13.sp, color = TextSecondary)
+          SmallAction(str.exactAlarmBtn) {
+            onExactHintDone()
+            openExactAlarmSettings(context)
+          }
+        }
+        Box(
+          modifier = Modifier
+            .size(44.dp)
+            .clip(CircleShape)
+            .clickable(role = Role.Button, onClick = onExactHintDone)
+            .semantics { contentDescription = str.closeBtn },
+          contentAlignment = Alignment.Center
+        ) {
+          Icon(SpizarniaIcons.Close, contentDescription = null, tint = TextTertiary, modifier = Modifier.size(18.dp))
+        }
+      }
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------------------------

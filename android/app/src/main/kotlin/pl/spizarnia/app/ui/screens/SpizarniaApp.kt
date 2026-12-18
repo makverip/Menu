@@ -23,7 +23,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import pl.spizarnia.app.domain.CookingTimers
+import pl.spizarnia.app.domain.TimerAlarms
 import pl.spizarnia.app.ui.AppTab
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
@@ -160,11 +160,19 @@ fun SpizarniaApp(
     }
 
     // A finished cooking timer rings over whatever screen is open; the earliest first, the rest wait.
+    // After 5 minutes without a reaction it goes quiet and stays "finished" in the dock.
     val cookingNow = rememberCookingClock(active = state.cookingSession?.timers?.isNotEmpty() == true)
-    val ringing = CookingTimers.finished(state.cookingSession, cookingNow)
+    val ringing = TimerAlarms.ringing(state.cookingSession, cookingNow)
+    // One sound at a time: on screen the alert rings; away, the notification does (unless
+    // notifications are off: then the alert keeps ringing as the only way to be heard).
+    val notificationsOn = rememberNotificationsEnabled()
     ringing.firstOrNull()?.let { timer ->
       CookingTimerAlert(
         timer = timer,
+        dish = state.cookingRecipe?.title(state.language).orEmpty(),
+        ringStart = TimerAlarms.ringStartedAt(timer, cookingNow) ?: timer.endsAtEpochMs,
+        isReminder = TimerAlarms.isReminderRing(timer, cookingNow),
+        ringInBackground = !notificationsOn,
         waiting = ringing.size - 1,
         lang = state.language,
         onStop = { vm.dismissCookingTimer(timer.id) },
