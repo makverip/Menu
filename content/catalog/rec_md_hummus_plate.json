@@ -1,0 +1,71 @@
+{
+  "id": "rec_md_hummus_plate",
+  "titlePl": "Domowy aksamitny hummus z ciecierzycy ze świeżymi warzywami",
+  "titleUk": "Домашній оксамитовий хумус із нуту зі свіжими овочами",
+  "categoryId": "snack",
+  "cuisineId": "mediterranean",
+  "timeMinutes": 10,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_md_hummus_plate.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chickpeas",
+      "namePl": "Ciecierzyca",
+      "nameUk": "Нут консервований",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 40,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórki",
+      "nameUk": "Огірки",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Odsącz ciecierzycę z puszki, zachowując 4 łyżki zalewy (aquafaby).",
+    "Zblenduj ciecierzycę z sokiem z cytryny, czosnkiem, 3 łyżkami oliwy, solą oraz zachowaną zalewą przez 2 minuty na puszysty krem.",
+    "Wyłóż na talerz, skrop pozostałą oliwą i podawaj ze słupkami chrupiącej marchewki i ogórka."
+  ],
+  "stepsUk": [
+    "Відцідіть консервований нут, зберігши 4 столові ложки рідини з банки.",
+    "Збийте блендером нут із лимонним соком, зубчиком часнику, 3 ложками олії, сіллю та збереженою рідиною протягом 2 хвилин у повітряний крем.",
+    "Викладіть хумус хвилями на тарілку, полийте краплею олії та подавайте з хрусткими паличками моркви й огірка."
+  ]
+}

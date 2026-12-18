@@ -1,0 +1,68 @@
+{
+  "id": "rec_uk_banosh",
+  "titlePl": "Karpacki banosz na śmietanie z fetą i skwarkami",
+  "titleUk": "Карпатський банош на сметані з бринзою та шкварками",
+  "categoryId": "lunch",
+  "cuisineId": "ukrainian",
+  "timeMinutes": 25,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_uk_banosh.webp",
+  "ingredients": [
+    {
+      "ingredientId": "cornmeal",
+      "namePl": "Kasza kukurydziana",
+      "nameUk": "Кукурудзяна крупа",
+      "quantity": 180,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 250,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "bacon_ham",
+      "namePl": "Boczek lub szynka",
+      "nameUk": "Бекон або шинка",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "feta_cheese",
+      "namePl": "Ser feta / sałatkowy",
+      "nameUk": "Сир фета",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój boczek w drobną kostkę i wytop na suchej patelni przez 6–7 minut na chrupiące skwarki.",
+    "W garnku z grubym dnem wymieszaj śmietanę z mlekiem oraz szczyptą soli i podgrzej niemal do wrzenia.",
+    "Wsypuj kaszę kukurydzianą cienkim strumieniem, stale mieszając drewnianą łyżką w jedną stronę.",
+    "Gotuj na bardzo małym ogniu przez 10–12 minut, aż gęsta kasza zacznie odchodzić od ścianek garnka.",
+    "Wyłóż gorący banosz na talerze, posyp pokruszonym serem feta i chrupiącymi skwarkami."
+  ],
+  "stepsUk": [
+    "Наріжте бекон дрібними кубиками й обсмажте на сухій сковороді 6–7 хвилин до рум'яних шкварок.",
+    "У каструлі з товстим дном поєднайте сметану з молоком і дрібкою солі та прогрійте майже до кипіння.",
+    "Всипайте кукурудзяну крупу тонкою цівкою, безперервно помішуючи лопаткою в один бік.",
+    "Томіть на мінімальному вогні 10–12 хвилин, поки ніжна каша не загусне й не почне відставати від стінок.",
+    "Викладіть гарячий банош у глибокі тарілки, щедро посипте розкришеною бринзою (фетою) та шкварками."
+  ]
+}

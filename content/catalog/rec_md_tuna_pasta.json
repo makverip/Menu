@@ -1,0 +1,71 @@
+{
+  "id": "rec_md_tuna_pasta",
+  "titlePl": "Makaron śródziemnomorski z tuńczykiem, oliwkami i pomidorami",
+  "titleUk": "Середземноморська паста з тунцем, оливками та томатами",
+  "categoryId": "lunch",
+  "cuisineId": "mediterranean",
+  "timeMinutes": 18,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_md_tuna_pasta.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron",
+      "nameUk": "Макарони",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tuna_canned",
+      "namePl": "Tuńczyk w puszce",
+      "nameUk": "Тунець консервований",
+      "quantity": 160,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "canned_tomatoes",
+      "namePl": "Pomidory krojone w puszce",
+      "nameUk": "Томати у власному соку",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "olives",
+      "namePl": "Oliwki",
+      "nameUk": "Оливки",
+      "quantity": 70,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Ugotuj makaron al dente w osolonej wodzie.",
+    "Na patelni podsmaż czosnek na oliwie przez minutę, wlej krojone pomidory oraz przekrojone oliwki i duś 7 minut.",
+    "Dodaj odsączonego tuńczyka w kawałkach, podgrzej minutę, wymieszaj z makaronem i posyp natką pietruszki."
+  ],
+  "stepsUk": [
+    "Відваріть пасту до стану al dente у підсоленій воді.",
+    "На сковороді прогрійте часник на олії 1 хвилину, додайте томати у власному соку й половинки оливок і тушкуйте 7 хвилин.",
+    "Додайте шматочки консервованого тунця, прогрійте 1 хвилину, з'єднайте з гарячою пастою та посипте петрушкою."
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "rec_as_tom_kha",
+  "titlePl": "Aromatyczna tajska zupa Tom Kha z kurczakiem i mleczkiem kokosowym",
+  "titleUk": "Ароматний тайський суп Том Кха з куркою, печерицями та лаймом",
+  "categoryId": "soup",
+  "cuisineId": "asian",
+  "timeMinutes": 25,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_as_tom_kha.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "coconut_milk",
+      "namePl": "Mleczko kokosowe",
+      "nameUk": "Кокосове молоко",
+      "quantity": 400,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir",
+      "nameUk": "Імбир",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lime",
+      "namePl": "Limonka",
+      "nameUk": "Лайм",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 25,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "chili_pepper",
+      "namePl": "Papryczka chili",
+      "nameUk": "Перець чилі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    }
+  ],
+  "stepsPl": [
+    "W garnku zagotuj 500 ml wody z cienkimi plasterkami świeżego imbiru oraz krążkami chili przez 5 minut.",
+    "Dodaj cienko pokrojonego kurczaka oraz ćwiartki pieczarek i gotuj na małym ogniu przez 8 minut.",
+    "Wlej mleczko kokosowe, sos sojowy i dodaj cząstki pomidorów, podgrzewaj 4 minuty bez gwałtownego wrzenia.",
+    "Zdejmij z ognia i wyciśnij sok z całej limonki — to on nadaje zupie charakterystyczną świeżość."
+  ],
+  "stepsUk": [
+    "Закип'ятіть у каструлі 500 мл води з тонкими пластинками свіжого імбиру та кружальцями чилі протягом 5 хвилин.",
+    "Додайте тонкі скибочки курячого філе й четвертинки печериць та варіть на помірному вогні 8 хвилин.",
+    "Влийте кокосове молоко, соєвий соус і додайте часточки помідорів, прогрійте 4 хвилини без бурхливого кипіння.",
+    "Зніміть каструлю з плити і влийте свіжовичавлений сік цілого лайма для фірмового балансу смаку."
+  ]
+}

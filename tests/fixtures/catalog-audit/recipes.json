@@ -1,0 +1,36 @@
+{
+  "recipes": [
+    {
+      "id": "rec_a",
+      "titlePl": "Jajecznica na maśle",
+      "titleUk": "Яєчня на маслі",
+      "categoryId": "breakfast",
+      "cuisineId": "polish",
+      "timeMinutes": 10,
+      "baseServings": 2,
+      "ingredients": [{ "ingredientId": "eggs", "namePl": "Jajka", "nameUk": "Яйця", "quantity": 4, "unitCode": "pcs" }],
+      "stepsPl": ["Wbij jajka na patelnię.", "Smaż 3 min."],
+      "stepsUk": ["Вбийте яйця на сковороду.", "Смажте 3 хв."],
+      "photo": "photos/rec_a.webp",
+      "photoCredit": "(c) Test - CC0"
+    },
+    {
+      "id": "pack_kanapka",
+      "titlePl": "Kanapka z serem",
+      "titleUk": "Бутерброд із сиром",
+      "categoryId": "breakfast",
+      "courseId": "sandwich",
+      "cuisineId": "home_classic",
+      "timeMinutes": 5,
+      "baseServings": 1,
+      "ingredients": [
+        { "ingredientId": "bread", "namePl": "Chleb", "nameUk": "Хліб", "quantity": 2, "unitCode": "slice" },
+        { "ingredientId": "hard_cheese", "namePl": "Ser żółty", "nameUk": "Сир", "quantity": 40, "unitCode": "g" }
+      ],
+      "stepsPl": ["Połóż ser na chlebie."],
+      "stepsUk": ["Покладіть сир на хліб."]
+    }
+  ],
+  "photoOverrides": [],
+  "removedRecipeIds": []
+}

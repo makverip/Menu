@@ -48,6 +48,19 @@
 - `categoryId`: `breakfast` | `lunch` | `snack`; `unitCode`: `g kg ml l pcs tbsp tsp`.
 - `photoCredit` обов'язковий для кожного фото, бо ліцензії CC BY/BY-SA вимагають вказувати автора.
 
+## Вбудовані рецепти (`content/catalog/`)
+
+Рецепти, що входять в APK, лежать у `content/catalog/<id>.json` (один файл на рецепт; поля як у `Recipe`:
+`id, titlePl, titleUk, categoryId, cuisineId, timeMinutes, baseServings, emoji, imageUrl, ingredients, stepsPl, stepsUk`).
+Фото лишаються в `android/app/src/main/assets/recipes/` (`imageUrl = "asset:///recipes/…"`), атрибуція — у `CREDITS.json` там само.
+Порядок задає `content/catalog/_index.json` (`order`); файли, яких там немає, ідуть після них за алфавітом id.
+
+Після зміни запустіть `node tools/content/build-catalog.mjs`: він перевіряє рецепти (`lib/recipe-validate.js`) і збирає
+`android/app/src/main/assets/recipes/catalog.json` (`format`, `contentHash` = SHA-256 масиву рецептів, `recipes`).
+Невідомі поля передаються без змін. `--check` (його запускає `npm test`) падає, якщо asset застарів.
+Застосунок при кожному відкритті БД порівнює `contentHash` зі збереженим і за потреби оновлює вбудовані рецепти
+(улюблені зберігаються), тож нова версія БД для нових рецептів не потрібна.
+
 ## Спільні штрихкоди
 
 Назви, які користувачі дають невідомим штрихкодам, надходять на `/api/products` як **голоси, підписані ключем пристрою**

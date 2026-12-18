@@ -1,0 +1,78 @@
+{
+  "id": "rec_mx_corn_bean_salad",
+  "titlePl": "Kolorowa sałatka meksykańska z kukurydzą, fasolą, papryką i limonką",
+  "titleUk": "Яскравий мексиканський салат із кукурудзою, квасолею та лаймом",
+  "categoryId": "snack",
+  "cuisineId": "mexican",
+  "timeMinutes": 10,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_mx_corn_bean_salad.webp",
+  "ingredients": [
+    {
+      "ingredientId": "canned_beans",
+      "namePl": "Fasola konserwowa",
+      "nameUk": "Квасоля консервована",
+      "quantity": 240,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "corn",
+      "namePl": "Kukurydza",
+      "nameUk": "Кукурудза",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець солодкий",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "avocado",
+      "namePl": "Awokado",
+      "nameUk": "Авокадо",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "lime",
+      "namePl": "Limonka",
+      "nameUk": "Лайм",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Opłucz na sitku czerwoną fasolę oraz kukurydzę i dokładnie odsącz.",
+    "Pokrój paprykę, pomidory i awokado w równą kostkę.",
+    "Wymieszaj wszystkie składniki z sokiem z limonki, oliwą, posiekaną zieleniną i szczyptą soli."
+  ],
+  "stepsUk": [
+    "Промийте на ситі консервовану квасолю й кукурудзу та дайте стекти рідині.",
+    "Наріжте солодкий перець, помідори та авокадо охайними кубиками.",
+    "Заправте салат свіжим соком лайма, олією, дрібно посіченою зеленню та сіллю."
+  ]
+}

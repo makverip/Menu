@@ -1,0 +1,68 @@
+{
+  "id": "rec_as_scallion_pancakes",
+  "titlePl": "Chińskie placki z dymką",
+  "titleUk": "Китайські коржики із зеленою цибулею",
+  "categoryId": "snack",
+  "cuisineId": "asian",
+  "timeMinutes": 35,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_as_scallion_pancakes.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 60,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam",
+      "nameUk": "Кунжут",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    }
+  ],
+  "stepsPl": [
+    "Wymieszaj mąkę ze 180 ml gorącej wody i szczyptą soli, zagnieć gładkie ciasto i odstaw pod ściereczką na 15 minut.",
+    "Podziel ciasto na 4 części, każdą rozwałkuj cienko, posmaruj olejem, posyp solą i posiekaną dymką.",
+    "Zwiń każdy placek w rulon, rulon zwiń w ślimaka i ponownie rozwałkuj na placek grubości ok. 5 mm.",
+    "Smaż na rozgrzanym oleju po 2–3 minuty z każdej strony na złoto.",
+    "Pokrój w trójkąty, posyp sezamem i podawaj z sosem sojowym do maczania."
+  ],
+  "stepsUk": [
+    "Змішайте борошно зі 180 мл гарячої води та дрібкою солі, замісіть гладке тісто й залиште під рушником на 15 хвилин.",
+    "Поділіть тісто на 4 частини, кожну тонко розкачайте, змастіть олією, посоліть і посипте зеленою цибулею.",
+    "Скрутіть кожен корж у рулет, рулет — у равлика, і знову розкачайте в корж завтовшки близько 5 мм.",
+    "Смажте на розігрітій олії по 2–3 хвилини з кожного боку до золотистого кольору.",
+    "Наріжте трикутниками, посипте кунжутом і подавайте із соєвим соусом для вмочування."
+  ]
+}

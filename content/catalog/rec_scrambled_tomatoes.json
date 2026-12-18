@@ -1,0 +1,57 @@
+{
+  "id": "rec_scrambled_tomatoes",
+  "titlePl": "Jajecznica z pomidorami i serem",
+  "titleUk": "Яєчня з помідорами та сиром",
+  "categoryId": "breakfast",
+  "cuisineId": "home_classic",
+  "timeMinutes": 10,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_scrambled_tomatoes.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój pomidory w kostkę i podsmaż na maśle przez 2 minuty.",
+    "Wbij jajka, posól i mieszaj delikatnie na średnim ogniu.",
+    "Pod koniec posyp startym serem żółtym."
+  ],
+  "stepsUk": [
+    "Наріжте помідори кубиками й підсмажте на вершковому маслі 2 хвилини.",
+    "Додайте яйця, посоліть і готуйте на середньому вогні.",
+    "Наприкінці посипте тертим твердим сиром."
+  ]
+}

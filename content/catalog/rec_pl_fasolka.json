@@ -1,0 +1,66 @@
+{
+  "id": "rec_pl_fasolka",
+  "titlePl": "Szybka fasolka po bretońsku z boczkiem i kiełbasą",
+  "titleUk": "Квасоля по-бретонськи з беконом і ковбасою",
+  "categoryId": "lunch",
+  "cuisineId": "polish",
+  "timeMinutes": 25,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_pl_fasolka.webp",
+  "ingredients": [
+    {
+      "ingredientId": "canned_beans",
+      "namePl": "Fasola konserwowa",
+      "nameUk": "Квасоля консервована",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sausage",
+      "namePl": "Kiełbasa",
+      "nameUk": "Ковбаса",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bacon_ham",
+      "namePl": "Boczek lub szynka",
+      "nameUk": "Бекон або шинка",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój boczek i kiełbasę w kostkę, podsmaż w rondlu na średnim ogniu przez 6 minut, aż wytopi się tłuszcz.",
+    "Dodaj drobno posiekaną cebulę oraz czosnek i smaż kolejne 3 minuty do zeszklenia.",
+    "Wrzuć odsączoną fasolę z puszki i wlej passatę pomidorową.",
+    "Dopraw solą i czarnym pieprzem, duś na małym ogniu bez przykrycia przez 12 minut, aż sos zgęstnieje."
+  ],
+  "stepsUk": [
+    "Наріжте бекон і ковбасу кубиками та обсмажте у сотейнику на середньому вогні 6 хвилин до рум'яності.",
+    "Додайте подрібнену цибулю й часник і смажте ще 3 хвилини до м'якості.",
+    "Всипте промиту консервовану квасолю та влийте томатну пасату.",
+    "Приправте сіллю й чорним перцем і тушкуйте на повільному вогні 12 хвилин, поки соус апетитно загусне."
+  ]
+}

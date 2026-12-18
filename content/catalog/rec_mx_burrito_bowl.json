@@ -1,0 +1,87 @@
+{
+  "id": "rec_mx_burrito_bowl",
+  "titlePl": "Meksykański Burrito Bowl z ryżem, kurczakiem, fasolą i awokado",
+  "titleUk": "Ситний буріто-боул із рисом, куркою, квасолею та авокадо",
+  "categoryId": "lunch",
+  "cuisineId": "mexican",
+  "timeMinutes": 25,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_mx_burrito_bowl.webp",
+  "ingredients": [
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 160,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "canned_beans",
+      "namePl": "Fasola konserwowa",
+      "nameUk": "Квасоля консервована",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "corn",
+      "namePl": "Kukurydza",
+      "nameUk": "Кукурудза",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "avocado",
+      "namePl": "Awokado",
+      "nameUk": "Авокадо",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lime",
+      "namePl": "Limonka",
+      "nameUk": "Лайм",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Ugotuj ryż i po odcedzeniu wymieszaj z sokiem z połowy limonki.",
+    "Pokrój kurczaka w kostkę, oprósz solą i pieprzem i usmaż na złoto przez 6–7 minut.",
+    "Pokrój awokado w plasterki, a pomidora w kostkę; opłucz fasolę i kukurydzę.",
+    "Ułóż w miskach ciepły ryż, a na nim sekcjami kurczaka, fasolę, kukurydzę, awokado, pomidora i kleks śmietany."
+  ],
+  "stepsUk": [
+    "Відваріть рис і заправте його соком половини лайма.",
+    "Наріжте куряче філе кубиками, приправте сіллю й перцем та обсмажте до золотистості 6–7 хвилин.",
+    "Наріжте стигле авокадо скибочками, а помідор — кубиками; промийте квасолю й кукурудзу.",
+    "Викладіть у глибокі миски теплий рис, а зверху секторами — курку, квасолю, кукурудзу, авокадо, томати й ложку сметани."
+  ]
+}

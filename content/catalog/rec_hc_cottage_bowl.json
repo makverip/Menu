@@ -1,0 +1,64 @@
+{
+  "id": "rec_hc_cottage_bowl",
+  "titlePl": "Miska śniadaniowa z serkiem wiejskim, rzodkiewką i ogórkiem",
+  "titleUk": "Білковий сніданок із зернистим сиром, редискою та огірком",
+  "categoryId": "breakfast",
+  "cuisineId": "home_classic",
+  "timeMinutes": 7,
+  "baseServings": 1,
+  "imageUrl": "asset:///recipes/rec_hc_cottage_bowl.webp",
+  "ingredients": [
+    {
+      "ingredientId": "cottage_cheese",
+      "namePl": "Serek wiejski",
+      "nameUk": "Зернистий сир",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "radish",
+      "namePl": "Rzodkiewka",
+      "nameUk": "Редиска",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórki",
+      "nameUk": "Огірки",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb / Tosty",
+      "nameUk": "Хліб / Тости",
+      "quantity": 2,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 1,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Przełóż serek wiejski do miseczki.",
+    "Pokrój rzodkiewki w cienkie plasterki, ogórka w kostkę i posiekaj szczypiorek lub koperek.",
+    "Wymieszaj z serkiem, oprósz świeżo mielonym pieprzem i podawaj z chrupiącym pieczywem."
+  ],
+  "stepsUk": [
+    "Викладіть зернистий сир у глибоку піалу.",
+    "Наріжте редиску тонкими кружальцями, свіжий огірок кубиками та дрібно посічіть зелень.",
+    "З'єднайте овочі з сиром, приправте чорним перцем і подавайте з підсушеним хлібом."
+  ]
+}

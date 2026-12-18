@@ -1,0 +1,66 @@
+{
+  "id": "rec_it_frittata",
+  "titlePl": "Włoska frittata ze szpinakiem, pomidorami i serem",
+  "titleUk": "Італійська фрітата зі шпинатом, томатами та сиром",
+  "categoryId": "breakfast",
+  "cuisineId": "italian",
+  "timeMinutes": 15,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_it_frittata.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "spinach",
+      "namePl": "Szpinak",
+      "nameUk": "Шпинат",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 40,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Roztrzep jajka z mlekiem, szczyptą soli i połową startego sera.",
+    "Rozpuść masło na patelni, wrzuć liście szpinaku i podduś przez 1 minutę, aż zwiędną.",
+    "Wlej masę jajeczną, ułóż na wierzchu plasterki pomidora i posyp resztą sera.",
+    "Smaż pod przykryciem na małym ogniu przez 7–8 minut, aż frittata wyrośnie i całkowicie się zetnie."
+  ],
+  "stepsUk": [
+    "Збийте яйця з молоком, дрібкою солі та половиною натертого сиру.",
+    "Розтопіть вершкове масло на сковороді, додайте свіжий шпинат і припустіть 1 хвилину.",
+    "Влийте яєчну суміш, розкладіть зверху кружальця помідора та посипте рештою сиру.",
+    "Готуйте під кришкою на слабкому вогні 7–8 хвилин, поки пухка фрітата повністю не схопиться."
+  ]
+}

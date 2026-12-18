@@ -1,0 +1,71 @@
+{
+  "id": "rec_mx_guacamole_toast",
+  "titlePl": "Domowe guacamole z limonką i pomidorem na chrupiących grzankach",
+  "titleUk": "Справжній гуакамоле з лаймом і томатами на хрустких тостах",
+  "categoryId": "snack",
+  "cuisineId": "mexican",
+  "timeMinutes": 10,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_mx_guacamole_toast.webp",
+  "ingredients": [
+    {
+      "ingredientId": "avocado",
+      "namePl": "Awokado",
+      "nameUk": "Авокадо",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "lime",
+      "namePl": "Limonka",
+      "nameUk": "Лайм",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb / Tosty",
+      "nameUk": "Хліб / Тости",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Przekrój dojrzałe awokado, wyjmij miąższ do miski i rozgnieć widelcem z sokiem z limonki oraz solą.",
+    "Dodaj bardzo drobno pokrojonego pomidora, posiekaną cebulę oraz świeżą kolendrę lub natkę.",
+    "Podawaj od razu na świeżo opieczonych, chrupiących grzankach."
+  ],
+  "stepsUk": [
+    "Розріжте стиглі авокадо, вийміть м'якоть у миску й розімніть виделкою зі свіжим соком лайма та сіллю.",
+    "Вмішайте дрібно нарізаний помідор, посічену цибулю та зелень кінзи або петрушки.",
+    "Подавайте одразу на гарячих хрустких грінках."
+  ]
+}

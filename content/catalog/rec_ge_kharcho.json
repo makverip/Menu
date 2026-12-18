@@ -1,0 +1,80 @@
+{
+  "id": "rec_ge_kharcho",
+  "titlePl": "Rozgrzewająca zupa Charczo z wołowiną, ryżem i orzechami",
+  "titleUk": "Наваристий суп Харчо з яловичиною, рисом та горіхами",
+  "categoryId": "soup",
+  "cuisineId": "georgian",
+  "timeMinutes": 55,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_ge_kharcho.webp",
+  "ingredients": [
+    {
+      "ingredientId": "beef_meat",
+      "namePl": "Wołowina",
+      "nameUk": "Яловичина",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "canned_tomatoes",
+      "namePl": "Pomidory krojone w puszce",
+      "nameUk": "Томати у власному соку",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój wołowinę w kostkę, zalej 1,8 l wody i gotuj pod przykryciem na małym ogniu przez 30 minut.",
+    "Na patelni zeszklij drobno posiekaną cebulę na oleju, dodaj pomidory z puszki i duś 6 minut.",
+    "Wsyp opłukany ryż do wywaru z mięsem, dodaj sos pomidorowy z cebulą i gotuj 15 minut.",
+    "Drobno posiekaj lub rozetrzyj orzechy włoskie z czosnkiem, dodaj do garnka razem ze świeżą zieleniną i gotuj ostatnie 3 minuty."
+  ],
+  "stepsUk": [
+    "Наріжте яловичину невеликими кубиками, залийте 1,8 л води та варіть під кришкою на малому вогні 30 хвилин.",
+    "На сковороді обсмажте дрібну цибулю на олії, додайте томати у власному соку й тушкуйте 6 хвилин.",
+    "Всипте промитий рис у бульйон до м'яса, перекладіть томатну засмажку та варіть 15 хвилин.",
+    "Дрібно посічіть або розітріть волоські горіхи з часником, додайте в суп разом із зеленню та проваріть останні 3 хвилини."
+  ]
+}

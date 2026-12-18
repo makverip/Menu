@@ -1,0 +1,71 @@
+{
+  "id": "rec_spaghetti_bolognese",
+  "titlePl": "Spaghetti Bolognese domowe",
+  "titleUk": "Спагеті Болоньєзе по-домашньому",
+  "categoryId": "lunch",
+  "cuisineId": "italian",
+  "timeMinutes": 30,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_spaghetti_bolognese.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron",
+      "nameUk": "Макарони",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone",
+      "nameUk": "Фарш",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Podsmaż posiekaną cebulę i czosnek, dodaj mięso mielone i smaż 8 minut.",
+    "Wlej passatę pomidorową, dopraw solą i duś na małym ogniu 12 minut.",
+    "Wymieszaj z ugotowanym makaronem i posyp startym serem."
+  ],
+  "stepsUk": [
+    "Обсмажте цибулю й часник, додайте фарш і готуйте 8 хвилин.",
+    "Влийте томатну пасату, посоліть і тушкуйте 12 хвилин.",
+    "Подавайте з відвареними спагеті та тертим сиром."
+  ]
+}

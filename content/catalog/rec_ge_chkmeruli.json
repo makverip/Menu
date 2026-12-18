@@ -1,0 +1,73 @@
+{
+  "id": "rec_ge_chkmeruli",
+  "titlePl": "Kurczak Czkmeruli w kremowym sosie czosnkowym",
+  "titleUk": "Чкмерулі (курка у вершково-часниковому соусі)",
+  "categoryId": "lunch",
+  "cuisineId": "georgian",
+  "timeMinutes": 30,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_ge_chkmeruli.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30%",
+      "nameUk": "Вершки",
+      "quantity": 250,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 2,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój kurczaka na większe kawałki, oprósz solą i pieprzem.",
+    "Rozgrzej masło na patelni i obsmaż mięso na średnio-wysokim ogniu po 5 minut z każdej strony do mocnego zrumienienia.",
+    "Zmniejsz ogień, dodaj drobno posiekany czosnek i smaż 45 sekund, aż uwolni aromat (uważaj, by go nie przypalić).",
+    "Wlej śmietankę oraz 50 ml gorącej wody, wsyp połowę posiekanej kolendry lub pietruszki i duś 8–10 minut, aż sos zgęstnieje; posyp resztą zieleniny."
+  ],
+  "stepsUk": [
+    "Наріжте куряче філе великими шматочками, приправте сіллю та чорним перцем.",
+    "Розтопіть вершкове масло на пательні й обсмажте курку на середньо-сильному вогні по 5 хвилин із кожного боку до апетитної скоринки.",
+    "Зменшіть вогонь, додайте дрібно посічений часник і прогрійте 45 секунд до яскравого аромату.",
+    "Влийте вершки та 50 мл гарячої води, додайте половину зелені й тушкуйте 8–10 хвилин до загустіння соусу; перед подачею посипте свіжою зеленню."
+  ]
+}

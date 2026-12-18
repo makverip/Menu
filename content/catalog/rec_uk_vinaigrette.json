@@ -1,0 +1,73 @@
+{
+  "id": "rec_uk_vinaigrette",
+  "titlePl": "Klasyczny winegret z burakami, fasolą i kiszonym ogórkiem",
+  "titleUk": "Класичний вінегрет із квасолею та квашеним огірком",
+  "categoryId": "snack",
+  "cuisineId": "ukrainian",
+  "timeMinutes": 25,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_uk_vinaigrette.webp",
+  "ingredients": [
+    {
+      "ingredientId": "beetroot",
+      "namePl": "Buraki",
+      "nameUk": "Буряк",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "pickles",
+      "namePl": "Ogórki kiszone",
+      "nameUk": "Квашені огірки",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "canned_beans",
+      "namePl": "Fasola konserwowa",
+      "nameUk": "Квасоля консервована",
+      "quantity": 240,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 35,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Obierz buraki, ziemniaki i marchew, pokrój w równą kostkę 1 cm (surową kostkę ugotujesz na parze lub w małej ilości wody w 15 minut) i ostudź.",
+    "Pokrój buraki w misce i najpierw wymieszaj z połową oleju — dzięki temu nie zabarwią od razu reszty warzyw.",
+    "Pokrój ogórki kiszone oraz cebulę w drobną kostkę, opłucz i odsącz fasolę z puszki.",
+    "Połącz wszystkie składniki, wlej resztę aromatycznego oleju, dopraw solą oraz pieprzem i delikatnie wymieszaj."
+  ],
+  "stepsUk": [
+    "Очистіть буряк, картоплю й моркву, наріжте акуратними кубиками 1 см і відваріть на парі або в невеликій кількості води за 15 хвилин, потім охолодіть.",
+    "Спочатку змішайте кубики буряка з половиною олії в окремій мисці, щоб інші овочі зберегли свій колір.",
+    "Дрібно наріжте квашені огірки й цибулю, промийте та відцідіть консервовану квасолю.",
+    "Об'єднайте всі овочі в салатнику, заправте рештою олії, посоліть за смаком і лагідно перемішайте."
+  ]
+}

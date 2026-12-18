@@ -1,0 +1,96 @@
+{
+  "id": "rec_mx_bean_soup",
+  "titlePl": "Meksykańska zupa z czerwonej fasoli",
+  "titleUk": "Мексиканський суп із червоної квасолі",
+  "categoryId": "soup",
+  "cuisineId": "mexican",
+  "timeMinutes": 30,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_mx_bean_soup.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "canned_beans",
+      "namePl": "Fasola konserwowa",
+      "nameUk": "Квасоля консервована",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "canned_tomatoes",
+      "namePl": "Pomidory krojone w puszce",
+      "nameUk": "Томати у власному соку",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "chili_pepper",
+      "namePl": "Papryczka chili",
+      "nameUk": "Перець чилі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Na oleju zeszklij posiekaną cebulę, czosnek i chili (4–5 minut).",
+    "Dodaj odsączoną fasolę, pomidory z puszki i 600 ml wody; gotuj 15 minut.",
+    "Zmiksuj połowę zupy na gładko i połącz z resztą, by była kremowa, ale z całymi ziarnami; dopraw solą.",
+    "Tortille pokrój w paski i podpiecz na suchej patelni na chrupko.",
+    "Podawaj ze śmietaną, chrupiącymi paskami tortilli i posiekaną kolendrą."
+  ],
+  "stepsUk": [
+    "На олії спасеруйте посічені цибулю, часник і чилі (4–5 хвилин).",
+    "Додайте квасолю без рідини, консервовані томати та 600 мл води; варіть 15 хвилин.",
+    "Збийте блендером половину супу й з'єднайте з рештою, щоб він був кремовим, але з цілими квасолинами; посоліть.",
+    "Наріжте тортильї смужками й підсушіть на сухій пательні до хрусткості.",
+    "Подавайте зі сметаною, хрусткими смужками тортильї та посіченою кінзою."
+  ]
+}

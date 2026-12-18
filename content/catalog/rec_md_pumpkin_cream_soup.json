@@ -1,0 +1,73 @@
+{
+  "id": "rec_md_pumpkin_cream_soup",
+  "titlePl": "Aksamitna zupa krem z dyni ze śmietanką i imbirem",
+  "titleUk": "Оксамитовий крем-суп із гарбуза з вершками та імбиром",
+  "categoryId": "soup",
+  "cuisineId": "mediterranean",
+  "timeMinutes": 30,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_md_pumpkin_cream_soup.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pumpkin",
+      "namePl": "Dynia",
+      "nameUk": "Гарбуз",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir",
+      "nameUk": "Імбир",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30%",
+      "nameUk": "Вершки",
+      "quantity": 120,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 25,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "W garnku zeszklij posiekaną cebulę oraz starty imbir na maśle przez 4 minuty.",
+    "Wrzuć pokrojoną w kostkę dynię, ziemniaki oraz marchewkę, wlej 700 ml gorącej osolonej wody.",
+    "Gotuj pod przykryciem przez 18–20 minut, aż wszystkie warzywa będą miękkie.",
+    "Zblenduj zupę na idealnie gładki krem, wlej śmietankę i podgrzej przez minutę."
+  ],
+  "stepsUk": [
+    "У каструлі пасеруйте дрібну цибулю та натертий імбир на вершковому маслі протягом 4 хвилин.",
+    "Додайте нарізані кубиками гарбуз, картоплю й моркву та залийте 700 мл гарячої підсоленої води.",
+    "Варіть під кришкою 18–20 хвилин до повної м'якості овочів.",
+    "Перебийте блендером у шовковистий крем, влийте теплі вершки та прогрійте ще 1 хвилину."
+  ]
+}

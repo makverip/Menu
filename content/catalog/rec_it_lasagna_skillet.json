@@ -1,0 +1,80 @@
+{
+  "id": "rec_it_lasagna_skillet",
+  "titlePl": "Szybka lasagne z patelni z mięsem mielonym i mozzarellą",
+  "titleUk": "Швидка лінива лазанья на пательні з фаршем і моцарелою",
+  "categoryId": "lunch",
+  "cuisineId": "italian",
+  "timeMinutes": 30,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_it_lasagna_skillet.webp",
+  "ingredients": [
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone",
+      "nameUk": "Фарш",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron",
+      "nameUk": "Макарони",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mozzarella",
+      "namePl": "Mozzarella",
+      "nameUk": "Моцарела",
+      "quantity": 125,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "cream_cheese",
+      "namePl": "Serek śmietankowy",
+      "nameUk": "Крем-сир вершковий",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "W głębokiej patelni obsmaż mięso mielone z posiekaną cebulą i czosnkiem przez 7 minut na średnio-wysokim ogniu.",
+    "Wlej passatę pomidorową oraz 350 ml gorącej wody, wsyp suchy makaron, posól i dokładnie wymieszaj.",
+    "Duś pod przykryciem na średnim ogniu przez 13–15 minut, mieszając dwukrotnie, aż makaron wchłonie sos i zmięknie.",
+    "Nałóż kleksy serka śmietankowego oraz plastry mozzarelli, przykryj na 2 minuty do roztopienia sera i podawaj."
+  ],
+  "stepsUk": [
+    "У глибокій пательні обсмажте фарш із дрібною цибулею та часником протягом 7 хвилин на середньо-сильному вогні.",
+    "Влийте томатну пасату й 350 мл гарячої води, всипте суху пасту, підсоліть і перемішайте.",
+    "Тушкуйте під кришкою на середньому вогні 13–15 хвилин, двічі перемішавши, до м'якості пасти й густого соусу.",
+    "Викладіть зверху ложечки вершкового крем-сиру та шматочки моцарели, накрийте на 2 хвилини до розплавлення і подавайте."
+  ]
+}

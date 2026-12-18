@@ -1,0 +1,66 @@
+{
+  "id": "rec_pl_racuchy",
+  "titlePl": "Puszyste racuchy z jabłkami na kefirze",
+  "titleUk": "Пухкі польські рацухи (оладки з яблуками на кефірі)",
+  "categoryId": "breakfast",
+  "cuisineId": "polish",
+  "timeMinutes": 20,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_pl_racuchy.webp",
+  "ingredients": [
+    {
+      "ingredientId": "kefir",
+      "namePl": "Kefir / Maślanka",
+      "nameUk": "Кефір",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 220,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłka",
+      "nameUk": "Яблука",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Wymieszaj trzepaczką kefir o temperaturze pokojowej z jajkami oraz cukrem, po czym wsyp mąkę i wymieszaj na gęste ciasto.",
+    "Obierz jabłka, usuń gniazda nasienne, pokrój w cienkie półplasterki i wmieszaj do ciasta.",
+    "Rozgrzej olej na patelni i nakładaj porcje ciasta łyżką.",
+    "Smaż na średnim ogniu po 3 minuty z każdej strony na puszyste, złociste racuchy."
+  ],
+  "stepsUk": [
+    "Змішайте вінчиком кефір кімнатної температури з яйцями й цукром, потім всипте борошно та замісіть густе тісто.",
+    "Очистіть яблука, наріжте тонкими скибочками й обережно вмішайте в тісто.",
+    "Розігрійте олію на пательні та викладайте тісто столовою ложкою.",
+    "Смажте на середньому вогні по 3 хвилини з кожного боку до пухкої золотистої скоринки."
+  ]
+}

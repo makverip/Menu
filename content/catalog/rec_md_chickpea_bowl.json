@@ -1,0 +1,78 @@
+{
+  "id": "rec_md_chickpea_bowl",
+  "titlePl": "Śródziemnomorska miska z ciecierzycą, fetą, ogórkiem i cytryną",
+  "titleUk": "Середземноморський боул із нутом, фетою, огірком і лимоном",
+  "categoryId": "snack",
+  "cuisineId": "mediterranean",
+  "timeMinutes": 10,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_md_chickpea_bowl.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chickpeas",
+      "namePl": "Ciecierzyca",
+      "nameUk": "Нут консервований",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "feta_cheese",
+      "namePl": "Ser feta / sałatkowy",
+      "nameUk": "Сир фета",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórki",
+      "nameUk": "Огірки",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "olives",
+      "namePl": "Oliwki",
+      "nameUk": "Оливки",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 20,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Opłucz ciecierzycę z puszki pod zimną wodą i dokładnie odsącz.",
+    "Pokrój ogórka i pomidory w kostkę, posiekaj świeżą natkę pietruszki.",
+    "Połącz wszystko w misce z oliwkami, pokruszoną fetą, oliwą i sokiem z cytryny."
+  ],
+  "stepsUk": [
+    "Промийте консервований нут холодною водою на ситі та дайте стекти.",
+    "Наріжте свіжий огірок і помідори кубиками, посічіть пучок петрушки.",
+    "Змішайте у великій мисці нут, овочі, оливки й розкришену фету та заправте олією і лимонним соком."
+  ]
+}

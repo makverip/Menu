@@ -1,0 +1,71 @@
+{
+  "id": "rec_md_baked_salmon",
+  "titlePl": "Pieczony łosoś śródziemnomorski z cytryną, cukinią i pomidorami",
+  "titleUk": "Запечений лосось по-середземноморськи з лимоном і цукіні",
+  "categoryId": "lunch",
+  "cuisineId": "mediterranean",
+  "timeMinutes": 25,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_md_baked_salmon.webp",
+  "ingredients": [
+    {
+      "ingredientId": "salmon_fish",
+      "namePl": "Łosoś / Ryba",
+      "nameUk": "Лосось / Риба",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "zucchini",
+      "namePl": "Cukinia",
+      "nameUk": "Кабачок / Цукіні",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 25,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Rozgrzej piekarnik do 200°C. Pokrój cukinię w półplasterki, a pomidory w ćwiartki i wymieszaj w naczyniu żaroodpornym z oliwą, czosnkiem i solą.",
+    "Ułóż na warzywach porcje łososia, skrop sokiem z połowy cytryny i obłóż plasterkami drugiej połowy.",
+    "Piecz bez przykrycia przez 16–18 minut, aż ryba będzie soczysta i delikatna."
+  ],
+  "stepsUk": [
+    "Розігрійте духовку до 200°C. Наріжте цукіні півкружальцями, а помідори часточками та перемішайте у формі з олією, часником і сіллю.",
+    "Викладіть зверху філе лосося, збризніть соком половини лимона та прикрасьте тонкими кружальцями другої половини.",
+    "Запікайте 16–18 хвилин до ніжної та соковитої текстури риби."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "rec_it_bruschetta",
+  "titlePl": "Chrupiące włoskie bruschetty z pomidorami, czosnkiem i mozzarellą",
+  "titleUk": "Хрусткі італійські брускети з томатами, часником та моцарелою",
+  "categoryId": "breakfast",
+  "cuisineId": "italian",
+  "timeMinutes": 12,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_it_bruschetta.webp",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb / Tosty",
+      "nameUk": "Хліб / Тости",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mozzarella",
+      "namePl": "Mozzarella",
+      "nameUk": "Моцарела",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 10,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój pomidory i mozzarellę w drobną kostkę, wymieszaj z połową oliwy, posiekaną zieleniną i szczyptą soli.",
+    "Opiecz kromki pieczywa na suchej patelni lub w tosterze na złocistą chrupkość.",
+    "Potrzyj gorące grzanki przekrojonym ząbkiem czosnku i nałóż obficie mieszankę pomidorów z mozzarellą."
+  ],
+  "stepsUk": [
+    "Наріжте помідори (без зайвого насіння) та моцарелу дрібними кубиками, заправте олією, зеленню та дрібкою солі.",
+    "Підсушіть скибки хліба на сухій розігрітій пательні або в тостері до хрусткої скоринки.",
+    "Натріть гарячі грінки розрізаним зубчиком часнику та щедро викладіть зверху соковиті томати з моцарелою."
+  ]
+}

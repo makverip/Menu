@@ -1,0 +1,80 @@
+{
+  "id": "rec_as_fried_rice",
+  "titlePl": "Smażony ryż po azjatycku z jajkiem, warzywami i sosem sojowym",
+  "titleUk": "Смажений рис по-азійськи з яйцем, овочами та соєвим соусом",
+  "categoryId": "lunch",
+  "cuisineId": "asian",
+  "timeMinutes": 18,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_as_fried_rice.webp",
+  "ingredients": [
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "corn",
+      "namePl": "Kukurydza",
+      "nameUk": "Кукурудза",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 35,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 25,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Ugotuj ryż na sypko (lub wykorzystaj ugotowany dzień wcześniej chłodny ryż — daje najlepszą teksturę).",
+    "Na mocnym ogniu podsmaż drobną kostkę marchewki, kukurydzę i czosnek przez 4 minuty, po czym przesuń warzywa na bok patelni.",
+    "Wbij w wolne miejsce roztrzepane jajka, usmaż w minutę na miękką jajecznicę i wymieszaj z warzywami.",
+    "Wsyp ryż, wlej sos sojowy, smaż dynamicznie 2 minuty na dużym ogniu i posyp dymką."
+  ],
+  "stepsUk": [
+    "Відваріть рис розсипчастим (або використайте охолоджений вчорашній рис — він ідеальний для смаження).",
+    "На сильному вогні обсмажте дрібні кубики моркви, кукурудзу й часник 4 хвилини, потім зсуньте овочі на край пательні.",
+    "Влийте у вільне місце збиті яйця, за 1 хвилину перемішайте у м'який скрембл і з'єднайте з овочами.",
+    "Додайте рис і соєвий соус, прогрійте на сильному вогні 2 хвилини та щедро посипте зеленою цибулею."
+  ]
+}

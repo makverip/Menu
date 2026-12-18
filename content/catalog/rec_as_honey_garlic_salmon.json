@@ -1,0 +1,80 @@
+{
+  "id": "rec_as_honey_garlic_salmon",
+  "titlePl": "Łosoś w glazurze miodowo-sojowej z ryżem i brokułem",
+  "titleUk": "Лосось у медово-соєвій глазурі з рисом і броколі",
+  "categoryId": "lunch",
+  "cuisineId": "asian",
+  "timeMinutes": 22,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_as_honey_garlic_salmon.webp",
+  "ingredients": [
+    {
+      "ingredientId": "salmon_fish",
+      "namePl": "Łosoś / Ryba",
+      "nameUk": "Лосось / Риба",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 160,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "broccoli",
+      "namePl": "Brokuł",
+      "nameUk": "Броколі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 40,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 1.5,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam",
+      "nameUk": "Кунжут",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Ugotuj ryż na sypko; na ostatnie 4 minuty gotowania ułóż na wierzchu różyczki brokułu pod przykryciem, by ugotowały się na parze.",
+    "Wymieszaj sos sojowy z miodem i przeciśniętym czosnkiem.",
+    "Obsmaż filety z łososia na rozgrzanym oleju po 3 minuty z każdej strony.",
+    "Wlej glazurę miodowo-sojową na patelnię, polewaj rybę łyżką przez 1,5 minuty i podawaj z ryżem, brokułem oraz sezamem."
+  ],
+  "stepsUk": [
+    "Відваріть рис; за 4 хвилини до готовності викладіть зверху суцвіття броколі під кришку, щоб вони приготувалися на парі та лишились яскраво-зеленими.",
+    "Змішайте соєвий соус із медом і подрібненим часником.",
+    "Обсмажте порційні шматочки лосося (або морської риби) на сковороді по 3 хвилини з кожного боку.",
+    "Влийте глазур на пательню, поливайте рибу ложкою 1,5 хвилини до карамельного блиску та подавайте з рисом, броколі й кунжутом."
+  ]
+}

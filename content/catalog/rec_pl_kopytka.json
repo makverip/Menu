@@ -1,0 +1,59 @@
+{
+  "id": "rec_pl_kopytka",
+  "titlePl": "Domowe kopytka z masłem i chrupiącą bułką tartą",
+  "titleUk": "Польські копитка з вершковим маслом і хрусткими сухарями",
+  "categoryId": "lunch",
+  "cuisineId": "polish",
+  "timeMinutes": 25,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_pl_kopytka.webp",
+  "ingredients": [
+    {
+      "ingredientId": "gnocchi",
+      "namePl": "Gnocchi / Kopytka",
+      "nameUk": "Ньокі / Копитка",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 45,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Zagotuj garnek osolonej wody i wrzuć kopytka partiami, delikatnie mieszając od dna.",
+    "Gotuj przez 2–3 minuty od momentu wypłynięcia na powierzchnię, po czym wyjmij łyżką cedzakową.",
+    "Na patelni rozpuść masło, wsyp bułkę tartą i podsmażaj przez 2 minuty na średnim ogniu do złotego koloru i orzechowego aromatu.",
+    "Polej gorące kopytka zrumienioną bułką z masłem i podawaj z kleksem śmietany."
+  ],
+  "stepsUk": [
+    "Закип'ятіть підсолену воду, опустіть копитка (або ньокі) та акуратно перемішайте знизу.",
+    "Варіть 2–3 хвилини після спливання на поверхню та дістаньте шумівкою.",
+    "На сковороді розтопіть вершкове масло, всипте панірувальні сухарі й обсмажуйте 2 хвилини на середньому вогні до горіхового аромату.",
+    "Полийте гарячі копитка золотистими сухарями на маслі й подавайте зі сметаною."
+  ]
+}

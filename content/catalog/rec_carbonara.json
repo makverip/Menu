@@ -1,0 +1,57 @@
+{
+  "id": "rec_carbonara",
+  "titlePl": "Szybki makaron Carbonara z boczkiem i serem",
+  "titleUk": "Швидка паста Карбонара з беконом та сиром",
+  "categoryId": "lunch",
+  "cuisineId": "italian",
+  "timeMinutes": 20,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_carbonara.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron",
+      "nameUk": "Макарони",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bacon_ham",
+      "namePl": "Boczek lub szynka",
+      "nameUk": "Бекон або шинка",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 70,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Ugotuj makaron al dente w osolonej wodzie.",
+    "Podsmaż pokrojony boczek na chrupko.",
+    "Zdejmij patelnię z ognia, dodaj gorący makaron i wymieszaj z roztrzepanymi jajkami oraz serem."
+  ],
+  "stepsUk": [
+    "Відваріть пасту до стану al dente.",
+    "Підсмажте нарізаний бекон або шинку.",
+    "Зніміть сковороду з вогню, додайте гарячі макарони та швидко змішайте зі збитими яйцями й сиром."
+  ]
+}

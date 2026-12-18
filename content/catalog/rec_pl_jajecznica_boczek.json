@@ -1,0 +1,73 @@
+{
+  "id": "rec_pl_jajecznica_boczek",
+  "titlePl": "Jajecznica na boczku ze szczypiorkiem",
+  "titleUk": "Яєчня на беконі із зеленою цибулею",
+  "categoryId": "breakfast",
+  "cuisineId": "polish",
+  "timeMinutes": 12,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_pl_jajecznica_boczek.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bacon_ham",
+      "namePl": "Boczek lub szynka",
+      "nameUk": "Бекон або шинка",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb / Tosty",
+      "nameUk": "Хліб / Тости",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 1,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój boczek w drobną kostkę i wytop go na patelni na średnim ogniu (4–5 minut), aż będzie chrupiący.",
+    "Dodaj masło, wbij jajka, lekko posól i delikatnie mieszaj szpatułką na małym ogniu 2–3 minuty — jajecznica ma pozostać kremowa.",
+    "Zdejmij z ognia, dopraw pieprzem i posyp posiekanym szczypiorkiem.",
+    "Podawaj od razu z pieczywem."
+  ],
+  "stepsUk": [
+    "Наріжте бекон дрібними кубиками й витопіть на пательні на середньому вогні (4–5 хвилин) до хрусткості.",
+    "Додайте вершкове масло, вбийте яйця, трохи посоліть і обережно помішуйте лопаткою на малому вогні 2–3 хвилини — яєчня має лишитися кремовою.",
+    "Зніміть з вогню, поперчіть і посипте посіченою зеленою цибулею.",
+    "Подавайте одразу з хлібом."
+  ]
+}

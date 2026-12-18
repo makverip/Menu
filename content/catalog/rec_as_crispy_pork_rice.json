@@ -1,0 +1,87 @@
+{
+  "id": "rec_as_crispy_pork_rice",
+  "titlePl": "Wieprzowina po koreańsku w słodko-pikantnej glazurze z ryżem",
+  "titleUk": "Свинина по-корейськи в пряно-солодкій глазурі з рисом",
+  "categoryId": "lunch",
+  "cuisineId": "asian",
+  "timeMinutes": 25,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_as_crispy_pork_rice.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pork_loin",
+      "namePl": "Schab wieprzowy",
+      "nameUk": "Свинячий биток",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 240,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 50,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 1.5,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir",
+      "nameUk": "Імбир",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chili_pepper",
+      "namePl": "Papryczka chili",
+      "nameUk": "Перець чилі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam",
+      "nameUk": "Кунжут",
+      "quantity": 12,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Ugotuj ryż na sypko. Pokrój wieprzowinę w bardzo cienkie plasterki.",
+    "Wymieszaj sos sojowy, miód, przeciśnięty czosnek, starty imbir i drobno posiekaną papryczkę chili.",
+    "Obsmaż mięso na mocno rozgrzanej patelni przez 5–6 minut na rumiano.",
+    "Wlej marynatę, karmelizuj mięso przez 2 minuty i podawaj na ciepłym ryżu posypane sezamem."
+  ],
+  "stepsUk": [
+    "Зваріть розсипчастий рис. Наріжте свинину тонкими пластинками.",
+    "Змішайте соєвий соус, мед, тертий імбир, подрібнений часник і дрібно посічений чилі.",
+    "Обсмажте свинину на добре розжареній пательні 5–6 хвилин до апетитної скоринки.",
+    "Влийте соус, карамелізуйте м'ясо на середньому вогні 2 хвилини та подавайте на теплому рисі з кунжутом."
+  ]
+}

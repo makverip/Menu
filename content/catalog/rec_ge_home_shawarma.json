@@ -1,0 +1,80 @@
+{
+  "id": "rec_ge_home_shawarma",
+  "titlePl": "Domowa soczysta szawarma z kurczakiem i sosem czosnkowym",
+  "titleUk": "Домашня соковита шаурма з куркою та часниковим соусом",
+  "categoryId": "lunch",
+  "cuisineId": "georgian",
+  "timeMinutes": 20,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_ge_home_shawarma.webp",
+  "ingredients": [
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cabbage",
+      "namePl": "Kapusta",
+      "nameUk": "Капуста",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "pickles",
+      "namePl": "Ogórki kiszone",
+      "nameUk": "Квашені огірки",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Йогурт",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój kurczaka w cienkie paski, dopraw solą oraz pieprzem i usmaż na mocnym ogniu przez 6 minut na rumiano.",
+    "Wymieszaj gęsty jogurt z przeciśniętym czosnkiem i szczyptą soli na lekki sos czosnkowy.",
+    "Cienko poszatkuj kapustę, pokrój pomidora i ogórki kiszone w plasterki.",
+    "Posmaruj tortille sosem, ułóż gorące mięso i warzywa, ciasno zwiń i opiecz po 1,5 minuty z każdej strony na suchej patelni."
+  ],
+  "stepsUk": [
+    "Наріжте куряче філе тонкими смужками, посоліть і поперчіть та обсмажте на сильному вогні 6 хвилин до золотистості.",
+    "Змішайте густий йогурт із подрібненим часником і дрібкою солі для ніжного білого соусу.",
+    "Тонко нашаткуйте свіжу капусту, наріжте помідор і квашені огірки скибочками.",
+    "Змастіть лаваш або тортилью соусом, викладіть курку й овочі, щільно загорніть і підсмажте по 1,5 хвилини з кожного боку на сухій сковороді."
+  ]
+}

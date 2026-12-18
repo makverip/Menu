@@ -1,0 +1,87 @@
+{
+  "id": "rec_as_wok_noodles",
+  "titlePl": "Makaron Wok z kurczakiem, papryką i imbirem",
+  "titleUk": "Локшина Wok із куркою, солодким перцем та імбиром",
+  "categoryId": "lunch",
+  "cuisineId": "asian",
+  "timeMinutes": 20,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_as_wok_noodles.webp",
+  "ingredients": [
+    {
+      "ingredientId": "rice_noodles",
+      "namePl": "Makaron ryżowy / azjatycki",
+      "nameUk": "Рисова локшина / Удон",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець солодкий",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 45,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir",
+      "nameUk": "Імбир",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam",
+      "nameUk": "Кунжут",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 25,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Przygotuj makaron ryżowy lub udon zgodnie z instrukcją na opakowaniu (ok. 4–5 minut) i przepłucz zimną wodą.",
+    "Pokrój kurczaka, paprykę oraz marchewkę w cienkie paski.",
+    "Rozgrzej mocno olej na dużej patelni, smaż mięso przez 4 minuty, dodaj warzywa, starty imbir i czosnek i smaż kolejne 3 minuty.",
+    "Wrzuć makaron, wlej sos sojowy z 2 łyżkami wody, wymieszaj na dużym ogniu przez minutę i posyp sezamem."
+  ],
+  "stepsUk": [
+    "Запарте або відваріть рисову локшину чи удон за інструкцією (4–5 хвилин) і сполосніть холодною водою.",
+    "Наріжте куряче філе, солодкий перець і моркву тонкою соломкою.",
+    "Добре розжарте олію у великій пательні, обсмажте курку 4 хвилини, додайте овочі, тертий імбир і часник та смажте ще 3 хвилини.",
+    "Додайте локшину, влийте соєвий соус із 2 ложками води, перемішайте на сильному вогні 1 хвилину й посипте кунжутом."
+  ]
+}

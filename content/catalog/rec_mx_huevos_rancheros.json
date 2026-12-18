@@ -1,0 +1,71 @@
+{
+  "id": "rec_mx_huevos_rancheros",
+  "titlePl": "Meksykańskie śniadanie Huevos Rancheros na tortilli z fasolą",
+  "titleUk": "Мексиканський сніданок Уевос Ранчерос на тортильї з квасолею",
+  "categoryId": "breakfast",
+  "cuisineId": "mexican",
+  "timeMinutes": 15,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_mx_huevos_rancheros.webp",
+  "ingredients": [
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "canned_beans",
+      "namePl": "Fasola konserwowa",
+      "nameUk": "Квасоля консервована",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "avocado",
+      "namePl": "Awokado",
+      "nameUk": "Авокадо",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Podgrzej na małej patelni passatę pomidorową z odsączoną fasolą przez 4 minuty, doprawiając solą i pieprzem.",
+    "Opiecz krótko tortille na suchej patelni, a następnie usmaż na oleju 4 jajka sadzone z płynnym żółtkiem.",
+    "Ułóż na ciepłych tortillach porcję gorącej fasoli w sosie, jajka sadzone, plasterki awokado i starty ser."
+  ],
+  "stepsUk": [
+    "Прогрійте на сковороді томатну пасату з промитою червоною квасолею 4 хвилини, приправивши сіллю та перцем.",
+    "Підрум'яньте тортильї на сухій сковороді, а потім підсмажте на олії 4 яйця з рідким жовтком.",
+    "Викладіть на теплі тортильї гарячу квасолю в томатному соусі, зверху яйця, скибочки авокадо та тертий сир."
+  ]
+}

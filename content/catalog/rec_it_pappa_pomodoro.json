@@ -1,0 +1,80 @@
+{
+  "id": "rec_it_pappa_pomodoro",
+  "titlePl": "Pappa al pomodoro — toskańska zupa pomidorowa z chlebem",
+  "titleUk": "Паппа аль помодоро — тосканський томатний суп із хлібом",
+  "categoryId": "soup",
+  "cuisineId": "italian",
+  "timeMinutes": 35,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_it_pappa_pomodoro.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "canned_tomatoes",
+      "namePl": "Pomidory krojone w puszce",
+      "nameUk": "Томати у власному соку",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb / Tosty",
+      "nameUk": "Хліб / Тости",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 45,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "parmesan",
+      "namePl": "Parmezan / Grana Padano",
+      "nameUk": "Пармезан",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Na oliwie zeszklij posiekaną cebulę i czosnek (4–5 minut).",
+    "Dodaj pomidory z puszki i 500 ml wody, dopraw solą i gotuj 15 minut.",
+    "Wrzuć czerstwy chleb porwany na kawałki i gotuj 5–7 minut, mieszając, aż zupa zgęstnieje.",
+    "Wmieszaj porwaną bazylię; podawaj skropioną oliwą i posypaną parmezanem."
+  ],
+  "stepsUk": [
+    "На оливковій олії спасеруйте посічені цибулю й часник (4–5 хвилин).",
+    "Додайте консервовані томати та 500 мл води, посоліть і варіть 15 хвилин.",
+    "Покладіть черствий хліб, порваний на шматочки, і варіть 5–7 хвилин, помішуючи, доки суп не загусне.",
+    "Вмішайте порваний базилік; подавайте, збризнувши олією та посипавши пармезаном."
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "id": "rec_mx_chilaquiles",
+  "titlePl": "Chilaquiles — tortille w sosie pomidorowym z jajkiem sadzonym",
+  "titleUk": "Чилакілес — тортильї в томатному соусі з яйцем",
+  "categoryId": "breakfast",
+  "cuisineId": "mexican",
+  "timeMinutes": 25,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_mx_chilaquiles.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "canned_tomatoes",
+      "namePl": "Pomidory krojone w puszce",
+      "nameUk": "Томати у власному соку",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "chili_pepper",
+      "namePl": "Papryczka chili",
+      "nameUk": "Перець чилі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 40,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój tortille w trójkąty i podsmaż partiami na oleju na chrupko (2–3 minuty); odsącz na ręczniku papierowym.",
+    "Zmiksuj pomidory z połową cebuli, czosnkiem i papryczką chili, wlej na patelnię i gotuj 6–8 minut, aż sos zgęstnieje; posól.",
+    "Wrzuć chipsy z tortilli do sosu i wymieszaj, by się nim pokryły, ale nie rozmiękły całkiem.",
+    "Osobno usmaż jajka sadzone.",
+    "Nałóż chilaquiles na talerze, połóż jajka, posyp startym serem i resztą cebuli, dodaj łyżkę śmietany."
+  ],
+  "stepsUk": [
+    "Наріжте тортильї трикутниками й підсмажте порціями на олії до хрусткості (2–3 хвилини); викладіть на паперовий рушник.",
+    "Збийте томати з половиною цибулі, часником і перцем чилі, вилийте на пательню й варіть 6–8 хвилин до загустіння; посоліть.",
+    "Вкиньте чипси з тортильї в соус і перемішайте, щоб вони вкрилися ним, але не розм'якли повністю.",
+    "Окремо посмажте яйця-глазунью.",
+    "Розкладіть чилакілес по тарілках, зверху — яйця, посипте тертим сиром і рештою цибулі, додайте ложку сметани."
+  ]
+}

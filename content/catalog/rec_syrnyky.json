@@ -1,0 +1,65 @@
+{
+  "id": "rec_syrnyky",
+  "titlePl": "Placuszki twarogowe (Serniczki)",
+  "titleUk": "Домашні сирники",
+  "categoryId": "breakfast",
+  "cuisineId": "ukrainian",
+  "timeMinutes": 25,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_syrnyky.webp",
+  "isFavorite": true,
+  "ingredients": [
+    {
+      "ingredientId": "twarog",
+      "namePl": "Twaróg",
+      "nameUk": "Сир кисломолочний",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 80,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Wymieszaj twaróg z jajkiem, cukrem i mąką na jednolitą masę.",
+    "Uformuj zgrabne placuszki i obtocz lekko w mące.",
+    "Smaż na złoty kolor po 3–4 minuty z każdej strony. Podawaj ze śmietaną."
+  ],
+  "stepsUk": [
+    "Змішайте кисломолочний сир із яйцем, цукром та борошном.",
+    "Сформуйте акуратні сирники й обваляйте в борошні.",
+    "Смажте до золотистої скоринки по 3–4 хвилини з кожного боку. Подавайте зі сметаною."
+  ]
+}

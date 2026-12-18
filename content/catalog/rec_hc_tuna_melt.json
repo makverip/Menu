@@ -1,0 +1,64 @@
+{
+  "id": "rec_hc_tuna_melt",
+  "titlePl": "Ciepłe grzanki Tuna Melt z tuńczykiem i roztopionym serem",
+  "titleUk": "Гарячі сендвічі Tuna Melt із тунцем і розплавленим сиром",
+  "categoryId": "breakfast",
+  "cuisineId": "home_classic",
+  "timeMinutes": 12,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_hc_tuna_melt.webp",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb / Tosty",
+      "nameUk": "Хліб / Тости",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "tuna_canned",
+      "namePl": "Tuńczyk w puszce",
+      "nameUk": "Тунець консервований",
+      "quantity": 160,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pickles",
+      "namePl": "Ogórki kiszone",
+      "nameUk": "Квашені огірки",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Odsącz tuńczyka z zalewy i wymieszaj widelcem z majonezem oraz drobno pokrojonym ogórkiem kiszonym.",
+    "Nałóż pastę z tuńczyka na 2 kromki chleba, przykryj plastrami lub startym serem żółtym i złóż z drugimi kromkami.",
+    "Posmaruj wierzch pieczywa cienko masłem i opiecz na średnim ogniu pod przykryciem po 3 minuty z każdej strony na złoty kolor."
+  ],
+  "stepsUk": [
+    "Злийте рідину з консервованого тунця й розімніть його виделкою з майонезом і дрібно посіченим квашеним огірком.",
+    "Викладіть начинку на 2 скибки хліба, щедро вкрийте тертим твердим сиром і накрийте другими скибками.",
+    "Тонко змастіть хліб вершковим маслом зовні та підсмажте на пательні під кришкою по 3 хвилини з кожного боку до хрусткої скоринки."
+  ]
+}

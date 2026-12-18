@@ -1,0 +1,64 @@
+{
+  "id": "rec_zupa_pomidorowa",
+  "titlePl": "Domowa zupa pomidorowa z makaronem",
+  "titleUk": "Домашній томатний суп з локшиною",
+  "categoryId": "soup",
+  "cuisineId": "polish",
+  "timeMinutes": 35,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_zupa_pomidorowa.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron",
+      "nameUk": "Макарони",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Ugotuj szybki wywar z kurczaka i pokrojonej marchewki (ok. 20 minut).",
+    "Wlej passatę pomidorową, zagotuj i zabiel zahartowaną śmietaną.",
+    "Podawaj z ugotowanym osobno makaronem."
+  ],
+  "stepsUk": [
+    "Зваріть легкий бульйон із курки та моркви (близько 20 хвилин).",
+    "Додайте томатну пасату, доведіть до кипіння й заправте сметаною.",
+    "Подавайте з відвареними макаронами."
+  ]
+}

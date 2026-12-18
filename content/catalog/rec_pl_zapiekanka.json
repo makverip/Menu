@@ -1,0 +1,73 @@
+{
+  "id": "rec_pl_zapiekanka",
+  "titlePl": "Chrupiąca polska zapiekanka z pieczarkami i serem",
+  "titleUk": "Хрустка польська запіканка з печерицями та сиром",
+  "categoryId": "snack",
+  "cuisineId": "polish",
+  "timeMinutes": 18,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_pl_zapiekanka.webp",
+  "ingredients": [
+    {
+      "ingredientId": "rolls",
+      "namePl": "Bułki",
+      "nameUk": "Булочки",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "ketchup",
+      "namePl": "Ketchup",
+      "nameUk": "Кетчуп",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Rozgrzej piekarnik do 200°C. Drobno posiekaj pieczarki oraz cebulę i smaż na maśle przez 7 minut, aż odparuje cała woda; dopraw solą i pieprzem.",
+    "Przekrój podłużne bułki wzdłuż na pół, nałóż gorący farsz pieczarkowy i obficie posyp startym serem żółtym.",
+    "Zapiekaj przez 7–8 minut, aż pieczywo stanie się chrupiące, a ser całkowicie się roztopi.",
+    "Polej zygzakiem ketchupu i posyp posiekanym szczypiorkiem."
+  ],
+  "stepsUk": [
+    "Розігрійте духовку до 200°C. Дрібно наріжте печериці та цибулю й обсмажте на вершковому маслі 7 хвилин до випаровування вологи; посоліть і поперчіть.",
+    "Розріжте булочки (або багет) уздовж навпіл, викладіть грибну начинку та щедро засипте тертим твердим сиром.",
+    "Запікайте 7–8 хвилин, поки хліб не стане хрустким, а сир не розплавиться.",
+    "Прикрасьте сіточкою з кетчупу та дрібно нарізаною зеленою цибулею."
+  ]
+}

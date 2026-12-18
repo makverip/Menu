@@ -1,0 +1,59 @@
+{
+  "id": "rec_md_spanish_tortilla",
+  "titlePl": "Hiszpańska Tortilla de patatas (omlet z ziemniakami i cebulą)",
+  "titleUk": "Іспанська тортилья де пататас (омлет із картоплею та цибулею)",
+  "categoryId": "breakfast",
+  "cuisineId": "mediterranean",
+  "timeMinutes": 30,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_md_spanish_tortilla.webp",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 50,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Obierz ziemniaki i pokrój w cienkie plasterki (3 mm), a cebulę w piórka.",
+    "Duś ziemniaki z cebulą w oleju na średnio-małym ogniu pod przykryciem przez 15 minut, aż zmiękną bez mocnego brązowienia.",
+    "Przełóż ciepłe warzywa łyżką cedzakową do miski z roztrzepanymi i osolonymi jajkami, wymieszaj.",
+    "Wylej masę z powrotem na małą patelnię, smaż 5 minut na małym ogniu, odwróć za pomocą talerza i dopiecz drugie 3 minuty."
+  ],
+  "stepsUk": [
+    "Очистіть картоплю та наріжте тонкими скибочками (близько 3 мм), а цибулю — півкільцями.",
+    "Томіть картоплю з цибулею в олії на помірно-слабкому вогні під кришкою 15 хвилин до м'якості (без сильного засмажування).",
+    "Перекладіть теплі овочі шумівкою у миску до збитих підсолених яєць і перемішайте.",
+    "Вилийте суміш на сковороду, готуйте на малому вогні 5 хвилин, переверніть за допомогою пласкої тарілки й підрум'яньте ще 3 хвилини."
+  ]
+}

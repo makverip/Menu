@@ -1,0 +1,82 @@
+{
+  "id": "rec_pl_schabowy",
+  "titlePl": "Klasyczny kotlet schabowy z ziemniakami z koperkiem",
+  "titleUk": "Класичний польський схабовий із молодою картоплею та кропом",
+  "categoryId": "lunch",
+  "cuisineId": "polish",
+  "timeMinutes": 30,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_pl_schabowy.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pork_loin",
+      "namePl": "Schab wieprzowy",
+      "nameUk": "Свинячий биток",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 90,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 40,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Obierz ziemniaki i ugotuj w osolonej wodzie do miękkości (ok. 20 minut).",
+    "Pokrój schab na 3 plastry i cienko rozbij tłuczkiem przez folię, oprósz solą oraz czarnym pieprzem.",
+    "Obtocz każdy kotlet kolejno w mące, roztrzepanym jajku i bułce tartej.",
+    "Smaż na dobrze rozgrzanym oleju na średnim ogniu po 3–4 minuty z każdej strony na chrupiący złoty kolor.",
+    "Odcedź ziemniaki, okrasz masłem oraz posiekanym koperkiem i podawaj z gorącym schabowym."
+  ],
+  "stepsUk": [
+    "Очистіть картоплю та поставте варитися у підсоленій воді до м'якості (близько 20 хвилин).",
+    "Наріжте свинячий биток на 3 скибки, тонко відбийте через плівку та приправте сіллю й перцем.",
+    "Послідовно запаніруйте кожну відбивну в борошні, збитому яйці та панірувальних сухарях.",
+    "Смажте на добре розігрітій олії на середньому вогні по 3–4 хвилини з кожного боку до хрусткої золотистої скоринки.",
+    "Злийте воду з картоплі, додайте вершкове масло й посічений кріп та подавайте гарячою зі схабовим."
+  ]
+}

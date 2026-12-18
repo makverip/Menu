@@ -1,0 +1,89 @@
+{
+  "id": "rec_md_gemista",
+  "titlePl": "Gemista — greckie papryki faszerowane ryżem i pomidorami",
+  "titleUk": "Геміста — грецький фарширований перець із рисом і томатами",
+  "categoryId": "lunch",
+  "cuisineId": "mediterranean",
+  "timeMinutes": 65,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_md_gemista.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець солодкий",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 50,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "feta_cheese",
+      "namePl": "Ser feta / sałatkowy",
+      "nameUk": "Сир фета",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Rozgrzej piekarnik do 190°C. Odetnij paprykom wierzchy i usuń gniazda nasienne.",
+    "Zetrzyj 3 pomidory, a czwarty pokrój w plastry. Na połowie oliwy zeszklij posiekaną cebulę i czosnek.",
+    "Dodaj suchy ryż, starte pomidory, posiekane zioła i sól; duś 5 minut, aż ryż wchłonie część soku.",
+    "Napełnij papryki farszem do 3/4 wysokości, przykryj plastrem pomidora i wierzchem papryki, ustaw w naczyniu, podlej 150 ml wody i skrop resztą oliwy.",
+    "Piecz 40–45 minut, aż ryż będzie miękki; podawaj z pokruszoną fetą."
+  ],
+  "stepsUk": [
+    "Розігрійте духовку до 190°C. Зріжте з перців верхівки й видаліть насіння.",
+    "Натріть 3 помідори, а четвертий наріжте кружальцями. На половині олії спасеруйте посічені цибулю й часник.",
+    "Додайте сухий рис, натерті помідори, посічену зелень і сіль; тушкуйте 5 хвилин, доки рис не вбере частину соку.",
+    "Наповніть перці начинкою на 3/4, накрийте кружальцем помідора та верхівкою, поставте у форму, підлийте 150 мл води й збризніть рештою олії.",
+    "Запікайте 40–45 хвилин до м'якості рису; подавайте з розкришеною фетою."
+  ]
+}

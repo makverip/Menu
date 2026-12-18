@@ -1,0 +1,80 @@
+{
+  "id": "rec_it_panzanella",
+  "titlePl": "Panzanella — toskańska sałatka z chlebem i pomidorami",
+  "titleUk": "Панцанела — тосканський салат із хлібом і томатами",
+  "categoryId": "snack",
+  "cuisineId": "italian",
+  "timeMinutes": 20,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_it_panzanella.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb / Tosty",
+      "nameUk": "Хліб / Тости",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórki",
+      "nameUk": "Огірки",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "olives",
+      "namePl": "Oliwki",
+      "nameUk": "Оливки",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 45,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój chleb w kostkę i podpiecz na suchej patelni lub w piekarniku 5–7 minut, aż będzie chrupiący.",
+    "Pokrój pomidory w kostkę, ogórek w półplasterki, a czerwoną cebulę w cienkie piórka; posól.",
+    "Wymieszaj warzywa z oliwą, oliwkami i porwaną bazylią, odstaw na 5 minut, by puściły sok.",
+    "Tuż przed podaniem dodaj grzanki i wymieszaj, by nasiąkły sokiem z pomidorów."
+  ],
+  "stepsUk": [
+    "Наріжте хліб кубиками й підсушіть на сухій пательні або в духовці 5–7 хвилин до хрусткості.",
+    "Наріжте помідори кубиками, огірок — півкружальцями, червону цибулю — тонкими півкільцями; посоліть.",
+    "Змішайте овочі з оливковою олією, оливками та порваним базиліком, залиште на 5 хвилин, щоб пустили сік.",
+    "Безпосередньо перед подачею додайте грінки й перемішайте, щоб вони просочилися томатним соком."
+  ]
+}

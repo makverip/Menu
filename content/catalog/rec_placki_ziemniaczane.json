@@ -1,0 +1,64 @@
+{
+  "id": "rec_placki_ziemniaczane",
+  "titlePl": "Chrupiące placki ziemniaczane ze śmietaną",
+  "titleUk": "Хрусткі деруни зі сметаною",
+  "categoryId": "lunch",
+  "cuisineId": "ukrainian",
+  "timeMinutes": 25,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_placki_ziemniaczane.webp",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 45,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 40,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 100,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Zetrzyj ziemniaki i cebulę na drobnej tarce, odciśnij nadmiar soku.",
+    "Wymieszaj z jajkiem, mąką oraz szczyptą soli.",
+    "Smaż cienkie placki na rozgrzanym oleju na złoty, chrupiący kolor."
+  ],
+  "stepsUk": [
+    "Натріть картоплю та цибулю на дрібній тертці, злийте зайву рідину.",
+    "Додайте яйце, борошно і дрібку солі.",
+    "Смажте деруни на розігрітій олії до золотистої хрусткої скоринки."
+  ]
+}

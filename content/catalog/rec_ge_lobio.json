@@ -1,0 +1,73 @@
+{
+  "id": "rec_ge_lobio",
+  "titlePl": "Gruzińskie lobio z czerwonej fasoli z orzechami włoskimi",
+  "titleUk": "Пряне грузинське лобіо з червоної квасолі та горіхів",
+  "categoryId": "lunch",
+  "cuisineId": "georgian",
+  "timeMinutes": 20,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_ge_lobio.webp",
+  "ingredients": [
+    {
+      "ingredientId": "canned_beans",
+      "namePl": "Fasola konserwowa",
+      "nameUk": "Квасоля консервована",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Drobno posiekaj cebulę i zeszklij na rozgrzanym oleju przez 5 minut na złocisty kolor.",
+    "Dodaj passatę pomidorową oraz odsączoną czerwoną fasolę wraz z 60 ml wody i duś 7 minut.",
+    "Lekko rozgnieć ok. 1/4 ziaren fasoli tłuczkiem prosto na patelni, aby sos stał się naturalnie gęsty i kremowy.",
+    "Posiekaj bardzo drobno orzechy włoskie, czosnek oraz zieleninę, wmieszaj do gorącego lobio i podgrzewaj jeszcze 2 minuty."
+  ],
+  "stepsUk": [
+    "Дрібно наріжте цибулю й обсмажте на олії протягом 5 хвилин до м'якого золотистого кольору.",
+    "Додайте томатну пасату, промиту червону квасолю та 60 мл води й тушкуйте 7 хвилин.",
+    "Злегка розімніть приблизно чверть квасолин лопаткою просто в сотейнику — соус одразу стане густим і оксамитовим.",
+    "Дрібно посічіть волоські горіхи, часник і свіжу зелень, вмішайте в гаряче лобіо й прогрійте ще 2 хвилини."
+  ]
+}

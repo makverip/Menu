@@ -1,0 +1,87 @@
+{
+  "id": "rec_mx_tacos_beef",
+  "titlePl": "Meksykańskie tacos z mięsem mielonym, pomidorem i śmietaną",
+  "titleUk": "Мексиканські тако з пряним фаршем, томатами й сметаною",
+  "categoryId": "lunch",
+  "cuisineId": "mexican",
+  "timeMinutes": 20,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_mx_tacos_beef.webp",
+  "ingredients": [
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone",
+      "nameUk": "Фарш",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "lettuce",
+      "namePl": "Sałata",
+      "nameUk": "Салат листовий",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lime",
+      "namePl": "Limonka",
+      "nameUk": "Лайм",
+      "quantity": 1,
+      "unitCode": "pcs"
+    }
+  ],
+  "stepsPl": [
+    "Podsmaż mięso mielone z posiekaną cebulą przez 7 minut, wlej passatę pomidorową, posól, popieprz i duś 4 minuty, aż odparuje nadmiar płynu.",
+    "Pokrój świeże pomidory w kostkę, a sałatę w cienkie paski.",
+    "Podgrzej krótko tortille na suchej patelni (po 20 sekund), aby były elastyczne i ciepłe.",
+    "Napełnij tortille sałatą, soczystym mięsem, pomidorami, startym serem oraz kleksem śmietany i skrop limonką."
+  ],
+  "stepsUk": [
+    "Обсмажте фарш із дрібною цибулею 7 хвилин, додайте томатну пасату, сіль і перець та готуйте ще 4 хвилини до соковитої густоти.",
+    "Наріжте свіжі помідори кубиками, а хрусткий салат — тонкою соломкою.",
+    "Прогрійте тортильї на сухій сковороді по 20 секунд, щоб вони стали теплими й еластичними.",
+    "Наповніть тортильї салатом, гарячим фаршем, томатами, тертим сиром і сметаною та збризніть соком лайма."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "rec_mx_fajitas",
+  "titlePl": "Soczyste fajitas z kurczakiem i kolorową papryką w tortilli",
+  "titleUk": "Курячі фахітас із солодким перцем і цибулею в тортильї",
+  "categoryId": "lunch",
+  "cuisineId": "mexican",
+  "timeMinutes": 22,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_mx_fajitas.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець солодкий",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lime",
+      "namePl": "Limonka",
+      "nameUk": "Лайм",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 25,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój pierś z kurczaka, papryki oraz cebulę w równe podłużne paski.",
+    "Rozgrzej mocno olej na szerokiej patelni i smaż kurczaka przez 5 minut na dużym ogniu.",
+    "Dorzuć paski papryki i cebuli, posól, popieprz i smaż razem jeszcze 5 minut, by warzywa lekko się przypiekły, ale zostały chrupiące.",
+    "Skrop sokiem z limonki i zawijaj gorący farsz w ciepłe tortille z dodatkiem śmietany."
+  ],
+  "stepsUk": [
+    "Наріжте куряче філе, солодкий перець і цибулю довгими смужками однакової товщини.",
+    "Добре розігрійте олію на широкій пательні й обсмажте курку на сильному вогні 5 хвилин.",
+    "Додайте перець і цибулю, посоліть, поперчіть та смажте ще 5 хвилин, щоб овочі підрум'янилися, але зберегли легкий хрускіт.",
+    "Збризніть соком лайма й подавайте гарячими в теплих тортильях зі сметаною."
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "id": "rec_as_cucumber_salad",
+  "titlePl": "Rozgniecione ogórki po azjatycku z czosnkiem i sezamem",
+  "titleUk": "Биті огірки по-азійськи з часником, соєвим соусом і кунжутом",
+  "categoryId": "snack",
+  "cuisineId": "asian",
+  "timeMinutes": 10,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_as_cucumber_salad.webp",
+  "ingredients": [
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórki",
+      "nameUk": "Огірки",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 25,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam",
+      "nameUk": "Кунжут",
+      "quantity": 12,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lime",
+      "namePl": "Limonka",
+      "nameUk": "Лайм",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 10,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Ułóż ogórki na desce, przyciśnij płaską stroną szerokiego noża, aż lekko pękną, i pokrój ukośnie na kawałki — chropowate brzegi świetnie chłoną sos.",
+    "Wymieszaj sos sojowy, sok z połowy limonki, olej oraz drobno posiekany czosnek.",
+    "Polej ogórki marynatą, posyp podprażonym na suchej patelni sezamem i podawaj od razu chrupiące."
+  ],
+  "stepsUk": [
+    "Покладіть огірки на дошку, злегка притисніть пласким боком широкого ножа до тріщинок і наріжте навскоси — нерівні краї вберуть максимум соусу.",
+    "Змішайте соєвий соус, сік половини лайма, олію та дрібно натертий часник.",
+    "Заправте огірки маринадом, посипте підсушеним на сухій сковороді кунжутом і подавайте хрусткими."
+  ]
+}

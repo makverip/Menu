@@ -1,0 +1,82 @@
+{
+  "id": "rec_ge_chikhirtma",
+  "titlePl": "Czichirtma — gruzińska zupa z kurczaka zagęszczana jajkiem",
+  "titleUk": "Чихиртма — грузинський курячий суп з яйцем",
+  "categoryId": "soup",
+  "cuisineId": "georgian",
+  "timeMinutes": 45,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_ge_chikhirtma.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Zalej kurczaka 1,5 l zimnej wody, posól i gotuj na małym ogniu 25 minut, zbierając szumowiny; wyjmij mięso i rozdrobnij.",
+    "Na maśle zeszklij drobno posiekaną cebulę, oprósz mąką i smaż jeszcze minutę.",
+    "Dodaj cebulę do wrzącego bulionu, wymieszaj i gotuj 5 minut; włóż z powrotem mięso.",
+    "Roztrzep jajka z sokiem z cytryny, a potem cienkim strumieniem wlej do nich chochlę gorącego bulionu, cały czas mieszając.",
+    "Zdejmij zupę z ognia, wlej masę jajeczną, mieszając, i nie dopuść już do wrzenia; posyp posiekaną zieleniną."
+  ],
+  "stepsUk": [
+    "Залийте курку 1,5 л холодної води, посоліть і варіть на малому вогні 25 хвилин, знімаючи піну; вийміть м'ясо й розберіть на волокна.",
+    "На вершковому маслі спасеруйте дрібно посічену цибулю, присипте борошном і смажте ще хвилину.",
+    "Додайте цибулю до киплячого бульйону, перемішайте й варіть 5 хвилин; поверніть м'ясо.",
+    "Збийте яйця з лимонним соком, потім тонкою цівкою влийте до них ополоник гарячого бульйону, постійно помішуючи.",
+    "Зніміть суп з вогню, влийте яєчну суміш, помішуючи, і більше не доводьте до кипіння; посипте посіченою зеленню."
+  ]
+}

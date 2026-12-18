@@ -1,0 +1,73 @@
+{
+  "id": "rec_it_risotto_mushrooms",
+  "titlePl": "Kremowe włoskie risotto z pieczarkami i parmezanem",
+  "titleUk": "Вершкове італійське різотто з печерицями та пармезаном",
+  "categoryId": "lunch",
+  "cuisineId": "italian",
+  "timeMinutes": 30,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_it_risotto_mushrooms.webp",
+  "ingredients": [
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "parmesan",
+      "namePl": "Parmezan / Grana Padano",
+      "nameUk": "Пармезан",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Podsmaż pokrojone w plasterki pieczarki na łyżce masła przez 6 minut na złoto i przełóż na talerz.",
+    "W tym samym rondlu zeszklij drobną cebulę i czosnek na oleju, wsyp suchy ryż i praż przez 1,5 minuty, aż ziarna staną się szkliste.",
+    "Wlewaj partiami ok. 750 ml gorącej osolonej wody (po jednej chochli, gdy poprzednia się wchłonie), mieszając przez 17–18 minut.",
+    "Zdejmij z ognia, wmieszaj zimne masło, starty parmezan oraz usmażone pieczarki, przykryj na 2 minuty i podawaj kremowe risotto."
+  ],
+  "stepsUk": [
+    "Обсмажте нарізані пластинками печериці на ложці вершкового масла 6 хвилин до рум'яності й відкладіть на тарілку.",
+    "У тому ж сотейнику пасеруйте дрібну цибулю і часник на олії, всипте сухий рис і прогрійте 1,5 хвилини до напівпрозорості зерен.",
+    "Підливайте гарячу підсолену воду (загалом ~750 мл) невеликими порціями в міру вбирання, помішуючи протягом 17–18 хвилин.",
+    "Зніміть із вогню, енергійно вмішайте холодне вершкове масло, пармезан і гриби та дайте відпочити під кришкою 2 хвилини."
+  ]
+}

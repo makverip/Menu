@@ -1,0 +1,89 @@
+{
+  "id": "rec_ge_chashushuli",
+  "titlePl": "Czaszuszuli — pikantny gulasz wołowy z pomidorami i papryką",
+  "titleUk": "Чашушулі — пікантне рагу з яловичини з томатами та перцем",
+  "categoryId": "lunch",
+  "cuisineId": "georgian",
+  "timeMinutes": 70,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_ge_chashushuli.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "beef_meat",
+      "namePl": "Wołowina",
+      "nameUk": "Яловичина",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець солодкий",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "chili_pepper",
+      "namePl": "Papryczka chili",
+      "nameUk": "Перець чилі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój wołowinę w kostkę 2–3 cm i obsmaż partiami na oleju na mocnym ogniu do zrumienienia.",
+    "Dodaj posiekaną cebulę i smaż 5 minut, następnie wlej 200 ml gorącej wody i duś pod przykryciem 30 minut.",
+    "Wrzuć paprykę pokrojoną w paski i pokrojone pomidory, dopraw solą; duś kolejne 25 minut, aż mięso zmięknie.",
+    "Pod koniec dodaj przeciśnięty czosnek i drobno posiekaną papryczkę chili.",
+    "Zdejmij z ognia, wmieszaj posiekaną kolendrę lub pietruszkę i odstaw na 5 minut przed podaniem."
+  ],
+  "stepsUk": [
+    "Наріжте яловичину кубиками по 2–3 см і обсмажте порціями на олії на сильному вогні до рум'яності.",
+    "Додайте посічену цибулю, смажте 5 хвилин, потім влийте 200 мл гарячої води й тушкуйте під кришкою 30 хвилин.",
+    "Додайте перець соломкою та нарізані помідори, посоліть; тушкуйте ще 25 хвилин, доки м'ясо не стане м'яким.",
+    "Наприкінці покладіть видавлений часник і дрібно посічений перець чилі.",
+    "Зніміть з вогню, вмішайте посічену кінзу чи петрушку й дайте настоятися 5 хвилин перед подачею."
+  ]
+}

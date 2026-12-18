@@ -1,0 +1,80 @@
+{
+  "id": "rec_ge_lula_kebab",
+  "titlePl": "Lula kebab z patelni w lawaszu z pomidorami i cebulą",
+  "titleUk": "Люля-кебаб на пательні в лаваші з томатами та цибулею",
+  "categoryId": "lunch",
+  "cuisineId": "georgian",
+  "timeMinutes": 30,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_ge_lula_kebab.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone",
+      "nameUk": "Фарш",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 2,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Jedną cebulę zetrzyj, odciśnij sok i dodaj do mięsa razem z solą, pieprzem i połową posiekanej zieleniny; wyrabiaj masę 3–4 minuty, aż będzie lepka.",
+    "Mokrymi dłońmi formuj podłużne kebaby długości ok. 12 cm.",
+    "Smaż na lekko natłuszczonej patelni grillowej po 4–5 minut z każdej strony, aż będą upieczone w środku.",
+    "Podawaj w lawaszu lub tortilli z plasterkami pomidora, drugą cebulą pokrojoną w cienkie piórka i resztą zieleniny."
+  ],
+  "stepsUk": [
+    "Одну цибулину натріть, відіжміть сік і додайте до фаршу разом із сіллю, перцем і половиною посіченої зелені; вимішуйте фарш 3–4 хвилини, доки він не стане липким.",
+    "Мокрими руками сформуйте видовжені кебаби завдовжки близько 12 см.",
+    "Смажте на злегка змащеній пательні-гриль по 4–5 хвилин із кожного боку, доки вони не пропечуться всередині.",
+    "Подавайте в лаваші чи тортильї зі скибочками помідора, другою цибулею тонкими півкільцями та рештою зелені."
+  ]
+}

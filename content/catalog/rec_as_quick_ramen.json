@@ -1,0 +1,87 @@
+{
+  "id": "rec_as_quick_ramen",
+  "titlePl": "Domowy szybki ramen z kurczakiem, jajkiem i pieczarkami",
+  "titleUk": "Домашній швидкий рамен із куркою, яйцем і грибами",
+  "categoryId": "soup",
+  "cuisineId": "asian",
+  "timeMinutes": 25,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_as_quick_ramen.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice_noodles",
+      "namePl": "Makaron ryżowy / azjatycki",
+      "nameUk": "Рисова локшина / Удон",
+      "quantity": 180,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 45,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir",
+      "nameUk": "Імбир",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam",
+      "nameUk": "Кунжут",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Ugotuj jajka przez dokładnie 6,5 minuty od wrzenia na półmiękko, schłodź w zimnej wodzie i obierz.",
+    "W garnku podsmaż na oleju plasterki kurczaka i pieczarek przez 5 minut, dodaj starty imbir oraz czosnek.",
+    "Wlej 900 ml gorącej wody oraz sos sojowy, gotuj pod przykryciem przez 8 minut.",
+    "Ugotuj makaron w wywarze przez 3–4 minuty, rozlej do misek, ułóż przekrojone jajka i posyp sezamem."
+  ],
+  "stepsUk": [
+    "Відваріть яйця рівно 6,5 хвилини у киплячій воді для ніжного кремового жовтка, охолодіть у крижаній воді й очистіть.",
+    "У каструлі обсмажте тонкі скибочки курки та печериць на олії 5 хвилин, додайте тертий імбир і часник.",
+    "Влийте 900 мл гарячої води та соєвий соус і варіть бульйон на малому вогні 8 хвилин.",
+    "Зваріть локшину прямо в бульйоні за 3–4 хвилини, розлийте в глибокі піали, викладіть половинки яєць і посипте кунжутом."
+  ]
+}

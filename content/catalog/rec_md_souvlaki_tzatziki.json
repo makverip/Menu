@@ -1,0 +1,89 @@
+{
+  "id": "rec_md_souvlaki_tzatziki",
+  "titlePl": "Souvlaki z kurczaka z tzatziki w picie",
+  "titleUk": "Сувлакі з курки з дзадзикі в піті",
+  "categoryId": "lunch",
+  "cuisineId": "mediterranean",
+  "timeMinutes": 35,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_md_souvlaki_tzatziki.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Йогурт",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórki",
+      "nameUk": "Огірки",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój kurczaka w kostkę 3 cm i zamarynuj w oliwie z sokiem z połowy cytryny, jednym przeciśniętym ząbkiem czosnku i solą na 15 minut.",
+    "Na tzatziki zetrzyj ogórek, odciśnij sok i wymieszaj z jogurtem, drugim ząbkiem czosnku i szczyptą soli.",
+    "Nadziej mięso na szpikulce i smaż na patelni grillowej 8–10 minut, obracając, aż się zrumieni.",
+    "Podgrzej pity lub tortille na suchej patelni.",
+    "Podawaj kurczaka w picie z plasterkami pomidora i tzatziki."
+  ],
+  "stepsUk": [
+    "Наріжте курку кубиками по 3 см і замаринуйте в олії з соком половини лимона, одним видавленим зубчиком часнику та сіллю на 15 хвилин.",
+    "Для дзадзикі натріть огірок, відіжміть сік і змішайте з йогуртом, другим зубчиком часнику та дрібкою солі.",
+    "Нанижіть м'ясо на шпажки й смажте на пательні-гриль 8–10 хвилин, перевертаючи, до рум'яності.",
+    "Прогрійте піти або тортильї на сухій пательні.",
+    "Подавайте курку в піті зі скибочками помідора та дзадзикі."
+  ]
+}

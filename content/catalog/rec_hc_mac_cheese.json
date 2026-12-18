@@ -1,0 +1,73 @@
+{
+  "id": "rec_hc_mac_cheese",
+  "titlePl": "Makaron z serem zapiekany (mac and cheese)",
+  "titleUk": "Макарони із сирним соусом (мак-н-чіз)",
+  "categoryId": "lunch",
+  "cuisineId": "home_classic",
+  "timeMinutes": 30,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_hc_mac_cheese.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron",
+      "nameUk": "Макарони",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 500,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 35,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 1,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Ugotuj makaron (najlepiej kolanka lub świderki) al dente w osolonej wodzie i odcedź.",
+    "W garnku roztop masło, wsyp mąkę i smaż 1 minutę, a potem stopniowo wlewaj mleko, mieszając trzepaczką, aż sos zgęstnieje (3–4 minuty).",
+    "Zdejmij z ognia, wmieszaj 3/4 startego sera, dopraw solą i pieprzem.",
+    "Połącz makaron z sosem, przełóż do naczynia, posyp resztą sera i zapiekaj 10 minut w 220°C z grillem, aż się zrumieni."
+  ],
+  "stepsUk": [
+    "Відваріть макарони (ріжки або спіральки) до стану al dente в підсоленій воді й відкиньте на друшляк.",
+    "У каструлі розтопіть вершкове масло, всипте борошно, смажте 1 хвилину, а тоді поступово вливайте молоко, помішуючи вінчиком, доки соус не загусне (3–4 хвилини).",
+    "Зніміть з вогню, вмішайте 3/4 тертого сиру, посоліть і поперчіть.",
+    "З'єднайте макарони із соусом, перекладіть у форму, посипте рештою сиру й запікайте 10 хвилин при 220°C із грилем до рум'яної скоринки."
+  ]
+}

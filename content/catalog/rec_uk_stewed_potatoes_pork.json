@@ -1,0 +1,75 @@
+{
+  "id": "rec_uk_stewed_potatoes_pork",
+  "titlePl": "Domowa pieczeń ziemniaczana z wieprzowiną",
+  "titleUk": "Домашня печеня (тушкована картопля зі свининою)",
+  "categoryId": "lunch",
+  "cuisineId": "ukrainian",
+  "timeMinutes": 50,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_uk_stewed_potatoes_pork.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pork_loin",
+      "namePl": "Schab wieprzowy",
+      "nameUk": "Свинячий биток",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 900,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 20,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój wieprzowinę w większą kostkę i obsmaż w garnku z grubym dnem na mocnym ogniu przez 7 minut na rumiano.",
+    "Dodaj pokrojoną w piórka cebulę oraz plasterki marchewki, smaż razem jeszcze 5 minut.",
+    "Wrzuć obrane i pokrojone na większe kawałki ziemniaki, posól, popieprz i zalej gorącą wodą do 2/3 wysokości.",
+    "Przykryj pokrywką i duś na małym ogniu przez 30 minut, aż mięso i ziemniaki będą miękkie.",
+    "Na koniec dodaj przeciśnięty czosnek oraz posiekaną zieleninę i odstaw na 3 minuty."
+  ],
+  "stepsUk": [
+    "Наріжте свинину середніми шматочками й обсмажте у товстостінній каструлі на сильному вогні 7 хвилин до рум'яності.",
+    "Додайте півкільця цибулі та кружальця моркви, смажте разом ще 5 хвилин.",
+    "Всипте крупно нарізану картоплю, посоліть, поперчіть і влийте гарячу воду приблизно на 2/3 висоти картоплі.",
+    "Накрийте кришкою та тушкуйте на повільному вогні 30 хвилин до повної м'якості м'яса й картоплі.",
+    "Наприкінці додайте подрібнений часник і свіжу зелень та дайте печені відпочити 3 хвилини."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "rec_hc_choco_banana_pancakes",
+  "titlePl": "Puszyste pankejki czekoladowo-bananowe",
+  "titleUk": "Пухкі шоколадно-бананові панкейки з какао",
+  "categoryId": "breakfast",
+  "cuisineId": "home_classic",
+  "timeMinutes": 18,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_hc_choco_banana_pancakes.webp",
+  "ingredients": [
+    {
+      "ingredientId": "banana",
+      "namePl": "Banany",
+      "nameUk": "Банани",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 120,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 130,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Rozgnieć jednego dojrzałego banana widelcem i wymieszaj z jajkami, mlekiem oraz cukrem.",
+    "Wsyp mąkę oraz kakao i wymieszaj na gładkie, gęste ciasto.",
+    "Smaż niewielkie pankejki na lekko natłuszczonej masłem patelni na małym ogniu po 2 minuty z każdej strony.",
+    "Podawaj ułożone w stosik z plasterkami drugiego banana."
+  ],
+  "stepsUk": [
+    "Розімніть один стиглий банан виделкою у пюре та збийте з яйцями, молоком і цукром.",
+    "Просійте борошно з какао та замісіть гладке густе тісто.",
+    "Випікайте невеликі панкейки на злегка змащеній вершковим маслом сковороді на повільному вогні по 2 хвилини з кожного боку.",
+    "Подавайте теплою гіркою зі скибочками другого банана."
+  ]
+}

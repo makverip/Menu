@@ -1,0 +1,80 @@
+{
+  "id": "rec_as_thai_curry",
+  "titlePl": "Tajskie kokosowe curry z kurczakiem i papryką",
+  "titleUk": "Тайське кокосове карі з куркою, солодким перцем і рисом",
+  "categoryId": "lunch",
+  "cuisineId": "asian",
+  "timeMinutes": 25,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_as_thai_curry.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "coconut_milk",
+      "namePl": "Mleczko kokosowe",
+      "nameUk": "Кокосове молоко",
+      "quantity": 400,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "curry_paste_spice",
+      "namePl": "Przyprawa lub pasta curry",
+      "nameUk": "Карі (спеція або паста)",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець солодкий",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 240,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir",
+      "nameUk": "Імбир",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lime",
+      "namePl": "Limonka",
+      "nameUk": "Лайм",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Wstaw ryż do gotowania w osolonej wodzie (ok. 15 minut).",
+    "Na głębokiej patelni podsmaż pastę lub przyprawę curry ze startym imbirem na oleju przez 1 minutę, aż uwolni aromat.",
+    "Dodaj pokrojonego w kostkę kurczaka i paski papryki, smaż przez 4 minuty.",
+    "Wlej mleczko kokosowe, gotuj na małym ogniu przez 8–10 minut, a na koniec dopraw świeżym sokiem z limonki i szczyptą soli."
+  ],
+  "stepsUk": [
+    "Поставте варитися рис у підсоленій воді (близько 15 хвилин).",
+    "У глибокій пательні прогрійте пасту або спецію карі з натертим імбиром на олії протягом 1 хвилини до насиченого аромату.",
+    "Додайте кубики курячого філе та смужки солодкого перцю, обсмажте 4 хвилини.",
+    "Влийте кокосове молоко, тушкуйте на слабкому вогні 8–10 хвилин, а в кінці збалансуйте смак свіжим соком лайма й дрібкою солі."
+  ]
+}

@@ -1,0 +1,66 @@
+{
+  "id": "rec_it_gnocchi_tomato",
+  "titlePl": "Gnocchi alla Sorrentina w sosie pomidorowym z mozzarellą",
+  "titleUk": "Ньокі алла Соррентіна в томатному соусі з моцарелою",
+  "categoryId": "lunch",
+  "cuisineId": "italian",
+  "timeMinutes": 15,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_it_gnocchi_tomato.webp",
+  "ingredients": [
+    {
+      "ingredientId": "gnocchi",
+      "namePl": "Gnocchi / Kopytka",
+      "nameUk": "Ньокі / Копитка",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mozzarella",
+      "namePl": "Mozzarella",
+      "nameUk": "Моцарела",
+      "quantity": 125,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "parmesan",
+      "namePl": "Parmezan / Grana Padano",
+      "nameUk": "Пармезан",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Na głębokiej patelni podsmaż posiekany czosnek na oliwie przez minutę, wlej passatę pomidorową, posól i gotuj 6 minut.",
+    "W międzyczasie wrzuć gnocchi na osolony wrzątek i wyjmij łyżką cedzakową od razu po wypłynięciu (ok. 2 minuty).",
+    "Przełóż gnocchi do sosu pomidorowego, rozłóż na wierzchu kawałki mozzarelli i posyp parmezanem.",
+    "Przykryj patelnię pokrywką na 2 minuty na małym ogniu, aż mozzarella apetycznie się roztopi."
+  ],
+  "stepsUk": [
+    "У глибокій пательні прогрійте подрібнений часник на олії 1 хвилину, влийте томатну пасату, посоліть і готуйте 6 хвилин.",
+    "Паралельно опустіть ньокі в киплячу підсолену воду й дістаньте шумівкою одразу після спливання (близько 2 хвилин).",
+    "Перекладіть ньокі в томатний соус, розкладіть зверху шматочки моцарели та посипте пармезаном.",
+    "Накрийте пательню кришкою на слабкому вогні на 2 хвилини, щоб моцарела ніжно розплавилася."
+  ]
+}

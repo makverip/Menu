@@ -1,0 +1,73 @@
+{
+  "id": "rec_ge_pkhali",
+  "titlePl": "Pchali — przystawka ze szpinaku i orzechów włoskich",
+  "titleUk": "Пхалі — закуска зі шпинату та волоських горіхів",
+  "categoryId": "snack",
+  "cuisineId": "georgian",
+  "timeMinutes": 20,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_ge_pkhali.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "spinach",
+      "namePl": "Szpinak",
+      "nameUk": "Шпинат",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Wrzuć szpinak na 1 minutę do wrzącej wody, przelej zimną wodą i bardzo mocno odciśnij.",
+    "Zmiel lub drobno posiekaj orzechy razem z czosnkiem, cebulą i zieleniną.",
+    "Posiekaj szpinak, połącz z masą orzechową, dopraw solą i sokiem z połowy cytryny.",
+    "Uformuj małe kulki, lekko je spłaszcz, schłódź 10 minut i podawaj z chlebem lub lawaszem."
+  ],
+  "stepsUk": [
+    "Опустіть шпинат на 1 хвилину в окріп, облийте холодною водою та дуже добре відіжміть.",
+    "Подрібніть горіхи разом із часником, цибулею та зеленню (блендером або ножем).",
+    "Посічіть шпинат, з'єднайте з горіховою масою, посоліть і додайте сік половини лимона.",
+    "Сформуйте невеликі кульки, злегка сплющте, охолодіть 10 хвилин і подавайте з хлібом або лавашем."
+  ]
+}

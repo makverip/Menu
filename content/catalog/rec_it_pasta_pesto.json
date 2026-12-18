@@ -1,0 +1,66 @@
+{
+  "id": "rec_it_pasta_pesto",
+  "titlePl": "Szybki makaron z zielonym pesto, pomidorami i mozzarellą",
+  "titleUk": "Швидка паста з зеленим песто, томатами та моцарелою",
+  "categoryId": "lunch",
+  "cuisineId": "italian",
+  "timeMinutes": 15,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_it_pasta_pesto.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron",
+      "nameUk": "Макарони",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pesto",
+      "namePl": "Sos pesto",
+      "nameUk": "Соус песто",
+      "quantity": 95,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mozzarella",
+      "namePl": "Mozzarella",
+      "nameUk": "Моцарела",
+      "quantity": 125,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "parmesan",
+      "namePl": "Parmezan / Grana Padano",
+      "nameUk": "Пармезан",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Ugotuj makaron al dente w osolonej wodzie; przed odcedzeniem odlej 4 łyżki gorącej wody.",
+    "Pokrój pomidory oraz odsączoną mozzarellę w niewielką kostkę.",
+    "W misce rozprowadź sos pesto z gorącą wodą z makaronu na gładką emulsję (nie podgrzewaj pesto na ogniu, by nie ściemniało).",
+    "Wymieszaj gorący makaron z sosem pesto, dodaj pomidory i mozzarellę oraz posyp parmezanem."
+  ],
+  "stepsUk": [
+    "Відваріть пасту до стану al dente у підсоленій воді; перед зливанням відберіть 4 столові ложки гарячої води.",
+    "Наріжте стиглі помідори та кульку моцарели невеликими кубиками.",
+    "У глибокій мисці розведіть соус песто гарячою водою від пасти до кремової емульсії (без кип'ятіння, щоб зберегти яскравий колір базиліку).",
+    "Змішайте гарячу пасту з песто, додайте томати й моцарелу та подавайте з пармезаном."
+  ]
+}

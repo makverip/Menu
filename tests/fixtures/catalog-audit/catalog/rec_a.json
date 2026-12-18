@@ -1,0 +1,16 @@
+{
+  "id": "rec_a",
+  "titlePl": "Jajecznica na maśle",
+  "titleUk": "Яєчня на маслі",
+  "categoryId": "breakfast",
+  "cuisineId": "polish",
+  "timeMinutes": 10,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_a.webp",
+  "ingredients": [
+    { "ingredientId": "eggs", "namePl": "Jajka", "nameUk": "Яйця", "quantity": 4, "unitCode": "pcs" },
+    { "ingredientId": "butter", "namePl": "Masło", "nameUk": "Масло", "quantity": 10, "unitCode": "g" }
+  ],
+  "stepsPl": ["Rozpuść masło na patelni.", "Wbij jajka i mieszaj 3 minuty."],
+  "stepsUk": ["Розтопіть масло на сковороді.", "Вбийте яйця й мішайте 3 хвилини."]
+}

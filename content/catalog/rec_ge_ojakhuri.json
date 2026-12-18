@@ -1,0 +1,82 @@
+{
+  "id": "rec_ge_ojakhuri",
+  "titlePl": "Odżachuri — wieprzowina smażona z ziemniakami po gruzińsku",
+  "titleUk": "Оджахурі — смажена свинина з картоплею по-грузинськи",
+  "categoryId": "lunch",
+  "cuisineId": "georgian",
+  "timeMinutes": 40,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_ge_ojakhuri.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "pork_loin",
+      "namePl": "Schab wieprzowy",
+      "nameUk": "Свинячий биток",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 700,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 40,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 2,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój wieprzowinę w kostkę 3 cm, a ziemniaki w ćwiartki lub grube słupki.",
+    "Obsmaż mięso na połowie oleju na mocnym ogniu przez 6–7 minut, dopraw solą i pieprzem, przełóż na talerz.",
+    "Na tej samej patelni z resztą oleju smaż ziemniaki 12–15 minut, aż będą złote i miękkie w środku.",
+    "Dodaj cebulę pokrojoną w półplasterki i mięso; smaż razem 5 minut.",
+    "Na koniec wmieszaj przeciśnięty czosnek i posiekaną kolendrę lub pietruszkę, podgrzewaj 1 minutę."
+  ],
+  "stepsUk": [
+    "Наріжте свинину кубиками по 3 см, а картоплю — четвертинками або товстими брусочками.",
+    "Обсмажте м'ясо на половині олії на сильному вогні 6–7 хвилин, посоліть, поперчіть і перекладіть на тарілку.",
+    "На тій самій пательні з рештою олії смажте картоплю 12–15 хвилин до золотистої скоринки й м'якості всередині.",
+    "Додайте цибулю півкільцями та м'ясо; смажте разом 5 хвилин.",
+    "Наостанок вмішайте видавлений часник і посічену кінзу чи петрушку, прогрійте 1 хвилину."
+  ]
+}

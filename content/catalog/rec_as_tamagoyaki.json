@@ -1,0 +1,59 @@
+{
+  "id": "rec_as_tamagoyaki",
+  "titlePl": "Japoński rolowany omlet Tamagoyaki z sosem sojowym",
+  "titleUk": "Японський ніжний омлет-рулет Тамагоякі",
+  "categoryId": "breakfast",
+  "cuisineId": "asian",
+  "timeMinutes": 12,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_as_tamagoyaki.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 15,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 8,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 10,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Roztrzep jajka z sosem sojowym, cukrem, łyżką wody i drobno posiekanym szczypiorkiem bez spieniania.",
+    "Posmaruj nieprzywierającą patelnię cienką warstwą oleju, wlej 1/3 masy na mały ogień i gdy spód się zetnie, zwiń w rulonik na brzeg patelni.",
+    "Dolej kolejną 1/3 masy tak, by wpłynęła pod rulonik, zwiń ponownie i powtórz z resztą jajek.",
+    "Pokrój puszysty omlet w grube plastry."
+  ],
+  "stepsUk": [
+    "Плавно розмішайте яйця з соєвим соусом, цукром, ложкою води та дрібно нарізаною зеленою цибулею без зайвої піни.",
+    "Змастіть антипригарну сковороду краплею олії, на малому вогні влийте третину суміші й коли низ схопиться — згорніть рулетиком до краю.",
+    "Підлийте наступну третину суміші, злегка піднявши рулет, знову накрутіть шар на шар і повторіть утретє.",
+    "Наріжте ніжний багатошаровий омлет порційними шматочками."
+  ]
+}

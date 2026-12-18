@@ -1,0 +1,41 @@
+{
+  "id": "rec_berry_smoothie",
+  "titlePl": "Koktajl bananowo-truskawkowy na jogurcie",
+  "titleUk": "Бананово-ягідний смузі на йогурті",
+  "categoryId": "snack",
+  "cuisineId": "home_classic",
+  "timeMinutes": 5,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_berry_smoothie.webp",
+  "ingredients": [
+    {
+      "ingredientId": "banana",
+      "namePl": "Banany",
+      "nameUk": "Банани",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "berries",
+      "namePl": "Borówki / Truskawki",
+      "nameUk": "Лохина або полуниця",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Йогурт",
+      "quantity": 250,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Wrzuć obrane banany, owoce jagodowe i jogurt do blendera.",
+    "Miksuj przez 30 sekund na gładki koktajl."
+  ],
+  "stepsUk": [
+    "Покладіть банани, ягоди та йогурт у блендер.",
+    "Збийте протягом 30 секунд до кремової текстури."
+  ]
+}

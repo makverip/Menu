@@ -1,0 +1,48 @@
+{
+  "id": "rec_french_toast",
+  "titlePl": "Tosty francuskie na maśle",
+  "titleUk": "Грінки в яйці на маслі",
+  "categoryId": "breakfast",
+  "cuisineId": "home_classic",
+  "timeMinutes": 10,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_french_toast.webp",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb / Tosty",
+      "nameUk": "Хліб / Тости",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 60,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Roztrzep jajka z mlekiem w głębokim talerzu.",
+    "Namocz kromki chleba z obu stron i usmaż na maśle na złoty kolor."
+  ],
+  "stepsUk": [
+    "Збийте яйця з молоком у глибокій тарілці.",
+    "Занурте скибки хліба та підсмажте на вершковому маслі до рум'яності."
+  ]
+}

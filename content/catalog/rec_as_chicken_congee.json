@@ -1,0 +1,66 @@
+{
+  "id": "rec_as_chicken_congee",
+  "titlePl": "Congee — kleik ryżowy z kurczakiem i imbirem",
+  "titleUk": "Конджі — рисова каша з куркою та імбиром",
+  "categoryId": "breakfast",
+  "cuisineId": "asian",
+  "timeMinutes": 40,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_as_chicken_congee.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir",
+      "nameUk": "Імбир",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Przepłucz ryż, zalej 1,5 l wody, dodaj plasterki imbiru i doprowadź do wrzenia.",
+    "Włóż w całości pierś z kurczaka, zmniejsz ogień i gotuj pod uchyloną pokrywką 30 minut, co kilka minut mieszając, aż ryż rozpadnie się w gęsty kleik.",
+    "Wyjmij kurczaka, rozdrobnij go widelcem i wmieszaj z powrotem; dopraw solą.",
+    "Nakładaj do misek, skrop sosem sojowym i posyp posiekaną dymką lub szczypiorkiem."
+  ],
+  "stepsUk": [
+    "Промийте рис, залийте 1,5 л води, додайте пластинки імбиру й доведіть до кипіння.",
+    "Покладіть ціле куряче філе, зменште вогонь і варіть під прочиненою кришкою 30 хвилин, час від часу помішуючи, доки рис не розвариться в густу кашу.",
+    "Вийміть курку, розберіть виделкою на волокна й поверніть у каструлю; посоліть.",
+    "Розкладіть по мисках, полийте соєвим соусом і посипте зеленою цибулею."
+  ]
+}

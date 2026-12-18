@@ -1,0 +1,80 @@
+{
+  "id": "rec_md_gazpacho",
+  "titlePl": "Gazpacho — hiszpański chłodnik pomidorowy",
+  "titleUk": "Гаспачо — іспанський холодний томатний суп",
+  "categoryId": "soup",
+  "cuisineId": "mediterranean",
+  "timeMinutes": 15,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_md_gazpacho.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 6,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórki",
+      "nameUk": "Огірки",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець солодкий",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb / Tosty",
+      "nameUk": "Хліб / Тости",
+      "quantity": 1,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 50,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój pomidory, ogórek, paprykę i cebulę na kawałki; kromkę chleba namocz w odrobinie wody.",
+    "Zmiksuj warzywa z chlebem, czosnkiem, oliwą i solą na gładki krem; w razie potrzeby rozrzedź zimną wodą.",
+    "Schłódź w lodówce (najlepiej 30 minut) albo podawaj od razu z kostkami lodu.",
+    "Podawaj z drobno pokrojonym ogórkiem i papryką oraz kroplą oliwy."
+  ],
+  "stepsUk": [
+    "Наріжте помідори, огірок, перець і цибулю шматочками; скибку хліба замочіть у невеликій кількості води.",
+    "Збийте овочі блендером із хлібом, часником, олією та сіллю до гладкого крему; за потреби розведіть холодною водою.",
+    "Охолодіть у холодильнику (краще 30 хвилин) або подавайте одразу з кубиками льоду.",
+    "Подавайте з дрібно нарізаними огірком і перцем та краплею оливкової олії."
+  ]
+}

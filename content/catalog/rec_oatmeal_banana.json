@@ -1,0 +1,55 @@
+{
+  "id": "rec_oatmeal_banana",
+  "titlePl": "Owsianka na mleku z bananem i miodem",
+  "titleUk": "Вівсянка на молоці з бананом і медом",
+  "categoryId": "breakfast",
+  "cuisineId": "home_classic",
+  "timeMinutes": 10,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_oatmeal_banana.webp",
+  "ingredients": [
+    {
+      "ingredientId": "oatmeal",
+      "namePl": "Płatki owsiane",
+      "nameUk": "Вівсянка",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 350,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "banana",
+      "namePl": "Banany",
+      "nameUk": "Банани",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 10,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Zagotuj mleko, wsyp płatki owsiane i gotuj 5–7 minut na małym ogniu.",
+    "Dodaj odrobinę masła, pokrojonego banana i polej miodem."
+  ],
+  "stepsUk": [
+    "Доведіть молоко до кипіння, всипте вівсянку та варіть 5–7 хвилин.",
+    "Додайте масло, нарізаний банан і полийте медом."
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "rec_as_beef_broccoli",
+  "titlePl": "Wołowina z brokułem w sosie sojowo-imbirowym",
+  "titleUk": "Яловичина з броколі в соєво-імбирному соусі",
+  "categoryId": "lunch",
+  "cuisineId": "asian",
+  "timeMinutes": 25,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_as_beef_broccoli.webp",
+  "ingredients": [
+    {
+      "ingredientId": "beef_meat",
+      "namePl": "Wołowina",
+      "nameUk": "Яловичина",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "broccoli",
+      "namePl": "Brokuł",
+      "nameUk": "Броколі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 220,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 50,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir",
+      "nameUk": "Імбир",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 25,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Ugotuj ryż. Pokrój wołowinę w poprzek włókien w bardzo cienkie paski.",
+    "Podziel brokuł na małe różyczki i zblanszuj we wrzątku przez 2 minuty, po czym odcedź.",
+    "Na mocno rozgrzanym oleju obsmaż paski wołowiny przez 3–4 minuty na dużym ogniu, dodaj czosnek oraz imbir.",
+    "Dorzuć brokuł, wlej sos sojowy wymieszany z cukrem i 50 ml wody, gotuj minutę i podawaj z ryżem."
+  ],
+  "stepsUk": [
+    "Зваріть рис. Наріжте яловичину впоперек волокон дуже тонкими смужками.",
+    "Розберіть броколі на невеликі суцвіття та бланшуйте в окропі 2 хвилини, потім відцідіть.",
+    "На сильно розігрітій пательні обсмажте смужки яловичини 3–4 хвилини на великому вогні, додайте тертий імбир і часник.",
+    "Всипте броколі, влийте соєвий соус із цукром і 50 мл води, прогрійте 1 хвилину до блискучого соусу й подавайте з рисом."
+  ]
+}

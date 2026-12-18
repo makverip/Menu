@@ -1,0 +1,82 @@
+{
+  "id": "rec_uk_kapusniak",
+  "titlePl": "Domowy kapuśniak z kiszonej kapusty",
+  "titleUk": "Домашній капусняк із квашеною капустою",
+  "categoryId": "soup",
+  "cuisineId": "ukrainian",
+  "timeMinutes": 50,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_uk_kapusniak.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pork_loin",
+      "namePl": "Schab wieprzowy",
+      "nameUk": "Свинячий биток",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sauerkraut",
+      "namePl": "Kapusta kiszona",
+      "nameUk": "Квашена капуста",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 25,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 20,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój wieprzowinę w kostkę, zalej 1,8 l wody i gotuj na małym ogniu przez 20 minut, zbierając szumowiny.",
+    "Dodaj pokrojone w kostkę ziemniaki i gotuj przez 10 minut.",
+    "Na patelni rozgrzej olej, podsmaż posiekaną cebulę i startą marchewkę przez 5 minut, po czym dodaj passatę.",
+    "Do garnka włóż odciśniętą i pokrojoną kapustę kiszoną oraz podsmażone warzywa, gotuj razem na małym ogniu 12 minut.",
+    "Dopraw solą i czarnym pieprzem, posyp świeżym koperkiem i odstaw pod przykryciem na 5 minut przed podaniem."
+  ],
+  "stepsUk": [
+    "Наріжте свинину невеликими кубиками, залийте 1,8 л води та варіть на малому вогні 20 хвилин, знімаючи піну.",
+    "Додайте нарізану кубиками картоплю й варіть 10 хвилин.",
+    "На сковороді розігрійте олію, пасеруйте дрібну цибулю і терту моркву 5 хвилин, потім вмішайте томатну пасату.",
+    "Перекладіть у каструлю посічену квашену капусту та засмажку, варіть разом на повільному вогні 12 хвилин.",
+    "Приправте сіллю й чорним перцем, посипте свіжою зеленню та дайте настоятися під кришкою 5 хвилин."
+  ]
+}

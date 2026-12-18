@@ -1,0 +1,73 @@
+{
+  "id": "rec_it_pasta_alfredo",
+  "titlePl": "Makaron Alfredo z kurczakiem i pieczarkami w sosie śmietanowym",
+  "titleUk": "Паста Альфредо з куркою, печерицями та пармезаном",
+  "categoryId": "lunch",
+  "cuisineId": "italian",
+  "timeMinutes": 25,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_it_pasta_alfredo.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron",
+      "nameUk": "Макарони",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30%",
+      "nameUk": "Вершки",
+      "quantity": 250,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "parmesan",
+      "namePl": "Parmezan / Grana Padano",
+      "nameUk": "Пармезан",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 25,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Ugotuj makaron al dente w dobrze osolonej wodzie, zachowując przed odcedzeniem pół szklanki wody z gotowania.",
+    "Pokrój pierś z kurczaka w paski, obsmaż na maśle przez 5 minut na złoto i dodaj plasterki pieczarek oraz posiekany czosnek.",
+    "Smaż kolejne 5 minut do odparowania wody, po czym wlej śmietankę i duś na małym ogniu przez 3 minuty.",
+    "Wsyp starty parmezan, dodaj ugotowany makaron oraz odrobinę wody z makaronu i mieszaj przez minutę na jedwabisty sos."
+  ],
+  "stepsUk": [
+    "Відваріть пасту до стану al dente у підсоленій воді, зберігши пів склянки води від варіння.",
+    "Наріжте куряче філе смужками, обсмажте на вершковому маслі 5 хвилин до золотистості й додайте пластинки печериць та часник.",
+    "Готуйте ще 5 хвилин до випаровування вологи, потім влийте вершки та прогрійте на слабкому вогні 3 хвилини.",
+    "Всипте тертий пармезан, перекладіть пасту з кількома ложками води від варіння та перемішайте до шовковистого соусу."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "id": "rec_ge_chakhokhbili",
+  "titlePl": "Czachochbili — kurczak duszony w pomidorach z cebulą i ziołami",
+  "titleUk": "Чахохбілі (тушкована курка з томатами, цибулею та зеленню)",
+  "categoryId": "lunch",
+  "cuisineId": "georgian",
+  "timeMinutes": 40,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_ge_chakhokhbili.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 550,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "canned_tomatoes",
+      "namePl": "Pomidory krojone w puszce",
+      "nameUk": "Томати у власному соку",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець солодкий",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 30,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Obsmaż kawałki kurczaka w głębokiej patelni przez 7 minut na złoty kolor i dodaj masło.",
+    "Wsyp pokrojoną w piórka cebulę oraz paski papryki, duś razem z mięsem przez 8 minut na średnim ogniu.",
+    "Wlej krojone pomidory z puszki, posól i duś pod przykryciem na małym ogniu przez 18 minut.",
+    "Zdejmij z ognia, wmieszaj przeciśnięty czosnek i dużą garść posiekanej świeżej zieleniny; odstaw pod przykryciem na 3 minuty."
+  ],
+  "stepsUk": [
+    "Обсмажте шматочки курки у глибокій пательні протягом 7 хвилин до рум'яності й додайте вершкове масло.",
+    "Всипте нарізану півкільцями цибулю та смужки солодкого перцю, готуйте разом із куркою 8 хвилин на середньому вогні.",
+    "Додайте томати у власному соку, посоліть і тушкуйте під кришкою на малому вогні 18 хвилин.",
+    "Вимкніть вогонь, вмішайте подрібнений часник і щедру жменю свіжої зелені та дайте настоятися 3 хвилини."
+  ]
+}

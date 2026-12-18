@@ -1,0 +1,66 @@
+{
+  "id": "rec_ge_lazy_khachapuri",
+  "titlePl": "Szybkie chaczapuri z patelni z ciągnącym się serem",
+  "titleUk": "Лінивий хачапурі на пательні з тягучим сиром",
+  "categoryId": "breakfast",
+  "cuisineId": "georgian",
+  "timeMinutes": 15,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_ge_lazy_khachapuri.webp",
+  "ingredients": [
+    {
+      "ingredientId": "mozzarella",
+      "namePl": "Mozzarella",
+      "nameUk": "Моцарела",
+      "quantity": 125,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 150,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 110,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Zetrzyj mozzarellę i żółty ser na tarce o grubych oczkach.",
+    "W misce roztrzep jajko z mlekiem i szczyptą soli, wsyp mąkę, a następnie wmieszaj cały starty ser.",
+    "Rozpuść połowę masła na patelni, rozprowadź masę równym plackiem i piecz pod przykryciem na małym ogniu przez 6 minut.",
+    "Obróć placek za pomocą talerza, smaż kolejne 4 minuty na złoty kolor i posmaruj z wierzchu resztą masła."
+  ],
+  "stepsUk": [
+    "Натріть моцарелу й твердий сир на крупній тертці.",
+    "У мисці збийте яйце з молоком і дрібкою солі, додайте борошно, а потім вмішайте весь натертий сир.",
+    "Розтопіть половину вершкового масла на пательні, розрівняйте сирне тісто коржем і готуйте під кришкою на малому вогні 6 хвилин.",
+    "Переверніть хачапурі за допомогою тарілки, підрум'яньте ще 4 хвилини та змастіть гарячу скоринку рештою масла."
+  ]
+}

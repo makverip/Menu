@@ -1,0 +1,89 @@
+{
+  "id": "rec_md_chicken_paella",
+  "titlePl": "Hiszpański ryż z kurczakiem i papryką w stylu paelli",
+  "titleUk": "Іспанський рис із куркою та перцем у стилі паельї",
+  "categoryId": "lunch",
+  "cuisineId": "mediterranean",
+  "timeMinutes": 45,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_md_chicken_paella.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець солодкий",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 45,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 7,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój kurczaka w kostkę, posól i obsmaż na oliwie na dużej patelni 5–6 minut; przełóż na talerz.",
+    "Na tej samej patelni podsmaż posiekaną cebulę, czosnek i paprykę w paskach (5 minut), potem dodaj starte pomidory i smaż 3 minuty.",
+    "Wsyp ryż, wymieszaj, by pokrył się tłuszczem, wlej 750 ml gorącej wody i dopraw solą.",
+    "Ułóż kurczaka na wierzchu i gotuj na małym ogniu bez mieszania 18–20 minut, aż ryż wchłonie płyn.",
+    "Przykryj ściereczką na 5 minut; podawaj z ćwiartkami cytryny."
+  ],
+  "stepsUk": [
+    "Наріжте курку кубиками, посоліть і обсмажте на олії у великій пательні 5–6 хвилин; перекладіть на тарілку.",
+    "На тій самій пательні підсмажте посічені цибулю, часник і перець соломкою (5 хвилин), потім додайте натерті помідори й смажте 3 хвилини.",
+    "Всипте рис, перемішайте, щоб він укрився олією, влийте 750 мл гарячої води й посоліть.",
+    "Викладіть курку зверху й готуйте на малому вогні без помішування 18–20 хвилин, доки рис не вбере рідину.",
+    "Накрийте рушником на 5 хвилин; подавайте з часточками лимона."
+  ]
+}

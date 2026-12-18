@@ -11,6 +11,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import pl.spizarnia.app.data.SeedCatalog
+import pl.spizarnia.app.data.TestBuiltinCatalog
 import pl.spizarnia.app.model.*
 
 class RecipeCatalogIntegrityTest {
@@ -27,7 +28,7 @@ class RecipeCatalogIntegrityTest {
 
   @Test
   fun `all built-in recipes have valid canonical ingredients, compatible units, bilingual steps, and cuisines`() {
-    val recipes = SeedCatalog.defaultRecipes
+    val recipes = TestBuiltinCatalog.recipes
     assertTrue("Expected at least 85 curated recipes, got ${recipes.size}", recipes.size >= 85)
 
     val ids = HashSet<String>()
@@ -93,7 +94,7 @@ class RecipeCatalogIntegrityTest {
       obj["asset"]!!.jsonPrimitive.content to (obj["license"]?.jsonPrimitive?.content.orEmpty())
     }
 
-    for (recipe in SeedCatalog.defaultRecipes) {
+    for (recipe in TestBuiltinCatalog.recipes) {
       assertTrue("Recipe ${recipe.id} must use offline asset:/// URL", recipe.imageUrl.startsWith("asset:///"))
       val rel = recipe.imageUrl.removePrefix("asset:///")
       val photoFile = File(assetsDir, rel)
@@ -114,7 +115,7 @@ class RecipeCatalogIntegrityTest {
       PantryItem("p4", "bread", "Chleb", "Хліб", 8.0, "pcs", AisleCategory.GRAINS_BAKERY.id)
     )
     val promos = SeedCatalog.defaultPromos.filter { it.storeId == "biedronka" }
-    val rawEvals = SeedCatalog.defaultRecipes.map {
+    val rawEvals = TestBuiltinCatalog.recipes.map {
       KitchenEngine.evaluateRecipe(it, fullStockPantry, promos, it.baseServings)
     }
 

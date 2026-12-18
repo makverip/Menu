@@ -1,0 +1,57 @@
+{
+  "id": "rec_it_caprese",
+  "titlePl": "Sałatka Caprese z mozzarellą, pomidorami i sosem pesto",
+  "titleUk": "Салат Капрезе з моцарелою, стиглими томатами та песто",
+  "categoryId": "snack",
+  "cuisineId": "italian",
+  "timeMinutes": 8,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_it_caprese.webp",
+  "ingredients": [
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mozzarella",
+      "namePl": "Mozzarella",
+      "nameUk": "Моцарела",
+      "quantity": 125,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pesto",
+      "namePl": "Sos pesto",
+      "nameUk": "Соус песто",
+      "quantity": 35,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 10,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 1,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój pomidory oraz odsączoną kulkę mozzarelli w równe plastry grubości ok. 7 mm.",
+    "Ułóż plastry naprzemiennie na talerzu.",
+    "Skrop sosem pesto oraz oliwą, oprósz świeżo mielonym pieprzem i szczyptą soli tuż przed podaniem."
+  ],
+  "stepsUk": [
+    "Наріжте стиглі помідори та кульку моцарели рівними кружальцями завтовшки близько 7 мм.",
+    "Викладіть скибочки томатів і сиру по черзі на широку тарілку.",
+    "Полийте ароматним соусом песто й олією та приправте свіжомеленим чорним перцем перед подачею."
+  ]
+}

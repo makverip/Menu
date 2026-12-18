@@ -1,0 +1,82 @@
+{
+  "id": "rec_pl_zurek",
+  "titlePl": "Tradycyjny żurek z białą kiełbasą i jajkiem",
+  "titleUk": "Традиційний польський журек із ковбасою та яйцем",
+  "categoryId": "soup",
+  "cuisineId": "polish",
+  "timeMinutes": 35,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_pl_zurek.webp",
+  "ingredients": [
+    {
+      "ingredientId": "zurek_starter",
+      "namePl": "Zakwas na żurek",
+      "nameUk": "Закваска на журек",
+      "quantity": 500,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sausage",
+      "namePl": "Kiełbasa",
+      "nameUk": "Ковбаса",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bacon_ham",
+      "namePl": "Boczek lub szynka",
+      "nameUk": "Бекон або шинка",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 80,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Ugotuj jajka na twardo (9 minut od wrzenia), ostudź w zimnej wodzie, obierz i przekrój na połówki.",
+    "W garnku podsmaż pokrojony w kostkę boczek z posiekaną cebulą przez 5 minut, dodaj plasterki kiełbasy i pokrojone ziemniaki.",
+    "Wlej 1,2 l gorącej wody i gotuj na średnim ogniu przez 15 minut, aż ziemniaki zmiękną.",
+    "Wymieszaj butelkę zakwasu na żurek i wlej do garnka wraz z rozgniecionym czosnkiem, gotuj na małym ogniu 4 minuty.",
+    "Zabiel zupę zahartowaną śmietaną, dopraw pieprzem i podawaj gorący żurek z połówkami jajka."
+  ],
+  "stepsUk": [
+    "Зваріть яйця круто (9 хвилин після закипання), охолодіть у холодній воді, очистіть і розріжте навпіл.",
+    "У каструлі обсмажте кубики бекону з дрібною цибулею 5 хвилин, додайте кружальця ковбаси й кубики картоплі.",
+    "Влийте 1,2 л гарячої води та варіть на середньому вогні 15 хвилин до м'якості картоплі.",
+    "Збовтайте пляшку закваски на журек, влийте в каструлю разом із подрібненим часником і проваріть на малому вогні 4 хвилини.",
+    "Заправте суп сметаною, приправте чорним перцем і подавайте гарячим із половинками вареного яйця."
+  ]
+}

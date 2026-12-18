@@ -1,0 +1,73 @@
+{
+  "id": "rec_pl_leczo",
+  "titlePl": "Domowe leczo z papryką, cukinią i kiełbasą",
+  "titleUk": "Домашнє польське лечо з перцем, цукіні та ковбасою",
+  "categoryId": "lunch",
+  "cuisineId": "polish",
+  "timeMinutes": 30,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_pl_leczo.webp",
+  "ingredients": [
+    {
+      "ingredientId": "sausage",
+      "namePl": "Kiełbasa",
+      "nameUk": "Ковбаса",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець солодкий",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "zucchini",
+      "namePl": "Cukinia",
+      "nameUk": "Кабачок / Цукіні",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój kiełbasę w półplasterki i wytop na rozgrzanym oleju w głębokiej patelni przez 5 minut.",
+    "Dodaj pokrojoną w piórka cebulę oraz posiekany czosnek, smaż przez 3 minuty.",
+    "Wrzuć pokrojoną w paski paprykę i półplasterki cukinii, smaż razem na średnim ogniu przez 6 minut.",
+    "Wlej passatę pomidorową, dopraw solą i pieprzem, przykryj i duś na małym ogniu przez 12 minut, aby warzywa pozostały jędrne."
+  ],
+  "stepsUk": [
+    "Наріжте ковбасу півкружальцями та підсмажте з олією у глибокій пательні 5 хвилин.",
+    "Додайте нарізану пір'ям цибулю й подрібнений часник, готуйте ще 3 хвилини.",
+    "Всипте смужки солодкого перцю та скибочки кабачка або цукіні, обсмажуйте на середньому вогні 6 хвилин.",
+    "Влийте томатну пасату, посоліть і поперчіть та тушкуйте під кришкою на слабкому вогні 12 хвилин."
+  ]
+}

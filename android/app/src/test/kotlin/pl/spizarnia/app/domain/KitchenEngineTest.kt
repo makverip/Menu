@@ -6,6 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 import pl.spizarnia.app.data.LiveCatalogSync
 import pl.spizarnia.app.data.SeedCatalog
+import pl.spizarnia.app.data.TestBuiltinCatalog
 import pl.spizarnia.app.model.*
 
 class KitchenEngineTest {
@@ -26,7 +27,7 @@ class KitchenEngineTest {
 
   @Test
   fun `evaluateRecipe computes readiness, kg-to-g conversion, and store promo savings`() {
-    val recipe = SeedCatalog.defaultRecipes.first { it.id == "rec_buckwheat_chicken" }
+    val recipe = TestBuiltinCatalog.recipes.first { it.id == "rec_buckwheat_chicken" }
     // Pantry has buckwheat (0.5 kg = 500 g), onion, carrot, oil, salt — missing ONLY chicken_fillet (450 g)
     val pantry = listOf(
       PantryItem("1", "buckwheat", "Kasza gryczana", "Гречка", 0.5, "kg", AisleCategory.GRAINS_BAKERY.id),
@@ -47,7 +48,7 @@ class KitchenEngineTest {
 
   @Test
   fun `cook transaction deducts pantry, binds store promo pack, and restocks real pack weight`() {
-    val recipe = SeedCatalog.defaultRecipes.first { it.id == "rec_french_toast" }
+    val recipe = TestBuiltinCatalog.recipes.first { it.id == "rec_french_toast" }
     // Recipe needs: bread (4 kromki = 0.25 loaf), eggs (2 pcs), milk (60 ml), butter (15 g)
     // Pantry has a quarter loaf (-> will hit 0!), eggs (6 pcs -> 4 remain), milk (500 ml -> 440 remain), NO butter!
     val initialPantry = listOf(
@@ -125,7 +126,7 @@ class KitchenEngineTest {
     assertEquals(11.98, est.estimatedTotalPln, 0.02)
     assertEquals(6.00, est.estimatedSavingsPln, 0.02)
 
-    val mushroomRecipeCount = KitchenEngine.countRecipesUsingIngredient("mushrooms", SeedCatalog.defaultRecipes)
+    val mushroomRecipeCount = KitchenEngine.countRecipesUsingIngredient("mushrooms", TestBuiltinCatalog.recipes)
     assertTrue(mushroomRecipeCount >= 2)
   }
 

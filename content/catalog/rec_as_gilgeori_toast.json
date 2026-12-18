@@ -1,0 +1,87 @@
+{
+  "id": "rec_as_gilgeori_toast",
+  "titlePl": "Koreański tost uliczny z omletem warzywnym",
+  "titleUk": "Корейський вуличний тост з овочевим омлетом",
+  "categoryId": "breakfast",
+  "cuisineId": "asian",
+  "timeMinutes": 15,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_as_gilgeori_toast.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb / Tosty",
+      "nameUk": "Хліб / Тости",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cabbage",
+      "namePl": "Kapusta",
+      "nameUk": "Капуста",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "ketchup",
+      "namePl": "Ketchup",
+      "nameUk": "Кетчуп",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Drobno poszatkuj kapustę, zetrzyj marchew i posiekaj szczypiorek; wymieszaj z jajkami i szczyptą soli.",
+    "Na połowie masła usmaż z masy dwa płaskie omlety wielkości kromki chleba, po 2 minuty z każdej strony.",
+    "Na reszcie masła zrumień kromki chleba z obu stron.",
+    "Na kromkę połóż omlet i plaster sera, oprósz cukrem, polej ketchupem i przykryj drugą kromką."
+  ],
+  "stepsUk": [
+    "Дрібно нашаткуйте капусту, натріть моркву й посічіть зелену цибулю; змішайте з яйцями та дрібкою солі.",
+    "На половині вершкового масла засмажте два пласкі омлети розміром зі скибку хліба, по 2 хвилини з кожного боку.",
+    "На решті масла підрум'яньте скибки хліба з обох боків.",
+    "Покладіть на скибку омлет і скибочку сиру, присипте цукром, полийте кетчупом і накрийте другою скибкою."
+  ]
+}

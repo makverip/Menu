@@ -1,0 +1,73 @@
+{
+  "id": "rec_it_arrabbiata",
+  "titlePl": "Penne all'Arrabbiata w pikantnym sosie pomidorowym",
+  "titleUk": "Пенне Арраббіата в пікантному томатно-часниковому соусі",
+  "categoryId": "lunch",
+  "cuisineId": "italian",
+  "timeMinutes": 18,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_it_arrabbiata.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron",
+      "nameUk": "Макарони",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "canned_tomatoes",
+      "namePl": "Pomidory krojone w puszce",
+      "nameUk": "Томати у власному соку",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "chili_pepper",
+      "namePl": "Papryczka chili",
+      "nameUk": "Перець чилі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "parmesan",
+      "namePl": "Parmezan / Grana Padano",
+      "nameUk": "Пармезан",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 25,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Wstaw wodę na makaron i ugotuj penne na minutę krócej niż na opakowaniu.",
+    "Na chłodną patelnię wlej oliwę lub olej, dodaj cienkie plasterki czosnku oraz posiekaną papryczkę chili i podgrzewaj powoli 2 minuty, aż uwolnią aromat.",
+    "Wlej krojone pomidory z puszki, posól i gotuj na średnim ogniu przez 8 minut, aż sos zgęstnieje.",
+    "Przełóż makaron prosto do sosu, wymieszaj z natką pietruszki i podawaj ze startym parmezanem."
+  ],
+  "stepsUk": [
+    "Поставте варитися пасту у підсоленій воді на 1 хвилину менше, ніж зазначено на пакуванні.",
+    "На холодну сковороду влийте олію, покладіть тонкі пластинки часнику й подрібнений перець чилі та прогрівайте на малому вогні 2 хвилини до аромату.",
+    "Влийте консервовані томати у власному соку, підсоліть і уварюйте на середньому вогні 8 хвилин до густоти.",
+    "Перекладіть гарячу пасту прямо в соус, перемішайте зі свіжою петрушкою та посипте пармезаном."
+  ]
+}

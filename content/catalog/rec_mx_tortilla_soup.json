@@ -1,0 +1,80 @@
+{
+  "id": "rec_mx_tortilla_soup",
+  "titlePl": "Rozgrzewająca meksykańska zupa pomidorowa z kurczakiem i paskami tortilli",
+  "titleUk": "Пряний мексиканський томатний суп із куркою та хрусткою тортильєю",
+  "categoryId": "soup",
+  "cuisineId": "mexican",
+  "timeMinutes": 30,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_mx_tortilla_soup.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "canned_beans",
+      "namePl": "Fasola konserwowa",
+      "nameUk": "Квасоля консервована",
+      "quantity": 240,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "corn",
+      "namePl": "Kukurydza",
+      "nameUk": "Кукурудза",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "avocado",
+      "namePl": "Awokado",
+      "nameUk": "Авокадо",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Pokrój tortille w cienkie paski i opiecz na łyżce oleju przez 3 minuty na chrupiące chipsy; odłóż na talerz.",
+    "W garnku podsmaż pokrojonego w kostkę kurczaka z cebulą przez 6 minut.",
+    "Wlej passatę pomidorową oraz 800 ml gorącej wody, dodaj fasolę i kukurydzę, gotuj 12 minut.",
+    "Podawaj zupę z kostką świeżego awokado i chrupiącymi paskami tortilli na wierzchu."
+  ],
+  "stepsUk": [
+    "Наріжте тортильї тонкими смужками й підсмажте з краплею олії 3 хвилини до золотистого хрускоту; відкладіть.",
+    "У каструлі обсмажте кубики курячого філе з цибулею протягом 6 хвилин.",
+    "Влийте томатну пасату та 800 мл гарячої води, додайте промиту квасолю й кукурудзу та варіть 12 хвилин.",
+    "Розлийте суп по тарілках і прикрасьте кубиками авокадо та хрусткими смужками тортильї."
+  ]
+}

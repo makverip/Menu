@@ -1,0 +1,66 @@
+{
+  "id": "rec_ge_chvishtari",
+  "titlePl": "Czwisztari — gruzińskie placki kukurydziane z serem",
+  "titleUk": "Чвіштарі — грузинські кукурудзяні коржики з сиром",
+  "categoryId": "breakfast",
+  "cuisineId": "georgian",
+  "timeMinutes": 25,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_ge_chvishtari.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "cornmeal",
+      "namePl": "Kasza kukurydziana",
+      "nameUk": "Кукурудзяна крупа",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mozzarella",
+      "namePl": "Mozzarella",
+      "nameUk": "Моцарела",
+      "quantity": 125,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "feta_cheese",
+      "namePl": "Ser feta / sałatkowy",
+      "nameUk": "Сир фета",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 150,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Zetrzyj mozzarellę, rozkrusz fetę i wymieszaj z kaszą kukurydzianą (najlepiej drobno mieloną) oraz szczyptą soli.",
+    "Podgrzej mleko z masłem i wlej do suchych składników; zagnieć miękkie, lepkie ciasto.",
+    "Mokrymi dłońmi formuj owalne placki grubości 1 cm.",
+    "Smaż na suchej lub lekko natłuszczonej patelni na średnim ogniu po 4–5 minut z każdej strony, aż ser zacznie się topić, a placki zrumienią się."
+  ],
+  "stepsUk": [
+    "Натріть моцарелу, розкришіть фету й змішайте з кукурудзяною крупою (краще дрібного помелу) та дрібкою солі.",
+    "Підігрійте молоко з вершковим маслом і влийте до сухих інгредієнтів; замісіть м'яке, липке тісто.",
+    "Мокрими руками сформуйте овальні коржики завтовшки 1 см.",
+    "Смажте на сухій або злегка змащеній пательні на середньому вогні по 4–5 хвилин з кожного боку, доки сир не почне плавитися, а коржики не підрум'яняться."
+  ]
+}

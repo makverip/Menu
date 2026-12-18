@@ -1,0 +1,80 @@
+{
+  "id": "rec_as_chicken_teriyaki",
+  "titlePl": "Kurczak Teriyaki z sezamem i puszystym ryżem",
+  "titleUk": "Курка Теріякі з кунжутом та розсипчастим рисом",
+  "categoryId": "lunch",
+  "cuisineId": "asian",
+  "timeMinutes": 25,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_as_chicken_teriyaki.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 240,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 60,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir",
+      "nameUk": "Імбир",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam",
+      "nameUk": "Кунжут",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Wypłucz ryż w zimnej wodzie i ugotuj pod przykryciem w lekko osolonej wodzie (ok. 15 minut).",
+    "Wymieszaj w kubeczku sos sojowy, miód, 40 ml wody, starty imbir oraz przeciśnięty czosnek.",
+    "Pokrój kurczaka w kawałki na jeden kęs i obsmaż na dobrze rozgrzanym oleju przez 6 minut na złoto.",
+    "Wlej przygotowany sos na patelnię i gotuj na średnim ogniu 3–4 minuty, aż zgęstnieje w lśniącą glazurę; podawaj na ryżu z sezamem."
+  ],
+  "stepsUk": [
+    "Промийте рис до прозорої води й відваріть під кришкою на малому вогні 15 хвилин.",
+    "Змішайте в чашці соєвий соус, мед, 40 мл води, натертий свіжий імбир і часник.",
+    "Наріжте куряче філе зручними шматочками й обсмажте на добре розігрітій олії 6 хвилин до золотистої скоринки.",
+    "Влийте соус на пательню й уварюйте 3–4 хвилини до блискучої карамельної глазурі; подавайте на подушці з рису, посипавши кунжутом."
+  ]
+}

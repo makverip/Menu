@@ -1,0 +1,82 @@
+{
+  "id": "rec_uk_grechanyky",
+  "titlePl": "Hreczanyki w sosie śmietanowo-pomidorowym",
+  "titleUk": "Гречаники у сметанно-томатному соусі",
+  "categoryId": "lunch",
+  "cuisineId": "ukrainian",
+  "timeMinutes": 40,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_uk_grechanyky.webp",
+  "ingredients": [
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone",
+      "nameUk": "Фарш",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "buckwheat",
+      "namePl": "Kasza gryczana",
+      "nameUk": "Гречка",
+      "quantity": 160,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Ugotuj kaszę gryczaną w osolonej wodzie do miękkości (ok. 15 minut) i lekko przestudź.",
+    "Drobno posiekaj cebulę i zeszklij na łyżce oleju przez 4 minuty.",
+    "Wymieszaj mięso mielone z kaszą, cebulą, jajkiem, solą i pieprzem, uformuj podłużne kotlety i obtocz w mące.",
+    "Obsmaż hreczanyki na średnim ogniu po 3 minuty z każdej strony na złoty kolor.",
+    "Wymieszaj passatę ze śmietaną oraz 80 ml wody, zalej kotlety i duś pod przykryciem na małym ogniu przez 15 minut."
+  ],
+  "stepsUk": [
+    "Відваріть гречку в підсоленій воді до м'якості (близько 15 хвилин) і трохи остудіть.",
+    "Дрібно наріжте цибулю та підсмажте на ложці олії 4 хвилини до прозорості.",
+    "З'єднайте фарш із гречкою, цибулею, яйцем, сіллю й перцем, сформуйте котлетки та обваляйте в борошні.",
+    "Обсмажте гречаники на середньому вогні по 3 хвилини з кожного боку до рум'яної скоринки.",
+    "Змішайте томатну пасату зі сметаною та 80 мл води, залийте гречаники й тушкуйте під кришкою на малому вогні 15 хвилин."
+  ]
+}

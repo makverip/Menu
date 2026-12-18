@@ -1,0 +1,64 @@
+{
+  "id": "rec_md_spinach_feta_wrap",
+  "titlePl": "Chrupiący placek z patelni ze szpinakiem, fetą i jajkiem",
+  "titleUk": "Хрусткий конвертик на пательні зі шпинатом, фетою та яйцем",
+  "categoryId": "breakfast",
+  "cuisineId": "mediterranean",
+  "timeMinutes": 12,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_md_spinach_feta_wrap.webp",
+  "ingredients": [
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "spinach",
+      "namePl": "Szpinak",
+      "nameUk": "Шпинат",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "feta_cheese",
+      "namePl": "Ser feta / sałatkowy",
+      "nameUk": "Сир фета",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Na maśle podduś liście szpinaku z posiekanym czosnkiem przez 1,5 minuty, wbij jajka, wymieszaj i zdejmij z ognia, gdy lekko się zetną.",
+    "Wymieszaj ciepły szpinak z pokruszoną fetą.",
+    "Nałóż nadzienie na środek tortilli, złóż w kwadratowe koperty i opiecz na suchej patelni po 2 minuty z każdej strony na chrupko."
+  ],
+  "stepsUk": [
+    "На вершковому маслі припустіть листя шпинату з часником 1,5 хвилини, вбийте яйця, перемішайте й зніміть із вогню, щойно вони ніжно схопляться.",
+    "Додайте до теплого шпинату розкришений сир фета.",
+    "Викладіть начинку на центр тортильї або лаваша, складіть конвертиками й обсмажте на сухій сковороді по 2 хвилини з кожного боку до золотистого хрускоту."
+  ]
+}

@@ -14,6 +14,10 @@ class SpizarniaDatabase(context: Context) :
   SQLiteOpenHelper(context.applicationContext, DB_NAME, null, DB_VERSION) {
 
   private val json = Json { ignoreUnknownKeys = true }
+  private val appContext: Context = context.applicationContext
+
+  /** The bundled built-in recipes (assets/recipes/catalog.json), read once per process. */
+  private val builtins: BuiltinRecipes get() = BuiltinRecipeCatalog.load(appContext)
 
   override fun onConfigure(db: SQLiteDatabase) {
     super.onConfigure(db)
@@ -237,14 +241,10 @@ class SpizarniaDatabase(context: Context) :
       runCatching { db.execSQL("ALTER TABLE cook_history ADD COLUMN image_url TEXT NOT NULL DEFAULT ''") }
       putSettingInternal(db, KEY_ONBOARDING_DONE, "true")
     }
+    // Built-in recipe content (and cook_history photos) is no longer re-seeded per schema version:
+    // [onOpen] re-seeds it whenever the bundled catalog's hash changes, which covers every upgrade.
     if (oldVersion < 3) {
       createScannerTables(db)
-      // Refresh all built-in recipes & cook_history with verified dish photos
-      for (recipe in SeedCatalog.defaultRecipes) {
-        insertRecipePreservingFavorite(db, recipe)
-        val histCv = ContentValues().apply { put("image_url", recipe.imageUrl) }
-        db.update("cook_history", histCv, "recipe_id = ?", arrayOf(recipe.id))
-      }
       for (promo in SeedCatalog.defaultPromos) {
         insertPromoInternal(db, promo)
       }
@@ -258,18 +258,8 @@ class SpizarniaDatabase(context: Context) :
       }
       // Remove incomplete legacy MealDB entries so only full bilingual curated recipes remain
       db.delete("recipes", "id LIKE 'mealdb_%' AND is_custom = 0", null)
-      for (recipe in SeedCatalog.defaultRecipes) {
-        insertRecipePreservingFavorite(db, recipe)
-        val histCv = ContentValues().apply { put("image_url", recipe.imageUrl) }
-        db.update("cook_history", histCv, "recipe_id = ?", arrayOf(recipe.id))
-      }
     }
-    if (oldVersion < 6) {
-      // Recipes added to even out the cuisines; other built-in rows are left as they are.
-      for (recipe in WorldRecipesExtra.recipes) {
-        insertRecipePreservingFavorite(db, recipe)
-      }
-    }
+    // Version 6 only added built-in recipes; the catalog re-seed in onOpen now does that.
     if (oldVersion < 7) {
       createCatalogTables(db)
       for (sql in V7_COLUMNS) {
@@ -280,7 +270,7 @@ class SpizarniaDatabase(context: Context) :
       // Existing custom recipes stay on this phone until their owner shares them with the family.
       runCatching { db.execSQL("ALTER TABLE recipes ADD COLUMN shared_with_family INTEGER NOT NULL DEFAULT 0") }
     }
-    // Built-in recipes may have been re-seeded above: re-apply the signed content pack on next sync.
+    // The schema changed: re-apply the signed content pack on next sync.
     putSettingInternal(db, KEY_CONTENT_PACK_VERSION, "0")
     putSettingInternal(db, KEY_CONTENT_PACK_CHECKED_AT, "0")
   }
@@ -293,11 +283,59 @@ class SpizarniaDatabase(context: Context) :
     // No family code until the user creates or joins a family (codes are server-issued).
     putSettingInternal(db, KEY_FAMILY_CODE, "")
 
-    for (recipe in SeedCatalog.defaultRecipes) {
+    val catalog = builtins
+    for (recipe in catalog.recipes) {
       insertRecipeInternal(db, recipe)
     }
+    putSettingInternal(db, KEY_BUILTIN_CATALOG_HASH, catalog.contentHash)
     for (promo in SeedCatalog.defaultPromos) {
       insertPromoInternal(db, promo)
+    }
+  }
+
+  /**
+   * Runs after onCreate/onUpgrade on every open. The first open happens off the main thread
+   * (KitchenViewModel loads its state on Dispatchers.IO), so the re-seed below never blocks the UI.
+   */
+  override fun onOpen(db: SQLiteDatabase) {
+    super.onOpen(db)
+    if (!db.isReadOnly) reseedBuiltinRecipesIfChanged(db)
+  }
+
+  /**
+   * Upserts every built-in recipe when the bundled catalog differs from the one seeded last
+   * (a new app version, or an install that predates the catalog hash), keeping favourites, then
+   * makes the signed content pack apply again on the next sync, since it may override built-ins.
+   *
+   * Recipes missing from the catalog are deliberately NOT deleted here: content-pack recipes are
+   * stored as non-custom rows exactly like built-ins, and deleting them would lose favourites.
+   */
+  private fun reseedBuiltinRecipesIfChanged(db: SQLiteDatabase) {
+    val catalog = builtins
+    val stored = runCatching {
+      db.rawQuery("SELECT value FROM app_settings WHERE key = ?", arrayOf(KEY_BUILTIN_CATALOG_HASH)).use { c ->
+        if (c.moveToFirst()) c.getString(0) else ""
+      }
+    }.getOrDefault("")
+    if (!BuiltinRecipeCatalog.needsReseed(stored, catalog)) return
+    db.beginTransaction()
+    try {
+      val customIds = HashSet<String>()
+      db.rawQuery("SELECT id FROM recipes WHERE is_custom = 1", null).use { c ->
+        while (c.moveToNext()) customIds.add(c.getString(0))
+      }
+      for (recipe in catalog.recipes) {
+        if (recipe.id in customIds) continue // never overwrite a recipe the user made
+        insertRecipePreservingFavorite(db, recipe)
+        val histCv = ContentValues().apply { put("image_url", recipe.imageUrl) }
+        db.update("cook_history", histCv, "recipe_id = ?", arrayOf(recipe.id))
+      }
+      putSettingInternal(db, KEY_BUILTIN_CATALOG_HASH, catalog.contentHash)
+      putSettingInternal(db, KEY_CONTENT_PACK_VERSION, "0")
+      putSettingInternal(db, KEY_CONTENT_PACK_CHECKED_AT, "0")
+      db.setTransactionSuccessful()
+    } finally {
+      db.endTransaction()
     }
   }
 
@@ -774,7 +812,7 @@ class SpizarniaDatabase(context: Context) :
         while (c.moveToNext()) if (c.getString(1) !in live) stale.add(c.getString(0))
       }
       for (id in stale) {
-        val fallback = SeedCatalog.defaultRecipes.firstOrNull { it.id == id }?.imageUrl.orEmpty()
+        val fallback = builtins.byId(id)?.imageUrl.orEmpty()
         val cv = ContentValues().apply { put("image_url", fallback) }
         db.update("recipes", cv, "id = ?", arrayOf(id))
         db.update("cook_history", cv, "recipe_id = ?", arrayOf(id))
@@ -1036,5 +1074,7 @@ class SpizarniaDatabase(context: Context) :
     const val KEY_LAST_RECIPE_SYNC = "last_recipe_sync"
     const val KEY_CONTENT_PACK_VERSION = "content_pack_version"
     const val KEY_CONTENT_PACK_CHECKED_AT = "content_pack_checked_at"
+    /** contentHash of the built-in recipe catalog last seeded into this database. */
+    const val KEY_BUILTIN_CATALOG_HASH = "builtin_catalog_hash"
   }
 }

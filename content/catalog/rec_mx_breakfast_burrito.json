@@ -1,0 +1,64 @@
+{
+  "id": "rec_mx_breakfast_burrito",
+  "titlePl": "Śniadaniowe burrito z jajecznicą, boczkiem, serem i awokado",
+  "titleUk": "Ситне сніданкове буріто з яєчнею, беконом, сиром і авокадо",
+  "categoryId": "breakfast",
+  "cuisineId": "mexican",
+  "timeMinutes": 15,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_mx_breakfast_burrito.webp",
+  "ingredients": [
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bacon_ham",
+      "namePl": "Boczek lub szynka",
+      "nameUk": "Бекон або шинка",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "avocado",
+      "namePl": "Awokado",
+      "nameUk": "Авокадо",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 1,
+      "unitCode": "pcs"
+    }
+  ],
+  "stepsPl": [
+    "Podsmaż pokrojony boczek na chrupko, zmniejsz ogień, wbij roztrzepane jajka i usmaż kremową jajecznicę.",
+    "Na środku każdej tortilli ułóż jajecznicę z boczkiem, starty ser, plasterki awokado oraz kostkę pomidora.",
+    "Zwiń ciasno boki do środka w burrito i opiecz przez 2 minuty złączeniem do dołu na suchej patelni."
+  ],
+  "stepsUk": [
+    "Підсмажте нарізаний бекон до хрускоту, зменшіть вогонь, влийте збиті яйця та приготуйте ніжний скрембл.",
+    "По центру кожної тортильї викладіть гарячу яєчню з беконом, тертий сир, скибочки авокадо й кубики томатів.",
+    "Щільно підгорніть краї конвертом у буріто та підрум'яньте на сухій сковороді 2 хвилини швом донизу."
+  ]
+}

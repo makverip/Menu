@@ -1,0 +1,57 @@
+{
+  "id": "rec_bigos",
+  "titlePl": "Bigos domowy z kiełbasą i pieczarkami",
+  "titleUk": "Бігос домашній із ковбасками та грибами",
+  "categoryId": "lunch",
+  "cuisineId": "polish",
+  "timeMinutes": 60,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_bigos.webp",
+  "ingredients": [
+    {
+      "ingredientId": "cabbage",
+      "namePl": "Kapusta",
+      "nameUk": "Капуста",
+      "quantity": 700,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sausage",
+      "namePl": "Kiełbasa",
+      "nameUk": "Ковбаса",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 150,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Podsmaż pokrojoną kiełbasę z cebulą i pieczarkami.",
+    "Dodaj poszatkowaną kapustę, podlej odrobiną wody i duś 30 minut.",
+    "Dodaj passatę pomidorową i gotuj jeszcze 10 minut."
+  ],
+  "stepsUk": [
+    "Обсмажте нарізану ковбасу з цибулею та печерицями.",
+    "Додайте нашатковану капусту й тушкуйте під кришкою 30 хвилин.",
+    "Додайте томатну пасату і прогрійте ще 10 хвилин."
+  ]
+}

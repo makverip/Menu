@@ -1,0 +1,73 @@
+{
+  "id": "rec_ge_chirbuli",
+  "titlePl": "Gruzińska jajecznica Czirbuli na pomidorach z orzechami",
+  "titleUk": "Грузинська яєчня Чірбулі на соковитих томатах із горіхами",
+  "categoryId": "breakfast",
+  "cuisineId": "georgian",
+  "timeMinutes": 15,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_ge_chirbuli.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 35,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 20,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Zeszklij drobno posiekaną cebulę na maśle przez 4 minuty.",
+    "Dodaj pokrojone w kostkę pomidory, posiekane orzechy włoskie oraz czosnek i duś razem 5 minut na gęsty sos.",
+    "Zrób w sosie 4 zagłębienia, wbij jajka, posól i gotuj pod przykryciem na małym ogniu przez 4 minuty.",
+    "Posyp obficie świeżą zieleniną i podawaj prosto z patelni."
+  ],
+  "stepsUk": [
+    "Обсмажте дрібно нарізану цибулю на вершковому маслі протягом 4 хвилин до м'якості.",
+    "Додайте нарізані кубиками помідори, подрібнені волоські горіхи й часник та тушкуйте 5 хвилин до густого соусу.",
+    "Зробіть ложкою 4 заглиблення, вбийте яйця, підсоліть і готуйте під кришкою на слабкому вогні 4 хвилини.",
+    "Щедро посипте свіжою зеленню та подавайте гарячою просто з пательні."
+  ]
+}

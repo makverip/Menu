@@ -1,0 +1,48 @@
+{
+  "id": "rec_avocado_toast",
+  "titlePl": "Grzanki z awokado i jajkiem",
+  "titleUk": "Тост з авокадо та яйцем",
+  "categoryId": "breakfast",
+  "cuisineId": "home_classic",
+  "timeMinutes": 10,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_avocado_toast.webp",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb / Tosty",
+      "nameUk": "Хліб / Тости",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "avocado",
+      "namePl": "Awokado",
+      "nameUk": "Авокадо",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Podpiecz pieczywo w tosterze lub na suchej patelni.",
+    "Rozgnieć awokado ze szczyptą soli, posmaruj grzanki i ułóż usmażone jajko."
+  ],
+  "stepsUk": [
+    "Підсушіть хліб у тостері або на сухій сковороді.",
+    "Розімніть авокадо з сіллю, намастіть на тости та викладіть підсмажене яйце."
+  ]
+}

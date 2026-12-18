@@ -1,0 +1,71 @@
+{
+  "id": "rec_md_lemon_herb_chicken",
+  "titlePl": "Soczysty kurczak cytrynowo-czosnkowy z pieczonymi ziemniakami",
+  "titleUk": "Соковита лимонно-часникова курка із запеченою картоплею",
+  "categoryId": "lunch",
+  "cuisineId": "mediterranean",
+  "timeMinutes": 40,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_md_lemon_herb_chicken.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 750,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 35,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Rozgrzej piekarnik do 200°C. Pokrój ziemniaki w łódeczki, wymieszaj na blasze z połową oliwy i solą i piecz najpierw same ziemniaki przez 15 minut.",
+    "Wymieszaj resztę oliwy z sokiem z cytryny, przeciśniętym czosnkiem, solą oraz pieprzem i obtocz w marynacie filety z kurczaka.",
+    "Ułóż kurczaka obok podpieczonych ziemniaków i piecz razem jeszcze przez 20 minut na złoty kolor; posyp zieleniną."
+  ],
+  "stepsUk": [
+    "Розігрійте духовку до 200°C. Наріжте картоплю часточками, змішайте з половиною олії та сіллю і запікайте спочатку саму картоплю 15 хвилин.",
+    "Змішайте решту олії з лимонним соком, подрібненим часником, сіллю й перцем та замаринуйте куряче філе.",
+    "Викладіть філе на деко поруч із картоплею та запікайте разом ще 20 хвилин до рум'яної скоринки; перед подачею посипте зеленню."
+  ]
+}

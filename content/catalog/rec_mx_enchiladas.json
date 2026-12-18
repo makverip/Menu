@@ -1,0 +1,96 @@
+{
+  "id": "rec_mx_enchiladas",
+  "titlePl": "Enchiladas z kurczakiem zapiekane w sosie pomidorowym",
+  "titleUk": "Енчилади з куркою, запечені в томатному соусі",
+  "categoryId": "lunch",
+  "cuisineId": "mexican",
+  "timeMinutes": 40,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_mx_enchiladas.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 6,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "chili_pepper",
+      "namePl": "Papryczka chili",
+      "nameUk": "Перець чилі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Ugotuj kurczaka w osolonej wodzie (15 minut) lub wykorzystaj pieczonego; rozdrobnij widelcem.",
+    "Na oleju zeszklij cebulę z czosnkiem i chili, wlej passatę i gotuj 5 minut; posól.",
+    "Połowę sosu wymieszaj z kurczakiem i 1/3 sera. Rozgrzej piekarnik do 200°C.",
+    "Nałóż farsz na tortille, zwiń ciasno i ułóż w naczyniu łączeniem do dołu; zalej resztą sosu i posyp pozostałym serem.",
+    "Zapiekaj 15 minut, aż ser się roztopi; podawaj ze śmietaną."
+  ],
+  "stepsUk": [
+    "Відваріть курку в підсоленій воді (15 хвилин) або візьміть запечену; розберіть виделкою на волокна.",
+    "На олії спасеруйте цибулю з часником і чилі, влийте пасату й варіть 5 хвилин; посоліть.",
+    "Половину соусу змішайте з куркою та 1/3 сиру. Розігрійте духовку до 200°C.",
+    "Викладіть начинку на тортильї, щільно згорніть і покладіть у форму швом донизу; залийте рештою соусу й посипте сиром, що лишився.",
+    "Запікайте 15 хвилин, доки сир не розплавиться; подавайте зі сметаною."
+  ]
+}

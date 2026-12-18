@@ -1,0 +1,65 @@
+{
+  "id": "rec_buckwheat_chicken",
+  "titlePl": "Kasza gryczana z kurczakiem i warzywami",
+  "titleUk": "Гречка з курячим філе та овочами",
+  "categoryId": "lunch",
+  "cuisineId": "ukrainian",
+  "timeMinutes": 35,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_buckwheat_chicken.webp",
+  "isFavorite": true,
+  "ingredients": [
+    {
+      "ingredientId": "buckwheat",
+      "namePl": "Kasza gryczana",
+      "nameUk": "Гречка",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Ugotuj kaszę gryczaną w osolonej wodzie (proporcja 1:2, ok. 15 minut).",
+    "Pokrój pierś z kurczaka w kostkę i podsmaż z posiekaną cebulą oraz startą marchewką.",
+    "Połącz mięso z kaszą i duś pod przykryciem przez 3 minuty."
+  ],
+  "stepsUk": [
+    "Відваріть гречку в підсоленій воді 15 хвилин.",
+    "Наріжте філе кубиками, обсмажте з цибулею та тертою морквою.",
+    "Змішайте з гречкою та прогрійте під кришкою 3 хвилини."
+  ]
+}

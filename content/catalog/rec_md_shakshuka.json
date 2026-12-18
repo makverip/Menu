@@ -1,0 +1,80 @@
+{
+  "id": "rec_md_shakshuka",
+  "titlePl": "Aromatyczna szakszuka — jajka w sosie z pomidorów i papryki",
+  "titleUk": "Ароматна шакшука (яйця в соусі зі стиглих томатів і перцю)",
+  "categoryId": "breakfast",
+  "cuisineId": "mediterranean",
+  "timeMinutes": 20,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_md_shakshuka.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "canned_tomatoes",
+      "namePl": "Pomidory krojone w puszce",
+      "nameUk": "Томати у власному соку",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець солодкий",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "feta_cheese",
+      "namePl": "Ser feta / sałatkowy",
+      "nameUk": "Сир фета",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Na średniej patelni zeszklij pokrojoną w kostkę cebulę oraz paprykę na oliwie przez 6 minut, dodaj posiekany czosnek.",
+    "Wlej krojone pomidory z puszki, posól i gotuj bez przykrycia przez 6 minut, aż sos zgęstnieje.",
+    "Zrób łyżką 4 wgłębienia, wbij jajka, posyp pokruszoną fetą i duś pod przykryciem 4–5 minut do ścięcia białek.",
+    "Posyp świeżą natką pietruszki i podawaj z pieczywem."
+  ],
+  "stepsUk": [
+    "На пательні обсмажте дрібні кубики цибулі й солодкого перцю на олії протягом 6 хвилин, додайте подрібнений часник.",
+    "Влийте консервовані томати у власному соку, підсоліть і уваріть без кришки 6 хвилин до густого соусу.",
+    "Зробіть ложкою 4 лунки, акуратно вбийте яйця, посипте крихтами фети й накрийте кришкою на 4–5 хвилин (білок схопиться, а жовток лишиться ніжним).",
+    "Посипте свіжою зеленню та подавайте гарячою."
+  ]
+}

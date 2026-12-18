@@ -1,0 +1,57 @@
+{
+  "id": "rec_golabki",
+  "titlePl": "Gołąbki domowe w sosie pomidorowym",
+  "titleUk": "Голубці домашні у томатному соусі",
+  "categoryId": "lunch",
+  "cuisineId": "ukrainian",
+  "timeMinutes": 55,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_golabki.webp",
+  "ingredients": [
+    {
+      "ingredientId": "cabbage",
+      "namePl": "Kapusta",
+      "nameUk": "Капуста",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone",
+      "nameUk": "Фарш",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 400,
+      "unitCode": "g"
+    }
+  ],
+  "stepsPl": [
+    "Sparz liście kapusty we wrzątku, ugotuj ryż do półmiękkości.",
+    "Wymieszaj mięso mielone z ryżem i podsmażoną cebulą, zawiń w liście kapusty.",
+    "Zalej passatą pomidorową i duś na małym ogniu pod przykryciem przez 35 minut."
+  ],
+  "stepsUk": [
+    "Пропарте листя капусти в окропі, відваріть рис до напівготовності.",
+    "Змішайте фарш із рисом і цибулею, загорніть голубці.",
+    "Залийте томатною пасатою та тушкуйте під кришкою 35 хвилин."
+  ]
+}

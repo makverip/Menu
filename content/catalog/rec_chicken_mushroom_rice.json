@@ -1,0 +1,67 @@
+{
+  "id": "rec_chicken_mushroom_rice",
+  "titlePl": "Kurczak z pieczarkami w sosie śmietanowym",
+  "titleUk": "Курка з грибами у сметанному соусі",
+  "categoryId": "lunch",
+  "cuisineId": "home_classic",
+  "timeMinutes": 30,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_chicken_mushroom_rice.webp",
+  "isFavorite": true,
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    }
+  ],
+  "stepsPl": [
+    "Ugotuj ryż w osolonej wodzie na sypko (ok. 15 minut).",
+    "Pokrój pierś z kurczaka i cebulę w kostkę, podsmaż na rozgrzanym oleju przez 6 minut.",
+    "Dodaj pokrojone w plasterki pieczarki i smaż, aż odparuje woda.",
+    "Wlej śmietanę, zmniejsz ogień i duś pod przykryciem przez 5 minut. Podawaj z ciepłym ryżem."
+  ],
+  "stepsUk": [
+    "Відваріть рис у підсоленій воді до готовності (близько 15 хвилин).",
+    "Наріжте куряче філе й цибулю кубиками, обсмажте на розігрітій олії 6 хвилин.",
+    "Додайте нарізані пластинками печериці та готуйте до випаровування вологи.",
+    "Додайте сметану, зменшіть вогонь і тушкуйте під кришкою 5 хвилин. Подавайте з рисом."
+  ]
+}
