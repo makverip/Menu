@@ -63,6 +63,8 @@ object ContentPackParser {
   private val PHOTO_RX = Regex("^photos/[0-9a-f]{64}\\.(webp|jpg|png)$")
   private val EAN_RX = Regex("^(\\d{8}|\\d{12,14})$")
   private val UNITS = setOf("g", "kg", "ml", "l", "pcs", "tbsp", "tsp", "pack")
+  /** Recipes may also count slices of bread and cloves of garlic; barcodes may not (lib/recipe-validate.js). */
+  private val RECIPE_UNITS = UNITS + setOf("slice", "clove")
   private val CATEGORIES = setOf("breakfast", "soup", "lunch", "snack")
   private val CUISINES = setOf(
     "ukrainian", "polish", "italian", "asian",
@@ -100,7 +102,7 @@ object ContentPackParser {
         val io = ie.obj() ?: return@mapNotNull null
         val unit = io.str("unitCode")
         val qty = io.num("quantity")
-        if (!ID_RX.matches(io.str("ingredientId")) || unit !in UNITS || qty <= 0.0) null
+        if (!ID_RX.matches(io.str("ingredientId")) || unit !in RECIPE_UNITS || qty <= 0.0) null
         else RecipeIngredient(io.str("ingredientId"), io.str("namePl").take(80), io.str("nameUk").take(80), qty, unit)
       }
       if (ingredients.isEmpty()) return@mapNotNull null
