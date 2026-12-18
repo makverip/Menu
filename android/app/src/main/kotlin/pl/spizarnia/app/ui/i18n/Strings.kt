@@ -41,6 +41,12 @@ interface AppStrings {
   val timeSectionLabel: String
   val cuisineSectionLabel: String
   val mealTypeSectionLabel: String
+  val mealTimeSectionLabel: String
+  val dietSectionLabel: String
+  val quickEasySectionLabel: String
+  val forWhomSectionLabel: String
+  val equipmentSectionLabel: String
+  val holidaysSectionLabel: String
   val resetFiltersBtn: String
   fun showFilteredDishesBtn(count: Int): String
 
@@ -436,6 +442,12 @@ object UkStrings : AppStrings {
   override val timeSectionLabel = "Час приготування"
   override val cuisineSectionLabel = "Кухня світу"
   override val mealTypeSectionLabel = "Тип страви"
+  override val mealTimeSectionLabel = "Прийом їжі"
+  override val dietSectionLabel = "Харчування"
+  override val quickEasySectionLabel = "Швидко й просто"
+  override val forWhomSectionLabel = "Для кого й нагода"
+  override val equipmentSectionLabel = "Техніка"
+  override val holidaysSectionLabel = "Свята"
   override val resetFiltersBtn = "Скинути"
   override fun showFilteredDishesBtn(count: Int) = "Показати страви · $count"
 
@@ -902,6 +914,12 @@ object PlStrings : AppStrings {
   override val timeSectionLabel = "Czas przygotowania"
   override val cuisineSectionLabel = "Kuchnia świata"
   override val mealTypeSectionLabel = "Rodzaj dania"
+  override val mealTimeSectionLabel = "Pora posiłku"
+  override val dietSectionLabel = "Dieta"
+  override val quickEasySectionLabel = "Szybko i prosto"
+  override val forWhomSectionLabel = "Dla kogo i na jaką okazję"
+  override val equipmentSectionLabel = "Sprzęt"
+  override val holidaysSectionLabel = "Święta"
   override val resetFiltersBtn = "Wyczyść"
   override fun showFilteredDishesBtn(count: Int) = "Pokaż dania · $count"
 

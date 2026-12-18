@@ -62,6 +62,14 @@ object RecipeVocab {
     else -> "main"
   }
 
+  /** The meal times an old recipe stands for: breakfast → breakfast, soup → lunch, lunch → lunch + dinner, snack → snack. */
+  fun mealTimesForCategory(categoryId: String): List<String> = when (categoryId) {
+    "breakfast" -> listOf("breakfast")
+    "soup" -> listOf("lunch")
+    "snack" -> listOf("snack")
+    else -> listOf("lunch", "dinner")
+  }
+
   /** The old categoryId of a course; blank for an unknown course. */
   fun categoryForCourse(courseId: String): String = COURSE_CATEGORY[courseId].orEmpty()
 }

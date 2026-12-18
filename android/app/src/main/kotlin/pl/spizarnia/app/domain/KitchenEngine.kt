@@ -628,25 +628,47 @@ object KitchenEngine {
     )
   }
 
+  private fun readinessRank(ev: RecipeEvaluation): Int = when (ev.readiness) {
+    ReadinessLevel.READY -> 0
+    ReadinessLevel.ALMOST -> 1
+    ReadinessLevel.MISSING -> 2
+  }
+
+  private val pantryBestComparator: Comparator<RecipeEvaluation> =
+    compareBy<RecipeEvaluation> { readinessRank(it) }
+      .thenBy { it.missingCount }
+      .thenByDescending { if (it.readiness != ReadinessLevel.READY) it.promoMatchCount else 0 }
+      .thenByDescending { it.matchPercent }
+      .thenByDescending { it.estimatedPromoSavings }
+      .thenBy { it.recipe.timeMinutes }
+
+  /**
+   * [slot] (a RecipeVocab meal time, see [MealSlot]) and [month] (1–12) only matter for
+   * PANTRY_BEST: after readiness, a dish that fits the slot goes first; in season and popular dishes
+   * break the remaining ties. With neither given the order is exactly the old one.
+   */
   fun sortRecipeEvaluations(
     evaluations: List<RecipeEvaluation>,
-    sortOrder: RecipeSortOrder = RecipeSortOrder.PANTRY_BEST
+    sortOrder: RecipeSortOrder = RecipeSortOrder.PANTRY_BEST,
+    slot: String? = null,
+    month: Int? = null
   ): List<RecipeEvaluation> {
     return when (sortOrder) {
-      RecipeSortOrder.PANTRY_BEST -> evaluations.sortedWith(
-        compareBy<RecipeEvaluation> {
-          when (it.readiness) {
-            ReadinessLevel.READY -> 0
-            ReadinessLevel.ALMOST -> 1
-            ReadinessLevel.MISSING -> 2
-          }
-        }
-          .thenBy { it.missingCount }
-          .thenByDescending { if (it.readiness != ReadinessLevel.READY) it.promoMatchCount else 0 }
-          .thenByDescending { it.matchPercent }
-          .thenByDescending { it.estimatedPromoSavings }
-          .thenBy { it.recipe.timeMinutes }
-      )
+      RecipeSortOrder.PANTRY_BEST -> if (slot == null && month == null) {
+        evaluations.sortedWith(pantryBestComparator)
+      } else {
+        evaluations.sortedWith(
+          compareBy<RecipeEvaluation> { readinessRank(it) }
+            .thenBy { if (slot != null && fitsMealTime(it.recipe, slot)) 0 else 1 }
+            .thenBy { it.missingCount }
+            .thenByDescending { if (it.readiness != ReadinessLevel.READY) it.promoMatchCount else 0 }
+            .thenByDescending { it.matchPercent }
+            .thenByDescending { it.estimatedPromoSavings }
+            .thenBy { if (month != null && month in it.recipe.seasonMonths) 0 else 1 }
+            .thenByDescending { it.recipe.popularity }
+            .thenBy { it.recipe.timeMinutes }
+        )
+      }
       RecipeSortOrder.FASTEST -> evaluations.sortedWith(
         compareBy<RecipeEvaluation> { it.recipe.timeMinutes }
           .thenBy { it.missingCount }

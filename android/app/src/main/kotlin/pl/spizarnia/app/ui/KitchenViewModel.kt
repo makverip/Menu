@@ -4,6 +4,7 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import java.io.File
+import java.time.LocalDateTime
 import java.util.UUID
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -55,10 +56,14 @@ import pl.spizarnia.app.timers.TimerRuntime
 import pl.spizarnia.app.domain.CustomRecipeDraft
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.domain.LearnedReceiptMapping
+import pl.spizarnia.app.domain.MealSlot
 import pl.spizarnia.app.domain.ParsedPolishReceipt
 import pl.spizarnia.app.domain.PolishReceiptParser
 import pl.spizarnia.app.domain.ProductSearchEngine
 import pl.spizarnia.app.domain.RecognizedReceiptLine
+import pl.spizarnia.app.domain.RecipeBrowse
+import pl.spizarnia.app.domain.RecipeDiet
+import pl.spizarnia.app.domain.RecipeQuery
 import pl.spizarnia.app.domain.RecipeSubmissionRules
 import pl.spizarnia.app.model.*
 import pl.spizarnia.app.scanner.LiteRtProduceClassifier
@@ -196,7 +201,20 @@ data class KitchenUiState(
   val hasUserPickedSegment: Boolean = false,
   val selectedCuisines: Set<RecipeCuisine> = emptySet(),
   val selectedTimeFilter: RecipeTimeFilter = RecipeTimeFilter.ANY,
-  val selectedCategory: RecipeCategory = RecipeCategory.ALL,
+  /** A RecipeVocab course, or null. */
+  val selectedCourse: String? = null,
+  /** A RecipeVocab meal time, or null. */
+  val selectedMealTime: String? = null,
+  /** Tags the dish must all have (derived diet tags included). */
+  val selectedTags: Set<String> = emptySet(),
+  /** The meal the local time of day calls for (a RecipeVocab meal time), or null at night. */
+  val currentMealSlot: String? = null,
+  /** Courses, in vocabulary order, that at least one recipe has: no chip that always gives 0 dishes. */
+  val availableCourses: List<String> = emptyList(),
+  /** Tags that at least one recipe has (derived diet tags included). */
+  val availableTags: Set<String> = emptySet(),
+  /** How many dishes at the head of [filteredEvaluations] fit [currentMealSlot]; 0 = no hint. */
+  val leadingSlotMatches: Int = 0,
   val recipeSortOrder: RecipeSortOrder = RecipeSortOrder.PANTRY_BEST,
   val pantryQuery: String = "",
 
@@ -298,7 +316,9 @@ data class KitchenUiState(
   val activeRecipeFilterCount: Int
     get() = selectedCuisines.size +
       (if (selectedTimeFilter != RecipeTimeFilter.ANY) 1 else 0) +
-      (if (selectedCategory != RecipeCategory.ALL) 1 else 0) +
+      (if (selectedCourse != null) 1 else 0) +
+      (if (selectedMealTime != null) 1 else 0) +
+      selectedTags.size +
       (if (recipeSortOrder != RecipeSortOrder.PANTRY_BEST) 1 else 0)
 }
 
@@ -351,6 +371,12 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     replay = 1,
     onBufferOverflow = BufferOverflow.DROP_OLDEST
   )
+
+  /** The local date and time; tests swap it to pin the meal slot and the season. */
+  internal var clock: () -> LocalDateTime = { LocalDateTime.now() }
+
+  /** The month the lists were last sorted for (the season bonus), so a new month triggers a re-sort. */
+  private var lastSortMonth: Int = clock().monthValue
 
   /** Serializes database writes so a slow persist can never overwrite a newer state. */
   private val persistMutex = Mutex()
@@ -562,32 +588,38 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   private suspend fun recomputeDerived(base: KitchenUiState): KitchenUiState =
     withContext(Dispatchers.Default) {
       val storePromos = base.promos.filter { it.storeId == base.selectedStoreId }
+      val now = clock()
+      val slot = MealSlot.at(now.toLocalTime())
       val allEvals = KitchenEngine.sortRecipeEvaluations(
         evaluations = base.recipes.map { recipe ->
           KitchenEngine.evaluateRecipe(recipe, base.pantry, storePromos, recipe.baseServings)
         },
-        sortOrder = base.recipeSortOrder
+        sortOrder = base.recipeSortOrder,
+        slot = slot,
+        month = now.monthValue
       )
       val totalReadyCnt = allEvals.count { it.readiness == ReadinessLevel.READY }
 
+      // Derived tags are worked out once per recipe per pass, never kept across recipe edits.
+      val tagCache = HashMap<String, Set<String>>()
+      val tagsOf: (Recipe) -> Set<String> = { r -> tagCache.getOrPut(r.id) { RecipeDiet.effectiveTags(r) } }
+      val courseIds = base.recipes.mapTo(HashSet()) { it.effectiveCourseId }
+      val availableCourses = RecipeVocab.COURSES.filter { it in courseIds }
+      val availableTags = base.recipes.flatMapTo(HashSet()) { tagsOf(it) }
+
       val q = base.recipeSearch.trim().lowercase()
-      val facetFiltered = allEvals.filter { ev ->
-        val cuisineOk = base.selectedCuisines.isEmpty() || ev.recipe.cuisine in base.selectedCuisines
-        val timeOk = base.selectedTimeFilter.matches(ev.recipe.timeMinutes)
-        val catOk = base.selectedCategory == RecipeCategory.ALL || ev.recipe.category == base.selectedCategory
-        val searchOk = if (q.isEmpty()) {
-          true
-        } else {
-          ev.recipe.titlePl.lowercase().contains(q) ||
-            ev.recipe.titleUk.lowercase().contains(q) ||
-            ev.recipe.cuisine.titlePl.lowercase().contains(q) ||
-            ev.recipe.cuisine.titleUk.lowercase().contains(q) ||
-            ev.recipe.ingredients.any {
-              it.namePl.lowercase().contains(q) || it.nameUk.lowercase().contains(q)
-            }
-        }
-        cuisineOk && timeOk && catOk && searchOk
-      }
+      val facetFiltered = RecipeBrowse.filterRecipeEvaluations(
+        allEvals,
+        RecipeQuery(
+          cuisines = base.selectedCuisines,
+          time = base.selectedTimeFilter,
+          courseId = base.selectedCourse,
+          mealTime = base.selectedMealTime,
+          tags = base.selectedTags,
+          search = q
+        ),
+        tagsOf
+      )
 
       val readyCnt = facetFiltered.count { it.readiness == ReadinessLevel.READY }
       val almostCnt = facetFiltered.count { it.readiness == ReadinessLevel.ALMOST }
@@ -613,6 +645,16 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
             RecipeSegment.ALL -> true
           }
         }
+      }
+
+      // The "for breakfast" lead-in only makes sense in the default view: no search, no course or meal filter.
+      val leadingSlot = if (
+        base.recipeSortOrder == RecipeSortOrder.PANTRY_BEST && q.isEmpty() &&
+        base.selectedCourse == null && base.selectedMealTime == null
+      ) {
+        RecipeBrowse.leadingSlotMatches(filtered, slot)
+      } else {
+        0
       }
 
       val lowStock = base.pantry.filter { KitchenEngine.isLowStock(it, SeedCatalog.ingredients) }
@@ -666,6 +708,10 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         recipeSegment = effectiveSegment,
         evaluations = allEvals,
         filteredEvaluations = filtered,
+        currentMealSlot = slot,
+        availableCourses = availableCourses,
+        availableTags = availableTags,
+        leadingSlotMatches = leadingSlot,
         totalReadyCount = totalReadyCnt,
         readyCount = readyCnt,
         almostCount = almostCnt,
@@ -703,6 +749,10 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         recipeSegment = computed.recipeSegment,
         evaluations = computed.evaluations,
         filteredEvaluations = computed.filteredEvaluations,
+        currentMealSlot = computed.currentMealSlot,
+        availableCourses = computed.availableCourses,
+        availableTags = computed.availableTags,
+        leadingSlotMatches = computed.leadingSlotMatches,
         totalReadyCount = computed.totalReadyCount,
         readyCount = computed.readyCount,
         almostCount = computed.almostCount,
@@ -2027,14 +2077,42 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     }
   }
 
-  fun setRecipeCategoryFilter(category: RecipeCategory) {
+  /** Taps the dish type chip: the active one clears. */
+  fun toggleRecipeCourse(courseId: String) {
     updateState { s ->
-      val next = if (s.selectedCategory == category && category != RecipeCategory.ALL) {
-        RecipeCategory.ALL
-      } else {
-        category
-      }
-      s.copy(selectedCategory = next, hasUserPickedSegment = false)
+      s.copy(selectedCourse = if (s.selectedCourse == courseId) null else courseId, hasUserPickedSegment = false)
+    }
+  }
+
+  /** Taps a meal chip (a RecipeVocab meal time): the active one clears. */
+  fun toggleRecipeMealTime(mealTime: String) {
+    updateState { s ->
+      s.copy(selectedMealTime = if (s.selectedMealTime == mealTime) null else mealTime, hasUserPickedSegment = false)
+    }
+  }
+
+  fun toggleRecipeTag(tag: String) {
+    updateState { s ->
+      val next = if (tag in s.selectedTags) s.selectedTags - tag else s.selectedTags + tag
+      s.copy(selectedTags = next, hasUserPickedSegment = false)
+    }
+  }
+
+  /**
+   * The app came to the foreground: the meal slot (or the month, for the season bonus) may have
+   * moved on since the lists were last sorted. Recomputes only when it did.
+   */
+  fun refreshMealSlot() {
+    val now = clock()
+    val slot = MealSlot.at(now.toLocalTime())
+    val month = now.monthValue
+    val state = _uiState.value
+    if (!state.isLoaded) return
+    val monthChanged = month != lastSortMonth
+    lastSortMonth = month
+    if (slot != state.currentMealSlot || monthChanged) {
+      _uiState.update { it.copy(currentMealSlot = slot) }
+      derivedTrigger.tryEmit(Unit)
     }
   }
 
@@ -2047,7 +2125,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       it.copy(
         selectedCuisines = emptySet(),
         selectedTimeFilter = RecipeTimeFilter.ANY,
-        selectedCategory = RecipeCategory.ALL,
+        selectedCourse = null,
+        selectedMealTime = null,
+        selectedTags = emptySet(),
         recipeSortOrder = RecipeSortOrder.PANTRY_BEST,
         hasUserPickedSegment = false
       )

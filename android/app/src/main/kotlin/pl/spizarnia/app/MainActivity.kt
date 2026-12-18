@@ -44,6 +44,8 @@ class MainActivity : ComponentActivity() {
     super.onStart()
     // The in-app alert takes over the ringing from the notifications (one sound at a time).
     TimerRuntime.setAppVisible(this, true)
+    // Back in the afternoon: the morning's "for breakfast" lead-in must not linger.
+    vm.refreshMealSlot()
   }
 
   override fun onStop() {

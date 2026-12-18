@@ -290,6 +290,8 @@ data class Recipe(
 
   /** [courseId], or the course an old recipe's [categoryId] stands for. */
   val effectiveCourseId: String get() = courseId.ifBlank { RecipeVocab.courseForCategory(categoryId) }
+  /** [mealTimes], or the meal times an old recipe's [categoryId] stands for. */
+  val effectiveMealTimes: List<String> get() = mealTimes.ifEmpty { RecipeVocab.mealTimesForCategory(categoryId) }
   val hasStructuredSteps: Boolean get() = steps.isNotEmpty()
   fun ingredientByKey(key: String): RecipeIngredient? = ingredients.firstOrNull { it.effectiveKey == key }
 

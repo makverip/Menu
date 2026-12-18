@@ -46,7 +46,12 @@ import pl.spizarnia.app.data.CommunityClient
 import pl.spizarnia.app.data.FamilyCode
 import pl.spizarnia.app.data.RecipeSubmission
 import pl.spizarnia.app.ui.components.*
+import pl.spizarnia.app.ui.i18n.TagGroups
+import pl.spizarnia.app.ui.i18n.courseLabel
+import pl.spizarnia.app.ui.i18n.mealSlotHint
+import pl.spizarnia.app.ui.i18n.mealTimeLabel
 import pl.spizarnia.app.ui.i18n.stringsFor
+import pl.spizarnia.app.ui.i18n.tagLabel
 import pl.spizarnia.app.ui.theme.*
 
 @Composable
@@ -122,6 +127,25 @@ fun RecipesScreen(
         leadingIcon = SpizarniaIcons.Search,
         modifier = Modifier.fillMaxWidth()
       )
+    }
+
+    // Dish type chips (soup, breakfast, ...): only courses that at least one recipe has.
+    if (state.availableCourses.isNotEmpty()) {
+      item(key = "cook_courses") {
+        LazyRow(
+          modifier = Modifier.fillMaxWidth(),
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          items(items = state.availableCourses, key = { "course_$it" }) { courseId ->
+            QuickFilterChip(
+              label = courseLabel(courseId, lang),
+              active = state.selectedCourse == courseId,
+              onClick = { vm.toggleRecipeCourse(courseId) }
+            )
+          }
+        }
+      }
     }
 
     // 3. 3-Segment Tab Bar + Quick Cuisine & Time Filter Strip
@@ -204,6 +228,17 @@ fun RecipesScreen(
                   )
                 }
               }
+            }
+          }
+
+          // "For breakfast" / "for dinner": the meal the time of day calls for (not at night).
+          state.currentMealSlot?.let { slot ->
+            item(key = "chip_meal_slot") {
+              QuickFilterChip(
+                label = mealSlotHint(slot, lang),
+                active = state.selectedMealTime == slot,
+                onClick = { vm.toggleRecipeMealTime(slot) }
+              )
             }
           }
 
@@ -295,6 +330,14 @@ fun RecipesScreen(
         }
       }
     } else {
+      // "For breakfast": the title above the hero when the list opens with dishes that fit the slot.
+      val slot = state.currentMealSlot
+      if (state.leadingSlotMatches > 0 && slot != null) {
+        item(key = "slot_eyebrow") {
+          SectionEyebrow(text = mealSlotHint(slot, lang))
+        }
+      }
+
       // Hero Recipe Card (first item in filtered list)
       val hero = list.first()
       item(key = "hero_${hero.recipe.id}") {
@@ -306,7 +349,22 @@ fun RecipesScreen(
       }
 
       val rest = list.drop(1)
-      if (rest.isNotEmpty()) {
+      // The head of the list that fits the meal of the moment; its hero + rows come first, and the
+      // usual section title waits for the first dish that does not fit.
+      val slotRows = if (state.leadingSlotMatches > 1) rest.take(state.leadingSlotMatches - 1) else emptyList()
+      val otherRows = rest.drop(slotRows.size)
+
+      if (slotRows.isNotEmpty()) {
+        items(slotRows, key = { it.recipe.id }) { ev ->
+          CompactRecipeRowCard(
+            eval = ev,
+            lang = lang,
+            onClick = { vm.openRecipe(ev.recipe) }
+          )
+        }
+      }
+
+      if (otherRows.isNotEmpty()) {
         item(key = "rest_eyebrow") {
           val sectionLabel = when {
             state.recipeSearch.isNotBlank() -> str.allDishesSection
@@ -320,7 +378,7 @@ fun RecipesScreen(
           )
         }
 
-        items(rest, key = { it.recipe.id }) { ev ->
+        items(otherRows, key = { it.recipe.id }) { ev ->
           CompactRecipeRowCard(
             eval = ev,
             lang = lang,
@@ -345,11 +403,13 @@ private fun QuickFilterChip(
   label: String,
   active: Boolean,
   leadingIcon: androidx.compose.ui.graphics.vector.ImageVector? = null,
+  maxLines: Int = 1,
   onClick: () -> Unit
 ) {
+  // At least 36dp, but it grows with a large font scale instead of clipping the label.
   Row(
     modifier = Modifier
-      .height(36.dp)
+      .defaultMinSize(minHeight = 36.dp)
       .clip(RoundedCornerShape(11.dp))
       .background(if (active) TextPrimary else BgCard)
       .border(
@@ -358,7 +418,7 @@ private fun QuickFilterChip(
         shape = RoundedCornerShape(11.dp)
       )
       .clickable(onClick = onClick)
-      .padding(horizontal = 12.dp),
+      .padding(horizontal = 12.dp, vertical = 6.dp),
     horizontalArrangement = Arrangement.spacedBy(5.dp),
     verticalAlignment = Alignment.CenterVertically
   ) {
@@ -376,8 +436,30 @@ private fun QuickFilterChip(
       fontSize = 13.sp,
       fontWeight = FontWeight.SemiBold,
       color = if (active) OnAccentDark else TextSecondary,
-      maxLines = 1
+      maxLines = maxLines
     )
+  }
+}
+
+private class ChipSpec(val key: String, val label: String, val active: Boolean, val onClick: () -> Unit)
+
+/** A titled block of wrapping chips in the filter sheet; nothing at all when there is no chip. */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun ChipFlowSection(title: String, chips: List<ChipSpec>) {
+  if (chips.isEmpty()) return
+  Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    SectionEyebrow(text = title)
+    FlowRow(
+      horizontalArrangement = Arrangement.spacedBy(8.dp),
+      verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+      chips.forEach { chip ->
+        key(chip.key) {
+          QuickFilterChip(label = chip.label, active = chip.active, maxLines = 2, onClick = chip.onClick)
+        }
+      }
+    }
   }
 }
 
@@ -487,44 +569,46 @@ private fun RecipeFilterBottomSheet(
         }
       }
 
-      // 3. Cuisine
-      Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        SectionEyebrow(text = str.cuisineSectionLabel)
-        FlowRow(
-          horizontalArrangement = Arrangement.spacedBy(8.dp),
-          verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-          QuickFilterChip(
-            label = RecipeCuisine.ALL.title(lang),
-            active = state.selectedCuisines.isEmpty(),
-            onClick = { vm.toggleRecipeCuisine(RecipeCuisine.ALL) }
+      // 3. Dish type (only courses that at least one recipe has)
+      ChipFlowSection(
+        title = str.mealTypeSectionLabel,
+        chips = state.availableCourses.map { id ->
+          ChipSpec("course_$id", courseLabel(id, lang), state.selectedCourse == id) { vm.toggleRecipeCourse(id) }
+        }
+      )
+
+      // 4. Meal (all five, so "supper" can be asked for at any hour)
+      ChipFlowSection(
+        title = str.mealTimeSectionLabel,
+        chips = RecipeVocab.MEAL_TIMES.map { id ->
+          ChipSpec("meal_$id", mealTimeLabel(id, lang), state.selectedMealTime == id) { vm.toggleRecipeMealTime(id) }
+        }
+      )
+
+      // 5. Cuisine, plus the finer cuisine tags (Indian, Greek, ...) that some dish carries
+      ChipFlowSection(
+        title = str.cuisineSectionLabel,
+        chips = buildList {
+          add(
+            ChipSpec("cuisine_all", RecipeCuisine.ALL.title(lang), state.selectedCuisines.isEmpty()) {
+              vm.toggleRecipeCuisine(RecipeCuisine.ALL)
+            }
           )
           RecipeCuisine.selectableCuisines.forEach { cuisine ->
-            QuickFilterChip(
-              label = cuisine.title(lang),
-              active = cuisine in state.selectedCuisines,
-              onClick = { vm.toggleRecipeCuisine(cuisine) }
-            )
+            add(ChipSpec("cuisine_${cuisine.id}", cuisine.title(lang), cuisine in state.selectedCuisines) {
+              vm.toggleRecipeCuisine(cuisine)
+            })
           }
+          addAll(tagChips(state, vm, lang, TagGroups.CUISINE_NUANCES))
         }
-      }
+      )
 
-      // 4. Meal Type
-      Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        SectionEyebrow(text = str.mealTypeSectionLabel)
-        FlowRow(
-          horizontalArrangement = Arrangement.spacedBy(8.dp),
-          verticalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-          RecipeCategory.entries.forEach { cat ->
-            QuickFilterChip(
-              label = cat.title(lang),
-              active = state.selectedCategory == cat,
-              onClick = { vm.setRecipeCategoryFilter(cat) }
-            )
-          }
-        }
-      }
+      // 6. Tag groups; a group without any available tag is not shown
+      ChipFlowSection(str.dietSectionLabel, tagChips(state, vm, lang, TagGroups.DIET))
+      ChipFlowSection(str.quickEasySectionLabel, tagChips(state, vm, lang, TagGroups.QUICK_EASY))
+      ChipFlowSection(str.forWhomSectionLabel, tagChips(state, vm, lang, TagGroups.FOR_WHOM))
+      ChipFlowSection(str.equipmentSectionLabel, tagChips(state, vm, lang, TagGroups.EQUIPMENT))
+      ChipFlowSection(str.holidaysSectionLabel, tagChips(state, vm, lang, TagGroups.HOLIDAYS))
 
       PrimaryGreenButton(
         text = str.showFilteredDishesBtn(state.filteredEvaluations.size),
@@ -536,6 +620,12 @@ private fun RecipeFilterBottomSheet(
     }
   }
 }
+
+/** Chips for the tags of [ids] that at least one recipe has (a selected tag always stays visible). */
+private fun tagChips(state: KitchenUiState, vm: KitchenViewModel, lang: AppLanguage, ids: List<String>): List<ChipSpec> =
+  ids.filter { it in state.availableTags || it in state.selectedTags }.map { id ->
+    ChipSpec("tag_$id", tagLabel(id, lang), id in state.selectedTags) { vm.toggleRecipeTag(id) }
+  }
 
 @Composable
 private fun HeroRecipeCard(
@@ -631,7 +721,7 @@ private fun HeroRecipeCard(
           color = TextSecondary
         )
         Text(
-          text = eval.recipe.category.title(lang),
+          text = courseLabel(eval.recipe.effectiveCourseId, lang),
           style = MaterialTheme.typography.bodyMedium,
           color = TextSecondary,
           maxLines = 1,
@@ -712,7 +802,7 @@ fun CompactRecipeRowCard(
         overflow = TextOverflow.Ellipsis
       )
       CustomRecipeBadge(recipe = eval.recipe, lang = lang)
-      val metaBase = "${str.minutesShort(eval.recipe.timeMinutes)} · ${eval.recipe.cuisine.shortTitle(lang)} · ${eval.recipe.category.title(lang)}"
+      val metaBase = "${str.minutesShort(eval.recipe.timeMinutes)} · ${eval.recipe.cuisine.shortTitle(lang)} · ${courseLabel(eval.recipe.effectiveCourseId, lang)}"
       Text(
         text = metaBase,
         style = MaterialTheme.typography.bodySmall,
