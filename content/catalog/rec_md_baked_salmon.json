@@ -1,10 +1,21 @@
 {
   "id": "rec_md_baked_salmon",
+  "schema": 2,
   "titlePl": "Pieczony łosoś śródziemnomorski z cytryną, cukinią i pomidorami",
   "titleUk": "Запечений лосось по-середземноморськи з лимоном і цукіні",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "mediterranean",
+  "tags": [
+    "oven"
+  ],
   "timeMinutes": 25,
+  "activeMinutes": 10,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_md_baked_salmon.webp",
   "ingredients": [
@@ -55,17 +66,83 @@
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 3,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Rozgrzej piekarnik do 200°C. Pokrój cukinię w półplasterki, a pomidory w ćwiartki i wymieszaj w naczyniu żaroodpornym z oliwą, czosnkiem i solą.",
-    "Ułóż na warzywach porcje łososia, skrop sokiem z połowy cytryny i obłóż plasterkami drugiej połowy.",
-    "Piecz bez przykrycia przez 16–18 minut, aż ryba będzie soczysta i delikatna."
-  ],
-  "stepsUk": [
-    "Розігрійте духовку до 200°C. Наріжте цукіні півкружальцями, а помідори часточками та перемішайте у формі з олією, часником і сіллю.",
-    "Викладіть зверху філе лосося, збризніть соком половини лимона та прикрасьте тонкими кружальцями другої половини.",
-    "Запікайте 16–18 хвилин до ніжної та соковитої текстури риби."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój cukinię w półplasterki, a pomidory w ćwiartki.",
+      "textUk": "Наріжте цукіні півкружальцями, а помідори — часточками."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "baking_dish"
+      ],
+      "uses": [
+        {
+          "key": "zucchini"
+        },
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wymieszaj w naczyniu żaroodpornym {i:zucchini|cukinię} i {i:tomatoes|pomidory} z {i:oil|oliwą}, {i:garlic|czosnkiem} i {i:salt|solą}.",
+      "textUk": "Перемішайте у формі {i:zucchini|цукіні} та {i:tomatoes|помідори} з {i:oil|олією}, {i:garlic|часником} і {i:salt|сіллю}."
+    },
+    {
+      "id": "s3",
+      "action": "assemble",
+      "tools": [
+        "baking_dish"
+      ],
+      "uses": [
+        {
+          "key": "salmon_fish"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Ułóż na warzywach porcje {i:salmon_fish|łososia}, skrop sokiem z połowy {i:lemon|cytryny}, a drugą połowę pokrój w plasterki i obłóż nimi rybę.",
+      "textUk": "Викладіть на овочі порції {i:salmon_fish|лосося}, збризніть соком половини {i:lemon|лимона}, а другу половину наріжте кружальцями й обкладіть ними рибу."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "oven": {
+        "celsius": 200
+      },
+      "tools": [
+        "baking_dish",
+        "oven"
+      ],
+      "timer": {
+        "minSec": 960,
+        "maxSec": 1080,
+        "labelPl": "Łosoś",
+        "labelUk": "Лосось"
+      },
+      "textPl": "Piecz bez przykrycia w rozgrzanym piekarniku.",
+      "textUk": "Запікайте без кришки в розігрітій духовці.",
+      "cuePl": "ryba jest soczysta i łatwo się rozdziela",
+      "cueUk": "риба соковита й легко розділяється на шматочки"
+    }
   ]
 }

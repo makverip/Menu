@@ -1,10 +1,22 @@
 {
   "id": "rec_it_bruschetta",
+  "schema": 2,
   "titlePl": "Chrupiące włoskie bruschetty z pomidorami, czosnkiem i mozzarellą",
   "titleUk": "Хрусткі італійські брускети з томатами, часником та моцарелою",
   "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
   "cuisineId": "italian",
+  "tags": [
+    "quick",
+    "party"
+  ],
   "timeMinutes": 12,
+  "activeMinutes": 12,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_it_bruschetta.webp",
   "ingredients": [
@@ -51,14 +63,72 @@
       "unitCode": "g"
     }
   ],
-  "stepsPl": [
-    "Pokrój pomidory i mozzarellę w drobną kostkę, wymieszaj z połową oliwy, posiekaną zieleniną i szczyptą soli.",
-    "Opiecz kromki pieczywa na suchej patelni lub w tosterze na złocistą chrupkość.",
-    "Potrzyj gorące grzanki przekrojonym ząbkiem czosnku i nałóż obficie mieszankę pomidorów z mozzarellą."
-  ],
-  "stepsUk": [
-    "Наріжте помідори (без зайвого насіння) та моцарелу дрібними кубиками, заправте олією, зеленню та дрібкою солі.",
-    "Підсушіть скибки хліба на сухій розігрітій пательні або в тостері до хрусткої скоринки.",
-    "Натріть гарячі грінки розрізаним зубчиком часнику та щедро викладіть зверху соковиті томати з моцарелою."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój pomidory i mozzarellę w drobną kostkę, a zieleninę posiekaj.",
+      "textUk": "Наріжте помідори (без зайвого насіння) та моцарелу дрібними кубиками, а зелень посічіть."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "mozzarella"
+        },
+        {
+          "key": "oil",
+          "part": 0.5
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Wymieszaj {i:tomatoes|pomidory} i {i:mozzarella|mozzarellę} z połową {i:oil|oliwy}, posiekaną {i:herbs|zieleniną} i szczyptą soli.",
+      "textUk": "Заправте {i:tomatoes|помідори} та {i:mozzarella|моцарелу} половиною {i:oil|олії}, {i:herbs|зеленню} та дрібкою солі."
+    },
+    {
+      "id": "s3",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan",
+        "toaster"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Opiecz kromki {i:bread|pieczywa} na suchej patelni lub w tosterze.",
+      "textUk": "Підсушіть скибки {i:bread|хліба} на сухій розігрітій пательні або в тостері.",
+      "cuePl": "kromki są złote i chrupiące",
+      "cueUk": "скибки золотисті й хрусткі"
+    },
+    {
+      "id": "s4",
+      "action": "spread",
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "oil",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Potrzyj gorące grzanki przekrojonym ząbkiem {i:garlic|czosnku}, skrop resztą {i:oil|oliwy} i nałóż obficie mieszankę pomidorów z mozzarellą.",
+      "textUk": "Натріть гарячі грінки розрізаним зубчиком {i:garlic|часнику}, збризніть рештою {i:oil|олії} та щедро викладіть зверху томати з моцарелою."
+    }
   ]
 }

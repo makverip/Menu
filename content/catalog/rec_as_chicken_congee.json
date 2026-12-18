@@ -1,10 +1,22 @@
 {
   "id": "rec_as_chicken_congee",
+  "schema": 2,
   "titlePl": "Congee — kleik ryżowy z kurczakiem i imbirem",
   "titleUk": "Конджі — рисова каша з куркою та імбиром",
   "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
   "cuisineId": "asian",
+  "tags": [
+    "one_pot",
+    "budget"
+  ],
   "timeMinutes": 40,
+  "activeMinutes": 15,
+  "difficulty": 1,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_as_chicken_congee.jpg",
   "ingredients": [
@@ -41,26 +53,88 @@
       "namePl": "Zielenina",
       "nameUk": "Зелень",
       "quantity": 15,
-      "unitCode": "g"
+      "unitCode": "g",
+      "optional": true
     },
     {
       "ingredientId": "salt",
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 4,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Przepłucz ryż, zalej 1,5 l wody, dodaj plasterki imbiru i doprowadź do wrzenia.",
-    "Włóż w całości pierś z kurczaka, zmniejsz ogień i gotuj pod uchyloną pokrywką 30 minut, co kilka minut mieszając, aż ryż rozpadnie się w gęsty kleik.",
-    "Wyjmij kurczaka, rozdrobnij go widelcem i wmieszaj z powrotem; dopraw solą.",
-    "Nakładaj do misek, skrop sosem sojowym i posyp posiekaną dymką lub szczypiorkiem."
-  ],
-  "stepsUk": [
-    "Промийте рис, залийте 1,5 л води, додайте пластинки імбиру й доведіть до кипіння.",
-    "Покладіть ціле куряче філе, зменште вогонь і варіть під прочиненою кришкою 30 хвилин, час від часу помішуючи, доки рис не розвариться в густу кашу.",
-    "Вийміть курку, розберіть виделкою на волокна й поверніть у каструлю; посоліть.",
-    "Розкладіть по мисках, полийте соєвим соусом і посипте зеленою цибулею."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "rice"
+        },
+        {
+          "key": "ginger"
+        }
+      ],
+      "textPl": "Przepłucz {i:rice|ryż}, zalej go {q:1500 ml} wody, dodaj plasterki {i:ginger|imbiru} i doprowadź do wrzenia.",
+      "textUk": "Промийте {i:rice|рис}, залийте {q:1500 ml} води, додайте пластинки {i:ginger|імбиру} й доведіть до кипіння.",
+      "cuePl": "woda się gotuje",
+      "cueUk": "вода кипить"
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Congee",
+        "labelUk": "Конджі"
+      },
+      "textPl": "Włóż w całości {i:chicken_fillet|pierś z kurczaka}, zmniejsz ogień i gotuj pod uchyloną pokrywką, co kilka minut mieszając.",
+      "textUk": "Покладіть ціле {i:chicken_fillet|куряче філе}, зменште вогонь і варіть під прочиненою кришкою, час від часу помішуючи.",
+      "cuePl": "ryż rozpadł się w gęsty kleik",
+      "cueUk": "рис розварився в густу кашу"
+    },
+    {
+      "id": "s3",
+      "action": "mash",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wyjmij kurczaka, rozdrobnij go widelcem, wmieszaj z powrotem i dopraw {i:salt|solą}.",
+      "textUk": "Вийміть курку, розберіть виделкою на волокна, поверніть у каструлю й приправте {i:salt|сіллю}."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "soy_sauce"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Nakładaj do misek, skrop {i:soy_sauce|sosem sojowym} i posyp posiekaną {i:herbs|dymką lub szczypiorkiem}.",
+      "textUk": "Розкладіть по мисках, полийте {i:soy_sauce|соєвим соусом} і посипте {i:herbs|зеленою цибулею}."
+    }
   ]
 }

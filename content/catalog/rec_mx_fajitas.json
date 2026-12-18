@@ -1,10 +1,21 @@
 {
   "id": "rec_mx_fajitas",
+  "schema": 2,
   "titlePl": "Soczyste fajitas z kurczakiem i kolorową papryką w tortilli",
   "titleUk": "Курячі фахітас із солодким перцем і цибулею в тортильї",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "mexican",
+  "tags": [
+    "party"
+  ],
   "timeMinutes": 22,
+  "activeMinutes": 22,
+  "difficulty": 1,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_mx_fajitas.webp",
   "ingredients": [
@@ -41,7 +52,8 @@
       "namePl": "Śmietana",
       "nameUk": "Сметана",
       "quantity": 80,
-      "unitCode": "g"
+      "unitCode": "g",
+      "optional": true
     },
     {
       "ingredientId": "lime",
@@ -58,16 +70,82 @@
       "unitCode": "ml"
     }
   ],
-  "stepsPl": [
-    "Pokrój pierś z kurczaka, papryki oraz cebulę w równe podłużne paski.",
-    "Rozgrzej mocno olej na szerokiej patelni i smaż kurczaka przez 5 minut na dużym ogniu.",
-    "Dorzuć paski papryki i cebuli, posól, popieprz i smaż razem jeszcze 5 minut, by warzywa lekko się przypiekły, ale zostały chrupiące.",
-    "Skrop sokiem z limonki i zawijaj gorący farsz w ciepłe tortille z dodatkiem śmietany."
-  ],
-  "stepsUk": [
-    "Наріжте куряче філе, солодкий перець і цибулю довгими смужками однакової товщини.",
-    "Добре розігрійте олію на широкій пательні й обсмажте курку на сильному вогні 5 хвилин.",
-    "Додайте перець і цибулю, посоліть, поперчіть та смажте ще 5 хвилин, щоб овочі підрум'янилися, але зберегли легкий хрускіт.",
-    "Збризніть соком лайма й подавайте гарячими в теплих тортильях зі сметаною."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój pierś z kurczaka, papryki oraz cebulę w równe podłużne paski.",
+      "textUk": "Наріжте куряче філе, солодкий перець і цибулю довгими смужками однакової товщини."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "chicken_fillet"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Mocno rozgrzej {i:oil|olej} na szerokiej patelni i smaż {i:chicken_fillet|kurczaka} na dużym ogniu.",
+      "textUk": "Добре розігрійте {i:oil|олію} на широкій пательні й обсмажуйте {i:chicken_fillet|курку} на сильному вогні.",
+      "cuePl": "kurczak jest zarumieniony",
+      "cueUk": "курка зарум'янена"
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Dorzuć paski {i:bell_pepper|papryki} i {i:onion|cebuli}, posól, popieprz i smaż razem.",
+      "textUk": "Додайте {i:bell_pepper|солодкий перець} і {i:onion|цибулю}, посоліть, поперчіть та смажте разом.",
+      "cuePl": "warzywa lekko się przypiekły, ale są chrupiące",
+      "cueUk": "овочі підрум'янилися, але зберегли легкий хрускіт"
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "uses": [
+        {
+          "key": "lime"
+        },
+        {
+          "key": "tortilla"
+        },
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Skrop sokiem z {i:lime|limonki} i zawijaj gorący farsz w ciepłe {i:tortilla|tortille} ze {i:sour_cream|śmietaną}.",
+      "textUk": "Збризніть соком {i:lime|лайма} й подавайте гарячу начинку в теплих {i:tortilla|тортильях} зі {i:sour_cream|сметаною}."
+    }
   ]
 }

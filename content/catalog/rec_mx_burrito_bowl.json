@@ -1,10 +1,22 @@
 {
   "id": "rec_mx_burrito_bowl",
+  "schema": 2,
   "titlePl": "Meksykański Burrito Bowl z ryżem, kurczakiem, fasolą i awokado",
   "titleUk": "Ситний буріто-боул із рисом, куркою, квасолею та авокадо",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "mexican",
+  "tags": [
+    "make_ahead",
+    "lunchbox"
+  ],
   "timeMinutes": 25,
+  "activeMinutes": 25,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_mx_burrito_bowl.webp",
   "ingredients": [
@@ -55,7 +67,8 @@
       "namePl": "Śmietana",
       "nameUk": "Сметана",
       "quantity": 60,
-      "unitCode": "g"
+      "unitCode": "g",
+      "optional": true
     },
     {
       "ingredientId": "lime",
@@ -72,16 +85,122 @@
       "unitCode": "ml"
     }
   ],
-  "stepsPl": [
-    "Ugotuj ryż i po odcedzeniu wymieszaj z sokiem z połowy limonki.",
-    "Pokrój kurczaka w kostkę, oprósz solą i pieprzem i usmaż na złoto przez 6–7 minut.",
-    "Pokrój awokado w plasterki, a pomidora w kostkę; opłucz fasolę i kukurydzę.",
-    "Ułóż w miskach ciepły ryż, a na nim sekcjami kurczaka, fasolę, kukurydzę, awokado, pomidora i kleks śmietany."
-  ],
-  "stepsUk": [
-    "Відваріть рис і заправте його соком половини лайма.",
-    "Наріжте куряче філе кубиками, приправте сіллю й перцем та обсмажте до золотистості 6–7 хвилин.",
-    "Наріжте стигле авокадо скибочками, а помідор — кубиками; промийте квасолю й кукурудзу.",
-    "Викладіть у глибокі миски теплий рис, а зверху секторами — курку, квасолю, кукурудзу, авокадо, томати й ложку сметани."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "textPl": "Ugotuj {i:rice|ryż}.",
+      "textUk": "Відваріть {i:rice|рис}."
+    },
+    {
+      "id": "s2",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s1"
+      ],
+      "textPl": "Pokrój kurczaka w kostkę.",
+      "textUk": "Наріжте куряче філе кубиками."
+    },
+    {
+      "id": "s3",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s1"
+      ],
+      "textPl": "Pokrój awokado w plasterki, a pomidora w kostkę; opłucz fasolę i kukurydzę.",
+      "textUk": "Наріжте стигле авокадо скибочками, а помідор кубиками; промийте квасолю й кукурудзу."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 420,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Oprósz {i:chicken_fillet|kurczaka} solą i pieprzem i usmaż na złoto na {i:oil|oleju}.",
+      "textUk": "Приправте {i:chicken_fillet|куряче філе} сіллю й перцем та обсмажте до золотистості на {i:oil|олії}.",
+      "cuePl": "kurczak jest złoty",
+      "cueUk": "курка золотиста"
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "lime",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Odcedź ryż i wymieszaj go z sokiem z połowy {i:lime|limonki}.",
+      "textUk": "Заправте відварений рис соком половини {i:lime|лайма}."
+    },
+    {
+      "id": "s6",
+      "action": "assemble",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "canned_beans"
+        },
+        {
+          "key": "corn"
+        },
+        {
+          "key": "avocado"
+        },
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "lime",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Ułóż w miskach ciepły ryż, a na nim sekcjami kurczaka, {i:canned_beans|fasolę}, {i:corn|kukurydzę}, {i:avocado|awokado}, {i:tomatoes|pomidora} i kleks {i:sour_cream|śmietany}, a na koniec skrop resztą {i:lime|limonki}.",
+      "textUk": "Викладіть у глибокі миски теплий рис, а зверху секторами курку, {i:canned_beans|квасолю}, {i:corn|кукурудзу}, {i:avocado|авокадо}, {i:tomatoes|томати} й ложку {i:sour_cream|сметани}, наприкінці збризніть рештою {i:lime|лайма}."
+    }
   ]
 }

@@ -1,10 +1,22 @@
 {
   "id": "rec_it_pasta_pesto",
+  "schema": 2,
   "titlePl": "Szybki makaron z zielonym pesto, pomidorami i mozzarellą",
   "titleUk": "Швидка паста з зеленим песто, томатами та моцарелою",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "italian",
+  "tags": [
+    "quick",
+    "kids"
+  ],
   "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_it_pasta_pesto.webp",
   "ingredients": [
@@ -48,19 +60,84 @@
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 4,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Ugotuj makaron al dente w osolonej wodzie; przed odcedzeniem odlej 4 łyżki gorącej wody.",
-    "Pokrój pomidory oraz odsączoną mozzarellę w niewielką kostkę.",
-    "W misce rozprowadź sos pesto z gorącą wodą z makaronu na gładką emulsję (nie podgrzewaj pesto na ogniu, by nie ściemniało).",
-    "Wymieszaj gorący makaron z sosem pesto, dodaj pomidory i mozzarellę oraz posyp parmezanem."
-  ],
-  "stepsUk": [
-    "Відваріть пасту до стану al dente у підсоленій воді; перед зливанням відберіть 4 столові ложки гарячої води.",
-    "Наріжте стиглі помідори та кульку моцарели невеликими кубиками.",
-    "У глибокій мисці розведіть соус песто гарячою водою від пасти до кремової емульсії (без кип'ятіння, щоб зберегти яскравий колір базиліку).",
-    "Змішайте гарячу пасту з песто, додайте томати й моцарелу та подавайте з пармезаном."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "pasta"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Makaron",
+        "labelUk": "Макарони"
+      },
+      "textPl": "Ugotuj {i:pasta|makaron} al dente w wodzie z {i:salt|solą}, a przed odcedzeniem odlej 4 łyżki gorącej wody.",
+      "textUk": "Відваріть {i:pasta|пасту} до стану al dente у воді з {i:salt|сіллю}, а перед зливанням відберіть 4 столові ложки гарячої води.",
+      "cuePl": "makaron jest al dente",
+      "cueUk": "паста al dente"
+    },
+    {
+      "id": "s2",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s1"
+      ],
+      "textPl": "Pokrój pomidory oraz odsączoną mozzarellę w niewielką kostkę.",
+      "textUk": "Наріжте помідори та кульки моцарели невеликими кубиками."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "pesto"
+        }
+      ],
+      "textPl": "W misce rozprowadź {i:pesto|sos pesto} gorącą wodą z makaronu na gładką emulsję. Nie podgrzewaj pesto na ogniu, żeby nie ściemniało.",
+      "textUk": "У глибокій мисці розведіть {i:pesto|соус песто} гарячою водою від пасти до кремової емульсії. Не кип'ятіть песто, щоб зберегти яскравий колір базиліку.",
+      "cuePl": "sos jest kremowy i gładki",
+      "cueUk": "соус кремовий і гладкий"
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "mozzarella"
+        },
+        {
+          "key": "parmesan"
+        }
+      ],
+      "textPl": "Wymieszaj gorący makaron z sosem pesto, dodaj {i:tomatoes|pomidory} i {i:mozzarella|mozzarellę} i posyp {i:parmesan|parmezanem}.",
+      "textUk": "Змішайте гарячу пасту з песто, додайте {i:tomatoes|помідори} й {i:mozzarella|моцарелу} та подавайте з {i:parmesan|пармезаном}."
+    }
   ]
 }

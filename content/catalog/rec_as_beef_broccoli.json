@@ -1,10 +1,19 @@
 {
   "id": "rec_as_beef_broccoli",
+  "schema": 2,
   "titlePl": "Wołowina z brokułem w sosie sojowo-imbirowym",
   "titleUk": "Яловичина з броколі в соєво-імбирному соусі",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "asian",
+  "tags": [],
   "timeMinutes": 25,
+  "activeMinutes": 25,
+  "difficulty": 2,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_as_beef_broccoli.webp",
   "ingredients": [
@@ -65,16 +74,125 @@
       "unitCode": "ml"
     }
   ],
-  "stepsPl": [
-    "Ugotuj ryż. Pokrój wołowinę w poprzek włókien w bardzo cienkie paski.",
-    "Podziel brokuł na małe różyczki i zblanszuj we wrzątku przez 2 minuty, po czym odcedź.",
-    "Na mocno rozgrzanym oleju obsmaż paski wołowiny przez 3–4 minuty na dużym ogniu, dodaj czosnek oraz imbir.",
-    "Dorzuć brokuł, wlej sos sojowy wymieszany z cukrem i 50 ml wody, gotuj minutę i podawaj z ryżem."
-  ],
-  "stepsUk": [
-    "Зваріть рис. Наріжте яловичину впоперек волокон дуже тонкими смужками.",
-    "Розберіть броколі на невеликі суцвіття та бланшуйте в окропі 2 хвилини, потім відцідіть.",
-    "На сильно розігрітій пательні обсмажте смужки яловичини 3–4 хвилини на великому вогні, додайте тертий імбир і часник.",
-    "Всипте броколі, влийте соєвий соус із цукром і 50 мл води, прогрійте 1 хвилину до блискучого соусу й подавайте з рисом."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "textPl": "Ugotuj {i:rice|ryż}.",
+      "textUk": "Зваріть {i:rice|рис}."
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s1"
+      ],
+      "textPl": "Pokrój wołowinę w poprzek włókien w bardzo cienkie paski.",
+      "textUk": "Наріжте яловичину впоперек волокон дуже тонкими смужками."
+    },
+    {
+      "id": "s3",
+      "action": "blanch",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "broccoli"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Brokuł",
+        "labelUk": "Броколі"
+      },
+      "textPl": "Podziel {i:broccoli|brokuł} na małe różyczki, zblanszuj we wrzątku i odcedź.",
+      "textUk": "Розберіть {i:broccoli|броколі} на невеликі суцвіття, бланшуйте в окропі й відцідіть."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "wok"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "beef_meat"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "ginger"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Wołowina",
+        "labelUk": "Яловичина"
+      },
+      "textPl": "Na mocno rozgrzanym {i:oil|oleju} obsmaż paski {i:beef_meat|wołowiny} na dużym ogniu, dodaj {i:garlic|czosnek} oraz {i:ginger|imbir}.",
+      "textUk": "На сильно розігрітій {i:oil|олії} обсмажте смужки {i:beef_meat|яловичини} на великому вогні, додайте {i:garlic|часник} і тертий {i:ginger|імбир}.",
+      "cuePl": "paski wołowiny są zarumienione",
+      "cueUk": "смужки яловичини зарум'янені"
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "high",
+      "tools": [
+        "wok"
+      ],
+      "uses": [
+        {
+          "key": "soy_sauce"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Dorzuć brokuł, wlej {i:soy_sauce|sos sojowy} wymieszany z {i:sugar|cukrem} i {q:50 ml} wody i gotuj.",
+      "textUk": "Додайте броколі, влийте {i:soy_sauce|соєвий соус} із {i:sugar|цукром} та {q:50 ml} води й прогрійте.",
+      "cuePl": "sos lśni i lekko zgęstniał",
+      "cueUk": "соус блищить і трохи загус"
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "textPl": "Podawaj z ugotowanym ryżem.",
+      "textUk": "Подавайте з відвареним рисом."
+    }
   ]
 }

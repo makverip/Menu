@@ -1,10 +1,22 @@
 {
   "id": "rec_it_minestrone",
+  "schema": 2,
   "titlePl": "Włoska zupa jarzynowa Minestrone z fasolą i makaronem",
   "titleUk": "Італійський овочевий суп Мінестроне з квасолею та пастою",
   "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "italian",
+  "tags": [
+    "one_pot",
+    "kids"
+  ],
   "timeMinutes": 35,
+  "activeMinutes": 25,
+  "difficulty": 1,
   "baseServings": 4,
   "imageUrl": "asset:///recipes/rec_it_minestrone.webp",
   "ingredients": [
@@ -55,7 +67,8 @@
       "namePl": "Parmezan / Grana Padano",
       "nameUk": "Пармезан",
       "quantity": 40,
-      "unitCode": "g"
+      "unitCode": "g",
+      "optional": true
     },
     {
       "ingredientId": "oil",
@@ -65,16 +78,101 @@
       "unitCode": "ml"
     }
   ],
-  "stepsPl": [
-    "Pokrój cebulę i marchew w drobną kostkę, podsmaż w garnku na oliwie przez 5 minut.",
-    "Dodaj pokrojoną w kostkę cukinię, krojone pomidory z puszki oraz 1,2 l gorącej wody i gotuj 12 minut.",
-    "Wsyp drobny makaron oraz odsączoną fasolę, posól i gotuj kolejne 9–10 minut al dente.",
-    "Rozlej gorącą zupę do misek i posyp startym parmezanem."
-  ],
-  "stepsUk": [
-    "Наріжте цибулю та моркву дрібними кубиками й пасеруйте у каструлі на олії 5 хвилин.",
-    "Додайте кубики цукіні, консервовані томати та 1,2 л гарячої води і варіть 12 хвилин.",
-    "Всипте дрібну пасту і промиту консервовану квасолю, посоліть та варіть ще 9–10 хвилин до готовності пасти.",
-    "Подавайте гарячий наваристий мінестроне, посипавши тертим пармезаном."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój cebulę i marchew w drobną kostkę, a cukinię w kostkę.",
+      "textUk": "Наріжте цибулю та моркву дрібними кубиками, а цукіні кубиками."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Podsmaż {i:onion|cebulę} i {i:carrot|marchew} w garnku na {i:oil|oliwie}.",
+      "textUk": "Пасеруйте {i:onion|цибулю} та {i:carrot|моркву} у каструлі на {i:oil|олії}."
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "zucchini"
+        },
+        {
+          "key": "canned_tomatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Dodaj {i:zucchini|cukinię}, {i:canned_tomatoes|pomidory z puszki} oraz {q:1200 ml} gorącej wody i gotuj.",
+      "textUk": "Додайте {i:zucchini|цукіні}, {i:canned_tomatoes|консервовані томати} та {q:1200 ml} гарячої води й варіть."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "pasta"
+        },
+        {
+          "key": "canned_beans"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Makaron",
+        "labelUk": "Паста"
+      },
+      "textPl": "Wsyp drobny {i:pasta|makaron} i odsączoną {i:canned_beans|fasolę}, posól i gotuj dalej.",
+      "textUk": "Всипте дрібну {i:pasta|пасту} і промиту {i:canned_beans|консервовану квасолю}, посоліть та варіть далі.",
+      "cuePl": "makaron jest al dente",
+      "cueUk": "паста al dente"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "parmesan"
+        }
+      ],
+      "textPl": "Rozlej gorącą zupę do misek i posyp startym {i:parmesan|parmezanem}.",
+      "textUk": "Розлийте гарячий суп по мисках і посипте тертим {i:parmesan|пармезаном}."
+    }
   ]
 }

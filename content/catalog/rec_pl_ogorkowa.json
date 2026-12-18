@@ -1,10 +1,20 @@
 {
   "id": "rec_pl_ogorkowa",
+  "schema": 2,
   "titlePl": "Domowa zupa ogórkowa ze śmietaną",
   "titleUk": "Польський огірковий суп (Zupa ogórkowa) зі сметаною",
   "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
   "cuisineId": "polish",
+  "tags": [
+    "make_ahead"
+  ],
   "timeMinutes": 35,
+  "activeMinutes": 25,
+  "difficulty": 2,
   "baseServings": 4,
   "imageUrl": "asset:///recipes/rec_pl_ogorkowa.webp",
   "ingredients": [
@@ -58,16 +68,103 @@
       "unitCode": "g"
     }
   ],
-  "stepsPl": [
-    "Pokrój kurczaka, ziemniaki i marchewkę w drobną kostkę, zalej 1,5 l wody i gotuj 18 minut do miękkości ziemniaków.",
-    "Zetrzyj ogórki kiszone na tarce o grubych oczkach i podduś na patelni na maśle przez 5 minut.",
-    "Przełóż podsmażone ogórki wraz z sokiem do garnka (dodajemy je dopiero po ugotowaniu ziemniaków, by nie stwardniały) i gotuj 6 minut.",
-    "Zahartuj śmietanę kilkoma łyżkami gorącego wywaru, wlej do zupy i posyp świeżym koperkiem."
-  ],
-  "stepsUk": [
-    "Наріжте куряче філе, картоплю й моркву невеликими кубиками, залийте 1,5 л води та варіть 18 хвилин до готовності картоплі.",
-    "Натріть квашені огірки на крупній тертці й притушкуйте на вершковому маслі на сковороді 5 хвилин.",
-    "Додайте огірки разом із розсолом у каструлю лише після розм'якшення картоплі й проваріть ще 6 хвилин.",
-    "Розведіть сметану кількома ложками гарячого бульйону, влийте в суп і щедро посипте кропом."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój kurczaka, ziemniaki i marchewkę w drobną kostkę.",
+      "textUk": "Наріжте куряче філе, картоплю й моркву невеликими кубиками."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "timer": {
+        "minSec": 1080,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Włóż {i:chicken_fillet|kurczaka}, {i:potatoes|ziemniaki} i {i:carrot|marchewkę} do garnka, zalej {q:1500 ml} wody i gotuj do miękkości ziemniaków.",
+      "textUk": "Покладіть {i:chicken_fillet|курку}, {i:potatoes|картоплю} й {i:carrot|моркву} в каструлю, залийте {q:1500 ml} води та варіть до готовності картоплі.",
+      "cuePl": "ziemniaki są miękkie",
+      "cueUk": "картопля м'яка"
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan",
+        "grater"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "pickles"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Ogórki",
+        "labelUk": "Огірки"
+      },
+      "textPl": "Zetrzyj {i:pickles|ogórki kiszone} na tarce o grubych oczkach i podduś na {i:butter|maśle}.",
+      "textUk": "Натріть {i:pickles|квашені огірки} на крупній тертці й притушкуйте на {i:butter|вершковому маслі}."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "timer": {
+        "minSec": 360,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Dodaj ogórki wraz z sokiem do garnka dopiero po zmiękczeniu ziemniaków, by nie stwardniały, i gotuj.",
+      "textUk": "Додайте огірки разом із розсолом у каструлю лише після розм'якшення картоплі й варіть."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Rozrób {i:sour_cream|śmietanę} kilkoma łyżkami gorącego wywaru, wlej do zupy i posyp świeżym {i:herbs|koperkiem}.",
+      "textUk": "Розведіть {i:sour_cream|сметану} кількома ложками гарячого бульйону, влийте в суп і щедро посипте {i:herbs|кропом}."
+    }
   ]
 }

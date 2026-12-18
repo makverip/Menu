@@ -1,10 +1,24 @@
 {
   "id": "rec_fresh_salad",
+  "schema": 2,
   "titlePl": "Wiosenna sałatka z pomidorów i ogórka",
   "titleUk": "Свіжий овочевий салат зі сметаною",
   "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "home_classic",
+  "tags": [
+    "no_cook",
+    "quick",
+    "light",
+    "few_ingredients"
+  ],
   "timeMinutes": 8,
+  "activeMinutes": 8,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_fresh_salad.webp",
   "ingredients": [
@@ -41,15 +55,45 @@
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 2,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Pokrój pomidory i ogórki, posiekaj świeży koperek lub szczypiorek.",
-    "Wymieszaj ze śmietaną tuż przed podaniem."
-  ],
-  "stepsUk": [
-    "Наріжте помідори й огірки, дрібно посічіть зелень.",
-    "Заправте сметаною та посоліть перед подачею."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój pomidory i ogórki, posiekaj świeży koperek lub szczypiorek.",
+      "textUk": "Наріжте помідори й огірки, дрібно посічіть зелень."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wymieszaj {i:tomatoes|pomidory}, {i:cucumber|ogórki} i {i:herbs|zieleninę} ze {i:sour_cream|śmietaną} i {i:salt|solą} tuż przed podaniem.",
+      "textUk": "Змішайте {i:tomatoes|помідори}, {i:cucumber|огірки} та {i:herbs|зелень} зі {i:sour_cream|сметаною} і {i:salt|сіллю} перед подачею."
+    }
   ]
 }

@@ -1,10 +1,21 @@
 {
   "id": "rec_pl_racuchy",
+  "schema": 2,
   "titlePl": "Puszyste racuchy z jabłkami na kefirze",
   "titleUk": "Пухкі польські рацухи (оладки з яблуками на кефірі)",
   "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
   "cuisineId": "polish",
+  "tags": [
+    "kids"
+  ],
   "timeMinutes": 20,
+  "activeMinutes": 20,
+  "difficulty": 1,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_pl_racuchy.webp",
   "ingredients": [
@@ -51,16 +62,69 @@
       "unitCode": "ml"
     }
   ],
-  "stepsPl": [
-    "Wymieszaj trzepaczką kefir o temperaturze pokojowej z jajkami oraz cukrem, po czym wsyp mąkę i wymieszaj na gęste ciasto.",
-    "Obierz jabłka, usuń gniazda nasienne, pokrój w cienkie półplasterki i wmieszaj do ciasta.",
-    "Rozgrzej olej na patelni i nakładaj porcje ciasta łyżką.",
-    "Smaż na średnim ogniu po 3 minuty z każdej strony na puszyste, złociste racuchy."
-  ],
-  "stepsUk": [
-    "Змішайте вінчиком кефір кімнатної температури з яйцями й цукром, потім всипте борошно та замісіть густе тісто.",
-    "Очистіть яблука, наріжте тонкими скибочками й обережно вмішайте в тісто.",
-    "Розігрійте олію на пательні та викладайте тісто столовою ложкою.",
-    "Смажте на середньому вогні по 3 хвилини з кожного боку до пухкої золотистої скоринки."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "kefir"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Wymieszaj trzepaczką {i:kefir|kefir} o temperaturze pokojowej z {i:eggs|jajkami} i {i:sugar|cukrem}, po czym wsyp {i:flour|mąkę} i wymieszaj na gęste ciasto.",
+      "textUk": "Змішайте вінчиком {i:kefir|кефір} кімнатної температури з {i:eggs|яйцями} й {i:sugar|цукром}, потім всипте {i:flour|борошно} та замісіть густе тісто.",
+      "cuePl": "ciasto jest gęste i bez grudek",
+      "cueUk": "тісто густе й без грудочок"
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "apples"
+        }
+      ],
+      "textPl": "Obierz {i:apples|jabłka}, usuń gniazda nasienne, pokrój w cienkie półplasterki i wmieszaj do ciasta.",
+      "textUk": "Очистіть {i:apples|яблука}, наріжте тонкими скибочками й обережно вмішайте в тісто."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni, nakładaj porcje ciasta łyżką i smaż na średnim ogniu, każdą stronę na puszyste, złociste racuchy.",
+      "textUk": "Розігрійте {i:oil|олію} на пательні, викладайте тісто столовою ложкою й смажте на середньому вогні, кожен бік до пухкої золотистої скоринки.",
+      "cuePl": "racuchy są puszyste i złociste",
+      "cueUk": "рацухи пухкі й золотисті"
+    }
   ]
 }

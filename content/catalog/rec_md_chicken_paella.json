@@ -1,10 +1,22 @@
 {
   "id": "rec_md_chicken_paella",
+  "schema": 2,
   "titlePl": "Hiszpański ryż z kurczakiem i papryką w stylu paelli",
   "titleUk": "Іспанський рис із куркою та перцем у стилі паельї",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "mediterranean",
+  "tags": [
+    "one_pot",
+    "spanish"
+  ],
   "timeMinutes": 45,
+  "activeMinutes": 30,
+  "difficulty": 2,
   "baseServings": 4,
   "imageUrl": "asset:///recipes/rec_md_chicken_paella.jpg",
   "ingredients": [
@@ -69,21 +81,140 @@
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 7,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Pokrój kurczaka w kostkę, posól i obsmaż na oliwie na dużej patelni 5–6 minut; przełóż na talerz.",
-    "Na tej samej patelni podsmaż posiekaną cebulę, czosnek i paprykę w paskach (5 minut), potem dodaj starte pomidory i smaż 3 minuty.",
-    "Wsyp ryż, wymieszaj, by pokrył się tłuszczem, wlej 750 ml gorącej wody i dopraw solą.",
-    "Ułóż kurczaka na wierzchu i gotuj na małym ogniu bez mieszania 18–20 minut, aż ryż wchłonie płyn.",
-    "Przykryj ściereczką na 5 minut; podawaj z ćwiartkami cytryny."
-  ],
-  "stepsUk": [
-    "Наріжте курку кубиками, посоліть і обсмажте на олії у великій пательні 5–6 хвилин; перекладіть на тарілку.",
-    "На тій самій пательні підсмажте посічені цибулю, часник і перець соломкою (5 хвилин), потім додайте натерті помідори й смажте 3 хвилини.",
-    "Всипте рис, перемішайте, щоб він укрився олією, влийте 750 мл гарячої води й посоліть.",
-    "Викладіть курку зверху й готуйте на малому вогні без помішування 18–20 хвилин, доки рис не вбере рідину.",
-    "Накрийте рушником на 5 хвилин; подавайте з часточками лимона."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 360,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Pokrój {i:chicken_fillet|kurczaka} w kostkę, dopraw {i:salt|solą} i obsmaż na {i:oil|oliwie} na dużej patelni, a potem przełóż na talerz.",
+      "textUk": "Наріжте {i:chicken_fillet|курку} кубиками, приправте {i:salt|сіллю} й обсмажте на {i:oil|олії} у великій сковороді, а потім перекладіть на тарілку."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "bell_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Na tej samej patelni podsmaż posiekaną {i:onion|cebulę}, {i:garlic|czosnek} i {i:bell_pepper|paprykę} w paskach.",
+      "textUk": "На тій самій сковороді підсмажте посічені {i:onion|цибулю}, {i:garlic|часник} і {i:bell_pepper|перець} соломкою."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "labelPl": "Pomidory",
+        "labelUk": "Помідори"
+      },
+      "textPl": "Dodaj starte {i:tomatoes|pomidory} i smaż.",
+      "textUk": "Додайте натерті {i:tomatoes|помідори} й смажте."
+    },
+    {
+      "id": "s4",
+      "action": "pour",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "rice"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Wsyp {i:rice|ryż}, wymieszaj, by pokrył się tłuszczem, wlej {q:750 ml} gorącej wody i dopraw {i:salt|solą}.",
+      "textUk": "Всипте {i:rice|рис}, перемішайте, щоб він укрився олією, влийте {q:750 ml} гарячої води й приправте {i:salt|сіллю}."
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 1080,
+        "maxSec": 1200,
+        "labelPl": "Paella",
+        "labelUk": "Паелья"
+      },
+      "textPl": "Ułóż kurczaka na wierzchu i gotuj na małym ogniu bez mieszania.",
+      "textUk": "Викладіть курку зверху й готуйте на малому вогні без помішування.",
+      "cuePl": "ryż wchłonął cały płyn",
+      "cueUk": "рис увібрав усю рідину"
+    },
+    {
+      "id": "s6",
+      "action": "rest",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Настоювання"
+      },
+      "textPl": "Przykryj patelnię ściereczką i odstaw, a potem podawaj z ćwiartkami {i:lemon|cytryny}.",
+      "textUk": "Накрийте сковороду рушником і залиште, а потім подавайте з часточками {i:lemon|лимона}."
+    }
   ]
 }

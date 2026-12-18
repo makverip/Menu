@@ -1,10 +1,21 @@
 {
   "id": "rec_hc_chicken_noodle_soup",
+  "schema": 2,
   "titlePl": "Domowa zupa z kurczakiem i makaronem",
   "titleUk": "Домашній курячий суп із локшиною",
   "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
   "cuisineId": "home_classic",
+  "tags": [
+    "kids",
+    "one_pot"
+  ],
   "timeMinutes": 45,
+  "activeMinutes": 20,
+  "difficulty": 1,
   "baseServings": 5,
   "imageUrl": "asset:///recipes/rec_hc_chicken_noodle_soup.jpg",
   "ingredients": [
@@ -48,33 +59,135 @@
       "namePl": "Zielenina",
       "nameUk": "Зелень",
       "quantity": 20,
-      "unitCode": "g"
+      "unitCode": "g",
+      "optional": true
     },
     {
       "ingredientId": "salt",
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 8,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     },
     {
       "ingredientId": "black_pepper",
       "namePl": "Pieprz czarny",
       "nameUk": "Перець чорний",
       "quantity": 1,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Zalej kurczaka 2 l zimnej wody, zagotuj, zbierz szumowiny i gotuj na małym ogniu 20 minut z całą cebulą.",
-    "Wyjmij kurczaka i cebulę; do bulionu wrzuć marchew w plasterkach i ziemniaki w kostkę, gotuj 10 minut.",
-    "Dodaj drobny makaron (nitki lub kokardki) i gotuj 6–7 minut; mięso pokrój i włóż z powrotem.",
-    "Dopraw solą i pieprzem, podawaj posypaną świeżym koperkiem lub natką."
-  ],
-  "stepsUk": [
-    "Залийте курку 2 л холодної води, доведіть до кипіння, зніміть піну й варіть на малому вогні 20 хвилин із цілою цибулиною.",
-    "Вийміть курку й цибулю; до бульйону покладіть моркву кружальцями та картоплю кубиками, варіть 10 хвилин.",
-    "Додайте дрібну локшину (вермішель чи метелики) й варіть 6–7 хвилин; м'ясо наріжте й поверніть у суп.",
-    "Посоліть, поперчіть і подавайте зі свіжим кропом або петрушкою."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Zalej {i:chicken_fillet|kurczaka} {q:2000 ml} zimnej wody, dodaj całą {i:onion|cebulę} i zagotuj, zbierając szumowiny.",
+      "textUk": "Залийте {i:chicken_fillet|курку} {q:2000 ml} холодної води, додайте цілу {i:onion|цибулину}, доведіть до кипіння й зніміть піну."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Wywar",
+        "labelUk": "Бульйон"
+      },
+      "textPl": "Gotuj na małym ogniu.",
+      "textUk": "Варіть на малому вогні.",
+      "cuePl": "mięso jest miękkie",
+      "cueUk": "м'ясо м'яке"
+    },
+    {
+      "id": "s3",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s1"
+      ],
+      "textPl": "Pokrój marchew w plasterki, a ziemniaki w kostkę.",
+      "textUk": "Наріжте моркву кружальцями, а картоплю — кубиками."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "potatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Wyjmij kurczaka i cebulę, do bulionu wrzuć {i:carrot|marchew} i {i:potatoes|ziemniaki} i gotuj.",
+      "textUk": "Вийміть курку й цибулю, до бульйону покладіть {i:carrot|моркву} та {i:potatoes|картоплю} й варіть."
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "pasta"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 420,
+        "labelPl": "Makaron",
+        "labelUk": "Локшина"
+      },
+      "textPl": "Dodaj {i:pasta|drobny makaron}, np. nitki lub kokardki, i gotuj, a mięso pokrój i włóż z powrotem do zupy.",
+      "textUk": "Додайте {i:pasta|дрібну локшину}, наприклад вермішель чи метелики, й варіть, а м'ясо наріжте й поверніть у суп."
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i podawaj posypaną świeżym {i:herbs|koperkiem lub natką}.",
+      "textUk": "Приправте {i:salt|сіллю} та {i:black_pepper|перцем} і подавайте зі свіжим {i:herbs|кропом або петрушкою}."
+    }
   ]
 }

@@ -1,10 +1,23 @@
 {
   "id": "rec_md_hummus_plate",
+  "schema": 2,
   "titlePl": "Domowy aksamitny hummus z ciecierzycy ze świeżymi warzywami",
   "titleUk": "Домашній оксамитовий хумус із нуту зі свіжими овочами",
   "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "snack",
+    "second_breakfast"
+  ],
   "cuisineId": "mediterranean",
+  "tags": [
+    "quick",
+    "no_cook",
+    "blender"
+  ],
   "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_md_hummus_plate.webp",
   "ingredients": [
@@ -55,17 +68,80 @@
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 3,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Odsącz ciecierzycę z puszki, zachowując 4 łyżki zalewy (aquafaby).",
-    "Zblenduj ciecierzycę z sokiem z cytryny, czosnkiem, 3 łyżkami oliwy, solą oraz zachowaną zalewą przez 2 minuty na puszysty krem.",
-    "Wyłóż na talerz, skrop pozostałą oliwą i podawaj ze słupkami chrupiącej marchewki i ogórka."
-  ],
-  "stepsUk": [
-    "Відцідіть консервований нут, зберігши 4 столові ложки рідини з банки.",
-    "Збийте блендером нут із лимонним соком, зубчиком часнику, 3 ложками олії, сіллю та збереженою рідиною протягом 2 хвилин у повітряний крем.",
-    "Викладіть хумус хвилями на тарілку, полийте краплею олії та подавайте з хрусткими паличками моркви й огірка."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "drain",
+      "tools": [
+        "sieve"
+      ],
+      "textPl": "Odsącz ciecierzycę z puszki i zachowaj {q:60 ml} zalewy (aquafaba).",
+      "textUk": "Відцідіть консервований нут і збережіть {q:60 ml} рідини з банки."
+    },
+    {
+      "id": "s2",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "chickpeas"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "oil",
+          "part": 0.75
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Blendowanie",
+        "labelUk": "Блендування"
+      },
+      "textPl": "Zblenduj {i:chickpeas|ciecierzycę} z sokiem z {i:lemon|cytryny}, {i:garlic|czosnkiem}, większą częścią {i:oil|oliwy}, {i:salt|solą} i zachowaną zalewą.",
+      "textUk": "Збийте блендером {i:chickpeas|нут} із соком {i:lemon|лимона}, {i:garlic|часником}, більшою частиною {i:oil|олії}, {i:salt|сіллю} та збереженою рідиною.",
+      "cuePl": "hummus jest gładki i puszysty",
+      "cueUk": "хумус гладкий і повітряний"
+    },
+    {
+      "id": "s3",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój marchew i ogórka w słupki.",
+      "textUk": "Наріжте моркву й огірок паличками."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.25
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "cucumber"
+        }
+      ],
+      "textPl": "Wyłóż hummus na talerz, skrop resztą {i:oil|oliwy} i podawaj ze słupkami chrupiącej {i:carrot|marchewki} i {i:cucumber|ogórka}.",
+      "textUk": "Викладіть хумус хвилями на тарілку, полийте рештою {i:oil|олії} та подавайте з хрусткими паличками {i:carrot|моркви} й {i:cucumber|огірка}."
+    }
   ]
 }

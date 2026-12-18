@@ -1,10 +1,21 @@
 {
   "id": "rec_uk_stewed_potatoes_pork",
+  "schema": 2,
   "titlePl": "Domowa pieczeń ziemniaczana z wieprzowiną",
   "titleUk": "Домашня печеня (тушкована картопля зі свининою)",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot"
+  ],
   "timeMinutes": 50,
+  "activeMinutes": 25,
+  "difficulty": 1,
   "baseServings": 4,
   "imageUrl": "asset:///recipes/rec_uk_stewed_potatoes_pork.webp",
   "ingredients": [
@@ -58,18 +69,107 @@
       "unitCode": "g"
     }
   ],
-  "stepsPl": [
-    "Pokrój wieprzowinę w większą kostkę i obsmaż w garnku z grubym dnem na mocnym ogniu przez 7 minut na rumiano.",
-    "Dodaj pokrojoną w piórka cebulę oraz plasterki marchewki, smaż razem jeszcze 5 minut.",
-    "Wrzuć obrane i pokrojone na większe kawałki ziemniaki, posól, popieprz i zalej gorącą wodą do 2/3 wysokości.",
-    "Przykryj pokrywką i duś na małym ogniu przez 30 minut, aż mięso i ziemniaki będą miękkie.",
-    "Na koniec dodaj przeciśnięty czosnek oraz posiekaną zieleninę i odstaw na 3 minuty."
-  ],
-  "stepsUk": [
-    "Наріжте свинину середніми шматочками й обсмажте у товстостінній каструлі на сильному вогні 7 хвилин до рум'яності.",
-    "Додайте півкільця цибулі та кружальця моркви, смажте разом ще 5 хвилин.",
-    "Всипте крупно нарізану картоплю, посоліть, поперчіть і влийте гарячу воду приблизно на 2/3 висоти картоплі.",
-    "Накрийте кришкою та тушкуйте на повільному вогні 30 хвилин до повної м'якості м'яса й картоплі.",
-    "Наприкінці додайте подрібнений часник і свіжу зелень та дайте печені відпочити 3 хвилини."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "pork_loin"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 420,
+        "labelPl": "Mięso",
+        "labelUk": "М'ясо"
+      },
+      "textPl": "Pokrój {i:pork_loin|wieprzowinę} w większą kostkę i obsmaż na {i:oil|oleju} w garnku z grubym dnem na mocnym ogniu na rumiano.",
+      "textUk": "Наріжте {i:pork_loin|свинину} середніми шматочками й обсмажте на {i:oil|олії} у товстостінній каструлі на сильному вогні до рум'яності.",
+      "cuePl": "mięso jest zrumienione",
+      "cueUk": "м'ясо підрум'янене"
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Dodaj pokrojoną w piórka {i:onion|cebulę} oraz plasterki {i:carrot|marchewki} i smaż razem.",
+      "textUk": "Додайте нарізану півкільцями {i:onion|цибулю} та кружальця {i:carrot|моркви} й смажте разом."
+    },
+    {
+      "id": "s3",
+      "action": "pour",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        }
+      ],
+      "textPl": "Wrzuć obrane i pokrojone na większe kawałki {i:potatoes|ziemniaki}, posól, popieprz i zalej gorącą wodą do 2/3 wysokości ziemniaków.",
+      "textUk": "Всипте очищену й крупно нарізану {i:potatoes|картоплю}, посоліть, поперчіть і влийте гарячу воду приблизно на 2/3 висоти картоплі."
+    },
+    {
+      "id": "s4",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Pieczeń",
+        "labelUk": "Печеня"
+      },
+      "textPl": "Przykryj pokrywką i duś na małym ogniu, aż mięso i ziemniaki będą miękkie.",
+      "textUk": "Накрийте кришкою та тушкуйте на повільному вогні до повної м'якості м'яса й картоплі.",
+      "cuePl": "mięso i ziemniaki są miękkie",
+      "cueUk": "м'ясо й картопля м'які"
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Настоювання"
+      },
+      "textPl": "Na koniec dodaj przeciśnięty {i:garlic|czosnek} i posiekaną {i:herbs|zieleninę} i odstaw pod przykryciem.",
+      "textUk": "Наприкінці додайте подрібнений {i:garlic|часник} і свіжу {i:herbs|зелень} та залиште під кришкою."
+    }
   ]
 }

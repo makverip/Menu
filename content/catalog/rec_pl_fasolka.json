@@ -1,10 +1,23 @@
 {
   "id": "rec_pl_fasolka",
+  "schema": 2,
   "titlePl": "Szybka fasolka po bretońsku z boczkiem i kiełbasą",
   "titleUk": "Квасоля по-бретонськи з беконом і ковбасою",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "polish",
+  "tags": [
+    "one_pot",
+    "budget",
+    "make_ahead"
+  ],
   "timeMinutes": 25,
+  "activeMinutes": 20,
+  "difficulty": 1,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_pl_fasolka.webp",
   "ingredients": [
@@ -51,16 +64,99 @@
       "unitCode": "clove"
     }
   ],
-  "stepsPl": [
-    "Pokrój boczek i kiełbasę w kostkę, podsmaż w rondlu na średnim ogniu przez 6 minut, aż wytopi się tłuszcz.",
-    "Dodaj drobno posiekaną cebulę oraz czosnek i smaż kolejne 3 minuty do zeszklenia.",
-    "Wrzuć odsączoną fasolę z puszki i wlej passatę pomidorową.",
-    "Dopraw solą i czarnym pieprzem, duś na małym ogniu bez przykrycia przez 12 minut, aż sos zgęstnieje."
-  ],
-  "stepsUk": [
-    "Наріжте бекон і ковбасу кубиками та обсмажте у сотейнику на середньому вогні 6 хвилин до рум'яності.",
-    "Додайте подрібнену цибулю й часник і смажте ще 3 хвилини до м'якості.",
-    "Всипте промиту консервовану квасолю та влийте томатну пасату.",
-    "Приправте сіллю й чорним перцем і тушкуйте на повільному вогні 12 хвилин, поки соус апетитно загусне."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój boczek i kiełbasę w kostkę, a cebulę i czosnek drobno posiekaj.",
+      "textUk": "Наріжте бекон і ковбасу кубиками, а цибулю та часник подрібніть."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "bacon_ham"
+        },
+        {
+          "key": "sausage"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "labelPl": "Mięso",
+        "labelUk": "М'ясо"
+      },
+      "textPl": "Podsmaż {i:bacon_ham|boczek} i {i:sausage|kiełbasę} w rondlu na średnim ogniu, aż wytopi się tłuszcz.",
+      "textUk": "Обсмажте {i:bacon_ham|бекон} і {i:sausage|ковбасу} у сотейнику на середньому вогні до рум'яності.",
+      "cuePl": "tłuszcz się wytopił",
+      "cueUk": "жир витопився"
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Dodaj {i:onion|cebulę} oraz {i:garlic|czosnek} i smaż do zeszklenia.",
+      "textUk": "Додайте {i:onion|цибулю} й {i:garlic|часник} і смажте до м'якості.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s4",
+      "action": "pour",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "canned_beans"
+        },
+        {
+          "key": "tomato_passata"
+        }
+      ],
+      "textPl": "Wrzuć odsączoną {i:canned_beans|fasolę} z puszki i wlej {i:tomato_passata|passatę pomidorową}.",
+      "textUk": "Додайте {i:canned_beans|консервовану квасолю}, відціживши рідину, та влийте {i:tomato_passata|томатну пасату}."
+    },
+    {
+      "id": "s5",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "timer": {
+        "minSec": 720,
+        "labelPl": "Fasolka",
+        "labelUk": "Квасоля"
+      },
+      "textPl": "Dopraw solą i czarnym pieprzem i duś na małym ogniu bez przykrycia.",
+      "textUk": "Приправте сіллю й чорним перцем і тушкуйте на повільному вогні без кришки.",
+      "cuePl": "sos zgęstniał",
+      "cueUk": "соус загустів"
+    }
   ]
 }

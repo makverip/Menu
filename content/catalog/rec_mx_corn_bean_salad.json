@@ -1,10 +1,23 @@
 {
   "id": "rec_mx_corn_bean_salad",
+  "schema": 2,
   "titlePl": "Kolorowa sałatka meksykańska z kukurydzą, fasolą, papryką i limonką",
   "titleUk": "Яскравий мексиканський салат із кукурудзою, квасолею та лаймом",
   "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "mexican",
+  "tags": [
+    "quick",
+    "no_cook",
+    "lunchbox"
+  ],
   "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_mx_corn_bean_salad.webp",
   "ingredients": [
@@ -48,14 +61,16 @@
       "namePl": "Limonka",
       "nameUk": "Лайм",
       "quantity": 1,
-      "unitCode": "pcs"
+      "unitCode": "pcs",
+      "section": "dressing"
     },
     {
       "ingredientId": "oil",
       "namePl": "Olej",
       "nameUk": "Олія",
       "quantity": 20,
-      "unitCode": "ml"
+      "unitCode": "ml",
+      "section": "dressing"
     },
     {
       "ingredientId": "herbs",
@@ -65,14 +80,70 @@
       "unitCode": "g"
     }
   ],
-  "stepsPl": [
-    "Opłucz na sitku czerwoną fasolę oraz kukurydzę i dokładnie odsącz.",
-    "Pokrój paprykę, pomidory i awokado w równą kostkę.",
-    "Wymieszaj wszystkie składniki z sokiem z limonki, oliwą, posiekaną zieleniną i szczyptą soli."
-  ],
-  "stepsUk": [
-    "Промийте на ситі консервовану квасолю й кукурудзу та дайте стекти рідині.",
-    "Наріжте солодкий перець, помідори та авокадо охайними кубиками.",
-    "Заправте салат свіжим соком лайма, олією, дрібно посіченою зеленню та сіллю."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "drain",
+      "tools": [
+        "sieve"
+      ],
+      "textPl": "Opłucz na sitku czerwoną fasolę i kukurydzę z puszki i dokładnie odsącz.",
+      "textUk": "Промийте на ситі консервовану квасолю й кукурудзу та дайте рідині стекти."
+    },
+    {
+      "id": "s2",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój paprykę, pomidory i awokado w równą kostkę.",
+      "textUk": "Наріжте солодкий перець, помідори й авокадо охайними кубиками."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "canned_beans"
+        },
+        {
+          "key": "corn"
+        },
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "avocado"
+        }
+      ],
+      "textPl": "Połącz w dużej misce {i:canned_beans|fasolę}, {i:corn|kukurydzę}, {i:bell_pepper|paprykę}, {i:tomatoes|pomidory} i {i:avocado|awokado}.",
+      "textUk": "З'єднайте у великій мисці {i:canned_beans|квасолю}, {i:corn|кукурудзу}, {i:bell_pepper|перець}, {i:tomatoes|помідори} й {i:avocado|авокадо}."
+    },
+    {
+      "id": "s4",
+      "action": "season",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "lime"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Dodaj sok z {i:lime|limonki}, {i:oil|oliwę} i posiekaną {i:herbs|zieleninę}, posól i delikatnie wymieszaj.",
+      "textUk": "Додайте сік {i:lime|лайма}, {i:oil|олію} та дрібно посічену {i:herbs|зелень}, посоліть і обережно перемішайте."
+    }
   ]
 }

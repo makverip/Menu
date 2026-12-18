@@ -1,10 +1,18 @@
 {
   "id": "rec_buckwheat_chicken",
+  "schema": 2,
   "titlePl": "Kasza gryczana z kurczakiem i warzywami",
   "titleUk": "Гречка з курячим філе та овочами",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "ukrainian",
   "timeMinutes": 35,
+  "activeMinutes": 25,
+  "difficulty": 1,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_buckwheat_chicken.webp",
   "isFavorite": true,
@@ -49,17 +57,90 @@
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 5,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Ugotuj kaszę gryczaną w osolonej wodzie (proporcja 1:2, ok. 15 minut).",
-    "Pokrój pierś z kurczaka w kostkę i podsmaż z posiekaną cebulą oraz startą marchewką.",
-    "Połącz mięso z kaszą i duś pod przykryciem przez 3 minuty."
-  ],
-  "stepsUk": [
-    "Відваріть гречку в підсоленій воді 15 хвилин.",
-    "Наріжте філе кубиками, обсмажте з цибулею та тертою морквою.",
-    "Змішайте з гречкою та прогрійте під кришкою 3 хвилини."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "buckwheat"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Kasza",
+        "labelUk": "Гречка"
+      },
+      "textPl": "Zagotuj {q:500 ml} wody z {i:salt|solą}, wsyp {i:buckwheat|kaszę gryczaną} (proporcja 1:2) i ugotuj pod przykryciem.",
+      "textUk": "Закип'ятіть {q:500 ml} води з {i:salt|сіллю}, всипте {i:buckwheat|гречку} (пропорція 1:2) і варіть під кришкою.",
+      "cuePl": "woda się wchłonęła, kasza jest sypka",
+      "cueUk": "вода увібралася, гречка розсипчаста"
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "after": [
+        "s1"
+      ],
+      "textPl": "Pokrój pierś z kurczaka w kostkę, posiekaj cebulę i zetrzyj marchewkę.",
+      "textUk": "Наріжте куряче філе кубиками, посічіть цибулю й натріть моркву."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Podsmaż {i:chicken_fillet|kurczaka} z {i:onion|cebulą} i {i:carrot|marchewką} na {i:oil|oleju}.",
+      "textUk": "Обсмажте {i:chicken_fillet|філе} з {i:onion|цибулею} та {i:carrot|морквою} на {i:oil|олії}.",
+      "cuePl": "mięso jest zrumienione, warzywa miękkie",
+      "cueUk": "м'ясо підрум'яніле, овочі м'які"
+    },
+    {
+      "id": "s4",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 180,
+        "labelPl": "Całość",
+        "labelUk": "Разом"
+      },
+      "textPl": "Połącz mięso z kaszą i duś pod przykryciem.",
+      "textUk": "Змішайте м'ясо з гречкою й прогрійте під кришкою."
+    }
   ]
 }

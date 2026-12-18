@@ -1,10 +1,22 @@
 {
   "id": "rec_ge_gavazma_salad",
+  "schema": 2,
   "titlePl": "Sałatka po tbilisku z pomidorów, ogórków i dressingu orzechowego",
   "titleUk": "Салат по-тбіліськи з томатами, огірками та горіховою заправкою",
   "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "georgian",
+  "tags": [
+    "no_cook",
+    "quick"
+  ],
   "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_ge_gavazma_salad.webp",
   "ingredients": [
@@ -58,14 +70,60 @@
       "unitCode": "pcs"
     }
   ],
-  "stepsPl": [
-    "Pokrój dojrzałe pomidory i ogórki na większe cząstki, a cebulę w bardzo cienkie piórka.",
-    "Bardzo drobno posiekaj lub zblenduj orzechy włoskie z łyżką soku z cytryny, olejem, łyżką wody i szczyptą soli na gładką pastę.",
-    "Wymieszaj warzywa ze świeżą zieleniną oraz dressingiem orzechowym tuż przed podaniem."
-  ],
-  "stepsUk": [
-    "Наріжте стиглі помідори та свіжі огірки крупними скибочками, а цибулю — тонкими півкільцями.",
-    "Дуже дрібно посічіть або перебийте блендером волоські горіхи з ложкою лимонного соку, олією, ложкою води й сіллю у густу заправку.",
-    "Поєднайте овочі зі свіжою зеленню та горіховим соусом безпосередньо перед подачею."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój dojrzałe pomidory i ogórki na większe cząstki, a cebulę w bardzo cienkie piórka.",
+      "textUk": "Наріжте стиглі помідори та огірки крупними скибочками, а цибулю тонкими півкільцями."
+    },
+    {
+      "id": "s2",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "walnuts"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Bardzo drobno posiekaj lub zblenduj {i:walnuts|orzechy włoskie} z łyżką soku z {i:lemon|cytryny}, {i:oil|olejem}, łyżką wody i szczyptą soli na gładką pastę.",
+      "textUk": "Дуже дрібно посічіть або перебийте блендером {i:walnuts|волоські горіхи} з ложкою соку {i:lemon|лимона}, {i:oil|олією}, ложкою води та дрібкою солі в густу заправку.",
+      "cuePl": "dressing jest gładki i gęsty",
+      "cueUk": "заправка однорідна й густа"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Tuż przed podaniem wymieszaj {i:tomatoes|pomidory}, {i:cucumber|ogórki} i {i:onion|cebulę} ze świeżą {i:herbs|zieleniną} oraz dressingiem orzechowym.",
+      "textUk": "Безпосередньо перед подачею з'єднайте {i:tomatoes|помідори}, {i:cucumber|огірки} та {i:onion|цибулю} зі свіжою {i:herbs|зеленню} і горіховою заправкою."
+    }
   ]
 }

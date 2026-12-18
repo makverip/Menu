@@ -1,10 +1,18 @@
 {
   "id": "rec_uk_banosh",
+  "schema": 2,
   "titlePl": "Karpacki banosz na śmietanie z fetą i skwarkami",
   "titleUk": "Карпатський банош на сметані з бринзою та шкварками",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "ukrainian",
   "timeMinutes": 25,
+  "activeMinutes": 25,
+  "difficulty": 2,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_uk_banosh.webp",
   "ingredients": [
@@ -48,21 +56,100 @@
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 3,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Pokrój boczek w drobną kostkę i wytop na suchej patelni przez 6–7 minut na chrupiące skwarki.",
-    "W garnku z grubym dnem wymieszaj śmietanę z mlekiem oraz szczyptą soli i podgrzej niemal do wrzenia.",
-    "Wsypuj kaszę kukurydzianą cienkim strumieniem, stale mieszając drewnianą łyżką w jedną stronę.",
-    "Gotuj na bardzo małym ogniu przez 10–12 minut, aż gęsta kasza zacznie odchodzić od ścianek garnka.",
-    "Wyłóż gorący banosz na talerze, posyp pokruszonym serem feta i chrupiącymi skwarkami."
-  ],
-  "stepsUk": [
-    "Наріжте бекон дрібними кубиками й обсмажте на сухій сковороді 6–7 хвилин до рум'яних шкварок.",
-    "У каструлі з товстим дном поєднайте сметану з молоком і дрібкою солі та прогрійте майже до кипіння.",
-    "Всипайте кукурудзяну крупу тонкою цівкою, безперервно помішуючи лопаткою в один бік.",
-    "Томіть на мінімальному вогні 10–12 хвилин, поки ніжна каша не загусне й не почне відставати від стінок.",
-    "Викладіть гарячий банош у глибокі тарілки, щедро посипте розкришеною бринзою (фетою) та шкварками."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "bacon_ham"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 420,
+        "labelPl": "Skwarki",
+        "labelUk": "Шкварки"
+      },
+      "textPl": "Pokrój {i:bacon_ham|boczek} w drobną kostkę i wytop na suchej patelni na chrupiące skwarki.",
+      "textUk": "Наріжте {i:bacon_ham|бекон} дрібними кубиками й витопіть на сухій сковороді до рум'яних шкварок.",
+      "cuePl": "skwarki są rumiane i chrupiące",
+      "cueUk": "шкварки рум'яні й хрусткі"
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "W garnku z grubym dnem wymieszaj {i:sour_cream|śmietanę} z {i:milk|mlekiem} i {i:salt|szczyptą soli} i podgrzej niemal do wrzenia.",
+      "textUk": "У каструлі з товстим дном з'єднайте {i:sour_cream|сметану} з {i:milk|молоком} і {i:salt|дрібкою солі} та прогрійте майже до кипіння.",
+      "cuePl": "przy brzegach pojawiają się pęcherzyki",
+      "cueUk": "біля країв з'являються бульбашки"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "cornmeal"
+        }
+      ],
+      "textPl": "Wsypuj {i:cornmeal|kaszę kukurydzianą} cienkim strumieniem, stale mieszając drewnianą łyżką w jedną stronę.",
+      "textUk": "Всипайте {i:cornmeal|кукурудзяну крупу} тонкою цівкою, постійно помішуючи дерев'яною лопаткою в один бік."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Banosz",
+        "labelUk": "Банош"
+      },
+      "textPl": "Gotuj na bardzo małym ogniu, aż gęsta kasza zacznie odchodzić od ścianek garnka.",
+      "textUk": "Томіть на мінімальному вогні, поки густа каша не почне відставати від стінок каструлі.",
+      "cuePl": "kasza jest gęsta i odchodzi od ścianek",
+      "cueUk": "каша густа й відстає від стінок"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "feta_cheese"
+        }
+      ],
+      "textPl": "Wyłóż gorący banosz na talerze, posyp pokruszonym {i:feta_cheese|serem feta} i chrupiącymi skwarkami.",
+      "textUk": "Викладіть гарячий банош у глибокі тарілки, посипте розкришеною {i:feta_cheese|бринзою} та шкварками."
+    }
   ]
 }

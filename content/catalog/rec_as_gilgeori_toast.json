@@ -1,10 +1,23 @@
 {
   "id": "rec_as_gilgeori_toast",
+  "schema": 2,
   "titlePl": "Koreański tost uliczny z omletem warzywnym",
   "titleUk": "Корейський вуличний тост з овочевим омлетом",
   "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "second_breakfast"
+  ],
   "cuisineId": "asian",
+  "tags": [
+    "quick",
+    "korean",
+    "kids"
+  ],
   "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_as_gilgeori_toast.jpg",
   "ingredients": [
@@ -72,16 +85,100 @@
       "unitCode": "g"
     }
   ],
-  "stepsPl": [
-    "Drobno poszatkuj kapustę, zetrzyj marchew i posiekaj szczypiorek; wymieszaj z jajkami i szczyptą soli.",
-    "Na połowie masła usmaż z masy dwa płaskie omlety wielkości kromki chleba, po 2 minuty z każdej strony.",
-    "Na reszcie masła zrumień kromki chleba z obu stron.",
-    "Na kromkę połóż omlet i plaster sera, oprósz cukrem, polej ketchupem i przykryj drugą kromką."
-  ],
-  "stepsUk": [
-    "Дрібно нашаткуйте капусту, натріть моркву й посічіть зелену цибулю; змішайте з яйцями та дрібкою солі.",
-    "На половині вершкового масла засмажте два пласкі омлети розміром зі скибку хліба, по 2 хвилини з кожного боку.",
-    "На решті масла підрум'яньте скибки хліба з обох боків.",
-    "Покладіть на скибку омлет і скибочку сиру, присипте цукром, полийте кетчупом і накрийте другою скибкою."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "textPl": "Drobno poszatkuj kapustę, zetrzyj marchew i posiekaj szczypiorek.",
+      "textUk": "Дрібно нашаткуйте капусту, натріть моркву й посічіть зелену цибулю."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cabbage"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Wymieszaj {i:cabbage|kapustę}, {i:carrot|marchew} i {i:herbs|szczypiorek} z {i:eggs|jajkami} i szczyptą soli.",
+      "textUk": "Змішайте {i:cabbage|капусту}, {i:carrot|моркву} й {i:herbs|зелену цибулю} з {i:eggs|яйцями} та дрібкою солі."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "labelPl": "Omlety",
+        "labelUk": "Омлети"
+      },
+      "textPl": "Na połowie {i:butter|masła} usmaż z masy dwa płaskie omlety wielkości kromki chleba, odwracając je w połowie czasu.",
+      "textUk": "На половині {i:butter|вершкового масла} засмажте з суміші два пласкі омлети розміром зі скибку хліба, перевернувши їх на півдорозі.",
+      "cuePl": "omlety są ścięte i złote z obu stron",
+      "cueUk": "омлети схопилися й золотисті з обох боків"
+    },
+    {
+      "id": "s4",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.5
+        },
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Na reszcie {i:butter|masła} zrumień z obu stron kromki {i:bread|chleba}.",
+      "textUk": "На решті {i:butter|масла} підрум'яньте з обох боків скибки {i:bread|хліба}.",
+      "cuePl": "kromki są złote",
+      "cueUk": "скибки золотисті"
+    },
+    {
+      "id": "s5",
+      "action": "assemble",
+      "uses": [
+        {
+          "key": "hard_cheese"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "ketchup"
+        }
+      ],
+      "textPl": "Na kromkę połóż omlet i plaster {i:hard_cheese|sera}, oprósz {i:sugar|cukrem}, polej {i:ketchup|ketchupem} i przykryj drugą kromką.",
+      "textUk": "Покладіть на скибку омлет і скибочку {i:hard_cheese|сиру}, присипте {i:sugar|цукром}, полийте {i:ketchup|кетчупом} і накрийте другою скибкою."
+    }
   ]
 }

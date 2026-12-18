@@ -1,10 +1,22 @@
 {
   "id": "rec_mx_guacamole_toast",
+  "schema": 2,
   "titlePl": "Domowe guacamole z limonką i pomidorem na chrupiących grzankach",
   "titleUk": "Справжній гуакамоле з лаймом і томатами на хрустких тостах",
-  "categoryId": "snack",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "second_breakfast"
+  ],
   "cuisineId": "mexican",
+  "tags": [
+    "quick",
+    "party"
+  ],
   "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_mx_guacamole_toast.webp",
   "ingredients": [
@@ -55,17 +67,75 @@
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 2,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Przekrój dojrzałe awokado, wyjmij miąższ do miski i rozgnieć widelcem z sokiem z limonki oraz solą.",
-    "Dodaj bardzo drobno pokrojonego pomidora, posiekaną cebulę oraz świeżą kolendrę lub natkę.",
-    "Podawaj od razu na świeżo opieczonych, chrupiących grzankach."
-  ],
-  "stepsUk": [
-    "Розріжте стиглі авокадо, вийміть м'якоть у миску й розімніть виделкою зі свіжим соком лайма та сіллю.",
-    "Вмішайте дрібно нарізаний помідор, посічену цибулю та зелень кінзи або петрушки.",
-    "Подавайте одразу на гарячих хрустких грінках."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "avocado"
+        },
+        {
+          "key": "lime"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Przekrój dojrzałe {i:avocado|awokado}, wyjmij miąższ do miski i rozgnieć widelcem z sokiem z {i:lime|limonki} i {i:salt|solą}.",
+      "textUk": "Розріжте стигле {i:avocado|авокадо}, вийміть м'якоть у миску й розімніть виделкою зі свіжим соком {i:lime|лайма} та {i:salt|сіллю}.",
+      "cuePl": "guacamole jest kremowe z drobnymi kawałkami",
+      "cueUk": "гуакамоле кремове з дрібними грудочками"
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Dodaj bardzo drobno pokrojonego {i:tomatoes|pomidora}, posiekaną {i:onion|cebulę} oraz świeżą {i:herbs|kolendrę lub natkę}.",
+      "textUk": "Вмішайте дрібно нарізаний {i:tomatoes|помідор}, посічену {i:onion|цибулю} та {i:herbs|зелень кінзи або петрушки}."
+    },
+    {
+      "id": "s3",
+      "action": "toast",
+      "tools": [
+        "toaster",
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Opiecz kromki {i:bread|chleba} w tosterze lub na suchej patelni na chrupiące grzanki.",
+      "textUk": "Підсмажте скибки {i:bread|хліба} в тостері або на сухій сковороді до хрусткості.",
+      "cuePl": "kromki są złote i chrupiące",
+      "cueUk": "скибки золотисті й хрусткі"
+    },
+    {
+      "id": "s4",
+      "action": "spread",
+      "textPl": "Rozsmaruj guacamole na gorących grzankach i podawaj od razu.",
+      "textUk": "Розподіліть гуакамоле на гарячих грінках і подавайте одразу."
+    }
   ]
 }

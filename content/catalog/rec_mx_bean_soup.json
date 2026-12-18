@@ -1,10 +1,23 @@
 {
   "id": "rec_mx_bean_soup",
+  "schema": 2,
   "titlePl": "Meksykańska zupa z czerwonej fasoli",
   "titleUk": "Мексиканський суп із червоної квасолі",
   "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "mexican",
+  "tags": [
+    "budget",
+    "blender",
+    "freezer_friendly"
+  ],
   "timeMinutes": 30,
+  "activeMinutes": 25,
+  "difficulty": 1,
   "baseServings": 4,
   "imageUrl": "asset:///recipes/rec_mx_bean_soup.jpg",
   "ingredients": [
@@ -48,7 +61,8 @@
       "namePl": "Śmietana",
       "nameUk": "Сметана",
       "quantity": 80,
-      "unitCode": "g"
+      "unitCode": "g",
+      "optional": true
     },
     {
       "ingredientId": "tortilla",
@@ -62,7 +76,8 @@
       "namePl": "Zielenina",
       "nameUk": "Зелень",
       "quantity": 10,
-      "unitCode": "g"
+      "unitCode": "g",
+      "optional": true
     },
     {
       "ingredientId": "oil",
@@ -76,21 +91,112 @@
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 5,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Na oleju zeszklij posiekaną cebulę, czosnek i chili (4–5 minut).",
-    "Dodaj odsączoną fasolę, pomidory z puszki i 600 ml wody; gotuj 15 minut.",
-    "Zmiksuj połowę zupy na gładko i połącz z resztą, by była kremowa, ale z całymi ziarnami; dopraw solą.",
-    "Tortille pokrój w paski i podpiecz na suchej patelni na chrupko.",
-    "Podawaj ze śmietaną, chrupiącymi paskami tortilli i posiekaną kolendrą."
-  ],
-  "stepsUk": [
-    "На олії спасеруйте посічені цибулю, часник і чилі (4–5 хвилин).",
-    "Додайте квасолю без рідини, консервовані томати та 600 мл води; варіть 15 хвилин.",
-    "Збийте блендером половину супу й з'єднайте з рештою, щоб він був кремовим, але з цілими квасолинами; посоліть.",
-    "Наріжте тортильї смужками й підсушіть на сухій пательні до хрусткості.",
-    "Подавайте зі сметаною, хрусткими смужками тортильї та посіченою кінзою."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "chili_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Na {i:oil|oleju} zeszklij posiekaną {i:onion|cebulę}, {i:garlic|czosnek} i {i:chili_pepper|chili}.",
+      "textUk": "На {i:oil|олії} спасеруйте посічені {i:onion|цибулю}, {i:garlic|часник} і {i:chili_pepper|чилі}.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "canned_beans"
+        },
+        {
+          "key": "canned_tomatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Dodaj odsączoną {i:canned_beans|fasolę}, {i:canned_tomatoes|pomidory z puszki} i {q:600 ml} wody i gotuj.",
+      "textUk": "Додайте {i:canned_beans|квасолю} без рідини, {i:canned_tomatoes|консервовані томати} та {q:600 ml} води й варіть."
+    },
+    {
+      "id": "s3",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Zmiksuj połowę zupy na gładko i połącz z resztą, by była kremowa, ale z całymi ziarnami; dopraw {i:salt|solą}.",
+      "textUk": "Збийте блендером половину супу й з'єднайте з рештою, щоб він був кремовим, але з цілими квасолинами; приправте {i:salt|сіллю}.",
+      "cuePl": "zupa jest kremowa, ale z całymi ziarnami",
+      "cueUk": "суп кремовий, але з цілими квасолинами"
+    },
+    {
+      "id": "s4",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "tortilla"
+        }
+      ],
+      "textPl": "Pokrój {i:tortilla|tortille} w paski i podpiecz na suchej patelni na chrupko.",
+      "textUk": "Наріжте {i:tortilla|тортильї} смужками й підсушіть на сухій сковороді до хрусткості.",
+      "cuePl": "paski są chrupiące",
+      "cueUk": "смужки хрусткі"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Podawaj ze {i:sour_cream|śmietaną}, chrupiącymi paskami tortilli i posiekaną {i:herbs|kolendrą}.",
+      "textUk": "Подавайте зі {i:sour_cream|сметаною}, хрусткими смужками тортильї та посіченою {i:herbs|кінзою}."
+    }
   ]
 }

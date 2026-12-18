@@ -1,10 +1,21 @@
 {
   "id": "rec_uk_chicken_kyiv_cutlets",
+  "schema": 2,
   "titlePl": "Soczyste siekane kotlety drobiowe z masłem i koperkiem",
   "titleUk": "Соковиті січені курячі котлети з маслом і кропом",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "ukrainian",
+  "tags": [
+    "kids"
+  ],
   "timeMinutes": 30,
+  "activeMinutes": 25,
+  "difficulty": 2,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_uk_chicken_kyiv_cutlets.webp",
   "ingredients": [
@@ -58,18 +69,96 @@
       "unitCode": "ml"
     }
   ],
-  "stepsPl": [
-    "Pokrój pierś z kurczaka bardzo drobną kosteczką ostrym nożem i przełóż do miski.",
-    "Dodaj drobno posiekany koperek, starte zimne masło, jajko, śmietanę, mąkę, sól oraz pieprz.",
-    "Dokładnie wymieszaj masę i odstaw na 5 minut, aby składniki się połączyły.",
-    "Nakładaj porcje łyżką na rozgrzany olej i smaż na średnim ogniu po 4 minuty z każdej strony na złoto.",
-    "Przykryj patelnię pokrywką i dopiekaj kotlety na małym ogniu jeszcze przez 4 minuty, by pozostały soczyste."
-  ],
-  "stepsUk": [
-    "Дуже дрібно посічіть куряче філе гострим ножем на маленькі кубики та перекладіть у миску.",
-    "Додайте подрібнену зелень кропу, натерте холодне вершкове масло, яйце, сметану, борошно, сіль і перець.",
-    "Ретельно перемішайте масу й залиште на 5 хвилин, щоб вона стала густішою.",
-    "Викладайте котлетки ложкою на розігріту з олією сковороду та смажте на середньому вогні по 4 хвилини з кожного боку.",
-    "Накрийте кришкою, зменшіть вогонь до мінімуму і доведіть до ніжної соковитості ще 4 хвилини."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        }
+      ],
+      "textPl": "Pokrój {i:chicken_fillet|pierś z kurczaka} ostrym nożem na bardzo drobną kosteczkę i przełóż do miski.",
+      "textUk": "Дуже дрібно посічіть {i:chicken_fillet|куряче філе} гострим ножем на маленькі кубики та перекладіть у миску."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Dodaj drobno posiekany {i:herbs|koperek}, starte zimne {i:butter|masło}, {i:eggs|jajko}, {i:sour_cream|śmietanę}, {i:flour|mąkę}, sól oraz pieprz.",
+      "textUk": "Додайте подрібнену {i:herbs|зелень кропу}, натерте холодне {i:butter|вершкове масло}, {i:eggs|яйце}, {i:sour_cream|сметану}, {i:flour|борошно}, сіль і перець."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Masa",
+        "labelUk": "Маса"
+      },
+      "textPl": "Dokładnie wymieszaj masę i odstaw, aby składniki się połączyły.",
+      "textUk": "Ретельно перемішайте масу й залиште, щоб вона стала густішою."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "textPl": "Nakładaj porcje masy łyżką na rozgrzany {i:oil|olej} i smaż na średnim ogniu, każdą stronę na złoto.",
+      "textUk": "Викладайте масу ложкою на розігріту {i:oil|олію} й смажте на середньому вогні, кожен бік до золотистого кольору."
+    },
+    {
+      "id": "s5",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 240,
+        "labelPl": "Kotlety",
+        "labelUk": "Котлети"
+      },
+      "textPl": "Przykryj patelnię pokrywką i dopiekaj kotlety na małym ogniu, by pozostały soczyste.",
+      "textUk": "Накрийте сковороду кришкою й доводьте котлети на мінімальному вогні, щоб вони лишилися соковитими."
+    }
   ]
 }

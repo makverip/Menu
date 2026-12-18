@@ -1,10 +1,22 @@
 {
   "id": "rec_md_pumpkin_cream_soup",
+  "schema": 2,
   "titlePl": "Aksamitna zupa krem z dyni ze śmietanką i imbirem",
   "titleUk": "Оксамитовий крем-суп із гарбуза з вершками та імбиром",
   "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "mediterranean",
+  "tags": [
+    "blender",
+    "freezer_friendly"
+  ],
   "timeMinutes": 30,
+  "activeMinutes": 20,
+  "difficulty": 1,
   "baseServings": 4,
   "imageUrl": "asset:///recipes/rec_md_pumpkin_cream_soup.webp",
   "ingredients": [
@@ -58,16 +70,114 @@
       "unitCode": "g"
     }
   ],
-  "stepsPl": [
-    "W garnku zeszklij posiekaną cebulę oraz starty imbir na maśle przez 4 minuty.",
-    "Wrzuć pokrojoną w kostkę dynię, ziemniaki oraz marchewkę, wlej 700 ml gorącej osolonej wody.",
-    "Gotuj pod przykryciem przez 18–20 minut, aż wszystkie warzywa będą miękkie.",
-    "Zblenduj zupę na idealnie gładki krem, wlej śmietankę i podgrzej przez minutę."
-  ],
-  "stepsUk": [
-    "У каструлі пасеруйте дрібну цибулю та натертий імбир на вершковому маслі протягом 4 хвилин.",
-    "Додайте нарізані кубиками гарбуз, картоплю й моркву та залийте 700 мл гарячої підсоленої води.",
-    "Варіть під кришкою 18–20 хвилин до повної м'якості овочів.",
-    "Перебийте блендером у шовковистий крем, влийте теплі вершки та прогрійте ще 1 хвилину."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "textPl": "Obierz dynię, ziemniaki i marchewkę i pokrój w kostkę, cebulę posiekaj, a imbir zetrzyj.",
+      "textUk": "Очистіть гарбуз, картоплю й моркву та наріжте кубиками, цибулю подрібніть, а імбир натріть."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "ginger"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "W garnku zeszklij {i:onion|cebulę} i {i:ginger|imbir} na {i:butter|maśle}.",
+      "textUk": "У каструлі пасеруйте {i:onion|цибулю} та {i:ginger|імбир} на {i:butter|вершковому маслі}.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s3",
+      "action": "pour",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "pumpkin"
+        },
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "textPl": "Wrzuć {i:pumpkin|dynię}, {i:potatoes|ziemniaki} i {i:carrot|marchewkę} i wlej {q:700 ml} gorącej osolonej wody.",
+      "textUk": "Додайте {i:pumpkin|гарбуз}, {i:potatoes|картоплю} й {i:carrot|моркву} та залийте {q:700 ml} гарячої підсоленої води."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "timer": {
+        "minSec": 1080,
+        "maxSec": 1200,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Gotuj pod przykryciem.",
+      "textUk": "Варіть під кришкою.",
+      "cuePl": "wszystkie warzywa są całkiem miękkie",
+      "cueUk": "усі овочі зовсім м'які"
+    },
+    {
+      "id": "s5",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "textPl": "Zblenduj zupę na idealnie gładki krem.",
+      "textUk": "Перебийте суп блендером у шовковистий крем.",
+      "cuePl": "krem jest gładki, bez grudek",
+      "cueUk": "крем гладкий, без грудочок"
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "cream_30"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "labelPl": "Podgrzanie",
+        "labelUk": "Прогрівання"
+      },
+      "textPl": "Wlej {i:cream_30|śmietankę} i podgrzej, nie doprowadzając do wrzenia.",
+      "textUk": "Влийте теплі {i:cream_30|вершки} та прогрійте, не доводячи до кипіння."
+    }
   ]
 }

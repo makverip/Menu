@@ -1,10 +1,22 @@
 {
   "id": "rec_it_gnocchi_tomato",
+  "schema": 2,
   "titlePl": "Gnocchi alla Sorrentina w sosie pomidorowym z mozzarellą",
   "titleUk": "Ньокі алла Соррентіна в томатному соусі з моцарелою",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "italian",
+  "tags": [
+    "quick",
+    "kids"
+  ],
   "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_it_gnocchi_tomato.webp",
   "ingredients": [
@@ -51,16 +63,111 @@
       "unitCode": "ml"
     }
   ],
-  "stepsPl": [
-    "Na głębokiej patelni podsmaż posiekany czosnek na oliwie przez minutę, wlej passatę pomidorową, posól i gotuj 6 minut.",
-    "W międzyczasie wrzuć gnocchi na osolony wrzątek i wyjmij łyżką cedzakową od razu po wypłynięciu (ok. 2 minuty).",
-    "Przełóż gnocchi do sosu pomidorowego, rozłóż na wierzchu kawałki mozzarelli i posyp parmezanem.",
-    "Przykryj patelnię pokrywką na 2 minuty na małym ogniu, aż mozzarella apetycznie się roztopi."
-  ],
-  "stepsUk": [
-    "У глибокій пательні прогрійте подрібнений часник на олії 1 хвилину, влийте томатну пасату, посоліть і готуйте 6 хвилин.",
-    "Паралельно опустіть ньокі в киплячу підсолену воду й дістаньте шумівкою одразу після спливання (близько 2 хвилин).",
-    "Перекладіть ньокі в томатний соус, розкладіть зверху шматочки моцарели та посипте пармезаном.",
-    "Накрийте пательню кришкою на слабкому вогні на 2 хвилини, щоб моцарела ніжно розплавилася."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "labelPl": "Czosnek",
+        "labelUk": "Часник"
+      },
+      "textPl": "Na głębokiej patelni podsmaż posiekany {i:garlic|czosnek} na {i:oil|oliwie}.",
+      "textUk": "У глибокій пательні прогрійте подрібнений {i:garlic|часник} на {i:oil|олії}."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "tomato_passata"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wlej {i:tomato_passata|passatę pomidorową}, posól i gotuj.",
+      "textUk": "Влийте {i:tomato_passata|томатну пасату}, посоліть і готуйте.",
+      "cuePl": "sos jest lekko gęsty",
+      "cueUk": "соус злегка загустів"
+    },
+    {
+      "id": "s3",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "gnocchi"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Gnocchi",
+        "labelUk": "Ньокі"
+      },
+      "textPl": "W międzyczasie wrzuć {i:gnocchi|gnocchi} na osolony wrzątek i wyjmij łyżką cedzakową od razu po wypłynięciu.",
+      "textUk": "Паралельно опустіть {i:gnocchi|ньокі} в киплячу підсолену воду й дістаньте шумівкою одразу після спливання.",
+      "cuePl": "gnocchi wypłynęły na powierzchnię",
+      "cueUk": "ньокі спливли на поверхню"
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "mozzarella"
+        },
+        {
+          "key": "parmesan"
+        }
+      ],
+      "textPl": "Przełóż gnocchi do sosu pomidorowego, rozłóż na wierzchu kawałki {i:mozzarella|mozzarelli} i posyp {i:parmesan|parmezanem}.",
+      "textUk": "Перекладіть ньокі в томатний соус, розкладіть зверху шматочки {i:mozzarella|моцарели} та посипте {i:parmesan|пармезаном}."
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Mozzarella",
+        "labelUk": "Моцарела"
+      },
+      "textPl": "Przykryj patelnię pokrywką i podgrzewaj na małym ogniu.",
+      "textUk": "Накрийте пательню кришкою та прогрівайте на слабкому вогні.",
+      "cuePl": "mozzarella się roztopiła",
+      "cueUk": "моцарела розплавилася"
+    }
   ]
 }

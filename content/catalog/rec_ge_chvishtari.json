@@ -1,10 +1,21 @@
 {
   "id": "rec_ge_chvishtari",
+  "schema": 2,
   "titlePl": "Czwisztari — gruzińskie placki kukurydziane z serem",
   "titleUk": "Чвіштарі — грузинські кукурудзяні коржики з сиром",
   "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
   "cuisineId": "georgian",
+  "tags": [
+    "kids"
+  ],
   "timeMinutes": 25,
+  "activeMinutes": 25,
+  "difficulty": 2,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_ge_chvishtari.jpg",
   "ingredients": [
@@ -48,19 +59,101 @@
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 3,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Zetrzyj mozzarellę, rozkrusz fetę i wymieszaj z kaszą kukurydzianą (najlepiej drobno mieloną) oraz szczyptą soli.",
-    "Podgrzej mleko z masłem i wlej do suchych składników; zagnieć miękkie, lepkie ciasto.",
-    "Mokrymi dłońmi formuj owalne placki grubości 1 cm.",
-    "Smaż na suchej lub lekko natłuszczonej patelni na średnim ogniu po 4–5 minut z każdej strony, aż ser zacznie się topić, a placki zrumienią się."
-  ],
-  "stepsUk": [
-    "Натріть моцарелу, розкришіть фету й змішайте з кукурудзяною крупою (краще дрібного помелу) та дрібкою солі.",
-    "Підігрійте молоко з вершковим маслом і влийте до сухих інгредієнтів; замісіть м'яке, липке тісто.",
-    "Мокрими руками сформуйте овальні коржики завтовшки 1 см.",
-    "Смажте на сухій або злегка змащеній пательні на середньому вогні по 4–5 хвилин з кожного боку, доки сир не почне плавитися, а коржики не підрум'яняться."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "mozzarella"
+        },
+        {
+          "key": "feta_cheese"
+        },
+        {
+          "key": "cornmeal"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Zetrzyj {i:mozzarella|mozzarellę}, rozkrusz {i:feta_cheese|fetę} i wymieszaj z {i:cornmeal|kaszą kukurydzianą} (najlepiej drobno mieloną) oraz szczyptą {i:salt|soli}.",
+      "textUk": "Натріть {i:mozzarella|моцарелу}, розкришіть {i:feta_cheese|фету} й змішайте з {i:cornmeal|кукурудзяною крупою} (краще дрібного помелу) та дрібкою {i:salt|солі}."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Podgrzej {i:milk|mleko} z {i:butter|masłem}.",
+      "textUk": "Підігрійте {i:milk|молоко} з {i:butter|вершковим маслом}."
+    },
+    {
+      "id": "s3",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "textPl": "Wlej ciepłe mleko do suchych składników i zagnieć miękkie, lepkie ciasto.",
+      "textUk": "Влийте тепле молоко до сухих інгредієнтів і замісіть м'яке, липке тісто."
+    },
+    {
+      "id": "s4",
+      "action": "shape",
+      "textPl": "Mokrymi dłońmi formuj z ciasta owalne placki grubości 1 cm.",
+      "textUk": "Мокрими руками сформуйте з тіста овальні коржики завтовшки 1 см."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Pierwsza strona",
+        "labelUk": "Перший бік"
+      },
+      "textPl": "Smaż placki na suchej lub lekko natłuszczonej patelni z jednej strony.",
+      "textUk": "Смажте коржики на сухій або злегка змащеній сковороді з одного боку."
+    },
+    {
+      "id": "s6",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Druga strona",
+        "labelUk": "Другий бік"
+      },
+      "textPl": "Odwróć placki i smaż z drugiej strony.",
+      "textUk": "Переверніть коржики й смажте з другого боку.",
+      "cuePl": "ser zaczyna się topić, a placki są zrumienione",
+      "cueUk": "сир починає плавитися, а коржики підрум'янені"
+    }
   ]
 }

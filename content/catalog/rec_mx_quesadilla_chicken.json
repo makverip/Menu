@@ -1,10 +1,22 @@
 {
   "id": "rec_mx_quesadilla_chicken",
+  "schema": 2,
   "titlePl": "Chrupiąca quesadilla z kurczakiem, kukurydzą i ciągnącym serem",
   "titleUk": "Хрустка кесадилья з куркою, кукурудзою та сиром",
-  "categoryId": "lunch",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "mexican",
+  "tags": [
+    "quick",
+    "kids"
+  ],
   "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_mx_quesadilla_chicken.webp",
   "ingredients": [
@@ -48,7 +60,8 @@
       "namePl": "Śmietana",
       "nameUk": "Сметана",
       "quantity": 60,
-      "unitCode": "g"
+      "unitCode": "g",
+      "optional": true
     },
     {
       "ingredientId": "oil",
@@ -58,16 +71,108 @@
       "unitCode": "ml"
     }
   ],
-  "stepsPl": [
-    "Pokrój kurczaka i paprykę w drobną kostkę, usmaż na rozgrzanym oleju przez 6 minut ze szczyptą soli i pieprzu.",
-    "Połóż tortillę na suchej, czystej patelni, na jednej połowie ułóż warstwę startego sera, kurczaka z papryką, kukurydzę i znów ser.",
-    "Złóż tortillę na pół i opiekaj na średnim ogniu po 2 minuty z każdej strony na złoto.",
-    "Pokrój w trójkąty i podawaj ze śmietaną."
-  ],
-  "stepsUk": [
-    "Наріжте куряче філе й солодкий перець дрібними кубиками та обсмажте на олії 6 хвилин із сіллю й перцем.",
-    "Покладіть тортилью на суху сковороду, на одну половину насипте шар тертого сиру, викладіть курку з перцем, кукурудзу і ще трохи сиру.",
-    "Складіть тортилью навпіл і підрум'яньте на середньому вогні по 2 хвилини з кожного боку до хрускоту.",
-    "Розріжте гарячу кесадилью на трикутники та подавайте зі сметаною."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój kurczaka i paprykę w drobną kostkę.",
+      "textUk": "Наріжте куряче філе й солодкий перець дрібними кубиками."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "labelPl": "Farsz",
+        "labelUk": "Начинка"
+      },
+      "textPl": "Usmaż {i:chicken_fillet|kurczaka} i {i:bell_pepper|paprykę} na rozgrzanym {i:oil|oleju}, dopraw solą i pieprzem.",
+      "textUk": "Обсмажте {i:chicken_fillet|куряче філе} та {i:bell_pepper|солодкий перець} на розігрітій {i:oil|олії}, приправте сіллю й перцем.",
+      "cuePl": "kurczak jest ścięty i złocisty",
+      "cueUk": "курка схопилася й золотиста"
+    },
+    {
+      "id": "s3",
+      "action": "assemble",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "tortilla"
+        },
+        {
+          "key": "hard_cheese"
+        },
+        {
+          "key": "corn"
+        }
+      ],
+      "textPl": "Połóż {i:tortilla|tortillę} na suchej, czystej patelni, na jednej połowie ułóż warstwę startego {i:hard_cheese|sera}, kurczaka z papryką, {i:corn|kukurydzę} i znów ser.",
+      "textUk": "Покладіть {i:tortilla|тортилью} на суху сковороду, на одну половину насипте шар тертого {i:hard_cheese|сиру}, викладіть курку з перцем, {i:corn|кукурудзу} і ще трохи сиру."
+    },
+    {
+      "id": "s4",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Pierwsza strona",
+        "labelUk": "Перший бік"
+      },
+      "textPl": "Złóż tortillę na pół i opiekaj z jednej strony na średnim ogniu.",
+      "textUk": "Складіть тортилью навпіл і підсмажуйте з одного боку на середньому вогні.",
+      "cuePl": "spód jest złoty",
+      "cueUk": "низ золотистий"
+    },
+    {
+      "id": "s5",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Druga strona",
+        "labelUk": "Другий бік"
+      },
+      "textPl": "Obróć quesadillę i opiekaj z drugiej strony.",
+      "textUk": "Переверніть кесадилью й підсмажте з іншого боку.",
+      "cuePl": "tortilla jest złota i chrupiąca",
+      "cueUk": "тортилья золотиста й хрустка"
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Pokrój w trójkąty i podawaj ze {i:sour_cream|śmietaną}.",
+      "textUk": "Розріжте гарячу кесадилью на трикутники та подавайте зі {i:sour_cream|сметаною}."
+    }
   ]
 }

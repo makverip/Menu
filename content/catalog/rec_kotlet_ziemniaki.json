@@ -1,10 +1,18 @@
 {
   "id": "rec_kotlet_ziemniaki",
+  "schema": 2,
   "titlePl": "Kotlet z kurczaka z ziemniakami i mizerią",
   "titleUk": "Курячі відбивні з картоплею та мізерією",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "polish",
   "timeMinutes": 35,
+  "activeMinutes": 30,
+  "difficulty": 2,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_kotlet_ziemniaki.webp",
   "ingredients": [
@@ -58,14 +66,122 @@
       "unitCode": "ml"
     }
   ],
-  "stepsPl": [
-    "Obierz i ugotuj ziemniaki w osolonej wodzie.",
-    "Rozbij filety, obtocz w jajku oraz bułce tartej i usmaż na złoto.",
-    "Pokrój ogórki w cienkie plasterki i wymieszaj ze śmietaną na mizerię."
-  ],
-  "stepsUk": [
-    "Очистіть і відваріть картоплю в підсоленій воді.",
-    "Відбийте куряче філе, обмокніть у яйці й сухарях та підсмажте.",
-    "Наріжте огірки тонкими кружальцями й заправте сметаною."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "peel",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Obierz ziemniaki.",
+      "textUk": "Очистіть картоплю."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "potatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Włóż {i:potatoes|ziemniaki} do garnka z osoloną wodą i ugotuj do miękkości.",
+      "textUk": "Покладіть {i:potatoes|картоплю} в каструлю з підсоленою водою й варіть до м'якості.",
+      "cuePl": "widelec wchodzi bez oporu",
+      "cueUk": "виделка входить без зусиль"
+    },
+    {
+      "id": "s3",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        }
+      ],
+      "textPl": "Rozbij {i:chicken_fillet|filety z kurczaka} na cienkie kotlety.",
+      "textUk": "Відбийте {i:chicken_fillet|куряче філе} на тонкі відбивні."
+    },
+    {
+      "id": "s4",
+      "action": "coat",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "textPl": "Obtocz kotlety w {i:eggs|jajku} i {i:breadcrumbs|bułce tartej}.",
+      "textUk": "Обмокніть відбивні в {i:eggs|яйці} та {i:breadcrumbs|сухарях}."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "textPl": "Usmaż kotlety na rozgrzanym {i:oil|oleju}, każdą stronę na złoto.",
+      "textUk": "Підсмажте відбивні на розігрітій {i:oil|олії}, кожен бік до золотистого кольору.",
+      "cuePl": "panierka jest złota, mięso w środku białe",
+      "cueUk": "паніровка золотиста, м'ясо всередині біле"
+    },
+    {
+      "id": "s6",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Pokrój {i:cucumber|ogórki} w cienkie plasterki i wymieszaj ze {i:sour_cream|śmietaną} na mizerię.",
+      "textUk": "Наріжте {i:cucumber|огірки} тонкими кружальцями й заправте {i:sour_cream|сметаною} — це мізерія."
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "textPl": "Odcedź ziemniaki i podawaj je z kotletem i mizerią.",
+      "textUk": "Злийте воду з картоплі та подавайте її з відбивною й мізерією."
+    }
   ]
 }

@@ -1,10 +1,21 @@
 {
   "id": "rec_it_arrabbiata",
+  "schema": 2,
   "titlePl": "Penne all'Arrabbiata w pikantnym sosie pomidorowym",
   "titleUk": "Пенне Арраббіата в пікантному томатно-часниковому соусі",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "italian",
+  "tags": [
+    "budget"
+  ],
   "timeMinutes": 18,
+  "activeMinutes": 15,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_it_arrabbiata.webp",
   "ingredients": [
@@ -55,19 +66,104 @@
       "namePl": "Zielenina",
       "nameUk": "Зелень",
       "quantity": 15,
-      "unitCode": "g"
+      "unitCode": "g",
+      "optional": true
     }
   ],
-  "stepsPl": [
-    "Wstaw wodę na makaron i ugotuj penne na minutę krócej niż na opakowaniu.",
-    "Na chłodną patelnię wlej oliwę lub olej, dodaj cienkie plasterki czosnku oraz posiekaną papryczkę chili i podgrzewaj powoli 2 minuty, aż uwolnią aromat.",
-    "Wlej krojone pomidory z puszki, posól i gotuj na średnim ogniu przez 8 minut, aż sos zgęstnieje.",
-    "Przełóż makaron prosto do sosu, wymieszaj z natką pietruszki i podawaj ze startym parmezanem."
-  ],
-  "stepsUk": [
-    "Поставте варитися пасту у підсоленій воді на 1 хвилину менше, ніж зазначено на пакуванні.",
-    "На холодну сковороду влийте олію, покладіть тонкі пластинки часнику й подрібнений перець чилі та прогрівайте на малому вогні 2 хвилини до аромату.",
-    "Влийте консервовані томати у власному соку, підсоліть і уварюйте на середньому вогні 8 хвилин до густоти.",
-    "Перекладіть гарячу пасту прямо в соус, перемішайте зі свіжою петрушкою та посипте пармезаном."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "pasta"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Penne",
+        "labelUk": "Пенне"
+      },
+      "textPl": "Wstaw wodę na makaron i ugotuj {i:pasta|penne} w osolonej wodzie minutę krócej niż na opakowaniu.",
+      "textUk": "Поставте варитися {i:pasta|пасту} у підсоленій воді на 1 хвилину менше, ніж зазначено на пакуванні.",
+      "cuePl": "makaron jest prawie al dente",
+      "cueUk": "паста майже al dente"
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "chili_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Czosnek i chili",
+        "labelUk": "Часник і чилі"
+      },
+      "textPl": "Na chłodną patelnię wlej {i:oil|oliwę lub olej}, dodaj cienkie plasterki {i:garlic|czosnku} i posiekaną {i:chili_pepper|papryczkę chili} i podgrzewaj powoli, aż uwolnią aromat.",
+      "textUk": "На холодну сковороду влийте {i:oil|олію}, покладіть тонкі пластинки {i:garlic|часнику} й подрібнений {i:chili_pepper|перець чилі} та прогрівайте на малому вогні до аромату.",
+      "cuePl": "czosnek pachnie, ale nie zbrązowiał",
+      "cueUk": "часник пахне, але не підрум'янився"
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "canned_tomatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wlej krojone {i:canned_tomatoes|pomidory z puszki}, posól i gotuj na średnim ogniu.",
+      "textUk": "Влийте {i:canned_tomatoes|консервовані томати у власному соку}, підсоліть і уварюйте на середньому вогні.",
+      "cuePl": "sos zgęstniał",
+      "cueUk": "соус загустів"
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "parmesan"
+        }
+      ],
+      "textPl": "Przełóż makaron prosto do sosu, wymieszaj z {i:herbs|natką pietruszki} i podawaj ze startym {i:parmesan|parmezanem}.",
+      "textUk": "Перекладіть гарячу пасту прямо в соус, перемішайте зі свіжою {i:herbs|петрушкою} та посипте {i:parmesan|пармезаном}."
+    }
   ]
 }

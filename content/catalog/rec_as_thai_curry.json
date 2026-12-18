@@ -1,10 +1,19 @@
 {
   "id": "rec_as_thai_curry",
+  "schema": 2,
   "titlePl": "Tajskie kokosowe curry z kurczakiem i papryką",
   "titleUk": "Тайське кокосове карі з куркою, солодким перцем і рисом",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "asian",
+  "tags": [],
   "timeMinutes": 25,
+  "activeMinutes": 20,
+  "difficulty": 2,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_as_thai_curry.webp",
   "ingredients": [
@@ -65,16 +74,115 @@
       "unitCode": "ml"
     }
   ],
-  "stepsPl": [
-    "Wstaw ryż do gotowania w osolonej wodzie (ok. 15 minut).",
-    "Na głębokiej patelni podsmaż pastę lub przyprawę curry ze startym imbirem na oleju przez 1 minutę, aż uwolni aromat.",
-    "Dodaj pokrojonego w kostkę kurczaka i paski papryki, smaż przez 4 minuty.",
-    "Wlej mleczko kokosowe, gotuj na małym ogniu przez 8–10 minut, a na koniec dopraw świeżym sokiem z limonki i szczyptą soli."
-  ],
-  "stepsUk": [
-    "Поставте варитися рис у підсоленій воді (близько 15 хвилин).",
-    "У глибокій пательні прогрійте пасту або спецію карі з натертим імбиром на олії протягом 1 хвилини до насиченого аромату.",
-    "Додайте кубики курячого філе та смужки солодкого перцю, обсмажте 4 хвилини.",
-    "Влийте кокосове молоко, тушкуйте на слабкому вогні 8–10 хвилин, а в кінці збалансуйте смак свіжим соком лайма й дрібкою солі."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "textPl": "Wstaw {i:rice|ryż} do gotowania w osolonej wodzie.",
+      "textUk": "Поставте варитися {i:rice|рис} у підсоленій воді."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "curry_paste_spice"
+        },
+        {
+          "key": "ginger"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "labelPl": "Curry",
+        "labelUk": "Карі"
+      },
+      "textPl": "Na głębokiej patelni podsmaż {i:curry_paste_spice|pastę lub przyprawę curry} ze startym {i:ginger|imbirem} na {i:oil|oleju}.",
+      "textUk": "У глибокій пательні прогрійте {i:curry_paste_spice|пасту або спецію карі} з натертим {i:ginger|імбиром} на {i:oil|олії}.",
+      "cuePl": "czuć intensywny aromat",
+      "cueUk": "відчувається насичений аромат"
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "bell_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Dodaj pokrojonego w kostkę {i:chicken_fillet|kurczaka} i paski {i:bell_pepper|papryki} i smaż.",
+      "textUk": "Додайте кубики {i:chicken_fillet|курячого філе} та смужки {i:bell_pepper|солодкого перцю} й обсмажте."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "coconut_milk"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Curry",
+        "labelUk": "Карі"
+      },
+      "textPl": "Wlej {i:coconut_milk|mleczko kokosowe} i gotuj na małym ogniu.",
+      "textUk": "Влийте {i:coconut_milk|кокосове молоко} і тушкуйте на слабкому вогні.",
+      "cuePl": "kurczak jest miękki, a sos lekko zgęstniał",
+      "cueUk": "курка м'яка, соус трохи загус"
+    },
+    {
+      "id": "s5",
+      "action": "season",
+      "uses": [
+        {
+          "key": "lime"
+        }
+      ],
+      "textPl": "Na koniec dopraw świeżym sokiem z {i:lime|limonki} i szczyptą soli, a podawaj z ryżem.",
+      "textUk": "Наприкінці збалансуйте смак свіжим соком {i:lime|лайма} й дрібкою солі, а подавайте з рисом."
+    }
   ]
 }

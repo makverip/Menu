@@ -1,10 +1,22 @@
 {
   "id": "rec_uk_olivier",
+  "schema": 2,
   "titlePl": "Sałatka Olivier po ukraińsku",
   "titleUk": "Салат Олів'є",
   "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "ukrainian",
+  "tags": [
+    "party",
+    "make_ahead"
+  ],
   "timeMinutes": 40,
+  "activeMinutes": 25,
+  "difficulty": 2,
   "baseServings": 6,
   "imageUrl": "asset:///recipes/rec_uk_olivier.jpg",
   "ingredients": [
@@ -55,26 +67,125 @@
       "namePl": "Zielenina",
       "nameUk": "Зелень",
       "quantity": 15,
-      "unitCode": "g"
+      "unitCode": "g",
+      "optional": true
     },
     {
       "ingredientId": "salt",
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 4,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Ugotuj ziemniaki i marchew w mundurkach (ok. 25 minut), a jajka na twardo (10 minut); ostudź i obierz.",
-    "Pokrój ziemniaki, marchew, jajka, ogórki kiszone i kiełbasę (najlepiej szynkową lub parówkową) w drobną, równą kostkę.",
-    "Przełóż do miski, dodaj odsączony zielony groszek z puszki, jeśli masz, i posiekany koperek.",
-    "Wymieszaj z majonezem, dopraw solą i schłódź w lodówce przed podaniem."
-  ],
-  "stepsUk": [
-    "Відваріть картоплю й моркву в шкірці (близько 25 хвилин), а яйця — круто (10 хвилин); остудіть і почистіть.",
-    "Наріжте картоплю, моркву, яйця, квашені огірки та ковбасу (краще варену або лікарську) дрібними рівними кубиками.",
-    "Перекладіть у миску, додайте консервований зелений горошок без рідини, якщо маєте, і посічений кріп.",
-    "Заправте майонезом, посоліть і охолодіть у холодильнику перед подачею."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "timer": {
+        "minSec": 1500,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Ugotuj {i:potatoes|ziemniaki} i {i:carrot|marchew} w mundurkach.",
+      "textUk": "Відваріть {i:potatoes|картоплю} й {i:carrot|моркву} в шкірці.",
+      "cuePl": "ziemniaki są miękkie po nakłuciu widelcem",
+      "cueUk": "картопля м'яка, коли проколоти виделкою"
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "W osobnym garnku ugotuj {i:eggs|jajka} na twardo.",
+      "textUk": "В окремій каструлі зваріть {i:eggs|яйця} круто."
+    },
+    {
+      "id": "s3",
+      "action": "cool",
+      "after": [
+        "s2"
+      ],
+      "textPl": "Ostudź ugotowane składniki i obierz.",
+      "textUk": "Остудіть зварені інгредієнти й почистіть їх."
+    },
+    {
+      "id": "s4",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pickles"
+        },
+        {
+          "key": "sausage"
+        }
+      ],
+      "textPl": "Pokrój ziemniaki, marchew i jajka oraz {i:pickles|ogórki kiszone} i {i:sausage|kiełbasę} (najlepiej szynkową lub parówkową) w drobną, równą kostkę.",
+      "textUk": "Наріжте картоплю, моркву й яйця та {i:pickles|квашені огірки} і {i:sausage|ковбасу} (краще варену або лікарську) дрібними рівними кубиками."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Przełóż do miski, dodaj odsączony zielony groszek z puszki, jeśli masz, i posiekany {i:herbs|koperek}.",
+      "textUk": "Перекладіть у миску, додайте консервований зелений горошок без рідини, якщо маєте, і посічений {i:herbs|кріп}."
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wymieszaj z {i:mayo|majonezem}, dopraw {i:salt|solą} i schłódź w lodówce przed podaniem.",
+      "textUk": "Заправте {i:mayo|майонезом}, приправте {i:salt|сіллю} й охолодіть у холодильнику перед подачею."
+    }
   ]
 }

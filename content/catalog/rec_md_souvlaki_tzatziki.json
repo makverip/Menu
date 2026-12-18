@@ -1,10 +1,21 @@
 {
   "id": "rec_md_souvlaki_tzatziki",
+  "schema": 2,
   "titlePl": "Souvlaki z kurczaka z tzatziki w picie",
   "titleUk": "Сувлакі з курки з дзадзикі в піті",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "mediterranean",
+  "tags": [
+    "greek"
+  ],
   "timeMinutes": 35,
+  "activeMinutes": 30,
+  "difficulty": 2,
   "baseServings": 4,
   "imageUrl": "asset:///recipes/rec_md_souvlaki_tzatziki.jpg",
   "ingredients": [
@@ -20,14 +31,16 @@
       "namePl": "Jogurt naturalny",
       "nameUk": "Йогурт",
       "quantity": 250,
-      "unitCode": "g"
+      "unitCode": "g",
+      "section": "sauce"
     },
     {
       "ingredientId": "cucumber",
       "namePl": "Ogórki",
       "nameUk": "Огірки",
       "quantity": 1,
-      "unitCode": "pcs"
+      "unitCode": "pcs",
+      "section": "sauce"
     },
     {
       "ingredientId": "garlic",
@@ -41,7 +54,8 @@
       "namePl": "Cytryna",
       "nameUk": "Лимон",
       "quantity": 1,
-      "unitCode": "pcs"
+      "unitCode": "pcs",
+      "section": "marinade"
     },
     {
       "ingredientId": "tortilla",
@@ -55,35 +69,148 @@
       "namePl": "Pomidory",
       "nameUk": "Помідори",
       "quantity": 2,
-      "unitCode": "pcs"
+      "unitCode": "pcs",
+      "optional": true
     },
     {
       "ingredientId": "oil",
       "namePl": "Olej",
       "nameUk": "Олія",
       "quantity": 30,
-      "unitCode": "ml"
+      "unitCode": "ml",
+      "section": "marinade"
     },
     {
       "ingredientId": "salt",
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 6,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Pokrój kurczaka w kostkę 3 cm i zamarynuj w oliwie z sokiem z połowy cytryny, jednym przeciśniętym ząbkiem czosnku i solą na 15 minut.",
-    "Na tzatziki zetrzyj ogórek, odciśnij sok i wymieszaj z jogurtem, drugim ząbkiem czosnku i szczyptą soli.",
-    "Nadziej mięso na szpikulce i smaż na patelni grillowej 8–10 minut, obracając, aż się zrumieni.",
-    "Podgrzej pity lub tortille na suchej patelni.",
-    "Podawaj kurczaka w picie z plasterkami pomidora i tzatziki."
-  ],
-  "stepsUk": [
-    "Наріжте курку кубиками по 3 см і замаринуйте в олії з соком половини лимона, одним видавленим зубчиком часнику та сіллю на 15 хвилин.",
-    "Для дзадзикі натріть огірок, відіжміть сік і змішайте з йогуртом, другим зубчиком часнику та дрібкою солі.",
-    "Нанижіть м'ясо на шпажки й смажте на пательні-гриль 8–10 хвилин, перевертаючи, до рум'яності.",
-    "Прогрійте піти або тортильї на сухій пательні.",
-    "Подавайте курку в піті зі скибочками помідора та дзадзикі."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "marinate",
+      "tools": [
+        "bowl",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "lemon",
+          "part": 0.5
+        },
+        {
+          "key": "garlic",
+          "part": 0.5
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Pokrój {i:chicken_fillet|kurczaka} w kostkę 3 cm i wymieszaj z {i:oil|oliwą}, sokiem z połowy {i:lemon|cytryny}, przeciśniętym {i:garlic|czosnkiem} i {i:salt|solą}.",
+      "textUk": "Наріжте {i:chicken_fillet|курку} кубиками по 3 см і змішайте з {i:oil|олією}, соком половини {i:lemon|лимона}, видавленим {i:garlic|часником} та {i:salt|сіллю}."
+    },
+    {
+      "id": "s2",
+      "action": "marinate",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Marynata",
+        "labelUk": "Маринад"
+      },
+      "textPl": "Odstaw mięso w marynacie.",
+      "textUk": "Залиште м'ясо маринуватися."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "garlic",
+          "part": 0.5
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Na tzatziki zetrzyj {i:cucumber|ogórek}, odciśnij sok i wymieszaj z {i:yogurt|jogurtem}, drugą porcją {i:garlic|czosnku} i szczyptą {i:salt|soli}.",
+      "textUk": "Для дзадзикі натріть {i:cucumber|огірок}, відіжміть сік і змішайте з {i:yogurt|йогуртом}, другою порцією {i:garlic|часнику} та дрібкою {i:salt|солі}."
+    },
+    {
+      "id": "s4",
+      "action": "grill",
+      "heat": "high",
+      "tools": [
+        "grill_pan"
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Souvlaki",
+        "labelUk": "Сувлакі"
+      },
+      "textPl": "Nadziej mięso na szpikulce i smaż na patelni grillowej, obracając.",
+      "textUk": "Нанижіть м'ясо на шпажки й смажте на пательні-гриль, перевертаючи.",
+      "cuePl": "mięso jest zrumienione i upieczone w środku",
+      "cueUk": "м'ясо підрум'янене й пропеклося всередині"
+    },
+    {
+      "id": "s5",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "tortilla"
+        }
+      ],
+      "textPl": "Podgrzej pity lub {i:tortilla|tortille} na suchej patelni.",
+      "textUk": "Прогрійте піти або {i:tortilla|тортильї} на сухій сковороді."
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "lemon",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Podawaj kurczaka w picie z plasterkami {i:tomatoes|pomidora}, tzatziki i ćwiartkami z drugiej połowy {i:lemon|cytryny}.",
+      "textUk": "Подавайте курку в піті зі скибочками {i:tomatoes|помідора}, дзадзикі та часточками другої половини {i:lemon|лимона}."
+    }
   ]
 }

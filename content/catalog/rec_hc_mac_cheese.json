@@ -1,10 +1,22 @@
 {
   "id": "rec_hc_mac_cheese",
+  "schema": 2,
   "titlePl": "Makaron z serem zapiekany (mac and cheese)",
   "titleUk": "Макарони із сирним соусом (мак-н-чіз)",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "home_classic",
+  "tags": [
+    "kids",
+    "oven"
+  ],
   "timeMinutes": 30,
+  "activeMinutes": 25,
+  "difficulty": 2,
   "baseServings": 4,
   "imageUrl": "asset:///recipes/rec_hc_mac_cheese.jpg",
   "ingredients": [
@@ -48,26 +60,152 @@
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 5,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     },
     {
       "ingredientId": "black_pepper",
       "namePl": "Pieprz czarny",
       "nameUk": "Перець чорний",
       "quantity": 1,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Ugotuj makaron (najlepiej kolanka lub świderki) al dente w osolonej wodzie i odcedź.",
-    "W garnku roztop masło, wsyp mąkę i smaż 1 minutę, a potem stopniowo wlewaj mleko, mieszając trzepaczką, aż sos zgęstnieje (3–4 minuty).",
-    "Zdejmij z ognia, wmieszaj 3/4 startego sera, dopraw solą i pieprzem.",
-    "Połącz makaron z sosem, przełóż do naczynia, posyp resztą sera i zapiekaj 10 minut w 220°C z grillem, aż się zrumieni."
-  ],
-  "stepsUk": [
-    "Відваріть макарони (ріжки або спіральки) до стану al dente в підсоленій воді й відкиньте на друшляк.",
-    "У каструлі розтопіть вершкове масло, всипте борошно, смажте 1 хвилину, а тоді поступово вливайте молоко, помішуючи вінчиком, доки соус не загусне (3–4 хвилини).",
-    "Зніміть з вогню, вмішайте 3/4 тертого сиру, посоліть і поперчіть.",
-    "З'єднайте макарони із соусом, перекладіть у форму, посипте рештою сиру й запікайте 10 хвилин при 220°C із грилем до рум'яної скоринки."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "pasta"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Makaron",
+        "labelUk": "Макарони"
+      },
+      "textPl": "Ugotuj {i:pasta|makaron} al dente w osolonej wodzie i odcedź; najlepiej sprawdzą się kolanka lub świderki.",
+      "textUk": "Відваріть {i:pasta|макарони} до стану al dente в підсоленій воді й відкиньте на друшляк; найкраще підійдуть ріжки або спіральки.",
+      "cuePl": "makaron jest al dente, sprawdź czas na opakowaniu",
+      "cueUk": "макарони al dente, перевірте час на упаковці"
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "labelPl": "Zasmażka",
+        "labelUk": "Засмажка"
+      },
+      "textPl": "W garnku roztop {i:butter|masło}, wsyp {i:flour|mąkę} i smaż, mieszając.",
+      "textUk": "У каструлі розтопіть {i:butter|вершкове масло}, всипте {i:flour|борошно} і смажте, помішуючи."
+    },
+    {
+      "id": "s3",
+      "action": "whisk",
+      "heat": "medium",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Stopniowo wlewaj {i:milk|mleko}, mieszając trzepaczką.",
+      "textUk": "Поступово вливайте {i:milk|молоко}, помішуючи вінчиком.",
+      "cuePl": "sos jest gęsty i gładki",
+      "cueUk": "соус густий і гладкий"
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "hard_cheese",
+          "part": 0.75
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Zdejmij z ognia, wmieszaj 3/4 startego {i:hard_cheese|sera} i dopraw {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
+      "textUk": "Зніміть з вогню, вмішайте 3/4 тертого {i:hard_cheese|сиру} та приправте {i:salt|сіллю} й {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s5",
+      "action": "assemble",
+      "tools": [
+        "baking_dish"
+      ],
+      "uses": [
+        {
+          "key": "hard_cheese",
+          "part": 0.25
+        }
+      ],
+      "textPl": "Połącz makaron z sosem, przełóż do naczynia i posyp resztą startego {i:hard_cheese|sera}.",
+      "textUk": "З'єднайте макарони із соусом, перекладіть у форму й посипте рештою тертого {i:hard_cheese|сиру}."
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "oven": {
+        "celsius": 220,
+        "mode": "grill"
+      },
+      "tools": [
+        "baking_dish",
+        "oven"
+      ],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Zapiekanka",
+        "labelUk": "Запіканка"
+      },
+      "textPl": "Zapiekaj w rozgrzanym piekarniku z grillem.",
+      "textUk": "Запікайте в розігрітій духовці з грилем.",
+      "cuePl": "ser jest zrumieniony",
+      "cueUk": "сир підрум'янився"
+    }
   ]
 }

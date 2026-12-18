@@ -1,10 +1,22 @@
 {
   "id": "rec_oatmeal_banana",
+  "schema": 2,
   "titlePl": "Owsianka na mleku z bananem i miodem",
   "titleUk": "Вівсянка на молоці з бананом і медом",
   "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast"
+  ],
   "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "kids",
+    "few_ingredients"
+  ],
   "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_oatmeal_banana.webp",
   "ingredients": [
@@ -44,12 +56,63 @@
       "unitCode": "g"
     }
   ],
-  "stepsPl": [
-    "Zagotuj mleko, wsyp płatki owsiane i gotuj 5–7 minut na małym ogniu.",
-    "Dodaj odrobinę masła, pokrojonego banana i polej miodem."
-  ],
-  "stepsUk": [
-    "Доведіть молоко до кипіння, всипте вівсянку та варіть 5–7 хвилин.",
-    "Додайте масло, нарізаний банан і полийте медом."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        }
+      ],
+      "textPl": "Zagotuj {i:milk|mleko} w rondlu.",
+      "textUk": "Доведіть {i:milk|молоко} до кипіння в ковші.",
+      "cuePl": "mleko zaczyna się pienić",
+      "cueUk": "молоко починає здійматися піною"
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "oatmeal"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Owsianka",
+        "labelUk": "Вівсянка"
+      },
+      "textPl": "Wsyp {i:oatmeal|płatki owsiane} i gotuj na małym ogniu, mieszając.",
+      "textUk": "Всипте {i:oatmeal|вівсянку} й варіть на малому вогні, помішуючи.",
+      "cuePl": "owsianka jest gęsta i kremowa",
+      "cueUk": "каша густа й кремова"
+    },
+    {
+      "id": "s3",
+      "action": "assemble",
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "banana"
+        },
+        {
+          "key": "honey"
+        }
+      ],
+      "textPl": "Dodaj {i:butter|masło}, pokrojonego w plasterki {i:banana|banana} i polej {i:honey|miodem}.",
+      "textUk": "Додайте {i:butter|масло}, нарізаний кружальцями {i:banana|банан} і полийте {i:honey|медом}."
+    }
   ]
 }

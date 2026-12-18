@@ -1,10 +1,24 @@
 {
   "id": "rec_md_chickpea_bowl",
+  "schema": 2,
   "titlePl": "Śródziemnomorska miska z ciecierzycą, fetą, ogórkiem i cytryną",
   "titleUk": "Середземноморський боул із нутом, фетою, огірком і лимоном",
   "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "second_breakfast"
+  ],
   "cuisineId": "mediterranean",
+  "tags": [
+    "quick",
+    "no_cook",
+    "lunchbox",
+    "greek"
+  ],
   "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_md_chickpea_bowl.webp",
   "ingredients": [
@@ -48,31 +62,90 @@
       "namePl": "Cytryna",
       "nameUk": "Лимон",
       "quantity": 0.5,
-      "unitCode": "pcs"
+      "unitCode": "pcs",
+      "section": "dressing"
     },
     {
       "ingredientId": "oil",
       "namePl": "Olej",
       "nameUk": "Олія",
       "quantity": 20,
-      "unitCode": "ml"
+      "unitCode": "ml",
+      "section": "dressing"
     },
     {
       "ingredientId": "herbs",
       "namePl": "Zielenina",
       "nameUk": "Зелень",
       "quantity": 20,
-      "unitCode": "g"
+      "unitCode": "g",
+      "optional": true
     }
   ],
-  "stepsPl": [
-    "Opłucz ciecierzycę z puszki pod zimną wodą i dokładnie odsącz.",
-    "Pokrój ogórka i pomidory w kostkę, posiekaj świeżą natkę pietruszki.",
-    "Połącz wszystko w misce z oliwkami, pokruszoną fetą, oliwą i sokiem z cytryny."
-  ],
-  "stepsUk": [
-    "Промийте консервований нут холодною водою на ситі та дайте стекти.",
-    "Наріжте свіжий огірок і помідори кубиками, посічіть пучок петрушки.",
-    "Змішайте у великій мисці нут, овочі, оливки й розкришену фету та заправте олією і лимонним соком."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "drain",
+      "tools": [
+        "sieve"
+      ],
+      "textPl": "Opłucz ciecierzycę z puszki pod zimną wodą na sitku i dokładnie odsącz.",
+      "textUk": "Промийте консервований нут холодною водою на ситі та дайте рідині стекти."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój ogórka i pomidory w kostkę, a natkę pietruszki posiekaj.",
+      "textUk": "Наріжте огірок і помідори кубиками, а петрушку посічіть."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "chickpeas"
+        },
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "olives"
+        },
+        {
+          "key": "feta_cheese"
+        }
+      ],
+      "textPl": "Połącz w dużej misce {i:chickpeas|ciecierzycę}, {i:cucumber|ogórka}, {i:tomatoes|pomidory}, {i:olives|oliwki} i pokruszoną {i:feta_cheese|fetę}.",
+      "textUk": "Змішайте у великій мисці {i:chickpeas|нут}, {i:cucumber|огірок}, {i:tomatoes|помідори}, {i:olives|оливки} й розкришену {i:feta_cheese|фету}."
+    },
+    {
+      "id": "s4",
+      "action": "season",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Dodaj {i:oil|oliwę}, sok z {i:lemon|cytryny} i posiekaną {i:herbs|natkę pietruszki} i delikatnie wymieszaj.",
+      "textUk": "Заправте {i:oil|олією} та соком {i:lemon|лимона}, додайте посічену {i:herbs|петрушку} й обережно перемішайте."
+    }
   ]
 }

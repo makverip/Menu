@@ -1,10 +1,21 @@
 {
   "id": "rec_spaghetti_bolognese",
+  "schema": 2,
   "titlePl": "Spaghetti Bolognese domowe",
   "titleUk": "Спагеті Болоньєзе по-домашньому",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "italian",
+  "tags": [
+    "kids"
+  ],
   "timeMinutes": 30,
+  "activeMinutes": 30,
+  "difficulty": 2,
   "baseServings": 4,
   "imageUrl": "asset:///recipes/rec_spaghetti_bolognese.webp",
   "ingredients": [
@@ -58,14 +69,120 @@
       "unitCode": "ml"
     }
   ],
-  "stepsPl": [
-    "Podsmaż posiekaną cebulę i czosnek, dodaj mięso mielone i smaż 8 minut.",
-    "Wlej passatę pomidorową, dopraw solą i duś na małym ogniu 12 minut.",
-    "Wymieszaj z ugotowanym makaronem i posyp startym serem."
-  ],
-  "stepsUk": [
-    "Обсмажте цибулю й часник, додайте фарш і готуйте 8 хвилин.",
-    "Влийте томатну пасату, посоліть і тушкуйте 12 хвилин.",
-    "Подавайте з відвареними спагеті та тертим сиром."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Drobno posiekaj cebulę i czosnek.",
+      "textUk": "Дрібно наріжте цибулю й часник."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Podsmaż {i:onion|cebulę} i {i:garlic|czosnek} na {i:oil|oleju}.",
+      "textUk": "Обсмажте {i:onion|цибулю} й {i:garlic|часник} на {i:oil|олії}.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "minced_meat"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "labelPl": "Mięso",
+        "labelUk": "Фарш"
+      },
+      "textPl": "Dodaj {i:minced_meat|mięso mielone} i smaż, rozdzielając grudki.",
+      "textUk": "Додайте {i:minced_meat|фарш} і смажте, розбиваючи грудочки.",
+      "cuePl": "mięso jest zrumienione i rozdrobnione",
+      "cueUk": "фарш підрум'янений і розсипчастий"
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "tomato_passata"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wlej {i:tomato_passata|passatę pomidorową}, dopraw solą i duś na małym ogniu.",
+      "textUk": "Влийте {i:tomato_passata|томатну пасату}, посоліть і тушкуйте на малому вогні.",
+      "cuePl": "sos zgęstniał",
+      "cueUk": "соус загустів"
+    },
+    {
+      "id": "s5",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "pasta"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Makaron",
+        "labelUk": "Макарони"
+      },
+      "textPl": "Ugotuj {i:pasta|spaghetti} w osolonym wrzątku zgodnie z instrukcją na opakowaniu.",
+      "textUk": "Зваріть {i:pasta|спагеті} у підсоленому окропі за інструкцією на упаковці.",
+      "cuePl": "makaron jest al dente",
+      "cueUk": "макарони al dente"
+    },
+    {
+      "id": "s6",
+      "action": "assemble",
+      "uses": [
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "textPl": "Wymieszaj makaron z sosem i posyp {i:hard_cheese|startym serem}.",
+      "textUk": "Змішайте макарони з соусом і посипте {i:hard_cheese|тертим сиром}."
+    }
   ]
 }

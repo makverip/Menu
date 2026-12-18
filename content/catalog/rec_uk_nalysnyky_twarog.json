@@ -1,10 +1,21 @@
 {
   "id": "rec_uk_nalysnyky_twarog",
+  "schema": 2,
   "titlePl": "Zapiekane naleśniki ze słodkim twarogiem i masłem",
   "titleUk": "Налисники з солодким сиром, запечені у вершковому маслі",
   "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
   "cuisineId": "ukrainian",
+  "tags": [
+    "kids"
+  ],
   "timeMinutes": 35,
+  "activeMinutes": 30,
+  "difficulty": 2,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_uk_nalysnyky_twarog.webp",
   "ingredients": [
@@ -13,14 +24,16 @@
       "namePl": "Mąka pszenna",
       "nameUk": "Борошно",
       "quantity": 180,
-      "unitCode": "g"
+      "unitCode": "g",
+      "section": "dough"
     },
     {
       "ingredientId": "milk",
       "namePl": "Mleko",
       "nameUk": "Молоко",
       "quantity": 350,
-      "unitCode": "ml"
+      "unitCode": "ml",
+      "section": "dough"
     },
     {
       "ingredientId": "eggs",
@@ -34,7 +47,8 @@
       "namePl": "Twaróg",
       "nameUk": "Сир кисломолочний",
       "quantity": 350,
-      "unitCode": "g"
+      "unitCode": "g",
+      "section": "filling"
     },
     {
       "ingredientId": "sugar",
@@ -58,18 +72,114 @@
       "unitCode": "g"
     }
   ],
-  "stepsPl": [
-    "Zmiksuj 2 jajka z mlekiem, mąką i łyżeczką cukru na gładkie, rzadkie ciasto naleśnikowe.",
-    "Usmaż cienkie naleśniki na rozgrzanej patelni po 45 sekund z każdej strony.",
-    "Rozgnieć twaróg widelcem z pozostałym jajkiem, resztą cukru i łyżką śmietany na kremowe nadzienie.",
-    "Nałóż porcję twarogu na każdy naleśnik, zwiń w ciasne ruloniki lub koperty.",
-    "Podsmaż naleśniki na roztopionym maśle na małym ogniu pod przykryciem przez 6 minut i podawaj ze śmietaną."
-  ],
-  "stepsUk": [
-    "Збийте 2 яйця з молоком, борошном і чайною ложкою цукру до однорідного рідкого тіста без грудочок.",
-    "Випікайте тонкі млинці на добре розігрітій сковороді по 45 секунд із кожного боку.",
-    "Розітріть кисломолочний сир із третім яйцем, рештою цукру та ложкою сметани до ніжної кремової маси.",
-    "Викладіть сирну начинку на край кожного млинця і щільно загорніть трубочками або конвертиками.",
-    "Протушкуйте налисники на вершковому маслі під кришкою на слабкому вогні 6 хвилин і подавайте зі сметаною."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "eggs",
+          "part": 0.667
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "sugar",
+          "part": 0.1111
+        }
+      ],
+      "textPl": "Zmiksuj {i:eggs|jajka} z {i:milk|mlekiem}, {i:flour|mąką} i łyżeczką {i:sugar|cukru} na gładkie, rzadkie ciasto naleśnikowe.",
+      "textUk": "Збийте {i:eggs|яйця} з {i:milk|молоком}, {i:flour|борошном} і чайною ложкою {i:sugar|цукру} до однорідного рідкого тіста без грудочок.",
+      "cuePl": "ciasto jest rzadkie i bez grudek",
+      "cueUk": "тісто рідке й без грудочок"
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 45,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "textPl": "Usmaż cienkie naleśniki na rozgrzanej patelni, każdą stronę do lekkiego zrumienienia.",
+      "textUk": "Випікайте тонкі млинці на добре розігрітій сковороді, кожен бік до легкого рум'янцю."
+    },
+    {
+      "id": "s3",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "twarog"
+        },
+        {
+          "key": "eggs",
+          "part": 0.333
+        },
+        {
+          "key": "sugar",
+          "part": 0.8889
+        },
+        {
+          "key": "sour_cream",
+          "part": 0.25
+        }
+      ],
+      "textPl": "Rozgnieć {i:twarog|twaróg} widelcem z pozostałym {i:eggs|jajkiem}, resztą {i:sugar|cukru} i łyżką {i:sour_cream|śmietany} na kremowe nadzienie.",
+      "textUk": "Розітріть {i:twarog|кисломолочний сир} із третім {i:eggs|яйцем}, рештою {i:sugar|цукру} та ложкою {i:sour_cream|сметани} до ніжної кремової маси."
+    },
+    {
+      "id": "s4",
+      "action": "roll",
+      "textPl": "Nałóż porcję twarogu na każdy naleśnik i zwiń w ciasne ruloniki lub koperty.",
+      "textUk": "Викладіть сирну начинку на кожен млинець і щільно загорніть трубочками або конвертиками."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "labelPl": "Naleśniki",
+        "labelUk": "Налисники"
+      },
+      "textPl": "Podsmaż naleśniki na roztopionym {i:butter|maśle} na małym ogniu pod przykryciem.",
+      "textUk": "Протушкуйте налисники на розтопленому {i:butter|вершковому маслі} під кришкою на слабкому вогні.",
+      "cuePl": "naleśniki są ciepłe i lekko zarumienione",
+      "cueUk": "налисники гарячі й злегка підрум'янені"
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream",
+          "part": 0.75
+        }
+      ],
+      "textPl": "Podawaj ze {i:sour_cream|śmietaną}.",
+      "textUk": "Подавайте зі {i:sour_cream|сметаною}."
+    }
   ]
 }

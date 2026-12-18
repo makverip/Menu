@@ -11,6 +11,7 @@ import {
   renderStepText,
   tokenProblems,
   tokenSignature,
+  unitLabel,
   withGeneratedFields,
 } from '../lib/recipe-render.js';
 import { CATEGORIES, validateRecipeFields, validateRecipeV2Full } from '../lib/recipe-validate.js';
@@ -62,8 +63,8 @@ test('quantities are formatted like the app (KitchenEngine.formatQty)', () => {
   assert.equal(formatQuantity(2, 'pcs', 'uk'), '2 шт');
   assert.equal(formatQuantity(1500, 'ml', 'pl'), '1,5 l');
   assert.equal(formatQuantity(1000, 'g', 'uk'), '1 кг');
-  assert.equal(formatQuantity(0.25, 'tsp', 'pl'), '0,25 łyżeczka');
-  assert.equal(formatQuantity(2, 'clove', 'pl'), '2 ząbek');
+  assert.equal(formatQuantity(0.25, 'tsp', 'pl'), '0,25 łyżeczki');
+  assert.equal(formatQuantity(2, 'clove', 'pl'), '2 ząbki');
 });
 
 test('step text renders with base quantities, parts, forms and to-taste ingredients', () => {
@@ -189,4 +190,46 @@ test('build-catalog --validate checks files without touching the asset', () => {
   const missing = run('--only', 'no_such_recipe');
   assert.equal(missing.status, 1);
   assert.match(missing.stdout, /no such recipe file/);
+});
+
+test('sandwiches take their old category from mealTimes', () => {
+  assert.equal(categoryForCourse('sandwich', vocab, ['breakfast', 'second_breakfast']), 'breakfast');
+  assert.equal(categoryForCourse('sandwich', vocab, ['lunch', 'dinner']), 'lunch');
+  assert.equal(categoryForCourse('sandwich', vocab, ['dinner', 'snack']), 'snack');
+  assert.equal(categoryForCourse('sandwich', vocab, ['dinner']), 'lunch');
+  assert.equal(categoryForCourse('sandwich', vocab, []), 'breakfast');
+  assert.equal(categoryForCourse('main', vocab, ['breakfast']), 'lunch');
+});
+
+test('Polish counted units agree with the number; Ukrainian abbreviations stay', () => {
+  assert.equal(unitLabel('tbsp', 1, 'pl'), 'łyżka');
+  assert.equal(unitLabel('tbsp', 1.5, 'pl'), 'łyżki');
+  assert.equal(unitLabel('tbsp', 3, 'pl'), 'łyżki');
+  assert.equal(unitLabel('tbsp', 5, 'pl'), 'łyżek');
+  assert.equal(unitLabel('tbsp', 12, 'pl'), 'łyżek');
+  assert.equal(unitLabel('tbsp', 22, 'pl'), 'łyżki');
+  assert.equal(unitLabel('slice', 4, 'pl'), 'kromki');
+  assert.equal(unitLabel('clove', 5, 'pl'), 'ząbków');
+  assert.equal(unitLabel('clove', 2, 'uk'), 'зубч.');
+  assert.equal(formatQuantity(2, 'tsp', 'pl'), '2 łyżeczki');
+  assert.equal(formatQuantity(1500, 'ml', 'pl'), '1,5 l');
+});
+
+test('legacy text: odd durations read as minutes and seconds, no double brackets', () => {
+  const recipe = {
+    baseServings: 2,
+    ingredients: [{ ingredientId: 'garlic', namePl: 'Czosnek', nameUk: 'Часник', quantity: 1, unitCode: 'clove' }],
+  };
+  const step = {
+    id: 's1',
+    action: 'saute',
+    textPl: 'Podsmaż {i:garlic|czosnek}.',
+    textUk: 'Обсмажте {i:garlic|часник}.',
+    uses: [{ key: 'garlic' }],
+    timer: { minSec: 390 },
+  };
+  assert.equal(legacyStepText(step, recipe, 'pl'), 'Podsmaż czosnek (1 ząbek) – 6 min 30 s.');
+  assert.equal(legacyStepText(step, recipe, 'uk'), 'Обсмажте часник (1 зубч.) – 6 хв 30 с.');
+  const plain = { ...step, textPl: 'Smaż.', textUk: 'Смажте.', uses: [], timer: { minSec: 90, maxSec: 120 } };
+  assert.equal(legacyStepText(plain, recipe, 'pl'), 'Smaż (1 min 30 s – 2 min).');
 });

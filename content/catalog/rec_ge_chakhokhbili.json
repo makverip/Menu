@@ -1,10 +1,18 @@
 {
   "id": "rec_ge_chakhokhbili",
+  "schema": 2,
   "titlePl": "Czachochbili — kurczak duszony w pomidorach z cebulą i ziołami",
   "titleUk": "Чахохбілі (тушкована курка з томатами, цибулею та зеленню)",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "georgian",
   "timeMinutes": 40,
+  "activeMinutes": 30,
+  "difficulty": 2,
   "baseServings": 4,
   "imageUrl": "asset:///recipes/rec_ge_chakhokhbili.webp",
   "ingredients": [
@@ -58,16 +66,107 @@
       "unitCode": "g"
     }
   ],
-  "stepsPl": [
-    "Obsmaż kawałki kurczaka w głębokiej patelni przez 7 minut na złoty kolor i dodaj masło.",
-    "Wsyp pokrojoną w piórka cebulę oraz paski papryki, duś razem z mięsem przez 8 minut na średnim ogniu.",
-    "Wlej krojone pomidory z puszki, posól i duś pod przykryciem na małym ogniu przez 18 minut.",
-    "Zdejmij z ognia, wmieszaj przeciśnięty czosnek i dużą garść posiekanej świeżej zieleniny; odstaw pod przykryciem na 3 minuty."
-  ],
-  "stepsUk": [
-    "Обсмажте шматочки курки у глибокій пательні протягом 7 хвилин до рум'яності й додайте вершкове масло.",
-    "Всипте нарізану півкільцями цибулю та смужки солодкого перцю, готуйте разом із куркою 8 хвилин на середньому вогні.",
-    "Додайте томати у власному соку, посоліть і тушкуйте під кришкою на малому вогні 18 хвилин.",
-    "Вимкніть вогонь, вмішайте подрібнений часник і щедру жменю свіжої зелені та дайте настоятися 3 хвилини."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój kurczaka na kawałki, cebulę w piórka, a paprykę w paski.",
+      "textUk": "Наріжте курку шматочками, цибулю півкільцями, а перець смужками."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 420,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Obsmaż kawałki {i:chicken_fillet|kurczaka} w głębokiej patelni na złoty kolor i dodaj {i:butter|masło}.",
+      "textUk": "Обсмажте шматочки {i:chicken_fillet|курки} у глибокій пательні до рум'яності й додайте {i:butter|вершкове масло}.",
+      "cuePl": "kurczak jest złoty",
+      "cueUk": "курка золотиста"
+    },
+    {
+      "id": "s3",
+      "action": "stew",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "bell_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Wsyp {i:onion|cebulę} i {i:bell_pepper|paprykę} i duś razem z mięsem.",
+      "textUk": "Всипте {i:onion|цибулю} та {i:bell_pepper|солодкий перець} і готуйте разом із куркою."
+    },
+    {
+      "id": "s4",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "canned_tomatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 1080,
+        "labelPl": "Czachochbili",
+        "labelUk": "Чахохбілі"
+      },
+      "textPl": "Wlej {i:canned_tomatoes|pomidory} z puszki, posól i duś pod przykryciem na małym ogniu.",
+      "textUk": "Додайте {i:canned_tomatoes|томати} у власному соку, посоліть і тушкуйте під кришкою на малому вогні.",
+      "cuePl": "kurczak jest miękki, a sos zgęstniał",
+      "cueUk": "курка м'яка, а соус загустів"
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Настоювання"
+      },
+      "textPl": "Zdejmij z ognia, wmieszaj przeciśnięty {i:garlic|czosnek} i dużą garść posiekanej świeżej {i:herbs|zieleniny}; odstaw pod przykryciem.",
+      "textUk": "Вимкніть вогонь, вмішайте подрібнений {i:garlic|часник} і щедру жменю свіжої {i:herbs|зелені} та дайте настоятися під кришкою."
+    }
   ]
 }

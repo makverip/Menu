@@ -1,10 +1,21 @@
 {
   "id": "rec_placki_ziemniaczane",
+  "schema": 2,
   "titlePl": "Chrupiące placki ziemniaczane ze śmietaną",
   "titleUk": "Хрусткі деруни зі сметаною",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "ukrainian",
+  "tags": [
+    "budget"
+  ],
   "timeMinutes": 25,
+  "activeMinutes": 25,
+  "difficulty": 2,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_placki_ziemniaczane.webp",
   "ingredients": [
@@ -51,14 +62,80 @@
       "unitCode": "g"
     }
   ],
-  "stepsPl": [
-    "Zetrzyj ziemniaki i cebulę na drobnej tarce, odciśnij nadmiar soku.",
-    "Wymieszaj z jajkiem, mąką oraz szczyptą soli.",
-    "Smaż cienkie placki na rozgrzanym oleju na złoty, chrupiący kolor."
-  ],
-  "stepsUk": [
-    "Натріть картоплю та цибулю на дрібній тертці, злийте зайву рідину.",
-    "Додайте яйце, борошно і дрібку солі.",
-    "Смажте деруни на розігрітій олії до золотистої хрусткої скоринки."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Zetrzyj {i:potatoes|ziemniaki} i {i:onion|cebulę} na drobnej tarce.",
+      "textUk": "Натріть {i:potatoes|картоплю} та {i:onion|цибулю} на дрібній тертці."
+    },
+    {
+      "id": "s2",
+      "action": "prep",
+      "tools": [
+        "sieve"
+      ],
+      "textPl": "Odciśnij nadmiar soku z masy ziemniaczanej.",
+      "textUk": "Відіжміть зайвий сік із картопляної маси.",
+      "cuePl": "masa jest wilgotna, ale nie mokra",
+      "cueUk": "маса волога, але не мокра"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Wymieszaj masę z {i:eggs|jajkiem}, {i:flour|mąką} oraz szczyptą soli.",
+      "textUk": "Додайте {i:eggs|яйце}, {i:flour|борошно} і дрібку солі та перемішайте."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Smaż cienkie placki na rozgrzanym {i:oil|oleju}, każdą stronę na złoty, chrupiący kolor.",
+      "textUk": "Смажте тонкі деруни на розігрітій {i:oil|олії}, кожен бік до золотистої хрусткої скоринки.",
+      "cuePl": "placki są złote i chrupiące",
+      "cueUk": "деруни золотисті й хрусткі"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Podawaj placki ze {i:sour_cream|śmietaną}.",
+      "textUk": "Подавайте деруни зі {i:sour_cream|сметаною}."
+    }
   ]
 }

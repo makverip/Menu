@@ -1,10 +1,18 @@
 {
   "id": "rec_pl_schabowy",
+  "schema": 2,
   "titlePl": "Klasyczny kotlet schabowy z ziemniakami z koperkiem",
   "titleUk": "Класичний польський схабовий із молодою картоплею та кропом",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "polish",
   "timeMinutes": 30,
+  "activeMinutes": 25,
+  "difficulty": 2,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_pl_schabowy.webp",
   "ingredients": [
@@ -65,18 +73,106 @@
       "unitCode": "ml"
     }
   ],
-  "stepsPl": [
-    "Obierz ziemniaki i ugotuj w osolonej wodzie do miękkości (ok. 20 minut).",
-    "Pokrój schab na 3 plastry i cienko rozbij tłuczkiem przez folię, oprósz solą oraz czarnym pieprzem.",
-    "Obtocz każdy kotlet kolejno w mące, roztrzepanym jajku i bułce tartej.",
-    "Smaż na dobrze rozgrzanym oleju na średnim ogniu po 3–4 minuty z każdej strony na chrupiący złoty kolor.",
-    "Odcedź ziemniaki, okrasz masłem oraz posiekanym koperkiem i podawaj z gorącym schabowym."
-  ],
-  "stepsUk": [
-    "Очистіть картоплю та поставте варитися у підсоленій воді до м'якості (близько 20 хвилин).",
-    "Наріжте свинячий биток на 3 скибки, тонко відбийте через плівку та приправте сіллю й перцем.",
-    "Послідовно запаніруйте кожну відбивну в борошні, збитому яйці та панірувальних сухарях.",
-    "Смажте на добре розігрітій олії на середньому вогні по 3–4 хвилини з кожного боку до хрусткої золотистої скоринки.",
-    "Злийте воду з картоплі, додайте вершкове масло й посічений кріп та подавайте гарячою зі схабовим."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "potatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Obierz {i:potatoes|ziemniaki}, włóż do garnka z osoloną wodą i ugotuj do miękkości.",
+      "textUk": "Очистіть {i:potatoes|картоплю}, покладіть у підсолену воду й варіть до м'якості.",
+      "cuePl": "widelec wchodzi bez oporu",
+      "cueUk": "виделка входить без зусиль"
+    },
+    {
+      "id": "s2",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "pork_loin"
+        }
+      ],
+      "textPl": "Pokrój {i:pork_loin|schab} na 3 plastry, cienko rozbij tłuczkiem przez folię i oprósz solą oraz czarnym pieprzem.",
+      "textUk": "Наріжте {i:pork_loin|свинячий биток} на 3 скибки, тонко відбийте через плівку та приправте сіллю й чорним перцем."
+    },
+    {
+      "id": "s3",
+      "action": "coat",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "textPl": "Obtocz każdy kotlet kolejno w {i:flour|mące}, roztrzepanym {i:eggs|jajku} i {i:breadcrumbs|bułce tartej}.",
+      "textUk": "Послідовно запаніруйте кожну відбивну в {i:flour|борошні}, збитому {i:eggs|яйці} та {i:breadcrumbs|панірувальних сухарях}."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "textPl": "Smaż kotlety na dobrze rozgrzanym {i:oil|oleju} na średnim ogniu, każdą stronę na chrupiący, złoty kolor.",
+      "textUk": "Смажте відбивні на добре розігрітій {i:oil|олії} на середньому вогні, кожен бік до хрусткої золотистої скоринки.",
+      "cuePl": "panierka jest chrupiąca i złota",
+      "cueUk": "паніровка хрустка й золотиста"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Odcedź ziemniaki, okrasz {i:butter|masłem} i posiekanym {i:herbs|koperkiem} i podawaj z gorącym schabowym.",
+      "textUk": "Злийте воду з картоплі, додайте {i:butter|вершкове масло} та посічений {i:herbs|кріп} і подавайте гарячою зі схабовим."
+    }
   ]
 }

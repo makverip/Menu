@@ -1,10 +1,21 @@
 {
   "id": "rec_hc_fish_mash",
+  "schema": 2,
   "titlePl": "Ryba w panierce z puree ziemniaczanym",
   "titleUk": "Риба в паніровці з картопляним пюре",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "home_classic",
+  "tags": [
+    "kids"
+  ],
   "timeMinutes": 35,
+  "activeMinutes": 30,
+  "difficulty": 2,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_hc_fish_mash.jpg",
   "ingredients": [
@@ -69,21 +80,118 @@
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 6,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Obierz ziemniaki i ugotuj w osolonej wodzie do miękkości (ok. 20 minut).",
-    "Filet rybny (np. dorsz lub mintaj) pokrój na porcje, osusz i posól.",
-    "Obtocz kawałki ryby kolejno w mące, roztrzepanym jajku i bułce tartej.",
-    "Smaż na rozgrzanym oleju po 3–4 minuty z każdej strony na złoto.",
-    "Odcedź ziemniaki, utłucz z masłem i ciepłym mlekiem na gładkie puree; podawaj z rybą."
-  ],
-  "stepsUk": [
-    "Почистіть картоплю й відваріть у підсоленій воді до м'якості (близько 20 хвилин).",
-    "Рибне філе (наприклад, тріску чи минтай) наріжте порціями, обсушіть і посоліть.",
-    "Обваляйте шматочки риби послідовно в борошні, збитому яйці та сухарях.",
-    "Смажте на розігрітій олії по 3–4 хвилини з кожного боку до золотистого кольору.",
-    "Злийте воду з картоплі, розімніть із вершковим маслом і теплим молоком у ніжне пюре; подавайте з рибою."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "potatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Obierz {i:potatoes|ziemniaki} i ugotuj w osolonej wodzie do miękkości.",
+      "textUk": "Почистіть {i:potatoes|картоплю} й відваріть у підсоленій воді до м'якості.",
+      "cuePl": "ziemniaki są miękkie po nakłuciu widelcem",
+      "cueUk": "картопля м'яка, коли проколоти виделкою"
+    },
+    {
+      "id": "s2",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "salmon_fish"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Pokrój {i:salmon_fish|filet rybny}, np. dorsz lub mintaj, na porcje, osusz i dopraw {i:salt|solą}.",
+      "textUk": "Наріжте {i:salmon_fish|рибне філе}, наприклад тріску чи минтай, порціями, обсушіть і приправте {i:salt|сіллю}."
+    },
+    {
+      "id": "s3",
+      "action": "coat",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "textPl": "Obtocz kawałki ryby kolejno w {i:flour|mące}, roztrzepanym {i:eggs|jajku} i {i:breadcrumbs|bułce tartej}.",
+      "textUk": "Обваляйте шматочки риби послідовно в {i:flour|борошні}, збитому {i:eggs|яйці} та {i:breadcrumbs|сухарях}."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Ryba",
+        "labelUk": "Риба"
+      },
+      "textPl": "Smaż rybę na rozgrzanym {i:oil|oleju}, odwracając w połowie czasu.",
+      "textUk": "Смажте рибу на розігрітій {i:oil|олії}, перевернувши на півдорозі.",
+      "cuePl": "panierka jest złota",
+      "cueUk": "паніровка золотиста"
+    },
+    {
+      "id": "s5",
+      "action": "mash",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "milk"
+        }
+      ],
+      "textPl": "Odcedź ziemniaki, utłucz z {i:butter|masłem} i ciepłym {i:milk|mlekiem} na gładkie puree i podawaj z rybą.",
+      "textUk": "Злийте воду з картоплі, розімніть із {i:butter|вершковим маслом} і теплим {i:milk|молоком} у ніжне пюре й подавайте з рибою.",
+      "cuePl": "puree jest gładkie, bez grudek",
+      "cueUk": "пюре гладке, без грудочок"
+    }
   ]
 }

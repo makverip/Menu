@@ -1,10 +1,19 @@
 {
   "id": "rec_as_wok_noodles",
+  "schema": 2,
   "titlePl": "Makaron Wok z kurczakiem, papryką i imbirem",
   "titleUk": "Локшина Wok із куркою, солодким перцем та імбиром",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "asian",
+  "tags": [],
   "timeMinutes": 20,
+  "activeMinutes": 20,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_as_wok_noodles.webp",
   "ingredients": [
@@ -62,7 +71,8 @@
       "namePl": "Sezam",
       "nameUk": "Кунжут",
       "quantity": 10,
-      "unitCode": "g"
+      "unitCode": "g",
+      "optional": true
     },
     {
       "ingredientId": "oil",
@@ -72,16 +82,127 @@
       "unitCode": "ml"
     }
   ],
-  "stepsPl": [
-    "Przygotuj makaron ryżowy lub udon zgodnie z instrukcją na opakowaniu (ok. 4–5 minut) i przepłucz zimną wodą.",
-    "Pokrój kurczaka, paprykę oraz marchewkę w cienkie paski.",
-    "Rozgrzej mocno olej na dużej patelni, smaż mięso przez 4 minuty, dodaj warzywa, starty imbir i czosnek i smaż kolejne 3 minuty.",
-    "Wrzuć makaron, wlej sos sojowy z 2 łyżkami wody, wymieszaj na dużym ogniu przez minutę i posyp sezamem."
-  ],
-  "stepsUk": [
-    "Запарте або відваріть рисову локшину чи удон за інструкцією (4–5 хвилин) і сполосніть холодною водою.",
-    "Наріжте куряче філе, солодкий перець і моркву тонкою соломкою.",
-    "Добре розжарте олію у великій пательні, обсмажте курку 4 хвилини, додайте овочі, тертий імбир і часник та смажте ще 3 хвилини.",
-    "Додайте локшину, влийте соєвий соус із 2 ложками води, перемішайте на сильному вогні 1 хвилину й посипте кунжутом."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "rice_noodles"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Makaron",
+        "labelUk": "Локшина"
+      },
+      "textPl": "Przygotuj {i:rice_noodles|makaron ryżowy lub udon} zgodnie z instrukcją na opakowaniu i przepłucz zimną wodą.",
+      "textUk": "Запарте або відваріть {i:rice_noodles|рисову локшину чи удон} за інструкцією на пакованні й сполосніть холодною водою.",
+      "cuePl": "makaron jest miękki",
+      "cueUk": "локшина м'яка"
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s1"
+      ],
+      "textPl": "Pokrój kurczaka, paprykę i marchewkę w cienkie paski.",
+      "textUk": "Наріжте куряче філе, солодкий перець і моркву тонкою соломкою."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "wok"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "chicken_fillet"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Mocno rozgrzej {i:oil|olej} na dużej patelni i smaż {i:chicken_fillet|kurczaka}.",
+      "textUk": "Добре розжарте {i:oil|олію} у великій пательні та обсмажуйте {i:chicken_fillet|курку}.",
+      "cuePl": "mięso jest ścięte i złote",
+      "cueUk": "м'ясо схопилося й золотисте"
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "wok"
+      ],
+      "uses": [
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "ginger"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Dodaj {i:bell_pepper|paprykę}, {i:carrot|marchewkę}, starty {i:ginger|imbir} i {i:garlic|czosnek} i smaż dalej.",
+      "textUk": "Додайте {i:bell_pepper|солодкий перець}, {i:carrot|моркву}, тертий {i:ginger|імбир} і {i:garlic|часник} та смажте далі."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "wok"
+      ],
+      "uses": [
+        {
+          "key": "soy_sauce"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "labelPl": "Wok",
+        "labelUk": "Вок"
+      },
+      "textPl": "Wrzuć makaron, wlej {i:soy_sauce|sos sojowy} z 2 łyżkami wody i wymieszaj na dużym ogniu.",
+      "textUk": "Додайте локшину, влийте {i:soy_sauce|соєвий соус} із 2 ложками води й перемішайте на сильному вогні."
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sesame"
+        }
+      ],
+      "textPl": "Posyp {i:sesame|sezamem} i podawaj.",
+      "textUk": "Посипте {i:sesame|кунжутом} і подавайте."
+    }
   ]
 }

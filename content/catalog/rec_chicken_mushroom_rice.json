@@ -1,10 +1,18 @@
 {
   "id": "rec_chicken_mushroom_rice",
+  "schema": 2,
   "titlePl": "Kurczak z pieczarkami w sosie śmietanowym",
   "titleUk": "Курка з грибами у сметанному соусі",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "home_classic",
   "timeMinutes": 30,
+  "activeMinutes": 20,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_chicken_mushroom_rice.webp",
   "isFavorite": true,
@@ -52,16 +60,112 @@
       "unitCode": "ml"
     }
   ],
-  "stepsPl": [
-    "Ugotuj ryż w osolonej wodzie na sypko (ok. 15 minut).",
-    "Pokrój pierś z kurczaka i cebulę w kostkę, podsmaż na rozgrzanym oleju przez 6 minut.",
-    "Dodaj pokrojone w plasterki pieczarki i smaż, aż odparuje woda.",
-    "Wlej śmietanę, zmniejsz ogień i duś pod przykryciem przez 5 minut. Podawaj z ciepłym ryżem."
-  ],
-  "stepsUk": [
-    "Відваріть рис у підсоленій воді до готовності (близько 15 хвилин).",
-    "Наріжте куряче філе й цибулю кубиками, обсмажте на розігрітій олії 6 хвилин.",
-    "Додайте нарізані пластинками печериці та готуйте до випаровування вологи.",
-    "Додайте сметану, зменшіть вогонь і тушкуйте під кришкою 5 хвилин. Подавайте з рисом."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "textPl": "Wsyp {i:rice|ryż} do osolonego wrzątku i ugotuj na sypko.",
+      "textUk": "Всипте {i:rice|рис} у киплячу підсолену воду й зваріть до розсипчастості.",
+      "cuePl": "ziarna są miękkie, ale sypkie",
+      "cueUk": "зерна м'які, але розсипчасті"
+    },
+    {
+      "id": "s2",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s1"
+      ],
+      "textPl": "Pokrój pierś z kurczaka i cebulę w kostkę.",
+      "textUk": "Наріжте куряче філе й цибулю кубиками."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i podsmaż na nim {i:chicken_fillet|kurczaka} z {i:onion|cebulą}.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й обсмажте на ній {i:chicken_fillet|курку} з {i:onion|цибулею}.",
+      "cuePl": "mięso jest białe i lekko zrumienione",
+      "cueUk": "м'ясо біле й злегка підрум'янене"
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "mushrooms"
+        }
+      ],
+      "textPl": "Dodaj {i:mushrooms|pieczarki} pokrojone w plasterki i smaż, aż odparuje woda.",
+      "textUk": "Додайте {i:mushrooms|печериці}, нарізані пластинками, і смажте до випаровування вологи."
+    },
+    {
+      "id": "s5",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wlej {i:sour_cream|śmietanę}, zmniejsz ogień i duś pod przykryciem.",
+      "textUk": "Влийте {i:sour_cream|сметану}, зменшіть вогонь і тушкуйте під кришкою.",
+      "cuePl": "sos jest gładki i lekko zgęstniał",
+      "cueUk": "соус однорідний і трохи загустів"
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "textPl": "Podawaj z ciepłym ryżem.",
+      "textUk": "Подавайте з теплим рисом."
+    }
   ]
 }

@@ -1,10 +1,21 @@
 {
   "id": "rec_golabki",
+  "schema": 2,
   "titlePl": "Gołąbki domowe w sosie pomidorowym",
   "titleUk": "Голубці домашні у томатному соусі",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "ukrainian",
+  "tags": [
+    "freezer_friendly"
+  ],
   "timeMinutes": 55,
+  "activeMinutes": 35,
+  "difficulty": 2,
   "baseServings": 4,
   "imageUrl": "asset:///recipes/rec_golabki.webp",
   "ingredients": [
@@ -44,14 +55,110 @@
       "unitCode": "g"
     }
   ],
-  "stepsPl": [
-    "Sparz liście kapusty we wrzątku, ugotuj ryż do półmiękkości.",
-    "Wymieszaj mięso mielone z ryżem i podsmażoną cebulą, zawiń w liście kapusty.",
-    "Zalej passatą pomidorową i duś na małym ogniu pod przykryciem przez 35 minut."
-  ],
-  "stepsUk": [
-    "Пропарте листя капусти в окропі, відваріть рис до напівготовності.",
-    "Змішайте фарш із рисом і цибулею, загорніть голубці.",
-    "Залийте томатною пасатою та тушкуйте під кришкою 35 хвилин."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "blanch",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "cabbage"
+        }
+      ],
+      "textPl": "Wytnij głąb i sparz liście {i:cabbage|kapusty} we wrzątku.",
+      "textUk": "Виріжте качан і пропарте листя {i:cabbage|капусти} в окропі.",
+      "cuePl": "liście są elastyczne i dają się zwijać",
+      "cueUk": "листя еластичне й добре згортається"
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "textPl": "Ugotuj {i:rice|ryż} do półmiękkości.",
+      "textUk": "Відваріть {i:rice|рис} до напівготовності.",
+      "cuePl": "ziarna są jeszcze twarde w środku",
+      "cueUk": "зерна всередині ще тверді"
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Podsmaż drobno posiekaną {i:onion|cebulę} na patelni.",
+      "textUk": "Підсмажте дрібно нарізану {i:onion|цибулю} на сковороді.",
+      "cuePl": "cebula jest złota",
+      "cueUk": "цибуля золотиста"
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "minced_meat"
+        }
+      ],
+      "textPl": "Wymieszaj {i:minced_meat|mięso mielone} z ryżem i podsmażoną cebulą.",
+      "textUk": "Змішайте {i:minced_meat|фарш} із рисом і підсмаженою цибулею."
+    },
+    {
+      "id": "s5",
+      "action": "shape",
+      "textPl": "Zawiń porcje farszu w liście kapusty.",
+      "textUk": "Загорніть порції начинки в листя капусти.",
+      "cuePl": "gołąbki są szczelnie zawinięte",
+      "cueUk": "голубці щільно загорнуті"
+    },
+    {
+      "id": "s6",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "tomato_passata"
+        }
+      ],
+      "timer": {
+        "minSec": 2100,
+        "labelPl": "Gołąbki",
+        "labelUk": "Голубці"
+      },
+      "textPl": "Ułóż gołąbki ciasno w garnku, zalej {i:tomato_passata|passatą pomidorową} i duś na małym ogniu pod przykryciem.",
+      "textUk": "Щільно викладіть голубці в каструлю, залийте {i:tomato_passata|томатною пасатою} й тушкуйте під кришкою на малому вогні.",
+      "cuePl": "kapusta jest miękka, a farsz ugotowany",
+      "cueUk": "капуста м'яка, начинка готова"
+    }
   ]
 }

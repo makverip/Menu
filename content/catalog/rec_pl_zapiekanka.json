@@ -1,10 +1,22 @@
 {
   "id": "rec_pl_zapiekanka",
+  "schema": 2,
   "titlePl": "Chrupiąca polska zapiekanka z pieczarkami i serem",
   "titleUk": "Хрустка польська запіканка з печерицями та сиром",
-  "categoryId": "snack",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
   "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "kids"
+  ],
   "timeMinutes": 18,
+  "activeMinutes": 15,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_pl_zapiekanka.webp",
   "ingredients": [
@@ -58,16 +70,105 @@
       "unitCode": "g"
     }
   ],
-  "stepsPl": [
-    "Rozgrzej piekarnik do 200°C. Drobno posiekaj pieczarki oraz cebulę i smaż na maśle przez 7 minut, aż odparuje cała woda; dopraw solą i pieprzem.",
-    "Przekrój podłużne bułki wzdłuż na pół, nałóż gorący farsz pieczarkowy i obficie posyp startym serem żółtym.",
-    "Zapiekaj przez 7–8 minut, aż pieczywo stanie się chrupiące, a ser całkowicie się roztopi.",
-    "Polej zygzakiem ketchupu i posyp posiekanym szczypiorkiem."
-  ],
-  "stepsUk": [
-    "Розігрійте духовку до 200°C. Дрібно наріжте печериці та цибулю й обсмажте на вершковому маслі 7 хвилин до випаровування вологи; посоліть і поперчіть.",
-    "Розріжте булочки (або багет) уздовж навпіл, викладіть грибну начинку та щедро засипте тертим твердим сиром.",
-    "Запікайте 7–8 хвилин, поки хліб не стане хрустким, а сир не розплавиться.",
-    "Прикрасьте сіточкою з кетчупу та дрібно нарізаною зеленою цибулею."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "oven": {
+        "celsius": 200
+      },
+      "textPl": "Rozgrzej piekarnik do 200°C.",
+      "textUk": "Розігрійте духовку до 200°C."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Drobno posiekaj pieczarki oraz cebulę.",
+      "textUk": "Дрібно наріжте печериці та цибулю."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "mushrooms"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 420,
+        "labelPl": "Farsz",
+        "labelUk": "Начинка"
+      },
+      "textPl": "Smaż {i:mushrooms|pieczarki} i {i:onion|cebulę} na {i:butter|maśle}, aż odparuje cała woda, i dopraw solą oraz pieprzem.",
+      "textUk": "Обсмажте {i:mushrooms|печериці} та {i:onion|цибулю} на {i:butter|вершковому маслі} до випаровування вологи, і приправте сіллю та перцем.",
+      "cuePl": "woda odparowała, farsz jest złocisty",
+      "cueUk": "волога википіла, начинка золотиста"
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "rolls"
+        },
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "textPl": "Przekrój {i:rolls|bułki} wzdłuż na pół, nałóż gorący farsz pieczarkowy i obficie posyp startym {i:hard_cheese|serem żółtym}.",
+      "textUk": "Розріжте {i:rolls|булочки} (або багет) уздовж навпіл, викладіть грибну начинку та щедро засипте тертим {i:hard_cheese|твердим сиром}."
+    },
+    {
+      "id": "s5",
+      "action": "bake",
+      "oven": {
+        "celsius": 200,
+        "preheat": false
+      },
+      "tools": [
+        "baking_tray",
+        "oven"
+      ],
+      "timer": {
+        "minSec": 420,
+        "maxSec": 480,
+        "labelPl": "Zapiekanki",
+        "labelUk": "Запіканки"
+      },
+      "textPl": "Zapiekaj zapiekanki w piekarniku.",
+      "textUk": "Запікайте запіканки в духовці.",
+      "cuePl": "pieczywo jest chrupiące, a ser roztopiony",
+      "cueUk": "хліб хрусткий, а сир розплавився"
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "ketchup"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Polej zygzakiem {i:ketchup|ketchupem} i posyp posiekanym {i:herbs|szczypiorkiem}.",
+      "textUk": "Прикрасьте сіточкою з {i:ketchup|кетчупу} та дрібно нарізаною {i:herbs|зеленою цибулею}."
+    }
   ]
 }

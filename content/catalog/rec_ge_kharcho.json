@@ -1,10 +1,21 @@
 {
   "id": "rec_ge_kharcho",
+  "schema": 2,
   "titlePl": "Rozgrzewająca zupa Charczo z wołowiną, ryżem i orzechami",
   "titleUk": "Наваристий суп Харчо з яловичиною, рисом та горіхами",
   "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "georgian",
+  "tags": [
+    "make_ahead"
+  ],
   "timeMinutes": 55,
+  "activeMinutes": 25,
+  "difficulty": 2,
   "baseServings": 4,
   "imageUrl": "asset:///recipes/rec_ge_kharcho.webp",
   "ingredients": [
@@ -65,16 +76,141 @@
       "unitCode": "ml"
     }
   ],
-  "stepsPl": [
-    "Pokrój wołowinę w kostkę, zalej 1,8 l wody i gotuj pod przykryciem na małym ogniu przez 30 minut.",
-    "Na patelni zeszklij drobno posiekaną cebulę na oleju, dodaj pomidory z puszki i duś 6 minut.",
-    "Wsyp opłukany ryż do wywaru z mięsem, dodaj sos pomidorowy z cebulą i gotuj 15 minut.",
-    "Drobno posiekaj lub rozetrzyj orzechy włoskie z czosnkiem, dodaj do garnka razem ze świeżą zieleniną i gotuj ostatnie 3 minuty."
-  ],
-  "stepsUk": [
-    "Наріжте яловичину невеликими кубиками, залийте 1,8 л води та варіть під кришкою на малому вогні 30 хвилин.",
-    "На сковороді обсмажте дрібну цибулю на олії, додайте томати у власному соку й тушкуйте 6 хвилин.",
-    "Всипте промитий рис у бульйон до м'яса, перекладіть томатну засмажку та варіть 15 хвилин.",
-    "Дрібно посічіть або розітріть волоські горіхи з часником, додайте в суп разом із зеленню та проваріть останні 3 хвилини."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój wołowinę w niewielką kostkę.",
+      "textUk": "Наріжте яловичину невеликими кубиками."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "beef_meat"
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Wywar",
+        "labelUk": "Бульйон"
+      },
+      "textPl": "Włóż {i:beef_meat|wołowinę} do garnka, zalej {q:1800 ml} wody i gotuj pod przykryciem na małym ogniu.",
+      "textUk": "Покладіть {i:beef_meat|яловичину} в каструлю, залийте {q:1800 ml} води й варіть під кришкою на малому вогні.",
+      "cuePl": "mięso jest miękkie",
+      "cueUk": "м'ясо м'яке"
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s2"
+      ],
+      "textPl": "W tym czasie drobno posiekaj cebulę.",
+      "textUk": "Тим часом дрібно наріжте цибулю."
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "canned_tomatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "labelPl": "Sos pomidorowy",
+        "labelUk": "Томатна засмажка"
+      },
+      "textPl": "Na patelni zeszklij {i:onion|cebulę} na {i:oil|oleju}, dodaj {i:canned_tomatoes|pomidory z puszki} i duś.",
+      "textUk": "На сковороді обсмажте {i:onion|цибулю} на {i:oil|олії}, додайте {i:canned_tomatoes|томати у власному соку} й тушкуйте.",
+      "cuePl": "sos jest gęsty",
+      "cueUk": "засмажка густа"
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "textPl": "Wsyp opłukany {i:rice|ryż} do wywaru z mięsem, dodaj sos pomidorowy z cebulą i gotuj.",
+      "textUk": "Всипте промитий {i:rice|рис} у бульйон до м'яса, додайте томатну засмажку й варіть.",
+      "cuePl": "ryż jest miękki",
+      "cueUk": "рис м'який"
+    },
+    {
+      "id": "s6",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s5"
+      ],
+      "textPl": "W międzyczasie drobno posiekaj lub rozetrzyj orzechy włoskie z czosnkiem.",
+      "textUk": "Тим часом дрібно посічіть або розітріть волоські горіхи з часником."
+    },
+    {
+      "id": "s7",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "walnuts"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Dodaj {i:walnuts|orzechy włoskie} z {i:garlic|czosnkiem} do garnka razem ze świeżą {i:herbs|zieleniną} i gotuj ostatnie minuty.",
+      "textUk": "Додайте {i:walnuts|волоські горіхи} з {i:garlic|часником} у каструлю разом зі свіжою {i:herbs|зеленню} й варіть до кінця."
+    }
   ]
 }

@@ -1,10 +1,23 @@
 {
   "id": "rec_pl_kopytka",
+  "schema": 2,
   "titlePl": "Domowe kopytka z masłem i chrupiącą bułką tartą",
   "titleUk": "Польські копитка з вершковим маслом і хрусткими сухарями",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "kids"
+  ],
   "timeMinutes": 25,
+  "activeMinutes": 20,
+  "difficulty": 1,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_pl_kopytka.webp",
   "ingredients": [
@@ -41,19 +54,80 @@
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 4,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Zagotuj garnek osolonej wody i wrzuć kopytka partiami, delikatnie mieszając od dna.",
-    "Gotuj przez 2–3 minuty od momentu wypłynięcia na powierzchnię, po czym wyjmij łyżką cedzakową.",
-    "Na patelni rozpuść masło, wsyp bułkę tartą i podsmażaj przez 2 minuty na średnim ogniu do złotego koloru i orzechowego aromatu.",
-    "Polej gorące kopytka zrumienioną bułką z masłem i podawaj z kleksem śmietany."
-  ],
-  "stepsUk": [
-    "Закип'ятіть підсолену воду, опустіть копитка (або ньокі) та акуратно перемішайте знизу.",
-    "Варіть 2–3 хвилини після спливання на поверхню та дістаньте шумівкою.",
-    "На сковороді розтопіть вершкове масло, всипте панірувальні сухарі й обсмажуйте 2 хвилини на середньому вогні до горіхового аромату.",
-    "Полийте гарячі копитка золотистими сухарями на маслі й подавайте зі сметаною."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "gnocchi"
+        }
+      ],
+      "textPl": "Zagotuj garnek wody z {i:salt|solą} i wrzuć {i:gnocchi|kopytka} partiami, delikatnie mieszając od dna.",
+      "textUk": "Закип'ятіть каструлю води з {i:salt|сіллю}, опустіть {i:gnocchi|копитка} (або ньокі) порціями та акуратно перемішайте знизу."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Kopytka",
+        "labelUk": "Копитка"
+      },
+      "textPl": "Gotuj od momentu wypłynięcia na powierzchnię, po czym wyjmij kopytka łyżką cedzakową.",
+      "textUk": "Варіть після спливання на поверхню, потім дістаньте копитка шумівкою."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Bułka tarta",
+        "labelUk": "Сухарі"
+      },
+      "textPl": "Na patelni rozpuść {i:butter|masło}, wsyp {i:breadcrumbs|bułkę tartą} i podsmażaj na średnim ogniu.",
+      "textUk": "На сковороді розтопіть {i:butter|вершкове масло}, всипте {i:breadcrumbs|панірувальні сухарі} й обсмажуйте на середньому вогні.",
+      "cuePl": "bułka jest złota i pachnie orzechowo",
+      "cueUk": "сухарі золотисті й пахнуть горіхами"
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Polej gorące kopytka zrumienioną bułką z masłem i podawaj z kleksem {i:sour_cream|śmietany}.",
+      "textUk": "Полийте гарячі копитка золотистими сухарями на маслі й подавайте зі {i:sour_cream|сметаною}."
+    }
   ]
 }

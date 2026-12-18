@@ -1,10 +1,21 @@
 {
   "id": "rec_it_pasta_alfredo",
+  "schema": 2,
   "titlePl": "Makaron Alfredo z kurczakiem i pieczarkami w sosie śmietanowym",
   "titleUk": "Паста Альфредо з куркою, печерицями та пармезаном",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "italian",
+  "tags": [
+    "kids"
+  ],
   "timeMinutes": 25,
+  "activeMinutes": 25,
+  "difficulty": 2,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_it_pasta_alfredo.webp",
   "ingredients": [
@@ -58,16 +69,136 @@
       "unitCode": "g"
     }
   ],
-  "stepsPl": [
-    "Ugotuj makaron al dente w dobrze osolonej wodzie, zachowując przed odcedzeniem pół szklanki wody z gotowania.",
-    "Pokrój pierś z kurczaka w paski, obsmaż na maśle przez 5 minut na złoto i dodaj plasterki pieczarek oraz posiekany czosnek.",
-    "Smaż kolejne 5 minut do odparowania wody, po czym wlej śmietankę i duś na małym ogniu przez 3 minuty.",
-    "Wsyp starty parmezan, dodaj ugotowany makaron oraz odrobinę wody z makaronu i mieszaj przez minutę na jedwabisty sos."
-  ],
-  "stepsUk": [
-    "Відваріть пасту до стану al dente у підсоленій воді, зберігши пів склянки води від варіння.",
-    "Наріжте куряче філе смужками, обсмажте на вершковому маслі 5 хвилин до золотистості й додайте пластинки печериць та часник.",
-    "Готуйте ще 5 хвилин до випаровування вологи, потім влийте вершки та прогрійте на слабкому вогні 3 хвилини.",
-    "Всипте тертий пармезан, перекладіть пасту з кількома ложками води від варіння та перемішайте до шовковистого соусу."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "pasta"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Makaron",
+        "labelUk": "Макарони"
+      },
+      "textPl": "Ugotuj {i:pasta|makaron} al dente w dobrze osolonej wodzie, a przed odcedzeniem zachowaj pół szklanki wody z gotowania.",
+      "textUk": "Відваріть {i:pasta|пасту} до стану al dente у добре підсоленій воді, а перед зливанням збережіть півсклянки води від варіння.",
+      "cuePl": "makaron jest al dente",
+      "cueUk": "паста al dente"
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s1"
+      ],
+      "textPl": "W tym czasie pokrój pierś z kurczaka w paski, pieczarki w plasterki, a czosnek posiekaj.",
+      "textUk": "Тим часом наріжте куряче філе смужками, печериці пластинками, а часник подрібніть."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Obsmaż {i:chicken_fillet|kurczaka} na {i:butter|maśle}.",
+      "textUk": "Обсмажте {i:chicken_fillet|куряче філе} на {i:butter|вершковому маслі}.",
+      "cuePl": "kurczak jest złocisty",
+      "cueUk": "курка золотиста"
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "mushrooms"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Pieczarki",
+        "labelUk": "Печериці"
+      },
+      "textPl": "Dodaj {i:mushrooms|pieczarki} i {i:garlic|czosnek} i smaż do odparowania wody.",
+      "textUk": "Додайте {i:mushrooms|печериці} та {i:garlic|часник} і готуйте до випаровування вологи.",
+      "cuePl": "woda z pieczarek odparowała",
+      "cueUk": "волога з печериць випарувалася"
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "cream_30"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wlej {i:cream_30|śmietankę} i duś na małym ogniu.",
+      "textUk": "Влийте {i:cream_30|вершки} та прогрійте на слабкому вогні."
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "parmesan"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wsyp starty {i:parmesan|parmezan}, dodaj ugotowany makaron i odrobinę wody z makaronu i mieszaj na jedwabisty sos.",
+      "textUk": "Всипте тертий {i:parmesan|пармезан}, додайте відварену пасту з кількома ложками води від варіння та перемішуйте до шовковистого соусу.",
+      "cuePl": "sos jest gładki i oblepia makaron",
+      "cueUk": "соус гладкий і обволікає пасту"
+    }
   ]
 }

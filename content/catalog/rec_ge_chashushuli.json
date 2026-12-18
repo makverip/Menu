@@ -1,10 +1,21 @@
 {
   "id": "rec_ge_chashushuli",
+  "schema": 2,
   "titlePl": "Czaszuszuli — pikantny gulasz wołowy z pomidorami i papryką",
   "titleUk": "Чашушулі — пікантне рагу з яловичини з томатами та перцем",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "georgian",
+  "tags": [
+    "one_pot"
+  ],
   "timeMinutes": 70,
+  "activeMinutes": 25,
+  "difficulty": 2,
   "baseServings": 4,
   "imageUrl": "asset:///recipes/rec_ge_chashushuli.jpg",
   "ingredients": [
@@ -55,7 +66,8 @@
       "namePl": "Zielenina",
       "nameUk": "Зелень",
       "quantity": 25,
-      "unitCode": "g"
+      "unitCode": "g",
+      "optional": true
     },
     {
       "ingredientId": "oil",
@@ -69,21 +81,138 @@
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 6,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Pokrój wołowinę w kostkę 2–3 cm i obsmaż partiami na oleju na mocnym ogniu do zrumienienia.",
-    "Dodaj posiekaną cebulę i smaż 5 minut, następnie wlej 200 ml gorącej wody i duś pod przykryciem 30 minut.",
-    "Wrzuć paprykę pokrojoną w paski i pokrojone pomidory, dopraw solą; duś kolejne 25 minut, aż mięso zmięknie.",
-    "Pod koniec dodaj przeciśnięty czosnek i drobno posiekaną papryczkę chili.",
-    "Zdejmij z ognia, wmieszaj posiekaną kolendrę lub pietruszkę i odstaw na 5 minut przed podaniem."
-  ],
-  "stepsUk": [
-    "Наріжте яловичину кубиками по 2–3 см і обсмажте порціями на олії на сильному вогні до рум'яності.",
-    "Додайте посічену цибулю, смажте 5 хвилин, потім влийте 200 мл гарячої води й тушкуйте під кришкою 30 хвилин.",
-    "Додайте перець соломкою та нарізані помідори, посоліть; тушкуйте ще 25 хвилин, доки м'ясо не стане м'яким.",
-    "Наприкінці покладіть видавлений часник і дрібно посічений перець чилі.",
-    "Зніміть з вогню, вмішайте посічену кінзу чи петрушку й дайте настоятися 5 хвилин перед подачею."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój wołowinę w kostkę 2–3 cm, cebulę posiekaj, paprykę pokrój w paski, a pomidory w kawałki.",
+      "textUk": "Наріжте яловичину кубиками по 2–3 см, цибулю посічіть, перець наріжте соломкою, а помідори — шматочками."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "beef_meat"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Obsmaż {i:beef_meat|wołowinę} partiami na {i:oil|oleju}.",
+      "textUk": "Обсмажте {i:beef_meat|яловичину} порціями на {i:oil|олії}.",
+      "cuePl": "mięso jest zrumienione ze wszystkich stron",
+      "cueUk": "м'ясо підрум'янене з усіх боків"
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Dodaj {i:onion|cebulę} i smaż.",
+      "textUk": "Додайте {i:onion|цибулю} й смажте."
+    },
+    {
+      "id": "s4",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Gulasz",
+        "labelUk": "Рагу"
+      },
+      "textPl": "Wlej {q:200 ml} gorącej wody i duś pod przykryciem.",
+      "textUk": "Влийте {q:200 ml} гарячої води й тушкуйте під кришкою."
+    },
+    {
+      "id": "s5",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 1500,
+        "labelPl": "Gulasz",
+        "labelUk": "Рагу"
+      },
+      "textPl": "Wrzuć {i:bell_pepper|paprykę} w paskach i {i:tomatoes|pomidory}, dopraw {i:salt|solą} i duś dalej.",
+      "textUk": "Додайте {i:bell_pepper|перець} соломкою та {i:tomatoes|помідори}, приправте {i:salt|сіллю} й тушкуйте далі.",
+      "cuePl": "mięso jest miękkie",
+      "cueUk": "м'ясо м'яке"
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "chili_pepper"
+        }
+      ],
+      "textPl": "Pod koniec dodaj przeciśnięty {i:garlic|czosnek} i drobno posiekaną {i:chili_pepper|papryczkę chili}.",
+      "textUk": "Наприкінці додайте видавлений {i:garlic|часник} і дрібно посічений {i:chili_pepper|перець чилі}."
+    },
+    {
+      "id": "s7",
+      "action": "rest",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Настоювання"
+      },
+      "textPl": "Zdejmij z ognia, wmieszaj posiekaną {i:herbs|kolendrę lub pietruszkę} i odstaw przed podaniem.",
+      "textUk": "Зніміть з вогню, вмішайте посічену {i:herbs|кінзу чи петрушку} й дайте настоятися перед подачею."
+    }
   ]
 }

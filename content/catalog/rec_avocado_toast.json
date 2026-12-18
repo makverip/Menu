@@ -1,10 +1,22 @@
 {
   "id": "rec_avocado_toast",
+  "schema": 2,
   "titlePl": "Grzanki z awokado i jajkiem",
   "titleUk": "Тост з авокадо та яйцем",
   "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "second_breakfast"
+  ],
   "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients"
+  ],
   "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_avocado_toast.webp",
   "ingredients": [
@@ -34,15 +46,67 @@
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 2,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Podpiecz pieczywo w tosterze lub na suchej patelni.",
-    "Rozgnieć awokado ze szczyptą soli, posmaruj grzanki i ułóż usmażone jajko."
-  ],
-  "stepsUk": [
-    "Підсушіть хліб у тостері або на сухій сковороді.",
-    "Розімніть авокадо з сіллю, намастіть на тости та викладіть підсмажене яйце."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "toast",
+      "tools": [
+        "toaster",
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Podpiecz {i:bread|pieczywo} w tosterze lub na suchej patelni.",
+      "textUk": "Підсушіть {i:bread|хліб} у тостері або на сухій сковороді.",
+      "cuePl": "pieczywo jest złote i chrupiące",
+      "cueUk": "хліб золотистий і хрусткий"
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Usmaż {i:eggs|jajka} na patelni.",
+      "textUk": "Підсмажте {i:eggs|яйця} на сковороді.",
+      "cuePl": "białko jest ścięte",
+      "cueUk": "білок застиг"
+    },
+    {
+      "id": "s3",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "avocado"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Rozgnieć {i:avocado|awokado} widelcem ze {i:salt|szczyptą soli}.",
+      "textUk": "Розімніть {i:avocado|авокадо} виделкою з {i:salt|дрібкою солі}."
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "textPl": "Posmaruj grzanki pastą z awokado i ułóż na wierzchu jajko.",
+      "textUk": "Намастіть пасту з авокадо на тости та викладіть зверху яйце."
+    }
   ]
 }

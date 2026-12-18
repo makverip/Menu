@@ -1,10 +1,20 @@
 {
   "id": "rec_syrnyky",
+  "schema": 2,
   "titlePl": "Placuszki twarogowe (Serniczki)",
   "titleUk": "Домашні сирники",
   "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast"
+  ],
   "cuisineId": "ukrainian",
+  "tags": [
+    "kids"
+  ],
   "timeMinutes": 25,
+  "activeMinutes": 20,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_syrnyky.webp",
   "isFavorite": true,
@@ -52,14 +62,76 @@
       "unitCode": "g"
     }
   ],
-  "stepsPl": [
-    "Wymieszaj twaróg z jajkiem, cukrem i mąką na jednolitą masę.",
-    "Uformuj zgrabne placuszki i obtocz lekko w mące.",
-    "Smaż na złoty kolor po 3–4 minuty z każdej strony. Podawaj ze śmietaną."
-  ],
-  "stepsUk": [
-    "Змішайте кисломолочний сир із яйцем, цукром та борошном.",
-    "Сформуйте акуратні сирники й обваляйте в борошні.",
-    "Смажте до золотистої скоринки по 3–4 хвилини з кожного боку. Подавайте зі сметаною."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "twarog"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "flour",
+          "part": 0.7
+        }
+      ],
+      "textPl": "Wymieszaj {i:twarog|twaróg} z {i:eggs|jajkiem}, {i:sugar|cukrem} i {i:flour|mąką} na jednolitą masę.",
+      "textUk": "Змішайте {i:twarog|кисломолочний сир} з {i:eggs|яйцем}, {i:sugar|цукром} та {i:flour|борошном} до однорідної маси."
+    },
+    {
+      "id": "s2",
+      "action": "shape",
+      "uses": [
+        {
+          "key": "flour",
+          "part": 0.3
+        }
+      ],
+      "textPl": "Uformuj zgrabne placuszki i obtocz je lekko w {i:flour|mące}.",
+      "textUk": "Сформуйте акуратні сирники й злегка обваляйте в {i:flour|борошні}."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "textPl": "Smaż placuszki na rozgrzanym {i:oil|oleju}, każdą stronę na złoty kolor.",
+      "textUk": "Смажте сирники на розігрітій {i:oil|олії}, кожен бік до золотистої скоринки.",
+      "cuePl": "placuszki są złote z obu stron",
+      "cueUk": "сирники золотисті з обох боків"
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Podawaj ze {i:sour_cream|śmietaną}.",
+      "textUk": "Подавайте зі {i:sour_cream|сметаною}."
+    }
   ]
 }

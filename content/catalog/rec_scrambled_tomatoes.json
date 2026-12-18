@@ -1,10 +1,22 @@
 {
   "id": "rec_scrambled_tomatoes",
+  "schema": 2,
   "titlePl": "Jajecznica z pomidorami i serem",
   "titleUk": "Яєчня з помідорами та сиром",
   "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
   "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients"
+  ],
   "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_scrambled_tomatoes.webp",
   "ingredients": [
@@ -41,17 +53,76 @@
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 2,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Pokrój pomidory w kostkę i podsmaż na maśle przez 2 minuty.",
-    "Wbij jajka, posól i mieszaj delikatnie na średnim ogniu.",
-    "Pod koniec posyp startym serem żółtym."
-  ],
-  "stepsUk": [
-    "Наріжте помідори кубиками й підсмажте на вершковому маслі 2 хвилини.",
-    "Додайте яйця, посоліть і готуйте на середньому вогні.",
-    "Наприкінці посипте тертим твердим сиром."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "textPl": "Pokrój pomidory w kostkę, a ser żółty zetrzyj na tarce.",
+      "textUk": "Наріжте помідори кубиками, а твердий сир натріть на тертці."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "tomatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Pomidory",
+        "labelUk": "Помідори"
+      },
+      "textPl": "Rozpuść {i:butter|masło} na patelni i podsmaż {i:tomatoes|pomidory}.",
+      "textUk": "Розтопіть {i:butter|вершкове масло} на сковороді й підсмажте {i:tomatoes|помідори}.",
+      "cuePl": "pomidory puściły sok",
+      "cueUk": "помідори пустили сік"
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wbij {i:eggs|jajka}, dodaj {i:salt|sól} i mieszaj delikatnie.",
+      "textUk": "Вбийте {i:eggs|яйця}, додайте {i:salt|сіль} і ніжно помішуйте.",
+      "cuePl": "jajka są ścięte, ale wciąż kremowe",
+      "cueUk": "яйця звернулися, але лишаються ніжними"
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "textPl": "Pod koniec posyp jajecznicę {i:hard_cheese|serem}.",
+      "textUk": "Наприкінці посипте яєчню {i:hard_cheese|сиром}."
+    }
   ]
 }

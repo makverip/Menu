@@ -1,10 +1,23 @@
 {
   "id": "rec_pierogi",
+  "schema": 2,
   "titlePl": "Pierogi z masłem i podsmażoną cebulką",
   "titleUk": "Вареники з вершковим маслом і сметаною",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "ukrainian",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "kids"
+  ],
   "timeMinutes": 15,
+  "activeMinutes": 10,
+  "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_pierogi.webp",
   "ingredients": [
@@ -37,12 +50,71 @@
       "unitCode": "g"
     }
   ],
-  "stepsPl": [
-    "Wrzuć pierogi na osolony wrzątek i gotuj 4 minuty od wypłynięcia.",
-    "Podsmaż drobną cebulkę na maśle i okrasz pierogi. Podawaj ze śmietaną."
-  ],
-  "stepsUk": [
-    "Зваріть вареники у підсоленому окропі 4 хвилини після спливання.",
-    "Підсмажте дрібно нарізану цибулю на вершковому маслі та подавайте зі сметаною."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "pierogi_frozen"
+        }
+      ],
+      "textPl": "Wrzuć {i:pierogi_frozen|pierogi} do osolonego wrzątku i poczekaj, aż wypłyną na powierzchnię.",
+      "textUk": "Опустіть {i:pierogi_frozen|вареники} у киплячу підсолену воду й дочекайтеся, поки вони сплинуть."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 240,
+        "labelPl": "Pierogi",
+        "labelUk": "Вареники"
+      },
+      "textPl": "Od momentu wypłynięcia gotuj pierogi na średnim ogniu.",
+      "textUk": "Після спливання варіть вареники на середньому вогні."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Podsmaż drobno posiekaną {i:onion|cebulkę} na {i:butter|maśle}.",
+      "textUk": "Підсмажте дрібно нарізану {i:onion|цибулю} на {i:butter|вершковому маслі}.",
+      "cuePl": "cebulka jest złota",
+      "cueUk": "цибуля золотиста"
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Odcedź pierogi, polej je cebulką z masłem i podawaj ze {i:sour_cream|śmietaną}.",
+      "textUk": "Злийте воду з вареників, полийте їх цибулею з маслом і подавайте зі {i:sour_cream|сметаною}."
+    }
   ]
 }

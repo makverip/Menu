@@ -1,10 +1,22 @@
 {
   "id": "rec_carbonara",
+  "schema": 2,
   "titlePl": "Szybki makaron Carbonara z boczkiem i serem",
   "titleUk": "Швидка паста Карбонара з беконом та сиром",
   "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "italian",
+  "tags": [
+    "few_ingredients",
+    "kids"
+  ],
   "timeMinutes": 20,
+  "activeMinutes": 15,
+  "difficulty": 2,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_carbonara.webp",
   "ingredients": [
@@ -41,17 +53,89 @@
       "namePl": "Sól",
       "nameUk": "Сіль",
       "quantity": 3,
-      "unitCode": "g"
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
-  "stepsPl": [
-    "Ugotuj makaron al dente w osolonej wodzie.",
-    "Podsmaż pokrojony boczek na chrupko.",
-    "Zdejmij patelnię z ognia, dodaj gorący makaron i wymieszaj z roztrzepanymi jajkami oraz serem."
-  ],
-  "stepsUk": [
-    "Відваріть пасту до стану al dente.",
-    "Підсмажте нарізаний бекон або шинку.",
-    "Зніміть сковороду з вогню, додайте гарячі макарони та швидко змішайте зі збитими яйцями й сиром."
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "pasta"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Makaron",
+        "labelUk": "Паста"
+      },
+      "textPl": "Wsyp {i:pasta|makaron} do wrzątku z {i:salt|solą} i ugotuj al dente według czasu z opakowania.",
+      "textUk": "Всипте {i:pasta|пасту} в окріп із {i:salt|сіллю} й зваріть до стану al dente за часом на упаковці.",
+      "cuePl": "makaron jest al dente",
+      "cueUk": "паста al dente"
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "bacon_ham"
+        }
+      ],
+      "textPl": "Podsmaż pokrojony w kostkę {i:bacon_ham|boczek} na chrupko.",
+      "textUk": "Підсмажте нарізаний кубиками {i:bacon_ham|бекон} до хрусткості.",
+      "cuePl": "tłuszcz się wytopił, boczek jest chrupki",
+      "cueUk": "жир витопився, бекон хрусткий"
+    },
+    {
+      "id": "s3",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "textPl": "Roztrzep {i:eggs|jajka} ze startym {i:hard_cheese|serem} w misce.",
+      "textUk": "Збийте {i:eggs|яйця} з тертим {i:hard_cheese|сиром} у мисці."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "pan"
+      ],
+      "textPl": "Zdejmij patelnię z ognia, dodaj gorący makaron i szybko wymieszaj z masą jajeczno-serową.",
+      "textUk": "Зніміть сковороду з вогню, додайте гарячу пасту й швидко змішайте з яєчно-сирною масою.",
+      "cuePl": "sos jest kremowy, a jajka się nie ścięły",
+      "cueUk": "соус кремовий, а яйця не звернулися"
+    }
   ]
 }
