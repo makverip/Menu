@@ -773,7 +773,7 @@ private fun StepPage(
       val running = session.timers.firstOrNull { it.id == timerId }
       if (running == null) {
         BigButton(
-          text = "⏱  ${str.timerStartBtn(CookingTimers.formatSpec(spec.minSec, spec.maxSec, lang))}",
+          text = "${str.timerStartBtn(CookingTimers.formatSpec(spec.minSec, spec.maxSec, lang))}",
           onClick = {
             val stepNo = step.index + 1
             vm.startCookingTimer(step, i, PlStrings.timerDefaultLabel(stepNo), UkStrings.timerDefaultLabel(stepNo))
