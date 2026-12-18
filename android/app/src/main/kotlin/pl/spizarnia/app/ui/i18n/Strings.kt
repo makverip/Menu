@@ -298,6 +298,71 @@ interface AppStrings {
   val submissionAccepted: String
   val submissionPublished: String
   val submissionRejected: String
+
+  // 1.2 · Cooking mode (pager, timers, finish summary)
+  val cookPrepTitle: String
+  val cookPrepIngredientsHeader: String
+  val cookToolsHeader: String
+  val cookPrepAheadHeader: String
+  fun cookOvenPreheat(celsius: Int, mode: String, minutes: Int): String
+  fun ovenModeName(mode: String): String
+  fun ovenBadge(celsius: Int, mode: String): String
+  val cookStatusHave: String
+  fun cookStatusPartly(have: String): String
+  val cookStatusMissing: String
+  val cookStatusOtherUnits: String
+  val cookAddToList: String
+  val cookInList: String
+  val cookStartStepsBtn: String
+  val cookPrevBtn: String
+  val cookNextBtn: String
+  val cookToSummaryBtn: String
+  val cookStepsOverviewTitle: String
+  fun heatName(heat: String): String
+  fun timerStartBtn(spec: String): String
+  val timerPauseBtn: String
+  val timerResumeBtn: String
+  val timerCancelBtn: String
+  val timerPlusMinuteBtn: String
+  val timerDoneTitle: String
+  val timerReminderTitle: String
+  val timerStopBtn: String
+  fun timerMoreWaiting(count: Int): String
+  fun timerDefaultLabel(step: Int): String
+  fun timerPillCd(label: String, time: String): String
+  fun backgroundBanner(label: String, time: String): String
+  fun parallelHint(step: Int): String
+  val cookServingsTitle: String
+  val cookServingsWarning: String
+  val bakingTimeNote: String
+  val eggsRoundedNote: String
+  val textStepHint: String
+  val finishTitle: String
+  val finishSubtitle: String
+  val deductNotUsedBtn: String
+  val deductUsedAllBtn: String
+  val deductOtherUnits: String
+  val deductManualBtn: String
+  val deductMissing: String
+  fun deductLeft(qty: String): String
+  fun deductInRecipe(qty: String): String
+  val markFavouriteRow: String
+  val inFavouritesRow: String
+  val exitCookingTitle: String
+  val exitCookingBody: String
+  val exitCookingKeepBtn: String
+  val exitCookingEndBtn: String
+  val exitCookingStayBtn: String
+  fun resumeCookingBanner(title: String, step: Int): String
+  fun resumeCookingTimers(count: Int): String
+  val keepScreenOnCookingRow: String
+  val keepScreenOnCookingHint: String
+  val cookServingsCd: String
+  val cookExitCd: String
+  val cookProgressCd: String
+  fun ingredientChipCd(name: String, amount: String): String
+  fun toolName(id: String): String
+  fun actionName(id: String): String
 }
 
 object UkStrings : AppStrings {
@@ -592,6 +657,143 @@ object UkStrings : AppStrings {
   override val submissionAccepted = "Прийнято, скоро буде в застосунку"
   override val submissionPublished = "Додано для всіх"
   override val submissionRejected = "Не прийнято"
+
+  override val cookPrepTitle = "Підготуйте"
+  override val cookPrepIngredientsHeader = "Інгредієнти"
+  override val cookToolsHeader = "Посуд"
+  override val cookPrepAheadHeader = "Заздалегідь"
+  override fun cookOvenPreheat(celsius: Int, mode: String, minutes: Int) =
+    if (minutes <= 0) "Розігрійте духовку до $celsius°C (${ovenModeName(mode)}) — вона знадобиться одразу"
+    else "Розігрійте духовку до $celsius°C (${ovenModeName(mode)}) — знадобиться приблизно за $minutes хв"
+  override fun ovenModeName(mode: String) = when (mode) {
+    "fan" -> "конвекція"
+    "grill" -> "гриль"
+    "fan_grill" -> "конвекція з грилем"
+    else -> "верх-низ"
+  }
+  override fun ovenBadge(celsius: Int, mode: String) = "$celsius°C · ${ovenModeName(mode)}"
+  override val cookStatusHave = "Є вдома"
+  override fun cookStatusPartly(have: String) = "Частково: є $have"
+  override val cookStatusMissing = "Немає"
+  override val cookStatusOtherUnits = "Є (в інших одиницях)"
+  override val cookAddToList = "У список"
+  override val cookInList = "У списку"
+  override val cookStartStepsBtn = "Починаємо"
+  override val cookPrevBtn = "Назад"
+  override val cookNextBtn = "Далі"
+  override val cookToSummaryBtn = "Завершити"
+  override val cookStepsOverviewTitle = "Усі кроки"
+  override fun heatName(heat: String) = when (heat) {
+    "low" -> "малий вогонь"
+    "medium" -> "середній вогонь"
+    "high" -> "сильний вогонь"
+    else -> ""
+  }
+  override fun timerStartBtn(spec: String) = "Старт $spec"
+  override val timerPauseBtn = "Пауза"
+  override val timerResumeBtn = "Продовжити"
+  override val timerCancelBtn = "Скасувати таймер"
+  override val timerPlusMinuteBtn = "+1 хв"
+  override val timerDoneTitle = "Час вийшов!"
+  override val timerReminderTitle = "Перевірте, чи готово"
+  override val timerStopBtn = "Стоп"
+  override fun timerMoreWaiting(count: Int) = "І ще таймерів: $count"
+  override fun timerDefaultLabel(step: Int) = "Крок $step"
+  override fun timerPillCd(label: String, time: String) = "Таймер $label: $time. Перейти до кроку"
+  override fun backgroundBanner(label: String, time: String) = "У фоні: $label — $time"
+  override fun parallelHint(step: Int) = "Поки це вариться, можна зробити крок $step"
+  override val cookServingsTitle = "Порції"
+  override val cookServingsWarning = "Частину продуктів уже додано: нові кількості стосуються наступних кроків."
+  override val bakingTimeNote = "Час випікання може збільшитися — перевіряйте"
+  override val eggsRoundedNote = "Яйця округлено до цілих"
+  override val textStepHint = "Таймери й продукти знайдено в тексті рецепта"
+  override val finishTitle = "Смачного!"
+  override val finishSubtitle = "Перевірте, що спишеться з комори"
+  override val deductNotUsedBtn = "Не використав"
+  override val deductUsedAllBtn = "Використав усе"
+  override val deductOtherUnits = "Не списано — інші одиниці"
+  override val deductManualBtn = "Списати вручну"
+  override val deductMissing = "Немає в коморі"
+  override fun deductLeft(qty: String) = "залишиться $qty"
+  override fun deductInRecipe(qty: String) = "у рецепті $qty"
+  override val markFavouriteRow = "Додати страву в улюблені"
+  override val inFavouritesRow = "Страва в улюблених"
+  override val exitCookingTitle = "Вийти з готування?"
+  override val exitCookingBody = "Таймери працюватимуть далі, а повернутися можна з екрана рецептів."
+  override val exitCookingKeepBtn = "Вийти"
+  override val exitCookingEndBtn = "Завершити й вимкнути таймери"
+  override val exitCookingStayBtn = "Залишитися"
+  override fun resumeCookingBanner(title: String, step: Int) =
+    if (step <= 0) "Продовжити: $title" else "Продовжити: $title, крок $step"
+  override fun resumeCookingTimers(count: Int) = "Активних таймерів: $count"
+  override val keepScreenOnCookingRow = "Не гасити екран під час готування"
+  override val keepScreenOnCookingHint = "Поки відкритий режим готування"
+  override val cookServingsCd = "Змінити кількість порцій"
+  override val cookExitCd = "Вийти з готування"
+  override val cookProgressCd = "Показати всі кроки"
+  override fun ingredientChipCd(name: String, amount: String) = if (amount.isBlank()) name else "$name, $amount"
+  override fun toolName(id: String) = when (id) {
+    "pan" -> "сковорідка"
+    "pot" -> "каструля"
+    "saucepan" -> "сотейник"
+    "wok" -> "вок"
+    "grill_pan" -> "сковорідка-гриль"
+    "oven" -> "духовка"
+    "baking_tray" -> "деко"
+    "baking_dish" -> "форма для запікання"
+    "cake_tin" -> "форма для випічки"
+    "bowl" -> "миска"
+    "cutting_board" -> "дошка"
+    "grater" -> "тертка"
+    "sieve" -> "сито"
+    "whisk" -> "вінчик"
+    "blender" -> "блендер"
+    "mixer" -> "міксер"
+    "toaster" -> "тостер"
+    "microwave" -> "мікрохвильовка"
+    "multicooker" -> "мультиварка"
+    "air_fryer" -> "аерогриль"
+    else -> id
+  }
+  override fun actionName(id: String) = when (id) {
+    "prep" -> "Підготовка"
+    "wash" -> "Помийте"
+    "peel" -> "Почистьте"
+    "chop" -> "Наріжте"
+    "slice" -> "Наріжте скибками"
+    "dice" -> "Наріжте кубиками"
+    "grate" -> "Натріть"
+    "mix" -> "Перемішайте"
+    "whisk" -> "Збийте"
+    "knead" -> "Замісіть"
+    "roll" -> "Розкачайте"
+    "shape" -> "Сформуйте"
+    "coat" -> "Обваляйте"
+    "marinate" -> "Замаринуйте"
+    "soak" -> "Замочіть"
+    "season" -> "Приправте"
+    "spread" -> "Змастіть"
+    "assemble" -> "Зберіть"
+    "pour" -> "Влийте"
+    "fry" -> "Смажте"
+    "saute" -> "Підсмажте"
+    "stew" -> "Тушкуйте"
+    "boil" -> "Доведіть до кипіння"
+    "simmer" -> "Варіть"
+    "blanch" -> "Бланшуйте"
+    "steam" -> "Готуйте на пару"
+    "bake" -> "Запікайте"
+    "roast" -> "Запікайте"
+    "grill" -> "Гриль"
+    "toast" -> "Підсушіть"
+    "blend" -> "Збийте блендером"
+    "mash" -> "Розімніть"
+    "drain" -> "Відцідіть"
+    "cool" -> "Охолодіть"
+    "rest" -> "Дайте постояти"
+    "serve" -> "Подавайте"
+    else -> ""
+  }
 }
 
 object PlStrings : AppStrings {
@@ -886,6 +1088,143 @@ object PlStrings : AppStrings {
   override val submissionAccepted = "Przyjęty, wkrótce w aplikacji"
   override val submissionPublished = "Dodany dla wszystkich"
   override val submissionRejected = "Nie przyjęty"
+
+  override val cookPrepTitle = "Przygotuj"
+  override val cookPrepIngredientsHeader = "Składniki"
+  override val cookToolsHeader = "Sprzęt"
+  override val cookPrepAheadHeader = "Wcześniej"
+  override fun cookOvenPreheat(celsius: Int, mode: String, minutes: Int) =
+    if (minutes <= 0) "Nagrzej piekarnik do $celsius°C (${ovenModeName(mode)}) — potrzebny od razu"
+    else "Nagrzej piekarnik do $celsius°C (${ovenModeName(mode)}) — potrzebny za ok. $minutes min"
+  override fun ovenModeName(mode: String) = when (mode) {
+    "fan" -> "termoobieg"
+    "grill" -> "grill"
+    "fan_grill" -> "termoobieg z grillem"
+    else -> "góra-dół"
+  }
+  override fun ovenBadge(celsius: Int, mode: String) = "$celsius°C · ${ovenModeName(mode)}"
+  override val cookStatusHave = "Jest w domu"
+  override fun cookStatusPartly(have: String) = "Częściowo: masz $have"
+  override val cookStatusMissing = "Brak"
+  override val cookStatusOtherUnits = "Jest (w innych jednostkach)"
+  override val cookAddToList = "Do listy"
+  override val cookInList = "Na liście"
+  override val cookStartStepsBtn = "Zaczynamy"
+  override val cookPrevBtn = "Wstecz"
+  override val cookNextBtn = "Dalej"
+  override val cookToSummaryBtn = "Zakończ"
+  override val cookStepsOverviewTitle = "Wszystkie kroki"
+  override fun heatName(heat: String) = when (heat) {
+    "low" -> "mały ogień"
+    "medium" -> "średni ogień"
+    "high" -> "duży ogień"
+    else -> ""
+  }
+  override fun timerStartBtn(spec: String) = "Start $spec"
+  override val timerPauseBtn = "Pauza"
+  override val timerResumeBtn = "Wznów"
+  override val timerCancelBtn = "Anuluj minutnik"
+  override val timerPlusMinuteBtn = "+1 min"
+  override val timerDoneTitle = "Czas minął!"
+  override val timerReminderTitle = "Sprawdź, czy gotowe"
+  override val timerStopBtn = "Stop"
+  override fun timerMoreWaiting(count: Int) = "Czeka jeszcze minutników: $count"
+  override fun timerDefaultLabel(step: Int) = "Krok $step"
+  override fun timerPillCd(label: String, time: String) = "Minutnik $label: $time. Przejdź do kroku"
+  override fun backgroundBanner(label: String, time: String) = "W tle: $label — $time"
+  override fun parallelHint(step: Int) = "W tym czasie możesz zrobić krok $step"
+  override val cookServingsTitle = "Porcje"
+  override val cookServingsWarning = "Część składników jest już dodana: nowe ilości dotyczą dalszych kroków."
+  override val bakingTimeNote = "Czas pieczenia może się wydłużyć — sprawdzaj"
+  override val eggsRoundedNote = "Jajka zaokrąglone do całych"
+  override val textStepHint = "Minutniki i składniki znalezione w tekście przepisu"
+  override val finishTitle = "Smacznego!"
+  override val finishSubtitle = "Sprawdź, co zejdzie ze spiżarni"
+  override val deductNotUsedBtn = "Nie użyłem"
+  override val deductUsedAllBtn = "Zużyłem całość"
+  override val deductOtherUnits = "Nie odliczono — inne jednostki"
+  override val deductManualBtn = "Odlicz ręcznie"
+  override val deductMissing = "Brak w spiżarni"
+  override fun deductLeft(qty: String) = "zostanie $qty"
+  override fun deductInRecipe(qty: String) = "w przepisie $qty"
+  override val markFavouriteRow = "Dodaj danie do ulubionych"
+  override val inFavouritesRow = "Danie jest w ulubionych"
+  override val exitCookingTitle = "Wyjść z gotowania?"
+  override val exitCookingBody = "Minutniki będą działać dalej, a wrócisz z ekranu przepisów."
+  override val exitCookingKeepBtn = "Wyjdź"
+  override val exitCookingEndBtn = "Zakończ i wyłącz minutniki"
+  override val exitCookingStayBtn = "Zostań"
+  override fun resumeCookingBanner(title: String, step: Int) =
+    if (step <= 0) "Kontynuuj: $title" else "Kontynuuj: $title, krok $step"
+  override fun resumeCookingTimers(count: Int) = "Aktywne minutniki: $count"
+  override val keepScreenOnCookingRow = "Nie wygaszaj ekranu podczas gotowania"
+  override val keepScreenOnCookingHint = "Gdy otwarty jest tryb gotowania"
+  override val cookServingsCd = "Zmień liczbę porcji"
+  override val cookExitCd = "Wyjdź z gotowania"
+  override val cookProgressCd = "Pokaż wszystkie kroki"
+  override fun ingredientChipCd(name: String, amount: String) = if (amount.isBlank()) name else "$name, $amount"
+  override fun toolName(id: String) = when (id) {
+    "pan" -> "patelnia"
+    "pot" -> "garnek"
+    "saucepan" -> "rondel"
+    "wok" -> "wok"
+    "grill_pan" -> "patelnia grillowa"
+    "oven" -> "piekarnik"
+    "baking_tray" -> "blacha"
+    "baking_dish" -> "naczynie żaroodporne"
+    "cake_tin" -> "forma do ciasta"
+    "bowl" -> "miska"
+    "cutting_board" -> "deska"
+    "grater" -> "tarka"
+    "sieve" -> "sitko"
+    "whisk" -> "trzepaczka"
+    "blender" -> "blender"
+    "mixer" -> "mikser"
+    "toaster" -> "toster"
+    "microwave" -> "mikrofalówka"
+    "multicooker" -> "multicooker"
+    "air_fryer" -> "frytkownica beztłuszczowa"
+    else -> id
+  }
+  override fun actionName(id: String) = when (id) {
+    "prep" -> "Przygotuj"
+    "wash" -> "Umyj"
+    "peel" -> "Obierz"
+    "chop" -> "Pokrój"
+    "slice" -> "Pokrój w plastry"
+    "dice" -> "Pokrój w kostkę"
+    "grate" -> "Zetrzyj"
+    "mix" -> "Wymieszaj"
+    "whisk" -> "Ubij"
+    "knead" -> "Zagnieć"
+    "roll" -> "Rozwałkuj"
+    "shape" -> "Uformuj"
+    "coat" -> "Obtocz"
+    "marinate" -> "Zamarynuj"
+    "soak" -> "Namocz"
+    "season" -> "Dopraw"
+    "spread" -> "Posmaruj"
+    "assemble" -> "Złóż"
+    "pour" -> "Wlej"
+    "fry" -> "Smaż"
+    "saute" -> "Podsmaż"
+    "stew" -> "Duś"
+    "boil" -> "Zagotuj"
+    "simmer" -> "Gotuj"
+    "blanch" -> "Blanszuj"
+    "steam" -> "Gotuj na parze"
+    "bake" -> "Piecz"
+    "roast" -> "Piecz"
+    "grill" -> "Grilluj"
+    "toast" -> "Opiecz"
+    "blend" -> "Zblenduj"
+    "mash" -> "Rozgnieć"
+    "drain" -> "Odcedź"
+    "cool" -> "Ostudź"
+    "rest" -> "Odstaw"
+    "serve" -> "Podawaj"
+    else -> ""
+  }
 }
 
 fun stringsFor(lang: AppLanguage): AppStrings =

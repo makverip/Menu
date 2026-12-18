@@ -23,6 +23,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import pl.spizarnia.app.domain.CookingTimers
 import pl.spizarnia.app.ui.AppTab
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
@@ -51,9 +52,11 @@ fun SpizarniaApp(
     vm.snackbarEvents.collect { evt -> activeToast = evt }
   }
 
-  // Keep screen awake ONLY when user enters "Я в магазині" and setting is enabled
+  // Keep the screen awake in "Я в магазині" and in the cooking mode, each behind its own setting;
+  // the flag is cleared as soon as the user leaves.
   val view = LocalView.current
-  val keepAwakeActive = state.isInStoreModeOpen && state.keepScreenOn
+  val keepAwakeActive = (state.isInStoreModeOpen && state.keepScreenOn) ||
+    (state.isCookingStepsOpen && state.keepScreenOnCooking)
   DisposableEffect(keepAwakeActive) {
     val window = (view.context as? Activity)?.window
     if (keepAwakeActive) {
@@ -117,7 +120,7 @@ fun SpizarniaApp(
         ProductCatalogScreen(state = state, vm = vm)
       }
       state.isCookingStepsOpen && activeRecipe != null -> {
-        CookingStepsScreen(recipe = activeRecipe, state = state, vm = vm)
+        CookingModeScreen(recipe = activeRecipe, state = state, vm = vm)
       }
       activeRecipe != null -> {
         RecipeDetailScreen(recipe = activeRecipe, state = state, vm = vm)
@@ -156,6 +159,24 @@ fun SpizarniaApp(
       }
     }
 
+    // A finished cooking timer rings over whatever screen is open; the earliest first, the rest wait.
+    val cookingNow = rememberCookingClock(active = state.cookingSession?.timers?.isNotEmpty() == true)
+    val ringing = CookingTimers.finished(state.cookingSession, cookingNow)
+    ringing.firstOrNull()?.let { timer ->
+      CookingTimerAlert(
+        timer = timer,
+        waiting = ringing.size - 1,
+        lang = state.language,
+        onStop = { vm.dismissCookingTimer(timer.id) },
+        onPlusMinute = { vm.addCookingTimerMinute(timer.id) },
+        onOpenStep = {
+          vm.dismissCookingTimer(timer.id)
+          vm.resumeCookingSession()
+          vm.setCookingPage(timer.stepIndex + 1)
+        }
+      )
+    }
+
     // Telegram-style undo toast at the bottom, right above the navigation bar or the screen's
     // sticky button, so it never covers what the user is about to tap.
     UndoToastOverlay(
@@ -184,6 +205,8 @@ private fun toastBottomOffset(state: KitchenUiState): Dp {
     state.activeScannerMode != null || state.activeCatalogTarget != null -> 80.dp
     // Recipe card: its sticky "start cooking" bar is ~108 dp tall.
     state.openedRecipe != null && !state.isCookingStepsOpen -> 116.dp
+    // Cooking mode: above its 64 dp step buttons and the timers dock.
+    state.isCookingStepsOpen -> if (state.cookingSession?.timers?.isNotEmpty() == true) 150.dp else 96.dp
     else -> 20.dp
   }
 }

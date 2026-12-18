@@ -44,7 +44,10 @@ import pl.spizarnia.app.data.RecipeSubmissionStore
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.data.SpizarniaDatabase
 import pl.spizarnia.app.ui.components.PhotoCredits
+import pl.spizarnia.app.domain.CookingSessionState
+import pl.spizarnia.app.domain.CookingTimers
 import pl.spizarnia.app.domain.CustomRecipeBuilder
+import pl.spizarnia.app.domain.StepView
 import pl.spizarnia.app.domain.CustomRecipeDraft
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.domain.LearnedReceiptMapping
@@ -193,8 +196,13 @@ data class KitchenUiState(
   val recipeSortOrder: RecipeSortOrder = RecipeSortOrder.PANTRY_BEST,
   val pantryQuery: String = "",
 
+  // Cooking mode: the single active session (persisted in `cooking_session`), restored on start.
+  val cookingSession: CookingSessionState? = null,
+
   // Settings & Sync
   val keepScreenOn: Boolean = true,
+  /** "Nie wygaszaj ekranu podczas gotowania": keeps the screen on while the cooking mode is open. */
+  val keepScreenOnCooking: Boolean = true,
   val familyCode: String = "",
   val isSyncingPromos: Boolean = false,
   val isSyncingFamily: Boolean = false,
@@ -216,6 +224,10 @@ data class KitchenUiState(
 
   val openedRecipe: Recipe?
     get() = openedRecipeId?.let { id -> recipes.firstOrNull { it.id == id } }
+
+  /** The dish of the active cooking session, if it still exists. */
+  val cookingRecipe: Recipe?
+    get() = cookingSession?.let { s -> recipes.firstOrNull { it.id == s.recipeId } }
 
   /** Items shown on the shopping screen once a specific store tab is selected in split mode. */
   val shoppingItemsForActiveTab: List<ShoppingItem>
@@ -361,9 +373,26 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         val history = db.loadHistory()
         val customProducts = db.loadUserCustomProducts()
         val submissions = submissionStore.load().associateBy { it.recipeId }
+        val keepAwakeCooking = db.getSetting(SpizarniaDatabase.KEY_KEEP_SCREEN_ON_COOKING, "true") == "true"
+
+        // A cooking session survives process death; drop it if its dish is gone meanwhile.
+        var cooking = db.loadCookingSession()
+        if (cooking != null && recipes.none { it.id == cooking!!.recipeId }) {
+          db.clearCookingSession()
+          db.setSetting(SpizarniaDatabase.KEY_COOKING_MODE_OPEN, "false")
+          cooking = null
+        }
+        // The cooking mode was on screen when the process died: open it again on the same page.
+        val reopenCooking = cooking != null && onboardingDone &&
+          db.getSetting(SpizarniaDatabase.KEY_COOKING_MODE_OPEN, "false") == "true"
 
         recomputeDerived(
           KitchenUiState(
+            cookingSession = cooking,
+            keepScreenOnCooking = keepAwakeCooking,
+            openedRecipeId = if (reopenCooking) cooking!!.recipeId else null,
+            openedRecipeServings = cooking?.servings ?: 2,
+            isCookingStepsOpen = reopenCooking,
             isLoaded = true,
             showOnboarding = !onboardingDone && pantry.isEmpty(),
             language = lang,
@@ -1163,12 +1192,127 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     _uiState.value = _uiState.value.copy(openedRecipeServings = servings.coerceIn(1, 16))
   }
 
+  // ------------------------------------------------------------------ cooking mode
+
+  /**
+   * "Zacznij gotować" on the recipe card: continues the session of this dish, or starts a new one
+   * for the servings chosen on the card (a session of another dish is replaced, timers and all).
+   */
   fun openCookingSteps() {
-    _uiState.value = _uiState.value.copy(isCookingStepsOpen = true)
+    val snap = _uiState.value
+    val recipe = snap.openedRecipe ?: return
+    val now = System.currentTimeMillis()
+    val existing = snap.cookingSession?.takeIf { it.recipeId == recipe.id }
+    val session = existing?.let { CookingTimers.withServings(it, snap.openedRecipeServings, now) }
+      ?: CookingTimers.newSession(recipe.id, snap.openedRecipeServings, now)
+    _uiState.update { it.copy(isCookingStepsOpen = true, cookingSession = session) }
+    persistCookingSession(session, modeOpen = true)
   }
 
+  /** The "Kontynuuj: <dish>, krok N" banner: back into the mode where the cook left it. */
+  fun resumeCookingSession() {
+    val snap = _uiState.value
+    val session = snap.cookingSession ?: return
+    if (snap.cookingRecipe == null) {
+      endCookingSession()
+      return
+    }
+    _uiState.update {
+      it.copy(
+        openedRecipeId = session.recipeId,
+        openedRecipeServings = session.servings,
+        isCookingStepsOpen = true,
+        promoForDishesSheet = null
+      )
+    }
+    viewModelScope.launch(Dispatchers.IO) { db.setSetting(SpizarniaDatabase.KEY_COOKING_MODE_OPEN, "true") }
+  }
+
+  /**
+   * Leaves the mode; the session and its timers go on (banner on the recipes screen). A session
+   * that never got past "Przygotuj" and has no timers is simply dropped.
+   */
   fun closeCookingSteps() {
-    _uiState.value = _uiState.value.copy(isCookingStepsOpen = false)
+    val session = _uiState.value.cookingSession
+    if (session != null && session.stepIndex == 0 && session.timers.isEmpty()) {
+      endCookingSession()
+      return
+    }
+    _uiState.update { it.copy(isCookingStepsOpen = false) }
+    viewModelScope.launch(Dispatchers.IO) { db.setSetting(SpizarniaDatabase.KEY_COOKING_MODE_OPEN, "false") }
+  }
+
+  /** "Zakończ i wyłącz timery": the session and every timer are gone. */
+  fun endCookingSession() {
+    _uiState.update { it.copy(isCookingStepsOpen = false, cookingSession = null) }
+    persistCookingSession(null, modeOpen = false)
+  }
+
+  fun setCookingPage(page: Int) = mutateCookingSession { s, now -> CookingTimers.withStep(s, page, now) }
+
+  /** ⚙ in the mode: rescales every chip and `{q:}` amount; timers keep running untouched. */
+  fun setCookingServings(servings: Int) {
+    val n = servings.coerceIn(1, 16)
+    mutateCookingSession { s, now -> CookingTimers.withServings(s, n, now) }
+    _uiState.update { it.copy(openedRecipeServings = n) }
+  }
+
+  /** Starts (or restarts) the timer [timerIndex] of [step]; [label] names it in the dock. */
+  fun startCookingTimer(step: StepView, timerIndex: Int, labelPl: String, labelUk: String) {
+    val spec = step.timers.getOrNull(timerIndex) ?: return
+    mutateCookingSession { s, now ->
+      CookingTimers.start(
+        session = s,
+        timerId = CookingTimers.timerId(step.id, timerIndex),
+        stepId = step.id,
+        stepIndex = step.index,
+        minSec = spec.minSec,
+        maxSec = spec.maxSec,
+        labelPl = spec.labelPl.ifBlank { labelPl },
+        labelUk = spec.labelUk.ifBlank { labelUk },
+        background = step.background,
+        now = now
+      )
+    }
+  }
+
+  fun pauseCookingTimer(id: String) = mutateCookingSession { s, now -> CookingTimers.pause(s, id, now) }
+  fun resumeCookingTimer(id: String) = mutateCookingSession { s, now -> CookingTimers.resume(s, id, now) }
+  fun addCookingTimerMinute(id: String) = mutateCookingSession { s, now -> CookingTimers.addTime(s, id, 60_000L, now) }
+  fun dismissCookingTimer(id: String) = mutateCookingSession { s, now -> CookingTimers.dismiss(s, id, now) }
+  fun cancelCookingTimer(id: String) = mutateCookingSession { s, now -> CookingTimers.cancel(s, id, now) }
+
+  fun setKeepScreenOnCooking(enabled: Boolean) {
+    updateState(
+      persistBlock = { db.setSetting(SpizarniaDatabase.KEY_KEEP_SCREEN_ON_COOKING, enabled.toString()) }
+    ) { it.copy(keepScreenOnCooking = enabled) }
+  }
+
+  private fun mutateCookingSession(change: (CookingSessionState, Long) -> CookingSessionState) {
+    val now = System.currentTimeMillis()
+    var changed: CookingSessionState? = null
+    _uiState.update { s ->
+      val session = s.cookingSession ?: return@update s
+      val next = change(session, now)
+      changed = next
+      if (next == session) s else s.copy(cookingSession = next)
+    }
+    changed?.let { persistCookingSession(it, modeOpen = _uiState.value.isCookingStepsOpen) }
+  }
+
+  /**
+   * Writes the session row (null clears it). Every change of the session goes through here, so
+   * stage 4 (background timers: foreground service, notifications, exact alarms) can hook in.
+   */
+  private fun persistCookingSession(session: CookingSessionState?, modeOpen: Boolean) {
+    viewModelScope.launch(Dispatchers.IO) {
+      persistMutex.withLock {
+        // Write the newest state, not this call's snapshot, so a slow write never goes backwards.
+        val latest = _uiState.value.cookingSession
+        if (latest == null) db.clearCookingSession() else db.saveCookingSession(latest)
+        db.setSetting(SpizarniaDatabase.KEY_COOKING_MODE_OPEN, (modeOpen && latest != null).toString())
+      }
+    }
   }
 
   fun setProfileOpen(open: Boolean) {
@@ -1931,11 +2075,17 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     emitToast(stringsFor(snap.language).toastAddedToShopping(addedCount))
   }
 
+  /**
+   * "Odejmij ze spiżarni" on the "Smacznego!" page: deducts what the summary shows, with the
+   * cook's changes ([overrides]: ingredient key → amount taken, in the pantry item's unit), ends
+   * the cooking session and offers "Cofnij", which puts the pantry, the list and the history back.
+   */
   fun finishCookingAndDeduct(
     recipe: Recipe,
     servings: Int,
     addMissingToShopping: Boolean,
-    addDepletedToShopping: Boolean
+    addDepletedToShopping: Boolean,
+    overrides: Map<String, Double> = emptyMap()
   ) {
     val snap = _uiState.value
     val tx = KitchenEngine.executeCookTransaction(
@@ -1946,8 +2096,11 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       storePromos = snap.selectedStorePromos,
       catalog = SeedCatalog.ingredients,
       addMissingToShopping = addMissingToShopping,
-      addDepletedToShopping = addDepletedToShopping
+      addDepletedToShopping = addDepletedToShopping,
+      overrides = overrides
     )
+    val previousPantry = snap.pantry
+    val previousShopping = snap.shoppingList
 
     updateState(
       syncCloud = true,
@@ -1960,14 +2113,36 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       s.copy(
         openedRecipeId = null,
         isCookingStepsOpen = false,
+        cookingSession = if (s.cookingSession?.recipeId == recipe.id) null else s.cookingSession,
         pantry = tx.nextPantry,
         shoppingList = tx.nextShopping,
         history = listOf(tx.historyEntry) + s.history.take(29)
       )
     }
+    persistCookingSession(null, modeOpen = false)
 
     val str = stringsFor(snap.language)
-    emitToast(str.toastCooked(recipe.title(snap.language), tx.deductedCount, tx.addedToShoppingCount))
+    _snackbarEvents.tryEmit(
+      SnackbarMessage(
+        text = str.toastCooked(recipe.title(snap.language), tx.deductedCount, tx.addedToShoppingCount),
+        actionLabel = str.undoBtn,
+        onAction = { undoCooking(previousPantry, previousShopping, tx.historyEntry.id) }
+      )
+    )
+  }
+
+  /** "Cofnij" after finishing a dish: the pantry and the list as they were, the history entry gone. */
+  private fun undoCooking(pantry: List<PantryItem>, shopping: List<ShoppingItem>, historyId: String) {
+    updateState(
+      syncCloud = true,
+      persistBlock = { s ->
+        db.replacePantry(s.pantry)
+        db.replaceShopping(s.shoppingList)
+        db.deleteHistory(historyId)
+      }
+    ) { s ->
+      s.copy(pantry = pantry, shoppingList = shopping, history = s.history.filterNot { it.id == historyId })
+    }
   }
 
   /**

@@ -32,6 +32,8 @@ import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import pl.spizarnia.app.domain.CookingSessionState
+import pl.spizarnia.app.domain.CookingTimers
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.model.*
 import pl.spizarnia.app.ui.AppTab
@@ -98,6 +100,15 @@ fun RecipesScreen(
           iconTint = TextPrimary,
           size = 44.dp
         )
+      }
+    }
+
+    // "Kontynuuj: <dish>, krok N" while a cooking session is going on (timers included).
+    val cookingRecipe = state.cookingRecipe
+    val cookingSession = state.cookingSession
+    if (cookingRecipe != null && cookingSession != null) {
+      item(key = "cook_resume") {
+        ResumeCookingBanner(recipe = cookingRecipe, session = cookingSession, lang = lang, onClick = vm::resumeCookingSession)
       }
     }
 
@@ -1275,202 +1286,62 @@ fun RecipeDetailScreen(
   }
 }
 
-/**
- * Screen 1.2 · Готую зараз (Step-by-step cooking -> deduct from pantry)
- */
+/** The banner that brings the cook back into an unfinished cooking session. */
 @Composable
-fun CookingStepsScreen(
+private fun ResumeCookingBanner(
   recipe: Recipe,
-  state: KitchenUiState,
-  vm: KitchenViewModel
+  session: CookingSessionState,
+  lang: AppLanguage,
+  onClick: () -> Unit
 ) {
-  val lang = state.language
   val str = stringsFor(lang)
-  val steps = recipe.steps(lang).ifEmpty { listOf(recipe.title(lang)) }
-  var currentStep by remember(recipe.id) { mutableIntStateOf(0) }
-  var addDepleted by remember { mutableStateOf(true) }
-  var addMissing by remember { mutableStateOf(true) }
-
-  Column(
+  val stepCount = if (recipe.hasStructuredSteps) recipe.steps.size else recipe.steps(lang).size.coerceAtLeast(1)
+  val step = session.stepIndex.coerceAtMost(stepCount)
+  val now = rememberCookingClock(active = session.timers.isNotEmpty())
+  val next = session.timers.minByOrNull { CookingTimers.remainingMs(it, now) }
+  Row(
     modifier = Modifier
-      .fillMaxSize()
-      .background(BgPrimary)
-      .statusBarsPadding()
-      .navigationBarsPadding()
+      .fillMaxWidth()
+      .heightIn(min = 64.dp)
+      .clip(RoundedCornerShape(18.dp))
+      .background(SoftGreenBg)
+      .border(1.dp, AccentGreen.copy(alpha = 0.45f), RoundedCornerShape(18.dp))
+      .clickable(onClick = onClick)
+      .padding(horizontal = 16.dp, vertical = 12.dp),
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+    verticalAlignment = Alignment.CenterVertically
   ) {
-    // Top Bar
-    Row(
-      modifier = Modifier
-        .fillMaxWidth()
-        .padding(horizontal = 20.dp, vertical = 14.dp),
-      verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-      CircleIconButton(
-        icon = SpizarniaIcons.ChevronLeft,
-        contentDescription = str.cancelBtn,
-        onClick = vm::closeCookingSteps
+    Icon(
+      imageVector = CookingIcons.Timer,
+      contentDescription = null,
+      tint = SoftGreenText,
+      modifier = Modifier.size(26.dp)
+    )
+    Column(modifier = Modifier.weight(1f)) {
+      Text(
+        text = str.resumeCookingBanner(recipe.title(lang), step),
+        fontFamily = InterFamily,
+        fontSize = 15.sp,
+        fontWeight = FontWeight.SemiBold,
+        color = TextPrimary,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis
       )
-      Column(modifier = Modifier.weight(1f)) {
+      if (next != null) {
+        val label = next.label(lang).ifBlank { str.timerDefaultLabel(next.stepIndex + 1) }
         Text(
-          text = str.cookingNowTitle,
-          style = MaterialTheme.typography.headlineSmall,
-          color = TextPrimary
-        )
-        Text(
-          text = "${recipe.title(lang)} · ${str.servingsShort(state.openedRecipeServings)}",
-          style = MaterialTheme.typography.bodySmall,
-          color = TextSecondary,
-          maxLines = 1,
-          overflow = TextOverflow.Ellipsis
-        )
-      }
-    }
-
-    Column(
-      modifier = Modifier
-        .weight(1f)
-        .verticalScroll(rememberScrollState())
-        .padding(horizontal = 20.dp, vertical = 8.dp),
-      verticalArrangement = Arrangement.spacedBy(16.dp)
-    ) {
-      // Progress indicator
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
-      ) {
-        steps.forEachIndexed { idx, _ ->
-          Box(
-            modifier = Modifier
-              .weight(1f)
-              .height(5.dp)
-              .clip(RoundedCornerShape(99.dp))
-              .background(if (idx <= currentStep) AccentGreen else BgInput)
-          )
-        }
-      }
-
-      SectionEyebrow(str.stepProgress(currentStep + 1, steps.size))
-
-      // Active Step Card
-      Column(
-        modifier = Modifier
-          .fillMaxWidth()
-          .clip(RoundedCornerShape(22.dp))
-          .background(BgCard)
-          .padding(24.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-      ) {
-        Text(
-          text = steps[currentStep],
+          text = "${str.resumeCookingTimers(session.timers.size)} · $label ${CookingTimers.formatClock(CookingTimers.remainingMs(next, now))}",
           fontFamily = InterFamily,
-          fontSize = 18.sp,
-          fontWeight = FontWeight.Medium,
-          lineHeight = 26.sp,
-          color = TextPrimary
-        )
-      }
-
-      // All steps overview
-      steps.forEachIndexed { idx, stepText ->
-        Row(
-          modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(14.dp))
-            .background(if (idx == currentStep) BgInput else BgCard.copy(alpha = 0.5f))
-            .clickable { currentStep = idx }
-            .padding(14.dp),
-          horizontalArrangement = Arrangement.spacedBy(12.dp),
-          verticalAlignment = Alignment.Top
-        ) {
-          Text(
-            text = "${idx + 1}",
-            fontFamily = ManropeFamily,
-            fontWeight = FontWeight.ExtraBold,
-            fontSize = 14.sp,
-            color = if (idx <= currentStep) AccentGreen else TextTertiary
-          )
-          Text(
-            text = stepText,
-            style = MaterialTheme.typography.bodyMedium,
-            color = if (idx == currentStep) TextPrimary else TextSecondary
-          )
-        }
-      }
-
-      // Auto-shopping restock toggles
-      Column(
-        modifier = Modifier
-          .fillMaxWidth()
-          .clip(RoundedCornerShape(18.dp))
-          .background(BgCard)
-          .padding(16.dp),
-        verticalArrangement = Arrangement.spacedBy(14.dp)
-      ) {
-        Row(
-          modifier = Modifier
-            .fillMaxWidth()
-            .clickable { addDepleted = !addDepleted },
-          horizontalArrangement = Arrangement.spacedBy(12.dp),
-          verticalAlignment = Alignment.CenterVertically
-        ) {
-          SpizarniaCheckbox(checked = addDepleted, onToggle = { addDepleted = !addDepleted })
-          Text(
-            text = str.optAddDepletedLabel,
-            style = MaterialTheme.typography.bodyMedium,
-            color = TextPrimary
-          )
-        }
-        Row(
-          modifier = Modifier
-            .fillMaxWidth()
-            .clickable { addMissing = !addMissing },
-          horizontalArrangement = Arrangement.spacedBy(12.dp),
-          verticalAlignment = Alignment.CenterVertically
-        ) {
-          SpizarniaCheckbox(checked = addMissing, onToggle = { addMissing = !addMissing })
-          Text(
-            text = str.optAddMissingLabel,
-            style = MaterialTheme.typography.bodyMedium,
-            color = TextPrimary
-          )
-        }
-      }
-    }
-
-    // Bottom Navigation of Steps / Finish
-    Column(
-      modifier = Modifier
-        .fillMaxWidth()
-        .background(BgPrimary)
-    ) {
-      HorizontalDivider(thickness = 1.dp, color = LineSubtle)
-      Row(
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(horizontal = 20.dp, vertical = 14.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
-      ) {
-        if (currentStep < steps.lastIndex) {
-          SecondaryGrayButton(
-            text = str.nextStepBtn,
-            onClick = { currentStep++ },
-            modifier = Modifier.weight(1f)
-          )
-        }
-        PrimaryGreenButton(
-          text = str.finishAndDeductBtn,
-          onClick = {
-            vm.finishCookingAndDeduct(
-              recipe = recipe,
-              servings = state.openedRecipeServings,
-              addMissingToShopping = addMissing,
-              addDepletedToShopping = addDepleted
-            )
-          },
-          modifier = Modifier.weight(1.3f)
+          fontSize = 13.sp,
+          color = SoftGreenText
         )
       }
     }
+    Icon(
+      imageVector = SpizarniaIcons.ChevronRight,
+      contentDescription = null,
+      tint = SoftGreenText,
+      modifier = Modifier.size(20.dp)
+    )
   }
 }

@@ -1006,7 +1006,13 @@ object KitchenEngine {
     storePromos: List<StorePromo>,
     catalog: List<CanonicalIngredient>,
     addMissingToShopping: Boolean = true,
-    addDepletedToShopping: Boolean = true
+    addDepletedToShopping: Boolean = true,
+    /**
+     * What the cook changed on the summary: ingredient key (CookingScaler.ingredientKey) → amount
+     * to take from the pantry item, in the pantry item's unit (0 = "not used"). Lines without an
+     * override are deducted exactly as before; ENOUGH_APPROX lines are deducted only through one.
+     */
+    overrides: Map<String, Double> = emptyMap()
   ): CookTransactionResult {
     val eval = evaluateRecipe(recipe, pantry, storePromos, servings)
     val mutablePantry = pantry.toMutableList()
@@ -1014,13 +1020,24 @@ object KitchenEngine {
     var deductedCount = 0
     var addedToShopping = 0
 
-    for (detail in eval.details) {
+    eval.details.forEachIndexed { detailIdx, detail ->
       val pItem = detail.pantryItem
-      if (pItem != null && detail.status != IngredientStatus.MISSING && detail.status != IngredientStatus.ENOUGH_APPROX) {
+      val override = overrides[CookingScaler.ingredientKey(detail.recipeIngredient, detailIdx)]
+      // What stays in the pantry; null = this line takes nothing.
+      val remainQty: Double? = when {
+        pItem == null || detail.status == IngredientStatus.MISSING -> null
+        override != null -> {
+          val take = override.coerceIn(0.0, pItem.quantity)
+          if (take <= 0.0) null else max(0.0, roundQty(pItem.quantity - take))
+        }
+        detail.status == IngredientStatus.ENOUGH_APPROX -> null
+        else -> detail.willRemainQty
+      }
+      if (pItem != null && remainQty != null) {
         val pIdx = mutablePantry.indexOfFirst { it.id == pItem.id }
         if (pIdx >= 0) {
           deductedCount++
-          if (detail.willRemainQty <= 0.0) {
+          if (remainQty <= 0.0) {
             mutablePantry.removeAt(pIdx)
             if (addDepletedToShopping && detail.missingQty <= 0.0) {
               val canonical = catalog.firstOrNull { it.id == pItem.ingredientId }
@@ -1038,7 +1055,7 @@ object KitchenEngine {
             }
           } else {
             mutablePantry[pIdx] = pItem.copy(
-              quantity = detail.willRemainQty,
+              quantity = remainQty,
               updatedAt = System.currentTimeMillis()
             )
           }

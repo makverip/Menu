@@ -293,6 +293,41 @@ fun ProfileScreen(
           size = 22.dp
         )
       }
+      HorizontalDivider(thickness = 1.dp, color = LineSubtle)
+      Row(
+        modifier = Modifier
+          .fillMaxWidth()
+          .heightIn(min = 60.dp)
+          .clickable { vm.setKeepScreenOnCooking(!state.keepScreenOnCooking) }
+          .padding(vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Icon(
+          imageVector = SpizarniaIcons.CookPot,
+          contentDescription = null,
+          tint = TextSecondary,
+          modifier = Modifier.size(22.dp)
+        )
+        Column(modifier = Modifier.weight(1f)) {
+          Text(
+            text = str.keepScreenOnCookingRow,
+            style = MaterialTheme.typography.bodyLarge,
+            color = TextPrimary
+          )
+          Text(
+            text = str.keepScreenOnCookingHint,
+            fontFamily = InterFamily,
+            fontSize = 12.sp,
+            color = TextTertiary
+          )
+        }
+        SpizarniaCheckbox(
+          checked = state.keepScreenOnCooking,
+          onToggle = { vm.setKeepScreenOnCooking(!state.keepScreenOnCooking) },
+          size = 22.dp
+        )
+      }
     }
 
     // 3. Library Group: Улюблені страви · Історія приготування · Додати власний рецепт

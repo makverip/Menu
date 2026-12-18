@@ -5,6 +5,8 @@ import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import pl.spizarnia.app.domain.CookingSessionState
+import pl.spizarnia.app.domain.CookingTimers
 import pl.spizarnia.app.domain.LearnedReceiptMapping
 import pl.spizarnia.app.model.*
 
@@ -290,7 +292,7 @@ class SpizarniaDatabase(context: Context) :
 
   /**
    * The cooking mode's single active session (recipe v2). One row at most (id = 1); [timers_json]
-   * holds the running timers. Created with DB version 9; nothing reads or writes it yet.
+   * holds the running timers (CookingTimers.encode). Read and written by the cooking mode.
    */
   private fun createCookingSessionTable(db: SQLiteDatabase) {
     db.execSQL(
@@ -752,6 +754,45 @@ class SpizarniaDatabase(context: Context) :
     writableDatabase.insertWithOnConflict("cook_history", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
   }
 
+  /** Removes one history entry ("Cofnij" right after finishing a dish). */
+  fun deleteHistory(id: String) {
+    writableDatabase.delete("cook_history", "id = ?", arrayOf(id))
+  }
+
+  /** The cooking mode's active session (the single row, id = 1), or null. */
+  fun loadCookingSession(): CookingSessionState? =
+    readableDatabase.rawQuery(
+      "SELECT recipe_id, servings, step_index, started_at, timers_json, updated_at FROM cooking_session WHERE id = 1",
+      null
+    ).use { c ->
+      if (!c.moveToFirst()) return@use null
+      CookingSessionState(
+        recipeId = c.getString(0),
+        servings = c.getInt(1),
+        stepIndex = c.getInt(2),
+        startedAt = c.getLong(3),
+        timers = CookingTimers.decode(c.getString(4).orEmpty()),
+        updatedAt = c.getLong(5)
+      )
+    }
+
+  fun saveCookingSession(session: CookingSessionState) {
+    val cv = ContentValues().apply {
+      put("id", 1)
+      put("recipe_id", session.recipeId)
+      put("servings", session.servings)
+      put("step_index", session.stepIndex)
+      put("started_at", session.startedAt)
+      put("timers_json", CookingTimers.encode(session.timers))
+      put("updated_at", session.updatedAt)
+    }
+    writableDatabase.insertWithOnConflict("cooking_session", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+  }
+
+  fun clearCookingSession() {
+    writableDatabase.delete("cooking_session", "id = 1", null)
+  }
+
   fun loadReceiptUserDictionary(): Map<String, LearnedReceiptMapping> {
     val map = LinkedHashMap<String, LearnedReceiptMapping>()
     readableDatabase.rawQuery(
@@ -1083,6 +1124,10 @@ class SpizarniaDatabase(context: Context) :
     const val KEY_FAMILY_CODE = "family_code"
     const val KEY_API_BASE_URL = "api_base_url"
     const val KEY_KEEP_SCREEN_ON = "keep_screen_on"
+    /** Keep the screen on while the cooking mode is open (default on). */
+    const val KEY_KEEP_SCREEN_ON_COOKING = "keep_screen_on_cooking"
+    /** "true" while the cooking mode is on screen, so a restart after process death reopens it. */
+    const val KEY_COOKING_MODE_OPEN = "cooking_mode_open"
     const val KEY_ONBOARDING_DONE = "onboarding_done"
     const val KEY_LAST_PROMO_SYNC = "last_promo_sync"
     const val KEY_LAST_RECIPE_SYNC = "last_recipe_sync"
