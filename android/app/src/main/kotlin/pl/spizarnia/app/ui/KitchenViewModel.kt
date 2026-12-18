@@ -45,6 +45,7 @@ import pl.spizarnia.app.data.RecipeSubmissionStore
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.data.SpizarniaDatabase
 import pl.spizarnia.app.ui.components.PhotoCredits
+import pl.spizarnia.app.domain.CookingSessionAge
 import pl.spizarnia.app.domain.CookingSessionState
 import pl.spizarnia.app.domain.CookingTimers
 import pl.spizarnia.app.domain.CustomRecipeBuilder
@@ -415,12 +416,23 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         val submissions = submissionStore.load().associateBy { it.recipeId }
         val keepAwakeCooking = db.getSetting(SpizarniaDatabase.KEY_KEEP_SCREEN_ON_COOKING, "true") == "true"
 
-        // A cooking session survives process death; drop it if its dish is gone meanwhile.
+        // A cooking session survives process death; drop it if its dish is gone meanwhile or if it
+        // has sat idle for a day.
         var cooking = cookingStore.load()
-        if (cooking != null && recipes.none { it.id == cooking!!.recipeId }) {
+        val loadedAt = System.currentTimeMillis()
+        val freshness = cooking?.let { CookingSessionAge.freshness(it, loadedAt) }
+        if (cooking != null &&
+          (recipes.none { it.id == cooking!!.recipeId } || freshness == CookingSessionAge.Freshness.EXPIRED)
+        ) {
           cookingStore.replace(null)
           db.setSetting(SpizarniaDatabase.KEY_COOKING_MODE_OPEN, "false")
           cooking = null
+        } else if (cooking != null && freshness == CookingSessionAge.Freshness.STALE) {
+          // Hours with nothing going on: keep the "Continue" banner (the dish can still be finished
+          // and deducted), but do not jump into the mode, and drop timers that rang long ago.
+          cooking = CookingSessionAge.withoutFinishedTimers(cooking, loadedAt)
+          cookingStore.replace(cooking)
+          db.setSetting(SpizarniaDatabase.KEY_COOKING_MODE_OPEN, "false")
         } else {
           // A fresh process: alarms, notifications and the service follow the stored session again.
           cookingStore.resync()
@@ -1335,6 +1347,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       endCookingSession()
       return
     }
+    // Coming back is activity: a stale session the cook reopens must not be closed again at the
+    // next return to the foreground (see tidyStaleCookingSession).
+    mutateCookingSession { s, now -> s.copy(updatedAt = now) }
     _uiState.update {
       it.copy(
         openedRecipeId = session.recipeId,
@@ -1358,6 +1373,35 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     }
     _uiState.update { it.copy(isCookingStepsOpen = false) }
     viewModelScope.launch(Dispatchers.IO) { db.setSetting(SpizarniaDatabase.KEY_COOKING_MODE_OPEN, "false") }
+  }
+
+  /**
+   * The app comes back to the foreground (the process lived on): a session forgotten for hours must
+   * not greet the cook from the screen. Stale: the mode closes (the banner stays) and long-rung
+   * timers go; expired: the session ends. An active session is left alone.
+   */
+  fun tidyStaleCookingSession() {
+    val snap = _uiState.value
+    if (!snap.isLoaded) return
+    val session = snap.cookingSession ?: return
+    when (CookingSessionAge.freshness(session, System.currentTimeMillis())) {
+      CookingSessionAge.Freshness.ACTIVE -> Unit
+      CookingSessionAge.Freshness.EXPIRED -> endCookingSession()
+      CookingSessionAge.Freshness.STALE -> {
+        mutateCookingSession { s, now -> CookingSessionAge.withoutFinishedTimers(s, now) }
+        if (snap.isCookingStepsOpen) {
+          // Back on the recipes list with the "Continue" banner, as after a cold start, not on
+          // the dish card the mode was opened from.
+          _uiState.update {
+            it.copy(
+              isCookingStepsOpen = false,
+              openedRecipeId = if (it.openedRecipeId == session.recipeId) null else it.openedRecipeId
+            )
+          }
+          persistCookingModeOpen()
+        }
+      }
+    }
   }
 
   /** "Zakończ i wyłącz timery": the session and every timer are gone. */

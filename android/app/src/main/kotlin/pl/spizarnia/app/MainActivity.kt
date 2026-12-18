@@ -46,6 +46,8 @@ class MainActivity : ComponentActivity() {
     TimerRuntime.setAppVisible(this, true)
     // Back in the afternoon: the morning's "for breakfast" lead-in must not linger.
     vm.refreshMealSlot()
+    // Back the next morning: yesterday's finished session must not be what greets the cook.
+    vm.tidyStaleCookingSession()
   }
 
   override fun onStop() {

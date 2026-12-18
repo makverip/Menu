@@ -46,6 +46,53 @@ data class CookingSessionState(
 )
 
 /**
+ * How long a session has sat idle. When nothing counts down any more and nobody has touched it for
+ * hours, the cook is long done (or gave up): the mode must not jump on screen at the next start
+ * with a timer "overdue by 10 hours". Pure: the clock is an argument.
+ */
+object CookingSessionAge {
+  /** Idle this long: the mode no longer reopens by itself and long-finished timers are dropped. */
+  const val STALE_AFTER_MS = 6 * 60 * 60_000L
+
+  /** Idle this long: the session is gone (nothing is deducted; the dish can be cooked anew). */
+  const val EXPIRE_AFTER_MS = 24 * 60 * 60_000L
+
+  enum class Freshness { ACTIVE, STALE, EXPIRED }
+
+  /**
+   * The last moment something happened: a change by the cook ([CookingSessionState.updatedAt]) or
+   * a timer ending or reminding. A timer that still counts down lies in the future, so the session
+   * stays active however long the timer is. Paused timers do not count: the pause is a change.
+   */
+  fun lastActivityAt(session: CookingSessionState): Long {
+    var last = session.updatedAt
+    for (t in session.timers) {
+      if (t.isPaused) continue
+      last = maxOf(last, t.endsAtEpochMs, t.reminderAtEpochMs ?: Long.MIN_VALUE)
+    }
+    return last
+  }
+
+  fun freshness(session: CookingSessionState, now: Long): Freshness {
+    val idle = now - lastActivityAt(session)
+    return when {
+      idle >= EXPIRE_AFTER_MS -> Freshness.EXPIRED
+      idle >= STALE_AFTER_MS -> Freshness.STALE
+      else -> Freshness.ACTIVE
+    }
+  }
+
+  /**
+   * The session without the timers that rang long ago (paused ones stay). [CookingSessionState.updatedAt]
+   * is kept on purpose, so tidying never makes a stale session look fresh and it still expires on time.
+   */
+  fun withoutFinishedTimers(session: CookingSessionState, now: Long): CookingSessionState {
+    val kept = session.timers.filterNot { CookingTimers.isFinished(it, now) }
+    return if (kept.size == session.timers.size) session else session.copy(timers = kept)
+  }
+}
+
+/**
  * Pure state machine of the cooking timers: start, pause, resume, add time, dismiss, and the
  * "finished" queue for alerts. Every function takes the clock as an argument.
  */
