@@ -1,0 +1,343 @@
+kind,action_id,pl,uk,notes
+action,prep,Przygotuj,Підготуйте,Generic. Use only when no concrete verb fits (przygotuj składniki); otherwise prefer the specific verb.
+action,prep,Odmierz,Відміряйте,Measure liquids or dry ingredients before the cooking starts.
+action,prep,Rozmroź,Розморозьте,"Thaw (meat, spinach, berries). Put it early in the recipe so the cook can plan ahead."
+action,prep,Osusz,Обсушіть,"Pat dry with a paper towel before frying or coating. UK: not ""просушіть""."
+action,prep,Odetnij,Відріжте,"Cut off ends, tops, stems."
+action,prep,Usuń gniazda nasienne,Видаліть насіння,"Peppers, tomatoes, cucumbers. Catalog wording."
+action,prep,Wypestkuj,Видаліть кісточки,"Cherries, olives, plums."
+action,prep,Oddziel białka od żółtek,Відокремте білки від жовтків,Egg separation.
+action,prep,Przesiej,Просійте,"Flour, cocoa, powdered sugar."
+action,prep,Rozbij,Відбийте,"Pound meat flat with a mallet. For eggs write ""wbij jajko / вбийте яйце"", not ""rozbij""."
+action,prep,Roztop,Розтопіть,"Melt butter, chocolate, coconut oil. Dissolving in liquid is ""rozpuść / розчиніть""."
+action,prep,Rozpuść,Розчиніть,"Dissolve salt, yeast, gelatin, a bouillon cube in liquid."
+action,wash,Umyj,Помийте,"Default for vegetables, fruit, herbs."
+action,wash,Opłucz,Промийте,"Rinse under running water: rice, canned beans, mushrooms, berries."
+action,wash,Wyszoruj,Ретельно вимийте щіткою,"Root vegetables eaten with the skin (potatoes, carrots)."
+action,wash,Przepłucz do klarownej wody,Промивайте до прозорої води,Rice and groats; repeat until the water runs clear.
+action,peel,Obierz,Очистіть,"Default peel verb for vegetables and fruit. UK ""очистіть"" (catalog); ""почистіть"" is colloquial."
+action,peel,Zdejmij skórkę,Зніміть шкірку,"After scalding tomatoes or peaches. UK ""шкірка"" for produce."
+action,peel,Obierz jajka,Очистіть яйця від шкаралупи,"UK trap: ""шкаралупа"", not ""скорлупа"" (Russianism)."
+action,peel,Wyłuskaj,Вилущіть,"Peas, broad beans, pomegranate seeds."
+action,peel,Oczyść,Почистіть,"Mushrooms, shrimp, fish. Not for fruit and vegetables (use obierz)."
+action,chop,Posiekaj,Посічіть,"Knife-chop finely: herbs, garlic, nuts, onion. UK ""посічіть"" (not ""порубайте"")."
+action,chop,Posiekaj grubo,Крупно посічіть,Rough chop for stews and sauces.
+action,chop,Rozdrobnij,Подрібніть,"Break into smaller pieces by any means (knife, hands, fork)."
+action,chop,Poszatkuj,Нашаткуйте,"Cabbage, lettuce. UK ""нашаткуйте капусту""."
+action,chop,Pokrój na kawałki,Наріжте шматками,"Rough irregular pieces. UK trap: never ""порізати"" (it means to injure); use ""нарізати""."
+action,slice,Pokrój,Наріжте,"Neutral cut verb; add the shape with the prep phrases (w plasterki, w paski)."
+action,slice,Przekrój,Розріжте,Cut through once (przekrój na pół / розріжте навпіл).
+action,slice,Odkrój,Відрізьте,"Cut a piece off a larger block (a slice of bread, a wedge)."
+action,dice,Pokrój w kostkę,Наріжте кубиками,Standard dice about 1 cm.
+action,dice,Pokrój w drobną kostkę,Наріжте дрібними кубиками,"Small dice about 0.5 cm: onion, carrot, pickles."
+action,dice,Pokrój w grubą kostkę,Наріжте крупними кубиками,"Large dice 2-3 cm: stews, roasted vegetables."
+action,grate,Zetrzyj,Натріть,"Default. Cheese, carrot, apple, ginger. UK ""натріть"" (not ""потріть"")."
+action,grate,Zetrzyj na tarce,Натріть на тертці,"Use when the grater size matters; add ""na grubych/drobnych oczkach""."
+action,grate,Zetrzyj skórkę z cytryny,Зітріть цедру з лимона,"Zest only the coloured part. UK ""цедра"" (not ""кірка"")."
+action,grate,Roztrzyj,Розітріть,"Grind in a mortar (garlic with salt, spices). Not the same as grating."
+action,mix,Wymieszaj,Змішайте,Combine ingredients in one bowl or pan. Default mix verb.
+action,mix,Dokładnie wymieszaj,Ретельно перемішайте,Until the mixture is uniform.
+action,mix,Delikatnie wymieszaj,Обережно перемішайте,"Fold in gently (whipped whites, salads with delicate leaves)."
+action,mix,Połącz,З'єднайте,Combine two prepared mixtures. UK needs the apostrophe.
+action,mix,Wmieszaj,Вмішайте,Stir an ingredient into something already mixed or hot.
+action,mix,Przemieszaj,Перемішайте,Stir through once in the pan or pot.
+action,mix,Mieszaj,Помішуйте,"Keep stirring (durative). Add ""ciągle / постійно"" or ""od czasu do czasu / час від часу""."
+action,whisk,Roztrzep,Збийте,"Beat eggs lightly with a fork or whisk. UK ""збийте яйця"" is standard."
+action,whisk,Ubij,Збийте до стійких піків,Whip whites or cream to stiff peaks. Always name the target (na sztywną pianę).
+action,whisk,Utrzyj,Розітріть,"Cream butter and sugar until pale and fluffy. UK: ""розітріть з цукром до білого кольору""."
+action,whisk,Wymieszaj trzepaczką,Розмішайте вінчиком,"Smooth out lumps without aerating. UK ""вінчик"" (not ""віничок"")."
+action,knead,Zagnieć,Замісіть,"Bring a dough together. UK imperative ""замісіть""."
+action,knead,Wyrób,Вимісіть,"Knead long and thoroughly (yeast dough, minced meat). Add time or target (""na gładkie ciasto"")."
+action,knead,Wyrabiaj,Місіть,"Ongoing kneading. Use with a duration: ""місіть 8 хвилин""."
+action,roll,Rozwałkuj,Розкачайте,Roll dough out with a rolling pin. Give the thickness (do grubości 3 mm / до товщини 3 мм).
+action,roll,Zwiń,Згорніть,"Roll up a flat item (tortilla, crepe, roulade). Seam side down: ""łączeniem do dołu / швом донизу""."
+action,roll,Zawiń,Загорніть,"Wrap a filling inside (cabbage rolls, dumplings, foil)."
+action,roll,Posyp stolnicę mąką,Посипте стіл борошном,Dust the work surface before rolling.
+action,shape,Uformuj,Сформуйте,"Default shaping verb (kulki, kotleciki, placuszki)."
+action,shape,Ulep,Виліпіть,"Hand-pinched dumplings (pierogi, pielmieni). UK ""виліпіть вареники""."
+action,shape,Zlep brzegi,Защипніть краї,Seal the edges of a filled dough.
+action,shape,Spłaszcz,Злегка сплющте,"Press a ball flat. Catalog form ""сплющте"" kept."
+action,shape,Podziel na porcje,Розділіть на порції,Divide dough or mass into equal parts before shaping.
+action,coat,Obtocz,Обваляйте,"Coat in flour, breadcrumbs, sesame. UK ""обваляйте в борошні"" (locative)."
+action,coat,Panieruj,Запаніруйте,"Three-step breading: flour, egg, crumbs. UK ""панірувальні сухарі"" for breadcrumbs."
+action,coat,Natrzyj,Натріть,"Rub spices, garlic, oil onto meat. Same UK verb as grate; context makes it clear."
+action,coat,Oprósz,Присипте,Dust lightly with flour or spices.
+action,coat,Zanurz,Занурте,"Dip into batter or egg wash. ""Обмокніть"" is a fine synonym; this file picks ""занурте""."
+action,marinate,Zamarynuj,Замаринуйте,"Put into marinade. UK ""маринад"" (m.)."
+action,marinate,Odstaw w marynacie,Залиште маринуватися,"Add the time: ""na 30 minut / на 30 хвилин""."
+action,marinate,Zalej marynatą,Залийте маринадом,Cover the item with the marinade.
+action,soak,Namocz,Замочіть,"Soak bread, beans, dried fruit. UK ""замочіть"" (not ""намочіть"" for beans and groats)."
+action,soak,Zalej wrzątkiem,Залийте окропом,"Cover with boiling water (couscous, dried mushrooms). UK ""окріп"" (not ""кип'яток"")."
+action,soak,Wymocz,Вимочіть,"Soak out salt or bitterness (herring, aubergine)."
+action,soak,Zaparz,Запаріть,"Steep in hot liquid (groats, bulgur, tea)."
+action,season,Dopraw,Приправте,"Season with a named seasoning: ""dopraw solą / приправте сіллю""."
+action,season,Posól,Посоліть,"Salt only. UK ""посоліть"" for the dish; ""підсоліть"" for a little in cooking liquid."
+action,season,Popieprz,Поперчіть,Pepper only.
+action,season,Dopraw do smaku,Доведіть до смаку,"Final seasoning by the cook's taste. Add ""solą i pieprzem / сіллю та перцем""."
+action,season,Skrop sokiem z cytryny,Збризніть соком лимона,"Sprinkle liquid. UK ""збризніть""; also fits oil or vinegar."
+action,spread,Posmaruj,Змастіть,"Brush or coat a surface (pan, form, bread top). UK ""змастіть""."
+action,spread,Rozsmaruj,Намастіть,"Spread a paste or spread on bread (hummus, jam, butter)."
+action,spread,Rozprowadź,Розподіліть,"Spread evenly (sauce on pizza, filling in a layer)."
+action,spread,Natrzyj czosnkiem,Натріть часником,Rub a cut garlic clove on toast or the pan.
+action,spread,Wysmaruj formę masłem,Змастіть форму маслом,"Grease a baking form. UK ""масло"" alone means butter, never oil (oil is ""олія"")."
+action,assemble,Ułóż,Викладіть,"Place items in an arrangement (na talerzu, na blasze)."
+action,assemble,Przełóż,Перекладіть,"Transfer to another dish; layering is ""przekładaj warstwami / перекладайте шарами""."
+action,assemble,Napełnij,Наповніть,"Fill a hollow (peppers, tortillas, jars)."
+action,assemble,Nadziej na szpikulce,Нанижіть на шпажки,"Skewers. UK ""шпажка""; ""шампур"" only for metal kebab skewers."
+action,assemble,Przykryj,Накрийте,"Cover with a lid, foil or a second slice of bread. Name what: ""pokrywką / кришкою""."
+action,assemble,Ułóż warstwami,Викладіть шарами,"Lasagne, casseroles, layered salads."
+action,pour,Wlej,Влийте,Pour liquid into a vessel. Default liquid verb.
+action,pour,Zalej,Залийте,"Cover with a liquid (zalej wodą, zalej sosem). Cover completely."
+action,pour,Polej,Полийте,"Pour over the top (sauce, glaze, oil)."
+action,pour,Dolej,Долийте,Add more liquid during cooking.
+action,pour,Podlej,Підлийте,"Add a little liquid so it does not dry out (stews, roasts)."
+action,pour,Wsyp,Всипте,"Pour a dry ingredient (rice, flour, sugar)."
+action,pour,Wbij jajko,Вбийте яйце,Crack an egg straight into a dish or pan.
+action,pour,Wlewaj cienkim strumieniem,Вливайте тонкою цівкою,"Slow pour while stirring (sauces, tempering eggs). UK ""цівка"" (not ""струя"")."
+action,fry,Smaż,Смажте,"Main durative frying verb. PL ""smaż"" = keep frying; add fat, heat and a cue."
+action,fry,Obsmaż,Обсмажте,"Brown meat or fish on all sides. The default for meat. UK ""обсмажте"" (not ""підсмажте"")."
+action,fry,Usmaż,Посмажте,"Fry until done (eggs, pancakes, cutlets). For a crust use ""засмажте""."
+action,fry,Zrumień,Зарум'яньте,Brown deeply to a golden crust. UK needs the apostrophe.
+action,fry,Smaż w głębokim tłuszczu,Смажте у фритюрі,"Deep fry. UK ""фритюр""."
+action,fry,Odwróć,Переверніть,Flip during frying or grilling.
+action,fry,Wyjmij na ręcznik papierowy,Викладіть на паперовий рушник,"Drain fried items. UK ""паперовий рушник"" (not ""серветка"")."
+action,saute,Podsmaż,Підсмажте,"Light frying of vegetables or aromatics in fat, no deep browning. PL ""podsmaż"" = short and soft; ""smaż"" = a full fry."
+action,saute,Zeszklij,Пасеруйте до прозорості,"Onion until translucent. UK ""пасеруйте"" (the catalog also used ""обсмажте"", which is less precise)."
+action,saute,Zeszklij cebulę,Пасеруйте цибулю,Standard opener for sauces and soups.
+action,saute,Podsmaż na maśle,Підсмажте на вершковому маслі,Name the fat explicitly.
+action,saute,Podsmaż cebulę z marchewką,Пасеруйте цибулю з морквою,Soft cooking of base vegetables in fat without colour.
+action,saute,Zrób zasmażkę,Приготуйте засмажку,"Check the dish: UK ""засмажка"" (fried vegetables for borscht) is not PL ""zasmażka"" (flour roux)."
+action,saute,Podsmaż przyprawy,Прогрійте спеції в олії,"Bloom spices in hot fat for 30 seconds. ""Прогрійте"" is right here, not ""обсмажте""."
+action,stew,Duś,Тушкуйте,"Cook covered in a little liquid. UK ""тушкуйте"" (never ""тушіть"": that means to extinguish)."
+action,stew,Duś pod przykryciem,Тушкуйте під кришкою,Standard stewing phrase; low heat.
+action,stew,Podduś,Притушкуйте,"Short, gentle stewing at the start of a dish (apples, cabbage)."
+action,stew,Duś na małym ogniu,Тушкуйте на малому вогні,"Slow. Add a time; much gentler than ""gotuj""."
+action,stew,Podlej i duś,Підлийте води й тушкуйте,"Add a little water, then stew."
+action,boil,Ugotuj,Зваріть,"Cook in water until done (rice, pasta, eggs, potatoes)."
+action,boil,Gotuj,Варіть,Durative: keep boiling.
+action,boil,Zagotuj,Доведіть до кипіння,"Bring to the boil. This UK form is clearer than ""закип'ятіть"" when ingredients are in the pot."
+action,boil,Ugotuj na twardo,Зваріть круто,"Hard-boiled eggs. UK ""круто"" (not ""вкруту"")."
+action,boil,Ugotuj na miękko,Зваріть некруто,"Soft-boiled eggs. UK trap: never ""всмятку"" (Russian)."
+action,boil,Ugotuj al dente,Зваріть до стану al dente,"Pasta. Say ""minutę krócej niż na opakowaniu / на хвилину менше, ніж на пакуванні""."
+action,boil,Wrzuć do wrzątku,Опустіть в окріп,Add to boiling water.
+action,boil,Odgotuj,Відваріть,"Cook until done and use afterwards (meat for salads, beets). UK ""відваріть""."
+action,simmer,Gotuj na małym ogniu,Варіть на малому вогні,"Simmer after the boil. Versus ""duś"": gotuj = in plenty of liquid."
+action,simmer,Zmniejsz ogień i gotuj,Зменште вогонь і варіть,Typical step after bringing to the boil.
+action,simmer,Dogotuj,Доваріть,Finish cooking until done.
+action,simmer,Wygotuj,Уварюйте,"Reduce a liquid or sauce. UK ""уварюйте""."
+action,simmer,Podgrzej,Прогрійте,"Warm through without boiling. UK ""прогрійте""."
+action,simmer,Gotuj bez przykrycia,Варіть без кришки,Open pot; liquid reduces.
+action,simmer,Gotuj pod przykryciem,Варіть під кришкою,Covered; liquid stays.
+action,blanch,Zblanszuj,Бланшуйте,Brief boil then cold water.
+action,blanch,Sparz,Ошпарте,"Pour boiling water over (tomatoes, almonds, cabbage leaves). UK ""ошпарте"" (the catalog has ""пропарте"", which means steam; change it)."
+action,blanch,Obgotuj,Обваріть,"Boil briefly, then continue another way."
+action,blanch,Przelej zimną wodą,Облийте холодною водою,Shock after blanching so it stays green.
+action,blanch,Podgotuj,Підваріть,Boil part-way before baking or frying (potatoes before roasting).
+action,steam,Ugotuj na parze,Приготуйте на парі,"Steamed. UK ""на парі""."
+action,steam,Gotuj na parze,Варіть на парі,Durative.
+action,steam,Włóż do parowaru,Покладіть у пароварку,"UK ""пароварка""."
+action,steam,Przykryj i gotuj na parze,Накрийте кришкою й готуйте на парі,Steam in the same pan with a lid and a little water.
+action,bake,Piecz,Випікайте,"Baked goods: cakes, bread, pastry. UK ""випікайте""."
+action,bake,Upiecz,Спечіть,Bake until done (a single completed action).
+action,bake,Zapiekaj,Запікайте,"Casseroles and gratins, bake with cheese. UK ""запікайте"" (the catalog uses it for everything)."
+action,bake,Dopiecz,Допікайте,Finish baking.
+action,bake,Wstaw do piekarnika,Поставте в духовку,"Put the dish in. UK ""духовка"" (not ""піч"")."
+action,roast,Piecz w całości,Запікайте цілим,"Whole chicken, fish, joint. UK ""цілим"" agrees with the item."
+action,roast,Podpiecz,Підпечіть,"Lightly roast vegetables at high heat, until the edges brown."
+action,roast,Zrumień w piekarniku,Підрум'яньте в духовці,Brown at the end of cooking.
+action,roast,Piecz warzywa,Запікайте овочі,Roast vegetables on a tray.
+action,roast,Polewaj sokiem z blachy,Поливайте соком із деки,Baste.
+action,grill,Grilluj,Смажте на грилі,Grill outdoors or on a grill.
+action,grill,Zgrilluj,Засмажте на грилі,Finish grilling; add time per side.
+action,grill,Smaż na patelni grillowej,Смажте на сковороді-гриль,"Grill pan. The catalog has ""пательні-гриль""; this file uses ""сковорода-гриль""."
+action,grill,Opiecz na grillu z obu stron,Підсмажте на грилі з обох боків,Time per side goes in the timer.
+action,toast,Opiecz,Підсмажте,"Bread, wraps. UK ""підсмажте"" (not ""підпечіть"")."
+action,toast,Podpraż,Підсмажте на сухій сковороді,"Nuts, seeds, spices in a dry pan until fragrant. The catalog ""підсушіть"" is acceptable for light drying."
+action,toast,Przypiecz grzanki w tosterze,Підсмажте грінки в тостері,"UK ""грінки"" (toasted bread pieces), ""тости"" for sandwiches."
+action,toast,Podgrzej na suchej patelni,Прогрійте на сухій сковороді,"Warm tortillas, pita. Short, 30 seconds per side."
+action,blend,Zblenduj,Перебийте блендером,"Smooth purée or soup. UK ""перебийте блендером до гладкості""."
+action,blend,Zmiksuj,Збийте блендером,"Smoothies, batters, sauces. UK ""збийте"" is the catalog usage."
+action,blend,Rozdrobnij blenderem,Подрібніть блендером,"Chop coarsely (nuts, herbs) in a blender."
+action,blend,Zmiel,Змеліть,"Grind spices, nuts, coffee."
+action,blend,Przetrzyj przez sito,Протріть крізь сито,"Press through a sieve for a smooth sauce. UK ""сито"" (not ""решето"")."
+action,mash,Rozgnieć,Розімніть,"Mash with a fork or masher (avocado, banana, beans)."
+action,mash,Utłucz,Розімніть товкачем,"Mash potatoes. UK ""товкач""."
+action,mash,Rozdrobnij widelcem,Розберіть виделкою на волокна,Pull cooked meat into threads.
+action,mash,Rozetrzyj,Розітріть,"Rub to a paste (twarog, garlic with salt)."
+action,drain,Odcedź,Злийте воду,"Pasta, vegetables, boiled eggs. UK ""злийте воду з..."" or ""відцідіть"" when the liquid is thrown away."
+action,drain,Odsącz,Відцідіть,"Canned beans, tuna, olives. UK ""відцідіть рідину""."
+action,drain,Odciśnij,Відіжміть,"Squeeze out liquid (spinach, cabbage, grated potato). UK ""відіжміть"" (not ""віджміть"")."
+action,drain,Przecedź,Процідіть,"Strain a broth or sauce. UK ""процідіть крізь сито""."
+action,drain,Pozostaw do ocieknięcia,Дайте стекти,Let drip off on a sieve or rack.
+action,drain,Przełóż na durszlak,Відкиньте на друшляк,"UK ""друшляк"" (not ""дуршлаг"", a Russianism). ""Цідилка"" is also correct."
+action,cool,Ostudź,Остудіть,Cool at room temperature. Default.
+action,cool,Schłódź,Охолодіть,Chill in the fridge or ice water.
+action,cool,Zostaw do wystygnięcia,Залиште остигнути,"Cakes on a rack, jams."
+action,cool,Wstaw do lodówki,Поставте в холодильник,Add the time.
+action,cool,Zamroź,Заморозьте,Freeze.
+action,rest,Odstaw,Залиште,"Set aside, untouched. UK ""залиште"" (not ""відставте"")."
+action,rest,Odstaw pod przykryciem,Залиште під кришкою,"Rest covered, often off the heat."
+action,rest,Daj odpocząć,Дайте відпочити,"Meat, dough."
+action,rest,Odstaw do wyrośnięcia,"Залиште, щоб підійшло","Yeast dough rising. UK ""тісто підійде""."
+action,rest,Odstaw do przegryzienia,Дайте настоятися,"Let flavours meld (salads, stews)."
+action,rest,Odstaw w ciepłe miejsce,Поставте в тепле місце,Warm spot for proving.
+action,serve,Podawaj,Подавайте,"Default serving verb. UK polite plural ""подавайте""."
+action,serve,Podaj,Подайте,Single serving action when the dish is done.
+action,serve,Podawaj od razu,Подавайте одразу,Immediately; for fried items and soufflés.
+action,serve,Podawaj na ciepło,Подавайте теплим,UK adjective agrees with the dish (теплою for a salad).
+action,serve,Podawaj na zimno,Подавайте холодним,UK adjective agrees with the dish (холодною for soup or salad).
+action,serve,Rozłóż na talerze,Розкладіть по тарілках,"Plating. UK ""по тарілках""."
+action,serve,Rozlej do misek,Розлийте по піалах,"Soups and ramen. UK ""піала"" for Asian bowls, ""глибока тарілка"" for ordinary soup."
+cue,,do zeszklenia,до прозорості,"Onion or garlic; PL literally ""until glazed"". UK ""до прозорості""."
+cue,,na złoty kolor,до золотистого кольору,"Standard browning cue. UK also ""до золотистої скоринки"" (crust)."
+cue,,do zrumienienia,до рум'яності,"Light browning, softer than ""na złoty kolor""."
+cue,,do miękkości,до м'якості,"Vegetables, potatoes, groats. Add the test: ""widelec wchodzi bez oporu / виделка входить без зусиль""."
+cue,,al dente,al dente,"Keep the Italian wording in both languages (pasta, risotto rice)."
+cue,,aż zgęstnieje,доки не загусне,Sauces and creams.
+cue,,do odparowania płynu,доки не википить рідина,"Mushrooms, mince, reductions."
+cue,,do rozpuszczenia,до розчинення,"Sugar, salt, gelatin. For butter use ""aż się rozpuści / доки не розтане""."
+cue,,aż się rozpuści,доки не розтане,"Butter, chocolate, cheese melting."
+cue,,do uzyskania jednolitej masy,до однорідної маси,"Doughs, fillings, batters."
+cue,,na gładko,до гладкості,"Blended purée. UK also ""до однорідності""."
+cue,,do kremowej konsystencji,до кремової консистенції,"Risotto, mashed potatoes, blended soup."
+cue,,aż się zetnie,доки не схопиться,"Eggs and omelettes set. UK ""схопиться"" (catalog); ""застигне"" is for gelatin and puddings."
+cue,,wykałaczka sucha,суха зубочистка,"Cake doneness test: a wooden toothpick or skewer comes out dry. UK ""суха шпажка"" also fine."
+cue,,do sypkości,до розсипчастості,"Rice, buckwheat, couscous."
+cue,,aż puści sok,доки не пустить сік,"Salted vegetables, marinated meat."
+cue,,do wchłonięcia wody,доки не вбереться вода,Rice or groats.
+cue,,na sztywną pianę,до стійких піків,"Whites. UK ""до стійких піків"" (not ""до густої піни"")."
+cue,,do podwojenia objętości,доки не збільшиться вдвічі,Dough rising.
+cue,,do pojawienia się bąbelków,доки не з'являться бульбашки,Pancakes before flipping.
+cue,,aż zapachnie,доки не з'явиться аромат,"Garlic, spices, nuts in hot fat."
+cue,,aż mięso przestanie być różowe,доки м'ясо не втратить рожевий колір,"Minced meat, chicken."
+cue,,aż ciasto odstaje od ścianek,доки тісто не відстане від стінок,Dough pulling away from the bowl.
+cue,,do chrupkości,до хрусткості,"Bacon, croutons, crumbs. UK ""хрусткий"" (not ""хрумкий"")."
+cue,,do lekkiego zarumienienia,до легкої рум'яності,Lightly browned.
+cue,,aż się zagotuje,доки не закипить,Water or milk comes to the boil.
+cue,,aż zbieleje,доки не побіліє,"Fish, chicken turns white."
+cue,,do odstawania od brzegów,доки не відстане від країв,Baked item pulling away from the form.
+heat,,na małym ogniu,на малому вогні,"Low. UK ""на слабкому вогні"" is a fine alternative, but pick ""малому"" (catalog)."
+heat,,na średnim ogniu,на середньому вогні,Medium: the default for sautéing.
+heat,,na dużym ogniu,на сильному вогні,"High. Catalog UK has ""на великому вогні""; ""на сильному"" is more natural."
+heat,,na średnio-wysokim ogniu,на вогні вище середнього,"Medium-high. The catalog ""середньо-сильному"" is non-standard; avoid the compound."
+heat,,na najmniejszym ogniu,на найменшому вогні,Lowest setting.
+heat,,zmniejsz ogień,зменште вогонь,"UK ""вогонь"" (not ""огонь"")."
+heat,,zwiększ ogień,збільште вогонь,Increase the heat.
+heat,,zdejmij z ognia,зніміть з вогню,Take off the heat.
+heat,,wyłącz ogień,вимкніть вогонь,Turn the burner off.
+heat,,pod przykryciem,під кришкою,Covered.
+heat,,bez przykrycia,без кришки,Uncovered.
+heat,,doprowadź do wrzenia,доведіть до кипіння,Bring to the boil; prefer this for liquids that already contain ingredients.
+heat,,zagotuj,закип'ятіть,"Bring a plain liquid to the boil (water, milk, broth). UK apostrophe."
+heat,,gdy zawrze,коли закипить,When it boils.
+heat,,na wolnym ogniu,на повільному вогні,"Seldom; prefer ""na małym ogniu""."
+heat,,rozgrzej patelnię,розігрійте сковороду,"Heat the pan before adding fat. UK ""сковорода"" is the standard; ""пательня"" (catalog) is regional, pick one and stay consistent."
+heat,,rozgrzej olej,розігрійте олію,"UK ""олія"" is vegetable oil. Trap: ""масло"" for oil is a Russianism."
+heat,,na suchej patelni,на сухій сковороді,No fat.
+heat,,na dobrze rozgrzanej patelni,на добре розігрітій сковороді,For quick browning.
+heat,,mieszaj od czasu do czasu,час від часу помішуйте,Occasional stirring.
+heat,,mieszaj ciągle,постійно помішуйте,Constant stirring.
+heat,,nie mieszaj,не помішуйте,Leave alone so it browns.
+heat,,na patelni,на сковороді,"UK ""на сковороді"". ""Сковорідка"" (small) is fine; ""сковородка"" is a Russianism; ""пательня"" is regional."
+heat,,w garnku,у каструлі,"UK ""каструля"" (not ""кастрюля"")."
+heat,,w rondlu,у сотейнику,"Saucepan. UK ""сотейник"" (catalog)."
+heat,,w woku,у воку,"UK ""вок"" (m.)."
+heat,,na patelni grillowej,на сковороді-гриль,Grill pan.
+heat,,na blasze,на деці,"Baking tray. UK ""деко"" (n.), locative ""на деці""."
+heat,,w mikrofalówce,у мікрохвильовці,"Microwave. ""Мікрохвильова піч"" is the formal long form."
+heat,,w multicookerze,у мультиварці,"UK ""мультиварка"" (not ""мультикукер"")."
+heat,,w frytkownicy beztłuszczowej,в аерофритюрниці,"Air fryer. UK ""аерофритюрниця""."
+heat,,gdy tłuszcz zacznie skwierczeć,коли жир почне шкварчати,"Oil is ready. UK ""шкварчати""."
+oven,,Rozgrzej piekarnik do 180°C,Розігрійте духовку до 180°C,Standard preheat line. Always give the temperature in °C.
+oven,,piekarnik nagrzany do 180°C,"духовка, розігріта до 180°C","Descriptive form, after the preheat step has been done."
+oven,,góra-dół,верх-низ,"Static heating, top and bottom. UK long form ""верхній і нижній нагрів""."
+oven,,termoobieg,конвекція,"Fan oven. UK ""режим конвекції"" (not ""вентиляція""). About 20°C lower than static."
+oven,,grill,гриль,Top element only. Used for a gratin finish.
+oven,,termoobieg z grillem,конвекція з грилем,"Fan and grill (vocab ""fan_grill""), as the app labels it."
+oven,,środkowa półka,середній рівень,"Mid rack. UK ""рівень""; ""решітка"" is the rack itself."
+oven,,dolna półka,нижній рівень,Bottom rack for bread and pizza bases.
+oven,,górna półka,верхній рівень,Top rack for browning.
+oven,,papier do pieczenia,пергамент для випікання,"Baking parchment. UK ""пергамент"" (not ""калька"")."
+oven,,folia aluminiowa,алюмінієва фольга,Foil.
+oven,,przykryj folią,накрийте фольгою,Stops the top from over-browning.
+oven,,zdejmij folię,зніміть фольгу,For the last 10 minutes to brown.
+oven,,blacha,деко,"Baking sheet. UK ""деко"" (n., indeclinable in the nominative)."
+oven,,forma do pieczenia,форма для випікання,Cake tin or loaf tin.
+oven,,naczynie żaroodporne,жаростійка форма,"Baking dish. UK ""жаростійка"" (not ""жароміцна"")."
+oven,,w połowie czasu obróć,посередині часу переверніть,Flip halfway.
+oven,,wyjmij z piekarnika,вийміть з духовки,"Take out. UK ""духовка"" (not ""піч"")."
+oven,,wyłącz piekarnik i zostaw uchylony,вимкніть духовку й залиште прочиненою,Leave the door slightly open to dry the item.
+prep,,w kostkę,кубиками,"Dice, about 1 cm. UK instrumental plural, not ""в кубики""."
+prep,,w drobną kostkę,дрібними кубиками,"Small dice, about 5 mm."
+prep,,w grubą kostkę,крупними кубиками,"Large dice, 2 cm or more."
+prep,,w plasterki,кружальцями,"Round slices of round items: carrot, cucumber, banana."
+prep,,w cienkie plasterki,тонкими кружальцями,"Thin slices, 2-3 mm."
+prep,,w półplasterki,півкружальцями,"Half-moons: zucchini, cucumber, halved carrots."
+prep,,w piórka,тонкими півкільцями,"Onion in thin crescents. UK ""півкільця""."
+prep,,w krążki,кільцями,"Rings: onion, pepper, leek."
+prep,,w słupki,брусочками,"Batons about 5 mm thick. The catalog has ""паличками""; ""брусочки"" is more precise."
+prep,,w paski,смужками,"Strips (meat, peppers)."
+prep,,w cienkie paski,тонкими смужками,Stir-fry meat and vegetables.
+prep,,w julienne,соломкою,"Matchsticks. UK ""соломка"" for very thin sticks (carrot for salad)."
+prep,,w skibki,скибочками,"Slices of bread, tomato, cheese, lemon. UK ""скибочка"" (flat, wider slice)."
+prep,,w cienkie plastry,тонкими пластинками,"Mushrooms, ham, cheese in flat slices."
+prep,,w ćwiartki,четвертинками,Quarters.
+prep,,w cząstki,часточками,"Wedges: lemon, orange, tomato, apple."
+prep,,na pół,навпіл,"Halved. UK ""навпіл"" (not ""пополам"", Russian)."
+prep,,w poprzek włókien,впоперек волокон,Cut meat across the grain.
+prep,,wzdłuż,уздовж,"Lengthwise. UK ""уздовж"" (not ""вздовж"")."
+prep,,ukośnie,навскоси,On a diagonal.
+prep,,na kawałki,шматочками,"Irregular pieces. UK ""шматочки"" (not ""кусочки"")."
+prep,,drobno,дрібно,"Finely: garlic, herbs, onion."
+prep,,grubo,крупно,"Coarsely. UK ""крупно"" (not ""грубо"", which means rude or rough)."
+prep,,na grubych oczkach tarki,на крупній тертці,"Coarse grater. UK ""тертка"" (not ""терка"" nor ""тертушка"")."
+prep,,na drobnych oczkach tarki,на дрібній тертці,Fine grater.
+prep,,przeciśnięty przez praskę,видавлений через прес,"Pressed garlic. UK ""видавлений"" (catalog)."
+prep,,w różyczki,на суцвіття,"Broccoli, cauliflower florets."
+prep,,temperatura pokojowa,кімнатної температури,Room-temperature ingredient.
+prep,,wyciśnięty sok z cytryny,вичавлений сік лимона,"UK ""вичавлений"" (the catalog also has ""свіжовичавлений"")."
+amount,,szczypta,дрібка,"A pinch; salt, spices. UK ""дрібка"" (catalog); ""щіпка"" is also correct, pick ""дрібка""."
+amount,,do smaku,за смаком,"To taste. UK trap: never ""по смаку"" or ""на смак""."
+amount,,łyżka,столова ложка,"Tablespoon (15 ml). UK trap: not ""ложка столова"" (Russian order). Bare ""ложка"" only when the size is obvious."
+amount,,łyżeczka,чайна ложка,Teaspoon (5 ml).
+amount,,łyżka z czubkiem,столова ложка з гіркою,"Heaped. UK ""гірка""."
+amount,,płaska łyżeczka,чайна ложка без гірки,Level teaspoon.
+amount,,garść,жменя,A handful.
+amount,,szklanka,склянка,"A glass, 250 ml."
+amount,,kubek,кухоль,"A mug, about 250-300 ml. UK ""кухоль""; ""чашка"" means a teacup."
+amount,,odrobina,трохи,A little.
+amount,,kilka kropel,кілька крапель,"A few drops. UK ""кілька"" (not ""декілька"" in recipes)."
+amount,,na czubek noża,на кінчику ножа,Tiny pinch of spices.
+amount,,ząbek czosnku,зубчик часнику,One clove.
+amount,,pęczek,пучок,Bunch of herbs.
+amount,,gałązka,гілочка,Sprig of thyme or rosemary.
+amount,,liść laurowy,лавровий лист,Bay leaf. UK order: adjective first.
+amount,,plasterek,скибочка,"One slice of lemon, cheese, bread."
+amount,,kawałek,шматок,"A piece. UK ""шматок"" (not ""кусок"")."
+amount,,puszka,банка,"Tin. UK ""консервна банка""; alone ""банка""."
+amount,,słoik,слоїк,Jar.
+amount,,opakowanie,упаковка,"Pack. ""Пачка"" for small packs."
+amount,,około,близько,"About. UK ""близько"" (not ""біля"")."
+amount,,w razie potrzeby,за потреби,"If needed. UK ""за потреби"" (not ""в разі потреби"")."
+amount,,opcjonalnie,за бажанням,"Optional. UK ""за бажанням"" (not ""опціонально"")."
+amount,,po równo,порівну,Divide equally.
+amount,,cienka warstwa,тонкий шар,Thin layer.
+amount,,o grubości 1 cm,завтовшки 1 см,"Thickness. UK ""завтовшки"" (catalog)."
+amount,,do połowy wysokości,до половини висоти,Fill level in forms.
+amount,,obficie,щедро,"Generously: oil, cheese, herbs."
+serve,,podawaj z,подавайте з,"Generic pairing. UK ""з/зі"": ""зі сметаною"" before a consonant cluster."
+serve,,podawaj od razu,подавайте одразу,Immediately.
+serve,,podawaj na ciepło,подавайте теплим,Warm. Agrees with the dish gender.
+serve,,podawaj na zimno,подавайте холодним,Cold.
+serve,,posyp,посипте,"Sprinkle dry (herbs, cheese, sesame)."
+serve,,oprósz cukrem pudrem,присипте цукровою пудрою,"Dust. UK ""цукрова пудра"" (not ""сахарна пудра"")."
+serve,,skrop oliwą,збризніть оливковою олією,"Drizzle oil. UK ""оливкова олія"" (not ""оливкове масло"")."
+serve,,polej sosem,полийте соусом,Pour sauce over the top.
+serve,,udekoruj,прикрасьте,"Decorate. UK ""прикрасьте"" (not ""декоруйте"")."
+serve,,przed podaniem,перед подачею,"Just before serving. UK also ""перед подаванням""."
+serve,,na wierzch,зверху,On top.
+serve,,z cząstką cytryny,з часточкою лимона,Lemon wedge.
+serve,,z kleksem śmietany,з ложкою сметани,A dollop of sour cream.
+serve,,z pieczywem,з хлібом,With bread.
+serve,,ze świeżymi ziołami,зі свіжою зеленню,"With fresh herbs. UK ""зелень"" for a topping."
+serve,,smacznego,смачного,End of the serving step.

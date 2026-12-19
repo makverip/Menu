@@ -32,9 +32,19 @@ test('report on the fixture catalog has the expected totals and findings', () =>
   // 1. coverage: Rosół and Kotlety are missing, Jajecznica / Zupa pomidorowa / Sernik are covered
   assert.match(md, /\| core \| 3 \| 2 \| 1 \| 67% \|/);
   assert.match(md, /\| 97 \| core \| Rosół z kurczaka /);
-  assert.match(md, /\| 88 \| common \| Kotlety mielone /);
+  assert.match(md, /\| 88 \| common \| Kotlety mielone /); // its recipe_id names no recipe, so it stays missing
+  assert.match(md, /\| common \| 3 \| 2 \| 1 \| 67% \|/); // "Chleb z żółtym serem" is covered by its recipe_id alone
+  assert.doesNotMatch(md, /Chleb z żółtym serem/);
   assert.doesNotMatch(md, /\| Sernik \|/);
   assert.doesNotMatch(md, /Pierogi ruskie/); // niche tier is not listed as missing
+
+  // 1b. where the list can fill the gaps: recipes now, wave 1 target, deficit, uncovered core / common
+  assert.match(md, /Where the list can fill the gaps/);
+  assert.match(md, /\| courseId \| Recipes now \| Wave 1 target \| Deficit \| Uncovered core \| Uncovered common \|/);
+  assert.match(md, /\| soup \| 1 \| 35 \| 34 \| 1 \| 0 \|/); // Rosół is the uncovered core dish
+  assert.match(md, /\| main \| 0 \| 105 \| 105 \| 0 \| 1 \|/); // Kotlety mielone is the uncovered common dish
+  assert.match(md, /\| baking \| 1 \| 15 \| 14 \| 0 \| 0 \|/); // Sernik is covered
+  assert.match(md, /\| \*\*total\*\* \| 4 \| 300 \| 296 \| 1 \| 1 \|/);
 
   // 2. matrix: derived courses and the v2 course
   assert.match(md, /2 of 4 recipes have no courseId/);

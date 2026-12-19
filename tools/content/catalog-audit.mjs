@@ -189,6 +189,7 @@ const HEADER_ALIASES = {
   cuisine: ['cuisineid', 'cuisine'],
   score: ['score', 'popularity', 'ball'],
   tier: ['tier'],
+  recipe: ['recipeid', 'recipe'],
 };
 
 export function parseDishList(text) {
@@ -211,6 +212,7 @@ export function parseDishList(text) {
       courseId: get(idx.course), cuisineId: get(idx.cuisine),
       score: Number.isFinite(score) ? score : 0,
       tier: get(idx.tier).toLowerCase(),
+      recipeId: get(idx.recipe),
     });
   }
   return { dishes, headers, problem: '' };
@@ -445,6 +447,8 @@ export function buildReport(opts) {
     } else {
       const titles = all.map((e) => ({ id: e.r.id, names: [e.r.titlePl, e.r.titleUk].filter(Boolean) }));
       const rated = parsed.dishes.map((d) => {
+        // the list's own recipe_id is the answer when it names a recipe the app has
+        if (d.recipeId && effective.has(d.recipeId)) return { ...d, best: { score: 1, id: d.recipeId, title: '' }, covered: true };
         const dishNames = [d.pl, d.uk, ...d.synonyms].filter(Boolean);
         let best = { score: 0, id: '', title: '' };
         for (const t of titles) {
@@ -455,7 +459,7 @@ export function buildReport(opts) {
         }
         return { ...d, best, covered: best.score >= COVERED_AT };
       });
-      L(`Research list: ${parsed.dishes.length} dishes. Names are matched after lowercasing and stripping diacritics: equality, containment of all word stems (first 5 letters) or Jaccard overlap >= ${COVERED_AT}.`, '');
+      L(`Research list: ${parsed.dishes.length} dishes. A dish is covered when its recipe_id names an effective recipe, or else by name: after lowercasing and stripping diacritics, equality, containment of all word stems (first 5 letters) or Jaccard overlap >= ${COVERED_AT}.`, '');
       const tiers = ['core', 'common', 'niche'];
       L(...table(['Tier', 'Dishes', 'Covered', 'Missing', 'Coverage'], tiers.map((t) => {
         const ds = rated.filter((d) => d.tier === t);
@@ -474,6 +478,23 @@ export function buildReport(opts) {
           d.best.score >= CLOSE_AT ? `${d.best.id} (${d.best.score.toFixed(2)})` : '',
         ])), '');
       }
+
+      // where the list can fill the gaps: recipes now vs wave 1, and the uncovered core/common dishes per course
+      const recipesNow = (c) => all.filter((e) => courseOf(e.r)[0] === c).length;
+      const uncovered = (c, tier) => rated.filter((d) => d.courseId === c && d.tier === tier && !d.covered).length;
+      const knownCourse = new Set(COURSES);
+      const strays = rated.filter((d) => !knownCourse.has(d.courseId) && (d.tier === 'core' || d.tier === 'common') && !d.covered);
+      const gapRows = COURSES.map((c) => {
+        const n = recipesNow(c);
+        return [c, n, TARGETS[c][0], Math.max(0, TARGETS[c][0] - n), uncovered(c, 'core'), uncovered(c, 'common')];
+      });
+      if (strays.length) {
+        gapRows.push(['(other / empty courseId)', '-', '-', '-', strays.filter((d) => d.tier === 'core').length, strays.filter((d) => d.tier === 'common').length]);
+      }
+      const colSum = (i) => gapRows.reduce((a, r) => a + (Number.isFinite(r[i]) ? r[i] : 0), 0);
+      gapRows.push(['**total**', colSum(1), colSum(2), colSum(3), colSum(4), colSum(5)]);
+      L('Where the list can fill the gaps (recipes now = effective recipes per course, derived from categoryId where there is no courseId; deficit = wave 1 target minus recipes now; uncovered = core/common dishes of the list that no recipe covers yet):', '');
+      L(...table(['courseId', 'Recipes now', 'Wave 1 target', 'Deficit', 'Uncovered core', 'Uncovered common'], gapRows), '');
     }
   }
 
