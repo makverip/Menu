@@ -44,7 +44,8 @@ action,mix,Przemieszaj,Перемішайте,Stir through once in the pan or po
 action,mix,Mieszaj,Помішуйте,"Keep stirring (durative). Add ""ciągle / постійно"" or ""od czasu do czasu / час від часу""."
 action,whisk,Roztrzep,Збийте,"Beat eggs lightly with a fork or whisk. UK ""збийте яйця"" is standard."
 action,whisk,Ubij,Збийте до стійких піків,Whip whites or cream to stiff peaks. Always name the target (na sztywną pianę).
-action,whisk,Utrzyj,Розітріть,"Cream butter and sugar until pale and fluffy. UK: ""розітріть з цукром до білого кольору""."
+action,whisk,Utrzyj z cukrem,Розітріть / збийте з цукром,"Cream butter or yolks with sugar until pale and fluffy: by hand ""розітріть"", with a mixer ""збийте"". PL ""utrzeć"" has two meanings: on a grater it is ""натріть"" (see grate)."
+action,grate,Utrzyj na tarce,Натріть на тертці,"PL ""utrzeć na tarce"" = grate, UK ""натріть"" (never ""розітріть"")."
 action,whisk,Wymieszaj trzepaczką,Розмішайте вінчиком,"Smooth out lumps without aerating. UK ""вінчик"" (not ""віничок"")."
 action,knead,Zagnieć,Замісіть,"Bring a dough together. UK imperative ""замісіть""."
 action,knead,Wyrób,Вимісіть,"Knead long and thoroughly (yeast dough, minced meat). Add time or target (""na gładkie ciasto"")."
@@ -106,7 +107,8 @@ action,saute,Zeszklij,Пасеруйте до прозорості,"Onion until 
 action,saute,Zeszklij cebulę,Пасеруйте цибулю,Standard opener for sauces and soups.
 action,saute,Podsmaż na maśle,Підсмажте на вершковому маслі,Name the fat explicitly.
 action,saute,Podsmaż cebulę z marchewką,Пасеруйте цибулю з морквою,Soft cooking of base vegetables in fat without colour.
-action,saute,Zrób zasmażkę,Приготуйте засмажку,"Check the dish: UK ""засмажка"" (fried vegetables for borscht) is not PL ""zasmażka"" (flour roux)."
+action,saute,Zrób zasmażkę,Приготуйте борошняну заправку (ру),"PL ""zasmażka"" is a roux: flour fried in butter or fat to thicken soups and sauces. Not UK ""засмажка""."
+action,saute,Zrób podsmażkę z cebuli i marchewki,Приготуйте засмажку,"UK ""засмажка"" for borscht and soups is onion and carrot fried in oil: PL ""podsmażka z cebuli i marchewki"", never ""zasmażka"" (a flour roux)."
 action,saute,Podsmaż przyprawy,Прогрійте спеції в олії,"Bloom spices in hot fat for 30 seconds. ""Прогрійте"" is right here, not ""обсмажте""."
 action,stew,Duś,Тушкуйте,"Cook covered in a little liquid. UK ""тушкуйте"" (never ""тушіть"": that means to extinguish)."
 action,stew,Duś pod przykryciem,Тушкуйте під кришкою,Standard stewing phrase; low heat.
@@ -303,8 +305,8 @@ amount,,łyżeczka,чайна ложка,Teaspoon (5 ml).
 amount,,łyżka z czubkiem,столова ложка з гіркою,"Heaped. UK ""гірка""."
 amount,,płaska łyżeczka,чайна ложка без гірки,Level teaspoon.
 amount,,garść,жменя,A handful.
-amount,,szklanka,склянка,"A glass, 250 ml."
-amount,,kubek,кухоль,"A mug, about 250-300 ml. UK ""кухоль""; ""чашка"" means a teacup."
+amount,,szklanka,склянка (250 мл),"A glass, 250 ml. Give the millilitres next to it."
+amount,,kubek,чашка (250–300 мл),"A mug, about 250-300 ml. UK ""чашка"" (not ""кухоль""); give the millilitres, a mug's size varies."
 amount,,odrobina,трохи,A little.
 amount,,kilka kropel,кілька крапель,"A few drops. UK ""кілька"" (not ""декілька"" in recipes)."
 amount,,na czubek noża,на кінчику ножа,Tiny pinch of spices.

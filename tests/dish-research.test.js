@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 import {
   CANDIDATE_COLS, OUT_COLS, buildCorpus, buildRows, computeScore, csvCell, defaultContext, dishMatchers, engageValue,
   evaluateDish, findDishPages, findGaps, mergeCandidates, nameMatchesPage, nameRequirements, parseCandidateText, parseCsv,
-  rescoreRows, rescoreText, significantTokens, skeleton, stapleSignal, toCsv, validateCandidate, volumePercentiles,
+  rescoreRows, rescoreText, significantTokens, skeleton, slugSegments, stapleSignal, toCsv, urlKey, validateCandidate,
+  volumePercentiles,
 } from '../tools/content/dish-research.mjs';
 
 const here = path.dirname(fileURLToPath(import.meta.url));
@@ -18,7 +19,7 @@ const match = (name, url, title = '') => nameMatchesPage(name, { url, title });
 const dish = (over = {}) => ({
   id: 'dish', name_pl: 'Kotlety mielone', name_uk: 'Котлети з фаршу', synonyms_pl: '', synonyms_uk: '', course_id: 'main',
   cuisine_id: 'polish', meal_times: 'lunch', tags: '', season_months: '', staple: '1', school_menu: '0', home_filter: '',
-  recipe_id: '', notes: '', ...over,
+  recipe_id: '', notes: '', stop_words: '', ...over,
 });
 const site = (name, lang, covers = 'all') => ({ site: name, lang, kind: 'blog', covers });
 
@@ -63,7 +64,7 @@ test('PL inflections: "Kotlety mielone" meets "/kotlet-mielony-z-cebula/"', () =
 });
 
 test('UA transliteration variants and a percent-encoded Cyrillic slug meet "Борщ"', () => {
-  for (const slug of ['borshch', 'borsch', 'borshh', 'borsh', 'borscht-ukrainskyi']) {
+  for (const slug of ['borshch', 'borsch', 'borshh', 'borsh', 'borshchu-ukrainskoho']) {
     assert.equal(match('Борщ', `https://x.ua/recipe/${slug}`), true, slug);
   }
   assert.equal(match('Борщ', 'https://x.ua/%D0%B1%D0%BE%D1%80%D1%89/'), true);
@@ -89,12 +90,14 @@ function findDishPagesFor(name, tokens) {
 }
 
 test('stop words never decide a match; short tokens are strict', () => {
-  assert.deepEqual(nameRequirements('Naleśniki z serem'), [{ cut: 'nalesni', mode: 'prefix' }, { cut: 'sere', mode: 'short', max: 6 }]);
+  assert.deepEqual(nameRequirements('Naleśniki z serem'), [
+    { cut: 'nalesni', mode: 'prefix' }, { cut: 'sere', mode: 'short', max: 6, word: 'serem' },
+  ]);
   assert.equal(match('Naleśniki z serem', 'https://x.pl/nalesniki-na-szybko-z-serem-przepis'), true);
   assert.equal(match('Naleśniki z serem', 'https://x.pl/nalesniki-z-dzemem'), false);
   assert.equal(match('Ser', 'https://x.pl/sernik-krakowski'), false);
   assert.equal(match('Ser', 'https://x.pl/ser-zolty'), true);
-  assert.equal(match('Ser', 'https://x.pl/zapiekanka-z-serem'), true);
+  assert.equal(match('Ser', 'https://x.pl/sera-domowego-krok-po-kroku'), true);
   assert.equal(nameRequirements('z na do i').length, 0);
   assert.equal(match('z na do i', 'https://x.pl/z-na-do-i'), false);
 });
@@ -109,6 +112,68 @@ test('a token matches its own inflections, not a longer word that shares its sta
   assert.equal(match('Tort', 'https://x.pl/tortilla-z-kurczakiem'), false);
   assert.equal(match('Kakao', 'https://x.pl/ciasto-kakaowe'), false);
   assert.equal(match('Owsianka', 'https://x.pl/ciasteczka-owsiane'), false);
+});
+
+test('a 4-5 letter word takes only inflection endings', () => {
+  // the extra letter of a longer page word must be an ending, not the start of another word
+  assert.equal(match('Kakao', 'https://x.pl/kakadu'), false);
+  assert.equal(match('Pasta z makreli', 'https://x.pl/pasztet-z-makreli'), false);
+  assert.equal(match('Pasta z makreli', 'https://x.pl/pasty-z-makreli'), true);
+  assert.equal(match('Zupa pomidorowa', 'https://x.pl/zupka-pomidorowa'), false);
+  assert.equal(match('Zupa pomidorowa', 'https://x.pl/zupie-pomidorowej'), true);
+  assert.equal(match('Dżem truskawkowy', 'https://x.pl/dla-dzieci-truskawkowy'), false);
+  // instrumental and adjective endings; the name's own word may be inflected ("w sosie" meets "z sosem")
+  assert.equal(match('Kotlety z masłem', 'https://x.pl/kotlety-z-maslem'), true);
+  assert.equal(match('Makaron w sosie serowym', 'https://x.pl/makaron-z-sosem-serowym'), true);
+  assert.equal(match('Młode ziemniaki', 'https://x.pl/salatka-z-mlodych-ziemniakow'), true);
+  assert.equal(match('Паста зі скумбрії', 'https://x.ua/pastoyu-zi-skumbriyi'), true);
+});
+
+test('a one-word name meets only the head of a page name, before "with", "without" or "for"', () => {
+  assert.equal(match('Kakao', 'https://x.pl/gofry-owsiane-z-kakao'), false);
+  assert.equal(match('Kakao', 'https://x.pl/pierniczki-bez-kakao'), false);
+  assert.equal(match('Kakao', 'https://x.pl/kakao-owsiane'), true);
+  assert.equal(match('Kakao', 'https://x.pl/przepis/goraco-kakao-z-cynamonem'), true);
+  assert.equal(match('Pizza', 'https://x.pl/sos-do-pizzy'), false);
+  assert.equal(match('Варення', 'https://x.ua/pechyvo-z-varennyam'), false);
+  assert.equal(match('Варення', 'https://x.ua/varennya-z-vyshen'), true);
+  assert.equal(match('Bigos', 'https://x.pl/kopytka-z-bigosem'), false);
+  // the title too; a longer name still uses every word of the page
+  assert.equal(match('Варення', 'https://x.ua/recipe/1', 'Печиво з варенням'), false);
+  assert.equal(match('Kopytka z bigosem', 'https://x.pl/kopytka-z-bigosem'), true);
+});
+
+test('a URL segment ends at its first comma; one gotujmy recipe under several categories is one page', () => {
+  assert.deepEqual(slugSegments('https://gotujmy.pl/kakadu,przepisy-papryka-przepis,152579.html'), ['kakadu']);
+  assert.deepEqual(slugSegments('https://smaker.pl/przepisy-zupy/przepis-zupa-ogorkowa,168679,tradycyjna-kuchnia.html'),
+    ['przepisy-zupy', 'przepis-zupa-ogorkowa']);
+  assert.equal(urlKey('https://gotujmy.pl/kakadu,przepisy-papryka-przepis,152579.html'), 'gotujmy.pl/kakadu,152579');
+  assert.equal(urlKey('https://gotujmy.pl/kakadu,przepisy-szybkie-i-smaczne-przepis,152579.html'), 'gotujmy.pl/kakadu,152579');
+  assert.notEqual(urlKey('https://gotujmy.pl/kakadu,przepisy-papryka-przepis,1.html'), urlKey('https://gotujmy.pl/kakadu,przepisy-papryka-przepis,2.html'));
+  // the category is not part of the name: "mielone" in "przepisy-mieso-mielone-przepis" does not make a melon salad cutlets
+  assert.equal(match('Mięso mielone', 'https://gotujmy.pl/salatka-z-melona,przepisy-mieso-mielone-przepis,77.html'), false);
+  const corpus = buildCorpus({
+    sites: [site('gotujmy.pl', 'pl')],
+    urls: {
+      'gotujmy.pl': [
+        { url: 'https://gotujmy.pl/rosol,przepisy-zupy-przepis,5.html', title: '' },
+        { url: 'https://gotujmy.pl/rosol,przepisy-szybkie-i-smaczne-przepis,5.html', title: '' },
+        { url: 'https://gotujmy.pl/rosol,przepisy-zupy-przepis,6.html', title: '' },
+      ],
+    },
+  });
+  assert.equal(corpus.pages.length, 2);
+});
+
+test('a dish\'s stop words remove pages its names would meet', () => {
+  const corpus = buildCorpus({
+    sites: [site('b.ua', 'uk')],
+    urls: { 'b.ua': [{ url: 'https://b.ua/varennya-z-vyshen', title: '' }, { url: 'https://b.ua/varenyky-z-vyshneyu', title: '' }] },
+  });
+  const urls = (d) => findDishPages(dishMatchers(d), corpus).map((p) => corpus.pages[p].url);
+  // "Варення" and "вареники" share their stem
+  assert.deepEqual(urls(dish({ name_pl: 'Konfitura', name_uk: 'Варення' })), ['https://b.ua/varennya-z-vyshen', 'https://b.ua/varenyky-z-vyshneyu']);
+  assert.deepEqual(urls(dish({ name_pl: 'Konfitura', name_uk: 'Варення', stop_words: 'вареники' })), ['https://b.ua/varennya-z-vyshen']);
 });
 
 test('Polish names are looked up on Polish sites and Ukrainian names on Ukrainian ones', () => {
@@ -420,6 +485,13 @@ test('validateCandidate: errors exclude the row, warnings drop the value', () =>
   assert.equal(validateCandidate(dish({ recipe_id: 'rec_a' }), ctx).row.recipe_id, 'rec_a');
 });
 
+test('validateCandidate: a stop word that meets the dish\'s own name is dropped with a warning', () => {
+  const r = validateCandidate(dish({ name_uk: 'Варення', synonyms_uk: 'варення з вишень', stop_words: 'вареники; варення ;печиво' }), ctx);
+  assert.equal(r.row.stop_words, 'вареники;печиво');
+  assert.equal(r.problems.length, 1);
+  assert.match(r.problems[0].msg, /stop word "варення" meets the dish's own name/);
+});
+
 test('mergeCandidates: duplicate id keeps the first, same name_pl under two ids warns', () => {
   const f1 = parseCandidateText(candCsv([dish({ id: 'a', name_pl: 'Sernik' }), dish({ id: 'b', name_pl: 'Rosół' })]), 'candidates-1.csv');
   const f2 = parseCandidateText(candCsv([dish({ id: 'a', name_pl: 'Inny' }), dish({ id: 'c', name_pl: 'Sernik' }), dish({ id: 'd', course_id: 'nope' })]), 'candidates-2.csv');
@@ -433,10 +505,15 @@ test('mergeCandidates: duplicate id keeps the first, same name_pl under two ids 
 
 test('parseCandidateText: header problems and row width', () => {
   assert.equal(parseCandidateText('id,name_pl\nx,y\n', 'f.csv').problems[0].level, 'error');
-  const wide = `${CANDIDATE_COLS.join(',')}\nid1,a,b,c,d,main,polish,lunch,,,1,0,,,notes,extra\n`;
+  const wide = `${CANDIDATE_COLS.join(',')}\nid1,a,b,c,d,,main,polish,lunch,,,1,0,,,notes,extra\n`;
   const r = parseCandidateText(wide, 'f.csv');
   assert.equal(r.rows.length, 0);
   assert.match(r.problems[0].msg, /unquoted comma/);
+  // stop_words is optional in a candidate file
+  const noStops = CANDIDATE_COLS.filter((c) => c !== 'stop_words');
+  const old = parseCandidateText(`${noStops.join(',')}\nid1,a,b,c,d,main,polish,lunch,,,1,0,,,notes\n`, 'f.csv');
+  assert.deepEqual(old.problems, []);
+  assert.equal(old.rows[0].raw.course_id, 'main');
 });
 
 // ---------------------------------------------------------------------------------------------

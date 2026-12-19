@@ -10,7 +10,7 @@
  *                                               [--core 150] [--common 250]
  *
  * Inputs of build/gaps:
- *   candidates-*.csv   one row per dish (id, names, synonyms, course, cuisine, ... , notes), written by hand
+ *   candidates-*.csv   one row per dish (id, names, synonyms, stop words, course, cuisine, ... , notes), written by hand
  *   <sources>/sites.json, urls-<site>.tsv (url TAB title), top-<site>.tsv (rank TAB url): facts about recipe sites.
  *   A site in sites.json may say "cross": false (its list is only its own ranking: no s_cross) and "volume": true
  *   (a big recipe-sharing site: how many recipes it has for a dish feeds s_engage).
@@ -30,9 +30,11 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '.
 // ---------------------------------------------------------------------------------------------
 
 export const CANDIDATE_COLS = [
-  'id', 'name_pl', 'name_uk', 'synonyms_pl', 'synonyms_uk', 'course_id', 'cuisine_id', 'meal_times', 'tags',
+  'id', 'name_pl', 'name_uk', 'synonyms_pl', 'synonyms_uk', 'stop_words', 'course_id', 'cuisine_id', 'meal_times', 'tags',
   'season_months', 'staple', 'school_menu', 'home_filter', 'recipe_id', 'notes',
 ];
+/** Candidate columns a file may leave out (taken as empty). */
+const OPTIONAL_CANDIDATE_COLS = ['stop_words'];
 export const SIGNAL_COLS = [
   's_cross_pl', 's_cross_uk', 's_cross', 's_engage', 's_search', 's_staple', 'score', 'tier', 'source_count', 'sources', 'checked_at',
 ];
@@ -175,13 +177,21 @@ export const significantTokens = (text) => significantTokenPairs(text).map((p) =
 // ---------------------------------------------------------------------------------------------
 
 /**
+ * Inflection endings (as skeletons) that a 4-5 letter word may take: zupa -> zupy, rosół -> rosołu, masło -> masłem,
+ * паста -> пастою, lody -> lodów, białej, białym, młodych, молодих, сирників. Not "ka" (zupka, ciastka) and not
+ * word endings like "du" or "et", so "kakao" does not meet "kakadu" and "pasta" does not meet "pasztet".
+ */
+const ENDINGS = new Set(['', 'a', 'e', 'i', 'o', 'u', 'em', 'om', 'am', 'im', 'ou', 'ei', 'ov', 'ac', 'ag', 'ic', 'ig', 'iv']);
+
+/**
  * One requirement per significant token of a name, on its skeleton: roughly the stem, i.e. the word without its
  * inflection ending, and how a page token must meet it:
  *   <= 2 letters  "exact";
  *   3 letters     "short": the page token starts with it and has at most 5 letters ("ser" meets "sera"/"serem",
  *                 not "sernik");
- *   4-5 letters   "short" without the last letter, the page token at most one letter longer than the name's
- *                 ("zupa" meets "zupy"/"zupka", "rosol" meets "rosolu" but not "rosolowka", "kakao" not "kakaowe");
+ *   4-5 letters   "short" without the last letter, the page token at most one letter longer than the name's and
+ *                 the rest an inflection ending (ENDINGS): "zupa" meets "zupy", "rosol" meets "rosolu" but not
+ *                 "rosolowka", "kakao" meets neither "kakaowe" nor "kakadu";
  *   6-8 letters   "prefix" without the last letter ("owsianka" meets "owsianki", not "owsiane");
  *   9+ letters    "prefix" without the last two ("nalesniki" meets "nalesnik", "pomidorowa" meets "pomidorowej").
  */
@@ -192,7 +202,7 @@ export function nameRequirements(name) {
     let req;
     if (sk.length <= 2) req = { cut: sk, mode: 'exact' };
     else if (sk.length === 3) req = { cut: sk, mode: 'short', max: 5 };
-    else if (sk.length <= 5) req = { cut: sk.slice(0, -1), mode: 'short', max: sk.length + 1 };
+    else if (sk.length <= 5) req = { cut: sk.slice(0, -1), mode: 'short', max: sk.length + 1, word: sk };
     else if (sk.length <= 8) req = { cut: sk.slice(0, -1), mode: 'prefix' };
     else req = { cut: sk.slice(0, -2), mode: 'prefix' };
     const key = `${req.mode}:${req.cut}:${req.max || ''}`;
@@ -206,8 +216,17 @@ export function nameRequirements(name) {
 function reqAccepts(req, token) {
   if (req.mode === 'exact') return token === req.cut;
   if (!token.startsWith(req.cut)) return false;
-  return req.mode === 'short' ? token.length <= req.max : true;
+  if (req.mode !== 'short') return true;
+  if (token.length > req.max) return false;
+  if (!req.word) return true;
+  // an ending after the stem ("zup|y") or after the whole word ("rosół|u"); the name's word may itself be inflected
+  // ("w sosie": "sos|em" is an ending, "sosie|m" is not)
+  return ENDINGS.has(token.slice(req.cut.length))
+    || (token.startsWith(req.word) && ENDINGS.has(token.slice(req.word.length)));
 }
+
+/** True when some requirement accepts some token (stop words of a dish against a page). */
+const anyAccepts = (reqs, tokens) => reqs.some((r) => tokens.some((t) => reqAccepts(r, t)));
 
 /** True when every requirement is met by its own (distinct) page token. */
 export function requirementsMatch(reqs, tokens) {
@@ -235,16 +254,20 @@ export function requirementsMatch(reqs, tokens) {
 /** Splits a ";"-separated cell. */
 export const splitList = (s) => String(s ?? '').split(';').map((x) => x.trim()).filter(Boolean);
 
+/** The requirements of a dish's stop words: a page with a word they accept is not this dish ("Варення": "вареники"). */
+export const stopRequirements = (dish) => splitList(dish.stop_words).flatMap((w) => nameRequirements(w));
+
 /**
  * Every name of a dish as a requirement list, tagged with its language: name_pl and synonyms_pl are looked up on
  * Polish sites only, name_uk and synonyms_uk on Ukrainian ones (Ukrainian "шарлотка" is not Polish "szarlotka").
- * Names without tokens are skipped.
+ * Each matcher also carries the dish's stop-word requirements. Names without tokens are skipped.
  */
 export function dishMatchers(dish) {
   const names = [
     ...[dish.name_pl, ...splitList(dish.synonyms_pl)].map((n) => ['pl', n]),
     ...[dish.name_uk, ...splitList(dish.synonyms_uk)].map((n) => ['uk', n]),
   ];
+  const stops = stopRequirements(dish);
   const seen = new Set();
   const out = [];
   for (const [lang, n] of names) {
@@ -253,21 +276,35 @@ export function dishMatchers(dish) {
     const key = `${lang}#${reqs.map((r) => `${r.mode}:${r.cut}`).sort().join('|')}`;
     if (seen.has(key)) continue;
     seen.add(key);
-    out.push({ name: n, lang, reqs });
+    out.push({ name: n, lang, reqs, stops });
   }
   return out;
 }
 
-/** A name (or whole dish, via the matchers) against one page given as { url, title }. */
+/**
+ * A one-word name is met only by the page's head words, the words before "with", "without" or "for" (HEAD_END_WORDS):
+ * "pechyvo z kakao" and "gofry owsiane z kakao" are cookies and waffles, not cocoa. Longer names use all the page's words.
+ */
+const tokensFor = (reqs, page) => (reqs.length === 1 ? page.head : page.tokens);
+
+/** A name against one page given as { url, title }. */
 export function nameMatchesPage(name, page) {
-  return requirementsMatch(nameRequirements(name), pageTokens(page.url, page.title));
+  const reqs = nameRequirements(name);
+  const p = { tokens: pageTokens(page.url, page.title), head: pageHeadTokens(page.url, page.title) };
+  return requirementsMatch(reqs, tokensFor(reqs, p));
 }
 
 // ---------------------------------------------------------------------------------------------
 // Pages and the corpus
 // ---------------------------------------------------------------------------------------------
 
-/** Decoded path segments of a URL without the extension: "https://x.pl/a/b%20c.html?q=1" -> ["a", "b c"]. */
+const EXT_RX = /\.(html?|php|aspx?)$/i;
+
+/**
+ * Decoded path segments of a URL without the extension: "https://x.pl/a/b%20c.html?q=1" -> ["a", "b c"].
+ * A segment is cut at its first comma: gotujmy.pl writes "slug,category,id" and smaker.pl "slug,id,author", and
+ * neither the category nor the author is part of the dish's name.
+ */
 export function slugSegments(url) {
   let p = String(url ?? '');
   try {
@@ -275,7 +312,7 @@ export function slugSegments(url) {
   } catch {
     p = p.replace(/^[a-z]+:\/\/[^/]*/i, '').replace(/[?#].*$/, '');
   }
-  return safeDecode(p).split('/').map((s) => s.replace(/\.(html?|php|aspx?)$/i, '').trim()).filter(Boolean);
+  return safeDecode(p).split('/').map((s) => s.replace(EXT_RX, '').split(',')[0].trim()).filter(Boolean);
 }
 
 /** The unique skeleton tokens of a page: all path segments plus the title. */
@@ -283,14 +320,45 @@ export function pageTokens(url, title = '') {
   return [...new Set([...significantTokens(slugSegments(url).join(' ')), ...significantTokens(title)])];
 }
 
-/** Key for deduplicating URLs and joining top lists to url lists: no scheme, no www, no hash, decoded, lowercase. */
+/**
+ * Words after which a title names what goes with the dish, not the dish, latinized: "with" z, ze, з (z), із (iz),
+ * зі (zi), с (s); "without" bez, без (bez); "for" do, до (do): "pechyvo z kakao", "pierniczki bez kakao", "sos do pizzy".
+ */
+const HEAD_END_WORDS = new Set(['z', 'ze', 'iz', 'zi', 's', 'bez', 'do']);
+
+/** The words of a text before its first HEAD_END_WORDS word: "pechyvo z kakao" -> "pechyvo". */
+function headText(text) {
+  const words = latinize(text).split(/[^a-z0-9]+/);
+  const k = words.findIndex((w) => HEAD_END_WORDS.has(w));
+  return (k < 0 ? words : words.slice(0, k)).join(' ');
+}
+
+/** The unique skeleton tokens of a page's head words: each path segment and the title up to "with", "without" or "for". */
+export function pageHeadTokens(url, title = '') {
+  return [...new Set([...slugSegments(url), title].flatMap((t) => significantTokens(headText(t))))];
+}
+
+/** "slug,category,123" (gotujmy.pl, one recipe under several categories) -> "slug,123"; other segments as they are. */
+function commaSegmentKey(seg) {
+  const parts = seg.replace(EXT_RX, '').split(',');
+  if (parts.length < 2) return seg;
+  const id = parts.slice(1).find((x) => /^\d+$/.test(x));
+  return id ? `${parts[0]},${id}` : seg;
+}
+
+/**
+ * Key for deduplicating URLs and joining top lists to url lists: no scheme, no www, no hash, decoded, lowercase, and
+ * a last segment with commas reduced to its slug and number, so one recipe listed under several categories is one page.
+ */
 export function urlKey(url) {
   let s = String(url ?? '').trim();
   s = s.replace(/#.*$/, '').replace(/^[a-z]+:\/\//i, '').replace(/^www\./i, '');
   const slash = s.indexOf('/');
   const host = (slash < 0 ? s : s.slice(0, slash)).toLowerCase();
   const rest = slash < 0 ? '' : s.slice(slash);
-  return (host + safeDecode(rest).toLowerCase()).replace(/\/+$/, '');
+  const segs = safeDecode(rest).toLowerCase().replace(/\/+$/, '').split('/');
+  segs[segs.length - 1] = commaSegmentKey(segs[segs.length - 1]);
+  return host + segs.join('/');
 }
 
 const siteKey = (s) => String(s ?? '').trim().toLowerCase().replace(/^www\./, '');
@@ -322,11 +390,15 @@ export function buildCorpus({ sites, urls = {}, tops = {} }) {
       let pid = pageByUrl.get(k);
       if (pid === undefined) {
         pid = corpus.pages.length;
-        corpus.pages.push({ site: si, url, title: title || '', tokens: pageTokens(url, title), rank: undefined });
+        corpus.pages.push({
+          site: si, url, title: title || '', tokens: pageTokens(url, title), head: pageHeadTokens(url, title), rank: undefined,
+        });
         pageByUrl.set(k, pid);
       } else if (title && !corpus.pages[pid].title) {
-        corpus.pages[pid].title = title;
-        corpus.pages[pid].tokens = pageTokens(corpus.pages[pid].url, title);
+        const p = corpus.pages[pid];
+        p.title = title;
+        p.tokens = pageTokens(p.url, title);
+        p.head = pageHeadTokens(p.url, title);
       }
       return pid;
     };
@@ -360,7 +432,10 @@ export function buildCorpus({ sites, urls = {}, tops = {} }) {
   return corpus;
 }
 
-/** Page ids matched by any name of the dish (ascending). A matcher with a `lang` only looks at sites of that language. */
+/**
+ * Page ids matched by any name of the dish (ascending). A matcher with a `lang` only looks at sites of that language;
+ * a one-word name only at the page's head words; a page with one of the dish's stop words is skipped.
+ */
 export function findDishPages(matchers, corpus) {
   const found = new Set();
   for (const m of matchers) {
@@ -374,7 +449,9 @@ export function findDishPages(matchers, corpus) {
       if (found.has(pid)) continue;
       const page = corpus.pages[pid];
       if (m.lang && corpus.sites[page.site].lang !== m.lang) continue;
-      if (requirementsMatch(m.reqs, page.tokens)) found.add(pid);
+      if (!requirementsMatch(m.reqs, tokensFor(m.reqs, page))) continue;
+      if (m.stops?.length && anyAccepts(m.stops, page.tokens)) continue;
+      found.add(pid);
     }
   }
   return [...found].sort((a, b) => a - b);
@@ -697,6 +774,17 @@ export function validateCandidate(raw, ctx, where = '') {
     if (items.length > 6) warn(`${col} has ${items.length} entries (0-6 expected)`);
     row[col] = items.join(';');
   }
+  // a stop word that meets one of the dish's own names would hide the dish's pages
+  const stops = [];
+  for (const w of splitList(row.stop_words)) {
+    const reqs = nameRequirements(w);
+    const own = [row.name_pl, row.name_uk, ...splitList(row.synonyms_pl), ...splitList(row.synonyms_uk)]
+      .find((n) => anyAccepts(reqs, significantTokens(n)));
+    if (!reqs.length) warn(`stop word "${w}" has no significant word, dropped`);
+    else if (own) warn(`stop word "${w}" meets the dish's own name "${own}", dropped`);
+    else stops.push(w);
+  }
+  row.stop_words = stops.join(';');
   if (row.recipe_id && ctx.catalogIds && !ctx.catalogIds.has(row.recipe_id)) {
     warn(`recipe_id "${row.recipe_id}" is not in content/catalog, dropped`);
     row.recipe_id = '';
@@ -713,7 +801,7 @@ export function parseCandidateText(text, fileName = 'candidates') {
   const { rows, lines } = parseCsvRows(text);
   if (!rows.length) { problems.push({ level: 'error', where: fileName, msg: 'the file is empty' }); return { rows: [], problems }; }
   const header = rows[0].map((h) => h.trim().toLowerCase());
-  const missing = CANDIDATE_COLS.filter((c) => !header.includes(c));
+  const missing = CANDIDATE_COLS.filter((c) => !header.includes(c) && !OPTIONAL_CANDIDATE_COLS.includes(c));
   if (missing.length) {
     problems.push({ level: 'error', where: fileName, msg: `header lacks: ${missing.join(', ')}` });
     return { rows: [], problems };
@@ -1015,7 +1103,7 @@ export function rescoreText(text, opts = {}) {
   const problems = [];
   if (!cells.length) return { text: null, rows: [], problems: [{ level: 'error', where: 'dish-list', msg: 'the file is empty' }] };
   const header = cells[0].map((h) => h.trim());
-  const missing = OUT_COLS.filter((c) => !header.includes(c));
+  const missing = OUT_COLS.filter((c) => !header.includes(c) && !OPTIONAL_CANDIDATE_COLS.includes(c));
   if (missing.length) return { text: null, rows: [], problems: [{ level: 'error', where: 'dish-list', msg: `header lacks: ${missing.join(', ')}` }] };
   const cols = [...OUT_COLS, ...header.filter((h) => !OUT_COLS.includes(h))];
   const rows = [];
