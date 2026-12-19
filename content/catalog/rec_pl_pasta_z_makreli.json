@@ -1,0 +1,149 @@
+{
+  "schema": 2,
+  "id": "rec_pl_pasta_z_makreli",
+  "titlePl": "Pasta z makreli wędzonej",
+  "titleUk": "Паста з копченої скумбрії",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_cook",
+    "quick",
+    "budget"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 93,
+  "emoji": "🐟",
+  "ingredients": [
+    {
+      "ingredientId": "smoked_mackerel",
+      "namePl": "Makrela wędzona",
+      "nameUk": "Копчена скумбрія",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "twarog",
+      "namePl": "Twaróg",
+      "nameUk": "Кисломолочний сир",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula czerwona",
+      "nameUk": "Червона цибуля",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.25,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 8,
+      "unitCode": "slice"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "smoked_mackerel"
+        }
+      ],
+      "textPl": "Zdejmij z {i:smoked_mackerel|makreli} skórę, usuń wszystkie ości i rozgnieć mięso widelcem w misce.",
+      "textUk": "Зніміть із {i:smoked_mackerel|скумбрії} шкіру, видаліть усі кісточки й розімніть м’якоть виделкою в мисці."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "twarog"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dodaj {i:twarog|twaróg}, {i:mayo|majonez}, drobno posiekaną {i:onion|cebulę}, {i:herbs|szczypiorek}, sok z {i:lemon|cytryny} i {i:black_pepper|pieprz}, a potem dokładnie wymieszaj.",
+      "textUk": "Додайте {i:twarog|сир}, {i:mayo|майонез}, дрібно посічену {i:onion|цибулю}, {i:herbs|зелену цибулю}, сік {i:lemon|лимона} та {i:black_pepper|перець}, а потім ретельно перемішайте.",
+      "cuePl": "pasta jest gładka i dobrze się smaruje",
+      "cueUk": "паста однорідна й легко намазується"
+    },
+    {
+      "id": "s3",
+      "action": "spread",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Rozsmaruj pastę na kromkach {i:bread|chleba}.",
+      "textUk": "Намастіть пасту на скибки {i:bread|хліба}."
+    }
+  ],
+  "imageUrl": ""
+}

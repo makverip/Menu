@@ -1,0 +1,139 @@
+{
+  "id": "rec_pl_ziemniaki_gotowane",
+  "schema": 2,
+  "titlePl": "Ziemniaki gotowane z koperkiem",
+  "titleUk": "Варена картопля з кропом",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "few_ingredients",
+    "budget",
+    "kids"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 94,
+  "emoji": "🥔",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "peel",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "potatoes",
+          "part": 0.34
+        }
+      ],
+      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój większe bulwy na połówki lub ćwiartki, żeby były podobnej wielkości.",
+      "textUk": "Очистіть {i:potatoes|картоплю} й розріжте більші бульби навпіл або начетверо, щоб вони були однакового розміру."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "after": [
+        "s1"
+      ],
+      "tools": [
+        "pot"
+      ],
+      "heat": "medium",
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "cuePl": "widelec wchodzi w ziemniak bez oporu",
+      "cueUk": "виделка входить у картоплину без зусиль",
+      "uses": [
+        {
+          "key": "potatoes",
+          "part": 0.33
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Włóż {i:potatoes|ziemniaki} do garnka, zalej {q:1000 ml} zimnej wody, dodaj {i:salt|sól}, zagotuj i gotuj pod przykryciem.",
+      "textUk": "Покладіть {i:potatoes|картоплю} в каструлю, залийте {q:1000 ml} холодної води, додайте {i:salt|сіль}, доведіть до кипіння й варіть під кришкою."
+    },
+    {
+      "id": "s3",
+      "action": "drain",
+      "after": [
+        "s2"
+      ],
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "potatoes",
+          "part": 0.33
+        }
+      ],
+      "textPl": "Odlej wodę znad {i:potatoes|ziemniaków} i na chwilę zostaw je w garnku, żeby odparowały.",
+      "textUk": "Злийте воду з {i:potatoes|картоплі} й залиште її ненадовго в каструлі, щоб випарувалася волога."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Dodaj {i:butter|masło} i posiekany {i:herbs|koperek}, delikatnie wymieszaj i podawaj od razu.",
+      "textUk": "Додайте {i:butter|масло} й посічений {i:herbs|кріп}, обережно перемішайте й одразу подавайте."
+    }
+  ]
+}

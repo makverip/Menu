@@ -1,0 +1,236 @@
+{
+  "id": "rec_it_makaron_z_cukinia",
+  "schema": 2,
+  "titlePl": "Makaron z cukinią",
+  "titleUk": "Паста з кабачками",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "quick",
+    "budget",
+    "no_oven"
+  ],
+  "seasonMonths": [
+    7,
+    8,
+    9
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 77,
+  "emoji": "🍝",
+  "ingredients": [
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron spaghetti lub penne",
+      "nameUk": "Спагеті або пенне",
+      "quantity": 320,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "zucchini",
+      "namePl": "Cukinia",
+      "nameUk": "Кабачок",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "notePl": "około 600 g",
+      "noteUk": "близько 600 г"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa z oliwek",
+      "nameUk": "Оливкова олія",
+      "quantity": 45,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "parmesan",
+      "namePl": "Parmezan starty",
+      "nameUk": "Тертий пармезан",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "fresh_basil_plant",
+      "namePl": "Bazylia świeża",
+      "nameUk": "Свіжий базилік",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "zucchini"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Pokrój {i:zucchini|cukinię} w półplasterki grubości około 5 mm, a {i:garlic|czosnek} w cienkie plasterki.",
+      "textUk": "Наріжте {i:zucchini|кабачок} півкружальцями завтовшки близько 5 мм, а {i:garlic|часник} тонкими пластинками."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "pasta"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Makaron",
+        "labelUk": "Паста"
+      },
+      "textPl": "Ugotuj {i:pasta|makaron} al dente w osolonej wodzie ({q:3000 ml}), a przed odcedzeniem odlej {q:150 ml} wody z gotowania.",
+      "textUk": "Зваріть {i:pasta|пасту} до стану al dente в підсоленій воді ({q:3000 ml}), а перед тим як злити воду, відлийте {q:150 ml} відвару.",
+      "cuePl": "makaron jest al dente",
+      "cueUk": "паста al dente"
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Cukinia",
+        "labelUk": "Кабачок"
+      },
+      "textPl": "Rozgrzej {i:oil|oliwę} na dużej patelni, wsyp cukinię, dopraw {i:salt|solą} i smaż na dużym ogniu, od czasu do czasu mieszając.",
+      "textUk": "Розігрійте {i:oil|олію} на великій сковороді, висипте кабачок, приправте {i:salt|сіллю} й смажте на сильному вогні, час від часу помішуючи.",
+      "cuePl": "cukinia jest miękka i złota na brzegach",
+      "cueUk": "кабачок м'який і золотистий по краях"
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 30,
+        "maxSec": 60,
+        "labelPl": "Czosnek",
+        "labelUk": "Часник"
+      },
+      "textPl": "Dodaj czosnek i smaż, ciągle mieszając, aż zapachnie.",
+      "textUk": "Додайте часник і смажте, постійно помішуючи, доки не з'явиться аромат.",
+      "cuePl": "czosnek pachnie, ale nie jest brązowy",
+      "cueUk": "часник пахне, але не став коричневим"
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s2",
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "parmesan"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Mieszanie",
+        "labelUk": "Перемішування"
+      },
+      "textPl": "Odcedź makaron i przełóż na patelnię z cukinią. Dodaj odlaną wodę, {i:parmesan|parmezan} i skórkę otartą z {i:lemon|cytryny}, po czym energicznie wymieszaj.",
+      "textUk": "Злийте воду з пасти й перекладіть на сковороду з кабачком. Додайте відлитий відвар, {i:parmesan|пармезан} і цедру {i:lemon|лимона}, після чого енергійно перемішайте.",
+      "cuePl": "sos otula makaron i jest kremowy",
+      "cueUk": "соус огортає пасту й кремовий"
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "fresh_basil_plant"
+        }
+      ],
+      "textPl": "Posyp {i:black_pepper|pieprzem} i {i:fresh_basil_plant|świeżą bazylią}, podawaj od razu.",
+      "textUk": "Посипте {i:black_pepper|перцем} і {i:fresh_basil_plant|свіжим базиліком}, подавайте одразу."
+    }
+  ],
+  "imageUrl": ""
+}

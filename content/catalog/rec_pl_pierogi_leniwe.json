@@ -1,0 +1,235 @@
+{
+  "id": "rec_pl_pierogi_leniwe",
+  "schema": 2,
+  "titlePl": "Pierogi leniwe",
+  "titleUk": "Ліниві вареники",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "kids",
+    "budget",
+    "freezer_friendly",
+    "no_oven"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 30,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 93,
+  "emoji": "🥟",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "twarog",
+      "namePl": "Twaróg półtłusty",
+      "nameUk": "Сир кисломолочний",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 180,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 36,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 20,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 40,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 40,
+      "unitCode": "g",
+      "section": "topping",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 100,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "twarog"
+        }
+      ],
+      "textPl": "Rozgnieć {i:twarog|twaróg} widelcem, aż nie będzie dużych grudek.",
+      "textUk": "Розімніть {i:twarog|сир} виделкою, доки не залишиться великих грудок."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar",
+          "part": 0.3
+        },
+        {
+          "key": "salt",
+          "part": 0.1
+        }
+      ],
+      "textPl": "Dodaj {i:eggs|jajka}, część {i:sugar|cukru} i szczyptę {i:salt|soli} i wymieszaj.",
+      "textUk": "Додайте {i:eggs|яйця}, частину {i:sugar|цукру} та дрібку {i:salt|солі} й перемішайте."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour",
+          "part": 0.8
+        }
+      ],
+      "textPl": "Wsyp większość {i:flour|mąki} i szybko wymieszaj na miękkie, lekko klejące ciasto.",
+      "textUk": "Всипте більшу частину {i:flour|борошна} й швидко замісіть м'яке, трохи липке тісто."
+    },
+    {
+      "id": "s4",
+      "action": "shape",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "flour",
+          "part": 0.2
+        }
+      ],
+      "textPl": "Podziel ciasto na 4 części, na stolnicy oprószonej resztą {i:flour|mąki} uformuj z każdej wałek o grubości około 2 cm i pokrój ukośnie na kawałki.",
+      "textUk": "Розділіть тісто на 4 частини, на столі, присипаному рештою {i:flour|борошна}, сформуйте з кожної джгут завтовшки близько 2 см і наріжте навскоси на шматочки."
+    },
+    {
+      "id": "s5",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Bułka tarta",
+        "labelUk": "Сухарі"
+      },
+      "textPl": "Na patelni roztop {i:butter|masło} i zrumień na nim {i:breadcrumbs|bułkę tartą}, mieszając.",
+      "textUk": "На сковороді розтопіть {i:butter|масло} й підрум'яньте на ньому {i:breadcrumbs|панірувальні сухарі}, помішуючи.",
+      "cuePl": "bułka tarta jest złota",
+      "cueUk": "сухарі золотисті"
+    },
+    {
+      "id": "s6",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "salt",
+          "part": 0.9
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Leniwe",
+        "labelUk": "Ліниві вареники"
+      },
+      "textPl": "Zagotuj {q:3000 ml} wody z {i:salt|solą}, wrzuć leniwe porcjami i gotuj na małym ogniu, aż wypłyną.",
+      "textUk": "Доведіть до кипіння {q:3000 ml} води з {i:salt|сіллю}, опустіть ліниві вареники порціями й варіть на малому вогні, доки не сплинуть.",
+      "cuePl": "leniwe wypłynęły na powierzchnię i są jędrne",
+      "cueUk": "вареники сплили на поверхню й пружні"
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "tools": [],
+      "uses": [
+        {
+          "key": "sugar",
+          "part": 0.7
+        },
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Wyjmij leniwe łyżką cedzakową, polej zrumienioną bułką, posyp {i:sugar|cukrem} i podawaj ze {i:sour_cream|śmietaną}.",
+      "textUk": "Виймайте ліниві вареники шумівкою, полийте підсмаженими сухарями, посипте {i:sugar|цукром} і подавайте зі {i:sour_cream|сметаною}."
+    }
+  ]
+}

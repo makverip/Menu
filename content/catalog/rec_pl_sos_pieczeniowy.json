@@ -1,0 +1,219 @@
+{
+  "schema": 2,
+  "id": "rec_pl_sos_pieczeniowy",
+  "titlePl": "Sos pieczeniowy",
+  "titleUk": "Підлива до м'яса",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "budget"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 89,
+  "emoji": "🥘",
+  "ingredients": [
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "stock_cubes",
+      "namePl": "Kostka rosołowa",
+      "nameUk": "Бульйонний кубик",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 1,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "1–2 liście",
+      "noteUk": "1–2 листки"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 5,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Drobno posiekaj {i:onion|cebulę}.",
+      "textUk": "Дрібно наріжте {i:onion|цибулю}."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "medium",
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 420,
+        "maxSec": 600,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Na rozgrzanym {i:oil|oleju} smaż cebulę, mieszając, aż się zezłoci.",
+      "textUk": "На розігрітій {i:oil|олії} смажте цибулю, помішуючи, доки не стане золотистою.",
+      "cuePl": "cebula jest złota",
+      "cueUk": "цибуля золотиста"
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "medium",
+      "uses": [
+        {
+          "key": "flour"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Zasmażka",
+        "labelUk": "Заправка"
+      },
+      "textPl": "Posyp cebulę {i:flour|mąką} i smaż, ciągle mieszając, aż zasmażka nabierze orzechowego koloru.",
+      "textUk": "Посипте цибулю {i:flour|борошном} і смажте, постійно помішуючи, доки заправка не набуде горіхового кольору.",
+      "cuePl": "mąka jest jasnobrązowa",
+      "cueUk": "борошно світло-коричневе"
+    },
+    {
+      "id": "s4",
+      "action": "pour",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "heat": "medium",
+      "uses": [
+        {
+          "key": "stock_cubes"
+        }
+      ],
+      "textPl": "Rozpuść {i:stock_cubes|kostkę} w {q:400 ml} gorącej wody i wlewaj powoli do garnka, cały czas mieszając.",
+      "textUk": "Розчиніть {i:stock_cubes|кубик} у {q:400 ml} гарячої води й повільно вливайте в каструлю, постійно помішуючи.",
+      "cuePl": "sos jest gładki, bez grudek",
+      "cueUk": "соус однорідний, без грудочок"
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "low",
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Sos",
+        "labelUk": "Підлива"
+      },
+      "textPl": "Dodaj {i:bay_leaf|liść laurowy}, {i:marjoram|majeranek} i {i:black_pepper|pieprz}. Gotuj na małym ogniu, od czasu do czasu mieszając.",
+      "textUk": "Додайте {i:bay_leaf|лавровий лист}, {i:marjoram|майоран} та {i:black_pepper|перець}. Варіть на малому вогні, час від часу помішуючи.",
+      "cuePl": "sos oblepia łyżkę",
+      "cueUk": "підлива покриває ложку"
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wyjmij liść laurowy, dopraw {i:mustard|musztardą} i {i:salt|solą}, a potem podawaj do mięsa, kotletów i ziemniaków.",
+      "textUk": "Дістаньте лавровий лист, приправте {i:mustard|гірчицею} та {i:salt|сіллю}, а потім подавайте до м'яса, котлет і картоплі."
+    }
+  ],
+  "imageUrl": ""
+}

@@ -74,7 +74,7 @@ object SeedCatalog {
     CanonicalIngredient("bell_pepper", "Papryka", "Перець солодкий", listOf("papryka czerwona", "papryka żółta", "болгарський перець", "перець"), AisleCategory.VEG_FRUIT, UnitCode.PCS, 2.0, lowStockBaseQty = 1.0, referencePackPricePln = 6.99),
     CanonicalIngredient("mushrooms", "Pieczarki", "Печериці", listOf("grzyby", "гриби", "шампіньйони", "гриби печериці"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 500.0, lowStockBaseQty = 150.0, referencePackPricePln = 7.49),
     CanonicalIngredient("beetroot", "Buraki", "Буряк", listOf("burak", "buraki czerwone"), AisleCategory.VEG_FRUIT, UnitCode.PCS, 3.0, lowStockBaseQty = 1.0, referencePackPricePln = 3.99),
-    CanonicalIngredient("cabbage", "Kapusta", "Капуста", listOf("kapusta biała", "kapusta młoda", "kapusta pekińska"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 800.0, lowStockBaseQty = 250.0, referencePackPricePln = 5.49),
+    CanonicalIngredient("cabbage", "Kapusta", "Капуста", listOf("kapusta biała", "kapusta młoda"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 800.0, lowStockBaseQty = 250.0, referencePackPricePln = 5.49),
     CanonicalIngredient("sauerkraut", "Kapusta kiszona", "Квашена капуста", listOf("kiszona kapusta", "квашена капуста"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 500.0, lowStockBaseQty = 150.0, referencePackPricePln = 4.99),
     CanonicalIngredient("pickles", "Ogórki kiszone", "Квашені огірки", listOf("ogórek kiszony", "солоні огірки", "квашені огірки"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 400.0, lowStockBaseQty = 120.0, referencePackPricePln = 6.49),
     CanonicalIngredient("garlic", "Czosnek", "Часник", listOf("ząbek czosnku", "główka czosnku"), AisleCategory.VEG_FRUIT, UnitCode.PCS, 2.0, lowStockBaseQty = 1.0, referencePackPricePln = 3.49),

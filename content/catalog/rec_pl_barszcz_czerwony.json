@@ -1,0 +1,267 @@
+{
+  "schema": 2,
+  "imageUrl": "",
+  "id": "rec_pl_barszcz_czerwony",
+  "titlePl": "Barszcz czerwony",
+  "titleUk": "Червоний борщ (прозорий польський)",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "make_ahead"
+  ],
+  "timeMinutes": 85,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 88,
+  "emoji": "🍲",
+  "ingredients": [
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "beetroot",
+      "namePl": "Buraki",
+      "nameUk": "Буряк",
+      "quantity": 4,
+      "unitCode": "pcs",
+      "notePl": "średnie",
+      "noteUk": "середні"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "parsley_root",
+      "namePl": "Korzeń pietruszki",
+      "nameUk": "Корінь петрушки",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "celeriac",
+      "namePl": "Seler korzeniowy",
+      "nameUk": "Коренева селера",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "notePl": "ok. 100 g",
+      "noteUk": "близько 100 г"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець (горошком)",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "dried_forest_mushrooms",
+      "namePl": "Suszone grzyby",
+      "nameUk": "Сушені гриби",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "roast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Przekrój {i:onion|cebulę} na pół i opiekaj przekrojem do dołu na suchej patelni, aż mocno się przyrumieni.",
+      "textUk": "Розріжте {i:onion|цибулю} навпіл і підсмажуйте зрізом донизу на сухій сковороді, доки добре не підрум'яниться.",
+      "cuePl": "przekrój jest ciemnobrązowy",
+      "cueUk": "зріз темно-коричневий"
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "beetroot"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "parsley_root"
+        },
+        {
+          "key": "celeriac"
+        }
+      ],
+      "textPl": "Obierz {i:beetroot|buraki}, {i:carrot|marchew}, {i:parsley_root|korzeń pietruszki} i {i:celeriac|seler}. Buraki pokrój w grube plastry lub ćwiartki, a resztę warzyw w duże kawałki.",
+      "textUk": "Очистіть {i:beetroot|буряк}, {i:carrot|моркву}, {i:parsley_root|корінь петрушки} та {i:celeriac|селеру}. Буряк наріжте товстими кружальцями або четвертинками, а решту овочів великими шматками."
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "dried_forest_mushrooms"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 3000,
+        "labelPl": "Wywar",
+        "labelUk": "Відвар"
+      },
+      "textPl": "Włóż do garnka warzywa i opaloną cebulę, zalej {q:1800 ml} zimnej wody i dodaj {i:bay_leaf|liście laurowe}, {i:allspice|ziele angielskie}, {i:dried_forest_mushrooms|suszone grzyby} i {i:salt|sól}. Zagotuj i gotuj na małym ogniu pod uchyloną pokrywką.",
+      "textUk": "Покладіть в каструлю овочі та підсмажену цибулю, залийте {q:1800 ml} холодної води й додайте {i:bay_leaf|лавровий лист}, {i:allspice|духмяний перець}, {i:dried_forest_mushrooms|сушені гриби} та {i:salt|сіль}. Доведіть до кипіння й варіть на малому вогні під напіввідкритою кришкою.",
+      "cuePl": "buraki są jasne, a wywar ma intensywny rubinowy kolor",
+      "cueUk": "буряк світлий, а відвар має насичений рубіновий колір"
+    },
+    {
+      "id": "s4",
+      "action": "drain",
+      "tools": [
+        "sieve",
+        "pot"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [],
+      "textPl": "Przecedź wywar przez sito do czystego garnka. Warzywa odłóż do sałatki albo odrzuć.",
+      "textUk": "Процідіть відвар крізь сито в чисту каструлю. Овочі відкладіть для салату або викиньте."
+    },
+    {
+      "id": "s5",
+      "action": "season",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Doprawianie",
+        "labelUk": "Приправляння"
+      },
+      "textPl": "Dodaj przeciśnięty przez praskę {i:garlic|czosnek}, {i:marjoram|majeranek}, {i:sugar|cukier} i sok z {i:lemon|cytryny}. Podgrzewaj bez gotowania, aż smaki się połączą, i dopraw do smaku.",
+      "textUk": "Додайте пропущений через прес {i:garlic|часник}, {i:marjoram|майоран}, {i:sugar|цукор} і сік із {i:lemon|лимона}. Підігрівайте, не доводячи до кипіння, доки смаки не поєднаються, і доведіть до смаку.",
+      "cuePl": "barszcz jest kwaskowo-słodki i ma intensywny czerwony kolor",
+      "cueUk": "борщ кисло-солодкий і має насичений червоний колір"
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj gorący w kubkach albo z ugotowanymi osobno ziemniakami lub uszkami.",
+      "textUk": "Подавайте гарячим у чашках або з відвареною окремо картоплею чи вушками."
+    }
+  ]
+}

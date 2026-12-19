@@ -1,0 +1,160 @@
+{
+  "schema": 2,
+  "imageUrl": "",
+  "id": "rec_hc_parowki_w_ciescie",
+  "titlePl": "Parówki w cieście francuskim",
+  "titleUk": "Сосиски в листковому тісті",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "snack",
+    "second_breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "kids",
+    "party",
+    "lunchbox",
+    "few_ingredients"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "yieldMode": "pieces",
+  "yieldCount": 8,
+  "popularity": 74,
+  "emoji": "🌭",
+  "ingredients": [
+    {
+      "ingredientId": "puff_pastry",
+      "namePl": "Ciasto francuskie",
+      "nameUk": "Листкове тісто",
+      "quantity": 275,
+      "unitCode": "g",
+      "notePl": "jeden płat",
+      "noteUk": "один пласт"
+    },
+    {
+      "ingredientId": "frankfurters_thin",
+      "namePl": "Parówki cienkie",
+      "nameUk": "Тонкі сосиски",
+      "quantity": 300,
+      "unitCode": "g",
+      "notePl": "8 sztuk",
+      "noteUk": "8 штук"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko do smarowania",
+      "nameUk": "Яйце для змащування",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam",
+      "nameUk": "Кунжут",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "1 łyżka",
+      "noteUk": "1 столова ложка"
+    },
+    {
+      "ingredientId": "ketchup",
+      "namePl": "Ketchup",
+      "nameUk": "Кетчуп",
+      "quantity": 50,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "puff_pastry"
+        }
+      ],
+      "textPl": "Rozwiń {i:puff_pastry|ciasto francuskie} i pokrój je na 8 równych prostokątów.",
+      "textUk": "Розгорніть {i:puff_pastry|листкове тісто} й наріжте на 8 однакових прямокутників."
+    },
+    {
+      "id": "s2",
+      "action": "roll",
+      "uses": [
+        {
+          "key": "frankfurters_thin"
+        }
+      ],
+      "textPl": "Osusz {i:frankfurters_thin|parówki} papierowym ręcznikiem i zawiń każdą w prostokąt ciasta, łączeniem do dołu.",
+      "textUk": "Обсушіть {i:frankfurters_thin|сосиски} паперовим рушником і загорніть кожну в прямокутник тіста швом донизу."
+    },
+    {
+      "id": "s3",
+      "action": "coat",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sesame"
+        }
+      ],
+      "textPl": "Ułóż rulony na blasze wyłożonej papierem do pieczenia, posmaruj roztrzepanym {i:eggs|jajkiem} i posyp {i:sesame|sezamem}.",
+      "textUk": "Викладіть рулети на деко, вистелене папером для випікання, змастіть збитим {i:eggs|яйцем} і посипте {i:sesame|кунжутом}."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "timer": {
+        "minSec": 1080,
+        "maxSec": 1320,
+        "labelPl": "Parówki w cieście",
+        "labelUk": "Сосиски в тісті"
+      },
+      "cuePl": "ciasto jest wyrośnięte i złote",
+      "cueUk": "тісто підійшло й золотисте",
+      "textPl": "Piecz w nagrzanym piekarniku.",
+      "textUk": "Випікайте в розігрітій духовці."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "ketchup"
+        }
+      ],
+      "textPl": "Podaj na ciepło z {i:ketchup|ketchupem}.",
+      "textUk": "Подавайте теплими з {i:ketchup|кетчупом}."
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Jeśli ciasto francuskie jest mrożone, rozmroź je wcześniej według instrukcji na opakowaniu.",
+      "textUk": "Якщо листкове тісто заморожене, розморозьте його заздалегідь за інструкцією на пакуванні.",
+      "minutesBefore": 30
+    }
+  ]
+}

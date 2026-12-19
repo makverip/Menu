@@ -1,0 +1,201 @@
+{
+  "id": "rec_pl_kruche_ciasteczka",
+  "schema": 2,
+  "titlePl": "Kruche ciasteczka",
+  "titleUk": "Пісочне печиво",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "kids",
+    "budget"
+  ],
+  "timeMinutes": 100,
+  "activeMinutes": 45,
+  "difficulty": 1,
+  "baseServings": 8,
+  "yieldMode": "pieces",
+  "yieldCount": 40,
+  "popularity": 76,
+  "emoji": "🍪",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło zimne",
+      "nameUk": "Холодне вершкове масло",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka do podsypania",
+      "nameUk": "Борошно для посипання",
+      "quantity": 20,
+      "unitCode": "g",
+      "key": "flour_dust",
+      "optional": true,
+      "scaling": "fixed",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "powdered_sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Wymieszaj w misce {i:flour|mąkę}, {i:powdered_sugar|cukier puder}, {i:vanilla_sugar|cukier wanilinowy} i {i:salt|sól}. Dodaj zimne {i:butter|masło} pokrojone w kostkę i rozcieraj palcami, aż powstaną drobne okruchy.",
+      "textUk": "Змішайте в мисці {i:flour|борошно}, {i:powdered_sugar|цукрову пудру}, {i:vanilla_sugar|ванільний цукор} і {i:salt|сіль}. Додайте холодне {i:butter|масло}, нарізане кубиками, і розітріть пальцями до дрібної крихти."
+    },
+    {
+      "id": "s2",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Dodaj {i:eggs|jajko} i szybko zagnieć gładkie ciasto, nie wyrabiaj go zbyt długo. Uformuj płaski krążek i zawiń w folię.",
+      "textUk": "Додайте {i:eggs|яйце} та швидко замісіть гладке тісто, не місіть його надто довго. Сформуйте плаский диск і загорніть у плівку."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 3600,
+        "labelPl": "Chłodzenie ciasta",
+        "labelUk": "Охолодження тіста"
+      },
+      "textPl": "Wstaw ciasto w folii do lodówki.",
+      "textUk": "Покладіть тісто в плівці в холодильник."
+    },
+    {
+      "id": "s4",
+      "action": "roll",
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "flour_dust"
+        }
+      ],
+      "textPl": "Rozwałkuj ciasto na blacie lekko oprószonym {i:flour_dust|mąką}, do grubości około 4 mm.",
+      "textUk": "Розкачайте тісто на стільниці, злегка присипаній {i:flour_dust|борошном}, до товщини близько 4 мм."
+    },
+    {
+      "id": "s5",
+      "action": "shape",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Wykrawaj foremkami ciasteczka i układaj je na blasze wyłożonej papierem do pieczenia w niewielkich odstępach. Resztki ciasta szybko zagnieć i rozwałkuj ponownie.",
+      "textUk": "Вирізайте формочками печиво та викладайте на деко, вистелене папером для випікання, з невеликими проміжками. Залишки тіста швидко зберіть і розкачайте знову."
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 780,
+        "labelPl": "Ciasteczka",
+        "labelUk": "Печиво"
+      },
+      "textPl": "Piecz ciasteczka partiami w nagrzanym piekarniku.",
+      "textUk": "Випікайте печиво партіями в розігрітій духовці.",
+      "cuePl": "brzegi są lekko złote",
+      "cueUk": "краї злегка золотисті"
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 1200,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zostaw ciasteczka na blasze na chwilę, potem przełóż na kratkę do całkowitego wystudzenia.",
+      "textUk": "Залиште печиво на деку ненадовго, потім перекладіть на решітку до повного охолодження."
+    }
+  ]
+}

@@ -1,0 +1,183 @@
+{
+  "id": "rec_pl_budyn",
+  "schema": 2,
+  "titlePl": "Budyń domowy",
+  "titleUk": "Домашній пудинг",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack",
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "kids",
+    "budget",
+    "few_ingredients",
+    "no_oven"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 92,
+  "emoji": "🍮",
+  "ingredients": [
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 500,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "potato_starch",
+      "namePl": "Mąka ziemniaczana",
+      "nameUk": "Картопляний крохмаль",
+      "quantity": 35,
+      "unitCode": "g",
+      "notePl": "około 3 łyżki",
+      "noteUk": "близько 3 ложок"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 40,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "na budyń czekoladowy",
+      "noteUk": "для шоколадного пудингу"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "potato_starch"
+        },
+        {
+          "key": "cocoa"
+        },
+        {
+          "key": "milk",
+          "part": 0.2
+        }
+      ],
+      "textPl": "Rozmieszaj w szklance {i:potato_starch|mąkę ziemniaczaną} i {i:cocoa|kakao} z {q:100 ml} zimnego {i:milk|mleka} na gładką zawiesinę bez grudek.",
+      "textUk": "Розмішайте в склянці {i:potato_starch|крохмаль} і {i:cocoa|какао} з {q:100 ml} холодного {i:milk|молока} до гладкості, без грудочок."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "milk",
+          "part": 0.8
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "textPl": "Zagotuj w rondlu resztę {i:milk|mleka} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym}, od czasu do czasu mieszając.",
+      "textUk": "Доведіть до кипіння в каструлі решту {i:milk|молока} з {i:sugar|цукром} та {i:vanilla_sugar|ванільним цукром}, час від часу помішуючи.",
+      "cuePl": "mleko zaczyna się podnosić",
+      "cueUk": "молоко починає підійматися"
+    },
+    {
+      "id": "s3",
+      "action": "pour",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Zdejmij rondel z ognia i wlej zawiesinę cienkim strumieniem, cały czas mieszając trzepaczką.",
+      "textUk": "Зніміть каструлю з вогню й влийте розмішану суміш тонкою цівкою, постійно помішуючи вінчиком."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Budyń",
+        "labelUk": "Пудинг"
+      },
+      "textPl": "Postaw rondel z powrotem na małym ogniu i gotuj, mieszając, aż budyń zgęstnieje i zacznie bulgotać.",
+      "textUk": "Поставте каструлю знову на малий вогонь і варіть, помішуючи, поки пудинг не загусне й не почне булькати.",
+      "cuePl": "budyń jest gęsty i błyszczący",
+      "cueUk": "пудинг густий і блискучий"
+    },
+    {
+      "id": "s5",
+      "action": "pour",
+      "uses": [],
+      "textPl": "Rozlej gorący budyń do czterech miseczek. Przykryj powierzchnię folią spożywczą, żeby nie zrobił się kożuch.",
+      "textUk": "Розлийте гарячий пудинг у чотири піали. Накрийте поверхню харчовою плівкою, щоб не утворилася плівка."
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 3600,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Odstaw budyń do wystygnięcia, a potem wstaw do lodówki.",
+      "textUk": "Залиште пудинг остигнути, а потім поставте в холодильник.",
+      "cuePl": "budyń jest ścięty i chłodny",
+      "cueUk": "пудинг застиг і холодний"
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj budyń schłodzony lub jeszcze lekko ciepły, na przykład z owocami albo sokiem malinowym.",
+      "textUk": "Подавайте пудинг охолодженим або ще злегка теплим, наприклад з фруктами чи малиновим сиропом."
+    }
+  ],
+  "imageUrl": ""
+}

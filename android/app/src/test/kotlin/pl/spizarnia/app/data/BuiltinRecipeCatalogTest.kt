@@ -15,10 +15,10 @@ class BuiltinRecipeCatalogTest {
   private val catalog = TestBuiltinCatalog.catalog
 
   @Test
-  fun `bundled catalog has 112 valid recipes with unique ids`() {
+  fun `bundled catalog has 299 valid recipes with unique ids`() {
     assertEquals(emptyList<String>(), catalog.skipped)
-    assertEquals(112, catalog.recipes.size)
-    assertEquals(112, catalog.recipes.map { it.id }.toSet().size)
+    assertEquals(299, catalog.recipes.size)
+    assertEquals(299, catalog.recipes.map { it.id }.toSet().size)
     assertTrue(catalog.recipes.none { it.isCustom || it.sharedWithFamily })
   }
 
@@ -37,6 +37,11 @@ class BuiltinRecipeCatalogTest {
     for (recipe in catalog.recipes) {
       for (ing in recipe.ingredients) {
         assertTrue("Unknown ingredient '${ing.ingredientId}' in ${recipe.id}", ing.ingredientId in known)
+      }
+      // A recipe may ship with only an emoji and get its photo later.
+      if (recipe.imageUrl.isBlank()) {
+        assertTrue("${recipe.id} has neither a photo nor an emoji", recipe.emoji.isNotBlank())
+        continue
       }
       assertTrue("${recipe.id} must use an asset:/// photo", recipe.imageUrl.startsWith("asset:///"))
       val photo = File(TestBuiltinCatalog.assetsDir, recipe.imageUrl.removePrefix("asset:///"))

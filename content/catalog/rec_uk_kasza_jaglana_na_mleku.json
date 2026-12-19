@@ -1,0 +1,192 @@
+{
+  "id": "rec_uk_kasza_jaglana_na_mleku",
+  "schema": 2,
+  "titlePl": "Kasza jaglana na mleku",
+  "titleUk": "Пшоняна каша на молоці",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "budget",
+    "kids"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 3,
+  "popularity": 91,
+  "emoji": "🥣",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "millet_groats",
+      "namePl": "Kasza jaglana",
+      "nameUk": "Пшоняна крупа",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 600,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 12,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "millet_groats"
+        }
+      ],
+      "textPl": "Przepłucz {i:millet_groats|kaszę jaglaną} na sitku gorącą wodą, aż woda będzie zupełnie przejrzysta.",
+      "textUk": "Промийте {i:millet_groats|пшоняну крупу} в друшляку гарячою водою, поки вода не стане зовсім прозорою."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Wstępne gotowanie",
+        "labelUk": "Перше варіння"
+      },
+      "after": [
+        "s1"
+      ],
+      "uses": [],
+      "textPl": "Zalej kaszę w garnku {q:300 ml} wody i gotuj, żeby straciła gorycz.",
+      "textUk": "Залийте крупу в каструлі {q:300 ml} води й варіть, щоб зникла гіркота."
+    },
+    {
+      "id": "s3",
+      "action": "drain",
+      "tools": [
+        "sieve"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Odcedź kaszę przez sitko i odstaw.",
+      "textUk": "Злийте воду з крупи через друшляк і відставте."
+    },
+    {
+      "id": "s4",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Zagotuj w czystym garnku {i:milk|mleko} z {i:sugar|cukrem} i {i:salt|solą}, mieszając, żeby nie wykipiało.",
+      "textUk": "Доведіть до кипіння в чистій каструлі {i:milk|молоко} з {i:sugar|цукром} та {i:salt|сіллю}, помішуючи, щоб не втекло."
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s3",
+        "s4"
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Kasza",
+        "labelUk": "Каша"
+      },
+      "cuePl": "kasza jest miękka, a masa gęsta i kremowa",
+      "cueUk": "крупа м’яка, а маса густа й кремова",
+      "uses": [],
+      "textPl": "Wsyp kaszę do mleka i gotuj na małym ogniu pod przykryciem, od czasu do czasu mieszając.",
+      "textUk": "Всипте крупу в молоко й варіть на малому вогні під кришкою, час від часу помішуючи."
+    },
+    {
+      "id": "s6",
+      "action": "rest",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s5"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 300,
+        "maxSec": 600,
+        "labelPl": "Parowanie",
+        "labelUk": "Дозрівання"
+      },
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Dodaj {i:butter|masło}, przykryj garnek i zostaw kaszę na kilka minut.",
+      "textUk": "Додайте {i:butter|масло}, накрийте каструлю й залиште кашу на кілька хвилин."
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "after": [
+        "s6"
+      ],
+      "uses": [],
+      "textPl": "Wymieszaj kaszę i podawaj ciepłą.",
+      "textUk": "Перемішайте кашу й подавайте теплою."
+    }
+  ]
+}

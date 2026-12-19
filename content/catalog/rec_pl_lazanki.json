@@ -1,0 +1,228 @@
+{
+  "id": "rec_pl_lazanki",
+  "schema": 2,
+  "titlePl": "Łazanki z kapustą i kiełbasą",
+  "titleUk": "Польські лазанки з капустою та ковбасою",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "budget",
+    "one_pot",
+    "no_oven"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 35,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 88,
+  "emoji": "🥬",
+  "ingredients": [
+    {
+      "ingredientId": "cabbage",
+      "namePl": "Kapusta biała",
+      "nameUk": "Біла капуста",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sausage",
+      "namePl": "Kiełbasa wędzona",
+      "nameUk": "Копчена ковбаса",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron łazanki (kwadraciki)",
+      "nameUk": "Макарони-квадратики (лазанки)",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 1,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "około 1 łyżeczki",
+      "noteUk": "близько 1 ч. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "cabbage"
+        }
+      ],
+      "textPl": "Poszatkuj {i:cabbage|kapustę} na cienkie paski.",
+      "textUk": "Нашаткуйте {i:cabbage|капусту} тонкою соломкою."
+    },
+    {
+      "id": "s2",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "sausage"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę} i pokrój w kostkę, a {i:sausage|kiełbasę} w półplasterki.",
+      "textUk": "Очистіть {i:onion|цибулю} й наріжте кубиками, а {i:sausage|ковбасу} півкружальцями."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 480,
+        "labelPl": "Kiełbasa z cebulą",
+        "labelUk": "Ковбаса з цибулею"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na dużej, głębokiej patelni i smaż kiełbasę z cebulą, mieszając, aż się zrumieni.",
+      "textUk": "Розігрійте {i:oil|олію} на великій глибокій сковороді й смажте ковбасу з цибулею, помішуючи, доки не підрум'яниться.",
+      "cuePl": "kiełbasa jest zrumieniona, a cebula szklista",
+      "cueUk": "ковбаса підрум'янена, а цибуля прозора"
+    },
+    {
+      "id": "s4",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "marjoram"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Kapusta",
+        "labelUk": "Капуста"
+      },
+      "textPl": "Wsyp kapustę, dodaj {q:100 ml} wody i {i:marjoram|majeranek}, przykryj i duś na małym ogniu, od czasu do czasu mieszając.",
+      "textUk": "Всипте капусту, додайте {q:100 ml} води та {i:marjoram|майоран}, накрийте кришкою й тушкуйте на малому вогні, час від часу помішуючи.",
+      "cuePl": "kapusta jest miękka i lekko złocista",
+      "cueUk": "капуста м'яка й злегка золотиста"
+    },
+    {
+      "id": "s5",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "pasta"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Makaron",
+        "labelUk": "Макарони"
+      },
+      "textPl": "Gdy kapusta będzie już prawie miękka, ugotuj {i:pasta|makaron} al dente w {q:2000 ml} osolonej wody i odcedź.",
+      "textUk": "Коли капуста вже майже м'яка, зваріть {i:pasta|макарони} до стану al dente у {q:2000 ml} підсоленої води й відцідіть.",
+      "cuePl": "makaron jest al dente",
+      "cueUk": "макарони al dente"
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s4",
+        "s5"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Połączenie",
+        "labelUk": "Змішування"
+      },
+      "textPl": "Dodaj makaron do kapusty, dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i podgrzej, mieszając.",
+      "textUk": "Додайте макарони до капусти, приправте {i:salt|сіллю} та {i:black_pepper|перцем} і прогрійте, помішуючи.",
+      "cuePl": "makaron jest oblepiony kapustą",
+      "cueUk": "макарони вкриті капустою"
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj gorące prosto z patelni.",
+      "textUk": "Подавайте гарячими просто зі сковороди."
+    }
+  ],
+  "imageUrl": ""
+}

@@ -1,0 +1,131 @@
+{
+  "id": "rec_pl_surowka_z_marchewki",
+  "schema": 2,
+  "titlePl": "Surówka z marchewki z jabłkiem",
+  "titleUk": "Салат з моркви з яблуком",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_cook",
+    "quick",
+    "kids",
+    "budget",
+    "few_ingredients"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 88,
+  "emoji": "🥕",
+  "ingredients": [
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłko",
+      "nameUk": "Яблуко",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "apples"
+        }
+      ],
+      "textPl": "Obierz {i:carrot|marchew} i {i:apples|jabłko}, zetrzyj na tarce o grubych oczkach.",
+      "textUk": "Очистіть {i:carrot|моркву} та {i:apples|яблуко}, натріть на крупній тертці."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wyciśnij sok z {i:lemon|cytryny}, dodaj {i:sugar|cukier}, {i:oil|olej} i {i:salt|sól}, a potem dokładnie wymieszaj.",
+      "textUk": "Вичавіть сік з {i:lemon|лимона}, додайте {i:sugar|цукор}, {i:oil|олію} та {i:salt|сіль}, а потім добре перемішайте."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Przegryzienie",
+        "labelUk": "Настоювання"
+      },
+      "textPl": "Odstaw surówkę na chwilę, żeby smaki się połączyły.",
+      "textUk": "Залиште салат на деякий час, щоб смаки поєдналися."
+    }
+  ],
+  "imageUrl": ""
+}

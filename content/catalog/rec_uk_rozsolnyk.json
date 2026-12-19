@@ -1,0 +1,284 @@
+{
+  "schema": 2,
+  "imageUrl": "",
+  "id": "rec_uk_rozsolnyk",
+  "titlePl": "Rassolnik",
+  "titleUk": "Розсольник",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "budget"
+  ],
+  "timeMinutes": 90,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 83,
+  "emoji": "🍲",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_drumsticks",
+      "namePl": "Pałki z kurczaka",
+      "nameUk": "Курячі гомілки",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pearl_barley",
+      "namePl": "Kasza pęczak",
+      "nameUk": "Перлова крупа",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "pickles",
+      "namePl": "Ogórki kiszone",
+      "nameUk": "Квашені огірки",
+      "quantity": 250,
+      "unitCode": "g",
+      "notePl": "plus 150 ml zalewy ze słoika",
+      "noteUk": "плюс 150 мл розсолу зі слоїка"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 80,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "chicken_drumsticks"
+        }
+      ],
+      "textPl": "Włóż {i:chicken_drumsticks|pałki z kurczaka} do garnka, zalej {q:2000 ml} zimnej wody i zagotuj. Zbierz szumowiny z powierzchni.",
+      "textUk": "Покладіть {i:chicken_drumsticks|курячі гомілки} в каструлю, залийте {q:2000 ml} холодної води й доведіть до кипіння. Зніміть піну з поверхні.",
+      "cuePl": "na powierzchni nie ma już szarej piany",
+      "cueUk": "на поверхні більше немає сірої піни"
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "pearl_barley"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 3000,
+        "labelPl": "Kasza i mięso",
+        "labelUk": "Крупа та м'ясо"
+      },
+      "textPl": "Dodaj przepłukaną {i:pearl_barley|kaszę pęczak}, {i:bay_leaf|liście laurowe} i {i:salt|sól}. Gotuj na małym ogniu pod przykryciem.",
+      "textUk": "Додайте промиту {i:pearl_barley|перлову крупу}, {i:bay_leaf|лавровий лист} і {i:salt|сіль}. Варіть на малому вогні під кришкою.",
+      "cuePl": "kasza jest miękka, a mięso odchodzi od kości",
+      "cueUk": "крупа м'яка, а м'ясо відстає від кістки"
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "potatoes"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę}, {i:carrot|marchew} i {i:potatoes|ziemniaki}. Cebulę posiekaj, marchew zetrzyj na tarce o grubych oczkach, a ziemniaki pokrój w kostkę.",
+      "textUk": "Очистіть {i:onion|цибулю}, {i:carrot|моркву} та {i:potatoes|картоплю}. Цибулю дрібно поріжте, моркву натріть на крупній тертці, а картоплю наріжте кубиками."
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "pickles"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 720,
+        "labelPl": "Podsmażka",
+        "labelUk": "Засмажка"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni, zeszklij cebulę z marchewką, a potem dodaj {i:pickles|ogórki kiszone} starte na tarce i duś, od czasu do czasu mieszając.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді, пасеруйте цибулю з морквою, а потім додайте натерті {i:pickles|квашені огірки} й тушкуйте, час від часу помішуючи.",
+      "cuePl": "warzywa są miękkie, a ogórki lekko zmatowiały",
+      "cueUk": "овочі м'які, а огірки трохи змінили колір"
+    },
+    {
+      "id": "s5",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Wyjmij kurczaka z garnka, zdejmij mięso z kości i podziel na kawałki.",
+      "textUk": "Вийміть курку з каструлі, зніміть м'ясо з кісток і розділіть на шматочки."
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 660,
+        "maxSec": 840,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Wsyp ziemniaki do zupy i gotuj na średnim ogniu.",
+      "textUk": "Всипте картоплю в суп і варіть на середньому вогні.",
+      "cuePl": "ziemniaki są prawie miękkie",
+      "cueUk": "картопля майже м'яка"
+    },
+    {
+      "id": "s7",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Rassolnik",
+        "labelUk": "Розсольник"
+      },
+      "textPl": "Dodaj podsmażkę z ogórkami, mięso, {q:150 ml} zalewy ze słoika z ogórkami i {i:black_pepper|pieprz}. Gotuj jeszcze chwilę.",
+      "textUk": "Додайте засмажку з огірками, м'ясо, {q:150 ml} розсолу зі слоїка з огірками та {i:black_pepper|перець}. Варіть ще недовго.",
+      "cuePl": "zupa ma wyraźnie kwaskowy smak, a ziemniaki są miękkie",
+      "cueUk": "суп має виразний кислуватий смак, а картопля м'яка"
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Nalej rassolnik do talerzy, dodaj łyżkę {i:sour_cream|śmietany} i posyp posiekanym {i:herbs|koperkiem}.",
+      "textUk": "Розлийте розсольник по тарілках, додайте ложку {i:sour_cream|сметани} й посипте посіченим {i:herbs|кропом}."
+    }
+  ]
+}

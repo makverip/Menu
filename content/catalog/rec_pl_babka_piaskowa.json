@@ -1,0 +1,302 @@
+{
+  "id": "rec_pl_babka_piaskowa",
+  "schema": 2,
+  "titlePl": "Babka piaskowa",
+  "titleUk": "Пісочна бабка",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "make_ahead"
+  ],
+  "timeMinutes": 130,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 12,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 76,
+  "emoji": "🍰",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło miękkie",
+      "nameUk": "М'яке вершкове масло",
+      "quantity": 250,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 200,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "section": "dough",
+      "optional": true
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 5,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna (skórka)",
+      "nameUk": "Лимон (цедра)",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "potato_starch",
+      "namePl": "Mąka ziemniaczana",
+      "nameUk": "Картопляний крохмаль",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач тіста",
+      "quantity": 10,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło do formy",
+      "nameUk": "Масло для форми",
+      "quantity": 10,
+      "unitCode": "g",
+      "key": "butter_tin",
+      "section": "dough",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta do formy",
+      "nameUk": "Сухарі для форми",
+      "quantity": 10,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "fixed",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder do posypania",
+      "nameUk": "Цукрова пудра для посипання",
+      "quantity": 20,
+      "unitCode": "g",
+      "section": "topping",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Oddziel białka od żółtek {i:eggs|jajek} i odstaw białka w czystej, suchej misce.",
+      "textUk": "Відокремте білки від жовтків {i:eggs|яєць} і залиште білки в чистій сухій мисці."
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Ubijanie masła",
+        "labelUk": "Збивання масла"
+      },
+      "textPl": "Ubij mikserem miękkie {i:butter|masło} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym} na jasną, puszystą masę.",
+      "textUk": "Збийте міксером м'яке {i:butter|масло} з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром} до світлої пишної маси.",
+      "cuePl": "masa jest jasna i puszysta",
+      "cueUk": "маса світла й пишна"
+    },
+    {
+      "id": "s3",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Dodawaj po jednym żółtku, za każdym razem dokładnie miksując. Na koniec wmieszaj otartą skórkę z {i:lemon|cytryny}.",
+      "textUk": "Додавайте по одному жовтку, щоразу ретельно збиваючи. Наприкінці вмішайте цедру з {i:lemon|лимона}."
+    },
+    {
+      "id": "s4",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Ubijanie białek",
+        "labelUk": "Збивання білків"
+      },
+      "textPl": "Czystymi końcówkami ubij białka ze {i:salt|szczyptą soli} na sztywną pianę.",
+      "textUk": "Чистими вінчиками збийте білки зі {i:salt|щіпкою солі} до стійкої піни.",
+      "cuePl": "piana trzyma kształt po odwróceniu miski",
+      "cueUk": "піна тримає форму, коли перевернути миску"
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "potato_starch"
+        },
+        {
+          "key": "baking_powder"
+        }
+      ],
+      "textPl": "Przesiej do masy maślanej {i:flour|mąkę}, {i:potato_starch|mąkę ziemniaczaną} i {i:baking_powder|proszek do pieczenia} i wymieszaj. Dodaj ubite białka w dwóch porcjach, delikatnie mieszając łyżką.",
+      "textUk": "Просійте до масляної маси {i:flour|борошно}, {i:potato_starch|картопляний крохмаль} і {i:baking_powder|розпушувач} та вимішайте. Додайте збиті білки у два прийоми, обережно перемішуючи ложкою."
+    },
+    {
+      "id": "s6",
+      "action": "shape",
+      "tools": [
+        "cake_tin"
+      ],
+      "uses": [
+        {
+          "key": "butter_tin"
+        },
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "textPl": "Natłuść formę na babkę lub keksówkę {i:butter_tin|masłem} i wysyp {i:breadcrumbs|bułką tartą}. Przełóż ciasto i wyrównaj wierzch.",
+      "textUk": "Змастіть форму для бабки або кексу {i:butter_tin|маслом} і посипте {i:breadcrumbs|панірувальними сухарями}. Перекладіть тісто та вирівняйте поверхню."
+    },
+    {
+      "id": "s7",
+      "action": "bake",
+      "oven": {
+        "celsius": 170,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 3300,
+        "maxSec": 3900,
+        "labelPl": "Babka",
+        "labelUk": "Бабка"
+      },
+      "textPl": "Piecz babkę w nagrzanym piekarniku.",
+      "textUk": "Випікайте бабку в розігрітій духовці.",
+      "cuePl": "patyczek wbity w środek wychodzi suchy",
+      "cueUk": "шпажка, встромлена в середину, виходить сухою"
+    },
+    {
+      "id": "s8",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 2700,
+        "maxSec": 3600,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zostaw babkę w formie, aż lekko przestygnie, potem wyjmij ją i wystudź na kratce.",
+      "textUk": "Залиште бабку у формі, доки вона трохи охолоне, потім вийміть і охолодіть на решітці."
+    },
+    {
+      "id": "s9",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "powdered_sugar"
+        }
+      ],
+      "textPl": "Oprósz wystudzoną babkę {i:powdered_sugar|cukrem pudrem} i pokrój.",
+      "textUk": "Посипте охолоджену бабку {i:powdered_sugar|цукровою пудрою} та наріжте."
+    }
+  ]
+}

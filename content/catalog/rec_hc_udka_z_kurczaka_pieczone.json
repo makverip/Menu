@@ -1,0 +1,236 @@
+{
+  "id": "rec_hc_udka_z_kurczaka_pieczone",
+  "schema": 2,
+  "titlePl": "Udka z kurczaka pieczone",
+  "titleUk": "Запечені курячі стегна",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "sheet_pan",
+    "kids",
+    "budget",
+    "air_fryer"
+  ],
+  "timeMinutes": 100,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 87,
+  "emoji": "🍗",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_thighs",
+      "namePl": "Udka z kurczaka",
+      "nameUk": "Курячі стегна (з гомілкою)",
+      "quantity": 1200,
+      "unitCode": "g",
+      "section": "marinade"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do marynaty",
+      "nameUk": "Олія для маринаду",
+      "quantity": 45,
+      "unitCode": "ml",
+      "section": "marinade",
+      "key": "oil_chicken"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 6,
+      "unitCode": "g",
+      "section": "marinade",
+      "notePl": "około 2 łyżeczek",
+      "noteUk": "близько 2 ч. ложок"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 4,
+      "unitCode": "clove",
+      "section": "marinade"
+    },
+    {
+      "ingredientId": "herbes_de_provence",
+      "namePl": "Zioła prowansalskie",
+      "nameUk": "Прованські трави",
+      "quantity": 2,
+      "unitCode": "g",
+      "section": "marinade",
+      "optional": true,
+      "notePl": "około 1 łyżeczki",
+      "noteUk": "близько 1 ч. ложки"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "section": "marinade",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do warzyw",
+      "nameUk": "Олія для овочів",
+      "quantity": 30,
+      "unitCode": "ml",
+      "key": "oil_veg"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "marinate",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "oil_chicken"
+        },
+        {
+          "key": "paprika_sweet"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbes_de_provence"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "chicken_thighs"
+        }
+      ],
+      "textPl": "Wymieszaj {i:oil_chicken|olej} z {i:paprika_sweet|papryką}, przeciśniętym przez praskę {i:garlic|czosnkiem}, {i:herbes_de_provence|ziołami prowansalskimi}, połową {i:salt|soli} i {i:black_pepper|pieprzem}. Natrzyj tą marynatą {i:chicken_thighs|udka} ze wszystkich stron.",
+      "textUk": "Змішайте {i:oil_chicken|олію} з {i:paprika_sweet|паприкою}, видавленим через прес {i:garlic|часником}, {i:herbes_de_provence|прованськими травами}, половиною {i:salt|солі} та {i:black_pepper|перцем}. Натріть цією сумішшю {i:chicken_thighs|стегна} з усіх боків."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "background": true,
+      "after": [
+        "s1"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 3600,
+        "labelPl": "Marynowanie",
+        "labelUk": "Маринування"
+      },
+      "textPl": "Przykryj udka i odstaw w lodówce, żeby przeszły przyprawami.",
+      "textUk": "Накрийте стегна й залиште в холодильнику, щоб увібрали аромат спецій."
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój na ćwiartki lub grubsze kawałki, a {i:onion|cebulę} na duże cząstki.",
+      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте четвертинками чи великими шматками, а {i:onion|цибулю} крупними часточками."
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "tools": [
+        "baking_tray"
+      ],
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "oil_veg"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Na blasze wymieszaj ziemniaki i cebulę z {i:oil_veg|olejem} i szczyptą {i:salt|soli}, a na wierzchu ułóż udka skórą do góry.",
+      "textUk": "На деку викладіть картоплю й цибулю, змішайте з {i:oil_veg|олією} та дрібкою {i:salt|солі}, а зверху покладіть стегна шкірою догори."
+    },
+    {
+      "id": "s5",
+      "action": "bake",
+      "oven": {
+        "celsius": 190,
+        "mode": "fan",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 3000,
+        "maxSec": 3600,
+        "labelPl": "Udka",
+        "labelUk": "Стегна"
+      },
+      "textPl": "Piecz w nagrzanym piekarniku, w połowie czasu przewracając ziemniaki.",
+      "textUk": "Випікайте в розігрітій духовці, посередині часу перемішавши картоплю.",
+      "cuePl": "skórka jest rumiana i chrupiąca, a sok z nakłutego udka przejrzysty",
+      "cueUk": "шкірка рум'яна й хрустка, а сік із проколотого стегна прозорий"
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj gorące z ziemniakami z blachy i surówką lub kiszonymi ogórkami.",
+      "textUk": "Подавайте гарячими з картоплею з деки та салатом чи квашеними огірками."
+    }
+  ],
+  "imageUrl": ""
+}

@@ -1,0 +1,301 @@
+{
+  "id": "rec_uk_pelmeni",
+  "schema": 2,
+  "titlePl": "Pielmieni",
+  "titleUk": "Пельмені",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "freezer_friendly",
+    "kids"
+  ],
+  "timeMinutes": 150,
+  "activeMinutes": 100,
+  "difficulty": 3,
+  "baseServings": 4,
+  "popularity": 99,
+  "emoji": "🥟",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 400,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do ciasta",
+      "nameUk": "Сіль для тіста",
+      "quantity": 5,
+      "unitCode": "g",
+      "section": "dough",
+      "key": "salt_dough",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone wieprzowo-wołowe",
+      "nameUk": "Фарш свинячо-яловичий",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do farszu",
+      "nameUk": "Сіль для фаршу",
+      "quantity": 8,
+      "unitCode": "g",
+      "section": "filling",
+      "key": "salt_filling",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do wody",
+      "nameUk": "Сіль для води",
+      "quantity": 20,
+      "unitCode": "g",
+      "key": "salt_water",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 30,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 15,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "salt_dough"
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Wyrabianie",
+        "labelUk": "Замішування"
+      },
+      "textPl": "Wymieszaj {i:flour|mąkę} z {i:salt_dough|solą}, dodaj {i:eggs|jajko} i {q:150 ml} zimnej wody, po czym zagnieć gładkie, dość twarde ciasto.",
+      "textUk": "Змішайте {i:flour|борошно} з {i:salt_dough|сіллю}, додайте {i:eggs|яйце} та {q:150 ml} холодної води, після чого замісіть гладке, досить тверде тісто.",
+      "cuePl": "ciasto jest gładkie i sprężyste",
+      "cueUk": "тісто гладке й пружне"
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2700,
+        "labelPl": "Odpoczynek ciasta",
+        "labelUk": "Відпочинок тіста"
+      },
+      "textPl": "Przykryj ciasto miską lub zawiń w folię i odstaw, żeby odpoczęło.",
+      "textUk": "Накрийте тісто мискою або загорніть у плівку й залиште відпочити."
+    },
+    {
+      "id": "s3",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Zetrzyj {i:onion|cebulę} na tarce o drobnych oczkach.",
+      "textUk": "Натріть {i:onion|цибулю} на дрібній тертці."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "minced_meat"
+        },
+        {
+          "key": "salt_filling"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wyrabiaj {i:minced_meat|mięso} z zetartą cebulą, {i:salt_filling|solą}, {i:black_pepper|pieprzem} i {q:50 ml} zimnej wody, aż farsz będzie gładki i lepki.",
+      "textUk": "Вимішуйте {i:minced_meat|фарш} з натертою цибулею, {i:salt_filling|сіллю}, {i:black_pepper|перцем} та {q:50 ml} холодної води, доки начинка не стане гладкою й липкою."
+    },
+    {
+      "id": "s5",
+      "action": "roll",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Rozwałkuj ciasto bardzo cienko, na około 2 mm, na lekko oprószonej mąką stolnicy i wytnij szklanką kółka o średnicy około 6 cm.",
+      "textUk": "Розкачайте тісто дуже тонко, приблизно на 2 мм, на злегка присипаному борошном столі й виріжте склянкою кружальця діаметром близько 6 см."
+    },
+    {
+      "id": "s6",
+      "action": "shape",
+      "tools": [],
+      "after": [
+        "s4",
+        "s5"
+      ],
+      "uses": [],
+      "textPl": "Na każde kółko nałóż po łyżeczce farszu, złóż na pół, zlep brzegi, a następnie połącz końce, formując pielmienie w kształt uszka.",
+      "textUk": "На кожне кружальце покладіть по чайній ложці начинки, складіть навпіл, защипніть краї, а потім з'єднайте кінці, надаючи пельменю форму вушка."
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s6"
+      ],
+      "uses": [],
+      "textPl": "Jeśli lepisz na zapas, rozłóż pielmienie w jednej warstwie na desce, zamroź, a gdy stwardnieją, przesyp do woreczka.",
+      "textUk": "Якщо ліпите про запас, розкладіть пельмені в один шар на дошці, заморозьте, а коли затвердіють, пересипте в пакет."
+    },
+    {
+      "id": "s8",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s6"
+      ],
+      "uses": [
+        {
+          "key": "salt_water"
+        },
+        {
+          "key": "bay_leaf"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Gotowanie",
+        "labelUk": "Варіння"
+      },
+      "textPl": "Zagotuj w garnku {q:3000 ml} wody z {i:salt_water|solą} i {i:bay_leaf|liściem laurowym}, wrzuć porcję pielmieni, zamieszaj i gotuj od wypłynięcia.",
+      "textUk": "Доведіть до кипіння в каструлі {q:3000 ml} води з {i:salt_water|сіллю} та {i:bay_leaf|лавровим листом}, опустіть порцію пельменів, перемішайте й варіть, коли вони сплинуть.",
+      "cuePl": "pielmienie wypłynęły, a ciasto jest miękkie",
+      "cueUk": "пельмені сплили, а тісто м'яке"
+    },
+    {
+      "id": "s9",
+      "action": "serve",
+      "tools": [],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Wyjmij pielmienie łyżką cedzakową i podawaj z {i:butter|masłem}, {i:sour_cream|śmietaną} i {i:herbs|koperkiem}.",
+      "textUk": "Виймайте пельмені шумівкою й подавайте з {i:butter|маслом}, {i:sour_cream|сметаною} та {i:herbs|кропом}."
+    }
+  ]
+}

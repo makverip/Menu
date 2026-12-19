@@ -1,0 +1,180 @@
+{
+  "id": "rec_hc_ziemniaki_po_wiejsku",
+  "schema": 2,
+  "titlePl": "Ziemniaki po wiejsku (łódeczki)",
+  "titleUk": "Картопля по-селянськи",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "air_fryer",
+    "kids"
+  ],
+  "timeMinutes": 60,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 91,
+  "emoji": "🥔",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 1000,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 6,
+      "unitCode": "g",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "granulated_garlic",
+      "namePl": "Czosnek granulowany",
+      "nameUk": "Гранульований часник",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "potatoes",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Dokładnie wyszoruj {i:potatoes|ziemniaki} i pokrój każdy wzdłuż na 6–8 łódeczek, ze skórką.",
+      "textUk": "Ретельно вимийте щіткою {i:potatoes|картоплю} й розріжте кожну бульбу вздовж на 6–8 часточок, зі шкіркою."
+    },
+    {
+      "id": "s2",
+      "action": "coat",
+      "after": [
+        "s1"
+      ],
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "paprika_sweet"
+        },
+        {
+          "key": "granulated_garlic"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "potatoes",
+          "part": 0.5
+        }
+      ],
+      "textPl": "W misce wymieszaj {i:oil|olej}, {i:paprika_sweet|paprykę}, {i:granulated_garlic|czosnek granulowany}, {i:salt|sól} i {i:black_pepper|pieprz}, a potem obtocz w tym {i:potatoes|ziemniaki}.",
+      "textUk": "У мисці змішайте {i:oil|олію}, {i:paprika_sweet|паприку}, {i:granulated_garlic|гранульований часник}, {i:salt|сіль} та {i:black_pepper|перець}, а потім обваляйте в цьому {i:potatoes|картоплю}."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "after": [
+        "s2"
+      ],
+      "tools": [
+        "oven",
+        "baking_tray",
+        "air_fryer"
+      ],
+      "oven": {
+        "celsius": 210,
+        "mode": "fan",
+        "preheat": true
+      },
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1200,
+        "labelPl": "Pieczenie",
+        "labelUk": "Запікання"
+      },
+      "uses": [],
+      "textPl": "Rozłóż łódeczki skórką do dołu w jednej warstwie na blasze z papierem do pieczenia. W air fryerze piecz w koszu w temperaturze 190 °C.",
+      "textUk": "Розкладіть часточки шкіркою донизу в один шар на деку з пергаментом. В аерогрилі запікайте в кошику за температури 190 °C."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "after": [
+        "s3"
+      ],
+      "tools": [
+        "oven",
+        "baking_tray",
+        "air_fryer"
+      ],
+      "oven": {
+        "celsius": 210,
+        "mode": "fan",
+        "preheat": false
+      },
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Dopiekanie",
+        "labelUk": "Допікання"
+      },
+      "cuePl": "ziemniaki są złote, a w środku miękkie",
+      "cueUk": "картопля золотиста, а всередині м'яка",
+      "uses": [],
+      "textPl": "Obróć łódeczki na drugą stronę i piecz dalej.",
+      "textUk": "Переверніть часточки на другий бік і запікайте далі."
+    }
+  ]
+}

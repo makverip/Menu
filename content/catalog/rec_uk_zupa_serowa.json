@@ -1,0 +1,234 @@
+{
+  "id": "rec_uk_zupa_serowa",
+  "schema": 2,
+  "titlePl": "Zupa serowa",
+  "titleUk": "Сирний суп",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "quick",
+    "kids"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 95,
+  "emoji": "🧀",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "1 liść",
+      "noteUk": "1 листок"
+    },
+    {
+      "ingredientId": "processed_cheese",
+      "namePl": "Ser topiony",
+      "nameUk": "Плавлений сир",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek lub natka pietruszki",
+      "nameUk": "Кріп або петрушка",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "croutons",
+      "namePl": "Grzanki",
+      "nameUk": "Грінки",
+      "quantity": 30,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój w kostkę, a {i:chicken_fillet|pierś z kurczaka} w kostkę o boku około 1,5 cm. {i:onion|Cebulę} pokrój w drobną kostkę, a {i:carrot|marchew} zetrzyj na tarce o grubych oczkach.",
+      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте кубиками, а {i:chicken_fillet|куряче філе} наріжте кубиками зі стороною близько 1,5 см. {i:onion|Цибулю} наріжте дрібними кубиками, а {i:carrot|моркву} натріть на крупній тертці."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Cebula z marchewką",
+        "labelUk": "Цибуля з морквою"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} w garnku i zeszklij cebulę z marchewką.",
+      "textUk": "Розігрійте {i:oil|олію} в каструлі й пасеруйте цибулю з морквою.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "bay_leaf"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Dodaj ziemniaki i kurczaka, zalej {q:1500 ml} wody, wrzuć {i:bay_leaf|liść laurowy}, zagotuj i gotuj na małym ogniu pod przykryciem.",
+      "textUk": "Додайте картоплю й курку, залийте {q:1500 ml} води, покладіть {i:bay_leaf|лавровий лист}, доведіть до кипіння й варіть на малому вогні під кришкою.",
+      "cuePl": "ziemniaki są miękkie, a kurczak biały w środku",
+      "cueUk": "картопля м'яка, а курка біла всередині"
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "processed_cheese"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Ser",
+        "labelUk": "Сир"
+      },
+      "textPl": "Wyjmij liść laurowy, dodaj pokrojony w kostkę {i:processed_cheese|ser topiony} i mieszaj na małym ogniu, aż się rozpuści.",
+      "textUk": "Вийміть лавровий лист, додайте нарізаний кубиками {i:processed_cheese|плавлений сир} і помішуйте на малому вогні, доки він не розтане.",
+      "cuePl": "ser się rozpuścił, a zupa jest gładka",
+      "cueUk": "сир розтанув, а суп однорідний"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "croutons"
+        }
+      ],
+      "textPl": "Dopraw {i:salt|solą} i {i:black_pepper|pieprzem}. Nalej zupę do talerzy i posyp {i:herbs|koperkiem} oraz {i:croutons|grzankami}.",
+      "textUk": "Приправте {i:salt|сіллю} та {i:black_pepper|перцем}. Розлийте суп по тарілках і посипте {i:herbs|кропом} та {i:croutons|грінками}."
+    }
+  ],
+  "imageUrl": ""
+}

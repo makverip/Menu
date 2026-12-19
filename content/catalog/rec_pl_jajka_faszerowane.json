@@ -1,0 +1,163 @@
+{
+  "schema": 2,
+  "imageUrl": "",
+  "id": "rec_pl_jajka_faszerowane",
+  "titlePl": "Jajka faszerowane",
+  "titleUk": "Фаршировані яйця",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "party",
+    "wielkanoc"
+  ],
+  "timeMinutes": 30,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "yieldMode": "pieces",
+  "yieldCount": 12,
+  "popularity": 78,
+  "emoji": "🥚",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 6,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 45,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 столові ложки"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 5,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 чайна ложка"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 1,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "heat": "medium",
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "cuePl": "żółtko jest całkiem ścięte",
+      "cueUk": "жовток повністю зсівся",
+      "textPl": "Ugotuj {i:eggs|jajka} na twardo we wrzącej wodzie, a potem schłodź je pod zimną wodą.",
+      "textUk": "Зваріть {i:eggs|яйця} круто в окропі, а потім охолодьте під холодною водою."
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Obierz jajka, przekrój je wzdłuż na pół i wyjmij żółtka do miski. Białka odłóż na talerz.",
+      "textUk": "Очистіть яйця, розріжте їх уздовж навпіл і вийміть жовтки в миску. Білки залиште на тарілці."
+    },
+    {
+      "id": "s3",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "herbs",
+          "part": 0.6
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Rozgnieć żółtka widelcem z {i:mayo|majonezem}, {i:mustard|musztardą} i większą częścią posiekanego {i:herbs|szczypiorku}. Dopraw {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Розімніть жовтки виделкою з {i:mayo|майонезом}, {i:mustard|гірчицею} та більшою частиною посіченої {i:herbs|зеленої цибулі}. Приправте {i:salt|сіллю} і {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "uses": [
+        {
+          "key": "herbs",
+          "part": 0.4
+        },
+        {
+          "key": "paprika_sweet"
+        }
+      ],
+      "textPl": "Nałóż masę łyżeczką lub szprycą do połówek białek. Posyp resztą {i:herbs|szczypiorku} i {i:paprika_sweet|papryką słodką}.",
+      "textUk": "Наповніть половинки білків масою за допомогою ложечки або кондитерського мішка. Посипте рештою {i:herbs|зеленої цибулі} та {i:paprika_sweet|солодкою паприкою}."
+    }
+  ]
+}

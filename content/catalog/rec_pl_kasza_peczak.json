@@ -1,0 +1,125 @@
+{
+  "id": "rec_pl_kasza_peczak",
+  "schema": 2,
+  "titlePl": "Kasza jęczmienna (pęczak)",
+  "titleUk": "Перловка",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "budget"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 89,
+  "emoji": "🥣",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "pearl_barley",
+      "namePl": "Kasza pęczak",
+      "nameUk": "Перлова крупа",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "pearl_barley",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Przepłucz {i:pearl_barley|kaszę} na sitku zimną wodą.",
+      "textUk": "Промийте {i:pearl_barley|крупу} на друшляку холодною водою."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "after": [
+        "s1"
+      ],
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "high",
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "pearl_barley",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Zagotuj {q:600 ml} wody z {i:salt|solą}, wsyp {i:pearl_barley|kaszę} i zamieszaj.",
+      "textUk": "Доведіть до кипіння {q:600 ml} води з {i:salt|сіллю}, висипте {i:pearl_barley|крупу} й перемішайте."
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "after": [
+        "s2"
+      ],
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "low",
+      "timer": {
+        "minSec": 2100,
+        "maxSec": 2400,
+        "labelPl": "Pęczak",
+        "labelUk": "Перловка"
+      },
+      "cuePl": "ziarna są miękkie, a woda wchłonięta",
+      "cueUk": "зернята м'які, а вода вбралася",
+      "uses": [],
+      "textPl": "Zmniejsz ogień i gotuj kaszę pod przykryciem.",
+      "textUk": "Зменште вогонь і варіть кашу під кришкою."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "after": [
+        "s3"
+      ],
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Dodaj {i:butter|masło}, przykryj i zostaw kaszę na chwilę, a potem delikatnie wymieszaj.",
+      "textUk": "Додайте {i:butter|масло}, накрийте й залиште кашу ненадовго, а потім обережно перемішайте."
+    }
+  ]
+}

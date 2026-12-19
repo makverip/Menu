@@ -1,0 +1,264 @@
+{
+  "schema": 2,
+  "imageUrl": "",
+  "id": "rec_pl_paluchy",
+  "titlePl": "Paluchy drożdżowe",
+  "titleUk": "Хлібні палички",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "party",
+    "kids"
+  ],
+  "timeMinutes": 130,
+  "activeMinutes": 40,
+  "difficulty": 2,
+  "baseServings": 8,
+  "yieldMode": "pieces",
+  "yieldCount": 24,
+  "popularity": 74,
+  "emoji": "🥖",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "dry_yeast",
+      "namePl": "Drożdże suszone",
+      "nameUk": "Сухі дріжджі",
+      "quantity": 7,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 чайна ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko lekko ciepłe",
+      "nameUk": "Тепле молоко",
+      "quantity": 250,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 3,
+      "unitCode": "tbsp",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko do smarowania",
+      "nameUk": "Яйце для змащування",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam",
+      "nameUk": "Кунжут",
+      "quantity": 20,
+      "unitCode": "g",
+      "section": "topping",
+      "optional": true
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Твердий сир",
+      "quantity": 60,
+      "unitCode": "g",
+      "section": "topping",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól gruboziarnista",
+      "nameUk": "Крупна сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "key": "salt_top",
+      "section": "topping",
+      "optional": true,
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "dry_yeast"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wymieszaj w misce {i:flour|mąkę}, {i:dry_yeast|suche drożdże}, {i:sugar|cukier} i {i:salt|sól}.",
+      "textUk": "Змішайте в мисці {i:flour|борошно}, {i:dry_yeast|сухі дріжджі}, {i:sugar|цукор} та {i:salt|сіль}."
+    },
+    {
+      "id": "s2",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Wyrabianie",
+        "labelUk": "Замішування"
+      },
+      "cuePl": "ciasto odchodzi od ścianek miski i nie klei się do rąk",
+      "cueUk": "тісто відлипає від стінок миски й не липне до рук",
+      "textPl": "Wlej {i:milk|mleko} i {i:oil|olej} i wyrabiaj ciasto, aż będzie gładkie i elastyczne.",
+      "textUk": "Влийте {i:milk|молоко} та {i:oil|олію} і місіть тісто, доки воно не стане гладким та еластичним."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "background": true,
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 5400,
+        "labelPl": "Wyrastanie",
+        "labelUk": "Підйом тіста"
+      },
+      "cuePl": "ciasto podwoiło objętość",
+      "cueUk": "тісто збільшилося вдвічі",
+      "textPl": "Przykryj miskę ściereczką i odstaw w ciepłe miejsce do wyrośnięcia.",
+      "textUk": "Накрийте миску рушником і залиште в теплому місці, щоб тісто підійшло."
+    },
+    {
+      "id": "s4",
+      "action": "roll",
+      "uses": [],
+      "after": [
+        "s3"
+      ],
+      "textPl": "Rozwałkuj wyrośnięte ciasto na oprószonym mąką blacie na prostokąt o grubości około 1 cm.",
+      "textUk": "Розкачайте тісто, що підійшло, на присипаній борошном поверхні в прямокутник завтовшки близько 1 см."
+    },
+    {
+      "id": "s5",
+      "action": "shape",
+      "tools": [
+        "baking_tray",
+        "cutting_board"
+      ],
+      "uses": [],
+      "textPl": "Potnij ciasto na paski szerokości 1,5 cm, lekko je wydłuż i ułóż w odstępach na blasze wyłożonej papierem do pieczenia.",
+      "textUk": "Наріжте тісто смужками завширшки 1,5 см, трохи розтягніть їх і викладіть з проміжками на деко, вистелене папером для випікання."
+    },
+    {
+      "id": "s6",
+      "action": "coat",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sesame"
+        },
+        {
+          "key": "hard_cheese"
+        },
+        {
+          "key": "salt_top"
+        }
+      ],
+      "textPl": "Posmaruj paluchy roztrzepanym {i:eggs|jajkiem}, posyp {i:sesame|sezamem}, startym {i:hard_cheese|serem} i {i:salt_top|grubą solą}.",
+      "textUk": "Змастіть палички збитим {i:eggs|яйцем}, посипте {i:sesame|кунжутом}, натертим {i:hard_cheese|сиром} та {i:salt_top|крупною сіллю}."
+    },
+    {
+      "id": "s7",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Paluchy",
+        "labelUk": "Палички"
+      },
+      "cuePl": "paluchy są złote i chrupiące",
+      "cueUk": "палички золотисті й хрусткі",
+      "textPl": "Piecz paluchy w nagrzanym piekarniku.",
+      "textUk": "Випікайте палички в розігрітій духовці."
+    },
+    {
+      "id": "s8",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Przestudź paluchy na kratce.",
+      "textUk": "Залиште палички охолонути на решітці."
+    }
+  ]
+}

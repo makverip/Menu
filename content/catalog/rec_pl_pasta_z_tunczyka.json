@@ -1,0 +1,142 @@
+{
+  "schema": 2,
+  "id": "rec_pl_pasta_z_tunczyka",
+  "titlePl": "Pasta z tuńczyka",
+  "titleUk": "Паста з тунця",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "second_breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_cook",
+    "quick",
+    "budget",
+    "lunchbox"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 83,
+  "emoji": "🐟",
+  "ingredients": [
+    {
+      "ingredientId": "tuna_canned",
+      "namePl": "Tuńczyk w puszce",
+      "nameUk": "Консервований тунець",
+      "quantity": 240,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 45,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "pickles",
+      "namePl": "Ogórek kiszony",
+      "nameUk": "Квашений огірок",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.25,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 8,
+      "unitCode": "slice"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mash",
+      "tools": [
+        "bowl",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "tuna_canned"
+        }
+      ],
+      "textPl": "Odcedź {i:tuna_canned|tuńczyka} z zalewy i rozgnieć widelcem w misce.",
+      "textUk": "Відцідіть {i:tuna_canned|тунець} від заливки й розімніть виделкою в мисці."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "pickles"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dodaj {i:mayo|majonez}, drobno pokrojony {i:pickles|ogórek}, posiekany {i:herbs|szczypiorek}, sok z {i:lemon|cytryny} i {i:black_pepper|pieprz}, a potem wymieszaj.",
+      "textUk": "Додайте {i:mayo|майонез}, дрібно нарізаний {i:pickles|огірок}, посічену {i:herbs|зелену цибулю}, сік {i:lemon|лимона} та {i:black_pepper|перець}, а потім перемішайте.",
+      "cuePl": "pasta jest wilgotna i trzyma się razem",
+      "cueUk": "паста волога й тримається купкою"
+    },
+    {
+      "id": "s3",
+      "action": "spread",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Rozsmaruj pastę na kromkach {i:bread|chleba}.",
+      "textUk": "Намастіть пасту на скибки {i:bread|хліба}."
+    }
+  ],
+  "imageUrl": ""
+}

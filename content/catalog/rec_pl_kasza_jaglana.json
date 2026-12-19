@@ -1,0 +1,126 @@
+{
+  "id": "rec_pl_kasza_jaglana",
+  "schema": 2,
+  "titlePl": "Kasza jaglana",
+  "titleUk": "Пшоняна каша на гарнір",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "budget",
+    "few_ingredients"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 97,
+  "emoji": "🥣",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "millet_groats",
+      "namePl": "Kasza jaglana",
+      "nameUk": "Пшоняна крупа",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "millet_groats",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Przelej {i:millet_groats|kaszę} na sitku wrzątkiem, a potem zimną wodą, żeby nie była gorzka.",
+      "textUk": "Ошпарте {i:millet_groats|крупу} окропом на друшляку, а потім промийте холодною водою, щоб не була гірка."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "after": [
+        "s1"
+      ],
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "low",
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Kasza",
+        "labelUk": "Каша"
+      },
+      "cuePl": "woda jest wchłonięta, a ziarenka miękkie",
+      "cueUk": "вода вбралася, а зернята м'які",
+      "uses": [
+        {
+          "key": "millet_groats",
+          "part": 0.5
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wsyp {i:millet_groats|kaszę} do garnka z {q:450 ml} wrzącej wody i {i:salt|solą}, przykryj i gotuj na małym ogniu.",
+      "textUk": "Висипте {i:millet_groats|крупу} в каструлю з {q:450 ml} киплячої води й {i:salt|сіллю}, накрийте й варіть на малому вогні."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "after": [
+        "s2"
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 600,
+        "labelPl": "Dochodzenie",
+        "labelUk": "Дозрівання"
+      },
+      "uses": [],
+      "textPl": "Zdejmij garnek z ognia i zostaw kaszę pod przykryciem, żeby doszła.",
+      "textUk": "Зніміть каструлю з вогню й залиште кашу під кришкою, щоб дійшла."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Dodaj {i:butter|masło} i lekko rozluźnij kaszę widelcem.",
+      "textUk": "Додайте {i:butter|масло} й злегка розпушіть кашу виделкою."
+    }
+  ]
+}

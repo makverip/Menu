@@ -1,0 +1,312 @@
+{
+  "id": "rec_uk_varenyky_z_kartopleiu",
+  "schema": 2,
+  "titlePl": "Pierogi z ziemniakami i cebulą",
+  "titleUk": "Вареники з картоплею",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "freezer_friendly",
+    "budget",
+    "kids"
+  ],
+  "timeMinutes": 120,
+  "activeMinutes": 70,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 87,
+  "emoji": "🥟",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do ciasta",
+      "nameUk": "Сіль для тіста",
+      "quantity": 3,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "fixed",
+      "key": "salt_dough"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 800,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do cebuli",
+      "nameUk": "Олія для цибулі",
+      "quantity": 40,
+      "unitCode": "ml",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do nadzienia",
+      "nameUk": "Сіль для начинки",
+      "quantity": 6,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "to_taste",
+      "key": "salt_filling"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 30,
+      "unitCode": "g",
+      "section": "serve"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "salt_dough"
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Wyrabianie",
+        "labelUk": "Вимішування"
+      },
+      "textPl": "Wymieszaj w misce {i:flour|mąkę} z {i:salt_dough|solą}, dodaj {i:eggs|jajko} oraz {q:200 ml} ciepłej wody i wyrabiaj, aż ciasto będzie gładkie i elastyczne.",
+      "textUk": "Змішайте в мисці {i:flour|борошно} з {i:salt_dough|сіллю}, додайте {i:eggs|яйце} та {q:200 ml} теплої води й вимішуйте, доки тісто не стане гладким і еластичним.",
+      "cuePl": "ciasto jest gładkie i nie klei się do rąk",
+      "cueUk": "тісто гладке й не липне до рук"
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2700,
+        "labelPl": "Odpoczynek ciasta",
+        "labelUk": "Відпочинок тіста"
+      },
+      "textPl": "Przykryj ciasto ściereczką i odstaw, żeby odpoczęło.",
+      "textUk": "Накрийте тісто рушником і залиште відпочити."
+    },
+    {
+      "id": "s3",
+      "action": "peel",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        }
+      ],
+      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój je na mniejsze kawałki, żeby szybciej się ugotowały.",
+      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте шматками, щоб швидше зварилася."
+    },
+    {
+      "id": "s4",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "after": [
+        "s3"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Zalej ziemniaki wodą, osól i gotuj do miękkości.",
+      "textUk": "Залийте картоплю водою, підсоліть і варіть до м'якості.",
+      "cuePl": "widelec wchodzi w ziemniak bez oporu",
+      "cueUk": "виделка входить у картоплю без зусиль"
+    },
+    {
+      "id": "s5",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę} i drobno ją posiekaj.",
+      "textUk": "Очистіть {i:onion|цибулю} й дрібно посічіть."
+    },
+    {
+      "id": "s6",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s5"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i smaż cebulę, mieszając, aż się zezłoci.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й смажте цибулю, помішуючи, доки не стане золотистою.",
+      "cuePl": "cebula jest złota i miękka",
+      "cueUk": "цибуля золотиста й м'яка"
+    },
+    {
+      "id": "s7",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s4",
+        "s6"
+      ],
+      "uses": [
+        {
+          "key": "salt_filling"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Odcedź ziemniaki, utłucz je na gładko i wymieszaj z połową podsmażonej cebuli, {i:salt_filling|solą} i {i:black_pepper|pieprzem}. Odstaw do ostygnięcia.",
+      "textUk": "Злийте воду з картоплі, розімніть її до гладкості й змішайте з половиною підсмаженої цибулі, {i:salt_filling|сіллю} та {i:black_pepper|перцем}. Залиште охолонути."
+    },
+    {
+      "id": "s8",
+      "action": "roll",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Rozwałkuj ciasto na podsypanej mąką stolnicy do grubości około 2 mm i szklanką wykrawaj krążki.",
+      "textUk": "Розкачайте тісто на посипаному борошном столі завтовшки близько 2 мм і склянкою виріжте кружечки."
+    },
+    {
+      "id": "s9",
+      "action": "shape",
+      "after": [
+        "s7",
+        "s8"
+      ],
+      "uses": [],
+      "textPl": "Na każdy krążek nałóż odrobinę nadzienia, złóż na pół i dokładnie zlep brzegi.",
+      "textUk": "На кожен кружечок викладіть трохи начинки, складіть навпіл і щільно защипніть краї."
+    },
+    {
+      "id": "s10",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Pierogi",
+        "labelUk": "Вареники"
+      },
+      "textPl": "Wrzucaj pierogi partiami do wrzącej, osolonej wody ({q:3000 ml}) i gotuj, aż wypłyną, a potem jeszcze chwilę.",
+      "textUk": "Опускайте вареники порціями в киплячу підсолену воду ({q:3000 ml}) і варіть, доки не спливуть, а потім ще трохи.",
+      "cuePl": "pierogi wypłynęły, a ciasto jest miękkie",
+      "cueUk": "вареники сплили, а тісто м'яке"
+    },
+    {
+      "id": "s11",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Odcedź pierogi, polej roztopionym {i:butter|masłem}, dodaj resztę cebuli i podawaj ze {i:sour_cream|śmietaną}.",
+      "textUk": "Відцідіть вареники, полийте розтопленим {i:butter|маслом}, додайте решту цибулі й подавайте зі {i:sour_cream|сметаною}."
+    }
+  ],
+  "imageUrl": ""
+}

@@ -1,0 +1,129 @@
+{
+  "id": "rec_hc_lody_domowe",
+  "schema": 2,
+  "titlePl": "Lody domowe",
+  "titleUk": "Домашнє морозиво",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "make_ahead",
+    "freezer_friendly",
+    "kids"
+  ],
+  "seasonMonths": [
+    6,
+    7,
+    8
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 6,
+  "popularity": 77,
+  "emoji": "🍨",
+  "ingredients": [
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30%",
+      "nameUk": "Вершки 30%",
+      "quantity": 500,
+      "unitCode": "ml",
+      "notePl": "dobrze schłodzona",
+      "noteUk": "добре охолоджені"
+    },
+    {
+      "ingredientId": "condensed_milk",
+      "namePl": "Mleko skondensowane słodzone",
+      "nameUk": "Згущене молоко",
+      "quantity": 400,
+      "unitCode": "g",
+      "notePl": "jedna puszka",
+      "noteUk": "одна банка"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cream_30"
+        }
+      ],
+      "textPl": "Ubij mikserem schłodzoną {i:cream_30|śmietankę} na sztywno.",
+      "textUk": "Збийте міксером охолоджені {i:cream_30|вершки} до стійких піків.",
+      "cuePl": "piana trzyma kształt po odwróceniu miski",
+      "cueUk": "піна тримає форму, коли перевернути миску"
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "condensed_milk"
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "textPl": "Dodaj {i:condensed_milk|mleko skondensowane} i {i:vanilla_sugar|cukier wanilinowy} i delikatnie wymieszaj szpatułką, żeby masa została puszysta.",
+      "textUk": "Додайте {i:condensed_milk|згущене молоко} та {i:vanilla_sugar|ванільний цукор} і обережно перемішайте лопаткою, щоб маса лишилася пишною."
+    },
+    {
+      "id": "s3",
+      "action": "pour",
+      "uses": [],
+      "textPl": "Przełóż masę do pojemnika, wyrównaj wierzch i przykryj folią lub pokrywką.",
+      "textUk": "Перекладіть масу в контейнер, вирівняйте поверхню й накрийте плівкою або кришкою."
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 21600,
+        "maxSec": 28800,
+        "labelPl": "Mrożenie",
+        "labelUk": "Заморожування"
+      },
+      "textPl": "Wstaw pojemnik do zamrażarki, aż lody całkiem stwardnieją.",
+      "textUk": "Поставте контейнер у морозильну камеру, поки морозиво не затвердіє повністю.",
+      "cuePl": "lody są twarde na wylot",
+      "cueUk": "морозиво тверде наскрізь"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Wyjmij lody na kilka minut przed podaniem, żeby zmiękły, i nakładaj łyżką do miseczek lub rożków.",
+      "textUk": "Дістаньте морозиво за кілька хвилин до подачі, щоб воно трохи розм'якло, і викладайте ложкою в піали чи ріжки."
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Lody muszą się mrozić kilka godzin: zrób je z wyprzedzeniem.",
+      "textUk": "Морозиво має заморожуватися кілька годин: приготуйте його заздалегідь.",
+      "minutesBefore": 480
+    }
+  ],
+  "imageUrl": ""
+}

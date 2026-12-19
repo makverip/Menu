@@ -1,0 +1,118 @@
+{
+  "id": "rec_pl_jajko_na_miekko",
+  "schema": 2,
+  "titlePl": "Jajko na miękko",
+  "titleUk": "Яйце некруто",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "budget",
+    "no_oven",
+    "kids"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 66,
+  "emoji": "🥚",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 2,
+      "unitCode": "slice",
+      "optional": true
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [],
+      "textPl": "Zagotuj w rondelku wodę tak, żeby jajka były w niej całkowicie zanurzone.",
+      "textUk": "Доведіть до кипіння воду в ковшику так, щоб яйця були повністю занурені."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 360,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "cuePl": "białko jest ścięte, a żółtko płynne",
+      "cueUk": "білок зсівся, а жовток рідкий",
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Opuść {i:eggs|jajka} łyżką do wrzątku i gotuj na średnim ogniu.",
+      "textUk": "Опустіть {i:eggs|яйця} ложкою в окріп і варіть на середньому вогні."
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "bread"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Przelej jajka krótko zimną wodą i podawaj od razu z {i:salt|solą}, a do tego z {i:bread|chlebem} i {i:butter|masłem}.",
+      "textUk": "Ненадовго облийте яйця холодною водою й подавайте одразу з {i:salt|сіллю}, а до них {i:bread|хліб} і {i:butter|масло}."
+    }
+  ]
+}

@@ -1,0 +1,263 @@
+{
+  "id": "rec_pl_babka_marmurkowa",
+  "schema": 2,
+  "titlePl": "Babka marmurkowa",
+  "titleUk": "Мармуровий кекс",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack",
+    "breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "make_ahead",
+    "kids"
+  ],
+  "timeMinutes": 120,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 10,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 81,
+  "emoji": "🍰",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło miękkie",
+      "nameUk": "М'яке вершкове масло",
+      "quantity": 250,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 200,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "section": "dough",
+      "optional": true
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 300,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач тіста",
+      "quantity": 10,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 180,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 25,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder do posypania",
+      "nameUk": "Цукрова пудра для посипання",
+      "quantity": 20,
+      "unitCode": "g",
+      "section": "topping",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Ubijanie masła",
+        "labelUk": "Збивання масла"
+      },
+      "textPl": "Ubij mikserem miękkie {i:butter|masło} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym} na jasną, puszystą masę.",
+      "textUk": "Збийте міксером м'яке {i:butter|масло} з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром} до світлої пишної маси.",
+      "cuePl": "masa jest jasna i puszysta",
+      "cueUk": "маса світла й пишна"
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Dodawaj {i:eggs|jajka} po jednym, za każdym razem dokładnie miksując.",
+      "textUk": "Додавайте {i:eggs|яйця} по одному, щоразу ретельно збиваючи."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "baking_powder"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "milk",
+          "part": 0.8
+        }
+      ],
+      "textPl": "Przesiej do masy {i:flour|mąkę} wymieszaną z {i:baking_powder|proszkiem do pieczenia} i {i:salt|solą}, dodaj większość {i:milk|mleka} i krótko wymieszaj.",
+      "textUk": "Просійте до маси {i:flour|борошно}, змішане з {i:baking_powder|розпушувачем} і {i:salt|сіллю}, додайте більшу частину {i:milk|молока} та коротко вимішайте."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cocoa"
+        },
+        {
+          "key": "milk",
+          "part": 0.2
+        }
+      ],
+      "textPl": "Odłóż około jednej trzeciej ciasta do osobnej miski i wymieszaj z {i:cocoa|kakao} oraz resztą {i:milk|mleka}.",
+      "textUk": "Відкладіть приблизно третину тіста в окрему миску й вимішайте з {i:cocoa|какао} та рештою {i:milk|молока}."
+    },
+    {
+      "id": "s5",
+      "action": "shape",
+      "tools": [
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Wyłóż keksówkę o długości około 25 cm papierem do pieczenia. Nakładaj łyżkami na przemian jasne i ciemne ciasto, a na koniec raz przeciągnij patyczkiem wzdłuż formy, żeby powstał marmurkowy wzór.",
+      "textUk": "Вистеліть форму для кексу завдовжки близько 25 см папером для випікання. Викладайте ложками по черзі світле й темне тісто, а наприкінці один раз проведіть шпажкою вздовж форми, щоб утворився мармуровий візерунок."
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "oven": {
+        "celsius": 170,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 3000,
+        "maxSec": 3600,
+        "labelPl": "Babka",
+        "labelUk": "Кекс"
+      },
+      "textPl": "Piecz babkę w nagrzanym piekarniku.",
+      "textUk": "Випікайте кекс у розігрітій духовці.",
+      "cuePl": "patyczek wbity w środek wychodzi suchy",
+      "cueUk": "шпажка, встромлена в середину, виходить сухою"
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 3600,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zostaw babkę w formie, aż lekko przestygnie, potem wyjmij ją i wystudź na kratce.",
+      "textUk": "Залиште кекс у формі, доки він трохи охолоне, потім вийміть і охолодіть на решітці."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "powdered_sugar"
+        }
+      ],
+      "textPl": "Oprósz wystudzoną babkę {i:powdered_sugar|cukrem pudrem} i pokrój w kromki.",
+      "textUk": "Посипте охолоджений кекс {i:powdered_sugar|цукровою пудрою} та наріжте скибками."
+    }
+  ]
+}

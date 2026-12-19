@@ -31,6 +31,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import pl.spizarnia.app.domain.CookingSessionState
 import pl.spizarnia.app.domain.CookingTimers
@@ -650,6 +651,7 @@ private fun HeroRecipeCard(
         url = eval.recipe.imageUrl,
         contentDescription = eval.recipe.title(lang),
         placeholderIconSize = 32.dp,
+        fallbackPlaceholder = recipeEmojiPlaceholder(eval.recipe, 72.sp),
         modifier = Modifier.fillMaxSize()
       )
 
@@ -785,6 +787,7 @@ fun CompactRecipeRowCard(
       url = eval.recipe.imageUrl,
       contentDescription = eval.recipe.title(lang),
       placeholderIconSize = 24.dp,
+      fallbackPlaceholder = recipeEmojiPlaceholder(eval.recipe, 40.sp),
       modifier = Modifier
         .size(88.dp)
         .clip(RoundedCornerShape(12.dp))
@@ -884,6 +887,7 @@ fun RecipeDetailScreen(
           url = recipe.imageUrl,
           contentDescription = recipe.title(lang),
           placeholderIconSize = 36.dp,
+          fallbackPlaceholder = recipeEmojiPlaceholder(recipe, 96.sp),
           modifier = Modifier.fillMaxSize()
         )
 
@@ -1557,3 +1561,10 @@ private fun PrepAheadSheet(
     }
   }
 }
+
+/**
+ * A recipe without a photo shows its emoji in the photo slot instead of the camera icon: new built-in recipes
+ * come with an emoji first and get photos later, and pack recipes may carry only an emoji.
+ */
+private fun recipeEmojiPlaceholder(recipe: Recipe, size: TextUnit): (@Composable () -> Unit)? =
+  recipe.emoji.takeIf { it.isNotBlank() }?.let { emoji -> { Text(text = emoji, fontSize = size) } }

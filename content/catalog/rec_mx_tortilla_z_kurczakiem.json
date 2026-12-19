@@ -1,0 +1,261 @@
+{
+  "id": "rec_mx_tortilla_z_kurczakiem",
+  "schema": 2,
+  "titlePl": "Tortilla z kurczakiem i warzywami",
+  "titleUk": "Тортилья з куркою та овочами",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "mexican",
+  "tags": [
+    "quick",
+    "kids",
+    "party",
+    "no_oven"
+  ],
+  "timeMinutes": 30,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 84,
+  "emoji": "🌯",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 6,
+      "unitCode": "g",
+      "notePl": "około 2 łyżeczek",
+      "noteUk": "близько 2 ч. ложок"
+    },
+    {
+      "ingredientId": "cumin",
+      "namePl": "Kmin rzymski",
+      "nameUk": "Кумін (зіра)",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "około 1 łyżeczki",
+      "noteUk": "близько 1 ч. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortille pszenne (duże)",
+      "nameUk": "Пшеничні тортильї (великі)",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Солодкий перець",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "lettuce",
+      "namePl": "Sałata",
+      "nameUk": "Салат листовий",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Твердий сир",
+      "quantity": 80,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "garlic_sauce",
+      "namePl": "Sos czosnkowy",
+      "nameUk": "Часниковий соус",
+      "quantity": 80,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        }
+      ],
+      "textPl": "Pokrój {i:chicken_fillet|pierś} w cienkie paski w poprzek włókien.",
+      "textUk": "Наріжте {i:chicken_fillet|філе} тонкими смужками впоперек волокон."
+    },
+    {
+      "id": "s2",
+      "action": "season",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "paprika_sweet"
+        },
+        {
+          "key": "cumin"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj mięso z {i:paprika_sweet|papryką}, {i:cumin|kminem rzymskim}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Змішайте м'ясо з {i:paprika_sweet|паприкою}, {i:cumin|зірою}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s3",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "lettuce"
+        },
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "textPl": "Pokrój {i:bell_pepper|paprykę} w paski, {i:tomatoes|pomidory} w cząstki, a {i:lettuce|sałatę} poszatkuj. Zetrzyj {i:hard_cheese|ser} na tarce.",
+      "textUk": "Наріжте {i:bell_pepper|перець} смужками, {i:tomatoes|помідори} часточками, а {i:lettuce|салат} нашаткуйте. Натріть {i:hard_cheese|сир} на тертці."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i smaż kurczaka, często mieszając, aż mięso przestanie być różowe i lekko się zrumieni.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й смажте курку, часто помішуючи, доки м'ясо не втратить рожевий колір і не підрум'яниться.",
+      "cuePl": "mięso jest białe w środku i lekko zrumienione",
+      "cueUk": "м'ясо біле всередині й злегка підрум'янене"
+    },
+    {
+      "id": "s5",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "tortilla"
+        }
+      ],
+      "timer": {
+        "minSec": 90,
+        "maxSec": 180,
+        "labelPl": "Tortille",
+        "labelUk": "Тортильї"
+      },
+      "textPl": "Podgrzej każdą {i:tortilla|tortillę} krótko na suchej patelni z obu stron, aż będzie miękka i elastyczna.",
+      "textUk": "Прогрійте кожну {i:tortilla|тортилью} на сухій сковороді з обох боків, доки не стане м'якою й еластичною."
+    },
+    {
+      "id": "s6",
+      "action": "assemble",
+      "after": [
+        "s3",
+        "s5"
+      ],
+      "uses": [
+        {
+          "key": "garlic_sauce"
+        }
+      ],
+      "textPl": "Posmaruj tortille {i:garlic_sauce|sosem czosnkowym}, ułóż na nich sałatę, kurczaka, paprykę, pomidory i ser.",
+      "textUk": "Змастіть тортильї {i:garlic_sauce|часниковим соусом}, викладіть на них салат, курку, перець, помідори та сир."
+    },
+    {
+      "id": "s7",
+      "action": "roll",
+      "uses": [],
+      "textPl": "Zagnij boki i zwiń tortille ciasno, łączeniem do dołu, a potem przekrój każdą na pół.",
+      "textUk": "Загорніть боки й щільно згорніть тортильї швом донизу, а потім розріжте кожну навпіл."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj od razu, na ciepło.",
+      "textUk": "Подавайте одразу, теплими."
+    }
+  ],
+  "imageUrl": ""
+}

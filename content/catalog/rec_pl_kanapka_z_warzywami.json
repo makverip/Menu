@@ -1,0 +1,124 @@
+{
+  "schema": 2,
+  "id": "rec_pl_kanapka_z_warzywami",
+  "titlePl": "Kanapka z pomidorem i szczypiorkiem",
+  "titleUk": "Бутерброд з помідором",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_cook",
+    "quick",
+    "few_ingredients",
+    "budget"
+  ],
+  "timeMinutes": 5,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 70,
+  "emoji": "🍅",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidor",
+      "nameUk": "Помідор",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes",
+          "part": 0.5
+        },
+        {
+          "key": "herbs",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Pokrój {i:tomatoes|pomidory} w cienkie plastry, a {i:herbs|szczypiorek} posiekaj.",
+      "textUk": "Наріжте {i:tomatoes|помідори} тонкими кружальцями, а {i:herbs|зелену цибулю} посічіть."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "tomatoes",
+          "part": 0.5
+        },
+        {
+          "key": "herbs",
+          "part": 0.5
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Posmaruj kromki {i:bread|chleba} {i:butter|masłem}, ułóż plastry pomidora, posól, popieprz i posyp szczypiorkiem.",
+      "textUk": "Змастіть скибки {i:bread|хліба} {i:butter|маслом}, викладіть кружальця помідора, посоліть, поперчіть і посипте зеленою цибулею."
+    }
+  ],
+  "imageUrl": ""
+}

@@ -1,0 +1,376 @@
+{
+  "id": "rec_pl_pulpety_w_sosie_pomidorowym",
+  "schema": 2,
+  "titlePl": "Pulpety w sosie pomidorowym",
+  "titleUk": "Тефтелі в томатному соусі",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "kids",
+    "freezer_friendly",
+    "make_ahead",
+    "no_oven"
+  ],
+  "timeMinutes": 85,
+  "activeMinutes": 45,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 98,
+  "emoji": "🍅",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone wieprzowo-wołowe",
+      "nameUk": "Фарш свинячо-яловичий",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula do pulpetów",
+      "nameUk": "Цибуля для тефтелів",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "key": "onion_meat"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do pulpetów",
+      "nameUk": "Сіль для тефтелів",
+      "quantity": 6,
+      "unitCode": "g",
+      "key": "salt_meat",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 40,
+      "unitCode": "g",
+      "notePl": "4 łyżki",
+      "noteUk": "4 ст. ложки"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia pulpetów",
+      "nameUk": "Олія для смаження тефтелів",
+      "quantity": 45,
+      "unitCode": "ml",
+      "key": "oil_fry"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do sosu",
+      "nameUk": "Олія для соусу",
+      "quantity": 15,
+      "unitCode": "ml",
+      "key": "oil_sauce",
+      "section": "sauce"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula do sosu",
+      "nameUk": "Цибуля для соусу",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "key": "onion_sauce",
+      "section": "sauce"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "sauce"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "sauce"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "section": "sauce",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "section": "sauce",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do sosu",
+      "nameUk": "Сіль для соусу",
+      "quantity": 4,
+      "unitCode": "g",
+      "key": "salt_sauce",
+      "section": "sauce",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 60,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 10,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "textPl": "Ugotuj {i:rice|ryż} w {q:200 ml} wody pod przykryciem, aż woda się wchłonie, i ostudź.",
+      "textUk": "Зваріть {i:rice|рис} у {q:200 ml} води під кришкою, доки вода не вбереться, і охолодіть.",
+      "cuePl": "ryż jest miękki, a woda wchłonięta",
+      "cueUk": "рис м'який, а вода увібралася"
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion_meat"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Drobno posiekaj {i:onion_meat|cebulę} i przeciśnij przez praskę {i:garlic|czosnek}.",
+      "textUk": "Дрібно наріжте {i:onion_meat|цибулю} й пропустіть через прес {i:garlic|часник}."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "minced_meat"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "salt_meat"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Połącz {i:minced_meat|mięso} z ostudzonym ryżem, cebulą, czosnkiem, {i:eggs|jajkiem}, {i:salt_meat|solą} i {i:black_pepper|pieprzem} i wyrabiaj masę, aż będzie jednolita.",
+      "textUk": "З'єднайте {i:minced_meat|фарш} з охолодженим рисом, цибулею, часником, {i:eggs|яйцем}, {i:salt_meat|сіллю} та {i:black_pepper|перцем} і вимішуйте масу до однорідності."
+    },
+    {
+      "id": "s4",
+      "action": "shape",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Zwilżonymi dłońmi formuj z masy około 20 kulek wielkości orzecha włoskiego i obtaczaj je w {i:flour|mące}.",
+      "textUk": "Змоченими руками формуйте з маси близько 20 кульок завбільшки з волоський горіх і обваляйте їх у {i:flour|борошні}."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil_fry"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Obsmażanie",
+        "labelUk": "Обсмажування"
+      },
+      "textPl": "Rozgrzej {i:oil_fry|olej} w szerokim garnku i obsmaż pulpety porcjami ze wszystkich stron, po czym wyjmij je na talerz.",
+      "textUk": "Розігрійте {i:oil_fry|олію} в широкій каструлі й обсмажте тефтелі порціями з усіх боків, після чого викладіть їх на тарілку.",
+      "cuePl": "pulpety są lekko zrumienione",
+      "cueUk": "тефтелі злегка підрум'янені"
+    },
+    {
+      "id": "s6",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil_sauce"
+        },
+        {
+          "key": "onion_sauce"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "W tym samym garnku podsmaż na {i:oil_sauce|oleju} pokrojoną w drobną kostkę {i:onion_sauce|cebulę} i startą na tarce {i:carrot|marchew}.",
+      "textUk": "У цій самій каструлі підсмажте на {i:oil_sauce|олії} дрібно нарізану {i:onion_sauce|цибулю} та натерту на тертці {i:carrot|моркву}.",
+      "cuePl": "cebula jest szklista, a marchew miękka",
+      "cueUk": "цибуля прозора, а морква м'яка"
+    },
+    {
+      "id": "s7",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "tomato_passata"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt_sauce"
+        }
+      ],
+      "textPl": "Wlej {i:tomato_passata|passatę} i {q:250 ml} wody, dodaj {i:bay_leaf|liść laurowy}, {i:sugar|cukier} i {i:salt_sauce|sól}, po czym zagotuj.",
+      "textUk": "Влийте {i:tomato_passata|пасату} та {q:250 ml} води, додайте {i:bay_leaf|лавровий лист}, {i:sugar|цукор} і {i:salt_sauce|сіль}, після чого доведіть до кипіння.",
+      "cuePl": "sos delikatnie bulgocze",
+      "cueUk": "соус ледь булькає"
+    },
+    {
+      "id": "s8",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Pulpety w sosie",
+        "labelUk": "Тефтелі в соусі"
+      },
+      "textPl": "Włóż pulpety do sosu, przykryj garnek i gotuj na małym ogniu, od czasu do czasu delikatnie nim potrząsając.",
+      "textUk": "Покладіть тефтелі в соус, накрийте каструлю кришкою й варіть на малому вогні, час від часу обережно струшуючи її.",
+      "cuePl": "pulpety są sprężyste, a sos lekko zgęstniał",
+      "cueUk": "тефтелі пружні, а соус трохи загусів"
+    },
+    {
+      "id": "s9",
+      "action": "serve",
+      "tools": [],
+      "uses": [
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Podawaj pulpety z sosem, z ziemniakami, kaszą lub ryżem, posypane {i:herbs|natką pietruszki} i z łyżką {i:sour_cream|śmietany}.",
+      "textUk": "Подавайте тефтелі з соусом, з картоплею, кашею або рисом, посипані {i:herbs|петрушкою} і з ложкою {i:sour_cream|сметани}."
+    }
+  ]
+}

@@ -1,0 +1,171 @@
+{
+  "schema": 2,
+  "id": "rec_pl_pasta_jajeczna",
+  "titlePl": "Pasta jajeczna",
+  "titleUk": "Яєчна паста",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "second_breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "budget",
+    "few_ingredients",
+    "lunchbox",
+    "make_ahead",
+    "wielkanoc"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 91,
+  "emoji": "🥚",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 6,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 45,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 5,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 8,
+      "unitCode": "slice"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "eggs",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Wrzuć {i:eggs|jajka} do wrzącej wody i ugotuj na twardo, a potem ostudź pod zimną wodą.",
+      "textUk": "Опустіть {i:eggs|яйця} в окріп і зваріть круто, а потім охолодіть під холодною водою.",
+      "cuePl": "żółtko jest całkiem ścięte",
+      "cueUk": "жовток повністю зсівся"
+    },
+    {
+      "id": "s2",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Obierz {i:eggs|jajka} ze skorupek i zetrzyj na tarce o grubych oczkach prosto do miski.",
+      "textUk": "Очистіть {i:eggs|яйця} від шкаралупи й натріть на крупній тертці просто в миску."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dodaj {i:mayo|majonez}, {i:mustard|musztardę}, posiekany {i:herbs|szczypiorek}, {i:salt|sól} i {i:black_pepper|pieprz}, a potem wymieszaj.",
+      "textUk": "Додайте {i:mayo|майонез}, {i:mustard|гірчицю}, посічену {i:herbs|зелену цибулю}, {i:salt|сіль} та {i:black_pepper|перець}, а потім перемішайте.",
+      "cuePl": "pasta jest wilgotna, ale nie płynna",
+      "cueUk": "паста волога, але не рідка"
+    },
+    {
+      "id": "s4",
+      "action": "spread",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Rozsmaruj pastę na kromkach {i:bread|chleba}.",
+      "textUk": "Намастіть пасту на скибки {i:bread|хліба}."
+    }
+  ],
+  "imageUrl": ""
+}

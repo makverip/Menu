@@ -1,0 +1,273 @@
+{
+  "id": "rec_pl_zupa_kalafiorowa",
+  "schema": 2,
+  "titlePl": "Zupa kalafiorowa",
+  "titleUk": "Суп з цвітної капусти",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot",
+    "kids",
+    "budget"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 95,
+  "emoji": "🥣",
+  "ingredients": [
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "parsley_root",
+      "namePl": "Korzeń pietruszki",
+      "nameUk": "Корінь петрушки",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cauliflower",
+      "namePl": "Kalafior",
+      "nameUk": "Цвітна капуста",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "notePl": "średni, około 700 g",
+      "noteUk": "середній, близько 700 г"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "1 liść",
+      "noteUk": "1 листок"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "3-4 ziarna",
+      "noteUk": "3-4 горошини"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 30,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 100,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki lub koperek",
+      "nameUk": "Петрушка або кріп",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "parsley_root"
+        },
+        {
+          "key": "potatoes"
+        }
+      ],
+      "textPl": "Obierz {i:carrot|marchew} i {i:parsley_root|korzeń pietruszki} i pokrój w plasterki, a {i:potatoes|ziemniaki} obierz i pokrój w kostkę.",
+      "textUk": "Очистіть {i:carrot|моркву} та {i:parsley_root|корінь петрушки} й наріжте кружальцями, а {i:potatoes|картоплю} очистіть і наріжте кубиками."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "cauliflower"
+        }
+      ],
+      "textPl": "Podziel {i:cauliflower|kalafior} na małe różyczki i opłucz je pod bieżącą wodą.",
+      "textUk": "Розділіть {i:cauliflower|цвітну капусту} на невеликі суцвіття й промийте їх під проточною водою."
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Włóż marchew, korzeń pietruszki i ziemniaki do garnka, zalej {q:1500 ml} wody, dodaj {i:bay_leaf|liść laurowy}, {i:allspice|ziele angielskie} i {i:salt|sól}. Zagotuj i gotuj pod przykryciem.",
+      "textUk": "Покладіть моркву, корінь петрушки та картоплю в каструлю, залийте {q:1500 ml} води, додайте {i:bay_leaf|лавровий лист}, {i:allspice|духмяний перець} і {i:salt|сіль}. Доведіть до кипіння й варіть під кришкою.",
+      "cuePl": "warzywa są prawie miękkie",
+      "cueUk": "овочі майже м'які"
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 720,
+        "labelPl": "Kalafior",
+        "labelUk": "Цвітна капуста"
+      },
+      "textPl": "Dodaj różyczki kalafiora i gotuj dalej pod przykryciem.",
+      "textUk": "Додайте суцвіття цвітної капусти й варіть далі під кришкою.",
+      "cuePl": "różyczki są miękkie, ale się nie rozpadają",
+      "cueUk": "суцвіття м'які, але не розвалюються"
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Bułka tarta",
+        "labelUk": "Сухарі"
+      },
+      "textPl": "Na patelni roztop {i:butter|masło} i zrumień na nim {i:breadcrumbs|bułkę tartą}, mieszając.",
+      "textUk": "На сковороді розтопіть {i:butter|масло} й підрум'яньте на ньому {i:breadcrumbs|панірувальні сухарі}, помішуючи.",
+      "cuePl": "bułka tarta jest złocista",
+      "cueUk": "сухарі золотисті"
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "pot",
+        "bowl"
+      ],
+      "after": [
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Zdejmij garnek z ognia. Rozmieszaj {i:sour_cream|śmietanę} z kilkoma łyżkami gorącej zupy i wlej do garnka, mieszając.",
+      "textUk": "Зніміть каструлю з вогню. Розмішайте {i:sour_cream|сметану} з кількома ложками гарячого супу й влийте в каструлю, помішуючи."
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "after": [
+        "s5",
+        "s6"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Rozlej zupę do talerzy i posyp {i:herbs|natką pietruszki} oraz zrumienioną bułką tartą.",
+      "textUk": "Розлийте суп по тарілках і посипте {i:herbs|петрушкою} та підрум'яненими сухарями."
+    }
+  ],
+  "imageUrl": ""
+}

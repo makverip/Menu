@@ -1,0 +1,274 @@
+{
+  "id": "rec_pl_ciasto_ucierane_z_owocami",
+  "schema": 2,
+  "titlePl": "Ciasto ucierane z owocami",
+  "titleUk": "Пиріг з ягодами",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "budget",
+    "make_ahead"
+  ],
+  "seasonMonths": [
+    6,
+    7,
+    8
+  ],
+  "timeMinutes": 125,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 10,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 79,
+  "emoji": "🍰",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło miękkie",
+      "nameUk": "М'яке вершкове масло",
+      "quantity": 200,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 180,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "section": "dough",
+      "optional": true
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna (skórka)",
+      "nameUk": "Лимон (цедра)",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "section": "dough",
+      "optional": true
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 300,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач тіста",
+      "quantity": 10,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 100,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "berries",
+      "namePl": "Owoce sezonowe (borówki, maliny, truskawki)",
+      "nameUk": "Сезонні ягоди (лохина, малина, полуниця)",
+      "quantity": 400,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka do owoców",
+      "nameUk": "Борошно для ягід",
+      "quantity": 10,
+      "unitCode": "g",
+      "key": "flour_fruit",
+      "section": "topping",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder do posypania",
+      "nameUk": "Цукрова пудра для посипання",
+      "quantity": 20,
+      "unitCode": "g",
+      "section": "topping",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Ubijanie masła",
+        "labelUk": "Збивання масла"
+      },
+      "textPl": "Ubij mikserem miękkie {i:butter|masło} z {i:sugar|cukrem}, {i:vanilla_sugar|cukrem wanilinowym} i otartą skórką z {i:lemon|cytryny} na jasną, puszystą masę.",
+      "textUk": "Збийте міксером м'яке {i:butter|масло} з {i:sugar|цукром}, {i:vanilla_sugar|ванільним цукром} і цедрою з {i:lemon|лимона} до світлої пишної маси.",
+      "cuePl": "masa jest jasna i puszysta",
+      "cueUk": "маса світла й пишна"
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Dodawaj {i:eggs|jajka} po jednym, za każdym razem dokładnie miksując.",
+      "textUk": "Додавайте {i:eggs|яйця} по одному, щоразу ретельно збиваючи."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "baking_powder"
+        },
+        {
+          "key": "milk"
+        }
+      ],
+      "textPl": "Przesiej do masy {i:flour|mąkę} z {i:baking_powder|proszkiem do pieczenia}, wlej {i:milk|mleko} i wymieszaj tylko do połączenia składników.",
+      "textUk": "Просійте до маси {i:flour|борошно} з {i:baking_powder|розпушувачем}, влийте {i:milk|молоко} та вимішайте лише до однорідності."
+    },
+    {
+      "id": "s4",
+      "action": "coat",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "berries"
+        },
+        {
+          "key": "flour_fruit"
+        }
+      ],
+      "textPl": "Umyj i osusz {i:berries|owoce}, większe pokrój, a potem obtocz w {i:flour_fruit|mące}, żeby nie opadły na dno.",
+      "textUk": "Помийте й обсушіть {i:berries|ягоди}, більші наріжте, потім обваляйте в {i:flour_fruit|борошні}, щоб вони не опустилися на дно."
+    },
+    {
+      "id": "s5",
+      "action": "shape",
+      "tools": [
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Przełóż ciasto do formy o średnicy 24 cm wyłożonej papierem do pieczenia i wyrównaj wierzch. Rozłóż na nim owoce i lekko je wciśnij.",
+      "textUk": "Перекладіть тісто у форму діаметром 24 см, вистелену папером для випікання, і вирівняйте поверхню. Розкладіть зверху ягоди та злегка втисніть їх."
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "oven": {
+        "celsius": 175,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2700,
+        "maxSec": 3300,
+        "labelPl": "Ciasto",
+        "labelUk": "Пиріг"
+      },
+      "textPl": "Piecz ciasto w nagrzanym piekarniku.",
+      "textUk": "Випікайте пиріг у розігрітій духовці.",
+      "cuePl": "wierzch jest złocisty, a patyczek wychodzi suchy",
+      "cueUk": "верх золотистий, а шпажка виходить сухою"
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2700,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zostaw ciasto w formie do przestudzenia.",
+      "textUk": "Залиште пиріг у формі охолонути."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "powdered_sugar"
+        }
+      ],
+      "textPl": "Oprósz ciasto {i:powdered_sugar|cukrem pudrem} i pokrój.",
+      "textUk": "Посипте пиріг {i:powdered_sugar|цукровою пудрою} та наріжте."
+    }
+  ]
+}

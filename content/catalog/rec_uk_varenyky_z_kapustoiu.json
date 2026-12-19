@@ -1,0 +1,293 @@
+{
+  "id": "rec_uk_varenyky_z_kapustoiu",
+  "schema": 2,
+  "titlePl": "Pierogi z kapustą po ukraińsku",
+  "titleUk": "Вареники з капустою",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "freezer_friendly",
+    "budget",
+    "rizdvo"
+  ],
+  "timeMinutes": 150,
+  "activeMinutes": 80,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 78,
+  "emoji": "🥟",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "to_taste",
+      "key": "salt_dough"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do ciasta",
+      "nameUk": "Олія для тіста",
+      "quantity": 30,
+      "unitCode": "ml",
+      "section": "dough",
+      "key": "oil_dough"
+    },
+    {
+      "ingredientId": "sauerkraut",
+      "namePl": "Kapusta kiszona",
+      "nameUk": "Квашена капуста",
+      "quantity": 600,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do farszu",
+      "nameUk": "Олія для начинки",
+      "quantity": 45,
+      "unitCode": "ml",
+      "section": "filling",
+      "key": "oil_fill"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "to_taste",
+      "notePl": "około 1 łyżeczka",
+      "noteUk": "близько 1 чайної ложки"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour",
+          "part": 0.9
+        },
+        {
+          "key": "salt_dough"
+        },
+        {
+          "key": "oil_dough"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Wyrabianie",
+        "labelUk": "Замішування"
+      },
+      "textPl": "Wsyp {i:flour|mąkę} (trochę zostaw do podsypania) do miski z {i:salt_dough|solą}, wlej {i:oil_dough|olej} i {q:250 ml} ciepłej wody. Zagnieć gładkie, elastyczne ciasto.",
+      "textUk": "Всипте {i:flour|борошно} (трохи залиште для підсипання) в миску із {i:salt_dough|сіллю}, влийте {i:oil_dough|олію} та {q:250 ml} теплої води. Замісіть гладеньке еластичне тісто."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2700,
+        "labelPl": "Ciasto",
+        "labelUk": "Тісто"
+      },
+      "textPl": "Przykryj ciasto miską i odstaw.",
+      "textUk": "Накрийте тісто мискою й залиште відпочити."
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "sauerkraut"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę} i pokrój w drobną kostkę. {i:sauerkraut|Kapustę kiszoną} odciśnij z soku (jeśli jest bardzo kwaśna, wcześniej ją opłucz) i posiekaj.",
+      "textUk": "Очистіть {i:onion|цибулю} й наріжте дрібними кубиками. {i:sauerkraut|Квашену капусту} відіжміть від соку (якщо вона дуже кисла, спершу промийте) і посічіть."
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil_fill"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Podsmaż cebulę na {i:oil_fill|oleju}, aż się zeszkli.",
+      "textUk": "Пасеруйте цибулю на {i:oil_fill|олії} до прозорості.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s5",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Farsz",
+        "labelUk": "Начинка"
+      },
+      "textPl": "Dodaj kapustę, {i:black_pepper|pieprz}, {i:sugar|cukier} i {q:100 ml} wody. Duś pod przykryciem, a pod koniec bez przykrycia, aż płyn odparuje.",
+      "textUk": "Додайте капусту, {i:black_pepper|перець}, {i:sugar|цукор} і {q:100 ml} води. Тушкуйте під кришкою, а наприкінці без кришки, доки не википить рідина.",
+      "cuePl": "kapusta jest miękka i prawie sucha",
+      "cueUk": "капуста м'яка й майже суха"
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Stygnięcie farszu",
+        "labelUk": "Охолодження начинки"
+      },
+      "textPl": "Odstaw farsz do wystygnięcia.",
+      "textUk": "Залиште начинку охолонути."
+    },
+    {
+      "id": "s7",
+      "action": "roll",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "flour",
+          "part": 0.1
+        }
+      ],
+      "textPl": "Rozwałkuj ciasto partiami na cienki placek na oprószonej {i:flour|mąką} stolnicy i wytnij szklanką kółka o średnicy około 8 cm.",
+      "textUk": "Розкачайте тісто частинами в тонкий пласт на присипаному {i:flour|борошном} столі й виріжте склянкою кружальця діаметром близько 8 см."
+    },
+    {
+      "id": "s8",
+      "action": "shape",
+      "after": [
+        "s6",
+        "s7"
+      ],
+      "uses": [],
+      "textPl": "Na każde kółko nałóż porcję farszu, złóż na pół i dokładnie zlep brzegi.",
+      "textUk": "На кожне кружальце покладіть порцію начинки, складіть навпіл і ретельно защипніть краї."
+    },
+    {
+      "id": "s9",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Po wypłynięciu",
+        "labelUk": "Після спливання"
+      },
+      "textPl": "Wrzucaj pierogi partiami do osolonego wrzątku ({q:3000 ml}) i gotuj, aż wypłyną na powierzchnię, a potem jeszcze przez chwilę.",
+      "textUk": "Опускайте вареники порціями в підсолений окріп ({q:3000 ml}) і варіть, доки не спливуть, а потім ще трохи.",
+      "cuePl": "pierogi wypłynęły, a ciasto przy brzegu jest miękkie",
+      "cueUk": "вареники спливли, а тісто біля краю м'яке"
+    },
+    {
+      "id": "s10",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Odcedź pierogi i podawaj gorące ze {i:sour_cream|śmietaną}.",
+      "textUk": "Відкиньте вареники на друшляк і подавайте гарячими зі {i:sour_cream|сметаною}."
+    }
+  ],
+  "imageUrl": ""
+}

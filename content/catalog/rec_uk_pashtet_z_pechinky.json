@@ -1,0 +1,237 @@
+{
+  "schema": 2,
+  "imageUrl": "",
+  "id": "rec_uk_pashtet_z_pechinky",
+  "titlePl": "Pasztet z wątróbki",
+  "titleUk": "Паштет з печінки",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "dinner",
+    "breakfast"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "blender",
+    "make_ahead",
+    "budget"
+  ],
+  "timeMinutes": 165,
+  "activeMinutes": 30,
+  "difficulty": 1,
+  "baseServings": 8,
+  "popularity": 70,
+  "emoji": "🧈",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_liver",
+      "namePl": "Wątróbka drobiowa",
+      "nameUk": "Куряча печінка",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 200,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "thyme_dried",
+      "namePl": "Tymianek suszony",
+      "nameUk": "Сушений тим'ян",
+      "quantity": 1,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 чайна ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło miękkie",
+      "nameUk": "М'яке вершкове масло",
+      "quantity": 100,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "chicken_liver"
+        },
+        {
+          "key": "milk"
+        }
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Moczenie wątróbki",
+        "labelUk": "Замочування печінки"
+      },
+      "textPl": "Oczyść {i:chicken_liver|wątróbkę} z błonek i żyłek, zalej {i:milk|mlekiem} i odstaw.",
+      "textUk": "Очистіть {i:chicken_liver|печінку} від плівок і жилок, залийте {i:milk|молоком} і залиште."
+    },
+    {
+      "id": "s2",
+      "action": "dice",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "textPl": "Pokrój {i:onion|cebulę} w drobną kostkę, a {i:carrot|marchewkę} zetrzyj na grubych oczkach.",
+      "textUk": "Наріжте {i:onion|цибулю} дрібними кубиками, а {i:carrot|моркву} натріть на крупній тертці."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "heat": "medium",
+      "timer": {
+        "minSec": 420,
+        "maxSec": 540,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "cuePl": "cebula jest szklista, a marchewka miękka",
+      "cueUk": "цибуля прозора, а морква м'яка",
+      "textPl": "Podsmaż cebulę i marchewkę na {i:oil|oleju}, od czasu do czasu mieszając.",
+      "textUk": "Обсмажте цибулю та моркву на {i:oil|олії}, час від часу помішуючи."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "thyme_dried"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "heat": "medium",
+      "after": [
+        "s1",
+        "s3"
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Wątróbka",
+        "labelUk": "Печінка"
+      },
+      "cuePl": "wątróbka jest szara w środku, bez różowego soku",
+      "cueUk": "печінка сіра всередині, без рожевого соку",
+      "textPl": "Osącz wątróbkę, dodaj do warzyw i smaż, mieszając, aż w środku przestanie być różowa. Dopraw {i:thyme_dried|tymiankiem}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Відцідіть печінку, додайте до овочів і смажте, помішуючи, доки всередині вона не перестане бути рожевою. Приправте {i:thyme_dried|тим'яном}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s5",
+      "action": "cool",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Przełóż zawartość patelni do miski i zostaw, aż będzie tylko letnia.",
+      "textUk": "Перекладіть вміст сковороди в миску й залиште, доки він не стане лише теплим."
+    },
+    {
+      "id": "s6",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Zmiksuj letnią masę blenderem z miękkim {i:butter|masłem} na gładką pastę, w razie potrzeby dosól.",
+      "textUk": "Подрібніть теплу масу блендером з м'яким {i:butter|маслом} до гладкої пасти, за потреби підсоліть."
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 7200,
+        "maxSec": 10800,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Przełóż pastę do słoiczka lub miski, wyrównij wierzch i schłodź w lodówce, aż stężeje.",
+      "textUk": "Перекладіть пасту в баночку або миску, вирівняйте поверхню й охолодіть у холодильнику, доки вона не загусне."
+    }
+  ]
+}

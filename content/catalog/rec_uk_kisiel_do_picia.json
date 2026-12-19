@@ -1,0 +1,142 @@
+{
+  "id": "rec_uk_kisiel_do_picia",
+  "schema": 2,
+  "titlePl": "Kisiel owocowy do picia",
+  "titleUk": "Кисіль",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "lunch",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "budget",
+    "kids",
+    "one_pot"
+  ],
+  "timeMinutes": 60,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 6,
+  "popularity": 76,
+  "emoji": "🍒",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "frozen_forest_berries",
+      "namePl": "Mrożone owoce jagodowe",
+      "nameUk": "Заморожені ягоди",
+      "quantity": 300,
+      "unitCode": "g",
+      "notePl": "wiśnie, maliny, owoce leśne; mogą być świeże",
+      "noteUk": "вишня, малина, лісові ягоди; можуть бути свіжі"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 80,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "potato_starch",
+      "namePl": "Mąka ziemniaczana",
+      "nameUk": "Картопляний крохмаль",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "około 3 łyżek",
+      "noteUk": "близько 3 ложок"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "frozen_forest_berries"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Owoce",
+        "labelUk": "Ягоди"
+      },
+      "textPl": "Zagotuj w garnku {q:1300 ml} wody z {i:frozen_forest_berries|owocami} i {i:sugar|cukrem}, potem gotuj na małym ogniu.",
+      "textUk": "Доведіть до кипіння в каструлі {q:1300 ml} води з {i:frozen_forest_berries|ягодами} та {i:sugar|цукром}, потім варіть на малому вогні.",
+      "cuePl": "owoce są miękkie, a woda ma intensywny kolor",
+      "cueUk": "ягоди м'які, а вода має насичений колір"
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "potato_starch"
+        }
+      ],
+      "textPl": "W miseczce rozmieszaj {i:potato_starch|mąkę ziemniaczaną} w {q:150 ml} zimnej wody, aż nie będzie grudek.",
+      "textUk": "У мисці розмішайте {i:potato_starch|картопляний крохмаль} у {q:150 ml} холодної води до відсутності грудочок."
+    },
+    {
+      "id": "s3",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Zagęszczanie",
+        "labelUk": "Загущення"
+      },
+      "textPl": "Zamieszaj rozrobioną mąkę i wlewaj cienkim strumieniem do garnka, ciągle mieszając; zagotuj.",
+      "textUk": "Ще раз розмішайте розведений крохмаль і тонкою цівкою вливайте в каструлю, постійно помішуючи; доведіть до кипіння.",
+      "cuePl": "kisiel lekko zgęstniał i zrobił się przejrzysty",
+      "cueUk": "кисіль трохи загус і став прозорим"
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 3600,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zdejmij garnek z ognia i odstaw do ostygnięcia, co jakiś czas mieszając, żeby nie zrobiła się skórka.",
+      "textUk": "Зніміть каструлю з вогню й залиште охолонути, час від часу помішуючи, щоб не утворилася плівка."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj do picia ciepły lub schłodzony.",
+      "textUk": "Подавайте для пиття теплим або охолодженим."
+    }
+  ]
+}

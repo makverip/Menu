@@ -1,0 +1,100 @@
+{
+  "id": "rec_pl_truskawki_ze_smietana",
+  "schema": 2,
+  "titlePl": "Truskawki ze śmietaną i cukrem",
+  "titleUk": "Полуниця зі сметаною і цукром",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "no_cook",
+    "kids",
+    "few_ingredients"
+  ],
+  "seasonMonths": [
+    5,
+    6,
+    7
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 82,
+  "emoji": "🍓",
+  "ingredients": [
+    {
+      "ingredientId": "berries",
+      "namePl": "Truskawki",
+      "nameUk": "Полуниця",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 30,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана",
+      "quantity": 150,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "berries"
+        }
+      ],
+      "textPl": "Umyj {i:berries|truskawki} pod bieżącą wodą, odetnij szypułki i osusz. Większe owoce przekrój na połówki.",
+      "textUk": "Помийте {i:berries|полуницю} під проточною водою, відріжте хвостики й обсушіть. Більші ягоди розріжте навпіл."
+    },
+    {
+      "id": "s2",
+      "action": "season",
+      "background": true,
+      "uses": [
+        {
+          "key": "sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Sok z truskawek",
+        "labelUk": "Сік з полуниці"
+      },
+      "textPl": "Przełóż truskawki do miseczek i oprósz {i:sugar|cukrem}. Odstaw, aż puszczą sok.",
+      "textUk": "Розкладіть полуницю по піалах і присипте {i:sugar|цукром}. Залиште, щоб пустила сік."
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Na wierzch dodaj po łyżce {i:sour_cream|śmietany} i podawaj od razu.",
+      "textUk": "Зверху додайте по ложці {i:sour_cream|сметани} й подавайте одразу."
+    }
+  ],
+  "imageUrl": ""
+}

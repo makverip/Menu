@@ -1,0 +1,166 @@
+{
+  "id": "rec_hc_placuszki_bananowe",
+  "schema": 2,
+  "titlePl": "Placuszki bananowe",
+  "titleUk": "Бананові оладки",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "kids",
+    "no_oven"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 87,
+  "emoji": "🥞",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "banana",
+      "namePl": "Banany",
+      "nameUk": "Банани",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "notePl": "dojrzałe, z ciemnymi plamkami",
+      "noteUk": "стиглі, з темними цятками"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oatmeal",
+      "namePl": "Płatki owsiane",
+      "nameUk": "Вівсянка",
+      "quantity": 50,
+      "unitCode": "g",
+      "notePl": "błyskawiczne, drobne",
+      "noteUk": "швидкого приготування, дрібні"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon mielony",
+      "nameUk": "Мелена кориця",
+      "quantity": 2,
+      "unitCode": "g",
+      "notePl": "szczypta",
+      "noteUk": "щіпка",
+      "optional": true
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 1,
+      "unitCode": "tbsp",
+      "scaling": "fixed"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "banana"
+        }
+      ],
+      "textPl": "Rozgnieć {i:banana|banany} widelcem w misce na gładką masę.",
+      "textUk": "Розімніть {i:banana|банани} виделкою в мисці до однорідної маси."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "oatmeal"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "textPl": "Dodaj {i:eggs|jajka}, {i:oatmeal|płatki owsiane} i {i:cinnamon|cynamon}, po czym dokładnie wymieszaj.",
+      "textUk": "Додайте {i:eggs|яйця}, {i:oatmeal|вівсянку} та {i:cinnamon|корицю}, після чого ретельно перемішайте."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "after": [
+        "s2"
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 600,
+        "labelPl": "Ciasto",
+        "labelUk": "Тісто"
+      },
+      "uses": [],
+      "textPl": "Odstaw ciasto, żeby płatki napęczniały.",
+      "textUk": "Залишіть тісто, щоб пластівці набухли."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s3"
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "cuePl": "spód jest złocisty, a brzegi się ścięły",
+      "cueUk": "спідній бік золотистий, а краї зсілися",
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i smaż małe placuszki na średnim ogniu, każdy z obu stron.",
+      "textUk": "Розігрійте {i:oil|олію} на пательні й смажте невеликі оладки на середньому вогні з обох боків."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "after": [
+        "s4"
+      ],
+      "uses": [],
+      "textPl": "Podawaj placuszki ciepłe.",
+      "textUk": "Подавайте оладки теплими."
+    }
+  ]
+}

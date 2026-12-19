@@ -1,0 +1,177 @@
+{
+  "schema": 2,
+  "id": "rec_pl_surowka_z_pora",
+  "titlePl": "Surówka z pora z jabłkiem",
+  "titleUk": "Салат з цибулі-порею з яблуком",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_cook",
+    "quick",
+    "few_ingredients"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 12,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 84,
+  "emoji": "🥗",
+  "ingredients": [
+    {
+      "ingredientId": "leek_vegetable",
+      "namePl": "Por (duży)",
+      "nameUk": "Порей (великий)",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłko",
+      "nameUk": "Яблуко",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "corn",
+      "namePl": "Kukurydza konserwowa",
+      "nameUk": "Консервована кукурудза",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Йогурт натуральний",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "leek_vegetable"
+        }
+      ],
+      "textPl": "Przetnij {i:leek_vegetable|pora} wzdłuż, dokładnie opłucz pod wodą i pokrój w cienkie półplasterki.",
+      "textUk": "Розріжте {i:leek_vegetable|порей} уздовж, ретельно промийте під водою й наріжте тонкими півкільцями."
+    },
+    {
+      "id": "s2",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "apples"
+        },
+        {
+          "key": "corn"
+        }
+      ],
+      "textPl": "Zetrzyj {i:apples|jabłko} na tarce o grubych oczkach, odcedź {i:corn|kukurydzę} i dodaj wszystko do pora.",
+      "textUk": "Натріть {i:apples|яблуко} на крупній тертці, відцідіть {i:corn|кукурудзу} й додайте все до порею."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dodaj {i:mayo|majonez}, {i:yogurt|jogurt}, sok z {i:lemon|cytryny}, {i:sugar|cukier}, {i:salt|sól} i {i:black_pepper|pieprz}, po czym dokładnie wymieszaj.",
+      "textUk": "Додайте {i:mayo|майонез}, {i:yogurt|йогурт}, сік з {i:lemon|лимона}, {i:sugar|цукор}, {i:salt|сіль} та {i:black_pepper|перець}, після чого добре перемішайте."
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 1200,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Odstaw surówkę do lodówki, żeby por zmiękł i smaki się połączyły.",
+      "textUk": "Поставте салат у холодильник, щоб порей трохи розм'як, а смаки поєдналися."
+    }
+  ],
+  "imageUrl": ""
+}

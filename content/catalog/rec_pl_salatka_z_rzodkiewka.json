@@ -1,0 +1,141 @@
+{
+  "id": "rec_pl_salatka_z_rzodkiewka",
+  "schema": 2,
+  "titlePl": "Sałatka z rzodkiewką i ogórkiem",
+  "titleUk": "Весняний салат з редискою",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_cook",
+    "quick"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 3,
+  "seasonMonths": [
+    4,
+    5,
+    6
+  ],
+  "popularity": 90,
+  "emoji": "🥗",
+  "ingredients": [
+    {
+      "ingredientId": "radish",
+      "namePl": "Rzodkiewka",
+      "nameUk": "Редиска",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórek",
+      "nameUk": "Огірок",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "spring_onion",
+      "namePl": "Dymka (zielona cebula)",
+      "nameUk": "Зелена цибуля",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "radish"
+        },
+        {
+          "key": "cucumber"
+        }
+      ],
+      "textPl": "Umyj {i:radish|rzodkiewki} i {i:cucumber|ogórki}, pokrój w cienkie plasterki i przełóż do miski.",
+      "textUk": "Помийте {i:radish|редиску} та {i:cucumber|огірки}, наріжте тонкими кружальцями й перекладіть у миску."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "spring_onion"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Posiekaj {i:spring_onion|dymkę} razem z zieloną częścią oraz {i:herbs|koperek} i dodaj do miski.",
+      "textUk": "Посічіть {i:spring_onion|зелену цибулю} разом із зеленим пером та {i:herbs|кріп} і додайте до миски."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dodaj {i:sour_cream|śmietanę}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}, wymieszaj i podawaj od razu.",
+      "textUk": "Додайте {i:sour_cream|сметану}, приправте {i:salt|сіллю} та {i:black_pepper|перцем}, перемішайте й одразу подавайте."
+    }
+  ],
+  "imageUrl": ""
+}

@@ -1,0 +1,136 @@
+{
+  "id": "rec_pl_kompot_z_czeresni",
+  "schema": 2,
+  "titlePl": "Kompot z czereśni",
+  "titleUk": "Компот з черешні",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "lunch",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "few_ingredients",
+    "budget",
+    "kids"
+  ],
+  "timeMinutes": 85,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 8,
+  "seasonMonths": [
+    6,
+    7
+  ],
+  "popularity": 69,
+  "emoji": "🍒",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "sweet_cherries",
+      "namePl": "Czereśnie",
+      "nameUk": "Черешня",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 60,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "sweet_cherries"
+        }
+      ],
+      "textPl": "Umyj {i:sweet_cherries|czereśnie} i oderwij ogonki; pestki zostaw, kompot będzie bardziej aromatyczny.",
+      "textUk": "Вимийте {i:sweet_cherries|черешню} й відірвіть плодоніжки; кісточки залиште, компот матиме яскравіший аромат."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "sugar"
+        }
+      ],
+      "textPl": "Zagotuj w garnku {q:2000 ml} wody z {i:sugar|cukrem}, mieszając, aż cukier się rozpuści.",
+      "textUk": "Доведіть до кипіння в каструлі {q:2000 ml} води з {i:sugar|цукром}, помішуючи, доки цукор не розчиниться."
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Kompot",
+        "labelUk": "Компот"
+      },
+      "textPl": "Wsyp czereśnie, znów zagotuj i gotuj krótko na małym ogniu.",
+      "textUk": "Всипте черешню, знову доведіть до кипіння й варіть недовго на малому вогні.",
+      "cuePl": "czereśnie są jędrne, ale skórki zaczynają lekko pękać",
+      "cueUk": "черешня пружна, але шкірка починає трохи тріскатися"
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "lemon"
+        }
+      ],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 7200,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zdejmij garnek z ognia, wyciśnij sok z {i:lemon|cytryny} i odstaw pod przykryciem do ostygnięcia.",
+      "textUk": "Зніміть каструлю з вогню, вичавіть сік з {i:lemon|лимона} і залиште під кришкою охолонути."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj kompot schłodzony i uprzedź dzieci, że czereśnie mają pestki.",
+      "textUk": "Подавайте компот охолодженим і попередьте дітей, що в черешні є кісточки."
+    }
+  ]
+}

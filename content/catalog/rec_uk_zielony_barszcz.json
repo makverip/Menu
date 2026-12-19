@@ -1,0 +1,288 @@
+{
+  "schema": 2,
+  "imageUrl": "",
+  "id": "rec_uk_zielony_barszcz",
+  "titlePl": "Zielony barszcz ze szczawiem",
+  "titleUk": "Зелений борщ",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "velykden"
+  ],
+  "seasonMonths": [
+    4,
+    5,
+    6
+  ],
+  "timeMinutes": 80,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 90,
+  "emoji": "🥬",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_drumsticks",
+      "namePl": "Pałki z kurczaka",
+      "nameUk": "Курячі гомілки",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "1 liść",
+      "noteUk": "1 листок"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sorrel",
+      "namePl": "Szczaw",
+      "nameUk": "Щавель",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 100,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek i szczypiorek",
+      "nameUk": "Кріп і зелена цибуля",
+      "quantity": 30,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "chicken_drumsticks"
+        }
+      ],
+      "textPl": "Włóż {i:chicken_drumsticks|pałki z kurczaka} do garnka, zalej {q:1800 ml} zimnej wody i zagotuj. Zbierz szumowiny z powierzchni.",
+      "textUk": "Покладіть {i:chicken_drumsticks|курячі гомілки} в каструлю, залийте {q:1800 ml} холодної води й доведіть до кипіння. Зніміть піну з поверхні.",
+      "cuePl": "na powierzchni nie ma już szarej piany",
+      "cueUk": "на поверхні більше немає сірої піни"
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 2100,
+        "maxSec": 2400,
+        "labelPl": "Bulion",
+        "labelUk": "Бульйон"
+      },
+      "textPl": "Dodaj {i:bay_leaf|liść laurowy} i {i:salt|sól} i gotuj bulion na małym ogniu pod przykryciem.",
+      "textUk": "Додайте {i:bay_leaf|лавровий лист} і {i:salt|сіль} та варіть бульйон на малому вогні під кришкою.",
+      "cuePl": "mięso łatwo odchodzi od kości",
+      "cueUk": "м'ясо легко відстає від кістки"
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Obierz {i:potatoes|ziemniaki}, {i:carrot|marchew} i {i:onion|cebulę}. Ziemniaki pokrój w kostkę, marchew zetrzyj na tarce o grubych oczkach, a cebulę posiekaj.",
+      "textUk": "Очистіть {i:potatoes|картоплю}, {i:carrot|моркву} та {i:onion|цибулю}. Картоплю наріжте кубиками, моркву натріть на крупній тертці, а цибулю дрібно поріжте."
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Podsmażka",
+        "labelUk": "Засмажка"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i podsmaż cebulę z marchewką, od czasu do czasu mieszając.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й підсмажте цибулю з морквою, час від часу помішуючи.",
+      "cuePl": "warzywa są miękkie i złociste",
+      "cueUk": "овочі м'які й золотисті"
+    },
+    {
+      "id": "s5",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "W osobnym garnku ugotuj {i:eggs|jajka} na twardo, a po ugotowaniu zalej je zimną wodą.",
+      "textUk": "В окремій каструлі зваріть {i:eggs|яйця} круто, а потім залийте холодною водою.",
+      "cuePl": "żółtko jest ścięte",
+      "cueUk": "жовток щільний"
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 660,
+        "maxSec": 840,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Wyjmij kurczaka z bulionu, zdejmij mięso z kości i podziel je na kawałki. Do bulionu wsyp ziemniaki i gotuj.",
+      "textUk": "Вийміть курку з бульйону, зніміть м'ясо з кісток і розділіть на шматочки. У бульйон всипте картоплю й варіть.",
+      "cuePl": "ziemniaki są prawie miękkie",
+      "cueUk": "картопля майже м'яка"
+    },
+    {
+      "id": "s7",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "sorrel"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Szczaw",
+        "labelUk": "Щавель"
+      },
+      "textPl": "Opłucz {i:sorrel|szczaw}, pokrój w paski i wsyp do zupy razem z podsmażką i mięsem. Gotuj krótko.",
+      "textUk": "Промийте {i:sorrel|щавель}, наріжте смужками й всипте в суп разом із засмажкою та м'ясом. Варіть недовго.",
+      "cuePl": "szczaw zmienił kolor na oliwkowy",
+      "cueUk": "щавель став оливкового кольору"
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "after": [
+        "s5"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Obierz jajka i przekrój na połówki. Do talerzy nalej barszcz, dodaj jajko i łyżkę {i:sour_cream|śmietany} i posyp {i:herbs|koperkiem i szczypiorkiem}.",
+      "textUk": "Очистіть яйця й розріжте навпіл. Розлийте борщ по тарілках, додайте яйце та ложку {i:sour_cream|сметани} й посипте {i:herbs|кропом і зеленою цибулею}."
+    }
+  ]
+}

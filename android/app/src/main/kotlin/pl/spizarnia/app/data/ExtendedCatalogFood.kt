@@ -121,6 +121,11 @@ object ExtendedCatalogFood {
       AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 400.0, referencePackPricePln = 5.49
     ),
     CanonicalIngredient(
+      "granola", "Granola", "Гранола",
+      listOf("musli", "müsli", "granola orzechowa", "мюслі", "гранола"),
+      AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 350.0, referencePackPricePln = 12.99
+    ),
+    CanonicalIngredient(
       "semolina", "Kasza manna", "Манна крупа",
       listOf("mąka manna", "манна каша"),
       AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 500.0, referencePackPricePln = 3.99
@@ -520,6 +525,16 @@ object ExtendedCatalogFood {
       "prunes", "Śliwki suszone", "Чорнослив",
       listOf("suszone śliwki bez pestek", "чорнослив"),
       AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 200.0, referencePackPricePln = 6.99
+    ),
+    CanonicalIngredient(
+      "dried_apples", "Jabłka suszone", "Сушені яблука",
+      listOf("suszone jabłka", "krążki jabłkowe suszone", "сушені яблука"),
+      AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 100.0, referencePackPricePln = 6.99
+    ),
+    CanonicalIngredient(
+      "dried_pears", "Gruszki suszone", "Сушені груші",
+      listOf("suszone gruszki", "сушені груші"),
+      AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 150.0, referencePackPricePln = 7.99
     ),
     CanonicalIngredient(
       "dried_apricots", "Morele suszone", "Курага",
@@ -1032,6 +1047,11 @@ object ExtendedCatalogFood {
       "trout_fish", "Pstrąg", "Форель",
       listOf("pstrąg świeży cały", "форель"),
       AisleCategory.MEAT_FISH, UnitCode.GRAM, 350.0, referencePackPricePln = 16.99
+    ),
+    CanonicalIngredient(
+      "mackerel_fresh", "Makrela świeża", "Скумбрія свіжа",
+      listOf("makrela mrożona", "makrela tusza", "скумбрія заморожена"),
+      AisleCategory.MEAT_FISH, UnitCode.GRAM, 500.0, referencePackPricePln = 12.99
     ),
     CanonicalIngredient(
       "carp_fish", "Karp", "Карп",

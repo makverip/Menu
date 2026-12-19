@@ -1,0 +1,236 @@
+{
+  "id": "rec_pl_placki_z_cukinii",
+  "schema": 2,
+  "titlePl": "Placki z cukinii",
+  "titleUk": "Оладки з кабачків",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "second_breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "budget",
+    "lunchbox",
+    "no_oven"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 30,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    7,
+    8,
+    9
+  ],
+  "popularity": 95,
+  "emoji": "🥞",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "zucchini",
+      "namePl": "Cukinia",
+      "nameUk": "Кабачок",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 80,
+      "unitCode": "g",
+      "notePl": "6 łyżek",
+      "noteUk": "6 ст. ложок"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 60,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "zucchini"
+        },
+        {
+          "key": "salt",
+          "part": 0.6
+        }
+      ],
+      "textPl": "Zetrzyj {i:zucchini|cukinię} na tarce o grubych oczkach i wymieszaj z {i:salt|solą}.",
+      "textUk": "Натріть {i:zucchini|кабачок} на крупній тертці й змішайте з {i:salt|сіллю}."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Odstanie",
+        "labelUk": "Відстоювання"
+      },
+      "textPl": "Odstaw, aby cukinia puściła sok.",
+      "textUk": "Залиште, щоб кабачок пустив сік.",
+      "cuePl": "na dnie miski zebrał się sok",
+      "cueUk": "на дні миски зібрався сік"
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Drobno posiekaj {i:herbs|koperek} i przeciśnij przez praskę {i:garlic|czosnek}.",
+      "textUk": "Дрібно наріжте {i:herbs|кріп} і пропустіть через прес {i:garlic|часник}."
+    },
+    {
+      "id": "s4",
+      "action": "drain",
+      "tools": [],
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Odciśnij cukinię mocno w dłoniach lub w ściereczce i odlej sok.",
+      "textUk": "Міцно відіжміть кабачок руками або в серветці й злийте сік.",
+      "cuePl": "wiórki są wilgotne, ale nie mokre",
+      "cueUk": "стружка волога, але не мокра"
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s3",
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "salt",
+          "part": 0.4
+        }
+      ],
+      "textPl": "Dodaj {i:eggs|jajka}, {i:flour|mąkę}, koperek, czosnek, {i:black_pepper|pieprz} i resztę {i:salt|soli} i wymieszaj na gęstą masę.",
+      "textUk": "Додайте {i:eggs|яйця}, {i:flour|борошно}, кріп, часник, {i:black_pepper|перець} і решту {i:salt|солі} та перемішайте до густої маси."
+    },
+    {
+      "id": "s6",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i smaż placki nakładane łyżką porcjami, aż zrumienią się z obu stron.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й смажте оладки, викладаючи їх ложкою, порціями, доки не підрум'яняться з обох боків.",
+      "cuePl": "spód jest złoty, a placek łatwo się odwraca",
+      "cueUk": "спідній бік золотистий, а оладку легко перевернути"
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "tools": [],
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Odsącz placki na ręczniku papierowym i podawaj gorące ze {i:sour_cream|śmietaną}.",
+      "textUk": "Викладіть оладки на паперовий рушник і подавайте гарячими зі {i:sour_cream|сметаною}."
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+{
+  "schema": 2,
+  "id": "rec_pl_surowka_z_selera",
+  "titlePl": "Surówka z selera z jabłkiem",
+  "titleUk": "Салат з кореня селери з яблуком",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_cook",
+    "quick"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 12,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 85,
+  "emoji": "🥗",
+  "ingredients": [
+    {
+      "ingredientId": "celeriac",
+      "namePl": "Seler korzeniowy",
+      "nameUk": "Коренева селера",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłko",
+      "nameUk": "Яблуко",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Йогурт натуральний",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "raisins",
+      "namePl": "Rodzynki",
+      "nameUk": "Родзинки",
+      "quantity": 30,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "celeriac"
+        },
+        {
+          "key": "apples"
+        }
+      ],
+      "textPl": "Obierz {i:celeriac|seler} i {i:apples|jabłko}, a następnie zetrzyj na tarce o drobnych oczkach.",
+      "textUk": "Очистіть {i:celeriac|селеру} та {i:apples|яблуко}, а потім натріть на дрібній тертці."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "W osobnej misce wymieszaj {i:yogurt|jogurt}, {i:mayo|majonez}, sok z {i:lemon|cytryny}, {i:sugar|cukier}, {i:salt|sól} i {i:black_pepper|pieprz}.",
+      "textUk": "В окремій мисці змішайте {i:yogurt|йогурт}, {i:mayo|майонез}, сік з {i:lemon|лимона}, {i:sugar|цукор}, {i:salt|сіль} та {i:black_pepper|перець}."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "raisins"
+        }
+      ],
+      "textPl": "Połącz starty seler i jabłko z sosem, dodaj {i:raisins|rodzynki} i wymieszaj.",
+      "textUk": "З'єднайте натертий корінь селери та яблуко з соусом, додайте {i:raisins|родзинки} й перемішайте."
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 1200,
+        "labelPl": "Przegryzienie",
+        "labelUk": "Настоювання"
+      },
+      "textPl": "Odstaw surówkę do lodówki, żeby smaki się przegryzły.",
+      "textUk": "Поставте салат у холодильник, щоб смаки поєдналися."
+    }
+  ],
+  "imageUrl": ""
+}

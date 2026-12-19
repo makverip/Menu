@@ -1,0 +1,148 @@
+{
+  "id": "rec_hc_salatka_z_kapusty_pekinskiej",
+  "schema": 2,
+  "titlePl": "Sałatka z kapusty pekińskiej",
+  "titleUk": "Салат з пекінської капусти",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "no_cook",
+    "quick",
+    "budget"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 96,
+  "emoji": "🥬",
+  "ingredients": [
+    {
+      "ingredientId": "chinese_cabbage",
+      "namePl": "Kapusta pekińska",
+      "nameUk": "Пекінська капуста",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "corn",
+      "namePl": "Kukurydza z puszki",
+      "nameUk": "Кукурудза консервована",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórek",
+      "nameUk": "Огірок",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Йогурт натуральний",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "chinese_cabbage"
+        },
+        {
+          "key": "cucumber"
+        }
+      ],
+      "textPl": "Cienko poszatkuj {i:chinese_cabbage|kapustę pekińską}, pokrój {i:cucumber|ogórek} w półplasterki i przełóż do miski.",
+      "textUk": "Тонко нашаткуйте {i:chinese_cabbage|пекінську капусту}, наріжте {i:cucumber|огірок} півкружальцями й перекладіть у миску."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "corn"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Odsącz {i:corn|kukurydzę} z zalewy i dodaj do miski razem z posiekanym {i:herbs|koperkiem}.",
+      "textUk": "Відцідіть {i:corn|кукурудзу} від рідини й додайте до миски разом із посіченим {i:herbs|кропом}."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dodaj {i:mayo|majonez} z {i:yogurt|jogurtem}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}, wymieszaj i podawaj od razu.",
+      "textUk": "Додайте {i:mayo|майонез} із {i:yogurt|йогуртом}, приправте {i:salt|сіллю} та {i:black_pepper|перцем}, перемішайте й одразу подавайте."
+    }
+  ],
+  "imageUrl": ""
+}

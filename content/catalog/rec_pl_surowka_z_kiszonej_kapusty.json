@@ -1,0 +1,131 @@
+{
+  "schema": 2,
+  "id": "rec_pl_surowka_z_kiszonej_kapusty",
+  "titlePl": "Surówka z kiszonej kapusty",
+  "titleUk": "Салат з квашеної капусти",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_cook",
+    "quick",
+    "budget",
+    "few_ingredients"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 12,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 79,
+  "emoji": "🥗",
+  "ingredients": [
+    {
+      "ingredientId": "sauerkraut",
+      "namePl": "Kapusta kiszona",
+      "nameUk": "Квашена капуста",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłko",
+      "nameUk": "Яблуко",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "drain",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "sauerkraut"
+        }
+      ],
+      "textPl": "Odciśnij {i:sauerkraut|kapustę} z zalewy i w razie potrzeby pokrój na krótsze kawałki. Jeśli jest bardzo kwaśna, przepłucz ją wodą.",
+      "textUk": "Відіжміть {i:sauerkraut|капусту} від розсолу й за потреби наріжте коротшими шматочками. Якщо вона дуже кисла, сполосніть її водою."
+    },
+    {
+      "id": "s2",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "apples"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Zetrzyj {i:carrot|marchew} i {i:apples|jabłko} na tarce o grubych oczkach, a {i:onion|cebulę} posiekaj drobno.",
+      "textUk": "Натріть {i:carrot|моркву} та {i:apples|яблуко} на крупній тертці, а {i:onion|цибулю} дрібно порубайте."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "textPl": "Wymieszaj wszystko w misce z {i:oil|olejem} i {i:sugar|cukrem}.",
+      "textUk": "Перемішайте все в мисці з {i:oil|олією} та {i:sugar|цукром}."
+    }
+  ],
+  "imageUrl": ""
+}

@@ -1,0 +1,287 @@
+{
+  "id": "rec_pl_krupnik",
+  "schema": 2,
+  "titlePl": "Krupnik",
+  "titleUk": "Крупник (суп з перловкою)",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot",
+    "budget",
+    "kids"
+  ],
+  "timeMinutes": 105,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 93,
+  "emoji": "🍲",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_drumsticks",
+      "namePl": "Pałki z kurczaka",
+      "nameUk": "Курячі гомілки",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dried_forest_mushrooms",
+      "namePl": "Suszone grzyby",
+      "nameUk": "Сушені гриби",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "3-4 ziarna",
+      "noteUk": "3-4 горошини"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "parsley_root",
+      "namePl": "Korzeń pietruszki",
+      "nameUk": "Корінь петрушки",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "celeriac",
+      "namePl": "Seler korzeniowy",
+      "nameUk": "Коренева селера",
+      "quantity": 0.25,
+      "unitCode": "pcs",
+      "notePl": "około 100 g",
+      "noteUk": "близько 100 г"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pearl_barley",
+      "namePl": "Kasza pęczak",
+      "nameUk": "Перлова крупа",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "chicken_drumsticks"
+        },
+        {
+          "key": "dried_forest_mushrooms"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        }
+      ],
+      "textPl": "Włóż {i:chicken_drumsticks|pałki} do garnka, zalej {q:2500 ml} zimnej wody, dodaj {i:dried_forest_mushrooms|suszone grzyby}, {i:bay_leaf|liście laurowe} i {i:allspice|ziele angielskie}. Zagotuj i zbierz szumowiny.",
+      "textUk": "Покладіть {i:chicken_drumsticks|гомілки} в каструлю, залийте {q:2500 ml} холодної води, додайте {i:dried_forest_mushrooms|сушені гриби}, {i:bay_leaf|лавровий лист} і {i:allspice|духмяний перець}. Доведіть до кипіння й зніміть піну.",
+      "cuePl": "na powierzchni nie ma już szarej piany",
+      "cueUk": "на поверхні більше немає сірої піни"
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "after": [
+        "s1"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2400,
+        "labelPl": "Wywar",
+        "labelUk": "Бульйон"
+      },
+      "textPl": "Zmniejsz ogień, przykryj garnek i gotuj wywar.",
+      "textUk": "Зменште вогонь, накрийте каструлю кришкою й варіть бульйон.",
+      "cuePl": "mięso z pałek jest prawie miękkie",
+      "cueUk": "м'ясо на гомілках майже м'яке"
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "parsley_root"
+        },
+        {
+          "key": "celeriac"
+        },
+        {
+          "key": "potatoes"
+        }
+      ],
+      "textPl": "Obierz {i:carrot|marchew}, {i:parsley_root|korzeń pietruszki}, {i:celeriac|seler} i {i:potatoes|ziemniaki}. Marchew, pietruszkę i seler pokrój w małą kostkę, a ziemniaki w nieco większą.",
+      "textUk": "Очистіть {i:carrot|моркву}, {i:parsley_root|корінь петрушки}, {i:celeriac|селеру} та {i:potatoes|картоплю}. Моркву, петрушку й селеру наріжте дрібними кубиками, а картоплю трохи крупніше."
+    },
+    {
+      "id": "s4",
+      "action": "wash",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "pearl_barley"
+        }
+      ],
+      "textPl": "Przepłucz {i:pearl_barley|kaszę} na sicie, aż woda będzie klarowna.",
+      "textUk": "Промивайте {i:pearl_barley|крупу} на ситі, доки вода не стане прозорою."
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Kasza",
+        "labelUk": "Крупа"
+      },
+      "textPl": "Dodaj do wywaru kaszę, marchew, pietruszkę i seler oraz {i:salt|sól}. Gotuj pod przykryciem, od czasu do czasu mieszając.",
+      "textUk": "Додайте в бульйон крупу, моркву, петрушку й селеру та {i:salt|сіль}. Варіть під кришкою, час від часу помішуючи.",
+      "cuePl": "kasza zaczyna mięknąć",
+      "cueUk": "крупа починає м'якнути"
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s5"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Dodaj ziemniaki i gotuj dalej pod przykryciem.",
+      "textUk": "Додайте картоплю й варіть далі під кришкою.",
+      "cuePl": "kasza i ziemniaki są miękkie",
+      "cueUk": "крупа й картопля м'які"
+    },
+    {
+      "id": "s7",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s6"
+      ],
+      "uses": [],
+      "textPl": "Wyjmij pałki z zupy, zdejmij mięso z kości, pokrój i wróć do garnka.",
+      "textUk": "Вийміть гомілки із супу, зніміть м'ясо з кісток, наріжте й поверніть у каструлю."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Dopraw {i:black_pepper|pieprzem}, nalej do talerzy i posyp {i:herbs|natką pietruszki}.",
+      "textUk": "Приправте {i:black_pepper|перцем}, розлийте по тарілках і посипте {i:herbs|петрушкою}."
+    }
+  ],
+  "imageUrl": ""
+}

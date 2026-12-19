@@ -1,0 +1,173 @@
+{
+  "id": "rec_pl_galaretka_z_owocami",
+  "schema": 2,
+  "titlePl": "Galaretka z owocami",
+  "titleUk": "Желе з фруктами",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "kids",
+    "make_ahead",
+    "budget",
+    "no_oven"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 88,
+  "emoji": "🍓",
+  "ingredients": [
+    {
+      "ingredientId": "juice",
+      "namePl": "Sok owocowy",
+      "nameUk": "Фруктовий сік",
+      "quantity": 500,
+      "unitCode": "ml",
+      "notePl": "np. jabłkowy, wiśniowy lub porzeczkowy",
+      "noteUk": "наприклад яблучний, вишневий або смородиновий"
+    },
+    {
+      "ingredientId": "gelatin",
+      "namePl": "Żelatyna",
+      "nameUk": "Желатин",
+      "quantity": 12,
+      "unitCode": "g",
+      "notePl": "około 4 łyżeczki",
+      "noteUk": "близько 4 ч. ложок"
+    },
+    {
+      "ingredientId": "berries",
+      "namePl": "Truskawki",
+      "nameUk": "Полуниця",
+      "quantity": 200,
+      "unitCode": "g",
+      "notePl": "lub maliny, borówki; bez świeżego ananasa i kiwi, bo żelatyna się nie zetnie",
+      "noteUk": "або малина, лохина; без свіжого ананаса й ківі, бо желатин не застигне"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "gelatin"
+        },
+        {
+          "key": "juice",
+          "part": 0.2
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 600,
+        "labelPl": "Żelatyna",
+        "labelUk": "Желатин"
+      },
+      "textPl": "Wsyp {i:gelatin|żelatynę} do {q:100 ml} zimnego {i:juice|soku} i odstaw, żeby napęczniała.",
+      "textUk": "Всипте {i:gelatin|желатин} у {q:100 ml} холодного {i:juice|соку} й залиште, щоб набух."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "berries"
+        }
+      ],
+      "textPl": "Umyj {i:berries|truskawki}, odetnij szypułki, pokrój na mniejsze kawałki i rozłóż do czterech szklanek lub miseczek.",
+      "textUk": "Помийте {i:berries|полуницю}, відріжте хвостики, наріжте на менші шматочки й розкладіть у чотири склянки чи піали."
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "juice",
+          "part": 0.8
+        }
+      ],
+      "textPl": "Podgrzej resztę {i:juice|soku} w rondlu, ale nie doprowadzaj do wrzenia.",
+      "textUk": "Підігрійте решту {i:juice|соку} в каструлі, але не доводьте до кипіння.",
+      "cuePl": "sok jest gorący i paruje",
+      "cueUk": "сік гарячий і парує"
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "after": [
+        "s1",
+        "s3"
+      ],
+      "uses": [],
+      "textPl": "Zdejmij rondel z ognia, wmieszaj napęczniałą żelatynę i mieszaj, aż całkiem się rozpuści.",
+      "textUk": "Зніміть каструлю з вогню, вмішайте набряклий желатин і помішуйте, поки він повністю не розчиниться.",
+      "cuePl": "płyn jest klarowny, bez grudek",
+      "cueUk": "рідина прозора, без грудочок"
+    },
+    {
+      "id": "s5",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Przestudzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Odstaw płyn, żeby przestygł do letniego.",
+      "textUk": "Залиште рідину, щоб вона охолола до теплої."
+    },
+    {
+      "id": "s6",
+      "action": "pour",
+      "uses": [],
+      "textPl": "Zalej owoce w szklankach letnią galaretką.",
+      "textUk": "Залийте фрукти в склянках теплим желе."
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 10800,
+        "maxSec": 14400,
+        "labelPl": "Galaretka",
+        "labelUk": "Желе"
+      },
+      "textPl": "Wstaw szklanki do lodówki, aż galaretka się zetnie.",
+      "textUk": "Поставте склянки в холодильник, поки желе не застигне.",
+      "cuePl": "galaretka jest ścięta i nie chlupocze po potrząśnięciu",
+      "cueUk": "желе застигло й не хлюпає, якщо трохи струсити"
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Galaretka musi stężeć w lodówce kilka godzin: zrób ją z wyprzedzeniem.",
+      "textUk": "Желе має застигати в холодильнику кілька годин: приготуйте його заздалегідь.",
+      "minutesBefore": 240
+    }
+  ],
+  "imageUrl": ""
+}

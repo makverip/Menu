@@ -1,0 +1,251 @@
+{
+  "id": "rec_uk_kapusta_duszona",
+  "schema": 2,
+  "titlePl": "Kapusta duszona z pomidorami",
+  "titleUk": "Тушкована капуста",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "budget",
+    "one_pot",
+    "make_ahead"
+  ],
+  "timeMinutes": 60,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 92,
+  "emoji": "🥬",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "cabbage",
+      "namePl": "Biała kapusta",
+      "nameUk": "Біла капуста",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "1 liść",
+      "noteUk": "1 листок"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "cabbage",
+          "part": 0.5
+        },
+        {
+          "key": "onion",
+          "part": 0.5
+        },
+        {
+          "key": "carrot",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Poszatkuj {i:cabbage|kapustę}, {i:onion|cebulę} pokrój w kostkę, a {i:carrot|marchew} zetrzyj na tarce o grubych oczkach.",
+      "textUk": "Нашаткуйте {i:cabbage|капусту}, {i:onion|цибулю} наріжте кубиками, а {i:carrot|моркву} натріть на крупній тертці."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "after": [
+        "s1"
+      ],
+      "tools": [
+        "pot"
+      ],
+      "heat": "medium",
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Podsmażka",
+        "labelUk": "Засмажка"
+      },
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора",
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "onion",
+          "part": 0.5
+        },
+        {
+          "key": "carrot",
+          "part": 0.5
+        }
+      ],
+      "textPl": "W dużym garnku z grubym dnem rozgrzej {i:oil|olej} i podsmaż {i:onion|cebulę} z {i:carrot|marchewką}, mieszając.",
+      "textUk": "У великій каструлі з товстим дном розігрійте {i:oil|олію} й обсмажте {i:onion|цибулю} з {i:carrot|морквою}, помішуючи."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "after": [
+        "s2"
+      ],
+      "tools": [
+        "pot"
+      ],
+      "heat": "medium",
+      "timer": {
+        "minSec": 300,
+        "maxSec": 480,
+        "labelPl": "Smażenie kapusty",
+        "labelUk": "Смаження капусти"
+      },
+      "cuePl": "kapusta lekko opadła i zaczyna się złocić",
+      "cueUk": "капуста трохи осіла й починає золотитися",
+      "uses": [
+        {
+          "key": "cabbage",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Dodaj {i:cabbage|kapustę} i smaż, od czasu do czasu mieszając.",
+      "textUk": "Додайте {i:cabbage|капусту} й смажте, час від часу помішуючи."
+    },
+    {
+      "id": "s4",
+      "action": "stew",
+      "after": [
+        "s3"
+      ],
+      "tools": [
+        "pot"
+      ],
+      "heat": "low",
+      "background": true,
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2400,
+        "labelPl": "Duszenie",
+        "labelUk": "Тушкування"
+      },
+      "cuePl": "kapusta jest miękka, a sos gęsty",
+      "cueUk": "капуста м'яка, а соус густий",
+      "uses": [
+        {
+          "key": "tomato_passata"
+        },
+        {
+          "key": "bay_leaf",
+          "part": 0.5
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Dodaj {i:tomato_passata|passatę}, {i:bay_leaf|liść laurowy}, {i:sugar|cukier}, {i:salt|sól} i {q:100 ml} wody, wymieszaj i duś pod przykryciem.",
+      "textUk": "Додайте {i:tomato_passata|пасату}, {i:bay_leaf|лавровий лист}, {i:sugar|цукор}, {i:salt|сіль} і {q:100 ml} води, перемішайте й тушкуйте під кришкою."
+    },
+    {
+      "id": "s5",
+      "action": "season",
+      "after": [
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "bay_leaf",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Wyjmij {i:bay_leaf|liść laurowy}, dopraw {i:black_pepper|pieprzem} i solą do smaku, a na koniec posyp {i:herbs|koperkiem}.",
+      "textUk": "Дістаньте {i:bay_leaf|лавровий лист}, приправте {i:black_pepper|перцем} і сіллю до смаку, а наприкінці посипте {i:herbs|кропом}."
+    }
+  ]
+}

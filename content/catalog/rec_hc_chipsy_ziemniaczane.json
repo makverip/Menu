@@ -1,0 +1,168 @@
+{
+  "schema": 2,
+  "imageUrl": "",
+  "id": "rec_hc_chipsy_ziemniaczane",
+  "titlePl": "Chipsy ziemniaczane domowe",
+  "titleUk": "Домашні картопляні чипси",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "air_fryer",
+    "budget",
+    "kids"
+  ],
+  "timeMinutes": 75,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 71,
+  "emoji": "🥔",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 2,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 чайна ложка"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        }
+      ],
+      "textPl": "Dokładnie wyszoruj {i:potatoes|ziemniaki} i pokrój je razem ze skórką w bardzo cienkie plasterki (1–2 mm), najlepiej na mandolinie.",
+      "textUk": "Ретельно вимийте щіткою {i:potatoes|картоплю} й наріжте разом зі шкіркою дуже тонкими кружальцями (1–2 мм), найкраще на мандоліні."
+    },
+    {
+      "id": "s2",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Moczenie",
+        "labelUk": "Замочування"
+      },
+      "textPl": "Zalej plasterki zimną wodą i odstaw, żeby wypłukać skrobię.",
+      "textUk": "Залийте кружальця холодною водою й залиште, щоб вимити крохмаль."
+    },
+    {
+      "id": "s3",
+      "action": "drain",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [],
+      "textPl": "Odcedź plasterki i osusz je dokładnie ściereczką lub papierowym ręcznikiem.",
+      "textUk": "Відцідіть кружальця й ретельно обсушіть їх рушником або паперовими серветками."
+    },
+    {
+      "id": "s4",
+      "action": "coat",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "paprika_sweet"
+        }
+      ],
+      "textPl": "Wymieszaj suche plasterki w misce z {i:oil|olejem}, {i:salt|solą} i {i:paprika_sweet|papryką słodką}.",
+      "textUk": "Перемішайте сухі кружальця в мисці з {i:oil|олією}, {i:salt|сіллю} та {i:paprika_sweet|солодкою паприкою}."
+    },
+    {
+      "id": "s5",
+      "action": "spread",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Rozłóż plasterki w jednej warstwie, bez nakładania, na dwóch blachach wyłożonych papierem do pieczenia.",
+      "textUk": "Викладіть кружальця в один шар, без накладання, на два деко, вистелені папером для випікання."
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "oven": {
+        "celsius": 160,
+        "mode": "fan",
+        "preheat": true
+      },
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 2100,
+        "labelPl": "Chipsy",
+        "labelUk": "Чипси"
+      },
+      "cuePl": "chipsy są złote, a brzegi lekko zwinięte",
+      "cueUk": "чипси золотисті, а краї трохи загнуті",
+      "textPl": "Piecz w nagrzanym piekarniku, w połowie czasu zamień blachy miejscami i wyjmij chipsy, które już się zarumieniły.",
+      "textUk": "Випікайте в розігрітій духовці, посередині часу поміняйте деко місцями та вийміть чипси, які вже зарум'янилися."
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 600,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zostaw chipsy na blasze, aż ostygną i staną się chrupiące.",
+      "textUk": "Залиште чипси на деку, доки вони не охолонуть і не стануть хрусткими."
+    }
+  ]
+}

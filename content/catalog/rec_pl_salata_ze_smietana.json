@@ -1,0 +1,140 @@
+{
+  "schema": 2,
+  "id": "rec_pl_salata_ze_smietana",
+  "titlePl": "Sałata ze śmietaną",
+  "titleUk": "Листя салату зі сметаною",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_cook",
+    "quick",
+    "few_ingredients"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 84,
+  "emoji": "🥬",
+  "seasonMonths": [
+    5,
+    6,
+    7
+  ],
+  "ingredients": [
+    {
+      "ingredientId": "lettuce",
+      "namePl": "Sałata masłowa",
+      "nameUk": "Листовий салат",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek lub koperek",
+      "nameUk": "Зелена цибуля або кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "lettuce"
+        }
+      ],
+      "textPl": "Umyj {i:lettuce|sałatę}, dokładnie osusz i porwij na kawałki.",
+      "textUk": "Вимийте {i:lettuce|салат}, добре обсушіть і порвіть руками на шматочки."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "W małej misce wymieszaj {i:sour_cream|śmietanę} z sokiem z {i:lemon|cytryny}, {i:sugar|cukrem}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "У маленькій мисці змішайте {i:sour_cream|сметану} із соком {i:lemon|лимона}, {i:sugar|цукром}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Tuż przed podaniem wymieszaj sałatę z sosem i posyp posiekanymi {i:herbs|ziołami}.",
+      "textUk": "Безпосередньо перед подачею змішайте салат із соусом і посипте нарізаною {i:herbs|зеленню}."
+    }
+  ],
+  "imageUrl": ""
+}

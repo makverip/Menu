@@ -1,0 +1,138 @@
+{
+  "id": "rec_pl_kompot_z_truskawek",
+  "schema": 2,
+  "titlePl": "Kompot z truskawek",
+  "titleUk": "Компот з полуниці",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "lunch",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "few_ingredients",
+    "one_pot",
+    "kids"
+  ],
+  "timeMinutes": 85,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 8,
+  "seasonMonths": [
+    5,
+    6,
+    7
+  ],
+  "popularity": 81,
+  "emoji": "🍓",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "berries",
+      "namePl": "Truskawki",
+      "nameUk": "Полуниця",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 80,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "bowl",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "berries"
+        }
+      ],
+      "textPl": "Szybko opłucz {i:berries|truskawki} pod bieżącą wodą i dopiero potem odetnij szypułki.",
+      "textUk": "Швидко сполосніть {i:berries|полуницю} під проточною водою й лише потім видаліть чашолистки."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "sugar"
+        }
+      ],
+      "textPl": "Zagotuj w garnku {q:2000 ml} wody z {i:sugar|cukrem}, mieszając, aż cukier się rozpuści.",
+      "textUk": "Доведіть до кипіння в каструлі {q:2000 ml} води з {i:sugar|цукром}, помішуючи, доки цукор не розчиниться."
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Kompot",
+        "labelUk": "Компот"
+      },
+      "textPl": "Wsyp truskawki, znów zagotuj i gotuj krótko na małym ogniu.",
+      "textUk": "Всипте полуницю, знову доведіть до кипіння й варіть недовго на малому вогні.",
+      "cuePl": "truskawki są jeszcze jędrne, a woda się zabarwiła",
+      "cueUk": "полуниця ще пружна, а вода забарвилася"
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "lemon"
+        }
+      ],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 7200,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zdejmij garnek z ognia, wyciśnij sok z {i:lemon|cytryny} i odstaw pod przykryciem do ostygnięcia.",
+      "textUk": "Зніміть каструлю з вогню, вичавіть сік з {i:lemon|лимона} і залиште під кришкою охолонути."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj kompot schłodzony, razem z truskawkami.",
+      "textUk": "Подавайте компот охолодженим, разом з полуницею."
+    }
+  ]
+}

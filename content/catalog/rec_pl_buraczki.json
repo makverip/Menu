@@ -1,0 +1,208 @@
+{
+  "id": "rec_pl_buraczki",
+  "schema": 2,
+  "titlePl": "Buraczki zasmażane",
+  "titleUk": "Бурячки тушковані",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "budget",
+    "make_ahead"
+  ],
+  "timeMinutes": 100,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 95,
+  "emoji": "🟣",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "beetroot",
+      "namePl": "Buraki",
+      "nameUk": "Буряк",
+      "quantity": 4,
+      "unitCode": "pcs",
+      "notePl": "średnie, około 700 g",
+      "noteUk": "середні, близько 700 г"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "tools": [
+        "pot"
+      ],
+      "heat": "medium",
+      "background": true,
+      "timer": {
+        "minSec": 2700,
+        "maxSec": 3600,
+        "labelPl": "Buraki",
+        "labelUk": "Буряк"
+      },
+      "cuePl": "nóż wchodzi w burak bez oporu",
+      "cueUk": "ніж входить у буряк без зусиль",
+      "uses": [
+        {
+          "key": "beetroot",
+          "part": 0.34
+        }
+      ],
+      "textPl": "Dokładnie wyszoruj {i:beetroot|buraki}, włóż w skórce do garnka i zalej {q:1500 ml} wody. Gotuj pod przykryciem.",
+      "textUk": "Ретельно вимийте щіткою {i:beetroot|буряк}, покладіть у шкірці в каструлю й залийте {q:1500 ml} води. Варіть під кришкою."
+    },
+    {
+      "id": "s2",
+      "action": "peel",
+      "after": [
+        "s1"
+      ],
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "beetroot",
+          "part": 0.33
+        }
+      ],
+      "textPl": "Przelej {i:beetroot|buraki} zimną wodą, obierz ze skórki i zetrzyj na tarce o grubych oczkach.",
+      "textUk": "Облийте {i:beetroot|буряк} холодною водою, очистіть від шкірки й натріть на крупній тертці."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "after": [
+        "s2"
+      ],
+      "tools": [
+        "pan"
+      ],
+      "heat": "medium",
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Zasmażka",
+        "labelUk": "Заправка"
+      },
+      "cuePl": "zasmażka jest jasnozłota i pachnie",
+      "cueUk": "борошняна заправка світло-золотиста й пахне",
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "W szerokim garnku lub na patelni rozpuść {i:butter|masło}, dodaj {i:flour|mąkę} i smaż, mieszając.",
+      "textUk": "У широкій каструлі або на сковорідці розтопіть {i:butter|масло}, додайте {i:flour|борошно} й підсмажте, помішуючи."
+    },
+    {
+      "id": "s4",
+      "action": "stew",
+      "after": [
+        "s3"
+      ],
+      "tools": [
+        "pan"
+      ],
+      "heat": "low",
+      "timer": {
+        "minSec": 480,
+        "maxSec": 720,
+        "labelPl": "Duszenie",
+        "labelUk": "Тушкування"
+      },
+      "cuePl": "buraczki są gęste i miękkie",
+      "cueUk": "бурячки густі й м'які",
+      "uses": [
+        {
+          "key": "beetroot",
+          "part": 0.33
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wsyp starte {i:beetroot|buraki}, dodaj {q:100 ml} wody, {i:sugar|cukier}, {i:salt|sól} i {i:black_pepper|pieprz}, wymieszaj i duś pod przykryciem.",
+      "textUk": "Висипте терті {i:beetroot|буряки}, додайте {q:100 ml} води, {i:sugar|цукор}, {i:salt|сіль} та {i:black_pepper|перець}, перемішайте й тушкуйте під кришкою."
+    },
+    {
+      "id": "s5",
+      "action": "season",
+      "after": [
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Skrop buraczki sokiem z {i:lemon|cytryny}, wymieszaj i spróbuj, a w razie potrzeby dopraw.",
+      "textUk": "Збризніть бурячки соком {i:lemon|лимона}, перемішайте й спробуйте, за потреби приправте."
+    }
+  ]
+}

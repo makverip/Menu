@@ -1,0 +1,272 @@
+{
+  "id": "rec_it_makaron_z_sosem_pomidorowym",
+  "schema": 2,
+  "titlePl": "Makaron z sosem pomidorowym",
+  "titleUk": "Паста в томатному соусі",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "second_breakfast"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "quick",
+    "budget",
+    "kids",
+    "lunchbox",
+    "no_oven"
+  ],
+  "timeMinutes": 30,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 97,
+  "emoji": "🍝",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron spaghetti lub penne",
+      "nameUk": "Спагеті або пенне",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa lub olej",
+      "nameUk": "Оливкова або звичайна олія",
+      "quantity": 45,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "dried_basil",
+      "namePl": "Bazylia suszona",
+      "nameUk": "Сушений базилік",
+      "quantity": 1,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 25,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "parmesan",
+      "namePl": "Parmezan",
+      "nameUk": "Пармезан",
+      "quantity": 40,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Drobno posiekaj {i:onion|cebulę}, a {i:garlic|czosnek} pokrój w cienkie plasterki.",
+      "textUk": "Дрібно наріжте {i:onion|цибулю}, а {i:garlic|часник} наріжте тонкими пластинками."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Zeszklij cebulę na {i:oil|oliwie} w szerokim rondlu.",
+      "textUk": "Пасеруйте цибулю на {i:oil|олії} в широкому сотейнику.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 30,
+        "maxSec": 60,
+        "labelPl": "Czosnek",
+        "labelUk": "Часник"
+      },
+      "textPl": "Dodaj czosnek i podsmażaj, aż zapachnie.",
+      "textUk": "Додайте часник і підсмажуйте, доки не з'явиться аромат.",
+      "cuePl": "czosnek pachnie i nie jest zbrązowiały",
+      "cueUk": "часник пахне й не підгорів"
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "tomato_passata"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "dried_basil"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "salt",
+          "part": 0.15
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wlej {i:tomato_passata|passatę}, dodaj {i:sugar|cukier}, {i:dried_basil|bazylię}, {i:black_pepper|pieprz} i {i:salt|sól}, wymieszaj i gotuj na małym ogniu.",
+      "textUk": "Влийте {i:tomato_passata|пасату}, додайте {i:sugar|цукор}, {i:dried_basil|базилік}, {i:black_pepper|перець} і {i:salt|сіль}, перемішайте й варіть на малому вогні.",
+      "cuePl": "sos zgęstniał",
+      "cueUk": "соус загус"
+    },
+    {
+      "id": "s5",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "pasta"
+        },
+        {
+          "key": "salt",
+          "part": 0.85
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Makaron",
+        "labelUk": "Макарони"
+      },
+      "textPl": "Ugotuj {i:pasta|makaron} w {q:3500 ml} wody z {i:salt|solą} do stanu al dente.",
+      "textUk": "Зваріть {i:pasta|макарони} у {q:3500 ml} води з {i:salt|сіллю} до стану al dente.",
+      "cuePl": "makaron jest al dente",
+      "cueUk": "макарони al dente"
+    },
+    {
+      "id": "s6",
+      "action": "drain",
+      "tools": [
+        "pot",
+        "sieve"
+      ],
+      "after": [
+        "s5"
+      ],
+      "uses": [],
+      "textPl": "Odcedź makaron, zachowując {q:100 ml} wody z gotowania.",
+      "textUk": "Злийте воду з макаронів, залишивши {q:100 ml} відвару."
+    },
+    {
+      "id": "s7",
+      "action": "mix",
+      "tools": [
+        "saucepan"
+      ],
+      "after": [
+        "s4",
+        "s6"
+      ],
+      "uses": [],
+      "textPl": "Przełóż makaron do sosu i wymieszaj, w razie potrzeby rozcieńczając sos zachowaną wodą.",
+      "textUk": "Перекладіть макарони в соус і перемішайте, за потреби розбавивши соус збереженим відваром."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "tools": [],
+      "uses": [
+        {
+          "key": "parmesan"
+        }
+      ],
+      "textPl": "Podawaj od razu, posypany startym {i:parmesan|parmezanem}.",
+      "textUk": "Подавайте одразу, посипавши тертим {i:parmesan|пармезаном}."
+    }
+  ]
+}

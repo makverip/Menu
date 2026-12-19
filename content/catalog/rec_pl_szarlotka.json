@@ -1,0 +1,289 @@
+{
+  "id": "rec_pl_szarlotka",
+  "schema": 2,
+  "titlePl": "Szarlotka",
+  "titleUk": "Польська шарлотка (пісочний яблучний пиріг)",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "make_ahead",
+    "party"
+  ],
+  "seasonMonths": [
+    9,
+    10,
+    11
+  ],
+  "timeMinutes": 175,
+  "activeMinutes": 50,
+  "difficulty": 2,
+  "baseServings": 8,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 99,
+  "emoji": "🥧",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 400,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 100,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач тіста",
+      "quantity": 5,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "section": "dough",
+      "optional": true
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło zimne",
+      "nameUk": "Холодне вершкове масло",
+      "quantity": 200,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłka kwaskowate",
+      "nameUk": "Кислуваті яблука",
+      "quantity": 7,
+      "unitCode": "pcs",
+      "section": "filling",
+      "notePl": "około 1,2 kg",
+      "noteUk": "близько 1,2 кг"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 70,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 5,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 15,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "powdered_sugar"
+        },
+        {
+          "key": "baking_powder"
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Wymieszaj w misce {i:flour|mąkę}, {i:powdered_sugar|cukier puder}, {i:baking_powder|proszek do pieczenia} i {i:vanilla_sugar|cukier wanilinowy}. Dodaj zimne {i:butter|masło} pokrojone w kostkę i rozcieraj palcami do drobnych okruchów.",
+      "textUk": "Змішайте в мисці {i:flour|борошно}, {i:powdered_sugar|цукрову пудру}, {i:baking_powder|розпушувач} та {i:vanilla_sugar|ванільний цукор}. Додайте холодне {i:butter|масло}, нарізане кубиками, і розітріть пальцями до дрібної крихти."
+    },
+    {
+      "id": "s2",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Dodaj {i:eggs|jajka} i szybko zagnieć gładkie, miękkie ciasto.",
+      "textUk": "Додайте {i:eggs|яйця} і швидко замісіть гладке м'яке тісто."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 5400,
+        "labelPl": "Chłodzenie ciasta",
+        "labelUk": "Охолодження тіста"
+      },
+      "textPl": "Podziel ciasto na dwie części: większą (około dwóch trzecich) i mniejszą. Zawiń w folię, większą wstaw do lodówki, a mniejszą do zamrażarki.",
+      "textUk": "Розділіть тісто на дві частини: більшу (близько двох третин) і меншу. Загорніть у плівку, більшу покладіть у холодильник, а меншу в морозильну камеру."
+    },
+    {
+      "id": "s4",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "apples"
+        }
+      ],
+      "textPl": "Obierz {i:apples|jabłka}, usuń gniazda nasienne i zetrzyj na tarce o grubych oczkach.",
+      "textUk": "Очистіть {i:apples|яблука}, видаліть серцевини й натріть на крупній тертці."
+    },
+    {
+      "id": "s5",
+      "action": "stew",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Jabłka",
+        "labelUk": "Яблука"
+      },
+      "textPl": "Duś jabłka na patelni z {i:sugar|cukrem} i {i:cinnamon|cynamonem}, od czasu do czasu mieszając. Odstaw do przestudzenia.",
+      "textUk": "Тушкуйте яблука на сковороді з {i:sugar|цукром} і {i:cinnamon|корицею}, час від часу помішуючи. Залиште охолонути.",
+      "cuePl": "masa jest gęsta i prawie bez płynu",
+      "cueUk": "маса густа й майже без рідини"
+    },
+    {
+      "id": "s6",
+      "action": "shape",
+      "tools": [
+        "cake_tin"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "textPl": "Większą część ciasta wciśnij palcami w dno formy o średnicy 24 cm wyłożonej papierem do pieczenia, zrób niski brzeg, nakłuj widelcem i posyp {i:breadcrumbs|bułką tartą}.",
+      "textUk": "Більшу частину тіста втисніть пальцями на дно форми діаметром 24 см, вистеленої папером для випікання, зробіть невеликий борт, наколіть виделкою й посипте {i:breadcrumbs|панірувальними сухарями}."
+    },
+    {
+      "id": "s7",
+      "action": "assemble",
+      "tools": [
+        "grater",
+        "cake_tin"
+      ],
+      "after": [
+        "s5",
+        "s6"
+      ],
+      "uses": [],
+      "textPl": "Wyłóż na ciasto przestudzone jabłka. Mniejszą część ciasta wyjmij z zamrażarki i zetrzyj na grubych oczkach równomiernie na wierzch.",
+      "textUk": "Викладіть на тісто охолоджені яблука. Меншу частину тіста дістаньте з морозильної камери й натріть на крупній тертці рівномірно зверху."
+    },
+    {
+      "id": "s8",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 3000,
+        "labelPl": "Szarlotka",
+        "labelUk": "Пиріг"
+      },
+      "textPl": "Piecz szarlotkę w nagrzanym piekarniku.",
+      "textUk": "Випікайте пиріг у розігрітій духовці.",
+      "cuePl": "wierzch jest złocisty",
+      "cueUk": "верх золотистий"
+    },
+    {
+      "id": "s9",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2700,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wystudź szarlotkę w formie przed pokrojeniem.",
+      "textUk": "Залиште пиріг охолонути у формі перед нарізанням."
+    }
+  ],
+  "imageUrl": ""
+}

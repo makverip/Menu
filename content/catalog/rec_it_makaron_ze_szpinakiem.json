@@ -1,0 +1,246 @@
+{
+  "id": "rec_it_makaron_ze_szpinakiem",
+  "schema": 2,
+  "titlePl": "Makaron ze szpinakiem i czosnkiem",
+  "titleUk": "Паста зі шпинатом і часником",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "quick",
+    "one_pot",
+    "no_oven"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 95,
+  "emoji": "🍝",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron penne lub spaghetti",
+      "nameUk": "Пенне або спагеті",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "spinach",
+      "namePl": "Szpinak świeży",
+      "nameUk": "Свіжий шпинат",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 4,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa lub olej",
+      "nameUk": "Оливкова або звичайна олія",
+      "quantity": 45,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "cream_cheese",
+      "namePl": "Serek śmietankowy",
+      "nameUk": "Вершковий крем-сир",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 22,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "parmesan",
+      "namePl": "Parmezan",
+      "nameUk": "Пармезан",
+      "quantity": 40,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "pasta"
+        },
+        {
+          "key": "salt",
+          "part": 0.9
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 660,
+        "labelPl": "Makaron",
+        "labelUk": "Макарони"
+      },
+      "textPl": "Ugotuj {i:pasta|makaron} w {q:3000 ml} wody z {i:salt|solą} do stanu al dente.",
+      "textUk": "Зваріть {i:pasta|макарони} у {q:3000 ml} води з {i:salt|сіллю} до стану al dente.",
+      "cuePl": "makaron jest al dente",
+      "cueUk": "макарони al dente"
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Pokrój {i:garlic|czosnek} w cienkie plasterki.",
+      "textUk": "Наріжте {i:garlic|часник} тонкими пластинками."
+    },
+    {
+      "id": "s3",
+      "action": "drain",
+      "tools": [
+        "pot",
+        "sieve"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [],
+      "textPl": "Odcedź makaron, zachowując {q:150 ml} wody z gotowania, a pusty garnek odstaw na ogień.",
+      "textUk": "Злийте воду з макаронів, залишивши {q:150 ml} відвару, а порожню каструлю поставте на вогонь."
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 90,
+        "labelPl": "Czosnek",
+        "labelUk": "Часник"
+      },
+      "textPl": "W tym samym garnku podgrzej {i:oil|oliwę} i podsmaż czosnek, mieszając.",
+      "textUk": "У цій самій каструлі розігрійте {i:oil|олію} й підсмажте часник, помішуючи.",
+      "cuePl": "czosnek pachnie i jest jasnozłoty",
+      "cueUk": "часник пахне й світло-золотистий"
+    },
+    {
+      "id": "s5",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "spinach"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Szpinak",
+        "labelUk": "Шпинат"
+      },
+      "textPl": "Dodaj {i:spinach|szpinak} partiami i mieszaj, aż zwiędnie.",
+      "textUk": "Додайте {i:spinach|шпинат} частинами й помішуйте, доки не зав'яне.",
+      "cuePl": "liście są miękkie i ciemnozielone",
+      "cueUk": "листя м'яке й темно-зелене"
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "cream_cheese"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "salt",
+          "part": 0.1
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wmieszaj {i:cream_cheese|serek śmietankowy}, zachowaną wodę z gotowania, {i:black_pepper|pieprz} i {i:salt|sól}, mieszając, aż powstanie gładki sos.",
+      "textUk": "Вмішайте {i:cream_cheese|крем-сир}, збережений відвар, {i:black_pepper|перець} і {i:salt|сіль}, помішуючи, доки не вийде гладкий соус.",
+      "cuePl": "sos jest gładki i kremowy",
+      "cueUk": "соус гладкий і кремовий"
+    },
+    {
+      "id": "s7",
+      "action": "mix",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "textPl": "Dodaj makaron do sosu i dokładnie wymieszaj.",
+      "textUk": "Додайте макарони до соусу й ретельно перемішайте."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "tools": [],
+      "uses": [
+        {
+          "key": "parmesan"
+        }
+      ],
+      "textPl": "Podawaj od razu, posypany startym {i:parmesan|parmezanem}.",
+      "textUk": "Подавайте одразу, посипавши тертим {i:parmesan|пармезаном}."
+    }
+  ]
+}

@@ -1,0 +1,354 @@
+{
+  "id": "rec_hc_quiche",
+  "schema": 2,
+  "titlePl": "Tarta na słono (quiche)",
+  "titleUk": "Кіш (відкритий пиріг з начинкою)",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "french",
+    "make_ahead"
+  ],
+  "timeMinutes": 125,
+  "activeMinutes": 45,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 79,
+  "emoji": "🥧",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 200,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło zimne",
+      "nameUk": "Холодне вершкове масло",
+      "quantity": 100,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko do ciasta",
+      "nameUk": "Яйце для тіста",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "dough",
+      "key": "eggs_dough"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do ciasta",
+      "nameUk": "Сіль для тіста",
+      "quantity": 2,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "to_taste",
+      "key": "salt_dough"
+    },
+    {
+      "ingredientId": "smoked_bacon_slices",
+      "namePl": "Boczek wędzony",
+      "nameUk": "Копчений бекон",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka do zalewy",
+      "nameUk": "Яйця для заливки",
+      "quantity": 3,
+      "unitCode": "pcs",
+      "section": "filling",
+      "key": "eggs_filling"
+    },
+    {
+      "ingredientId": "cream_18",
+      "namePl": "Śmietanka 18%",
+      "nameUk": "Вершки 18%",
+      "quantity": 200,
+      "unitCode": "ml",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 100,
+      "unitCode": "ml",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty starty",
+      "nameUk": "Тертий твердий сир",
+      "quantity": 100,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "nutmeg",
+      "namePl": "Gałka muszkatołowa",
+      "nameUk": "Мускатний горіх",
+      "quantity": 1,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "to_taste",
+      "notePl": "szczypta",
+      "noteUk": "дрібка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do zalewy",
+      "nameUk": "Сіль для заливки",
+      "quantity": 3,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "to_taste",
+      "key": "salt_filling"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "salt_dough"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Wymieszaj w misce {i:flour|mąkę} z {i:salt_dough|solą}. Dodaj zimne {i:butter|masło} pokrojone w kostkę i rozcieraj palcami do drobnych okruchów.",
+      "textUk": "Змішайте в мисці {i:flour|борошно} із {i:salt_dough|сіллю}. Додайте холодне {i:butter|масло}, нарізане кубиками, і розітріть пальцями до дрібної крихти."
+    },
+    {
+      "id": "s2",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs_dough"
+        }
+      ],
+      "textPl": "Dodaj {i:eggs_dough|jajko} i szybko zagnieć ciasto w kulę, w razie potrzeby dodając {q:15 ml} zimnej wody.",
+      "textUk": "Додайте {i:eggs_dough|яйце} й швидко замісіть тісто в кулю, за потреби додавши {q:15 ml} холодної води."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 3600,
+        "labelPl": "Chłodzenie ciasta",
+        "labelUk": "Охолодження тіста"
+      },
+      "textPl": "Zawiń ciasto w folię spożywczą i schłodź w lodówce.",
+      "textUk": "Загорніть тісто в харчову плівку й охолодіть у холодильнику."
+    },
+    {
+      "id": "s4",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "smoked_bacon_slices"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Pokrój {i:smoked_bacon_slices|boczek} w paski, a {i:onion|cebulę} w drobną kostkę.",
+      "textUk": "Наріжте {i:smoked_bacon_slices|бекон} смужками, а {i:onion|цибулю} — дрібними кубиками."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Boczek z cebulą",
+        "labelUk": "Бекон із цибулею"
+      },
+      "textPl": "Podsmaż boczek na suchej patelni, a gdy wytopi się tłuszcz, dodaj cebulę i smaż, aż się zeszkli. Odstaw do przestudzenia.",
+      "textUk": "Підсмажте бекон на сухій сковороді, а коли витопиться жир, додайте цибулю й смажте до прозорості. Залиште охолонути.",
+      "cuePl": "boczek jest rumiany, a cebula szklista",
+      "cueUk": "бекон рум'яний, а цибуля прозора"
+    },
+    {
+      "id": "s6",
+      "action": "roll",
+      "tools": [
+        "cake_tin"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [],
+      "textPl": "Rozwałkuj ciasto na koło grubości około 3 mm, wyłóż nim formę o średnicy 24 cm i nakłuj dno widelcem.",
+      "textUk": "Розкачайте тісто в коло завтовшки близько 3 мм, викладіть ним форму діаметром 24 см і наколіть дно виделкою."
+    },
+    {
+      "id": "s7",
+      "action": "bake",
+      "oven": {
+        "celsius": 190,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "background": true,
+      "after": [
+        "s6"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Podpiekanie spodu",
+        "labelUk": "Підпікання основи"
+      },
+      "textPl": "Wyłóż spód papierem do pieczenia, obciąż suchą fasolą i podpiecz w nagrzanym piekarniku, a potem zdejmij papier z fasolą.",
+      "textUk": "Вистеліть дно пергаментом, засипте сухою квасолею й підпечіть у розігрітій духовці, а потім приберіть пергамент із квасолею.",
+      "cuePl": "brzegi ciasta są jasnozłote",
+      "cueUk": "краї тіста світло-золотисті"
+    },
+    {
+      "id": "s8",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "eggs_filling"
+        },
+        {
+          "key": "cream_18"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "salt_filling"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "nutmeg"
+        }
+      ],
+      "textPl": "W misce roztrzep {i:eggs_filling|jajka} ze {i:cream_18|śmietanką} i {i:milk|mlekiem}, dopraw {i:salt_filling|solą}, {i:black_pepper|pieprzem} i {i:nutmeg|gałką muszkatołową}.",
+      "textUk": "У мисці збийте {i:eggs_filling|яйця} з {i:cream_18|вершками} та {i:milk|молоком}, приправте {i:salt_filling|сіллю}, {i:black_pepper|перцем} і {i:nutmeg|мускатним горіхом}."
+    },
+    {
+      "id": "s9",
+      "action": "assemble",
+      "tools": [
+        "cake_tin"
+      ],
+      "after": [
+        "s5",
+        "s7",
+        "s8"
+      ],
+      "uses": [
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "textPl": "Na podpieczonym spodzie rozłóż boczek z cebulą i posyp {i:hard_cheese|serem}. Zalej masą jajeczną.",
+      "textUk": "На підпеченій основі розподіліть бекон із цибулею й посипте {i:hard_cheese|сиром}. Залийте яєчною сумішшю."
+    },
+    {
+      "id": "s10",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": false
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2400,
+        "labelPl": "Pieczenie tarty",
+        "labelUk": "Випікання кішу"
+      },
+      "textPl": "Piecz tartę w piekarniku nagrzanym do 180°C.",
+      "textUk": "Випікайте кіш у духовці, розігрітій до 180°C.",
+      "cuePl": "środek jest ścięty, a wierzch złocisty",
+      "cueUk": "середина схопилася, а верх золотистий"
+    },
+    {
+      "id": "s11",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Odstaw tartę, zanim wyjmiesz ją z formy i pokroisz.",
+      "textUk": "Залиште кіш, перш ніж виймати його з форми й нарізати."
+    }
+  ],
+  "imageUrl": ""
+}

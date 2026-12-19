@@ -1,0 +1,131 @@
+{
+  "id": "rec_pl_jajko_sadzone",
+  "schema": 2,
+  "titlePl": "Jajko sadzone",
+  "titleUk": "Яєчня-глазунья",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "budget",
+    "no_oven",
+    "kids"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 87,
+  "emoji": "🍳",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "optional": true
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 2,
+      "unitCode": "slice",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Rozgrzej na patelni {i:butter|masło} na średnim ogniu, aż przestanie się pienić.",
+      "textUk": "Розігрійте на пательні {i:butter|масло} на середньому вогні, поки перестане пінитися."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "timer": {
+        "minSec": 150,
+        "maxSec": 240,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "cuePl": "białko jest białe i ścięte, żółtko lśni i drży",
+      "cueUk": "білок білий і зсівся, жовток блискучий і тремтить",
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Wbij {i:eggs|jajka} na patelnię, zmniejsz ogień i smaż, aż białko się zetnie, a żółtko zostanie płynne.",
+      "textUk": "Вбийте {i:eggs|яйця} на пательню, зменште вогонь і смажте, поки білок не зсідеться, а жовток залишиться рідким."
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Oprósz jajka {i:salt|solą} i {i:black_pepper|pieprzem}, podawaj od razu z {i:bread|chlebem}.",
+      "textUk": "Посоліть яйця {i:salt|сіллю}, поперчіть {i:black_pepper|перцем} і подавайте одразу з {i:bread|хлібом}."
+    }
+  ]
+}

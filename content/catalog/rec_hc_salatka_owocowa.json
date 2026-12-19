@@ -1,0 +1,167 @@
+{
+  "id": "rec_hc_salatka_owocowa",
+  "schema": 2,
+  "titlePl": "Sałatka owocowa",
+  "titleUk": "Фруктовий салат",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack",
+    "second_breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "no_cook",
+    "kids",
+    "lunchbox"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 85,
+  "emoji": "🍇",
+  "ingredients": [
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłka",
+      "nameUk": "Яблука",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "banana",
+      "namePl": "Banany",
+      "nameUk": "Банани",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "orange",
+      "namePl": "Pomarańcze",
+      "nameUk": "Апельсини",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "kiwi",
+      "namePl": "Kiwi",
+      "nameUk": "Ківі",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "grapes",
+      "namePl": "Winogrona",
+      "nameUk": "Виноград",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Натуральний йогурт",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 1,
+      "unitCode": "tbsp",
+      "optional": true,
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "apples"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Umyj wszystkie owoce. Obierz {i:apples|jabłka}, usuń gniazda nasienne, pokrój w kostkę i od razu skrop sokiem z {i:lemon|cytryny}, żeby nie ściemniały.",
+      "textUk": "Помийте всі фрукти. Очистіть {i:apples|яблука}, видаліть серцевини, наріжте кубиками й одразу збризніть соком {i:lemon|лимона}, щоб не потемніли."
+    },
+    {
+      "id": "s2",
+      "action": "dice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "orange"
+        },
+        {
+          "key": "kiwi"
+        },
+        {
+          "key": "grapes"
+        }
+      ],
+      "textPl": "Obierz {i:orange|pomarańcze} i {i:kiwi|kiwi}, pokrój w kostkę i dodaj do miski. {i:grapes|Winogrona} przekrój na połówki i też dodaj.",
+      "textUk": "Очистіть {i:orange|апельсини} та {i:kiwi|ківі}, наріжте кубиками й додайте в миску. {i:grapes|Виноград} розріжте навпіл і теж додайте."
+    },
+    {
+      "id": "s3",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "banana"
+        }
+      ],
+      "textPl": "Obierz {i:banana|banany}, pokrój w plasterki i dodaj do reszty owoców na samym końcu.",
+      "textUk": "Очистіть {i:banana|банани}, наріжте кружальцями й додайте до решти фруктів наприкінці."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "honey"
+        }
+      ],
+      "textPl": "Wymieszaj {i:yogurt|jogurt} z {i:honey|miodem}, polej owoce i delikatnie wymieszaj.",
+      "textUk": "Змішайте {i:yogurt|йогурт} з {i:honey|медом}, полийте фрукти й обережно перемішайте."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj od razu albo po krótkim schłodzeniu, dopóki banany są jędrne.",
+      "textUk": "Подавайте одразу або після короткого охолодження, поки банани ще міцні."
+    }
+  ],
+  "imageUrl": ""
+}

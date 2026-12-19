@@ -1,0 +1,177 @@
+{
+  "id": "rec_hc_mus_czekoladowy",
+  "schema": 2,
+  "titlePl": "Mus czekoladowy",
+  "titleUk": "Шоколадний мус",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "make_ahead",
+    "no_oven",
+    "few_ingredients",
+    "french"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 71,
+  "emoji": "🍫",
+  "ingredients": [
+    {
+      "ingredientId": "dark_chocolate",
+      "namePl": "Czekolada gorzka",
+      "nameUk": "Чорний шоколад",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30%",
+      "nameUk": "Вершки 30%",
+      "quantity": 300,
+      "unitCode": "ml",
+      "notePl": "schłodzona",
+      "noteUk": "охолоджені"
+    },
+    {
+      "ingredientId": "berries",
+      "namePl": "Maliny lub truskawki",
+      "nameUk": "Малина або полуниця",
+      "quantity": 100,
+      "unitCode": "g",
+      "optional": true,
+      "section": "serve"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "dark_chocolate"
+        }
+      ],
+      "textPl": "Posiekaj {i:dark_chocolate|czekoladę} na drobne kawałki i wsyp do miski.",
+      "textUk": "Посічіть {i:dark_chocolate|шоколад} на дрібні шматочки й висипте в миску."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "cream_30",
+          "part": 0.33
+        }
+      ],
+      "textPl": "Podgrzej w rondelku jedną trzecią {i:cream_30|śmietanki} do momentu, gdy zacznie parować.",
+      "textUk": "Підігрійте в каструльці третину {i:cream_30|вершків}, поки вони не почнуть парувати.",
+      "cuePl": "śmietanka paruje, ale nie wrze",
+      "cueUk": "вершки парують, але ще не закипіли"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Przestudzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zalej czekoladę gorącą śmietanką, odczekaj chwilę i mieszaj na gładką masę. Odstaw, aż przestygnie do letniej.",
+      "textUk": "Залийте шоколад гарячими вершками, зачекайте мить і перемішайте до гладкості. Залиште, щоб охолола до теплої."
+    },
+    {
+      "id": "s4",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cream_30",
+          "part": 0.67
+        }
+      ],
+      "textPl": "Ubij resztę schłodzonej {i:cream_30|śmietanki} na półsztywno, tak żeby lekko trzymała kształt.",
+      "textUk": "Збийте решту охолоджених {i:cream_30|вершків} до напівстійких піків, щоб вони ледь тримали форму."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s4"
+      ],
+      "uses": [],
+      "textPl": "Wmieszaj do czekolady jedną trzecią bitej śmietanki, potem delikatnie dodaj resztę.",
+      "textUk": "Вмішайте в шоколад третину збитих вершків, потім обережно додайте решту."
+    },
+    {
+      "id": "s6",
+      "action": "pour",
+      "uses": [],
+      "textPl": "Przełóż mus do czterech szklanek lub miseczek.",
+      "textUk": "Розкладіть мус у чотири склянки чи піали."
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 7200,
+        "maxSec": 14400,
+        "labelPl": "Mus",
+        "labelUk": "Мус"
+      },
+      "textPl": "Wstaw mus do lodówki, aż stężeje.",
+      "textUk": "Поставте мус у холодильник, поки не застигне.",
+      "cuePl": "mus jest zwarty i trzyma kształt łyżki",
+      "cueUk": "мус щільний і тримає форму ложки"
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "berries"
+        }
+      ],
+      "textPl": "Przed podaniem udekoruj mus {i:berries|owocami}.",
+      "textUk": "Перед подачею прикрасьте мус {i:berries|ягодами}."
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Mus musi stężeć w lodówce co najmniej 2 godziny: zrób go z wyprzedzeniem.",
+      "textUk": "Мус має застигати в холодильнику щонайменше 2 години: приготуйте його заздалегідь.",
+      "minutesBefore": 240
+    }
+  ],
+  "imageUrl": ""
+}

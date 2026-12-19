@@ -1,0 +1,204 @@
+{
+  "schema": 2,
+  "id": "rec_pl_marchewka_z_groszkiem",
+  "titlePl": "Marchewka z groszkiem",
+  "titleUk": "Морква з зеленим горошком",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "kids",
+    "budget"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 84,
+  "emoji": "🥕",
+  "ingredients": [
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "canned_green_peas",
+      "namePl": "Groszek konserwowy",
+      "nameUk": "Консервований зелений горошок",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        }
+      ],
+      "textPl": "Obierz {i:carrot|marchew} i pokrój w kostkę o boku około 1 cm.",
+      "textUk": "Очистіть {i:carrot|моркву} й наріжте кубиками зі стороною близько 1 см."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "tools": [
+        "pot"
+      ],
+      "heat": "medium",
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Marchew",
+        "labelUk": "Морква"
+      },
+      "textPl": "Włóż marchew do garnka, dodaj {i:salt|sól} i {q:150 ml} wody. Przykryj i gotuj na średnim ogniu.",
+      "textUk": "Покладіть моркву в каструлю, додайте {i:salt|сіль} і {q:150 ml} води. Накрийте кришкою й варіть на середньому вогні.",
+      "cuePl": "marchew jest miękka, ale zachowuje kształt",
+      "cueUk": "морква м'яка, але тримає форму"
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "low",
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 90,
+        "labelPl": "Zasmażka",
+        "labelUk": "Заправка"
+      },
+      "textPl": "W małym rondelku rozpuść {i:butter|masło}, dodaj {i:flour|mąkę} i smaż, mieszając, aż powstanie jasna zasmażka.",
+      "textUk": "У малому ковші розтопіть {i:butter|масло}, додайте {i:flour|борошно} й смажте, помішуючи, доки не вийде світла борошняна заправка.",
+      "cuePl": "zasmażka jest jasna i lekko pachnie",
+      "cueUk": "заправка світла й ледь пахне горіхами"
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "tools": [
+        "pot"
+      ],
+      "heat": "low",
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "canned_green_peas"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Odsącz {i:canned_green_peas|groszek} i dodaj go do marchewki razem z zasmażką, {i:sugar|cukrem} i {i:black_pepper|pieprzem}. Gotuj, mieszając, aż sos zgęstnieje.",
+      "textUk": "Відцідіть {i:canned_green_peas|горошок} і додайте його до моркви разом із заправкою, {i:sugar|цукром} та {i:black_pepper|перцем}. Тушкуйте, помішуючи, доки соус не загусне.",
+      "cuePl": "sos jest gęsty i oblepia marchewkę",
+      "cueUk": "соус густий і вкриває моркву"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Posyp posiekaną {i:herbs|natką pietruszki} i podawaj na gorąco jako dodatek do mięsa.",
+      "textUk": "Посипте нарізаною {i:herbs|петрушкою} й подавайте гарячою як гарнір до м'яса."
+    }
+  ],
+  "imageUrl": ""
+}

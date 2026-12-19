@@ -173,6 +173,24 @@ object RecipeDiet {
     )
     put(flags(DietFlag.EGG, DietFlag.DAIRY, DietFlag.FISH), "caesar_dressing")
 
+    // --- Products the first recipe wave brought in ---
+    put(
+      NONE,
+      """
+      beet_greens cauliflower celeriac chinese_cabbage leek_vegetable parsley_root red_cabbage romaine_lettuce
+      salad_mix sorrel spring_onion green_beans_fresh fresh_basil_plant fresh_mint pickled_gherkins
+      grapes green_grapes kiwi orange plum sweet_cherries dried_apples dried_pears dried_forest_mushrooms
+      coffee juice
+      """.trimIndent()
+    )
+    put(FISH, "mackerel_fresh")
+    // Dark chocolate often holds milk fat or milk traces: vegetarian, but no dairy-free or vegan claim.
+    put(DAIRY, "dark_chocolate")
+    // Ladyfingers are wheat flour, eggs and sugar.
+    put(flags(DietFlag.GLUTEN, DietFlag.EGG), "lady_fingers")
+    // Granola: oats (never gluten-free), usually honey, sometimes a yoghurt or milk-chocolate coating.
+    put(flags(DietFlag.GLUTEN, DietFlag.DAIRY, DietFlag.ANIMAL_OTHER), "granola")
+
     // --- Composition varies: never claim anything ---
     // curry paste: Thai pastes often hold shrimp paste; bbq sauce: some contain Worcestershire (anchovies).
     put(UNSURE_ONLY, "curry_paste_spice bbq_sauce")

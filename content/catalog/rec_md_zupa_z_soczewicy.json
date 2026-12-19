@@ -1,0 +1,284 @@
+{
+  "id": "rec_md_zupa_z_soczewicy",
+  "schema": 2,
+  "titlePl": "Zupa z czerwonej soczewicy",
+  "titleUk": "Суп із червоної сочевиці",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "one_pot",
+    "budget",
+    "freezer_friendly",
+    "make_ahead",
+    "blender"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 93,
+  "emoji": "🍲",
+  "ingredients": [
+    {
+      "ingredientId": "lentils_red",
+      "namePl": "Soczewica czerwona",
+      "nameUk": "Червона сочевиця",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniak",
+      "nameUk": "Картопля",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "cumin",
+      "namePl": "Kmin rzymski",
+      "nameUk": "Кумін (зіра)",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "lentils_red"
+        }
+      ],
+      "textPl": "Przepłucz {i:lentils_red|soczewicę} na sicie pod zimną wodą.",
+      "textUk": "Промийте {i:lentils_red|сочевицю} на ситі під холодною водою."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Pokrój {i:onion|cebulę}, {i:carrot|marchew} i {i:potatoes|ziemniaka} w drobną kostkę, a {i:garlic|czosnek} posiekaj.",
+      "textUk": "Наріжте {i:onion|цибулю}, {i:carrot|моркву} та {i:potatoes|картоплину} дрібними кубиками, а {i:garlic|часник} посічіть."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Cebula z marchewką",
+        "labelUk": "Цибуля з морквою"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} w garnku i podsmaż cebulę z marchewką.",
+      "textUk": "Розігрійте {i:oil|олію} в каструлі й пасеруйте цибулю з морквою.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "cumin"
+        },
+        {
+          "key": "paprika_sweet"
+        }
+      ],
+      "timer": {
+        "minSec": 30,
+        "maxSec": 60,
+        "labelPl": "Przyprawy",
+        "labelUk": "Спеції"
+      },
+      "textPl": "Dodaj czosnek, {i:cumin|kmin rzymski} i {i:paprika_sweet|słodką paprykę} i smaż, ciągle mieszając.",
+      "textUk": "Додайте часник, {i:cumin|кумін} і {i:paprika_sweet|солодку паприку} та прогрійте спеції в олії, постійно помішуючи.",
+      "cuePl": "czuć intensywny zapach przypraw",
+      "cueUk": "з'явився насичений аромат спецій"
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1",
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "tomato_passata"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Wsyp soczewicę i ziemniaki, wlej {i:tomato_passata|passatę} i {q:1100 ml} wody, dodaj {i:salt|sól}. Zagotuj i gotuj pod przykryciem, od czasu do czasu mieszając.",
+      "textUk": "Всипте сочевицю та картоплю, влийте {i:tomato_passata|пасату} і {q:1100 ml} води, додайте {i:salt|сіль}. Доведіть до кипіння й варіть під кришкою, час від часу помішуючи.",
+      "cuePl": "soczewica i ziemniak są całkiem miękkie",
+      "cueUk": "сочевиця й картопля зовсім м'які"
+    },
+    {
+      "id": "s6",
+      "action": "blend",
+      "tools": [
+        "blender",
+        "pot"
+      ],
+      "after": [
+        "s5"
+      ],
+      "uses": [],
+      "textPl": "Zblenduj zupę blenderem ręcznym na gładki krem. Jeśli jest za gęsta, dolej trochę wody.",
+      "textUk": "Перебийте суп зануреним блендером до гладкого крему. Якщо він занадто густий, долийте трохи води.",
+      "cuePl": "zupa jest gładka i kremowa",
+      "cueUk": "суп гладкий і кремовий"
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Dopraw {i:black_pepper|pieprzem} i sokiem z {i:lemon|cytryny}, posyp {i:herbs|natką pietruszki} i podawaj.",
+      "textUk": "Приправте {i:black_pepper|перцем} та соком {i:lemon|лимона}, посипте {i:herbs|петрушкою} й подавайте."
+    }
+  ],
+  "imageUrl": ""
+}

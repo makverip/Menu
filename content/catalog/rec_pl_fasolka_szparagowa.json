@@ -1,0 +1,164 @@
+{
+  "id": "rec_pl_fasolka_szparagowa",
+  "schema": 2,
+  "titlePl": "Fasolka szparagowa z bułką tartą",
+  "titleUk": "Стручкова квасоля з сухарями на маслі",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "few_ingredients"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    7,
+    8
+  ],
+  "popularity": 96,
+  "emoji": "🫛",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "green_beans_fresh",
+      "namePl": "Fasolka szparagowa",
+      "nameUk": "Стручкова квасоля",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 40,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "green_beans_fresh",
+          "part": 0.34
+        }
+      ],
+      "textPl": "Umyj {i:green_beans_fresh|fasolkę} i odetnij końcówki z obu stron.",
+      "textUk": "Помийте {i:green_beans_fresh|квасолю} й відріжте кінчики з обох боків."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "after": [
+        "s1"
+      ],
+      "tools": [
+        "pot"
+      ],
+      "heat": "high",
+      "timer": {
+        "minSec": 420,
+        "maxSec": 600,
+        "labelPl": "Fasolka",
+        "labelUk": "Квасоля"
+      },
+      "cuePl": "fasolka jest miękka, ale nadal lekko chrupie",
+      "cueUk": "квасоля м'яка, але ще трохи хрумтить",
+      "uses": [
+        {
+          "key": "green_beans_fresh",
+          "part": 0.33
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wrzuć {i:green_beans_fresh|fasolkę} do garnka z osoloną wodą ({q:2000 ml}, {i:salt|sól}) i gotuj bez przykrycia.",
+      "textUk": "Покладіть {i:green_beans_fresh|квасолю} в каструлю з підсоленою водою ({q:2000 ml}, {i:salt|сіль}) й варіть без кришки."
+    },
+    {
+      "id": "s3",
+      "action": "drain",
+      "after": [
+        "s2"
+      ],
+      "tools": [
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "green_beans_fresh",
+          "part": 0.33
+        }
+      ],
+      "textPl": "Odcedź {i:green_beans_fresh|fasolkę} na sitku.",
+      "textUk": "Відкиньте {i:green_beans_fresh|квасолю} на друшляк."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "tools": [
+        "pan"
+      ],
+      "heat": "medium",
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Bułka tarta",
+        "labelUk": "Сухарі"
+      },
+      "cuePl": "bułka jest złota i pachnie orzechowo",
+      "cueUk": "сухарі золотисті й пахнуть горіхами",
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "textPl": "Na patelni rozpuść {i:butter|masło}, dodaj {i:breadcrumbs|bułkę tartą} i mieszaj.",
+      "textUk": "На сковорідці розтопіть {i:butter|масло}, додайте {i:breadcrumbs|панірувальні сухарі} й помішуйте."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "after": [
+        "s3",
+        "s4"
+      ],
+      "tools": [
+        "pan"
+      ],
+      "uses": [],
+      "textPl": "Wymieszaj gorącą fasolkę ze zrumienioną bułką tartą i od razu podawaj.",
+      "textUk": "Змішайте гарячу квасолю з підсмаженими сухарями й одразу подавайте."
+    }
+  ]
+}

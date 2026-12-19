@@ -1,0 +1,283 @@
+{
+  "schema": 2,
+  "id": "rec_hc_burger_domowy",
+  "titlePl": "Burger domowy",
+  "titleUk": "Домашній бургер",
+  "categoryId": "lunch",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "grill_season",
+    "kids",
+    "american"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 95,
+  "emoji": "🍔",
+  "ingredients": [
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mielona wołowina",
+      "nameUk": "Яловичий фарш",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "cheddar",
+      "namePl": "Ser cheddar w plastrach",
+      "nameUk": "Сир чедер скибками",
+      "quantity": 80,
+      "unitCode": "g",
+      "notePl": "4 plastry",
+      "noteUk": "4 скибки"
+    },
+    {
+      "ingredientId": "burger_buns",
+      "namePl": "Bułki do burgerów",
+      "nameUk": "Булочки для бургерів",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "burger_sauce",
+      "namePl": "Sos do burgerów",
+      "nameUk": "Соус для бургерів",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lettuce",
+      "namePl": "Sałata",
+      "nameUk": "Листовий салат",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidor",
+      "nameUk": "Помідор",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula czerwona",
+      "nameUk": "Червона цибуля",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "pickled_gherkins",
+      "namePl": "Korniszony",
+      "nameUk": "Корнішони",
+      "quantity": 50,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes",
+          "part": 0.5
+        },
+        {
+          "key": "onion",
+          "part": 0.5
+        },
+        {
+          "key": "pickled_gherkins",
+          "part": 0.5
+        },
+        {
+          "key": "lettuce",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Pokrój {i:tomatoes|pomidor} i {i:onion|cebulę} w plastry, {i:pickled_gherkins|korniszony} wzdłuż, a {i:lettuce|sałatę} umyj i osusz.",
+      "textUk": "Наріжте {i:tomatoes|помідор} і {i:onion|цибулю} кружальцями, {i:pickled_gherkins|корнішони} вздовж, а {i:lettuce|салат} помийте й обсушіть."
+    },
+    {
+      "id": "s2",
+      "action": "shape",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "minced_meat",
+          "part": 0.3333
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj {i:minced_meat|mięso} z {i:salt|solą} i {i:black_pepper|pieprzem}, podziel na cztery porcje i uformuj płaskie kotlety nieco szersze niż bułka.",
+      "textUk": "Змішайте {i:minced_meat|фарш} із {i:salt|сіллю} та {i:black_pepper|перцем}, розділіть на чотири порції й сформуйте пласкі котлети трохи ширші за булочку."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "minced_meat",
+          "part": 0.3333
+        }
+      ],
+      "after": [
+        "s2"
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Kotlety",
+        "labelUk": "Котлети"
+      },
+      "textPl": "Smaż kotlety na rozgrzanym {i:oil|oleju}, raz je odwracając.",
+      "textUk": "Смажте котлети на розігрітій {i:oil|олії}, один раз перевернувши.",
+      "cuePl": "z kotleta wypływa przejrzysty sok, środek nie jest różowy",
+      "cueUk": "із котлети витікає прозорий сік, середина не рожева"
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "cheddar"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "labelPl": "Ser",
+        "labelUk": "Сир"
+      },
+      "textPl": "Połóż na każdym kotlecie plaster {i:cheddar|sera}, przykryj patelnię i zdejmij kotlety, gdy ser się rozpuści.",
+      "textUk": "Покладіть на кожну котлету скибку {i:cheddar|сиру}, накрийте сковороду й зніміть котлети, коли сир розтане.",
+      "cuePl": "ser jest miękki i spływa po brzegach",
+      "cueUk": "сир м’який і стікає по краях"
+    },
+    {
+      "id": "s5",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "burger_buns",
+          "part": 0.5
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 90,
+        "maxSec": 120,
+        "labelPl": "Bułki",
+        "labelUk": "Булочки"
+      },
+      "textPl": "Przekrój {i:burger_buns|bułki} i podpiecz je w tej samej patelni stroną ściętą do dołu, najlepiej z odrobiną {i:butter|masła}.",
+      "textUk": "Розріжте {i:burger_buns|булочки} і підсмажте їх на тій самій сковороді зрізом донизу, найкраще з трохи {i:butter|масла}.",
+      "cuePl": "przekrój jest złocisty",
+      "cueUk": "зріз золотистий"
+    },
+    {
+      "id": "s6",
+      "action": "assemble",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "burger_buns",
+          "part": 0.5
+        },
+        {
+          "key": "burger_sauce"
+        },
+        {
+          "key": "lettuce",
+          "part": 0.5
+        },
+        {
+          "key": "tomatoes",
+          "part": 0.5
+        },
+        {
+          "key": "onion",
+          "part": 0.5
+        },
+        {
+          "key": "pickled_gherkins",
+          "part": 0.5
+        },
+        {
+          "key": "minced_meat",
+          "part": 0.3333
+        }
+      ],
+      "textPl": "Na dolną połówkę {i:burger_buns|bułki} nałóż {i:burger_sauce|sos}, {i:lettuce|sałatę}, kotlet z serem, {i:tomatoes|pomidor}, {i:onion|cebulę} i {i:pickled_gherkins|korniszony}, a potem przykryj górną połówką.",
+      "textUk": "На нижню половинку {i:burger_buns|булочки} покладіть {i:burger_sauce|соус}, {i:lettuce|салат}, котлету із сиром, {i:tomatoes|помідор}, {i:onion|цибулю} й {i:pickled_gherkins|корнішони}, а потім накрийте верхньою половинкою."
+    }
+  ],
+  "imageUrl": ""
+}

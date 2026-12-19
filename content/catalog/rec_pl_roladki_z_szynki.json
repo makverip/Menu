@@ -1,0 +1,159 @@
+{
+  "schema": 2,
+  "imageUrl": "",
+  "id": "rec_pl_roladki_z_szynki",
+  "titlePl": "Roladki z szynki",
+  "titleUk": "Рулетики з шинки",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "no_cook",
+    "party"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 12,
+  "difficulty": 1,
+  "baseServings": 4,
+  "yieldMode": "pieces",
+  "yieldCount": 10,
+  "popularity": 67,
+  "emoji": "🥓",
+  "ingredients": [
+    {
+      "ingredientId": "pork_ham_cooked",
+      "namePl": "Szynka gotowana w plastrach",
+      "nameUk": "Варена шинка нарізкою",
+      "quantity": 200,
+      "unitCode": "g",
+      "notePl": "około 10 plastrów",
+      "noteUk": "близько 10 скибочок"
+    },
+    {
+      "ingredientId": "cream_cheese",
+      "namePl": "Serek śmietankowy",
+      "nameUk": "Вершковий крем-сир",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "horseradish",
+      "namePl": "Chrzan",
+      "nameUk": "Хрін",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 столова ложка"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cream_cheese"
+        },
+        {
+          "key": "horseradish"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj w misce {i:cream_cheese|serek śmietankowy} z {i:horseradish|chrzanem}, posiekanym {i:herbs|koperkiem}, przeciśniętym przez praskę {i:garlic|czosnkiem}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Змішайте в мисці {i:cream_cheese|вершковий крем-сир} з {i:horseradish|хріном}, посіченим {i:herbs|кропом}, пропущеним через часникодавку {i:garlic|часником}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s2",
+      "action": "spread",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pork_ham_cooked"
+        }
+      ],
+      "textPl": "Rozłóż plastry {i:pork_ham_cooked|szynki} i rozsmaruj na każdym cienką warstwę masy.",
+      "textUk": "Розкладіть скибочки {i:pork_ham_cooked|шинки} й намажте на кожну тонкий шар маси."
+    },
+    {
+      "id": "s3",
+      "action": "roll",
+      "uses": [],
+      "textPl": "Zwiń każdy plaster ciasno w rulonik.",
+      "textUk": "Щільно згорніть кожну скибочку в рулетик."
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Schładzanie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Ułóż roladki szwem do dołu na talerzu i schłodź w lodówce, żeby masa stężała.",
+      "textUk": "Викладіть рулетики швом донизу на тарілку й охолодіть у холодильнику, щоб маса загусла."
+    },
+    {
+      "id": "s5",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [],
+      "textPl": "Przekrój roladki ukośnie na pół i podaj.",
+      "textUk": "Розріжте рулетики навскіс навпіл і подавайте."
+    }
+  ]
+}

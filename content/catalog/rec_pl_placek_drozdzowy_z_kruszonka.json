@@ -1,0 +1,311 @@
+{
+  "id": "rec_pl_placek_drozdzowy_z_kruszonka",
+  "schema": 2,
+  "titlePl": "Placek drożdżowy z kruszonką",
+  "titleUk": "Дріжджовий пиріг з посипкою",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack",
+    "breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "make_ahead"
+  ],
+  "timeMinutes": 180,
+  "activeMinutes": 40,
+  "difficulty": 2,
+  "baseServings": 12,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 97,
+  "emoji": "🍰",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko letnie",
+      "nameUk": "Тепле молоко",
+      "quantity": 250,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "fresh_yeast",
+      "namePl": "Drożdże świeże",
+      "nameUk": "Свіжі дріжджі",
+      "quantity": 25,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 80,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "section": "dough",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło roztopione",
+      "nameUk": "Розтоплене вершкове масло",
+      "quantity": 80,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "flour",
+      "key": "flour_streusel",
+      "namePl": "Mąka na kruszonkę",
+      "nameUk": "Борошно для посипки",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "sugar",
+      "key": "sugar_streusel",
+      "namePl": "Cukier na kruszonkę",
+      "nameUk": "Цукор для посипки",
+      "quantity": 80,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "butter",
+      "key": "butter_streusel",
+      "namePl": "Masło zimne",
+      "nameUk": "Холодне вершкове масло",
+      "quantity": 100,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 3,
+      "unitCode": "g",
+      "section": "topping",
+      "optional": true,
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "fresh_yeast"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar",
+          "part": 0.2
+        }
+      ],
+      "textPl": "Rozpuść w misce {i:fresh_yeast|drożdże} w letnim {i:milk|mleku} z odrobiną {i:sugar|cukru}.",
+      "textUk": "Розведіть у мисці {i:fresh_yeast|дріжджі} у теплому {i:milk|молоці} з дрібкою {i:sugar|цукру}."
+    },
+    {
+      "id": "s2",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "sugar",
+          "part": 0.8
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Wyrabianie ciasta",
+        "labelUk": "Замішування тіста"
+      },
+      "textPl": "Dodaj {i:flour|mąkę}, resztę {i:sugar|cukru}, {i:vanilla_sugar|cukier wanilinowy}, {i:salt|sól}, {i:eggs|jajka} i letnie, roztopione {i:butter|masło}, po czym wyrabiaj ciasto, aż będzie gładkie.",
+      "textUk": "Додайте {i:flour|борошно}, решту {i:sugar|цукру}, {i:vanilla_sugar|ванільний цукор}, {i:salt|сіль}, {i:eggs|яйця} та тепле розтоплене {i:butter|масло} й замішуйте тісто, доки воно не стане гладким.",
+      "cuePl": "ciasto jest gładkie i odchodzi od ścianek miski",
+      "cueUk": "тісто гладке й відстає від стінок миски"
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 5400,
+        "labelPl": "Wyrastanie ciasta",
+        "labelUk": "Підйом тіста"
+      },
+      "textPl": "Przykryj miskę ściereczką i odstaw ciasto do wyrośnięcia w ciepłym miejscu.",
+      "textUk": "Накрийте миску рушником і залиште тісто підійматися в теплому місці.",
+      "cuePl": "ciasto podwoiło objętość",
+      "cueUk": "тісто збільшилося вдвічі"
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour_streusel"
+        },
+        {
+          "key": "sugar_streusel"
+        },
+        {
+          "key": "cinnamon"
+        },
+        {
+          "key": "butter_streusel"
+        }
+      ],
+      "textPl": "W międzyczasie połącz w misce {i:flour_streusel|mąkę}, {i:sugar_streusel|cukier} i {i:cinnamon|cynamon}, dodaj {i:butter_streusel|masło} pokrojone w kostkę i rozcieraj palcami na grube okruchy.",
+      "textUk": "Тим часом змішайте в мисці {i:flour_streusel|борошно}, {i:sugar_streusel|цукор} і {i:cinnamon|корицю}, додайте {i:butter_streusel|масло}, нарізане кубиками, й розітріть пальцями на крупну крихту."
+    },
+    {
+      "id": "s5",
+      "action": "spread",
+      "tools": [
+        "baking_tray"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [],
+      "textPl": "Wyrośnięte ciasto wyłóż na blachę o wymiarach około 25×35 cm wyłożoną papierem i rozprowadź zwilżonymi dłońmi na całej powierzchni.",
+      "textUk": "Підняте тісто викладіть на деко приблизно 25×35 см, вистелене папером, і розрівняйте змоченими руками по всій поверхні."
+    },
+    {
+      "id": "s6",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Wyrastanie na blasze",
+        "labelUk": "Підйом на деку"
+      },
+      "textPl": "Odstaw ciasto na blasze, żeby jeszcze trochę urosło.",
+      "textUk": "Залиште тісто на деку, щоб воно ще трохи піднялося.",
+      "cuePl": "ciasto jest wyraźnie wyższe i miękkie",
+      "cueUk": "тісто помітно підросло й м'яке"
+    },
+    {
+      "id": "s7",
+      "action": "spread",
+      "after": [
+        "s6"
+      ],
+      "uses": [],
+      "textPl": "Posyp ciasto równomiernie kruszonką.",
+      "textUk": "Рівномірно посипте тісто посипкою."
+    },
+    {
+      "id": "s8",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "uses": [],
+      "timer": {
+        "minSec": 2100,
+        "maxSec": 2700,
+        "labelPl": "Placek",
+        "labelUk": "Пиріг"
+      },
+      "textPl": "Piecz placek w nagrzanym piekarniku.",
+      "textUk": "Випікайте пиріг у розігрітій духовці.",
+      "cuePl": "kruszonka jest złota, a patyczek wbity w ciasto wychodzi suchy",
+      "cueUk": "посипка золотиста, а шпажка, встромлена в тісто, виходить сухою"
+    },
+    {
+      "id": "s9",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2700,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wystudź placek na blasze, potem pokrój go w kwadraty.",
+      "textUk": "Дайте пирогу охолонути на деку, потім наріжте квадратами."
+    }
+  ],
+  "imageUrl": ""
+}

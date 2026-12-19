@@ -1,0 +1,275 @@
+{
+  "id": "rec_pl_zupa_ziemniaczana",
+  "schema": 2,
+  "titlePl": "Zupa ziemniaczana",
+  "titleUk": "Картопляний суп",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot",
+    "budget",
+    "few_ingredients",
+    "kids"
+  ],
+  "timeMinutes": 45,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 98,
+  "emoji": "🥔",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 700,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "parsley_root",
+      "namePl": "Korzeń pietruszki",
+      "nameUk": "Корінь петрушки",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sausage",
+      "namePl": "Kiełbasa wędzona",
+      "nameUk": "Копчена ковбаса",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "3-4 ziarna",
+      "noteUk": "3-4 горошини"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana do zupy",
+      "nameUk": "Сметана до супу",
+      "quantity": 80,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek lub natka pietruszki",
+      "nameUk": "Кріп або петрушка",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "parsley_root"
+        }
+      ],
+      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój w kostkę, a {i:carrot|marchew} i {i:parsley_root|korzeń pietruszki} obierz i pokrój w plasterki.",
+      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте кубиками, а {i:carrot|моркву} та {i:parsley_root|корінь петрушки} очистіть і наріжте кружальцями."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "sausage"
+        }
+      ],
+      "textPl": "Pokrój {i:onion|cebulę} w drobną kostkę, a {i:sausage|kiełbasę} w półplasterki.",
+      "textUk": "Наріжте {i:onion|цибулю} дрібними кубиками, а {i:sausage|ковбасу} півкружальцями."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Cebula i kiełbasa",
+        "labelUk": "Цибуля й ковбаса"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} w garnku i podsmaż cebulę z kiełbasą, od czasu do czasu mieszając.",
+      "textUk": "Розігрійте {i:oil|олію} в каструлі й підсмажте цибулю з ковбасою, час від часу помішуючи.",
+      "cuePl": "cebula jest szklista, a kiełbasa lekko zarumieniona",
+      "cueUk": "цибуля прозора, а ковбаса злегка підрум'яніла"
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1",
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Dodaj do garnka ziemniaki i warzywa, zalej {q:1500 ml} wody, dorzuć {i:bay_leaf|liście laurowe}, {i:allspice|ziele angielskie} i {i:salt|sól}. Zagotuj i gotuj na małym ogniu pod przykryciem.",
+      "textUk": "Додайте в каструлю картоплю й овочі, залийте {q:1500 ml} води, покладіть {i:bay_leaf|лавровий лист}, {i:allspice|духмяний перець} і {i:salt|сіль}. Доведіть до кипіння й варіть на малому вогні під кришкою.",
+      "cuePl": "ziemniaki rozpadają się pod widelcem",
+      "cueUk": "картопля розсипається під виделкою"
+    },
+    {
+      "id": "s5",
+      "action": "mash",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s4"
+      ],
+      "uses": [],
+      "textPl": "Rozgnieć w garnku widelcem lub tłuczkiem kilka kawałków ziemniaków, żeby zupa lekko zgęstniała.",
+      "textUk": "Розімніть у каструлі виделкою або товкачем кілька шматочків картоплі, щоб суп трохи загус.",
+      "cuePl": "zupa jest lekko gęsta",
+      "cueUk": "суп трохи густий"
+    },
+    {
+      "id": "s6",
+      "action": "season",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dopraw zupę {i:marjoram|majerankiem} i {i:black_pepper|pieprzem}, wyjmij liście laurowe i zdejmij garnek z ognia.",
+      "textUk": "Приправте суп {i:marjoram|майораном} і {i:black_pepper|перцем}, вийміть лавровий лист і зніміть каструлю з вогню."
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Rozlej zupę do talerzy, dodaj łyżkę {i:sour_cream|śmietany} i posyp {i:herbs|koperkiem}.",
+      "textUk": "Розлийте суп по тарілках, додайте {i:sour_cream|сметану} й посипте {i:herbs|кропом}."
+    }
+  ],
+  "imageUrl": ""
+}

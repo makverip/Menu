@@ -1,0 +1,241 @@
+{
+  "id": "rec_uk_sharlotka",
+  "schema": 2,
+  "titlePl": "Szarlotka biszkoptowa",
+  "titleUk": "Шарлотка",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "oven",
+    "quick",
+    "few_ingredients",
+    "budget"
+  ],
+  "seasonMonths": [
+    9,
+    10,
+    11
+  ],
+  "timeMinutes": 90,
+  "activeMinutes": 35,
+  "difficulty": 1,
+  "baseServings": 8,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 93,
+  "emoji": "🍎",
+  "ingredients": [
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłka",
+      "nameUk": "Яблука",
+      "quantity": 5,
+      "unitCode": "pcs",
+      "section": "filling",
+      "notePl": "około 800 g",
+      "noteUk": "близько 800 г"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 3,
+      "unitCode": "g",
+      "section": "filling",
+      "optional": true,
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło do formy",
+      "nameUk": "Масло для змащування форми",
+      "quantity": 10,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 200,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "section": "dough",
+      "optional": true
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 130,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 10,
+      "unitCode": "g",
+      "section": "topping",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "peel",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "apples"
+        }
+      ],
+      "textPl": "Obierz {i:apples|jabłka}, usuń gniazda nasienne i pokrój w cienkie plasterki.",
+      "textUk": "Очистіть {i:apples|яблука}, видаліть серцевини й наріжте тонкими скибочками."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "cake_tin"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "textPl": "Wysmaruj formę o średnicy 22 cm {i:butter|masłem}, ułóż w niej plasterki jabłek i posyp {i:cinnamon|cynamonem}.",
+      "textUk": "Змастіть {i:butter|маслом} форму діаметром 22 см, викладіть у неї скибочки яблук і посипте {i:cinnamon|корицею}."
+    },
+    {
+      "id": "s3",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 720,
+        "labelPl": "Ubijanie jajek",
+        "labelUk": "Збивання яєць"
+      },
+      "textPl": "Ubij mikserem {i:eggs|jajka} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym} na gęstą, jasną pianę.",
+      "textUk": "Збийте міксером {i:eggs|яйця} з {i:sugar|цукром} та {i:vanilla_sugar|ванільним цукром} на густу світлу піну.",
+      "cuePl": "masa jest kilkakrotnie większa i zostawia ślad na powierzchni",
+      "cueUk": "маса збільшилась у кілька разів і залишає слід на поверхні"
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Przesiej {i:flour|mąkę} do piany w dwóch lub trzech porcjach i delikatnie wmieszaj szpatułką od dołu do góry, żeby nie stracić powietrza.",
+      "textUk": "Просійте {i:flour|борошно} в піну у два-три прийоми й обережно вмішайте лопаткою знизу вгору, щоб не втратити повітря."
+    },
+    {
+      "id": "s5",
+      "action": "pour",
+      "tools": [
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Zalej jabłka ciastem i lekko stuknij formą o blat.",
+      "textUk": "Залийте яблука тістом і злегка постукайте формою по столу."
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "uses": [],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 3000,
+        "labelPl": "Szarlotka",
+        "labelUk": "Шарлотка"
+      },
+      "textPl": "Piecz szarlotkę w nagrzanym piekarniku i nie otwieraj drzwiczek w pierwszej połowie pieczenia.",
+      "textUk": "Випікайте шарлотку в розігрітій духовці й не відчиняйте її в першій половині випікання.",
+      "cuePl": "wierzch jest złocisty, a patyczek wbity w ciasto wychodzi suchy",
+      "cueUk": "верх золотистий, а шпажка, встромлена в тісто, виходить сухою"
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zostaw szarlotkę w formie, aż lekko przestygnie.",
+      "textUk": "Залиште шарлотку у формі, доки вона трохи охолоне."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "powdered_sugar"
+        }
+      ],
+      "textPl": "Wyjmij szarlotkę z formy, odwróć jabłkami do góry i oprósz {i:powdered_sugar|cukrem pudrem}.",
+      "textUk": "Вийміть шарлотку з форми, переверніть яблуками догори й присипте {i:powdered_sugar|цукровою пудрою}."
+    }
+  ],
+  "imageUrl": ""
+}

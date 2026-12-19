@@ -1,0 +1,267 @@
+{
+  "id": "rec_pl_bitki_wolowe",
+  "schema": 2,
+  "titlePl": "Bitki wołowe w sosie",
+  "titleUk": "Битки з яловичини в підливі",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "make_ahead",
+    "no_oven"
+  ],
+  "timeMinutes": 130,
+  "activeMinutes": 40,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 81,
+  "emoji": "🥩",
+  "ingredients": [
+    {
+      "ingredientId": "beef_meat",
+      "namePl": "Wołowina bez kości (np. z udźca)",
+      "nameUk": "Яловичина без кісток (наприклад, з огузка)",
+      "quantity": 700,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 40,
+      "unitCode": "g",
+      "notePl": "około 4 łyżki",
+      "noteUk": "близько 4 столових ложок"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 60,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "kilka ziaren",
+      "noteUk": "кілька горошин"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 100,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę} i pokrój w piórka.",
+      "textUk": "Очистіть {i:onion|цибулю} й наріжте тонкими півкільцями."
+    },
+    {
+      "id": "s2",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "beef_meat"
+        }
+      ],
+      "textPl": "Pokrój {i:beef_meat|wołowinę} w poprzek włókien na 8 plastrów grubości około 1,5 cm i rozbij je tłuczkiem na cienkie kotlety.",
+      "textUk": "Наріжте {i:beef_meat|яловичину} впоперек волокон на 8 шматків завтовшки близько 1,5 см і відбийте їх молоточком на тонкі битки."
+    },
+    {
+      "id": "s3",
+      "action": "coat",
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "salt",
+          "part": 0.6
+        },
+        {
+          "key": "black_pepper",
+          "part": 0.6
+        }
+      ],
+      "textPl": "Obtocz mięso w {i:flour|mące} wymieszanej z {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Обваляйте м'ясо в {i:flour|борошні}, змішаному з {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Jedna partia",
+        "labelUk": "Одна порція"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i smaż bitki partiami na dużym ogniu, aż się zrumienią z obu stron.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й смажте битки порціями на сильному вогні, доки не підрум'яняться з обох боків.",
+      "cuePl": "mięso ma złotobrązową skórkę",
+      "cueUk": "м'ясо вкрите золотисто-коричневою скоринкою"
+    },
+    {
+      "id": "s5",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s1",
+        "s4"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Na tej samej patelni podsmaż cebulę do miękkości, zbierając drewnianą łyżką przyrumienione resztki z dna.",
+      "textUk": "На цій самій сковороді підсмажте цибулю до м'якості, зіскрібаючи дерев'яною лопаткою підрум'янені залишки з дна.",
+      "cuePl": "cebula jest miękka i złota",
+      "cueUk": "цибуля м'яка й золотиста"
+    },
+    {
+      "id": "s6",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "after": [
+        "s5"
+      ],
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        }
+      ],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 5400,
+        "labelPl": "Duszenie",
+        "labelUk": "Тушкування"
+      },
+      "textPl": "Przełóż bitki i cebulę do garnka, dodaj {i:bay_leaf|liście laurowe} i {i:allspice|ziele angielskie}, zalej {q:400 ml} gorącej wody. Przykryj i duś na małym ogniu.",
+      "textUk": "Перекладіть битки й цибулю в каструлю, додайте {i:bay_leaf|лавровий лист} і {i:allspice|духмяний перець}, залийте {q:400 ml} гарячої води. Накрийте кришкою й тушкуйте на малому вогні.",
+      "cuePl": "mięso jest miękkie, a widelec wchodzi bez oporu",
+      "cueUk": "м'ясо м'яке, виделка входить без зусиль"
+    },
+    {
+      "id": "s7",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s6"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "salt",
+          "part": 0.4
+        },
+        {
+          "key": "black_pepper",
+          "part": 0.4
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Dodaj {i:sour_cream|śmietanę}, wymieszaj, dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i podgrzej, nie doprowadzając do wrzenia.",
+      "textUk": "Додайте {i:sour_cream|сметану}, перемішайте, приправте {i:salt|сіллю} та {i:black_pepper|перцем} і прогрійте, не доводячи до кипіння."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj bitki z kaszą gryczaną lub ziemniakami i surówką z kapusty.",
+      "textUk": "Подавайте битки з гречкою або картоплею та салатом із капусти."
+    }
+  ],
+  "imageUrl": ""
+}

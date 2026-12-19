@@ -184,25 +184,28 @@ class RecipeBrowseTest {
   @Test
   fun `at night and with no slot or month the order is exactly the old pantry-best order`() {
     val evals = evalAll(smallPantry)
-    val old = evals.sortedWith(
-      compareBy<RecipeEvaluation> {
-        when (it.readiness) {
-          ReadinessLevel.READY -> 0
-          ReadinessLevel.ALMOST -> 1
-          ReadinessLevel.MISSING -> 2
-        }
+    val pantryKeys = compareBy<RecipeEvaluation> {
+      when (it.readiness) {
+        ReadinessLevel.READY -> 0
+        ReadinessLevel.ALMOST -> 1
+        ReadinessLevel.MISSING -> 2
       }
-        .thenBy { it.missingCount }
-        .thenByDescending { if (it.readiness != ReadinessLevel.READY) it.promoMatchCount else 0 }
-        .thenByDescending { it.matchPercent }
-        .thenByDescending { it.estimatedPromoSavings }
-        .thenBy { it.recipe.timeMinutes }
-    )
+    }
+      .thenBy { it.missingCount }
+      .thenByDescending { if (it.readiness != ReadinessLevel.READY) it.promoMatchCount else 0 }
+      .thenByDescending { it.matchPercent }
+      .thenByDescending { it.estimatedPromoSavings }
+    val old = evals.sortedWith(pantryKeys.thenBy { it.recipe.timeMinutes })
     assertEquals(ids(old), ids(KitchenEngine.sortRecipeEvaluations(evals)))
     assertEquals(ids(old), ids(KitchenEngine.sortRecipeEvaluations(evals, RecipeSortOrder.PANTRY_BEST, null, null)))
-    // At 23:00 there is no slot; popularity and season are zero everywhere today, so nothing moves.
+    // At 23:00 there is no slot. The month and popularity only break ties of the pantry keys, so the pantry
+    // order stays exactly as before and only recipes the old sort held equal may swap places.
     assertNull(MealSlot.at(LocalTime.of(23, 0)))
-    assertEquals(ids(old), ids(KitchenEngine.sortRecipeEvaluations(evals, RecipeSortOrder.PANTRY_BEST, MealSlot.at(LocalTime.of(23, 0)), 12)))
+    val night = KitchenEngine.sortRecipeEvaluations(evals, RecipeSortOrder.PANTRY_BEST, MealSlot.at(LocalTime.of(23, 0)), 12)
+    assertEquals(ids(old).toSet(), ids(night).toSet())
+    for ((a, b) in night.zipWithNext()) {
+      assertTrue("${a.recipe.id} must not come before ${b.recipe.id}", pantryKeys.compare(a, b) <= 0)
+    }
   }
 
   @Test

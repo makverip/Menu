@@ -1,0 +1,271 @@
+{
+  "id": "rec_pl_nalesniki_z_jablkami",
+  "schema": 2,
+  "titlePl": "Naleśniki z jabłkami",
+  "titleUk": "Млинці з яблуками",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "snack",
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "kids"
+  ],
+  "timeMinutes": 70,
+  "activeMinutes": 50,
+  "difficulty": 2,
+  "baseServings": 3,
+  "popularity": 67,
+  "emoji": "🥞",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 200,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 400,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do ciasta",
+      "nameUk": "Олія для тіста",
+      "quantity": 2,
+      "unitCode": "tbsp",
+      "section": "dough",
+      "key": "oil_batter"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 30,
+      "unitCode": "ml",
+      "key": "oil_fry"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłka",
+      "nameUk": "Яблука",
+      "quantity": 4,
+      "unitCode": "pcs",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 25,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки",
+      "section": "filling",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon mielony",
+      "nameUk": "Мелена кориця",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка",
+      "optional": true,
+      "section": "filling"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 20,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "cuePl": "ciasto jest bez grudek i spływa z łyżki cienkim strumieniem",
+      "cueUk": "тісто без грудочок і стікає з ложки тонкою цівкою",
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "oil_batter"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Utrzyj w misce {i:eggs|jajka} z {i:milk|mlekiem}, {i:salt|solą} i {i:oil_batter|olejem}, stopniowo dosypując {i:flour|mąkę}, aż ciasto będzie gładkie i rzadkie.",
+      "textUk": "Збийте в мисці {i:eggs|яйця} з {i:milk|молоком}, {i:salt|сіллю} та {i:oil_batter|олією}, поступово підсипаючи {i:flour|борошно}, поки тісто не стане гладким і рідким."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "after": [
+        "s1"
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1800,
+        "labelPl": "Ciasto",
+        "labelUk": "Тісто"
+      },
+      "uses": [],
+      "textPl": "Odstaw ciasto, żeby mąka napęczniała, a naleśniki były delikatne.",
+      "textUk": "Залишіть тісто, щоб борошно набухло, а млинці вийшли ніжними."
+    },
+    {
+      "id": "s3",
+      "action": "grate",
+      "tools": [
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "apples"
+        }
+      ],
+      "textPl": "Obierz {i:apples|jabłka}, usuń gniazda nasienne i zetrzyj na tarce o grubych oczkach.",
+      "textUk": "Очистіть {i:apples|яблука}, видаліть серцевини й натріть на крупній тертці."
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s3"
+      ],
+      "timer": {
+        "minSec": 420,
+        "maxSec": 600,
+        "labelPl": "Nadzienie",
+        "labelUk": "Начинка"
+      },
+      "cuePl": "jabłka są miękkie i gęste, bez płynu",
+      "cueUk": "яблука м’які й густі, без рідини",
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "textPl": "Rozpuść {i:butter|masło} na patelni, dodaj jabłka, {i:sugar|cukier} i {i:cinnamon|cynamon} i smaż, aż jabłka zmiękną i odparuje sok.",
+      "textUk": "Розтопіть {i:butter|масло} на пательні, додайте яблука, {i:sugar|цукор} та {i:cinnamon|корицю} й смажте, поки яблука не пом’якшають і не википить сік."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s2"
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 90,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "cuePl": "brzegi odchodzą od patelni, spód jest złoty",
+      "cueUk": "краї відстають від пательні, спідній бік золотистий",
+      "uses": [
+        {
+          "key": "oil_fry"
+        }
+      ],
+      "textPl": "Posmaruj patelnię odrobiną {i:oil_fry|oleju}, wlej chochlę ciasta, rozprowadź je cienko i smaż naleśnik z obu stron; resztę ciasta usmaż tak samo.",
+      "textUk": "Змастіть пательню краплею {i:oil_fry|олії}, влийте черпак тіста, розподіліть тонким шаром і смажте млинець з обох боків; решту тіста засмажте так само."
+    },
+    {
+      "id": "s6",
+      "action": "assemble",
+      "after": [
+        "s4",
+        "s5"
+      ],
+      "uses": [],
+      "textPl": "Na każdy naleśnik nałóż pasek jabłek i zwiń w rulon lub złóż w trójkąt.",
+      "textUk": "На кожен млинець викладіть смужку яблук і загорніть трубочкою або складіть трикутником."
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "after": [
+        "s6"
+      ],
+      "uses": [
+        {
+          "key": "powdered_sugar"
+        }
+      ],
+      "textPl": "Podawaj ciepłe, oprószone {i:powdered_sugar|cukrem pudrem}.",
+      "textUk": "Подавайте теплими, притрусивши {i:powdered_sugar|цукровою пудрою}."
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "schema": 2,
+  "id": "rec_hc_kanapka_z_kurczakiem",
+  "titlePl": "Kanapka z kurczakiem",
+  "titleUk": "Сендвіч з куркою",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "second_breakfast",
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "lunchbox",
+    "leftovers"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 72,
+  "emoji": "🥪",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "chicken_seasoning",
+      "namePl": "Przyprawa do kurczaka",
+      "nameUk": "Приправа до курки",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "lettuce",
+      "namePl": "Sałata",
+      "nameUk": "Листовий салат",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidor",
+      "nameUk": "Помідор",
+      "quantity": 1,
+      "unitCode": "pcs"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "season",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet",
+          "part": 0.25
+        },
+        {
+          "key": "chicken_seasoning"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Przekrój {i:chicken_fillet|pierś} wzdłuż na dwa cieńsze płaty i natrzyj {i:chicken_seasoning|przyprawą do kurczaka}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Розріжте {i:chicken_fillet|філе} вздовж на два тонші пласти й натріть {i:chicken_seasoning|приправою до курки}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "chicken_fillet",
+          "part": 0.25
+        }
+      ],
+      "after": [
+        "s1"
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Smaż płaty kurczaka na rozgrzanym {i:oil|oleju}, raz je odwracając, a potem ostudź.",
+      "textUk": "Смажте пласти курки на розігрітій {i:oil|олії}, один раз перевернувши, а потім дайте охолонути.",
+      "cuePl": "mięso jest białe w środku, a sok przejrzysty",
+      "cueUk": "м’ясо біле всередині, а сік прозорий"
+    },
+    {
+      "id": "s3",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet",
+          "part": 0.25
+        },
+        {
+          "key": "tomatoes",
+          "part": 0.5
+        },
+        {
+          "key": "lettuce",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Pokrój kurczaka w cienkie plastry, a {i:tomatoes|pomidor} w plasterki. Umyj i osusz {i:lettuce|sałatę}.",
+      "textUk": "Наріжте курку тонкими скибками, а {i:tomatoes|помідор} кружальцями. Помийте й обсушіть {i:lettuce|салат}."
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "lettuce",
+          "part": 0.5
+        },
+        {
+          "key": "tomatoes",
+          "part": 0.5
+        },
+        {
+          "key": "chicken_fillet",
+          "part": 0.25
+        }
+      ],
+      "textPl": "Posmaruj kromki {i:bread|chleba} {i:mayo|majonezem}, połóż {i:lettuce|sałatę}, {i:tomatoes|pomidora} i kurczaka, a potem złóż kanapki.",
+      "textUk": "Змастіть скибки {i:bread|хліба} {i:mayo|майонезом}, покладіть {i:lettuce|салат}, {i:tomatoes|помідор} і курку, а потім складіть сендвічі."
+    }
+  ],
+  "imageUrl": ""
+}

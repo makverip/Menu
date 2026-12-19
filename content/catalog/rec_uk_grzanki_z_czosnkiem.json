@@ -1,0 +1,133 @@
+{
+  "schema": 2,
+  "id": "rec_uk_grzanki_z_czosnkiem",
+  "titlePl": "Grzanki z czosnkiem",
+  "titleUk": "Грінки з часником",
+  "categoryId": "snack",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "snack",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "budget",
+    "no_oven"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 72,
+  "emoji": "🍞",
+  "ingredients": [
+    {
+      "ingredientId": "rye_bread",
+      "namePl": "Chleb żytni",
+      "nameUk": "Чорний хліб",
+      "quantity": 8,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 50,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 5,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "rye_bread",
+          "part": 0.3333
+        }
+      ],
+      "textPl": "Pokrój {i:rye_bread|chleb} w słupki grubości palca.",
+      "textUk": "Наріжте {i:rye_bread|хліб} брусочками завтовшки з палець."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "rye_bread",
+          "part": 0.3333
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Grzanki",
+        "labelUk": "Грінки"
+      },
+      "textPl": "Smaż słupki chleba na rozgrzanym {i:oil|oleju} z każdej strony.",
+      "textUk": "Смажте брусочки хліба на розігрітій {i:oil|олії} з кожного боку.",
+      "cuePl": "grzanki są rumiane i chrupiące",
+      "cueUk": "грінки зарум’янені й хрусткі"
+    },
+    {
+      "id": "s3",
+      "action": "spread",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "rye_bread",
+          "part": 0.3333
+        }
+      ],
+      "textPl": "Gorące grzanki natrzyj przekrojonym {i:garlic|czosnkiem}, posyp {i:salt|solą} i posiekanym {i:herbs|koperkiem}.",
+      "textUk": "Гарячі грінки натріть розрізаним {i:garlic|часником}, посипте {i:salt|сіллю} та посіченим {i:herbs|кропом}."
+    }
+  ],
+  "imageUrl": ""
+}

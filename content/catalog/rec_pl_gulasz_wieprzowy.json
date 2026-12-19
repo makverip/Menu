@@ -1,0 +1,297 @@
+{
+  "id": "rec_pl_gulasz_wieprzowy",
+  "schema": 2,
+  "titlePl": "Gulasz wieprzowy",
+  "titleUk": "Гуляш зі свинини",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot",
+    "make_ahead",
+    "freezer_friendly",
+    "no_oven"
+  ],
+  "timeMinutes": 130,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 91,
+  "emoji": "🍲",
+  "ingredients": [
+    {
+      "ingredientId": "pork_shoulder",
+      "namePl": "Łopatka wieprzowa",
+      "nameUk": "Свиняча лопатка",
+      "quantity": 700,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka czerwona",
+      "nameUk": "Червоний солодкий перець",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 2,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "4 ziarna",
+      "noteUk": "4 горошини"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 40,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pork_shoulder"
+        }
+      ],
+      "textPl": "Osusz {i:pork_shoulder|łopatkę} ręcznikiem papierowym i pokrój w kostkę o boku około 3 cm.",
+      "textUk": "Обсушіть {i:pork_shoulder|лопатку} паперовим рушником і наріжте кубиками зі стороною близько 3 см."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę} i pokrój w kostkę, {i:bell_pepper|paprykę} w grube paski, a {i:garlic|czosnek} posiekaj.",
+      "textUk": "Очистіть {i:onion|цибулю} й наріжте кубиками, {i:bell_pepper|перець} — товстими смужками, а {i:garlic|часник} посічіть."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Mięso",
+        "labelUk": "М'ясо"
+      },
+      "cuePl": "kawałki są rumiane ze wszystkich stron",
+      "cueUk": "шматки рум'яні з усіх боків",
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Rozgrzej {i:oil|olej} w garnku i smaż mięso partiami na mocnym ogniu, aż się zrumieni.",
+      "textUk": "Розігрійте {i:oil|олію} в каструлі й смажте м'ясо порціями на сильному вогні, доки воно не підрум'яниться."
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора",
+      "uses": [],
+      "textPl": "Dodaj cebulę i czosnek i smaż, mieszając, aż cebula zmięknie.",
+      "textUk": "Додайте цибулю та часник і смажте, помішуючи, доки цибуля не пом'якшає."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "pot"
+      ],
+      "timer": {
+        "minSec": 30,
+        "maxSec": 60,
+        "labelPl": "Mieszanie",
+        "labelUk": "Перемішування"
+      },
+      "uses": [
+        {
+          "key": "paprika_sweet"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Zdejmij garnek z ognia, wsyp {i:paprika_sweet|paprykę słodką} i {i:flour|mąkę} i szybko wymieszaj, żeby papryka się nie przypaliła.",
+      "textUk": "Зніміть каструлю з вогню, висипте {i:paprika_sweet|солодку паприку} та {i:flour|борошно} й швидко перемішайте, щоб паприка не підгоріла."
+    },
+    {
+      "id": "s6",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 4500,
+        "labelPl": "Gulasz",
+        "labelUk": "Гуляш"
+      },
+      "uses": [
+        {
+          "key": "tomato_passata"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wlej {i:tomato_passata|passatę} i {q:400 ml} wody, dodaj {i:bay_leaf|liść laurowy}, {i:allspice|ziele angielskie}, {i:marjoram|majeranek}, {i:salt|sól} i {i:black_pepper|pieprz}. Zagotuj, przykryj i duś na małym ogniu.",
+      "textUk": "Влийте {i:tomato_passata|пасату} та {q:400 ml} води, додайте {i:bay_leaf|лавровий лист}, {i:allspice|духмяний перець}, {i:marjoram|майоран}, {i:salt|сіль} і {i:black_pepper|чорний перець}. Доведіть до кипіння, накрийте кришкою й тушкуйте на малому вогні."
+    },
+    {
+      "id": "s7",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s6"
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Papryka",
+        "labelUk": "Перець"
+      },
+      "cuePl": "mięso rozpada się pod widelcem, a sos jest gęsty",
+      "cueUk": "м'ясо розпадається під виделкою, а соус густий",
+      "uses": [],
+      "textPl": "Dodaj paprykę pokrojoną w paski i duś dalej bez przykrycia, aż sos zgęstnieje.",
+      "textUk": "Додайте нарізаний смужками перець і тушкуйте далі без кришки, доки соус не загусне."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj gorący z kaszą gryczaną, kaszą jęczmienną lub ziemniakami.",
+      "textUk": "Подавайте гарячим з гречаною чи перловою кашею або картоплею."
+    }
+  ],
+  "imageUrl": ""
+}

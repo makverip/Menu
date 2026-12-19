@@ -1,0 +1,220 @@
+{
+  "id": "rec_it_panna_cotta",
+  "schema": 2,
+  "titlePl": "Panna cotta",
+  "titleUk": "Панакота",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "make_ahead",
+    "no_oven",
+    "few_ingredients",
+    "party"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 72,
+  "emoji": "🍮",
+  "ingredients": [
+    {
+      "ingredientId": "gelatin",
+      "namePl": "Żelatyna",
+      "nameUk": "Желатин",
+      "quantity": 7,
+      "unitCode": "g",
+      "notePl": "około 2 łyżeczki",
+      "noteUk": "близько 2 ч. ложок"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30%",
+      "nameUk": "Вершки 30%",
+      "quantity": 400,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 100,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "frozen_strawberries",
+      "namePl": "Truskawki mrożone",
+      "nameUk": "Заморожена полуниця",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "sauce",
+      "optional": true
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 20,
+      "unitCode": "g",
+      "section": "sauce",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "gelatin"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 600,
+        "labelPl": "Żelatyna",
+        "labelUk": "Желатин"
+      },
+      "textPl": "Namocz {i:gelatin|żelatynę} w {q:50 ml} zimnej wody.",
+      "textUk": "Замочіть {i:gelatin|желатин} у {q:50 ml} холодної води."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "cream_30"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Śmietanka",
+        "labelUk": "Вершки"
+      },
+      "textPl": "Podgrzej w rondlu {i:cream_30|śmietankę} z {i:milk|mlekiem}, {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym}, aż cukier się rozpuści. Nie dopuść do wrzenia.",
+      "textUk": "Підігрійте в каструлі {i:cream_30|вершки} з {i:milk|молоком}, {i:sugar|цукром} та {i:vanilla_sugar|ванільним цукром}, поки цукор не розчиниться. Не доводьте до кипіння.",
+      "cuePl": "nad powierzchnią unosi się para, a na brzegach są małe bąbelki",
+      "cueUk": "над поверхнею піднімається пара, а по краях дрібні бульбашки"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Zdejmij rondel z ognia, wmieszaj napęczniałą żelatynę i mieszaj, aż całkiem się rozpuści.",
+      "textUk": "Зніміть каструлю з вогню, вмішайте набряклий желатин і помішуйте, поки він повністю не розчиниться."
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Przestudzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Odstaw masę, od czasu do czasu mieszając, żeby lekko przestygła.",
+      "textUk": "Залиште масу трохи охолонути, час від часу помішуючи."
+    },
+    {
+      "id": "s5",
+      "action": "pour",
+      "uses": [],
+      "textPl": "Rozlej masę do czterech szklanek lub kokilek.",
+      "textUk": "Розлийте масу в чотири склянки чи форми."
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 14400,
+        "maxSec": 21600,
+        "labelPl": "Panna cotta",
+        "labelUk": "Панакота"
+      },
+      "textPl": "Wstaw szklanki do lodówki, aż panna cotta się zetnie.",
+      "textUk": "Поставте склянки в холодильник, поки панакота не застигне.",
+      "cuePl": "krem jest ścięty i lekko drży po potrząśnięciu",
+      "cueUk": "крем застиг і ледь тремтить, якщо трохи струсити"
+    },
+    {
+      "id": "s7",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "frozen_strawberries"
+        },
+        {
+          "key": "powdered_sugar"
+        }
+      ],
+      "textPl": "Rozmroź {i:frozen_strawberries|truskawki} i zmiksuj z {i:powdered_sugar|cukrem pudrem} na gładki sos.",
+      "textUk": "Розморозьте {i:frozen_strawberries|полуницю} і перебийте блендером з {i:powdered_sugar|цукровою пудрою} до гладкого соусу."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Polej schłodzoną pannę cottę sosem truskawkowym tuż przed podaniem.",
+      "textUk": "Полийте охолоджену панакоту полуничним соусом безпосередньо перед подачею."
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Panna cotta musi stężeć w lodówce kilka godzin: zrób ją z wyprzedzeniem.",
+      "textUk": "Панакота має застигати в холодильнику кілька годин: приготуйте її заздалегідь.",
+      "minutesBefore": 360
+    }
+  ],
+  "imageUrl": ""
+}

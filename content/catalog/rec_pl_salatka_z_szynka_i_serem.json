@@ -1,0 +1,177 @@
+{
+  "id": "rec_pl_salatka_z_szynka_i_serem",
+  "schema": 2,
+  "titlePl": "Sałatka z szynką i serem",
+  "titleUk": "Салат з шинкою і сиром",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "party"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 75,
+  "emoji": "🥗",
+  "ingredients": [
+    {
+      "ingredientId": "pork_ham_cooked",
+      "namePl": "Szynka gotowana",
+      "nameUk": "Варена шинка",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Твердий сир",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "pickles",
+      "namePl": "Ogórki kiszone",
+      "nameUk": "Квашені огірки",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "corn",
+      "namePl": "Kukurydza z puszki",
+      "nameUk": "Кукурудза консервована",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 60,
+      "unitCode": "g",
+      "notePl": "4 łyżki",
+      "noteUk": "4 ст. ложки"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Ugotuj {i:eggs|jajka} na twardo.",
+      "textUk": "Зваріть {i:eggs|яйця} круто."
+    },
+    {
+      "id": "s2",
+      "action": "dice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "pork_ham_cooked"
+        },
+        {
+          "key": "hard_cheese"
+        },
+        {
+          "key": "pickles"
+        }
+      ],
+      "textPl": "Pokrój w kostkę {i:pork_ham_cooked|szynkę}, {i:hard_cheese|ser żółty} i {i:pickles|ogórki kiszone} i przełóż do miski.",
+      "textUk": "Наріжте кубиками {i:pork_ham_cooked|шинку}, {i:hard_cheese|твердий сир} та {i:pickles|квашені огірки} й перекладіть у миску."
+    },
+    {
+      "id": "s3",
+      "action": "cool",
+      "after": [
+        "s1"
+      ],
+      "uses": [],
+      "textPl": "Ostudź jajka pod zimną wodą, obierz, pokrój w kostkę i dodaj do miski.",
+      "textUk": "Остудіть яйця під холодною водою, очистіть, наріжте кубиками й додайте до миски."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "corn"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dodaj odsączoną {i:corn|kukurydzę}, {i:mayo|majonez} i przeciśnięty przez praskę {i:garlic|czosnek}, dopraw {i:black_pepper|pieprzem} i wymieszaj.",
+      "textUk": "Додайте {i:corn|кукурудзу} без рідини, {i:mayo|майонез} і видавлений через прес {i:garlic|часник}, приправте {i:black_pepper|перцем} та перемішайте."
+    },
+    {
+      "id": "s5",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Odstaw sałatkę do lodówki, żeby smaki się połączyły.",
+      "textUk": "Поставте салат у холодильник, щоб смаки поєдналися."
+    }
+  ],
+  "imageUrl": ""
+}

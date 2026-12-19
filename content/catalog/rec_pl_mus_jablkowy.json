@@ -1,0 +1,131 @@
+{
+  "id": "rec_pl_mus_jablkowy",
+  "schema": 2,
+  "titlePl": "Mus jabłkowy",
+  "titleUk": "Яблучне пюре",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack",
+    "second_breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "budget",
+    "kids",
+    "few_ingredients"
+  ],
+  "seasonMonths": [
+    9,
+    10
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 6,
+  "popularity": 82,
+  "emoji": "🍏",
+  "ingredients": [
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłka",
+      "nameUk": "Яблука",
+      "quantity": 6,
+      "unitCode": "pcs",
+      "notePl": "około 1 kg, najlepiej kwaskowate",
+      "noteUk": "близько 1 кг, найкраще кислуваті"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 30,
+      "unitCode": "g",
+      "optional": true,
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 1.5,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "pół łyżeczki",
+      "noteUk": "пів ч. ложки"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "apples"
+        }
+      ],
+      "textPl": "Obierz {i:apples|jabłka}, usuń gniazda nasienne i pokrój na małe kawałki.",
+      "textUk": "Очистіть {i:apples|яблука}, видаліть серцевини й наріжте невеликими шматочками."
+    },
+    {
+      "id": "s2",
+      "action": "stew",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Jabłka",
+        "labelUk": "Яблука"
+      },
+      "textPl": "Wrzuć jabłka do garnka z {q:50 ml} wody, dodaj {i:sugar|cukier} i {i:cinnamon|cynamon}. Duś pod przykryciem, od czasu do czasu mieszając.",
+      "textUk": "Покладіть яблука в каструлю з {q:50 ml} води, додайте {i:sugar|цукор} і {i:cinnamon|корицю}. Тушкуйте під кришкою, час від часу помішуючи.",
+      "cuePl": "jabłka są miękkie i same się rozpadają",
+      "cueUk": "яблука м'які й самі розпадаються"
+    },
+    {
+      "id": "s3",
+      "action": "mash",
+      "tools": [
+        "pot",
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Zdejmij garnek z ognia, wyciśnij sok z {i:lemon|cytryny} i rozgnieć jabłka tłuczkiem na gładko albo zblenduj.",
+      "textUk": "Зніміть каструлю з вогню, вичавіть сік з {i:lemon|лимона} й розімніть яблука товкачем до гладкості або перебийте блендером."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Przełóż mus do miseczek lub słoiczków, ostudź i podawaj ciepły albo schłodzony. Zamknięty w słoiku trzymaj w lodówce.",
+      "textUk": "Перекладіть пюре в піали чи баночки, остудіть і подавайте теплим або охолодженим. Закрите в банці зберігайте в холодильнику."
+    }
+  ],
+  "imageUrl": ""
+}

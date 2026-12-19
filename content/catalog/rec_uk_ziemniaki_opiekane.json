@@ -1,0 +1,171 @@
+{
+  "schema": 2,
+  "id": "rec_uk_ziemniaki_opiekane",
+  "titlePl": "Ziemniaki smażone z cebulą",
+  "titleUk": "Смажена картопля з цибулею",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "budget",
+    "leftovers",
+    "few_ingredients"
+  ],
+  "timeMinutes": 45,
+  "activeMinutes": 35,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 82,
+  "emoji": "🥔",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 60,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        }
+      ],
+      "textPl": "Obierz {i:potatoes|ziemniaki}, pokrój w plasterki grubości około 5 mm i osusz ręcznikiem papierowym.",
+      "textUk": "Очистіть {i:potatoes|картоплю}, наріжте кружальцями завтовшки близько 5 мм і обсушіть паперовим рушником."
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Pokrój {i:onion|cebulę} w półplasterki.",
+      "textUk": "Наріжте {i:onion|цибулю} півкільцями."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "tools": [
+        "pan"
+      ],
+      "heat": "high",
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Pierwsza strona",
+        "labelUk": "Перший бік"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na dużej patelni, wyłóż ziemniaki i smaż na mocnym ogniu, nie mieszając.",
+      "textUk": "Розігрійте {i:oil|олію} на великій сковороді, викладіть картоплю й смажте на сильному вогні, не перемішуючи.",
+      "cuePl": "spód ziemniaków jest złoty",
+      "cueUk": "низ картоплі золотистий"
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "tools": [
+        "pan"
+      ],
+      "heat": "medium",
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Smażenie",
+        "labelUk": "Смаження"
+      },
+      "textPl": "Wymieszaj ziemniaki, dodaj cebulę i {i:salt|sól}, zmniejsz ogień i smaż, od czasu do czasu mieszając.",
+      "textUk": "Перемішайте картоплю, додайте цибулю та {i:salt|сіль}, зменште вогонь і смажте, час від часу помішуючи.",
+      "cuePl": "ziemniaki są miękkie w środku i rumiane",
+      "cueUk": "картопля всередині м'яка, зверху рум'яна"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Dopraw {i:black_pepper|pieprzem}, posyp posiekanym {i:herbs|koperkiem} i podawaj od razu.",
+      "textUk": "Приправте {i:black_pepper|перцем}, посипте нарізаним {i:herbs|кропом} і одразу подавайте."
+    }
+  ],
+  "imageUrl": ""
+}

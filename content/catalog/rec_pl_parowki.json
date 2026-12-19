@@ -1,0 +1,116 @@
+{
+  "id": "rec_pl_parowki",
+  "schema": 2,
+  "titlePl": "Parówki",
+  "titleUk": "Сосиски відварні",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "kids",
+    "budget",
+    "no_oven"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 95,
+  "emoji": "🌭",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "frankfurters_thin",
+      "namePl": "Parówki cienkie",
+      "nameUk": "Тонкі сосиски",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "ketchup",
+      "namePl": "Ketchup",
+      "nameUk": "Кетчуп",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 2,
+      "unitCode": "slice",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "textPl": "Zagotuj w garnku {q:1000 ml} wody.",
+      "textUk": "Доведіть до кипіння в каструлі {q:1000 ml} води."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1"
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Parówki",
+        "labelUk": "Сосиски"
+      },
+      "cuePl": "parówki są gorące w środku i lekko nabrzmiałe",
+      "cueUk": "сосиски гарячі всередині й трохи набубнявіли",
+      "uses": [
+        {
+          "key": "frankfurters_thin"
+        }
+      ],
+      "textPl": "Wrzuć {i:frankfurters_thin|parówki} do wrzącej wody, zmniejsz ogień do najmniejszego i podgrzewaj bez gwałtownego wrzenia, żeby skórka nie pękła.",
+      "textUk": "Опустіть {i:frankfurters_thin|сосиски} в окріп, зменште вогонь до найменшого й прогрівайте без бурхливого кипіння, щоб оболонка не луснула."
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "ketchup"
+        },
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Wyjmij parówki z wody i podawaj z {i:mustard|musztardą}, {i:ketchup|ketchupem} i {i:bread|chlebem}.",
+      "textUk": "Дістаньте сосиски з води й подавайте з {i:mustard|гірчицею}, {i:ketchup|кетчупом} та {i:bread|хлібом}."
+    }
+  ]
+}

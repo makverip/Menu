@@ -1,0 +1,212 @@
+{
+  "id": "rec_hc_frytki",
+  "schema": 2,
+  "titlePl": "Frytki domowe",
+  "titleUk": "Домашня картопля фрі",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "air_fryer",
+    "oven",
+    "kids"
+  ],
+  "timeMinutes": 85,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 93,
+  "emoji": "🍟",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 800,
+      "unitCode": "g",
+      "notePl": "najlepiej mączyste",
+      "noteUk": "краще крохмалисті"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 3,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "potatoes",
+          "part": 0.34
+        }
+      ],
+      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój je w słupki o grubości około 1 cm.",
+      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте брусочками завтовшки близько 1 см."
+    },
+    {
+      "id": "s2",
+      "action": "soak",
+      "after": [
+        "s1"
+      ],
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Moczenie",
+        "labelUk": "Замочування"
+      },
+      "uses": [],
+      "textPl": "Zalej słupki zimną wodą i odstaw, żeby wypłukać skrobię.",
+      "textUk": "Залийте брусочки холодною водою й залиште, щоб вимився крохмаль."
+    },
+    {
+      "id": "s3",
+      "action": "drain",
+      "after": [
+        "s2"
+      ],
+      "tools": [
+        "sieve"
+      ],
+      "cuePl": "słupki są zupełnie suche",
+      "cueUk": "брусочки зовсім сухі",
+      "uses": [
+        {
+          "key": "potatoes",
+          "part": 0.33
+        }
+      ],
+      "textPl": "Odcedź {i:potatoes|ziemniaki} i dokładnie osusz je ręcznikiem papierowym.",
+      "textUk": "Відкиньте {i:potatoes|картоплю} на друшляк і ретельно обсушіть паперовим рушником."
+    },
+    {
+      "id": "s4",
+      "action": "coat",
+      "after": [
+        "s3"
+      ],
+      "tools": [
+        "bowl",
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "potatoes",
+          "part": 0.33
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "paprika_sweet"
+        }
+      ],
+      "textPl": "Wymieszaj {i:potatoes|ziemniaki} w misce z {i:oil|olejem} i {i:paprika_sweet|papryką}, a potem rozłóż w jednej warstwie na blasze wyłożonej papierem do pieczenia.",
+      "textUk": "Перемішайте {i:potatoes|картоплю} в мисці з {i:oil|олією} та {i:paprika_sweet|паприкою}, а потім розкладіть в один шар на деку, вистеленому пергаментом."
+    },
+    {
+      "id": "s5",
+      "action": "bake",
+      "after": [
+        "s4"
+      ],
+      "tools": [
+        "oven",
+        "baking_tray",
+        "air_fryer"
+      ],
+      "oven": {
+        "celsius": 210,
+        "mode": "fan",
+        "preheat": true
+      },
+      "timer": {
+        "minSec": 900,
+        "maxSec": 900,
+        "labelPl": "Pieczenie",
+        "labelUk": "Запікання"
+      },
+      "uses": [],
+      "textPl": "Wstaw blachę do piekarnika. W air fryerze piecz frytki w koszu w temperaturze 190 °C.",
+      "textUk": "Поставте деко в духовку. В аерогрилі смажте картоплю в кошику за температури 190 °C."
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "after": [
+        "s5"
+      ],
+      "tools": [
+        "oven",
+        "baking_tray",
+        "air_fryer"
+      ],
+      "oven": {
+        "celsius": 210,
+        "mode": "fan",
+        "preheat": false
+      },
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Dopiekanie",
+        "labelUk": "Допікання"
+      },
+      "cuePl": "frytki są złote i chrupiące",
+      "cueUk": "картопля золотиста й хрумка",
+      "uses": [],
+      "textPl": "Obróć frytki na drugą stronę i piecz dalej.",
+      "textUk": "Переверніть картоплю на другий бік і запікайте далі."
+    },
+    {
+      "id": "s7",
+      "action": "season",
+      "after": [
+        "s6"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wyjmij frytki, od razu posól je i podawaj gorące.",
+      "textUk": "Дістаньте картоплю, одразу посоліть і подавайте гарячою."
+    }
+  ]
+}

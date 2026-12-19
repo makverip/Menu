@@ -1,0 +1,209 @@
+{
+  "id": "rec_uk_pechinkovi_oladky",
+  "schema": 2,
+  "titlePl": "Placki z wątróbki",
+  "titleUk": "Печінкові оладки",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "budget",
+    "no_oven"
+  ],
+  "timeMinutes": 45,
+  "activeMinutes": 30,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 78,
+  "emoji": "🥞",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_liver",
+      "namePl": "Wątróbka drobiowa",
+      "nameUk": "Куряча печінка",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 50,
+      "unitCode": "g",
+      "notePl": "około 3 łyżki",
+      "noteUk": "близько 3 столових ложок"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 60,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 100,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "uses": [
+        {
+          "key": "chicken_liver"
+        }
+      ],
+      "textPl": "Oczyść {i:chicken_liver|wątróbkę} z błonek i żyłek, opłucz i osusz ręcznikiem papierowym.",
+      "textUk": "Очистіть {i:chicken_liver|печінку} від плівок і жилок, промийте й обсушіть паперовим рушником."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę} i pokrój na ćwiartki, a {i:carrot|marchew} zetrzyj na drobnych oczkach tarki.",
+      "textUk": "Очистіть {i:onion|цибулю} й розріжте на чвертинки, а {i:carrot|моркву} натріть на дрібній тертці."
+    },
+    {
+      "id": "s3",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [],
+      "textPl": "Zblenduj wątróbkę z cebulą na gładką masę.",
+      "textUk": "Перебийте печінку з цибулею блендером до однорідної маси."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Przelej masę do miski, dodaj startą marchew, {i:eggs|jajko}, {i:flour|mąkę}, {i:salt|sól} i {i:black_pepper|pieprz}. Dokładnie wymieszaj.",
+      "textUk": "Перелийте масу в миску, додайте натерту моркву, {i:eggs|яйце}, {i:flour|борошно}, {i:salt|сіль} та {i:black_pepper|перець}. Ретельно перемішайте."
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Masa",
+        "labelUk": "Маса"
+      },
+      "textPl": "Odstaw masę, aby mąka napęczniała, a ciasto zgęstniało.",
+      "textUk": "Залиште масу, щоб борошно набрякло, а тісто загусло."
+    },
+    {
+      "id": "s6",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s5"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Jedna porcja",
+        "labelUk": "Одна порція"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i smaż placki, nakładając ciasto łyżką. Smaż z obu stron na średnim ogniu.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й смажте оладки, викладаючи тісто ложкою. Смажте з обох боків на середньому вогні.",
+      "cuePl": "placki są rumiane z obu stron, a w środku nie ma surowej masy",
+      "cueUk": "оладки рум'яні з обох боків, а всередині немає сирої маси"
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Podawaj gorące ze {i:sour_cream|śmietaną}, puree ziemniaczanym lub kaszą gryczaną.",
+      "textUk": "Подавайте гарячими зі {i:sour_cream|сметаною}, картопляним пюре або гречкою."
+    }
+  ],
+  "imageUrl": ""
+}

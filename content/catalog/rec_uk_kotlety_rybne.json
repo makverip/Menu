@@ -1,0 +1,243 @@
+{
+  "id": "rec_uk_kotlety_rybne",
+  "schema": 2,
+  "titlePl": "Kotlety rybne",
+  "titleUk": "Рибні котлети",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "freezer_friendly",
+    "kids",
+    "no_oven"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 91,
+  "emoji": "🐟",
+  "prepAhead": [
+    {
+      "textPl": "Jeśli filet jest mrożony, rozmroź go w lodówce.",
+      "textUk": "Якщо філе заморожене, розморозьте його в холодильнику.",
+      "minutesBefore": 480
+    }
+  ],
+  "ingredients": [
+    {
+      "ingredientId": "pollock_fillet",
+      "namePl": "Filet z mintaja",
+      "nameUk": "Філе минтаю",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "rolls",
+      "namePl": "Czerstwa bułka",
+      "nameUk": "Черства булочка",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 80,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 70,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Bułka",
+        "labelUk": "Булочка"
+      },
+      "uses": [
+        {
+          "key": "rolls"
+        },
+        {
+          "key": "milk"
+        }
+      ],
+      "textPl": "Pokrój {i:rolls|bułkę} na kawałki, zalej {i:milk|mlekiem} i odstaw, aż napęcznieje.",
+      "textUk": "Наріжте {i:rolls|булочку} шматочками, залийте {i:milk|молоком} і залиште, щоб розмокла."
+    },
+    {
+      "id": "s2",
+      "action": "blend",
+      "tools": [
+        "blender",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pollock_fillet"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Pokrój {i:pollock_fillet|filet} i obraną {i:onion|cebulę} na kawałki i zmiksuj krótko w blenderze na grubą masę. Nie rób z niej papki.",
+      "textUk": "Наріжте {i:pollock_fillet|філе} та очищену {i:onion|цибулю} шматками й коротко подрібніть блендером до крупної маси. Не робіть з неї пюре."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Przełóż masę do miski, dodaj odciśniętą bułkę, {i:eggs|jajko}, posiekany {i:herbs|koperek}, {i:salt|sól} i {i:black_pepper|pieprz} i dokładnie wymieszaj.",
+      "textUk": "Перекладіть масу в миску, додайте відтиснуту булочку, {i:eggs|яйце}, посічений {i:herbs|кріп}, {i:salt|сіль} та {i:black_pepper|перець} і ретельно перемішайте."
+    },
+    {
+      "id": "s4",
+      "action": "shape",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "textPl": "Zwilżonymi dłońmi formuj z masy 8 owalnych kotletów o grubości około 2 cm i obtaczaj je w {i:breadcrumbs|bułce tartej}.",
+      "textUk": "Змоченими водою руками формуйте з маси 8 овальних котлет завтовшки близько 2 см і обваляйте їх у {i:breadcrumbs|панірувальних сухарях}."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "cuePl": "kotlet jest złocisty i nie rozpada się przy obracaniu",
+      "cueUk": "котлета золотиста й не розпадається під час перевертання",
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i smaż kotlety na średnim ogniu, aż zrumienią się z obu stron.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й смажте котлети на середньому вогні, доки вони не підрум'яняться з обох боків."
+    },
+    {
+      "id": "s6",
+      "action": "fry",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s5"
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Dosmażanie",
+        "labelUk": "Допікання"
+      },
+      "cuePl": "środek jest biały i jędrny",
+      "cueUk": "середина біла й пружна",
+      "uses": [],
+      "textPl": "Zmniejsz ogień, przykryj patelnię i dosmażaj kotlety do końca.",
+      "textUk": "Зменште вогонь, накрийте сковороду кришкою й доведіть котлети до готовності."
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj gorące z puree ziemniaczanym lub ryżem i surówką z kapusty.",
+      "textUk": "Подавайте гарячими з картопляним пюре чи рисом та салатом з капусти."
+    }
+  ],
+  "imageUrl": ""
+}

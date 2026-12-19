@@ -1,0 +1,222 @@
+{
+  "id": "rec_uk_grechka_z_hrybamy",
+  "schema": 2,
+  "titlePl": "Kasza gryczana z pieczarkami i cebulą",
+  "titleUk": "Гречка з грибами та цибулею",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "budget",
+    "quick",
+    "no_oven"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 87,
+  "emoji": "🍄",
+  "ingredients": [
+    {
+      "ingredientId": "buckwheat",
+      "namePl": "Kasza gryczana",
+      "nameUk": "Гречка",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 40,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki lub koperek",
+      "nameUk": "Петрушка або кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "mushrooms"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Pokrój {i:mushrooms|pieczarki} w plasterki, a {i:onion|cebulę} w drobną kostkę.",
+      "textUk": "Наріжте {i:mushrooms|печериці} пластинками, а {i:onion|цибулю} дрібними кубиками."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "buckwheat"
+        },
+        {
+          "key": "salt",
+          "part": 0.4
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1080,
+        "labelPl": "Kasza",
+        "labelUk": "Гречка"
+      },
+      "textPl": "Przepłucz {i:buckwheat|kaszę}, wsyp ją do {q:500 ml} wrzącej wody z {i:salt|solą}, przykryj i gotuj na małym ogniu, aż wchłonie wodę.",
+      "textUk": "Промийте {i:buckwheat|гречку}, всипте в {q:500 ml} киплячої води з {i:salt|сіллю}, накрийте кришкою й варіть на малому вогні, доки не вбереться вода.",
+      "cuePl": "woda jest wchłonięta, a kasza sypka",
+      "cueUk": "вода увібралася, а крупа розсипчаста"
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Rozgrzej na patelni {i:oil|olej} i zeszklij cebulę.",
+      "textUk": "Розігрійте на сковороді {i:oil|олію} й пасеруйте цибулю до прозорості.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "salt",
+          "part": 0.6
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 720,
+        "labelPl": "Pieczarki",
+        "labelUk": "Печериці"
+      },
+      "textPl": "Dodaj pieczarki, {i:salt|sól} i {i:black_pepper|pieprz} i smaż, od czasu do czasu mieszając, aż odparuje woda i pieczarki się zrumienią.",
+      "textUk": "Додайте печериці, {i:salt|сіль} та {i:black_pepper|перець} і смажте, час від часу помішуючи, доки не википить рідина й печериці не підрум'яняться.",
+      "cuePl": "woda odparowała, a pieczarki są rumiane",
+      "cueUk": "рідина википіла, а печериці рум'яні"
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s2",
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Настоювання"
+      },
+      "textPl": "Wymieszaj ugotowaną kaszę z pieczarkami i cebulą, dodaj {i:butter|masło}, przykryj i odstaw, żeby smaki się połączyły.",
+      "textUk": "Змішайте зварену гречку з печерицями та цибулею, додайте {i:butter|масло}, накрийте кришкою й залиште, щоб смаки поєдналися."
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Posyp {i:herbs|natką pietruszki} i podawaj na ciepło.",
+      "textUk": "Посипте {i:herbs|петрушкою} й подавайте теплою."
+    }
+  ],
+  "imageUrl": ""
+}

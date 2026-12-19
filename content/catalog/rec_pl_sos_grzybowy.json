@@ -1,0 +1,262 @@
+{
+  "schema": 2,
+  "id": "rec_pl_sos_grzybowy",
+  "titlePl": "Sos grzybowy",
+  "titleUk": "Грибна підлива",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "budget"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 98,
+  "emoji": "🍄",
+  "ingredients": [
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dried_forest_mushrooms",
+      "namePl": "Grzyby suszone",
+      "nameUk": "Сушені гриби",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "dla mocniejszego smaku",
+      "noteUk": "для насиченішого смаку"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki lub koperek",
+      "nameUk": "Петрушка або кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "dried_forest_mushrooms"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Suszone grzyby",
+        "labelUk": "Сушені гриби"
+      },
+      "textPl": "Zalej {i:dried_forest_mushrooms|suszone grzyby} {q:200 ml} wrzątku i odstaw do namoczenia.",
+      "textUk": "Залийте {i:dried_forest_mushrooms|сушені гриби} {q:200 ml} окропу й залиште розмокати."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "mushrooms"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Pokrój {i:mushrooms|pieczarki} w cienkie plasterki, a {i:onion|cebulę} posiekaj drobno.",
+      "textUk": "Наріжте {i:mushrooms|печериці} тонкими скибочками, а {i:onion|цибулю} дрібно порубайте."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "tools": [
+        "pan"
+      ],
+      "heat": "medium",
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Na patelni roztop {i:butter|masło} i zeszklij na nim cebulę.",
+      "textUk": "На сковороді розтопіть {i:butter|масло} й пасеруйте на ньому цибулю.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "tools": [
+        "pan"
+      ],
+      "heat": "medium",
+      "uses": [],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 720,
+        "labelPl": "Pieczarki",
+        "labelUk": "Печериці"
+      },
+      "textPl": "Dodaj pieczarki i smaż, mieszając, aż odparuje woda.",
+      "textUk": "Додайте печериці й смажте, помішуючи, доки не википить вода.",
+      "cuePl": "pieczarki są rumiane i nie ma już płynu",
+      "cueUk": "печериці рум'яні, рідини вже немає"
+    },
+    {
+      "id": "s5",
+      "action": "saute",
+      "tools": [
+        "pan"
+      ],
+      "heat": "low",
+      "uses": [
+        {
+          "key": "flour"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 90,
+        "labelPl": "Mąka",
+        "labelUk": "Борошно"
+      },
+      "textPl": "Posyp {i:flour|mąką} i smaż, ciągle mieszając.",
+      "textUk": "Посипте {i:flour|борошном} і смажте, постійно помішуючи."
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "tools": [
+        "pan"
+      ],
+      "heat": "low",
+      "after": [
+        "s1",
+        "s5"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Sos",
+        "labelUk": "Підлива"
+      },
+      "textPl": "Wlej {q:350 ml} płynu: wodę po namaczaniu grzybów (bez osadu z dna) uzupełnioną zwykłą wodą. Dodaj drobno pokrojone namoczone grzyby i gotuj, mieszając.",
+      "textUk": "Влийте {q:350 ml} рідини: воду після замочування грибів (без осаду з дна), доповнену звичайною водою. Додайте дрібно нарізані розмоклі гриби й варіть, помішуючи.",
+      "cuePl": "sos jest gęsty jak płynna śmietana",
+      "cueUk": "підлива густа, як рідка сметана"
+    },
+    {
+      "id": "s7",
+      "action": "mix",
+      "tools": [
+        "pan"
+      ],
+      "heat": "low",
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 240,
+        "labelPl": "Śmietana",
+        "labelUk": "Сметана"
+      },
+      "textPl": "Wymieszaj {i:sour_cream|śmietanę} z kilkoma łyżkami gorącego sosu, wlej do patelni, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}. Podgrzewaj, nie doprowadzając do wrzenia.",
+      "textUk": "Змішайте {i:sour_cream|сметану} з кількома ложками гарячої підливи, влийте у сковороду, приправте {i:salt|сіллю} та {i:black_pepper|перцем}. Прогрівайте, не доводячи до кипіння."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Posyp posiekaną {i:herbs|zieleniną} i podawaj z ziemniakami, kluskami lub kaszą.",
+      "textUk": "Посипте нарізаною {i:herbs|зеленню} й подавайте з картоплею, галушками чи кашею."
+    }
+  ],
+  "imageUrl": ""
+}

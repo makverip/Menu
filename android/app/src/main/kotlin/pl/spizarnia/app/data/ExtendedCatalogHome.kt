@@ -36,6 +36,21 @@ object ExtendedCatalogHome {
       AisleCategory.VEG_FRUIT, UnitCode.PCS, 5.0, referencePackPricePln = 3.99
     ),
     CanonicalIngredient(
+      "sorrel", "Szczaw", "Щавель",
+      listOf("szczaw świeży", "liście szczawiu", "щавель свіжий"),
+      AisleCategory.VEG_FRUIT, UnitCode.GRAM, 100.0, referencePackPricePln = 3.99
+    ),
+    CanonicalIngredient(
+      "beet_greens", "Botwina", "Бурячиння",
+      listOf("botwinka", "młode buraki z liśćmi", "бадилля буряка", "молодий буряк з бадиллям"),
+      AisleCategory.VEG_FRUIT, UnitCode.GRAM, 500.0, referencePackPricePln = 4.99
+    ),
+    CanonicalIngredient(
+      "chinese_cabbage", "Kapusta pekińska", "Пекінська капуста",
+      listOf("kapusta pekińska", "pekinka", "kapusta chińska", "пекінка"),
+      AisleCategory.VEG_FRUIT, UnitCode.GRAM, 1000.0, referencePackPricePln = 4.99
+    ),
+    CanonicalIngredient(
       "leek_vegetable", "Por", "Порей",
       listOf("por warzywny pęczek", "цибуля-порей"),
       AisleCategory.VEG_FRUIT, UnitCode.PCS, 2.0, referencePackPricePln = 4.49
@@ -260,6 +275,11 @@ object ExtendedCatalogHome {
       "muesli_bar", "Baton musli", "Мюслі батончик",
       listOf("baton zbożowy musli", "мюслі батончик"),
       AisleCategory.SWEETS_SNACKS, UnitCode.GRAM, 35.0, referencePackPricePln = 2.99
+    ),
+    CanonicalIngredient(
+      "lady_fingers", "Biszkopty", "Печиво савоярді",
+      listOf("biszkopty podłużne", "savoiardi", "савоярді", "бісквітне печиво"),
+      AisleCategory.SWEETS_SNACKS, UnitCode.GRAM, 200.0, referencePackPricePln = 5.99
     ),
     CanonicalIngredient(
       "chocolate_wafers", "Wafelki w czekoladzie", "Вафлі в шоколаді",

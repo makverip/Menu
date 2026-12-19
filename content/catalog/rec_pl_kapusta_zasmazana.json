@@ -1,0 +1,256 @@
+{
+  "schema": 2,
+  "id": "rec_pl_kapusta_zasmazana",
+  "titlePl": "Kapusta zasmażana",
+  "titleUk": "Тушкована квашена капуста",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "budget",
+    "make_ahead"
+  ],
+  "timeMinutes": 80,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 88,
+  "emoji": "🥬",
+  "ingredients": [
+    {
+      "ingredientId": "sauerkraut",
+      "namePl": "Kapusta kiszona",
+      "nameUk": "Квашена капуста",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "raw_bacon",
+      "namePl": "Boczek wędzony",
+      "nameUk": "Копчена грудинка",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "około 3 ziarna",
+      "noteUk": "близько 3 горошин"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "sauerkraut"
+        }
+      ],
+      "textPl": "Odciśnij {i:sauerkraut|kapustę} z nadmiaru zalewy i pokrój na krótsze kawałki. Jeśli jest bardzo kwaśna, wcześniej przepłucz ją wodą.",
+      "textUk": "Відіжміть {i:sauerkraut|капусту} від зайвого розсолу й наріжте коротшими шматочками. Якщо вона дуже кисла, попередньо сполосніть її водою."
+    },
+    {
+      "id": "s2",
+      "action": "stew",
+      "tools": [
+        "pot"
+      ],
+      "heat": "low",
+      "background": true,
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        }
+      ],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 3000,
+        "labelPl": "Kapusta",
+        "labelUk": "Капуста"
+      },
+      "textPl": "Włóż kapustę do garnka, dodaj {i:bay_leaf|liście laurowe}, {i:allspice|ziele angielskie} i {q:200 ml} wody. Przykryj i duś na małym ogniu.",
+      "textUk": "Покладіть капусту в каструлю, додайте {i:bay_leaf|лавровий лист}, {i:allspice|духмяний перець} і {q:200 ml} води. Накрийте кришкою й тушкуйте на малому вогні.",
+      "cuePl": "kapusta jest miękka",
+      "cueUk": "капуста м'яка"
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "raw_bacon"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Pokrój {i:raw_bacon|boczek} w kostkę, a {i:onion|cebulę} posiekaj drobno.",
+      "textUk": "Наріжте {i:raw_bacon|грудинку} кубиками, а {i:onion|цибулю} дрібно порубайте."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "tools": [
+        "pan"
+      ],
+      "heat": "medium",
+      "after": [
+        "s3"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Boczek",
+        "labelUk": "Грудинка"
+      },
+      "textPl": "Wytop boczek na suchej patelni, mieszając, aż puści tłuszcz.",
+      "textUk": "Витопіть грудинку на сухій сковороді, помішуючи, доки не витопиться жир.",
+      "cuePl": "boczek jest rumiany, a na patelni jest tłuszcz",
+      "cueUk": "грудинка рум'яна, а на сковороді є жир"
+    },
+    {
+      "id": "s5",
+      "action": "saute",
+      "tools": [
+        "pan"
+      ],
+      "heat": "medium",
+      "uses": [],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Dodaj do boczku cebulę i podsmażaj, od czasu do czasu mieszając.",
+      "textUk": "Додайте до грудинки цибулю й підсмажуйте, час від часу помішуючи.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s6",
+      "action": "saute",
+      "tools": [
+        "pan"
+      ],
+      "heat": "medium",
+      "uses": [
+        {
+          "key": "flour"
+        }
+      ],
+      "timer": {
+        "minSec": 90,
+        "maxSec": 150,
+        "labelPl": "Zasmażka",
+        "labelUk": "Заправка"
+      },
+      "textPl": "Posyp zawartość patelni {i:flour|mąką} i smaż, ciągle mieszając. Powstanie zasmażka, która ma się lekko zarumienić.",
+      "textUk": "Посипте вміст сковороди {i:flour|борошном} і смажте, постійно помішуючи. Так вийде борошняна заправка, яка має злегка підрум'янитися.",
+      "cuePl": "mąka jest lekko złota i pachnie orzechowo",
+      "cueUk": "борошно світло-золотисте й пахне горіхами"
+    },
+    {
+      "id": "s7",
+      "action": "simmer",
+      "tools": [
+        "pot"
+      ],
+      "heat": "low",
+      "after": [
+        "s2",
+        "s6"
+      ],
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 720,
+        "labelPl": "Zagęszczanie",
+        "labelUk": "Загущення"
+      },
+      "textPl": "Wmieszaj zasmażkę do kapusty i dopraw {i:black_pepper|pieprzem} oraz {i:sugar|cukrem}. Gotuj bez przykrycia, często mieszając.",
+      "textUk": "Вмішайте заправку в капусту й приправте {i:black_pepper|перцем} та {i:sugar|цукром}. Тушкуйте без кришки, часто помішуючи.",
+      "cuePl": "kapusta jest gęsta i nie ma w niej luźnego płynu",
+      "cueUk": "капуста густа, без зайвої рідини"
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj gorącą do ziemniaków, kiełbasy lub pieczonego mięsa.",
+      "textUk": "Подавайте гарячою до картоплі, ковбаси чи запеченого м'яса."
+    }
+  ],
+  "imageUrl": ""
+}

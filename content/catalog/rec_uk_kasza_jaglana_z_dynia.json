@@ -1,0 +1,199 @@
+{
+  "id": "rec_uk_kasza_jaglana_z_dynia",
+  "schema": 2,
+  "titlePl": "Kasza jaglana z dynią",
+  "titleUk": "Гарбузова каша з пшоном",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "budget",
+    "multicooker"
+  ],
+  "seasonMonths": [
+    9,
+    10,
+    11
+  ],
+  "timeMinutes": 60,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 3,
+  "popularity": 69,
+  "emoji": "🎃",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "millet_groats",
+      "namePl": "Kasza jaglana",
+      "nameUk": "Пшоняна крупа",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pumpkin",
+      "namePl": "Dynia",
+      "nameUk": "Гарбуз",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 500,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 12,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon mielony",
+      "nameUk": "Мелена кориця",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "millet_groats"
+        }
+      ],
+      "textPl": "Przepłucz {i:millet_groats|kaszę jaglaną} na sitku gorącą wodą, aż woda będzie przejrzysta.",
+      "textUk": "Промийте {i:millet_groats|пшоняну крупу} в друшляку гарячою водою, поки вода не стане прозорою."
+    },
+    {
+      "id": "s2",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pumpkin"
+        }
+      ],
+      "textPl": "Obierz {i:pumpkin|dynię}, usuń pestki i pokrój w kostkę.",
+      "textUk": "Очистіть {i:pumpkin|гарбуз}, видаліть насіння й наріжте кубиками."
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s2"
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Dynia",
+        "labelUk": "Гарбуз"
+      },
+      "cuePl": "kawałki dyni rozpadają się pod widelcem",
+      "cueUk": "шматочки гарбуза розминаються виделкою",
+      "uses": [],
+      "textPl": "Wsyp dynię do garnka, zalej {q:200 ml} wody i duś pod przykryciem, aż zmięknie.",
+      "textUk": "Висипте гарбуз у каструлю, залийте {q:200 ml} води й тушкуйте під кришкою, поки не стане м’яким."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1",
+        "s3"
+      ],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Kasza z dynią",
+        "labelUk": "Каша з гарбузом"
+      },
+      "cuePl": "kasza jest miękka, a masa gęsta i pomarańczowa",
+      "cueUk": "крупа м’яка, а маса густа й помаранчева",
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wlej {i:milk|mleko}, wsyp kaszę, dodaj {i:sugar|cukier} i {i:salt|sól}, zagotuj, a następnie gotuj na małym ogniu pod przykryciem, mieszając; dynię rozgnieć łyżką.",
+      "textUk": "Влийте {i:milk|молоко}, всипте крупу, додайте {i:sugar|цукор} та {i:salt|сіль}, доведіть до кипіння, а потім варіть на малому вогні під кришкою, помішуючи; гарбуз розімніть ложкою."
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "after": [
+        "s4"
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Parowanie",
+        "labelUk": "Дозрівання"
+      },
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "textPl": "Dodaj {i:butter|masło} i {i:cinnamon|cynamon}, przykryj garnek i zostaw kaszę na kilka minut.",
+      "textUk": "Додайте {i:butter|масло} та {i:cinnamon|корицю}, накрийте каструлю й залиште кашу на кілька хвилин."
+    }
+  ]
+}

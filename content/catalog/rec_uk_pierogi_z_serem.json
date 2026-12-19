@@ -1,0 +1,231 @@
+{
+  "id": "rec_uk_pierogi_z_serem",
+  "schema": 2,
+  "titlePl": "Pierogi z serem na słodko",
+  "titleUk": "Вареники з сиром",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "freezer_friendly",
+    "kids"
+  ],
+  "timeMinutes": 100,
+  "activeMinutes": 55,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 85,
+  "emoji": "🥟",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko do ciasta",
+      "nameUk": "Яйце для тіста",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "dough",
+      "key": "egg_dough"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "twarog",
+      "namePl": "Twaróg",
+      "nameUk": "Кисломолочний сир",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko do nadzienia",
+      "nameUk": "Яйце для начинки",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "filling",
+      "key": "egg_filling"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 50,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "to_taste",
+      "notePl": "około 4 łyżek",
+      "noteUk": "близько 4 ст. ложок"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "section": "filling",
+      "optional": true
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 30,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "egg_dough"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Wyrabianie",
+        "labelUk": "Вимішування"
+      },
+      "textPl": "Wymieszaj w misce {i:flour|mąkę} z {i:salt|solą}, dodaj {i:egg_dough|jajko} oraz {q:200 ml} ciepłej wody i wyrabiaj, aż ciasto będzie gładkie i elastyczne.",
+      "textUk": "Змішайте в мисці {i:flour|борошно} з {i:salt|сіллю}, додайте {i:egg_dough|яйце} та {q:200 ml} теплої води й вимішуйте, доки тісто не стане гладким і еластичним.",
+      "cuePl": "ciasto jest gładkie i nie klei się do rąk",
+      "cueUk": "тісто гладке й не липне до рук"
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2700,
+        "labelPl": "Odpoczynek ciasta",
+        "labelUk": "Відпочинок тіста"
+      },
+      "textPl": "Przykryj ciasto ściereczką i odstaw, żeby odpoczęło.",
+      "textUk": "Накрийте тісто рушником і залиште відпочити."
+    },
+    {
+      "id": "s3",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "twarog"
+        },
+        {
+          "key": "egg_filling"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "textPl": "Rozgnieć {i:twarog|twaróg} widelcem z {i:egg_filling|jajkiem}, {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym} na gładką, dość gęstą masę. Zbyt wilgotny twaróg wcześniej odsącz na sicie.",
+      "textUk": "Розімніть {i:twarog|сир} виделкою з {i:egg_filling|яйцем}, {i:sugar|цукром} та {i:vanilla_sugar|ванільним цукром} до однорідної, досить густої маси. Надто вологий сир попередньо відцідіть на ситі."
+    },
+    {
+      "id": "s4",
+      "action": "roll",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Rozwałkuj ciasto na podsypanej mąką stolnicy do grubości około 2 mm i szklanką wykrawaj krążki.",
+      "textUk": "Розкачайте тісто на посипаному борошном столі завтовшки близько 2 мм і склянкою виріжте кружечки."
+    },
+    {
+      "id": "s5",
+      "action": "shape",
+      "after": [
+        "s3",
+        "s4"
+      ],
+      "uses": [],
+      "textPl": "Na każdy krążek nałóż odrobinę nadzienia, złóż na pół i dokładnie zlep brzegi.",
+      "textUk": "На кожен кружечок викладіть трохи начинки, складіть навпіл і щільно защипніть краї."
+    },
+    {
+      "id": "s6",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Pierogi",
+        "labelUk": "Вареники"
+      },
+      "textPl": "Wrzucaj pierogi partiami do wrzącej, osolonej wody ({q:3000 ml}) i gotuj, aż wypłyną, a potem jeszcze chwilę.",
+      "textUk": "Опускайте вареники порціями в киплячу підсолену воду ({q:3000 ml}) і варіть, доки не спливуть, а потім ще трохи.",
+      "cuePl": "pierogi wypłynęły, a ciasto jest miękkie",
+      "cueUk": "вареники сплили, а тісто м'яке"
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Podawaj gorące ze {i:sour_cream|śmietaną} i roztopionym {i:butter|masłem}.",
+      "textUk": "Подавайте гарячими зі {i:sour_cream|сметаною} та розтопленим {i:butter|маслом}."
+    }
+  ],
+  "imageUrl": ""
+}

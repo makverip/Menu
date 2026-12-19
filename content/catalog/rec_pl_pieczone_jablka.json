@@ -1,0 +1,167 @@
+{
+  "id": "rec_pl_pieczone_jablka",
+  "schema": 2,
+  "titlePl": "Pieczone jabłka",
+  "titleUk": "Печені яблука",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "few_ingredients",
+    "budget",
+    "kids"
+  ],
+  "seasonMonths": [
+    9,
+    10,
+    11,
+    12
+  ],
+  "timeMinutes": 60,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 93,
+  "emoji": "🍎",
+  "ingredients": [
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłka",
+      "nameUk": "Яблука",
+      "quantity": 4,
+      "unitCode": "pcs",
+      "notePl": "średnie, kwaskowate",
+      "noteUk": "середні, кислуваті"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "około 1 łyżeczki",
+      "noteUk": "близько 1 ч. ложки"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 40,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "raisins",
+      "namePl": "Rodzynki",
+      "nameUk": "Родзинки",
+      "quantity": 30,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 20,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "apples"
+        }
+      ],
+      "textPl": "Umyj {i:apples|jabłka} i wytnij gniazda nasienne od strony szypułki, nie przebijając dna. Nacięj skórkę dookoła w połowie wysokości, żeby jabłka nie pękły.",
+      "textUk": "Вимийте {i:apples|яблука} і виріжте серцевини з боку плодоніжки, не прорізаючи дна. Надріжте шкірку по колу посередині, щоб яблука не луснули."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "walnuts"
+        },
+        {
+          "key": "raisins"
+        },
+        {
+          "key": "honey"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "textPl": "Posiekaj {i:walnuts|orzechy} i wymieszaj w misce z {i:raisins|rodzynkami}, {i:honey|miodem} i {i:cinnamon|cynamonem}.",
+      "textUk": "Посічіть {i:walnuts|горіхи} і змішайте в мисці з {i:raisins|родзинками}, {i:honey|медом} та {i:cinnamon|корицею}."
+    },
+    {
+      "id": "s3",
+      "action": "assemble",
+      "tools": [
+        "baking_dish"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Ułóż jabłka w naczyniu żaroodpornym, napełnij je farszem i połóż na wierzchu kawałek {i:butter|masła}. Wlej na dno naczynia {q:50 ml} wody.",
+      "textUk": "Поставте яблука у форму для запікання, наповніть їх начинкою й покладіть зверху шматочок {i:butter|масла}. Налийте на дно форми {q:50 ml} води."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2700,
+        "labelPl": "Jabłka",
+        "labelUk": "Яблука"
+      },
+      "textPl": "Piecz jabłka w nagrzanym piekarniku.",
+      "textUk": "Випікайте яблука в розігрітій духовці.",
+      "cuePl": "skórka jest pomarszczona, a miąższ miękki po nakłuciu widelcem",
+      "cueUk": "шкірка зморщилася, а м'якоть м'яка, коли проколоти виделкою"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Odstaw jabłka na chwilę do przestygnięcia, polej sokiem z naczynia i podawaj ciepłe.",
+      "textUk": "Залиште яблука ненадовго остигнути, полийте соком з форми й подавайте теплими."
+    }
+  ],
+  "imageUrl": ""
+}

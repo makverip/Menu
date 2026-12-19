@@ -1,0 +1,153 @@
+{
+  "schema": 2,
+  "id": "rec_pl_surowka_z_czerwonej_kapusty",
+  "titlePl": "Surówka z czerwonej kapusty",
+  "titleUk": "Салат з червоної капусти",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_cook",
+    "quick"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 84,
+  "emoji": "🥗",
+  "ingredients": [
+    {
+      "ingredientId": "red_cabbage",
+      "namePl": "Kapusta czerwona",
+      "nameUk": "Червона капуста",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłko",
+      "nameUk": "Яблуко",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "red_cabbage"
+        }
+      ],
+      "textPl": "Usuń twardy głąb z {i:red_cabbage|kapusty} i poszatkuj ją bardzo cienko.",
+      "textUk": "Видаліть твердий качан із {i:red_cabbage|капусти} й нашаткуйте її дуже тонко."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 240,
+        "labelPl": "Ugniatanie",
+        "labelUk": "Розминання"
+      },
+      "textPl": "Posyp kapustę {i:salt|solą} i ugniataj rękami, aż zmięknie i puści sok.",
+      "textUk": "Посипте капусту {i:salt|сіллю} й розімніть руками, доки вона не стане м'якою та не пустить сік.",
+      "cuePl": "kapusta jest miękka i wilgotna",
+      "cueUk": "капуста м'яка й волога"
+    },
+    {
+      "id": "s3",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "apples"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Zetrzyj {i:apples|jabłko} na tarce o grubych oczkach, dodaj do kapusty z sokiem z {i:lemon|cytryny}, {i:sugar|cukrem} i {i:oil|olejem}, a potem wymieszaj.",
+      "textUk": "Натріть {i:apples|яблуко} на крупній тертці, додайте до капусти разом із соком {i:lemon|лимона}, {i:sugar|цукром} та {i:oil|олією}, а потім перемішайте."
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1800,
+        "labelPl": "Przegryzienie",
+        "labelUk": "Настоювання"
+      },
+      "textPl": "Odstaw surówkę na jakiś czas, żeby smaki się połączyły.",
+      "textUk": "Залиште салат на деякий час, щоб смаки поєдналися."
+    }
+  ],
+  "imageUrl": ""
+}
