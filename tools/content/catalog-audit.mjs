@@ -284,13 +284,25 @@ export function extractIngredientIds(kotlinDir) {
 // Recipe analysis
 // ---------------------------------------------------------------------------------------------
 
+// A duration written as a number ("10 minut", "2–3 godz.") or in words ("godzinę", "pół godziny", "kilka
+// minut", "kwadrans", "na noc", "dobę"; Ukrainian alike). Structured (v2) steps keep their time in `timer`,
+// so their text rarely says it: the count below is about text, the timer checks are about steps.
 const DURATION_RX = new RegExp(
   '(?<![\\p{L}\\d])\\d+(?:[.,]\\d+)?(?:\\s*[–\\-]\\s*\\d+(?:[.,]\\d+)?)?\\s*' +
   '(?:minut\\p{L}*|min|godz\\p{L}*|h|sek\\p{L}*|хвилин\\p{L}*|хв|годин\\p{L}*|год|секунд\\p{L}*|сек)(?!\\p{L})',
   'iu',
 );
+const DURATION_WORDS_RX = new RegExp(
+  '(?<!\\p{L})(?:(?:pół|półtorej|kilka|kilku|kilkanaście|kilkunastu|parę|paru|kilkadziesiąt|пів|півтори|кілька|кількох|декілька|кільканадцять)\\s+' +
+  '(?:minut\\p{L}*|godzin\\p{L}*|хвилин\\p{L}*|годин\\p{L}*)|godzinę|kwadrans\\p{L}*|dob[ęy]|' +
+  '(?:na|przez)\\s+noc|годину|добу|на\\s+ніч|через\\s+ніч)(?!\\p{L})',
+  'iu',
+);
 
-const hasDuration = (text) => DURATION_RX.test(String(text ?? ''));
+const hasDuration = (text) => DURATION_RX.test(String(text ?? '')) || DURATION_WORDS_RX.test(String(text ?? ''));
+
+// Actions that are mostly waiting: such a structured step needs a timer, or the cook has no idea how long.
+const WAIT_ACTIONS = new Set(['bake', 'roast', 'simmer', 'stew', 'rest', 'cool', 'soak', 'marinate', 'freeze', 'proof']);
 
 function textSteps(r, lang) {
   const legacy = r[`steps${lang}`];
@@ -347,7 +359,7 @@ function loadCredits(assetsDir) {
 
 function analyze(entry, ctx) {
   const { r } = entry;
-  const q = { missingImage: '', missingCredit: '', stepRange: '', plUkDiff: '', durationNoTimer: '', unmentioned: [] };
+  const q = { missingImage: '', missingCredit: '', stepRange: '', plUkDiff: '', durationNoTimer: '', waitNoTimer: '', unmentioned: [] };
   const plSteps = textSteps(r, 'Pl');
   const ukSteps = textSteps(r, 'Uk');
   const n = stepCount(r);
@@ -359,6 +371,8 @@ function analyze(entry, ctx) {
   if (structured.length) {
     const bad = structured.filter((s) => !s.timer && (hasDuration(s.textPl) || hasDuration(s.textUk)));
     if (bad.length) q.durationNoTimer = `${bad.length} of ${structured.length} structured step(s) mention a duration without a timer`;
+    const waits = structured.filter((s) => !s.timer && WAIT_ACTIONS.has(s.action));
+    if (waits.length) q.waitNoTimer = waits.map((s) => `${s.id} ${s.action}`).join(', ');
   } else if ([...plSteps, ...ukSteps].some(hasDuration)) {
     q.durationNoTimer = 'no structured steps; text mentions a duration';
   }
@@ -597,6 +611,7 @@ export function buildReport(opts) {
     ['Fewer than 2 or more than 15 steps', (a) => a.q.stepRange, (a) => a.q.stepRange],
     ['PL and UK step counts differ', (a) => a.q.plUkDiff, (a) => a.q.plUkDiff],
     ['Step text mentions a duration but no structured timer', (a) => a.q.durationNoTimer, (a) => a.q.durationNoTimer],
+    ['Waiting step (bake, simmer, rest, cool, soak, marinate…) without a timer', (a) => a.q.waitNoTimer, (a) => a.q.waitNoTimer],
     ['Ingredient not mentioned in any step', (a) => a.q.unmentioned.length, (a) => a.q.unmentioned.join(', ')],
     ['imageUrl / photo file missing', (a) => a.q.missingImage, (a) => a.q.missingImage],
     [credits.exists ? 'Photo credit missing' : 'Photo credit missing (skipped: no CREDITS.json)', (a) => a.q.missingCredit, (a) => a.q.missingCredit],
@@ -611,7 +626,11 @@ export function buildReport(opts) {
   L(`Recipes without structured steps (no \`steps\`): ${noSteps} of ${total}.`, '');
   const durationSteps = all.reduce((n, e) => n + textSteps(e.r, 'Pl').filter(hasDuration).length, 0);
   const allPlSteps = all.reduce((n, e) => n + textSteps(e.r, 'Pl').length, 0);
-  L(`Polish steps that mention a duration: ${durationSteps} of ${allPlSteps}.`, '');
+  const allStructured = all.flatMap((e) => structuredSteps(e.r));
+  const timed = allStructured.filter((s) => s.timer).length;
+  L(`Polish step texts that state a duration in numbers or words: ${durationSteps} of ${allPlSteps}. ` +
+    'Structured steps keep their time in `timer`, not in the text, so a low number here is expected.', '');
+  L(`Structured steps with a timer: ${timed} of ${allStructured.length}.`, '');
   for (const [name, test, fmt] of checks) {
     const bad = analysed.filter(test);
     if (!bad.length) continue;

@@ -129,12 +129,18 @@
     {
       "id": "s3",
       "action": "cool",
-      "after": [
-        "s1"
-      ],
       "uses": [],
       "textPl": "Ostudź jajka pod zimną wodą, obierz, pokrój w kostkę i dodaj do miski.",
-      "textUk": "Остудіть яйця під холодною водою, очистіть, наріжте кубиками й додайте до миски."
+      "textUk": "Остудіть яйця під холодною водою, очистіть, наріжте кубиками й додайте до миски.",
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "after": [
+        "s1"
+      ]
     },
     {
       "id": "s4",

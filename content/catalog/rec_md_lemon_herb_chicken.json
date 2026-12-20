@@ -127,13 +127,7 @@
     },
     {
       "id": "s4",
-      "action": "marinate",
-      "tools": [
-        "bowl"
-      ],
-      "after": [
-        "s2"
-      ],
+      "action": "coat",
       "uses": [
         {
           "key": "oil",
@@ -154,7 +148,13 @@
         }
       ],
       "textPl": "Wymieszaj resztę {i:oil|oliwy} z sokiem z {i:lemon|cytryny}, przeciśniętym {i:garlic|czosnkiem}, {i:salt|solą} i pieprzem, a potem obtocz w marynacie {i:chicken_fillet|filety z kurczaka}.",
-      "textUk": "Змішайте решту {i:oil|олії} з соком {i:lemon|лимона}, видавленим {i:garlic|часником}, {i:salt|сіллю} й перцем, а потім обваляйте в маринаді {i:chicken_fillet|куряче філе}."
+      "textUk": "Змішайте решту {i:oil|олії} з соком {i:lemon|лимона}, видавленим {i:garlic|часником}, {i:salt|сіллю} й перцем, а потім обваляйте в маринаді {i:chicken_fillet|куряче філе}.",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s2"
+      ]
     },
     {
       "id": "s5",

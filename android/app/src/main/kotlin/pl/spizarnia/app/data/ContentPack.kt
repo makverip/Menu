@@ -118,7 +118,7 @@ object ContentPackParser {
         titlePl = o.str("titlePl").take(120),
         titleUk = o.str("titleUk").take(120),
         categoryId = o.str("categoryId"),
-        timeMinutes = o.num("timeMinutes").toInt().coerceIn(1, 600),
+        timeMinutes = o.num("timeMinutes").toInt().coerceIn(1, 2880),
         baseServings = o.num("baseServings").toInt().coerceIn(1, 20),
         emoji = o.str("emoji").take(8),
         ingredients = ingredients,

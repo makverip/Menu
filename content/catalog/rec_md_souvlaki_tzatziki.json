@@ -92,11 +92,7 @@
   "steps": [
     {
       "id": "s1",
-      "action": "marinate",
-      "tools": [
-        "bowl",
-        "cutting_board"
-      ],
+      "action": "coat",
       "uses": [
         {
           "key": "chicken_fillet"
@@ -118,7 +114,11 @@
         }
       ],
       "textPl": "Pokrój {i:chicken_fillet|kurczaka} w kostkę 3 cm i wymieszaj z {i:oil|oliwą}, sokiem z połowy {i:lemon|cytryny}, przeciśniętym {i:garlic|czosnkiem} i {i:salt|solą}.",
-      "textUk": "Наріжте {i:chicken_fillet|курку} кубиками по 3 см і змішайте з {i:oil|олією}, соком половини {i:lemon|лимона}, видавленим {i:garlic|часником} та {i:salt|сіллю}."
+      "textUk": "Наріжте {i:chicken_fillet|курку} кубиками по 3 см і змішайте з {i:oil|олією}, соком половини {i:lemon|лимона}, видавленим {i:garlic|часником} та {i:salt|сіллю}.",
+      "tools": [
+        "bowl",
+        "cutting_board"
+      ]
     },
     {
       "id": "s2",

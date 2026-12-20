@@ -28,6 +28,7 @@ interface AppStrings {
   val alsoReadySection: String
   val almostReadySection: String
   val allDishesSection: String
+  /** A recipe's total time: "45 хв", "3 год 15 хв"; from 10 h on, whole hours ("19 год"). */
   fun minutesShort(min: Int): String
   fun servingsShort(count: Int): String
   val emptyPantryTitle: String
@@ -276,6 +277,8 @@ interface AppStrings {
   val pickPhotoBtn: String
   val removePhotoBtn: String
   val photoLocalHint: String
+  /** Caption on a recipe photo generated for the app. */
+  val photoGeneratedCredit: String
   val cameraUnavailable: String
   val deleteRecipeConfirmTitle: String
   val deleteRecipeConfirmBody: String
@@ -425,7 +428,7 @@ object UkStrings : AppStrings {
   override val alsoReadySection = "Теж можна зараз"
   override val almostReadySection = "Бракує 1–2 продуктів"
   override val allDishesSection = "Усі рецепти"
-  override fun minutesShort(min: Int) = "$min хв"
+  override fun minutesShort(min: Int) = if (min < 120) "$min хв" else durationShort(roundLongMinutes(min))
   override fun servingsShort(count: Int) = when {
     count == 1 -> "1 порція"
     count in 2..4 -> "$count порції"
@@ -670,6 +673,7 @@ object UkStrings : AppStrings {
   override val pickPhotoBtn = "Галерея"
   override val removePhotoBtn = "Прибрати"
   override val photoLocalHint = "Фото зберігається лише на цьому телефоні."
+  override val photoGeneratedCredit = "Фото згенероване ШІ"
   override val cameraUnavailable = "Немає доступу до камери"
   override val deleteRecipeConfirmTitle = "Видалити рецепт?"
   override val deleteRecipeConfirmBody = "Рецепт буде видалено з цього телефону."
@@ -897,7 +901,7 @@ object PlStrings : AppStrings {
   override val alsoReadySection = "Też gotowe teraz"
   override val almostReadySection = "Brakuje 1–2 składników"
   override val allDishesSection = "Wszystkie przepisy"
-  override fun minutesShort(min: Int) = "$min min"
+  override fun minutesShort(min: Int) = if (min < 120) "$min min" else durationShort(roundLongMinutes(min))
   override fun servingsShort(count: Int) = when {
     count == 1 -> "1 porcja"
     count in 2..4 -> "$count porcje"
@@ -1142,6 +1146,7 @@ object PlStrings : AppStrings {
   override val pickPhotoBtn = "Galeria"
   override val removePhotoBtn = "Usuń"
   override val photoLocalHint = "Zdjęcie zostaje tylko na tym telefonie."
+  override val photoGeneratedCredit = "Zdjęcie wygenerowane przez AI"
   override val cameraUnavailable = "Brak dostępu do aparatu"
   override val deleteRecipeConfirmTitle = "Usunąć przepis?"
   override val deleteRecipeConfirmBody = "Przepis zostanie usunięty z tego telefonu."
@@ -1346,3 +1351,6 @@ object PlStrings : AppStrings {
 
 fun stringsFor(lang: AppLanguage): AppStrings =
   if (lang == AppLanguage.PL) PlStrings else UkStrings
+
+/** From 10 h on a total time is shown in whole hours: 1110 min reads "19 h", not "18 h 30 min". */
+internal fun roundLongMinutes(min: Int): Int = if (min >= 600) (min + 30) / 60 * 60 else min

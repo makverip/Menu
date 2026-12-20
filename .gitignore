@@ -48,5 +48,6 @@ android/local.properties
 
 # Raw generated product pictures (the app uses the built WebP pack)
 tools/product-pack/raw/
+tools/recipe-photos/raw/
 
 .cache/

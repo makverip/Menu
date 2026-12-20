@@ -180,7 +180,7 @@ object RecipeDiet {
       beet_greens cauliflower celeriac chinese_cabbage leek_vegetable parsley_root red_cabbage romaine_lettuce
       salad_mix sorrel spring_onion green_beans_fresh fresh_basil_plant fresh_mint pickled_gherkins
       grapes green_grapes kiwi orange plum sweet_cherries dried_apples dried_pears dried_forest_mushrooms
-      coffee juice
+      coffee juice tomato_paste dry_beans
       """.trimIndent()
     )
     put(FISH, "mackerel_fresh")

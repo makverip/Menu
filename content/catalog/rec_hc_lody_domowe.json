@@ -19,7 +19,7 @@
     7,
     8
   ],
-  "timeMinutes": 20,
+  "timeMinutes": 380,
   "activeMinutes": 15,
   "difficulty": 1,
   "baseServings": 6,
@@ -115,7 +115,13 @@
       "action": "serve",
       "uses": [],
       "textPl": "Wyjmij lody na kilka minut przed podaniem, żeby zmiękły, i nakładaj łyżką do miseczek lub rożków.",
-      "textUk": "Дістаньте морозиво за кілька хвилин до подачі, щоб воно трохи розм'якло, і викладайте ложкою в піали чи ріжки."
+      "textUk": "Дістаньте морозиво за кілька хвилин до подачі, щоб воно трохи розм'якло, і викладайте ложкою в піали чи ріжки.",
+      "timer": {
+        "minSec": 300,
+        "maxSec": 600,
+        "labelPl": "Lody miękną",
+        "labelUk": "Морозиво м'якне"
+      }
     }
   ],
   "prepAhead": [

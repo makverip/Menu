@@ -285,8 +285,9 @@ object PolishReceiptParser {
     ),
     "pierogi_frozen" to listOf("pierogi rusk", "pierogi z mies", "pierogi z kapust", "nasze smaki pierogi", "pierogi", "pierozk"),
     "oil" to listOf("olej rzepak", "olej kujawsk", "olej slonecz", "oliwa z oliw", "olej wyhorny"),
+    "tomato_paste" to listOf("koncentrat pomid", "pudliszki koncentr"),
     "tomato_passata" to listOf(
-      "passata pomid", "przecier pomid", "koncentrat pomid", "przecier lowicz", "pudliszki koncentr",
+      "passata pomid", "przecier pomid", "przecier lowicz",
       "sos basil", "sos pomidor", "sos barilla", "sos bologn"
     ),
     "ketchup" to listOf("ketchup lagod", "ketchup pikant", "ketchup pudlisz", "ketchup kotlin", "ketchup roleski"),
@@ -304,6 +305,7 @@ object PolishReceiptParser {
     "hummus" to listOf("hummus klas", "hummus", "humus natural"),
     "peanut_butter" to listOf("maslo orzech", "krem arachid", "maslo arachid", "masl orzech"),
     "canned_tomatoes" to listOf("pomidory krojon", "pomidory pelati", "pomidory w puszc", "pomidory cale"),
+    "dry_beans" to listOf("fasola jas", "fasola sucha"),
     "canned_beans" to listOf("fasola czerw", "fasola bial", "fasola konser", "fasolka w sos"),
     "canned_green_peas" to listOf("groszek konser", "groszek zielon", "groszek w puszc"),
     "chickpeas" to listOf("ciecierzyc", "cieciorka"),

@@ -126,7 +126,7 @@ object SeedCatalog {
     CanonicalIngredient("black_pepper", "Pieprz czarny", "Перець чорний", listOf("pieprz mielony", "pieprz ziarnisty", "чорний перець"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 50.0, lowStockBaseQty = 15.0, referencePackPricePln = 3.49),
     CanonicalIngredient("sugar", "Cukier", "Цукор", listOf("cukier biały", "cukier kryształ"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 1000.0, lowStockBaseQty = 200.0, referencePackPricePln = 4.49),
     CanonicalIngredient("honey", "Miód", "Мед", listOf("miód wielokwiatowy", "miód lipowy"), AisleCategory.PANTRY_SPICES, UnitCode.TBSP, 15.0, lowStockBaseQty = 3.0, referencePackPricePln = 16.99),
-    CanonicalIngredient("tomato_passata", "Passata pomidorowa", "Томатна пасата", listOf("passata", "przecier pomidorowy", "koncentrat pomidorowy", "томатна паста"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 500.0, lowStockBaseQty = 150.0, referencePackPricePln = 5.99),
+    CanonicalIngredient("tomato_passata", "Passata pomidorowa", "Томатна пасата", listOf("passata", "przecier pomidorowy", "томатне пюре"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 500.0, lowStockBaseQty = 150.0, referencePackPricePln = 5.99),
     CanonicalIngredient("canned_tomatoes", "Pomidory krojone w puszce", "Томати у власному соку", listOf("pomidory pelati", "pomidory w puszce", "томати консервовані", "пелаті"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 400.0, lowStockBaseQty = 200.0, referencePackPricePln = 4.49),
     CanonicalIngredient("canned_beans", "Fasola konserwowa", "Квасоля консервована", listOf("fasola czerwona", "fasola biała", "червона квасоля", "квасоля"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 400.0, lowStockBaseQty = 150.0, referencePackPricePln = 3.99),
     CanonicalIngredient("chickpeas", "Ciecierzyca", "Нут консервований", listOf("ciecierzyca w puszce", "нут"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 400.0, lowStockBaseQty = 150.0, referencePackPricePln = 4.29),
@@ -158,8 +158,8 @@ object SeedCatalog {
       id = "pack_basics",
       titlePl = "Podstawa w domu",
       titleUk = "База вдома",
-      subtitlePl = "Jajka, mleko, masło, chleb, olej, mąka, sól, cukier",
-      subtitleUk = "Яйця, молоко, масло, хліб, олія, борошно, сіль, цукор",
+      subtitlePl = "Jajka, mleko, masło, chleb, olej, mąka, sól, pieprz, cukier",
+      subtitleUk = "Яйця, молоко, масло, хліб, олія, борошно, сіль, перець, цукор",
       items = listOf(
         StarterPackEntry("eggs", 10.0, UnitCode.PCS),
         StarterPackEntry("milk", 1000.0, UnitCode.MILLILITER),
@@ -168,6 +168,7 @@ object SeedCatalog {
         StarterPackEntry("oil", 500.0, UnitCode.MILLILITER),
         StarterPackEntry("flour", 1000.0, UnitCode.GRAM),
         StarterPackEntry("salt", 500.0, UnitCode.GRAM),
+        StarterPackEntry("black_pepper", 50.0, UnitCode.GRAM),
         StarterPackEntry("sugar", 500.0, UnitCode.GRAM)
       )
     ),

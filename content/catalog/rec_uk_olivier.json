@@ -14,7 +14,7 @@
     "party",
     "make_ahead"
   ],
-  "timeMinutes": 40,
+  "timeMinutes": 70,
   "activeMinutes": 25,
   "difficulty": 2,
   "baseServings": 6,
@@ -133,11 +133,17 @@
     {
       "id": "s3",
       "action": "cool",
+      "textPl": "Ostudź ugotowane składniki i obierz.",
+      "textUk": "Остудіть зварені інгредієнти й почистіть їх.",
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
       "after": [
         "s2"
-      ],
-      "textPl": "Ostudź ugotowane składniki i obierz.",
-      "textUk": "Остудіть зварені інгредієнти й почистіть їх."
+      ]
     },
     {
       "id": "s4",

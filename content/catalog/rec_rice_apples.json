@@ -105,10 +105,6 @@
     {
       "id": "s3",
       "action": "stew",
-      "heat": "medium",
-      "tools": [
-        "pan"
-      ],
       "uses": [
         {
           "key": "apples"
@@ -116,6 +112,16 @@
       ],
       "textPl": "Podduś {i:apples|jabłka} na patelni.",
       "textUk": "Притушкуйте {i:apples|яблука} на сковороді.",
+      "timer": {
+        "minSec": 300,
+        "maxSec": 480,
+        "labelPl": "Jabłka",
+        "labelUk": "Яблука"
+      },
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
       "cuePl": "jabłka są miękkie i puściły sok",
       "cueUk": "яблука м'які й пустили сік"
     },

@@ -15,7 +15,7 @@
     "budget",
     "no_oven"
   ],
-  "timeMinutes": 40,
+  "timeMinutes": 210,
   "activeMinutes": 20,
   "difficulty": 1,
   "baseServings": 4,
@@ -93,10 +93,6 @@
     {
       "id": "s3",
       "action": "simmer",
-      "heat": "medium",
-      "tools": [
-        "saucepan"
-      ],
       "uses": [
         {
           "key": "juice",
@@ -105,6 +101,16 @@
       ],
       "textPl": "Podgrzej resztę {i:juice|soku} w rondlu, ale nie doprowadzaj do wrzenia.",
       "textUk": "Підігрійте решту {i:juice|соку} в каструлі, але не доводьте до кипіння.",
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Sok",
+        "labelUk": "Сік"
+      },
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
       "cuePl": "sok jest gorący i paruje",
       "cueUk": "сік гарячий і парує"
     },

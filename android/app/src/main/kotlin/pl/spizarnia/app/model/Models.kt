@@ -226,6 +226,13 @@ data class RecipeIngredient(
   val unit: UnitCode get() = UnitCode.fromAny(unitCode)
   /** The key steps use for this ingredient: [key], else [ingredientId]. */
   val effectiveKey: String get() = key.ifBlank { ingredientId.orEmpty() }
+  /**
+   * Whether lacking this line keeps the recipe from READY. An [optional] line never does, and neither does a
+   * basic seasoning added to taste ([BASIC_SEASONINGS] with [SCALING_TO_TASTE]): the cook can leave it out.
+   * Salt measured into a dough (linear) still blocks.
+   */
+  val blocksReadiness: Boolean
+    get() = !optional && !(scaling == SCALING_TO_TASTE && ingredientId in BASIC_SEASONINGS)
   fun note(lang: AppLanguage): String =
     if (lang == AppLanguage.PL) notePl.ifBlank { noteUk } else noteUk.ifBlank { notePl }
 
@@ -233,6 +240,8 @@ data class RecipeIngredient(
     const val SCALING_LINEAR = "linear"
     const val SCALING_FIXED = "fixed"
     const val SCALING_TO_TASTE = "to_taste"
+    /** Seasonings every kitchen has and a cook adds by taste; missing them never blocks READY. */
+    val BASIC_SEASONINGS: Set<String> = setOf("salt", "black_pepper")
   }
   fun displayName(lang: AppLanguage): String =
     if (lang == AppLanguage.PL) namePl.ifBlank { nameUk } else nameUk.ifBlank { namePl }
@@ -537,7 +546,10 @@ data class IngredientEval(
   val willRemainQty: Double,
   val status: IngredientStatus,
   val bestPromo: StorePromo?
-)
+) {
+  /** Short of this line and it counts: an optional line or a to-taste seasoning is never "missing". */
+  val blocksReady: Boolean get() = missingQty > 0.0 && recipeIngredient.blocksReadiness
+}
 
 data class RecipeEvaluation(
   val recipe: Recipe,

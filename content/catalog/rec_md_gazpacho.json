@@ -16,7 +16,7 @@
     "blender",
     "spanish"
   ],
-  "timeMinutes": 15,
+  "timeMinutes": 45,
   "activeMinutes": 15,
   "difficulty": 1,
   "baseServings": 4,
@@ -93,16 +93,23 @@
     {
       "id": "s2",
       "action": "soak",
-      "tools": [
-        "bowl"
-      ],
       "uses": [
         {
           "key": "bread"
         }
       ],
       "textPl": "Namocz {i:bread|kromkę chleba} w odrobinie wody.",
-      "textUk": "Замочіть {i:bread|скибку хліба} у невеликій кількості води."
+      "textUk": "Замочіть {i:bread|скибку хліба} у невеликій кількості води.",
+      "timer": {
+        "minSec": 300,
+        "maxSec": 600,
+        "labelPl": "Chleb",
+        "labelUk": "Хліб"
+      },
+      "tools": [
+        "bowl"
+      ],
+      "background": true
     },
     {
       "id": "s3",

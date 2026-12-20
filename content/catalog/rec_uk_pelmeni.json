@@ -239,16 +239,16 @@
     },
     {
       "id": "s7",
-      "action": "cool",
+      "action": "prep",
+      "uses": [],
+      "textPl": "Jeśli lepisz na zapas, rozłóż pielmienie w jednej warstwie na desce, zamroź, a gdy stwardnieją, przesyp do woreczka.",
+      "textUk": "Якщо ліпите про запас, розкладіть пельмені в один шар на дошці, заморозьте, а коли затвердіють, пересипте в пакет.",
       "tools": [
         "cutting_board"
       ],
       "after": [
         "s6"
-      ],
-      "uses": [],
-      "textPl": "Jeśli lepisz na zapas, rozłóż pielmienie w jednej warstwie na desce, zamroź, a gdy stwardnieją, przesyp do woreczka.",
-      "textUk": "Якщо ліпите про запас, розкладіть пельмені в один шар на дошці, заморозьте, а коли затвердіють, пересипте в пакет."
+      ]
     },
     {
       "id": "s8",

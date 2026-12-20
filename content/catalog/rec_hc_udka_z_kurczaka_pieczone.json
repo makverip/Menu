@@ -113,10 +113,7 @@
   "steps": [
     {
       "id": "s1",
-      "action": "marinate",
-      "tools": [
-        "bowl"
-      ],
+      "action": "coat",
       "uses": [
         {
           "key": "oil_chicken"
@@ -142,7 +139,10 @@
         }
       ],
       "textPl": "Wymieszaj {i:oil_chicken|olej} z {i:paprika_sweet|papryką}, przeciśniętym przez praskę {i:garlic|czosnkiem}, {i:herbes_de_provence|ziołami prowansalskimi}, połową {i:salt|soli} i {i:black_pepper|pieprzem}. Natrzyj tą marynatą {i:chicken_thighs|udka} ze wszystkich stron.",
-      "textUk": "Змішайте {i:oil_chicken|олію} з {i:paprika_sweet|паприкою}, видавленим через прес {i:garlic|часником}, {i:herbes_de_provence|прованськими травами}, половиною {i:salt|солі} та {i:black_pepper|перцем}. Натріть цією сумішшю {i:chicken_thighs|стегна} з усіх боків."
+      "textUk": "Змішайте {i:oil_chicken|олію} з {i:paprika_sweet|паприкою}, видавленим через прес {i:garlic|часником}, {i:herbes_de_provence|прованськими травами}, половиною {i:salt|солі} та {i:black_pepper|перцем}. Натріть цією сумішшю {i:chicken_thighs|стегна} з усіх боків.",
+      "tools": [
+        "bowl"
+      ]
     },
     {
       "id": "s2",

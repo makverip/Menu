@@ -15,8 +15,8 @@
     "budget",
     "rizdvo"
   ],
-  "timeMinutes": 80,
-  "activeMinutes": 30,
+  "timeMinutes": 130,
+  "activeMinutes": 35,
   "difficulty": 2,
   "baseServings": 4,
   "popularity": 79,
@@ -74,11 +74,13 @@
       "unitCode": "tbsp"
     },
     {
-      "ingredientId": "tomato_passata",
-      "namePl": "Passata pomidorowa",
-      "nameUk": "Томатна пасата",
-      "quantity": 100,
-      "unitCode": "g"
+      "ingredientId": "tomato_paste",
+      "namePl": "Koncentrat pomidorowy",
+      "nameUk": "Томатна паста",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "1½ łyżki",
+      "noteUk": "1½ ст. ложки"
     },
     {
       "ingredientId": "lemon",
@@ -88,13 +90,13 @@
       "unitCode": "pcs"
     },
     {
-      "ingredientId": "canned_beans",
-      "namePl": "Fasola z puszki",
-      "nameUk": "Квасоля з банки",
-      "quantity": 240,
+      "ingredientId": "dry_beans",
+      "namePl": "Fasola sucha",
+      "nameUk": "Квасоля суха",
+      "quantity": 120,
       "unitCode": "g",
-      "notePl": "odsączona",
-      "noteUk": "без рідини"
+      "notePl": "biała lub czerwona, namoczona przez noc",
+      "noteUk": "біла або червона, замочена на ніч"
     },
     {
       "ingredientId": "garlic",
@@ -150,6 +152,30 @@
   "steps": [
     {
       "id": "s1",
+      "action": "boil",
+      "textPl": "Odcedź namoczoną {i:dry_beans|fasolę}, zalej {q:1500 ml} świeżej zimnej wody i gotuj pod lekko uchyloną pokrywką, bez solenia.",
+      "textUk": "Відцідіть замочену {i:dry_beans|квасолю}, залийте {q:1500 ml} свіжої холодної води й варіть під злегка відкритою кришкою, не солячи.",
+      "uses": [
+        {
+          "key": "dry_beans"
+        }
+      ],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 5400,
+        "labelPl": "Fasola",
+        "labelUk": "Квасоля"
+      },
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "cuePl": "fasola jest miękka i łatwo się rozgniata",
+      "cueUk": "квасоля м'яка й легко розминається"
+    },
+    {
+      "id": "s2",
       "action": "soak",
       "tools": [
         "bowl"
@@ -170,7 +196,7 @@
       "textUk": "Залийте {i:dried_forest_mushrooms|сушені гриби} {q:300 ml} гарячої води й залиште розмокати."
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "chop",
       "tools": [
         "cutting_board",
@@ -197,7 +223,7 @@
       "textUk": "Очистіть {i:beetroot|буряк}, {i:carrot|моркву}, {i:potatoes|картоплю} та {i:onion|цибулю}. Буряк і моркву натріть на крупній тертці, картоплю наріжте кубиками, а цибулю дрібно поріжте. Нашаткуйте {i:cabbage|капусту}."
     },
     {
-      "id": "s3",
+      "id": "s4",
       "action": "simmer",
       "heat": "low",
       "tools": [
@@ -206,7 +232,7 @@
       ],
       "background": true,
       "after": [
-        "s1"
+        "s2"
       ],
       "uses": [],
       "timer": {
@@ -221,7 +247,7 @@
       "cueUk": "відвар пахне грибами, а гриби м'які"
     },
     {
-      "id": "s4",
+      "id": "s5",
       "action": "saute",
       "heat": "medium",
       "tools": [
@@ -244,7 +270,7 @@
       "cueUk": "цибуля прозора, морква м'яка"
     },
     {
-      "id": "s5",
+      "id": "s6",
       "action": "stew",
       "heat": "low",
       "tools": [
@@ -252,7 +278,7 @@
       ],
       "uses": [
         {
-          "key": "tomato_passata"
+          "key": "tomato_paste"
         },
         {
           "key": "lemon"
@@ -264,20 +290,20 @@
         "labelPl": "Buraki",
         "labelUk": "Буряк"
       },
-      "textPl": "Dodaj buraki, {i:tomato_passata|passatę pomidorową} i sok z {i:lemon|cytryny}, przykryj i duś, od czasu do czasu mieszając.",
-      "textUk": "Додайте буряк, {i:tomato_passata|томатну пасату} та сік із {i:lemon|лимона}, накрийте кришкою й тушкуйте, час від часу помішуючи.",
+      "textPl": "Dodaj buraki, {i:tomato_paste|koncentrat pomidorowy}, sok z {i:lemon|cytryny} i {q:100 ml} wody, przykryj i duś, od czasu do czasu mieszając.",
+      "textUk": "Додайте буряк, {i:tomato_paste|томатну пасту}, сік із {i:lemon|лимона} і {q:100 ml} води, накрийте кришкою й тушкуйте, час від часу помішуючи.",
       "cuePl": "buraki są miękkie i mają intensywny kolor",
       "cueUk": "буряк м'який і має насичений колір"
     },
     {
-      "id": "s6",
+      "id": "s7",
       "action": "simmer",
       "heat": "medium",
       "tools": [
         "pot"
       ],
       "after": [
-        "s3"
+        "s4"
       ],
       "uses": [],
       "timer": {
@@ -292,38 +318,37 @@
       "cueUk": "картопля майже м'яка"
     },
     {
-      "id": "s7",
+      "id": "s8",
       "action": "simmer",
       "heat": "medium",
       "tools": [
         "pot"
       ],
-      "uses": [
-        {
-          "key": "canned_beans"
-        }
-      ],
+      "uses": [],
       "timer": {
         "minSec": 420,
         "maxSec": 600,
         "labelPl": "Kapusta",
         "labelUk": "Капуста"
       },
-      "textPl": "Dodaj kapustę i {i:canned_beans|fasolę} i gotuj dalej.",
-      "textUk": "Додайте капусту та {i:canned_beans|квасолю} й варіть далі.",
+      "textPl": "Dodaj kapustę i odcedzoną ugotowaną fasolę i gotuj dalej.",
+      "textUk": "Додайте капусту та відціджену зварену квасолю й варіть далі.",
       "cuePl": "kapusta jest miękka",
-      "cueUk": "капуста м'яка"
+      "cueUk": "капуста м'яка",
+      "after": [
+        "s1"
+      ]
     },
     {
-      "id": "s8",
+      "id": "s9",
       "action": "simmer",
       "heat": "low",
       "tools": [
         "pot"
       ],
       "after": [
-        "s5",
-        "s7"
+        "s6",
+        "s8"
       ],
       "uses": [
         {
@@ -354,7 +379,7 @@
       "cueUk": "борщ має насичений червоний колір і кисло-солодкий смак"
     },
     {
-      "id": "s9",
+      "id": "s10",
       "action": "serve",
       "uses": [
         {
@@ -363,6 +388,13 @@
       ],
       "textPl": "Nalej barszcz do talerzy i posyp {i:herbs|koperkiem i natką pietruszki}.",
       "textUk": "Розлийте борщ по тарілках і посипте {i:herbs|кропом і петрушкою}."
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Wieczorem namocz fasolę w dużej ilości zimnej wody na noc.",
+      "textUk": "Увечері замочіть квасолю у великій кількості холодної води на ніч.",
+      "minutesBefore": 720
     }
   ]
 }

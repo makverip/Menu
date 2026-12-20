@@ -137,10 +137,6 @@
     {
       "id": "s5",
       "action": "simmer",
-      "heat": "medium",
-      "tools": [
-        "pot"
-      ],
       "uses": [
         {
           "key": "tomato_passata"
@@ -150,7 +146,17 @@
         }
       ],
       "textPl": "Wlej {i:tomato_passata|passatę pomidorową}, dopraw {i:salt|solą} i zagotuj.",
-      "textUk": "Влийте {i:tomato_passata|томатну пасату}, приправте {i:salt|сіллю} й доведіть до кипіння."
+      "textUk": "Влийте {i:tomato_passata|томатну пасату}, приправте {i:salt|сіллю} й доведіть до кипіння.",
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ]
     },
     {
       "id": "s6",

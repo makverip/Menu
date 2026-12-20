@@ -156,11 +156,17 @@
     {
       "id": "s4",
       "action": "cool",
+      "textPl": "Ostudź jajka w zimnej wodzie, obierz je i przekrój na połówki.",
+      "textUk": "Охолодіть яйця в холодній воді, очистіть і розріжте навпіл.",
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
       "after": [
         "s3"
-      ],
-      "textPl": "Ostudź jajka w zimnej wodzie, obierz je i przekrój na połówki.",
-      "textUk": "Охолодіть яйця в холодній воді, очистіть і розріжте навпіл."
+      ]
     },
     {
       "id": "s5",

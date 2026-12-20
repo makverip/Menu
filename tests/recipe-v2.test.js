@@ -14,7 +14,7 @@ import {
   unitLabel,
   withGeneratedFields,
 } from '../lib/recipe-render.js';
-import { CATEGORIES, validateRecipeFields, validateRecipeV2Full } from '../lib/recipe-validate.js';
+import { CATEGORIES, stepTimeLowerBound, validateRecipeFields, validateRecipeV2Full } from '../lib/recipe-validate.js';
 import { buildPack } from '../tools/content/pack-lib.mjs';
 import { ROOT, buildCatalog } from '../tools/content/build-catalog.mjs';
 import { loadVocab } from '../tools/content/vocab.mjs';
@@ -167,6 +167,34 @@ test('more than 40 steps is an error', () => {
   const errors = [];
   validateRecipeV2Full(r, 'r', errors, [], vocab);
   assert.match(errors.join('\n'), /at most 40 steps/);
+});
+
+test('total time: never shorter than the step timers, chilling for hours allowed', () => {
+  const step = (id, minSec, background = false) => ({
+    id, action: 'cool', textPl: 'Chłodź.', textUk: 'Охолоджуйте.',
+    ...(minSec ? { timer: { minSec, maxSec: minSec } } : {}), ...(background ? { background: true } : {}),
+  });
+  // In order: 10 min, then a 60-min background step while 15 + 20 min run alongside.
+  assert.equal(stepTimeLowerBound([step('a', 600), step('b', 3600, true), step('c', 900), step('d', 1200)]), 70);
+  assert.equal(stepTimeLowerBound([step('a', 600), step('b', 0), step('c', 4 * 3600, true)]), 250);
+
+  const r = structuredClone(fixture.cases[0].recipe);
+  r.steps = [step('s1', 900), step('s2', 4 * 3600, true)];
+  r.timeMinutes = 40;
+  r.activeMinutes = 15;
+  const errors = [];
+  validateRecipeV2Full(r, 'r', errors, [], vocab);
+  assert.match(errors.join('\n'), /timeMinutes 40 is shorter than its step timers \(at least 255\)/);
+
+  r.timeMinutes = 270;
+  const ok = [];
+  validateRecipeV2Full(r, 'r', ok, [], vocab);
+  assert.deepEqual(ok, []);
+
+  // A user suggestion (v1 rules) keeps the 600-minute limit.
+  const v1 = [];
+  validateRecipeFields({ ...r, steps: undefined, timeMinutes: 900 }, 'r', v1);
+  assert.match(v1.join('\n'), /timeMinutes 1-600/);
 });
 
 test('catalog: v2 recipe files get generated old fields in the bundle', () => {

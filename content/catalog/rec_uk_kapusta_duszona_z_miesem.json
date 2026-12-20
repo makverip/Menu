@@ -52,11 +52,13 @@
       "unitCode": "pcs"
     },
     {
-      "ingredientId": "tomato_passata",
-      "namePl": "Passata pomidorowa",
-      "nameUk": "Томатна пасата",
-      "quantity": 150,
-      "unitCode": "g"
+      "ingredientId": "tomato_paste",
+      "namePl": "Koncentrat pomidorowy",
+      "nameUk": "Томатна паста",
+      "quantity": 40,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
     },
     {
       "ingredientId": "oil",
@@ -198,7 +200,7 @@
       "cueUk": "капуста м'яка, а м'ясо розпадається під виделкою",
       "uses": [
         {
-          "key": "tomato_passata"
+          "key": "tomato_paste"
         },
         {
           "key": "bay_leaf"
@@ -213,8 +215,8 @@
           "key": "black_pepper"
         }
       ],
-      "textPl": "Dodaj kapustę, {i:tomato_passata|passatę}, {i:bay_leaf|liść laurowy}, {i:sugar|cukier}, {i:salt|sól} i {i:black_pepper|pieprz}, wlej {q:150 ml} wody i wymieszaj. Przykryj i duś na małym ogniu, od czasu do czasu mieszając.",
-      "textUk": "Додайте капусту, {i:tomato_passata|пасату}, {i:bay_leaf|лавровий лист}, {i:sugar|цукор}, {i:salt|сіль} та {i:black_pepper|перець}, влийте {q:150 ml} води й перемішайте. Накрийте кришкою й тушкуйте на малому вогні, час від часу помішуючи."
+      "textPl": "Dodaj kapustę, {i:tomato_paste|koncentrat pomidorowy}, {i:bay_leaf|liść laurowy}, {i:sugar|cukier}, {i:salt|sól} i {i:black_pepper|pieprz}, wlej {q:250 ml} wody i wymieszaj. Przykryj i duś na małym ogniu, od czasu do czasu mieszając.",
+      "textUk": "Додайте капусту, {i:tomato_paste|томатну пасту}, {i:bay_leaf|лавровий лист}, {i:sugar|цукор}, {i:salt|сіль} та {i:black_pepper|перець}, влийте {q:250 ml} води й перемішайте. Накрийте кришкою й тушкуйте на малому вогні, час від часу помішуючи."
     },
     {
       "id": "s6",

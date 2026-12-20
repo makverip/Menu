@@ -151,6 +151,16 @@ object ExtendedCatalogFood {
       AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 400.0, referencePackPricePln = 4.49
     ),
     CanonicalIngredient(
+      "dry_beans", "Fasola sucha", "Квасоля суха",
+      listOf("fasola jaś", "fasola biała sucha", "fasola czerwona sucha", "квасоля біла суха", "квасоля червона суха"),
+      AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 500.0, referencePackPricePln = 7.99
+    ),
+    CanonicalIngredient(
+      "tomato_paste", "Koncentrat pomidorowy", "Томатна паста",
+      listOf("koncentrat pomidorowy 30%", "przecier pomidorowy skoncentrowany", "томатна паста 25%"),
+      AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 200.0, referencePackPricePln = 4.49
+    ),
+    CanonicalIngredient(
       "lasagna_sheets", "Makaron lasagne", "Листи для лазаньї",
       listOf("płyty lasagne", "лазанья листи"),
       AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 500.0, referencePackPricePln = 6.49

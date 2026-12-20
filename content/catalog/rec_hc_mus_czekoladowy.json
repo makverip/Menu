@@ -15,7 +15,7 @@
     "few_ingredients",
     "french"
   ],
-  "timeMinutes": 35,
+  "timeMinutes": 145,
   "activeMinutes": 20,
   "difficulty": 2,
   "baseServings": 4,
@@ -67,10 +67,6 @@
     {
       "id": "s2",
       "action": "simmer",
-      "heat": "medium",
-      "tools": [
-        "saucepan"
-      ],
       "uses": [
         {
           "key": "cream_30",
@@ -79,6 +75,16 @@
       ],
       "textPl": "Podgrzej w rondelku jedną trzecią {i:cream_30|śmietanki} do momentu, gdy zacznie parować.",
       "textUk": "Підігрійте в каструльці третину {i:cream_30|вершків}, поки вони не почнуть парувати.",
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Śmietanka",
+        "labelUk": "Вершки"
+      },
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
       "cuePl": "śmietanka paruje, ale nie wrze",
       "cueUk": "вершки парують, але ще не закипіли"
     },

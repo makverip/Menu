@@ -15,7 +15,7 @@
     "party",
     "rizdvo"
   ],
-  "timeMinutes": 170,
+  "timeMinutes": 300,
   "activeMinutes": 45,
   "difficulty": 2,
   "baseServings": 6,
@@ -218,7 +218,14 @@
       "action": "cool",
       "uses": [],
       "textPl": "Przykryj sałatkę folią i wstaw do lodówki, żeby warstwy dobrze nasiąkły.",
-      "textUk": "Накрийте салат плівкою й поставте в холодильник, щоб шари добре просочилися."
+      "textUk": "Накрийте салат плівкою й поставте в холодильник, щоб шари добре просочилися.",
+      "timer": {
+        "minSec": 7200,
+        "maxSec": 21600,
+        "labelPl": "Lodówka",
+        "labelUk": "Холодильник"
+      },
+      "background": true
     }
   ],
   "prepAhead": [

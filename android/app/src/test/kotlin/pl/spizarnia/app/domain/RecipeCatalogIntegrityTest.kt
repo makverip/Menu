@@ -38,7 +38,11 @@ class RecipeCatalogIntegrityTest {
       assertTrue("Duplicate recipe id: ${recipe.id}", ids.add(recipe.id))
       assertTrue("Blank PL title in ${recipe.id}", recipe.titlePl.isNotBlank())
       assertTrue("Blank UK title in ${recipe.id}", recipe.titleUk.isNotBlank())
-      assertTrue("Invalid timeMinutes in ${recipe.id}", recipe.timeMinutes in 5..180)
+      val (shortest, longest) = timeRange(recipe)
+      assertTrue(
+        "timeMinutes ${recipe.timeMinutes} of ${recipe.id} is outside $shortest..$longest",
+        recipe.timeMinutes in shortest..longest
+      )
       assertTrue("Invalid baseServings in ${recipe.id}", recipe.baseServings in 1..12)
       assertTrue("Empty PL steps in ${recipe.id}", recipe.stepsPl.size >= 2)
       assertTrue("Empty UK steps in ${recipe.id}", recipe.stepsUk.size >= 2)
@@ -139,5 +143,25 @@ class RecipeCatalogIntegrityTest {
         bySavings[i].estimatedPromoSavings >= bySavings[i + 1].estimatedPromoSavings - 0.001
       )
     }
+  }
+
+  /**
+   * Allowed total time of a recipe. `timeMinutes` is the whole time to the plate, chilling, rising and
+   * steeping included (`activeMinutes` is the hands-on part). It is never shorter than the step timers
+   * (steps in order at their shortest, background steps running alongside) and never over 3 h, unless the
+   * steps themselves, done one after another at their longest timer and 10 min for each untimed step, take
+   * longer: a jelly that sets for 4 h or cucumbers that stand a day.
+   */
+  private fun timeRange(recipe: Recipe): Pair<Int, Int> {
+    if (recipe.steps.isEmpty()) return 5 to 180
+    var cursor = 0.0
+    var finish = 0.0
+    for (step in recipe.steps) {
+      val end = cursor + (step.timer?.minSec ?: 0) / 60.0
+      if (!step.background) cursor = end
+      finish = maxOf(finish, end)
+    }
+    val oneByOne = recipe.steps.sumOf { step -> step.timer?.let { it.maxSec / 60.0 } ?: 10.0 }
+    return maxOf(5, kotlin.math.ceil(finish).toInt()) to maxOf(180, kotlin.math.ceil(oneByOne).toInt())
   }
 }

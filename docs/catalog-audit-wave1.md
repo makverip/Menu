@@ -1,6 +1,6 @@
 # Catalog audit
 
-Generated at: 2026-12-19T16:08:12.248Z
+Generated at: 2026-12-20T04:29:31.227Z
 
 | Metric | Count |
 |---|---|
@@ -162,10 +162,10 @@ Total time (timeMinutes):
 
 | Bucket | Recipes | Share |
 |---|---|---|
-| <= 15 min | 56 | 19% |
-| 16-30 min | 78 | 26% |
-| 31-45 min | 57 | 19% |
-| > 45 min | 108 | 36% |
+| <= 15 min | 55 | 18% |
+| 16-30 min | 75 | 25% |
+| 31-45 min | 54 | 18% |
+| > 45 min | 115 | 38% |
 | unknown | 0 |  |
 
 Difficulty:
@@ -181,7 +181,7 @@ Goals (plan A4):
 
 | Goal | Now | Target | Status |
 |---|---|---|---|
-| Recipes <= 20 min | 77 (26%) | >= 35% | short by 28 |
+| Recipes <= 20 min | 75 (25%) | >= 35% | short by 30 |
 | Recipes with 1-3 steps | 33 (11%) | >= 20% | short by 27 |
 
 ## 4. Pantry readiness (READY/ALMOST per meal)
@@ -194,14 +194,21 @@ Not computed here: this section is produced by a Kotlin unit test (it runs `Kitc
 |---|---|---|
 | Fewer than 2 or more than 15 steps | 0 | 0% |
 | PL and UK step counts differ | 0 | 0% |
-| Step text mentions a duration but no structured timer | 0 | 0% |
+| Step text mentions a duration but no structured timer | 1 | 0% |
+| Waiting step (bake, simmer, rest, cool, soak, marinate…) without a timer | 0 | 0% |
 | Ingredient not mentioned in any step | 0 | 0% |
 | imageUrl / photo file missing | 187 | 63% |
 | Photo credit missing | 0 | 0% |
 
 Recipes without structured steps (no `steps`): 0 of 299.
 
-Polish steps that mention a duration: 0 of 1757.
+Polish step texts that state a duration in numbers or words: 10 of 1758. Structured steps keep their time in `timer`, not in the text, so a low number here is expected.
+
+Structured steps with a timer: 773 of 1758.
+
+### Step text mentions a duration but no structured timer (1)
+
+- rec_uk_uzvar: 1 of 8 structured step(s) mention a duration without a timer
 
 ### imageUrl / photo file missing (187)
 
@@ -249,6 +256,6 @@ Polish steps that mention a duration: 0 of 1757.
 
 ## 6. Ingredient catalog gaps
 
-Canonical ids extracted from ExtendedCatalog.kt (9), ExtendedCatalogFood.kt (239), ExtendedCatalogHome.kt (154), SeedCatalog.kt (98): 500 unique.
+Canonical ids extracted from ExtendedCatalog.kt (9), ExtendedCatalogFood.kt (241), ExtendedCatalogHome.kt (154), SeedCatalog.kt (98): 502 unique.
 
 Every recipe ingredientId exists in the Kotlin catalog.

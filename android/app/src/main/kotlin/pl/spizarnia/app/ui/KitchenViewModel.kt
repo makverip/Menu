@@ -2237,7 +2237,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   fun addMissingFromRecipeToShopping(recipe: Recipe, servings: Int = recipe.baseServings) {
     val snap = _uiState.value
     val eval = KitchenEngine.evaluateRecipe(recipe, snap.pantry, snap.selectedStorePromos, servings)
-    val missingDetails = eval.details.filter { it.missingQty > 0.0 }
+    val missingDetails = eval.details.filter { it.blocksReady }
     if (missingDetails.isEmpty()) return
 
     var checkShop = snap.shoppingList

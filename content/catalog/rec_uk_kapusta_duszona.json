@@ -52,11 +52,13 @@
       "unitCode": "tbsp"
     },
     {
-      "ingredientId": "tomato_passata",
-      "namePl": "Passata pomidorowa",
-      "nameUk": "Томатна пасата",
-      "quantity": 150,
-      "unitCode": "g"
+      "ingredientId": "tomato_paste",
+      "namePl": "Koncentrat pomidorowy",
+      "nameUk": "Томатна паста",
+      "quantity": 40,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
     },
     {
       "ingredientId": "bay_leaf",
@@ -210,7 +212,7 @@
       "cueUk": "капуста м'яка, а соус густий",
       "uses": [
         {
-          "key": "tomato_passata"
+          "key": "tomato_paste"
         },
         {
           "key": "bay_leaf",
@@ -223,8 +225,8 @@
           "key": "salt"
         }
       ],
-      "textPl": "Dodaj {i:tomato_passata|passatę}, {i:bay_leaf|liść laurowy}, {i:sugar|cukier}, {i:salt|sól} i {q:100 ml} wody, wymieszaj i duś pod przykryciem.",
-      "textUk": "Додайте {i:tomato_passata|пасату}, {i:bay_leaf|лавровий лист}, {i:sugar|цукор}, {i:salt|сіль} і {q:100 ml} води, перемішайте й тушкуйте під кришкою."
+      "textPl": "Dodaj {i:tomato_paste|koncentrat pomidorowy}, {i:bay_leaf|liść laurowy}, {i:sugar|cukier}, {i:salt|sól} i {q:200 ml} wody, wymieszaj i duś pod przykryciem.",
+      "textUk": "Додайте {i:tomato_paste|томатну пасту}, {i:bay_leaf|лавровий лист}, {i:sugar|цукор}, {i:salt|сіль} і {q:200 ml} води, перемішайте й тушкуйте під кришкою."
     },
     {
       "id": "s5",

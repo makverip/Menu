@@ -66,7 +66,10 @@ test('report on the fixture catalog has the expected totals and findings', () =>
   assert.match(md, /- rec_b: recipes\/rec_b_missing\.webp not found/);
   assert.match(md, /- rec_c: recipes\/rec_c\.webp has no CREDITS\.json entry/);
   assert.match(md, /- rec_a \(pack\): no structured steps; text mentions a duration/);
-  assert.doesNotMatch(md, /- rec_c: .*without a timer/); // rec_c has a timer on the baking step
+  // rec_c times its baking step; only the overnight chill ("przez noc", no digits) has no timer
+  assert.match(md, /- rec_c: 1 of 4 structured step\(s\) mention a duration without a timer/);
+  assert.match(md, /- rec_c: s4 cool/);
+  assert.match(md, /Structured steps with a timer: 1 of 4\./);
 
   // 6. ingredient gaps
   assert.match(md, /Canonical ids extracted from SeedCatalog\.kt \(7\)/);

@@ -269,10 +269,16 @@
     {
       "id": "s9",
       "action": "rest",
-      "tools": [],
       "uses": [],
       "textPl": "Przed podaniem zostaw zapiekankę na chwilę, żeby się ułożyła.",
-      "textUk": "Перед подачею залиште запіканку ненадовго, щоб вона трохи осіла."
+      "textUk": "Перед подачею залиште запіканку ненадовго, щоб вона трохи осіла.",
+      "timer": {
+        "minSec": 300,
+        "maxSec": 600,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "tools": []
     }
   ]
 }

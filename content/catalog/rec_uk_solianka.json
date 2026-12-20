@@ -99,11 +99,13 @@
       "unitCode": "ml"
     },
     {
-      "ingredientId": "tomato_passata",
-      "namePl": "Passata pomidorowa",
-      "nameUk": "Томатна пасата",
-      "quantity": 150,
-      "unitCode": "g"
+      "ingredientId": "tomato_paste",
+      "namePl": "Koncentrat pomidorowy",
+      "nameUk": "Томатна паста",
+      "quantity": 40,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
     },
     {
       "ingredientId": "olives",
@@ -269,7 +271,7 @@
       ],
       "uses": [
         {
-          "key": "tomato_passata"
+          "key": "tomato_paste"
         }
       ],
       "timer": {
@@ -278,8 +280,8 @@
         "labelPl": "Duszenie",
         "labelUk": "Тушкування"
       },
-      "textPl": "Dodaj do patelni ogórki i {i:tomato_passata|passatę pomidorową}, wlej {q:100 ml} zalewy z ogórków i duś pod przykryciem.",
-      "textUk": "Додайте на сковороду огірки та {i:tomato_passata|томатну пасату}, влийте {q:100 ml} розсолу з огірків і тушкуйте під кришкою.",
+      "textPl": "Dodaj do patelni ogórki i {i:tomato_paste|koncentrat pomidorowy}, wlej {q:100 ml} zalewy z ogórków i {q:100 ml} wody, wymieszaj i duś pod przykryciem.",
+      "textUk": "Додайте на сковороду огірки та {i:tomato_paste|томатну пасту}, влийте {q:100 ml} розсолу з огірків і {q:100 ml} води, перемішайте й тушкуйте під кришкою.",
       "cuePl": "sos jest gęsty, a ogórki miękkie",
       "cueUk": "соус густий, а огірки м'які"
     },

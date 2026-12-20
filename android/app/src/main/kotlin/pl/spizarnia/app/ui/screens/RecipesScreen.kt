@@ -892,7 +892,7 @@ fun RecipeDetailScreen(
         )
 
         val context = LocalContext.current
-        val photoCredit = remember(recipe.imageUrl) { PhotoCredits.captionFor(context, recipe.imageUrl) }
+        val photoCredit = remember(recipe.imageUrl, str) { PhotoCredits.captionFor(context, recipe.imageUrl, str.photoGeneratedCredit) }
         if (photoCredit != null) {
           Text(
             text = photoCredit,
@@ -1168,7 +1168,7 @@ fun RecipeDetailScreen(
         // Secondary action if missing ingredients exist
         if (eval.missingCount > 0) {
           val remainingMissingCount = eval.details.count { d ->
-            d.missingQty > 0.0 && KitchenEngine.findActiveShoppingMatch(
+            d.blocksReady && KitchenEngine.findActiveShoppingMatch(
               shopping = state.shoppingList,
               ingredientId = d.recipeIngredient.ingredientId,
               namePl = d.recipeIngredient.namePl,

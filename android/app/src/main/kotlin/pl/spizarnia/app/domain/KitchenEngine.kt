@@ -497,6 +497,23 @@ object KitchenEngine {
       val fallbackPrice = referencePackPrice(ing.ingredientId, catalog)
 
       if (pantryItem == null || pantryItem.quantity <= 0.0) {
+        if (!ing.blocksReadiness) {
+          // An optional line or salt and pepper to taste: shown as missing, never counted or priced.
+          details.add(
+            IngredientEval(
+              recipeIngredient = ing,
+              neededQty = neededQty,
+              pantryItem = null,
+              haveQty = 0.0,
+              haveUnit = needUnit,
+              missingQty = neededQty,
+              willRemainQty = 0.0,
+              status = IngredientStatus.MISSING,
+              bestPromo = promo
+            )
+          )
+          continue
+        }
         missingCount++
         if (promo != null) {
           promoMatchCount++
@@ -581,9 +598,9 @@ object KitchenEngine {
       } else {
         val ratio = if (needBase > 0.0) (haveBase / needBase).coerceIn(0.0, 1.0) else 0.0
         coverageSum += ratio
-        missingCount++
         val deficit = fromBaseUnit(needBase - haveBase, needUnit)
-        if (promo != null) {
+        if (ing.blocksReadiness) missingCount++
+        if (promo != null && ing.blocksReadiness) {
           promoMatchCount++
           val packs = packsNeededForMissing(deficit, needUnit, promo)
           val calc = calculatePromoCost(packs, promo, fallbackPrice)
@@ -1084,7 +1101,7 @@ object KitchenEngine {
         }
       }
 
-      if (addMissingToShopping && detail.missingQty > 0.0) {
+      if (addMissingToShopping && detail.blocksReady) {
         val canonical = catalog.firstOrNull { it.id == detail.recipeIngredient.ingredientId }
         val incoming = ShoppingItem(
           id = "shop-${UUID.randomUUID()}",
