@@ -1,0 +1,139 @@
+{
+  "id": "rec_hc_goraca_czekolada",
+  "schema": 2,
+  "titlePl": "Gorąca czekolada",
+  "titleUk": "Гарячий шоколад",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "kids",
+    "no_oven"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 8,
+  "difficulty": 1,
+  "baseServings": 2,
+  "seasonMonths": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+  ],
+  "popularity": 69,
+  "emoji": "🍫",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 500,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "dark_chocolate",
+      "namePl": "Czekolada gorzka",
+      "nameUk": "Чорний шоколад",
+      "quantity": 80,
+      "unitCode": "g",
+      "notePl": "około 1 tabliczka bez kilku kostek",
+      "noteUk": "майже одна плитка"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "optional": true,
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "spray_whipped_cream",
+      "namePl": "Bita śmietana w sprayu",
+      "nameUk": "Збиті вершки в балоні",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "medium",
+      "uses": [
+        {
+          "key": "milk"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Mleko",
+        "labelUk": "Молоко"
+      },
+      "textPl": "Podgrzej w rondelku {i:milk|mleko} na średnim ogniu, aż zacznie parować, ale go nie gotuj.",
+      "textUk": "Підігрійте в ковшику {i:milk|молоко} на середньому вогні, поки не піде пара, але не кип'ятіть.",
+      "cuePl": "z mleka unosi się para, przy brzegach są drobne bąbelki",
+      "cueUk": "з молока йде пара, по краях дрібні бульбашки"
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "heat": "low",
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "dark_chocolate"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Czekolada",
+        "labelUk": "Шоколад"
+      },
+      "textPl": "Zmniejsz ogień, dodaj pokruszoną {i:dark_chocolate|czekoladę} i {i:sugar|cukier} i mieszaj trzepaczką, aż czekolada się rozpuści.",
+      "textUk": "Зменште вогонь, додайте поламаний {i:dark_chocolate|шоколад} і {i:sugar|цукор} та розмішуйте вінчиком, поки шоколад не розчиниться.",
+      "cuePl": "napój jest gładki i gęsty, bez grudek",
+      "cueUk": "напій гладкий і густий, без грудочок"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "spray_whipped_cream"
+        }
+      ],
+      "textPl": "Rozlej do dwóch kubków i, jeśli chcesz, dodaj {i:spray_whipped_cream|bitą śmietanę}.",
+      "textUk": "Розлийте у дві чашки й за бажанням додайте {i:spray_whipped_cream|збиті вершки}."
+    }
+  ]
+}

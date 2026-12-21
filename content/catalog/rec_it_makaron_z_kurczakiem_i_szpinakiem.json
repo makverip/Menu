@@ -1,0 +1,215 @@
+{
+  "id": "rec_it_makaron_z_kurczakiem_i_szpinakiem",
+  "schema": 2,
+  "titlePl": "Makaron z kurczakiem i szpinakiem w sosie śmietanowym",
+  "titleUk": "Паста з куркою та шпинатом у вершковому соусі",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "second_breakfast"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "quick",
+    "lunchbox",
+    "no_oven"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 3,
+  "popularity": 73,
+  "emoji": "🍝",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron penne",
+      "nameUk": "Макарони пенне",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "spinach",
+      "namePl": "Świeży szpinak baby",
+      "nameUk": "Свіжий шпинат бебі",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30%",
+      "nameUk": "Вершки 30%",
+      "quantity": 200,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "parmesan",
+      "namePl": "Parmezan tarty",
+      "nameUk": "Пармезан тертий",
+      "quantity": 30,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "pasta"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Makaron",
+        "labelUk": "Макарони"
+      },
+      "cuePl": "makaron jest al dente",
+      "cueUk": "макарони зварені al dente",
+      "textPl": "W osolonej {i:salt|solą} wrzącej wodzie ({q:2000 ml}) ugotuj {i:pasta|makaron} al dente i odcedź.",
+      "textUk": "У підсоленому {i:salt|сіллю} окропі ({q:2000 ml}) зваріть {i:pasta|макарони} до стану al dente і злийте воду."
+    },
+    {
+      "id": "s2",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Pokrój {i:chicken_fillet|kurczaka} w małą kostkę, a {i:garlic|czosnek} drobno posiekaj.",
+      "textUk": "Наріжте {i:chicken_fillet|куряче філе} невеликими кубиками, а {i:garlic|часник} дрібно посічіть."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 360,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "cuePl": "kurczak jest złoty i nie ma różowego środka",
+      "cueUk": "курка золотиста й не має рожевого всередині",
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i smaż kurczaka na średnim ogniu, aż się zrumieni; na koniec dorzuć czosnek.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й обсмажуйте курку на середньому вогні до рум'яності; наприкінці додайте часник."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s1",
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "spinach"
+        },
+        {
+          "key": "cream_30"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "cuePl": "szpinak zwiędł, a sos lekko zgęstniał",
+      "cueUk": "шпинат зів'яв, а соус злегка загус",
+      "textPl": "Dorzuć {i:spinach|szpinak}, wlej {i:cream_30|śmietankę}, dopraw {i:salt|solą} oraz {i:black_pepper|pieprzem} i wymieszaj z odcedzonym makaronem.",
+      "textUk": "Додайте {i:spinach|шпинат}, влийте {i:cream_30|вершки}, приправте {i:salt|сіллю} та {i:black_pepper|перцем} і перемішайте з макаронами."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "after": [
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "parmesan"
+        }
+      ],
+      "textPl": "Przełóż na talerze, posyp {i:parmesan|parmezanem} i podawaj od razu.",
+      "textUk": "Розкладіть по тарілках, посипте {i:parmesan|пармезаном} і подавайте одразу."
+    }
+  ]
+}

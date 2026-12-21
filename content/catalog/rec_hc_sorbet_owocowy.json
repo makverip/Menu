@@ -1,0 +1,122 @@
+{
+  "id": "rec_hc_sorbet_owocowy",
+  "schema": 2,
+  "titlePl": "Sorbet owocowy",
+  "titleUk": "Фруктовий сорбет",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "blender",
+    "freezer_friendly",
+    "few_ingredients",
+    "quick",
+    "no_cook"
+  ],
+  "timeMinutes": 12,
+  "activeMinutes": 7,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    6,
+    7,
+    8
+  ],
+  "popularity": 61,
+  "emoji": "🍧",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "frozen_strawberries",
+      "namePl": "Truskawki mrożone",
+      "nameUk": "Заморожена полуниця",
+      "quantity": 450,
+      "unitCode": "g",
+      "notePl": "1 opakowanie",
+      "noteUk": "1 пачка"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 45,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "fresh_mint",
+      "namePl": "Mięta świeża",
+      "nameUk": "Свіжа м'ята",
+      "quantity": 5,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "frozen_strawberries"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Ocieplenie owoców",
+        "labelUk": "Підтавання ягід"
+      },
+      "textPl": "Przesyp {i:frozen_strawberries|mrożone truskawki} do kielicha blendera lub miski i odstaw w temperaturze pokojowej, żeby lekko zmiękły z zewnątrz.",
+      "textUk": "Пересипте {i:frozen_strawberries|заморожену полуницю} у чашу блендера або миску й залиште за кімнатної температури, щоб ягоди злегка підтанули зовні.",
+      "cuePl": "owoce są nadal zmrożone w środku, ale skórka lekko ustępuje pod naciskiem",
+      "cueUk": "ягоди всередині ще тверді, але поверхня трохи піддається під натиском"
+    },
+    {
+      "id": "s2",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "powdered_sugar"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Dodaj {i:powdered_sugar|cukier puder}, wyciśnięty sok z {i:lemon|cytryny} oraz {q:40 ml} zimnej wody i miksuj pulsacyjnie na gęsty, lodowy krem.",
+      "textUk": "Додайте {i:powdered_sugar|цукрову пудру}, вичавлений сік із {i:lemon|лимона} та {q:40 ml} холодної води й збийте блендером у пульсуючому режимі до густої крижаної маси.",
+      "cuePl": "sorbet jest gładki, gęsty i trzyma kształt w łyżce",
+      "cueUk": "сорбет гладкий, густий і добре тримає форму кульки"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "fresh_mint"
+        }
+      ],
+      "textPl": "Nałóż sorbet od razu do pucharków lub miseczek i udekoruj {i:fresh_mint|listkami mięty}.",
+      "textUk": "Одразу розкладіть сорбет у креманки або піали й прикрасьте {i:fresh_mint|листочками м'яти}."
+    }
+  ]
+}

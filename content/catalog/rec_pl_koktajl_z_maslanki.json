@@ -1,0 +1,98 @@
+{
+  "id": "rec_pl_koktajl_z_maslanki",
+  "schema": 2,
+  "titlePl": "Koktajl z maślanki z owocami",
+  "titleUk": "Коктейль на кефірі з ягодами",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_cook",
+    "quick",
+    "blender",
+    "few_ingredients"
+  ],
+  "timeMinutes": 5,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 2,
+  "seasonMonths": [
+    6,
+    7,
+    8
+  ],
+  "popularity": 45,
+  "emoji": "🥛",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "kefir",
+      "namePl": "Maślanka",
+      "nameUk": "Кефір",
+      "quantity": 400,
+      "unitCode": "g",
+      "notePl": "około 2 szklanek",
+      "noteUk": "близько 2 склянок"
+    },
+    {
+      "ingredientId": "berries",
+      "namePl": "Truskawki lub borówki",
+      "nameUk": "Полуниця або лохина",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 1,
+      "unitCode": "tbsp",
+      "optional": true,
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "berries"
+        },
+        {
+          "key": "kefir"
+        },
+        {
+          "key": "honey"
+        }
+      ],
+      "timer": {
+        "minSec": 30,
+        "maxSec": 60,
+        "labelPl": "Miksowanie",
+        "labelUk": "Збивання"
+      },
+      "textPl": "Umyj {i:berries|owoce}, usuń szypułki i zmiksuj je z {i:kefir|maślanką} oraz {i:honey|miodem} na gładki koktajl.",
+      "textUk": "Помийте {i:berries|ягоди}, приберіть хвостики й збийте їх блендером із {i:kefir|кефіром} та {i:honey|медом} до однорідного коктейлю.",
+      "cuePl": "koktajl jest gładki i różowy",
+      "cueUk": "коктейль однорідний і рожевий"
+    },
+    {
+      "id": "s2",
+      "action": "serve",
+      "after": [
+        "s1"
+      ],
+      "uses": [],
+      "textPl": "Przelej do szklanek i podawaj od razu, schłodzony.",
+      "textUk": "Перелийте у склянки й подавайте одразу, охолодженим."
+    }
+  ]
+}

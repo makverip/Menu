@@ -1,0 +1,143 @@
+{
+  "id": "rec_uk_adzhyka",
+  "schema": 2,
+  "titlePl": "Adżika",
+  "titleUk": "Аджика",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "make_ahead",
+    "no_cook",
+    "quick",
+    "blender",
+    "no_oven"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 6,
+  "seasonMonths": [
+    8,
+    9
+  ],
+  "popularity": 52,
+  "emoji": "🌶️",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Mięsiste dojrzałe pomidory",
+      "nameUk": "М'ясисті стиглі помідори",
+      "quantity": 4,
+      "unitCode": "pcs",
+      "notePl": "około 500 g",
+      "noteUk": "близько 500 г"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Czerwona papryka",
+      "nameUk": "Червоний солодкий перець",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "chili_pepper",
+      "namePl": "Czerwona papryczka chili",
+      "nameUk": "Червоний перець чилі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 5,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "około 1,5 łyżeczki",
+      "noteUk": "близько 1,5 ч. ложки"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "apple_cider_vinegar",
+      "namePl": "Ocet jabłkowy",
+      "nameUk": "Яблучний оцет",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "chili_pepper"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Umyj warzywa: pokrój {i:tomatoes|pomidory} na ćwiartki, wycinając szypułki. Usuń gniazda nasienne z {i:bell_pepper|czerwonej papryki} i pokrój ją na kawałki. Pokrój {i:chili_pepper|papryczkę chili} (usuń pestki, jeśli wolisz łagodniejszy sos) i obierz {i:garlic|czosnek}.",
+      "textUk": "Помийте овочі: наріжте {i:tomatoes|помідори} четвертинками, вирізавши плодоніжки. Видаліть насіння з {i:bell_pepper|червоного перцю} й наріжте його шматочками. Наріжте {i:chili_pepper|перець чилі} (видаліть насіння для помірної гостроти) та очистіть {i:garlic|часник}."
+    },
+    {
+      "id": "s2",
+      "action": "blend",
+      "tools": [
+        "blender",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "apple_cider_vinegar"
+        }
+      ],
+      "textPl": "Rozdrobnij warzywa z czosnkiem w blenderze krótkimi pulsami na drobnoziarnisty sos, nie dopuszczając do spienienia. Dodaj {i:salt|sól}, {i:sugar|cukier} oraz {i:apple_cider_vinegar|ocet jabłkowy} i dokładnie wymieszaj, aż kryształki się rozpuszczą.",
+      "textUk": "Подрібніть овочі з часником у блендері короткими імпульсами до дрібнозернистого соусу, не допускаючи спінювання. Додайте {i:salt|сіль}, {i:sugar|цукор} і {i:apple_cider_vinegar|яблучний оцет} та ретельно перемішайте до розчинення кристалів.",
+      "cuePl": "sos jest gęsty, intensywnie czerwony, z wyczuwalnymi drobnymi kawałkami warzyw",
+      "cueUk": "соус густий, яскраво-червоний, із дрібними часточками овочів"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Przelej adżikę do czystego słoika lub miseczki. Podawaj od razu do mięs, wędlin i pieczywa albo przechowuj pod przykryciem w lodówce.",
+      "textUk": "Перелийте аджику в чистий слоїк або мисочку. Подавайте одразу до м'яса, ковбасок і хліба або зберігайте закритою в холодильнику."
+    }
+  ]
+}

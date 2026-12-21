@@ -1,0 +1,171 @@
+{
+  "id": "rec_uk_napoleon",
+  "schema": 2,
+  "titlePl": "Tort Napoleon",
+  "titleUk": "Торт Наполеон",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": ["snack"],
+  "cuisineId": "ukrainian",
+  "tags": ["oven", "party", "make_ahead"],
+  "timeMinutes": 340,
+  "activeMinutes": 45,
+  "difficulty": 2,
+  "baseServings": 10,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 69,
+  "emoji": "🍰",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "puff_pastry",
+      "namePl": "Ciasto francuskie",
+      "nameUk": "Листкове тісто",
+      "quantity": 825,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "3 arkusze z rolki",
+      "noteUk": "3 упаковки (рулони)"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 800,
+      "unitCode": "ml",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 180,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 16,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 70,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "ok. 3,5 łyżki",
+      "noteUk": "близько 3,5 ст. ложки"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "miękkie, w temperaturze pokojowej",
+      "noteUk": "м'яке, кімнатної температури"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": ["cutting_board", "baking_tray"],
+      "uses": [{ "key": "puff_pastry" }],
+      "textPl": "Rozwiń arkusze {i:puff_pastry|ciasta francuskiego} i przekrój każdy na dwa równe prostokąty. Ułóż je na blachach wyłożonych papierem do pieczenia i gęsto nakłuj widelcem na całej powierzchni.",
+      "textUk": "Розгорніть листи {i:puff_pastry|листкового тіста} й розріжте кожен на два рівні прямокутники. Викладіть їх на дека, вистелені пергаментом для випікання, і густо наколіть виделкою по всій поверхні."
+    },
+    {
+      "id": "s2",
+      "action": "bake",
+      "oven": { "celsius": 200, "mode": "top_bottom", "preheat": true },
+      "tools": ["oven", "baking_tray"],
+      "uses": [],
+      "timer": { "minSec": 1200, "maxSec": 1800, "labelPl": "Pieczenie blatów", "labelUk": "Випікання коржів" },
+      "textPl": "Piecz blaty partiami w dobrze nagrzanym piekarniku na złoty kolor, a po wyjęciu odstaw na kratkę do całkowitego wystudzenia.",
+      "textUk": "Випікайте коржі партіями в добре розігрітій духовці до золотистого кольору, а після виймання залиште на решітці до повного охолодження.",
+      "cuePl": "blaty wyrosły, są chrupiące i równomiernie złociste",
+      "cueUk": "коржі піднялися, стали хрусткими й рівномірно золотистими"
+    },
+    {
+      "id": "s3",
+      "action": "whisk",
+      "tools": ["pot", "whisk"],
+      "uses": [
+        { "key": "eggs" },
+        { "key": "sugar" },
+        { "key": "vanilla_sugar" },
+        { "key": "flour" },
+        { "key": "milk" }
+      ],
+      "textPl": "Roztrzep w garnku o grubym dnie {i:eggs|jajka} z {i:sugar|cukrem}, {i:vanilla_sugar|cukrem wanilinowym} i {i:flour|mąką} na jednolitą pastę, po czym stopniowo wlewaj {i:milk|mleko}, dokładnie mieszając trzepaczką.",
+      "textUk": "Розмішайте в каструлі з товстим дном {i:eggs|яйця} з {i:sugar|цукром}, {i:vanilla_sugar|ванільним цукром} і {i:flour|борошном} до однорідної пасти, після чого поступово вливайте {i:milk|молоко}, ретельно вимішуючи вінчиком."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": ["pot", "whisk"],
+      "uses": [],
+      "timer": { "minSec": 480, "maxSec": 600, "labelPl": "Gotowanie budyniu", "labelUk": "Заварювання крему" },
+      "textPl": "Podgrzewaj masę na małym ogniu, cały czas mieszając trzepaczką przy dnie, aż zgęstnieje w gładki budyń i pojawią się pierwsze bąbelki.",
+      "textUk": "Прогрівайте масу на малому вогні, постійно помішуючи вінчиком біля дна, доки крем не загусне й не з'являться перші бульбашки.",
+      "cuePl": "krem jest gęsty i gładki",
+      "cueUk": "крем густий і гладкий"
+    },
+    {
+      "id": "s5",
+      "action": "cool",
+      "tools": ["pot"],
+      "uses": [],
+      "timer": { "minSec": 1800, "maxSec": 2700, "labelPl": "Studzenie budyniu", "labelUk": "Охолодження основи" },
+      "textPl": "Przykryj powierzchnię gorącego budyniu folią spożywczą w kontakcie, żeby nie powstał kożuch, i ostudź do temperatury pokojowej.",
+      "textUk": "Накрийте поверхню гарячого заварного крему харчовою плівкою в контакт, щоб не утворилася скоринка, та остудіть до кімнатної температури.",
+      "cuePl": "budyń ma temperaturę pokojową",
+      "cueUk": "заварна основа кімнатної температури"
+    },
+    {
+      "id": "s6",
+      "action": "whisk",
+      "tools": ["bowl", "mixer"],
+      "uses": [{ "key": "butter" }],
+      "textPl": "Ubij miękkie {i:butter|masło} mikserem na jasny puch, a następnie partiami dodawaj ostudzony budyń, miksując na gładki, aksamitny krem.",
+      "textUk": "Збийте м'яке {i:butter|вершкове масло} міксером до світлої пухкої маси, а потім порціями додавайте охолоджену заварну основу, збиваючи до гладкого шовковистого крему.",
+      "cuePl": "krem jest jednolity i puszysty",
+      "cueUk": "крем однорідний і пухкий"
+    },
+    {
+      "id": "s7",
+      "action": "assemble",
+      "tools": ["bowl"],
+      "uses": [],
+      "textPl": "Rozdziel ostrożnie wyrośnięte blaty poziomo na cieńsze warstwy, a jeden blat oraz okrawki pokrusz dłońmi w misce. Przekładaj warstwy obficie kremem, lekko dociskając, po czym posmaruj wierzch oraz boki tortu resztą kremu i obsyp okruchami.",
+      "textUk": "Обережно розділіть спечені коржі горизонтально на тонші шари, а один корж та обрізки розкришіть руками в мисці. Перекладайте коржі щедрим шаром крему, злегка притискаючи, після чого змастіть верх і боки торта рештою крему та обсипте крихтою."
+    },
+    {
+      "id": "s8",
+      "action": "cool",
+      "uses": [],
+      "timer": { "minSec": 14400, "maxSec": 21600, "labelPl": "Chłodzenie tortu", "labelUk": "Просочення торта" },
+      "textPl": "Wstaw tort do lodówki, aby blaty zmiękły i dobrze przeszły kremem przed krojeniem.",
+      "textUk": "Поставте торт у холодильник, щоб коржі пом'якшали й добре просочилися кремом перед нарізанням.",
+      "cuePl": "tort jest schłodzony, miękki przy krojeniu i dobrze trzyma kształt",
+      "cueUk": "торт охолоджений, м'яко нарізається й добре тримає форму"
+    }
+  ]
+}

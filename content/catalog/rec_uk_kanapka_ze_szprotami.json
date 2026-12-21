@@ -1,0 +1,139 @@
+{
+  "id": "rec_uk_kanapka_ze_szprotami",
+  "schema": 2,
+  "titlePl": "Kanapki ze szprotkami",
+  "titleUk": "Бутерброди зі шпротами",
+  "categoryId": "snack",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "quick",
+    "party",
+    "no_oven"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 35,
+  "emoji": "🐟",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "baguette",
+      "namePl": "Bagietka",
+      "nameUk": "Багет",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "notePl": "ok. 8–10 kromek",
+      "noteUk": "близько 8–10 скибок"
+    },
+    {
+      "ingredientId": "sprats_in_oil",
+      "namePl": "Szproty wędzone w oleju",
+      "nameUk": "Шпроти копчені в олії",
+      "quantity": 160,
+      "unitCode": "g",
+      "notePl": "1 puszka",
+      "noteUk": "1 банка"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 45,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórek świeży",
+      "nameUk": "Свіжий огірок",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 5,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "cutting_board",
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "baguette"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Grzanki",
+        "labelUk": "Грінки"
+      },
+      "textPl": "Pokrój {i:baguette|bagietkę} ukośnie na kromki i opiecz na suchej, rozgrzanej patelni lub w tosterze z obu stron.",
+      "textUk": "Наріжте {i:baguette|багет} навскоси скибками й підсмажте на сухій розігрітій сковороді або в тостері з обох боків.",
+      "cuePl": "kromki są złociste i chrupiące",
+      "cueUk": "скибки золотисті й хрусткі"
+    },
+    {
+      "id": "s2",
+      "action": "spread",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "cucumber"
+        }
+      ],
+      "textPl": "Natrzyj ciepłe grzanki przekrojonym ząbkiem {i:garlic|czosnku} i posmaruj cienką warstwą {i:mayo|majonezu}, a {i:cucumber|ogórka} pokrój w cienkie plasterki.",
+      "textUk": "Натріть теплі грінки розрізаним зубчиком {i:garlic|часнику} та змастіть тонким шаром {i:mayo|майонезу}, а {i:cucumber|огірок} наріжте тонкими кружальцями."
+    },
+    {
+      "id": "s3",
+      "action": "assemble",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "sprats_in_oil"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Odsącz {i:sprats_in_oil|szproty} z zalewy, ułóż na każdej grzance plasterek ogórka oraz jedną lub dwie rybki i udekoruj gałązką {i:herbs|koperku}.",
+      "textUk": "Відцідіть {i:sprats_in_oil|шпроти} від олії, викладіть на кожну грінку кружальце огірка та одну-дві рибки й прикрасьте гілочкою {i:herbs|кропу}."
+    }
+  ]
+}

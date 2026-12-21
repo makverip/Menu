@@ -1,0 +1,204 @@
+{
+  "id": "rec_hc_croque_monsieur",
+  "schema": 2,
+  "titlePl": "Croque monsieur",
+  "titleUk": "Крок-месьє",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "french",
+    "quick"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 10,
+  "difficulty": 2,
+  "baseServings": 2,
+  "popularity": 49,
+  "emoji": "🥪",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb tostowy",
+      "nameUk": "Тостовий хліб",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "pork_ham_cooked",
+      "namePl": "Szynka gotowana w plastrach",
+      "nameUk": "Варена шинка скибочками",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty (radamer lub ementaler)",
+      "nameUk": "Твердий сир (радамер або ементаль)",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "1 płaska łyżka",
+      "noteUk": "1 ст. ложка без гірки"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 180,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "dijon_mustard",
+      "namePl": "Musztarda Dijon",
+      "nameUk": "Діжонська гірчиця",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "nutmeg",
+      "namePl": "Gałka muszkatołowa",
+      "nameUk": "Мускатний горіх",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "nutmeg"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Beszamel",
+        "labelUk": "Бешамель"
+      },
+      "textPl": "Roztop {i:butter|masło} w rondelku, wsyp {i:flour|mąkę} i mieszaj krótko na jasną zasmażkę, po czym wlewaj {i:milk|mleko}, cały czas rozcierając trzepaczką, aż sos zgęstnieje; dopraw {i:salt|solą}, {i:black_pepper|pieprzem} oraz {i:nutmeg|gałką muszkatołową}.",
+      "textUk": "Розтопіть {i:butter|масло} в сотейнику, всипте {i:flour|борошно} й коротко прогрійте світлу борошняну заправку, після чого вливайте {i:milk|молоко}, постійно розмішуючи вінчиком, доки соус загусне; приправте {i:salt|сіллю}, {i:black_pepper|перцем} і {i:nutmeg|мускатним горіхом}.",
+      "cuePl": "sos jest gładki, bez grudek i gęsty jak śmietana",
+      "cueUk": "соус гладкий, без грудочок і густий, як сметана"
+    },
+    {
+      "id": "s2",
+      "action": "grate",
+      "tools": [
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "textPl": "Zetrzyj {i:hard_cheese|ser} na tarce o grubych oczkach.",
+      "textUk": "Натріть {i:hard_cheese|сир} на крупній тертці."
+    },
+    {
+      "id": "s3",
+      "action": "assemble",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        },
+        {
+          "key": "dijon_mustard"
+        },
+        {
+          "key": "pork_ham_cooked"
+        }
+      ],
+      "textPl": "Ułóż dwie kromki {i:bread|chleba} na blasze wyłożonej papierem do pieczenia, posmaruj je {i:dijon_mustard|musztardą} i cienką warstwą beszamelu, nałóż {i:pork_ham_cooked|szynkę} oraz połowę sera, przykryj pozostałymi kromkami, a wierzch posmaruj resztą sosu i posyp pozostałym serem.",
+      "textUk": "Викладіть дві скибки {i:bread|хліба} на деко з пергаментом, змастіть їх {i:dijon_mustard|гірчицею} й тонким шаром бешамелю, покладіть {i:pork_ham_cooked|шинку} та половину сиру, накрийте рештою скибок, а зверху розподіліть решту соусу й посипте сиром, що залишився."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "oven": {
+        "celsius": 210,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Zapiekanka",
+        "labelUk": "Запікання"
+      },
+      "textPl": "Wstaw tosty do nagrzanego piekarnika i zapiekaj na górnej lub środkowej półce, aż wierzch mocno się zarumieni.",
+      "textUk": "Поставте сендвічі в розігріту духовку й запікайте на верхньому або середньому рівні, поки верх добре підрум’яниться.",
+      "cuePl": "sos z serem na wierzchu bulgocze i ma złocistobrązowe plamki",
+      "cueUk": "соус із сиром зверху пузириться й має золотисто-рум’яну скоринку"
+    }
+  ]
+}

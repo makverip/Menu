@@ -1,0 +1,137 @@
+{
+  "id": "rec_hc_lemoniada_owocowa",
+  "schema": 2,
+  "titlePl": "Lemoniada truskawkowa",
+  "titleUk": "Полуничний лимонад",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "no_cook",
+    "quick",
+    "blender",
+    "party",
+    "kids"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    6,
+    7,
+    8
+  ],
+  "popularity": 55,
+  "emoji": "🍓",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "berries",
+      "namePl": "Truskawki",
+      "nameUk": "Полуниця",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryny",
+      "nameUk": "Лимони",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 60,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "4 łyżki",
+      "noteUk": "4 ложки"
+    },
+    {
+      "ingredientId": "water",
+      "namePl": "Woda gazowana",
+      "nameUk": "Газована вода",
+      "quantity": 750,
+      "unitCode": "ml",
+      "notePl": "schłodzona",
+      "noteUk": "охолоджена"
+    },
+    {
+      "ingredientId": "fresh_mint",
+      "namePl": "Mięta świeża",
+      "nameUk": "Свіжа м'ята",
+      "quantity": 5,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "kilka listków",
+      "noteUk": "кілька листків"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "berries"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Umyj {i:berries|truskawki} i usuń szypułki, z {i:lemon|cytryn} wyciśnij sok.",
+      "textUk": "Помийте {i:berries|полуницю} й видаліть хвостики, з {i:lemon|лимонів} вичавіть сік."
+    },
+    {
+      "id": "s2",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 30,
+        "maxSec": 60,
+        "labelPl": "Miksowanie",
+        "labelUk": "Збивання"
+      },
+      "textPl": "Zmiksuj truskawki razem z sokiem z cytryn i {i:sugar|cukrem} na gładki mus.",
+      "textUk": "Збийте полуницю разом із соком лимонів і {i:sugar|цукром} на гладке пюре.",
+      "cuePl": "mus jest gładki, a cukier rozpuszczony",
+      "cueUk": "пюре гладке, а цукор розчинився"
+    },
+    {
+      "id": "s3",
+      "action": "pour",
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "water"
+        },
+        {
+          "key": "fresh_mint"
+        }
+      ],
+      "textPl": "Przelej mus do dzbanka, dolej {i:water|wodę gazowaną}, dodaj kostki lodu, zamieszaj i podawaj z {i:fresh_mint|miętą}.",
+      "textUk": "Перелийте пюре в глечик, влийте {i:water|газовану воду}, додайте кубики льоду, перемішайте й подавайте з {i:fresh_mint|м'ятою}."
+    }
+  ]
+}

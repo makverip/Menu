@@ -1,0 +1,134 @@
+{
+  "id": "rec_pl_sliwki_w_boczku",
+  "schema": 2,
+  "titlePl": "Śliwki w boczku",
+  "titleUk": "Чорнослив у беконі",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "quick",
+    "party",
+    "few_ingredients",
+    "sheet_pan"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 8,
+  "difficulty": 1,
+  "baseServings": 4,
+  "yieldMode": "pieces",
+  "yieldCount": 16,
+  "popularity": 40,
+  "emoji": "🥓",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "prunes",
+      "namePl": "Śliwki suszone bez pestek",
+      "nameUk": "Чорнослив без кісточок",
+      "quantity": 180,
+      "unitCode": "g",
+      "notePl": "ok. 16 dużych sztuk",
+      "noteUk": "близько 16 великих штук"
+    },
+    {
+      "ingredientId": "smoked_bacon_slices",
+      "namePl": "Boczek wędzony w cienkich plastrach",
+      "nameUk": "Копчений бекон у тонкій нарізці",
+      "quantity": 150,
+      "unitCode": "g",
+      "notePl": "8 długich plastrów",
+      "noteUk": "8 довгих скибочок"
+    },
+    {
+      "ingredientId": "almonds",
+      "namePl": "Migdały całe",
+      "nameUk": "Цілий мигдаль",
+      "quantity": 20,
+      "unitCode": "g",
+      "notePl": "ok. 16 sztuk, do nadziania",
+      "noteUk": "близько 16 штук, усередину",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny świeżo mielony",
+      "nameUk": "Свіжомелений чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "smoked_bacon_slices"
+        },
+        {
+          "key": "prunes"
+        },
+        {
+          "key": "almonds"
+        }
+      ],
+      "textPl": "Rozgrzej piekarnik do 200°C (góra-dół). Przekrój plastry {i:smoked_bacon_slices|boczku} w poprzek na pół, a do środka każdej {i:prunes|suszonej śliwki} wsuń po jednym {i:almonds|migdale}.",
+      "textUk": "Розігрійте духовку до 200°C (верх-низ). Розріжте скибочки {i:smoked_bacon_slices|бекону} впоперек навпіл, а всередину кожної штуки {i:prunes|чорносливу} вкладіть по одному {i:almonds|мигдалю}."
+    },
+    {
+      "id": "s2",
+      "action": "roll",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Owiń każdą śliwkę kawałkiem boczku, zepnij drewnianą wykałaczką i ułóż łączeniem do dołu na blasze wyłożonej papierem do pieczenia. Oprósz z wierzchu {i:black_pepper|pieprzem}.",
+      "textUk": "Загорніть кожну сливу в смужку бекону, скріпіть дерев'яною зубочисткою й викладіть швом донизу на деко, застелене пергаментом. Присипте зверху {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "uses": [],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 840,
+        "labelPl": "Pieczenie",
+        "labelUk": "Запікання"
+      },
+      "textPl": "Piecz w nagrzanym piekarniku, aż boczek wytopi tłuszcz i apetycznie się zrumieni.",
+      "textUk": "Запікайте в розігрітій духовці, доки бекон не витопить жир і апетитно не підрум'яниться.",
+      "cuePl": "boczek jest chrupiący i brązowo-złocisty",
+      "cueUk": "бекон хрусткий і золотисто-рум'яний"
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Przełóż przekąski na ręcznik papierowy, aby odsączyć nadmiar tłuszczu, i podawaj na ciepło.",
+      "textUk": "Перекладіть закуску на паперовий рушник, щоб увібрався зайвий жир, і подавайте теплою."
+    }
+  ]
+}

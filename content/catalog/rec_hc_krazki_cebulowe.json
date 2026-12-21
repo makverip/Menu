@@ -1,0 +1,202 @@
+{
+  "id": "rec_hc_krazki_cebulowe",
+  "schema": 2,
+  "titlePl": "Krążki cebulowe",
+  "titleUk": "Цибулеві кільця",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "snack",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "party",
+    "budget",
+    "american",
+    "no_oven"
+  ],
+  "timeMinutes": 30,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 59,
+  "emoji": "🧅",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "onion",
+      "namePl": "Duża cebula",
+      "nameUk": "Велика цибуля",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "key": "flour_batter",
+      "namePl": "Mąka pszenna do ciasta",
+      "nameUk": "Пшеничне борошно для кляру",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "key": "flour_coat",
+      "namePl": "Mąka pszenna do obtoczenia",
+      "nameUk": "Пшеничне борошно для обвалювання",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 160,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач тіста",
+      "quantity": 4,
+      "unitCode": "g",
+      "notePl": "1 płaska łyżeczka",
+      "noteUk": "1 ч. ложка без гірки"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "notePl": "około 0,5 łyżeczki",
+      "noteUk": "близько 0,5 ч. ложки"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 250,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę}, pokrój w poprzek na plastry o grubości około 1 cm i delikatnie rozdziel je na pojedyncze krążki.",
+      "textUk": "Очистіть {i:onion|цибулю}, наріжте впоперек кружальцями завтовшки близько 1 см і обережно розділіть їх на окремі кільця."
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "flour_batter"
+        },
+        {
+          "key": "baking_powder"
+        },
+        {
+          "key": "paprika_sweet"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "milk"
+        }
+      ],
+      "textPl": "Wymieszaj w misce {i:flour_batter|mąkę}, {i:baking_powder|proszek do pieczenia}, {i:paprika_sweet|słodką paprykę}, {i:salt|sól} i {i:black_pepper|pieprz}. Dodaj {i:eggs|jajko} oraz {i:milk|mleko} i wymieszaj trzepaczką na gładkie, gęste ciasto.",
+      "textUk": "Змішайте в мисці {i:flour_batter|борошно}, {i:baking_powder|розпушувач}, {i:paprika_sweet|солодку паприку}, {i:salt|сіль} і {i:black_pepper|перець}. Додайте {i:eggs|яйце} та {i:milk|молоко} й розмішайте вінчиком до гладкого густого кляру.",
+      "cuePl": "ciasto ma gęstość śmietany i nie ma grudek",
+      "cueUk": "кляр має консистенцію густої сметани без грудочок"
+    },
+    {
+      "id": "s3",
+      "action": "coat",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour_coat"
+        }
+      ],
+      "textPl": "Oprósz krążki cebuli {i:flour_coat|mąką} i strząśnij nadmiar, dzięki czemu ciasto dobrze się na nich utrzyma.",
+      "textUk": "Присипте цибулеві кільця {i:flour_coat|борошном} і струсіть надлишок, щоб кляр добре тримався."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Jedna partia",
+        "labelUk": "Одна партія"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na głębokiej patelni. Zanurzaj krążki partiami w cieście i smaż na średnim ogniu z obu stron na złoty kolor.",
+      "textUk": "Розігрійте {i:oil|олію} на глибокій сковороді. Занурюйте кільця партіями в кляр і смажте на середньому вогні з обох боків до золотистого кольору.",
+      "cuePl": "krążki są złociste i chrupiące z obu stron",
+      "cueUk": "кільця золотисті й хрусткі з обох боків"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Wyjmuj usmażone krążki na ręcznik papierowy, aby odsączyć nadmiar tłuszczu, i podawaj od razu na ciepło.",
+      "textUk": "Викладайте посмажені кільця на паперовий рушник, щоб увібрався зайвий жир, і подавайте одразу гарячими."
+    }
+  ]
+}

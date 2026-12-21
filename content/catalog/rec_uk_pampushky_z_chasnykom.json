@@ -1,0 +1,202 @@
+{
+  "id": "rec_uk_pampushky_z_chasnykom",
+  "schema": 2,
+  "titlePl": "Pampuszki z czosnkiem",
+  "titleUk": "Пампушки з часником",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": ["lunch"],
+  "cuisineId": "ukrainian",
+  "tags": ["oven"],
+  "timeMinutes": 135,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 6,
+  "yieldMode": "pieces",
+  "yieldCount": 12,
+  "popularity": 51,
+  "emoji": "🍞",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 400,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "dry_yeast",
+      "namePl": "Drożdże suszone",
+      "nameUk": "Сухі дріжджі",
+      "quantity": 7,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 15,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "1 płaska łyżeczka",
+      "noteUk": "1 ч. ложка без гірки"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko ciepłe",
+      "nameUk": "Тепле молоко",
+      "quantity": 220,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 3,
+      "unitCode": "tbsp",
+      "section": "dough",
+      "notePl": "2 łyżki do ciasta, 1 łyżka do formy",
+      "noteUk": "2 ст. ложки в тісто, 1 ст. ложка для форми"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko do posmarowania",
+      "nameUk": "Яйце для змащування",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 4,
+      "unitCode": "clove",
+      "section": "dressing"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 15,
+      "unitCode": "g",
+      "section": "dressing"
+    },
+    {
+      "ingredientId": "oil",
+      "key": "oil_dressing",
+      "namePl": "Olej słonecznikowy",
+      "nameUk": "Соняшникова олія",
+      "quantity": 2,
+      "unitCode": "tbsp",
+      "section": "dressing"
+    },
+    {
+      "ingredientId": "salt",
+      "key": "salt_dressing",
+      "namePl": "Sól do polewy",
+      "nameUk": "Сіль для заливки",
+      "quantity": 2,
+      "unitCode": "g",
+      "section": "dressing",
+      "notePl": "pół łyżeczki",
+      "noteUk": "пів ч. ложки"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": ["bowl"],
+      "uses": [{ "key": "flour" }, { "key": "dry_yeast" }, { "key": "sugar" }, { "key": "salt" }],
+      "textPl": "Wymieszaj w misce {i:flour|mąkę}, {i:dry_yeast|drożdże suszone}, {i:sugar|cukier} i {i:salt|sól}.",
+      "textUk": "Змішайте в мисці {i:flour|борошно}, {i:dry_yeast|сухі дріжджі}, {i:sugar|цукор} і {i:salt|сіль}."
+    },
+    {
+      "id": "s2",
+      "action": "knead",
+      "tools": ["bowl"],
+      "uses": [{ "key": "milk" }, { "key": "oil", "part": 0.67 }],
+      "timer": { "minSec": 480, "maxSec": 600, "labelPl": "Wyrabianie ciasta", "labelUk": "Вимішування тіста" },
+      "textPl": "Wlej ciepłe {i:milk|mleko} oraz część {i:oil|oleju} i wyrób gładkie, miękkie oraz elastyczne ciasto.",
+      "textUk": "Влийте тепле {i:milk|молоко} та частину {i:oil|олії} й вимісіть гладке, м'яке та еластичне тісто.",
+      "cuePl": "ciasto jest gładkie i odchodzi od dłoni",
+      "cueUk": "тісто гладке й відстає від рук"
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": ["bowl"],
+      "uses": [],
+      "timer": { "minSec": 3600, "maxSec": 4500, "labelPl": "Wyrastanie ciasta", "labelUk": "Підйом тіста" },
+      "textPl": "Przykryj miskę ściereczką i odstaw w ciepłe miejsce do wyrośnięcia.",
+      "textUk": "Накрийте миску рушником і поставте в тепле місце, щоб тісто підійшло.",
+      "cuePl": "ciasto podwoiło objętość",
+      "cueUk": "тісто збільшилося вдвічі"
+    },
+    {
+      "id": "s4",
+      "action": "shape",
+      "tools": ["baking_dish"],
+      "uses": [{ "key": "oil", "part": 0.33 }],
+      "textPl": "Posmaruj okrągłą formę resztą {i:oil|oleju}. Podziel ciasto na dwanaście równych części, uformuj gładkie kulki i ułóż je w formie w niewielkich odstępach.",
+      "textUk": "Змастіть круглу форму рештою {i:oil|олії}. Розділіть тісто на дванадцять рівних частин, сформуйте гладкі кульки й викладіть їх у форму на невеликій відстані одна від одної."
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "tools": ["baking_dish"],
+      "uses": [],
+      "timer": { "minSec": 1200, "maxSec": 1500, "labelPl": "Wyrastanie pampuszek", "labelUk": "Підйом пампушок" },
+      "textPl": "Przykryj uformowane bułeczki i zostaw do podrośnięcia, a w tym czasie nagrzej piekarnik.",
+      "textUk": "Накрийте сформовані пампушки й залиште підійти, а тим часом розігрійте духовку.",
+      "cuePl": "pampuszki urosły i połączyły się bokami",
+      "cueUk": "пампушки піднялися й з'єдналися боками"
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "oven": { "celsius": 180, "mode": "top_bottom", "preheat": true },
+      "tools": ["oven", "baking_dish"],
+      "background": true,
+      "uses": [{ "key": "eggs" }],
+      "timer": { "minSec": 1200, "maxSec": 1500, "labelPl": "Pieczenie pampuszek", "labelUk": "Випікання пампушок" },
+      "textPl": "Posmaruj wierzch roztrzepanym {i:eggs|jajkiem} i piecz w nagrzanym piekarniku na złoty kolor.",
+      "textUk": "Змастіть верх збитим {i:eggs|яйцем} і випікайте в розігрітій духовці до золотистого кольору.",
+      "cuePl": "wierzch jest błyszczący i złocistobrązowy",
+      "cueUk": "верх блискучий і золотисто-коричневий"
+    },
+    {
+      "id": "s7",
+      "action": "mix",
+      "tools": ["cutting_board", "bowl"],
+      "uses": [{ "key": "herbs" }, { "key": "garlic" }, { "key": "salt_dressing" }, { "key": "oil_dressing" }],
+      "textPl": "W czasie pieczenia drobno posiekaj {i:herbs|koperek}, przeciśnij {i:garlic|czosnek} przez praskę, rozetrzyj go z {i:salt_dressing|solą} i wymieszaj z {i:oil_dressing|olejem} oraz {q:2 tbsp} chłodnej wody.",
+      "textUk": "Під час випікання дрібно посічіть {i:herbs|кріп}, видавіть {i:garlic|часник} через прес, розітріть його із {i:salt_dressing|сіллю} та змішайте з {i:oil_dressing|олією} і {q:2 tbsp} холодної води."
+    },
+    {
+      "id": "s8",
+      "action": "rest",
+      "tools": ["baking_dish"],
+      "after": ["s6"],
+      "uses": [],
+      "timer": { "minSec": 300, "maxSec": 600, "labelPl": "Nasiąkanie czosnkiem", "labelUk": "Просочення часником" },
+      "textPl": "Gorące pampuszki zaraz po wyjęciu z piekarnika obficie polej sosem czosnkowym, przykryj ściereczką, aby skórka zmiękła i przeszła aromatem, po czym podawaj na ciepło.",
+      "textUk": "Гарячі пампушки одразу після виймання з духовки щедро полийте часниковою заливкою, накрийте рушником, щоб скоринка пом'якшала й увібрала аромат, і подавайте теплими."
+    }
+  ]
+}

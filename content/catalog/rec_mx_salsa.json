@@ -1,0 +1,147 @@
+{
+  "id": "rec_mx_salsa",
+  "schema": 2,
+  "titlePl": "Salsa pomidorowa",
+  "titleUk": "Сальса",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "mexican",
+  "tags": [
+    "quick",
+    "no_cook",
+    "few_ingredients"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    7,
+    8,
+    9
+  ],
+  "popularity": 59,
+  "emoji": "🍅",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory dojrzałe",
+      "nameUk": "Стиглі помідори",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula (najlepiej czerwona)",
+      "nameUk": "Цибуля (найкраще червона)",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "fresh_cilantro",
+      "namePl": "Kolendra świeża (lub natka pietruszki)",
+      "nameUk": "Свіжа кінза (або петрушка)",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lime",
+      "namePl": "Limonka (lub cytryna)",
+      "nameUk": "Лайм (або лимон)",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "chili_pepper",
+      "namePl": "Papryczka chili lub jalapeño",
+      "nameUk": "Перець чилі або халапеньйо",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true,
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "chili_pepper"
+        }
+      ],
+      "textPl": "Przekrój {i:tomatoes|pomidory}, w razie potrzeby usuń nadmiar wodnistego miąższu z pestkami i pokrój w drobną kostkę, a obraną {i:onion|cebulę} oraz oczyszczoną z nasion {i:chili_pepper|papryczkę chili} drobno posiekaj.",
+      "textUk": "Розріжте {i:tomatoes|помідори}, за потреби видаліть зайву водянисту м'якоть із насінням і наріжте дрібними кубиками, а очищену {i:onion|цибулю} та звільнений від насіння {i:chili_pepper|перець чилі} дрібно посічіть."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "fresh_cilantro"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "lime"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Posiekaj {i:fresh_cilantro|świeżą kolendrę} i {i:garlic|czosnek}, przełóż wszystkie składniki do miski, wyciśnij sok z {i:lime|limonki}, dopraw {i:salt|solą} i delikatnie wymieszaj.",
+      "textUk": "Посічіть {i:fresh_cilantro|свіжу кінзу} та {i:garlic|часник}, перекладіть усі складники в миску, вичавіть сік з {i:lime|лайма}, приправте {i:salt|сіллю} й обережно перемішайте."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 600,
+        "labelPl": "Przegryzienie",
+        "labelUk": "Настоювання"
+      },
+      "textPl": "Odstaw salsę na chwilę, żeby pomidory puściły lekki sok, i podawaj do nachosów, tacos albo mięs z grilla.",
+      "textUk": "Залиште сальсу ненадовго настоятися, щоб помідори пустили легкий сік, і подавайте до начос, тако або м'яса з гриля."
+    }
+  ]
+}

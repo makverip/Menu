@@ -1,0 +1,172 @@
+{
+  "id": "rec_pl_bulki_domowe",
+  "schema": 2,
+  "titlePl": "Bułki domowe",
+  "titleUk": "Домашні булочки",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "make_ahead",
+    "freezer_friendly"
+  ],
+  "timeMinutes": 125,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 4,
+  "yieldMode": "pieces",
+  "yieldCount": 8,
+  "popularity": 75,
+  "emoji": "🍞",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dry_yeast",
+      "namePl": "Drożdże suszone",
+      "nameUk": "Сухі дріжджі",
+      "quantity": 7,
+      "unitCode": "g",
+      "notePl": "1 opakowanie",
+      "noteUk": "1 пакетик"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "notePl": "1,5 łyżeczki",
+      "noteUk": "1,5 ч. ложки"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko ciepłe",
+      "nameUk": "Тепле молоко",
+      "quantity": 150,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło roztopione",
+      "nameUk": "Розтоплене вершкове масло",
+      "quantity": 40,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "dry_yeast"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Wymieszaj {i:flour|mąkę} z {i:dry_yeast|drożdżami}, {i:sugar|cukrem} i {i:salt|solą}. Dolej ciepłe {i:milk|mleko}, {q:150 ml} ciepłej wody i roztopione {i:butter|masło}, następnie wyrób gładkie ciasto.",
+      "textUk": "Змішайте {i:flour|борошно} з {i:dry_yeast|дріжджами}, {i:sugar|цукром} та {i:salt|сіллю}. Влийте тепле {i:milk|молоко}, {q:150 ml} теплої води й розтоплене {i:butter|масло}, після чого вимісіть гладке тісто.",
+      "cuePl": "ciasto jest elastyczne i nie klei się do rąk",
+      "cueUk": "тісто еластичне й не липне до рук"
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 4200,
+        "labelPl": "Wyrastanie",
+        "labelUk": "Підйом тіста"
+      },
+      "textPl": "Przykryj miskę ściereczką i odstaw w ciepłe miejsce do wyrośnięcia.",
+      "textUk": "Накрийте миску рушником і поставте в тепле місце, щоб тісто підійшло.",
+      "cuePl": "ciasto podwoiło objętość",
+      "cueUk": "тісто збільшилося вдвічі"
+    },
+    {
+      "id": "s3",
+      "action": "shape",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Podziel ciasto na równe części, uformuj okrągłe bułki i ułóż na blasze wyłożonej papierem do pieczenia.",
+      "textUk": "Розділіть тісто на рівні частини, сформуйте круглі булочки й викладіть на деко, вистелене пергаментом."
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Drugie wyrastanie",
+        "labelUk": "Другий підйом"
+      },
+      "textPl": "Przykryj bułki ściereczką i odstaw do ponownego wyrośnięcia.",
+      "textUk": "Накрийте булочки рушником і залиште ще раз підійти."
+    },
+    {
+      "id": "s5",
+      "action": "bake",
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Bułki",
+        "labelUk": "Булочки"
+      },
+      "textPl": "Piecz bułki w nagrzanym piekarniku na złoty kolor.",
+      "textUk": "Випікайте булочки в розігрітій духовці до золотистого кольору.",
+      "cuePl": "spód przy stuknięciu brzmi głucho",
+      "cueUk": "при постукуванні знизу чути глухий звук"
+    }
+  ]
+}

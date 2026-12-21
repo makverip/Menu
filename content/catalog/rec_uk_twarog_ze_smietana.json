@@ -1,0 +1,97 @@
+{
+  "id": "rec_uk_twarog_ze_smietana",
+  "schema": 2,
+  "titlePl": "Twaróg ze śmietaną i miodem",
+  "titleUk": "Сир зі сметаною і медом",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "no_cook",
+    "quick",
+    "few_ingredients",
+    "kids"
+  ],
+  "timeMinutes": 5,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 51,
+  "emoji": "🍯",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "twarog",
+      "namePl": "Twaróg półtłusty",
+      "nameUk": "Сир кисломолочний",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 80,
+      "unitCode": "g",
+      "notePl": "około 3 łyżki",
+      "noteUk": "близько 3 ст. ложок"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 2,
+      "unitCode": "tbsp",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "berries",
+      "namePl": "Borówki lub maliny",
+      "nameUk": "Лохина або малина",
+      "quantity": 80,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "twarog"
+        },
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Przełóż {i:twarog|twaróg} do miski, rozdrobnij go lekko widelcem na miękkie grudki i wymieszaj ze {i:sour_cream|śmietaną}.",
+      "textUk": "Викладіть {i:twarog|кисломолочний сир} у миску, злегка розімніть його виделкою на м'які грудочки та змішайте зі {i:sour_cream|сметаною}."
+    },
+    {
+      "id": "s2",
+      "action": "serve",
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "honey"
+        },
+        {
+          "key": "berries"
+        }
+      ],
+      "textPl": "Rozłóż twaróg do miseczek, polej {i:honey|miodem} i udekoruj opłukanymi {i:berries|owocami jagodowymi}.",
+      "textUk": "Розкладіть сир по мисках, полийте {i:honey|медом} і прикрасьте промитими {i:berries|ягодами}."
+    }
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "id": "rec_hc_kanapka_z_maslem_orzechowym",
+  "schema": 2,
+  "titlePl": "Kanapka z masłem orzechowym i bananem",
+  "titleUk": "Бутерброд з арахісовою пастою і бананом",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "second_breakfast",
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "no_cook",
+    "quick",
+    "few_ingredients",
+    "kids",
+    "lunchbox",
+    "american"
+  ],
+  "timeMinutes": 5,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 19,
+  "emoji": "🍌",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb lub pieczywo tostowe",
+      "nameUk": "Хліб або тостовий хліб",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "peanut_butter",
+      "namePl": "Masło orzechowe",
+      "nameUk": "Арахісова паста",
+      "quantity": 60,
+      "unitCode": "g",
+      "notePl": "3–4 łyżki",
+      "noteUk": "3–4 ст. ложки"
+    },
+    {
+      "ingredientId": "banana",
+      "namePl": "Banan",
+      "nameUk": "Банан",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "banana"
+        }
+      ],
+      "textPl": "Obierz {i:banana|banana} ze skórki i pokrój w równe plasterki.",
+      "textUk": "Очистіть {i:banana|банан} від шкірки й наріжте рівними кружальцями."
+    },
+    {
+      "id": "s2",
+      "action": "spread",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        },
+        {
+          "key": "peanut_butter"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "textPl": "Rozsmaruj {i:peanut_butter|masło orzechowe} na kromkach {i:bread|chleba}, ułóż na wierzchu plasterki banana i oprósz szczyptą {i:cinnamon|cynamonu}.",
+      "textUk": "Намастіть {i:peanut_butter|арахісову пасту} на скибки {i:bread|хліба}, викладіть зверху кружальця банана й присипте дрібкою {i:cinnamon|кориці}."
+    }
+  ]
+}

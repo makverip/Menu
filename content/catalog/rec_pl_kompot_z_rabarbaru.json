@@ -1,0 +1,127 @@
+{
+  "id": "rec_pl_kompot_z_rabarbaru",
+  "schema": 2,
+  "titlePl": "Kompot z rabarbaru",
+  "titleUk": "Компот з ревеню",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "lunch",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "few_ingredients",
+    "one_pot",
+    "budget",
+    "kids"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 8,
+  "seasonMonths": [
+    5,
+    6
+  ],
+  "popularity": 62,
+  "emoji": "🥤",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "rhubarb",
+      "namePl": "Rabarbar",
+      "nameUk": "Ревінь",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 100,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "fresh_mint",
+      "namePl": "Mięta świeża",
+      "nameUk": "Свіжа м'ята",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "kilka gałązek",
+      "noteUk": "кілька гілочок"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "rhubarb"
+        }
+      ],
+      "textPl": "Umyj {i:rhubarb|rabarbar}, odetnij zdrewniałe końcówki i pokrój łodygi bez obierania na kawałki, dzięki czemu kompot zyska różowy kolor.",
+      "textUk": "Помийте {i:rhubarb|ревінь}, відріжте тверді кінчики й наріжте стебла шматочками, не очищаючи шкірку, щоб компот набув рожевого кольору."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Kompot",
+        "labelUk": "Компот"
+      },
+      "textPl": "Zagotuj w garnku {q:2000 ml} wody z {i:sugar|cukrem}, wrzuć rabarbar i gotuj krótko na małym ogniu.",
+      "textUk": "Доведіть до кипіння в каструлі {q:2000 ml} води з {i:sugar|цукром}, всипте ревінь і недовго варіть на малому вогні.",
+      "cuePl": "kawałki rabarbaru są miękkie, ale jeszcze się nie rozpadają",
+      "cueUk": "шматочки ревеню м'які, але ще не розварюються"
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "fresh_mint"
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 3600,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zdejmij garnek z ognia, wyciśnij sok z {i:lemon|cytryny}, dodaj {i:fresh_mint|miętę} i odstaw pod przykryciem do ostygnięcia, a potem podawaj schłodzony.",
+      "textUk": "Зніміть каструлю з вогню, вичавіть сік з {i:lemon|лимона}, додайте {i:fresh_mint|м'яту} й залиште під кришкою охолонути, після чого подавайте прохолодним."
+    }
+  ]
+}

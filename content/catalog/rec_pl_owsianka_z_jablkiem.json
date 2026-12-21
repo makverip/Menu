@@ -1,0 +1,169 @@
+{
+  "id": "rec_pl_owsianka_z_jablkiem",
+  "schema": 2,
+  "titlePl": "Owsianka z jabłkiem i cynamonem",
+  "titleUk": "Вівсянка з яблуком і корицею",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "budget",
+    "one_pot",
+    "kids"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 63,
+  "emoji": "🍎",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "oatmeal",
+      "namePl": "Płatki owsiane",
+      "nameUk": "Вівсяні пластівці",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 400,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłko",
+      "nameUk": "Яблуко",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 2,
+      "unitCode": "g",
+      "notePl": "pół łyżeczki",
+      "noteUk": "пів чайної ложки"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 1,
+      "unitCode": "tbsp",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "cutting_board",
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "apples"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Podsmażanie jabłka",
+        "labelUk": "Притушковування яблука"
+      },
+      "cuePl": "jabłko lekko zmiękło i pachnie cynamonem",
+      "cueUk": "яблуко трохи зм'якло й пахне корицею",
+      "textPl": "Obierz {i:apples|jabłko} i pokrój w kostkę. Roztop {i:butter|masło} w rondlu i podsmaż jabłko z {i:cinnamon|cynamonem} na średnim ogniu.",
+      "textUk": "Очистіть {i:apples|яблуко} та наріжте кубиками. Розтопіть {i:butter|масло} в сотейнику й підсмажте яблуко з {i:cinnamon|корицею} на середньому вогні."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "oatmeal"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Gotowanie owsianki",
+        "labelUk": "Варіння вівсянки"
+      },
+      "cuePl": "owsianka jest gęsta i kremowa, a płatki miękkie",
+      "cueUk": "вівсянка густа й кремова, а пластівці м'які",
+      "textPl": "Wlej {i:milk|mleko}, wsyp {i:oatmeal|płatki owsiane} oraz {i:salt|sól}, doprowadź do wrzenia i gotuj na małym ogniu, od czasu do czasu mieszając.",
+      "textUk": "Влийте {i:milk|молоко}, всипте {i:oatmeal|вівсяні пластівці} та {i:salt|сіль}, доведіть до кипіння й варіть на малому вогні, час від часу помішуючи."
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "honey"
+        },
+        {
+          "key": "walnuts"
+        }
+      ],
+      "textPl": "Przełóż gorącą owsiankę do miseczek, polej {i:honey|miodem} i posyp posiekanymi {i:walnuts|orzechami włoskimi}.",
+      "textUk": "Розкладіть гарячу вівсянку по мисках, полийте {i:honey|медом} і посипте посіченими {i:walnuts|волоськими горіхами}."
+    }
+  ]
+}

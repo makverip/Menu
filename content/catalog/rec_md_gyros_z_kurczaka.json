@@ -1,0 +1,269 @@
+{
+  "id": "rec_md_gyros_z_kurczaka",
+  "schema": 2,
+  "titlePl": "Gyros z kurczaka",
+  "titleUk": "Гірос з курки",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "quick",
+    "party",
+    "greek",
+    "no_oven"
+  ],
+  "timeMinutes": 30,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 76,
+  "emoji": "🥙",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż długoziarnisty",
+      "nameUk": "Довгозернистий рис",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "gyros_seasoning",
+      "namePl": "Przyprawa do gyrosa",
+      "nameUk": "Приправа для гіроса",
+      "quantity": 20,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ложки"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt grecki",
+      "nameUk": "Грецький йогурт",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "chinese_cabbage",
+      "namePl": "Kapusta pekińska",
+      "nameUk": "Пекінська капуста",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórek",
+      "nameUk": "Огірок",
+      "quantity": 1,
+      "unitCode": "pcs"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "sieve"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1080,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "cuePl": "ryż wchłonął całą wodę",
+      "cueUk": "рис увібрав усю воду",
+      "uses": [
+        {
+          "key": "rice"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Opłucz {i:rice|ryż}, zalej {q:500 ml} wody, dodaj szczyptę {i:salt|soli} i gotuj pod przykryciem na małym ogniu.",
+      "textUk": "Промийте {i:rice|рис}, залийте {q:500 ml} води, додайте дрібку {i:salt|солі} й варіть під кришкою на слабкому вогні."
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "gyros_seasoning"
+        },
+        {
+          "key": "oil",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Pokrój {i:chicken_fillet|filet} w cienkie paski i wymieszaj z {i:gyros_seasoning|przyprawą do gyrosa} i połową {i:oil|oleju}.",
+      "textUk": "Наріжте {i:chicken_fillet|філе} тонкими смужками й перемішайте з {i:gyros_seasoning|приправою для гіроса} та половиною {i:oil|олії}."
+    },
+    {
+      "id": "s3",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Pokrój {i:onion|cebulę} w cienkie piórka.",
+      "textUk": "Наріжте {i:onion|цибулю} тонкими півкільцями."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "cuePl": "paski są rumiane, a w środku białe",
+      "cueUk": "смужки рум'яні, а всередині білі",
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Rozgrzej resztę {i:oil|oleju} na dużej patelni i smaż mięso, mieszając, aż się zrumieni.",
+      "textUk": "Розігрійте решту {i:oil|олії} на великій пательні й смажте м'ясо, помішуючи, до рум'яності."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "cuePl": "cebula jest miękka i lekko złota",
+      "cueUk": "цибуля м'яка й ледь золотиста",
+      "uses": [],
+      "textPl": "Dodaj cebulę i smaż razem z mięsem.",
+      "textUk": "Додайте цибулю й смажте разом із м'ясом."
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Wymieszaj {i:yogurt|jogurt} z przeciśniętym przez praskę {i:garlic|czosnkiem} i resztą {i:salt|soli}.",
+      "textUk": "Змішайте {i:yogurt|йогурт} з пропущеним через прес {i:garlic|часником} і рештою {i:salt|солі}."
+    },
+    {
+      "id": "s7",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chinese_cabbage"
+        },
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "cucumber"
+        }
+      ],
+      "textPl": "Poszatkuj {i:chinese_cabbage|kapustę pekińską}, a {i:tomatoes|pomidory} i {i:cucumber|ogórka} pokrój w kostkę.",
+      "textUk": "Нашаткуйте {i:chinese_cabbage|пекінську капусту}, а {i:tomatoes|помідори} та {i:cucumber|огірок} наріжте кубиками."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "after": [
+        "s1"
+      ],
+      "uses": [],
+      "textPl": "Ułóż na talerzach ryż, gyros i warzywa, a mięso polej sosem czosnkowym.",
+      "textUk": "Викладіть на тарілки рис, гірос та овочі, а м'ясо полийте часниковим соусом."
+    }
+  ]
+}

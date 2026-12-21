@@ -1,0 +1,158 @@
+{
+  "id": "rec_it_tortellini_w_sosie",
+  "schema": 2,
+  "titlePl": "Tortellini w sosie śmietanowym",
+  "titleUk": "Тортеліні у вершковому соусі",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "no_oven"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 46,
+  "emoji": "🥟",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "tortellini",
+      "namePl": "Tortellini świeże",
+      "nameUk": "Тортеліні свіжі",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30%",
+      "nameUk": "Вершки 30%",
+      "quantity": 150,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "parmesan",
+      "namePl": "Parmezan tarty",
+      "nameUk": "Пармезан тертий",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "tortellini"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Tortellini",
+        "labelUk": "Тортеліні"
+      },
+      "cuePl": "tortellini wypłyną na powierzchnię",
+      "cueUk": "тортеліні спливуть на поверхню",
+      "textPl": "W osolonej {i:salt|solą} wrzącej wodzie ({q:1500 ml}) ugotuj {i:tortellini|tortellini} zgodnie z czasem na opakowaniu i odcedź.",
+      "textUk": "У підсоленому {i:salt|сіллю} окропі ({q:1500 ml}) зваріть {i:tortellini|тортеліні} за інструкцією на пакуванні і злийте воду."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "cream_30"
+        },
+        {
+          "key": "parmesan"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "cuePl": "sos jest gładki i lekko gęsty",
+      "cueUk": "соус гладкий і злегка густий",
+      "textPl": "Roztop {i:butter|masło} na patelni, krótko podsmaż posiekany {i:garlic|czosnek}, wlej {i:cream_30|śmietankę}, wsyp {i:parmesan|parmezan} i dopraw {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
+      "textUk": "Розтопіть {i:butter|масло} на сковороді, коротко підсмажте посічений {i:garlic|часник}, влийте {i:cream_30|вершки}, додайте {i:parmesan|пармезан} і приправте {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Przełóż tortellini do sosu, delikatnie wymieszaj i podawaj od razu.",
+      "textUk": "Перекладіть тортеліні в соус, обережно перемішайте й подавайте одразу."
+    }
+  ]
+}

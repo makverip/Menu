@@ -1,0 +1,131 @@
+{
+  "id": "rec_uk_gorace_kanapki_z_ziemniakami",
+  "schema": 2,
+  "titlePl": "Gorące kanapki z tartymi ziemniakami",
+  "titleUk": "Гарячі бутерброди з картоплею",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": ["breakfast", "dinner"],
+  "cuisineId": "ukrainian",
+  "tags": ["budget", "no_oven", "quick", "few_ingredients"],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 3,
+  "popularity": 13,
+  "emoji": "🥪",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb pszenny lub baton",
+      "nameUk": "Білий хліб або батон",
+      "quantity": 6,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 300,
+      "unitCode": "g",
+      "notePl": "2–3 średnie sztuki",
+      "noteUk": "2–3 середні штуки"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove",
+      "optional": true
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek lub szczypiorek",
+      "nameUk": "Кріп або зелена цибуля",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "grate",
+      "tools": ["grater", "bowl", "cutting_board"],
+      "uses": [{ "key": "potatoes" }, { "key": "onion" }, { "key": "garlic" }, { "key": "herbs" }],
+      "textPl": "Obierz i zetrzyj na grubych oczkach tarki {i:potatoes|ziemniaki} oraz {i:onion|cebulę}, po czym lekko odciśnij nadmiar soku. Dodaj przeciśnięty {i:garlic|czosnek} i drobno posiekany {i:herbs|koperek}.",
+      "textUk": "Очистіть і натріть на крупній тертці {i:potatoes|картоплю} та {i:onion|цибулю}, після чого злегка відіжміть зайвий сік. Додайте видавлений через прес {i:garlic|часник} і дрібно посічений {i:herbs|кріп}."
+    },
+    {
+      "id": "s2",
+      "action": "spread",
+      "tools": ["bowl", "cutting_board"],
+      "uses": [{ "key": "eggs" }, { "key": "salt" }, { "key": "black_pepper" }, { "key": "bread" }],
+      "textPl": "Wymieszaj starte warzywa z {i:eggs|jajkiem}, {i:salt|solą} i {i:black_pepper|pieprzem}, a następnie rozprowadź masę równą warstwą na jednej stronie kromek {i:bread|chleba}, lekko ją dociskając.",
+      "textUk": "Змішайте натерті овочі з {i:eggs|яйцем}, {i:salt|сіллю} та {i:black_pepper|перцем}, а потім розподіліть масу рівним шаром на одному боці скибок {i:bread|хліба}, злегка притискаючи."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": ["pan"],
+      "uses": [{ "key": "oil" }],
+      "timer": { "minSec": 240, "maxSec": 300, "labelPl": "Strona z ziemniakami", "labelUk": "Бік із картоплею" },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni na średnim ogniu. Kładź kanapki ziemniakami do dołu i smaż bez przesuwania, aż warstwa ziemniaczana dobrze się zrumieni.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді на середньому вогні. Викладайте бутерброди картоплею донизу і смажте, не рухаючи, доки картопляний шар добре не підрум'яниться.",
+      "cuePl": "warstwa ziemniaków jest złocista i chrupiąca",
+      "cueUk": "шар картоплі золотистий і хрусткий"
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": ["pan"],
+      "uses": [],
+      "timer": { "minSec": 60, "maxSec": 120, "labelPl": "Strona z chlebem", "labelUk": "Бік із хлібом" },
+      "textPl": "Odwróć kanapki na drugą stronę i krótko zrumień sam chleb, po czym zdejmij na ręcznik papierowy i podawaj na gorąco.",
+      "textUk": "Переверніть бутерброди на другий бік і коротко підрум'яньте сам хліб, після чого викладіть на паперовий рушник і подавайте гарячими.",
+      "cuePl": "spód chleba jest lekko przyrumieniony",
+      "cueUk": "нижній бік хліба злегка підрум'янився"
+    }
+  ]
+}

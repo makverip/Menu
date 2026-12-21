@@ -1,0 +1,164 @@
+{
+  "id": "rec_pl_ciasto_jogurtowe",
+  "schema": 2,
+  "titlePl": "Ciasto jogurtowe",
+  "titleUk": "Пиріг на йогурті",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "quick",
+    "budget",
+    "few_ingredients"
+  ],
+  "timeMinutes": 70,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 8,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 72,
+  "emoji": "🍰",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Натуральний йогурт",
+      "quantity": 180,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej roślinny",
+      "nameUk": "Рослинна олія",
+      "quantity": 100,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач тіста",
+      "quantity": 8,
+      "unitCode": "g",
+      "notePl": "1,5 łyżeczki",
+      "noteUk": "1,5 ч. ложки"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "W misce roztrzep {i:eggs|jajka} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym}. Dodaj {i:yogurt|jogurt} oraz {i:oil|olej} i dokładnie wymieszaj.",
+      "textUk": "У мисці збийте {i:eggs|яйця} з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром}. Додайте {i:yogurt|йогурт} та {i:oil|олію} й ретельно перемішайте."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "baking_powder"
+        }
+      ],
+      "textPl": "Wsyp {i:flour|mąkę} wymieszaną z {i:baking_powder|proszkiem do pieczenia} i krótko połącz składniki do uzyskania gładkiego ciasta.",
+      "textUk": "Всипте {i:flour|борошно}, змішане з {i:baking_powder|розпушувачем}, і коротко перемішайте до однорідного тіста."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2100,
+        "maxSec": 2400,
+        "labelPl": "Ciasto jogurtowe",
+        "labelUk": "Пиріг на йогурті"
+      },
+      "textPl": "Przelej ciasto do formy wyłożonej papierem do pieczenia i piecz w nagrzanym piekarniku.",
+      "textUk": "Перелийте тісто у форму, вистелену пергаментом, і випікайте в розігрітій духовці.",
+      "cuePl": "wierzch jest złocisty, a wykałaczka sucha",
+      "cueUk": "верх золотистий, а зубочистка суха"
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 2100,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Odstaw ciasto do wystygnięcia w formie, a potem wyjmij i pokrój.",
+      "textUk": "Залиште пиріг охолонути у формі, а потім вийміть і наріжте."
+    }
+  ]
+}

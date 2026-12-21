@@ -1,0 +1,104 @@
+{
+  "id": "rec_uk_kanapka_z_salem",
+  "schema": 2,
+  "titlePl": "Kanapka ze słoniną i czosnkiem",
+  "titleUk": "Бутерброд із салом",
+  "categoryId": "snack",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "no_cook",
+    "quick",
+    "few_ingredients",
+    "budget"
+  ],
+  "timeMinutes": 5,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 46,
+  "emoji": "🥓",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "rye_bread",
+      "namePl": "Chleb żytni",
+      "nameUk": "Житній хліб",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "salo",
+      "namePl": "Słonina solona",
+      "nameUk": "Солоне сало",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "spring_onion",
+      "namePl": "Dymka ze szczypiorem",
+      "nameUk": "Зелена цибуля",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "salo"
+        },
+        {
+          "key": "spring_onion"
+        }
+      ],
+      "textPl": "Pokrój dobrze schłodzoną {i:salo|słoninę} ostrym nożem w bardzo cienkie plastry, a {i:spring_onion|dymkę} posiekaj ukośnie.",
+      "textUk": "Наріжте добре охолоджене {i:salo|сало} гострим ножем дуже тонкими скибочками, а {i:spring_onion|зелену цибулю} посічіть навскоси."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "rye_bread"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Przekrój obrany {i:garlic|czosnek}, mocno natrzyj nim kromki {i:rye_bread|żytniego chleba}, a resztę pokrój w cienkie płatki; ułóż na chlebie plastry słoniny, dodaj płatki czosnku z dymką i oprósz {i:black_pepper|czarnym pieprzem}.",
+      "textUk": "Розріжте очищений {i:garlic|часник}, добре натріть ним скибки {i:rye_bread|житнього хліба}, а решту наріжте тонкими пелюстками; викладіть на хліб скибочки сала, додайте часник із зеленою цибулею та присипте {i:black_pepper|чорним перцем}."
+    }
+  ]
+}

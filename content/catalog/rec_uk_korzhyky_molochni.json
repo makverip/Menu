@@ -1,0 +1,194 @@
+{
+  "id": "rec_uk_korzhyky_molochni",
+  "schema": 2,
+  "titlePl": "Korżyki mleczne",
+  "titleUk": "Молочні коржики",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "oven",
+    "budget",
+    "kids"
+  ],
+  "timeMinutes": 45,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 6,
+  "yieldMode": "pieces",
+  "yieldCount": 12,
+  "popularity": 42,
+  "emoji": "🍪",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło miękkie",
+      "nameUk": "М'яке вершкове масло",
+      "quantity": 100,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "section": "dough",
+      "optional": true
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 80,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно пшеничне",
+      "quantity": 380,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач тіста",
+      "quantity": 5,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "fixed",
+      "notePl": "szczypta",
+      "noteUk": "дрібка"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Utrzyj miękkie {i:butter|masło} z {i:sugar|cukrem}, {i:vanilla_sugar|cukrem wanilinowym} i szczyptą {i:salt|soli}. Dodaj {i:eggs|jajko} i wymieszaj do gładkości.",
+      "textUk": "Розітріть м'яке {i:butter|масло} з {i:sugar|цукром}, {i:vanilla_sugar|ванільним цукром} і дрібкою {i:salt|солі}. Додайте {i:eggs|яйце} і перемішайте до однорідності."
+    },
+    {
+      "id": "s2",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "baking_powder"
+        }
+      ],
+      "textPl": "Wlej {i:milk|mleko}, a następnie wsyp {i:flour|mąkę} z {i:baking_powder|proszkiem do pieczenia}. Szybko zagnieć miękkie, nieklejące się ciasto.",
+      "textUk": "Влийте {i:milk|молоко}, а потім всипте {i:flour|борошно} з {i:baking_powder|розпушувачем}. Швидко замісіть м'яке тісто, що не липне до рук."
+    },
+    {
+      "id": "s3",
+      "action": "roll",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Rozwałkuj ciasto na grubość około 7 mm i wytnij okrągłe lub karbowane ciasteczka. Ułóż je na blasze wyłożonej papierem do pieczenia.",
+      "textUk": "Розкачайте тісто завтовшки близько 7 мм і виріжте круглі або фігурні коржики. Викладіть їх на деко, вистелене пергаментом."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Pieczenie korżyków",
+        "labelUk": "Випікання коржиків"
+      },
+      "textPl": "Piecz korżyki w nagrzanym piekarniku, aż brzegi lekko się zarumienią. Nie przypiekaj ich zbyt długo, aby pozostały miękkie w środku.",
+      "textUk": "Випікайте коржики в розігрітій духовці, доки краї злегка не підрум'яняться. Не перетримуйте їх, щоб вони залишилися м'якими всередині.",
+      "cuePl": "brzegi są lekko złociste",
+      "cueUk": "краї злегка золотисті"
+    },
+    {
+      "id": "s5",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Ostudź korżyki na blasze i podawaj do mleka lub herbaty.",
+      "textUk": "Остудіть коржики на деці й подавайте до молока або чаю."
+    }
+  ]
+}

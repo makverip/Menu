@@ -1,0 +1,233 @@
+{
+  "id": "rec_md_ratatouille",
+  "schema": 2,
+  "titlePl": "Ratatouille",
+  "titleUk": "Рататуй",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "make_ahead",
+    "one_pot",
+    "french"
+  ],
+  "timeMinutes": 55,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    7,
+    8,
+    9
+  ],
+  "popularity": 72,
+  "emoji": "🍆",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "eggplant_vegetable",
+      "namePl": "Bakłażan",
+      "nameUk": "Баклажан",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "zucchini",
+      "namePl": "Cukinia",
+      "nameUk": "Кабачок",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka czerwona",
+      "nameUk": "Червоний перець",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "canned_tomatoes",
+      "namePl": "Pomidory krojone w puszce",
+      "nameUk": "Томати у власному соку",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa z oliwek",
+      "nameUk": "Оливкова олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "herbes_de_provence",
+      "namePl": "Zioła prowansalskie",
+      "nameUk": "Прованські трави",
+      "quantity": 5,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "fresh_basil_plant",
+      "namePl": "Świeża bazylia",
+      "nameUk": "Свіжий базилік",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "eggplant_vegetable"
+        },
+        {
+          "key": "zucchini"
+        },
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Umyj warzywa. Pokrój {i:eggplant_vegetable|bakłażana}, {i:zucchini|cukinię}, {i:bell_pepper|paprykę} i {i:tomatoes|pomidory} w grubą kostkę. {i:onion|Cebulę} pokrój w kostkę, a {i:garlic|czosnek} drobno posiekaj.",
+      "textUk": "Помийте овочі. Наріжте {i:eggplant_vegetable|баклажан}, {i:zucchini|кабачок}, {i:bell_pepper|перець} і {i:tomatoes|помідори} крупними кубиками. {i:onion|Цибулю} наріжте кубиками, а {i:garlic|часник} дрібно посічіть."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Cebula i papryka",
+        "labelUk": "Цибуля і перець"
+      },
+      "cuePl": "cebula jest szklista, a papryka lekko zmiękła",
+      "cueUk": "цибуля прозора, а перець злегка розм'як",
+      "textPl": "Rozgrzej {i:oil|oliwę} w dużym garnku lub głębokiej patelni. Podsmaż cebulę z papryką, a na koniec dorzuć czosnek i smaż chwilę, aż zapachnie.",
+      "textUk": "Розігрійте {i:oil|олію} у великій каструлі або глибокій сковороді. Підсмажте цибулю з перцем, наприкінці додайте часник і прогрійте, доки не з'явиться аромат."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Bakłażan i cukinia",
+        "labelUk": "Баклажан і кабачок"
+      },
+      "textPl": "Dodaj bakłażana i cukinię, przemieszaj i smaż kilka minut, od czasu do czasu mieszając.",
+      "textUk": "Додайте баклажан і кабачок, перемішайте та смажте кілька хвилин, час від часу помішуючи."
+    },
+    {
+      "id": "s4",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "canned_tomatoes"
+        },
+        {
+          "key": "herbes_de_provence"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Duszenie ratatouille",
+        "labelUk": "Тушкування рататуя"
+      },
+      "cuePl": "warzywa są miękkie, a sos zgęstniał",
+      "cueUk": "овочі м'які, а соус загус",
+      "textPl": "Dodaj świeże pomidory, {i:canned_tomatoes|pomidory z puszki}, {i:herbes_de_provence|zioła prowansalskie}, {i:salt|sól} i {i:black_pepper|pieprz}. Przykryj i duś na małym ogniu do miękkości warzyw.",
+      "textUk": "Додайте свіжі помідори, {i:canned_tomatoes|томати з банки}, {i:herbes_de_provence|прованські трави}, {i:salt|сіль} і {i:black_pepper|перець}. Накрийте кришкою та тушкуйте на малому вогні до м'якості овочів."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "fresh_basil_plant"
+        }
+      ],
+      "textPl": "Posyp porcje porwaną {i:fresh_basil_plant|bazylią}. Podawaj na ciepło lub na zimno ze świeżym pieczywem albo kaszą.",
+      "textUk": "Посипте порції порваним {i:fresh_basil_plant|базиліком}. Подавайте теплим або холодним зі свіжим хлібом чи кашею."
+    }
+  ]
+}

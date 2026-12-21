@@ -1,0 +1,157 @@
+{
+  "id": "rec_uk_linyvyi_tort_z_pechyva",
+  "schema": 2,
+  "titlePl": "Leniwy tort z herbatników",
+  "titleUk": "Лінивий торт з печива",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "no_oven",
+    "make_ahead",
+    "kids",
+    "budget"
+  ],
+  "timeMinutes": 390,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 8,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 62,
+  "emoji": "🍰",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "butter_biscuits",
+      "namePl": "Herbatniki maślane",
+      "nameUk": "Вершкове печиво",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Gęsta śmietana 18–20%",
+      "nameUk": "Густа сметана 18–20%",
+      "quantity": 700,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 16,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "2 opakowania",
+      "noteUk": "2 пакетики"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 50,
+      "unitCode": "g",
+      "section": "topping",
+      "optional": true
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 10,
+      "unitCode": "g",
+      "section": "topping",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ложка"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "textPl": "Zmiksuj w misce {i:sour_cream|śmietanę} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym} na gładki krem.",
+      "textUk": "Збийте в мисці {i:sour_cream|сметану} з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром} до гладкого крему.",
+      "cuePl": "cukier się rozpuścił i krem nie zgrzyta",
+      "cueUk": "цукор розчинився, і крем не скрипить"
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "baking_dish",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter_biscuits"
+        }
+      ],
+      "textPl": "Wyłóż formę folią spożywczą. Zanurzaj {i:butter_biscuits|herbatniki} po jednym w kremie i układaj ciasno warstwami, a resztę kremu rozprowadź na wierzchu.",
+      "textUk": "Застеліть форму харчовою плівкою. Занурюйте {i:butter_biscuits|печиво} по одному в крем і щільно викладайте шарами, а рештою крему змастіть верх.",
+      "cuePl": "herbatniki są całe pokryte kremem, bez suchych miejsc",
+      "cueUk": "печиво повністю вкрите кремом, без сухих місць"
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "walnuts"
+        },
+        {
+          "key": "cocoa"
+        }
+      ],
+      "textPl": "Posiekaj {i:walnuts|orzechy włoskie} i posyp nimi wierzch tortu, a potem oprósz go przez sitko {i:cocoa|kakao}.",
+      "textUk": "Посічіть {i:walnuts|волоські горіхи}, посипте ними верх торта, а потім присипте його крізь ситечко {i:cocoa|какао}."
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 21600,
+        "maxSec": 28800,
+        "labelPl": "Chłodzenie tortu",
+        "labelUk": "Охолодження торта"
+      },
+      "textPl": "Przykryj tort i wstaw do lodówki, żeby herbatniki nasiąkły kremem i zmiękły.",
+      "textUk": "Накрийте торт і поставте в холодильник, щоб печиво просочилося кремом і стало м'яким.",
+      "cuePl": "nóż gładko przechodzi przez wszystkie warstwy",
+      "cueUk": "ніж легко проходить крізь усі шари"
+    }
+  ]
+}

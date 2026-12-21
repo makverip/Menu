@@ -1,0 +1,200 @@
+{
+  "id": "rec_pl_jagodzianki",
+  "schema": 2,
+  "titlePl": "Jagodzianki",
+  "titleUk": "Булочки з чорницями",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack",
+    "breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven"
+  ],
+  "seasonMonths": [
+    7,
+    8
+  ],
+  "timeMinutes": 135,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 5,
+  "yieldMode": "pieces",
+  "yieldCount": 10,
+  "popularity": 71,
+  "emoji": "🫐",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 400,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "dry_yeast",
+      "namePl": "Drożdże suszone",
+      "nameUk": "Сухі дріжджі",
+      "quantity": 7,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "1 opakowanie",
+      "noteUk": "1 пакетик"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko ciepłe",
+      "nameUk": "Тепле молоко",
+      "quantity": 180,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 50,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło miękkie",
+      "nameUk": "М'яке вершкове масло",
+      "quantity": 60,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "berries",
+      "namePl": "Jagody lub borówki",
+      "nameUk": "Чорниці або лохина",
+      "quantity": 300,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "key": "sugar_filling",
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 40,
+      "unitCode": "g",
+      "section": "filling"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "dry_yeast"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Wymieszaj ciepłe {i:milk|mleko} z {i:dry_yeast|drożdżami} i {i:sugar|cukrem}. Dodaj {i:eggs|jajko}, {i:flour|mąkę} i miękkie {i:butter|masło}, następnie wyrób gładkie ciasto.",
+      "textUk": "Змішайте тепле {i:milk|молоко} з {i:dry_yeast|дріжджами} та {i:sugar|цукром}. Додайте {i:eggs|яйце}, {i:flour|борошно} і м'яке {i:butter|масло}, після чого вимісіть гладке тісто.",
+      "cuePl": "ciasto odstaje od ścianek miski",
+      "cueUk": "тісто відстає від стінок миски"
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 4500,
+        "labelPl": "Wyrastanie",
+        "labelUk": "Підйом тіста"
+      },
+      "textPl": "Przykryj miskę i odstaw ciasto w ciepłe miejsce do wyrośnięcia.",
+      "textUk": "Накрийте миску й поставте тісто в тепле місце, щоб підійшло.",
+      "cuePl": "ciasto podwoiło objętość",
+      "cueUk": "тісто збільшилося вдвічі"
+    },
+    {
+      "id": "s3",
+      "action": "shape",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "berries"
+        },
+        {
+          "key": "sugar_filling"
+        }
+      ],
+      "textPl": "Podziel ciasto na równe części i spłaszcz każdą w placek. Nałóż na środek {i:berries|jagody} wymieszane z {i:sugar_filling|cukrem}, dokładnie zlep brzegi i ułóż bułeczki łączeniem do dołu na blasze z papierem do pieczenia.",
+      "textUk": "Розділіть тісто на рівні частини й розплющте кожну в коржик. Покладіть у центр {i:berries|чорниці}, змішані з {i:sugar_filling|цукром}, добре защипніть краї й викладіть булочки швом донизу на деко з пергаментом."
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Drugie wyrastanie",
+        "labelUk": "Другий підйом"
+      },
+      "textPl": "Przykryj jagodzianki ściereczką i odstaw do napuszenia.",
+      "textUk": "Накрийте булочки рушником і залиште трохи підійти."
+    },
+    {
+      "id": "s5",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1080,
+        "maxSec": 1320,
+        "labelPl": "Jagodzianki",
+        "labelUk": "Булочки"
+      },
+      "textPl": "Piecz jagodzianki w nagrzanym piekarniku na złoty kolor.",
+      "textUk": "Випікайте булочки в розігрітій духовці до золотистого кольору.",
+      "cuePl": "bułeczki są rumiane",
+      "cueUk": "булочки рум'яні"
+    }
+  ]
+}

@@ -1,0 +1,219 @@
+{
+  "id": "rec_hc_cynamonki",
+  "schema": 2,
+  "titlePl": "Cynamonki",
+  "titleUk": "Булочки з корицею",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack",
+    "breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven"
+  ],
+  "timeMinutes": 140,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 6,
+  "yieldMode": "pieces",
+  "yieldCount": 12,
+  "popularity": 75,
+  "emoji": "🥐",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko ciepłe",
+      "nameUk": "Тепле молоко",
+      "quantity": 200,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "dry_yeast",
+      "namePl": "Drożdże suszone",
+      "nameUk": "Сухі дріжджі",
+      "quantity": 7,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "1 opakowanie",
+      "noteUk": "1 пакетик"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 50,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 400,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło miękkie",
+      "nameUk": "М'яке вершкове масло",
+      "quantity": 60,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "key": "butter_filling",
+      "ingredientId": "butter",
+      "namePl": "Masło miękkie",
+      "nameUk": "М'яке вершкове масло",
+      "quantity": 50,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "brown_sugar",
+      "namePl": "Cukier brązowy",
+      "nameUk": "Коричневий цукор",
+      "quantity": 80,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 10,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "dry_yeast"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Wymieszaj ciepłe {i:milk|mleko} z {i:dry_yeast|drożdżami} i {i:sugar|cukrem}. Dodaj {i:eggs|jajko}, {i:flour|mąkę} i miękkie {i:butter|masło}, następnie wyrób gładkie, elastyczne ciasto.",
+      "textUk": "Змішайте тепле {i:milk|молоко} з {i:dry_yeast|дріжджами} та {i:sugar|цукром}. Додайте {i:eggs|яйце}, {i:flour|борошно} і м'яке {i:butter|масло}, після чого вимісіть гладке еластичне тісто.",
+      "cuePl": "ciasto odstaje od ścianek miski",
+      "cueUk": "тісто відстає від стінок миски"
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 4500,
+        "labelPl": "Wyrastanie ciasta",
+        "labelUk": "Підйом тіста"
+      },
+      "textPl": "Przykryj miskę ściereczką i odstaw ciasto w ciepłe miejsce do wyrośnięcia.",
+      "textUk": "Накрийте миску рушником і поставте тісто в тепле місце, щоб підійшло.",
+      "cuePl": "ciasto podwoiło objętość",
+      "cueUk": "тісто збільшилося вдвічі"
+    },
+    {
+      "id": "s3",
+      "action": "roll",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "butter_filling"
+        },
+        {
+          "key": "brown_sugar"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "textPl": "Rozwałkuj ciasto na prostokąt. Posmaruj je miękkim {i:butter_filling|masłem}, posyp {i:brown_sugar|cukrem brązowym} wymieszanym z {i:cinnamon|cynamonem} i zwiń w ciasny rulon.",
+      "textUk": "Розкачайте тісто в прямокутник. Змастіть його м'яким {i:butter_filling|маслом}, посипте {i:brown_sugar|коричневим цукром}, змішаним із {i:cinnamon|корицею}, і згорніть у щільний рулет."
+    },
+    {
+      "id": "s4",
+      "action": "slice",
+      "tools": [
+        "baking_dish"
+      ],
+      "uses": [],
+      "textPl": "Pokrój rulon na równe ślimaczki i ułóż w formie wyłożonej papierem do pieczenia, zostawiając małe odstępy.",
+      "textUk": "Наріжте рулет на рівні равлики й викладіть у форму, вистелену пергаментом, залишаючи невеликі відступи."
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Drugie wyrastanie",
+        "labelUk": "Другий підйом"
+      },
+      "textPl": "Przykryj formę i odstaw cynamonki do napuszenia.",
+      "textUk": "Накрийте форму й залиште булочки підійти."
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Cynamonki",
+        "labelUk": "Булочки"
+      },
+      "textPl": "Piecz cynamonki w nagrzanym piekarniku, aż ładnie się zarumienią.",
+      "textUk": "Випікайте булочки в розігрітій духовці, доки гарно не зарум'яняться.",
+      "cuePl": "wierzch jest złocisty",
+      "cueUk": "верх золотистий"
+    }
+  ]
+}

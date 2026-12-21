@@ -1,0 +1,58 @@
+{
+  "id": "rec_pl_jajka_w_szklance",
+  "schema": 2,
+  "titlePl": "Jajka w szklance",
+  "titleUk": "Яйця в склянці",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": ["breakfast"],
+  "cuisineId": "polish",
+  "tags": ["quick", "few_ingredients", "no_oven"],
+  "timeMinutes": 10,
+  "activeMinutes": 6,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 34,
+  "emoji": "🥚",
+  "imageUrl": "",
+  "ingredients": [
+    { "ingredientId": "eggs", "namePl": "Jajka", "nameUk": "Яйця", "quantity": 4, "unitCode": "pcs" },
+    { "ingredientId": "butter", "namePl": "Masło", "nameUk": "Масло вершкове", "quantity": 20, "unitCode": "g" },
+    { "ingredientId": "salt", "namePl": "Sól", "nameUk": "Сіль", "quantity": 1, "unitCode": "g", "scaling": "to_taste" },
+    { "ingredientId": "black_pepper", "namePl": "Pieprz czarny", "nameUk": "Перець чорний", "quantity": 1, "unitCode": "g", "scaling": "to_taste", "optional": true },
+    { "ingredientId": "herbs", "namePl": "Szczypiorek", "nameUk": "Зелена цибуля", "quantity": 10, "unitCode": "g", "optional": true },
+    { "ingredientId": "bread", "namePl": "Chleb lub bułka", "nameUk": "Хліб або булочка", "quantity": 2, "unitCode": "slice", "optional": true }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": ["saucepan"],
+      "uses": [],
+      "textPl": "Zagotuj w rondelku taką ilość wody, aby jajka całkowicie się w niej zanurzyły.",
+      "textUk": "Закип'ятіть у сотейнику стільки води, щоб яйця повністю в неї занурилися."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": ["saucepan"],
+      "after": ["s1"],
+      "uses": [{ "key": "eggs" }],
+      "timer": { "minSec": 240, "maxSec": 300, "labelPl": "Jajka na miękko", "labelUk": "Яйця некруто" },
+      "textPl": "Opuść {i:eggs|jajka} łyżką do wrzątku i gotuj na średnim ogniu, po czym krótko przelej zimną wodą, aby dało się je utrzymać w dłoni.",
+      "textUk": "Опустіть {i:eggs|яйця} ложкою в окріп і варіть на середньому вогні, після чого коротко облийте холодною водою, щоб їх можна було тримати в руці.",
+      "cuePl": "białko jest miękko ścięte, a żółtko w środku ciepłe i płynne",
+      "cueUk": "білок м'яко схопився, а жовток усередині теплий і рідкий"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "after": ["s2"],
+      "uses": [{ "key": "butter" }, { "key": "salt" }, { "key": "black_pepper" }, { "key": "herbs" }, { "key": "bread" }],
+      "textPl": "Przekrój ciepłe jajka, wyjmij zawartość ze skorupek łyżeczką do dwóch szklanek, dodaj po kawałku {i:butter|masła}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}, posyp {i:herbs|szczypiorkiem} i podawaj z {i:bread|pieczywem}.",
+      "textUk": "Розріжте теплі яйця, вийміть вміст зі шкаралупи просто у дві склянки, додайте по шматочку {i:butter|вершкового масла}, приправте {i:salt|сіллю} та {i:black_pepper|перцем}, посипте {i:herbs|зеленою цибулею} й подавайте з {i:bread|хлібом}."
+    }
+  ]
+}

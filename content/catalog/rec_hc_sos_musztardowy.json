@@ -1,0 +1,131 @@
+{
+  "id": "rec_hc_sos_musztardowy",
+  "schema": 2,
+  "titlePl": "Sos musztardowy",
+  "titleUk": "Гірчичний соус",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "no_cook",
+    "few_ingredients"
+  ],
+  "timeMinutes": 5,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 76,
+  "emoji": "🍯",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda (Dijon lub delikatesowa)",
+      "nameUk": "Гірчиця (діжонська або делікатесна)",
+      "quantity": 40,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "french_mustard",
+      "namePl": "Musztarda francuska ziarnista",
+      "nameUk": "Французька зерниста гірчиця",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód płynny",
+      "nameUk": "Рідкий мед",
+      "quantity": 1.5,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa z oliwek lub olej",
+      "nameUk": "Оливкова або соняшникова олія",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "french_mustard"
+        },
+        {
+          "key": "honey"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "W miseczce wymieszaj trzepaczką {i:mustard|musztardę}, {i:french_mustard|musztardę ziarnistą}, {i:honey|miód} oraz wyciśnięty sok z {i:lemon|cytryny}, a następnie cienkim strumieniem wlewaj {i:oil|oliwę}, ciągle mieszając do połączenia.",
+      "textUk": "У мисочці розмішайте вінчиком {i:mustard|гірчицю}, {i:french_mustard|зернисту гірчицю}, {i:honey|мед} та вичавлений сік з {i:lemon|лимона}, а потім тонкою цівкою вливайте {i:oil|олію}, постійно помішуючи до поєднання.",
+      "cuePl": "sos jest gładki, lśniący i lekko gęsty",
+      "cueUk": "соус гладкий, блискучий і злегка густий"
+    },
+    {
+      "id": "s2",
+      "action": "season",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dopraw sos {i:salt|solą} i świeżo mielonym {i:black_pepper|pieprzem}, wymieszaj i podawaj do sałatek, pieczonych warzyw lub mięsa.",
+      "textUk": "Приправте соус {i:salt|сіллю} та свіжомеленим {i:black_pepper|перцем}, перемішайте й подавайте до салатів, запечених овочів або м'яса."
+    }
+  ]
+}

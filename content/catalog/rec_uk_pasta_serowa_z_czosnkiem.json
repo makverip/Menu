@@ -1,0 +1,134 @@
+{
+  "id": "rec_uk_pasta_serowa_z_czosnkiem",
+  "schema": 2,
+  "titlePl": "Pasta serowa z czosnkiem",
+  "titleUk": "Сирна паста з часником",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "no_cook",
+    "quick",
+    "few_ingredients",
+    "budget",
+    "party",
+    "jewish"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 45,
+  "emoji": "🧀",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Твердий сир",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 60,
+      "unitCode": "g",
+      "notePl": "4 łyżki",
+      "noteUk": "4 ст. ложки"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb lub bagietka",
+      "nameUk": "Хліб або багет",
+      "quantity": 8,
+      "unitCode": "slice",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "hard_cheese"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Zetrzyj {i:hard_cheese|ser żółty} na tarce o drobnych oczkach prosto do miski i przeciśnij do niego obrany {i:garlic|czosnek} przez praskę.",
+      "textUk": "Натріть {i:hard_cheese|твердий сир} на дрібній тертці просто в миску й видавіть туди очищений {i:garlic|часник} через прес."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dodaj {i:mayo|majonez}, drobno posiekany {i:herbs|koperek} oraz {i:black_pepper|pieprz} i dokładnie wymieszaj na gęstą pastę.",
+      "textUk": "Додайте {i:mayo|майонез}, дрібно посічений {i:herbs|кріп} та {i:black_pepper|перець} і ретельно перемішайте до густої пасти.",
+      "cuePl": "masa serowa jest spójna i łatwo się rozsmarowuje",
+      "cueUk": "сирна маса однорідна й добре тримає форму"
+    },
+    {
+      "id": "s3",
+      "action": "spread",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Rozsmaruj pastę na kromkach {i:bread|pieczywa} lub podawaj w miseczce.",
+      "textUk": "Намастіть пасту на скибки {i:bread|хліба} або подавайте в мисочці."
+    }
+  ]
+}

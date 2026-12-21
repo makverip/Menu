@@ -1,0 +1,97 @@
+{
+  "id": "rec_hc_bataty_pieczone",
+  "schema": 2,
+  "titlePl": "Bataty pieczone",
+  "titleUk": "Запечений батат",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": ["lunch", "dinner"],
+  "cuisineId": "home_classic",
+  "tags": ["oven", "few_ingredients"],
+  "timeMinutes": 35,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 56,
+  "emoji": "🍠",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "sweet_potato",
+      "namePl": "Bataty",
+      "nameUk": "Батат",
+      "quantity": 700,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej lub oliwa",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 4,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "granulated_garlic",
+      "namePl": "Czosnek granulowany",
+      "nameUk": "Гранульований часник",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "½ łyżeczki",
+      "noteUk": "½ ч. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": ["cutting_board", "bowl", "baking_tray"],
+      "uses": [
+        { "key": "sweet_potato" },
+        { "key": "oil" },
+        { "key": "paprika_sweet" },
+        { "key": "granulated_garlic" },
+        { "key": "salt" }
+      ],
+      "textPl": "Obierz {i:sweet_potato|bataty}, pokrój w słupki lub cząstki i wymieszaj w misce z {i:oil|olejem}, {i:paprika_sweet|papryką słodką}, {i:granulated_garlic|czosnkiem granulowanym} i {i:salt|solą}. Rozłóż w jednej warstwie na blasze z papierem do pieczenia.",
+      "textUk": "Очистіть {i:sweet_potato|батат}, наріжте брусочками або часточками й змішайте в мисці з {i:oil|олією}, {i:paprika_sweet|солодкою паприкою}, {i:granulated_garlic|гранульованим часником} і {i:salt|сіллю}. Викладіть в один шар на деко з пергаментом."
+    },
+    {
+      "id": "s2",
+      "action": "roast",
+      "tools": ["oven", "baking_tray"],
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Bataty",
+        "labelUk": "Батат"
+      },
+      "cuePl": "bataty są miękkie w środku i lekko chrupiące na brzegach",
+      "cueUk": "батат м'який усередині й злегка хрусткий по краях",
+      "uses": [],
+      "textPl": "Piecz w piekarniku, w połowie czasu przemieszaj lub obróć kawałki.",
+      "textUk": "Запікайте в духовці, посередині часу перемішайте або переверніть шматочки."
+    }
+  ]
+}

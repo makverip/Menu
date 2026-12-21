@@ -1,0 +1,56 @@
+{
+  "id": "rec_hc_coleslaw",
+  "schema": 2,
+  "titlePl": "Coleslaw",
+  "titleUk": "Коул-слоу",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": ["lunch", "dinner"],
+  "cuisineId": "home_classic",
+  "tags": ["no_cook", "quick", "grill_season", "american"],
+  "timeMinutes": 20,
+  "activeMinutes": 12,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 61,
+  "emoji": "🥗",
+  "imageUrl": "",
+  "ingredients": [
+    { "ingredientId": "cabbage", "namePl": "Kapusta biała", "nameUk": "Білокачанна капуста", "quantity": 500, "unitCode": "g" },
+    { "ingredientId": "carrot", "namePl": "Marchew", "nameUk": "Морква", "quantity": 1, "unitCode": "pcs" },
+    { "ingredientId": "mayo", "namePl": "Majonez", "nameUk": "Майонез", "quantity": 120, "unitCode": "g" },
+    { "ingredientId": "apple_cider_vinegar", "namePl": "Ocet jabłkowy", "nameUk": "Яблучний оцет", "quantity": 1, "unitCode": "tbsp" },
+    { "ingredientId": "mustard", "namePl": "Musztarda", "nameUk": "Гірчиця", "quantity": 5, "unitCode": "g", "notePl": "1 łyżeczka", "noteUk": "1 ч. ложка" },
+    { "ingredientId": "sugar", "namePl": "Cukier", "nameUk": "Цукор", "quantity": 5, "unitCode": "g", "scaling": "to_taste", "notePl": "1 łyżeczka", "noteUk": "1 ч. ложка" },
+    { "ingredientId": "salt", "namePl": "Sól", "nameUk": "Сіль", "quantity": 3, "unitCode": "g", "scaling": "to_taste" },
+    { "ingredientId": "black_pepper", "namePl": "Pieprz czarny", "nameUk": "Перець чорний", "quantity": 1, "unitCode": "g", "scaling": "to_taste" }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": ["cutting_board", "grater", "bowl"],
+      "uses": [{ "key": "cabbage" }, { "key": "carrot" }],
+      "textPl": "Poszatkuj {i:cabbage|kapustę} jak najcieniej, a obraną {i:carrot|marchew} zetrzyj na tarce o grubych oczkach. Przełóż warzywa do dużej miski.",
+      "textUk": "Нашаткуйте {i:cabbage|капусту} якомога тонше, а очищену {i:carrot|моркву} натріть на крупній тертці. Перекладіть овочі у велику миску."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "after": ["s1"],
+      "tools": ["bowl"],
+      "uses": [{ "key": "mayo" }, { "key": "apple_cider_vinegar" }, { "key": "mustard" }, { "key": "sugar" }, { "key": "salt" }, { "key": "black_pepper" }],
+      "textPl": "Wymieszaj {i:mayo|majonez} z {i:apple_cider_vinegar|octem}, {i:mustard|musztardą}, {i:sugar|cukrem}, {i:salt|solą} i {i:black_pepper|pieprzem}. Polej sosem warzywa i dokładnie wymieszaj.",
+      "textUk": "Змішайте {i:mayo|майонез} з {i:apple_cider_vinegar|оцтом}, {i:mustard|гірчицею}, {i:sugar|цукром}, {i:salt|сіллю} й {i:black_pepper|перцем}. Полийте соусом овочі й ретельно перемішайте."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "after": ["s2"],
+      "uses": [],
+      "timer": { "minSec": 480, "maxSec": 900, "labelPl": "Coleslaw", "labelUk": "Коул-слоу" },
+      "textPl": "Wstaw surówkę do lodówki, żeby kapusta zmiękła i przeszła sosem, a potem podawaj.",
+      "textUk": "Поставте салат у холодильник, щоб капуста трохи пом'якшала й просочилася соусом, а потім подавайте."
+    }
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "id": "rec_uk_pascha_twarogowa",
+  "schema": 2,
+  "titlePl": "Pascha wielkanocna",
+  "titleUk": "Сирна паска",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "wielkanoc",
+    "velykden",
+    "make_ahead",
+    "no_oven"
+  ],
+  "seasonMonths": [
+    3,
+    4
+  ],
+  "timeMinutes": 750,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 8,
+  "popularity": 64,
+  "emoji": "🍮",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "twarog",
+      "namePl": "Twaróg tłusty lub półtłusty",
+      "nameUk": "Сир кисломолочний жирний",
+      "quantity": 700,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło miękkie",
+      "nameUk": "М'яке вершкове масло",
+      "quantity": 120,
+      "unitCode": "g",
+      "notePl": "w temperaturze pokojowej",
+      "noteUk": "кімнатної температури"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 20%",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Żółtka jaj",
+      "nameUk": "Яєчні жовтки",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 16,
+      "unitCode": "g",
+      "notePl": "2 opakowania",
+      "noteUk": "2 пакетики"
+    },
+    {
+      "ingredientId": "raisins",
+      "namePl": "Rodzynki",
+      "nameUk": "Родзинки",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dried_apricots",
+      "namePl": "Morele suszone",
+      "nameUk": "Курага",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "almonds",
+      "namePl": "Migdały",
+      "nameUk": "Мигдаль",
+      "quantity": 50,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true,
+      "notePl": "otarta skórka",
+      "noteUk": "натерта цедра"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl",
+        "cutting_board"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "raisins"
+        },
+        {
+          "key": "dried_apricots"
+        },
+        {
+          "key": "almonds"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Namaczanie bakalii",
+        "labelUk": "Замочування сухофруктів"
+      },
+      "textPl": "Zalej {i:raisins|rodzynki} i {i:dried_apricots|suszone morele} {q:250 ml} gorącej wody. Po namoczeniu odcedź je, osusz, morele pokrój w drobną kostkę, a {i:almonds|migdały} posiekaj.",
+      "textUk": "Залийте {i:raisins|родзинки} та {i:dried_apricots|курагу} {q:250 ml} гарячої води. Після розмокання відцідіть їх, обсушіть, курагу наріжте дрібними кубиками, а {i:almonds|мигдаль} посічіть."
+    },
+    {
+      "id": "s2",
+      "action": "blend",
+      "tools": [
+        "bowl",
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "twarog"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Zblenduj lub przetrzyj przez sito {i:twarog|twaróg} z miękkim {i:butter|masłem} na jedwabistą, gładką masę bez grudek.",
+      "textUk": "Перебийте блендером або протріть крізь сито {i:twarog|кисломолочний сир} із м'яким {i:butter|вершковим маслом} до шовковистої гладкої маси без грудочок.",
+      "cuePl": "masa twarogowa jest zupełnie gładka i kremowa",
+      "cueUk": "сирна маса цілком гладка й кремова"
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Masa żółtkowa",
+        "labelUk": "Жовткова суміш"
+      },
+      "textPl": "Wymieszaj w rondlu {i:eggs|żółtka} z {i:sugar|cukrem}, {i:vanilla_sugar|cukrem wanilinowym} i {i:sour_cream|śmietaną}. Podgrzewaj na małym ogniu, ciągle mieszając, aż masa lekko zgęstnieje (nie doprowadzaj do wrzenia), po czym ją przestudź.",
+      "textUk": "Змішайте в сотейнику {i:eggs|жовтки} з {i:sugar|цукром}, {i:vanilla_sugar|ванільним цукром} та {i:sour_cream|сметаною}. Прогрівайте на малому вогні, постійно помішуючи, доки суміш злегка не загусне (не доводьте до кипіння), після чого трохи остудіть.",
+      "cuePl": "masa jest ciepła, gładka i lekko gęstnieje",
+      "cueUk": "маса тепла, гладка й злегка загусла"
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "grater"
+      ],
+      "after": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Połącz masę twarogową z przestudzoną masą żółtkową, wsyp przygotowane bakalie, zetrzyj na drobnej tarce skórkę z {i:lemon|cytryny} i dokładnie wymieszaj.",
+      "textUk": "З'єднайте сирну масу з охолодженою жовтковою сумішшю, всипте підготовлені сухофрукти з мигдалем, зітріть на дрібній тертці цедру з {i:lemon|лимона} й ретельно перемішайте."
+    },
+    {
+      "id": "s5",
+      "action": "assemble",
+      "tools": [
+        "sieve",
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Wyłóż durszlak lub formę do paschy podwójną warstwą wilgotnej gazy, przełóż masę, zawiń brzegi gazy na wierzch, przykryj małym talerzykiem z obciążeniem i ustaw nad miską, do której będzie ściekać serwatka.",
+      "textUk": "Вистеліть друшляк або форму для паски подвійним шаром вологої марлі, викладіть сирну масу, загорніть краї марлі зверху, накрийте маленькою тарілкою з гнітом і поставте над мискою, куди стікатиме сироватка."
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 43200,
+        "maxSec": 57600,
+        "labelPl": "Chłodzenie pod obciążeniem",
+        "labelUk": "Пресування в холодильнику"
+      },
+      "textPl": "Wstaw paschę do lodówki na noc, żeby odciekła i dobrze stężała.",
+      "textUk": "Поставте паску в холодильник на ніч, щоб стекла зайва сироватка і маса добре ущільнилася.",
+      "cuePl": "pascha jest zwarta i stabilnie trzyma kształt",
+      "cueUk": "паска щільна й добре тримає форму"
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "after": [
+        "s6"
+      ],
+      "uses": [],
+      "textPl": "Odwiń gazę z góry, przyłóż talerz, ostrożnie odwróć paschę i zdejmij gazę przed podaniem.",
+      "textUk": "Розгорніть марлю зверху, прикладіть тарілку, обережно переверніть паску й зніміть марлю перед подачею."
+    }
+  ]
+}

@@ -1,0 +1,139 @@
+{
+  "id": "rec_hc_mug_cake",
+  "schema": 2,
+  "titlePl": "Ciasto w kubku z mikrofali",
+  "titleUk": "Кекс у чашці",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "kids"
+  ],
+  "timeMinutes": 5,
+  "activeMinutes": 3,
+  "difficulty": 1,
+  "baseServings": 1,
+  "yieldMode": "portions",
+  "yieldCount": 1,
+  "popularity": 42,
+  "emoji": "🧁",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно пшеничне",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 25,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао-порошок",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач тіста",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "0,25 łyżeczki",
+      "noteUk": "0,25 ч. ложки"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 45,
+      "unitCode": "ml",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej roślinny",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "microwave"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "cocoa"
+        },
+        {
+          "key": "baking_powder"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Wsyp do dużego kubka {i:flour|mąkę}, {i:sugar|cukier}, {i:cocoa|kakao} i {i:baking_powder|proszek do pieczenia}, wymieszaj. Wlej {i:milk|mleko} oraz {i:oil|olej} i dokładnie wymieszaj widelcem na gładkie ciasto.",
+      "textUk": "Всипте у велику чашку {i:flour|борошно}, {i:sugar|цукор}, {i:cocoa|какао} і {i:baking_powder|розпушувач}, перемішайте. Влийте {i:milk|молоко} та {i:oil|олію} і ретельно розмішайте виделкою до гладкого тіста."
+    },
+    {
+      "id": "s2",
+      "action": "bake",
+      "tools": [
+        "microwave"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 75,
+        "maxSec": 100,
+        "labelPl": "Pieczenie w mikrofali",
+        "labelUk": "Випікання в мікрохвильовці"
+      },
+      "textPl": "Wstaw kubek do mikrofali i piecz na wysokiej mocy, aż ciasto wyrośnie i przestanie być mokre na wierzchu.",
+      "textUk": "Поставте чашку в мікрохвильовку й випікайте на високій потужності, доки кекс не підніметься і верх не перестане бути вологим.",
+      "cuePl": "ciasto wyrosło i jest sprężyste",
+      "cueUk": "кекс піднявся й став пружним"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Odczekaj chwilę, aż ciasto lekko przestygnie, i podawaj od razu prosto z kubka.",
+      "textUk": "Зачекайте хвилину, щоб кекс злегка охолов, і подавайте одразу просто в чашці."
+    }
+  ]
+}

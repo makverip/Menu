@@ -1,0 +1,155 @@
+{
+  "id": "rec_pl_pstrag_pieczony",
+  "schema": 2,
+  "titlePl": "Pstrąg pieczony",
+  "titleUk": "Форель запечена",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "few_ingredients"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 69,
+  "emoji": "🐟",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "trout_fish",
+      "namePl": "Pstrąg wypatroszony",
+      "nameUk": "Форель патрана",
+      "quantity": 600,
+      "unitCode": "g",
+      "notePl": "2 sztuki",
+      "noteUk": "2 штуки"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "trout_fish"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Opłucz {i:trout_fish|pstrągi} pod zimną wodą i dokładnie osusz ręcznikiem papierowym. Pokrój {i:lemon|cytrynę} w cienkie plasterki, a {i:garlic|czosnek} w plasterki.",
+      "textUk": "Промийте {i:trout_fish|форель} під холодною водою та ретельно обсушіть паперовим рушником. Наріжте {i:lemon|лимон} тонкими кружальцями, а {i:garlic|часник} пластинками."
+    },
+    {
+      "id": "s2",
+      "action": "season",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Natrzyj ryby wewnątrz i na zewnątrz {i:salt|solą} oraz {i:black_pepper|pieprzem}. Do środka włóż plasterki cytryny, czosnku, po kawałku {i:butter|masła} i gałązki {i:herbs|koperku}, a resztę masła ułóż na wierzchu.",
+      "textUk": "Натріть рибу всередині та ззовні {i:salt|сіллю} і {i:black_pepper|перцем}. Усередину покладіть скибочки лимона, часнику, по шматочку {i:butter|масла} й гілочки {i:herbs|кропу}, а решту масла викладіть зверху."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "oven": {
+        "celsius": 190,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Pieczenie pstrąga",
+        "labelUk": "Запікання форелі"
+      },
+      "cuePl": "mięso łatwo odchodzi od ości i jest soczyste",
+      "cueUk": "м'ясо легко відстає від кісток і соковите",
+      "textPl": "Ułóż pstrągi na blasze wyłożonej papierem do pieczenia i piecz w nagrzanym piekarniku.",
+      "textUk": "Викладіть форель на деко, застелене пергаментом, і запікайте в розігрітій духовці."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj ryby od razu, polewając roztopionym masłem z blachy.",
+      "textUk": "Подавайте рибу одразу, поливаючи розтопленим маслом із дека."
+    }
+  ]
+}

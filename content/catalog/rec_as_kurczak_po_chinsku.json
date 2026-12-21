@@ -1,0 +1,202 @@
+{
+  "id": "rec_as_kurczak_po_chinsku",
+  "schema": 2,
+  "titlePl": "Kurczak po chińsku z warzywami",
+  "titleUk": "Курка по-китайськи з овочами",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "quick",
+    "no_oven"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 18,
+  "difficulty": 1,
+  "baseServings": 3,
+  "popularity": 68,
+  "emoji": "🥡",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 40,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "potato_starch",
+      "namePl": "Mąka ziemniaczana",
+      "nameUk": "Картопляний крохмаль",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ложка"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir świeży",
+      "nameUk": "Свіжий імбир",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "kawałek ok. 2 cm",
+      "noteUk": "шматочок близько 2 см"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "frozen_stir_fry_vegetables",
+      "namePl": "Warzywa na patelnię mrożone",
+      "nameUk": "Заморожені овочі для смаження",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam",
+      "nameUk": "Кунжут",
+      "quantity": 5,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "soy_sauce",
+          "part": 0.5
+        },
+        {
+          "key": "potato_starch"
+        }
+      ],
+      "textPl": "Pokrój {i:chicken_fillet|filet} w cienkie paski i wymieszaj w misce z połową {i:soy_sauce|sosu sojowego} i {i:potato_starch|mąką ziemniaczaną}.",
+      "textUk": "Наріжте {i:chicken_fillet|філе} тонкими смужками й перемішайте в мисці з половиною {i:soy_sauce|соєвого соусу} та {i:potato_starch|картопляним крохмалем}."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "ginger"
+        }
+      ],
+      "textPl": "Posiekaj {i:garlic|czosnek} i zetrzyj {i:ginger|imbir}.",
+      "textUk": "Посічіть {i:garlic|часник} і натріть {i:ginger|імбир}."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "wok"
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "cuePl": "mięso jest białe i złote na brzegach",
+      "cueUk": "м'ясо біле й золотисте по краях",
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Mocno rozgrzej {i:oil|olej} w woku lub na dużej patelni i smaż kurczaka, mieszając.",
+      "textUk": "Сильно розігрійте {i:oil|олію} у воку або на великій пательні й смажте курку, помішуючи."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "wok"
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "cuePl": "warzywa są gorące, ale jeszcze chrupkie",
+      "cueUk": "овочі гарячі, але ще хрусткі",
+      "uses": [
+        {
+          "key": "frozen_stir_fry_vegetables"
+        }
+      ],
+      "textPl": "Dodaj czosnek, imbir i zamrożone {i:frozen_stir_fry_vegetables|warzywa}. Smaż na dużym ogniu, często mieszając.",
+      "textUk": "Додайте часник, імбир та заморожені {i:frozen_stir_fry_vegetables|овочі}. Смажте на сильному вогні, часто помішуючи."
+    },
+    {
+      "id": "s5",
+      "action": "season",
+      "heat": "high",
+      "tools": [
+        "wok"
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "cuePl": "sos jest błyszczący i lekko gęsty",
+      "cueUk": "соус блискучий і трохи загус",
+      "uses": [
+        {
+          "key": "soy_sauce",
+          "part": 0.5
+        },
+        {
+          "key": "sesame"
+        }
+      ],
+      "textPl": "Wlej resztę {i:soy_sauce|sosu sojowego} i {q:50 ml} wody, przemieszaj i podgrzewaj, aż sos oblepi składniki. Posyp {i:sesame|sezamem} i podawaj z ryżem.",
+      "textUk": "Влийте решту {i:soy_sauce|соєвого соусу} та {q:50 ml} води, перемішайте й прогрівайте, доки соус не обгорне інгредієнти. Посипте {i:sesame|кунжутом} і подавайте з рисом."
+    }
+  ]
+}

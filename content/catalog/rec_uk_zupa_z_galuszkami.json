@@ -1,0 +1,286 @@
+{
+  "id": "rec_uk_zupa_z_galuszkami",
+  "schema": 2,
+  "titlePl": "Zupa z kluseczkami (hałuszki)",
+  "titleUk": "Суп з галушками",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "budget",
+    "kids"
+  ],
+  "timeMinutes": 75,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 64,
+  "emoji": "🥟",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_drumsticks",
+      "namePl": "Pałki z kurczaka",
+      "nameUk": "Курячі гомілки",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "chicken_drumsticks"
+        }
+      ],
+      "textPl": "Włóż {i:chicken_drumsticks|pałki z kurczaka} do garnka, zalej {q:2000 ml} zimnej wody i zagotuj. Zbierz łyżką szumowiny.",
+      "textUk": "Покладіть {i:chicken_drumsticks|курячі гомілки} в каструлю, залийте {q:2000 ml} холодної води й доведіть до кипіння. Зніміть піну.",
+      "cuePl": "na powierzchni nie ma już szarej piany",
+      "cueUk": "на поверхні більше немає сірої піни"
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "bay_leaf"
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2400,
+        "labelPl": "Bulion",
+        "labelUk": "Бульйон"
+      },
+      "textPl": "Zmniejsz ogień, dodaj {i:bay_leaf|liście laurowe} i gotuj pod uchyloną pokrywką.",
+      "textUk": "Зменште вогонь, додайте {i:bay_leaf|лавровий лист} і варіть під напіввідкритою кришкою.",
+      "cuePl": "mięso łatwo odchodzi od kości",
+      "cueUk": "м'ясо легко відстає від кістки"
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój w kostkę. {i:onion|Cebulę} pokrój w drobną kostkę, a {i:carrot|marchew} zetrzyj na grubych oczkach.",
+      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте кубиками. {i:onion|Цибулю} наріжте дрібними кубиками, а {i:carrot|моркву} натріть на великій тертці."
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Podsmażka",
+        "labelUk": "Засмажка"
+      },
+      "textPl": "Na patelni rozgrzej {i:oil|olej} i podsmaż cebulę z marchewką, aż zmiękną.",
+      "textUk": "На сковороді розігрійте {i:oil|олію} й пасеруйте цибулю з морквою, доки вони не стануть м'якими.",
+      "cuePl": "cebula jest szklista, a marchew miękka",
+      "cueUk": "цибуля прозора, а морква м'яка"
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "salt",
+          "part": 0.2
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Roztrzep {i:eggs|jajko} z {q:80 ml} wody i {i:salt|solą}, potem wsyp {i:flour|mąkę} i wymieszaj na gładkie, gęste ciasto.",
+      "textUk": "Збийте {i:eggs|яйце} з {q:80 ml} води та {i:salt|сіллю}, потім всипте {i:flour|борошно} й вимішайте густе однорідне тісто.",
+      "cuePl": "ciasto wolno spływa z łyżki",
+      "cueUk": "тісто повільно стікає з ложки"
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "salt",
+          "part": 0.8
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Wyjmij pałki z bulionu. Wrzuć do garnka ziemniaki, dodaj {i:salt|sól} i gotuj.",
+      "textUk": "Вийміть гомілки з бульйону. Покладіть у каструлю картоплю, додайте {i:salt|сіль} і варіть.",
+      "cuePl": "ziemniaki są prawie miękkie",
+      "cueUk": "картопля майже м'яка"
+    },
+    {
+      "id": "s7",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s5",
+        "s6"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Kluseczki",
+        "labelUk": "Галушки"
+      },
+      "textPl": "Nabieraj ciasto łyżeczką zamoczoną w gorącej zupie i wrzucaj do garnka małe kluseczki. Dodaj podsmażkę i gotuj, aż kluseczki wypłyną i będą ugotowane w środku.",
+      "textUk": "Набирайте тісто чайною ложечкою, змоченою в гарячому супі, і опускайте в каструлю маленькі галушки. Додайте засмажку й варіть, доки галушки не спливуть і не проваряться всередині.",
+      "cuePl": "kluseczki pływają i są puszyste w środku",
+      "cueUk": "галушки спливли й усередині пухкі"
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Oddziel mięso od kości, pokrój i dodaj do zupy. Dopraw {i:black_pepper|pieprzem} i posyp {i:herbs|koperkiem}.",
+      "textUk": "Відокремте м'ясо від кісток, наріжте й додайте до супу. Приправте {i:black_pepper|перцем} і посипте {i:herbs|кропом}."
+    }
+  ]
+}

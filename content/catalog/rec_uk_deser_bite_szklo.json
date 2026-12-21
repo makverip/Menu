@@ -1,0 +1,232 @@
+{
+  "id": "rec_uk_deser_bite_szklo",
+  "schema": 2,
+  "titlePl": "Deser «Tłuczone szkło»",
+  "titleUk": "Десерт «Бите скло»",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "no_oven",
+    "make_ahead",
+    "kids",
+    "party"
+  ],
+  "timeMinutes": 410,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 10,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 39,
+  "emoji": "🍧",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "jelly_powder",
+      "key": "jelly_red",
+      "namePl": "Galaretka czerwona",
+      "nameUk": "Червоне желе",
+      "quantity": 75,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "1 opakowanie, np. truskawkowa",
+      "noteUk": "1 пакетик, напр. полуничне"
+    },
+    {
+      "ingredientId": "jelly_powder",
+      "key": "jelly_green",
+      "namePl": "Galaretka zielona",
+      "nameUk": "Зелене желе",
+      "quantity": 75,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "1 opakowanie, np. agrestowa",
+      "noteUk": "1 пакетик, напр. агрусове"
+    },
+    {
+      "ingredientId": "jelly_powder",
+      "key": "jelly_yellow",
+      "namePl": "Galaretka żółta",
+      "nameUk": "Жовте желе",
+      "quantity": 75,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "1 opakowanie, np. cytrynowa",
+      "noteUk": "1 пакетик, напр. лимонне"
+    },
+    {
+      "ingredientId": "gelatin",
+      "namePl": "Żelatyna",
+      "nameUk": "Желатин",
+      "quantity": 20,
+      "unitCode": "g",
+      "notePl": "około 2 łyżki",
+      "noteUk": "близько 2 ложок"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 16,
+      "unitCode": "g",
+      "notePl": "2 opakowania",
+      "noteUk": "2 пакетики"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "jelly_red"
+        },
+        {
+          "key": "jelly_green"
+        },
+        {
+          "key": "jelly_yellow"
+        }
+      ],
+      "textPl": "Rozpuść osobno {i:jelly_red|czerwoną galaretkę}, {i:jelly_green|zieloną galaretkę} i {i:jelly_yellow|żółtą galaretkę}, każdą w {q:350 ml} gorącej wody. Wlej je do trzech płaskich pojemników.",
+      "textUk": "Окремо розчиніть {i:jelly_red|червоне желе}, {i:jelly_green|зелене желе} і {i:jelly_yellow|жовте желе}, кожне в {q:350 ml} гарячої води. Розлийте їх у три пласкі контейнери.",
+      "cuePl": "w płynie nie ma kryształków",
+      "cueUk": "у рідині немає кристаликів"
+    },
+    {
+      "id": "s2",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 7200,
+        "maxSec": 10800,
+        "labelPl": "Tężenie galaretek",
+        "labelUk": "Застигання желе"
+      },
+      "textPl": "Gdy galaretki przestygną, wstaw je do lodówki, aż całkiem stężeją.",
+      "textUk": "Коли желе охолоне, поставте його в холодильник, поки воно повністю не застигне.",
+      "cuePl": "galaretki są twarde i dają się kroić",
+      "cueUk": "желе тверде й добре ріжеться"
+    },
+    {
+      "id": "s3",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "gelatin"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Żelatyna",
+        "labelUk": "Желатин"
+      },
+      "textPl": "Zalej {i:gelatin|żelatynę} {q:100 ml} zimnej wody i odstaw do napęcznienia.",
+      "textUk": "Залийте {i:gelatin|желатин} {q:100 ml} холодної води й залиште набрякати.",
+      "cuePl": "żelatyna wchłonęła wodę",
+      "cueUk": "желатин увібрав воду"
+    },
+    {
+      "id": "s4",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [],
+      "textPl": "W tym czasie pokrój galaretki w kostkę około 1,5 cm i wymieszaj kolory w misce.",
+      "textUk": "Тим часом наріжте желе кубиками приблизно 1,5 см і змішайте кольори в мисці."
+    },
+    {
+      "id": "s5",
+      "action": "whisk",
+      "heat": "low",
+      "tools": [
+        "bowl",
+        "whisk",
+        "saucepan"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "textPl": "Ubij {i:sour_cream|śmietanę} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym}. Rozpuść żelatynę na małym ogniu, nie gotując, i wlej ją cienkim strumieniem do śmietany, cały czas mieszając.",
+      "textUk": "Збийте {i:sour_cream|сметану} з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром}. Розчиніть желатин на малому вогні, не кип'ятячи, і влийте його тонким струменем у сметану, весь час помішуючи.",
+      "cuePl": "krem jest gładki, a cukier się rozpuścił",
+      "cueUk": "крем гладкий, а цукор розчинився"
+    },
+    {
+      "id": "s6",
+      "action": "assemble",
+      "tools": [
+        "bowl",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Wyłóż formę folią spożywczą, wsyp kolorowe kostki i zalej je kremem śmietanowym, delikatnie mieszając.",
+      "textUk": "Застеліть форму харчовою плівкою, викладіть кольорові кубики й залийте їх сметанним кремом, обережно перемішуючи.",
+      "cuePl": "kostki są równo rozłożone w kremie",
+      "cueUk": "кубики рівномірно розподілені в кремі"
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 14400,
+        "maxSec": 21600,
+        "labelPl": "Tężenie deseru",
+        "labelUk": "Застигання десерту"
+      },
+      "textPl": "Wstaw deser do lodówki, aż krem całkiem stężeje.",
+      "textUk": "Поставте десерт у холодильник, поки крем повністю не застигне.",
+      "cuePl": "krem jest zwarty i nie ugina się pod palcem",
+      "cueUk": "крем щільний і не продавлюється пальцем"
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "after": [
+        "s7"
+      ],
+      "uses": [],
+      "textPl": "Odwróć formę na talerz, zdejmij folię i pokrój deser na kawałki.",
+      "textUk": "Переверніть форму на тарілку, зніміть плівку й наріжте десерт шматочками."
+    }
+  ]
+}

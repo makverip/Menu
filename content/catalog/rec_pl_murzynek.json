@@ -1,0 +1,174 @@
+{
+  "id": "rec_pl_murzynek",
+  "schema": 2,
+  "titlePl": "Murzynek",
+  "titleUk": "Шоколадний пиріг на какао",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "budget",
+    "few_ingredients",
+    "kids"
+  ],
+  "timeMinutes": 75,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 8,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 73,
+  "emoji": "🍫",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 125,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач тіста",
+      "quantity": 8,
+      "unitCode": "g",
+      "notePl": "1,5 łyżeczki",
+      "noteUk": "1,5 ч. ложки"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 100,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "cocoa"
+        },
+        {
+          "key": "milk"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Polewa",
+        "labelUk": "Глазур"
+      },
+      "textPl": "W rondlu rozpuść {i:butter|masło} z {i:sugar|cukrem}, {i:cocoa|kakao} i {i:milk|mlekiem}, cały czas mieszając. Odstaw masę do lekkiego przestudzenia.",
+      "textUk": "У сотейнику розтопіть {i:butter|масло} з {i:sugar|цукром}, {i:cocoa|какао} та {i:milk|молоком}, постійно помішуючи. Залиште масу трохи охолонути.",
+      "cuePl": "cukier się rozpuścił, masa jest gładka i lśniąca",
+      "cueUk": "цукор розчинився, маса гладка й блискуча"
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "baking_powder"
+        }
+      ],
+      "textPl": "Do lekko ciepłej masy kakaowej wbij {i:eggs|jajka} i wymieszaj trzepaczką. Wsyp {i:flour|mąkę} wymieszaną z {i:baking_powder|proszkiem do pieczenia} i połącz do gładkości.",
+      "textUk": "У злегка теплу какао-масу вбийте {i:eggs|яйця} та перемішайте вінчиком. Всипте {i:flour|борошно}, змішане з {i:baking_powder|розпушувачем}, і перемішайте до однорідності."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2100,
+        "maxSec": 2400,
+        "labelPl": "Murzynek",
+        "labelUk": "Пиріг"
+      },
+      "textPl": "Przelej ciasto do keksówki wyłożonej papierem do pieczenia i wstaw do nagrzanego piekarnika.",
+      "textUk": "Перелийте тісто у прямокутну форму, вистелену пергаментом, і поставте в розігріту духовку.",
+      "cuePl": "wykałaczka wbita w środek jest sucha",
+      "cueUk": "зубочистка, встромлена в середину, суха"
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2400,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wyjmij ciasto z piekarnika i wystudź w formie przed pokrojeniem.",
+      "textUk": "Вийміть пиріг із духовки й залиште охолонути у формі перед нарізанням."
+    }
+  ]
+}

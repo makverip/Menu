@@ -1,0 +1,306 @@
+{
+  "id": "rec_pl_zupa_gulaszowa",
+  "schema": 2,
+  "titlePl": "Zupa gulaszowa",
+  "titleUk": "Суп-гуляш",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot",
+    "make_ahead",
+    "freezer_friendly"
+  ],
+  "timeMinutes": 130,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 73,
+  "emoji": "🍲",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "beef_meat",
+      "namePl": "Wołowina (łopatka lub gulaszowa)",
+      "nameUk": "Яловичина (лопатка або для гуляшу)",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "tomato_paste",
+      "namePl": "Koncentrat pomidorowy",
+      "nameUk": "Томатна паста",
+      "quantity": 40,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ложки"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ложка"
+    },
+    {
+      "ingredientId": "paprika_hot",
+      "namePl": "Papryka ostra mielona",
+      "nameUk": "Гостра мелена паприка",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "pół łyżeczki",
+      "noteUk": "пів чайної ложки"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 2,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka czerwona",
+      "nameUk": "Червоний солодкий перець",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 12,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 6,
+      "unitCode": "slice",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "beef_meat"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Pokrój {i:beef_meat|wołowinę} w kostkę około 2 cm. {i:onion|Cebulę} pokrój w kostkę, a {i:garlic|czosnek} posiekaj.",
+      "textUk": "Наріжте {i:beef_meat|яловичину} кубиками близько 2 см. {i:onion|Цибулю} наріжте кубиками, а {i:garlic|часник} посічіть."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Mięso",
+        "labelUk": "М'ясо"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} w dużym garnku i obsmaż mięso partiami na dużym ogniu ze wszystkich stron.",
+      "textUk": "Розігрійте {i:oil|олію} у великій каструлі й обсмажте м'ясо частинами на сильному вогні з усіх боків.",
+      "cuePl": "mięso jest zrumienione",
+      "cueUk": "м'ясо зарум'янилося"
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "tomato_paste"
+        },
+        {
+          "key": "paprika_sweet"
+        },
+        {
+          "key": "paprika_hot"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Dodaj cebulę i czosnek, podsmaż, a potem wmieszaj {i:tomato_paste|koncentrat}, {i:paprika_sweet|słodką paprykę} i {i:paprika_hot|ostrą paprykę}. Ciągle mieszaj, żeby papryka się nie przypaliła.",
+      "textUk": "Додайте цибулю й часник, підсмажте, а потім вмішайте {i:tomato_paste|томатну пасту}, {i:paprika_sweet|солодку паприку} та {i:paprika_hot|гостру паприку}. Постійно помішуйте, щоб паприка не пригоріла.",
+      "cuePl": "cebula jest miękka",
+      "cueUk": "цибуля м'яка"
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "marjoram"
+        }
+      ],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 4500,
+        "labelPl": "Wołowina",
+        "labelUk": "Яловичина"
+      },
+      "textPl": "Wlej {q:1800 ml} gorącej wody, dodaj {i:bay_leaf|liść laurowy} i {i:marjoram|majeranek}. Gotuj pod przykryciem na małym ogniu.",
+      "textUk": "Влийте {q:1800 ml} гарячої води, додайте {i:bay_leaf|лавровий лист} і {i:marjoram|майоран}. Варіть під кришкою на малому вогні.",
+      "cuePl": "mięso jest prawie miękkie",
+      "cueUk": "м'ясо майже м'яке"
+    },
+    {
+      "id": "s5",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "bell_pepper"
+        }
+      ],
+      "textPl": "Obierz {i:potatoes|ziemniaki} i {i:carrot|marchew}, z {i:bell_pepper|papryki} usuń gniazda nasienne. Pokrój wszystko w kostkę.",
+      "textUk": "Очистіть {i:potatoes|картоплю} та {i:carrot|моркву}, з {i:bell_pepper|перцю} видаліть насіння. Наріжте все кубиками."
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s4",
+        "s5"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Wrzuć warzywa do garnka, dodaj {i:salt|sól} i gotuj, aż ziemniaki zmiękną.",
+      "textUk": "Покладіть овочі в каструлю, додайте {i:salt|сіль} і варіть, доки картопля не стане м'якою.",
+      "cuePl": "mięso i ziemniaki są miękkie",
+      "cueUk": "м'ясо й картопля м'які"
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Dopraw zupę {i:black_pepper|pieprzem} i podawaj gorącą z {i:bread|chlebem}.",
+      "textUk": "Приправте суп {i:black_pepper|перцем} і подавайте гарячим із {i:bread|хлібом}."
+    }
+  ]
+}

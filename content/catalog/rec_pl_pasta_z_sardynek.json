@@ -1,0 +1,110 @@
+{
+  "id": "rec_pl_pasta_z_sardynek",
+  "schema": 2,
+  "titlePl": "Pasta z sardynek",
+  "titleUk": "Паста з сардин",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": ["breakfast", "dinner"],
+  "cuisineId": "polish",
+  "tags": ["no_cook", "quick", "budget", "few_ingredients"],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 22,
+  "emoji": "🐟",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "canned_sardines",
+      "namePl": "Sardynki w oleju",
+      "nameUk": "Сардини в олії",
+      "quantity": 120,
+      "unitCode": "g",
+      "notePl": "1 puszka",
+      "noteUk": "1 банка"
+    },
+    {
+      "ingredientId": "cream_cheese",
+      "namePl": "Serek śmietankowy",
+      "nameUk": "Вершковий крем-сир",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.25,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 4,
+      "unitCode": "slice"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mash",
+      "tools": ["bowl", "sieve"],
+      "uses": [{ "key": "canned_sardines" }],
+      "textPl": "Odsącz {i:canned_sardines|sardynki} z nadmiaru oleju i dokładnie rozgnieć widelcem w misce.",
+      "textUk": "Відцідіть {i:canned_sardines|сардини} від зайвої олії та ретельно розімніть виделкою в мисці."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": ["bowl"],
+      "uses": [
+        { "key": "cream_cheese" },
+        { "key": "mustard" },
+        { "key": "herbs" },
+        { "key": "lemon" },
+        { "key": "black_pepper" }
+      ],
+      "textPl": "Dodaj {i:cream_cheese|serek śmietankowy}, {i:mustard|musztardę}, drobno posiekany {i:herbs|szczypiorek}, sok z {i:lemon|cytryny} oraz {i:black_pepper|pieprz} i wymieszaj na gładką pastę.",
+      "textUk": "Додайте {i:cream_cheese|вершковий крем-сир}, {i:mustard|гірчицю}, дрібно посічену {i:herbs|зелену цибулю}, сік {i:lemon|лимона} та {i:black_pepper|перець} і перемішайте до однорідної пасти.",
+      "cuePl": "pasta jest kremowa i łatwo się rozsmarowuje",
+      "cueUk": "паста кремова й легко намазується"
+    },
+    {
+      "id": "s3",
+      "action": "spread",
+      "tools": ["cutting_board"],
+      "uses": [{ "key": "bread" }],
+      "textPl": "Rozsmaruj pastę na kromkach {i:bread|chleba}.",
+      "textUk": "Намастіть пасту на скибки {i:bread|хліба}."
+    }
+  ]
+}

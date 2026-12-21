@@ -1,0 +1,134 @@
+{
+  "id": "rec_hc_kulki_mocy",
+  "schema": 2,
+  "titlePl": "Kulki mocy z daktyli",
+  "titleUk": "Енергетичні кульки",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack",
+    "second_breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "no_cook",
+    "blender",
+    "lunchbox",
+    "kids",
+    "quick",
+    "no_oven",
+    "make_ahead"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "yieldMode": "pieces",
+  "yieldCount": 12,
+  "popularity": 41,
+  "emoji": "🍫",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "dried_dates",
+      "namePl": "Daktyle suszone bez pestek",
+      "nameUk": "Сушені фініки без кісточок",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oatmeal",
+      "namePl": "Płatki owsiane",
+      "nameUk": "Вівсяні пластівці",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "peanut_butter",
+      "namePl": "Masło orzechowe",
+      "nameUk": "Арахісова паста",
+      "quantity": 45,
+      "unitCode": "g",
+      "notePl": "około 2 łyżki",
+      "noteUk": "близько 2 ст. ложок"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "1,5 łyżki",
+      "noteUk": "1,5 ст. ложки"
+    },
+    {
+      "ingredientId": "coconut_flakes",
+      "namePl": "Wiórki kokosowe",
+      "nameUk": "Кокосова стружка",
+      "quantity": 25,
+      "unitCode": "g",
+      "section": "topping"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "dried_dates"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 600,
+        "labelPl": "Namaczanie daktyli",
+        "labelUk": "Замочування фініків"
+      },
+      "textPl": "Zalej {i:dried_dates|suszone daktyle} {q:250 ml} wrzątku, odstaw do zmięknięcia, a następnie dobrze odsącz na sicie.",
+      "textUk": "Залийте {i:dried_dates|сушені фініки} {q:250 ml} окропу, залиште розм'якнути, а потім добре відцідіть на ситі.",
+      "cuePl": "daktyle są miękkie i elastyczne",
+      "cueUk": "фініки м'які та податливі"
+    },
+    {
+      "id": "s2",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "oatmeal"
+        },
+        {
+          "key": "peanut_butter"
+        },
+        {
+          "key": "cocoa"
+        }
+      ],
+      "textPl": "Przełóż odsączone daktyle do blendera, dodaj {i:oatmeal|płatki owsiane}, {i:peanut_butter|masło orzechowe} oraz {i:cocoa|kakao} i zmiksuj na gęstą, plastyczną masę.",
+      "textUk": "Перекладіть відціджені фініки в блендер, додайте {i:oatmeal|вівсяні пластівці}, {i:peanut_butter|арахісову пасту} та {i:cocoa|какао} і перебийте блендером у густу пластичну масу.",
+      "cuePl": "masa łatwo się skleja po ściśnięciu w palcach",
+      "cueUk": "маса легко ліпиться, якщо стиснути її пальцями"
+    },
+    {
+      "id": "s3",
+      "action": "shape",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "coconut_flakes"
+        }
+      ],
+      "textPl": "Lekko zwilżonymi dłońmi uformuj równe kulki wielkości orzecha włoskiego i obtocz każdą w {i:coconut_flakes|wiórkach kokosowych}.",
+      "textUk": "Злегка зволоженими долонями сформуйте рівні кульки завбільшки з волоський горіх і обваляйте кожну в {i:coconut_flakes|кокосовій стружці}."
+    }
+  ]
+}

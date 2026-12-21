@@ -1,0 +1,108 @@
+{
+  "id": "rec_hc_maslo_czosnkowe",
+  "schema": 2,
+  "titlePl": "Masło czosnkowe",
+  "titleUk": "Часникове масло",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "no_cook",
+    "grill_season"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 6,
+  "popularity": 68,
+  "emoji": "🧈",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło miękkie",
+      "nameUk": "М'яке вершкове масло",
+      "quantity": 100,
+      "unitCode": "g",
+      "notePl": "w temperaturze pokojowej",
+      "noteUk": "кімнатної температури"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki lub koperek",
+      "nameUk": "Петрушка або кріп",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.25,
+      "unitCode": "pcs",
+      "optional": true,
+      "notePl": "kilka kropel soku",
+      "noteUk": "кілька крапель соку"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Obierz {i:garlic|czosnek} i przeciśnij go przez praskę, a umytą i osuszoną {i:herbs|zieleninę} bardzo drobno posiekaj.",
+      "textUk": "Очистіть {i:garlic|часник} і видавіть його через прес, а помиту й обсушену {i:herbs|зелень} дуже дрібно посічіть."
+    },
+    {
+      "id": "s2",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Rozgnieć widelcem w miseczce miękkie {i:butter|masło} z czosnkiem, ziołami, {i:salt|solą} i odrobiną soku z {i:lemon|cytryny} na jednolitą masę, po czym podawaj do pieczywa, grilla lub pieczonych ziemniaków.",
+      "textUk": "Розімніть виделкою в мисочці м'яке {i:butter|масло} з часником, зеленню, {i:salt|сіллю} та кількома краплями соку з {i:lemon|лимона} до однорідної маси, після чого подавайте до хліба, страв із гриля або запеченої картоплі."
+    }
+  ]
+}

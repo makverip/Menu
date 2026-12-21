@@ -1,0 +1,226 @@
+{
+  "id": "rec_uk_mimoza",
+  "schema": 2,
+  "titlePl": "Sałatka Mimoza",
+  "titleUk": "Салат Мімоза",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "party",
+    "make_ahead"
+  ],
+  "timeMinutes": 180,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 54,
+  "emoji": "🌼",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "tuna_canned",
+      "namePl": "Tuńczyk w puszce (lub sardynki w oleju)",
+      "nameUk": "Тунець консервований (або сардини в олії)",
+      "quantity": 240,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Твердий сир",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 180,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 5,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Ziemniaki i marchew",
+        "labelUk": "Картопля й морква"
+      },
+      "textPl": "Umyj {i:potatoes|ziemniaki} oraz {i:carrot|marchew}, zalej w garnku {q:1500 ml} wody i ugotuj w skórkach.",
+      "textUk": "Помийте {i:potatoes|картоплю} та {i:carrot|моркву}, залийте в каструлі {q:1500 ml} води та зваріть у шкірці.",
+      "cuePl": "widelec wchodzi w warzywa bez oporu",
+      "cueUk": "виделка входить в овочі без зусиль"
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "W rondelku zalej {i:eggs|jajka} {q:800 ml} wody i ugotuj na twardo.",
+      "textUk": "У сотейнику залийте {i:eggs|яйця} {q:800 ml} води та зваріть круто."
+    },
+    {
+      "id": "s3",
+      "action": "cool",
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Odcedź i całkowicie ostudź warzywa oraz jajka, następnie obierz je, a białka oddziel od żółtek.",
+      "textUk": "Злийте воду й повністю остудіть овочі та яйця, потім очистіть їх, а білки відокремте від жовтків."
+    },
+    {
+      "id": "s4",
+      "action": "mash",
+      "tools": [
+        "cutting_board",
+        "sieve",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "tuna_canned"
+        }
+      ],
+      "textPl": "Pokrój {i:onion|cebulę} w drobną kostkę, przełóż na sito, przelej {q:200 ml} wrzątku i dobrze odsącz. Odsącz {i:tuna_canned|rybę z puszki} z zalewy i rozgnieć widelcem.",
+      "textUk": "Наріжте {i:onion|цибулю} дрібними кубиками, перекладіть на сито, ошпарте {q:200 ml} окропу й добре відцідіть. Відцідіть {i:tuna_canned|рибу з банки} від рідини та розімніть виделкою."
+    },
+    {
+      "id": "s5",
+      "action": "grate",
+      "tools": [
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "textPl": "Zetrzyj na grubych oczkach tarki osobno ziemniaki, marchew i białka jajek, a {i:hard_cheese|ser żółty} oraz żółtka zetrzyj na drobnych oczkach.",
+      "textUk": "Натріть на крупній тертці окремо картоплю, моркву та яєчні білки, а {i:hard_cheese|твердий сир} і жовтки натріть на дрібній тертці."
+    },
+    {
+      "id": "s6",
+      "action": "assemble",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "W salaterce układaj warstwy: ziemniaki lekko oprószone {i:salt|solą}, rybę, cebulę, ser, marchew i białka, smarując każdą warstwę cienko {i:mayo|majonezem}. Wierzch obficie posyp startymi żółtkami i udekoruj gałązkami {i:herbs|koperku}.",
+      "textUk": "У салатнику викладайте шари: картоплю, злегка присолену {i:salt|сіллю}, рибу, цибулю, сир, моркву та білки, змащуючи кожен шар тонкою сіточкою {i:mayo|майонезу}. Зверху щедро посипте тертими жовтками й прикрасьте гілочками {i:herbs|кропу}."
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 7200,
+        "maxSec": 10800,
+        "labelPl": "Lodówka",
+        "labelUk": "Холодильник"
+      },
+      "textPl": "Przykryj sałatkę folią spożywczą i wstaw do lodówki, aby warstwy dobrze przeszły smakiem.",
+      "textUk": "Накрийте салат харчовою плівкою та поставте в холодильник, щоб шари добре просочилися."
+    }
+  ]
+}

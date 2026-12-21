@@ -1,0 +1,184 @@
+{
+  "id": "rec_it_makaron_z_lososiem",
+  "schema": 2,
+  "titlePl": "Makaron z łososiem",
+  "titleUk": "Паста з лососем",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "quick",
+    "no_oven"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 66,
+  "emoji": "🍝",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "tagliatelle",
+      "namePl": "Makaron tagliatelle",
+      "nameUk": "Тальятелле",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "smoked_salmon",
+      "namePl": "Łosoś wędzony",
+      "nameUk": "Копчений лосось",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30%",
+      "nameUk": "Вершки 30%",
+      "quantity": 150,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "tagliatelle"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 420,
+        "maxSec": 540,
+        "labelPl": "Tagliatelle",
+        "labelUk": "Тальятелле"
+      },
+      "cuePl": "makaron jest al dente",
+      "cueUk": "тальятелле зварені al dente",
+      "textPl": "W osolonej {i:salt|solą} wrzącej wodzie ({q:1500 ml}) ugotuj {i:tagliatelle|makaron} al dente i odcedź.",
+      "textUk": "У підсоленому {i:salt|сіллю} окропі ({q:1500 ml}) зваріть {i:tagliatelle|тальятелле} до стану al dente і злийте воду."
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "smoked_salmon"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Pokrój {i:smoked_salmon|łososia} w paski, a {i:garlic|czosnek} i {i:herbs|koperek} drobno posiekaj.",
+      "textUk": "Наріжте {i:smoked_salmon|лосося} смужками, а {i:garlic|часник} і {i:herbs|кріп} дрібно посічіть."
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "cream_30"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "cuePl": "sos lekko zgęstniał",
+      "cueUk": "соус злегка загус",
+      "textPl": "Roztop {i:butter|masło} na patelni, krótko podsmaż czosnek, wlej {i:cream_30|śmietankę} i duś chwilę; na koniec dodaj sok z {i:lemon|cytryny} oraz {i:black_pepper|pieprz}.",
+      "textUk": "Розтопіть {i:butter|масло} на сковороді, коротко підсмажте часник, влийте {i:cream_30|вершки} й прогрійте; наприкінці додайте сік {i:lemon|лимона} та {i:black_pepper|перець}."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "after": [
+        "s1",
+        "s3"
+      ],
+      "uses": [],
+      "textPl": "Wymieszaj makaron z sosem i łososiem, rozłóż na talerze, posyp koperkiem i podawaj od razu.",
+      "textUk": "Перемішайте пасту з соусом і лососем, розкладіть по тарілках, посипте кропом і подавайте одразу."
+    }
+  ]
+}

@@ -1,0 +1,247 @@
+{
+  "id": "rec_uk_kutia",
+  "schema": 2,
+  "titlePl": "Kutia",
+  "titleUk": "Кутя",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "wigilia",
+    "rizdvo",
+    "make_ahead",
+    "no_oven"
+  ],
+  "seasonMonths": [
+    1,
+    12
+  ],
+  "timeMinutes": 125,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 71,
+  "emoji": "🥣",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "wheat_grain",
+      "namePl": "Pszenica na kutię",
+      "nameUk": "Пшениця для куті",
+      "quantity": 250,
+      "unitCode": "g",
+      "notePl": "namoczona przez noc",
+      "noteUk": "замочена на ніч"
+    },
+    {
+      "ingredientId": "poppy_seeds",
+      "namePl": "Mak",
+      "nameUk": "Мак",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "raisins",
+      "namePl": "Rodzynki",
+      "nameUk": "Родзинки",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 4,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "szczypta",
+      "noteUk": "дрібка"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot",
+        "sieve"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "wheat_grain"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 5400,
+        "labelPl": "Gotowanie pszenicy",
+        "labelUk": "Варіння пшениці"
+      },
+      "textPl": "Odcedź namoczoną {i:wheat_grain|pszenicę}, zalej {q:1000 ml} świeżej wody, dodaj szczyptę {i:salt|soli} i gotuj pod przykryciem na małym ogniu do miękkości, po czym odcedź nadmiar płynu.",
+      "textUk": "Відцідіть замочену {i:wheat_grain|пшеницю}, залийте {q:1000 ml} свіжої води, додайте дрібку {i:salt|солі} й варіть під кришкою на малому вогні до м'якості, після чого злийте зайву воду.",
+      "cuePl": "ziarna są miękkie i lekko popękane, ale nie rozgotowane",
+      "cueUk": "зерна м'які й злегка потріскані, але не розварені"
+    },
+    {
+      "id": "s2",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "poppy_seeds"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Parzenie maku",
+        "labelUk": "Запарювання маку"
+      },
+      "textPl": "Opłucz {i:poppy_seeds|mak}, zalej {q:300 ml} wrzątku i odstaw do napęcznienia.",
+      "textUk": "Промийте {i:poppy_seeds|мак}, залийте {q:300 ml} окропу й залиште набрякати."
+    },
+    {
+      "id": "s3",
+      "action": "soak",
+      "tools": [
+        "bowl",
+        "sieve"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "raisins"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Rodzynki",
+        "labelUk": "Родзинки"
+      },
+      "textPl": "Zalej {i:raisins|rodzynki} {q:200 ml} gorącej wody, a gdy zmiękną, odcedź je na sicie.",
+      "textUk": "Залийте {i:raisins|родзинки} {q:200 ml} гарячої води, а коли розм'якнуть — відцідіть на ситі."
+    },
+    {
+      "id": "s4",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "walnuts"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Prażenie orzechów",
+        "labelUk": "Підсмажування горіхів"
+      },
+      "textPl": "Podpraż {i:walnuts|orzechy włoskie} na suchej patelni, przestudź i posiekaj nożem na mniejsze kawałki.",
+      "textUk": "Підсмажте {i:walnuts|волоські горіхи} на сухій сковороді, трохи остудіть і посічіть ножем не надто дрібно.",
+      "cuePl": "orzechy pachną, a skórka lekko się rumieni",
+      "cueUk": "горіхи ароматно пахнуть, а шкірка злегка підрум'янилася"
+    },
+    {
+      "id": "s5",
+      "action": "blend",
+      "tools": [
+        "sieve",
+        "blender"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Odcedź napęczniały mak na gęstym sicie i zblenduj lub utrzyj, aż puści białe mleczko.",
+      "textUk": "Відцідіть набряклий мак на густому ситі й перебийте блендером або розітріть у макітрі, доки не з'явиться біле молочко.",
+      "cuePl": "mak jaśnieje i staje się wilgotną, gęstą masą",
+      "cueUk": "мак світлішає і стає вологою густою масою"
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "after": [
+        "s1"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Studzenie pszenicy",
+        "labelUk": "Охолодження пшениці"
+      },
+      "textPl": "Ostudź ugotowaną pszenicę, żeby nie była gorąca.",
+      "textUk": "Остудіть зварену пшеницю, щоб вона не була гарячою."
+    },
+    {
+      "id": "s7",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s3",
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "uses": [
+        {
+          "key": "honey"
+        }
+      ],
+      "textPl": "Rozpuść {i:honey|miód} w {q:80 ml} ciepłej wody. W dużej misce wymieszaj pszenicę z utartym makiem, rodzynkami i orzechami, wlej wodę z miodem i dokładnie połącz.",
+      "textUk": "Розчиніть {i:honey|мед} у {q:80 ml} теплої води. У великій мисці змішайте пшеницю з розтертим маком, родзинками та горіхами, влийте медову воду й ретельно перемішайте."
+    },
+    {
+      "id": "s8",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 3600,
+        "labelPl": "Przegryzienie",
+        "labelUk": "Настоювання"
+      },
+      "textPl": "Odstaw kutię w chłodne miejsce do przegryzienia i podawaj w misce.",
+      "textUk": "Залиште кутю в прохолодному місці настоятися й подавайте в мисці."
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Opłucz pszenicę na kutię i namocz ją w dużej ilości zimnej wody na noc.",
+      "textUk": "Промийте пшеницю для куті й замочіть її у великій кількості холодної води на ніч.",
+      "minutesBefore": 720
+    }
+  ]
+}

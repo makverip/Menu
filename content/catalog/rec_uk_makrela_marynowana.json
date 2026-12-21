@@ -1,0 +1,176 @@
+{
+  "id": "rec_uk_makrela_marynowana",
+  "schema": 2,
+  "titlePl": "Makrela marynowana",
+  "titleUk": "Скумбрія домашнього засолу",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "make_ahead",
+    "few_ingredients",
+    "no_oven"
+  ],
+  "timeMinutes": 1080,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 6,
+  "popularity": 50,
+  "emoji": "🐟",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "mackerel_fresh",
+      "namePl": "Makrela świeża lub rozmrożona",
+      "nameUk": "Скумбрія свіжа або розморожена",
+      "quantity": 700,
+      "unitCode": "g",
+      "notePl": "2 tuszki",
+      "noteUk": "2 тушки"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "2 płaskie łyżki",
+      "noteUk": "2 ст. ложки без гірки"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Перець душистий",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "5 ziaren",
+      "noteUk": "5 горошин"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny ziarnisty",
+      "nameUk": "Чорний перець горошком",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "około 10 ziaren",
+      "noteUk": "близько 10 горошин"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Makrela potrzebuje co najmniej 12 godzin marynowania w lodówce — przygotuj ją dzień wcześniej.",
+      "textUk": "Скумбрія має маринуватися в холодильнику щонайменше 12 годин — приготуйте її за день до подачі.",
+      "minutesBefore": 1080
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Gotowanie zalewy",
+        "labelUk": "Варіння розсолу"
+      },
+      "textPl": "Zagotuj w rondlu {q:500 ml} wody z {i:salt|solą}, {i:sugar|cukrem}, {i:bay_leaf|liśćmi laurowymi}, {i:allspice|zielem angielskim} i {i:black_pepper|ziarnami pieprzu}, po czym zdejmij z ognia i całkowicie ostudź do temperatury pokojowej.",
+      "textUk": "Доведіть до кипіння в сотейнику {q:500 ml} води із {i:salt|сіллю}, {i:sugar|цукром}, {i:bay_leaf|лавровим листом}, {i:allspice|душистим перцем} і {i:black_pepper|перцем горошком}, після чого зніміть з вогню та повністю остудіть до кімнатної температури."
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "mackerel_fresh"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Oczyść {i:mackerel_fresh|makrelę}: odetnij głowę i płetwy, usuń wnętrzności wraz z ciemną błoną w środku, dokładnie opłucz i pokrój w dzwonka o grubości 2–3 cm. Ułóż w słoiku z pokrojoną w krążki {i:onion|cebulą}, skrop {i:oil|olejem} i zalej chłodną zalewą.",
+      "textUk": "Почистіть {i:mackerel_fresh|скумбрію}: відріжте голову й плавці, видаліть нутрощі разом із темною плівкою всередині, ретельно промийте та наріжте шматочками завтовшки 2–3 см. Складіть у слоїк із нарізаною кільцями {i:onion|цибулею}, полийте {i:oil|олією} та залийте холодним розсолом."
+    },
+    {
+      "id": "s3",
+      "action": "marinate",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 43200,
+        "maxSec": 86400,
+        "labelPl": "Marynowanie w lodówce",
+        "labelUk": "Маринування в холодильнику"
+      },
+      "textPl": "Zamknij słoik i wstaw do lodówki, aż ryba równomiernie przejdzie solanką i przyprawami. Przed podaniem wyjmij kawałki z zalewy.",
+      "textUk": "Закрийте слоїк і поставте в холодильник, щоб риба рівномірно просолилася й увібрала аромат спецій. Перед подачею вийміть шматочки з розсолу.",
+      "cuePl": "mięso makreli jest jędrne i aromatyczne",
+      "cueUk": "м'якоть скумбрії пружна й ароматна"
+    }
+  ]
+}

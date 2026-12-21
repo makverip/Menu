@@ -1,0 +1,115 @@
+{
+  "id": "rec_uk_kanapka_ze_sledziem",
+  "schema": 2,
+  "titlePl": "Kanapka ze śledziem",
+  "titleUk": "Бутерброд з оселедцем",
+  "categoryId": "snack",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "no_cook",
+    "quick",
+    "party",
+    "few_ingredients"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 29,
+  "emoji": "🐟",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "rye_bread",
+      "namePl": "Chleb żytni razowy",
+      "nameUk": "Темний житній хліб",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herring_fish",
+      "namePl": "Filety śledziowe w oleju",
+      "nameUk": "Філе оселедця в олії",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula czerwona",
+      "nameUk": "Червона цибуля",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek lub koperek",
+      "nameUk": "Зелена цибуля або кріп",
+      "quantity": 5,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "herring_fish"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Odsącz {i:herring_fish|filety śledziowe} z nadmiaru oleju i pokrój na ukośne kawałki. Pokrój {i:onion|cebulę} w cienkie piórka, a {i:herbs|zieleninę} drobno posiekaj.",
+      "textUk": "Промокніть {i:herring_fish|філе оселедця} від зайвої олії та наріжте навскісними шматочками. Наріжте {i:onion|цибулю} тонкими півкільцями, а {i:herbs|зелень} дрібно посічіть."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "rye_bread"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Posmaruj kromki {i:rye_bread|chleba żytniego} {i:butter|masłem}, ułóż na nich kawałki śledzia oraz piórka cebuli, oprósz {i:black_pepper|pieprzem} i posyp zieleniną.",
+      "textUk": "Змастіть скибки {i:rye_bread|житнього хліба} {i:butter|маслом}, викладіть зверху шматочки оселедця й півкільця цибулі, присипте {i:black_pepper|перцем} і посипте зеленню."
+    }
+  ]
+}

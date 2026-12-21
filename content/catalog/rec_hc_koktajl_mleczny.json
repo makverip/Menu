@@ -1,0 +1,95 @@
+{
+  "id": "rec_hc_koktajl_mleczny",
+  "schema": 2,
+  "titlePl": "Koktajl mleczny",
+  "titleUk": "Молочний коктейль",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "no_cook",
+    "quick",
+    "blender",
+    "kids",
+    "few_ingredients"
+  ],
+  "timeMinutes": 5,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 65,
+  "emoji": "🥛",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 300,
+      "unitCode": "ml",
+      "notePl": "schłodzone",
+      "noteUk": "охолоджене"
+    },
+    {
+      "ingredientId": "vanilla_ice_cream",
+      "namePl": "Lody waniliowe",
+      "nameUk": "Ванільне морозиво",
+      "quantity": 250,
+      "unitCode": "g",
+      "notePl": "około 4 gałki",
+      "noteUk": "близько 4 кульок"
+    },
+    {
+      "ingredientId": "spray_whipped_cream",
+      "namePl": "Bita śmietana w sprayu",
+      "nameUk": "Збиті вершки в балоні",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "vanilla_ice_cream"
+        }
+      ],
+      "timer": {
+        "minSec": 30,
+        "maxSec": 60,
+        "labelPl": "Miksowanie",
+        "labelUk": "Збивання"
+      },
+      "textPl": "Wlej do blendera {i:milk|mleko}, dodaj {i:vanilla_ice_cream|lody} i miksuj, aż powstanie gładka piana.",
+      "textUk": "Влийте в блендер {i:milk|молоко}, додайте {i:vanilla_ice_cream|морозиво} й збивайте, поки не вийде гладка піна.",
+      "cuePl": "koktajl jest gładki i pienisty",
+      "cueUk": "коктейль гладкий і пінистий"
+    },
+    {
+      "id": "s2",
+      "action": "serve",
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "spray_whipped_cream"
+        }
+      ],
+      "textPl": "Przelej do wysokich szklanek i, jeśli chcesz, dodaj {i:spray_whipped_cream|bitą śmietanę}.",
+      "textUk": "Перелийте у високі склянки й за бажанням додайте {i:spray_whipped_cream|збиті вершки}."
+    }
+  ]
+}

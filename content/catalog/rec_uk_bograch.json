@@ -1,0 +1,199 @@
+{
+  "id": "rec_uk_bograch",
+  "schema": 2,
+  "titlePl": "Bogracz",
+  "titleUk": "Бограч",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": ["lunch"],
+  "cuisineId": "ukrainian",
+  "tags": ["grill", "one_pot"],
+  "timeMinutes": 110,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 61,
+  "emoji": "🍲",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "beef_meat",
+      "namePl": "Wołowina na gulasz",
+      "nameUk": "Яловичина для гуляшу",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka czerwona",
+      "nameUk": "Солодкий перець",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "lard",
+      "namePl": "Smalec lub olej",
+      "nameUk": "Смалець або олія",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    },
+    {
+      "ingredientId": "paprika_hot",
+      "namePl": "Papryka ostra mielona",
+      "nameUk": "Гостра мелена паприка",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": ["cutting_board"],
+      "uses": [
+        { "key": "beef_meat" },
+        { "key": "onion" },
+        { "key": "bell_pepper" },
+        { "key": "tomatoes" },
+        { "key": "potatoes" },
+        { "key": "garlic" }
+      ],
+      "textPl": "Pokrój {i:beef_meat|wołowinę} w grubą kostkę, a {i:onion|cebulę} i {i:garlic|czosnek} posiekaj. Obierz {i:potatoes|ziemniaki} i pokrój w kostkę razem z {i:bell_pepper|papryką} i {i:tomatoes|pomidorami}.",
+      "textUk": "Наріжте {i:beef_meat|яловичину} крупними кубиками, а {i:onion|цибулю} та {i:garlic|часник} посічіть. Очистіть {i:potatoes|картоплю} й наріжте кубиками разом із {i:bell_pepper|солодким перцем} і {i:tomatoes|помідорами}."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": ["pot"],
+      "uses": [
+        { "key": "lard" }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Mięso",
+        "labelUk": "М'ясо"
+      },
+      "textPl": "Rozgrzej {i:lard|smalec} w dużym garnku. Podsmaż cebulę do lekkiego zrumienienia, a potem dodaj wołowinę i obsmaż ją ze wszystkich stron.",
+      "textUk": "Розігрійте {i:lard|смалець} у великій каструлі. Підсмажте цибулю до легкої рум'яності, потім додайте яловичину й обсмажте її з усіх боків.",
+      "cuePl": "mięso jest dobrze zarumienione",
+      "cueUk": "м'ясо добре підрум'янилося"
+    },
+    {
+      "id": "s3",
+      "action": "stew",
+      "heat": "low",
+      "tools": ["pot"],
+      "background": true,
+      "uses": [
+        { "key": "paprika_sweet" },
+        { "key": "paprika_hot" }
+      ],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 4200,
+        "labelPl": "Duszenie",
+        "labelUk": "Тушкування"
+      },
+      "textPl": "Wsyp {i:paprika_sweet|słodką paprykę} i {i:paprika_hot|ostrą paprykę}, krótko wymieszaj. Wlej {q:1200 ml} gorącej wody i duś pod przykryciem na małym ogniu, aż mięso będzie miękkie.",
+      "textUk": "Всипте {i:paprika_sweet|солодку паприку} та {i:paprika_hot|гостру паприку}, коротко перемішайте. Влийте {q:1200 ml} гарячої води й тушкуйте під кришкою на малому вогні, доки м'ясо не стане м'яким.",
+      "cuePl": "wołowina jest miękka",
+      "cueUk": "яловичина м'яка"
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": ["pot"],
+      "after": ["s3"],
+      "uses": [
+        { "key": "salt" },
+        { "key": "black_pepper" }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Bogracz",
+        "labelUk": "Бограч"
+      },
+      "textPl": "Dodaj ziemniaki, paprykę, pomidory i czosnek, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}. Gotuj na małym ogniu do miękkości warzyw.",
+      "textUk": "Додайте картоплю, перець, помідори й часник, приправте {i:salt|сіллю} та {i:black_pepper|перцем}. Варіть на малому вогні до м'якості овочів.",
+      "cuePl": "ziemniaki są miękkie, a zupa gęsta i aromatyczna",
+      "cueUk": "картопля м'яка, а бограч густий і ароматний"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        { "key": "herbs" }
+      ],
+      "textPl": "Rozlej bogracz do głębokich talerzy i posyp posiekaną {i:herbs|natką pietruszki}.",
+      "textUk": "Розлийте бограч по глибоких тарілках і посипте посіченою {i:herbs|петрушкою}."
+    }
+  ]
+}

@@ -1,0 +1,130 @@
+{
+  "id": "rec_uk_kasza_kukurydziana_na_mleku",
+  "schema": 2,
+  "titlePl": "Kasza kukurydziana na mleku",
+  "titleUk": "Кукурудзяна каша на молоці",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "budget",
+    "kids",
+    "quick",
+    "few_ingredients"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 59,
+  "emoji": "🥣",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "cornmeal",
+      "namePl": "Kasza kukurydziana drobna",
+      "nameUk": "Кукурудзяна крупа дрібна",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 450,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 15,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "około 1 łyżka",
+      "noteUk": "близько 1 ст. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "cornmeal"
+        }
+      ],
+      "textPl": "Zagotuj w rondlu {i:milk|mleko} z {i:sugar|cukrem} i {i:salt|solą}, zmniejsz ogień i wsypuj cienkim strumieniem {i:cornmeal|kaszę kukurydzianą}, cały czas mieszając trzepaczką.",
+      "textUk": "Доведіть до кипіння в сотейнику {i:milk|молоко} з {i:sugar|цукром} та {i:salt|сіллю}, зменште вогонь і всипайте тонкою цівкою {i:cornmeal|кукурудзяну крупу}, постійно помішуючи вінчиком."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Gotowanie kaszy",
+        "labelUk": "Варіння каші"
+      },
+      "cuePl": "kasza jest miękka, gładka i gęsta",
+      "cueUk": "каша м'яка, однорідна й густа",
+      "textPl": "Gotuj na małym ogniu, często mieszając, aż kasza zmięknie i nabierze kremowej konsystencji.",
+      "textUk": "Варіть на малому вогні, часто помішуючи, поки крупа не зм'якне й каша не стане кремовою."
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Rozłóż gorącą kaszę do miseczek i na każdej porcji połóż kawałek {i:butter|masła}.",
+      "textUk": "Розкладіть гарячу кашу по мисках і на кожну порцію покладіть шматочок {i:butter|масла}."
+    }
+  ]
+}

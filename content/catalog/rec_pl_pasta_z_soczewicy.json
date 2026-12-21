@@ -1,0 +1,181 @@
+{
+  "id": "rec_pl_pasta_z_soczewicy",
+  "schema": 2,
+  "titlePl": "Pasta z soczewicy",
+  "titleUk": "Паста з сочевиці",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "budget",
+    "blender",
+    "make_ahead"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 57,
+  "emoji": "🥣",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "lentils_red",
+      "namePl": "Soczewica czerwona",
+      "nameUk": "Червона сочевиця",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej lub oliwa",
+      "nameUk": "Олія",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "tomato_paste",
+      "namePl": "Koncentrat pomidorowy",
+      "nameUk": "Томатна паста",
+      "quantity": 25,
+      "unitCode": "g",
+      "notePl": "1 czubata łyżka",
+      "noteUk": "1 ст. ложка з гіркою"
+    },
+    {
+      "ingredientId": "paprika_smoked",
+      "namePl": "Papryka wędzona lub słodka",
+      "nameUk": "Копчена або солодка паприка",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 8,
+      "unitCode": "slice",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "sieve",
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "lentils_red"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Soczewica",
+        "labelUk": "Сочевиця"
+      },
+      "textPl": "Opłucz {i:lentils_red|soczewicę} na sicie, zalej w garnku {q:350 ml} wody, zagotuj i gotuj na małym ogniu, aż wchłonie płyn i całkiem zmięknie.",
+      "textUk": "Промийте {i:lentils_red|сочевицю} на ситі, залийте в каструлі {q:350 ml} води, доведіть до кипіння й варіть на малому вогні, поки вона вбере рідину та повністю розм’якне.",
+      "cuePl": "soczewica jest miękka i zaczyna się rozpadać",
+      "cueUk": "сочевиця м’яка й починає розварюватися"
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "cutting_board",
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "tomato_paste"
+        },
+        {
+          "key": "paprika_smoked"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Podsmażanie",
+        "labelUk": "Підсмажування"
+      },
+      "textPl": "Pokrój {i:onion|cebulę} w kostkę i podsmaż na {i:oil|oleju} do zeszklenia, po czym dodaj posiekany {i:garlic|czosnek}, {i:tomato_paste|koncentrat pomidorowy} oraz {i:paprika_smoked|paprykę} i smaż jeszcze chwilę, mieszając.",
+      "textUk": "Наріжте {i:onion|цибулю} кубиками й підсмажте на {i:oil|олії} до прозорості, потім додайте посічений {i:garlic|часник}, {i:tomato_paste|томатну пасту} та {i:paprika_smoked|паприку} й прогрійте ще трохи, помішуючи.",
+      "cuePl": "cebula jest złocista, a przyprawy pachną",
+      "cueUk": "цибуля золотиста, а спеції дали аромат"
+    },
+    {
+      "id": "s3",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Przełóż ugotowaną soczewicę i zawartość patelni do wysokiego naczynia, dopraw {i:salt|solą} oraz {i:black_pepper|pieprzem}, zblenduj na gładką pastę i podawaj na kromkach {i:bread|chleba}.",
+      "textUk": "Перекладіть зварену сочевицю та вміст сковороди у високу посудину, приправте {i:salt|сіллю} та {i:black_pepper|перцем}, перебийте блендером на гладку пасту й подавайте на скибках {i:bread|хліба}.",
+      "cuePl": "pasta jest gęsta, gładka i łatwo się rozsmarowuje",
+      "cueUk": "паста густа, однорідна й легко намазується"
+    }
+  ]
+}

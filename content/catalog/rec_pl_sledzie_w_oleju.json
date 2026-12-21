@@ -1,0 +1,111 @@
+{
+  "id": "rec_pl_sledzie_w_oleju",
+  "schema": 2,
+  "titlePl": "Śledzie w oleju z cebulą",
+  "titleUk": "Оселедець з цибулею",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_cook",
+    "few_ingredients",
+    "wigilia",
+    "make_ahead",
+    "no_oven"
+  ],
+  "timeMinutes": 45,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 62,
+  "emoji": "🐟",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "herring_fish",
+      "namePl": "Filety śledziowe solone",
+      "nameUk": "Філе солоного оселедця",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej rzepakowy",
+      "nameUk": "Олія",
+      "quantity": 80,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny świeżo mielony",
+      "nameUk": "Чорний мелений перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "herring_fish"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Opłucz {i:herring_fish|filety śledziowe} w zimnej wodzie, osusz ręcznikiem papierowym i pokrój na kawałki o szerokości około 2 cm. Obierz {i:onion|cebulę} i pokrój w cienkie piórka.",
+      "textUk": "Промийте {i:herring_fish|філе оселедця} в холодній воді, обсушіть паперовим рушником і наріжте шматочками завширшки близько 2 см. Очистіть {i:onion|цибулю} та наріжте тонкими півкільцями."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Układaj śledzie w półmisku lub słoiku na przemian z cebulą, oprószając warstwy {i:black_pepper|pieprzem}. Całość zalej {i:oil|olejem}.",
+      "textUk": "Викладайте оселедець у миску або слоїк шарами з цибулею, присипаючи {i:black_pepper|перцем}. Залийте все {i:oil|олією}."
+    },
+    {
+      "id": "s3",
+      "action": "marinate",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 3600,
+        "labelPl": "Marynowanie",
+        "labelUk": "Маринування"
+      },
+      "textPl": "Przykryj naczynie i wstaw do lodówki, aby śledzie przeszły aromatem cebuli. Podawaj schłodzone z pieczywem lub gotowanymi ziemniakami.",
+      "textUk": "Накрийте посуд і поставте в холодильник, щоб оселедець просочився ароматом цибулі. Подавайте охолодженим із хлібом або відвареною картоплею."
+    }
+  ]
+}

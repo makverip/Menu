@@ -1,0 +1,154 @@
+{
+  "id": "rec_md_salatka_z_halloumi",
+  "schema": 2,
+  "titlePl": "Sałatka z grillowanym halloumi",
+  "titleUk": "Салат з халумі",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "quick",
+    "grill_season",
+    "high_protein"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 12,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 54,
+  "emoji": "🧀",
+  "ingredients": [
+    {
+      "ingredientId": "halloumi_cheese",
+      "namePl": "Halloumi",
+      "nameUk": "Халумі",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salad_mix",
+      "namePl": "Mix sałat",
+      "nameUk": "Мікс салатів",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cherry_tomatoes",
+      "namePl": "Pomidorki koktajlowe",
+      "nameUk": "Помідори чері",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórek",
+      "nameUk": "Огірок",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa z oliwek",
+      "nameUk": "Оливкова олія",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 1,
+      "unitCode": "tbsp",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "salad_mix"
+        },
+        {
+          "key": "cherry_tomatoes"
+        },
+        {
+          "key": "cucumber"
+        }
+      ],
+      "textPl": "Przekrój {i:cherry_tomatoes|pomidorki} na połówki, {i:cucumber|ogórka} pokrój w półplasterki i razem z {i:salad_mix|mixem sałat} rozłóż na talerzach.",
+      "textUk": "Розріжте {i:cherry_tomatoes|помідори чері} навпіл, {i:cucumber|огірок} наріжте півкружальцями й разом з {i:salad_mix|мікс салатів} розкладіть по тарілках."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "halloumi_cheese"
+        }
+      ],
+      "textPl": "Pokrój {i:halloumi_cheese|halloumi} w plastry grubości 1 cm i smaż na suchej, dobrze rozgrzanej patelni z obu stron.",
+      "textUk": "Наріжте {i:halloumi_cheese|халумі} скибками завтовшки 1 см і смажте на сухій, добре розігрітій пательні з обох боків.",
+      "heat": "medium",
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Halloumi",
+        "labelUk": "Халумі"
+      },
+      "cuePl": "ser jest złocisty z obu stron",
+      "cueUk": "сир золотистий з обох боків"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "honey"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Skrop warzywa sokiem z {i:lemon|cytryny} i {i:oil|oliwą}, ułóż na nich ciepłe halloumi, polej {i:honey|miodem} i oprósz {i:black_pepper|pieprzem}.",
+      "textUk": "Збризніть овочі соком {i:lemon|лимона} та {i:oil|олією}, викладіть на них теплий халумі, полийте {i:honey|медом} і приправте {i:black_pepper|перцем}."
+    }
+  ],
+  "imageUrl": ""
+}

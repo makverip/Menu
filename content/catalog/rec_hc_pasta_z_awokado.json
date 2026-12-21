@@ -1,0 +1,149 @@
+{
+  "id": "rec_hc_pasta_z_awokado",
+  "schema": 2,
+  "titlePl": "Pasta z awokado na kanapki",
+  "titleUk": "Паста з авокадо для бутербродів",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "no_cook",
+    "few_ingredients"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 61,
+  "emoji": "🥑",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "avocado",
+      "namePl": "Dojrzałe awokado",
+      "nameUk": "Стигле авокадо",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa z oliwek",
+      "nameUk": "Оливкова олія",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 4,
+      "unitCode": "slice",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mash",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "avocado"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Przekrój {i:avocado|awokado} na pół, usuń pestki, wyjmij miąższ do miski i od razu rozgnieć widelcem z wyciśniętym sokiem z {i:lemon|cytryny}.",
+      "textUk": "Розріжте {i:avocado|авокадо} навпіл, видаліть кісточки, вийміть м’якоть у миску й одразу розімніть виделкою з вичавленим соком {i:lemon|лимона}."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dodaj przeciśnięty przez praskę {i:garlic|czosnek}, {i:oil|oliwę}, posiekany {i:herbs|szczypiorek}, {i:salt|sól} oraz {i:black_pepper|pieprz} i dokładnie wymieszaj.",
+      "textUk": "Додайте видавлений через прес {i:garlic|часник}, {i:oil|оливкову олію}, посічену {i:herbs|зелену цибулю}, {i:salt|сіль} та {i:black_pepper|перець} і ретельно перемішайте.",
+      "cuePl": "pasta jest kremowa, z drobnymi kawałkami awokado",
+      "cueUk": "паста кремова, з дрібними шматочками авокадо"
+    },
+    {
+      "id": "s3",
+      "action": "spread",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Rozsmaruj gotową pastę na kromkach {i:bread|chleba} lub podawaj w miseczce.",
+      "textUk": "Намастіть готову пасту на скибки {i:bread|хліба} або подавайте в мисочці."
+    }
+  ]
+}

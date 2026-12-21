@@ -1,0 +1,265 @@
+{
+  "id": "rec_uk_plov_z_kurczakiem",
+  "schema": 2,
+  "titlePl": "Plov z kurczakiem",
+  "titleUk": "Плов з куркою",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "second_breakfast"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "lunchbox",
+    "multicooker",
+    "no_oven"
+  ],
+  "timeMinutes": 80,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 71,
+  "emoji": "🍛",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_thighs",
+      "namePl": "Udka z kurczaka bez kości",
+      "nameUk": "Курячі стегна без кісток",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż długoziarnisty",
+      "nameUk": "Рис довгозернистий",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Główka czosnku",
+      "nameUk": "Головка часнику",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 60,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "cumin",
+      "namePl": "Kmin rzymski",
+      "nameUk": "Кумін (зіра)",
+      "quantity": 4,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 12,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "textPl": "Przepłucz {i:rice|ryż} do klarownej wody, zalej ciepłą wodą {q:1000 ml} i odstaw.",
+      "textUk": "Промийте {i:rice|рис} до прозорої води, залийте теплою водою {q:1000 ml} і залиште."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "chicken_thighs"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Pokrój {i:chicken_thighs|udka} na kawałki około 4 cm, {i:onion|cebulę} w półplasterki, a {i:carrot|marchew} w grube słupki.",
+      "textUk": "Наріжте {i:chicken_thighs|стегна} шматками близько 4 см, {i:onion|цибулю} — півкільцями, а {i:carrot|моркву} — товстою соломкою."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} w garnku o grubym dnie i obsmaż kurczaka na dużym ogniu.",
+      "textUk": "Розігрійте {i:oil|олію} в казані або товстостінній каструлі й обсмажте курку на сильному вогні.",
+      "cuePl": "mięso jest zrumienione ze wszystkich stron",
+      "cueUk": "м'ясо підрум'янене з усіх боків"
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Dodaj cebulę i smaż, mieszając, aż zmięknie, potem dodaj marchew i smaż dalej.",
+      "textUk": "Додайте цибулю й смажте, помішуючи, доки не зм'якне, потім додайте моркву й смажте далі.",
+      "cuePl": "marchew jest miękka",
+      "cueUk": "морква м'яка"
+    },
+    {
+      "id": "s5",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "cumin"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 600,
+        "labelPl": "Zirwak",
+        "labelUk": "Зірвак"
+      },
+      "textPl": "Dodaj {i:cumin|kmin}, {i:salt|sól} i {i:black_pepper|pieprz}, wlej {q:150 ml} gorącej wody, przykryj i duś.",
+      "textUk": "Додайте {i:cumin|кумін}, {i:salt|сіль} і {i:black_pepper|перець}, влийте {q:150 ml} гарячої води, накрийте й тушкуйте."
+    },
+    {
+      "id": "s6",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1",
+        "s5"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "textPl": "Odcedź ryż i rozłóż go równo na mięsie, nie mieszając. Wciśnij w środek całą {i:garlic|główkę czosnku}, wlej wrzątek {q:650 ml} i gotuj bez przykrycia, aż woda wsiąknie.",
+      "textUk": "Відцідіть рис і рівномірно розкладіть на м'ясі, не перемішуючи. Встроміть у центр цілу {i:garlic|головку часнику}, влийте окріп {q:650 ml} і варіть без кришки, доки вода не вбереться.",
+      "cuePl": "na powierzchni ryżu nie ma już wody",
+      "cueUk": "на поверхні рису вже немає води"
+    },
+    {
+      "id": "s7",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1200,
+        "labelPl": "Plov",
+        "labelUk": "Плов"
+      },
+      "textPl": "Zgarnij ryż w kopczyk, zrób w nim kilka dziurek trzonkiem łyżki, przykryj szczelnie i trzymaj na najmniejszym ogniu.",
+      "textUk": "Зберіть рис гіркою, зробіть у ньому кілька отворів ручкою ложки, щільно накрийте й тримайте на найменшому вогні.",
+      "cuePl": "ryż jest miękki i sypki",
+      "cueUk": "рис м'який і розсипчастий"
+    },
+    {
+      "id": "s8",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 600,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "textPl": "Zdejmij garnek z ognia i zostaw pod przykryciem, potem wymieszaj i podawaj z czosnkiem.",
+      "textUk": "Зніміть каструлю з вогню й залиште під кришкою, потім перемішайте й подавайте з часником."
+    }
+  ]
+}

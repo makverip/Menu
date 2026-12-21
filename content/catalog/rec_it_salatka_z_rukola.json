@@ -1,0 +1,136 @@
+{
+  "id": "rec_it_salatka_z_rukola",
+  "schema": 2,
+  "titlePl": "Sałatka z rukolą i parmezanem",
+  "titleUk": "Салат з руколою та пармезаном",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "no_cook",
+    "quick",
+    "few_ingredients"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 71,
+  "emoji": "🥬",
+  "ingredients": [
+    {
+      "ingredientId": "arugula",
+      "namePl": "Rukola",
+      "nameUk": "Рукола",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cherry_tomatoes",
+      "namePl": "Pomidorki koktajlowe",
+      "nameUk": "Помідори чері",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "parmesan",
+      "namePl": "Parmezan",
+      "nameUk": "Пармезан",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa z oliwek",
+      "nameUk": "Оливкова олія",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "balsamic_vinegar",
+      "namePl": "Ocet balsamiczny",
+      "nameUk": "Бальзамічний оцет",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "bowl",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "arugula"
+        },
+        {
+          "key": "cherry_tomatoes"
+        }
+      ],
+      "textPl": "Opłucz i osusz {i:arugula|rukolę}, {i:cherry_tomatoes|pomidorki koktajlowe} przekrój na połówki i włóż razem do miski.",
+      "textUk": "Помийте й обсушіть {i:arugula|рукколу}, {i:cherry_tomatoes|помідори чері} розріжте навпіл і складіть разом у миску."
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "balsamic_vinegar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "W małej miseczce wymieszaj {i:oil|oliwę}, {i:balsamic_vinegar|ocet balsamiczny}, {i:salt|sól} i {i:black_pepper|pieprz}.",
+      "textUk": "У маленькій мисці змішайте {i:oil|оливкову олію}, {i:balsamic_vinegar|бальзамічний оцет}, {i:salt|сіль} і {i:black_pepper|перець}."
+    },
+    {
+      "id": "s3",
+      "action": "assemble",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "parmesan"
+        }
+      ],
+      "textPl": "Polej sałatkę sosem, delikatnie wymieszaj i posyp wiórkami {i:parmesan|parmezanu} zrobionymi obieraczką. Podaj od razu.",
+      "textUk": "Полийте салат соусом, обережно перемішайте й посипте стружкою {i:parmesan|пармезану}, зробленою овочечисткою. Подайте одразу."
+    }
+  ],
+  "imageUrl": ""
+}

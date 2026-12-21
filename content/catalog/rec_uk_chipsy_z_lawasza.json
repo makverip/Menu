@@ -1,0 +1,151 @@
+{
+  "id": "rec_uk_chipsy_z_lawasza",
+  "schema": 2,
+  "titlePl": "Chipsy z lawasza",
+  "titleUk": "Чипси з лаваша",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "snack",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "oven",
+    "quick",
+    "budget",
+    "sheet_pan",
+    "party",
+    "kids"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 8,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 59,
+  "emoji": "🫓",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "lavash",
+      "namePl": "Lawasz cienki",
+      "nameUk": "Тонкий лаваш",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "notePl": "2 arkusze (ok. 150 g)",
+      "noteUk": "2 листи (близько 150 г)"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej roślinny",
+      "nameUk": "Рослинна олія",
+      "quantity": 30,
+      "unitCode": "ml",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 4,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "granulated_garlic",
+      "namePl": "Czosnek granulowany",
+      "nameUk": "Гранульований часник",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "0,5 łyżeczki",
+      "noteUk": "0,5 ч. ложки"
+    },
+    {
+      "ingredientId": "herbes_de_provence",
+      "namePl": "Zioła prowansalskie",
+      "nameUk": "Прованські трави",
+      "quantity": 2,
+      "unitCode": "g",
+      "notePl": "0,5 łyżeczki",
+      "noteUk": "0,5 ч. ложки",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "paprika_sweet"
+        },
+        {
+          "key": "granulated_garlic"
+        },
+        {
+          "key": "herbes_de_provence"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Rozgrzej piekarnik do 190°C (góra-dół). W miseczce wymieszaj {i:oil|olej} z {i:paprika_sweet|papryką}, {i:granulated_garlic|czosnkiem granulowanym}, {i:herbes_de_provence|ziołami prowansalskimi} i {i:salt|solą}.",
+      "textUk": "Розігрійте духовку до 190°C (верх-низ). У мисочці змішайте {i:oil|олію} з {i:paprika_sweet|паприкою}, {i:granulated_garlic|гранульованим часником}, {i:herbes_de_provence|прованськими травами} та {i:salt|сіллю}."
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "lavash"
+        }
+      ],
+      "textPl": "Posmaruj arkusze {i:lavash|lawasza} cienką warstwą przyprawionego oleju, pokrój w niewielkie trójkąty i rozłóż w jednej warstwie na blasze wyłożonej papierem do pieczenia.",
+      "textUk": "Змастіть листи {i:lavash|лаваша} тонким шаром пряної олії, наріжте невеликими трикутниками й викладіть в один шар на деко, застелене пергаментом."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "oven": {
+        "celsius": 190,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "uses": [],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Pieczenie chipsów",
+        "labelUk": "Випікання чипсів"
+      },
+      "textPl": "Piecz w nagrzanym piekarniku, pilnując pod koniec, aby cienkie brzegi się nie przypaliły, po czym zostaw do krótkiego przestygnięcia.",
+      "textUk": "Випікайте в розігрітій духовці, пильнуючи наприкінці, щоб тонкі краї не підгоріли, після чого залиште трохи охолонути.",
+      "cuePl": "trójkąty są złociste, suche i chrupiące",
+      "cueUk": "трикутники золотисті, сухі та хрусткі"
+    }
+  ]
+}

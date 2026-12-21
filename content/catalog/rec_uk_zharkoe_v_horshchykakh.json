@@ -1,0 +1,214 @@
+{
+  "id": "rec_uk_zharkoe_v_horshchykakh",
+  "schema": 2,
+  "titlePl": "Pieczeń w garnkach",
+  "titleUk": "Жарке в горщиках",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "oven",
+    "party"
+  ],
+  "timeMinutes": 75,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 34,
+  "emoji": "🫕",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "pork_shoulder",
+      "namePl": "Łopatka wieprzowa",
+      "nameUk": "Свиняча лопатка",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 700,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 250,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pork_shoulder"
+        },
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "mushrooms"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Pokrój {i:pork_shoulder|łopatkę wieprzową} i obrane {i:potatoes|ziemniaki} w grubą kostkę. {i:onion|Cebulę} posiekaj, {i:carrot|marchew} pokrój w półplasterki, a {i:mushrooms|pieczarki} w plastry.",
+      "textUk": "Наріжте {i:pork_shoulder|свинячу лопатку} та очищену {i:potatoes|картоплю} крупними кубиками. {i:onion|Цибулю} посічіть, {i:carrot|моркву} наріжте півкружальцями, а {i:mushrooms|печериці} — пластинками."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Obsmażanie mięsa",
+        "labelUk": "Обсмажування м'яса"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i obsmaż mięso na złoty kolor. Pod koniec dodaj cebulę, marchew i pieczarki i krótko podsmaż.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й обсмажте м'ясо до золотистого кольору. Наприкінці додайте цибулю, моркву та печериці й коротко підсмажте."
+    },
+    {
+      "id": "s3",
+      "action": "assemble",
+      "tools": [
+        "baking_dish"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Rozłóż mięso z warzywami i ziemniakami do glinianych garnuszków lub żaroodpornych naczyń. Dopraw {i:salt|solą} i {i:black_pepper|pieprzem}, włóż po kawałku {i:bay_leaf|liścia laurowego}, wlej {q:400 ml} gorącej wody i dodaj na wierzch {i:sour_cream|śmietanę}.",
+      "textUk": "Розкладіть м'ясо з овочами та картоплею по глиняних горщиках або жаростійких формах. Приправте {i:salt|сіллю} та {i:black_pepper|перцем}, покладіть по шматочку {i:bay_leaf|лаврового листа}, влийте {q:400 ml} гарячої води й викладіть зверху {i:sour_cream|сметану}."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "uses": [],
+      "timer": {
+        "minSec": 2700,
+        "maxSec": 3000,
+        "labelPl": "Pieczenie",
+        "labelUk": "Запікання"
+      },
+      "textPl": "Przykryj garnuszki pokrywkami lub folią i wstaw do piekarnika nagrzanego do 180°C, aż mięso i ziemniaki będą zupełnie miękkie.",
+      "textUk": "Накрийте горщики кришками або фольгою й поставте в духовку, розігріту до 180°C, доки м'ясо й картопля не стануть зовсім м'якими.",
+      "cuePl": "ziemniaki i mięso są miękkie, a sos gęstnieje",
+      "cueUk": "картопля й м'ясо м'які, а підлива гусне"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Ostrożnie wyjmij garnuszki z piekarnika, posyp posiekanym {i:herbs|koperkiem} i podawaj gorące prosto w naczyniach.",
+      "textUk": "Обережно вийміть горщики з духовки, посипте посіченим {i:herbs|кропом} і подавайте гарячими прямо в них."
+    }
+  ]
+}

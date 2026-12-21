@@ -1,0 +1,159 @@
+{
+  "id": "rec_mx_nachos_z_sosem",
+  "schema": 2,
+  "titlePl": "Nachos z sosem serowym",
+  "titleUk": "Начос із сирним соусом",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "snack",
+    "dinner"
+  ],
+  "cuisineId": "mexican",
+  "tags": [
+    "quick",
+    "no_oven",
+    "party"
+  ],
+  "timeMinutes": 12,
+  "activeMinutes": 12,
+  "difficulty": 1,
+  "baseServings": 3,
+  "popularity": 35,
+  "emoji": "🧀",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "tortilla_chips",
+      "namePl": "Nachosy kukurydziane",
+      "nameUk": "Кукурудзяні чипси начос",
+      "quantity": 150,
+      "unitCode": "g",
+      "notePl": "1 paczka",
+      "noteUk": "1 пачка"
+    },
+    {
+      "ingredientId": "cheddar",
+      "namePl": "Ser cheddar",
+      "nameUk": "Сир чедер",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "1 płaska łyżka",
+      "noteUk": "1 ст. ложка без гірки"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 180,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka lub ostra mielona",
+      "nameUk": "Мелена паприка (солодка або гостра)",
+      "quantity": 2,
+      "unitCode": "g",
+      "notePl": "0,5 łyżeczki",
+      "noteUk": "0,5 ч. ложки"
+    },
+    {
+      "ingredientId": "pickled_jalapenos",
+      "namePl": "Papryczki jalapeño marynowane",
+      "nameUk": "Мариновані халапеньо",
+      "quantity": 30,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "saute",
+      "heat": "low",
+      "tools": [
+        "grater",
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "cheddar"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 90,
+        "labelPl": "Zasmażka",
+        "labelUk": "Заправка"
+      },
+      "textPl": "Zetrzyj {i:cheddar|cheddar} na grubych oczkach tarki. W małym rondlu roztop {i:butter|masło}, wsyp {i:flour|mąkę} i mieszaj trzepaczką na małym ogniu bez rumienienia.",
+      "textUk": "Натріть {i:cheddar|чедер} на крупній тертці. У невеликому сотейнику розтопіть {i:butter|масло}, всипте {i:flour|борошно} й помішуйте вінчиком на малому вогні, не підрум'янюючи.",
+      "cuePl": "mąka połączyła się z masłem i lekko się pieni",
+      "cueUk": "борошно з'єдналося з маслом і злегка піниться"
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "paprika_sweet"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Sos serowy",
+        "labelUk": "Сирний соус"
+      },
+      "textPl": "Wlewaj stopniowo {i:milk|mleko}, ciągle mieszając trzepaczką, aż podstawa sosu lekko zgęstnieje. Zdejmij rondel z ognia, wsyp starty ser oraz {i:paprika_sweet|paprykę} i mieszaj do rozpuszczenia.",
+      "textUk": "Поступово вливайте {i:milk|молоко}, постійно помішуючи вінчиком, доки основа злегка не загусне. Зніміть сотейник з вогню, всипте натертий сир і {i:paprika_sweet|паприку} та перемішуйте до розтоплення.",
+      "cuePl": "sos jest gładki, lśniący i aksamitny",
+      "cueUk": "соус гладкий, блискучий та однорідний"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "tortilla_chips"
+        },
+        {
+          "key": "pickled_jalapenos"
+        }
+      ],
+      "textPl": "Przelej gorący sos do miseczki, ułóż wokół {i:tortilla_chips|nachosy}, dodaj plasterki {i:pickled_jalapenos|jalapeño} i podawaj od razu.",
+      "textUk": "Перелийте гарячий соус у мисочку, розкладіть навколо {i:tortilla_chips|начос}, додайте кружальця {i:pickled_jalapenos|халапеньо} й подавайте одразу."
+    }
+  ]
+}

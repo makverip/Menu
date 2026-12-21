@@ -1,0 +1,278 @@
+{
+  "id": "rec_uk_zrazy_miesne_z_jajkiem",
+  "schema": 2,
+  "titlePl": "Zrazy mielone z jajkiem",
+  "titleUk": "Зрази м'ясні з яйцем",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "freezer_friendly",
+    "no_oven"
+  ],
+  "timeMinutes": 55,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 19,
+  "emoji": "🥩",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone wieprzowo-wołowe",
+      "nameUk": "Фарш свинячо-яловичий",
+      "quantity": 600,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "rolls",
+      "namePl": "Czerstwa bułka",
+      "nameUk": "Черства булочка",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 80,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko do masy",
+      "nameUk": "Яйце у фарш",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "key": "egg_mix",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka do farszu",
+      "nameUk": "Яйця для начинки",
+      "quantity": 3,
+      "unitCode": "pcs",
+      "key": "egg_fill",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek lub szczypiorek",
+      "nameUk": "Кріп або зелена цибуля",
+      "quantity": 20,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 45,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "egg_fill"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajka na twardo",
+        "labelUk": "Яйця круто"
+      },
+      "textPl": "Włóż {i:egg_fill|jajka do farszu} do garnka z zimną wodą i ugotuj na twardo. Następnie przelej zimną wodą i ostudź.",
+      "textUk": "Покладіть {i:egg_fill|яйця для начинки} у каструлю з холодною водою й зваріть круто. Потім облийте холодною водою й остудіть."
+    },
+    {
+      "id": "s2",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "rolls"
+        },
+        {
+          "key": "milk"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Bułka",
+        "labelUk": "Булочка"
+      },
+      "textPl": "Pokrój {i:rolls|bułkę} na kawałki, zalej {i:milk|mlekiem} i odstaw, aż napęcznieje.",
+      "textUk": "Наріжте {i:rolls|булочку} шматочками, залийте {i:milk|молоком} і залиште, щоб розмокла."
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Obierz ugotowane jajka i pokrój je w drobną kostkę. Posiekaj {i:herbs|zieleninę} i wymieszaj z jajkami, lekko doprawiając solą.",
+      "textUk": "Очистіть зварені яйця від шкаралупи й наріжте дрібними кубиками. Посічіть {i:herbs|зелень} і змішайте з яйцями, злегка підсоливши."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "minced_meat"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "egg_mix"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Drobno posiekaj {i:onion|cebulę}. Odciśnij bułkę z mleka i wymieszaj ją z {i:minced_meat|mięsem mielonym}, cebulą, {i:egg_mix|jajkiem}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Дрібно посічіть {i:onion|цибулю}. Відіжміть булочку від молока й змішайте її з {i:minced_meat|фаршем}, цибулею, {i:egg_mix|яйцем}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s5",
+      "action": "shape",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s3",
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "textPl": "Zwilżonymi dłońmi uformuj z masy płaskie placki, na środek każdego nałóż farsz jajeczny, zlep brzegi i uformuj owalne zrazy. Obtocz je w {i:breadcrumbs|bułce tartej}.",
+      "textUk": "Змоченими руками сформуйте з маси пласкі коржі, у середину кожного викладіть яєчну начинку, защипніть краї та сформуйте овальні зрази. Обваляйте їх у {i:breadcrumbs|панірувальних сухарях}."
+    },
+    {
+      "id": "s6",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i smaż zrazy na średnim ogniu z obu stron na złoty kolor.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й смажте зрази на середньому вогні з обох боків до золотистого кольору.",
+      "cuePl": "skórka jest rumiana i chrupiąca",
+      "cueUk": "скоринка рум'яна й хрустка"
+    },
+    {
+      "id": "s7",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s6"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Duszenie",
+        "labelUk": "Тушкування"
+      },
+      "textPl": "Zmniejsz ogień, wlej na patelnię {q:60 ml} wody, przykryj i duś zrazy do pełnej gotowości mięsa.",
+      "textUk": "Зменште вогонь, влийте на сковороду {q:60 ml} води, накрийте кришкою й тушкуйте зрази до повної готовності м'яса.",
+      "cuePl": "mięso jest soczyste i dobrze wypieczone w środku",
+      "cueUk": "м'ясо соковите й повністю готове всередині"
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj zrazy na ciepło z ziemniakami purée lub kaszą gryczaną oraz surówką.",
+      "textUk": "Подавайте зрази теплими з картопляним пюре або гречкою та салатом."
+    }
+  ]
+}

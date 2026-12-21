@@ -1,0 +1,123 @@
+{
+  "id": "rec_uk_mors",
+  "schema": 2,
+  "titlePl": "Mors żurawinowy",
+  "titleUk": "Журавлинний морс",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "lunch",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "make_ahead",
+    "no_oven"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 12,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 41,
+  "emoji": "🍒",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "cranberries",
+      "namePl": "Żurawina",
+      "nameUk": "Журавлина",
+      "quantity": 250,
+      "unitCode": "g",
+      "notePl": "świeża lub mrożona",
+      "noteUk": "свіжа або заморожена"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 70,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "4–5 łyżek",
+      "noteUk": "4–5 ложок"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mash",
+      "tools": [
+        "bowl",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "cranberries"
+        }
+      ],
+      "textPl": "Rozgnieć w misce tłuczkiem {i:cranberries|żurawinę} (mrożoną najpierw rozmroź w mikrofalówce), przeciśnij przez sito i odstaw sok.",
+      "textUk": "Розімніть у мисці товкачем {i:cranberries|журавлину} (заморожену спершу розморозьте в мікрохвильовці), протріть крізь сито й відставте сік."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "medium",
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Wywar",
+        "labelUk": "Відвар"
+      },
+      "textPl": "Zalej wytłoczyny z sita {q:1000 ml} wody, dodaj {i:sugar|cukier}, zagotuj i gotuj na średnim ogniu.",
+      "textUk": "Залийте вичавки з сита {q:1000 ml} води, додайте {i:sugar|цукор}, доведіть до кипіння й варіть на середньому вогні.",
+      "cuePl": "wytłoczyny są blade, a woda różowa",
+      "cueUk": "вичавки бліді, а вода рожева"
+    },
+    {
+      "id": "s3",
+      "action": "cool",
+      "tools": [
+        "sieve"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Przestygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Przecedź wywar do dzbanka i odstaw, aż lekko przestygnie, potem wlej odstawiony sok i sok z {i:lemon|cytryny} i zamieszaj.",
+      "textUk": "Процідіть відвар у глечик і залиште, поки трохи охолоне, потім влийте відставлений сік і сік {i:lemon|лимона} та перемішайте.",
+      "cuePl": "wywar jest ciepły, nie gorący",
+      "cueUk": "відвар теплий, не гарячий"
+    }
+  ]
+}

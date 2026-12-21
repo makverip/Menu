@@ -1,0 +1,237 @@
+{
+  "id": "rec_md_baba_ganoush",
+  "schema": 2,
+  "titlePl": "Baba ganoush",
+  "titleUk": "Баба гануш",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "oven",
+    "blender",
+    "make_ahead"
+  ],
+  "timeMinutes": 60,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    7,
+    8,
+    9
+  ],
+  "popularity": 56,
+  "emoji": "🍆",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "eggplant_vegetable",
+      "namePl": "Bakłażan",
+      "nameUk": "Баклажан",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam",
+      "nameUk": "Кунжут",
+      "quantity": 35,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "key": "oil_paste",
+      "namePl": "Oliwa z oliwek do pasty",
+      "nameUk": "Оливкова олія для пасти",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "oil",
+      "key": "oil_serve",
+      "namePl": "Oliwa z oliwek do podania",
+      "nameUk": "Оливкова олія для подачі",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "cumin",
+      "namePl": "Kmin rzymski",
+      "nameUk": "Кумін (зіра)",
+      "quantity": 2,
+      "unitCode": "g",
+      "notePl": "0,5 łyżeczki",
+      "noteUk": "0,5 ч. ложки"
+    },
+    {
+      "ingredientId": "paprika_smoked",
+      "namePl": "Papryka wędzona",
+      "nameUk": "Копчена паприка",
+      "quantity": 2,
+      "unitCode": "g",
+      "notePl": "0,5 łyżeczki",
+      "noteUk": "0,5 ч. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Свіжа петрушка",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "roast",
+      "tools": [
+        "oven",
+        "baking_tray",
+        "cutting_board"
+      ],
+      "oven": {
+        "celsius": 210,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "background": true,
+      "uses": [
+        {
+          "key": "eggplant_vegetable"
+        }
+      ],
+      "timer": {
+        "minSec": 2100,
+        "maxSec": 2700,
+        "labelPl": "Pieczenie bakłażanów",
+        "labelUk": "Запікання баклажанів"
+      },
+      "textPl": "Rozgrzej piekarnik do 210°C. Umyj {i:eggplant_vegetable|bakłażany}, nakłuj skórkę widelcem w kilku miejscach, ułóż na blasze z papierem do pieczenia i piecz do całkowitej miękkości.",
+      "textUk": "Розігрійте духовку до 210°C. Помийте {i:eggplant_vegetable|баклажани}, наколіть шкірку виделкою в кількох місцях, викладіть на деко з пергаментом і запікайте до повної м'якості.",
+      "cuePl": "skórka jest pomarszczona i ciemna, a miąższ miękko zapada się pod naciskiem",
+      "cueUk": "шкірка зморщена й темна, а м'якоть легко прогинається під натиском"
+    },
+    {
+      "id": "s2",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "sesame"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Prażenie sezamu",
+        "labelUk": "Підсмажування кунжуту"
+      },
+      "textPl": "W międzyczasie podpraż {i:sesame|sezam} na suchej patelni na średnim ogniu, często mieszając, aż lekko się zezłoci i zapachnie.",
+      "textUk": "Тим часом підсмажте {i:sesame|кунжут} на сухій сковороді на середньому вогні, часто помішуючи, до легкого золотистого кольору й аромату.",
+      "cuePl": "ziarna są jasnozłote i intensywnie pachną",
+      "cueUk": "зернята світло-золотисті й ароматно пахнуть"
+    },
+    {
+      "id": "s3",
+      "action": "cool",
+      "after": [
+        "s1"
+      ],
+      "tools": [
+        "sieve",
+        "cutting_board"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Studzenie i odsączanie",
+        "labelUk": "Охолодження і стікання"
+      },
+      "textPl": "Wyjmij upieczone bakłażany, przekrój wzdłuż na pół i zostaw do lekkiego przestudzenia. Wybierz miękki miąższ na sitko, aby odsączyć gorzki sok.",
+      "textUk": "Вийміть запечені баклажани, розріжте уздовж навпіл і залиште трохи охолонути. Виберіть м'яку м'якоть на сито, щоб стік зайвий гіркуватий сік."
+    },
+    {
+      "id": "s4",
+      "action": "blend",
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "oil_paste"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "cumin"
+        },
+        {
+          "key": "paprika_smoked"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Zmiel w blenderze podprażony sezam z {i:oil_paste|oliwą}, a następnie dodaj odsączony miąższ bakłażana, obrany {i:garlic|czosnek}, wyciśnięty sok z {i:lemon|cytryny}, {i:cumin|kmin rzymski}, {i:paprika_smoked|wędzoną paprykę} oraz {i:salt|sól} i zblenduj na kremową pastę.",
+      "textUk": "Перебийте в блендері підсмажений кунжут з {i:oil_paste|оливковою олією}, потім додайте відціджену м'якоть баклажана, очищений {i:garlic|часник}, вичавлений сік з {i:lemon|лимона}, {i:cumin|кумін}, {i:paprika_smoked|копчену паприку} та {i:salt|сіль} і збийте до кремової пасти.",
+      "cuePl": "pasta jest gęsta, kremowa i jednolita",
+      "cueUk": "паста густа, кремова й однорідна"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "oil_serve"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Przełóż pastę do miseczki, skrop z wierzchu {i:oil_serve|oliwą} i posyp posiekaną {i:herbs|natką pietruszki}. Podawaj z pitą, pieczywem lub świeżymi warzywami.",
+      "textUk": "Перекладіть пасту в мисочку, полийте зверху {i:oil_serve|оливковою олією} та посипте посіченою {i:herbs|петрушкою}. Подавайте з пітою, хлібом або свіжими овочами."
+    }
+  ]
+}

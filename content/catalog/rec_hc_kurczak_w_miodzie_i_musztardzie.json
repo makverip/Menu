@@ -1,0 +1,173 @@
+{
+  "id": "rec_hc_kurczak_w_miodzie_i_musztardzie",
+  "schema": 2,
+  "titlePl": "Kurczak w miodzie i musztardzie",
+  "titleUk": "Курка в медово-гірчичному соусі",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "few_ingredients"
+  ],
+  "timeMinutes": 65,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 69,
+  "emoji": "🍯",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_thighs",
+      "namePl": "Udka z kurczaka",
+      "nameUk": "Курячі стегна",
+      "quantity": 1200,
+      "unitCode": "g",
+      "notePl": "4 duże udka",
+      "noteUk": "4 великі стегна"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 60,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ложки"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 5,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "honey"
+        },
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "paprika_sweet"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj {i:honey|miód}, {i:mustard|musztardę}, {i:oil|olej}, przeciśnięty przez praskę {i:garlic|czosnek}, {i:paprika_sweet|paprykę}, {i:salt|sól} i {i:black_pepper|pieprz}.",
+      "textUk": "Змішайте {i:honey|мед}, {i:mustard|гірчицю}, {i:oil|олію}, пропущений через прес {i:garlic|часник}, {i:paprika_sweet|паприку}, {i:salt|сіль} та {i:black_pepper|перець}."
+    },
+    {
+      "id": "s2",
+      "action": "coat",
+      "tools": [
+        "baking_dish"
+      ],
+      "uses": [
+        {
+          "key": "chicken_thighs"
+        }
+      ],
+      "textPl": "Osusz {i:chicken_thighs|udka}, natrzyj dokładnie połową sosu i ułóż skórą do góry w naczyniu żaroodpornym.",
+      "textUk": "Обсушіть {i:chicken_thighs|стегна}, ретельно натріть половиною соусу й викладіть шкіркою догори у форму для запікання."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "timer": {
+        "minSec": 2700,
+        "maxSec": 3000,
+        "labelPl": "Udka",
+        "labelUk": "Стегна"
+      },
+      "cuePl": "skórka jest ciemnozłota, a sok przy kości przejrzysty",
+      "cueUk": "шкірка темно-золотиста, а сік біля кістки прозорий",
+      "uses": [],
+      "textPl": "Piecz w nagrzanym piekarniku. W połowie pieczenia posmaruj udka resztą sosu.",
+      "textUk": "Запікайте в розігрітій духовці. На половині часу змастіть стегна рештою соусу."
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "timer": {
+        "minSec": 300,
+        "maxSec": 300,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "uses": [],
+      "textPl": "Wyjmij udka i odstaw na kilka minut. Podawaj polane sosem z naczynia, na przykład z ziemniakami i surówką.",
+      "textUk": "Вийміть стегна й дайте їм постояти кілька хвилин. Подавайте, полявши соусом із форми, наприклад з картоплею та салатом."
+    }
+  ]
+}

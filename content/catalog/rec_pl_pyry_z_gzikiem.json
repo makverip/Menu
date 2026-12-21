@@ -1,0 +1,171 @@
+{
+  "id": "rec_pl_pyry_z_gzikiem",
+  "schema": 2,
+  "titlePl": "Pyry z gzikiem",
+  "titleUk": "Картопля з сиром і цибулею (пири з гзиком)",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "budget",
+    "few_ingredients",
+    "no_oven"
+  ],
+  "timeMinutes": 30,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 51,
+  "emoji": "🥔",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "twarog",
+      "namePl": "Twaróg półtłusty",
+      "nameUk": "Кисломолочний сир",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "spring_onion",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "notePl": "1 pęczek",
+      "noteUk": "1 пучок"
+    },
+    {
+      "ingredientId": "radish",
+      "namePl": "Rzodkiewka",
+      "nameUk": "Редиска",
+      "quantity": 100,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Ziemniaki w mundurkach",
+        "labelUk": "Картопля в мундирі"
+      },
+      "cuePl": "widelec wchodzi bez oporu",
+      "cueUk": "виделка входить без зусиль",
+      "textPl": "Wyszoruj dokładnie {i:potatoes|ziemniaki} i gotuj je w mundurkach w osolonej {i:salt|solą} wodzie do miękkości.",
+      "textUk": "Ретельно вимийте щіткою {i:potatoes|картоплю} та зваріть її в мундирі в підсоленій {i:salt|сіллю} воді до м'якості."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "spring_onion"
+        },
+        {
+          "key": "radish"
+        }
+      ],
+      "textPl": "Posiekaj drobno {i:spring_onion|szczypiorek}, a {i:radish|rzodkiewkę} pokrój w cienkie plasterki lub drobną kostkę.",
+      "textUk": "Дрібно посічіть {i:spring_onion|зелену цибулю}, а {i:radish|редиску} наріжте тонкими кружальцями або дрібними кубиками."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "twarog"
+        },
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Rozgnieć {i:twarog|twaróg} widelcem w misce, dodaj {i:sour_cream|śmietanę}, szczypiorek i rzodkiewkę. Dopraw {i:salt|solą} i {i:black_pepper|pieprzem}, po czym dokładnie wymieszaj.",
+      "textUk": "Розімніть {i:twarog|кисломолочний сир} виделкою в мисці, додайте {i:sour_cream|сметану}, зелену цибулю та редиску. Приправте {i:salt|сіллю} і {i:black_pepper|перцем}, після чого ретельно перемішайте."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Odcedź gorące ziemniaki, natnij je na krzyż, włóż po kawałku {i:butter|masła} i obficie nałóż gzik z twarogu. Podawaj od razu.",
+      "textUk": "Злийте воду з гарячої картоплі, надріжте її навхрест, покладіть по шматочку {i:butter|масла} та щедро викладіть сирну масу. Подавайте одразу."
+    }
+  ]
+}

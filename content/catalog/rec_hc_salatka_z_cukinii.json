@@ -1,0 +1,159 @@
+{
+  "id": "rec_hc_salatka_z_cukinii",
+  "schema": 2,
+  "titlePl": "Sałatka z cukinii",
+  "titleUk": "Салат з кабачків",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "no_cook",
+    "light"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 8,
+  "difficulty": 1,
+  "baseServings": 2,
+  "seasonMonths": [
+    7,
+    8,
+    9
+  ],
+  "popularity": 70,
+  "emoji": "🥒",
+  "ingredients": [
+    {
+      "ingredientId": "zucchini",
+      "namePl": "Młoda cukinia",
+      "nameUk": "Молодий кабачок",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa z oliwek",
+      "nameUk": "Оливкова олія",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "parmesan",
+      "namePl": "Parmezan",
+      "nameUk": "Пармезан",
+      "quantity": 30,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "bowl",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "zucchini"
+        }
+      ],
+      "textPl": "Umyj {i:zucchini|cukinię} i obieraczką do warzyw zrób z niej długie, cienkie wstążki. Włóż je do miski.",
+      "textUk": "Помийте {i:zucchini|кабачок} і овочечисткою наріжте з нього довгі тонкі стрічки. Складіть їх у миску."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dodaj sok z {i:lemon|cytryny}, {i:oil|oliwę}, przeciśnięty przez praskę {i:garlic|czosnek}, posiekany {i:herbs|koperek}, {i:salt|sól} i {i:black_pepper|pieprz}, po czym delikatnie wymieszaj.",
+      "textUk": "Додайте сік з {i:lemon|лимона}, {i:oil|олію}, пропущений через прес {i:garlic|часник}, подрібнений {i:herbs|кріп}, {i:salt|сіль} і {i:black_pepper|перець}, потім обережно перемішайте."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "parmesan"
+        }
+      ],
+      "textPl": "Odstaw sałatkę, żeby cukinia lekko zmiękła i przeszła sosem, a potem posyp ją wiórkami {i:parmesan|parmezanu}.",
+      "textUk": "Залиште салат, щоб кабачок трохи розм'як і увібрав соус, а потім посипте його стружкою {i:parmesan|пармезану}.",
+      "timer": {
+        "minSec": 300,
+        "maxSec": 600,
+        "labelPl": "Sałatka",
+        "labelUk": "Салат"
+      },
+      "cuePl": "wstążki cukinii są lekko miękkie i błyszczą od sosu",
+      "cueUk": "стрічки кабачка трохи м'які й блищать від соусу"
+    }
+  ],
+  "imageUrl": ""
+}

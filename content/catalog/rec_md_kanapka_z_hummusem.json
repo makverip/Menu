@@ -1,0 +1,101 @@
+{
+  "id": "rec_md_kanapka_z_hummusem",
+  "schema": 2,
+  "titlePl": "Kanapka z hummusem i warzywami",
+  "titleUk": "Бутерброд з хумусом і овочами",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": ["breakfast", "second_breakfast"],
+  "cuisineId": "mediterranean",
+  "tags": ["no_cook", "quick", "lunchbox"],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 12,
+  "emoji": "🥪",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb pełnoziarnisty lub na zakwasie",
+      "nameUk": "Цільнозерновий хліб або на заквасці",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "hummus",
+      "namePl": "Hummus",
+      "nameUk": "Хумус",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórek świeży",
+      "nameUk": "Свіжий огірок",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka czerwona",
+      "nameUk": "Червоний солодкий перець",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "radish",
+      "namePl": "Rzodkiewka",
+      "nameUk": "Редиска",
+      "quantity": 60,
+      "unitCode": "g",
+      "notePl": "ok. 4 sztuki",
+      "noteUk": "близько 4 штук",
+      "optional": true
+    },
+    {
+      "ingredientId": "arugula",
+      "namePl": "Rukola",
+      "nameUk": "Рукола",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam",
+      "nameUk": "Кунжут",
+      "quantity": 5,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": ["cutting_board"],
+      "uses": [{ "key": "arugula" }, { "key": "cucumber" }, { "key": "radish" }, { "key": "bell_pepper" }],
+      "textPl": "Opłucz i osusz {i:arugula|rukolę}, pokrój {i:cucumber|ogórka} oraz {i:radish|rzodkiewkę} w cienkie plasterki, a {i:bell_pepper|paprykę} w paski.",
+      "textUk": "Промийте й обсушіть {i:arugula|руколу}, наріжте {i:cucumber|огірок} і {i:radish|редиску} тонкими кружальцями, а {i:bell_pepper|солодкий перець} — смужками."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": ["cutting_board"],
+      "uses": [{ "key": "bread" }, { "key": "hummus" }, { "key": "sesame" }, { "key": "black_pepper" }],
+      "textPl": "Rozsmaruj na kromkach {i:bread|chleba} grubą warstwę {i:hummus|hummusu}, ułóż rukolę oraz pokrojone warzywa i posyp {i:sesame|sezamem} oraz {i:black_pepper|pieprzem}.",
+      "textUk": "Намастіть на скибки {i:bread|хліба} щедрий шар {i:hummus|хумусу}, викладіть руколу й нарізані овочі та посипте {i:sesame|кунжутом} і {i:black_pepper|перцем}."
+    }
+  ]
+}

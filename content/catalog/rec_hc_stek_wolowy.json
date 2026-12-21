@@ -1,0 +1,170 @@
+{
+  "id": "rec_hc_stek_wolowy",
+  "schema": 2,
+  "titlePl": "Stek wołowy z patelni",
+  "titleUk": "Стейк з яловичини на пательні",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "no_oven",
+    "high_protein"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 12,
+  "difficulty": 2,
+  "baseServings": 2,
+  "popularity": 76,
+  "emoji": "🥩",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "beef_meat",
+      "namePl": "Stek wołowy (rostbef lub antrykot)",
+      "nameUk": "Яловичий стейк (тонкий край або антрекот)",
+      "quantity": 500,
+      "unitCode": "g",
+      "notePl": "2 steki o grubości 2–2,5 cm",
+      "noteUk": "2 стейки завтовшки 2–2,5 см"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 10,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "beef_meat"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Osusz {i:beef_meat|steki} ręcznikiem papierowym, natrzyj cienko {i:oil|olejem} i tuż przed smażeniem posyp z obu stron {i:salt|solą}.",
+      "textUk": "Обсушіть {i:beef_meat|стейки} паперовим рушником, тонко змастіть {i:oil|олією} і безпосередньо перед смаженням посипте з обох боків {i:salt|сіллю}."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Pierwsza strona",
+        "labelUk": "Перший бік"
+      },
+      "cuePl": "spód ma ciemnobrązową skórkę",
+      "cueUk": "низ укрився темно-коричневою скоринкою",
+      "uses": [],
+      "textPl": "Mocno rozgrzej suchą patelnię, połóż steki i smaż bez przesuwania, aż spód się zrumieni.",
+      "textUk": "Сильно розігрійте суху пательню, викладіть стейки й смажте, не рухаючи, доки низ не підрум'яниться."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 240,
+        "labelPl": "Druga strona",
+        "labelUk": "Другий бік"
+      },
+      "cuePl": "mięso lekko sprężynuje pod palcem (średnio wysmażone)",
+      "cueUk": "м'ясо злегка пружинить під пальцем (середнє просмаження)",
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Odwróć steki, dodaj {i:butter|masło} i zgnieciony nożem {i:garlic|czosnek}. Smaż dalej, polewając mięso roztopionym masłem.",
+      "textUk": "Переверніть стейки, додайте {i:butter|вершкове масло} та роздавлений ножем {i:garlic|часник}. Смажте далі, поливаючи м'ясо розтопленим маслом."
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "tools": [
+        "cutting_board"
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "uses": [],
+      "textPl": "Przełóż steki na deskę i zostaw w spokoju, żeby soki rozeszły się po mięsie.",
+      "textUk": "Перекладіть стейки на дошку й залиште, щоб соки розподілилися по м'ясу."
+    },
+    {
+      "id": "s5",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Pokrój steki w poprzek włókien w plastry, posyp {i:black_pepper|pieprzem} i polej masłem z patelni.",
+      "textUk": "Наріжте стейки скибками впоперек волокон, посипте {i:black_pepper|перцем} і полийте маслом зі сковороди."
+    }
+  ]
+}

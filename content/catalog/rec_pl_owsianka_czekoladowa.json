@@ -1,0 +1,157 @@
+{
+  "id": "rec_pl_owsianka_czekoladowa",
+  "schema": 2,
+  "titlePl": "Owsianka czekoladowa",
+  "titleUk": "Шоколадна вівсянка",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "one_pot",
+    "kids"
+  ],
+  "timeMinutes": 12,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 45,
+  "emoji": "🍫",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "oatmeal",
+      "namePl": "Płatki owsiane",
+      "nameUk": "Вівсяні пластівці",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 400,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "około 1,5 łyżki",
+      "noteUk": "близько 1,5 ст. ложки"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 15,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "około 1 łyżka",
+      "noteUk": "близько 1 ст. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "banana",
+      "namePl": "Banan",
+      "nameUk": "Банан",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "dark_chocolate",
+      "namePl": "Czekolada gorzka lub mleczna",
+      "nameUk": "Чорний або молочний шоколад",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "kilka kostek",
+      "noteUk": "кілька шматочків"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "heat": "medium",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "cocoa"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Podgrzej w rondlu {i:milk|mleko}, wymieszaj w nim trzepaczką {i:cocoa|kakao}, {i:sugar|cukier} i {i:salt|sól} tak, aby nie było grudek, i doprowadź do wrzenia.",
+      "textUk": "Підігрійте в сотейнику {i:milk|молоко}, розмішайте в ньому вінчиком {i:cocoa|какао}, {i:sugar|цукор} та {i:salt|сіль} без грудочок і доведіть до кипіння."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "oatmeal"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Gotowanie owsianki",
+        "labelUk": "Варіння вівсянки"
+      },
+      "cuePl": "owsianka jest gęsta, kremowa i ciemno-czekoladowa",
+      "cueUk": "вівсянка густа, кремова й насичено шоколадна",
+      "textPl": "Wsyp {i:oatmeal|płatki owsiane} i gotuj na małym ogniu, często mieszając, aż owsianka zgęstnieje.",
+      "textUk": "Всипте {i:oatmeal|вівсяні пластівці} й варіть на малому вогні, часто помішуючи, поки вівсянка не загусне."
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "banana"
+        },
+        {
+          "key": "dark_chocolate"
+        }
+      ],
+      "textPl": "Przełóż gorącą owsiankę do miseczek, ułóż na wierzchu pokrojonego w plasterki {i:banana|banana} i posyp posiekaną {i:dark_chocolate|czekoladą}.",
+      "textUk": "Розкладіть гарячу вівсянку по мисках, викладіть зверху нарізаний кружальцями {i:banana|банан} і посипте посіченим {i:dark_chocolate|шоколадом}."
+    }
+  ]
+}

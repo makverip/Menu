@@ -1,0 +1,52 @@
+{
+  "id": "rec_hc_brokuly_z_czosnkiem",
+  "schema": 2,
+  "titlePl": "Brokuły z czosnkiem",
+  "titleUk": "Броколі з часником",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": ["lunch", "dinner"],
+  "cuisineId": "home_classic",
+  "tags": ["quick", "few_ingredients", "no_oven"],
+  "timeMinutes": 15,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 51,
+  "emoji": "🥦",
+  "imageUrl": "",
+  "ingredients": [
+    { "ingredientId": "broccoli", "namePl": "Brokuły", "nameUk": "Броколі", "quantity": 2, "unitCode": "pcs" },
+    { "ingredientId": "salt", "namePl": "Sól", "nameUk": "Сіль", "quantity": 8, "unitCode": "g", "scaling": "to_taste" },
+    { "ingredientId": "garlic", "namePl": "Czosnek", "nameUk": "Часник", "quantity": 3, "unitCode": "clove" },
+    { "ingredientId": "butter", "namePl": "Masło", "nameUk": "Масло вершкове", "quantity": 30, "unitCode": "g" },
+    { "ingredientId": "almonds", "namePl": "Płatki migdałowe", "nameUk": "Мигдальні пластівці", "quantity": 20, "unitCode": "g", "optional": true }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "blanch",
+      "tools": ["pot", "sieve"],
+      "heat": "high",
+      "timer": { "minSec": 180, "maxSec": 240, "labelPl": "Brokuły", "labelUk": "Броколі" },
+      "cuePl": "różyczki są jaskrawozielone i jeszcze lekko chrupiące",
+      "cueUk": "суцвіття яскраво-зелені й ще трохи хрусткі",
+      "uses": [{ "key": "broccoli" }, { "key": "salt" }],
+      "textPl": "Podziel {i:broccoli|brokuły} na różyczki. Wrzuć je do osolonego wrzątku z czajnika ({q:2000 ml}, {i:salt|sól}), gotuj krótko i odcedź.",
+      "textUk": "Розберіть {i:broccoli|броколі} на суцвіття. Покладіть їх у підсолений окріп із чайника ({q:2000 ml}, {i:salt|сіль}), коротко проваріть і відкиньте на друшляк."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "after": ["s1"],
+      "tools": ["pan"],
+      "heat": "medium",
+      "timer": { "minSec": 120, "maxSec": 180, "labelPl": "Patelnia", "labelUk": "Сковорідка" },
+      "cuePl": "czosnek pachnie, a brokuły są pokryte masłem",
+      "cueUk": "часник пахне, а броколі вкриті маслом",
+      "uses": [{ "key": "garlic" }, { "key": "butter" }, { "key": "almonds" }],
+      "textPl": "Roztop {i:butter|masło} na patelni, dodaj posiekany {i:garlic|czosnek} i {i:almonds|płatki migdałowe}, a po chwili brokuły. Podsmaż, mieszając, i od razu podawaj.",
+      "textUk": "Розтопіть {i:butter|масло} на сковорідці, додайте посічений {i:garlic|часник} і {i:almonds|мигдальні пластівці}, а за мить броколі. Підсмажте, помішуючи, й одразу подавайте."
+    }
+  ]
+}

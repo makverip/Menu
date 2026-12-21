@@ -1,0 +1,100 @@
+{
+  "id": "rec_pl_cwikla",
+  "schema": 2,
+  "titlePl": "Ćwikła z chrzanem",
+  "titleUk": "Буряк з хріном",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": ["lunch", "dinner"],
+  "cuisineId": "polish",
+  "tags": ["make_ahead", "few_ingredients", "wielkanoc"],
+  "timeMinutes": 60,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 64,
+  "emoji": "🫜",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "beetroot",
+      "namePl": "Buraki",
+      "nameUk": "Буряк",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "horseradish",
+      "namePl": "Chrzan tarty",
+      "nameUk": "Хрін тертий",
+      "quantity": 80,
+      "unitCode": "g",
+      "notePl": "3–4 łyżki",
+      "noteUk": "3–4 ст. ложки"
+    },
+    {
+      "ingredientId": "apple_cider_vinegar",
+      "namePl": "Ocet jabłkowy",
+      "nameUk": "Яблучний оцет",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": ["pot"],
+      "uses": [{ "key": "beetroot" }],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 3000,
+        "labelPl": "Buraki",
+        "labelUk": "Буряк"
+      },
+      "cuePl": "widelec wchodzi w buraki bez oporu",
+      "cueUk": "виделка входить у буряк без зусиль",
+      "textPl": "Wyszoruj {i:beetroot|buraki} w skórce, zalej {q:1500 ml} wody i gotuj pod przykryciem do miękkości.",
+      "textUk": "Ретельно вимийте {i:beetroot|буряк} у шкірці, залийте {q:1500 ml} води й варіть під кришкою до м'якості."
+    },
+    {
+      "id": "s2",
+      "action": "grate",
+      "tools": ["grater", "bowl"],
+      "uses": [],
+      "textPl": "Przestudź buraki, obierz ze skórki i zetrzyj na tarce o drobnych oczkach.",
+      "textUk": "Остудіть буряк, очистіть від шкірки й натріть на дрібній тертці."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": ["bowl"],
+      "uses": [
+        { "key": "horseradish" },
+        { "key": "apple_cider_vinegar" },
+        { "key": "sugar" },
+        { "key": "salt" }
+      ],
+      "textPl": "Wymieszaj starte buraki z {i:horseradish|chrzanem}, {i:apple_cider_vinegar|octem jabłkowym}, {i:sugar|cukrem} i {i:salt|solą}. Najlepiej smakuje po schłodzeniu.",
+      "textUk": "Змішайте тертий буряк із {i:horseradish|хріном}, {i:apple_cider_vinegar|яблучним оцтом}, {i:sugar|цукром} і {i:salt|сіллю}. Найкраще смакує охолодженим."
+    }
+  ]
+}

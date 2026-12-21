@@ -1,0 +1,146 @@
+{
+  "id": "rec_uk_tistechko_kartoplia",
+  "schema": 2,
+  "titlePl": "Ciastka «ziemniaczki»",
+  "titleUk": "Тістечко «Картопля»",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "no_oven",
+    "kids",
+    "budget",
+    "leftovers",
+    "make_ahead"
+  ],
+  "timeMinutes": 90,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 5,
+  "yieldMode": "pieces",
+  "yieldCount": 10,
+  "popularity": 47,
+  "emoji": "🥔",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "butter_biscuits",
+      "namePl": "Herbatniki maślane",
+      "nameUk": "Пісочне або вершкове печиво",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "condensed_milk",
+      "namePl": "Mleko skondensowane słodzone",
+      "nameUk": "Згущене молоко солодке",
+      "quantity": 180,
+      "unitCode": "g",
+      "notePl": "około pół puszki",
+      "noteUk": "близько пів банки"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 100,
+      "unitCode": "g",
+      "notePl": "miękkie lub roztopione",
+      "noteUk": "м'яке або розтоплене"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 35,
+      "unitCode": "g",
+      "notePl": "około 3,5 łyżki",
+      "noteUk": "близько 3,5 ст. ложки"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "notePl": "1 opakowanie",
+      "noteUk": "1 пакетик"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 40,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "blend",
+      "tools": [
+        "blender",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter_biscuits"
+        },
+        {
+          "key": "walnuts"
+        },
+        {
+          "key": "cocoa",
+          "part": 0.7
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "textPl": "Zmiel w blenderze {i:butter_biscuits|herbatniki} oraz opcjonalnie {i:walnuts|orzechy włoskie} na drobną kruszonkę, przesyp do miski i wymieszaj z {i:cocoa|kakao} oraz {i:vanilla_sugar|cukrem wanilinowym}.",
+      "textUk": "Подрібніть у блендері {i:butter_biscuits|печиво} та за бажанням {i:walnuts|волоські горіхи} на дрібну крихту, пересипте в миску й змішайте з {i:cocoa|какао} та {i:vanilla_sugar|ванільним цукром}."
+    },
+    {
+      "id": "s2",
+      "action": "shape",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "condensed_milk"
+        },
+        {
+          "key": "cocoa",
+          "part": 0.3
+        }
+      ],
+      "textPl": "Dodaj miękkie lub roztopione {i:butter|masło} oraz {i:condensed_milk|mleko skondensowane}, zagnieć dłonią jednolitą masę, uformuj podłużne owalne ciastka przypominające ziemniaki i obtocz je w pozostałym {i:cocoa|kakao}.",
+      "textUk": "Додайте м'яке або розтоплене {i:butter|вершкове масло} та {i:condensed_milk|згущене молоко}, замісіть руками однорідну масу, сформуйте довгасті овальні тістечка у формі картоплин і обваляйте їх у решті {i:cocoa|какао}.",
+      "cuePl": "masa jest gładka, plastyczna i nie pęka przy formowaniu",
+      "cueUk": "маса гладка, пластична й не тріскається під час формування"
+    },
+    {
+      "id": "s3",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 5400,
+        "labelPl": "Chłodzenie ciastek",
+        "labelUk": "Охолодження тістечок"
+      },
+      "textPl": "Ułóż ciastka na talerzu lub tacy i wstaw do lodówki, aż dobrze stężeją.",
+      "textUk": "Викладіть тістечка на тарілку або тацю й поставте в холодильник, доки вони добре не ущільняться.",
+      "cuePl": "ciastka są zwarte i trzymają kształt przy przekrojeniu",
+      "cueUk": "тістечка щільні й добре тримають форму в розрізі"
+    }
+  ]
+}

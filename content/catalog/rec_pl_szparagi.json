@@ -1,0 +1,61 @@
+{
+  "id": "rec_pl_szparagi",
+  "schema": 2,
+  "titlePl": "Szparagi z masłem",
+  "titleUk": "Спаржа з маслом",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": ["lunch", "dinner"],
+  "cuisineId": "polish",
+  "tags": ["quick", "few_ingredients", "no_oven"],
+  "timeMinutes": 15,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [5, 6],
+  "popularity": 68,
+  "emoji": "🌱",
+  "imageUrl": "",
+  "ingredients": [
+    { "ingredientId": "asparagus_vegetable", "namePl": "Zielone szparagi", "nameUk": "Зелена спаржа", "quantity": 750, "unitCode": "g", "notePl": "2 pęczki", "noteUk": "2 пучки" },
+    { "ingredientId": "salt", "namePl": "Sól", "nameUk": "Сіль", "quantity": 8, "unitCode": "g", "scaling": "to_taste" },
+    { "ingredientId": "butter", "namePl": "Masło", "nameUk": "Масло вершкове", "quantity": 50, "unitCode": "g" },
+    { "ingredientId": "breadcrumbs", "namePl": "Bułka tarta", "nameUk": "Панірувальні сухарі", "quantity": 20, "unitCode": "g", "optional": true }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": ["cutting_board"],
+      "uses": [{ "key": "asparagus_vegetable", "part": 0.5 }],
+      "textPl": "Umyj {i:asparagus_vegetable|szparagi} i odłam zdrewniałe końce: same pękną tam, gdzie zaczyna się miękka część.",
+      "textUk": "Помийте {i:asparagus_vegetable|спаржу} й відламайте здерев'янілі кінчики: стебло само зламається там, де починається м'яка частина."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "after": ["s1"],
+      "tools": ["pan"],
+      "heat": "high",
+      "timer": { "minSec": 180, "maxSec": 300, "labelPl": "Szparagi", "labelUk": "Спаржа" },
+      "cuePl": "szparagi są jaskrawozielone, a nóż łatwo wchodzi w łodygę",
+      "cueUk": "спаржа яскраво-зелена, а ніж легко входить у стебло",
+      "uses": [{ "key": "asparagus_vegetable", "part": 0.5 }, { "key": "salt" }],
+      "textPl": "Zagotuj w szerokim garnku lub głębokiej patelni wodę ({q:1500 ml}) z {i:salt|solą}, włóż {i:asparagus_vegetable|szparagi} i gotuj, a potem wyjmij je na talerz.",
+      "textUk": "Доведіть до кипіння воду ({q:1500 ml}) із {i:salt|сіллю} в широкій каструлі чи глибокій сковорідці, покладіть {i:asparagus_vegetable|спаржу} й варіть, а потім викладіть її на тарілку."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "after": ["s2"],
+      "tools": ["pan"],
+      "heat": "medium",
+      "timer": { "minSec": 60, "maxSec": 180, "labelPl": "Masło", "labelUk": "Масло" },
+      "cuePl": "masło się pieni, a bułka jest złota",
+      "cueUk": "масло піниться, а сухарі золотисті",
+      "uses": [{ "key": "butter" }, { "key": "breadcrumbs" }],
+      "textPl": "Roztop {i:butter|masło} w małym rondelku, wsyp {i:breadcrumbs|bułkę tartą} i zrumień, mieszając. Polej szparagi i od razu podawaj.",
+      "textUk": "Розтопіть {i:butter|масло} в невеликому ковшику, всипте {i:breadcrumbs|панірувальні сухарі} й підрум'яньте, помішуючи. Полийте спаржу й одразу подавайте."
+    }
+  ]
+}

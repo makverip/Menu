@@ -32,11 +32,11 @@ test('built-in catalog asset is up to date with content/catalog (build-catalog -
   assert.equal(r.status, 0, r.stderr || r.stdout);
 });
 
-test('built-in catalog asset: 299 unique recipes and a matching content hash', () => {
+test('built-in catalog asset: 534 unique recipes and a matching content hash', () => {
   const asset = JSON.parse(readFileSync(ASSET_FILE, 'utf8'));
   assert.equal(asset.format, 1);
-  assert.equal(asset.recipes.length, 299);
-  assert.equal(new Set(asset.recipes.map((r) => r.id)).size, 299);
+  assert.equal(asset.recipes.length, 534);
+  assert.equal(new Set(asset.recipes.map((r) => r.id)).size, 534);
   assert.equal(asset.contentHash, contentHash(asset.recipes));
   const { order } = readCatalogDir();
   assert.deepEqual(asset.recipes.map((r) => r.id), order, 'asset keeps the _index.json order');

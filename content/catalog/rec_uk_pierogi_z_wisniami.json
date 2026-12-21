@@ -1,0 +1,227 @@
+{
+  "id": "rec_uk_pierogi_z_wisniami",
+  "schema": 2,
+  "titlePl": "Pierogi z wiśniami",
+  "titleUk": "Вареники з вишнями",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "freezer_friendly",
+    "kids"
+  ],
+  "timeMinutes": 105,
+  "activeMinutes": 65,
+  "difficulty": 2,
+  "baseServings": 4,
+  "seasonMonths": [
+    6,
+    7,
+    8
+  ],
+  "popularity": 72,
+  "emoji": "🍒",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 450,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "frozen_cherries",
+      "namePl": "Wiśnie mrożone bez pestek",
+      "nameUk": "Заморожена вишня без кісточок",
+      "quantity": 600,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "latem świeże wiśnie bez pestek",
+      "noteUk": "улітку свіжа вишня без кісточок"
+    },
+    {
+      "ingredientId": "potato_starch",
+      "namePl": "Mąka ziemniaczana",
+      "nameUk": "Картопляний крохмаль",
+      "quantity": 15,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "1 łyżka",
+      "noteUk": "1 столова ложка"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier do nadzienia",
+      "nameUk": "Цукор для начинки",
+      "quantity": 70,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier do posypania",
+      "nameUk": "Цукор для посипання",
+      "quantity": 20,
+      "unitCode": "g",
+      "key": "sugar_serve",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Wyrabianie",
+        "labelUk": "Замішування"
+      },
+      "textPl": "Wymieszaj {i:flour|mąkę} z {i:salt|solą}, dodaj {i:oil|olej} i {q:220 ml} ciepłej wody i wyrabiaj, aż ciasto będzie gładkie i elastyczne.",
+      "textUk": "Змішайте {i:flour|борошно} з {i:salt|сіллю}, додайте {i:oil|олію} та {q:220 ml} теплої води й вимішуйте, доки тісто не стане гладким і еластичним."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2400,
+        "labelPl": "Ciasto",
+        "labelUk": "Тісто"
+      },
+      "textPl": "Przykryj ciasto miską lub folią i odstaw, żeby odpoczęło.",
+      "textUk": "Накрийте тісто мискою або плівкою й залиште відпочити."
+    },
+    {
+      "id": "s3",
+      "action": "drain",
+      "tools": [
+        "sieve",
+        "bowl"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "frozen_cherries"
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2400,
+        "labelPl": "Wiśnie",
+        "labelUk": "Вишня"
+      },
+      "textPl": "Wysyp {i:frozen_cherries|wiśnie} na sito ustawione nad miską i zostaw, aż się rozmrożą i odcieknie z nich sok.",
+      "textUk": "Висипте {i:frozen_cherries|вишню} на сито над мискою й залиште, доки вона не розморозиться й не стече сік."
+    },
+    {
+      "id": "s4",
+      "action": "roll",
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Rozwałkuj ciasto porcjami na podsypanym mąką blacie na grubość około 2 mm i wykrawaj szklanką krążki.",
+      "textUk": "Розкачайте тісто частинами на посипаному борошном столі завтовшки близько 2 мм і виріжте склянкою кружечки."
+    },
+    {
+      "id": "s5",
+      "action": "shape",
+      "after": [
+        "s3",
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "potato_starch"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "textPl": "Obtocz odsączone wiśnie w {i:potato_starch|mące ziemniaczanej}. Na każdy krążek połóż 4–5 wiśni, posyp szczyptą {i:sugar|cukru}, złóż na pół i mocno zlep brzegi.",
+      "textUk": "Обваляйте відціджену вишню в {i:potato_starch|крохмалі}. На кожен кружечок покладіть 4–5 ягід, посипте дрібкою {i:sugar|цукру}, складіть навпіл і щільно защипніть краї."
+    },
+    {
+      "id": "s6",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Pierogi",
+        "labelUk": "Вареники"
+      },
+      "textPl": "Wrzucaj pierogi partiami do osolonego wrzątku ({q:3000 ml}) i gotuj od wypłynięcia.",
+      "textUk": "Опускайте вареники порціями в підсолений окріп ({q:3000 ml}) і варіть від моменту, коли спливуть.",
+      "cuePl": "pierogi pływają, a ciasto jest miękkie",
+      "cueUk": "вареники плавають, тісто м'яке"
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "sugar_serve"
+        }
+      ],
+      "textPl": "Wyjmij pierogi łyżką cedzakową i podawaj ze {i:sour_cream|śmietaną}, posypane {i:sugar_serve|cukrem}.",
+      "textUk": "Вийміть вареники шумівкою й подавайте зі {i:sour_cream|сметаною}, посипавши {i:sugar_serve|цукром}."
+    }
+  ]
+}

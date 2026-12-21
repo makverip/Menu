@@ -1,0 +1,116 @@
+{
+  "id": "rec_hc_lody_bananowe",
+  "schema": 2,
+  "titlePl": "Lody bananowe",
+  "titleUk": "Бананове морозиво",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "blender",
+    "few_ingredients",
+    "kids",
+    "freezer_friendly",
+    "no_cook"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 3,
+  "seasonMonths": [
+    6,
+    7,
+    8
+  ],
+  "popularity": 59,
+  "emoji": "🍌",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "banana",
+      "namePl": "Dojrzałe banany",
+      "nameUk": "Стиглі банани",
+      "quantity": 4,
+      "unitCode": "pcs",
+      "notePl": "pokrojone w plasterki i zamrożone",
+      "noteUk": "нарізані кружальцями й заморожені"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 45,
+      "unitCode": "ml",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "peanut_butter",
+      "namePl": "Masło orzechowe",
+      "nameUk": "Арахісова паста",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "1 czubata łyżka",
+      "noteUk": "1 ст. ложка з гіркою",
+      "optional": true
+    },
+    {
+      "ingredientId": "dark_chocolate",
+      "namePl": "Czekolada gorzka",
+      "nameUk": "Чорний шоколад",
+      "quantity": 20,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "banana"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "peanut_butter"
+        }
+      ],
+      "textPl": "Wrzuć zamrożone {i:banana|plasterki bananów} do blendera, wlej {i:milk|mleko}, opcjonalnie dodaj {i:peanut_butter|masło orzechowe} i miksuj pulsacyjnie, zgarniając masę ze ścianek.",
+      "textUk": "Покладіть заморожені {i:banana|кружальця бананів} у блендер, влийте {i:milk|молоко}, за бажанням додайте {i:peanut_butter|арахісову пасту} і збивайте пульсацією, періодично згортаючи масу зі стінок.",
+      "cuePl": "masa jest gładka, puszysta i gęsta jak kremowe lody włoskie",
+      "cueUk": "маса гладка, пухка й густа, як м'яке вершкове морозиво"
+    },
+    {
+      "id": "s2",
+      "action": "serve",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "dark_chocolate"
+        }
+      ],
+      "textPl": "Przełóż lody od razu do miseczek i posyp drobno posiekaną {i:dark_chocolate|gorzką czekoladą}.",
+      "textUk": "Одразу розкладіть морозиво по мисках і посипте дрібно посіченим {i:dark_chocolate|чорним шоколадом}."
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Obierz dojrzałe banany, pokrój w plasterki i zamroź w jednej warstwie przez co najmniej 4 godziny.",
+      "textUk": "Очистіть стиглі банани, наріжте кружальцями й заморозьте в один шар щонайменше на 4 години.",
+      "minutesBefore": 240
+    }
+  ]
+}

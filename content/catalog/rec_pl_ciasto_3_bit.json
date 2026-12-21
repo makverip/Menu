@@ -1,0 +1,278 @@
+{
+  "id": "rec_pl_ciasto_3_bit",
+  "schema": 2,
+  "titlePl": "Ciasto 3 Bit",
+  "titleUk": "Торт «Три біт» без випікання",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_oven",
+    "make_ahead",
+    "party"
+  ],
+  "timeMinutes": 300,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 10,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 65,
+  "emoji": "🍰",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "butter_biscuits",
+      "namePl": "Herbatniki maślane",
+      "nameUk": "Вершкове печиво",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "kajmak_spread",
+      "namePl": "Masa kajmakowa",
+      "nameUk": "Карамельна маса каймак",
+      "quantity": 400,
+      "unitCode": "g",
+      "notePl": "1 puszka",
+      "noteUk": "1 банка"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 500,
+      "unitCode": "ml",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Żółtka jaj",
+      "nameUk": "Яєчні жовтки",
+      "quantity": 3,
+      "unitCode": "pcs",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 70,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 16,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "2 opakowania",
+      "noteUk": "2 пакетики"
+    },
+    {
+      "ingredientId": "cornstarch",
+      "namePl": "Skrobia kukurydziana",
+      "nameUk": "Кукурудзяний крохмаль",
+      "quantity": 45,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "około 3 łyżki",
+      "noteUk": "близько 3 ст. ложок"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło miękkie",
+      "nameUk": "М'яке вершкове масло",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "w temperaturze pokojowej",
+      "noteUk": "кімнатної температури"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30%",
+      "nameUk": "Вершки 30%",
+      "quantity": 400,
+      "unitCode": "ml",
+      "section": "topping",
+      "notePl": "dobrze schłodzona",
+      "noteUk": "добре охолоджені"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 30,
+      "unitCode": "g",
+      "section": "topping",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "dark_chocolate",
+      "namePl": "Czekolada gorzka",
+      "nameUk": "Чорний шоколад",
+      "quantity": 50,
+      "unitCode": "g",
+      "section": "topping"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "cornstarch"
+        },
+        {
+          "key": "milk",
+          "part": 0.25
+        }
+      ],
+      "textPl": "Wymieszaj trzepaczką w misce {i:eggs|żółtka}, {i:sugar|cukier}, {i:vanilla_sugar|cukier wanilinowy} i {i:cornstarch|skrobię kukurydzianą} z czwartą częścią zimnego {i:milk|mleka} na jednolitą mieszankę bez grudek.",
+      "textUk": "Розмішайте вінчиком у мисці {i:eggs|жовтки}, {i:sugar|цукор}, {i:vanilla_sugar|ванільний цукор} та {i:cornstarch|кукурудзяний крохмаль} із четвертою частиною холодного {i:milk|молока} до однорідної суміші без грудочок."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "milk",
+          "part": 0.75
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Budyń",
+        "labelUk": "Заварна основа"
+      },
+      "textPl": "Zagotuj w rondlu pozostałe {i:milk|mleko}, wlej cienkim strumieniem masę żółtkową i gotuj na średnim ogniu, ciągle mieszając, aż powstanie gęsty budyń.",
+      "textUk": "Доведіть у сотейнику до кипіння решту {i:milk|молока}, влийте тонкою цівкою жовткову суміш і варіть на середньому вогні, постійно помішуючи, доки не утвориться густа заварна основа.",
+      "cuePl": "budyń wyraźnie gęstnieje i zaczyna powoli bulgotać",
+      "cueUk": "маса помітно гусне й починає повільно булькати"
+    },
+    {
+      "id": "s3",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2700,
+        "labelPl": "Studzenie budyniu",
+        "labelUk": "Охолодження основи"
+      },
+      "textPl": "Przykryj gorący budyń folią spożywczą bezpośrednio na powierzchni, żeby nie zrobił się kożuch, i ostudź do temperatury pokojowej.",
+      "textUk": "Накрийте гарячу заварну основу харчовою плівкою в контакт із поверхнею, щоб не утворилася скоринка, й остудіть до кімнатної температури."
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "tools": [
+        "baking_dish"
+      ],
+      "uses": [
+        {
+          "key": "butter_biscuits",
+          "part": 0.65
+        },
+        {
+          "key": "kajmak_spread"
+        }
+      ],
+      "textPl": "Wyłóż dno prostokątnej formy (około 20 × 30 cm) pierwszą warstwą {i:butter_biscuits|herbatników}, rozprowadź na nich {i:kajmak_spread|masę kajmakową} i przykryj drugą warstwą herbatników.",
+      "textUk": "Вистеліть дно прямокутної форми (близько 20 × 30 см) першим шаром {i:butter_biscuits|вершкового печива}, рівномірно розподіліть зверху {i:kajmak_spread|карамельну масу каймак} і накрийте другим шаром печива."
+    },
+    {
+      "id": "s5",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "after": [
+        "s3",
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "butter_biscuits",
+          "part": 0.35
+        }
+      ],
+      "textPl": "Utrzyj miękkie {i:butter|masło} mikserem na jasną masę, dodawaj partiami ostudzony budyń, cały czas miksując. Rozprowadź krem w formie i ułóż na nim pozostałe {i:butter_biscuits|herbatniki}.",
+      "textUk": "Збийте м'яке {i:butter|вершкове масло} міксером до світлої пухкої маси й порціями вмішуйте охолоджену заварну основу. Розподіліть крем у формі та викладіть зверху решту {i:butter_biscuits|печива}.",
+      "cuePl": "krem budyniowy jest gładki i puszysty",
+      "cueUk": "заварний крем гладкий і пухкий"
+    },
+    {
+      "id": "s6",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "cream_30"
+        },
+        {
+          "key": "powdered_sugar"
+        },
+        {
+          "key": "dark_chocolate"
+        }
+      ],
+      "textPl": "Ubij schłodzoną {i:cream_30|śmietankę} z {i:powdered_sugar|cukrem pudrem} na sztywno, rozprowadź ją na wierzchu ciasta i posyp startą {i:dark_chocolate|gorzką czekoladą}.",
+      "textUk": "Збийте охолоджені {i:cream_30|вершки} з {i:powdered_sugar|цукровою пудрою} до стійких піків, викладіть їх поверх печива й посипте натертим {i:dark_chocolate|чорним шоколадом}.",
+      "cuePl": "bita śmietana trzyma kształt",
+      "cueUk": "збиті вершки добре тримають форму"
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 14400,
+        "maxSec": 28800,
+        "labelPl": "Chłodzenie w lodówce",
+        "labelUk": "Просочення в холодильнику"
+      },
+      "textPl": "Wstaw ciasto do lodówki, żeby herbatniki zmiękły, a warstwy stężały przed krojeniem.",
+      "textUk": "Поставте торт у холодильник, щоб печиво розм'якло, а шари добре застигли перед нарізанням.",
+      "cuePl": "nóż wchodzi miękko przez wszystkie warstwy",
+      "cueUk": "ніж м'яко проходить крізь усі шари"
+    }
+  ]
+}

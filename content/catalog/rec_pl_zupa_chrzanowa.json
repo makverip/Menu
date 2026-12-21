@@ -1,0 +1,320 @@
+{
+  "id": "rec_pl_zupa_chrzanowa",
+  "schema": 2,
+  "titlePl": "Zupa chrzanowa",
+  "titleUk": "Суп з хріном",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "wielkanoc"
+  ],
+  "timeMinutes": 60,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 77,
+  "emoji": "🥚",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "white_sausage",
+      "namePl": "Biała kiełbasa surowa",
+      "nameUk": "Біла ковбаса (сира)",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "parsley_root",
+      "namePl": "Korzeń pietruszki",
+      "nameUk": "Корінь петрушки",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "horseradish",
+      "namePl": "Chrzan tarty ze słoika",
+      "nameUk": "Тертий хрін (з банки)",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ложка"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець (горошком)",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "3 ziarna",
+      "noteUk": "3 горошини"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 660,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Ugotuj {i:eggs|jajka} na twardo w rondelku, a potem zalej je zimną wodą.",
+      "textUk": "Зваріть {i:eggs|яйця} круто в ковшику, а потім залийте їх холодною водою."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "white_sausage"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Kiełbasa",
+        "labelUk": "Ковбаса"
+      },
+      "textPl": "Włóż {i:white_sausage|białą kiełbasę} do garnka z {q:1500 ml} zimnej wody, dodaj {i:bay_leaf|liść laurowy} i {i:allspice|ziele angielskie}. Zagotuj i gotuj na małym ogniu, nie dopuszczając do mocnego wrzenia.",
+      "textUk": "Покладіть {i:white_sausage|білу ковбасу} в каструлю з {q:1500 ml} холодної води, додайте {i:bay_leaf|лавровий лист} і {i:allspice|духмяний перець}. Доведіть до кипіння й варіть на малому вогні, не даючи сильно кипіти.",
+      "cuePl": "kiełbasa jest jędrna i szara w środku",
+      "cueUk": "ковбаса пружна й сіра всередині"
+    },
+    {
+      "id": "s3",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "parsley_root"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Obierz {i:potatoes|ziemniaki}, {i:carrot|marchew} i {i:parsley_root|pietruszkę}, pokrój w kostkę. {i:garlic|Czosnek} posiekaj.",
+      "textUk": "Очистіть {i:potatoes|картоплю}, {i:carrot|моркву} та {i:parsley_root|корінь петрушки} й наріжте кубиками. {i:garlic|Часник} посічіть."
+    },
+    {
+      "id": "s4",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Wyjmij kiełbasę z wywaru i pokrój w plasterki.",
+      "textUk": "Вийміть ковбасу з відвару й наріжте кружальцями."
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Wrzuć do wywaru warzywa i czosnek, dodaj {i:salt|sól} i gotuj do miękkości.",
+      "textUk": "Покладіть у відвар овочі й часник, додайте {i:salt|сіль} і варіть до м'якості.",
+      "cuePl": "ziemniaki są miękkie",
+      "cueUk": "картопля м'яка"
+    },
+    {
+      "id": "s6",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "horseradish"
+        }
+      ],
+      "textPl": "Wymieszaj {i:sour_cream|śmietanę} z {i:flour|mąką} i {i:horseradish|chrzanem} na gładką masę, potem dodaj kilka łyżek gorącego wywaru.",
+      "textUk": "Змішайте {i:sour_cream|сметану} з {i:flour|борошном} і {i:horseradish|хріном} до однорідності, потім додайте кілька ложок гарячого відвару."
+    },
+    {
+      "id": "s7",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s5",
+        "s6"
+      ],
+      "uses": [
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Wlej masę do zupy, dodaj kiełbasę i {i:marjoram|majeranek}. Podgrzewaj, mieszając, aż zupa lekko zgęstnieje, i dopraw {i:black_pepper|pieprzem}.",
+      "textUk": "Влийте масу в суп, додайте ковбасу й {i:marjoram|майоран}. Прогрівайте, помішуючи, доки суп трохи не загусне, і приправте {i:black_pepper|перцем}.",
+      "cuePl": "zupa jest gładka i lekko gęsta",
+      "cueUk": "суп однорідний і трохи густий"
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Obierz jajka, przekrój na połówki i włóż do talerzy. Zalej gorącą zupą i posyp {i:herbs|szczypiorkiem}.",
+      "textUk": "Очистіть яйця від шкаралупи, розріжте навпіл і покладіть у тарілки. Залийте гарячим супом і посипте {i:herbs|зеленою цибулею}."
+    }
+  ]
+}

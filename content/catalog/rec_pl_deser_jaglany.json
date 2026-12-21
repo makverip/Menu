@@ -1,0 +1,176 @@
+{
+  "id": "rec_pl_deser_jaglany",
+  "schema": 2,
+  "titlePl": "Deser jaglany",
+  "titleUk": "Пшоняний десерт",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack",
+    "breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "blender",
+    "budget",
+    "kids"
+  ],
+  "timeMinutes": 45,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 58,
+  "emoji": "🍮",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "millet_groats",
+      "namePl": "Kasza jaglana",
+      "nameUk": "Пшоняна крупа",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 500,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "notePl": "1 opakowanie",
+      "noteUk": "1 пакетик"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "frozen_raspberries",
+      "namePl": "Maliny mrożone",
+      "nameUk": "Заморожена малина",
+      "quantity": 200,
+      "unitCode": "g",
+      "section": "sauce"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "millet_groats"
+        }
+      ],
+      "textPl": "Przepłucz {i:millet_groats|kaszę jaglaną} na sitku zimną wodą, a potem przelej ją wrzątkiem, żeby nie była gorzka.",
+      "textUk": "Промийте {i:millet_groats|пшоно} на ситі холодною водою, а потім обдайте окропом, щоб воно не гірчило."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Kasza jaglana",
+        "labelUk": "Пшоно"
+      },
+      "textPl": "Zagotuj {i:milk|mleko} z {i:vanilla_sugar|cukrem wanilinowym}, wsyp kaszę i gotuj pod przykryciem na małym ogniu, od czasu do czasu mieszając.",
+      "textUk": "Доведіть {i:milk|молоко} з {i:vanilla_sugar|ванільним цукром} до кипіння, всипте пшоно й варіть під кришкою на малому вогні, час від часу помішуючи.",
+      "cuePl": "kasza wchłonęła mleko i jest miękka",
+      "cueUk": "пшоно ввібрало молоко і стало м'яким"
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "frozen_raspberries"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Sos malinowy",
+        "labelUk": "Малиновий соус"
+      },
+      "textPl": "W drugim rondelku podgrzej {i:frozen_raspberries|maliny} z {q:2 tbsp} wody i gotuj, aż się rozpadną.",
+      "textUk": "В іншій каструльці підігрійте {i:frozen_raspberries|малину} з {q:2 tbsp} води й проваріть, поки ягоди не розпадуться.",
+      "cuePl": "maliny puściły sok i zrobił się gęsty sos",
+      "cueUk": "малина пустила сік, і вийшов густий соус"
+    },
+    {
+      "id": "s4",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "honey"
+        }
+      ],
+      "textPl": "Przełóż ciepłą kaszę do blendera, dodaj {i:honey|miód} i zmiksuj na gładki krem. Jeśli jest za gęsty, dolej odrobinę wody.",
+      "textUk": "Перекладіть тепле пшоно в блендер, додайте {i:honey|мед} і збийте до гладкого крему. Якщо він загустий, долийте трохи води.",
+      "cuePl": "krem jest gładki jak budyń, bez grudek",
+      "cueUk": "крем гладкий, як пудинг, без грудочок"
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Studzenie deseru",
+        "labelUk": "Охолодження десерту"
+      },
+      "textPl": "Rozłóż krem do pucharków i odstaw, aż lekko przestygnie i zgęstnieje.",
+      "textUk": "Розкладіть крем у креманки й залиште, поки він трохи охолоне й загусне.",
+      "cuePl": "krem jest letni i gęstszy",
+      "cueUk": "крем теплуватий і густіший"
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "after": [
+        "s3",
+        "s5"
+      ],
+      "uses": [],
+      "textPl": "Polej deser sosem malinowym i podawaj.",
+      "textUk": "Полийте десерт малиновим соусом і подавайте."
+    }
+  ]
+}

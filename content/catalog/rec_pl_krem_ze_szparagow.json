@@ -1,0 +1,161 @@
+{
+  "id": "rec_pl_krem_ze_szparagow",
+  "schema": 2,
+  "titlePl": "Krem ze szparagów",
+  "titleUk": "Крем-суп зі спаржі",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": ["lunch"],
+  "cuisineId": "polish",
+  "tags": ["blender", "quick"],
+  "timeMinutes": 25,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [5, 6],
+  "popularity": 70,
+  "emoji": "🥣",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "asparagus_vegetable",
+      "namePl": "Szparagi zielone",
+      "nameUk": "Зелена спаржа",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chicken_stock",
+      "namePl": "Bulion warzywny lub drobiowy",
+      "nameUk": "Овочевий або курячий бульйон",
+      "quantity": 750,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "cream_18",
+      "namePl": "Śmietanka 18%",
+      "nameUk": "Вершки 18%",
+      "quantity": 100,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Sok z cytryny",
+      "nameUk": "Сік лимона",
+      "quantity": 0.25,
+      "unitCode": "pcs",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": ["cutting_board"],
+      "uses": [
+        { "key": "asparagus_vegetable" },
+        { "key": "potatoes" },
+        { "key": "onion" }
+      ],
+      "textPl": "Odetnij zdrewniałe końce {i:asparagus_vegetable|szparagów}, a resztę pokrój na kawałki, odkładając kilka główek do dekoracji. Obierz i pokrój w kostkę {i:potatoes|ziemniaki} oraz posiekaj {i:onion|cebulę}.",
+      "textUk": "Відріжте тверді кінчики {i:asparagus_vegetable|спаржі}, а решту наріжте шматочками, відклавши кілька верхівок для подачі. Очистіть і наріжте кубиками {i:potatoes|картоплю}, посічіть {i:onion|цибулю}."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": ["pot"],
+      "uses": [
+        { "key": "butter" }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Roztop {i:butter|masło} w garnku i zeszklij cebulę na średnim ogniu.",
+      "textUk": "Розтопіть {i:butter|вершкове масло} в каструлі й пасеруйте цибулю на середньому вогні до прозорості.",
+      "cuePl": "cebula jest miękka i szklista",
+      "cueUk": "цибуля м'яка і прозора"
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": ["pot"],
+      "uses": [
+        { "key": "chicken_stock" }
+      ],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Gotowanie",
+        "labelUk": "Варіння"
+      },
+      "textPl": "Dodaj szparagi i ziemniaki, zalej {i:chicken_stock|bulionem} i gotuj pod przykryciem do miękkości. W ostatnich minutach wrzuć na chwilę odłożone główki i wyjmij je.",
+      "textUk": "Додайте спаржу й картоплю, залийте {i:chicken_stock|бульйоном} і варіть під кришкою до м'якості. Наприкінці ненадовго опустіть відкладені верхівки й вийміть їх.",
+      "cuePl": "warzywa łatwo rozpadają się pod widelcem",
+      "cueUk": "овочі м'які"
+    },
+    {
+      "id": "s4",
+      "action": "blend",
+      "tools": ["blender", "pot"],
+      "uses": [
+        { "key": "cream_18" },
+        { "key": "salt" },
+        { "key": "black_pepper" },
+        { "key": "lemon" }
+      ],
+      "textPl": "Zblenduj zupę na gładki krem, wlej {i:cream_18|śmietankę}, dopraw {i:salt|solą}, {i:black_pepper|pieprzem} i kilkoma kroplami soku z {i:lemon|cytryny}.",
+      "textUk": "Перебийте суп блендером до гладкості, влийте {i:cream_18|вершки}, приправте {i:salt|сіллю}, {i:black_pepper|перцем} і кількома краплями соку {i:lemon|лимона}.",
+      "cuePl": "krem jest aksamitny i gładki",
+      "cueUk": "крем-суп оксамитовий і гладкий"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Rozlej zupę do misek i udekoruj odłożonymi główkami szparagów.",
+      "textUk": "Розлийте суп по тарілках і прикрасьте відкладеними верхівками спаржі."
+    }
+  ]
+}

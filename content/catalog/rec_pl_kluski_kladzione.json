@@ -1,0 +1,99 @@
+{
+  "id": "rec_pl_kluski_kladzione",
+  "schema": 2,
+  "titlePl": "Kluski kładzione",
+  "titleUk": "Галушки ложкою",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": ["lunch"],
+  "cuisineId": "polish",
+  "tags": ["budget", "few_ingredients", "kids"],
+  "timeMinutes": 20,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 69,
+  "emoji": "🥟",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно пшеничне",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 100,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 30,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": ["bowl", "whisk"],
+      "uses": [
+        { "key": "flour" },
+        { "key": "eggs" },
+        { "key": "milk" },
+        { "key": "salt", "part": 0.3 }
+      ],
+      "cuePl": "gęste, gładkie ciasto, które wolno spływa z łyżki",
+      "cueUk": "густе, гладке тісто, яке повільно сповзає з ложки",
+      "textPl": "Wymieszaj w misce {i:flour|mąkę}, {i:eggs|jajka}, {i:milk|mleko} i szczyptę {i:salt|soli} na gęste, jednolite ciasto.",
+      "textUk": "Змішайте в мисці {i:flour|борошно}, {i:eggs|яйця}, {i:milk|молоко} та дрібку {i:salt|солі} до густого однорідного тіста."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": ["pot"],
+      "uses": [{ "key": "salt", "part": 0.7 }],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Kluski",
+        "labelUk": "Галушки"
+      },
+      "cuePl": "kluski wypłyną na powierzchnię wody",
+      "cueUk": "галушки спливуть на поверхню води",
+      "textPl": "Zagotuj {q:2000 ml} wody z resztą {i:salt|soli}. Maczając łyżeczkę w gorącej wodzie, kładź porcje ciasta do wrzątku i gotuj.",
+      "textUk": "Закип'ятіть {q:2000 ml} води з рештою {i:salt|солі}. Вмочуючи чайну ложку в гарячу воду, викладайте порції тіста в окріп і варіть."
+    },
+    {
+      "id": "s3",
+      "action": "drain",
+      "tools": ["sieve"],
+      "uses": [{ "key": "butter" }],
+      "textPl": "Odcedź kluski, przełóż do miski i wymieszaj z {i:butter|masłem}, żeby się nie sklejały. Podawaj od razu.",
+      "textUk": "Відцідіть галушки, перекладіть у миску й перемішайте з {i:butter|вершковим маслом}, щоб не злипалися. Подавайте одразу."
+    }
+  ]
+}

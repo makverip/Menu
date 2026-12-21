@@ -1,0 +1,192 @@
+{
+  "id": "rec_uk_mieso_po_francusku",
+  "schema": 2,
+  "titlePl": "Mięso po francusku",
+  "titleUk": "М'ясо по-французьки",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "oven",
+    "party"
+  ],
+  "timeMinutes": 70,
+  "activeMinutes": 30,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 52,
+  "emoji": "🥩",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "pork_loin",
+      "namePl": "Schab wieprzowy bez kości",
+      "nameUk": "Свиняча корейка без кістки",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Твердий сир",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do natłuszczenia",
+      "nameUk": "Олія для змащування",
+      "quantity": 10,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pork_loin"
+        }
+      ],
+      "textPl": "Pokrój {i:pork_loin|schab} w poprzek włókien na plastry grubości 1,5 cm, przykryj folią i rozbij tłuczkiem na grubość około 1 cm.",
+      "textUk": "Наріжте {i:pork_loin|корейку} впоперек волокон скибками завтовшки 1,5 см, накрийте плівкою й відбийте молоточком до товщини близько 1 см."
+    },
+    {
+      "id": "s2",
+      "action": "season",
+      "tools": [
+        "baking_dish"
+      ],
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Natłuść blachę lub naczynie do zapiekania {i:oil|olejem}, ułóż mięso jedną warstwą i posyp {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Змастіть деко або форму {i:oil|олією}, викладіть м'ясо в один шар і посипте {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s3",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "hard_cheese"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "tomatoes"
+        }
+      ],
+      "textPl": "Pokrój {i:onion|cebulę} w cienkie półplasterki, {i:tomatoes|pomidory} w plastry, a {i:hard_cheese|ser} zetrzyj na tarce.",
+      "textUk": "Наріжте {i:onion|цибулю} тонкими півкільцями, {i:tomatoes|помідори} — кружальцями, а {i:hard_cheese|сир} натріть на тертці."
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "tools": [
+        "baking_dish"
+      ],
+      "uses": [
+        {
+          "key": "mayo"
+        }
+      ],
+      "textPl": "Na każdy kawałek mięsa połóż cebulę, posmaruj cienko {i:mayo|majonezem}, ułóż plastry pomidora i grubo posyp serem.",
+      "textUk": "На кожен шматок м'яса викладіть цибулю, тонко змастіть {i:mayo|майонезом}, покладіть кружальця помідора й щедро посипте сиром."
+    },
+    {
+      "id": "s5",
+      "action": "bake",
+      "oven": {
+        "celsius": 190,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 2100,
+        "maxSec": 2400,
+        "labelPl": "Pieczenie",
+        "labelUk": "Запікання"
+      },
+      "textPl": "Wstaw do nagrzanego piekarnika i piecz, aż ser się zrumieni, a mięso będzie miękkie.",
+      "textUk": "Поставте в розігріту духовку й запікайте, доки сир не підрум'яниться, а м'ясо не стане м'яким.",
+      "cuePl": "ser jest złocisty, a sok z mięsa przejrzysty",
+      "cueUk": "сир золотистий, а сік з м'яса прозорий"
+    },
+    {
+      "id": "s6",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 300,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "textPl": "Wyjmij naczynie i odczekaj chwilę przed podaniem, potem podawaj z ziemniakami i surówką.",
+      "textUk": "Вийміть форму й зачекайте трохи перед подачею, потім подавайте з картоплею та салатом."
+    }
+  ]
+}

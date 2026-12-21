@@ -161,6 +161,71 @@ object ExtendedCatalogFood {
       AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 200.0, referencePackPricePln = 4.49
     ),
     CanonicalIngredient(
+      "salo", "Słonina", "Сало",
+      listOf("słonina solona", "słonina wędzona", "сало солоне", "копчене сало"),
+      AisleCategory.MEAT_FISH, UnitCode.GRAM, 300.0, referencePackPricePln = 7.99
+    ),
+    CanonicalIngredient(
+      "lard", "Smalec", "Смалець",
+      listOf("smalec wieprzowy", "smalec ze skwarkami", "смалець свинячий"),
+      AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 200.0, referencePackPricePln = 3.49
+    ),
+    CanonicalIngredient(
+      "lavash", "Lawasz", "Лаваш",
+      listOf("lawasz ormiański", "chlebek lawasz", "вірменський лаваш", "тонкий лаваш"),
+      AisleCategory.GRAINS_BAKERY, UnitCode.PCS, 3.0, referencePackPricePln = 6.49
+    ),
+    CanonicalIngredient(
+      "rhubarb", "Rabarbar", "Ревінь",
+      listOf("łodygi rabarbaru", "rabarbar świeży", "стебла ревеню"),
+      AisleCategory.VEG_FRUIT, UnitCode.GRAM, 500.0, referencePackPricePln = 4.99
+    ),
+    CanonicalIngredient(
+      "kohlrabi", "Kalarepa", "Кольрабі",
+      listOf("kalarepka", "kalarepa biała", "капуста кольрабі"),
+      AisleCategory.VEG_FRUIT, UnitCode.PCS, 1.0, referencePackPricePln = 2.49
+    ),
+    CanonicalIngredient(
+      "arugula", "Rukola", "Рукола",
+      listOf("rukola baby", "rokietta", "руккола"),
+      AisleCategory.VEG_FRUIT, UnitCode.GRAM, 100.0, referencePackPricePln = 3.99
+    ),
+    CanonicalIngredient(
+      "tortellini", "Tortellini", "Тортеліні",
+      listOf("tortellini z mięsem", "tortellini z serem", "тортеліні з м'ясом", "тортеліні з сиром"),
+      AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 250.0, referencePackPricePln = 6.99
+    ),
+    CanonicalIngredient(
+      "sprats_in_oil", "Szproty w oleju", "Шпроти в олії",
+      listOf("szprotki wędzone w oleju", "szproty bałtyckie w oleju", "шпроти копчені в олії"),
+      AisleCategory.MEAT_FISH, UnitCode.GRAM, 160.0, referencePackPricePln = 5.49
+    ),
+    CanonicalIngredient(
+      "red_caviar", "Kawior łososiowy", "Червона ікра",
+      listOf("kawior z łososia", "ikra łososiowa", "ікра лосося", "ікра горбуші"),
+      AisleCategory.MEAT_FISH, UnitCode.GRAM, 100.0, referencePackPricePln = 24.99
+    ),
+    CanonicalIngredient(
+      "cranberries", "Żurawina", "Журавлина",
+      listOf("żurawina świeża", "żurawina mrożona", "журавлина свіжа", "журавлина заморожена"),
+      AisleCategory.VEG_FRUIT, UnitCode.GRAM, 200.0, referencePackPricePln = 6.99
+    ),
+    CanonicalIngredient(
+      "cranberry_sauce", "Żurawina do mięs", "Журавлиний соус",
+      listOf("żurawina do serów", "konfitura żurawinowa", "соус журавлиний"),
+      AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 200.0, referencePackPricePln = 6.49
+    ),
+    CanonicalIngredient(
+      "jelly_powder", "Galaretka owocowa", "Желе в пакетику",
+      listOf("galaretka w proszku", "galaretka truskawkowa", "galaretka cytrynowa", "желе в пакетиках"),
+      AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 75.0, referencePackPricePln = 1.99
+    ),
+    CanonicalIngredient(
+      "wheat_grain", "Pszenica na kutię", "Пшениця для куті",
+      listOf("pszenica obłuszczona", "ziarno pszenicy", "пшениця шліфована"),
+      AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 400.0, referencePackPricePln = 5.99
+    ),
+    CanonicalIngredient(
       "lasagna_sheets", "Makaron lasagne", "Листи для лазаньї",
       listOf("płyty lasagne", "лазанья листи"),
       AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 500.0, referencePackPricePln = 6.49

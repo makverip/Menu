@@ -1,0 +1,79 @@
+{
+  "id": "rec_hc_muffinki_jajeczne",
+  "schema": 2,
+  "titlePl": "Muffinki jajeczne",
+  "titleUk": "Яєчні мафіни",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": ["breakfast", "second_breakfast"],
+  "cuisineId": "home_classic",
+  "tags": ["oven", "make_ahead", "lunchbox", "kids"],
+  "timeMinutes": 30,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "yieldMode": "pieces",
+  "yieldCount": 12,
+  "popularity": 50,
+  "emoji": "🧁",
+  "imageUrl": "",
+  "ingredients": [
+    { "ingredientId": "eggs", "namePl": "Jajka", "nameUk": "Яйця", "quantity": 8, "unitCode": "pcs" },
+    { "ingredientId": "milk", "namePl": "Mleko", "nameUk": "Молоко", "quantity": 80, "unitCode": "ml" },
+    { "ingredientId": "hard_cheese", "namePl": "Ser żółty", "nameUk": "Твердий сир", "quantity": 80, "unitCode": "g" },
+    { "ingredientId": "bacon_ham", "namePl": "Szynka lub boczek", "nameUk": "Шинка або бекон", "quantity": 100, "unitCode": "g" },
+    { "ingredientId": "bell_pepper", "namePl": "Papryka czerwona", "nameUk": "Червоний солодкий перець", "quantity": 1, "unitCode": "pcs" },
+    { "ingredientId": "butter", "namePl": "Masło", "nameUk": "Масло вершкове", "quantity": 10, "unitCode": "g", "notePl": "do natłuszczenia formy", "noteUk": "для змащування форми" },
+    { "ingredientId": "herbs", "namePl": "Szczypiorek", "nameUk": "Зелена цибуля", "quantity": 15, "unitCode": "g", "optional": true },
+    { "ingredientId": "salt", "namePl": "Sól", "nameUk": "Сіль", "quantity": 2, "unitCode": "g", "scaling": "to_taste" },
+    { "ingredientId": "black_pepper", "namePl": "Pieprz czarny", "nameUk": "Перець чорний", "quantity": 1, "unitCode": "g", "scaling": "to_taste" }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": ["cutting_board", "grater"],
+      "uses": [{ "key": "bacon_ham" }, { "key": "bell_pepper" }, { "key": "hard_cheese" }, { "key": "herbs" }],
+      "textPl": "Pokrój {i:bacon_ham|szynkę} oraz oczyszczoną {i:bell_pepper|paprykę} w drobną kostkę, zetrzyj {i:hard_cheese|ser} na grubych oczkach tarki i posiekaj {i:herbs|szczypiorek}.",
+      "textUk": "Наріжте {i:bacon_ham|шинку} та очищений {i:bell_pepper|солодкий перець} дрібними кубиками, натріть {i:hard_cheese|сир} на крупній тертці й посічіть {i:herbs|зелену цибулю}."
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": ["bowl", "whisk"],
+      "uses": [{ "key": "eggs" }, { "key": "milk" }, { "key": "salt" }, { "key": "black_pepper" }],
+      "textPl": "Roztrzep w misce {i:eggs|jajka} z {i:milk|mlekiem}, {i:salt|solą} i {i:black_pepper|pieprzem} na jednolitą masę.",
+      "textUk": "Збийте в мисці {i:eggs|яйця} з {i:milk|молоком}, {i:salt|сіллю} та {i:black_pepper|перцем} до однорідної маси."
+    },
+    {
+      "id": "s3",
+      "action": "assemble",
+      "tools": ["baking_tray"],
+      "after": ["s1", "s2"],
+      "uses": [{ "key": "butter" }],
+      "textPl": "Wysmaruj wgłębienia formy na muffiny {i:butter|masłem} lub wyłóż silikonowymi papilotkami, rozdziel do nich szynkę, paprykę, szczypiorek oraz ser i zalej masą jajeczną do trzech czwartych wysokości.",
+      "textUk": "Змастіть заглиблення форми для мафінів {i:butter|маслом} або вкладіть силіконові формочки, розкладіть у них шинку, перець, зелену цибулю та сир і залийте яєчною масою на три чверті висоти."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "oven": { "celsius": 180, "mode": "top_bottom", "preheat": true },
+      "tools": ["oven", "baking_tray"],
+      "after": ["s3"],
+      "uses": [],
+      "timer": { "minSec": 1080, "maxSec": 1320, "labelPl": "Muffinki jajeczne", "labelUk": "Яєчні мафіни" },
+      "textPl": "Wstaw formę do nagrzanego piekarnika i piecz, aż muffinki wyrosną i lekko się zarumienią.",
+      "textUk": "Поставте форму в розігріту духовку й випікайте, доки мафіни не піднімуться і злегка не підрум'яняться.",
+      "cuePl": "środek jest całkowicie ścięty i sprężysty przy dotknięciu",
+      "cueUk": "середина повністю схопилася й пружна на дотик"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "after": ["s4"],
+      "uses": [],
+      "textPl": "Odczekaj chwilę, wyjmij muffinki z foremek i podawaj na ciepło albo po ostudzeniu zapakuj do śniadaniówki.",
+      "textUk": "Зачекайте трохи, вийміть мафіни з формочок і подавайте теплими або після охолодження покладіть із собою в ланчбокс."
+    }
+  ]
+}

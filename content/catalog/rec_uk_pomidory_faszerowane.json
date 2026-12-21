@@ -1,0 +1,146 @@
+{
+  "id": "rec_uk_pomidory_faszerowane",
+  "schema": 2,
+  "titlePl": "Pomidory faszerowane serem i czosnkiem",
+  "titleUk": "Помідори з сиром і часником",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "quick",
+    "no_cook",
+    "party",
+    "no_oven",
+    "few_ingredients"
+  ],
+  "seasonMonths": [
+    7,
+    8,
+    9
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 52,
+  "emoji": "🍅",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory średnie, jędrne",
+      "nameUk": "Середні щільні помідори",
+      "quantity": 6,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Твердий сир",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 45,
+      "unitCode": "g",
+      "notePl": "ok. 3 łyżki",
+      "noteUk": "близько 3 ст. ложок"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek świeży",
+      "nameUk": "Свіжий кріп",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes"
+        }
+      ],
+      "textPl": "Umyj {i:tomatoes|pomidory}, odetnij górne części i małą łyżką ostrożnie wydrąż miąższ z pestkami. Odwróć pomidory rozcięciem do dołu na ręczniku papierowym, aby obciekły z soku.",
+      "textUk": "Помийте {i:tomatoes|помідори}, зріжте верхівки й чайною ложкою обережно вийміть м'якуш із насінням. Переверніть помідори зрізом донизу на паперовий рушник, щоб стік зайвий сік."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "hard_cheese"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbs",
+          "part": 0.7
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Zetrzyj {i:hard_cheese|ser} na drobnych oczkach tarki, dodaj przeciśnięty przez praskę {i:garlic|czosnek}, większą część posiekanego {i:herbs|koperku} oraz {i:mayo|majonez}. Dopraw {i:salt|solą} i {i:black_pepper|pieprzem}, po czym dokładnie wymieszaj.",
+      "textUk": "Натріть {i:hard_cheese|сир} на дрібній тертці, додайте видавлений через прес {i:garlic|часник}, більшу частину посіченого {i:herbs|кропу} та {i:mayo|майонез}. Приправте {i:salt|сіллю} й {i:black_pepper|перцем}, після чого ретельно перемішайте."
+    },
+    {
+      "id": "s3",
+      "action": "assemble",
+      "uses": [
+        {
+          "key": "herbs",
+          "part": 0.3
+        }
+      ],
+      "textPl": "Napełnij wydrążone pomidory masą serową z lekką górką, posyp resztą {i:herbs|koperku} i ułóż na półmisku.",
+      "textUk": "Наповніть підготовлені помідори сирною масою з невеликою гіркою, посипте рештою {i:herbs|кропу} й викладіть на таріль."
+    }
+  ]
+}

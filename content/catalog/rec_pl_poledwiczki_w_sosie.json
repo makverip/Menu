@@ -1,0 +1,232 @@
+{
+  "id": "rec_pl_poledwiczki_w_sosie",
+  "schema": 2,
+  "titlePl": "Polędwiczki wieprzowe w sosie śmietanowym",
+  "titleUk": "Свиняча вирізка у вершковому соусі",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "no_oven"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 70,
+  "emoji": "🥩",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "pork_tenderloin",
+      "namePl": "Polędwiczka wieprzowa",
+      "nameUk": "Свиняча вирізка",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30%",
+      "nameUk": "Вершки 30%",
+      "quantity": 200,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 15,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 чайна ложка"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pork_tenderloin"
+        },
+        {
+          "key": "mushrooms"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Pokrój {i:pork_tenderloin|polędwiczkę} w plastry o grubości około 1,5 cm i lekko spłaszcz dłonią. {i:mushrooms|Pieczarki} pokrój w plasterki, {i:onion|cebulę} w kostkę, a {i:garlic|czosnek} drobno posiekaj.",
+      "textUk": "Наріжте {i:pork_tenderloin|вирізку} кружальцями завтовшки близько 1,5 см і злегка притисніть долонею. {i:mushrooms|Печериці} наріжте пластинками, {i:onion|цибулю} кубиками, а {i:garlic|часник} дрібно посічіть."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Polędwiczki",
+        "labelUk": "Вирізка"
+      },
+      "cuePl": "mięso jest rumiane z obu stron",
+      "cueUk": "м'ясо рум'яне з обох боків",
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i krótko obsmaż medaliony z obu stron. Oprósz {i:salt|solą} i {i:black_pepper|pieprzem}, a następnie przełóż na talerz.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді та швидко обсмажте медальйони з обох боків. Приправте {i:salt|сіллю} і {i:black_pepper|перцем}, після чого перекладіть на тарілку."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 420,
+        "labelPl": "Pieczarki i cebula",
+        "labelUk": "Печериці й цибуля"
+      },
+      "cuePl": "płyn z pieczarek odparował, cebula jest miękka",
+      "cueUk": "рідина з печериць википіла, цибуля м'яка",
+      "textPl": "Na tej samej patelni roztop {i:butter|masło}, dodaj cebulę i pieczarki i smaż do odparowania płynu. Na koniec dorzuć czosnek i smaż jeszcze chwilę, aż zapachnie.",
+      "textUk": "На тій самій сковороді розтопіть {i:butter|масло}, додайте цибулю й печериці та смажте, доки не википить рідина. Наприкінці додайте часник і прогрійте ще хвилину, доки не з'явиться аромат."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "cream_30"
+        },
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Sos śmietanowy",
+        "labelUk": "Вершковий соус"
+      },
+      "cuePl": "sos zgęstniał, a mięso jest miękkie",
+      "cueUk": "соус загус, а м'ясо м'яке",
+      "textPl": "Wlej {i:cream_30|śmietankę}, dodaj {i:mustard|musztardę}, {i:salt|sól} i {i:black_pepper|pieprz}. Włóż mięso z powrotem na patelnię i duś na małym ogniu bez przykrycia.",
+      "textUk": "Влийте {i:cream_30|вершки}, додайте {i:mustard|гірчицю}, {i:salt|сіль} і {i:black_pepper|перець}. Поверніть м'ясо на сковороду та тушкуйте на малому вогні без кришки."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Posyp danie posiekanym {i:herbs|koperkiem} i podawaj gorące z ziemniakami, kaszą lub makaronem.",
+      "textUk": "Посипте страву посіченим {i:herbs|кропом} і подавайте гарячою з картоплею, кашею або макаронами."
+    }
+  ]
+}

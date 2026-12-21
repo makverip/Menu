@@ -1,0 +1,199 @@
+{
+  "id": "rec_pl_salatka_z_fasolka_i_jajkiem",
+  "schema": 2,
+  "titlePl": "Sałatka z fasolką szparagową i jajkiem",
+  "titleUk": "Салат зі стручковою квасолею та яйцем",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick"
+  ],
+  "seasonMonths": [
+    7,
+    8
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 12,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 64,
+  "emoji": "🫛",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "green_beans_fresh",
+      "namePl": "Fasolka szparagowa",
+      "nameUk": "Стручкова квасоля",
+      "quantity": 400,
+      "unitCode": "g",
+      "notePl": "świeża lub mrożona",
+      "noteUk": "свіжа або заморожена"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cherry_tomatoes",
+      "namePl": "Pomidorki koktajlowe",
+      "nameUk": "Помідори чері",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej lub oliwa",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "french_mustard",
+      "namePl": "Musztarda francuska",
+      "nameUk": "Французька гірчиця",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Włóż {i:eggs|jajka} do rondelka, zalej {q:800 ml} wody i ugotuj na twardo.",
+      "textUk": "Покладіть {i:eggs|яйця} у сотейник, залийте {q:800 ml} води та зваріть круто."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "green_beans_fresh"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Fasolka",
+        "labelUk": "Квасоля"
+      },
+      "textPl": "Odetnij końcówki {i:green_beans_fresh|fasolki szparagowej}, przekrój strąki na pół i ugotuj we wrzącej wodzie ({q:1500 ml}) z {i:salt|solą}, po czym odcedź na sicie i przelej zimną wodą.",
+      "textUk": "Відріжте кінчики {i:green_beans_fresh|стручкової квасолі}, розріжте стручки навпіл і зваріть у киплячій воді ({q:1500 ml}) із {i:salt|сіллю}, після чого відкиньте на сито й облийте холодною водою.",
+      "cuePl": "strąki są miękkie, ale nadal jędrne",
+      "cueUk": "стручки м'які, але залишаються пружними"
+    },
+    {
+      "id": "s3",
+      "action": "whisk",
+      "tools": [
+        "cutting_board",
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "cherry_tomatoes"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "french_mustard"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Przekrój {i:cherry_tomatoes|pomidorki koktajlowe} na połówki i posiekaj {i:herbs|koperek}. W miseczce wymieszaj {i:oil|olej}, sok wyciśnięty z {i:lemon|cytryny}, {i:french_mustard|musztardę francuską}, {i:salt|sól} i {i:black_pepper|pieprz}.",
+      "textUk": "Розріжте {i:cherry_tomatoes|помідори чері} навпіл і дрібно посічіть {i:herbs|кріп}. У мисочці змішайте {i:oil|олію}, сік з {i:lemon|лимона}, {i:french_mustard|французьку гірчицю}, {i:salt|сіль} та {i:black_pepper|перець}."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [],
+      "textPl": "Ostudź jajka w zimnej wodzie, obierz i pokrój w ćwiartki. Wymieszaj fasolkę z pomidorkami, koperkiem i sosem musztardowym, a na wierzchu ułóż ćwiartki jajek.",
+      "textUk": "Остудіть яйця в холодній воді, очистіть і наріжте четвертинками. Перемішайте квасолю з помідорами, кропом і гірчичним соусом, а зверху викладіть четвертинки яєць."
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "id": "rec_uk_paczki_serowe",
+  "schema": 2,
+  "titlePl": "Pączki serowe",
+  "titleUk": "Сирні пончики",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "quick",
+    "kids"
+  ],
+  "timeMinutes": 30,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 4,
+  "yieldMode": "pieces",
+  "yieldCount": 18,
+  "popularity": 61,
+  "emoji": "🍩",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "twarog",
+      "namePl": "Twaróg półtłusty",
+      "nameUk": "Сир кисломолочний",
+      "quantity": 300,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 60,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "section": "dough",
+      "optional": true
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно пшеничне",
+      "quantity": 220,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "baking_soda",
+      "namePl": "Soda oczyszczona",
+      "nameUk": "Харчова сода",
+      "quantity": 3,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "fixed",
+      "notePl": "0,5 łyżeczki",
+      "noteUk": "0,5 ч. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "fixed",
+      "notePl": "szczypta",
+      "noteUk": "дрібка"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 400,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 30,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "twarog"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Rozgnieć {i:twarog|twaróg} widelcem i wymieszaj z {i:eggs|jajkami}, {i:sugar|cukrem}, {i:vanilla_sugar|cukrem wanilinowym} i szczyptą {i:salt|soli} do uzyskania jednolitej masy.",
+      "textUk": "Розімніть {i:twarog|сир} виделкою й перемішайте з {i:eggs|яйцями}, {i:sugar|цукром}, {i:vanilla_sugar|ванільним цукром} і дрібкою {i:salt|солі} до однорідної маси."
+    },
+    {
+      "id": "s2",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "baking_soda"
+        }
+      ],
+      "textPl": "Wsyp {i:flour|mąkę} wymieszaną z {i:baking_soda|sodą oczyszczoną} i zagnieć miękkie, lekko lepkie ciasto.",
+      "textUk": "Всипте {i:flour|борошно}, змішане з {i:baking_soda|харчовою содою}, і замісіть м'яке, злегка липке тісто."
+    },
+    {
+      "id": "s3",
+      "action": "shape",
+      "uses": [],
+      "textPl": "Zwilżonymi dłońmi uformuj z ciasta niewielkie kulki wielkości orzecha włoskiego.",
+      "textUk": "Зволоженими долонями сформуйте з тіста невеликі кульки розміром із волоський горіх."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Smażenie pączków",
+        "labelUk": "Смаження пончиків"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} w garnku i smaż kulki partiami w głębokim tłuszczu, aż się równomiernie zarumienią. Wyjmij łyżką cedzakową na ręcznik papierowy.",
+      "textUk": "Розігрійте {i:oil|олію} у каструлі й смажте кульки партіями у фритюрі, доки вони рівномірно не підрум'яняться. Викладіть шумівкою на паперовий рушник.",
+      "cuePl": "kulki są równomiernie złociste",
+      "cueUk": "кульки рівномірно золотисті"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "powdered_sugar"
+        }
+      ],
+      "textPl": "Przed podaniem oprósz ciepłe pączki {i:powdered_sugar|cukrem pudrem}.",
+      "textUk": "Перед подачею присипте теплі пончики {i:powdered_sugar|цукровою пудрою}."
+    }
+  ]
+}

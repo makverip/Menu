@@ -1,0 +1,257 @@
+{
+  "id": "rec_hc_salatka_nicejska",
+  "schema": 2,
+  "titlePl": "Sałatka nicejska",
+  "titleUk": "Салат Нісуаз",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "french"
+  ],
+  "timeMinutes": 30,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 61,
+  "emoji": "🥗",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "tuna_canned",
+      "namePl": "Tuńczyk w puszce",
+      "nameUk": "Тунець консервований",
+      "quantity": 240,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "green_beans_fresh",
+      "namePl": "Fasolka szparagowa",
+      "nameUk": "Стручкова квасоля",
+      "quantity": 200,
+      "unitCode": "g",
+      "notePl": "świeża lub mrożona",
+      "noteUk": "свіжа або заморожена"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salad_mix",
+      "namePl": "Mix sałat lub sałata rzymska",
+      "nameUk": "Салатний мікс або ромен",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cherry_tomatoes",
+      "namePl": "Pomidorki koktajlowe",
+      "nameUk": "Помідори чері",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "olives",
+      "namePl": "Oliwki czarne",
+      "nameUk": "Чорні оливки",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula czerwona",
+      "nameUk": "Червона цибуля",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa z oliwek (lub olej)",
+      "nameUk": "Оливкова олія",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "dijon_mustard",
+      "namePl": "Musztarda Dijon",
+      "nameUk": "Діжонська гірчиця",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Obierz lub wyszoruj {i:potatoes|ziemniaki}, większe przekrój na pół, zalej {q:1200 ml} wody z {i:salt|solą} i ugotuj, a następnie odcedź i lekko ostudź.",
+      "textUk": "Очистіть або ретельно вимийте {i:potatoes|картоплю}, більші бульби розріжте навпіл, залийте {q:1200 ml} води з {i:salt|сіллю} та зваріть, після чого злийте воду й злегка остудіть.",
+      "cuePl": "widelec wchodzi w ziemniaka bez oporu",
+      "cueUk": "виделка входить у картоплину без зусиль"
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "W rondelku zalej {i:eggs|jajka} {q:800 ml} wody i ugotuj na twardo, a potem ostudź w zimnej wodzie i obierz.",
+      "textUk": "У сотейнику залийте {i:eggs|яйця} {q:800 ml} води та зваріть круто, а потім остудіть у холодній воді й очистіть."
+    },
+    {
+      "id": "s3",
+      "action": "blanch",
+      "heat": "medium",
+      "tools": [
+        "saucepan",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "green_beans_fresh"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Fasolka",
+        "labelUk": "Квасоля"
+      },
+      "textPl": "Odetnij końcówki {i:green_beans_fresh|fasolki szparagowej}, ugotuj we wrzątku ({q:1000 ml}), odcedź na sicie i przelej zimną wodą, aby zachowała zielony kolor.",
+      "textUk": "Відріжте кінчики {i:green_beans_fresh|стручкової квасолі}, зваріть в окропі ({q:1000 ml}), відкиньте на сито й облийте холодною водою, щоб вона зберегла зелений колір.",
+      "cuePl": "strąki są miękkie i lekko chrupiące",
+      "cueUk": "стручки м'які та злегка хрусткі"
+    },
+    {
+      "id": "s4",
+      "action": "whisk",
+      "tools": [
+        "cutting_board",
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "dijon_mustard"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "cherry_tomatoes"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Wymieszaj trzepaczką {i:oil|oliwę}, sok z {i:lemon|cytryny}, {i:dijon_mustard|musztardę Dijon}, {i:salt|sól} i {i:black_pepper|pieprz}. Przekrój {i:cherry_tomatoes|pomidorki koktajlowe} na pół, a {i:onion|czerwoną cebulę} pokrój w cienkie piórka.",
+      "textUk": "Розмішайте вінчиком {i:oil|оливкову олію}, сік {i:lemon|лимона}, {i:dijon_mustard|діжонську гірчицю}, {i:salt|сіль} і {i:black_pepper|перець}. Розріжте {i:cherry_tomatoes|помідори чері} навпіл, а {i:onion|червону цибулю} наріжте тонкими півкільцями."
+    },
+    {
+      "id": "s5",
+      "action": "assemble",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "salad_mix"
+        },
+        {
+          "key": "olives"
+        },
+        {
+          "key": "tuna_canned"
+        }
+      ],
+      "textPl": "Rozłóż {i:salad_mix|mix sałat} na półmisku, ułóż na nim cząstki ziemniaków, fasolkę, pomidorki, cebulę, odsączone {i:olives|oliwki}, kawałki odsączonego {i:tuna_canned|tuńczyka} oraz ćwiartki jajek i polej wszystko sosem.",
+      "textUk": "Розкладіть {i:salad_mix|салатний мікс} на великій тарілці, викладіть зверху часточки картоплі, квасолю, помідори, цибулю, відціджені {i:olives|оливки}, шматочки відцідженого {i:tuna_canned|тунця} та четвертинки яєць і полийте все соусом."
+    }
+  ]
+}

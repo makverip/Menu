@@ -1,0 +1,146 @@
+{
+  "id": "rec_it_spaghetti_aglio_olio",
+  "schema": 2,
+  "titlePl": "Spaghetti aglio olio",
+  "titleUk": "Спагеті альо е оліо",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "budget",
+    "no_oven"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 50,
+  "emoji": "🍝",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron spaghetti",
+      "nameUk": "Спагеті",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa z oliwek",
+      "nameUk": "Оливкова олія",
+      "quantity": 60,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 4,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "chili_pepper",
+      "namePl": "Papryczka chili",
+      "nameUk": "Перець чилі",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "pasta"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Spaghetti",
+        "labelUk": "Спагеті"
+      },
+      "cuePl": "makaron jest al dente",
+      "cueUk": "спагеті зварені al dente",
+      "textPl": "W osolonej {i:salt|solą} wrzącej wodzie ({q:1500 ml}) ugotuj {i:pasta|makaron} al dente i przed odcedzeniem zachowaj odrobinę wody z gotowania.",
+      "textUk": "У підсоленому {i:salt|сіллю} окропі ({q:1500 ml}) зваріть {i:pasta|спагеті} до стану al dente і залиште трохи води з варіння."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "chili_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Czosnek",
+        "labelUk": "Часник"
+      },
+      "cuePl": "czosnek jest lekko złoty i pachnie",
+      "cueUk": "часник злегка золотистий і ароматний",
+      "textPl": "Pokrój {i:garlic|czosnek} w cienkie plasterki, posiekaj {i:chili_pepper|chili} i powoli podsmaż je na {i:oil|oliwie}, uważając, żeby czosnek się nie przypalił.",
+      "textUk": "Наріжте {i:garlic|часник} тонкими пластинками, посічіть {i:chili_pepper|чилі} і повільно підсмажте в {i:oil|олії}, щоб часник не підгорів."
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Dorzuć odcedzony makaron na patelnię z odrobiną wody z gotowania, dokładnie wymieszaj, posyp posiekaną {i:herbs|pietruszką} i podawaj od razu.",
+      "textUk": "Перекладіть спагеті на сковороду з краплею води від варіння, ретельно перемішайте, посипте посіченою {i:herbs|петрушкою} і подавайте одразу."
+    }
+  ]
+}

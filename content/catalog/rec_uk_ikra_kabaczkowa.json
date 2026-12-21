@@ -1,0 +1,244 @@
+{
+  "id": "rec_uk_ikra_kabaczkowa",
+  "schema": 2,
+  "titlePl": "Kawior z cukinii",
+  "titleUk": "Кабачкова ікра",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "breakfast"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "make_ahead",
+    "budget",
+    "blender",
+    "no_oven"
+  ],
+  "timeMinutes": 120,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 6,
+  "seasonMonths": [
+    8,
+    9
+  ],
+  "popularity": 61,
+  "emoji": "🫙",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "zucchini",
+      "namePl": "Cukinia lub młody kabaczek",
+      "nameUk": "Кабачок або цукіні",
+      "quantity": 3,
+      "unitCode": "pcs",
+      "notePl": "około 900 g",
+      "noteUk": "близько 900 г"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "tomato_paste",
+      "namePl": "Koncentrat pomidorowy",
+      "nameUk": "Томатна паста",
+      "quantity": 70,
+      "unitCode": "g",
+      "notePl": "około 2 czubate łyżki",
+      "noteUk": "близько 2 ст. ложок з гіркою"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 4,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "apple_cider_vinegar",
+      "namePl": "Ocet jabłkowy",
+      "nameUk": "Яблучний оцет",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "około 1,5 łyżeczki",
+      "noteUk": "близько 1,5 ч. ложки"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "zucchini"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę} i pokrój w kostkę. Obierz {i:carrot|marchew} i zetrzyj na tarce o grubych oczkach. Umyj {i:zucchini|cukinię} i pokrój w średnią kostkę.",
+      "textUk": "Очистіть {i:onion|цибулю} та наріжте кубиками. Очистіть {i:carrot|моркву} й натріть на крупній тертці. Помийте {i:zucchini|кабачки} та наріжте середніми кубиками."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Podsmażanie warzyw",
+        "labelUk": "Пасерування овочів"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} w garnku z grubym dnem i podsmaż na średnim ogniu cebulę z marchewką, mieszając od czasu do czasu, aż zmiękną.",
+      "textUk": "Розігрійте {i:oil|олію} в каструлі з товстим дном і пасеруйте на середньому вогні цибулю з морквою, час від часу помішуючи, до м'якості.",
+      "cuePl": "cebula jest szklista, a marchewka miękka",
+      "cueUk": "цибуля прозора, а морква м'яка"
+    },
+    {
+      "id": "s3",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Duszenie cukinii",
+        "labelUk": "Тушкування кабачків"
+      },
+      "textPl": "Dorzuć do garnka pokrojoną cukinię, wymieszaj, przykryj i duś na małym ogniu we własnym soku do całkowitej miękkości warzyw.",
+      "textUk": "Додайте в каструлю нарізані кабачки, перемішайте, накрийте кришкою й тушкуйте на малому вогні у власному соку до повної м'якості овочів.",
+      "cuePl": "kawałki cukinii są zupełnie miękkie i łatwo się rozpadają",
+      "cueUk": "шматочки кабачків стають зовсім м'якими й легко розпадаються"
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "tomato_paste"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 480,
+        "labelPl": "Odparowanie z koncentratem",
+        "labelUk": "Уварювання з томатною пастою"
+      },
+      "textPl": "Dodaj {i:tomato_paste|koncentrat pomidorowy}, przeciśnięty przez praskę {i:garlic|czosnek}, {i:sugar|cukier}, {i:salt|sól} i {i:black_pepper|pieprz}. Gotuj bez przykrycia na małym ogniu, mieszając, aż nadmiar płynu odparuje.",
+      "textUk": "Додайте {i:tomato_paste|томатну пасту}, видавлений через прес {i:garlic|часник}, {i:sugar|цукор}, {i:salt|сіль} і {i:black_pepper|перець}. Варіть без кришки на малому вогні, помішуючи, доки не випарується зайва рідина."
+    },
+    {
+      "id": "s5",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "apple_cider_vinegar"
+        }
+      ],
+      "textPl": "Zdejmij garnek z ognia, wlej {i:apple_cider_vinegar|ocet jabłkowy} i zblenduj warzywa na gładki, puszysty krem.",
+      "textUk": "Зніміть каструлю з вогню, влийте {i:apple_cider_vinegar|яблучний оцет} і перебийте овочі блендером до гладкої однорідної маси.",
+      "cuePl": "ikra ma gładką, kremową konsystencję i pomarańczowy kolor",
+      "cueUk": "ікра має гладку кремову консистенцію й насичений жовтогарячий колір"
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "background": true,
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 7200,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Przełóż kawior do słoika lub miski, ostudź i schłódź w lodówce. Podawaj na zimno do świeżego chleba lub jako dodatek do obiadu.",
+      "textUk": "Перекладіть ікру в слоїк або миску, остудіть і охолодіть у холодильнику. Подавайте холодною зі свіжим хлібом або як додаток до основних страв."
+    }
+  ]
+}

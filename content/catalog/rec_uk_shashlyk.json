@@ -1,0 +1,222 @@
+{
+  "id": "rec_uk_shashlyk",
+  "schema": 2,
+  "titlePl": "Szaszłyk wieprzowy po ukraińsku",
+  "titleUk": "Шашлик",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "grill",
+    "grill_season",
+    "party",
+    "make_ahead"
+  ],
+  "timeMinutes": 300,
+  "activeMinutes": 45,
+  "difficulty": 2,
+  "baseServings": 6,
+  "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "popularity": 73,
+  "emoji": "🍢",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "pork_neck",
+      "namePl": "Karkówka wieprzowa",
+      "nameUk": "Свиняча шия",
+      "quantity": 1500,
+      "unitCode": "g",
+      "section": "marinade"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 4,
+      "unitCode": "pcs",
+      "section": "marinade"
+    },
+    {
+      "ingredientId": "spirit_vinegar",
+      "namePl": "Ocet spirytusowy 10%",
+      "nameUk": "Спиртовий оцет 10%",
+      "quantity": 30,
+      "unitCode": "ml",
+      "section": "marinade",
+      "notePl": "2 łyżki",
+      "noteUk": "2 столові ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 20,
+      "unitCode": "g",
+      "section": "marinade",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 3,
+      "unitCode": "g",
+      "section": "marinade",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "coriander_seed",
+      "namePl": "Kolendra mielona",
+      "nameUk": "Мелений коріандр",
+      "quantity": 3,
+      "unitCode": "g",
+      "section": "marinade",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "section": "marinade",
+      "scaling": "fixed",
+      "notePl": "3 liście",
+      "noteUk": "3 листки"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki lub koperek",
+      "nameUk": "Петрушка або кріп",
+      "quantity": 15,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "pork_neck"
+        }
+      ],
+      "textPl": "Pokrój {i:pork_neck|karkówkę} w kostkę o boku około 4 cm, a {i:onion|cebulę} w grube półplasterki.",
+      "textUk": "Наріжте {i:pork_neck|свинячу шию} кубиками зі стороною близько 4 см, а {i:onion|цибулю} — товстими півкільцями."
+    },
+    {
+      "id": "s2",
+      "action": "marinate",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "coriander_seed"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "spirit_vinegar"
+        }
+      ],
+      "timer": {
+        "minSec": 14400,
+        "maxSec": 43200,
+        "labelPl": "Marynata",
+        "labelUk": "Маринад"
+      },
+      "textPl": "W dużej misce wymieszaj mięso z cebulą, {i:salt|solą}, {i:black_pepper|pieprzem}, {i:coriander_seed|kolendrą} i pokruszonym {i:bay_leaf|liściem laurowym}, ugniatając cebulę, by puściła sok. Wlej {i:spirit_vinegar|ocet} rozcieńczony w {q:100 ml} wody, wymieszaj, przykryj i wstaw do lodówki.",
+      "textUk": "У великій мисці змішайте м'ясо з цибулею, {i:salt|сіллю}, {i:black_pepper|перцем}, {i:coriander_seed|коріандром} і покришеним {i:bay_leaf|лавровим листом}, м'яко зминаючи цибулю, щоб пустила сік. Влийте {i:spirit_vinegar|оцет}, розведений у {q:100 ml} води, перемішайте, накрийте й поставте в холодильник."
+    },
+    {
+      "id": "s3",
+      "action": "prep",
+      "uses": [],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 2100,
+        "labelPl": "Węgiel",
+        "labelUk": "Вугілля"
+      },
+      "textPl": "Rozpal węgiel drzewny w grillu i poczekaj, aż płomień zgaśnie, a węgle pokryją się szarym popiołem.",
+      "textUk": "Розпаліть деревне вугілля в мангалі й зачекайте, доки полум'я згасне, а вугілля вкриється сірим попелом.",
+      "cuePl": "węgle żarzą się bez płomienia",
+      "cueUk": "вугілля жевріє без полум'я"
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Nadziewaj mięso ciasno na szpikulce, przekładając kawałki cebulą z marynaty.",
+      "textUk": "Щільно нанизуйте м'ясо на шампури, перекладаючи шматки цибулею з маринаду."
+    },
+    {
+      "id": "s5",
+      "action": "grill",
+      "after": [
+        "s3",
+        "s4"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Szaszłyk",
+        "labelUk": "Шашлик"
+      },
+      "textPl": "Piecz szaszłyki nad żarem, obracając je co kilka minut, aż mięso się zrumieni i będzie upieczone w środku.",
+      "textUk": "Смажте шашлик над жаром, перевертаючи шампури кожні кілька хвилин, доки м'ясо не підрум'яниться й не просмажиться всередині.",
+      "cuePl": "po nacięciu sok jest przejrzysty, bez różowego koloru",
+      "cueUk": "на надрізі сік прозорий, без рожевого кольору"
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Zdejmij mięso ze szpikulców, posyp posiekaną {i:herbs|zieleniną} i podawaj z warzywami i pieczywem.",
+      "textUk": "Зніміть м'ясо з шампурів, посипте нарізаною {i:herbs|зеленню} й подавайте з овочами та хлібом."
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Mięso marynuje się co najmniej 4 godziny, najlepiej całą noc: zamarynuj je wieczorem dzień wcześniej.",
+      "textUk": "М'ясо маринується щонайменше 4 години, найкраще всю ніч: замаринуйте його ввечері напередодні.",
+      "minutesBefore": 720
+    }
+  ]
+}

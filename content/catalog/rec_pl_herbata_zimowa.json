@@ -1,0 +1,152 @@
+{
+  "id": "rec_pl_herbata_zimowa",
+  "schema": 2,
+  "titlePl": "Herbata zimowa",
+  "titleUk": "Зимовий чай",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "no_oven"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 2,
+  "seasonMonths": [
+    11,
+    12,
+    1,
+    2
+  ],
+  "popularity": 51,
+  "emoji": "🫖",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "tea",
+      "namePl": "Herbata czarna",
+      "nameUk": "Чорний чай",
+      "quantity": 0.05,
+      "unitCode": "pack",
+      "notePl": "2 torebki",
+      "noteUk": "2 пакетики"
+    },
+    {
+      "ingredientId": "orange",
+      "namePl": "Pomarańcza",
+      "nameUk": "Апельсин",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "1 laska",
+      "noteUk": "1 паличка"
+    },
+    {
+      "ingredientId": "cloves_spice",
+      "namePl": "Goździki",
+      "nameUk": "Гвоздика",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "4 sztuki",
+      "noteUk": "4 шт."
+    },
+    {
+      "ingredientId": "raspberry_jam",
+      "namePl": "Dżem malinowy",
+      "nameUk": "Малиновий джем",
+      "quantity": 40,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ложки"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "simmer",
+      "tools": [
+        "saucepan",
+        "cutting_board"
+      ],
+      "heat": "low",
+      "uses": [
+        {
+          "key": "cinnamon"
+        },
+        {
+          "key": "cloves_spice"
+        },
+        {
+          "key": "orange"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Przyprawy",
+        "labelUk": "Прянощі"
+      },
+      "textPl": "Zagotuj w rondelku {q:500 ml} wody z {i:cinnamon|cynamonem}, {i:cloves_spice|goździkami} i plasterkami {i:orange|pomarańczy}, potem gotuj pod przykryciem.",
+      "textUk": "Доведіть до кипіння в ковшику {q:500 ml} води з {i:cinnamon|корицею}, {i:cloves_spice|гвоздикою} та скибочками {i:orange|апельсина}, потім варіть під кришкою.",
+      "cuePl": "woda pachnie cynamonem i pomarańczą",
+      "cueUk": "вода пахне корицею й апельсином"
+    },
+    {
+      "id": "s2",
+      "action": "soak",
+      "tools": [
+        "saucepan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "tea"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Herbata",
+        "labelUk": "Чай"
+      },
+      "textPl": "Zdejmij rondelek z ognia, wrzuć {i:tea|herbatę} i zaparzaj.",
+      "textUk": "Зніміть ковшик з вогню, покладіть {i:tea|чай} і заварюйте.",
+      "cuePl": "napar jest bursztynowy",
+      "cueUk": "настій бурштинового кольору"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "tools": [
+        "sieve"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "raspberry_jam"
+        }
+      ],
+      "textPl": "Wyjmij torebki, rozpuść w naparze {i:raspberry_jam|dżem malinowy} i rozlej przez sitko do kubków.",
+      "textUk": "Вийміть пакетики, розчиніть у настої {i:raspberry_jam|малиновий джем} і розлийте через сито по чашках."
+    }
+  ]
+}

@@ -1,0 +1,158 @@
+{
+  "id": "rec_hc_salatka_waldorf",
+  "schema": 2,
+  "titlePl": "Sałatka Waldorf",
+  "titleUk": "Салат Вальдорф",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "no_cook",
+    "quick",
+    "american"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 3,
+  "popularity": 57,
+  "emoji": "🍎",
+  "ingredients": [
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłka",
+      "nameUk": "Яблука",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "celery_stalk",
+      "namePl": "Seler naciowy",
+      "nameUk": "Селера стеблова",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "grapes",
+      "namePl": "Winogrona",
+      "nameUk": "Виноград",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 60,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ложки"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Йогурт натуральний",
+      "quantity": 60,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "apples"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "celery_stalk"
+        },
+        {
+          "key": "grapes"
+        },
+        {
+          "key": "walnuts"
+        }
+      ],
+      "textPl": "Pokrój {i:apples|jabłka} w kostkę razem ze skórką i od razu skrop sokiem z {i:lemon|cytryny}, żeby nie ściemniały. Dodaj cienko pokrojony {i:celery_stalk|seler naciowy}, przekrojone na pół {i:grapes|winogrona} i grubo posiekane {i:walnuts|orzechy}.",
+      "textUk": "Наріжте {i:apples|яблука} кубиками разом зі шкіркою та одразу збризніть соком {i:lemon|лимона}, щоб не потемніли. Додайте тонко нарізану {i:celery_stalk|стеблову селеру}, розрізаний навпіл {i:grapes|виноград} і грубо посічені {i:walnuts|волоські горіхи}."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "W osobnej miseczce wymieszaj {i:mayo|majonez} z {i:yogurt|jogurtem}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "В окремій мисці змішайте {i:mayo|майонез} з {i:yogurt|йогуртом}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Dodaj sos do jabłek i selera, delikatnie wymieszaj i od razu podaj.",
+      "textUk": "Додайте соус до яблук і селери, обережно перемішайте й одразу подайте."
+    }
+  ],
+  "imageUrl": ""
+}

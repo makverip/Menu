@@ -1,0 +1,118 @@
+{
+  "id": "rec_pl_kogel_mogel",
+  "schema": 2,
+  "titlePl": "Kogel-mogel",
+  "titleUk": "Гоголь-моголь",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "no_cook",
+    "few_ingredients"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 37,
+  "emoji": "🥚",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Bardzo świeże jajka",
+      "nameUk": "Дуже свіжі яйця",
+      "quantity": 4,
+      "unitCode": "pcs",
+      "notePl": "same żółtka",
+      "noteUk": "лише жовтки"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 50,
+      "unitCode": "g",
+      "notePl": "4 czubate łyżeczki",
+      "noteUk": "4 ч. ложки з гіркою"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 4,
+      "unitCode": "g",
+      "notePl": "0,5 łyżeczki",
+      "noteUk": "0,5 ч. ложки"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Umyj bardzo świeże {i:eggs|jajka}, przelej skorupki wrzątkiem, a następnie starannie oddziel żółtka od białek i przełóż żółtka do wysokiej miski lub kubka.",
+      "textUk": "Помийте дуже свіжі {i:eggs|яйця}, ошпарте шкаралупу окропом, після чого ретельно відокремте жовтки від білків і викладіть жовтки у глибоку миску чи чашку.",
+      "cuePl": "skorupki są sparzone, a w naczyniu znajdują się same żółtka",
+      "cueUk": "шкаралупа ошпарена, а в посудині лише жовтки без білка"
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Ucieranie żółtek",
+        "labelUk": "Збивання жовтків"
+      },
+      "textPl": "Wsyp {i:sugar|cukier} oraz {i:vanilla_sugar|cukier wanilinowy} i ucieraj mikserem na wysokich obrotach, aż masa podwoi objętość, zbieleje i zgęstnieje.",
+      "textUk": "Всипте {i:sugar|цукор} та {i:vanilla_sugar|ванільний цукор} і збивайте міксером на високих обертах, доки маса не збільшиться вдвічі, не побіліє й не загусне.",
+      "cuePl": "krem jest bardzo jasny, gęsty i puszysty, a kryształki cukru prawie się rozpuściły",
+      "cueUk": "маса дуже світла, густа й пухка, а кристалики цукру майже розчинилися"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "cocoa"
+        }
+      ],
+      "textPl": "Podawaj od razu w kubeczkach lub pucharkach; dla wersji czekoladowej przesiej do masy {i:cocoa|kakao} i krótko wymieszaj.",
+      "textUk": "Подавайте одразу в чашках або креманках; для шоколадного варіанта просійте в масу {i:cocoa|какао} й коротко перемішайте."
+    }
+  ]
+}

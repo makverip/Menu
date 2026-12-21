@@ -1,0 +1,174 @@
+{
+  "id": "rec_hc_pieguski",
+  "schema": 2,
+  "titlePl": "Pieguski",
+  "titleUk": "Печиво з шоколадними краплями",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "kids",
+    "quick",
+    "american"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 8,
+  "yieldMode": "pieces",
+  "yieldCount": 16,
+  "popularity": 74,
+  "emoji": "🍪",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło miękkie",
+      "nameUk": "М'яке вершкове масло",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "brown_sugar",
+      "namePl": "Cukier brązowy",
+      "nameUk": "Коричневий цукор",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 180,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "baking_soda",
+      "namePl": "Soda oczyszczona",
+      "nameUk": "Харчова сода",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "pół łyżeczki",
+      "noteUk": "пів чайної ложки"
+    },
+    {
+      "ingredientId": "dark_chocolate",
+      "namePl": "Czekolada gorzka",
+      "nameUk": "Чорний шоколад",
+      "quantity": 100,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "dark_chocolate"
+        }
+      ],
+      "textPl": "Posiekaj grubo {i:dark_chocolate|czekoladę gorzką} na małe kawałki.",
+      "textUk": "Крупно посічіть {i:dark_chocolate|чорний шоколад} на невеликі шматочки."
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "brown_sugar"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Utrzyj miękkie {i:butter|masło} z {i:brown_sugar|cukrem brązowym} i {i:sugar|cukrem białym}, następnie wbij {i:eggs|jajko} i krótko wymieszaj.",
+      "textUk": "Збийте м'яке {i:butter|масло} з {i:brown_sugar|коричневим цукром} і {i:sugar|білим цукром}, потім вбийте {i:eggs|яйце} та коротко перемішайте."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "baking_soda"
+        }
+      ],
+      "textPl": "Wsyp {i:flour|mąkę} wymieszaną z {i:baking_soda|sodą}, połącz składniki, a na koniec wmieszaj posiekaną czekoladę.",
+      "textUk": "Всипте {i:flour|борошно}, змішане з {i:baking_soda|содою}, перемішайте й наприкінці вмішайте посічений шоколад."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Pieguski",
+        "labelUk": "Печиво"
+      },
+      "textPl": "Nakładaj łyżką kulki ciasta na blachę wyłożoną papierem do pieczenia, zostawiając odstępy, i piecz w nagrzanym piekarniku.",
+      "textUk": "Викладайте ложкою кульки тіста на деко, вистелене пергаментом, залишаючи відступи, і випікайте в розігрітій духовці.",
+      "cuePl": "brzegi są lekko złociste, a środek miękki",
+      "cueUk": "краї злегка золотисті, а середина м'яка"
+    },
+    {
+      "id": "s5",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zostaw ciasteczka na blasze do lekkiego przestudzenia, aż stwardnieją.",
+      "textUk": "Залиште печиво на деці трохи охолонути, доки воно не стане щільнішим."
+    }
+  ]
+}

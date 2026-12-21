@@ -1,0 +1,92 @@
+{
+  "id": "rec_hc_kawa_mrozona",
+  "schema": 2,
+  "titlePl": "Kawa mrożona",
+  "titleUk": "Айс-кава",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "no_cook",
+    "no_oven"
+  ],
+  "timeMinutes": 5,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 2,
+  "seasonMonths": [
+    6,
+    7,
+    8
+  ],
+  "popularity": 68,
+  "emoji": "🧊",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "coffee",
+      "namePl": "Kawa rozpuszczalna",
+      "nameUk": "Розчинна кава",
+      "quantity": 6,
+      "unitCode": "g",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 300,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 20,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "optional": true,
+      "notePl": "4 łyżeczki",
+      "noteUk": "4 ч. ложки"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "coffee"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "textPl": "Zalej {i:coffee|kawę} {q:100 ml} gorącej wody z czajnika, dodaj {i:sugar|cukier} i mieszaj, aż się rozpuszczą.",
+      "textUk": "Залийте {i:coffee|каву} {q:100 ml} гарячої води з чайника, додайте {i:sugar|цукор} і розмішуйте, поки не розчиняться."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        }
+      ],
+      "textPl": "Napełnij dwie wysokie szklanki kostkami lodu, wlej przygotowaną kawę i {i:milk|mleko} i zamieszaj.",
+      "textUk": "Наповніть дві високі склянки кубиками льоду, влийте приготовану каву й {i:milk|молоко} та перемішайте."
+    }
+  ]
+}

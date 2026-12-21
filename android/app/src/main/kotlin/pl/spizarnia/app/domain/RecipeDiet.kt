@@ -58,6 +58,9 @@ object RecipeDiet {
       potato_starch cornstarch rice_cakes
       sun_dried_tomatoes capers pickled_jalapenos marinated_mushrooms pickled_bell_pepper canned_green_peas
       hummus peanut_butter strawberry_jam raspberry_jam plum_butter maple_syrup
+      asparagus_vegetable celery_stalk currants_fruit eggplant_vegetable fresh_cilantro
+      frozen_stir_fry_vegetables peach pineapple pomegranate_fruit sour_cherries
+      tea tortilla_chips water watermelon
       apple_cider_vinegar balsamic_vinegar spirit_vinegar rice_vinegar
       coconut_oil sesame_oil linseed_oil baking_soda dry_yeast fresh_yeast vanilla_sugar powdered_sugar
       brown_sugar cane_sugar sweetener_erythritol agar_agar citric_acid poppy_seeds coconut_flakes almonds
@@ -190,6 +193,15 @@ object RecipeDiet {
     put(flags(DietFlag.GLUTEN, DietFlag.EGG), "lady_fingers")
     // Granola: oats (never gluten-free), usually honey, sometimes a yoghurt or milk-chocolate coating.
     put(flags(DietFlag.GLUTEN, DietFlag.DAIRY, DietFlag.ANIMAL_OTHER), "granola")
+
+    // --- Products the second recipe wave brought in ---
+    put(NONE, "rhubarb kohlrabi arugula cranberries cranberry_sauce")
+    // Fruit jelly powder sets with pork gelatin, which counts as meat here.
+    put(MEAT, "salo lard jelly_powder")
+    put(FISH, "sprats_in_oil red_caviar")
+    put(GLUTEN, "lavash wheat_grain")
+    // Tortellini: egg pasta with a meat or a cheese filling, so never a vegetarian claim.
+    put(flags(DietFlag.GLUTEN, DietFlag.EGG, DietFlag.DAIRY, DietFlag.UNSURE), "tortellini")
 
     // --- Composition varies: never claim anything ---
     // curry paste: Thai pastes often hold shrimp paste; bbq sauce: some contain Worcestershire (anchovies).

@@ -1,0 +1,203 @@
+{
+  "id": "rec_hc_granola",
+  "schema": 2,
+  "titlePl": "Granola domowa",
+  "titleUk": "Домашня гранола",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "make_ahead"
+  ],
+  "timeMinutes": 45,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 8,
+  "popularity": 64,
+  "emoji": "🥣",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "oatmeal",
+      "namePl": "Płatki owsiane górskie",
+      "nameUk": "Вівсяні пластівці",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pumpkin_seeds",
+      "namePl": "Pestki dyni",
+      "nameUk": "Насіння гарбуза",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 3,
+      "unitCode": "tbsp",
+      "notePl": "rzepakowy lub roztopiony kokosowy",
+      "noteUk": "рапсова або розтоплена кокосова"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "szczypta",
+      "noteUk": "дрібка"
+    },
+    {
+      "ingredientId": "dried_cranberries",
+      "namePl": "Żurawina suszona",
+      "nameUk": "Сушена журавлина",
+      "quantity": 60,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "walnuts"
+        },
+        {
+          "key": "oatmeal"
+        },
+        {
+          "key": "pumpkin_seeds"
+        },
+        {
+          "key": "cinnamon"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Posiekaj grubo {i:walnuts|orzechy włoskie} i wymieszaj je w dużej misce z {i:oatmeal|płatkami owsianymi}, {i:pumpkin_seeds|pestkami dyni}, {i:cinnamon|cynamonem} oraz {i:salt|solą}.",
+      "textUk": "Посічіть {i:walnuts|волоські горіхи} великими шматочками й змішайте у великій мисці з {i:oatmeal|вівсяними пластівцями}, {i:pumpkin_seeds|насінням гарбуза}, {i:cinnamon|корицею} та {i:salt|сіллю}."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "honey"
+        }
+      ],
+      "textPl": "Wlej {i:oil|olej} i płynny {i:honey|miód}, po czym dokładnie wymieszaj, aż wszystkie płatki i orzechy będą równomiernie oblepione.",
+      "textUk": "Влийте {i:oil|олію} та рідкий {i:honey|мед} і ретельно перемішайте, щоб усі пластівці й горіхи були рівномірно вкриті."
+    },
+    {
+      "id": "s3",
+      "action": "spread",
+      "tools": [
+        "baking_tray"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Rozprowadź mieszankę cienką, równą warstwą na blasze wyłożonej papierem do pieczenia i lekko dociśnij szpatułką, żeby powstały chrupiące grudki.",
+      "textUk": "Розподіліть суміш тонким рівним шаром на деці з пергаментом і злегка притисніть лопаткою, щоб утворилися хрусткі грудочки."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "oven": {
+        "celsius": 160,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "after": [
+        "s3"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Pieczenie granoli",
+        "labelUk": "Запікання граноли"
+      },
+      "cuePl": "płatki i orzechy są złociste i intensywnie pachną miodem",
+      "cueUk": "пластівці й горіхи золотисті та пахнуть медом",
+      "textPl": "Piecz w nagrzanym piekarniku, w połowie czasu delikatnie przemieszaj płatki od brzegów do środka blachy.",
+      "textUk": "Запікайте в розігрітій духовці, посередині часу обережно перемішайте пластівці від країв до середини дека."
+    },
+    {
+      "id": "s5",
+      "action": "cool",
+      "tools": [
+        "baking_tray"
+      ],
+      "after": [
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "dried_cranberries"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "cuePl": "granola jest całkiem zimna, sucha i chrupiąca",
+      "cueUk": "гранола повністю холодна, суха й хрустка",
+      "textPl": "Wyjmij blachę z piekarnika, posyp gorącą granolę {i:dried_cranberries|suszoną żurawiną} i zostaw do całkowitego wystygnięcia, a potem połam na kawałki i przesyp do słoika.",
+      "textUk": "Вийміть деко з духовки, посипте гарячу гранолу {i:dried_cranberries|сушеною журавлиною} і залиште повністю охолонути, а потім поламайте на грудочки й пересипте в слоїк."
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "id": "rec_pl_jablka_w_ciescie",
+  "schema": 2,
+  "titlePl": "Jabłka w cieście",
+  "titleUk": "Яблука в клярі",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "kids",
+    "budget",
+    "no_oven"
+  ],
+  "seasonMonths": [
+    9,
+    10
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 64,
+  "emoji": "🍎",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłka",
+      "nameUk": "Яблука",
+      "quantity": 3,
+      "unitCode": "pcs",
+      "notePl": "duże, lekko kwaskowate",
+      "noteUk": "великі, злегка кислуваті"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 150,
+      "unitCode": "g",
+      "notePl": "około 1 szklanka",
+      "noteUk": "близько 1 склянки (250 мл)"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 160,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 20,
+      "unitCode": "g",
+      "notePl": "1,5 łyżki",
+      "noteUk": "1,5 ст. ложки"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "notePl": "1 opakowanie",
+      "noteUk": "1 пакетик"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач тіста",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "0,5 łyżeczki",
+      "noteUk": "0,5 ч. ложки"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 50,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 20,
+      "unitCode": "g",
+      "section": "serve"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 2,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true,
+      "notePl": "0,5 łyżeczki",
+      "noteUk": "0,5 ч. ложки"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "baking_powder"
+        }
+      ],
+      "textPl": "Wymieszaj trzepaczką w misce {i:eggs|jajko} z {i:milk|mlekiem}, {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym}, a następnie wsyp {i:flour|mąkę} z {i:baking_powder|proszkiem do pieczenia} i połącz na gęste, gładkie ciasto.",
+      "textUk": "Розмішайте вінчиком у мисці {i:eggs|яйце} з {i:milk|молоком}, {i:sugar|цукром} та {i:vanilla_sugar|ванільним цукром}, після чого всипте {i:flour|борошно} з {i:baking_powder|розпушувачем} і з'єднайте в густе гладке тісто.",
+      "cuePl": "ciasto jest wyraźnie gęstsze niż naleśnikowe",
+      "cueUk": "тісто помітно густіше за млинцеве"
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "apples"
+        }
+      ],
+      "textPl": "Obierz {i:apples|jabłka}, wytnij ze środka gniazda nasienne i pokrój owoce w poprzek na krążki o grubości około 1 cm.",
+      "textUk": "Очистіть {i:apples|яблука}, виріжте з середини серцевини й наріжте плоди впоперек кільцями завтовшки близько 1 см."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 720,
+        "labelPl": "Smażenie jabłek",
+        "labelUk": "Смаження яблук"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni. Zanurzaj krążki jabłek w cieście i smaż partiami na średnim ogniu z obu stron na złoty kolor, po czym wyjmij na ręcznik papierowy.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді. Занурюйте яблучні кільця в тісто й смажте партіями на середньому вогні з обох боків до золотистого кольору, після чого викладіть на паперовий рушник.",
+      "cuePl": "ciasto jest puszyste i złociste, a jabłko w środku miękkie",
+      "cueUk": "тісто пухке й золотисте, а яблуко всередині м'яке"
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "powdered_sugar"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "textPl": "Podawaj ciepłe krążki oprószone {i:powdered_sugar|cukrem pudrem} i {i:cinnamon|cynamonem}.",
+      "textUk": "Подавайте теплі яблучні кільця, присипавши {i:powdered_sugar|цукровою пудрою} та {i:cinnamon|корицею}."
+    }
+  ]
+}

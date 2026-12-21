@@ -1,0 +1,124 @@
+{
+  "id": "rec_hc_rafaello_domowe",
+  "schema": 2,
+  "titlePl": "Rafaello domowe",
+  "titleUk": "Домашні рафаело",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "no_oven",
+    "party",
+    "make_ahead",
+    "kids"
+  ],
+  "timeMinutes": 75,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 6,
+  "yieldMode": "pieces",
+  "yieldCount": 18,
+  "popularity": 69,
+  "emoji": "🥥",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "condensed_milk",
+      "namePl": "Mleko skondensowane słodzone",
+      "nameUk": "Згущене молоко солодке",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 40,
+      "unitCode": "g",
+      "notePl": "miękkie lub roztopione",
+      "noteUk": "м'яке або розтоплене"
+    },
+    {
+      "ingredientId": "coconut_flakes",
+      "namePl": "Wiórki kokosowe",
+      "nameUk": "Кокосова стружка",
+      "quantity": 200,
+      "unitCode": "g",
+      "notePl": "1 opakowanie",
+      "noteUk": "1 пачка"
+    },
+    {
+      "ingredientId": "almonds",
+      "namePl": "Migdały całe",
+      "nameUk": "Цілий мигдаль",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "najlepiej blanszowane bez skórki",
+      "noteUk": "бажано очищений від шкірки"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "condensed_milk"
+        },
+        {
+          "key": "coconut_flakes",
+          "part": 0.8
+        }
+      ],
+      "textPl": "Wymieszaj dokładnie w misce miękkie lub roztopione {i:butter|masło} z {i:condensed_milk|mlekiem skondensowanym}, a następnie wsyp {i:coconut_flakes|wiórki kokosowe} i połącz na gęstą masę.",
+      "textUk": "Ретельно змішайте в мисці м'яке або розтоплене {i:butter|вершкове масло} зі {i:condensed_milk|згущеним молоком}, потім всипте {i:coconut_flakes|кокосову стружку} і перемішайте до густої маси.",
+      "cuePl": "wszystkie wiórki są równomiernie zwilżone słodką masą",
+      "cueUk": "уся стружка рівномірно просочена солодкою масою"
+    },
+    {
+      "id": "s2",
+      "action": "cool",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2700,
+        "maxSec": 3600,
+        "labelPl": "Chłodzenie masy",
+        "labelUk": "Охолодження маси"
+      },
+      "textPl": "Przykryj miskę i wstaw do lodówki, żeby wiórki napęczniały, a masa zgęstniała.",
+      "textUk": "Накрийте миску й поставте в холодильник, щоб стружка набрякла, а маса ущільнилася.",
+      "cuePl": "masa jest chłodna, zwarta i daje się łatwo formować",
+      "cueUk": "маса холодна, щільна й легко ліпиться"
+    },
+    {
+      "id": "s3",
+      "action": "shape",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "almonds"
+        },
+        {
+          "key": "coconut_flakes",
+          "part": 0.2
+        }
+      ],
+      "textPl": "Nabieraj porcje schłodzonej masy, wciskaj do środka po jednym ziarnie z {i:almonds|migdałów}, formuj w dłoniach równe kulki i obtaczaj w pozostałych {i:coconut_flakes|wiórkach kokosowych}.",
+      "textUk": "Набирайте порції охолодженої маси, вкладайте всередину по одному горішку з {i:almonds|мигдалю}, формуйте долонями рівні кульки й обвалюйте в решті {i:coconut_flakes|кокосової стружки}."
+    }
+  ]
+}

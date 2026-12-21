@@ -1,0 +1,154 @@
+{
+  "id": "rec_uk_okroshka",
+  "schema": 2,
+  "titlePl": "Okroszka",
+  "titleUk": "Окрошка",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": ["lunch", "dinner"],
+  "cuisineId": "ukrainian",
+  "tags": ["no_oven", "quick", "make_ahead"],
+  "timeMinutes": 55,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [5, 6, 7, 8],
+  "popularity": 61,
+  "emoji": "🥣",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "kefir",
+      "namePl": "Kefir",
+      "nameUk": "Кефір",
+      "quantity": 750,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórki świeże",
+      "nameUk": "Свіжі огірки",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "radish",
+      "namePl": "Rzodkiewka",
+      "nameUk": "Редиска",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pork_ham_cooked",
+      "namePl": "Szynka gotowana lub kiełbasa",
+      "nameUk": "Варена шинка або ковбаса",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "spring_onion",
+      "namePl": "Szczypiorek (dymka)",
+      "nameUk": "Зелена цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": ["pot"],
+      "uses": [
+        { "key": "potatoes" },
+        { "key": "eggs" }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Ugotuj {i:potatoes|ziemniaki} w mundurkach do miękkości, a osobno ugotuj {i:eggs|jajka} na twardo. Ostudź oba składniki i obierz.",
+      "textUk": "Зваріть {i:potatoes|картоплю} в мундирі до м'якості, а окремо зваріть {i:eggs|яйця} круто. Остудіть обидва інгредієнти й очистіть.",
+      "cuePl": "ziemniaki są miękkie, a jajka ostudzone",
+      "cueUk": "картопля м'яка, а яйця охолоджені"
+    },
+    {
+      "id": "s2",
+      "action": "dice",
+      "tools": ["cutting_board", "bowl"],
+      "uses": [
+        { "key": "cucumber" },
+        { "key": "radish" },
+        { "key": "pork_ham_cooked" },
+        { "key": "spring_onion" },
+        { "key": "herbs" }
+      ],
+      "textPl": "Pokrój ziemniaki, jajka, {i:cucumber|ogórki}, {i:radish|rzodkiewkę} i {i:pork_ham_cooked|szynkę} w drobną kostkę. Posiekaj {i:spring_onion|szczypiorek} i {i:herbs|koperek}, przełóż wszystko do dużej miski.",
+      "textUk": "Наріжте картоплю, яйця, {i:cucumber|огірки}, {i:radish|редиску} та {i:pork_ham_cooked|шинку} дрібними кубиками. Посічіть {i:spring_onion|зелену цибулю} і {i:herbs|кріп}, перекладіть усе у велику миску."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": ["bowl"],
+      "uses": [
+        { "key": "kefir" },
+        { "key": "salt" },
+        { "key": "black_pepper" }
+      ],
+      "textPl": "Zalej składniki schłodzonym {i:kefir|kefirem} i {q:250 ml} zimnej wody, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}, dokładnie wymieszaj.",
+      "textUk": "Залийте інгредієнти охолодженим {i:kefir|кефіром} і {q:250 ml} холодної води, приправте {i:salt|сіллю} та {i:black_pepper|перцем}, ретельно перемішайте."
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wstaw okroszkę do lodówki, żeby dobrze się schłodziła i smaki się połączyły. Podawaj na zimno.",
+      "textUk": "Поставте окрошку в холодильник, щоб вона добре охолола й смаки поєдналися. Подавайте холодною."
+    }
+  ]
+}

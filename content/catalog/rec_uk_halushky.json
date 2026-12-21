@@ -1,0 +1,217 @@
+{
+  "id": "rec_uk_halushky",
+  "schema": 2,
+  "titlePl": "Haluszki",
+  "titleUk": "Галушки",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "budget",
+    "few_ingredients",
+    "no_oven"
+  ],
+  "timeMinutes": 65,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 69,
+  "emoji": "🥟",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 400,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do ciasta",
+      "nameUk": "Сіль для тіста",
+      "quantity": 4,
+      "unitCode": "g",
+      "key": "salt_dough",
+      "section": "dough",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do wody",
+      "nameUk": "Сіль для води",
+      "quantity": 15,
+      "unitCode": "g",
+      "key": "salt_water",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "salo",
+      "namePl": "Słonina",
+      "nameUk": "Сало",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "salt_dough"
+        }
+      ],
+      "textPl": "Wymieszaj {i:flour|mąkę} z {i:salt_dough|solą}, wbij {i:eggs|jajka}, wlej {q:180 ml} wody i zagnieć miękkie, gładkie ciasto.",
+      "textUk": "Змішайте {i:flour|борошно} з {i:salt_dough|сіллю}, вбийте {i:eggs|яйця}, влийте {q:180 ml} води й замісіть м'яке гладке тісто."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Ciasto",
+        "labelUk": "Тісто"
+      },
+      "textPl": "Przykryj ciasto i odstaw, żeby odpoczęło.",
+      "textUk": "Накрийте тісто й залиште відпочити."
+    },
+    {
+      "id": "s3",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "salo"
+        }
+      ],
+      "textPl": "Pokrój {i:salo|słoninę} w drobną kostkę, a {i:onion|cebulę} w półplasterki.",
+      "textUk": "Наріжте {i:salo|сало} дрібними кубиками, а {i:onion|цибулю} — півкільцями."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1080,
+        "labelPl": "Skwarki",
+        "labelUk": "Шкварки"
+      },
+      "textPl": "Wytop słoninę na patelni, aż zostaną chrupiące skwarki, potem dodaj cebulę i smaż, aż się zezłoci.",
+      "textUk": "Витопіть сало на сковороді до хрустких шкварок, потім додайте цибулю й смажте до золотистого кольору.",
+      "cuePl": "skwarki są chrupiące, cebula złota",
+      "cueUk": "шкварки хрусткі, цибуля золотиста"
+    },
+    {
+      "id": "s5",
+      "action": "shape",
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Rozwałkuj ciasto na grubość około 1 cm i pokrój w paski, a paski w kwadraty.",
+      "textUk": "Розкачайте тісто завтовшки близько 1 см, наріжте смужками, а смужки — квадратиками."
+    },
+    {
+      "id": "s6",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "salt_water"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Haluszki",
+        "labelUk": "Галушки"
+      },
+      "textPl": "Zagotuj {q:3000 ml} wody z {i:salt_water|solą}, wrzucaj haluszki partiami i gotuj od wypłynięcia.",
+      "textUk": "Закип'ятіть {q:3000 ml} води з {i:salt_water|сіллю}, кидайте галушки порціями й варіть від моменту, коли спливуть.",
+      "cuePl": "haluszki są miękkie w środku",
+      "cueUk": "галушки м'які всередині"
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "after": [
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Odcedź haluszki, wymieszaj ze skwarkami i cebulą i podawaj ze {i:sour_cream|śmietaną} i posiekanym {i:herbs|koperkiem}.",
+      "textUk": "Відцідіть галушки, змішайте зі шкварками й цибулею та подавайте зі {i:sour_cream|сметаною} й нарізаним {i:herbs|кропом}."
+    }
+  ]
+}

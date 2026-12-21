@@ -1,0 +1,141 @@
+{
+  "id": "rec_hc_majonez_domowy",
+  "schema": 2,
+  "titlePl": "Majonez domowy",
+  "titleUk": "Домашній майонез",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "blender",
+    "quick",
+    "few_ingredients",
+    "no_cook"
+  ],
+  "timeMinutes": 5,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 6,
+  "popularity": 76,
+  "emoji": "🥣",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko (bardzo świeże)",
+      "nameUk": "Яйце (дуже свіже)",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "notePl": "w temperaturze pokojowej",
+      "noteUk": "кімнатної температури"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej rzepakowy lub słonecznikowy",
+      "nameUk": "Ріпакова або соняшникова олія",
+      "quantity": 200,
+      "unitCode": "ml",
+      "notePl": "w temperaturze pokojowej",
+      "noteUk": "кімнатної температури"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda (delikatesowa lub Dijon)",
+      "nameUk": "Гірчиця (делікатесна або діжонська)",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "notePl": "około 1 łyżki soku",
+      "noteUk": "близько 1 ст. ложки соку"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "pół łyżeczki",
+      "noteUk": "пів ч. ложки"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 3,
+      "unitCode": "g",
+      "optional": true,
+      "scaling": "to_taste",
+      "notePl": "pół łyżeczki",
+      "noteUk": "пів ч. ложки"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Do wysokiego, wąskiego naczynia do blendowania wbij bardzo świeże {i:eggs|jajko} (tak, by żółtko zostało całe), dodaj {i:mustard|musztardę}, wyciśnięty sok z {i:lemon|cytryny}, {i:salt|sól} oraz {i:sugar|cukier}, a na wierzch wlej {i:oil|olej}.",
+      "textUk": "У високу вузьку склянку для блендера вбийте дуже свіже {i:eggs|яйце} (так, щоб жовток залишився цілим), додайте {i:mustard|гірчицю}, вичавлений сік з {i:lemon|лимона}, {i:salt|сіль} і {i:sugar|цукор}, а зверху влийте {i:oil|олію}."
+    },
+    {
+      "id": "s2",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 20,
+        "maxSec": 40,
+        "labelPl": "Emulgowanie",
+        "labelUk": "Збивання"
+      },
+      "textPl": "Oprzyj stopę blendera ręcznego płasko na dnie nad żółtkiem, włącz go i trzymaj nieruchomo, aż na dole powstanie gęsty, biały krem, po czym powoli unoś blender ku górze, łącząc resztę oleju.",
+      "textUk": "Притисніть ніжку занурювального блендера рівно до дна над жовтком, увімкніть і тримайте нерухомо, доки внизу не утвориться густий білий крем, а потім повільно піднімайте блендер угору, вмішуючи решту олії.",
+      "cuePl": "majonez jest gęsty, kremowy i całkiem jednolity",
+      "cueUk": "майонез густий, кремовий і цілком однорідний"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Przełóż majonez do czystego słoiczka i przechowuj w lodówce (zużyj w ciągu kilku dni, ponieważ zawiera surowe jajko).",
+      "textUk": "Перекладіть майонез у чистий слоїк і зберігайте в холодильнику (спожийте протягом кількох днів, оскільки він містить сире яйце)."
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "id": "rec_pl_kluski_z_makiem",
+  "schema": 2,
+  "titlePl": "Kluski z makiem",
+  "titleUk": "Локшина з маком",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "wigilia",
+    "quick",
+    "no_oven"
+  ],
+  "timeMinutes": 18,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    12
+  ],
+  "popularity": 59,
+  "emoji": "🍜",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "egg_noodles",
+      "namePl": "Makaron łazanki lub wstążki jajeczne",
+      "nameUk": "Широка яєчна локшина (лазанки)",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "poppy_seeds",
+      "namePl": "Mak mielony",
+      "nameUk": "Мелений мак",
+      "quantity": 150,
+      "unitCode": "g",
+      "notePl": "gotowy suchy mielony mak",
+      "noteUk": "готовий сухий мелений мак"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 150,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "raisins",
+      "namePl": "Rodzynki",
+      "nameUk": "Родзинки",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "orange",
+      "namePl": "Pomarańcza",
+      "nameUk": "Апельсин",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "notePl": "starta skórka",
+      "noteUk": "натерта цедра",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "egg_noodles"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 420,
+        "maxSec": 540,
+        "labelPl": "Gotowanie klusek",
+        "labelUk": "Варіння локшини"
+      },
+      "textPl": "Zagotuj w garnku {q:2000 ml} wody, posól {i:salt|solą}, wrzuć {i:egg_noodles|makaron} i ugotuj al dente według czasu na opakowaniu.",
+      "textUk": "Закип'ятіть у каструлі {q:2000 ml} води, підсоліть {i:salt|сіллю}, всипте {i:egg_noodles|локшину} та зваріть до стану al dente згідно з інструкцією на пакуванні.",
+      "cuePl": "kluski są miękkie, ale sprężyste",
+      "cueUk": "локшина м'яка, але пружна"
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "poppy_seeds"
+        },
+        {
+          "key": "raisins"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Parzenie maku",
+        "labelUk": "Заварювання маку"
+      },
+      "textPl": "W tym samym czasie podgrzej w rondlu {i:milk|mleko}, wsyp {i:poppy_seeds|mak mielony} oraz opłukane {i:raisins|rodzynki} i gotuj na małym ogniu, mieszając, aż mak napęcznieje.",
+      "textUk": "Тим часом підігрійте в сотейнику {i:milk|молоко}, всипте {i:poppy_seeds|мелений мак} і промиті {i:raisins|родзинки} та варіть на малому вогні, помішуючи, доки мак не набрякне.",
+      "cuePl": "mak wchłonął mleko, jest miękki i wilgotny",
+      "cueUk": "мак увібрав молоко, став м'яким і соковитим"
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "walnuts"
+        },
+        {
+          "key": "orange"
+        }
+      ],
+      "textPl": "Posiekaj nożem {i:walnuts|orzechy włoskie} na mniejsze kawałki, a z wyparzonej {i:orange|pomarańczy} zetrzyj cienką warstwę skórki.",
+      "textUk": "Посічіть ножем {i:walnuts|волоські горіхи} на невеликі шматочки, а з ошпареного {i:orange|апельсина} зітріть тонкий шар цедри."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "sieve",
+        "pot"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "honey"
+        }
+      ],
+      "textPl": "Zdejmij rondel z ognia i wmieszaj do gorącego maku {i:butter|masło}, {i:honey|miód}, skórkę pomarańczową oraz większość orzechów. Odcedź ugotowane kluski i delikatnie wymieszaj z masą makową.",
+      "textUk": "Зніміть сотейник з вогню та вмішайте в гарячий мак {i:butter|вершкове масло}, {i:honey|мед}, апельсинову цедру й більшу частину горіхів. Відцідіть зварену локшину й обережно перемішайте з маковою масою.",
+      "cuePl": "kluski są równomiernie pokryte błyszczącą masą z makiem i bakaliami",
+      "cueUk": "локшина рівномірно вкрита блискучою масою з маком і сухофруктами"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Przełóż kluski z makiem do miski, posyp odłożonymi orzechami i podawaj na ciepło lub po lekkim przestudzeniu.",
+      "textUk": "Перекладіть локшину з маком у миску, посипте відкладеними горіхами й подавайте теплою або злегка охолодженою."
+    }
+  ]
+}

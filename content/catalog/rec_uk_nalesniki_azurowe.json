@@ -1,0 +1,178 @@
+{
+  "id": "rec_uk_nalesniki_azurowe",
+  "schema": 2,
+  "titlePl": "Naleśniki ażurowe",
+  "titleUk": "Заварні млинці з дірочками",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "no_oven"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 4,
+  "yieldMode": "pieces",
+  "yieldCount": 14,
+  "popularity": 55,
+  "emoji": "🥞",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 30,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "fixed",
+      "notePl": "0,5 łyżeczki",
+      "noteUk": "0,5 ч. ложки"
+    },
+    {
+      "ingredientId": "kefir",
+      "namePl": "Kefir",
+      "nameUk": "Кефір",
+      "quantity": 250,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно пшеничне",
+      "quantity": 180,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "baking_soda",
+      "namePl": "Soda oczyszczona",
+      "nameUk": "Харчова сода",
+      "quantity": 3,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "fixed",
+      "notePl": "0,5 łyżeczki",
+      "noteUk": "0,5 ч. ложки"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej roślinny",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "kefir"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Roztrzep {i:eggs|jajka} z {i:sugar|cukrem} i {i:salt|solą}. Wlej {i:kefir|kefir}, wsyp {i:flour|mąkę} i dokładnie wymieszaj trzepaczką na gładkie, gęste ciasto bez grudek.",
+      "textUk": "Збийте {i:eggs|яйця} з {i:sugar|цукром} і {i:salt|сіллю}. Влийте {i:kefir|кефір}, всипте {i:flour|борошно} й ретельно розмішайте вінчиком до гладкого густого тіста без грудочок."
+    },
+    {
+      "id": "s2",
+      "action": "pour",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "baking_soda"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Rozpuść {i:baking_soda|sodę oczyszczoną} w {q:250 ml} wrzątku i od razu wlej cienkim strumieniem do ciasta, ciągle mieszając. Dodaj {i:oil|olej} i ponownie wymieszaj.",
+      "textUk": "Розчиніть {i:baking_soda|харчову соду} у {q:250 ml} окропу й одразу вливайте тонкою цівкою в тісто, постійно помішуючи. Додайте {i:oil|олію} і ще раз перемішайте."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Odpoczynek ciasta",
+        "labelUk": "Відпочинок тіста"
+      },
+      "textPl": "Odstaw ciasto na chwilę, aby lekko spęczniało i nabrało pęcherzyków powietrza.",
+      "textUk": "Залиште тісто на деякий час, щоб воно стало пишнішим і наповнилося бульбашками повітря."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Smażenie naleśników",
+        "labelUk": "Смаження млинців"
+      },
+      "textPl": "Dobrze rozgrzej patelnię. Wlewaj cienką warstwę ciasta i smaż naleśniki z obu stron na złoty kolor, aż pojawią się charakterystyczne dziurki.",
+      "textUk": "Добре розігрійте сковороду. Вливайте тонкий шар тіста й смажте млинці з обох боків до золотистого кольору, доки не з'являться характерні дірочки.",
+      "cuePl": "brzegi są złociste i pełne dziurek",
+      "cueUk": "краї золотисті й у дірочках"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj naleśniki na ciepło, złożone w trójkąty lub zwinięte w ruloniki.",
+      "textUk": "Подавайте млинці теплими, складеними трикутниками або згорнутими рулетиками."
+    }
+  ]
+}
