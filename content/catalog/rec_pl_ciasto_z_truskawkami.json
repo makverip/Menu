@@ -1,0 +1,219 @@
+{
+  "id": "rec_pl_ciasto_z_truskawkami",
+  "schema": 2,
+  "titlePl": "Ciasto z truskawkami",
+  "titleUk": "Пиріг з полуницею",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven"
+  ],
+  "timeMinutes": 75,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 12,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "seasonMonths": [
+    5,
+    6,
+    7
+  ],
+  "popularity": 73,
+  "emoji": "🍓",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "berries",
+      "namePl": "Truskawki",
+      "nameUk": "Полуниця",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 220,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач",
+      "quantity": 12,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 16,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "bowl",
+        "cake_tin",
+        "oven"
+      ],
+      "uses": [
+        {
+          "key": "berries"
+        }
+      ],
+      "textPl": "Umyj i osusz {i:berries|truskawki}, usuń szypułki, większe przekrój na pół. Blachę około 25 × 35 cm wyłóż papierem i włącz piekarnik.",
+      "textUk": "Помийте й обсушіть {i:berries|полуницю}, приберіть плодоніжки, великі ягоди розріжте навпіл. Деко приблизно 25 × 35 см застеліть пергаментом і увімкніть духовку."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.28
+        },
+        {
+          "key": "flour",
+          "part": 0.25
+        },
+        {
+          "key": "sugar",
+          "part": 0.27
+        }
+      ],
+      "textPl": "Na kruszonkę rozetrzyj palcami część {i:butter|masła}, {i:flour|mąki} i {i:sugar|cukru}, aż powstaną grudki. Wstaw do lodówki.",
+      "textUk": "Для посипки розітріть пальцями частину {i:butter|масла}, {i:flour|борошна} та {i:sugar|цукру} до грудочок. Поставте в холодильник."
+    },
+    {
+      "id": "s3",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.72
+        },
+        {
+          "key": "sugar",
+          "part": 0.73
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "flour",
+          "part": 0.75
+        },
+        {
+          "key": "baking_powder"
+        }
+      ],
+      "textPl": "Utrzyj resztę {i:butter|masła} z resztą {i:sugar|cukru} i {i:vanilla_sugar|cukrem wanilinowym} na puszystą masę, dodawaj po jednym {i:eggs|jajku}. Na koniec wmieszaj resztę {i:flour|mąki} z {i:baking_powder|proszkiem}.",
+      "textUk": "Решту {i:butter|масла} з рештою {i:sugar|цукру} та {i:vanilla_sugar|ванільним цукром} збийте до пишності, додайте по одному {i:eggs|яйця}. Наприкінці вмішайте решту {i:flour|борошна} з {i:baking_powder|розпушувачем}."
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "tools": [
+        "cake_tin"
+      ],
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "uses": [],
+      "textPl": "Rozsmaruj ciasto w blasze, ułóż truskawki i posyp kruszonką.",
+      "textUk": "Розрівняйте тісто на деку, викладіть полуницю й посипте крихтою."
+    },
+    {
+      "id": "s5",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 2700,
+        "labelPl": "Ciasto",
+        "labelUk": "Пиріг"
+      },
+      "textPl": "Piecz, aż ciasto i kruszonka się zrumienią.",
+      "textUk": "Випікайте, доки пиріг і крихта не підрум'яняться.",
+      "cuePl": "patyczek wbity w ciasto wychodzi suchy",
+      "cueUk": "дерев'яна паличка з тіста виходить сухою"
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "background": true,
+      "uses": [
+        {
+          "key": "powdered_sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wystudź ciasto w blasze i posyp {i:powdered_sugar|cukrem pudrem}.",
+      "textUk": "Остудіть пиріг у деку й посипте {i:powdered_sugar|цукровою пудрою}."
+    }
+  ]
+}

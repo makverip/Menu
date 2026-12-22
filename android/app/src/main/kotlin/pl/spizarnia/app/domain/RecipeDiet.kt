@@ -203,6 +203,13 @@ object RecipeDiet {
     // Tortellini: egg pasta with a meat or a cheese filling, so never a vegetarian claim.
     put(flags(DietFlag.GLUTEN, DietFlag.EGG, DietFlag.DAIRY, DietFlag.UNSURE), "tortellini")
 
+    // --- Products the third recipe wave brought in ---
+    put(NONE, "nori tofu kale")
+    put(MEAT, "beef_tripe")
+    put(FISH, "cod_liver squid")
+    // Miso is often fermented with barley.
+    put(flags(DietFlag.GLUTEN, DietFlag.UNSURE), "miso_paste")
+
     // --- Composition varies: never claim anything ---
     // curry paste: Thai pastes often hold shrimp paste; bbq sauce: some contain Worcestershire (anchovies).
     put(UNSURE_ONLY, "curry_paste_spice bbq_sauce")

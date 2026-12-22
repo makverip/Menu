@@ -1,0 +1,167 @@
+{
+  "id": "rec_pl_grzybki_marynowane",
+  "schema": 2,
+  "titlePl": "Grzybki marynowane",
+  "titleUk": "Мариновані гриби",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "make_ahead"
+  ],
+  "timeMinutes": 60,
+  "activeMinutes": 30,
+  "difficulty": 1,
+  "baseServings": 10,
+  "seasonMonths": [
+    9,
+    10
+  ],
+  "popularity": 69,
+  "emoji": "🍄",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Małe pieczarki",
+      "nameUk": "Дрібні печериці",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "spirit_vinegar",
+      "namePl": "Ocet spirytusowy 10%",
+      "nameUk": "Оцет 10%",
+      "quantity": 100,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Запашний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz w ziarnach",
+      "nameUk": "Перець горошком",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "mushrooms"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Pieczarki",
+        "labelUk": "Печериці"
+      },
+      "textPl": "Oczyść {i:mushrooms|pieczarki}, wrzuć do osolonego wrzątku i gotuj, potem odcedź.",
+      "textUk": "Очистьте {i:mushrooms|печериці}, киньте в підсолений окріп і проваріть, потім відцідіть."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "spirit_vinegar"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Zalewa",
+        "labelUk": "Маринад"
+      },
+      "textPl": "Zagotuj {q:400 ml} wody z {i:spirit_vinegar|octem}, {i:sugar|cukrem}, {i:salt|solą}, {i:bay_leaf|liściem laurowym}, {i:allspice|zielem angielskim}, {i:black_pepper|pieprzem} i krążkami {i:onion|cebuli}.",
+      "textUk": "Закип'ятіть {q:400 ml} води з {i:spirit_vinegar|оцтом}, {i:sugar|цукром}, {i:salt|сіллю}, {i:bay_leaf|лавровим листом}, {i:allspice|запашним перцем}, {i:black_pepper|чорним перцем} та кільцями {i:onion|цибулі}."
+    },
+    {
+      "id": "s3",
+      "action": "pour",
+      "uses": [],
+      "textPl": "Pieczarki przełóż do wyparzonych słoików, zalej gorącą zalewą tak, by były całe przykryte, i zakręć.",
+      "textUk": "Перекладіть печериці в ошпарені банки, залийте гарячим маринадом так, щоб він повністю їх покрив, і закрутіть."
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wystudź i wstaw do lodówki. Są gotowe następnego dnia, a w lodówce zjedz je w ciągu 2 tygodni.",
+      "textUk": "Остудіть і поставте в холодильник. Будуть готові наступного дня, зберігайте в холодильнику й з'їжте протягом 2 тижнів."
+    }
+  ]
+}

@@ -1,0 +1,185 @@
+{
+  "id": "rec_pl_zeberka_pieczone",
+  "schema": 2,
+  "titlePl": "Żeberka pieczone",
+  "titleUk": "Свинячі реберця запечені",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "party"
+  ],
+  "timeMinutes": 240,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 70,
+  "emoji": "🍖",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "pork_ribs",
+      "namePl": "Żeberka wieprzowe",
+      "nameUk": "Свинячі реберця",
+      "quantity": 1200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "ketchup",
+      "namePl": "Ketchup",
+      "nameUk": "Кетчуп",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "paprika_smoked",
+      "namePl": "Papryka wędzona",
+      "nameUk": "Копчена паприка",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "honey"
+        },
+        {
+          "key": "ketchup"
+        },
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "soy_sauce"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "paprika_smoked"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj {i:honey|miód}, {i:ketchup|ketchup}, {i:mustard|musztardę}, {i:soy_sauce|sos sojowy}, przeciśnięty {i:garlic|czosnek}, {i:paprika_smoked|paprykę} i {i:black_pepper|pieprz}.",
+      "textUk": "Змішайте {i:honey|мед}, {i:ketchup|кетчуп}, {i:mustard|гірчицю}, {i:soy_sauce|соєвий соус}, пропущений через прес {i:garlic|часник}, {i:paprika_smoked|паприку} та {i:black_pepper|перець}."
+    },
+    {
+      "id": "s2",
+      "action": "marinate",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "pork_ribs"
+        }
+      ],
+      "timer": {
+        "minSec": 7200,
+        "labelPl": "Marynata",
+        "labelUk": "Маринад"
+      },
+      "textPl": "Natrzyj {i:pork_ribs|żeberka} połową marynaty i wstaw do lodówki. Resztę marynaty też przechowaj w lodówce.",
+      "textUk": "Натріть {i:pork_ribs|реберця} половиною маринаду й поставте в холодильник. Решту маринаду теж тримайте в холодильнику."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "oven": {
+        "celsius": 170,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 4500,
+        "maxSec": 5400,
+        "labelPl": "Żeberka",
+        "labelUk": "Реберця"
+      },
+      "textPl": "Ułóż mięso w naczyniu, szczelnie przykryj i piecz, aż zmięknie.",
+      "textUk": "Викладіть м'ясо у форму, щільно накрийте й запікайте, доки не стане м'яким.",
+      "cuePl": "mięso zaczyna odchodzić od kości",
+      "cueUk": "м'ясо починає відставати від кісток"
+    },
+    {
+      "id": "s4",
+      "action": "roast",
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": false
+      },
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Glazura",
+        "labelUk": "Глазур"
+      },
+      "textPl": "Zdejmij przykrycie, posmaruj resztą marynaty i dopiecz bez przykrycia na rumiano.",
+      "textUk": "Зніміть кришку, змастіть решту маринаду й допечіть без кришки до рум'яності.",
+      "cuePl": "glazura jest ciemna i lepka",
+      "cueUk": "глазур темна й липка"
+    }
+  ]
+}

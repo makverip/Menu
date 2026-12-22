@@ -1,0 +1,127 @@
+{
+  "id": "rec_pl_powidla",
+  "schema": 2,
+  "titlePl": "Powidła śliwkowe",
+  "titleUk": "Сливове повидло",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "make_ahead"
+  ],
+  "timeMinutes": 200,
+  "activeMinutes": 40,
+  "difficulty": 2,
+  "baseServings": 12,
+  "seasonMonths": [
+    8,
+    9,
+    10
+  ],
+  "popularity": 70,
+  "emoji": "🫙",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "plum",
+      "namePl": "Dojrzałe śliwki węgierki",
+      "nameUk": "Стиглі сливи (угорки)",
+      "quantity": 2000,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 100,
+      "unitCode": "g",
+      "optional": true,
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 2,
+      "unitCode": "g",
+      "optional": true,
+      "scaling": "fixed"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "cutting_board",
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "plum"
+        }
+      ],
+      "textPl": "Umyj {i:plum|śliwki}, wyjmij pestki i włóż połówki do szerokiego garnka z grubym dnem.",
+      "textUk": "Помийте {i:plum|сливи}, вийміть кісточки й покладіть половинки в широку каструлю з товстим дном."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "labelPl": "Śliwki",
+        "labelUk": "Сливи"
+      },
+      "textPl": "Smaż na małym ogniu bez przykrycia, często mieszając od dna, aż śliwki puszczą sok i się rozpadną.",
+      "textUk": "Уварюйте на малому вогні без кришки, часто помішуючи з самого дна, доки сливи не пустять сік і не розваряться."
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "timer": {
+        "minSec": 5400,
+        "maxSec": 7200,
+        "labelPl": "Odparowywanie",
+        "labelUk": "Уварювання"
+      },
+      "textPl": "Dalej odparowuj, mieszając co kilka minut, żeby powidła się nie przypaliły. Pod koniec dodaj {i:sugar|cukier}, jeśli śliwki są kwaśne, i ewentualnie {i:cinnamon|cynamon}.",
+      "textUk": "Далі випаровуйте, помішуючи кожні кілька хвилин, щоб повидло не пригоріло. Наприкінці додайте {i:sugar|цукор}, якщо сливи кислі, і за бажанням {i:cinnamon|корицю}.",
+      "cuePl": "masa jest ciemna i nie spływa z łyżki",
+      "cueUk": "маса темна й не стікає з ложки"
+    },
+    {
+      "id": "s4",
+      "action": "pour",
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Pasteryzacja",
+        "labelUk": "Пастеризація"
+      },
+      "textPl": "Gorące powidła nałóż do wyparzonych słoików i zakręć. Trzymaj w lodówce do 3 tygodni albo pasteryzuj słoiki 20 minut, jeśli mają przetrwać zimę.",
+      "textUk": "Гаряче повидло розкладіть в ошпарені банки й закрутіть. Зберігайте в холодильнику до 3 тижнів або пастеризуйте банки 20 хвилин, якщо воно має дочекатися зими."
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "id": "rec_pl_tort_biszkoptowy",
+  "schema": 2,
+  "titlePl": "Tort biszkoptowy z kremem",
+  "titleUk": "Бісквітний торт з кремом",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "party",
+    "make_ahead"
+  ],
+  "timeMinutes": 300,
+  "activeMinutes": 60,
+  "difficulty": 3,
+  "baseServings": 12,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 72,
+  "emoji": "🎂",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potato_starch",
+      "namePl": "Mąka ziemniaczana",
+      "nameUk": "Картопляний крохмаль",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mascarpone",
+      "namePl": "Mascarpone",
+      "nameUk": "Маскарпоне",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30% lub 36%",
+      "nameUk": "Вершки 30–36%",
+      "quantity": 500,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "strawberry_jam",
+      "namePl": "Dżem truskawkowy",
+      "nameUk": "Полуничний джем",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "berries",
+      "namePl": "Truskawki do dekoracji",
+      "nameUk": "Полуниця для прикраси",
+      "quantity": 250,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl",
+        "oven"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "textPl": "Włącz piekarnik, dno tortownicy 24 cm wyłóż papierem. Ubij {i:eggs|jajka} w temperaturze pokojowej z {i:sugar|cukrem} na gęstą jasną pianę, co trwa kilka minut.",
+      "textUk": "Увімкніть духовку, дно роз'ємної форми 24 см застеліть пергаментом. Збийте {i:eggs|яйця} кімнатної температури з {i:sugar|цукром} у густу світлу піну, це триває кілька хвилин.",
+      "cuePl": "piana jest trzy razy większa",
+      "cueUk": "маса збільшилася втричі"
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "sieve",
+        "cake_tin"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "potato_starch"
+        }
+      ],
+      "textPl": "Przesiej {i:flour|mąkę} z {i:potato_starch|mąką ziemniaczaną} i delikatnie wmieszaj szpatułką. Przelej do tortownicy.",
+      "textUk": "Просійте {i:flour|борошно} з {i:potato_starch|крохмалем} і обережно вмішайте лопаткою. Перелийте у форму."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "oven": {
+        "celsius": 170,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2100,
+        "labelPl": "Biszkopt",
+        "labelUk": "Бісквіт"
+      },
+      "textPl": "Piecz bez otwierania piekarnika przez pierwsze 20 minut.",
+      "textUk": "Випікайте, не відчиняючи духовку перші 20 хвилин.",
+      "cuePl": "biszkopt sprężynuje po naciśnięciu",
+      "cueUk": "бісквіт пружинить після натискання"
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wystudź całkowicie i przekrój na trzy blaty.",
+      "textUk": "Повністю остудіть і розріжте на три коржі."
+    },
+    {
+      "id": "s5",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cream_30"
+        },
+        {
+          "key": "mascarpone"
+        },
+        {
+          "key": "powdered_sugar"
+        }
+      ],
+      "textPl": "Ubij schłodzoną {i:cream_30|śmietankę} z {i:mascarpone|mascarpone} i {i:powdered_sugar|cukrem pudrem} na sztywny krem. Nie ubijaj za długo, żeby się nie zwarzył.",
+      "textUk": "Збийте охолоджені {i:cream_30|вершки} з {i:mascarpone|маскарпоне} та {i:powdered_sugar|цукровою пудрою} в густий крем. Не перебивайте, щоб він не розшарувався."
+    },
+    {
+      "id": "s6",
+      "action": "assemble",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s4",
+        "s5"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "strawberry_jam"
+        },
+        {
+          "key": "berries"
+        }
+      ],
+      "textPl": "Skrop blaty sokiem z {i:lemon|cytryny} rozmieszanym z {q:80 ml} wody. Posmaruj dwa blaty {i:strawberry_jam|dżemem} i kremem, złóż, resztą kremu pokryj wierzch i boki, udekoruj {i:berries|truskawkami}.",
+      "textUk": "Збризніть коржі соком {i:lemon|лимона}, розведеним у {q:80 ml} води. Два коржі намастіть {i:strawberry_jam|джемом} і кремом, складіть, рештою крему покрийте верх і боки та прикрасьте {i:berries|полуницею}."
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 7200,
+        "maxSec": 10800,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wstaw tort do lodówki, żeby krem stężał i blaty nasiąkły. Przechowuj w lodówce do 2 dni.",
+      "textUk": "Поставте торт у холодильник, щоб крем застиг, а коржі просочилися. Зберігайте в холодильнику до 2 днів."
+    }
+  ]
+}

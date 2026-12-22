@@ -1,0 +1,164 @@
+{
+  "id": "rec_hc_sos_serowy",
+  "schema": 2,
+  "titlePl": "Sos serowy",
+  "titleUk": "Сирний соус",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 75,
+  "emoji": "🧀",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 350,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty lub cheddar",
+      "nameUk": "Твердий сир або чедер",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "nutmeg",
+      "namePl": "Gałka muszkatołowa",
+      "nameUk": "Мускатний горіх",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "fry",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Zasmażka",
+        "labelUk": "Заправка"
+      },
+      "textPl": "Rozpuść {i:butter|masło}, wsyp {i:flour|mąkę} i mieszaj, aż zasmażka lekko się spieni, ale nie zbrązowieje.",
+      "textUk": "Розтопіть {i:butter|масло}, всипте {i:flour|борошно} й мішайте, доки борошняна заправка трохи запіниться, але не потемніє."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 360,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wlewaj po trochu {i:milk|mleko}, mieszając trzepaczką, i gotuj, aż sos zgęstnieje.",
+      "textUk": "Потроху вливайте {i:milk|молоко}, помішуючи віночком, і варіть, доки соус не загусне.",
+      "cuePl": "sos oblepia łyżkę",
+      "cueUk": "соус обволікає ложку"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "saucepan",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "hard_cheese"
+        },
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "nutmeg"
+        }
+      ],
+      "textPl": "Zdejmij z ognia, wsyp starty {i:hard_cheese|ser}, dodaj {i:mustard|musztardę}, {i:salt|sól}, {i:black_pepper|pieprz} i {i:nutmeg|gałkę}, mieszaj do gładkości. Podawaj ciepły do warzyw, makaronu lub mięsa.",
+      "textUk": "Зніміть з вогню, всипте тертий {i:hard_cheese|сир}, додайте {i:mustard|гірчицю}, {i:salt|сіль}, {i:black_pepper|перець} та {i:nutmeg|мускатний горіх} і мішайте до однорідності. Подавайте теплим до овочів, макаронів чи м'яса."
+    }
+  ]
+}

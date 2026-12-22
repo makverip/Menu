@@ -1,0 +1,213 @@
+{
+  "id": "rec_hc_ketchup_domowy",
+  "schema": 2,
+  "titlePl": "Ketchup domowy",
+  "titleUk": "Домашній кетчуп",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "make_ahead",
+    "kids"
+  ],
+  "timeMinutes": 100,
+  "activeMinutes": 40,
+  "difficulty": 2,
+  "baseServings": 12,
+  "seasonMonths": [
+    8,
+    9
+  ],
+  "popularity": 72,
+  "emoji": "🍅",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Dojrzałe pomidory (ok. 2 kg)",
+      "nameUk": "Стиглі помідори (близько 2 кг)",
+      "quantity": 16,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłka",
+      "nameUk": "Яблука",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "apple_cider_vinegar",
+      "namePl": "Ocet jabłkowy",
+      "nameUk": "Яблучний оцет",
+      "quantity": 80,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 80,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 12,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka",
+      "nameUk": "Солодка паприка",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Запашний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "cloves_spice",
+      "namePl": "Goździki",
+      "nameUk": "Гвоздика",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "apples"
+        }
+      ],
+      "textPl": "Pokrój {i:tomatoes|pomidory}, {i:onion|cebulę} i obrane {i:apples|jabłka} na kawałki i włóż do szerokiego garnka.",
+      "textUk": "Наріжте {i:tomatoes|помідори}, {i:onion|цибулю} та очищені {i:apples|яблука} шматками й покладіть у широку каструлю."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "cloves_spice"
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2400,
+        "labelPl": "Pomidory",
+        "labelUk": "Помідори"
+      },
+      "textPl": "Dodaj {i:allspice|ziele angielskie} i {i:cloves_spice|goździki}, gotuj bez przykrycia, mieszając, aż wszystko się rozpadnie.",
+      "textUk": "Додайте {i:allspice|запашний перець} і {i:cloves_spice|гвоздику}, варіть без кришки, помішуючи, доки все не розвариться."
+    },
+    {
+      "id": "s3",
+      "action": "blend",
+      "tools": [
+        "blender",
+        "sieve",
+        "pot"
+      ],
+      "uses": [],
+      "textPl": "Wyjmij przyprawy, zmiksuj masę i przetrzyj przez sito z powrotem do garnka.",
+      "textUk": "Вийміть прянощі, подрібніть масу блендером і перетріть через сито назад у каструлю."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "apple_cider_vinegar"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "paprika_sweet"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "timer": {
+        "minSec": 2100,
+        "maxSec": 2700,
+        "labelPl": "Redukcja",
+        "labelUk": "Уварювання"
+      },
+      "textPl": "Dodaj {i:apple_cider_vinegar|ocet}, {i:sugar|cukier}, {i:salt|sól}, {i:paprika_sweet|paprykę} i {i:cinnamon|cynamon}. Gotuj na małym ogniu, często mieszając, aż ketchup zgęstnieje.",
+      "textUk": "Додайте {i:apple_cider_vinegar|оцет}, {i:sugar|цукор}, {i:salt|сіль}, {i:paprika_sweet|паприку} та {i:cinnamon|корицю}. Варіть на малому вогні, часто помішуючи, доки кетчуп не загусне.",
+      "cuePl": "łyżka zostawia na dnie ślad",
+      "cueUk": "ложка залишає на дні слід"
+    },
+    {
+      "id": "s5",
+      "action": "pour",
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Pasteryzacja",
+        "labelUk": "Пастеризація"
+      },
+      "textPl": "Gorący ketchup przelej do wyparzonych słoików i zakręć. Trzymaj w lodówce do 2 tygodni albo pasteryzuj słoiki 20 minut, jeśli mają stać dłużej.",
+      "textUk": "Гарячий кетчуп перелийте в ошпарені банки й закрутіть. Зберігайте в холодильнику до 2 тижнів або пастеризуйте банки 20 хвилин, якщо вони мають стояти довше."
+    }
+  ]
+}

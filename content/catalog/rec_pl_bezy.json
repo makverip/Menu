@@ -1,0 +1,146 @@
+{
+  "id": "rec_pl_bezy",
+  "schema": 2,
+  "titlePl": "Bezy",
+  "titleUk": "Безе",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "few_ingredients",
+    "leftovers"
+  ],
+  "timeMinutes": 165,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 8,
+  "popularity": 71,
+  "emoji": "🍥",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka (same białka)",
+      "nameUk": "Яйця (лише білки)",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Drobny cukier",
+      "nameUk": "Дрібний цукор",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.25,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "potato_starch",
+      "namePl": "Mąka ziemniaczana",
+      "nameUk": "Картопляний крохмаль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "fixed"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "bowl",
+        "baking_tray",
+        "oven"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Włącz piekarnik, blachę wyłóż papierem. Użyj bardzo świeżych {i:eggs|jajek}, sparz skorupki i oddziel białka do suchej, czystej miski.",
+      "textUk": "Увімкніть духовку, деко застеліть пергаментом. Візьміть дуже свіжі {i:eggs|яйця}, ошпарте шкаралупу й відділіть білки в суху чисту миску."
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "potato_starch"
+        }
+      ],
+      "textPl": "Ubij białka na sztywną pianę, potem łyżka po łyżce dodawaj {i:sugar|cukier}, aż masa będzie gęsta i lśniąca, a kryształków nie będzie czuć. Na koniec wmieszaj sok z {i:lemon|cytryny} i {i:potato_starch|mąkę ziemniaczaną}.",
+      "textUk": "Збийте білки в міцну піну, потім по ложці додавайте {i:sugar|цукор}, доки маса не стане густою й блискучою, а кристаликів не буде відчутно. Наприкінці вмішайте сік {i:lemon|лимона} та {i:potato_starch|крохмаль}.",
+      "cuePl": "piana nie wypada z odwróconej miski",
+      "cueUk": "піна не випадає з перевернутої миски"
+    },
+    {
+      "id": "s3",
+      "action": "shape",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Wyciśnij lub nałóż łyżką małe kopczyki z odstępami.",
+      "textUk": "Відсадіть із мішка або викладіть ложкою невеликі купки з проміжками."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "oven": {
+        "celsius": 100,
+        "mode": "top_bottom",
+        "preheat": false
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 5400,
+        "maxSec": 7200,
+        "labelPl": "Bezy",
+        "labelUk": "Безе"
+      },
+      "textPl": "Susz, aż bezy będą twarde i będą łatwo odchodzić od papieru.",
+      "textUk": "Підсушуйте, доки безе не стануть твердими й легко відставатимуть від паперу.",
+      "cuePl": "beza jest sucha i lekka",
+      "cueUk": "безе сухе й легке"
+    },
+    {
+      "id": "s5",
+      "action": "cool",
+      "tools": [
+        "oven"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zostaw w wyłączonym, uchylonym piekarniku do ostygnięcia. Przechowuj w szczelnym pudełku.",
+      "textUk": "Залиште у вимкненій прочиненій духовці, доки не охолонуть. Зберігайте в щільно закритій коробці."
+    }
+  ]
+}

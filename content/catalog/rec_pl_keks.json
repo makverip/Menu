@@ -1,0 +1,231 @@
+{
+  "id": "rec_pl_keks",
+  "schema": 2,
+  "titlePl": "Keks",
+  "titleUk": "Кекс із родзинками та сухофруктами",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "make_ahead"
+  ],
+  "timeMinutes": 110,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 12,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 71,
+  "emoji": "🍰",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "raisins",
+      "namePl": "Rodzynki",
+      "nameUk": "Родзинки",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dried_apricots",
+      "namePl": "Morele suszone",
+      "nameUk": "Курага",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dried_cranberries",
+      "namePl": "Żurawina suszona",
+      "nameUk": "В'ялена журавлина",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 50,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 16,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl",
+        "oven"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "raisins"
+        },
+        {
+          "key": "dried_apricots"
+        },
+        {
+          "key": "dried_cranberries"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Bakalie",
+        "labelUk": "Сухофрукти"
+      },
+      "textPl": "Zalej {i:raisins|rodzynki}, {i:dried_apricots|morele} i {i:dried_cranberries|żurawinę} ciepłą wodą, potem odsącz i pokrój morele. Włącz piekarnik.",
+      "textUk": "Залийте {i:raisins|родзинки}, {i:dried_apricots|курагу} та {i:dried_cranberries|журавлину} теплою водою, потім відцідіть і наріжте курагу. Увімкніть духовку."
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "flour",
+          "part": 0.9
+        },
+        {
+          "key": "baking_powder"
+        }
+      ],
+      "textPl": "Utrzyj miękkie {i:butter|masło} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym}, dodawaj po jednym {i:eggs|jajku}. Wmieszaj większość {i:flour|mąki} z {i:baking_powder|proszkiem}.",
+      "textUk": "Збийте м'яке {i:butter|масло} з {i:sugar|цукром} та {i:vanilla_sugar|ванільним цукром}, по одному додайте {i:eggs|яйця}. Вмішайте більшу частину {i:flour|борошна} з {i:baking_powder|розпушувачем}."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "cake_tin"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "walnuts"
+        },
+        {
+          "key": "flour",
+          "part": 0.1
+        }
+      ],
+      "textPl": "Bakalie i posiekane {i:walnuts|orzechy} obtocz w reszcie {i:flour|mąki}, wmieszaj w ciasto i przełóż je do wyłożonej papierem keksówki.",
+      "textUk": "Сухофрукти й подрібнені {i:walnuts|горіхи} обваляйте в решті {i:flour|борошна}, вмішайте в тісто й перекладіть у форму, застелену пергаментом."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "oven": {
+        "celsius": 170,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 4200,
+        "labelPl": "Keks",
+        "labelUk": "Кекс"
+      },
+      "textPl": "Piecz, a jeśli wierzch ciemnieje zbyt szybko, przykryj go folią.",
+      "textUk": "Випікайте, а якщо верх темніє надто швидко, накрийте його фольгою.",
+      "cuePl": "patyczek wychodzi suchy",
+      "cueUk": "дерев'яна паличка виходить сухою"
+    },
+    {
+      "id": "s5",
+      "action": "cool",
+      "background": true,
+      "uses": [
+        {
+          "key": "powdered_sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wystudź i posyp {i:powdered_sugar|cukrem pudrem}.",
+      "textUk": "Остудіть і посипте {i:powdered_sugar|цукровою пудрою}."
+    }
+  ]
+}

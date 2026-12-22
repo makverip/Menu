@@ -161,6 +161,41 @@ object ExtendedCatalogFood {
       AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 200.0, referencePackPricePln = 4.49
     ),
     CanonicalIngredient(
+      "nori", "Nori", "Норі",
+      listOf("glony nori", "arkusze nori do sushi", "водорості норі"),
+      AisleCategory.PANTRY_SPICES, UnitCode.PCS, 5.0, referencePackPricePln = 8.99
+    ),
+    CanonicalIngredient(
+      "miso_paste", "Pasta miso", "Паста місо",
+      listOf("miso jasne", "pasta sojowa miso", "місо паста"),
+      AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 300.0, referencePackPricePln = 14.99
+    ),
+    CanonicalIngredient(
+      "tofu", "Tofu naturalne", "Тофу",
+      listOf("tofu kostka", "tofu twarde", "сир тофу"),
+      AisleCategory.DAIRY_EGGS, UnitCode.GRAM, 180.0, referencePackPricePln = 6.49
+    ),
+    CanonicalIngredient(
+      "beef_tripe", "Flaki wołowe", "Яловичий рубець",
+      listOf("flaki krojone", "flaki wołowe gotowane", "рубець яловичий"),
+      AisleCategory.MEAT_FISH, UnitCode.GRAM, 500.0, referencePackPricePln = 11.99
+    ),
+    CanonicalIngredient(
+      "cod_liver", "Wątróbka z dorsza", "Печінка тріски",
+      listOf("wątróbki dorsza w oleju", "wątroba dorsza w puszce", "печінка тріски консервована"),
+      AisleCategory.MEAT_FISH, UnitCode.GRAM, 120.0, referencePackPricePln = 9.99
+    ),
+    CanonicalIngredient(
+      "squid", "Kalmary", "Кальмари",
+      listOf("kalmary mrożone", "tuby kalmara", "кальмари заморожені"),
+      AisleCategory.MEAT_FISH, UnitCode.GRAM, 400.0, referencePackPricePln = 19.99
+    ),
+    CanonicalIngredient(
+      "kale", "Jarmuż", "Капуста кейл",
+      listOf("jarmuż świeży", "liście jarmużu", "кейл"),
+      AisleCategory.VEG_FRUIT, UnitCode.GRAM, 200.0, referencePackPricePln = 4.99
+    ),
+    CanonicalIngredient(
       "salo", "Słonina", "Сало",
       listOf("słonina solona", "słonina wędzona", "сало солоне", "копчене сало"),
       AisleCategory.MEAT_FISH, UnitCode.GRAM, 300.0, referencePackPricePln = 7.99

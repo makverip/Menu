@@ -120,7 +120,7 @@ class ReceiptFilteringTest {
 
   @Test
   fun `only real matches are ticked`() {
-    val r = receipt("FASOLKA ZIELONA", "TORTILLA PSZENNA", "TOFU NATURALNE 180G", "KAJZERKA", "MASLO EXTRA 200G")
+    val r = receipt("FASOLKA ZIELONA", "TORTILLA PSZENNA", "SEITAN NATURALNY 180G", "KAJZERKA", "MASLO EXTRA 200G")
     for (line in r.items) {
       if (line.ingredientId == null || line.confidence < 0.70) {
         assertFalse("${line.rawLine} -> ${line.ingredientId} ${line.confidence}", line.isSelected)
@@ -141,7 +141,7 @@ class ReceiptFilteringTest {
       JAJA SWIEZE L 10SZT       1 * 9,99   9,99 C
       CHLEB TOSTOWY 500G        1 * 4,99   4,99 C
       SER GOUDA PLASTRY         1 * 5,99   5,99 C
-      TOFU NATURALNE 180G       1 * 6,49   6,49 C
+      SEITAN NATURALNY 180G       1 * 6,49   6,49 C
       SUMA PLN 54,40
       """.trimIndent(),
       catalog
@@ -155,9 +155,9 @@ class ReceiptFilteringTest {
     assertEquals(1.0 to "pcs", line("bread").let { it.quantity to it.unitCode })
     assertEquals(1.0 to "pcs", line("hard_cheese").let { it.quantity to it.unitCode })
     // Unknown product: the size moves from the name into the quantity
-    val tofu = line(null)
-    assertEquals(180.0 to "g", tofu.quantity to tofu.unitCode)
-    assertEquals("Tofu naturalne", tofu.namePl)
+    val unknown = line(null)
+    assertEquals(180.0 to "g", unknown.quantity to unknown.unitCode)
+    assertEquals("Seitan naturalny", unknown.namePl)
   }
 
   @Test

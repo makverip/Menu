@@ -1,0 +1,188 @@
+{
+  "id": "rec_pl_roladki_z_kurczaka",
+  "schema": 2,
+  "titlePl": "Roladki z kurczaka",
+  "titleUk": "Курячі рулетики",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven"
+  ],
+  "timeMinutes": 55,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 76,
+  "emoji": "🍗",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bacon_ham",
+      "namePl": "Szynka w plastrach",
+      "nameUk": "Шинка скибочками",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Твердий сир",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka czerwona",
+      "nameUk": "Червоний перець",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka",
+      "nameUk": "Солодка паприка",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "fixed"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "paprika_sweet"
+        }
+      ],
+      "textPl": "Przekrój {i:chicken_fillet|piersi z kurczaka} wzdłuż na cienkie płaty, rozbij je przez folię na około 1 cm i oprósz {i:salt|solą}, {i:black_pepper|pieprzem} oraz {i:paprika_sweet|papryką}.",
+      "textUk": "Розріжте {i:chicken_fillet|куряче філе} вздовж на тонкі пласти, відбийте їх через плівку приблизно до 1 см і посипте {i:salt|сіллю}, {i:black_pepper|перцем} та {i:paprika_sweet|паприкою}."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "cutting_board",
+        "oven"
+      ],
+      "uses": [
+        {
+          "key": "bacon_ham"
+        },
+        {
+          "key": "hard_cheese"
+        },
+        {
+          "key": "bell_pepper"
+        }
+      ],
+      "textPl": "Na każdym płacie połóż {i:bacon_ham|szynkę}, {i:hard_cheese|ser} i paski {i:bell_pepper|papryki}, zwiń ciasno i spnij wykałaczką. Włącz piekarnik.",
+      "textUk": "На кожен пласт покладіть {i:bacon_ham|шинку}, {i:hard_cheese|сир} і смужки {i:bell_pepper|перцю}, щільно скрутіть і заколіть зубочисткою. Увімкніть духовку."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Obsmażanie",
+        "labelUk": "Обсмажування"
+      },
+      "textPl": "Obsmaż roladki na {i:oil|oleju} ze wszystkich stron na rumiano.",
+      "textUk": "Обсмажте рулетики на {i:oil|олії} з усіх боків до рум'яності.",
+      "cuePl": "skórka jest złocista",
+      "cueUk": "скоринка золотиста"
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Roladki",
+        "labelUk": "Рулетики"
+      },
+      "textPl": "Przełóż roladki do naczynia, przykryj i piecz, aż mięso w środku będzie całkiem białe, bez różowych miejsc.",
+      "textUk": "Перекладіть рулетики у форму, накрийте й запікайте, доки м'ясо всередині не стане повністю білим, без рожевих місць.",
+      "cuePl": "po nakłuciu wypływa przejrzysty sok",
+      "cueUk": "після проколу витікає прозорий сік"
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "textPl": "Daj roladkom chwilę odpocząć, wyjmij wykałaczki i pokrój w grube plastry.",
+      "textUk": "Дайте рулетикам трохи відпочити, вийміть зубочистки й наріжте товстими скибками."
+    }
+  ]
+}
