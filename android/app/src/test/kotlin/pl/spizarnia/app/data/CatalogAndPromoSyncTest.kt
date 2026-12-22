@@ -653,6 +653,7 @@ class CatalogAndPromoSyncTest {
       "Napój marchew banan jabłko Riviva" to "carrot",
       "Syrop Kiwi Herbapol" to "kiwi",
       "Cukierki Śliwka Nałęczowska" to "plum",
+      "Śliwka Nałęczowska Solidarność" to "plum",
       "Pestki dyni Bakad'Or" to "pumpkin",
       "Napój owocowy białe winogrono Tymbark" to "grapes"
     )

@@ -32,7 +32,7 @@ object FreshProduce {
     rx("\\bmus\\b"), rx("kaszk"), rx("obiadek"), rx("\\bkrem\\b"),
     // sweets, bakery, snacks, ready dishes
     rx("baton"), rx("cukierk"), rx("bombonier"), rx("czekolad"), rx("[żz]elk"), rx("galaretk"),
-    rx("\\bciast"), rx("\\bbabka\\b"), rx("d[żz]em"), rx("konfitur"), rx("\\bwafl"), rx("pralin"), rx("polew"), rx("do mi[ęe]s"), rx("chips"),
+    rx("\\bciast"), rx("\\bbabka\\b"), rx("d[żz]em"), rx("konfitur"), rx("\\bwafl"), rx("pralin"), rx("na[łl][ęe]czowsk"), rx("polew"), rx("do mi[ęe]s"), rx("chips"),
     rx("chrupk"), rx("p[łl]atk"), rx("pierog"), rx("krokiet"), rx("\\bpizza\\b"), rx("frytk"),
     rx("\\bsur[óo]wk[ai]\\b"), rx("\\bsa[łl]atk[ai]\\b"), rx("\\bzupa\\b"), rx("o smaku"),
     // dried, spices, sauces, oils
