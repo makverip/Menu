@@ -204,7 +204,7 @@ object RecipeDiet {
     put(flags(DietFlag.GLUTEN, DietFlag.EGG, DietFlag.DAIRY, DietFlag.UNSURE), "tortellini")
 
     // --- Products the third recipe wave brought in ---
-    put(NONE, "nori tofu kale")
+    put(NONE, "nori tofu kale parsnip_root chanterelle_mushrooms shallots baked_beans popcorn_snack")
     put(MEAT, "beef_tripe")
     put(FISH, "cod_liver squid")
     // Miso is often fermented with barley.

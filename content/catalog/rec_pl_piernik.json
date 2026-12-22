@@ -32,8 +32,8 @@
       "ingredientId": "honey",
       "namePl": "Miód",
       "nameUk": "Мед",
-      "quantity": 200,
-      "unitCode": "g"
+      "quantity": 10,
+      "unitCode": "tbsp"
     },
     {
       "ingredientId": "butter",
