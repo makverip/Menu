@@ -1,0 +1,303 @@
+{
+  "id": "rec_pl_flaki",
+  "schema": 2,
+  "titlePl": "Flaki wołowe",
+  "titleUk": "Фляки (суп з яловичого рубця)",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "make_ahead"
+  ],
+  "timeMinutes": 210,
+  "activeMinutes": 40,
+  "difficulty": 2,
+  "baseServings": 8,
+  "popularity": 72,
+  "emoji": "🍲",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "beef_tripe",
+      "namePl": "Flaki wołowe oczyszczone, krojone",
+      "nameUk": "Очищений нарізаний яловичий рубець",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "beef_meat",
+      "namePl": "Wołowina na rosół",
+      "nameUk": "Яловичина на бульйон",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "parsley_root",
+      "namePl": "Korzeń pietruszki",
+      "nameUk": "Корінь петрушки",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "celeriac",
+      "namePl": "Seler",
+      "nameUk": "Селера",
+      "quantity": 0.25,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 4,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka",
+      "nameUk": "Солодка паприка",
+      "quantity": 5,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "ground_ginger",
+      "namePl": "Imbir mielony",
+      "nameUk": "Мелений імбир",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "nutmeg",
+      "namePl": "Gałka muszkatołowa",
+      "nameUk": "Мускатний горіх",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Запашний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "blanch",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "beef_tripe"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Blanszowanie",
+        "labelUk": "Бланшування"
+      },
+      "textPl": "Wypłucz {i:beef_tripe|flaki}, zalej zimną wodą, zagotuj, gotuj kilkanaście minut i odcedź. Powtórz, jeśli mocno pachną.",
+      "textUk": "Промийте {i:beef_tripe|рубець}, залийте холодною водою, закип'ятіть, проваріть чверть години й відцідіть. Якщо запах різкий, повторіть."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "beef_meat"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 3600,
+        "labelPl": "Wywar",
+        "labelUk": "Бульйон"
+      },
+      "textPl": "{i:beef_meat|Wołowinę} zalej {q:2500 ml} zimnej wody, dodaj {i:bay_leaf|liść laurowy}, {i:allspice|ziele angielskie} i połowę {i:salt|soli} i gotuj na małym ogniu, zbierając szumowiny.",
+      "textUk": "{i:beef_meat|Яловичину} залийте {q:2500 ml} холодної води, додайте {i:bay_leaf|лавровий лист}, {i:allspice|запашний перець} і половину {i:salt|солі} та варіть на малому вогні, знімаючи піну."
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 5400,
+        "maxSec": 7200,
+        "labelPl": "Flaki",
+        "labelUk": "Фляки"
+      },
+      "textPl": "Do wywaru włóż flaki i gotuj pod uchyloną pokrywką, aż będą miękkie.",
+      "textUk": "Покладіть у бульйон рубець і варіть під прочиненою кришкою, доки не стане м'яким.",
+      "cuePl": "flaki łatwo dają się przekroić widelcem",
+      "cueUk": "рубець легко розрізається виделкою"
+    },
+    {
+      "id": "s4",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "parsley_root"
+        },
+        {
+          "key": "celeriac"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Zetrzyj {i:carrot|marchew}, {i:parsley_root|pietruszkę} i {i:celeriac|seler}, pokrój {i:onion|cebulę}. Wyjmij mięso i pokrój je w paski.",
+      "textUk": "Натріть {i:carrot|моркву}, {i:parsley_root|петрушку} та {i:celeriac|селеру}, наріжте {i:onion|цибулю}. Вийміть м'ясо й наріжте смужками."
+    },
+    {
+      "id": "s5",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Zeszklij cebulę na {i:butter|maśle}, dodaj warzywa i chwilę podsmaż. Wsyp {i:flour|mąkę} i mieszaj minutę.",
+      "textUk": "Спасеруйте цибулю на {i:butter|маслі}, додайте овочі й трохи обсмажте. Всипте {i:flour|борошно} й мішайте хвилину."
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "paprika_sweet"
+        },
+        {
+          "key": "ground_ginger"
+        },
+        {
+          "key": "nutmeg"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Przełóż warzywa i mięso do garnka, dodaj {i:marjoram|majeranek}, {i:paprika_sweet|paprykę}, {i:ground_ginger|imbir}, {i:nutmeg|gałkę}, resztę {i:salt|soli} i {i:black_pepper|pieprz} i gotuj razem.",
+      "textUk": "Перекладіть овочі та м'ясо в каструлю, додайте {i:marjoram|майоран}, {i:paprika_sweet|паприку}, {i:ground_ginger|імбир}, {i:nutmeg|мускатний горіх}, решту {i:salt|солі} та {i:black_pepper|перець} і проваріть разом."
+    }
+  ]
+}

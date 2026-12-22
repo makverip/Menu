@@ -1,0 +1,234 @@
+{
+  "id": "rec_hc_krem_z_papryki",
+  "schema": 2,
+  "titlePl": "Krem z pieczonej papryki",
+  "titleUk": "Крем-суп з печеного перцю",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "blender",
+    "oven"
+  ],
+  "timeMinutes": 65,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    8,
+    9,
+    10
+  ],
+  "popularity": 55,
+  "emoji": "🫑",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka czerwona",
+      "nameUk": "Червоний перець",
+      "quantity": 5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "chicken_stock",
+      "namePl": "Bulion",
+      "nameUk": "Бульйон",
+      "quantity": 800,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "paprika_smoked",
+      "namePl": "Papryka wędzona",
+      "nameUk": "Копчена паприка",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "cream_18",
+      "namePl": "Śmietanka 18%",
+      "nameUk": "Вершки 18%",
+      "quantity": 80,
+      "unitCode": "ml",
+      "optional": true
+    },
+    {
+      "ingredientId": "croutons",
+      "namePl": "Grzanki",
+      "nameUk": "Грінки",
+      "quantity": 40,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "roast",
+      "oven": {
+        "celsius": 220,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "tomatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2100,
+        "labelPl": "Papryka",
+        "labelUk": "Перець"
+      },
+      "textPl": "Przekrój {i:bell_pepper|paprykę}, usuń gniazda i ułóż skórką do góry z {i:tomatoes|pomidorami} na blasze. Piecz, aż skórka sczernieje w plamy.",
+      "textUk": "Розріжте {i:bell_pepper|перець}, приберіть насіння й викладіть шкіркою догори разом із {i:tomatoes|помідорами} на деко. Запікайте, доки шкірка не почорніє плямами.",
+      "cuePl": "skórka marszczy się i łatwo schodzi",
+      "cueUk": "шкірка зморщується й легко знімається"
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Pod przykryciem",
+        "labelUk": "Під кришкою"
+      },
+      "textPl": "Przełóż paprykę do miski, przykryj, a potem zdejmij skórki z papryki i pomidorów.",
+      "textUk": "Перекладіть перець у миску, накрийте, а потім зніміть шкірку з перцю й помідорів."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "paprika_smoked"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 360,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Zeszklij {i:onion|cebulę} i {i:garlic|czosnek} na {i:oil|oliwie}, dodaj {i:paprika_smoked|paprykę wędzoną}.",
+      "textUk": "Спасеруйте {i:onion|цибулю} та {i:garlic|часник} на {i:oil|олії}, додайте {i:paprika_smoked|копчену паприку}."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "chicken_stock"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Dodaj upieczone warzywa i {i:chicken_stock|bulion}, gotuj kilka minut.",
+      "textUk": "Додайте запечені овочі та {i:chicken_stock|бульйон} і проваріть кілька хвилин."
+    },
+    {
+      "id": "s5",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "cream_18"
+        },
+        {
+          "key": "croutons"
+        }
+      ],
+      "textPl": "Zmiksuj na gładko, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}. Podawaj ze {i:cream_18|śmietanką} i {i:croutons|grzankami}.",
+      "textUk": "Збийте блендером до однорідності, приправте {i:salt|сіллю} та {i:black_pepper|перцем}. Подавайте з {i:cream_18|вершками} та {i:croutons|грінками}."
+    }
+  ]
+}

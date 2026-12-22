@@ -1,0 +1,217 @@
+{
+  "id": "rec_pl_golonka",
+  "schema": 2,
+  "titlePl": "Golonka pieczona",
+  "titleUk": "Свиняча рулька запечена",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "party"
+  ],
+  "timeMinutes": 200,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 65,
+  "emoji": "🍖",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "pork_knuckle",
+      "namePl": "Golonki wieprzowe",
+      "nameUk": "Свинячі рульки",
+      "quantity": 2000,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 4,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Запашний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 15,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "horseradish",
+      "namePl": "Chrzan do podania",
+      "nameUk": "Хрін для подачі",
+      "quantity": 40,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "pork_knuckle"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 7200,
+        "maxSec": 8100,
+        "labelPl": "Gotowanie",
+        "labelUk": "Варіння"
+      },
+      "textPl": "Oczyść {i:pork_knuckle|golonki}, zalej wodą z {i:carrot|marchwią}, {i:onion|cebulą}, {i:bay_leaf|liściem laurowym}, {i:allspice|zielem angielskim} i {i:salt|solą} i gotuj na małym ogniu, aż mięso będzie miękkie.",
+      "textUk": "Очистьте {i:pork_knuckle|рульки}, залийте водою з {i:carrot|морквою}, {i:onion|цибулею}, {i:bay_leaf|лавровим листом}, {i:allspice|запашним перцем} та {i:salt|сіллю} й варіть на малому вогні, доки м'ясо не стане м'яким.",
+      "cuePl": "mięso łatwo odchodzi od kości",
+      "cueUk": "м'ясо легко відходить від кістки"
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "honey"
+        },
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj {i:honey|miód}, {i:mustard|musztardę}, przeciśnięty {i:garlic|czosnek}, {i:marjoram|majeranek} i {i:black_pepper|pieprz}. Włącz piekarnik.",
+      "textUk": "Змішайте {i:honey|мед}, {i:mustard|гірчицю}, пропущений через прес {i:garlic|часник}, {i:marjoram|майоран} і {i:black_pepper|перець}. Увімкніть духовку."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2100,
+        "maxSec": 2700,
+        "labelPl": "Pieczenie",
+        "labelUk": "Запікання"
+      },
+      "textPl": "Osusz golonki, natnij skórę w kratkę, posmaruj glazurą i piecz, aż skóra będzie chrupiąca.",
+      "textUk": "Обсушіть рульки, надріжте шкіру сіточкою, змастіть глазур'ю й запікайте, доки шкірка не стане хрусткою.",
+      "cuePl": "skóra jest ciemna i chrupiąca",
+      "cueUk": "шкірка темна й хрустка"
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "horseradish"
+        }
+      ],
+      "textPl": "Podawaj z {i:horseradish|chrzanem} i kapustą.",
+      "textUk": "Подавайте з {i:horseradish|хроном} і капустою."
+    }
+  ]
+}

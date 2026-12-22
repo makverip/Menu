@@ -1,0 +1,93 @@
+{
+  "id": "rec_pl_kompot_z_mrozonych_owocow",
+  "schema": 2,
+  "titlePl": "Kompot z mrożonych owoców",
+  "titleUk": "Компот із заморожених ягід",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "lunch",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "budget",
+    "few_ingredients",
+    "one_pot",
+    "kids",
+    "quick"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 8,
+  "popularity": 40,
+  "emoji": "🥤",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "frozen_forest_berries",
+      "namePl": "Mrożone owoce leśne",
+      "nameUk": "Заморожені лісові ягоди",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 80,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "sugar"
+        }
+      ],
+      "textPl": "Zagotuj {q:2000 ml} wody z {i:sugar|cukrem}.",
+      "textUk": "Закип'ятіть {q:2000 ml} води з {i:sugar|цукром}."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "frozen_forest_berries"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Kompot",
+        "labelUk": "Компот"
+      },
+      "textPl": "Wrzuć zamrożone {i:frozen_forest_berries|owoce}, gotuj po ponownym zawrzeniu na małym ogniu i na koniec dodaj sok z {i:lemon|cytryny}. Pij ciepły lub schłodzony, przechowuj w lodówce do 2 dni.",
+      "textUk": "Всипте заморожені {i:frozen_forest_berries|ягоди}, після повторного закипання варіть на малому вогні й наприкінці додайте сік {i:lemon|лимона}. Пийте теплим або охолодженим, зберігайте в холодильнику до 2 днів."
+    }
+  ]
+}

@@ -1,0 +1,236 @@
+{
+  "id": "rec_md_falafel",
+  "schema": 2,
+  "titlePl": "Falafel",
+  "titleUk": "Фалафель",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "second_breakfast"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "lunchbox",
+    "freezer_friendly",
+    "air_fryer"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 40,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 65,
+  "emoji": "🧆",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "chickpeas",
+      "namePl": "Ciecierzyca sucha (nie z puszki)",
+      "nameUk": "Сухий нут (не з банки)",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "fresh_cilantro",
+      "namePl": "Kolendra świeża",
+      "nameUk": "Свіжа кінза",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "cumin",
+      "namePl": "Kmin rzymski",
+      "nameUk": "Зіра",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "coriander_seed",
+      "namePl": "Kolendra mielona",
+      "nameUk": "Мелений коріандр",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "baking_soda",
+      "namePl": "Soda oczyszczona",
+      "nameUk": "Харчова сода",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 400,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "blend",
+      "tools": [
+        "blender",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "chickpeas"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "fresh_cilantro"
+        }
+      ],
+      "textPl": "Odsącz namoczoną {i:chickpeas|ciecierzycę} i zmiel z {i:onion|cebulą}, {i:garlic|czosnkiem}, {i:herbs|natką} i {i:fresh_cilantro|kolendrą} na drobną kaszkę, nie na pastę.",
+      "textUk": "Відцідіть замочений {i:chickpeas|нут} і подрібніть разом із {i:onion|цибулею}, {i:garlic|часником}, {i:herbs|петрушкою} та {i:fresh_cilantro|кінзою} в дрібну крупку, не в пасту."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cumin"
+        },
+        {
+          "key": "coriander_seed"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "baking_soda"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Dodaj {i:cumin|kmin}, {i:coriander_seed|mieloną kolendrę}, {i:salt|sól}, {i:black_pepper|pieprz}, {i:baking_soda|sodę} i {i:flour|mąkę}, wymieszaj.",
+      "textUk": "Додайте {i:cumin|зіру}, {i:coriander_seed|мелений коріандр}, {i:salt|сіль}, {i:black_pepper|перець}, {i:baking_soda|соду} та {i:flour|борошно}, перемішайте."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Masa",
+        "labelUk": "Маса"
+      },
+      "textPl": "Schłodź masę w lodówce, żeby łatwiej się formowała.",
+      "textUk": "Охолодіть масу в холодильнику, щоб легше формувалася."
+    },
+    {
+      "id": "s4",
+      "action": "shape",
+      "uses": [],
+      "textPl": "Wilgotnymi dłońmi formuj małe, niezbyt grube placuszki.",
+      "textUk": "Вологими руками формуйте маленькі, не надто товсті котлетки."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Falafel",
+        "labelUk": "Фалафель"
+      },
+      "textPl": "Smaż partiami w głębokim {i:oil|oleju} na średnim ogniu, obracając, aż będą ciemnozłote i ścięte w środku. Zbyt gorący olej przypali wierzch, zanim środek się upiecze.",
+      "textUk": "Смажте порціями в глибокій {i:oil|олії} на середньому вогні, перевертаючи, доки не стануть темно-золотистими й пропеченими всередині. Надто гаряча олія спалить скоринку раніше, ніж пропечеться середина.",
+      "cuePl": "po przełamaniu środek nie jest surowy ani twardy",
+      "cueUk": "на зламі середина не сира й не тверда"
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Odsącz na papierze i podawaj z warzywami, pieczywem lub hummusem.",
+      "textUk": "Викладіть на паперовий рушник і подавайте з овочами, хлібом або хумусом."
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Zalej suchą ciecierzycę dużą ilością zimnej wody i mocz przez noc. Nie gotuj jej.",
+      "textUk": "Залийте сухий нут великою кількістю холодної води й замочіть на ніч. Не варіть його.",
+      "minutesBefore": 720
+    }
+  ]
+}

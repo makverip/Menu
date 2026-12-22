@@ -1,0 +1,318 @@
+{
+  "id": "rec_md_moussaka",
+  "schema": 2,
+  "titlePl": "Musaka",
+  "titleUk": "Мусака",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "oven",
+    "make_ahead",
+    "greek"
+  ],
+  "timeMinutes": 120,
+  "activeMinutes": 50,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 68,
+  "emoji": "🍆",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "eggplant_vegetable",
+      "namePl": "Bakłażany",
+      "nameUk": "Баклажани",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone",
+      "nameUk": "Фарш",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "dried_oregano",
+      "namePl": "Oregano",
+      "nameUk": "Орегано",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 600,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty lub parmezan",
+      "nameUk": "Твердий сир або пармезан",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "nutmeg",
+      "namePl": "Gałka muszkatołowa",
+      "nameUk": "Мускатний горіх",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa",
+      "nameUk": "Олія",
+      "quantity": 4,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "roast",
+      "oven": {
+        "celsius": 220,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "eggplant_vegetable"
+        },
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "salt",
+          "part": 0.4
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Pokrój {i:eggplant_vegetable|bakłażany} i {i:potatoes|ziemniaki} w plastry, skrop {i:oil|oliwą}, oprósz częścią {i:salt|soli} i upiecz do miękkości.",
+      "textUk": "Наріжте {i:eggplant_vegetable|баклажани} та {i:potatoes|картоплю} скибками, збризніть {i:oil|олією}, присипте частиною {i:salt|солі} й запечіть до м'якості."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "minced_meat"
+        },
+        {
+          "key": "tomato_passata"
+        },
+        {
+          "key": "cinnamon"
+        },
+        {
+          "key": "dried_oregano"
+        },
+        {
+          "key": "salt",
+          "part": 0.6
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Sos mięsny",
+        "labelUk": "М'ясний соус"
+      },
+      "textPl": "Zeszklij {i:onion|cebulę} i {i:garlic|czosnek}, dodaj {i:minced_meat|mięso} i smaż, aż nie będzie różowe. Wlej {i:tomato_passata|passatę}, dodaj {i:cinnamon|cynamon}, {i:dried_oregano|oregano}, {i:salt|sól} i {i:black_pepper|pieprz} i odparuj.",
+      "textUk": "Спасеруйте {i:onion|цибулю} та {i:garlic|часник}, додайте {i:minced_meat|фарш} і смажте, доки не зникне рожевий колір. Влийте {i:tomato_passata|пасату}, додайте {i:cinnamon|корицю}, {i:dried_oregano|орегано}, {i:salt|сіль} та {i:black_pepper|перець} і випарте.",
+      "cuePl": "sos jest gęsty",
+      "cueUk": "соус густий"
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "nutmeg"
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Beszamel",
+        "labelUk": "Бешамель"
+      },
+      "textPl": "Rozpuść {i:butter|masło}, wsyp {i:flour|mąkę}, wlewaj {i:milk|mleko} i gotuj do zgęstnienia. Zdejmij z ognia, dopraw {i:nutmeg|gałką}, lekko przestudź i wmieszaj {i:eggs|jajko}.",
+      "textUk": "Розтопіть {i:butter|масло}, всипте {i:flour|борошно}, вливайте {i:milk|молоко} й варіть до загустіння. Зніміть з вогню, приправте {i:nutmeg|мускатним горіхом}, трохи остудіть і вмішайте {i:eggs|яйце}."
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "tools": [
+        "baking_dish",
+        "oven"
+      ],
+      "uses": [
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "textPl": "W naczyniu ułóż ziemniaki, połowę bakłażanów, sos mięsny, resztę bakłażanów, zalej beszamelem i posyp startym {i:hard_cheese|serem}. Włącz piekarnik.",
+      "textUk": "У форму викладіть картоплю, половину баклажанів, м'ясний соус, решту баклажанів, залийте бешамелем і посипте тертим {i:hard_cheese|сиром}. Увімкніть духовку."
+    },
+    {
+      "id": "s5",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 2700,
+        "labelPl": "Musaka",
+        "labelUk": "Мусака"
+      },
+      "textPl": "Piecz, aż wierzch będzie rumiany, a sos zacznie bulgotać.",
+      "textUk": "Запікайте, доки верх не підрум'яниться, а соус не почне булькати.",
+      "cuePl": "wierzch jest złocisty i ścięty",
+      "cueUk": "верх золотистий і схоплений"
+    },
+    {
+      "id": "s6",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "textPl": "Odstaw przed krojeniem, żeby warstwy się trzymały.",
+      "textUk": "Залиште перед нарізанням, щоб шари тримали форму."
+    }
+  ]
+}

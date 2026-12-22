@@ -1,0 +1,229 @@
+{
+  "id": "rec_as_sushi_domowe",
+  "schema": 2,
+  "titlePl": "Sushi domowe",
+  "titleUk": "Суші вдома",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "dinner"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "japanese",
+    "party"
+  ],
+  "timeMinutes": 90,
+  "activeMinutes": 45,
+  "difficulty": 3,
+  "baseServings": 4,
+  "popularity": 79,
+  "emoji": "🍣",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż do sushi (okrągły)",
+      "nameUk": "Рис для суші (круглий)",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice_vinegar",
+      "namePl": "Ocet ryżowy",
+      "nameUk": "Рисовий оцет",
+      "quantity": 4,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "nori",
+      "namePl": "Arkusze nori",
+      "nameUk": "Аркуші норі",
+      "quantity": 5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "smoked_salmon",
+      "namePl": "Łosoś wędzony",
+      "nameUk": "Копчений лосось",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórek",
+      "nameUk": "Огірок",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "avocado",
+      "namePl": "Awokado",
+      "nameUk": "Авокадо",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cream_cheese",
+      "namePl": "Serek śmietankowy",
+      "nameUk": "Крем-сир",
+      "quantity": 100,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 4,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam",
+      "nameUk": "Кунжут",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "textPl": "Płucz {i:rice|ryż} na sicie, aż woda będzie prawie przejrzysta, i odsącz.",
+      "textUk": "Промивайте {i:rice|рис} на ситі, доки вода не стане майже прозорою, і відцідіть."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "textPl": "Zalej ryż {q:400 ml} wody, zagotuj i gotuj pod przykryciem na najmniejszym ogniu bez podnoszenia pokrywki.",
+      "textUk": "Залийте рис {q:400 ml} води, закип'ятіть і варіть під кришкою на найменшому вогні, не піднімаючи кришку."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "rice_vinegar"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Parowanie",
+        "labelUk": "Запарювання"
+      },
+      "textPl": "Odstaw pod przykryciem. Rozpuść {i:sugar|cukier} i {i:salt|sól} w lekko podgrzanym {i:rice_vinegar|occie}.",
+      "textUk": "Залиште під кришкою. Розчиніть {i:sugar|цукор} і {i:salt|сіль} у злегка підігрітому {i:rice_vinegar|оцті}."
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Przełóż ryż do miski, skrop octem, przemieszaj i ostudź do temperatury pokojowej. Użyj go tego samego dnia.",
+      "textUk": "Перекладіть рис у миску, збризніть оцтом, перемішайте й остудіть до кімнатної температури. Використайте того ж дня."
+    },
+    {
+      "id": "s5",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "avocado"
+        },
+        {
+          "key": "smoked_salmon"
+        }
+      ],
+      "textPl": "Pokrój {i:cucumber|ogórka}, {i:avocado|awokado} i {i:smoked_salmon|łososia} w cienkie paski.",
+      "textUk": "Наріжте {i:cucumber|огірок}, {i:avocado|авокадо} та {i:smoked_salmon|лосось} тонкими смужками."
+    },
+    {
+      "id": "s6",
+      "action": "roll",
+      "uses": [
+        {
+          "key": "nori"
+        },
+        {
+          "key": "cream_cheese"
+        },
+        {
+          "key": "sesame"
+        }
+      ],
+      "textPl": "Na {i:nori|nori} rozłóż wilgotnymi palcami cienką warstwę ryżu, zostawiając pasek u góry. Ułóż {i:cream_cheese|serek}, łososia i warzywa, posyp {i:sesame|sezamem} i ciasno zwiń.",
+      "textUk": "На {i:nori|норі} вологими пальцями розкладіть тонкий шар рису, залишивши смужку зверху. Викладіть {i:cream_cheese|крем-сир}, лосось і овочі, посипте {i:sesame|кунжутом} і щільно скрутіть."
+    },
+    {
+      "id": "s7",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "soy_sauce"
+        }
+      ],
+      "textPl": "Ostrym zwilżonym nożem pokrój każdą rolkę na 8 kawałków i podawaj z {i:soy_sauce|sosem sojowym}.",
+      "textUk": "Гострим змоченим ножем наріжте кожен рол на 8 шматочків і подавайте з {i:soy_sauce|соєвим соусом}."
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "id": "rec_pl_zupa_kurkowa",
+  "schema": 2,
+  "titlePl": "Zupa kurkowa",
+  "titleUk": "Суп з лисичками",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 30,
+  "difficulty": 1,
+  "baseServings": 6,
+  "seasonMonths": [
+    7,
+    8,
+    9
+  ],
+  "popularity": 64,
+  "emoji": "🍲",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "chanterelle_mushrooms",
+      "namePl": "Kurki",
+      "nameUk": "Лисички",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chicken_stock",
+      "namePl": "Bulion drobiowy lub warzywny",
+      "nameUk": "Бульйон",
+      "quantity": 1500,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "cutting_board",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "chanterelle_mushrooms"
+        }
+      ],
+      "textPl": "Oczyść {i:chanterelle_mushrooms|kurki}, szybko opłucz z piasku i przekrój większe.",
+      "textUk": "Очистьте {i:chanterelle_mushrooms|лисички}, швидко промийте від піску й розріжте великі."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Kurki",
+        "labelUk": "Лисички"
+      },
+      "textPl": "W garnku zeszklij posiekaną {i:onion|cebulę} na {i:butter|maśle}, dodaj kurki i smaż, aż puszczą i odparują sok.",
+      "textUk": "У каструлі спасеруйте посічену {i:onion|цибулю} на {i:butter|маслі}, додайте лисички й смажте, доки сік не виділиться й не випарується."
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "chicken_stock"
+        },
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Wlej {i:chicken_stock|bulion}, dodaj pokrojone {i:potatoes|ziemniaki} i {i:carrot|marchew} i gotuj do miękkości.",
+      "textUk": "Влийте {i:chicken_stock|бульйон}, додайте нарізані {i:potatoes|картоплю} та {i:carrot|моркву} й варіть до м'якості."
+    },
+    {
+      "id": "s4",
+      "action": "whisk",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Rozmieszaj {i:sour_cream|śmietanę} z {i:flour|mąką} i zahartuj kilkoma łyżkami gorącej zupy.",
+      "textUk": "Розмішайте {i:sour_cream|сметану} з {i:flour|борошном} і загартуйте кількома ложками гарячого супу."
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Zabielanie",
+        "labelUk": "Забілювання"
+      },
+      "textPl": "Wlej śmietanę do garnka, mieszaj i chwilę gotuj na małym ogniu. Dopraw {i:salt|solą} i {i:black_pepper|pieprzem}, posyp {i:herbs|koperkiem}.",
+      "textUk": "Влийте сметану в каструлю, помішайте й трохи проваріть на малому вогні. Приправте {i:salt|сіллю} та {i:black_pepper|перцем}, посипте {i:herbs|кропом}."
+    }
+  ]
+}

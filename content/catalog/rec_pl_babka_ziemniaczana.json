@@ -1,0 +1,210 @@
+{
+  "id": "rec_pl_babka_ziemniaczana",
+  "schema": 2,
+  "titlePl": "Babka ziemniaczana",
+  "titleUk": "Картопляна бабка",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "budget"
+  ],
+  "timeMinutes": 110,
+  "activeMinutes": 30,
+  "difficulty": 1,
+  "baseServings": 6,
+  "popularity": 62,
+  "emoji": "🥔",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 1500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "raw_bacon",
+      "namePl": "Boczek",
+      "nameUk": "Бекон",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło do formy",
+      "nameUk": "Масло для форми",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana do podania",
+      "nameUk": "Сметана для подачі",
+      "quantity": 100,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "raw_bacon"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Boczek",
+        "labelUk": "Бекон"
+      },
+      "textPl": "Wytop pokrojony {i:raw_bacon|boczek}, dodaj posiekaną {i:onion|cebulę} i zrumień.",
+      "textUk": "Витопіть нарізаний {i:raw_bacon|бекон}, додайте посічену {i:onion|цибулю} й підрум'яньте."
+    },
+    {
+      "id": "s2",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "sieve",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Zetrzyj {i:potatoes|ziemniaki} drobno, odlej nadmiar soku, dodaj {i:eggs|jajka}, {i:flour|mąkę}, boczek z cebulą, {i:marjoram|majeranek}, {i:salt|sól} i {i:black_pepper|pieprz}.",
+      "textUk": "Натріть {i:potatoes|картоплю} на дрібній тертці, злийте зайвий сік, додайте {i:eggs|яйця}, {i:flour|борошно}, бекон із цибулею, {i:marjoram|майоран}, {i:salt|сіль} і {i:black_pepper|перець}."
+    },
+    {
+      "id": "s3",
+      "action": "pour",
+      "tools": [
+        "cake_tin",
+        "oven"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Przełóż masę do wysmarowanej {i:butter|masłem} keksówki. Włącz piekarnik.",
+      "textUk": "Перекладіть масу у форму, змащену {i:butter|маслом}. Увімкніть духовку."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 4200,
+        "labelPl": "Babka",
+        "labelUk": "Бабка"
+      },
+      "textPl": "Piecz, aż wierzch będzie mocno rumiany, a środek ścięty.",
+      "textUk": "Випікайте, доки верх добре не підрум'яниться, а середина не схопиться.",
+      "cuePl": "patyczek wychodzi bez surowej masy",
+      "cueUk": "паличка виходить без сирої маси"
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "textPl": "Odstaw chwilę, pokrój i podawaj ze {i:sour_cream|śmietaną}.",
+      "textUk": "Дайте трохи постояти, наріжте й подавайте зі {i:sour_cream|сметаною}."
+    }
+  ]
+}

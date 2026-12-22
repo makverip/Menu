@@ -1,0 +1,167 @@
+{
+  "id": "rec_pl_karp_smazony",
+  "schema": 2,
+  "titlePl": "Karp smażony",
+  "titleUk": "Короп смажений",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "wigilia"
+  ],
+  "timeMinutes": 90,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 4,
+  "seasonMonths": [
+    12
+  ],
+  "popularity": 65,
+  "emoji": "🐟",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "carp_fish",
+      "namePl": "Karp w dzwonkach lub filetach",
+      "nameUk": "Короп шматками або філе",
+      "quantity": 1000,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 100,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "season",
+      "tools": [
+        "bowl",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "carp_fish"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Opłucz i osusz {i:carp_fish|karpia}, natnij gęsto mięso z drobnymi ośćmi, oprósz {i:salt|solą} i {i:black_pepper|pieprzem} i przełóż plastrami {i:onion|cebuli}.",
+      "textUk": "Промийте й обсушіть {i:carp_fish|коропа}, густо надріжте м'ясо з дрібними кістками, приправте {i:salt|сіллю} та {i:black_pepper|перцем} і перекладіть кружальцями {i:onion|цибулі}."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "labelPl": "W lodówce",
+        "labelUk": "У холодильнику"
+      },
+      "textPl": "Przykryj i trzymaj w lodówce.",
+      "textUk": "Накрийте й тримайте в холодильнику."
+    },
+    {
+      "id": "s3",
+      "action": "coat",
+      "uses": [
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Zdejmij cebulę, obtocz kawałki w {i:flour|mące} i strzepnij nadmiar.",
+      "textUk": "Приберіть цибулю, обваляйте шматки в {i:flour|борошні} й струсіть зайве."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Karp",
+        "labelUk": "Короп"
+      },
+      "textPl": "Smaż na {i:oil|oleju} z dodatkiem {i:butter|masła} z obu stron, aż skórka będzie złota, a mięso przy kości białe. Podawaj z {i:lemon|cytryną} i uważaj na ości.",
+      "textUk": "Смажте на {i:oil|олії} з додаванням {i:butter|масла} з обох боків, доки скоринка не стане золотистою, а м'ясо біля кістки білим. Подавайте з {i:lemon|лимоном} і будьте обережні з кістками.",
+      "cuePl": "mięso łatwo odchodzi od ości i jest białe",
+      "cueUk": "м'ясо легко відходить від кісток і біле"
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "id": "rec_pl_ogorki_konserwowe",
+  "schema": 2,
+  "titlePl": "Ogórki konserwowe",
+  "titleUk": "Консервовані огірки",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "make_ahead"
+  ],
+  "timeMinutes": 170,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 12,
+  "seasonMonths": [
+    7,
+    8
+  ],
+  "popularity": 66,
+  "emoji": "🥒",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Małe ogórki gruntowe",
+      "nameUk": "Дрібні огірки",
+      "quantity": 20,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "spirit_vinegar",
+      "namePl": "Ocet spirytusowy 10%",
+      "nameUk": "Оцет 10%",
+      "quantity": 200,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do przetworów",
+      "nameUk": "Сіль для консервації",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 4,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koper z baldachami",
+      "nameUk": "Кріп із суцвіттями",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "horseradish",
+      "namePl": "Chrzan (korzeń lub tarty)",
+      "nameUk": "Хрін",
+      "quantity": 30,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Запашний перець",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "fixed"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "cucumber"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Moczenie",
+        "labelUk": "Замочування"
+      },
+      "textPl": "Umyj {i:cucumber|ogórki} i zalej bardzo zimną wodą, żeby były jędrne. Słoiki i zakrętki wyparz.",
+      "textUk": "Помийте {i:cucumber|огірки} й залийте дуже холодною водою, щоб були пружними. Банки й кришки ошпарте."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "spirit_vinegar"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        }
+      ],
+      "textPl": "Zagotuj {q:1200 ml} wody z {i:spirit_vinegar|octem}, {i:sugar|cukrem}, {i:salt|solą}, {i:bay_leaf|liściem laurowym} i {i:allspice|zielem angielskim}.",
+      "textUk": "Закип'ятіть {q:1200 ml} води з {i:spirit_vinegar|оцтом}, {i:sugar|цукром}, {i:salt|сіллю}, {i:bay_leaf|лавровим листом} та {i:allspice|запашним перцем}."
+    },
+    {
+      "id": "s3",
+      "action": "assemble",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "horseradish"
+        }
+      ],
+      "textPl": "Do słoików włóż {i:herbs|koper}, {i:garlic|czosnek} i {i:horseradish|chrzan}, ciasno ułóż ogórki i zalej gorącą zalewą tak, by były przykryte. Zakręć.",
+      "textUk": "У банки покладіть {i:herbs|кріп}, {i:garlic|часник} і {i:horseradish|хрін}, щільно викладіть огірки й залийте гарячим маринадом так, щоб вони були покриті. Закрутіть."
+    },
+    {
+      "id": "s4",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Pasteryzacja",
+        "labelUk": "Пастеризація"
+      },
+      "textPl": "Ustaw słoiki na ściereczce w garnku z gorącą wodą po szyjki i pasteryzuj, licząc czas od zawrzenia. Wyjmij od razu, żeby nie zmiękły.",
+      "textUk": "Поставте банки на рушник у каструлю з гарячою водою по горлечка й пастеризуйте, відлічуючи час від закипання. Одразу вийміть, щоб не розм'якли.",
+      "cuePl": "ogórki zmieniają kolor na oliwkowy",
+      "cueUk": "огірки стають оливковими"
+    },
+    {
+      "id": "s5",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 7200,
+        "maxSec": 10800,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Po ostygnięciu sprawdź, czy wieczka są wklęsłe. Zamknięte słoiki przechowuj w chłodzie do roku, a te z wypukłym wieczkiem wyrzuć. Otwarty słoik trzymaj w lodówce do 2 tygodni.",
+      "textUk": "Коли охолонуть, перевірте, чи кришки втягнуті. Закриті банки зберігайте в прохолоді до року, а банки з випуклою кришкою викиньте. Відкриту банку тримайте в холодильнику до 2 тижнів."
+    }
+  ]
+}
