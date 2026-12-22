@@ -11,10 +11,9 @@
   "cuisineId": "ukrainian",
   "tags": [
     "kids",
-    "no_oven",
     "freezer_friendly"
   ],
-  "timeMinutes": 55,
+  "timeMinutes": 70,
   "activeMinutes": 35,
   "difficulty": 3,
   "baseServings": 4,
@@ -207,22 +206,46 @@
         }
       ],
       "timer": {
-        "minSec": 480,
-        "maxSec": 600,
-        "labelPl": "Smażenie",
-        "labelUk": "Смаження"
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Obsmażanie",
+        "labelUk": "Обсмажування"
       },
-      "textPl": "Rozgrzej {i:oil|olej} na głębokiej patelni na średnim ogniu. Smaż kotlety, obracając je co chwilę, aż panierka będzie równomiernie złocista, a mięso gotowe w środku.",
-      "textUk": "Розігрійте {i:oil|олію} на глибокій сковороді на середньому вогні. Смажте котлети, перевертаючи щокілька хвилин, до рівномірного золотистого кольору й готовності м'яса всередині.",
-      "cuePl": "panierka jest chrupiąca i głęboko złocista",
-      "cueUk": "панірування хрустке й насичено золотисте"
+      "textPl": "Rozgrzej {i:oil|olej} na głębokiej patelni na średnim ogniu i obsmaż kotlety ze wszystkich stron na złoto. W środku mięso jest jeszcze surowe, więc w tym czasie nagrzej piekarnik.",
+      "textUk": "Розігрійте {i:oil|олію} на глибокій сковороді на середньому вогні та обсмажте котлети з усіх боків до золотистого кольору. Усередині м'ясо ще сире, тож тим часом розігрійте духовку.",
+      "cuePl": "panierka jest złocista z każdej strony",
+      "cueUk": "панірування золотисте з усіх боків"
     },
     {
       "id": "s7",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "baking_tray",
+        "oven"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1080,
+        "labelPl": "Dopiekanie",
+        "labelUk": "Допікання"
+      },
+      "textPl": "Przełóż obsmażone kotlety na blachę wyłożoną papierem i dopiecz w nagrzanym piekarniku, aż mięso będzie ścięte na wskroś.",
+      "textUk": "Перекладіть обсмажені котлети на деко з пергаментом і допечіть у розігрітій духовці, доки м'ясо не пропечеться наскрізь.",
+      "cuePl": "mięso jest białe także przy nadzieniu, bez różowych miejsc (termometr: 75 °C)",
+      "cueUk": "м'ясо біле й біля начинки, без рожевих місць (термометр: 75 °C)"
+    },
+    {
+      "id": "s8",
       "action": "serve",
       "uses": [],
-      "textPl": "Wyjmij kotlety na ręcznik papierowy, aby odsączyć nadmiar tłuszczu. Podawaj od razu na gorąco z ziemniakami purée i lekką surówką.",
-      "textUk": "Викладіть котлети на паперовий рушник, щоб стекла зайва олія. Подавайте одразу гарячими з картопляним пюре та легким салатом."
+      "textPl": "Odsącz kotlety na ręczniku papierowym i podawaj od razu z ziemniakami purée i lekką surówką. Krój ostrożnie, bo gorące masło może trysnąć.",
+      "textUk": "Промокніть котлети паперовим рушником і подавайте одразу з картопляним пюре та легким салатом. Розрізайте обережно: гаряче масло може бризнути."
     }
   ]
 }

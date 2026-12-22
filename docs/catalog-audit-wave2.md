@@ -1,6 +1,6 @@
 # Catalog audit
 
-Generated at: 2026-12-21T16:49:53.606Z
+Generated at: 2026-12-22T03:56:54.044Z
 
 | Metric | Count |
 |---|---|
@@ -124,8 +124,8 @@ Total time (timeMinutes):
 
 | Bucket | Recipes | Share |
 |---|---|---|
-| <= 15 min | 135 | 25% |
-| 16-30 min | 134 | 25% |
+| <= 15 min | 134 | 25% |
+| 16-30 min | 135 | 25% |
 | 31-45 min | 77 | 14% |
 | > 45 min | 188 | 35% |
 | unknown | 0 |  |
@@ -143,7 +143,7 @@ Goals (plan A4):
 
 | Goal | Now | Target | Status |
 |---|---|---|---|
-| Recipes <= 20 min | 195 (37%) | >= 35% | met |
+| Recipes <= 20 min | 194 (36%) | >= 35% | met |
 | Recipes with 1-3 steps | 148 (28%) | >= 20% | met |
 
 ## 4. Pantry readiness (READY/ALMOST per meal)
@@ -164,9 +164,9 @@ Not computed here: this section is produced by a Kotlin unit test (it runs `Kitc
 
 Recipes without structured steps (no `steps`): 0 of 534.
 
-Polish step texts that state a duration in numbers or words: 17 of 2750. Structured steps keep their time in `timer`, not in the text, so a low number here is expected.
+Polish step texts that state a duration in numbers or words: 17 of 2751. Structured steps keep their time in `timer`, not in the text, so a low number here is expected.
 
-Structured steps with a timer: 1226 of 2750.
+Structured steps with a timer: 1228 of 2751.
 
 ### Step text mentions a duration but no structured timer (2)
 

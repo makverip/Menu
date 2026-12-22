@@ -25,8 +25,8 @@
   "ingredients": [
     {
       "ingredientId": "mackerel_fresh",
-      "namePl": "Makrela świeża lub rozmrożona",
-      "nameUk": "Скумбрія свіжа або розморожена",
+      "namePl": "Makrela mrożona, rozmrożona",
+      "nameUk": "Скумбрія морожена, розморожена",
       "quantity": 700,
       "unitCode": "g",
       "notePl": "2 tuszki",
@@ -97,8 +97,8 @@
   ],
   "prepAhead": [
     {
-      "textPl": "Makrela potrzebuje co najmniej 12 godzin marynowania w lodówce — przygotuj ją dzień wcześniej.",
-      "textUk": "Скумбрія має маринуватися в холодильнику щонайменше 12 годин — приготуйте її за день до подачі.",
+      "textPl": "Weź tylko rybę, która była zamrożona (świeżą najpierw zamroź na co najmniej 7 dni). Marynowanie trwa minimum 12 godzin, więc zacznij dzień wcześniej.",
+      "textUk": "Беріть лише рибу, що була заморожена (свіжу спершу заморозьте щонайменше на 7 днів). Маринування триває мінімум 12 годин, тож почніть напередодні.",
       "minutesBefore": 1080
     }
   ],
@@ -153,8 +153,8 @@
           "key": "oil"
         }
       ],
-      "textPl": "Oczyść {i:mackerel_fresh|makrelę}: odetnij głowę i płetwy, usuń wnętrzności wraz z ciemną błoną w środku, dokładnie opłucz i pokrój w dzwonka o grubości 2–3 cm. Ułóż w słoiku z pokrojoną w krążki {i:onion|cebulą}, skrop {i:oil|olejem} i zalej chłodną zalewą.",
-      "textUk": "Почистіть {i:mackerel_fresh|скумбрію}: відріжте голову й плавці, видаліть нутрощі разом із темною плівкою всередині, ретельно промийте та наріжте шматочками завтовшки 2–3 см. Складіть у слоїк із нарізаною кільцями {i:onion|цибулею}, полийте {i:oil|олією} та залийте холодним розсолом."
+      "textPl": "Oczyść rozmrożoną {i:mackerel_fresh|makrelę}: odetnij głowę i płetwy, usuń wnętrzności wraz z ciemną błoną w środku, dokładnie opłucz i pokrój w dzwonka o grubości 2–3 cm. Ułóż w słoiku z pokrojoną w krążki {i:onion|cebulą}, skrop {i:oil|olejem} i zalej chłodną zalewą.",
+      "textUk": "Почистіть розморожену {i:mackerel_fresh|скумбрію}: відріжте голову й плавці, видаліть нутрощі разом із темною плівкою всередині, ретельно промийте та наріжте шматочками завтовшки 2–3 см. Складіть у слоїк із нарізаною кільцями {i:onion|цибулею}, полийте {i:oil|олією} та залийте холодним розсолом."
     },
     {
       "id": "s3",
@@ -167,8 +167,8 @@
         "labelPl": "Marynowanie w lodówce",
         "labelUk": "Маринування в холодильнику"
       },
-      "textPl": "Zamknij słoik i wstaw do lodówki, aż ryba równomiernie przejdzie solanką i przyprawami. Przed podaniem wyjmij kawałki z zalewy.",
-      "textUk": "Закрийте слоїк і поставте в холодильник, щоб риба рівномірно просолилася й увібрала аромат спецій. Перед подачею вийміть шматочки з розсолу.",
+      "textPl": "Zamknij słoik i wstaw do lodówki, aż ryba równomiernie przejdzie solanką i przyprawami. Przechowuj w lodówce i zjedz w ciągu 3 dni.",
+      "textUk": "Закрийте слоїк і поставте в холодильник, щоб риба рівномірно просолилася й увібрала аромат спецій. Зберігайте в холодильнику та з'їжте протягом 3 днів.",
       "cuePl": "mięso makreli jest jędrne i aromatyczne",
       "cueUk": "м'якоть скумбрії пружна й ароматна"
     }
