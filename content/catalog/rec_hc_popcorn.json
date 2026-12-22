@@ -1,0 +1,91 @@
+{
+  "id": "rec_hc_popcorn",
+  "schema": 2,
+  "titlePl": "Popcorn domowy",
+  "titleUk": "Домашній попкорн",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "kids",
+    "budget"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 63,
+  "emoji": "🍿",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "popcorn_snack",
+      "namePl": "Kukurydza na popcorn (ziarna)",
+      "nameUk": "Кукурудза для попкорну (зерна)",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "popcorn_snack"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Popcorn",
+        "labelUk": "Попкорн"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} w dużym garnku, wsyp {i:popcorn_snack|kukurydzę} w jednej warstwie i przykryj. Potrząsaj garnkiem, aż strzały zaczną cichnąć.",
+      "textUk": "Розігрійте {i:oil|олію} у великій каструлі, всипте {i:popcorn_snack|кукурудзу} в один шар і накрийте кришкою. Струшуйте каструлю, доки тріск зерен не почне стихати.",
+      "cuePl": "między strzałami mija kilka sekund",
+      "cueUk": "зерна клацають раз на кілька секунд"
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Od razu przesyp do miski i posyp {i:salt|solą}. Niepękniętych ziaren nie jedz i nie dawaj dzieciom.",
+      "textUk": "Одразу пересипте в миску й посоліть {i:salt|сіллю}. Зерна, що не луснули, не їжте й не давайте дітям."
+    }
+  ]
+}

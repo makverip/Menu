@@ -1,0 +1,170 @@
+{
+  "id": "rec_hc_jajka_po_benedyktynsku",
+  "schema": 2,
+  "titlePl": "Jajka po benedyktyńsku",
+  "titleUk": "Яйця Бенедикт",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "american"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 20,
+  "difficulty": 3,
+  "baseServings": 2,
+  "popularity": 57,
+  "emoji": "🍳",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 6,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "rolls",
+      "namePl": "Bułki",
+      "nameUk": "Булочки",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bacon_ham",
+      "namePl": "Szynka w plastrach",
+      "nameUk": "Шинка скибочками",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "spirit_vinegar",
+      "namePl": "Ocet",
+      "nameUk": "Оцет",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka",
+      "nameUk": "Солодка паприка",
+      "quantity": 1,
+      "unitCode": "g",
+      "optional": true,
+      "scaling": "fixed"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "eggs",
+          "part": 0.34
+        }
+      ],
+      "textPl": "Rozpuść {i:butter|masło}. Dwa żółtka z bardzo świeżych {i:eggs|jajek} (skorupki sparz) z łyżką wody ubijaj w misce nad parującą wodą, aż zgęstnieją i będą gorące.",
+      "textUk": "Розтопіть {i:butter|масло}. Два жовтки з дуже свіжих {i:eggs|яєць} (шкаралупу ошпарте) з ложкою води збивайте в мисці на водяній бані, доки не загуснуть і не стануть гарячими.",
+      "cuePl": "masa jest jasna i gęsta jak rzadki budyń",
+      "cueUk": "маса світла й густа, як рідкий пудинг"
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Zdejmij miskę z pary i cienkim strumieniem wlewaj ciepłe masło, cały czas ubijając. Dopraw sokiem z {i:lemon|cytryny} i {i:salt|solą}.",
+      "textUk": "Зніміть миску з водяної бані й тоненькою цівкою вливайте тепле масло, безперервно збиваючи. Приправте соком {i:lemon|лимона} та {i:salt|сіллю}."
+    },
+    {
+      "id": "s3",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "spirit_vinegar"
+        },
+        {
+          "key": "eggs",
+          "part": 0.66
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Jajka w koszulce",
+        "labelUk": "Яйця пашот"
+      },
+      "textPl": "W garnku z {i:spirit_vinegar|octem} zrób delikatny wir i wbij po kolei 4 {i:eggs|jajka}. Gotuj, aż białko się zetnie; dla dzieci i kobiet w ciąży trzymaj dłużej, aż żółtko stężeje.",
+      "textUk": "У каструлі з водою та {i:spirit_vinegar|оцтом} зробіть легкий вир і по одному влийте 4 {i:eggs|яйця}. Варіть, доки білок не схопиться; для дітей і вагітних тримайте довше, доки жовток не загусне."
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "tools": [
+        "toaster"
+      ],
+      "uses": [
+        {
+          "key": "rolls"
+        },
+        {
+          "key": "bacon_ham"
+        },
+        {
+          "key": "paprika_sweet"
+        }
+      ],
+      "textPl": "Przekrój i opiecz {i:rolls|bułki}, połóż na nich {i:bacon_ham|szynkę} i odsączone jajka, polej sosem i posyp {i:paprika_sweet|papryką}.",
+      "textUk": "Розріжте й підсушіть {i:rolls|булочки}, покладіть на них {i:bacon_ham|шинку} та обсушені яйця, полийте соусом і посипте {i:paprika_sweet|паприкою}."
+    }
+  ]
+}

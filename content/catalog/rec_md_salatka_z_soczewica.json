@@ -1,0 +1,154 @@
+{
+  "id": "rec_md_salatka_z_soczewica",
+  "schema": 2,
+  "titlePl": "Sałatka z soczewicą",
+  "titleUk": "Салат із сочевицею",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "second_breakfast"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "lunchbox",
+    "make_ahead"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 60,
+  "emoji": "🥗",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "lentils_green",
+      "namePl": "Soczewica z puszki lub ugotowana",
+      "nameUk": "Сочевиця з банки або відварена",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórek",
+      "nameUk": "Огірок",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula czerwona",
+      "nameUk": "Червона цибуля",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "feta_cheese",
+      "namePl": "Ser feta",
+      "nameUk": "Сир фета",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Зелень петрушки",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa",
+      "nameUk": "Олія",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "lentils_green"
+        },
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Opłucz i odsącz {i:lentils_green|soczewicę}. Pokrój w kostkę {i:cucumber|ogórka}, {i:tomatoes|pomidory} i {i:onion|cebulę}, posiekaj {i:herbs|natkę}.",
+      "textUk": "Промийте й відцідіть {i:lentils_green|сочевицю}. Наріжте кубиками {i:cucumber|огірок}, {i:tomatoes|помідори} та {i:onion|цибулю}, порубайте {i:herbs|петрушку}."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "feta_cheese"
+        }
+      ],
+      "textPl": "Wymieszaj wszystko z sokiem z {i:lemon|cytryny}, {i:oil|oliwą}, {i:salt|solą} i {i:black_pepper|pieprzem}, na wierzch pokrusz {i:feta_cheese|fetę}.",
+      "textUk": "Змішайте все з соком {i:lemon|лимона}, {i:oil|олією}, {i:salt|сіллю} та {i:black_pepper|перцем}, зверху покришіть {i:feta_cheese|фету}."
+    }
+  ]
+}

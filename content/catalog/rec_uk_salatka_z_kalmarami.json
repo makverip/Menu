@@ -1,0 +1,175 @@
+{
+  "id": "rec_uk_salatka_z_kalmarami",
+  "schema": 2,
+  "titlePl": "Sałatka z kalmarami",
+  "titleUk": "Салат з кальмарами",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "party"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 49,
+  "emoji": "🦑",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "squid",
+      "namePl": "Kalmary (tuby), rozmrożone",
+      "nameUk": "Кальмари (тушки), розморожені",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórek",
+      "nameUk": "Огірок",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Йогурт",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.25,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "squid"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Ugotuj {i:eggs|jajka} na twardo i ostudź. {i:squid|Kalmary} oczyść z błony i przezroczystej chrząstki.",
+      "textUk": "Зваріть круто {i:eggs|яйця} й охолодіть. {i:squid|Кальмари} очистьте від плівки й прозорої хітинової пластинки."
+    },
+    {
+      "id": "s2",
+      "action": "blanch",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Kalmary",
+        "labelUk": "Кальмари"
+      },
+      "textPl": "Wrzuć kalmary do wrzącej osolonej wody, gotuj krótko, aż zbieleją, i od razu schłódź w zimnej wodzie, żeby nie stwardniały.",
+      "textUk": "Киньте кальмари в киплячу підсолену воду, проваріть недовго, доки не побіліють, і одразу охолодіть у холодній воді, щоб не стали гумовими.",
+      "cuePl": "mięso jest białe i nieprzezroczyste",
+      "cueUk": "м'ясо біле й непрозоре"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Kalmary pokrój w paski, obrane jajka, {i:cucumber|ogórka} i {i:onion|cebulę} drobno. Wymieszaj z {i:mayo|majonezem}, {i:yogurt|jogurtem}, sokiem z {i:lemon|cytryny}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Кальмари наріжте смужками, очищені яйця, {i:cucumber|огірок} і {i:onion|цибулю} дрібно. Змішайте з {i:mayo|майонезом}, {i:yogurt|йогуртом}, соком {i:lemon|лимона}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Rozmroź kalmary w lodówce.",
+      "textUk": "Розморозьте кальмари в холодильнику.",
+      "minutesBefore": 480
+    }
+  ]
+}

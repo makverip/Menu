@@ -1,0 +1,130 @@
+{
+  "id": "rec_uk_pasta_z_watrobki_dorsza",
+  "schema": 2,
+  "titlePl": "Pasta z wątróbki dorsza",
+  "titleUk": "Паштет з печінки тріски на бутерброди",
+  "categoryId": "snack",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "snack",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "no_cook",
+    "quick",
+    "party"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 22,
+  "emoji": "🥪",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "cod_liver",
+      "namePl": "Wątróbka z dorsza (z puszki)",
+      "nameUk": "Печінка тріски (консервована)",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "spring_onion",
+      "namePl": "Dymka lub szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.25,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "rye_bread",
+      "namePl": "Chleb żytni",
+      "nameUk": "Житній хліб",
+      "quantity": 8,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Ugotuj {i:eggs|jajka} na twardo, ostudź w zimnej wodzie i obierz.",
+      "textUk": "Зваріть круто {i:eggs|яйця}, охолодіть у холодній воді й очистьте."
+    },
+    {
+      "id": "s2",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cod_liver"
+        },
+        {
+          "key": "spring_onion"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "rye_bread"
+        }
+      ],
+      "textPl": "Rozgnieć widelcem odsączoną {i:cod_liver|wątróbkę} z jajkami, dodaj posiekaną {i:spring_onion|dymkę}, sok z {i:lemon|cytryny}, {i:salt|sól} i {i:black_pepper|pieprz}. Posmaruj {i:rye_bread|chleb}.",
+      "textUk": "Розімніть виделкою відціджену {i:cod_liver|печінку} з яйцями, додайте посічену {i:spring_onion|зелену цибулю}, сік {i:lemon|лимона}, {i:salt|сіль} та {i:black_pepper|перець}. Намастіть на {i:rye_bread|хліб}."
+    }
+  ]
+}

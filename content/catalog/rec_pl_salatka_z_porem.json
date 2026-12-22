@@ -1,0 +1,141 @@
+{
+  "id": "rec_pl_salatka_z_porem",
+  "schema": 2,
+  "titlePl": "Sałatka z porem",
+  "titleUk": "Салат з пореєм і яйцем",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "budget",
+    "party"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 62,
+  "emoji": "🥗",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "leek_vegetable",
+      "namePl": "Por",
+      "nameUk": "Порей",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłko",
+      "nameUk": "Яблуко",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "corn",
+      "namePl": "Kukurydza z puszki",
+      "nameUk": "Консервована кукурудза",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Йогурт",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "leek_vegetable"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Ugotuj {i:eggs|jajka} na twardo i ostudź w zimnej wodzie. W tym czasie {i:leek_vegetable|pora} dokładnie wypłucz i pokrój w cienkie półplasterki, posól i lekko pognieć.",
+      "textUk": "Зваріть {i:eggs|яйця} круто й охолодіть у холодній воді. Тим часом {i:leek_vegetable|порей} ретельно промийте, наріжте тонкими півкільцями, посоліть і трохи пом'яліть."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "apples"
+        },
+        {
+          "key": "corn"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Obrane jajka posiekaj, {i:apples|jabłko} zetrzyj na grubych oczkach. Wymieszaj z porem, odsączoną {i:corn|kukurydzą}, {i:mayo|majonezem}, {i:yogurt|jogurtem}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Очищені яйця поріжте, {i:apples|яблуко} натріть на крупній тертці. Змішайте з пореєм, відцідженою {i:corn|кукурудзою}, {i:mayo|майонезом}, {i:yogurt|йогуртом}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    }
+  ]
+}

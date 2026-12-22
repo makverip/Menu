@@ -1,0 +1,182 @@
+{
+  "id": "rec_hc_burger_z_kurczakiem",
+  "schema": 2,
+  "titlePl": "Burger z kurczakiem",
+  "titleUk": "Бургер з куркою",
+  "categoryId": "lunch",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "kids",
+    "american"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 44,
+  "emoji": "🍔",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "burger_buns",
+      "namePl": "Bułki do burgerów",
+      "nameUk": "Булочки для бургерів",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "ketchup",
+      "namePl": "Ketchup",
+      "nameUk": "Кетчуп",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lettuce",
+      "namePl": "Sałata",
+      "nameUk": "Салат",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidor",
+      "nameUk": "Помідор",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "pickles",
+      "namePl": "Ogórki kiszone",
+      "nameUk": "Квашені огірки",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "paprika_smoked",
+      "namePl": "Papryka wędzona",
+      "nameUk": "Копчена паприка",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "paprika_smoked"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Przekrój {i:chicken_fillet|pierś} poziomo na dwa płaty, lekko rozbij i natrzyj {i:oil|olejem}, {i:paprika_smoked|papryką}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Розріжте {i:chicken_fillet|філе} горизонтально на два пласти, трохи відбийте й натріть {i:oil|олією}, {i:paprika_smoked|паприкою}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s2",
+      "action": "grill",
+      "heat": "medium",
+      "tools": [
+        "grill_pan"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Smaż na rozgrzanej patelni z obu stron, aż mięso w środku będzie białe.",
+      "textUk": "Смажте на розігрітій сковороді з обох боків, доки м'ясо всередині не стане білим.",
+      "cuePl": "sok z mięsa jest przejrzysty",
+      "cueUk": "сік із м'яса прозорий"
+    },
+    {
+      "id": "s3",
+      "action": "assemble",
+      "tools": [
+        "toaster"
+      ],
+      "uses": [
+        {
+          "key": "burger_buns"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "ketchup"
+        },
+        {
+          "key": "lettuce"
+        },
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "pickles"
+        }
+      ],
+      "textPl": "Opiecz przekrojone {i:burger_buns|bułki}, posmaruj {i:mayo|majonezem} i {i:ketchup|ketchupem}, ułóż {i:lettuce|sałatę}, kurczaka, plastry {i:tomatoes|pomidora} i {i:pickles|ogórków}.",
+      "textUk": "Підсушіть розрізані {i:burger_buns|булочки}, намастіть {i:mayo|майонезом} і {i:ketchup|кетчупом}, викладіть {i:lettuce|салат}, курку, скибки {i:tomatoes|помідора} та {i:pickles|огірків}."
+    }
+  ]
+}

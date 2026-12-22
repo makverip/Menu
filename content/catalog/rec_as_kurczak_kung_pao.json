@@ -1,0 +1,201 @@
+{
+  "id": "rec_as_kurczak_kung_pao",
+  "schema": 2,
+  "titlePl": "Kurczak kung pao",
+  "titleUk": "Курка гунбао",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "quick",
+    "no_oven"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 3,
+  "popularity": 45,
+  "emoji": "🥡",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka czerwona",
+      "nameUk": "Червоний перець",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "peanuts_raw",
+      "namePl": "Orzeszki ziemne",
+      "nameUk": "Арахіс",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chili_pepper",
+      "namePl": "Papryczka chili",
+      "nameUk": "Перець чилі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir świeży",
+      "nameUk": "Свіжий імбир",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "spring_onion",
+      "namePl": "Dymka",
+      "nameUk": "Зелена цибуля",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "rice_vinegar",
+      "namePl": "Ocet ryżowy",
+      "nameUk": "Рисовий оцет",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "cornstarch",
+      "namePl": "Skrobia kukurydziana",
+      "nameUk": "Кукурудзяний крохмаль",
+      "quantity": 8,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "soy_sauce",
+          "part": 0.34
+        },
+        {
+          "key": "cornstarch",
+          "part": 0.5
+        },
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "chili_pepper"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "ginger"
+        },
+        {
+          "key": "spring_onion"
+        }
+      ],
+      "textPl": "Pokrój {i:chicken_fillet|kurczaka} w kostkę i wymieszaj z częścią {i:soy_sauce|sosu sojowego} i {i:cornstarch|skrobi}. {i:bell_pepper|Paprykę} pokrój w kostkę, a {i:chili_pepper|chili}, {i:garlic|czosnek}, {i:ginger|imbir} i {i:spring_onion|dymkę} drobno.",
+      "textUk": "Наріжте {i:chicken_fillet|курку} кубиками й змішайте з частиною {i:soy_sauce|соєвого соусу} та {i:cornstarch|крохмалю}. {i:bell_pepper|Перець} наріжте кубиками, а {i:chili_pepper|чилі}, {i:garlic|часник}, {i:ginger|імбир} і {i:spring_onion|зелену цибулю} дрібно."
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "soy_sauce",
+          "part": 0.66
+        },
+        {
+          "key": "rice_vinegar"
+        },
+        {
+          "key": "honey"
+        },
+        {
+          "key": "cornstarch",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Na sos wymieszaj resztę {i:soy_sauce|sosu}, {i:rice_vinegar|ocet}, {i:honey|miód}, resztę {i:cornstarch|skrobi} i {q:50 ml} wody.",
+      "textUk": "Для соусу змішайте решту {i:soy_sauce|соєвого соусу}, {i:rice_vinegar|оцет}, {i:honey|мед}, решту {i:cornstarch|крохмалю} та {q:50 ml} води."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "wok"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "peanuts_raw"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Wok",
+        "labelUk": "Вок"
+      },
+      "textPl": "Na {i:oil|oleju} krótko upraż {i:peanuts_raw|orzeszki} i wyjmij. Usmaż kurczaka, aż nie będzie różowy, dodaj warzywa z przyprawami, wlej sos i mieszaj, aż zgęstnieje. Na koniec wsyp orzeszki.",
+      "textUk": "На {i:oil|олії} швидко підсмажте {i:peanuts_raw|арахіс} і вийміть. Обсмажте курку, доки не зникне рожевий колір, додайте овочі з приправами, влийте соус і мішайте, доки не загусне. Наприкінці всипте арахіс.",
+      "cuePl": "sos jest gęsty i błyszczący",
+      "cueUk": "соус густий і блискучий"
+    }
+  ]
+}

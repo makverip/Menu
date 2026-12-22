@@ -1,0 +1,163 @@
+{
+  "id": "rec_uk_salatka_z_watrobka_dorsza",
+  "schema": 2,
+  "titlePl": "Sałatka z wątróbką dorsza",
+  "titleUk": "Салат з печінкою тріски",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "party",
+    "quick",
+    "no_cook"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 45,
+  "emoji": "🥗",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "cod_liver",
+      "namePl": "Wątróbka z dorsza (z puszki)",
+      "nameUk": "Печінка тріски (консервована)",
+      "quantity": 240,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "canned_green_peas",
+      "namePl": "Groszek konserwowy",
+      "nameUk": "Консервований горошок",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "spring_onion",
+      "namePl": "Dymka",
+      "nameUk": "Зелена цибуля",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Ziemniaki i jajka",
+        "labelUk": "Картопля та яйця"
+      },
+      "textPl": "Obierz {i:potatoes|ziemniaki}, pokrój w drobną kostkę i gotuj do miękkości; w drugim garnku ugotuj {i:eggs|jajka} na twardo.",
+      "textUk": "Очистьте {i:potatoes|картоплю}, наріжте дрібними кубиками й зваріть до м'якості; в іншій каструлі зваріть круто {i:eggs|яйця}."
+    },
+    {
+      "id": "s2",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Ostudź w zimnej wodzie, odsącz i obierz jajka.",
+      "textUk": "Охолодіть у холодній воді, відцідіть і очистьте яйця."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "spring_onion"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "canned_green_peas"
+        },
+        {
+          "key": "cod_liver"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Posiekaj jajka, {i:spring_onion|dymkę} i {i:herbs|koperek}. Dodaj ziemniaki, {i:canned_green_peas|groszek}, odsączoną i pokrojoną {i:cod_liver|wątróbkę} oraz {i:mayo|majonez}, delikatnie wymieszaj, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Поріжте яйця, {i:spring_onion|зелену цибулю} та {i:herbs|кріп}. Додайте картоплю, {i:canned_green_peas|горошок}, відціджену й нарізану {i:cod_liver|печінку} та {i:mayo|майонез}, обережно перемішайте, приправте {i:salt|сіллю} і {i:black_pepper|перцем}."
+    }
+  ]
+}

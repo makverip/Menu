@@ -1,0 +1,95 @@
+{
+  "id": "rec_pl_kompot_ze_sliwek",
+  "schema": 2,
+  "titlePl": "Kompot ze śliwek",
+  "titleUk": "Компот зі слив",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "lunch",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "few_ingredients",
+    "one_pot"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 8,
+  "seasonMonths": [
+    8,
+    9
+  ],
+  "popularity": 55,
+  "emoji": "🥤",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "plum",
+      "namePl": "Śliwki",
+      "nameUk": "Сливи",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 80,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon (kawałek lub mielony)",
+      "nameUk": "Кориця",
+      "quantity": 2,
+      "unitCode": "g",
+      "optional": true,
+      "scaling": "fixed"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "cutting_board",
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "plum"
+        }
+      ],
+      "textPl": "Umyj {i:plum|śliwki}, przekrój i usuń pestki.",
+      "textUk": "Помийте {i:plum|сливи}, розріжте й вийміть кісточки."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Kompot",
+        "labelUk": "Компот"
+      },
+      "textPl": "Zagotuj {q:2000 ml} wody z {i:sugar|cukrem} i {i:cinnamon|cynamonem}, wrzuć śliwki i gotuj, aż zmiękną. Pij schłodzony lub ciepły.",
+      "textUk": "Закип'ятіть {q:2000 ml} води з {i:sugar|цукром} та {i:cinnamon|корицею}, покладіть сливи й варіть, доки не пом'якшають. Пийте охолодженим або теплим."
+    }
+  ]
+}
