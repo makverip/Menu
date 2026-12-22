@@ -231,7 +231,10 @@ object KitchenEngine {
     catalog: List<CanonicalIngredient> = emptyList()
   ): StorePromo? {
     if (ingredientId.isNullOrBlank()) return null
-    val usable = storePromos.filter { it.ingredientId == ingredientId && (it.hasPrice || it.isMultiBuy) }
+    val usable = storePromos.filter {
+      it.ingredientId == ingredientId && (it.hasPrice || it.isMultiBuy) &&
+        !FreshProduce.isLookalike(ingredientId, it.productTitlePl)
+    }
     if (usable.isEmpty()) return null
     // A price-less deal is only usable if we can fall back to a reference price for the product.
     val hasReference = catalog.any { it.id == ingredientId && it.referencePackPricePln > 0.0 }
@@ -855,6 +858,7 @@ object KitchenEngine {
   ): ShoppingItem {
     // A promo the user picked explicitly stays attached; it may be a product that isn't a recipe ingredient.
     val promo = item.attachedPromoId?.let { pid -> storePromos.firstOrNull { it.id == pid } }
+      ?.takeUnless { FreshProduce.isLookalike(item.ingredientId, it.productTitlePl) }
       ?: bestPromoForIngredient(item.ingredientId, storePromos, catalog)
     if (promo != null) {
       val packs = packsNeededForMissing(item.neededQty, item.unit, promo)
@@ -971,6 +975,23 @@ object KitchenEngine {
       }
     }
     return shopping to false
+  }
+
+  /**
+   * Releases offers the list tied to a fresh product they only name ("Napój 3 Cytryny" under
+   * "Cytryna") and ties the row to a real one from the same store, if there is one.
+   */
+  fun withoutLookalikeOffers(
+    shopping: List<ShoppingItem>,
+    allPromos: List<StorePromo>,
+    catalog: List<CanonicalIngredient>
+  ): List<ShoppingItem> {
+    val byId = allPromos.associateBy { it.id }
+    return shopping.map { item ->
+      val attached = byId[item.attachedPromoId] ?: return@map item
+      if (!FreshProduce.isLookalike(item.ingredientId, attached.productTitlePl)) return@map item
+      attachPromoAndPackSize(item.copy(attachedPromoId = null), allPromos.filter { it.storeId == attached.storeId }, catalog)
+    }
   }
 
   fun rebindShoppingPromosForStore(

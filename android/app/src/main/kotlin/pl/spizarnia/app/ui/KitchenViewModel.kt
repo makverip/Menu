@@ -410,7 +410,10 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         val promos = db.loadPromos()
         val pantry = withoutLeafletPhotos(db.loadPantry())
         val recipes = db.loadRecipes()
-        val shopping = withoutForeignLeafletPhotos(db.loadShopping(), promos)
+        val shopping = withoutForeignLeafletPhotos(
+          KitchenEngine.withoutLookalikeOffers(db.loadShopping(), promos, SeedCatalog.ingredients),
+          promos
+        )
         val history = db.loadHistory()
         val customProducts = db.loadUserCustomProducts()
         val submissions = submissionStore.load().associateBy { it.recipeId }

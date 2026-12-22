@@ -29,7 +29,7 @@ import kotlinx.serialization.json.longOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
-import pl.spizarnia.app.model.AisleCategory
+import pl.spizarnia.app.domain.FreshProduce
 import pl.spizarnia.app.model.PromoMechanicType
 import pl.spizarnia.app.model.Recipe
 import pl.spizarnia.app.model.RecipeIngredient
@@ -85,45 +85,6 @@ class LiveCatalogSync {
   private val whippingCream = listOf(
     rx("[śs]mietan\\S*\\s*(?:30|36)(?:\\s*%|\\b)"), rx("[śs]mietan\\S* krem[óo]wk")
   )
-
-  /** Fruit and vegetables: ids that only the fresh (or plain frozen) product may claim. */
-  private val freshProduceIds: Set<String> =
-    SeedCatalog.ingredients.filter { it.aisle == AisleCategory.VEG_FRUIT }.mapTo(HashSet()) { it.id }
-
-  /**
-   * Words that make an offer something else than the fruit or vegetable it names: "Sok pomidor",
-   * "Napój 3 Cytryny", "Serek … pomidory", "Cukierki Śliwka", "Pestki dyni". "Na sok", "deserowe"
-   * and "bezpestkowe" describe fresh fruit and must not match.
-   */
-  private val notFreshProduce = listOf(
-    // drinks
-    rx("(?<!\\bna )(?<!\\bdo )\\bsok(?:i|u|iem)?\\b"), rx("nap[óo]j"), rx("\\bnektar\\b"), rx("oran[żz]ad"),
-    rx("lemoniad"), rx("\\bpiwo\\b"), rx("radler"), rx("\\bwino\\b"), rx("(?<!\\bna )kompot"), rx("herbat"),
-    rx("ice tea"), rx("izotoni"), rx("energetyczn"), rx("smoothie"), rx("koktajl\\b"), rx("\\bsyrop\\b"),
-    // dairy, desserts, baby food
-    rx("\\bserek\\b"), rx("jogurt"), rx("\\bskyr\\b"), rx("\\bdeser(?:ek|y|ki)?\\b"), rx("\\blody\\b"),
-    rx("\\bmus\\b"), rx("kaszk"), rx("obiadek"), rx("\\bkrem\\b"),
-    // sweets, bakery, snacks, ready dishes
-    rx("baton"), rx("cukierk"), rx("bombonier"), rx("czekolad"), rx("[żz]elk"), rx("galaretk"),
-    rx("\\bciast"), rx("\\bbabka\\b"), rx("d[żz]em"), rx("konfitur"), rx("\\bwafl"), rx("pralin"), rx("polew"), rx("do mi[ęe]s"), rx("chips"),
-    rx("chrupk"), rx("p[łl]atk"), rx("pierog"), rx("krokiet"), rx("\\bpizza\\b"), rx("frytk"),
-    rx("\\bsur[óo]wk[ai]\\b"), rx("\\bsa[łl]atk[ai]\\b"), rx("\\bzupa\\b"), rx("o smaku"),
-    // dried, spices, sauces, oils
-    rx("suszon"), rx("pra[żz]on"), rx("kandyzow"), rx("\\bpestki\\b"), rx("mielon"), rx("granulow"),
-    rx("w proszku"), rx("\\bsos\\b"), rx("ketchup"), rx("\\bpasta\\b"), rx("\\bolej\\b"), rx("\\bocet\\b"),
-    // household
-    rx("p[łl]yn"), rx("[śs]ciereczk"), rx("\\bsod[ay]\\b"), rx("\\bkwas(?:ek|ki)\\b"), rx("myd[łl]"),
-    rx("szampon"), rx("balsam"), rx("od[śs]wie[żz]acz"), rx("kapsu[łl]k"), rx("tabletk"), rx("\\bkarma\\b")
-  )
-
-  /** Tinned tomatoes are the catalog's `canned_tomatoes`, not the fresh ones. */
-  private val tinnedTomatoes = listOf(rx("pelati"), rx("pomidory (?:ca[łl]e|krojone)"), rx("bez sk[óo]r"), rx("w puszce"))
-
-  private fun isProduceLookalike(ingredientId: String, name: String, norm: String = GroceryClassifier.normalize(name)): Boolean {
-    if (ingredientId !in freshProduceIds) return false
-    val patterns = if (ingredientId == "tomatoes") notFreshProduce + tinnedTomatoes else notFreshProduce
-    return patterns.any { it.containsMatchIn(name) || it.containsMatchIn(norm) }
-  }
 
   /** Fresh meat and loose produce are sold by weight: one "pack" is 1 kg, so "9,99 zł/kg" stays 9,99 zł. */
   private val rules = listOf(
@@ -414,7 +375,7 @@ class LiveCatalogSync {
     val normHead = productHead(norm)
     for (r in rules) {
       if (r.exclude.any { it.containsMatchIn(name) || it.containsMatchIn(norm) }) continue
-      if (isProduceLookalike(r.ingredientId, name, norm)) continue
+      if (FreshProduce.isLookalike(r.ingredientId, name)) continue
       if (r.include.any { it.containsMatchIn(head) || it.containsMatchIn(normHead) }) return r
     }
     return null
@@ -443,7 +404,7 @@ class LiveCatalogSync {
     var titleUk = obj.string("productTitleUk")
     var ingredientId = obj.string("ingredientId")
     // The deployed server links "Sok pomidor" or "Napój 3 Cytryny" to the fresh produce, and names it so.
-    if (isProduceLookalike(ingredientId, titlePl)) {
+    if (FreshProduce.isLookalike(ingredientId, titlePl)) {
       ingredientId = matchRule(titlePl)?.ingredientId.orEmpty()
       titleUk = titlePl
     } else if (ingredientId.isBlank() || ingredientId !in knownCatalogIds) {
