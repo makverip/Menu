@@ -19,5 +19,8 @@ val AccentGreen = Color(0xFF3FD37A)
 val SoftGreenBg = Color(0xFF13261B)
 val SoftGreenText = Color(0xFF6BE39C)
 
+/** The promotions flame: red-orange, never the green accent, on both dark and white chips. */
+val PromoFlame = Color(0xFFFF5A2C)
+
 val PureWhite = Color(0xFFFFFFFF)
 val OnAccentDark = Color(0xFF0A0A0A)

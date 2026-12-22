@@ -221,6 +221,48 @@ object SeedCatalog {
     )
   }
 
+  /**
+   * One row of Auchan's weekly leaflet. Every Auchan deal shares the same store, the same "Do dd.MM"
+   * label and the same canonical studio photo lookup, so only the parts that differ are spelled out.
+   */
+  private fun auchanPromo(
+    idSuffix: String,
+    ingredientId: String,
+    titlePl: String,
+    titleUk: String,
+    packQty: Double,
+    packUnitCode: String,
+    promoPrice: Double,
+    regularPrice: Double,
+    discountPercent: Int,
+    mechanicType: PromoMechanicType = PromoMechanicType.SINGLE_DISCOUNT,
+    minBuyQty: Int = 1,
+    secondDiscountPercent: Int = 0,
+    badgePl: String = "",
+    badgeUk: String = "",
+    validLabel: String = "Do 09.12",
+    loyaltyCard: String = ""
+  ) = StorePromo(
+    id = "pr_auch_$idSuffix",
+    storeId = "auchan",
+    ingredientId = ingredientId,
+    productTitlePl = titlePl,
+    productTitleUk = titleUk,
+    packQty = packQty,
+    packUnitCode = packUnitCode,
+    promoPrice = promoPrice,
+    regularPrice = regularPrice,
+    discountPercent = discountPercent,
+    validLabel = validLabel,
+    imageUrl = CanonicalPhotoCatalog.photoUrlFor(ingredientId),
+    mechanicType = mechanicType,
+    minBuyQty = minBuyQty,
+    secondDiscountPercent = secondDiscountPercent,
+    promoBadgePl = badgePl,
+    promoBadgeUk = badgeUk,
+    loyaltyCard = loyaltyCard
+  )
+
   val defaultPromos: List<StorePromo> = listOf(
     // Biedronka
     StorePromo("pr_bied_chicken", "biedronka", "chicken_fillet", "Filet z piersi kurczaka Kraina Mięs 500 g", "Куряче філе Kraina Mięs, 500 г", 500.0, "g", 9.99, 13.49, 26, "Z kartą Moja Biedronka", "https://imgproxy.blix.pl/product_occurrence//173c5164-3081-4810-b48a-d2e3c316ca68.jpg"),
@@ -251,13 +293,31 @@ object SeedCatalog {
     StorePromo("pr_kauf_sourcream", "kaufland", "sour_cream", "Śmietana Piątnica 18% 330 g", "Сметана Piątnica 18%, 330 г", 330.0, "g", 4.69, 6.19, 24, "Hit tygodnia", "https://www.themealdb.com/images/ingredients/Sour%20Cream.png"),
     StorePromo("pr_kauf_coffee", "kaufland", "coffee", "Kawa mielona Jacobs 250 g", "Кава мелена Jacobs, 250 г", 250.0, "g", 13.99, 19.99, 30, "Supercena", "https://www.themealdb.com/images/ingredients/Coffee.png"),
 
-    // Auchan
-    StorePromo("pr_auch_buckwheat", "auchan", "buckwheat", "Kasza gryczana prażona Kupiec 400 g", "Гречка Kupiec, 400 г", 400.0, "g", 4.29, 5.99, 28, "Skarbonka", "https://www.themealdb.com/images/ingredients/Buckwheat.png"),
-    StorePromo("pr_auch_rice", "auchan", "rice", "Ryż Basmati Sonko 400 g", "Рис Басматі Sonko, 400 г", 400.0, "g", 5.19, 7.29, 29, "Skarbonka", "https://www.themealdb.com/images/ingredients/Rice.png"),
-    StorePromo("pr_auch_oil", "auchan", "oil", "Olej Kujawski rzepakowy 1 l", "Олія Kujawski, 1 л", 1000.0, "ml", 6.99, 9.89, 29, "Hit cenowy", "https://www.themealdb.com/images/ingredients/Olive%20Oil.png"),
-    StorePromo("pr_auch_yogurt", "auchan", "yogurt", "Jogurt Grecki Bakoma 400 g", "Грецький йогурт Bakoma, 400 г", 400.0, "g", 4.19, 5.69, 26, "Gazetka", "https://www.themealdb.com/images/ingredients/Greek%20Yogurt.png"),
-    StorePromo("pr_auch_apples", "auchan", "apples", "Jabłka polskie Gala (~5 szt.)", "Яблука Гала (~5 шт)", 5.0, "pcs", 3.49, 4.99, 30, "Targ świeżości", "https://www.themealdb.com/images/ingredients/Apples.png"),
-    StorePromo("pr_auch_chicken", "auchan", "chicken_fillet", "Filet z piersi kurczaka Pewni Dobrego 500 g", "Куряче філе Pewni Dobrego, 500 г", 500.0, "g", 9.95, 13.49, 26, "Skarbonka", "https://imgproxy.blix.pl/product_occurrence//173c5164-3081-4810-b48a-d2e3c316ca68.jpg"),
+    // Auchan — the 22 deals of the December 2026 national leaflet (2617_INTERNET.pdf, "Do 09.12").
+    // Blix serves `window.offers = []` for every Auchan leaflet, so until the server-side PDF OCR
+    // lands a feed these are what the store shows, and four stale pantry items was not enough.
+    auchanPromo("cream", "cream_30", "Śmietana 30% Mlekovita lub 36% Piątnica 200 g", "Вершки 30% Mlekovita / 36% Piątnica, 200 г", 200.0, "g", 3.13, 4.48, 30, PromoMechanicType.SECOND_PERCENT_OFF, minBuyQty = 2, secondDiscountPercent = 60, badgePl = "Drugi -60%", badgeUk = "Другий -60%"),
+    auchanPromo("ribs", "pork_ribs", "Żeberka wieprzowe paski 1 kg", "Свинячі реберця смужки, 1 кг", 1000.0, "g", 17.89, 23.98, 25),
+    auchanPromo("avocado", "avocado", "Awokado w siatce 700 g", "Авокадо в сітці, 700 г", 700.0, "g", 9.79, 12.99, 24),
+    auchanPromo("apples", "apples", "Jabłka Red Prince polskie 1 kg", "Яблука Red Prince польські, 1 кг", 1000.0, "g", 2.95, 5.75, 48),
+    auchanPromo("tomatoes", "tomatoes", "Pomidory podłużne Roma 500 g", "Помідори Roma, 500 г", 500.0, "g", 4.99, 7.98, 37, PromoMechanicType.MULTI_BUY_PRICE, minBuyQty = 2, badgePl = "Przy zakupie 2 opak.", badgeUk = "При купівлі 2 упак."),
+    auchanPromo("pomelo", "pomelo_fruit", "Pomelo białe 1 kg", "Помело біле, 1 кг", 1000.0, "g", 5.49, 7.99, 31),
+    auchanPromo("lettuce", "lettuce", "Sałata rzymska mini 2 szt.", "Салат романо міні, 2 шт", 2.0, "pcs", 3.95, 5.98, 33),
+    auchanPromo("saladmix", "salad_mix", "Mix sałat z rukolą lub roszponką Auchan 140 g", "Мікс салатів з рукколою Auchan, 140 г", 140.0, "g", 3.99, 5.29, 25),
+    auchanPromo("beetroot", "beetroot", "Buraki gotowane Auchan 500 g", "Буряк варений Auchan, 500 г", 500.0, "g", 3.49, 4.19, 16),
+    auchanPromo("sauerkraut", "sauerkraut", "Bio kapusta kiszona Sątyrz 450 g", "Біо капуста квашена Sątyrz, 450 г", 450.0, "g", 7.99, 9.99, 20, validLabel = "Skarbonka", loyaltyCard = "Skarbonka"),
+    auchanPromo("pickles", "pickles", "Ogórki kiszone Stefanek 600 g", "Огірки квашені Stefanek, 600 г", 600.0, "g", 3.74, 4.99, 25, PromoMechanicType.SECOND_PERCENT_OFF, minBuyQty = 2, secondDiscountPercent = 50, badgePl = "Drugi -50%", badgeUk = "Другий -50%"),
+    auchanPromo("juice", "juice", "Wszystkie soki tłoczone Cymes 1 l", "Усі соки прямого віджиму Cymes, 1 л", 1000.0, "ml", 4.49, 5.99, 25, PromoMechanicType.SECOND_PERCENT_OFF, minBuyQty = 2, secondDiscountPercent = 50, badgePl = "Drugi -50%", badgeUk = "Другий -50%"),
+    auchanPromo("salmonfresh", "fresh_salmon", "Polędwica z łososia świeża 100 g", "Філе лосося свіже, 100 г", 100.0, "g", 9.99, 11.99, 16),
+    auchanPromo("salmonsmoked", "smoked_salmon", "Łosoś porcja wędzona na gorąco Auchan 100 g", "Лосось гарячого копчення Auchan, 100 г", 100.0, "g", 13.99, 16.49, 15),
+    auchanPromo("herring", "herring_fish", "Filety śledziowe litewskie Dese 700 g", "Філе оселедця литовське Dese, 700 г", 700.0, "g", 19.99, 24.99, 20),
+    auchanPromo("shrimp", "shrimp_seafood", "Krewetki parzone średnie 100 g", "Креветки варені середні, 100 г", 100.0, "g", 4.99, 6.59, 24),
+    auchanPromo("poppy", "poppy_seeds", "Mak niebieski mielony Auchan 500 g", "Мак синій мелений Auchan, 500 г", 500.0, "g", 11.99, 13.49, 11),
+    auchanPromo("almonds", "almonds", "Migdały w płatkach lub mąka migdałowa Auchan 125 g", "Мигдаль пластівцями Auchan, 125 г", 125.0, "g", 7.99, 8.99, 11),
+    auchanPromo("apricots", "dried_apricots", "Morele suszone bez pestek Auchan 250 g", "Абрикоси сушені без кісточок Auchan, 250 г", 250.0, "g", 15.99, 17.99, 11),
+    auchanPromo("toiletpaper", "toilet_paper", "Papier toaletowy rumiankowy 3-warstwowy Auchan 10 rolek", "Туалетний папір 3-шаровий Auchan, 10 рулонів", 10.0, "pcs", 11.99, 13.98, 14),
+    auchanPromo("papertowels", "paper_towels", "Ręcznik kuchenny Regina 2 rolki", "Рушник кухонний Regina, 2 рулони", 2.0, "pcs", 4.89, 6.49, 25),
+    auchanPromo("laundry", "laundry_capsules", "Kapsułki lub płyn do prania Ariel 50 szt.", "Капсули або гель для прання Ariel, 50 шт", 50.0, "pcs", 59.98, 99.98, 40, validLabel = "Skarbonka", loyaltyCard = "Skarbonka"),
 
     // Dino
     StorePromo("pr_dino_chicken", "dino", "chicken_fillet", "Pierś z kurczaka świeża Agro-Rydzyna 500 g", "Куряче філе свіже, 500 г", 500.0, "g", 9.89, 12.99, 24, "Lada mięsna Dino", "https://imgproxy.blix.pl/product_occurrence//173c5164-3081-4810-b48a-d2e3c316ca68.jpg"),

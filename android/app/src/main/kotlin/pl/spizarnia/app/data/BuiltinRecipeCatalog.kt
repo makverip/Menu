@@ -49,9 +49,25 @@ object BuiltinRecipeCatalog {
         BuiltinRecipes(contentHash = "", recipes = emptyList())
       }
       for (reason in loaded.skipped) Log.w(TAG, "Skipped built-in recipe: $reason")
-      cached = loaded
-      return loaded
+      val complete = withEverydayRecipes(loaded)
+      cached = complete
+      return complete
     }
+  }
+
+  /**
+   * The catalog plus [EverydayHomeRecipes] (plain-text recipes kept in code). The hash carries their
+   * revision, so a database seeded without them is seeded again. An unreadable catalog stays empty.
+   */
+  fun withEverydayRecipes(catalog: BuiltinRecipes): BuiltinRecipes {
+    if (catalog.recipes.isEmpty()) return catalog
+    val ids = catalog.recipes.mapTo(HashSet()) { it.id }
+    val titles = catalog.recipes.mapTo(HashSet()) { it.titlePl.lowercase() }
+    return catalog.copy(
+      contentHash = "${catalog.contentHash}+everyday${EverydayHomeRecipes.REVISION}",
+      recipes = catalog.recipes +
+        EverydayHomeRecipes.all.filterNot { it.id in ids || it.titlePl.lowercase() in titles }
+    )
   }
 
   /**

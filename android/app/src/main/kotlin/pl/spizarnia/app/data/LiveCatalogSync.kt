@@ -2,10 +2,12 @@ package pl.spizarnia.app.data
 
 import java.net.HttpURLConnection
 import java.net.URL
+import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
+import java.time.temporal.ChronoUnit
 import java.util.Locale
 import java.util.zip.CRC32
 import kotlin.math.roundToInt
@@ -75,6 +77,14 @@ class LiveCatalogSync {
     rx("wafel"), rx("p[łl]atk"), rx("p[łl]yn"), rx("balsam"), rx("krem"), rx("deser")
   )
 
+  /**
+   * Whipping cream printed as "Śmietana 30%" / "36%" or "kremówka" (Auchan's Mlekovita/Piątnica
+   * offer): it is cream_30, never the sour cream the bare word "śmietana" would otherwise claim.
+   */
+  private val whippingCream = listOf(
+    rx("[śs]mietan\\S*\\s*(?:30|36)(?:\\s*%|\\b)"), rx("[śs]mietan\\S* krem[óo]wk")
+  )
+
   /** Fresh meat and loose produce are sold by weight: one "pack" is 1 kg, so "9,99 zł/kg" stays 9,99 zł. */
   private val rules = listOf(
     OfferRule("chicken_fillet", 1000.0, "g", 24.99, "Куряче філе", listOf(rx("filet z piersi"), rx("pier[śs] z kurczaka"), rx("mi[ęe]so z piersi kurczaka")), listOf(rx("karm"), rx("pies"), rx("kot"), rx("zupk")) + processedMeat),
@@ -104,7 +114,7 @@ class LiveCatalogSync {
       listOf(rx("topion"), rx("ple[śs]niow"))
     ),
     OfferRule("mozzarella", 125.0, "g", 4.99, "Моцарела", listOf(rx("mozzarella")), listOf(rx("pizza"))),
-    OfferRule("sour_cream", 330.0, "g", 5.99, "Сметана", listOf(rx("[śs]mietana")), listOf(rx("lod"), rx("chips"), rx("sos"))),
+    OfferRule("sour_cream", 330.0, "g", 5.99, "Сметана", listOf(rx("[śs]mietana")), listOf(rx("lod"), rx("chips"), rx("sos")) + whippingCream),
     OfferRule("yogurt", 400.0, "g", 5.49, "Йогурт", listOf(rx("jogurt naturalny"), rx("jogurt grecki"), rx("\\bskyr\\b")), listOf(rx("pitny")) + lookalikeExcludes),
     OfferRule("kefir", 400.0, "g", 3.49, "Кефір", listOf(rx("\\bkefir"), rx("ma[śs]lank")), listOf(rx("owocow"), rx("truskaw"), rx("malin"), rx("smak"))),
     OfferRule("potatoes", 1000.0, "g", 3.49, "Картопля", listOf(rx("\\bziemniaki\\b")), listOf(rx("chips"), rx("frytk"), rx("puree"))),
@@ -172,7 +182,7 @@ class LiveCatalogSync {
     OfferRule("zurek_starter", 500.0, "ml", 3.99, "Закваска на журек", listOf(rx("zakwas na [żz]urek"), rx("[żz]urek domowy"))),
     OfferRule("bell_pepper", 1000.0, "g", 9.99, "Перець солодкий", listOf(rx("papryka czerwon"), rx("papryka [żz][óo][łl]t")), listOf(rx("chips"), rx("mielon"))),
     OfferRule("spinach", 200.0, "g", 5.49, "Шпинат", listOf(rx("\\bszpinak\\b"))),
-    OfferRule("cream_30", 250.0, "ml", 5.99, "Вершки", listOf(rx("[śs]mietanka 30"), rx("[śs]mietanka 36"), rx("[śs]mietanka krem[óo]wk"))),
+    OfferRule("cream_30", 250.0, "ml", 5.99, "Вершки", listOf(rx("[śs]mietanka 30"), rx("[śs]mietanka 36"), rx("[śs]mietanka krem[óo]wk")) + whippingCream),
     OfferRule("walnuts", 150.0, "g", 8.99, "Горіхи", listOf(rx("orzechy w[łl]oski"), rx("orzechy nerkowc"))),
     OfferRule("coffee", 250.0, "g", 19.99, "Кава", listOf(rx("kawa mielona"), rx("kawa ziarnista")), listOf(rx("rozpuszczaln"), rx("nap[óo]j"))),
 
@@ -378,7 +388,11 @@ class LiveCatalogSync {
     val body = httpGet("$BAKED_SERVER_URL/api/promos?live=1", timeoutMs = 7500) ?: return null
     val root = runCatching { json.parseToJsonElement(body).jsonObject }.getOrNull() ?: return null
     val arr = (root["promos"] as? JsonArray) ?: return null
+    // The deployed feed may still carry offers of leaflets that already ended ("Do 06.12" on the
+    // 9th): those are no promotion any more, and they were the stale duplicates on the Promocje tab.
+    val today = LocalDate.now(warsaw)
     return arr.mapNotNull { el -> (el as? JsonObject)?.let(::parseServerPromo) }
+      .filterNot { isExpiredLabel(it.validLabel, today) }
   }
 
   internal fun parseServerPromo(obj: JsonObject): StorePromo? {
@@ -394,7 +408,7 @@ class LiveCatalogSync {
     }
     val mechanicType = PromoMechanicType.entries.firstOrNull { it.name == obj.string("mechanicType") }
       ?: PromoMechanicType.SINGLE_DISCOUNT
-    return StorePromo(
+    val served = StorePromo(
       id = obj.string("id").ifBlank { "live_${storeId}_${titlePl.hashCode()}" },
       storeId = storeId,
       ingredientId = ingredientId,
@@ -416,6 +430,7 @@ class LiveCatalogSync {
       loyaltyCard = obj.string("loyaltyCard"),
       limitLabel = obj.string("limitLabel")
     )
+    return withProvenDiscount(served, obj.string("discountSource"))
   }
 
   suspend fun fetchLivePolishPromos(): List<StorePromo> = withContext(Dispatchers.IO) {
@@ -428,42 +443,30 @@ class LiveCatalogSync {
         storeIds.map { storeId ->
           async {
             val fromServer = byStore[storeId].orEmpty()
-            if (fromServer.size >= 4) {
+            if (fromServer.size >= MIN_PROMOS_PER_STORE) {
               fromServer
             } else {
               val servedIngIds = fromServer.map { it.ingredientId }.filter { it.isNotBlank() }.toSet()
               val direct = runCatching { scrapeBlixStore(storeId) }.getOrDefault(emptyList())
                 .filterNot { it.ingredientId in servedIngIds }
-              val supplemented = fromServer + direct
-              if (supplemented.size >= 4) {
-                supplemented
-              } else {
-                val haveIds = supplemented.map { it.ingredientId }.filter { it.isNotBlank() }.toSet()
-                supplemented + SeedCatalog.defaultPromos.filter { it.storeId == storeId && it.ingredientId !in haveIds }
-              }
+              // Only leaflet data: SeedCatalog.defaultPromos are samples with made-up prices, and
+              // mixed in here they passed for this week's deals of a store Blix could not be read for.
+              fromServer + direct
             }
           }
         }.awaitAll()
       }
-      return@withContext perStore.flatten()
+      return@withContext deduplicateUmbrellaPromos(perStore.flatten())
     }
 
-    // Server feed unreachable or only a curated default set: fall back to scraping Blix directly.
+    // Server feed unreachable or near empty: read Blix directly. A store it cannot be read for has
+    // no promos rather than sample ones.
     val perStore = coroutineScope {
       storeIds.map { storeId ->
-        async {
-          val live = runCatching { scrapeBlixStore(storeId) }.getOrDefault(emptyList())
-          val fallbacks = SeedCatalog.defaultPromos.filter { it.storeId == storeId }
-          if (live.size >= 4) {
-            live
-          } else {
-            val liveIngIds = live.map { it.ingredientId }.filter { it.isNotBlank() }.toSet()
-            live + fallbacks.filterNot { it.ingredientId in liveIngIds }
-          }
-        }
+        async { runCatching { scrapeBlixStore(storeId) }.getOrDefault(emptyList()) }
       }.awaitAll()
     }
-    perStore.flatten()
+    deduplicateUmbrellaPromos(perStore.flatten())
   }
 
   private data class LeafletRef(val url: String, val name: String, val start: LocalDateTime?, val end: LocalDateTime?)
@@ -659,18 +662,18 @@ class LiveCatalogSync {
   private fun toStorePromo(storeId: String, offer: RawOffer, dedupeKey: String, now: LocalDateTime): StorePromo {
     val rule = matchRule(offer.name)
     val multiBuy = parseMultiBuyHints(offer.name)
-    val promoPrice = kotlin.math.round(offer.priceGrosze) / 100.0
+    val token = if (multiBuy == null) tokenPriceBadge(offer.priceGrosze) else null
+    // "DRUGI ZA 1 ZŁ": Blix's 1,00 zł is the second pack's price, not this one's.
+    val promoPrice = if (token != null) 0.0 else kotlin.math.round(offer.priceGrosze) / 100.0
 
-    // Blix rarely publishes the regular price. Show a discount only when there is a real basis for it
-    // (Blix's own percentage, or a reference shelf price for a known ingredient); never invent one.
+    // Blix publishes no regular price, and its own percentage has been 0 on every offer so far. A
+    // discount is shown only when Blix gives one: the rule's reference price is a guess for a typical
+    // pack of that kind of product and turned 0,99 zł/100 g sausages into "-90%".
     var discountPct = 0
     var regularPrice = promoPrice
-    if (offer.percentDiscount in 1..90) {
+    if (promoPrice > 0.0 && offer.percentDiscount in 1..89) {
       discountPct = offer.percentDiscount
       regularPrice = kotlin.math.round((promoPrice / (1.0 - discountPct / 100.0)) * 100.0) / 100.0
-    } else if (rule != null && promoPrice > 0.0 && promoPrice < rule.refPrice * 0.92) {
-      regularPrice = rule.refPrice
-      discountPct = (((regularPrice - promoPrice) / regularPrice) * 100.0).roundToInt()
     }
 
     val brand = offer.brand
@@ -705,8 +708,8 @@ class LiveCatalogSync {
       minBuyQty = multiBuy?.minBuyQty ?: 1,
       freeQty = multiBuy?.freeQty ?: 0,
       secondDiscountPercent = multiBuy?.secondDiscountPercent ?: 0,
-      promoBadgePl = multiBuy?.promoBadgePl.orEmpty(),
-      promoBadgeUk = multiBuy?.promoBadgeUk.orEmpty()
+      promoBadgePl = multiBuy?.promoBadgePl ?: token?.first.orEmpty(),
+      promoBadgeUk = multiBuy?.promoBadgeUk ?: token?.second.orEmpty()
     )
   }
 
@@ -714,7 +717,44 @@ class LiveCatalogSync {
     const val BAKED_SERVER_URL = "https://menu-spizarnia.vercel.app"
 
     /** Bumped when the promo feed changes shape, so cached promos from an older app version are refetched. */
-    const val PROMO_FEED_FORMAT = "all-groceries-v4-weighed-produce"
+    const val PROMO_FEED_FORMAT = "all-groceries-v6-proven-discounts"
+
+    /**
+     * Blix prices a "DRUGI ZA 1 ZŁ" box at the token price itself (Ser Grana Padano Gusto Bello 200 g
+     * at 1,00 zł, 16,19 zł before the deal) and a "… za 1 grosz" box at 0,01 zł. Leaflet prices end in
+     * ,99 / ,49: on 9.12.2026 the only offers priced at exactly 1,00 zł were such boxes, and Dino's
+     * "Kufel z przyprawami Tyskie" for 1 zł with a beer — hence the wording of the badge.
+     */
+    internal fun tokenPriceBadge(priceGrosze: Double): Pair<String, String>? =
+      when (priceGrosze.roundToInt()) {
+        100 -> "Za 1 zł przy zakupie" to "За 1 zł при покупці"
+        1 -> "Za 1 gr przy zakupie" to "За 1 gr при покупці"
+        else -> null
+      }
+
+    /**
+     * A server promo as the app may show it. The feed says where a discount came from
+     * (`discountSource`: "leaflet" when the leaflet printed it, "mechanic" for the arithmetic of a
+     * "2+2 gratis"); a promo that does not say is from a server older than that, which made discounts
+     * up — a flat "-18%" on three quarters of the feed and "-90%" from a reference price — so it keeps
+     * its price and loses the discount. A token 1,00 zł price becomes the price-less deal it is.
+     */
+    internal fun withProvenDiscount(promo: StorePromo, discountSource: String): StorePromo {
+      if (discountSource.isNotBlank()) return promo
+      val token = if (promo.mechanicType == PromoMechanicType.SINGLE_DISCOUNT) {
+        tokenPriceBadge(promo.promoPrice * 100.0)
+      } else null
+      if (token != null) {
+        return promo.copy(
+          promoPrice = 0.0,
+          regularPrice = 0.0,
+          discountPercent = 0,
+          promoBadgePl = promo.promoBadgePl.ifBlank { token.first },
+          promoBadgeUk = promo.promoBadgeUk.ifBlank { token.second }
+        )
+      }
+      return promo.copy(regularPrice = promo.promoPrice, discountPercent = 0)
+    }
 
     /** Leaflets starting within this many days are included (labelled "Od dd.MM"). */
     private const val UPCOMING_DAYS = 3L
@@ -729,7 +769,296 @@ class LiveCatalogSync {
       "salmon_fish", "smoked_salmon", "fresh_salmon", "hard_cheese", "parmesan", "cheddar"
     )
 
-    /** Below this many promos across all stores, the server feed is just curated defaults, not a live scrape. */
+    /** Below this many promos across all stores, the server could not read Blix: read it here instead. */
     private const val MIN_RICH_SERVER_FEED_SIZE = 30
+
+    /** Below this many promos for one store, the feed is not really covering it and Blix is read here too. */
+    private const val MIN_PROMOS_PER_STORE = 12
+
+    // ── Umbrella promo deduplication ──────────────────────────────────────────────────────────
+
+    /**
+     * Words that name no product on their own, so they must not count towards the leading-words
+     * key: "Wszystkie oleje Wyborny" and "Wybrane oleje Wyborny" are the same campaign.
+     */
+    private val umbrellaGenericWords = setOf(
+      "wszystkie", "wszystko", "wybrane", "produkty", "produkt", "artykuly", "artykul", "oferta",
+      "mix", "miks", "zestaw", "promocja", "marki", "marek", "nowy", "nowe", "nowa"
+    )
+
+    private val nonWordRx = Regex("[^a-z0-9]+")
+    private val digitsOnlyRx = Regex("^\\d+$")
+    private val packSizeTailRx = Regex(
+      "\\b\\d+(?:[.,]\\d+)?\\s*(?:kg|g|ml|l|szt\\.?|sztuk[ai]?|rolki|rolka|rolek|opak\\.?|kpl\\.?)\\b",
+      RegexOption.IGNORE_CASE
+    )
+
+    /** "z oliwą z oliwek", "ze skyrem", "o smaku malinowym", "bez cukru" — a flavour, not a product. */
+    private val flavourTailMarkerRx =
+      Regex("(?:^|[^a-z])(?:ze?|o smaku|smak|bez|typu)(?:[^a-z]|$)", RegexOption.IGNORE_CASE)
+
+    /** Meaningful (>= 3 chars, non-generic, non-numeric) words of a title, diacritics folded. */
+    private fun umbrellaTitleWords(title: String): List<String> =
+      nonWordRx.split(GroceryClassifier.normalize(title))
+        .filter { it.length >= 3 && !digitsOnlyRx.matches(it) && it !in umbrellaGenericWords }
+
+    /** "olej rzepakowy" for every flavour of "Olej rzepakowy Wyborny z …"; "" when too short. */
+    private fun umbrellaLeadingKey(title: String): String {
+      val words = umbrellaTitleWords(title)
+      return if (words.size >= 2) "${words[0]} ${words[1]}" else ""
+    }
+
+    /**
+     * The leaflet crop a promo points at, ignoring size/query params, or "" when it only carries a
+     * generic fallback icon — two different products sharing `Milk.png` are not one promotion.
+     */
+    private fun leafletCutoutKey(imageUrl: String): String {
+      val url = imageUrl.trim()
+      if (url.isEmpty() || !url.contains("blix.pl", ignoreCase = true)) return ""
+      return url.substringBefore('#').substringBefore('?').lowercase(Locale.ROOT)
+    }
+
+    private fun dealSignature(p: StorePromo): String =
+      "${(p.promoPrice * 100).roundToInt()}|${p.mechanicType.name}|${p.minBuyQty}|${p.freeQty}|${p.secondDiscountPercent}"
+
+    /**
+     * Words a base title must never end on: two flavours of one oil share the prefix
+     * "Olej rzepakowy Wyborny z", and that dangling "z" has to go before the tails can be judged.
+     */
+    private val titleConnectorWords =
+      setOf("z", "ze", "i", "lub", "o", "w", "na", "bez", "do", "oraz", "typu")
+
+    /** Longest word-by-word common prefix of several titles, compared with diacritics folded. */
+    private fun commonWordPrefix(titles: List<String>): List<String> {
+      var prefix = titles.first().trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+      for (title in titles.drop(1)) {
+        val words = title.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+        var i = 0
+        while (i < prefix.size && i < words.size &&
+          GroceryClassifier.normalize(prefix[i]) == GroceryClassifier.normalize(words[i])
+        ) i++
+        prefix = prefix.take(i)
+      }
+      while (prefix.isNotEmpty() && GroceryClassifier.normalize(prefix.last()) in titleConnectorWords) {
+        prefix = prefix.dropLast(1)
+      }
+      return prefix
+    }
+
+    /**
+     * The base title for a collapsed group: the shared word prefix plus the printed pack size when
+     * the variant tails are only flavours/additives, otherwise the shortest title in the group.
+     */
+    private fun umbrellaTitle(group: List<StorePromo>, representative: StorePromo): String {
+      val titles = group.map { it.productTitlePl.trim() }.filter { it.isNotEmpty() }.distinct()
+      if (titles.size < 2) return representative.productTitlePl
+
+      val prefix = commonWordPrefix(titles)
+      if (prefix.size >= 2) {
+        val flavourOnly = titles.all { title ->
+          val tail = title.split(Regex("\\s+")).drop(prefix.size).joinToString(" ").trim()
+          val rest = packSizeTailRx.replace(tail, " ").replace(Regex("\\s+"), " ").trim()
+          rest.isEmpty() || flavourTailMarkerRx.containsMatchIn(rest)
+        }
+        if (flavourOnly) {
+          var base = prefix.joinToString(" ").trimEnd(' ', ',', ';', ':', '·', '-', '–')
+          if (base.isNotEmpty() && !packSizeTailRx.containsMatchIn(base)) {
+            val pack = packSizeTailRx.find(representative.productTitlePl)
+              ?: titles.firstNotNullOfOrNull { packSizeTailRx.find(it) }
+            if (pack != null) base = "$base ${pack.value.trim()}"
+          }
+          if (base.isNotEmpty()) return base
+        }
+      }
+      return titles.minByOrNull { it.length } ?: representative.productTitlePl
+    }
+
+    /** A deal the feed knows nothing about: no price and no multi-buy mechanic ("Cena w gazetce"). */
+    private fun isBlindDeal(p: StorePromo): Boolean =
+      p.promoPrice <= 0.0 && p.mechanicType == PromoMechanicType.SINGLE_DISCOUNT
+
+    /**
+     * Whether two titles that already share their two leading words also share the brand. Blix
+     * appends the brand as the last word ("Olej słonecznikowy Wyborny"), so either one's last word
+     * appearing in the other counts; so does the same third word, where a brand printed inside the
+     * name sits ("Lody familijne Carte D'Or Tiramisu" / "… Carte D'Or Pistachio"). A shared
+     * descriptor further on is not enough: "Kawa ziarnista Café Crema Jacobs" and "… Dallmayr …
+     * Crema" are two brands.
+     */
+    private fun sharesBrandTail(a: List<String>, b: List<String>): Boolean {
+      if (a.isEmpty() || b.isEmpty()) return false
+      if (a.last() in b || b.last() in a) return true
+      return a.size > 2 && b.size > 2 && a[2] == b[2]
+    }
+
+    private val pluralSuffixRx = Regex("^(?:e|y|i|a|ie)$")
+
+    /** "oleje" is the plural of "olej", "kawy" of "kawa", "soki" of "sok": the head of a box header. */
+    private fun isPluralHeadOf(header: String, variant: String): Boolean {
+      if (header == variant || variant.length < 3) return false
+      if (header.startsWith(variant)) return pluralSuffixRx.matches(header.substring(variant.length))
+      return header.length == variant.length &&
+        header.dropLast(1) == variant.dropLast(1) &&
+        header.last() in "eyia"
+    }
+
+    /**
+     * Rule (C), header half: [header] names a whole box ("Oleje Wyborny": plural head, at most one
+     * descriptor, then the brand) and [variant] is one product of that brand inside it, ending on it.
+     */
+    private fun isUmbrellaHeaderOf(
+      header: StorePromo,
+      headerWords: List<String>,
+      variant: StorePromo,
+      variantWords: List<String>
+    ): Boolean {
+      if (headerWords.size !in 2..3 || variantWords.size < 2) return false
+      if (!isPluralHeadOf(headerWords[0], variantWords[0])) return false
+      val brand = headerWords.last()
+      // the variant's own last word, where Blix puts the brand: "Kawy rozpuszczalne Cafe d'Or" boils
+      // down to the brand "cafe", which Jacobs' "Kawa ziarnista Café Crema Jacobs" also contains
+      if (brand.length < 3 || variantWords.last() != brand) return false
+      val ingHeader = header.ingredientId.trim()
+      val ingVariant = variant.ingredientId.trim()
+      return ingHeader.isEmpty() || ingVariant.isEmpty() || ingHeader == ingVariant
+    }
+
+    private val endLabelRx = Regex("^Do (\\d{1,2})\\.(\\d{1,2})$")
+
+    /**
+     * Whether a promo's "Do 06.12" label lies before [today] (Warsaw). The label carries no year, so
+     * it is read as the date nearest to today: "Do 31.12" seen on 2 January is last year's, "Do
+     * 05.01" seen on 28 December is next year's. A deal is still on for the whole of its last day.
+     * Labels that are no end date ("Skarbonka", "Od 11.12", "Gazetka tygodnia") never expire.
+     */
+    internal fun isExpiredLabel(validLabel: String, today: LocalDate): Boolean {
+      val m = endLabelRx.matchEntire(validLabel.trim()) ?: return false
+      val day = m.groupValues[1].toInt()
+      val month = m.groupValues[2].toInt()
+      fun dayOf(year: Int): LocalDate? = runCatching { LocalDate.of(year, month, day) }.getOrNull()
+      var end = dayOf(today.year) ?: return false
+      val gap = ChronoUnit.DAYS.between(today, end)
+      if (gap > 182) end = dayOf(today.year - 1) ?: return false
+      else if (gap < -182) end = dayOf(today.year + 1) ?: return false
+      return end.isBefore(today)
+    }
+
+    /** Keeps the Ukrainian title's "Олія · …" prefix while its Polish suffix follows the new base. */
+    private fun umbrellaTitleUk(representative: StorePromo, titlePl: String): String {
+      val uk = representative.productTitleUk
+      if (uk.contains(" · ")) return "${uk.substringBefore(" · ")} · $titlePl".take(64)
+      return if (uk.isBlank() || uk.trim() == representative.productTitlePl.trim()) titlePl else uk
+    }
+
+    /**
+     * One leaflet box can advertise a whole product line at once ("WSZYSTKIE OLEJE WYBORNY, 1 L —
+     * DRUGI ZA 1 ZŁ — MIESZAJ DOWOLNIE"), and Blix indexes every flavour printed inside it as its
+     * own offer row — all of them sharing the same cutout photo, price and mechanic. Without this
+     * the Promocje tab showed the identical card four times over.
+     *
+     * Two offers of the same store are the same umbrella promotion when either
+     *   (A) they point at the very same leaflet cutout crop, or
+     *   (B) they carry the same deal signature (price + mechanic + quantities) and name the same
+     *       product line: same ingredient id plus the same leading two words, or — when neither
+     *       maps to an ingredient — just the same leading two words. A signature with no price and
+     *       no multi-buy says nothing, so there the brand must match too ([sharesBrandTail]), or
+     *   (C) they carry the same deal signature and either list the very same words in another
+     *       order, or one of them is the box's own header row — a plural head noun plus the brand
+     *       ("Oleje Wyborny", "Oleje smakowe Kujawski") — and the other is a singular variant of
+     *       that brand from the same leaflet run. Blix gives every variant its own crop URL and its
+     *       own second word, so (A) and (B) alone kept "Oleje Wyborny", "Olej słonecznikowy
+     *       Wyborny" and "Olej rzepakowy …" as three cards of one "drugi za 1 zł" box.
+     *
+     * Groups keep the position of their first member, so a stable feed stays stable.
+     */
+    fun deduplicateUmbrellaPromos(promos: List<StorePromo>): List<StorePromo> {
+      if (promos.size < 2) return promos
+
+      val parent = IntArray(promos.size) { it }
+      fun find(start: Int): Int {
+        var root = start
+        while (parent[root] != root) root = parent[root]
+        var walk = start
+        while (parent[walk] != root) {
+          val next = parent[walk]
+          parent[walk] = root
+          walk = next
+        }
+        return root
+      }
+      fun union(a: Int, b: Int) {
+        val ra = find(a)
+        val rb = find(b)
+        if (ra != rb) parent[maxOf(ra, rb)] = minOf(ra, rb)
+      }
+
+      val titleWords = promos.map { umbrellaTitleWords(it.productTitlePl) }
+      val byCutout = HashMap<String, Int>()
+      val byCampaign = HashMap<String, MutableList<Int>>()
+      val bySameWords = HashMap<String, Int>()
+      val byFamily = HashMap<String, MutableList<Int>>()
+      promos.forEachIndexed { i, promo ->
+        // (A) the very same leaflet crop — several variants printed inside one promo box
+        val cutout = leafletCutoutKey(promo.imageUrl)
+        if (cutout.isNotEmpty()) {
+          val key = "${promo.storeId}|$cutout"
+          val first = byCutout[key]
+          if (first == null) byCutout[key] = i else union(first, i)
+        }
+        // (B) the same campaign across variants and across leaflets. When the feed knows nothing of
+        // the deal ("Cena w gazetce": no price, no multi-buy) the signature proves nothing, so the
+        // brand has to match too: "Kawa ziarnista Jacobs" and "Kawa ziarnista Dallmayr" are two deals.
+        val leading = umbrellaLeadingKey(promo.productTitlePl)
+        if (leading.isNotEmpty()) {
+          val key = "${promo.storeId}|${dealSignature(promo)}|${promo.ingredientId.trim()}|$leading"
+          val bucket = byCampaign.getOrPut(key) { mutableListOf() }
+          if (bucket.isNotEmpty()) {
+            if (!isBlindDeal(promo)) union(bucket[0], i)
+            else for (j in bucket) if (sharesBrandTail(titleWords[j], titleWords[i])) union(j, i)
+          }
+          bucket.add(i)
+        }
+        // (C) the same words in another order, or the box's own header row and its variants
+        val words = titleWords[i]
+        if (words.size >= 2) {
+          val sameWordsKey = "${promo.storeId}|${dealSignature(promo)}|${words.toSortedSet().joinToString(" ")}"
+          val first = bySameWords[sameWordsKey]
+          if (first == null) bySameWords[sameWordsKey] = i else union(first, i)
+
+          val familyKey = "${promo.storeId}|${dealSignature(promo)}|${promo.validLabel.trim()}|${words[0].take(3)}"
+          val bucket = byFamily.getOrPut(familyKey) { mutableListOf() }
+          for (j in bucket) {
+            val other = titleWords[j]
+            if (isUmbrellaHeaderOf(promos[j], other, promo, words) || isUmbrellaHeaderOf(promo, words, promos[j], other)) {
+              union(j, i)
+            }
+          }
+          bucket.add(i)
+        }
+      }
+
+      val groups = LinkedHashMap<Int, MutableList<StorePromo>>()
+      promos.forEachIndexed { i, promo -> groups.getOrPut(find(i)) { mutableListOf() }.add(promo) }
+
+      return groups.values.map { group ->
+        if (group.size == 1) return@map group.first()
+        // Richest entry of the group: priced first, then deepest discount, then a badge, then a photo,
+        // then a link to an ingredient (a box header row like "Oleje Wyborny" maps to none).
+        val representative = group.maxWithOrNull(
+          compareBy(
+            { if (it.promoPrice > 0.0) 1 else 0 },
+            { it.effectiveDiscountPercent },
+            { if (it.promoBadgePl.isNotBlank()) 1 else 0 },
+            { if (it.imageUrl.isNotBlank()) 1 else 0 },
+            { if (it.ingredientId.isNotBlank()) 1 else 0 }
+          )
+        ) ?: group.first()
+        val titlePl = umbrellaTitle(group, representative)
+        representative.copy(
+          productTitlePl = titlePl,
+          productTitleUk = umbrellaTitleUk(representative, titlePl)
+        )
+      }
+    }
   }
 }

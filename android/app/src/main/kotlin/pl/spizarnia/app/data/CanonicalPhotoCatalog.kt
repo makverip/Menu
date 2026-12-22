@@ -366,9 +366,11 @@ object CanonicalPhotoCatalog {
     "thousand_island_sauce" to meal("Mayonnaise"),
     "potato_starch" to meal("Flour"),
     "cornstarch" to meal("Flour"),
+    "juice" to meal("Orange%20Juice"),
     // ── Household ───────────────────────────────────────────────────────────────────────────────
     "toilet_paper" to commons("Toilet_paper_roll.jpg"),
-    "paper_towels" to commons("Roll_of_Paper_Towels.jpg")
+    "paper_towels" to commons("Roll_of_Paper_Towels.jpg"),
+    "laundry_capsules" to commons("Laundry_detergent_pods.jpg")
   )
 
   /** The studio photo for a canonical product, or "" when only the emoji fallback is available. */

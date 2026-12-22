@@ -176,6 +176,57 @@ test('PUT /api/promos stores v3 fields and GET round-trips them cleanly', async 
   assert.equal(plain.mechanicType, 'SINGLE_DISCOUNT');
   assert.equal(plain.minBuyQty, 1);
   assert.equal(plain.loyaltyCard, '');
+  // Pushed without saying where its -29% came from, so it is served without one.
+  assert.equal(plain.promoPrice, 4.99);
+  assert.equal(plain.regularPrice, 4.99);
+  assert.equal(plain.discountPercent, 0);
+  assert.equal(plain.discountSource, '');
+});
+
+test('GET /api/promos keeps a leaflet-printed discount and drops a made-up one', async () => {
+  const putRes = createMockRes();
+  await promosHandler(
+    {
+      method: 'PUT',
+      query: {},
+      headers: { authorization: 'Bearer test-admin-token' },
+      body: {
+        promos: [
+          {
+            id: 'pr_printed', storeId: 'auchan', ingredientId: 'cream_30', productTitlePl: 'Śmietana 30% 200 g',
+            productTitleUk: 'Вершки 30%', packQty: 200, packUnitCode: 'g', promoPrice: 3.13, regularPrice: 4.48,
+            discountPercent: 30, discountSource: 'leaflet', validLabel: 'Gazetka tygodnia',
+          },
+          {
+            id: 'pr_reference', storeId: 'biedronka', ingredientId: 'sausage', productTitlePl: 'Parówki Gratka Sokołów',
+            productTitleUk: 'Сосиски', packQty: 100, packUnitCode: 'g', promoPrice: 0.99, regularPrice: 11.99,
+            discountPercent: 90, validLabel: 'Gazetka tygodnia',
+          },
+          {
+            id: 'pr_token', storeId: 'biedronka', ingredientId: 'parmesan', productTitlePl: 'Ser Grana Padano Gusto Bello',
+            productTitleUk: 'Пармезан', packQty: 150, packUnitCode: 'g', promoPrice: 1, regularPrice: 11.99,
+            discountPercent: 90, validLabel: 'Gazetka tygodnia',
+          },
+        ],
+      },
+    },
+    putRes
+  );
+  assert.equal(putRes.statusCode, 200);
+
+  const getRes = createMockRes();
+  await promosHandler({ method: 'GET', query: {}, headers: {} }, getRes);
+  const byId = Object.fromEntries(getRes.body.promos.map((p) => [p.id, p]));
+
+  assert.equal(byId.pr_printed.discountPercent, 30);
+  assert.equal(byId.pr_printed.regularPrice, 4.48);
+
+  assert.equal(byId.pr_reference.discountPercent, 0);
+  assert.equal(byId.pr_reference.regularPrice, 0.99);
+
+  assert.equal(byId.pr_token.promoPrice, 0);
+  assert.equal(byId.pr_token.discountPercent, 0);
+  assert.equal(byId.pr_token.promoBadgePl, 'Za 1 zł przy zakupie');
 });
 
 test('parsePromoBannerText: ignores per-kg reference prices like 17,45 zł/kg', () => {
@@ -260,4 +311,67 @@ test('matchOfferToIngredient: new produce & dairy/pantry matchers resolve to exa
 
 test('matchOfferToIngredient: "Serek Danio truskawka" does not match fresh berries', () => {
   assert.notEqual(matchOfferToIngredient('Serek Danio truskawka')?.id, 'berries');
+});
+
+test('PUT /api/promos with readings lays the leaflet box over the served promo', async () => {
+  const cutout = 'c47ebfb4-664e-448f-8731-cd9df0098ddd';
+  const putPromos = createMockRes();
+  await promosHandler(
+    {
+      method: 'PUT',
+      query: {},
+      headers: { authorization: 'Bearer test-admin-token' },
+      body: {
+        promos: [
+          {
+            id: 'live_pasztet', storeId: 'biedronka', ingredientId: '', productTitlePl: 'Pasztet z całego kurczaka Sokołów',
+            productTitleUk: 'Паштет', packQty: 100, packUnitCode: 'g', promoPrice: 2.49, regularPrice: 2.49,
+            discountPercent: 0, discountSource: '', validLabel: 'Gazetka tygodnia',
+            imageUrl: `https://imgproxy.blix.pl/product_occurrence//${cutout}.jpg`,
+          },
+        ],
+      },
+    },
+    putPromos
+  );
+  assert.equal(putPromos.statusCode, 200);
+
+  // Pushed by the promos-enrich workflow with the moderation token, which the API also accepts.
+  process.env.ADMIN_TOKEN = 'moderation-token-of-at-least-24-chars';
+  const putReadings = createMockRes();
+  await promosHandler(
+    {
+      method: 'PUT',
+      query: {},
+      headers: { authorization: `Bearer ${process.env.ADMIN_TOKEN}` },
+      body: {
+        readings: {
+          // "21% TANIEJ — cena za 100 g przed obniżką 3,19"
+          [cutout]: { printedPercent: 21, discountPercent: 21, promoPrice: 2.49, regularPrice: 3.19 },
+          'not-a-cutout': { printedPercent: 50, promoPrice: 1 },
+          '0b8b4ffc-0000-4000-8000-000000000000': { printedPercent: 0 },
+        },
+      },
+    },
+    putReadings
+  );
+  delete process.env.ADMIN_TOKEN;
+  assert.equal(putReadings.statusCode, 200);
+  assert.equal(putReadings.body.readings, 1);
+
+  const getRes = createMockRes();
+  await promosHandler({ method: 'GET', query: {}, headers: {} }, getRes);
+  const pasztet = getRes.body.promos.find((p) => p.id === 'live_pasztet');
+  assert.equal(pasztet.discountPercent, 21);
+  assert.equal(pasztet.regularPrice, 3.19);
+  assert.equal(pasztet.discountSource, 'leaflet');
+});
+
+test('PUT /api/promos refuses readings without a valid token', async () => {
+  const res = createMockRes();
+  await promosHandler(
+    { method: 'PUT', query: {}, headers: { authorization: 'Bearer nope' }, body: { readings: {} } },
+    res
+  );
+  assert.equal(res.statusCode, 401);
 });

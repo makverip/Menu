@@ -11,7 +11,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Text
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.produceState
@@ -21,16 +21,14 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
-import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import pl.spizarnia.app.data.CanonicalPhotoCatalog
@@ -72,7 +70,7 @@ private object ProductImagePack {
   }
 }
 
-/** Dark aisle tints for the emoji fallback, so emoji tiles still group by colour. */
+/** Dark aisle tints for the vector-icon fallback, so placeholder tiles still group by colour. */
 private fun aisleTint(aisle: AisleCategory): Pair<Color, Color> = when (aisle) {
   AisleCategory.VEG_FRUIT -> Color(0xFF14231A) to Color(0xFF1D3326)
   AisleCategory.MEAT_FISH -> Color(0xFF2A1718) to Color(0xFF3A2022)
@@ -86,13 +84,32 @@ private fun aisleTint(aisle: AisleCategory): Pair<Color, Color> = when (aisle) {
 }
 
 /**
+ * [aisleAccentColor] darkened for the white photo stage, where the pale greys and blues that read
+ * well on the dark tile all but vanish.
+ */
+fun aisleAccentOnLight(aisle: AisleCategory): Color = lerp(aisleAccentColor(aisle), Color.Black, 0.38f)
+
+/** Per-department icon tint for the dark [aisleTint] tile; see [aisleAccentOnLight] for white. */
+fun aisleAccentColor(aisle: AisleCategory): Color = when (aisle) {
+  AisleCategory.VEG_FRUIT -> Color(0xFF6BD98A)
+  AisleCategory.MEAT_FISH -> Color(0xFFE2767D)
+  AisleCategory.DAIRY_EGGS -> Color(0xFF8FB4E8)
+  AisleCategory.GRAINS_BAKERY -> Color(0xFFE0B868)
+  AisleCategory.PANTRY_SPICES -> Color(0xFFC9A6E0)
+  AisleCategory.FROZEN -> Color(0xFF7FD4E8)
+  AisleCategory.SWEETS_SNACKS -> Color(0xFFE09A6B)
+  AisleCategory.DRINKS -> Color(0xFF6BC9D9)
+  AisleCategory.HOUSEHOLD -> Color(0xFFB8C2CC)
+}
+
+/**
  * Square product tile: the canonical studio photo on a white stage, the bundled product-pack render
- * for keys without one, or the key's emoji when there is no picture at all. Purely decorative
- * (the name is always next to it), so hidden from screen readers.
+ * for keys without one, or the aisle's vector icon when there is no picture at all. Purely
+ * decorative (the name is always next to it), so hidden from screen readers.
  *
  * With `fillContainer = true` the tile drops its own `.size(size)` and fills whatever box the
  * caller gives it (the catalog's wide photo stage); `size` then only scales the corner radius,
- * padding and emoji.
+ * padding and icon.
  */
 @Composable
 fun ProductThumb(
@@ -112,7 +129,7 @@ fun ProductThumb(
   if (canonicalUrl.isNotBlank()) {
     NetworkPhotoStage(
       url = canonicalUrl,
-      emojiKey = visualKey,
+      aisle = aisle,
       modifier = modifier,
       size = size,
       fillContainer = fillContainer
@@ -167,13 +184,11 @@ fun ProductThumb(
         .border(1.dp, line, corner),
       contentAlignment = Alignment.Center
     ) {
-      Text(
-        text = ProductVisuals.emojiFor(visualKey),
-        style = TextStyle(
-          fontSize = (size.value * 0.5f).sp,
-          lineHeight = (size.value * 0.6f).sp,
-          textAlign = TextAlign.Center
-        )
+      Icon(
+        imageVector = SpizarniaIcons.forAisle(aisle),
+        contentDescription = null,
+        tint = aisleAccentColor(aisle),
+        modifier = Modifier.size(size * 0.46f)
       )
     }
   }
@@ -184,14 +199,14 @@ private fun Modifier.thenSize(fillContainer: Boolean, size: Dp): Modifier =
   if (fillContainer) this else this.size(size)
 
 /**
- * One photo on a clean light stage, with the key's emoji showing through until the picture is
+ * One photo on a clean light stage, with the aisle's icon showing through until the picture is
  * decoded (or forever, when the phone is offline and the disk cache is empty) — so the tile is
  * never an empty white box.
  */
 @Composable
 private fun NetworkPhotoStage(
   url: String,
-  emojiKey: String,
+  aisle: AisleCategory,
   modifier: Modifier,
   size: Dp,
   fillContainer: Boolean
@@ -215,13 +230,11 @@ private fun NetworkPhotoStage(
       backgroundColor = PureWhite,
       placeholderIconSize = 0.dp,
       fallbackPlaceholder = {
-        Text(
-          text = ProductVisuals.emojiFor(emojiKey),
-          style = TextStyle(
-            fontSize = (size.value * 0.42f).sp,
-            lineHeight = (size.value * 0.5f).sp,
-            textAlign = TextAlign.Center
-          )
+        Icon(
+          imageVector = SpizarniaIcons.forAisle(aisle),
+          contentDescription = null,
+          tint = aisleAccentOnLight(aisle),
+          modifier = Modifier.size(size * 0.46f)
         )
       },
       modifier = Modifier
@@ -234,7 +247,7 @@ private fun NetworkPhotoStage(
 /**
  * Tile that prefers the real product photo stored with the item (bundled Open Food Facts extract,
  * a leaflet cut-out or a picture fetched online and cached in SQLite) and only falls back to the
- * bundled pack / canonical photo / emoji when there is no picture at all.
+ * bundled pack / canonical photo / aisle icon when there is no picture at all.
  */
 @Composable
 fun ProductThumb(
@@ -257,7 +270,7 @@ fun ProductThumb(
   }
   NetworkPhotoStage(
     url = imageUrl,
-    emojiKey = visualKey,
+    aisle = aisle,
     modifier = modifier,
     size = size,
     fillContainer = fillContainer

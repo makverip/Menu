@@ -1,7 +1,6 @@
 package pl.spizarnia.app.domain
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import pl.spizarnia.app.data.SeedCatalog
@@ -72,16 +71,16 @@ class PantryReadinessTest {
     val eval = KitchenEngine.evaluateRecipe(recipe, onlyFlour, emptyList())
     assertEquals(ReadinessLevel.READY, eval.readiness)
     assertEquals(0, eval.missingCount)
-    // They still show as missing, but nothing is put on the shopping list for them.
-    assertEquals(3, eval.details.count { it.status == IngredientStatus.MISSING })
+    // The optional line still shows as missing; salt and pepper are assumed to be in the kitchen.
+    assertEquals(1, eval.details.count { it.status == IngredientStatus.MISSING })
     assertTrue(eval.details.none { it.blocksReady })
   }
 
   @Test
-  fun `salt measured into a dough and other to-taste spices still block READY`() {
+  fun `salt never blocks, other to-taste spices still block READY`() {
     val salted = KitchenEngine.evaluateRecipe(recipeOf(line("flour"), line("salt")), onlyFlour, emptyList())
-    assertEquals(1, salted.missingCount)
-    assertFalse(salted.readiness == ReadinessLevel.READY)
+    assertEquals(0, salted.missingCount)
+    assertEquals(ReadinessLevel.READY, salted.readiness)
 
     val paprika = recipeOf(line("flour"), line("paprika_sweet", scaling = RecipeIngredient.SCALING_TO_TASTE))
     assertEquals(1, KitchenEngine.evaluateRecipe(paprika, onlyFlour, emptyList()).missingCount)

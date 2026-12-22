@@ -307,4 +307,75 @@ class PromoAndMultiStoreTest {
     assertEquals(0.0, plan.totalSplitCostPln, 0.001)
     assertEquals(1, plan.reassignedItems.size)
   }
+
+  // ------------------------------------------------------------------ savings the leaflet vouches for
+
+  /** Biedronka 7.12-13.12: 0,99 zł per 100 g, and Blix gives no regular price. */
+  private val parowki = StorePromo(
+    id = "p_parowki", storeId = "biedronka", ingredientId = "sausage",
+    productTitlePl = "Parówki Gratka Sokołów", productTitleUk = "Сосиски",
+    packQty = 100.0, packUnitCode = UnitCode.GRAM.id,
+    promoPrice = 0.99, regularPrice = 0.99, discountPercent = 0
+  )
+
+  @Test
+  fun `the catalog reference is scaled to the promo's own pack`() {
+    // The sausage reference is 11,99 zł for 400 g, so a 100 g portion is a quarter of it.
+    assertEquals(3.00, KitchenEngine.referencePriceForPromoPack(parowki, catalog), 0.01)
+    assertEquals(11.99, KitchenEngine.referencePriceForPromoPack(parowki.copy(packQty = 400.0), catalog), 0.01)
+  }
+
+  @Test
+  fun `a plain deal with no printed regular price saves nothing on the list`() {
+    val reference = KitchenEngine.referencePriceForPromoPack(parowki, catalog)
+    val four = cost(4, parowki, reference)
+    assertEquals(3.96, four.totalPln, 0.001)
+    assertEquals("No regular price, no saving: not 4 × (11,99 − 0,99)", 0.0, four.savingsPln, 0.001)
+
+    val basket = KitchenEngine.estimateShoppingBasket(
+      listOf(item("s_par", "sausage", 400.0, UnitCode.GRAM, AisleCategory.MEAT_FISH)),
+      listOf(parowki),
+      catalog
+    )
+    assertEquals(3.96, basket.estimatedTotalPln, 0.01)
+    assertEquals(0.0, basket.estimatedSavingsPln, 0.001)
+
+    // With the leaflet's "przed obniżką 1,39 zł" the saving is real and counted.
+    val printed = parowki.copy(regularPrice = 1.39, discountPercent = 28)
+    assertEquals(1.60, cost(4, printed, reference).savingsPln, 0.001)
+  }
+
+  @Test
+  fun `a od 2 szt deal saves nothing without a printed regular price but still bills a single pack fully`() {
+    val noRegular = eachOfTwo.copy(regularPrice = 3.49, discountPercent = 0)
+    val one = cost(1, noRegular, 4.99)
+    assertEquals("A single pack is billed at the catalog estimate", 4.99, one.totalPln, 0.001)
+    assertEquals(0.0, one.nudge!!.potentialSavingsPln, 0.001)
+    assertEquals(0.0, cost(2, noRegular, 4.99).savingsPln, 0.001)
+    assertEquals(6.98, cost(2, noRegular, 4.99).totalPln, 0.001)
+  }
+
+  @Test
+  fun `the split follows prices when the leaflets print no regular prices`() {
+    // Live Blix data: a price and nothing else, so no deal has a saving of its own.
+    val promos = listOf(
+      promo("p_lidl_chicken", "lidl", "chicken_fillet", 500.0, UnitCode.GRAM, 9.00, 9.00),
+      promo("p_bied_chicken", "biedronka", "chicken_fillet", 500.0, UnitCode.GRAM, 12.00, 12.00),
+      promo("p_bied_butter", "biedronka", "butter", 200.0, UnitCode.GRAM, 4.99, 4.99)
+    )
+    val plan = KitchenEngine.optimizeMultiStoreSplit(
+      shopping = basket.filterNot { it.id == "s_eggs" },
+      stores = stores,
+      allowedStoreIds = setOf("biedronka", "lidl"),
+      allPromos = promos,
+      catalog = catalog,
+      fallbackPrimaryStoreId = "biedronka"
+    )
+    fun storeOf(itemId: String) = plan.allocations.first { a -> a.items.any { it.id == itemId } }.store.id
+    // Chicken is 3 zł cheaper in Lidl; butter is 2,50 zł under the shelf price in Biedronka.
+    assertEquals("lidl", storeOf("s_chicken"))
+    assertEquals("biedronka", storeOf("s_butter"))
+    assertEquals("Nothing printed, nothing claimed", 0.0, plan.totalSplitSavingsPln, 0.001)
+    assertTrue(plan.bestSingleStoreCostPln > plan.totalSplitCostPln)
+  }
 }

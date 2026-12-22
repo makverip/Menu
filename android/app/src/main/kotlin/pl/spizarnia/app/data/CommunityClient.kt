@@ -91,7 +91,17 @@ class CommunityClient(private val baseUrl: String = LiveCatalogSync.BAKED_SERVER
 
   private val json = Json { ignoreUnknownKeys = true }
 
-  fun voteBarcode(ean: String, name: String, quantity: Double, unitCode: String, ingredientId: String?, aisleId: String): SendResult =
+  /** [ingredients] and [nutrition] are text read on the phone from label photos; the photos are never sent. */
+  fun voteBarcode(
+    ean: String,
+    name: String,
+    quantity: Double,
+    unitCode: String,
+    ingredientId: String?,
+    aisleId: String,
+    ingredients: String = "",
+    nutrition: JsonObject? = null
+  ): SendResult =
     post(
       "/api/products",
       buildJsonObject {
@@ -101,6 +111,8 @@ class CommunityClient(private val baseUrl: String = LiveCatalogSync.BAKED_SERVER
         put("unit", unitCode)
         put("ingredientId", ingredientId.orEmpty())
         put("aisleId", aisleId)
+        if (ingredients.isNotBlank()) put("ingredients", ingredients.trim())
+        if (nutrition != null && nutrition.isNotEmpty()) put("nutrition", nutrition)
         put("ts", System.currentTimeMillis())
       }
     )

@@ -131,5 +131,42 @@ export function computeConsensus(votes, opts = {}) {
     aisleId: aisle,
     votes: devices,
   };
+  const ingredients = consensusIngredients(top);
+  if (ingredients) result.product.ingredients = ingredients;
+  const nutrition = consensusNutrition(top);
+  if (nutrition) result.product.nutrition = nutrition;
   return result;
+}
+
+/** OCR never reads a label the same way twice: take the text the others resemble most, if at least two agree. */
+export function consensusIngredients(members) {
+  const texts = members.map((m) => (typeof m.ingredients === 'string' ? m.ingredients.trim() : '')).filter(Boolean);
+  if (texts.length < 2) return '';
+  let best = '';
+  let bestScore = -1;
+  let bestAgree = 0;
+  for (const a of texts) {
+    let score = 0;
+    let agree = 0;
+    for (const b of texts) {
+      const s = nameSimilarity(a, b);
+      score += s;
+      if (s >= 0.6) agree++;
+    }
+    if (score > bestScore) {
+      best = a;
+      bestScore = score;
+      bestAgree = agree;
+    }
+  }
+  return bestAgree >= 2 ? best : '';
+}
+
+/** The nutrition table that two or more phones read with the same energy (kcal) and protein values. */
+export function consensusNutrition(members) {
+  const withTable = members.filter((m) => m.nutrition && typeof m.nutrition === 'object' && Number.isFinite(m.nutrition.kcal));
+  const key = (m) => `${m.nutrition.kcal}|${m.nutrition.protein ?? ''}`;
+  const { value, count } = majority(withTable.map(key));
+  if (value === null || count < 2) return null;
+  return withTable.find((m) => key(m) === value).nutrition;
 }

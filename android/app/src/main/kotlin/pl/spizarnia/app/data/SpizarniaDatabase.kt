@@ -323,9 +323,8 @@ class SpizarniaDatabase(context: Context) :
       insertRecipeInternal(db, recipe)
     }
     putSettingInternal(db, KEY_BUILTIN_CATALOG_HASH, catalog.contentHash)
-    for (promo in SeedCatalog.defaultPromos) {
-      insertPromoInternal(db, promo)
-    }
+    // No promos until the first sync: SeedCatalog.defaultPromos are samples with made-up prices, and
+    // on a first launch without internet they stayed on screen as if they were this week's leaflet.
   }
 
   /**

@@ -59,6 +59,8 @@ export function createProductsHandler(getRedis = defaultRedis, now = () => Date.
         if (!product) return res.status(400).json({ error: 'Invalid product' });
         const rejected = textRejectionReason(product.name);
         if (rejected) return res.status(422).json({ error: 'Name rejected', reason: rejected });
+        // Label text is a bonus: if OCR noise trips the filter, keep the name vote and drop the text.
+        if (product.ingredients && textRejectionReason(product.ingredients)) delete product.ingredients;
 
         const net = networkKey(req);
         const day = new Date(now()).toISOString().slice(0, 10);

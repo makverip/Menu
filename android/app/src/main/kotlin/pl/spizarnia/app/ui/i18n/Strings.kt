@@ -220,6 +220,16 @@ interface AppStrings {
   val barcodeLookupBtn: String
   val barcodeFoundLabel: String
   val barcodeUnknownLabel: String
+  val labelHelpTitle: String
+  val labelHelpHint: String
+  val labelFrontBtn: String
+  val labelIngredientsBtn: String
+  val labelNutritionBtn: String
+  val labelReading: String
+  val labelNothingFound: String
+  val labelIngredientsHeader: String
+  val labelNutritionHeader: String
+  fun nutrientName(key: String): String
   val addToPantrySingleBtn: String
   val odblAttributionNote: String
   val openDataLicensesRow: String
@@ -230,6 +240,8 @@ interface AppStrings {
   val photoTop3Title: String
   val photoTapCorrectHint: String
   val photoOtherProduct: String
+  val photoNotProduceTitle: String
+  val photoNotProduceBody: String
 
   // Toasts
   fun toastAddedToShopping(count: Int): String
@@ -520,16 +532,16 @@ object UkStrings : AppStrings {
   override fun splitExtraSavings(amount: String) =
     "Вигідніше ще на $amount ніж в одному магазині!"
   override fun allStoresTab(count: Int) = "Усі ($count)"
-  override fun multiBuyNudgeChip(label: String, extraPacks: Int) = "💡 $label · +$extraPacks"
+  override fun multiBuyNudgeChip(label: String, extraPacks: Int) = "$label · +$extraPacks"
 
   override val catalogAddToListTitle = "Додати до списку"
   override val catalogAddToPantryTitle = "Додати в комору"
   override val catalogSearchHint = "Що шукаємо?"
-  override val catalogPromosFilter = "🔥 Акції"
+  override val catalogPromosFilter = "Акції"
   override val catalogAllStoresFilter = "Усі"
   override val catalogFrequentSection = "Часто додаєте"
   override val catalogCategoriesSection = "Категорії"
-  override val catalogTopDealsSection = "🔥 Найкращі акції тижня"
+  override val catalogTopDealsSection = "Акції тижня"
   override val catalogNoResults = "Нічого не знайшли — додайте свій запис нижче"
   override val catalogDoneBtn = "Готово"
   override val catalogExactQtyTitle = "Точна кількість"
@@ -617,6 +629,25 @@ object UkStrings : AppStrings {
   override val barcodeLookupBtn = "Знайти"
   override val barcodeFoundLabel = "Знайдено в локальній базі Польщі"
   override val barcodeUnknownLabel = "Новий код EAN — вкажіть назву, і додаток її запам'ятає"
+  override val labelHelpTitle = "Допоможіть наступним"
+  override val labelHelpHint = "Сфотографуйте етикетку: текст розпізнається на телефоні, самі фото нікуди не надсилаються. Він з'явиться в усіх, коли кілька людей прочитають його однаково."
+  override val labelFrontBtn = "Лицьова сторона"
+  override val labelIngredientsBtn = "Склад"
+  override val labelNutritionBtn = "Харчова цінність"
+  override val labelReading = "Розпізнаю текст…"
+  override val labelNothingFound = "Не вдалося розпізнати. Спробуйте ще раз при кращому світлі."
+  override val labelIngredientsHeader = "Склад"
+  override val labelNutritionHeader = "Харчова цінність на 100 г / 100 мл"
+  override fun nutrientName(key: String) = when (key) {
+    "kcal" -> "Енергія, ккал"
+    "fat" -> "Жири, г"
+    "saturated" -> "з них насичені, г"
+    "carbs" -> "Вуглеводи, г"
+    "sugars" -> "з них цукри, г"
+    "fiber" -> "Клітковина, г"
+    "protein" -> "Білки, г"
+    else -> "Сіль, г"
+  }
   override val addToPantrySingleBtn = "Додати в комору"
   override val odblAttributionNote = "Дані EAN: Open Food Facts (pl.openfoodfacts.org) · ліцензія ODbL 1.0"
   override val openDataLicensesRow = "Джерела даних"
@@ -626,6 +657,9 @@ object UkStrings : AppStrings {
   override val photoTop3Title = "Топ-3 варіанти"
   override val photoTapCorrectHint = "Торкніться правильного продукту — застосунок запам'ятає ваш вибір"
   override val photoOtherProduct = "Інший продукт…"
+  override val photoNotProduceTitle = "Тут ніби не фрукт і не овоч"
+  override val photoNotProduceBody =
+    "На фото не видно окремого фрукта чи овоча без пакування. Спробуйте зняти ближче до продукту або виберіть його вручну нижче."
 
   override fun toastAddedToShopping(count: Int) = "Додано у список: $count"
   override fun toastAddedToPantryCount(count: Int) = "Додано в комору: $count прод."
@@ -993,16 +1027,16 @@ object PlStrings : AppStrings {
   override fun splitExtraSavings(amount: String) =
     "Taniej o kolejne $amount niż w jednym sklepie!"
   override fun allStoresTab(count: Int) = "Wszystkie ($count)"
-  override fun multiBuyNudgeChip(label: String, extraPacks: Int) = "💡 $label · +$extraPacks"
+  override fun multiBuyNudgeChip(label: String, extraPacks: Int) = "$label · +$extraPacks"
 
   override val catalogAddToListTitle = "Dodaj na listę"
   override val catalogAddToPantryTitle = "Dodaj do spiżarni"
   override val catalogSearchHint = "Czego szukasz?"
-  override val catalogPromosFilter = "🔥 Promocje"
+  override val catalogPromosFilter = "Promocje"
   override val catalogAllStoresFilter = "Wszystkie"
   override val catalogFrequentSection = "Często dodajesz"
   override val catalogCategoriesSection = "Kategorie"
-  override val catalogTopDealsSection = "🔥 Najlepsze promocje tygodnia"
+  override val catalogTopDealsSection = "Promocje tygodnia"
   override val catalogNoResults = "Nic nie znaleziono — dodaj własny wpis poniżej"
   override val catalogDoneBtn = "Gotowe"
   override val catalogExactQtyTitle = "Dokładna ilość"
@@ -1090,6 +1124,25 @@ object PlStrings : AppStrings {
   override val barcodeLookupBtn = "Szukaj"
   override val barcodeFoundLabel = "Znaleziono w lokalnej bazie produktów z Polski"
   override val barcodeUnknownLabel = "Nowy kod EAN — wpisz nazwę, a aplikacja ją zapamięta"
+  override val labelHelpTitle = "Pomóż kolejnym osobom"
+  override val labelHelpHint = "Zrób zdjęcie etykiety: tekst jest rozpoznawany na telefonie, same zdjęcia nigdzie nie są wysyłane. Pojawi się u wszystkich, gdy kilka osób odczyta go tak samo."
+  override val labelFrontBtn = "Przód opakowania"
+  override val labelIngredientsBtn = "Skład"
+  override val labelNutritionBtn = "Wartość odżywcza"
+  override val labelReading = "Rozpoznaję tekst…"
+  override val labelNothingFound = "Nie udało się odczytać. Spróbuj ponownie przy lepszym świetle."
+  override val labelIngredientsHeader = "Skład"
+  override val labelNutritionHeader = "Wartość odżywcza w 100 g / 100 ml"
+  override fun nutrientName(key: String) = when (key) {
+    "kcal" -> "Energia, kcal"
+    "fat" -> "Tłuszcz, g"
+    "saturated" -> "w tym nasycone, g"
+    "carbs" -> "Węglowodany, g"
+    "sugars" -> "w tym cukry, g"
+    "fiber" -> "Błonnik, g"
+    "protein" -> "Białko, g"
+    else -> "Sól, g"
+  }
   override val addToPantrySingleBtn = "Dodaj do spiżarni"
   override val odblAttributionNote = "Dane EAN: Open Food Facts (pl.openfoodfacts.org) · licencja ODbL 1.0"
   override val openDataLicensesRow = "Źródła danych"
@@ -1099,6 +1152,9 @@ object PlStrings : AppStrings {
   override val photoTop3Title = "Top-3 propozycje"
   override val photoTapCorrectHint = "Dotknij właściwego produktu — aplikacja zapamięta wybór"
   override val photoOtherProduct = "Inny produkt…"
+  override val photoNotProduceTitle = "Nie rozpoznano owocu ani warzywa"
+  override val photoNotProduceBody =
+    "Na zdjęciu nie widać wyraźnie owocu ani warzywa luzem. Zrób zdjęcie bliżej produktu albo wybierz go ręcznie poniżej."
 
   override fun toastAddedToShopping(count: Int) = "Dodano na listę: $count"
   override fun toastAddedToPantryCount(count: Int) = "Dodano do spiżarni: $count prod."

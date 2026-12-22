@@ -229,7 +229,8 @@ data class RecipeIngredient(
   /**
    * Whether lacking this line keeps the recipe from READY. An [optional] line never does, and neither does a
    * basic seasoning added to taste ([BASIC_SEASONINGS] with [SCALING_TO_TASTE]): the cook can leave it out.
-   * Salt measured into a dough (linear) still blocks.
+   * Water, salt and pepper never block at all
+   * ([KitchenEngine] assumes every kitchen has them).
    */
   val blocksReadiness: Boolean
     get() = !optional && !(scaling == SCALING_TO_TASTE && ingredientId in BASIC_SEASONINGS)

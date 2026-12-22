@@ -18,8 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
@@ -278,8 +276,6 @@ private fun SwipeablePantryRow(
   var crossedThreshold by remember { mutableStateOf(false) }
 
   val progress = (offsetX.value / dismissThresholdPx).coerceIn(0f, 1f)
-  val deleteBg = lerp(Color(0xFF2B1216), Color(0xFFD63B4B), progress)
-  val deleteFg = lerp(Color(0xFFFF7A88), PureWhite, progress)
 
   Box(
     modifier = Modifier
@@ -288,43 +284,20 @@ private fun SwipeablePantryRow(
       .onSizeChanged { rowWidthPx = it.width.toFloat() }
       .clip(RoundedCornerShape(12.dp))
   ) {
-    // Swipe right (Start -> End) delete background
-    if (offsetX.value > 1f) {
-      Row(
-        modifier = Modifier
-          .matchParentSize()
-          .background(deleteBg)
-          .padding(start = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-      ) {
-        Icon(
-          imageVector = SpizarniaIcons.Trash,
-          contentDescription = str.deleteBtn,
-          tint = deleteFg,
-          modifier = Modifier
-            .size(18.dp)
-            .graphicsLayer {
-              val s = 0.86f + 0.18f * progress
-              scaleX = s
-              scaleY = s
-            }
-        )
-        Text(
-          text = str.deleteBtn,
-          fontFamily = InterFamily,
-          fontSize = 13.sp,
-          fontWeight = FontWeight.SemiBold,
-          color = deleteFg
-        )
-      }
-    }
+    // Swipe right (Start -> End): the delete pill opens behind the row, with a gap before the photo
+    SwipeDeleteReveal(
+      revealedPx = offsetX.value,
+      progress = progress,
+      label = str.deleteBtn,
+      modifier = Modifier.matchParentSize()
+    )
 
     // Foreground row: tap the name to edit, `−` / `+` on the right step the quantity
     Row(
       modifier = Modifier
         .matchParentSize()
         .offset { IntOffset(offsetX.value.roundToInt(), 0) }
+        .clip(RoundedCornerShape(12.dp))
         .background(BgPrimary)
         .pointerInput(item.id) {
           val velocityTracker = VelocityTracker()

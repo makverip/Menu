@@ -22,8 +22,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
@@ -730,8 +728,6 @@ private fun SwipeableShoppingRow(
   var crossedThreshold by remember { mutableStateOf(false) }
 
   val progress = (offsetX.value / dismissThresholdPx).coerceIn(0f, 1f)
-  val deleteBg = lerp(Color(0xFF2B1216), Color(0xFFD63B4B), progress)
-  val deleteFg = lerp(Color(0xFFFF7A88), PureWhite, progress)
 
   // The row grows with its content — three lines or a nudge chip must never be clipped — but keeps
   // the comfortable tap height as a floor.
@@ -742,41 +738,18 @@ private fun SwipeableShoppingRow(
       .onSizeChanged { rowWidthPx = it.width.toFloat() }
       .clip(RoundedCornerShape(12.dp))
   ) {
-    if (offsetX.value > 1f) {
-      Row(
-        modifier = Modifier
-          .matchParentSize()
-          .background(deleteBg)
-          .padding(start = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-      ) {
-        Icon(
-          imageVector = SpizarniaIcons.Trash,
-          contentDescription = str.deleteBtn,
-          tint = deleteFg,
-          modifier = Modifier
-            .size(18.dp)
-            .graphicsLayer {
-              val s = 0.86f + 0.18f * progress
-              scaleX = s
-              scaleY = s
-            }
-        )
-        Text(
-          text = str.deleteBtn,
-          fontFamily = InterFamily,
-          fontSize = 13.sp,
-          fontWeight = FontWeight.SemiBold,
-          color = deleteFg
-        )
-      }
-    }
+    SwipeDeleteReveal(
+      revealedPx = offsetX.value,
+      progress = progress,
+      label = str.deleteBtn,
+      modifier = Modifier.matchParentSize()
+    )
 
     Row(
       modifier = Modifier
         .fillMaxWidth()
         .offset { IntOffset(offsetX.value.roundToInt(), 0) }
+        .clip(RoundedCornerShape(12.dp))
         .background(BgPrimary)
         .pointerInput(item.id) {
           val velocityTracker = VelocityTracker()
@@ -907,24 +880,35 @@ private fun SwipeableShoppingRow(
         }
 
         if (nudge != null) {
-          Text(
-            text = str.multiBuyNudgeChip(
-              if (lang == AppLanguage.PL) nudge.badgeLabelPl else nudge.badgeLabelUk,
-              nudge.extraPacksNeeded
-            ),
-            fontFamily = InterFamily,
-            fontSize = 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = SoftGreenText,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
+          Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(4.dp),
             modifier = Modifier
               .clip(CircleShape)
               .background(SoftGreenBg)
               .border(1.dp, SoftGreenText.copy(alpha = 0.35f), CircleShape)
               .clickable { onNudge(nudge.requiredPacks) }
               .padding(horizontal = 8.dp, vertical = 3.dp)
-          )
+          ) {
+            Icon(
+              imageVector = SpizarniaIcons.Sparkle,
+              contentDescription = null,
+              tint = SoftGreenText,
+              modifier = Modifier.size(11.dp)
+            )
+            Text(
+              text = str.multiBuyNudgeChip(
+                if (lang == AppLanguage.PL) nudge.badgeLabelPl else nudge.badgeLabelUk,
+                nudge.extraPacksNeeded
+              ),
+              fontFamily = InterFamily,
+              fontSize = 11.sp,
+              fontWeight = FontWeight.SemiBold,
+              color = SoftGreenText,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis
+            )
+          }
         }
       }
 

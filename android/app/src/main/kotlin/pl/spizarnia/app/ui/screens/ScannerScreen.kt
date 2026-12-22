@@ -52,6 +52,7 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.domain.KitchenEngine
+import pl.spizarnia.app.domain.ProductLabel
 import pl.spizarnia.app.domain.ReceiptSkipReason
 import pl.spizarnia.app.domain.RecognizedReceiptLine
 import pl.spizarnia.app.model.AppLanguage
@@ -965,8 +966,9 @@ private fun BarcodeScannerSection(
       appendsToReceipt = state.barcodeAppendsToReceipt,
       lang = lang,
       onScanAgain = vm::resetCurrentScanResult,
-      onConfirm = { name, qty, unit ->
-        vm.confirmScannedBarcodeItem(scannedEan, name, qty, unit)
+      readLabel = vm::readLabelPhoto,
+      onConfirm = { name, qty, unit, label ->
+        vm.confirmScannedBarcodeItem(scannedEan, name, qty, unit, label)
       }
     )
     return
@@ -1072,9 +1074,11 @@ private fun BarcodeConfirmCard(
   appendsToReceipt: Boolean,
   lang: AppLanguage,
   onScanAgain: () -> Unit,
-  onConfirm: (String, Double, UnitCode) -> Unit
+  readLabel: suspend (Bitmap) -> String,
+  onConfirm: (String, Double, UnitCode, ProductLabel?) -> Unit
 ) {
   val str = stringsFor(lang)
+  var label by remember(ean) { mutableStateOf(ProductLabel()) }
   var name by remember(ean, product) {
     // Unknown product: start with the manufacturer's brand so only the product name needs typing
     mutableStateOf(product?.displayName(lang) ?: hint?.brand?.let { "$it " }.orEmpty())
@@ -1179,6 +1183,26 @@ private fun BarcodeConfirmCard(
       )
     }
 
+    if (product == null) {
+      // Not in any database yet: a few photos of the pack let the next person find it ready-made.
+      LabelCaptureCard(
+        lang = lang,
+        ean = ean,
+        label = label,
+        onLabelChange = { label = it },
+        readLabel = readLabel,
+        onFront = { guess, packQty, packUnit ->
+          if (guess.isNotBlank() && (name.isBlank() || name.trim() == hint?.brand?.trim())) name = guess
+          if (packQty != null && packUnit != null) {
+            qtyText = if (packQty % 1.0 == 0.0) packQty.toInt().toString() else packQty.toString()
+            unit = packUnit
+          }
+        }
+      )
+    } else if (product.ingredients.isNotBlank() || product.nutrition != null) {
+      LabelInfoCard(lang = lang, ingredients = product.ingredients, nutrition = product.nutrition)
+    }
+
     Row(
       modifier = Modifier.fillMaxWidth(),
       horizontalArrangement = Arrangement.spacedBy(10.dp)
@@ -1194,7 +1218,7 @@ private fun BarcodeConfirmCard(
         enabled = name.trim().isNotEmpty(),
         onClick = {
           val parsed = qtyText.replace(',', '.').toDoubleOrNull() ?: 1.0
-          onConfirm(name, parsed, unit)
+          onConfirm(name, parsed, unit, label.takeUnless { it.isEmpty })
         },
         modifier = Modifier.weight(1.4f)
       )
@@ -1279,7 +1303,9 @@ private fun ProduceTop3ResultSection(
   onConfirm: (pl.spizarnia.app.model.CanonicalIngredient, Double, UnitCode) -> Unit
 ) {
   val str = stringsFor(lang)
-  var selectedIdx by remember(result) { mutableIntStateOf(0) }
+  // Nothing may be pre-ticked when the photo is not produce: the three classes behind it are the
+  // closed set's least-bad guesses, not an answer.
+  var selectedIdx by remember(result) { mutableIntStateOf(if (result.isRecognizedProduce) 0 else -1) }
   var otherPick by remember(result) { mutableStateOf<pl.spizarnia.app.model.CanonicalIngredient?>(null) }
   var showOtherList by remember(result) { mutableStateOf(false) }
   val chosen = otherPick ?: result.top3.getOrNull(selectedIdx)?.ingredient
@@ -1299,20 +1325,53 @@ private fun ProduceTop3ResultSection(
       .padding(horizontal = 20.dp, vertical = 6.dp),
     verticalArrangement = Arrangement.spacedBy(14.dp)
   ) {
-    Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-      Text(
-        text = str.photoTop3Title,
-        style = MaterialTheme.typography.titleLarge,
-        color = TextPrimary
-      )
-      Text(
-        text = str.photoTapCorrectHint,
-        style = MaterialTheme.typography.bodySmall,
-        color = TextSecondary
-      )
+    if (!result.isRecognizedProduce) {
+      // Percentages here would be fiction: the head is a closed set of 34 produce classes, so a
+      // book still produces a "winner". Say so plainly instead of inventing 98 % Zielenina.
+      Row(
+        modifier = Modifier
+          .fillMaxWidth()
+          .clip(RoundedCornerShape(18.dp))
+          .background(BgCard)
+          .border(width = 1.dp, color = LineRegular, shape = RoundedCornerShape(18.dp))
+          .padding(16.dp),
+        horizontalArrangement = Arrangement.spacedBy(14.dp)
+      ) {
+        Icon(
+          SpizarniaIcons.Camera,
+          contentDescription = null,
+          tint = TextSecondary,
+          modifier = Modifier.size(24.dp)
+        )
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+          Text(
+            text = str.photoNotProduceTitle,
+            style = MaterialTheme.typography.titleMedium,
+            color = TextPrimary
+          )
+          Text(
+            text = str.photoNotProduceBody,
+            style = MaterialTheme.typography.bodySmall,
+            color = TextSecondary
+          )
+        }
+      }
+    } else {
+      Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(
+          text = str.photoTop3Title,
+          style = MaterialTheme.typography.titleLarge,
+          color = TextPrimary
+        )
+        Text(
+          text = str.photoTapCorrectHint,
+          style = MaterialTheme.typography.bodySmall,
+          color = TextSecondary
+        )
+      }
     }
 
-    result.top3.forEachIndexed { idx, pred ->
+    if (result.isRecognizedProduce) result.top3.forEachIndexed { idx, pred ->
       val active = otherPick == null && idx == selectedIdx
       val pct = (pred.confidence * 100f).roundToInt().coerceIn(1, 99)
       Row(

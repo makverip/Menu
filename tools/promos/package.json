@@ -1,0 +1,10 @@
+{
+  "name": "spizarnia-promo-tools",
+  "private": true,
+  "type": "module",
+  "description": "Leaflet scraping and OCR for the promo feed; installed only by the promos-enrich workflow.",
+  "dependencies": {
+    "sharp": "^0.35.6",
+    "tesseract.js": "^6.0.1"
+  }
+}
