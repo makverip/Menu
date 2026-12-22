@@ -58,8 +58,8 @@
       "id": "s4", "action": "whisk", "tools": ["bowl", "mixer"],
       "uses": [{ "key": "eggs" }, { "key": "egg_glaze", "part": 0.5 }, { "key": "sugar", "part": 0.9 }, { "key": "vanilla_sugar" }, { "key": "lemon", "part": 0.5 }],
       "timer": { "minSec": 300, "maxSec": 420, "labelPl": "Ubijanie", "labelUk": "Збивання" },
-      "textPl": "Oddziel białko z {i:egg_glaze|ostatniego jajka} i schowaj je do lodówki na lukier. Żółtko i {i:eggs|jajka} ubij z resztą {i:sugar|cukru}, {i:vanilla_sugar|cukrem wanilinowym} i startą skórką z {i:lemon|cytryny}.",
-      "textUk": "Відділіть білок {i:egg_glaze|останнього яйця} й поставте його в холодильник для глазурі. Жовток і {i:eggs|яйця} збийте з рештою {i:sugar|цукру}, {i:vanilla_sugar|ванільним цукром} і натертою цедрою {i:lemon|лимона}.",
+      "textPl": "Umyj i sparz wrzątkiem {i:egg_glaze|ostatnie jajko}, oddziel białko i schowaj je do lodówki na lukier. Żółtko i {i:eggs|jajka} ubij z resztą {i:sugar|cukru}, {i:vanilla_sugar|cukrem wanilinowym} i startą skórką z {i:lemon|cytryny}.",
+      "textUk": "Вимийте й ошпарте окропом {i:egg_glaze|останнє яйце}, відділіть білок і поставте його в холодильник для глазурі. Жовток і {i:eggs|яйця} збийте з рештою {i:sugar|цукру}, {i:vanilla_sugar|ванільним цукром} і натертою цедрою {i:lemon|лимона}.",
       "cuePl": "masa jest jasna i puszysta",
       "cueUk": "маса світла й пухка"
     },

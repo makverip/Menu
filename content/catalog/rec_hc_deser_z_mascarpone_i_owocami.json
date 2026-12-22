@@ -123,7 +123,7 @@
           "key": "vanilla_sugar"
         }
       ],
-      "textPl": "Przełóż do miski schłodzone {i:mascarpone}, wlej zimną {i:cream_30|śmietankę}, wsyp {i:powdered_sugar|cukier puder} oraz {i:vanilla_sugar|cukier wanilinowy} i ubij mikserem na gęsty krem.",
+      "textPl": "Przełóż do miski schłodzony {i:mascarpone|serek mascarpone}, wlej zimną {i:cream_30|śmietankę}, wsyp {i:powdered_sugar|cukier puder} oraz {i:vanilla_sugar|cukier wanilinowy} i ubij mikserem na gęsty krem.",
       "textUk": "Покладіть у миску охолоджений {i:mascarpone|маскарпоне}, влийте холодні {i:cream_30|вершки}, всипте {i:powdered_sugar|цукрову пудру} та {i:vanilla_sugar|ванільний цукор} і збийте міксером до густого пухкого крему.",
       "cuePl": "krem jest gęsty, puszysty i stabilnie trzyma kształt",
       "cueUk": "крем густий, пухкий і добре тримає форму"

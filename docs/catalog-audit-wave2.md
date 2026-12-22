@@ -1,6 +1,6 @@
 # Catalog audit
 
-Generated at: 2026-12-22T03:56:54.044Z
+Generated at: 2026-12-22T05:06:49.226Z
 
 | Metric | Count |
 |---|---|
@@ -126,8 +126,8 @@ Total time (timeMinutes):
 |---|---|---|
 | <= 15 min | 134 | 25% |
 | 16-30 min | 135 | 25% |
-| 31-45 min | 77 | 14% |
-| > 45 min | 188 | 35% |
+| 31-45 min | 76 | 14% |
+| > 45 min | 189 | 35% |
 | unknown | 0 |  |
 
 Difficulty:
@@ -143,7 +143,7 @@ Goals (plan A4):
 
 | Goal | Now | Target | Status |
 |---|---|---|---|
-| Recipes <= 20 min | 194 (36%) | >= 35% | met |
+| Recipes <= 20 min | 193 (36%) | >= 35% | met |
 | Recipes with 1-3 steps | 148 (28%) | >= 20% | met |
 
 ## 4. Pantry readiness (READY/ALMOST per meal)
@@ -166,7 +166,7 @@ Recipes without structured steps (no `steps`): 0 of 534.
 
 Polish step texts that state a duration in numbers or words: 17 of 2751. Structured steps keep their time in `timer`, not in the text, so a low number here is expected.
 
-Structured steps with a timer: 1228 of 2751.
+Structured steps with a timer: 1229 of 2751.
 
 ### Step text mentions a duration but no structured timer (2)
 

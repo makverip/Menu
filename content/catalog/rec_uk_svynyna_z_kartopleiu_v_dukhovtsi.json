@@ -136,7 +136,7 @@
           "key": "black_pepper"
         }
       ],
-      "textPl": "W dużej misce wymieszaj mięso, ziemniaki i cebulę z przeciśniętym {i:garlic|czosnkiem}, {i:oil|olejem}, {i:paprika_sweet|papryką słodką}, {i:salt|solą} i {i:black_pepper|pieprzem}. Za życzeniem dodaj {i:sour_cream|śmietanę}.",
+      "textPl": "W dużej misce wymieszaj mięso, ziemniaki i cebulę z przeciśniętym {i:garlic|czosnkiem}, {i:oil|olejem}, {i:paprika_sweet|papryką słodką}, {i:salt|solą} i {i:black_pepper|pieprzem}. Opcjonalnie dodaj {i:sour_cream|śmietanę}.",
       "textUk": "У великій мисці змішайте м'ясо, картоплю й цибулю з видавленим {i:garlic|часником}, {i:oil|олією}, {i:paprika_sweet|солодкою паприкою}, {i:salt|сіллю} та {i:black_pepper|перцем}. За бажанням додайте {i:sour_cream|сметану}."
     },
     {

@@ -248,8 +248,8 @@
         "labelPl": "Chłodzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Zdejmij z ognia, wmieszaj drobno posiekaną {i:herbs|natkę pietruszki}, przełóż do miski lub słoika i schłódź w lodówce. Podawaj na zimno do pieczywa.",
-      "textUk": "Зніміть з вогню, вмішайте дрібно посічену {i:herbs|петрушку}, перекладіть у миску або слоїк і охолодіть у холодильнику. Подавайте холодною до хліба."
+      "textPl": "Zdejmij z ognia, wmieszaj drobno posiekaną {i:herbs|natkę pietruszki}, przełóż do miski lub słoika i schłódź w lodówce. Podawaj na zimno do pieczywa. Zjedz w ciągu 4 dni: to nie jest przetwór na zimę.",
+      "textUk": "Зніміть з вогню, вмішайте дрібно посічену {i:herbs|петрушку}, перекладіть у миску або слоїк і охолодіть у холодильнику. Подавайте холодною до хліба. З'їжте протягом 4 днів: це не заготовка на зиму."
     }
   ]
 }

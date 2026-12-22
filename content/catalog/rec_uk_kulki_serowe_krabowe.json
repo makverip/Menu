@@ -100,7 +100,7 @@
         "labelPl": "Jajka",
         "labelUk": "Яйця"
       },
-      "textPl": "Wrzuć {i:eggs|jajka} do wrzącej wody, ugotuj na twardo, a następnie schłódź w zimnej wodą i obierz.",
+      "textPl": "Wrzuć {i:eggs|jajka} do wrzącej wody, ugotuj na twardo, a następnie schłódź w zimnej wodzie i obierz.",
       "textUk": "Опустіть {i:eggs|яйця} в окріп, зваріть круто, а потім охолодіть у холодній воді й очистіть від шкаралупи.",
       "cuePl": "żółtko jest całkowicie ścięte",
       "cueUk": "жовток повністю крутий"

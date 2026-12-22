@@ -17,7 +17,7 @@
     "make_ahead",
     "no_oven"
   ],
-  "timeMinutes": 45,
+  "timeMinutes": 120,
   "activeMinutes": 10,
   "difficulty": 1,
   "baseServings": 4,
@@ -58,28 +58,38 @@
   "steps": [
     {
       "id": "s1",
-      "action": "slice",
+      "action": "soak",
       "tools": [
-        "cutting_board"
+        "bowl"
       ],
       "uses": [
         {
           "key": "herring_fish"
-        },
-        {
-          "key": "onion"
         }
       ],
-      "textPl": "Opłucz {i:herring_fish|filety śledziowe} w zimnej wodzie, osusz ręcznikiem papierowym i pokrój na kawałki o szerokości około 2 cm. Obierz {i:onion|cebulę} i pokrój w cienkie piórka.",
-      "textUk": "Промийте {i:herring_fish|філе оселедця} в холодній воді, обсушіть паперовим рушником і наріжте шматочками завширшки близько 2 см. Очистіть {i:onion|цибулю} та наріжте тонкими півкільцями."
+      "background": true,
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 7200,
+        "labelPl": "Moczenie śledzi",
+        "labelUk": "Вимочування оселедця"
+      },
+      "textPl": "Zalej {i:herring_fish|filety śledziowe} zimną wodą i wstaw do lodówki, żeby straciły nadmiar soli. W połowie czasu zmień wodę.",
+      "textUk": "Залийте {i:herring_fish|філе оселедця} холодною водою й поставте в холодильник, щоб вийшла зайва сіль. Посередині часу змініть воду.",
+      "cuePl": "spróbowany kawałek jest przyjemnie słony",
+      "cueUk": "шматочок на смак приємно солоний"
     },
     {
       "id": "s2",
       "action": "assemble",
       "tools": [
+        "cutting_board",
         "bowl"
       ],
       "uses": [
+        {
+          "key": "onion"
+        },
         {
           "key": "black_pepper"
         },
@@ -87,8 +97,8 @@
           "key": "oil"
         }
       ],
-      "textPl": "Układaj śledzie w półmisku lub słoiku na przemian z cebulą, oprószając warstwy {i:black_pepper|pieprzem}. Całość zalej {i:oil|olejem}.",
-      "textUk": "Викладайте оселедець у миску або слоїк шарами з цибулею, присипаючи {i:black_pepper|перцем}. Залийте все {i:oil|олією}."
+      "textPl": "Śledzie wyjmij z wody, osusz ręcznikiem papierowym i pokrój na kawałki około 2 cm. {i:onion|Cebulę} pokrój w cienkie piórka. Układaj warstwami w słoiku lub półmisku, oprósz {i:black_pepper|pieprzem} i zalej {i:oil|olejem}.",
+      "textUk": "Оселедець вийміть із води, обсушіть паперовим рушником і наріжте шматочками близько 2 см. {i:onion|Цибулю} наріжте тонкими півкільцями. Викладіть шарами у слоїк або миску, присипте {i:black_pepper|перцем} і залийте {i:oil|олією}."
     },
     {
       "id": "s3",
