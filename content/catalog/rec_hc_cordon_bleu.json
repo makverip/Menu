@@ -146,8 +146,8 @@
           "key": "breadcrumbs"
         }
       ],
-      "textPl": "Włącz piekarnik. Obtocz w {i:flour|mące}, rozmąconych {i:eggs|jajkach} i {i:breadcrumbs|bułce tartej}, dokładnie oklejając brzegi.",
-      "textUk": "Увімкніть духовку. Обваляйте в {i:flour|борошні}, збитих {i:eggs|яйцях} і {i:breadcrumbs|сухарях}, добре заліплюючи краї."
+      "textPl": "Włącz piekarnik. Obtocz kotlety w {i:flour|mące}, rozmąconych {i:eggs|jajkach} i {i:breadcrumbs|bułce tartej}, dokładnie oklejając brzegi.",
+      "textUk": "Увімкніть духовку. Обваляйте котлети в {i:flour|борошні}, збитих {i:eggs|яйцях} і {i:breadcrumbs|сухарях}, добре заліплюючи краї."
     },
     {
       "id": "s4",

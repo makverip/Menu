@@ -222,8 +222,8 @@
           "key": "soy_sauce"
         }
       ],
-      "textPl": "Ostrym zwilżonym nożem pokrój każdą rolkę na 8 kawałków i podawaj z {i:soy_sauce|sosem sojowym}.",
-      "textUk": "Гострим змоченим ножем наріжте кожен рол на 8 шматочків і подавайте з {i:soy_sauce|соєвим соусом}."
+      "textPl": "Ostrym zwilżonym nożem pokrój każdą rolkę na 8 kawałków i podawaj z {i:soy_sauce|sosem sojowym}. Resztę trzymaj w lodówce i zjedz tego samego dnia.",
+      "textUk": "Гострим змоченим ножем наріжте кожен рол на 8 шматочків і подавайте з {i:soy_sauce|соєвим соусом}. Решту тримайте в холодильнику й з’їжте того самого дня."
     }
   ]
 }

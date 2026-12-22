@@ -175,8 +175,8 @@
           "part": 0.34
         }
       ],
-      "textPl": "Zmiel mak dwukrotnie lub zblenduj na masę. Dodaj {i:honey|miód}, {i:sugar|cukier}, {i:raisins|rodzynki}, posiekane {i:walnuts|orzechy} i {i:eggs|jajko}, wymieszaj i ostudź.",
-      "textUk": "Двічі перемеліть мак або збийте блендером у масу. Додайте {i:honey|мед}, {i:sugar|цукор}, {i:raisins|родзинки}, посічені {i:walnuts|горіхи} та {i:eggs|яйце}, перемішайте й остудіть."
+      "textPl": "Zmiel mak dwukrotnie lub zblenduj na masę i przestudź. Dodaj {i:honey|miód}, {i:sugar|cukier}, {i:raisins|rodzynki}, posiekane {i:walnuts|orzechy} i {i:eggs|jajko} i wymieszaj.",
+      "textUk": "Двічі перемеліть мак або збийте блендером у масу й остудіть. Додайте {i:honey|мед}, {i:sugar|цукор}, {i:raisins|родзинки}, посічені {i:walnuts|горіхи} та {i:eggs|яйце} й перемішайте."
     },
     {
       "id": "s3",

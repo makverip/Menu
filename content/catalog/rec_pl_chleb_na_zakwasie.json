@@ -213,8 +213,8 @@
   ],
   "prepAhead": [
     {
-      "textPl": "Zakwas: 5 dni, co 24 h dodawaj do słoika 30 g mąki żytniej i 30 ml letniej wody (mąka poza listą), trzymaj w cieple. Gotowy rośnie i pachnie kwaśno.",
-      "textUk": "Закваска: 5 днів щодоби додавайте в банку 30 г житнього борошна й 30 мл теплої води (борошно понад список), тримайте в теплі. Готова піднімається й пахне кисло.",
+      "textPl": "Zakwas: 5 dni, co 24 h dodawaj do słoika 30 g mąki żytniej i 30 ml letniej wody (mąka poza listą), trzymaj w cieple. Gotowy rośnie i pachnie kwaśno. Z pleśnią lub różowym nalotem wyrzuć.",
+      "textUk": "Закваска: 5 днів щодоби додавайте в банку 30 г житнього борошна й 30 мл теплої води (борошно понад список), тримайте в теплі. Готова піднімається й пахне кисло. Пліснява чи рожевий наліт — викинути.",
       "minutesBefore": 7200
     }
   ]

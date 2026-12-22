@@ -161,8 +161,8 @@
           "part": 0.3
         }
       ],
-      "textPl": "Resztę {i:potatoes|ziemniaków} zetrzyj drobno i mocno odciśnij w ściereczce. Odlaną wodę odstaw, a skrobię z dna dodaj do masy razem z przeciśniętymi ziemniakami, {i:potato_starch|mąkę ziemniaczaną} i {i:salt|sól}.",
-      "textUk": "Решту {i:potatoes|картоплі} натріть на дрібній тертці й сильно відтисніть. Віджатій рідині дайте відстоятися, а крохмаль із дна додайте в масу разом із пропущеною через прес картоплею, {i:potato_starch|крохмаль} та {i:salt|сіль}."
+      "textPl": "Resztę {i:potatoes|ziemniaków} zetrzyj drobno i mocno odciśnij w ściereczce. Odlaną wodę odstaw, a skrobię z dna dodaj do masy razem z przeciśniętymi ziemniakami, {i:potato_starch|mąką ziemniaczaną} i {i:salt|solą}.",
+      "textUk": "Решту {i:potatoes|картоплі} натріть на дрібній тертці й сильно відтисніть. Віджатій рідині дайте відстоятися, а крохмаль із дна додайте в масу разом із пропущеною через прес картоплею, {i:potato_starch|картопляним крохмалем} та {i:salt|сіллю}."
     },
     {
       "id": "s4",

@@ -246,8 +246,8 @@
         "labelPl": "Studzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Ostudź babkę, wyjmij z formy. Z {i:powdered_sugar|cukru pudru} i soku z {i:lemon|cytryny} zrób lukier.",
-      "textUk": "Остудіть бабку й вийміть із форми. Із {i:powdered_sugar|цукрової пудри} та соку {i:lemon|лимона} зробіть глазур."
+      "textPl": "Ostudź babkę, wyjmij z formy. Z {i:powdered_sugar|cukru pudru} i soku z {i:lemon|cytryny} zrób lukier i polej nim babkę.",
+      "textUk": "Остудіть бабку й вийміть із форми. Із {i:powdered_sugar|цукрової пудри} та соку {i:lemon|лимона} зробіть глазур і полийте нею бабку."
     }
   ]
 }

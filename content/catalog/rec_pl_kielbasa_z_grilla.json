@@ -73,8 +73,8 @@
         "labelPl": "Kiełbasa",
         "labelUk": "Ковбаса"
       },
-      "textPl": "Natnij {i:sausage|kiełbasę} w kratkę i piecz na ruszcie lub patelni grillowej nad średnim żarem, obracając, aż skórka będzie chrupiąca, a środek gorący. Surową białą kiełbasę trzeba najpierw sparzyć.",
-      "textUk": "Надріжте {i:sausage|ковбасу} сіточкою й смажте на решітці чи сковороді-гриль на середньому жару, перевертаючи, доки шкірка не стане хрусткою, а середина гарячою. Сиру білу ковбасу спершу треба проварити.",
+      "textPl": "Natnij {i:sausage|kiełbasę} w kratkę i piecz na ruszcie lub patelni grillowej nad średnim żarem, obracając, aż skórka będzie chrupiąca, a środek gorący. Surową białą kiełbasę najpierw sparz w gorącej, niewrzącej wodzie, aż będzie ścięta w środku.",
+      "textUk": "Надріжте {i:sausage|ковбасу} сіточкою й смажте на решітці чи сковороді-гриль на середньому жару, перевертаючи, доки шкірка не стане хрусткою, а середина гарячою. Сиру білу ковбасу спершу проваріть у гарячій, але не киплячій воді, доки вона не стане щільною всередині.",
       "cuePl": "skórka jest rumiana i pęka w nacięciach",
       "cueUk": "шкірка рум'яна й розкривається в надрізах"
     },

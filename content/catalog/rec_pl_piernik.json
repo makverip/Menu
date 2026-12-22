@@ -14,7 +14,7 @@
     "wigilia",
     "make_ahead"
   ],
-  "timeMinutes": 90,
+  "timeMinutes": 120,
   "activeMinutes": 25,
   "difficulty": 2,
   "baseServings": 12,

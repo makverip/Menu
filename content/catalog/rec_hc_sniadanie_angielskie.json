@@ -119,8 +119,8 @@
         "labelPl": "Kiełbaski",
         "labelUk": "Ковбаски"
       },
-      "textPl": "Na dużej patelni smaż {i:frankfurters_thin|kiełbaski} na odrobinie {i:oil|oleju}, a obok {i:smoked_bacon_slices|boczek}, aż kiełbaski będą gorące w środku, a boczek chrupiący.",
-      "textUk": "На великій сковороді обсмажте {i:frankfurters_thin|ковбаски} з краплею {i:oil|олії}, а поруч {i:smoked_bacon_slices|бекон}, доки ковбаски не прогріються всередині, а бекон не стане хрустким."
+      "textPl": "Na dużej patelni smaż {i:frankfurters_thin|kiełbaski} na odrobinie {i:oil|oleju}, a obok {i:smoked_bacon_slices|boczek}, aż kiełbaski będą gorące w środku, a boczek chrupiący. Surowe kiełbaski smaż dłużej, aż w środku nie będą różowe.",
+      "textUk": "На великій сковороді обсмажте {i:frankfurters_thin|ковбаски} з краплею {i:oil|олії}, а поруч {i:smoked_bacon_slices|бекон}, доки ковбаски не прогріються всередині, а бекон не стане хрустким. Сирі ковбаски смажте довше, доки всередині не зникне рожевий колір."
     },
     {
       "id": "s2",
