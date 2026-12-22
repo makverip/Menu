@@ -15,10 +15,10 @@ class BuiltinRecipeCatalogTest {
   private val catalog = TestBuiltinCatalog.catalog
 
   @Test
-  fun `bundled catalog has 534 valid recipes with unique ids`() {
+  fun `bundled catalog has 635 valid recipes with unique ids`() {
     assertEquals(emptyList<String>(), catalog.skipped)
-    assertEquals(534, catalog.recipes.size)
-    assertEquals(534, catalog.recipes.map { it.id }.toSet().size)
+    assertEquals(635, catalog.recipes.size)
+    assertEquals(635, catalog.recipes.map { it.id }.toSet().size)
     assertTrue(catalog.recipes.none { it.isCustom || it.sharedWithFamily })
   }
 
