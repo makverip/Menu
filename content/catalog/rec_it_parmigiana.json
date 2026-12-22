@@ -1,0 +1,250 @@
+{
+  "id": "rec_it_parmigiana",
+  "schema": 2,
+  "titlePl": "Bakłażan zapiekany z pomidorami i serem (parmigiana)",
+  "titleUk": "Пармиджана з баклажанів",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "oven",
+    "make_ahead"
+  ],
+  "timeMinutes": 100,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 6,
+  "seasonMonths": [
+    8,
+    9,
+    10
+  ],
+  "popularity": 60,
+  "emoji": "🍆",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "eggplant_vegetable",
+      "namePl": "Bakłażany",
+      "nameUk": "Баклажани",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 700,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "dried_basil",
+      "namePl": "Bazylia suszona",
+      "nameUk": "Сушений базилік",
+      "quantity": 2,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mozzarella_grated",
+      "namePl": "Mozzarella tarta",
+      "nameUk": "Терта моцарела",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "parmesan",
+      "namePl": "Parmezan",
+      "nameUk": "Пармезан",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa",
+      "nameUk": "Олія",
+      "quantity": 6,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 7,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "eggplant_vegetable"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Pokrój {i:eggplant_vegetable|bakłażany} w plastry grubości 1 cm i oprósz częścią {i:salt|soli}.",
+      "textUk": "Наріжте {i:eggplant_vegetable|баклажани} скибками завтовшки 1 см і присипте частиною {i:salt|солі}."
+    },
+    {
+      "id": "s2",
+      "action": "roast",
+      "oven": {
+        "celsius": 220,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.7
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Bakłażany",
+        "labelUk": "Баклажани"
+      },
+      "textPl": "Osusz plastry, posmaruj {i:oil|oliwą} i upiecz na miękko i rumiano.",
+      "textUk": "Обсушіть скибки, змастіть {i:oil|олією} й запечіть до м'якості та рум'янцю."
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.3
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "tomato_passata"
+        },
+        {
+          "key": "dried_basil"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Na reszcie {i:oil|oliwy} zeszklij {i:onion|cebulę} i {i:garlic|czosnek}, dodaj {i:tomato_passata|passatę}, {i:dried_basil|bazylię}, {i:salt|sól} i {i:black_pepper|pieprz} i gotuj do zgęstnienia.",
+      "textUk": "На решті {i:oil|олії} спасеруйте {i:onion|цибулю} та {i:garlic|часник}, додайте {i:tomato_passata|пасату}, {i:dried_basil|базилік}, {i:salt|сіль} і {i:black_pepper|перець} та варіть до загустіння.",
+      "cuePl": "sos jest gęsty",
+      "cueUk": "соус густий"
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "tools": [
+        "baking_dish",
+        "oven"
+      ],
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "mozzarella_grated"
+        },
+        {
+          "key": "parmesan"
+        }
+      ],
+      "textPl": "W naczyniu układaj warstwami sos, bakłażany, {i:mozzarella_grated|mozzarellę} i starty {i:parmesan|parmezan}, kończąc serem. Zmniejsz temperaturę piekarnika.",
+      "textUk": "У формі викладайте шарами соус, баклажани, {i:mozzarella_grated|моцарелу} та тертий {i:parmesan|пармезан}, закінчуючи сиром. Зменште температуру духовки."
+    },
+    {
+      "id": "s5",
+      "action": "bake",
+      "oven": {
+        "celsius": 190,
+        "mode": "top_bottom",
+        "preheat": false
+      },
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Parmigiana",
+        "labelUk": "Запіканка"
+      },
+      "textPl": "Piecz, aż ser się zrumieni, a sos będzie bulgotał.",
+      "textUk": "Запікайте, доки сир не підрум'яниться, а соус не забулькає.",
+      "cuePl": "ser jest rumiany",
+      "cueUk": "сир рум'яний"
+    },
+    {
+      "id": "s6",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "textPl": "Odstaw przed krojeniem.",
+      "textUk": "Залиште перед нарізанням."
+    }
+  ]
+}

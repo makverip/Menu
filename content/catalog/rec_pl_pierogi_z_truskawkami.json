@@ -1,0 +1,200 @@
+{
+  "id": "rec_pl_pierogi_z_truskawkami",
+  "schema": 2,
+  "titlePl": "Pierogi z truskawkami",
+  "titleUk": "Вареники з полуницею",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "freezer_friendly",
+    "kids"
+  ],
+  "timeMinutes": 80,
+  "activeMinutes": 65,
+  "difficulty": 3,
+  "baseServings": 4,
+  "seasonMonths": [
+    6,
+    7
+  ],
+  "popularity": 61,
+  "emoji": "🥟",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "berries",
+      "namePl": "Truskawki",
+      "nameUk": "Полуниця",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potato_starch",
+      "namePl": "Mąka ziemniaczana",
+      "nameUk": "Картопляний крохмаль",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 20,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Do {i:flour|mąki} z {i:salt|solą} wlej {i:oil|olej} i około {q:220 ml} gorącej wody. Wyrób miękkie ciasto.",
+      "textUk": "У {i:flour|борошно} із {i:salt|сіллю} влийте {i:oil|олію} та близько {q:220 ml} гарячої води. Замісіть м'яке тісто."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "textPl": "Przykryj ciasto i odstaw.",
+      "textUk": "Накрийте тісто й залиште."
+    },
+    {
+      "id": "s3",
+      "action": "wash",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "berries"
+        },
+        {
+          "key": "sugar",
+          "part": 0.5
+        },
+        {
+          "key": "potato_starch"
+        }
+      ],
+      "textPl": "Umyj i osusz {i:berries|truskawki}, odszypułkuj i pokrój. Wymieszaj z częścią {i:sugar|cukru} i {i:potato_starch|mąką ziemniaczaną} tuż przed lepieniem.",
+      "textUk": "Помийте й обсушіть {i:berries|полуницю}, приберіть плодоніжки й наріжте. Змішайте з частиною {i:sugar|цукру} та {i:potato_starch|крохмалем} безпосередньо перед ліпленням."
+    },
+    {
+      "id": "s4",
+      "action": "shape",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "uses": [],
+      "textPl": "Rozwałkuj ciasto cienko, wycinaj krążki, nakładaj owoce i mocno zlepiaj brzegi.",
+      "textUk": "Тонко розкачайте тісто, вирізайте кружечки, кладіть ягоди й міцно защипуйте краї."
+    },
+    {
+      "id": "s5",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Pierogi",
+        "labelUk": "Вареники"
+      },
+      "textPl": "Gotuj partiami w osolonym wrzątku, licząc czas od wypłynięcia. Wyjmij łyżką cedzakową i polej {i:butter|masłem}.",
+      "textUk": "Варіть порціями в підсоленому окропі, відлічуючи час від спливання. Вийміть шумівкою й полийте {i:butter|маслом}.",
+      "cuePl": "pierogi pływają na wierzchu",
+      "cueUk": "вареники плавають на поверхні"
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "sugar",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Rozmieszaj {i:sour_cream|śmietanę} z resztą {i:sugar|cukru} i podaj do pierogów.",
+      "textUk": "Розмішайте {i:sour_cream|сметану} з рештою {i:sugar|цукру} й подайте до вареників."
+    }
+  ]
+}

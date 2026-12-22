@@ -1,0 +1,196 @@
+{
+  "id": "rec_pl_plesniak",
+  "schema": 2,
+  "titlePl": "Pleśniak (skubaniec)",
+  "titleUk": "Пиріг «Скубанець» з безе та джемом",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven"
+  ],
+  "timeMinutes": 110,
+  "activeMinutes": 40,
+  "difficulty": 2,
+  "baseServings": 12,
+  "yieldMode": "pieces",
+  "yieldCount": 16,
+  "popularity": 64,
+  "emoji": "🍰",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło zimne",
+      "nameUk": "Холодне вершкове масло",
+      "quantity": 220,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач",
+      "quantity": 8,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "raspberry_jam",
+      "namePl": "Dżem lub powidła",
+      "nameUk": "Джем або повидло",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "baking_powder"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "sugar",
+          "part": 0.3
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Posiekaj {i:butter|masło} z {i:flour|mąką}, {i:baking_powder|proszkiem}, {i:salt|solą}, częścią {i:sugar|cukru} i żółtkami z {i:eggs|jajek} (białka odłóż). Zagnieć ciasto.",
+      "textUk": "Посічіть {i:butter|масло} з {i:flour|борошном}, {i:baking_powder|розпушувачем}, {i:salt|сіллю}, частиною {i:sugar|цукру} та жовтками з {i:eggs|яєць} (білки відкладіть). Замісіть тісто."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cocoa"
+        }
+      ],
+      "textPl": "Podziel ciasto na 3 części i do jednej wgnieć {i:cocoa|kakao}.",
+      "textUk": "Розділіть тісто на 3 частини й в одну вмісіть {i:cocoa|какао}."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Mrożenie",
+        "labelUk": "Заморожування"
+      },
+      "textPl": "Jedną jasną część zostaw w lodówce, a kakaową i drugą jasną włóż do zamrażarki, żeby dały się zetrzeć.",
+      "textUk": "Одну світлу частину залиште в холодильнику, а частину з какао та другу світлу покладіть у морозилку, щоб їх можна було натерти."
+    },
+    {
+      "id": "s4",
+      "action": "spread",
+      "tools": [
+        "cake_tin",
+        "oven"
+      ],
+      "uses": [
+        {
+          "key": "raspberry_jam"
+        }
+      ],
+      "textPl": "Włącz piekarnik. Wylep formę ciastem z lodówki, posmaruj {i:raspberry_jam|dżemem} i zetrzyj na to ciasto kakaowe.",
+      "textUk": "Увімкніть духовку. Викладіть у форму тісто з холодильника, змастіть {i:raspberry_jam|джемом} і натріть зверху тісто з какао."
+    },
+    {
+      "id": "s5",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "sugar",
+          "part": 0.7
+        }
+      ],
+      "textPl": "Ubij białka na sztywno, dodając po łyżce resztę {i:sugar|cukru}. Rozłóż pianę na cieście i zetrzyj na wierzch drugą jasną część.",
+      "textUk": "Збийте білки до стійких піків, додаючи по ложці решту {i:sugar|цукру}. Розподіліть піну по пирогу й натріть зверху другу світлу частину."
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "oven": {
+        "celsius": 170,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2700,
+        "maxSec": 3300,
+        "labelPl": "Pleśniak",
+        "labelUk": "Пиріг"
+      },
+      "textPl": "Piecz, aż wierzch będzie złoty. Ostudź przed krojeniem.",
+      "textUk": "Випікайте, доки верх не стане золотистим. Остудіть перед нарізанням.",
+      "cuePl": "kruszonka jest złota",
+      "cueUk": "крихта золотиста"
+    }
+  ]
+}

@@ -1,0 +1,205 @@
+{
+  "id": "rec_pl_chalka",
+  "schema": 2,
+  "titlePl": "Chałka",
+  "titleUk": "Хала",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "jewish"
+  ],
+  "timeMinutes": 180,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 10,
+  "yieldMode": "pieces",
+  "yieldCount": 10,
+  "popularity": 65,
+  "emoji": "🍞",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 550,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dry_yeast",
+      "namePl": "Drożdże suszone",
+      "nameUk": "Сухі дріжджі",
+      "quantity": 7,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 220,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour",
+          "part": 0.9
+        },
+        {
+          "key": "dry_yeast"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar",
+          "part": 0.7
+        },
+        {
+          "key": "eggs",
+          "part": 0.5
+        },
+        {
+          "key": "butter",
+          "part": 0.7
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Z {i:flour|mąki}, {i:dry_yeast|drożdży}, ciepłego {i:milk|mleka}, {i:sugar|cukru}, {i:eggs|jajka}, {i:butter|masła} i {i:salt|soli} wyrób gładkie ciasto.",
+      "textUk": "З {i:flour|борошна}, {i:dry_yeast|дріжджів}, теплого {i:milk|молока}, {i:sugar|цукру}, {i:eggs|яйця}, {i:butter|масла} та {i:salt|солі} замісіть гладке тісто."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 5400,
+        "labelPl": "Wyrastanie",
+        "labelUk": "Підходження"
+      },
+      "textPl": "Odstaw pod przykryciem do podwojenia.",
+      "textUk": "Залиште під накриттям, доки не подвоїться."
+    },
+    {
+      "id": "s3",
+      "action": "shape",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Podziel ciasto na 3 części, zroluj wałki, zapleć warkocz i ułóż na blasze z papierem.",
+      "textUk": "Розділіть тісто на 3 частини, скачайте джгути, заплетіть косу й викладіть на деко з пергаментом."
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Drugie wyrastanie",
+        "labelUk": "Друге підходження"
+      },
+      "textPl": "Odstaw do wyrośnięcia. Włącz piekarnik.",
+      "textUk": "Залиште підростати. Увімкніть духовку."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs",
+          "part": 0.5
+        },
+        {
+          "key": "butter",
+          "part": 0.3
+        },
+        {
+          "key": "flour",
+          "part": 0.1
+        },
+        {
+          "key": "sugar",
+          "part": 0.3
+        }
+      ],
+      "textPl": "Posmaruj chałkę rozmąconym {i:eggs|jajkiem}. Rozetrzyj {i:butter|masło}, {i:flour|mąkę} i {i:sugar|cukier} na kruszonkę i posyp wierzch.",
+      "textUk": "Змастіть халу збитим {i:eggs|яйцем}. Розітріть {i:butter|масло}, {i:flour|борошно} та {i:sugar|цукор} в крихту й посипте верх."
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 2100,
+        "labelPl": "Chałka",
+        "labelUk": "Хала"
+      },
+      "textPl": "Piecz, aż będzie rumiana i odezwie się głucho po postukaniu od spodu.",
+      "textUk": "Випікайте, доки не підрум'яниться й не звучатиме глухо при постукуванні знизу.",
+      "cuePl": "skórka jest ciemnozłota",
+      "cueUk": "скоринка темно-золотиста"
+    }
+  ]
+}

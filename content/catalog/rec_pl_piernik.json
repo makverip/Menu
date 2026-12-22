@@ -1,0 +1,286 @@
+{
+  "id": "rec_pl_piernik",
+  "schema": 2,
+  "titlePl": "Piernik",
+  "titleUk": "Медовий пряний пиріг (пернік)",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "wigilia",
+    "make_ahead"
+  ],
+  "timeMinutes": 90,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 12,
+  "yieldMode": "pieces",
+  "yieldCount": 12,
+  "seasonMonths": [
+    11,
+    12
+  ],
+  "popularity": 80,
+  "emoji": "🍯",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 150,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 4,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "ground_ginger",
+      "namePl": "Imbir mielony",
+      "nameUk": "Мелений імбир",
+      "quantity": 3,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cloves_spice",
+      "namePl": "Goździki mielone",
+      "nameUk": "Мелена гвоздика",
+      "quantity": 1,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "nutmeg",
+      "namePl": "Gałka muszkatołowa",
+      "nameUk": "Мускатний горіх",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "baking_soda",
+      "namePl": "Soda oczyszczona",
+      "nameUk": "Харчова сода",
+      "quantity": 8,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "plum_butter",
+      "namePl": "Powidła śliwkowe",
+      "nameUk": "Сливове повидло",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dark_chocolate",
+      "namePl": "Czekolada gorzka",
+      "nameUk": "Чорний шоколад",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "honey"
+        },
+        {
+          "key": "butter",
+          "part": 0.8
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "cinnamon"
+        },
+        {
+          "key": "ground_ginger"
+        },
+        {
+          "key": "cloves_spice"
+        },
+        {
+          "key": "nutmeg"
+        },
+        {
+          "key": "cocoa"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Miód",
+        "labelUk": "Мед"
+      },
+      "textPl": "W rondlu podgrzej {i:honey|miód}, {i:butter|masło}, {i:sugar|cukier}, {i:milk|mleko}, {i:cinnamon|cynamon}, {i:ground_ginger|imbir}, {i:cloves_spice|goździki}, {i:nutmeg|gałkę} i {i:cocoa|kakao}, aż wszystko się połączy. Nie gotuj długo.",
+      "textUk": "У сотейнику прогрійте {i:honey|мед}, {i:butter|масло}, {i:sugar|цукор}, {i:milk|молоко}, {i:cinnamon|корицю}, {i:ground_ginger|імбир}, {i:cloves_spice|гвоздику}, {i:nutmeg|мускатний горіх} та {i:cocoa|какао} до однорідності. Довго не кип'ятіть."
+    },
+    {
+      "id": "s2",
+      "action": "cool",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Studzenie masy",
+        "labelUk": "Охолодження маси"
+      },
+      "textPl": "Przelej masę do miski i odstaw, aż będzie tylko ciepła.",
+      "textUk": "Перелийте масу в миску й залиште, доки вона не стане ледь теплою."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "cake_tin",
+        "oven"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "baking_soda"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Włącz piekarnik. Do masy dodaj {i:eggs|jajka}, {i:flour|mąkę} z {i:baking_soda|sodą} i {i:salt|solą} i mieszaj tylko do połączenia. Przełóż do wyłożonej papierem keksówki.",
+      "textUk": "Увімкніть духовку. У масу додайте {i:eggs|яйця}, {i:flour|борошно} із {i:baking_soda|содою} та {i:salt|сіллю} і мішайте лише до поєднання. Перекладіть у форму, вистелену папером."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "oven": {
+        "celsius": 170,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 3000,
+        "maxSec": 3600,
+        "labelPl": "Piernik",
+        "labelUk": "Пиріг"
+      },
+      "textPl": "Piecz, aż patyczek wbity w środek wyjdzie suchy.",
+      "textUk": "Випікайте, доки паличка з середини не виходитиме сухою.",
+      "cuePl": "patyczek jest suchy, wierzch sprężysty",
+      "cueUk": "паличка суха, верх пружний"
+    },
+    {
+      "id": "s5",
+      "action": "cool",
+      "background": true,
+      "uses": [
+        {
+          "key": "plum_butter"
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Ostudź ciasto, przekrój poziomo i przełóż {i:plum_butter|powidłami}.",
+      "textUk": "Остудіть пиріг, розріжте по горизонталі й прошаруйте {i:plum_butter|повидлом}."
+    },
+    {
+      "id": "s6",
+      "action": "pour",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "dark_chocolate"
+        },
+        {
+          "key": "butter",
+          "part": 0.2
+        }
+      ],
+      "textPl": "Rozpuść {i:dark_chocolate|czekoladę} z resztą {i:butter|masła} i polej wierzch. Piernik smakuje lepiej następnego dnia.",
+      "textUk": "Розтопіть {i:dark_chocolate|шоколад} з рештою {i:butter|масла} й полийте верх. Наступного дня пиріг ще смачніший."
+    }
+  ]
+}

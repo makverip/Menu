@@ -1,0 +1,227 @@
+{
+  "id": "rec_pl_cepeliny",
+  "schema": 2,
+  "titlePl": "Cepeliny (kartacze)",
+  "titleUk": "Цепеліни з м'ясом",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_oven",
+    "freezer_friendly",
+    "make_ahead"
+  ],
+  "timeMinutes": 130,
+  "activeMinutes": 80,
+  "difficulty": 3,
+  "baseServings": 4,
+  "popularity": 58,
+  "emoji": "🥔",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 1800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potato_starch",
+      "namePl": "Mąka ziemniaczana",
+      "nameUk": "Картопляний крохмаль",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone",
+      "nameUk": "Фарш",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "raw_bacon",
+      "namePl": "Boczek",
+      "nameUk": "Бекон",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 150,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 12,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "potatoes",
+          "part": 0.35
+        }
+      ],
+      "timer": {
+        "minSec": 1500,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Ugotuj około jednej trzeciej {i:potatoes|ziemniaków}, przeciśnij przez praskę i ostudź.",
+      "textUk": "Зваріть близько третини {i:potatoes|картоплі}, пропустіть через прес і остудіть."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "minced_meat"
+        },
+        {
+          "key": "onion",
+          "part": 0.5
+        },
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "salt",
+          "part": 0.4
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj {i:minced_meat|mięso} z drobno posiekaną {i:onion|cebulą}, {i:marjoram|majerankiem}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Змішайте {i:minced_meat|фарш} із дрібно посіченою {i:onion|цибулею}, {i:marjoram|майораном}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s3",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "sieve",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "potatoes",
+          "part": 0.65
+        },
+        {
+          "key": "potato_starch"
+        },
+        {
+          "key": "salt",
+          "part": 0.3
+        }
+      ],
+      "textPl": "Resztę {i:potatoes|ziemniaków} zetrzyj drobno i mocno odciśnij w ściereczce. Odlaną wodę odstaw, a skrobię z dna dodaj do masy razem z przeciśniętymi ziemniakami, {i:potato_starch|mąkę ziemniaczaną} i {i:salt|sól}.",
+      "textUk": "Решту {i:potatoes|картоплі} натріть на дрібній тертці й сильно відтисніть. Віджатій рідині дайте відстоятися, а крохмаль із дна додайте в масу разом із пропущеною через прес картоплею, {i:potato_starch|крохмаль} та {i:salt|сіль}."
+    },
+    {
+      "id": "s4",
+      "action": "shape",
+      "uses": [],
+      "textPl": "Zwilżonymi dłońmi rozpłaszcz porcje ciasta, włóż mięso, zlep i uformuj owalne kluski bez pęknięć.",
+      "textUk": "Вологими руками розплескайте порції тіста, покладіть м'ясо, защипніть і сформуйте довгасті кнедлі без тріщин."
+    },
+    {
+      "id": "s5",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "salt",
+          "part": 0.3
+        }
+      ],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Cepeliny",
+        "labelUk": "Цепеліни"
+      },
+      "textPl": "Włóż cepeliny do szerokiego garnka z lekko wrzącą wodą z {i:salt|solą}, przemieszaj delikatnie i gotuj na małym ogniu. Przekrój jedną sztukę: mięso nie może być różowe.",
+      "textUk": "Опускайте в широку каструлю з ледь киплячою водою з {i:salt|сіллю}, обережно помішайте й варіть на малому вогні. Розріжте одну: м'ясо не має бути рожевим.",
+      "cuePl": "ciasto jest szkliste, mięso ścięte na szaro",
+      "cueUk": "тісто напівпрозоре, м'ясо сіре й готове"
+    },
+    {
+      "id": "s6",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "raw_bacon"
+        },
+        {
+          "key": "onion",
+          "part": 0.5
+        },
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Okrasa",
+        "labelUk": "Шкварки"
+      },
+      "textPl": "Wytop {i:raw_bacon|boczek}, zrumień na nim resztę {i:onion|cebuli} i polej cepeliny, podając je ze {i:sour_cream|śmietaną}.",
+      "textUk": "Витопіть {i:raw_bacon|бекон}, підрум'яньте на ньому решту {i:onion|цибулі} й полийте цепеліни, подаючи зі {i:sour_cream|сметаною}."
+    }
+  ]
+}

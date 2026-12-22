@@ -1,0 +1,287 @@
+{
+  "id": "rec_pl_pani_walewska",
+  "schema": 2,
+  "titlePl": "Pani Walewska",
+  "titleUk": "Пиріг «Пані Валевська»",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "party"
+  ],
+  "timeMinutes": 350,
+  "activeMinutes": 60,
+  "difficulty": 3,
+  "baseServings": 12,
+  "yieldMode": "pieces",
+  "yieldCount": 16,
+  "popularity": 59,
+  "emoji": "🍰",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 420,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 380,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 360,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач",
+      "quantity": 8,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "raspberry_jam",
+      "namePl": "Dżem malinowy lub porzeczkowy",
+      "nameUk": "Малиновий або смородиновий джем",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "almonds",
+      "namePl": "Migdały w płatkach",
+      "nameUk": "Мигдальні пластівці",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 500,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "cornstarch",
+      "namePl": "Skrobia kukurydziana",
+      "nameUk": "Кукурудзяний крохмаль",
+      "quantity": 45,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 16,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.55
+        },
+        {
+          "key": "flour",
+          "part": 0.95
+        },
+        {
+          "key": "baking_powder"
+        },
+        {
+          "key": "sugar",
+          "part": 0.2
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Posiekaj {i:butter|masło} z {i:flour|mąką}, {i:baking_powder|proszkiem}, częścią {i:sugar|cukru}, {i:salt|solą} i żółtkami z {i:eggs|jajek}. Zagnieć i podziel na dwie części.",
+      "textUk": "Посічіть {i:butter|масло} з {i:flour|борошном}, {i:baking_powder|розпушувачем}, частиною {i:sugar|цукру}, {i:salt|сіллю} та жовтками з {i:eggs|яєць}. Замісіть і розділіть на дві частини."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Włóż ciasto do lodówki.",
+      "textUk": "Покладіть тісто в холодильник."
+    },
+    {
+      "id": "s3",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "sugar",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Ubij białka na sztywno, dodając po łyżce część {i:sugar|cukru}, aż piana będzie błyszcząca.",
+      "textUk": "Збийте білки до стійких піків, додаючи по ложці частину {i:sugar|цукру}, доки піна не стане блискучою."
+    },
+    {
+      "id": "s4",
+      "action": "spread",
+      "tools": [
+        "cake_tin",
+        "oven"
+      ],
+      "uses": [
+        {
+          "key": "raspberry_jam"
+        },
+        {
+          "key": "almonds"
+        }
+      ],
+      "textPl": "Włącz piekarnik. Wylep dwie formy tej samej wielkości ciastem, posmaruj {i:raspberry_jam|dżemem}, rozłóż pianę i posyp {i:almonds|migdałami}.",
+      "textUk": "Увімкніть духовку. Викладіть тісто у дві форми однакового розміру, змастіть {i:raspberry_jam|джемом}, розподіліть піну й посипте {i:almonds|мигдалем}."
+    },
+    {
+      "id": "s5",
+      "action": "bake",
+      "oven": {
+        "celsius": 170,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2100,
+        "labelPl": "Blaty",
+        "labelUk": "Коржі"
+      },
+      "textPl": "Piecz, aż piana się zezłoci i będzie sucha z wierzchu. Upiecz oba blaty i ostudź.",
+      "textUk": "Випікайте, доки піна не стане золотистою й сухою зверху. Випечіть обидва коржі та остудіть.",
+      "cuePl": "beza jest złota i sucha",
+      "cueUk": "безе золотисте й сухе"
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar",
+          "part": 0.3
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "cornstarch"
+        },
+        {
+          "key": "flour",
+          "part": 0.05
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 480,
+        "labelPl": "Budyń",
+        "labelUk": "Пудинг"
+      },
+      "textPl": "Zagotuj większość {i:milk|mleka} z resztą {i:sugar|cukru} i {i:vanilla_sugar|cukrem wanilinowym}. Resztę mleka rozmieszaj ze {i:cornstarch|skrobią} i {i:flour|mąką}, wlej i gotuj, mieszając, aż zgęstnieje.",
+      "textUk": "Закип'ятіть більшу частину {i:milk|молока} з рештою {i:sugar|цукру} та {i:vanilla_sugar|ванільним цукром}. Решту молока розмішайте із {i:cornstarch|крохмалем} і {i:flour|борошном}, влийте й варіть, помішуючи, до загустіння."
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Przykryj budyń folią przy powierzchni i ostudź.",
+      "textUk": "Накрийте пудинг плівкою впритул і остудіть."
+    },
+    {
+      "id": "s8",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.45
+        }
+      ],
+      "textPl": "Utrzyj miękkie {i:butter|masło} i dodawaj po łyżce budyń. Posmaruj jeden blat i przykryj drugim.",
+      "textUk": "Збийте м'яке {i:butter|масло} й додавайте по ложці пудинг. Намастіть один корж і накрийте другим."
+    },
+    {
+      "id": "s9",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 10800,
+        "labelPl": "W lodówce",
+        "labelUk": "У холодильнику"
+      },
+      "textPl": "Wstaw do lodówki, żeby krem stężał, i tam przechowuj do 3 dni.",
+      "textUk": "Поставте в холодильник, щоб крем застиг, і зберігайте там до 3 днів."
+    }
+  ]
+}

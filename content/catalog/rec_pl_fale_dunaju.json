@@ -1,0 +1,274 @@
+{
+  "id": "rec_pl_fale_dunaju",
+  "schema": 2,
+  "titlePl": "Fale Dunaju",
+  "titleUk": "Пиріг «Хвилі Дунаю»",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "party"
+  ],
+  "timeMinutes": 265,
+  "activeMinutes": 55,
+  "difficulty": 3,
+  "baseServings": 12,
+  "yieldMode": "pieces",
+  "yieldCount": 16,
+  "popularity": 59,
+  "emoji": "🍒",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 380,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 260,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 320,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cherries",
+      "namePl": "Wiśnie (odsączone)",
+      "nameUk": "Вишні (відціджені)",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 500,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "cornstarch",
+      "namePl": "Skrobia kukurydziana",
+      "nameUk": "Кукурудзяний крохмаль",
+      "quantity": 45,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 16,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dark_chocolate",
+      "namePl": "Czekolada gorzka",
+      "nameUk": "Чорний шоколад",
+      "quantity": 150,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.52
+        },
+        {
+          "key": "sugar",
+          "part": 0.7
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "flour",
+          "part": 0.94
+        },
+        {
+          "key": "baking_powder"
+        }
+      ],
+      "textPl": "Utrzyj część {i:butter|masła} z większością {i:sugar|cukru}, dodawaj po jednym {i:eggs|jajku}, a potem {i:flour|mąkę} z {i:baking_powder|proszkiem}.",
+      "textUk": "Збийте частину {i:butter|масла} з більшою частиною {i:sugar|цукру}, додавайте по одному {i:eggs|яйцю}, а потім {i:flour|борошно} з {i:baking_powder|розпушувачем}."
+    },
+    {
+      "id": "s2",
+      "action": "spread",
+      "tools": [
+        "cake_tin",
+        "oven"
+      ],
+      "uses": [
+        {
+          "key": "cocoa"
+        },
+        {
+          "key": "sour_cherries"
+        }
+      ],
+      "textPl": "Włącz piekarnik. Połowę ciasta wyłóż do formy, do reszty dodaj {i:cocoa|kakao} i rozsmaruj na jasnym. Ułóż {i:sour_cherries|wiśnie}, lekko je wciskając.",
+      "textUk": "Увімкніть духовку. Половину тіста викладіть у форму, у решту додайте {i:cocoa|какао} та розмажте поверх світлого. Викладіть {i:sour_cherries|вишні}, трохи втискаючи їх."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2100,
+        "maxSec": 2400,
+        "labelPl": "Biszkopt",
+        "labelUk": "Корж"
+      },
+      "textPl": "Piecz, aż patyczek wyjdzie suchy, i ostudź w formie.",
+      "textUk": "Випікайте, доки паличка не виходитиме сухою, й остудіть у формі.",
+      "cuePl": "patyczek jest suchy",
+      "cueUk": "паличка суха"
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar",
+          "part": 0.3
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "cornstarch"
+        },
+        {
+          "key": "flour",
+          "part": 0.06
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 480,
+        "labelPl": "Budyń",
+        "labelUk": "Пудинг"
+      },
+      "textPl": "Zagotuj większość {i:milk|mleka} z resztą {i:sugar|cukru} i {i:vanilla_sugar|cukrem wanilinowym}. Resztę mleka rozmieszaj ze {i:cornstarch|skrobią} i {i:flour|mąką}, wlej i gotuj, mieszając, aż zgęstnieje.",
+      "textUk": "Закип'ятіть більшу частину {i:milk|молока} з рештою {i:sugar|цукру} та {i:vanilla_sugar|ванільним цукром}. Решту молока розмішайте із {i:cornstarch|крохмалем} і {i:flour|борошном}, влийте й варіть, помішуючи, до загустіння."
+    },
+    {
+      "id": "s5",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Przykryj budyń folią przy powierzchni i ostudź.",
+      "textUk": "Накрийте пудинг плівкою впритул і остудіть."
+    },
+    {
+      "id": "s6",
+      "action": "spread",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.4
+        }
+      ],
+      "textPl": "Utrzyj miękkie {i:butter|masło}, dodawaj po łyżce budyń i rozsmaruj krem na cieście.",
+      "textUk": "Збийте м'яке {i:butter|масло}, додавайте по ложці пудинг і розмажте крем по коржу."
+    },
+    {
+      "id": "s7",
+      "action": "pour",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "dark_chocolate"
+        },
+        {
+          "key": "butter",
+          "part": 0.08
+        }
+      ],
+      "textPl": "Rozpuść {i:dark_chocolate|czekoladę} z resztą {i:butter|masła}, przestudź i polej krem.",
+      "textUk": "Розтопіть {i:dark_chocolate|шоколад} з рештою {i:butter|масла}, трохи остудіть і полийте крем."
+    },
+    {
+      "id": "s8",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 7200,
+        "labelPl": "W lodówce",
+        "labelUk": "У холодильнику"
+      },
+      "textPl": "Wstaw do lodówki przed krojeniem i tam przechowuj do 3 dni.",
+      "textUk": "Поставте в холодильник перед нарізанням і зберігайте там до 3 днів."
+    }
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "id": "rec_pl_mazurek",
+  "schema": 2,
+  "titlePl": "Mazurek czekoladowy",
+  "titleUk": "Мазурок шоколадний",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "wielkanoc"
+  ],
+  "timeMinutes": 90,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 12,
+  "yieldMode": "pieces",
+  "yieldCount": 12,
+  "seasonMonths": [
+    3,
+    4
+  ],
+  "popularity": 73,
+  "emoji": "🍫",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło zimne",
+      "nameUk": "Холодне вершкове масло",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 70,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka (same żółtka)",
+      "nameUk": "Яйця (лише жовтки)",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dark_chocolate",
+      "namePl": "Czekolada gorzka",
+      "nameUk": "Чорний шоколад",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30%",
+      "nameUk": "Вершки 30%",
+      "quantity": 120,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "almonds",
+      "namePl": "Migdały",
+      "nameUk": "Мигдаль",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dried_apricots",
+      "namePl": "Morele suszone",
+      "nameUk": "Курага",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "raisins",
+      "namePl": "Rodzynki",
+      "nameUk": "Родзинки",
+      "quantity": 30,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "powdered_sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Posiekaj {i:butter|masło} z {i:flour|mąką}, {i:powdered_sugar|cukrem pudrem} i {i:salt|solą}, dodaj żółtka z {i:eggs|jajek} i szybko zagnieć ciasto.",
+      "textUk": "Посічіть {i:butter|масло} з {i:flour|борошном}, {i:powdered_sugar|цукровою пудрою} та {i:salt|сіллю}, додайте жовтки з {i:eggs|яєць} і швидко замісіть тісто."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Owiń i włóż do lodówki.",
+      "textUk": "Загорніть і покладіть у холодильник."
+    },
+    {
+      "id": "s3",
+      "action": "roll",
+      "tools": [
+        "baking_tray",
+        "oven"
+      ],
+      "uses": [],
+      "textPl": "Włącz piekarnik. Rozwałkuj ciasto na prostokąt na papierze, z reszty zrób ozdobny rant i ponakłuwaj spód widelcem.",
+      "textUk": "Увімкніть духовку. Розкачайте тісто прямокутником на пергаменті, з обрізків зробіть бортик і наколіть дно виделкою."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1080,
+        "maxSec": 1320,
+        "labelPl": "Spód",
+        "labelUk": "Корж"
+      },
+      "textPl": "Piecz na jasnozłoty kolor i ostudź.",
+      "textUk": "Випікайте до світло-золотистого кольору й остудіть.",
+      "cuePl": "brzegi są lekko złote",
+      "cueUk": "краї злегка золотисті"
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "cream_30"
+        },
+        {
+          "key": "dark_chocolate"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Polewa",
+        "labelUk": "Глазур"
+      },
+      "textPl": "Zagrzej {i:cream_30|śmietankę}, zdejmij z ognia, wrzuć połamaną {i:dark_chocolate|czekoladę} i mieszaj do gładkości.",
+      "textUk": "Прогрійте {i:cream_30|вершки}, зніміть з вогню, вкиньте наламаний {i:dark_chocolate|шоколад} і мішайте до гладкості."
+    },
+    {
+      "id": "s6",
+      "action": "spread",
+      "uses": [
+        {
+          "key": "almonds"
+        },
+        {
+          "key": "dried_apricots"
+        },
+        {
+          "key": "raisins"
+        }
+      ],
+      "textPl": "Rozsmaruj polewę na spodzie i ozdób {i:almonds|migdałami}, pokrojonymi {i:dried_apricots|morelami} i {i:raisins|rodzynkami}. Odstaw, aż stężeje.",
+      "textUk": "Розподіліть глазур по коржу та прикрасьте {i:almonds|мигдалем}, нарізаною {i:dried_apricots|курагою} й {i:raisins|родзинками}. Залиште, доки не застигне."
+    }
+  ]
+}

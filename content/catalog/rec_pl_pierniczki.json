@@ -1,0 +1,259 @@
+{
+  "id": "rec_pl_pierniczki",
+  "schema": 2,
+  "titlePl": "Pierniczki",
+  "titleUk": "Імбирне печиво (перники)",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "wigilia",
+    "rizdvo",
+    "kids",
+    "make_ahead"
+  ],
+  "timeMinutes": 110,
+  "activeMinutes": 40,
+  "difficulty": 1,
+  "baseServings": 12,
+  "yieldMode": "pieces",
+  "yieldCount": 40,
+  "seasonMonths": [
+    11,
+    12
+  ],
+  "popularity": 77,
+  "emoji": "🍪",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 4,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "ground_ginger",
+      "namePl": "Imbir mielony",
+      "nameUk": "Мелений імбир",
+      "quantity": 3,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cloves_spice",
+      "namePl": "Goździki mielone",
+      "nameUk": "Мелена гвоздика",
+      "quantity": 1,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 8,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "baking_soda",
+      "namePl": "Soda oczyszczona",
+      "nameUk": "Харчова сода",
+      "quantity": 5,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder do lukru",
+      "nameUk": "Цукрова пудра для глазурі",
+      "quantity": 100,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Sok z cytryny",
+      "nameUk": "Сік лимона",
+      "quantity": 0.25,
+      "unitCode": "pcs",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "honey"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "cinnamon"
+        },
+        {
+          "key": "ground_ginger"
+        },
+        {
+          "key": "cloves_spice"
+        },
+        {
+          "key": "cocoa"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Miód",
+        "labelUk": "Мед"
+      },
+      "textPl": "Podgrzej {i:honey|miód}, {i:butter|masło}, {i:sugar|cukier}, {i:cinnamon|cynamon}, {i:ground_ginger|imbir}, {i:cloves_spice|goździki} i {i:cocoa|kakao}, aż masło się rozpuści. Przestudź.",
+      "textUk": "Прогрійте {i:honey|мед}, {i:butter|масло}, {i:sugar|цукор}, {i:cinnamon|корицю}, {i:ground_ginger|імбир}, {i:cloves_spice|гвоздику} та {i:cocoa|какао}, доки масло не розтопиться. Трохи остудіть."
+    },
+    {
+      "id": "s2",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "baking_soda"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Dodaj {i:eggs|jajko}, {i:flour|mąkę}, {i:baking_soda|sodę} i {i:salt|sól} i zagnieć gładkie ciasto.",
+      "textUk": "Додайте {i:eggs|яйце}, {i:flour|борошно}, {i:baking_soda|соду} та {i:salt|сіль} і замісіть гладке тісто."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Owiń ciasto i włóż do lodówki.",
+      "textUk": "Загорніть тісто й покладіть у холодильник."
+    },
+    {
+      "id": "s4",
+      "action": "roll",
+      "tools": [
+        "baking_tray",
+        "oven"
+      ],
+      "uses": [],
+      "textPl": "Włącz piekarnik. Rozwałkuj ciasto na grubość 4 mm, wytnij kształty i ułóż na blasze z papierem.",
+      "textUk": "Увімкніть духовку. Розкачайте тісто завтовшки 4 мм, виріжте фігурки й викладіть на деко з пергаментом."
+    },
+    {
+      "id": "s5",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Pierniczki",
+        "labelUk": "Печиво"
+      },
+      "textPl": "Piecz partiami. Pierniczki twardnieją po ostygnięciu, więc wyjmij je, gdy brzegi lekko ciemnieją.",
+      "textUk": "Випікайте партіями. Печиво твердне після охолодження, тож виймайте, щойно краї трохи потемніють.",
+      "cuePl": "brzegi są lekko ciemniejsze",
+      "cueUk": "краї трохи темніші"
+    },
+    {
+      "id": "s6",
+      "action": "spread",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "powdered_sugar"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Ostudzone ozdób lukrem z {i:powdered_sugar|cukru pudru} i soku z {i:lemon|cytryny}. Przechowuj w szczelnej puszce.",
+      "textUk": "Остигле печиво прикрасьте глазур'ю з {i:powdered_sugar|цукрової пудри} та соку {i:lemon|лимона}. Зберігайте в щільно закритій коробці."
+    }
+  ]
+}

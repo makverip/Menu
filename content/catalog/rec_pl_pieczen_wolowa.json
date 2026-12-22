@@ -1,0 +1,259 @@
+{
+  "id": "rec_pl_pieczen_wolowa",
+  "schema": 2,
+  "titlePl": "Pieczeń wołowa w sosie",
+  "titleUk": "Яловичина, тушкована шматком",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "make_ahead",
+    "one_pot"
+  ],
+  "timeMinutes": 230,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 60,
+  "emoji": "🥩",
+  "imageUrl": "",
+  "ingredients": [
+    {
+      "ingredientId": "beef_meat",
+      "namePl": "Wołowina w kawałku (udziec lub łopatka)",
+      "nameUk": "Яловичина шматком (стегно або лопатка)",
+      "quantity": 1200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "parsley_root",
+      "namePl": "Korzeń pietruszki",
+      "nameUk": "Корінь петрушки",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "tomato_paste",
+      "namePl": "Koncentrat pomidorowy",
+      "nameUk": "Томатна паста",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chicken_stock",
+      "namePl": "Bulion",
+      "nameUk": "Бульйон",
+      "quantity": 600,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Запашний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 12,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "season",
+      "uses": [
+        {
+          "key": "beef_meat"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Natrzyj {i:beef_meat|mięso} {i:salt|solą}, {i:black_pepper|pieprzem} i oprósz {i:flour|mąką}.",
+      "textUk": "Натріть {i:beef_meat|м'ясо} {i:salt|сіллю}, {i:black_pepper|перцем} і присипте {i:flour|борошном}."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Obsmażanie",
+        "labelUk": "Обсмажування"
+      },
+      "textPl": "Obsmaż mięso na {i:oil|oleju} ze wszystkich stron na brązowo i wyjmij.",
+      "textUk": "Обсмажте м'ясо на {i:oil|олії} з усіх боків до коричневої скоринки й вийміть."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "parsley_root"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "tomato_paste"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "W tym samym garnku zrumień {i:onion|cebulę}, {i:carrot|marchew} i {i:parsley_root|pietruszkę}, dodaj {i:garlic|czosnek} i {i:tomato_paste|koncentrat}.",
+      "textUk": "У тій самій каструлі підрум'яньте {i:onion|цибулю}, {i:carrot|моркву} та {i:parsley_root|петрушку}, додайте {i:garlic|часник} і {i:tomato_paste|томатну пасту}."
+    },
+    {
+      "id": "s4",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "chicken_stock"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "marjoram"
+        }
+      ],
+      "timer": {
+        "minSec": 9000,
+        "maxSec": 10800,
+        "labelPl": "Pieczeń",
+        "labelUk": "Яловичина"
+      },
+      "textPl": "Włóż mięso z powrotem, wlej {i:chicken_stock|bulion}, dodaj {i:bay_leaf|liść laurowy}, {i:allspice|ziele angielskie} i {i:marjoram|majeranek} i duś pod przykryciem, obracając co jakiś czas.",
+      "textUk": "Поверніть м'ясо, влийте {i:chicken_stock|бульйон}, додайте {i:bay_leaf|лавровий лист}, {i:allspice|запашний перець} та {i:marjoram|майоран} і тушкуйте під кришкою, час від часу перевертаючи.",
+      "cuePl": "widelec wchodzi bez oporu",
+      "cueUk": "виделка входить без опору"
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "textPl": "Wyjmij mięso, odstaw i pokrój w poprzek włókien.",
+      "textUk": "Вийміть м'ясо, дайте постояти й наріжте впоперек волокон."
+    },
+    {
+      "id": "s6",
+      "action": "blend",
+      "tools": [
+        "blender",
+        "sieve"
+      ],
+      "uses": [],
+      "textPl": "Usuń liść i ziele, zmiksuj sos z warzywami i podgrzej w nim plastry.",
+      "textUk": "Приберіть лавровий лист і запашний перець, збийте соус з овочами та прогрійте в ньому скибки."
+    }
+  ]
+}
