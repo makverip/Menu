@@ -636,4 +636,59 @@ class CatalogAndPromoSyncTest {
     assertNull(LiveCatalogSync.tokenPriceBadge(99.0))
     assertNull(LiveCatalogSync.tokenPriceBadge(149.0))
   }
+
+  // ── Fresh fruit and vegetables versus products that only name them ──────────────────────────
+
+  @Test
+  fun `drinks sweets and preserves are not the fresh fruit or vegetable they name`() {
+    val lookalikes = listOf(
+      "Sok pomidor Fortuna 100%" to "tomatoes",
+      "Serek kremowy pomidory i bazylia Arla Apetina" to "tomatoes",
+      "Pomidory bez skórki całe Pelati Mutti" to "tomatoes",
+      "Napój gazowany 3 Cytryny Zbyszko" to "lemon",
+      "Nawilżane ściereczki uniwersalne Mr Magic cytrynowy" to "lemon",
+      "Jabłka prażone Rapsodia" to "apples",
+      "Jabłka suszone Auchan" to "apples",
+      "Babka marchewkowa z pomarańczą Gmurczyk" to "carrot",
+      "Napój marchew banan jabłko Riviva" to "carrot",
+      "Syrop Kiwi Herbapol" to "kiwi",
+      "Cukierki Śliwka Nałęczowska" to "plum",
+      "Pestki dyni Bakad'Or" to "pumpkin",
+      "Napój owocowy białe winogrono Tymbark" to "grapes"
+    )
+    for ((title, fresh) in lookalikes) {
+      assertNotEquals(title, fresh, sync.resolveOffer(title, 3.49).ingredientId)
+    }
+  }
+
+  @Test
+  fun `fresh fruit and vegetables keep their product`() {
+    val fresh = listOf(
+      "Pomidory malinowe polskie Jedyne" to "tomatoes",
+      "Pomidory truskawkowe Lidl" to "tomatoes",
+      "Cytryny Kaufland" to "lemon",
+      "Winogrona jasne bezpestkowe luzem Lidl" to "grapes",
+      "Pomarańcze deserowe Auchan" to "orange",
+      "Ziemniaki sałatkowe polskie Ryneczek Lidla" to "potatoes"
+    )
+    for ((title, id) in fresh) assertEquals(title, id, sync.resolveOffer(title, 3.49).ingredientId)
+  }
+
+  @Test
+  fun `the server's link from a drink to a fresh product is dropped with its label`() {
+    fun served(ingredientId: String, titlePl: String, titleUk: String) = sync.parseServerPromo(
+      Json.parseToJsonElement(
+        """{"id":"pr_x","storeId":"kaufland","ingredientId":"$ingredientId","productTitlePl":"$titlePl",
+          "productTitleUk":"$titleUk","packQty":1,"packUnitCode":"pcs","promoPrice":3.49}"""
+      ).jsonObject
+    )!!
+
+    val drink = served("lemon", "Napój gazowany 3 Cytryny Zbyszko", "Лимон · Napój gazowany")
+    assertNotEquals("lemon", drink.ingredientId)
+    assertEquals("Napój gazowany 3 Cytryny Zbyszko", drink.productTitleUk)
+
+    val lemons = served("lemon", "Cytryny Kaufland", "Лимон · Cytryny")
+    assertEquals("lemon", lemons.ingredientId)
+    assertEquals("Лимон · Cytryny", lemons.productTitleUk)
+  }
 }
