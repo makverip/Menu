@@ -70,6 +70,28 @@ class CookingDeductionTest {
   }
 
   @Test
+  fun `bread and garlic on the summary move by the slice and the clove`() {
+    val toast = recipe.copy(
+      ingredients = listOf(
+        SeedCatalog.ri("bread", 1.0, UnitCode.SLICE),
+        SeedCatalog.ri("garlic", 2.0, UnitCode.CLOVE),
+        RecipeIngredient("carrot", "Marchew", "Морква", 2.0, "pcs")
+      )
+    )
+    val shelf = pantry + listOf(
+      PantryItem("p6", "bread", "Chleb", "Хліб", 1.0, "pcs", AisleCategory.GRAINS_BAKERY.id),
+      PantryItem("p7", "garlic", "Czosnek", "Часник", 1.0, "pcs", AisleCategory.VEG_FRUIT.id)
+    )
+    val (bread, garlic, carrot) = CookingDeduction.lines(KitchenEngine.evaluateRecipe(toast, shelf, emptyList(), 2))
+    assertEquals(0.06, bread.defaultTake, 1e-9)
+    assertEquals("0,06 шт", CookingScaler.formatQty(bread.defaultTake, bread.unit, AppLanguage.UK))
+    assertEquals("0,94 шт", CookingScaler.formatQty(bread.maxTake - bread.defaultTake, bread.unit, AppLanguage.UK))
+    assertEquals(UnitCode.SLICE.factorToBase, CookingDeduction.step(bread), 1e-9)
+    assertEquals(0.1, CookingDeduction.step(garlic), 1e-9)
+    assertEquals(0.5, CookingDeduction.step(carrot), 1e-9)
+  }
+
+  @Test
   fun `scaled servings deduct the scaled amounts`() {
     val tx = cook(servings = 4)
     assertEquals(1.0, tx.nextPantry.first { it.id == "p1" }.quantity, 1e-9)

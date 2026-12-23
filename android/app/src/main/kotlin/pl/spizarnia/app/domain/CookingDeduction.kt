@@ -66,7 +66,12 @@ object CookingDeduction {
       UnitCode.TBSP, UnitCode.TSP -> 1.0
       else -> if (line.maxTake <= 200.0) 10.0 else 50.0
     }
-    UnitGroup.COUNT -> if (line.unit == UnitCode.PCS) 0.5 else 1.0
+    UnitGroup.COUNT -> when {
+      line.unit != UnitCode.PCS -> 1.0
+      // A loaf used by the slice, a head of garlic by the clove: one of those, not half the loaf.
+      line.neededUnit == UnitCode.SLICE || line.neededUnit == UnitCode.CLOVE -> line.neededUnit.factorToBase
+      else -> 0.5
+    }
     UnitGroup.PACK -> 0.5
   }
 

@@ -75,6 +75,7 @@ object KitchenEngine {
    */
   private val gramsPerPiece: Map<String, Double> = mapOf(
     "bread" to 500.0,
+    "rye_bread" to 500.0,
     "garlic" to 50.0
   )
 

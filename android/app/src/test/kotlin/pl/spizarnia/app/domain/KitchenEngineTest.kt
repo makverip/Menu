@@ -350,6 +350,25 @@ class KitchenEngineTest {
   }
 
   @Test
+  fun `one slice takes a sixteenth of a loaf, never the whole loaf`() {
+    val recipe = recipeNeeding(SeedCatalog.ri("bread", 1.0, UnitCode.SLICE))
+    val loaf = PantryItem("p1", "bread", "Chleb", "Хліб", 1.0, "pcs", AisleCategory.GRAINS_BAKERY.id)
+    val left = KitchenEngine.executeCookTransaction(
+      recipe, recipe.baseServings, listOf(loaf), emptyList(), emptyList(), SeedCatalog.ingredients
+    ).nextPantry.single()
+    assertEquals(0.94, left.quantity, 1e-9)
+  }
+
+  @Test
+  fun `rye bread kept in grams is taken by the slice too`() {
+    val recipe = recipeNeeding(SeedCatalog.ri("rye_bread", 4.0, UnitCode.SLICE))
+    val rye = PantryItem("p1", "rye_bread", "Chleb żytni", "Хліб житній", 500.0, "g", AisleCategory.GRAINS_BAKERY.id)
+    val detail = KitchenEngine.evaluateRecipe(recipe, listOf(rye), emptyList(), 2).details.first()
+    assertEquals(IngredientStatus.ENOUGH, detail.status)
+    assertEquals(375.0, detail.willRemainQty, 0.001)
+  }
+
+  @Test
   fun `an unbridgeable unit pair is still waved through as approximately enough`() {
     val recipe = recipeNeeding(SeedCatalog.ri("milk", 200.0, UnitCode.MILLILITER))
     val eval = KitchenEngine.evaluateRecipe(
