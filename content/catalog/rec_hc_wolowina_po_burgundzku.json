@@ -20,7 +20,7 @@
   "baseServings": 6,
   "popularity": 66,
   "emoji": "🍲",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_wolowina_po_burgundzku.webp",
   "ingredients": [
     {
       "ingredientId": "beef_meat",

@@ -20,7 +20,7 @@
   "baseServings": 4,
   "popularity": 71,
   "emoji": "🍍",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_as_kurczak_slodko_kwasny.webp",
   "ingredients": [
     {
       "ingredientId": "rice",

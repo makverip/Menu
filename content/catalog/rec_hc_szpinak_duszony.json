@@ -5,47 +5,134 @@
   "titleUk": "Тушкований шпинат з часником",
   "categoryId": "lunch",
   "courseId": "side",
-  "mealTimes": ["lunch", "dinner"],
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "home_classic",
-  "tags": ["quick", "few_ingredients", "no_oven", "light"],
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "no_oven",
+    "light"
+  ],
   "timeMinutes": 10,
   "activeMinutes": 10,
   "difficulty": 1,
   "baseServings": 2,
   "popularity": 60,
   "emoji": "🥬",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_szpinak_duszony.webp",
   "ingredients": [
-    { "ingredientId": "spinach", "namePl": "Świeży szpinak (umyty)", "nameUk": "Свіжий шпинат (митий)", "quantity": 300, "unitCode": "g" },
-    { "ingredientId": "garlic", "namePl": "Czosnek", "nameUk": "Часник", "quantity": 2, "unitCode": "clove" },
-    { "ingredientId": "butter", "namePl": "Masło", "nameUk": "Масло вершкове", "quantity": 20, "unitCode": "g" },
-    { "ingredientId": "salt", "namePl": "Sól", "nameUk": "Сіль", "quantity": 2, "unitCode": "g", "scaling": "to_taste" },
-    { "ingredientId": "black_pepper", "namePl": "Pieprz czarny", "nameUk": "Перець чорний", "quantity": 1, "unitCode": "g", "scaling": "to_taste" },
-    { "ingredientId": "nutmeg", "namePl": "Gałka muszkatołowa", "nameUk": "Мускатний горіх", "quantity": 1, "unitCode": "g", "scaling": "fixed", "optional": true, "notePl": "szczypta", "noteUk": "дрібка" }
+    {
+      "ingredientId": "spinach",
+      "namePl": "Świeży szpinak (umyty)",
+      "nameUk": "Свіжий шпинат (митий)",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "nutmeg",
+      "namePl": "Gałka muszkatołowa",
+      "nameUk": "Мускатний горіх",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "optional": true,
+      "notePl": "szczypta",
+      "noteUk": "дрібка"
+    }
   ],
   "steps": [
     {
       "id": "s1",
       "action": "saute",
-      "tools": ["pan", "cutting_board"],
+      "tools": [
+        "pan",
+        "cutting_board"
+      ],
       "heat": "medium",
-      "timer": { "minSec": 30, "maxSec": 60, "labelPl": "Czosnek", "labelUk": "Часник" },
+      "timer": {
+        "minSec": 30,
+        "maxSec": 60,
+        "labelPl": "Czosnek",
+        "labelUk": "Часник"
+      },
       "cuePl": "czosnek pachnie, ale się nie rumieni",
       "cueUk": "часник пахне, але не рум'яниться",
-      "uses": [{ "key": "garlic" }, { "key": "butter" }],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "butter"
+        }
+      ],
       "textPl": "Obierz i drobno posiekaj {i:garlic|czosnek}. Roztop {i:butter|masło} na dużej patelni i krótko podsmaż na nim czosnek.",
       "textUk": "Очистіть і дрібно посічіть {i:garlic|часник}. Розтопіть {i:butter|масло} на великій сковорідці й коротко підсмажте на ньому часник."
     },
     {
       "id": "s2",
       "action": "stew",
-      "after": ["s1"],
-      "tools": ["pan"],
+      "after": [
+        "s1"
+      ],
+      "tools": [
+        "pan"
+      ],
       "heat": "medium",
-      "timer": { "minSec": 180, "maxSec": 300, "labelPl": "Szpinak", "labelUk": "Шпинат" },
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Szpinak",
+        "labelUk": "Шпинат"
+      },
       "cuePl": "liście zwiędły, a na patelni zostało niewiele płynu",
       "cueUk": "листя опало, а рідини на сковорідці залишилося небагато",
-      "uses": [{ "key": "spinach" }, { "key": "salt" }, { "key": "black_pepper" }, { "key": "nutmeg" }],
+      "uses": [
+        {
+          "key": "spinach"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "nutmeg"
+        }
+      ],
       "textPl": "Dodawaj {i:spinach|szpinak} garściami i duś, mieszając, aż zmięknie i odparuje. Dopraw {i:salt|solą}, {i:black_pepper|pieprzem} i {i:nutmeg|gałką muszkatołową}, podawaj na ciepło.",
       "textUk": "Додавайте {i:spinach|шпинат} жменями й тушкуйте, помішуючи, поки він не опаде й зайва рідина не випарується. Приправте {i:salt|сіллю}, {i:black_pepper|перцем} і {i:nutmeg|мускатним горіхом}, подавайте теплим."
     }

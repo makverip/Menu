@@ -24,7 +24,7 @@
   "baseServings": 4,
   "popularity": 93,
   "emoji": "🥟",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_pierogi_leniwe.webp",
   "ingredients": [
     {
       "ingredientId": "twarog",

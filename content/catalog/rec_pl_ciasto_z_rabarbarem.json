@@ -24,7 +24,7 @@
   "yieldCount": 1,
   "popularity": 74,
   "emoji": "🥧",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_ciasto_z_rabarbarem.webp",
   "ingredients": [
     {
       "ingredientId": "rhubarb",

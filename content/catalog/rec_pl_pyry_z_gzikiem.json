@@ -22,7 +22,7 @@
   "baseServings": 4,
   "popularity": 51,
   "emoji": "🥔",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_pyry_z_gzikiem.webp",
   "ingredients": [
     {
       "ingredientId": "potatoes",

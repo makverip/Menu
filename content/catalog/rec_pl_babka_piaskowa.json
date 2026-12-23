@@ -21,7 +21,7 @@
   "yieldCount": 1,
   "popularity": 76,
   "emoji": "🍰",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_babka_piaskowa.webp",
   "ingredients": [
     {
       "ingredientId": "butter",

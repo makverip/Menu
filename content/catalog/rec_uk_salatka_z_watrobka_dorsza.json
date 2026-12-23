@@ -21,7 +21,7 @@
   "baseServings": 4,
   "popularity": 45,
   "emoji": "🥗",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_salatka_z_watrobka_dorsza.webp",
   "ingredients": [
     {
       "ingredientId": "cod_liver",

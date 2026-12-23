@@ -22,7 +22,7 @@
   "baseServings": 2,
   "popularity": 49,
   "emoji": "🥣",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_kasza_gryczana_z_mlekiem.webp",
   "ingredients": [
     {
       "ingredientId": "buckwheat",

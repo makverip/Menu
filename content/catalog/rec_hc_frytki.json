@@ -22,7 +22,7 @@
   "baseServings": 4,
   "popularity": 93,
   "emoji": "🍟",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_frytki.webp",
   "ingredients": [
     {
       "ingredientId": "potatoes",

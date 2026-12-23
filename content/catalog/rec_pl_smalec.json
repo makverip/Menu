@@ -21,7 +21,7 @@
   "baseServings": 8,
   "popularity": 69,
   "emoji": "🫙",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_smalec.webp",
   "ingredients": [
     {
       "ingredientId": "salo",

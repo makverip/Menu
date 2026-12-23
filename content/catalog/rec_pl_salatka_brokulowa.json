@@ -21,7 +21,7 @@
   "baseServings": 4,
   "popularity": 73,
   "emoji": "🥦",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_salatka_brokulowa.webp",
   "ingredients": [
     {
       "ingredientId": "broccoli",

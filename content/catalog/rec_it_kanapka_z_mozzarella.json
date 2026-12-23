@@ -23,7 +23,7 @@
   "baseServings": 2,
   "popularity": 32,
   "emoji": "🥪",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_it_kanapka_z_mozzarella.webp",
   "ingredients": [
     {
       "ingredientId": "ciabatta",

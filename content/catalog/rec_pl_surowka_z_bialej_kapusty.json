@@ -21,7 +21,7 @@
   "baseServings": 4,
   "popularity": 99,
   "emoji": "🥬",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_surowka_z_bialej_kapusty.webp",
   "ingredients": [
     {
       "ingredientId": "cabbage",

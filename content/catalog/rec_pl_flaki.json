@@ -18,7 +18,7 @@
   "baseServings": 8,
   "popularity": 72,
   "emoji": "🍲",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_flaki.webp",
   "ingredients": [
     {
       "ingredientId": "beef_tripe",

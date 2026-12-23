@@ -19,7 +19,7 @@
   "baseServings": 4,
   "popularity": 65,
   "emoji": "🥞",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_nalesniki_ze_szpinakiem.webp",
   "ingredients": [
     {
       "ingredientId": "flour",

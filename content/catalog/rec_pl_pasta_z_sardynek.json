@@ -5,16 +5,24 @@
   "titleUk": "Паста з сардин",
   "categoryId": "breakfast",
   "courseId": "sandwich",
-  "mealTimes": ["breakfast", "dinner"],
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
   "cuisineId": "polish",
-  "tags": ["no_cook", "quick", "budget", "few_ingredients"],
+  "tags": [
+    "no_cook",
+    "quick",
+    "budget",
+    "few_ingredients"
+  ],
   "timeMinutes": 10,
   "activeMinutes": 10,
   "difficulty": 1,
   "baseServings": 2,
   "popularity": 22,
   "emoji": "🐟",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_pasta_z_sardynek.webp",
   "ingredients": [
     {
       "ingredientId": "canned_sardines",
@@ -77,21 +85,40 @@
     {
       "id": "s1",
       "action": "mash",
-      "tools": ["bowl", "sieve"],
-      "uses": [{ "key": "canned_sardines" }],
+      "tools": [
+        "bowl",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "canned_sardines"
+        }
+      ],
       "textPl": "Odsącz {i:canned_sardines|sardynki} z nadmiaru oleju i dokładnie rozgnieć widelcem w misce.",
       "textUk": "Відцідіть {i:canned_sardines|сардини} від зайвої олії та ретельно розімніть виделкою в мисці."
     },
     {
       "id": "s2",
       "action": "mix",
-      "tools": ["bowl"],
+      "tools": [
+        "bowl"
+      ],
       "uses": [
-        { "key": "cream_cheese" },
-        { "key": "mustard" },
-        { "key": "herbs" },
-        { "key": "lemon" },
-        { "key": "black_pepper" }
+        {
+          "key": "cream_cheese"
+        },
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "black_pepper"
+        }
       ],
       "textPl": "Dodaj {i:cream_cheese|serek śmietankowy}, {i:mustard|musztardę}, drobno posiekany {i:herbs|szczypiorek}, sok z {i:lemon|cytryny} oraz {i:black_pepper|pieprz} i wymieszaj na gładką pastę.",
       "textUk": "Додайте {i:cream_cheese|вершковий крем-сир}, {i:mustard|гірчицю}, дрібно посічену {i:herbs|зелену цибулю}, сік {i:lemon|лимона} та {i:black_pepper|перець} і перемішайте до однорідної пасти.",
@@ -101,8 +128,14 @@
     {
       "id": "s3",
       "action": "spread",
-      "tools": ["cutting_board"],
-      "uses": [{ "key": "bread" }],
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        }
+      ],
       "textPl": "Rozsmaruj pastę na kromkach {i:bread|chleba}.",
       "textUk": "Намастіть пасту на скибки {i:bread|хліба}."
     }

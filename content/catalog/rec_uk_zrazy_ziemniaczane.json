@@ -20,7 +20,7 @@
   "baseServings": 4,
   "popularity": 77,
   "emoji": "🥔",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_zrazy_ziemniaczane.webp",
   "ingredients": [
     {
       "ingredientId": "potatoes",

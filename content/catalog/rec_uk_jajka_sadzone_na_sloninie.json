@@ -5,32 +5,92 @@
   "titleUk": "Яєчня на салі",
   "categoryId": "breakfast",
   "courseId": "breakfast",
-  "mealTimes": ["breakfast", "dinner"],
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
   "cuisineId": "ukrainian",
-  "tags": ["quick", "few_ingredients", "budget", "no_oven"],
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "budget",
+    "no_oven"
+  ],
   "timeMinutes": 12,
   "activeMinutes": 12,
   "difficulty": 1,
   "baseServings": 2,
   "popularity": 43,
   "emoji": "🍳",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_jajka_sadzone_na_sloninie.webp",
   "ingredients": [
-    { "ingredientId": "eggs", "namePl": "Jajka", "nameUk": "Яйця", "quantity": 4, "unitCode": "pcs" },
-    { "ingredientId": "salo", "namePl": "Słonina", "nameUk": "Сало", "quantity": 80, "unitCode": "g" },
-    { "ingredientId": "salt", "namePl": "Sól", "nameUk": "Сіль", "quantity": 2, "unitCode": "g", "scaling": "to_taste" },
-    { "ingredientId": "black_pepper", "namePl": "Pieprz czarny", "nameUk": "Перець чорний", "quantity": 1, "unitCode": "g", "scaling": "to_taste" },
-    { "ingredientId": "herbs", "namePl": "Szczypiorek", "nameUk": "Зелена цибуля", "quantity": 10, "unitCode": "g", "optional": true },
-    { "ingredientId": "rye_bread", "namePl": "Chleb żytni", "nameUk": "Хліб житній", "quantity": 2, "unitCode": "slice", "optional": true }
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salo",
+      "namePl": "Słonina",
+      "nameUk": "Сало",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "rye_bread",
+      "namePl": "Chleb żytni",
+      "nameUk": "Хліб житній",
+      "quantity": 2,
+      "unitCode": "slice",
+      "optional": true
+    }
   ],
   "steps": [
     {
       "id": "s1",
       "action": "fry",
       "heat": "medium",
-      "tools": ["cutting_board", "pan"],
-      "uses": [{ "key": "salo" }],
-      "timer": { "minSec": 240, "maxSec": 360, "labelPl": "Słonina", "labelUk": "Сало" },
+      "tools": [
+        "cutting_board",
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "salo"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Słonina",
+        "labelUk": "Сало"
+      },
       "textPl": "Pokrój {i:salo|słoninę} w cienkie paski, ułóż na zimnej patelni i smaż na średnim ogniu, aż wytopi się tłuszcz, a paski zmienią się w złociste skwarki.",
       "textUk": "Наріжте {i:salo|сало} тонкими смужками, викладіть на холодну сковороду й смажте на середньому вогні, доки не витопиться жир, а смужки не стануть золотистими шкварками.",
       "cuePl": "skwarki są rumiane i chrupiące, a na patelni jest warstwa gorącego tłuszczu",
@@ -40,10 +100,26 @@
       "id": "s2",
       "action": "fry",
       "heat": "low",
-      "tools": ["pan"],
-      "after": ["s1"],
-      "uses": [{ "key": "eggs" }, { "key": "salt" }],
-      "timer": { "minSec": 180, "maxSec": 240, "labelPl": "Jajka sadzone", "labelUk": "Яєчня" },
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Jajka sadzone",
+        "labelUk": "Яєчня"
+      },
       "textPl": "Wbij na wytopiony tłuszcz ze skwarkami {i:eggs|jajka} tak, by nie uszkodzić żółtek, posól białka {i:salt|solą} i smaż na małym ogniu.",
       "textUk": "Вбийте у витоплений жир зі шкварками {i:eggs|яйця} так, щоб не пошкодити жовтки, посоліть білки {i:salt|сіллю} й смажте на малому вогні.",
       "cuePl": "białka są całkowicie ścięte, a żółtka pozostają płynne",
@@ -52,8 +128,20 @@
     {
       "id": "s3",
       "action": "serve",
-      "after": ["s2"],
-      "uses": [{ "key": "black_pepper" }, { "key": "herbs" }, { "key": "rye_bread" }],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "rye_bread"
+        }
+      ],
       "textPl": "Oprósz jajka {i:black_pepper|pieprzem} oraz posiekanym {i:herbs|szczypiorkiem} i podawaj od razu z {i:rye_bread|chlebem żytnim}.",
       "textUk": "Присипте яйця {i:black_pepper|чорним перцем} та посіченою {i:herbs|зеленою цибулею} й подавайте одразу з {i:rye_bread|житнім хлібом}."
     }

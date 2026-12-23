@@ -27,7 +27,7 @@
   ],
   "popularity": 70,
   "emoji": "🍞",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_babka_drozdzowa_wielkanocna.webp",
   "ingredients": [
     {
       "ingredientId": "flour",

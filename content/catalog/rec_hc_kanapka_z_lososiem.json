@@ -22,7 +22,7 @@
   "baseServings": 2,
   "popularity": 46,
   "emoji": "🐟",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_kanapka_z_lososiem.webp",
   "ingredients": [
     {
       "ingredientId": "bread",

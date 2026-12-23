@@ -5,16 +5,21 @@
   "titleUk": "Бограч",
   "categoryId": "soup",
   "courseId": "soup",
-  "mealTimes": ["lunch"],
+  "mealTimes": [
+    "lunch"
+  ],
   "cuisineId": "ukrainian",
-  "tags": ["grill", "one_pot"],
+  "tags": [
+    "grill",
+    "one_pot"
+  ],
   "timeMinutes": 110,
   "activeMinutes": 25,
   "difficulty": 2,
   "baseServings": 6,
   "popularity": 61,
   "emoji": "🍲",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_bograch.webp",
   "ingredients": [
     {
       "ingredientId": "beef_meat",
@@ -113,14 +118,28 @@
     {
       "id": "s1",
       "action": "dice",
-      "tools": ["cutting_board"],
+      "tools": [
+        "cutting_board"
+      ],
       "uses": [
-        { "key": "beef_meat" },
-        { "key": "onion" },
-        { "key": "bell_pepper" },
-        { "key": "tomatoes" },
-        { "key": "potatoes" },
-        { "key": "garlic" }
+        {
+          "key": "beef_meat"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "garlic"
+        }
       ],
       "textPl": "Pokrój {i:beef_meat|wołowinę} w grubą kostkę, a {i:onion|cebulę} i {i:garlic|czosnek} posiekaj. Obierz {i:potatoes|ziemniaki} i pokrój w kostkę razem z {i:bell_pepper|papryką} i {i:tomatoes|pomidorami}.",
       "textUk": "Наріжте {i:beef_meat|яловичину} крупними кубиками, а {i:onion|цибулю} та {i:garlic|часник} посічіть. Очистіть {i:potatoes|картоплю} й наріжте кубиками разом із {i:bell_pepper|солодким перцем} і {i:tomatoes|помідорами}."
@@ -129,9 +148,13 @@
       "id": "s2",
       "action": "fry",
       "heat": "medium",
-      "tools": ["pot"],
+      "tools": [
+        "pot"
+      ],
       "uses": [
-        { "key": "lard" }
+        {
+          "key": "lard"
+        }
       ],
       "timer": {
         "minSec": 480,
@@ -148,11 +171,17 @@
       "id": "s3",
       "action": "stew",
       "heat": "low",
-      "tools": ["pot"],
+      "tools": [
+        "pot"
+      ],
       "background": true,
       "uses": [
-        { "key": "paprika_sweet" },
-        { "key": "paprika_hot" }
+        {
+          "key": "paprika_sweet"
+        },
+        {
+          "key": "paprika_hot"
+        }
       ],
       "timer": {
         "minSec": 3600,
@@ -169,11 +198,19 @@
       "id": "s4",
       "action": "simmer",
       "heat": "medium",
-      "tools": ["pot"],
-      "after": ["s3"],
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s3"
+      ],
       "uses": [
-        { "key": "salt" },
-        { "key": "black_pepper" }
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
       ],
       "timer": {
         "minSec": 1200,
@@ -190,7 +227,9 @@
       "id": "s5",
       "action": "serve",
       "uses": [
-        { "key": "herbs" }
+        {
+          "key": "herbs"
+        }
       ],
       "textPl": "Rozlej bogracz do głębokich talerzy i posyp posiekaną {i:herbs|natką pietruszki}.",
       "textUk": "Розлийте бограч по глибоких тарілках і посипте посіченою {i:herbs|петрушкою}."

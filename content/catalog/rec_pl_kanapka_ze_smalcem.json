@@ -5,16 +5,24 @@
   "titleUk": "Хліб зі смальцем і солоним огірком",
   "categoryId": "snack",
   "courseId": "sandwich",
-  "mealTimes": ["dinner", "snack"],
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
   "cuisineId": "polish",
-  "tags": ["no_cook", "quick", "few_ingredients", "budget"],
+  "tags": [
+    "no_cook",
+    "quick",
+    "few_ingredients",
+    "budget"
+  ],
   "timeMinutes": 5,
   "activeMinutes": 5,
   "difficulty": 1,
   "baseServings": 2,
   "popularity": 13,
   "emoji": "🥪",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_kanapka_ze_smalcem.webp",
   "ingredients": [
     {
       "ingredientId": "bread",
@@ -72,16 +80,40 @@
     {
       "id": "s1",
       "action": "slice",
-      "tools": ["cutting_board"],
-      "uses": [{ "key": "pickles" }, { "key": "onion" }],
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pickles"
+        },
+        {
+          "key": "onion"
+        }
+      ],
       "textPl": "Pokrój {i:pickles|ogórki kiszone} wzdłuż w cienkie plastry lub ukośne plasterki, a {i:onion|cebulę} w cienkie piórka.",
       "textUk": "Наріжте {i:pickles|квашені огірки} уздовж тонкими пластинками або навскоси кружальцями, а {i:onion|цибулю} — тонкими півкільцями."
     },
     {
       "id": "s2",
       "action": "assemble",
-      "tools": ["cutting_board"],
-      "uses": [{ "key": "bread" }, { "key": "lard" }, { "key": "salt" }, { "key": "black_pepper" }],
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        },
+        {
+          "key": "lard"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
       "textPl": "Posmaruj kromki {i:bread|chleba} grubą warstwą {i:lard|smalcu}, ułóż na wierzchu ogórki z cebulą i oprósz {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
       "textUk": "Намастіть скибки {i:bread|хліба} щедрим шаром {i:lard|смальцю}, викладіть зверху огірки з цибулею та присипте {i:salt|сіллю} і {i:black_pepper|перцем}."
     }

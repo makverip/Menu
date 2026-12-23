@@ -5,45 +5,114 @@
   "titleUk": "Цвітна капуста з маслом і сухарями",
   "categoryId": "lunch",
   "courseId": "side",
-  "mealTimes": ["lunch", "dinner"],
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "polish",
-  "tags": ["quick", "few_ingredients", "kids", "budget", "no_oven"],
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "kids",
+    "budget",
+    "no_oven"
+  ],
   "timeMinutes": 20,
   "activeMinutes": 8,
   "difficulty": 1,
   "baseServings": 4,
-  "seasonMonths": [6, 7, 8, 9, 10],
+  "seasonMonths": [
+    6,
+    7,
+    8,
+    9,
+    10
+  ],
   "popularity": 61,
   "emoji": "🥦",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_kalafior_z_bulka_tarta.webp",
   "ingredients": [
-    { "ingredientId": "cauliflower", "namePl": "Kalafior", "nameUk": "Цвітна капуста", "quantity": 1, "unitCode": "pcs" },
-    { "ingredientId": "salt", "namePl": "Sól", "nameUk": "Сіль", "quantity": 10, "unitCode": "g", "scaling": "to_taste" },
-    { "ingredientId": "butter", "namePl": "Masło", "nameUk": "Масло вершкове", "quantity": 50, "unitCode": "g" },
-    { "ingredientId": "breadcrumbs", "namePl": "Bułka tarta", "nameUk": "Панірувальні сухарі", "quantity": 40, "unitCode": "g" }
+    {
+      "ingredientId": "cauliflower",
+      "namePl": "Kalafior",
+      "nameUk": "Цвітна капуста",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 40,
+      "unitCode": "g"
+    }
   ],
   "steps": [
     {
       "id": "s1",
       "action": "boil",
-      "tools": ["pot", "sieve"],
+      "tools": [
+        "pot",
+        "sieve"
+      ],
       "heat": "high",
-      "timer": { "minSec": 480, "maxSec": 600, "labelPl": "Kalafior", "labelUk": "Цвітна капуста" },
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Kalafior",
+        "labelUk": "Цвітна капуста"
+      },
       "cuePl": "nóż wchodzi w różyczki bez oporu, ale się nie rozpadają",
       "cueUk": "ніж легко входить у суцвіття, але вони не розпадаються",
-      "uses": [{ "key": "cauliflower" }, { "key": "salt" }],
+      "uses": [
+        {
+          "key": "cauliflower"
+        },
+        {
+          "key": "salt"
+        }
+      ],
       "textPl": "Umyj {i:cauliflower|kalafior} i podziel na różyczki. Zalej je w garnku wrzątkiem z czajnika ({q:2000 ml}), dodaj {i:salt|sól} i gotuj bez przykrycia, a potem odcedź.",
       "textUk": "Помийте {i:cauliflower|цвітну капусту} й розберіть на суцвіття. Залийте їх у каструлі окропом із чайника ({q:2000 ml}), додайте {i:salt|сіль} і варіть без кришки, а потім відкиньте на друшляк."
     },
     {
       "id": "s2",
       "action": "fry",
-      "tools": ["pan"],
+      "tools": [
+        "pan"
+      ],
       "heat": "medium",
-      "timer": { "minSec": 120, "maxSec": 180, "labelPl": "Bułka tarta", "labelUk": "Сухарі" },
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Bułka tarta",
+        "labelUk": "Сухарі"
+      },
       "cuePl": "bułka jest złotobrązowa i pachnie orzechowo",
       "cueUk": "сухарі золотисто-коричневі й пахнуть горіхами",
-      "uses": [{ "key": "butter" }, { "key": "breadcrumbs" }],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "breadcrumbs"
+        }
+      ],
       "textPl": "Pod koniec gotowania roztop na patelni {i:butter|masło}, wsyp {i:breadcrumbs|bułkę tartą} i zrumień, mieszając. Polej nią gorący kalafior i od razu podawaj.",
       "textUk": "Наприкінці варіння розтопіть на сковорідці {i:butter|масло}, всипте {i:breadcrumbs|панірувальні сухарі} й підрум'яньте, помішуючи. Полийте ними гарячу цвітну капусту й одразу подавайте."
     }

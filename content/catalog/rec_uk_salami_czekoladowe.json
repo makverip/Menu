@@ -21,7 +21,7 @@
   "baseServings": 8,
   "popularity": 53,
   "emoji": "🍫",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_salami_czekoladowe.webp",
   "ingredients": [
     {
       "ingredientId": "butter_biscuits",

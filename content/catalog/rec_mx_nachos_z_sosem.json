@@ -21,7 +21,7 @@
   "baseServings": 3,
   "popularity": 35,
   "emoji": "🧀",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_mx_nachos_z_sosem.webp",
   "ingredients": [
     {
       "ingredientId": "tortilla_chips",

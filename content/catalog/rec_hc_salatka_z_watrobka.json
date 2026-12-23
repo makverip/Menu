@@ -19,7 +19,7 @@
   "baseServings": 2,
   "popularity": 61,
   "emoji": "🥗",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_salatka_z_watrobka.webp",
   "ingredients": [
     {
       "ingredientId": "chicken_liver",

@@ -21,7 +21,7 @@
   "baseServings": 2,
   "popularity": 85,
   "emoji": "🍳",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_omlet_z_serem_i_szynka.webp",
   "ingredients": [
     {
       "ingredientId": "eggs",

@@ -20,7 +20,7 @@
   "baseServings": 4,
   "popularity": 19,
   "emoji": "🥩",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_zrazy_miesne_z_jajkiem.webp",
   "ingredients": [
     {
       "ingredientId": "minced_meat",

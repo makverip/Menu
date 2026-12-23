@@ -22,7 +22,7 @@
   "yieldCount": 1,
   "popularity": 65,
   "emoji": "🍰",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_ciasto_3_bit.webp",
   "ingredients": [
     {
       "ingredientId": "butter_biscuits",

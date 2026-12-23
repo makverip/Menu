@@ -20,7 +20,7 @@
   "baseServings": 2,
   "popularity": 56,
   "emoji": "🥪",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_it_panini.webp",
   "ingredients": [
     {
       "ingredientId": "ciabatta",

@@ -22,7 +22,7 @@
   "baseServings": 4,
   "popularity": 52,
   "emoji": "🍲",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_ziemniaki_duszone_z_kurczakiem.webp",
   "ingredients": [
     {
       "ingredientId": "chicken_thighs",

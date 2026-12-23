@@ -20,7 +20,7 @@
   "baseServings": 2,
   "popularity": 56,
   "emoji": "🍜",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_as_pad_thai.webp",
   "ingredients": [
     {
       "ingredientId": "rice_noodles",

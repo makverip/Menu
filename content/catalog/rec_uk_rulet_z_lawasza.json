@@ -21,7 +21,7 @@
   "baseServings": 6,
   "popularity": 58,
   "emoji": "🌯",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_rulet_z_lawasza.webp",
   "ingredients": [
     {
       "ingredientId": "lavash",

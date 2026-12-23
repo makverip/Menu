@@ -5,42 +5,141 @@
   "titleUk": "Салат з кольрабі",
   "categoryId": "lunch",
   "courseId": "side",
-  "mealTimes": ["lunch"],
+  "mealTimes": [
+    "lunch"
+  ],
   "cuisineId": "polish",
-  "tags": ["quick", "no_cook", "budget", "few_ingredients"],
+  "tags": [
+    "quick",
+    "no_cook",
+    "budget",
+    "few_ingredients"
+  ],
   "timeMinutes": 15,
   "activeMinutes": 15,
   "difficulty": 1,
   "baseServings": 4,
-  "seasonMonths": [5, 6, 7, 8],
+  "seasonMonths": [
+    5,
+    6,
+    7,
+    8
+  ],
   "popularity": 62,
   "emoji": "🥗",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_surowka_z_kalarepy.webp",
   "ingredients": [
-    { "ingredientId": "kohlrabi", "namePl": "Kalarepa", "nameUk": "Кольрабі", "quantity": 2, "unitCode": "pcs" },
-    { "ingredientId": "carrot", "namePl": "Marchew", "nameUk": "Морква", "quantity": 1, "unitCode": "pcs" },
-    { "ingredientId": "sour_cream", "namePl": "Śmietana 18%", "nameUk": "Сметана 18%", "quantity": 120, "unitCode": "g" },
-    { "ingredientId": "herbs", "namePl": "Koperek", "nameUk": "Кріп", "quantity": 10, "unitCode": "g" },
-    { "ingredientId": "lemon", "namePl": "Cytryna", "nameUk": "Лимон", "quantity": 0.25, "unitCode": "pcs", "optional": true },
-    { "ingredientId": "sugar", "namePl": "Cukier", "nameUk": "Цукор", "quantity": 2, "unitCode": "g", "scaling": "to_taste", "notePl": "szczypta", "noteUk": "дрібка" },
-    { "ingredientId": "salt", "namePl": "Sól", "nameUk": "Сіль", "quantity": 2, "unitCode": "g", "scaling": "to_taste" },
-    { "ingredientId": "black_pepper", "namePl": "Pieprz czarny", "nameUk": "Перець чорний", "quantity": 1, "unitCode": "g", "scaling": "to_taste" }
+    {
+      "ingredientId": "kohlrabi",
+      "namePl": "Kalarepa",
+      "nameUk": "Кольрабі",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.25,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "szczypta",
+      "noteUk": "дрібка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
   ],
   "steps": [
     {
       "id": "s1",
       "action": "grate",
-      "tools": ["grater", "bowl"],
-      "uses": [{ "key": "kohlrabi" }, { "key": "carrot" }],
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "kohlrabi"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
       "textPl": "Obierz grubo {i:kohlrabi|kalarepę}, odcinając twarde włókna przy skórce, i obierz {i:carrot|marchew}. Zetrzyj oba warzywa na tarce o grubych oczkach do miski.",
       "textUk": "Товсто очистіть {i:kohlrabi|кольрабі}, зрізаючи тверді волокна під шкіркою, і очистіть {i:carrot|моркву}. Натріть обидва овочі на крупній тертці в миску."
     },
     {
       "id": "s2",
       "action": "mix",
-      "after": ["s1"],
-      "tools": ["bowl"],
-      "uses": [{ "key": "sour_cream" }, { "key": "herbs" }, { "key": "lemon" }, { "key": "sugar" }, { "key": "salt" }, { "key": "black_pepper" }],
+      "after": [
+        "s1"
+      ],
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
       "textPl": "Posiekaj {i:herbs|koperek} i dodaj do warzyw razem ze {i:sour_cream|śmietaną}, sokiem z {i:lemon|cytryny} i {i:sugar|cukrem}. Dopraw {i:salt|solą} i {i:black_pepper|pieprzem}, wymieszaj i podawaj od razu.",
       "textUk": "Посічіть {i:herbs|кріп} і додайте до овочів разом зі {i:sour_cream|сметаною}, соком {i:lemon|лимона} та {i:sugar|цукром}. Приправте {i:salt|сіллю} й {i:black_pepper|перцем}, перемішайте й одразу подавайте."
     }

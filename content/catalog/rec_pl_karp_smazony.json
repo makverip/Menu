@@ -21,7 +21,7 @@
   ],
   "popularity": 65,
   "emoji": "🐟",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_karp_smazony.webp",
   "ingredients": [
     {
       "ingredientId": "carp_fish",

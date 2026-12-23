@@ -25,7 +25,7 @@
   ],
   "popularity": 73,
   "emoji": "🍓",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_ciasto_z_truskawkami.webp",
   "ingredients": [
     {
       "ingredientId": "berries",

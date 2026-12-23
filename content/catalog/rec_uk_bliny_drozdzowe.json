@@ -27,7 +27,7 @@
   "yieldCount": 14,
   "popularity": 63,
   "emoji": "🥞",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_bliny_drozdzowe.webp",
   "ingredients": [
     {
       "ingredientId": "milk",

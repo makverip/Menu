@@ -20,7 +20,7 @@
   "baseServings": 4,
   "popularity": 75,
   "emoji": "🧀",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_sos_serowy.webp",
   "ingredients": [
     {
       "ingredientId": "butter",

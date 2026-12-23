@@ -5,52 +5,140 @@
   "titleUk": "Пюре з цвітної капусти",
   "categoryId": "lunch",
   "courseId": "side",
-  "mealTimes": ["lunch", "dinner"],
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "home_classic",
-  "tags": ["blender", "quick", "no_oven"],
+  "tags": [
+    "blender",
+    "quick",
+    "no_oven"
+  ],
   "timeMinutes": 20,
   "activeMinutes": 8,
   "difficulty": 1,
   "baseServings": 4,
   "popularity": 52,
   "emoji": "🥣",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_puree_z_kalafiora.webp",
   "ingredients": [
-    { "ingredientId": "cauliflower", "namePl": "Kalafior", "nameUk": "Цвітна капуста", "quantity": 1, "unitCode": "pcs" },
-    { "ingredientId": "garlic", "namePl": "Czosnek", "nameUk": "Часник", "quantity": 1, "unitCode": "clove", "optional": true },
-    { "ingredientId": "butter", "namePl": "Masło", "nameUk": "Масло вершкове", "quantity": 30, "unitCode": "g" },
-    { "ingredientId": "milk", "namePl": "Mleko", "nameUk": "Молоко", "quantity": 50, "unitCode": "ml" },
-    { "ingredientId": "salt", "namePl": "Sól", "nameUk": "Сіль", "quantity": 8, "unitCode": "g", "scaling": "to_taste" },
-    { "ingredientId": "black_pepper", "namePl": "Pieprz czarny", "nameUk": "Перець чорний", "quantity": 1, "unitCode": "g", "scaling": "to_taste" },
-    { "ingredientId": "nutmeg", "namePl": "Gałka muszkatołowa", "nameUk": "Мускатний горіх", "quantity": 1, "unitCode": "g", "scaling": "fixed", "optional": true, "notePl": "szczypta", "noteUk": "дрібка" }
+    {
+      "ingredientId": "cauliflower",
+      "namePl": "Kalafior",
+      "nameUk": "Цвітна капуста",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove",
+      "optional": true
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 50,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "nutmeg",
+      "namePl": "Gałka muszkatołowa",
+      "nameUk": "Мускатний горіх",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "optional": true,
+      "notePl": "szczypta",
+      "noteUk": "дрібка"
+    }
   ],
   "steps": [
     {
       "id": "s1",
       "action": "chop",
-      "tools": ["cutting_board"],
-      "uses": [{ "key": "cauliflower", "part": 0.5 }, { "key": "garlic" }],
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "cauliflower",
+          "part": 0.5
+        },
+        {
+          "key": "garlic"
+        }
+      ],
       "textPl": "Umyj {i:cauliflower|kalafior}, podziel na różyczki, a grubszy głąb pokrój w plasterki. Obierz {i:garlic|czosnek}. Zagotuj wodę ({q:1500 ml}) w czajniku.",
       "textUk": "Помийте {i:cauliflower|цвітну капусту}, розберіть на суцвіття, а товсту качанину наріжте скибочками. Очистіть {i:garlic|часник}. Закип'ятіть воду ({q:1500 ml}) в чайнику."
     },
     {
       "id": "s2",
       "action": "boil",
-      "after": ["s1"],
-      "tools": ["pot"],
+      "after": [
+        "s1"
+      ],
+      "tools": [
+        "pot"
+      ],
       "heat": "medium",
-      "timer": { "minSec": 600, "maxSec": 720, "labelPl": "Kalafior", "labelUk": "Цвітна капуста" },
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Kalafior",
+        "labelUk": "Цвітна капуста"
+      },
       "cuePl": "różyczki są bardzo miękkie i rozgniatają się widelcem",
       "cueUk": "суцвіття дуже м'які й розминаються виделкою",
-      "uses": [{ "key": "cauliflower", "part": 0.5 }, { "key": "salt", "part": 0.5 }],
+      "uses": [
+        {
+          "key": "cauliflower",
+          "part": 0.5
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
       "textPl": "Przełóż kalafior z czosnkiem do garnka, zalej wrzątkiem, dodaj {i:salt|sól} i gotuj pod przykryciem do miękkości.",
       "textUk": "Перекладіть капусту з часником у каструлю, залийте окропом, додайте {i:salt|сіль} і варіть під кришкою до м'якості."
     },
     {
       "id": "s3",
       "action": "drain",
-      "after": ["s2"],
-      "tools": ["sieve"],
+      "after": [
+        "s2"
+      ],
+      "tools": [
+        "sieve"
+      ],
       "uses": [],
       "textPl": "Odcedź warzywa bardzo dokładnie i odstaw na sitku na minutę, żeby odparowały – wtedy puree nie będzie wodniste.",
       "textUk": "Дуже ретельно відцідіть овочі й залиште на друшляку на хвилинку, щоб пара вийшла, тоді пюре не буде водянистим."
@@ -58,19 +146,44 @@
     {
       "id": "s4",
       "action": "blend",
-      "after": ["s3"],
-      "tools": ["blender", "pot"],
+      "after": [
+        "s3"
+      ],
+      "tools": [
+        "blender",
+        "pot"
+      ],
       "cuePl": "puree jest gładkie i kremowe",
       "cueUk": "пюре гладке й кремове",
-      "uses": [{ "key": "butter" }, { "key": "milk" }],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "milk"
+        }
+      ],
       "textPl": "Przełóż kalafior z powrotem do garnka, dodaj {i:butter|masło} i {i:milk|mleko}, zmiksuj blenderem na gładko.",
       "textUk": "Перекладіть капусту назад у каструлю, додайте {i:butter|масло} й {i:milk|молоко}, збийте блендером до гладкості."
     },
     {
       "id": "s5",
       "action": "season",
-      "after": ["s4"],
-      "uses": [{ "key": "salt", "part": 0.5 }, { "key": "black_pepper" }, { "key": "nutmeg" }],
+      "after": [
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "nutmeg"
+        }
+      ],
       "textPl": "Dopraw puree {i:salt|solą}, {i:black_pepper|pieprzem} i {i:nutmeg|gałką muszkatołową}, wymieszaj i podawaj na ciepło.",
       "textUk": "Приправте пюре {i:salt|сіллю}, {i:black_pepper|перцем} і {i:nutmeg|мускатним горіхом}, перемішайте й подавайте теплим."
     }

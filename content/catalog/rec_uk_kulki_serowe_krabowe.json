@@ -23,7 +23,7 @@
   "yieldCount": 12,
   "popularity": 15,
   "emoji": "🦀",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_kulki_serowe_krabowe.webp",
   "ingredients": [
     {
       "ingredientId": "crab_sticks",

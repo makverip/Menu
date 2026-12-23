@@ -19,7 +19,7 @@
   "baseServings": 6,
   "popularity": 61,
   "emoji": "🍲",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_barszcz_bialy.webp",
   "ingredients": [
     {
       "ingredientId": "white_sausage",

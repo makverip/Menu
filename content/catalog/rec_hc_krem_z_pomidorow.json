@@ -5,16 +5,22 @@
   "titleUk": "Томатний крем-суп",
   "categoryId": "soup",
   "courseId": "soup",
-  "mealTimes": ["lunch", "dinner"],
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "home_classic",
-  "tags": ["blender", "quick"],
+  "tags": [
+    "blender",
+    "quick"
+  ],
   "timeMinutes": 25,
   "activeMinutes": 10,
   "difficulty": 1,
   "baseServings": 4,
   "popularity": 67,
   "emoji": "🍅",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_krem_z_pomidorow.webp",
   "ingredients": [
     {
       "ingredientId": "canned_tomatoes",
@@ -104,11 +110,19 @@
       "id": "s1",
       "action": "saute",
       "heat": "medium",
-      "tools": ["pot"],
+      "tools": [
+        "pot"
+      ],
       "uses": [
-        { "key": "oil" },
-        { "key": "onion" },
-        { "key": "garlic" }
+        {
+          "key": "oil"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        }
       ],
       "timer": {
         "minSec": 180,
@@ -125,12 +139,22 @@
       "id": "s2",
       "action": "simmer",
       "heat": "medium",
-      "tools": ["pot"],
+      "tools": [
+        "pot"
+      ],
       "uses": [
-        { "key": "canned_tomatoes" },
-        { "key": "tomato_passata" },
-        { "key": "chicken_stock" },
-        { "key": "sugar" }
+        {
+          "key": "canned_tomatoes"
+        },
+        {
+          "key": "tomato_passata"
+        },
+        {
+          "key": "chicken_stock"
+        },
+        {
+          "key": "sugar"
+        }
       ],
       "timer": {
         "minSec": 600,
@@ -146,11 +170,20 @@
     {
       "id": "s3",
       "action": "blend",
-      "tools": ["blender", "pot"],
+      "tools": [
+        "blender",
+        "pot"
+      ],
       "uses": [
-        { "key": "cream_18" },
-        { "key": "salt" },
-        { "key": "black_pepper" }
+        {
+          "key": "cream_18"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
       ],
       "textPl": "Zblenduj zupę na gładki krem, wlej {i:cream_18|śmietankę} i dopraw {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
       "textUk": "Перебийте суп блендером до гладкості, влийте {i:cream_18|вершки} й приправте {i:salt|сіллю} та {i:black_pepper|перцем}.",
@@ -161,7 +194,9 @@
       "id": "s4",
       "action": "serve",
       "uses": [
-        { "key": "fresh_basil_plant" }
+        {
+          "key": "fresh_basil_plant"
+        }
       ],
       "textPl": "Rozlej do misek i udekoruj listkami {i:fresh_basil_plant|bazylii}.",
       "textUk": "Розлийте по тарілках і прикрасьте листочками {i:fresh_basil_plant|базиліку}."

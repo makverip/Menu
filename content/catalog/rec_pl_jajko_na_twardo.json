@@ -5,27 +5,60 @@
   "titleUk": "Яйце круто",
   "categoryId": "breakfast",
   "courseId": "breakfast",
-  "mealTimes": ["breakfast", "second_breakfast", "dinner"],
+  "mealTimes": [
+    "breakfast",
+    "second_breakfast",
+    "dinner"
+  ],
   "cuisineId": "polish",
-  "tags": ["quick", "few_ingredients", "budget", "no_oven", "lunchbox", "kids"],
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "budget",
+    "no_oven",
+    "lunchbox",
+    "kids"
+  ],
   "timeMinutes": 18,
   "activeMinutes": 5,
   "difficulty": 1,
   "baseServings": 2,
   "popularity": 66,
   "emoji": "🥚",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_jajko_na_twardo.webp",
   "ingredients": [
-    { "ingredientId": "eggs", "namePl": "Jajka", "nameUk": "Яйця", "quantity": 4, "unitCode": "pcs" },
-    { "ingredientId": "salt", "namePl": "Sól", "nameUk": "Сіль", "quantity": 1, "unitCode": "g", "scaling": "to_taste" },
-    { "ingredientId": "herbs", "namePl": "Szczypiorek", "nameUk": "Зелена цибуля", "quantity": 10, "unitCode": "g", "optional": true }
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
   ],
   "steps": [
     {
       "id": "s1",
       "action": "boil",
       "heat": "high",
-      "tools": ["saucepan"],
+      "tools": [
+        "saucepan"
+      ],
       "uses": [],
       "textPl": "Zagotuj w rondelku wodę tak, żeby jajka były w niej całkowicie zanurzone.",
       "textUk": "Доведіть до кипіння воду в ковшику так, щоб яйця були повністю занурені."
@@ -34,10 +67,23 @@
       "id": "s2",
       "action": "boil",
       "heat": "medium",
-      "tools": ["saucepan"],
-      "after": ["s1"],
-      "uses": [{ "key": "eggs" }],
-      "timer": { "minSec": 540, "maxSec": 600, "labelPl": "Jajka", "labelUk": "Яйця" },
+      "tools": [
+        "saucepan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
       "textPl": "Opuść {i:eggs|jajka} łyżką do wrzątku i gotuj na średnim ogniu.",
       "textUk": "Опустіть {i:eggs|яйця} ложкою в окріп і варіть на середньому вогні.",
       "cuePl": "żółtko jest całkowicie ścięte",
@@ -46,8 +92,17 @@
     {
       "id": "s3",
       "action": "serve",
-      "after": ["s2"],
-      "uses": [{ "key": "salt" }, { "key": "herbs" }],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
       "textPl": "Przelej jajka zimną wodą, obierz je, przekrój na połówki i posyp {i:salt|solą} oraz {i:herbs|szczypiorkiem}.",
       "textUk": "Облийте яйця холодною водою, очистіть їх, розріжте навпіл і посипте {i:salt|сіллю} та {i:herbs|зеленою цибулею}."
     }

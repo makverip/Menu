@@ -5,16 +5,23 @@
   "titleUk": "Буряк з хріном",
   "categoryId": "lunch",
   "courseId": "side",
-  "mealTimes": ["lunch", "dinner"],
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "polish",
-  "tags": ["make_ahead", "few_ingredients", "wielkanoc"],
+  "tags": [
+    "make_ahead",
+    "few_ingredients",
+    "wielkanoc"
+  ],
   "timeMinutes": 60,
   "activeMinutes": 15,
   "difficulty": 1,
   "baseServings": 4,
   "popularity": 64,
   "emoji": "🫜",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_cwikla.webp",
   "ingredients": [
     {
       "ingredientId": "beetroot",
@@ -62,8 +69,14 @@
       "id": "s1",
       "action": "boil",
       "heat": "medium",
-      "tools": ["pot"],
-      "uses": [{ "key": "beetroot" }],
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "beetroot"
+        }
+      ],
       "timer": {
         "minSec": 2400,
         "maxSec": 3000,
@@ -78,7 +91,10 @@
     {
       "id": "s2",
       "action": "grate",
-      "tools": ["grater", "bowl"],
+      "tools": [
+        "grater",
+        "bowl"
+      ],
       "uses": [],
       "textPl": "Przestudź buraki, obierz ze skórki i zetrzyj na tarce o drobnych oczkach.",
       "textUk": "Остудіть буряк, очистіть від шкірки й натріть на дрібній тертці."
@@ -86,12 +102,22 @@
     {
       "id": "s3",
       "action": "mix",
-      "tools": ["bowl"],
+      "tools": [
+        "bowl"
+      ],
       "uses": [
-        { "key": "horseradish" },
-        { "key": "apple_cider_vinegar" },
-        { "key": "sugar" },
-        { "key": "salt" }
+        {
+          "key": "horseradish"
+        },
+        {
+          "key": "apple_cider_vinegar"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        }
       ],
       "textPl": "Wymieszaj starte buraki z {i:horseradish|chrzanem}, {i:apple_cider_vinegar|octem jabłkowym}, {i:sugar|cukrem} i {i:salt|solą}. Najlepiej smakuje po schłodzeniu.",
       "textUk": "Змішайте тертий буряк із {i:horseradish|хріном}, {i:apple_cider_vinegar|яблучним оцтом}, {i:sugar|цукром} і {i:salt|сіллю}. Найкраще смакує охолодженим."

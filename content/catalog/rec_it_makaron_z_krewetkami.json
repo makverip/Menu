@@ -19,7 +19,7 @@
   "baseServings": 2,
   "popularity": 72,
   "emoji": "🍤",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_it_makaron_z_krewetkami.webp",
   "ingredients": [
     {
       "ingredientId": "pasta",

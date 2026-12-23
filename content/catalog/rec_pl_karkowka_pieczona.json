@@ -19,7 +19,7 @@
   "baseServings": 6,
   "popularity": 65,
   "emoji": "🥩",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_karkowka_pieczona.webp",
   "ingredients": [
     {
       "ingredientId": "pork_neck",

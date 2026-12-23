@@ -21,7 +21,7 @@
   "baseServings": 4,
   "popularity": 26,
   "emoji": "🍓",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_deser_z_mascarpone_i_owocami.webp",
   "ingredients": [
     {
       "ingredientId": "mascarpone",

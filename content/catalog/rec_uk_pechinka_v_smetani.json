@@ -20,7 +20,7 @@
   "baseServings": 3,
   "popularity": 74,
   "emoji": "🥘",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_pechinka_v_smetani.webp",
   "ingredients": [
     {
       "ingredientId": "chicken_liver",

@@ -22,7 +22,7 @@
   "baseServings": 3,
   "popularity": 56,
   "emoji": "🫘",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_pasta_z_fasoli.webp",
   "ingredients": [
     {
       "ingredientId": "canned_beans",

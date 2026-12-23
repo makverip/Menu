@@ -20,7 +20,7 @@
   "baseServings": 3,
   "popularity": 67,
   "emoji": "🥞",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_nalesniki_z_jablkami.webp",
   "ingredients": [
     {
       "ingredientId": "flour",

@@ -5,16 +5,23 @@
   "titleUk": "Бутерброд з хумусом і овочами",
   "categoryId": "breakfast",
   "courseId": "sandwich",
-  "mealTimes": ["breakfast", "second_breakfast"],
+  "mealTimes": [
+    "breakfast",
+    "second_breakfast"
+  ],
   "cuisineId": "mediterranean",
-  "tags": ["no_cook", "quick", "lunchbox"],
+  "tags": [
+    "no_cook",
+    "quick",
+    "lunchbox"
+  ],
   "timeMinutes": 10,
   "activeMinutes": 10,
   "difficulty": 1,
   "baseServings": 2,
   "popularity": 12,
   "emoji": "🥪",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_md_kanapka_z_hummusem.webp",
   "ingredients": [
     {
       "ingredientId": "bread",
@@ -84,16 +91,46 @@
     {
       "id": "s1",
       "action": "slice",
-      "tools": ["cutting_board"],
-      "uses": [{ "key": "arugula" }, { "key": "cucumber" }, { "key": "radish" }, { "key": "bell_pepper" }],
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "arugula"
+        },
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "radish"
+        },
+        {
+          "key": "bell_pepper"
+        }
+      ],
       "textPl": "Opłucz i osusz {i:arugula|rukolę}, pokrój {i:cucumber|ogórka} oraz {i:radish|rzodkiewkę} w cienkie plasterki, a {i:bell_pepper|paprykę} w paski.",
       "textUk": "Промийте й обсушіть {i:arugula|руколу}, наріжте {i:cucumber|огірок} і {i:radish|редиску} тонкими кружальцями, а {i:bell_pepper|солодкий перець} — смужками."
     },
     {
       "id": "s2",
       "action": "assemble",
-      "tools": ["cutting_board"],
-      "uses": [{ "key": "bread" }, { "key": "hummus" }, { "key": "sesame" }, { "key": "black_pepper" }],
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        },
+        {
+          "key": "hummus"
+        },
+        {
+          "key": "sesame"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
       "textPl": "Rozsmaruj na kromkach {i:bread|chleba} grubą warstwę {i:hummus|hummusu}, ułóż rukolę oraz pokrojone warzywa i posyp {i:sesame|sezamem} oraz {i:black_pepper|pieprzem}.",
       "textUk": "Намастіть на скибки {i:bread|хліба} щедрий шар {i:hummus|хумусу}, викладіть руколу й нарізані овочі та посипте {i:sesame|кунжутом} і {i:black_pepper|перцем}."
     }

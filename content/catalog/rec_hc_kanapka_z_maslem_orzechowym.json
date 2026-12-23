@@ -25,7 +25,7 @@
   "baseServings": 2,
   "popularity": 19,
   "emoji": "🍌",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_kanapka_z_maslem_orzechowym.webp",
   "ingredients": [
     {
       "ingredientId": "bread",

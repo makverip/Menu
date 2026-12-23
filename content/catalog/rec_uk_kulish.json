@@ -5,16 +5,21 @@
   "titleUk": "Куліш",
   "categoryId": "soup",
   "courseId": "soup",
-  "mealTimes": ["lunch"],
+  "mealTimes": [
+    "lunch"
+  ],
   "cuisineId": "ukrainian",
-  "tags": ["one_pot", "budget"],
+  "tags": [
+    "one_pot",
+    "budget"
+  ],
   "timeMinutes": 40,
   "activeMinutes": 15,
   "difficulty": 1,
   "baseServings": 4,
   "popularity": 38,
   "emoji": "🥣",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_kulish.webp",
   "ingredients": [
     {
       "ingredientId": "millet_groats",
@@ -90,13 +95,26 @@
     {
       "id": "s1",
       "action": "prep",
-      "tools": ["cutting_board", "sieve"],
+      "tools": [
+        "cutting_board",
+        "sieve"
+      ],
       "uses": [
-        { "key": "millet_groats" },
-        { "key": "potatoes" },
-        { "key": "salo" },
-        { "key": "onion" },
-        { "key": "garlic" }
+        {
+          "key": "millet_groats"
+        },
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "salo"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        }
       ],
       "textPl": "Dokładnie opłucz {i:millet_groats|kaszę jaglaną} i przelej wrzątkiem, żeby pozbyć się goryczki. Obierz {i:potatoes|ziemniaki} i pokrój w kostkę. Posiekaj {i:onion|cebulę} i {i:garlic|czosnek}, a {i:salo|słoninę} pokrój w drobną kostkę.",
       "textUk": "Ретельно промийте {i:millet_groats|пшоно} й обдайте окропом, щоб прибрати гіркоту. Очистіть {i:potatoes|картоплю} й наріжте кубиками. Посічіть {i:onion|цибулю} та {i:garlic|часник}, а {i:salo|сало} наріжте дрібними кубиками."
@@ -105,7 +123,9 @@
       "id": "s2",
       "action": "fry",
       "heat": "medium",
-      "tools": ["pot"],
+      "tools": [
+        "pot"
+      ],
       "uses": [],
       "timer": {
         "minSec": 300,
@@ -122,11 +142,19 @@
       "id": "s3",
       "action": "simmer",
       "heat": "medium",
-      "tools": ["pot"],
+      "tools": [
+        "pot"
+      ],
       "uses": [
-        { "key": "bay_leaf" },
-        { "key": "salt" },
-        { "key": "black_pepper" }
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
       ],
       "timer": {
         "minSec": 1200,
@@ -143,7 +171,9 @@
       "id": "s4",
       "action": "serve",
       "uses": [
-        { "key": "herbs" }
+        {
+          "key": "herbs"
+        }
       ],
       "textPl": "Dodaj posiekany czosnek, wymieszaj, rozlej kulisz do misek i posyp {i:herbs|koperkiem}.",
       "textUk": "Додайте посічений часник, перемішайте, розлийте куліш по тарілках і посипте {i:herbs|кропом}."

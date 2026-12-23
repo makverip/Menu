@@ -21,7 +21,7 @@
   "baseServings": 4,
   "popularity": 60,
   "emoji": "🥗",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_md_salatka_z_soczewica.webp",
   "ingredients": [
     {
       "ingredientId": "lentils_green",

@@ -23,7 +23,7 @@
   "baseServings": 2,
   "popularity": 95,
   "emoji": "🌭",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_parowki.webp",
   "ingredients": [
     {
       "ingredientId": "frankfurters_thin",

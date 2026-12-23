@@ -5,16 +5,24 @@
   "titleUk": "Бутерброд з червоною ікрою",
   "categoryId": "snack",
   "courseId": "sandwich",
-  "mealTimes": ["snack"],
+  "mealTimes": [
+    "snack"
+  ],
   "cuisineId": "ukrainian",
-  "tags": ["no_cook", "quick", "party", "rizdvo", "few_ingredients"],
+  "tags": [
+    "no_cook",
+    "quick",
+    "party",
+    "rizdvo",
+    "few_ingredients"
+  ],
   "timeMinutes": 10,
   "activeMinutes": 10,
   "difficulty": 1,
   "baseServings": 4,
   "popularity": 34,
   "emoji": "🥪",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_kanapka_z_kawiorem.webp",
   "ingredients": [
     {
       "ingredientId": "baguette",
@@ -62,16 +70,37 @@
     {
       "id": "s1",
       "action": "spread",
-      "tools": ["cutting_board"],
-      "uses": [{ "key": "baguette" }, { "key": "butter" }, { "key": "lemon" }],
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "baguette"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
       "textPl": "Pokrój {i:baguette|bagietkę} ukośnie na równe kromki i posmaruj każdą miękkim {i:butter|masłem}, a {i:lemon|cytrynę} pokrój w cienkie ćwiartki plasterków.",
       "textUk": "Наріжте {i:baguette|багет} навскоси рівними скибками та змастіть кожну м'яким {i:butter|вершковим маслом}, а {i:lemon|лимон} наріжте тонкими четвертинками кружалець."
     },
     {
       "id": "s2",
       "action": "assemble",
-      "tools": ["cutting_board"],
-      "uses": [{ "key": "red_caviar" }, { "key": "herbs" }],
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "red_caviar"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
       "textPl": "Nałóż na masło porcję {i:red_caviar|czerwonego kawioru}, udekoruj gałązką {i:herbs|koperku} oraz cząstką cytryny i od razu podawaj.",
       "textUk": "Викладіть на масло порцію {i:red_caviar|червоної ікри}, прикрасьте гілочкою {i:herbs|кропу} та часточкою лимона й одразу подавайте."
     }

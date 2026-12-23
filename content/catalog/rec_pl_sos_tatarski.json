@@ -20,7 +20,7 @@
   "baseServings": 4,
   "popularity": 68,
   "emoji": "🥒",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_sos_tatarski.webp",
   "ingredients": [
     {
       "ingredientId": "mayo",

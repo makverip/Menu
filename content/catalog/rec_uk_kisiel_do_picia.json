@@ -21,7 +21,7 @@
   "baseServings": 6,
   "popularity": 76,
   "emoji": "🍒",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_kisiel_do_picia.webp",
   "ingredients": [
     {
       "ingredientId": "frozen_forest_berries",

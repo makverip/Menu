@@ -25,7 +25,7 @@
   ],
   "popularity": 55,
   "emoji": "🎃",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_placki_dyniowe.webp",
   "ingredients": [
     {
       "ingredientId": "pumpkin",

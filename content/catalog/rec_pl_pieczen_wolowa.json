@@ -19,7 +19,7 @@
   "baseServings": 6,
   "popularity": 60,
   "emoji": "🥩",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_pieczen_wolowa.webp",
   "ingredients": [
     {
       "ingredientId": "beef_meat",

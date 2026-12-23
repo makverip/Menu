@@ -23,7 +23,7 @@
   ],
   "popularity": 66,
   "emoji": "🥒",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_ogorki_konserwowe.webp",
   "ingredients": [
     {
       "ingredientId": "cucumber",
