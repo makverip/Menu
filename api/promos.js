@@ -1,8 +1,11 @@
+import { crc32 } from 'node:zlib';
 import { Redis } from '@upstash/redis';
 import { redisCredentials } from '../lib/redis-env.js';
 import { isAdmin } from './_lib/security.js';
+import { offerStamp, readStoreLeaflets, upcomingLimit, warsawStamp } from '../lib/blix-leaflets.js';
 import { applyLeafletReadings, sanitizeLeafletReading } from '../lib/leaflet-box.js';
 import {
+  SHOWN_HOUSEHOLD_IDS,
   canonicalPhotoForIngredient,
   deduplicateUmbrellaPromos,
   leafletBoxKey,
@@ -10,16 +13,18 @@ import {
   matchOfferToIngredient,
   selectGroceries,
   normalize as normalizeOfferName,
-  isNonFoodLeaflet,
   parsePromoBannerText,
   resolveLeafletPricing,
   resolvePromoPackSize,
+  tokenPriceBadge,
   withProvenDiscount,
 } from '../lib/promo-mechanics.js';
 
 const STORES = ['biedronka', 'lidl', 'kaufland', 'auchan', 'dino'];
-// v5: discounts carry their source (see resolveLeafletPricing); v4 copies held made-up ones.
-const PROMOS_REDIS_KEY = 'spizarnia:promos_pl_v5';
+/** A whole feed an admin pushed: served as it is instead of the leaflets, for the hours it lives. */
+const PROMOS_REDIS_KEY = 'spizarnia:promos_pl_v6';
+/** What was read off Blix, one entry per store: a store that fails keeps its own last copy. */
+const storeRedisKey = (storeId) => `${PROMOS_REDIS_KEY}:${storeId}`;
 /**
  * What the promos-enrich workflow read off the leaflet cutouts (lib/leaflet-box.js), keyed by
  * cutout uuid. Kept apart from the feed so the feed stays fresh from Blix whether or not the
@@ -298,8 +303,25 @@ const RAW_DEFAULT_POLISH_PROMOS = [
 
 const DEFAULT_POLISH_PROMOS = RAW_DEFAULT_POLISH_PROMOS.map(withV3Defaults);
 
-let memoryCache = { promos: null, fetchedAt: 0 };
-const CACHE_TTL_MS = 2 * 60 * 60 * 1000;
+/** How long a store's copy is served before Blix is read again, and with `refresh=1`. */
+const FRESH_MS = 2 * 60 * 60 * 1000;
+const FORCED_FRESH_MS = 10 * 60 * 1000;
+/**
+ * An older copy still stands in for a store Blix cannot be read for, but never into the next day:
+ * leaflets end at midnight, and what is left of yesterday's copy would pass for the whole store.
+ */
+const KEEP_MS = 12 * 60 * 60 * 1000;
+/** After a store failed, Blix is left alone for this long: the phones read it themselves meanwhile. */
+const RETRY_AFTER_MS = 5 * 60 * 1000;
+/** All stores are read within this, well inside the function's `maxDuration` (vercel.json). */
+const SCAN_BUDGET_MS = 25_000;
+
+/** storeId → { readAt, promos }, newest copy this instance has seen. */
+const storeCopies = new Map();
+/** storeId → when reading it last failed. */
+const failedAt = new Map();
+/** storeId → the read under way, shared by requests that come meanwhile. */
+const scans = new Map();
 
 function getRedisClient() {
   const url = redisCredentials()?.url;
@@ -308,122 +330,56 @@ function getRedisClient() {
   return new Redis({ url, token });
 }
 
-function formatValidLabel(dateEndObj) {
-  const raw = dateEndObj?.date;
-  if (typeof raw === 'string' && raw.length >= 10) {
-    const [, mm, dd] = raw.slice(0, 10).split('-');
-    if (mm && dd) return `Do ${dd}.${mm}`;
-  }
-  return 'Gazetka tygodnia';
+/** "Od 24.12" for a deal that has not started, else "Do 27.12". */
+function formatValidLabel(startsAt, endsAt, nowStamp) {
+  const dayMonth = (stamp) => `${stamp.slice(8, 10)}.${stamp.slice(5, 7)}`;
+  if (startsAt > nowStamp) return `Od ${dayMonth(startsAt)}`;
+  return endsAt ? `Do ${dayMonth(endsAt)}` : 'Gazetka tygodnia';
 }
 
-/** "2026-12-09 01:13:47" in Warsaw: the same shape as Blix's `dateEnd.date`, so they compare as text. */
-function warsawNowStamp(now = new Date()) {
-  return new Intl.DateTimeFormat('sv-SE', {
-    timeZone: 'Europe/Warsaw',
-    year: 'numeric',
-    month: '2-digit',
-    day: '2-digit',
-    hour: '2-digit',
-    minute: '2-digit',
-    second: '2-digit',
-    hourCycle: 'h23',
-  }).format(now);
-}
-
-/** Whether a Blix offer's own end date (`dateEnd.date`, Warsaw time) has already passed. */
-function offerHasEnded(offer, nowStamp) {
-  const raw = offer?.dateEnd?.date;
-  return typeof raw === 'string' && raw.length >= 19 && raw.slice(0, 19) < nowStamp;
-}
-
-const MAX_LEAFLETS_PER_STORE = 8;
-const MAX_PRICE_GROSZE = 6500;
+const MAX_PRICE_GROSZE = 50_000;
 
 /**
- * All grocery promotions currently in a store's Blix leaflets — not only ones that map to a known
- * recipe ingredient (unmapped groceries are kept with `ingredientId: ''`, like the Android app's
- * LiveCatalogSync), and not stopping early once a handful of matches are found. Multi-buy offers
- * that Blix lists with `price: null` / `price: 0` are kept too.
+ * All grocery promotions in a store's current and about-to-start Blix leaflets — not only ones that
+ * map to a known recipe ingredient (unmapped groceries are kept with `ingredientId: ''`), like the
+ * Android app's LiveCatalogSync. Multi-buy offers that Blix lists with `price: null` / `price: 0` are
+ * kept too. Throws when any of the leaflets could not be read (see lib/blix-leaflets.js).
+ *
+ * The rows carry `startsAt` / `endsAt` instead of a label: they are served for hours, and "Od 24.12"
+ * is wrong on the 24th (see withValidLabel).
  */
-export async function scrapeLiveBlixPromosForStore(storeId) {
-  const headers = {
-    'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36',
-    Accept: 'text/html',
-  };
-  const storeRes = await fetch(`https://blix.pl/sklep/${storeId}/`, {
-    headers,
-    signal: AbortSignal.timeout(4500),
-  });
-  if (!storeRes.ok) return [];
-  const storeHtml = await storeRes.text();
-
-  // Extract leaflet links with surrounding context so we skip wine/toys/non-food catalogs
-  const urlRegex = new RegExp(
-    `(?:https://blix\\.pl)?(/sklep/${storeId}/gazetka/\\d+/)`,
-    'gi'
-  );
-  const candidates = [];
-  const seen = new Set();
-  for (const m of storeHtml.matchAll(urlRegex)) {
-    const url = `https://blix.pl${m[1]}`;
-    if (seen.has(url)) continue;
-    seen.add(url);
-    const idx = m.index || 0;
-    const ctx = storeHtml.slice(Math.max(0, idx - 120), Math.min(storeHtml.length, idx + 320));
-    const isNonFood =
-      /wina|wino|alkohol|przemys[łl]|zabawk|moda|ogrod|narz[ęe]dz|kwiat/i.test(ctx) || isNonFoodLeaflet(ctx);
-    candidates.push({ url, score: isNonFood ? 1 : 0 });
-  }
-  candidates.sort((a, b) => a.score - b.score);
+export async function scrapeLiveBlixPromosForStore(storeId, { now = new Date(), signal } = {}) {
+  const leaflets = await readStoreLeaflets(storeId, { now, signal });
+  const nowStamp = warsawStamp(now);
+  const startLimit = upcomingLimit(now);
 
   // Several leaflets can be active for the same store at once (e.g. "Od czwartku", "Świąteczna
   // Lista Zakupów", "Od poniedziałku"), and the same product can appear in more than one with
   // different prices — including a multi-buy listing with price 0/null. Keep only the best priced
   // offer per name across all leaflets: a positive price always beats a 0/null one, and between
-  // two positive prices the lower one wins.
+  // two positive prices the lower one wins. A token price ("DRUGI ZA 1 ZŁ" listed at 1,00 zł) is no
+  // price of the product, so it beats none.
   const byName = new Map();
-  // Blix's store page still links leaflets that ended days ago; their offers must not be served
-  // (nor win the cheapest-copy contest below against the current leaflet's copy).
-  const nowStamp = warsawNowStamp();
-  const leafletPages = await Promise.all(
-    candidates.slice(0, 5).map(async (cand) => {
-      try {
-        const lRes = await fetch(cand.url, { headers, signal: AbortSignal.timeout(3500) });
-        return lRes.ok ? await lRes.text() : null;
-      } catch {
-        return null;
-      }
-    })
-  );
-  for (const lHtml of leafletPages) {
-    if (!lHtml) continue;
-    const match = lHtml.match(/window\.offers\s*=\s*(\[[^\r\n]+\])/);
-    if (!match) continue;
-    const offers = JSON.parse(match[1]);
-
-    const keep = selectGroceries(offers.map((o) => o?.name || ''));
+  for (const offers of leaflets) {
+    const keep = selectGroceries(offers.map((o) => o.name));
     offers.forEach((o, i) => {
-      if (!keep[i] || !o?.name) return;
-      if (offerHasEnded(o, nowStamp)) return;
+      if (!keep[i] && !SHOWN_HOUSEHOLD_IDS.has(matchOfferToIngredient(o.name)?.id)) return;
+      const endsAt = offerStamp(o.dateEnd);
+      if ((endsAt && endsAt < nowStamp) || offerStamp(o.dateStart) > startLimit) return;
       const priceGrosze = Number(o.price || 0);
       // Blix lists multi-buy deals (2+2 GRATIS, etc.) with price 0/null — still a real promotion.
-      if (priceGrosze < 0 || priceGrosze > MAX_PRICE_GROSZE) return;
+      if (!(priceGrosze >= 0 && priceGrosze <= MAX_PRICE_GROSZE)) return;
 
       const key = normalizeOfferName(o.name);
+      const ownPrice = tokenPriceBadge(priceGrosze) ? 0 : priceGrosze;
       const existing = byName.get(key);
-      if (existing) {
-        const isBetter =
-          (priceGrosze > 0 && existing.priceGrosze <= 0) ||
-          (priceGrosze > 0 && existing.priceGrosze > 0 && priceGrosze < existing.priceGrosze);
-        if (!isBetter) return;
-      }
-      byName.set(key, { offer: o, priceGrosze });
+      const isBetter = !existing || (ownPrice > 0 && (existing.ownPrice <= 0 || ownPrice < existing.ownPrice));
+      if (isBetter) byName.set(key, { offer: o, priceGrosze, ownPrice });
     });
   }
 
   const collected = [];
-  for (const { offer: o, priceGrosze } of byName.values()) {
+  for (const [key, { offer: o, priceGrosze }] of byName) {
     const matcher = matchOfferToIngredient(o.name);
     // Blix gives a price and nothing else: no regular price and, so far, no percentage. A discount
     // is shown only when there is one to show — see resolveLeafletPricing.
@@ -434,26 +390,30 @@ export async function scrapeLiveBlixPromosForStore(storeId) {
       mechanics,
     });
     const { promoPrice, regularPrice, discountPercent, discountSource } = pricing;
-    const brandSuffix = o.brandName && !o.name.toLowerCase().includes(o.brandName.toLowerCase())
-      ? ` ${o.brandName}`
-      : '';
+    const brand = String(o.brandName ?? '').trim();
+    const isNamed = o.name.toLowerCase().includes(brand.toLowerCase()) || brand.toLowerCase() === storeId;
+    const title = (isNamed ? o.name : `${o.name} ${brand}`).slice(0, 80);
     const pack = resolvePromoPackSize(o.name, matcher, promoPrice);
 
     collected.push(withV3Defaults({
-      id: `live_${storeId}_${matcher?.id || 'grocery'}_${o.leafletId || 0}_${collected.length}`,
+      // The app's own id for the offer: the same from one read to the next, so a deal put on the
+      // shopping list stays attached to it.
+      id: `live_${storeId}_${o.leafletId || 0}_${crc32(`${key}|${Math.round(priceGrosze)}`).toString(16)}`,
       storeId,
       ingredientId: matcher?.id || '',
-      productTitlePl: `${o.name}${brandSuffix}`.trim().slice(0, 80),
-      productTitleUk: matcher ? `${matcher.nameUk} · ${o.name}`.slice(0, 64) : `${o.name}${brandSuffix}`.trim().slice(0, 80),
+      productTitlePl: title,
+      productTitleUk: matcher ? `${matcher.nameUk} · ${o.name}`.slice(0, 64) : title,
       packQty: pack.qty,
       packUnitCode: pack.unitCode,
       promoPrice,
       regularPrice,
       discountPercent,
       discountSource,
-      validLabel: formatValidLabel(o.dateEnd),
+      startsAt: offerStamp(o.dateStart),
+      endsAt: offerStamp(o.dateEnd),
       imageUrl: o.image || '',
       leafletBox: leafletBoxKey(o),
+      leafletPage: o.leafletPage,
       mechanicType: mechanics.mechanicType,
       minBuyQty: mechanics.minBuyQty,
       freeQty: mechanics.freeQty,
@@ -471,37 +431,78 @@ export async function scrapeLiveBlixPromosForStore(storeId) {
   return collected;
 }
 
-async function getHybridPolishPromos(liveEnabled = true) {
-  if (memoryCache.promos && Date.now() - memoryCache.fetchedAt < CACHE_TTL_MS) {
-    return memoryCache.promos;
-  }
+/** The rows of a store's copy as they stand at [nowStamp]: ended deals gone, the rest labelled. */
+function withValidLabel(rows, nowStamp) {
+  return rows
+    .filter((row) => !row.endsAt || row.endsAt >= nowStamp)
+    .map(({ startsAt, endsAt, ...row }) => ({ ...row, validLabel: formatValidLabel(startsAt, endsAt, nowStamp) }));
+}
 
-  if (!liveEnabled || process.env.NODE_ENV === 'test') {
-    return DEFAULT_POLISH_PROMOS;
-  }
-
-  // A store Blix could not be read for contributes nothing: the curated set is sample data with
-  // made-up prices, and served as the live feed it would pass for this week's leaflet (the app
-  // takes any feed of 30+ promos at face value). With too little here, the app reads Blix itself.
+/** Newer copies of the stores than this instance has, from Redis. */
+async function loadStoreCopies(redis) {
   try {
-    const perStoreResults = await Promise.all(
-      STORES.map(async (storeId) => {
-        try {
-          return await scrapeLiveBlixPromosForStore(storeId);
-        } catch {
-          return [];
-        }
-      })
-    );
-    const merged = perStoreResults.flat();
-    if (merged.length > 0) {
-      memoryCache = { promos: merged, fetchedAt: Date.now() };
-      return merged;
-    }
-  } catch {
-    // Nothing live to serve.
+    const stored = await redis.mget(...STORES.map(storeRedisKey));
+    STORES.forEach((storeId, i) => {
+      const copy = typeof stored[i] === 'string' ? JSON.parse(stored[i]) : stored[i];
+      if (copy?.readAt > (storeCopies.get(storeId)?.readAt ?? 0) && Array.isArray(copy.promos)) storeCopies.set(storeId, copy);
+    });
+  } catch (err) {
+    console.error('Store copies unreadable:', err.message || err);
   }
-  return [];
+}
+
+/** Reads one store off Blix and keeps the copy; a store that could not be read whole changes nothing. */
+async function scanStore(storeId, redis, now, signal) {
+  try {
+    const promos = await scrapeLiveBlixPromosForStore(storeId, { now, signal });
+    const copy = { readAt: now.getTime(), promos };
+    storeCopies.set(storeId, copy);
+    failedAt.delete(storeId);
+    await redis?.set(storeRedisKey(storeId), JSON.stringify(copy), { px: KEEP_MS })
+      .catch((err) => console.error(`${storeId} not cached:`, err.message || err));
+  } catch (err) {
+    failedAt.set(storeId, now.getTime());
+    console.error(`${storeId} not read:`, err.message || err);
+  }
+}
+
+/**
+ * The current deals of every store. A store Blix could not be read for is served from its last copy,
+ * or not at all: the curated set is sample data with made-up prices, and served as the live feed it
+ * would pass for this week's leaflet. The app reads a store that is missing here by itself.
+ */
+export async function getLivePromos({ redis = null, refresh = false, now = new Date() } = {}) {
+  if (redis) await loadStoreCopies(redis);
+  const at = now.getTime();
+  const nowStamp = warsawStamp(now);
+  const today = nowStamp.slice(0, 10);
+  const copyWithin = (storeId, maxAge) => {
+    const copy = storeCopies.get(storeId);
+    return copy && at - copy.readAt < maxAge && warsawStamp(new Date(copy.readAt)).startsWith(today) ? copy : null;
+  };
+  const freshFor = refresh ? FORCED_FRESH_MS : FRESH_MS;
+  const signal = AbortSignal.timeout(SCAN_BUDGET_MS);
+  await Promise.all(
+    STORES.map((storeId) => {
+      if (copyWithin(storeId, freshFor) || at - (failedAt.get(storeId) ?? 0) < RETRY_AFTER_MS) return null;
+      if (!scans.has(storeId)) {
+        scans.set(storeId, scanStore(storeId, redis, now, signal).finally(() => scans.delete(storeId)));
+      }
+      return scans.get(storeId);
+    })
+  );
+  return STORES.flatMap((storeId) => withValidLabel(copyWithin(storeId, KEEP_MS)?.promos ?? [], nowStamp));
+}
+
+async function loadPushedFeed(redis) {
+  try {
+    const raw = await redis.get(PROMOS_REDIS_KEY);
+    const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
+    return Array.isArray(parsed) && parsed.length > 0 ? parsed.map(withV3Defaults) : null;
+  } catch (err) {
+    console.error('Pushed promos unreadable:', err.message || err);
+    return null;
+  }
 }
 
 async function loadReadings(redis) {
@@ -530,27 +531,12 @@ export default async function handler(req, res) {
 
   try {
     if (req.method === 'GET') {
-      let promos = null;
-      if (redis && req.query?.refresh !== '1') {
-        const raw = await redis.get(PROMOS_REDIS_KEY);
-        if (raw) {
-          const parsed = typeof raw === 'string' ? JSON.parse(raw) : raw;
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            promos = parsed.map(withV3Defaults);
-          }
-        }
-      }
+      const refresh = req.query?.refresh === '1';
+      let promos = redis && !refresh ? await loadPushedFeed(redis) : null;
+      if (!promos) promos = forceLive ? await getLivePromos({ redis, refresh }) : DEFAULT_POLISH_PROMOS;
 
-      if (!promos) {
-        promos = await getHybridPolishPromos(forceLive);
-        if (redis && promos.length > 0) {
-          await redis.set(PROMOS_REDIS_KEY, JSON.stringify(promos), { ex: 7200 });
-        }
-      }
-
-      // Also applied to promos served straight from Redis: those were cached before this existed.
-      // Ended deals go first, so a stale copy can never be picked to stand for a current group.
-      // A discount nobody can vouch for (an older cache, a push from an older enricher) is dropped;
+      // Ended deals of a pushed feed go first, so a stale copy can never be picked to stand for a
+      // current group. A discount nobody can vouch for (a push from an older enricher) is dropped;
       // then the leaflet boxes add the ones they print.
       const readings = redis ? await loadReadings(redis) : null;
       promos = applyLeafletReadings(promos.map(withProvenDiscount), readings).filter((p) => !isPromoExpired(p));

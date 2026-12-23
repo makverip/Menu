@@ -67,7 +67,7 @@ Każde kolejne wydanie wymaga wyższego `versionCode` w `android/app/build.gradl
 
 Lekki serverless backend obsługujący aktualizację promocji oraz opcjonalną synchronizację między telefonami domowników:
 
-- `GET /api/promos` (`?store=biedronka|lidl|kaufland|auchan|dino`) — zwraca znormalizowany feed promocji w `PLN (zł)`.
+- `GET /api/promos` (`?store=biedronka|lidl|kaufland|auchan|dino`) — zwraca znormalizowany feed promocji w `PLN (zł)`. Serwer czyta te same gazetki Blix co aplikacja (aktualne i startujące w ciągu 3 dni, do 20 na sklep; `lib/blix-leaflets.js`) i trzyma kopię każdego sklepu przez 2 godziny. Sklep, którego nie udało się przeczytać w całości, nie trafia do feedu — aplikacja czyta go wtedy sama. `boxes=1` zwraca każdy produkt z ramki gazetki osobno.
 - `PUT /api/promos` — odczyty z gazetek (`{ readings }`: rabaty i mechaniki odczytane OCR z wycinków Blix przez workflow `promos-enrich.yml`, nakładane na promocje przy każdym GET, ważne 14 dni) albo cały zestaw promocji na 6 godzin (`{ promos }`). Chronione nagłówkiem `Authorization: Bearer <PROMO_ADMIN_TOKEN>` lub `<ADMIN_TOKEN>`.
 - `POST /api/family/create` (body `{ state? }`) — tworzy nową rodzinę; **kod generuje serwer** (12 znaków, kryptograficznie losowy, np. `ABCD-EFGH-JKMN`). Klient nie może wybrać własnego kodu.
 - `GET / PUT /api/family` (nagłówek `X-Family-Code: <kod>`, PUT body `{ state }`) — synchronizacja spiżarni i listy zakupów rodziny. `PUT` działa tylko dla istniejących kodów (nieznany kod → `404`).

@@ -378,7 +378,7 @@ test('PUT /api/promos refuses readings without a valid token', async () => {
 });
 
 test('boxes=1 serves every product of a leaflet box, other clients get one card per box', async () => {
-  const key = 'spizarnia:promos_pl_v5';
+  const key = 'spizarnia:promos_pl_v6';
   const before = fakeRedisStore.get(key);
   const row = (id, title, leafletBox) => ({
     id, storeId: 'lidl', ingredientId: '', productTitlePl: title, productTitleUk: title, packQty: 1,
