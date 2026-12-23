@@ -64,6 +64,17 @@ object KitchenEngine {
   )
 
   /**
+   * Typical weight of one piece of the produce a list counts in pieces while every leaflet prices it
+   * per kilo: four onions are about half of a 3,49 zł/kg offer, not a whole kilo. Used for prices
+   * only — how much is at home is never guessed from it.
+   */
+  private val produceGramsPerPiece: Map<String, Double> = mapOf(
+    "onion" to 120.0, "carrot" to 100.0, "tomatoes" to 140.0, "cucumber" to 200.0, "bell_pepper" to 200.0,
+    "beetroot" to 150.0, "zucchini" to 300.0, "banana" to 180.0, "apples" to 180.0, "pear" to 170.0,
+    "lemon" to 120.0, "orange" to 200.0, "peach" to 150.0
+  )
+
+  /**
    * Nobody keeps tap water, salt and pepper on a shopping list, and nobody abandons a cutlet
    * because the pantry screen has no "Sól" row. Recipes still list them so the steps read right,
    * but a missing one must never make a dish look un-cookable.
@@ -216,9 +227,14 @@ object KitchenEngine {
     }
   }
 
-  fun countRecipesUsingIngredient(ingredientId: String, recipes: List<Recipe>): Int {
-    if (ingredientId.isBlank()) return 0
-    return recipes.count { r -> r.ingredients.any { it.ingredientId == ingredientId } }
+  fun countRecipesUsingIngredient(ingredientId: String, recipes: List<Recipe>): Int =
+    countRecipesUsingAny(setOf(ingredientId), recipes)
+
+  /** Dishes that use at least one of [ingredientIds]: a leaflet box often holds several products. */
+  fun countRecipesUsingAny(ingredientIds: Set<String>, recipes: List<Recipe>): Int {
+    val ids = ingredientIds.filterTo(HashSet()) { it.isNotBlank() }
+    if (ids.isEmpty()) return 0
+    return recipes.count { r -> r.ingredients.any { it.ingredientId in ids } }
   }
 
   /**
@@ -470,18 +486,32 @@ object KitchenEngine {
       // stay on the card, and bill the catalog shelf price instead.
       return ItemEstimate(shelfPrice(item, catalog), 0.0, attached)
     }
-    val promo = attached?.takeIf { it.hasPrice || it.isMultiBuy }
-      ?: bestPromoForIngredient(item.ingredientId, storePromos, catalog)
+    val promo = attached
+      ?.takeIf { (it.hasPrice || it.isMultiBuy) && (item.isStoreLocked || isWorthTaking(item, it, catalog)) }
+      ?: dealFor(item, storePromos, catalog)?.promo
       ?: return ItemEstimate(shelfPrice(item, catalog), 0.0, null)
+    val calc = promoCostFor(item, promo, catalog)
+    return ItemEstimate(calc.totalPln, calc.savingsPln, promo)
+  }
 
+  /** What [item] costs under [promo]: by weight for loose meat and produce, by whole packs otherwise. */
+  private fun promoCostFor(item: ShoppingItem, promo: StorePromo, catalog: List<CanonicalIngredient>): PromoCostCalc {
     weighedPromoCost(item, promo, catalog)?.let { cost ->
       val share = cost / promo.promoPrice
       val saving = leafletRegularPrice(promo)?.let { roundQty((share * (it - promo.promoPrice)).coerceAtLeast(0.0)) }
-      return ItemEstimate(cost, saving ?: 0.0, promo)
+      return PromoCostCalc(cost, saving ?: 0.0, null)
     }
     val packs = packsNeededForMissing(item.neededQty, item.unit, promo)
-    val calc = calculatePromoCost(packs, promo, referencePriceForPromoPack(promo, catalog))
-    return ItemEstimate(calc.totalPln, calc.savingsPln, promo)
+    return calculatePromoCost(packs, promo, referencePriceForPromoPack(promo, catalog))
+  }
+
+  /**
+   * Whether [promo] costs no more than the product usually does. Organic eggs or a premium butter are
+   * no deal for a list that just says "eggs": the shopper takes the ordinary ones off the shelf.
+   */
+  private fun isWorthTaking(item: ShoppingItem, promo: StorePromo, catalog: List<CanonicalIngredient>): Boolean {
+    val shelf = shelfPrice(item, catalog)
+    return shelf <= 0.0 || promoCostFor(item, promo, catalog).totalPln <= shelf
   }
 
   /**
@@ -495,11 +525,16 @@ object KitchenEngine {
     catalog: List<CanonicalIngredient>
   ): Double? {
     if (promo.mechanicType != PromoMechanicType.SINGLE_DISCOUNT || !promo.hasPrice) return null
-    if (promo.packUnit != UnitCode.GRAM || !areUnitsCompatible(item.unit, UnitCode.GRAM)) return null
+    if (promo.packUnit != UnitCode.GRAM) return null
     if (promo.packQty != 1000.0 && promo.packQty != 100.0) return null
     val aisle = catalog.firstOrNull { it.id == item.ingredientId }?.aisle ?: return null
     if (aisle != AisleCategory.VEG_FRUIT && aisle != AisleCategory.MEAT_FISH) return null
-    val needBase = toBaseUnit(item.neededQty, item.unit)
+    val needBase = when {
+      areUnitsCompatible(item.unit, UnitCode.GRAM) -> toBaseUnit(item.neededQty, item.unit)
+      item.unit.group == UnitGroup.COUNT ->
+        toBaseUnit(item.neededQty, item.unit) * (produceGramsPerPiece[item.ingredientId ?: return null] ?: return null)
+      else -> return null
+    }
     if (needBase <= 0.0) return null
     // Rounded half-up at the till: 1,5 kg × 9,99 zł/kg is 14,985 zł, which the shop charges as 14,99 zł.
     // The epsilon absorbs the binary representation of 9,99, which lands just under 14,985.
@@ -859,7 +894,8 @@ object KitchenEngine {
     // A promo the user picked explicitly stays attached; it may be a product that isn't a recipe ingredient.
     val promo = item.attachedPromoId?.let { pid -> storePromos.firstOrNull { it.id == pid } }
       ?.takeUnless { FreshProduce.isLookalike(item.ingredientId, it.productTitlePl) }
-      ?: bestPromoForIngredient(item.ingredientId, storePromos, catalog)
+      ?.takeIf { item.isStoreLocked || isWorthTaking(item, it, catalog) }
+      ?: dealFor(item, storePromos, catalog)?.promo
     if (promo != null) {
       val packs = packsNeededForMissing(item.neededQty, item.unit, promo)
       return item.copy(
@@ -1001,6 +1037,13 @@ object KitchenEngine {
   ): List<ShoppingItem> =
     shopping.map { attachPromoAndPackSize(it, storePromos, catalog) }
 
+  /**
+   * The whole list priced in every store, the cheapest first. A product the store has a deal on costs
+   * what the leaflet says; the rest cost the catalog's usual price, the same in every store, because
+   * nobody publishes shelf prices. The difference between two stores is therefore always the
+   * difference between their leaflets. Products without a usual price are left out everywhere: they
+   * would make a store look dearer just for having them on offer.
+   */
   fun compareStoresForShoppingList(
     shopping: List<ShoppingItem>,
     stores: List<Store>,
@@ -1008,37 +1051,44 @@ object KitchenEngine {
     catalog: List<CanonicalIngredient> = emptyList()
   ): List<StoreBasketSummary> {
     val activeItems = shopping.filter { !it.isChecked }
-    // Ranked by how far each store's deals undercut the shelf price of the same items: the savings a
-    // leaflet vouches for are shown, but most deals come with no regular price to measure against.
     return stores.map { store ->
       val promos = allPromos.filter { it.storeId == store.id }
       var matches = 0
       var cost = 0.0
       var savings = 0.0
-      var gain = 0.0
+      val lines = ArrayList<StoreBasketLine>()
       for (item in activeItems) {
-        val deal = dealFor(item, promos, catalog) ?: continue
-        matches++
-        cost += deal.calc.totalPln
-        savings += deal.calc.savingsPln
-        gain += (shelfPrice(item, catalog) - deal.calc.totalPln).coerceAtLeast(0.0)
+        // The same estimate the shopping list shows, so the two never name different sums.
+        val estimate = estimateShoppingItem(item, promos, catalog)
+        val deal = estimate.promo?.takeIf { it.hasPrice || it.isMultiBuy }
+        if (deal != null) {
+          matches++
+          cost += estimate.pricePln
+          savings += estimate.savingsPln
+        }
+        if (shelfPrice(item, catalog) > 0.0) lines += StoreBasketLine(item, estimate.pricePln, deal)
       }
       StoreBasketSummary(
         store = store,
         promoMatchesCount = matches,
         estimatedPromoCost = roundQty(cost),
-        estimatedSavings = roundQty(savings)
-      ) to gain
+        estimatedSavings = roundQty(savings),
+        totalPln = roundQty(lines.sumOf { it.pricePln }),
+        lines = lines
+      )
     }.sortedWith(
-      compareByDescending<Pair<StoreBasketSummary, Double>> { it.second }
-        .thenByDescending { it.first.estimatedSavings }
-        .thenByDescending { it.first.promoMatchesCount }
-    ).map { it.first }
+      compareBy<StoreBasketSummary> { it.totalPln }
+        .thenByDescending { it.estimatedSavings }
+        .thenByDescending { it.promoMatchesCount }
+    )
   }
 
   private data class ItemDeal(val promo: StorePromo, val packs: Int, val calc: PromoCostCalc)
 
-  /** The best deal [storePromos] (already narrowed to one store) offers for [item], or null. */
+  /**
+   * The best deal [storePromos] (already narrowed to one store) offers for [item], or null when there
+   * is none worth taking.
+   */
   private fun dealFor(
     item: ShoppingItem,
     storePromos: List<StorePromo>,
@@ -1046,8 +1096,8 @@ object KitchenEngine {
   ): ItemDeal? {
     val promo = bestPromoForIngredient(item.ingredientId, storePromos, catalog) ?: return null
     val packs = packsNeededForMissing(item.neededQty, item.unit, promo)
-    val calc = calculatePromoCost(packs, promo, referencePriceForPromoPack(promo, catalog))
-    return ItemDeal(promo, packs, calc)
+    if (!isWorthTaking(item, promo, catalog)) return null
+    return ItemDeal(promo, packs, promoCostFor(item, promo, catalog))
   }
 
   /** Below this, a second shop is not worth the trip and its items go back to the main store. */

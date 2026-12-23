@@ -5,6 +5,7 @@ import { applyLeafletReadings, sanitizeLeafletReading } from '../lib/leaflet-box
 import {
   canonicalPhotoForIngredient,
   deduplicateUmbrellaPromos,
+  leafletBoxKey,
   isPromoExpired,
   matchOfferToIngredient,
   selectGroceries,
@@ -452,6 +453,7 @@ export async function scrapeLiveBlixPromosForStore(storeId) {
       discountSource,
       validLabel: formatValidLabel(o.dateEnd),
       imageUrl: o.image || '',
+      leafletBox: leafletBoxKey(o),
       mechanicType: mechanics.mechanicType,
       minBuyQty: mechanics.minBuyQty,
       freeQty: mechanics.freeQty,
@@ -464,8 +466,9 @@ export async function scrapeLiveBlixPromosForStore(storeId) {
   }
 
   // Blix indexes every flavour printed inside one multi-flavour promo box as its own offer, so
-  // "WSZYSTKIE OLEJE WYBORNY — DRUGI ZA 1 ZŁ" arrives here as four identical-looking rows.
-  return deduplicateUmbrellaPromos(collected);
+  // "WSZYSTKIE OLEJE WYBORNY — DRUGI ZA 1 ZŁ" arrives here as four identical-looking rows. They are
+  // all kept: the handler folds them for clients that cannot list what a box contains.
+  return collected;
 }
 
 async function getHybridPolishPromos(liveEnabled = true) {
@@ -550,9 +553,9 @@ export default async function handler(req, res) {
       // A discount nobody can vouch for (an older cache, a push from an older enricher) is dropped;
       // then the leaflet boxes add the ones they print.
       const readings = redis ? await loadReadings(redis) : null;
-      promos = deduplicateUmbrellaPromos(
-        applyLeafletReadings(promos.map(withProvenDiscount), readings).filter((p) => !isPromoExpired(p))
-      );
+      promos = applyLeafletReadings(promos.map(withProvenDiscount), readings).filter((p) => !isPromoExpired(p));
+      // boxes=1: every product with the leaflet box it is printed in, for an app that groups them itself.
+      if (req.query?.boxes !== '1') promos = deduplicateUmbrellaPromos(promos);
 
       if (storeFilter) {
         promos = promos.filter((p) => p.storeId === storeFilter);

@@ -6,6 +6,7 @@ import {
   parsePromoBannerText,
   resolvePromoPackSize,
 } from '../tools/promos/promo-mechanics.mjs';
+import { leafletBoxKey } from '../lib/promo-mechanics.js';
 
 const fakeRedisStore = new Map();
 
@@ -374,4 +375,38 @@ test('PUT /api/promos refuses readings without a valid token', async () => {
     res
   );
   assert.equal(res.statusCode, 401);
+});
+
+test('boxes=1 serves every product of a leaflet box, other clients get one card per box', async () => {
+  const key = 'spizarnia:promos_pl_v5';
+  const before = fakeRedisStore.get(key);
+  const row = (id, title, leafletBox) => ({
+    id, storeId: 'lidl', ingredientId: '', productTitlePl: title, productTitleUk: title, packQty: 1,
+    packUnitCode: 'pcs', promoPrice: 0, regularPrice: 0, discountPercent: 0, validLabel: 'Gazetka tygodnia',
+    imageUrl: `https://imgproxy.blix.pl/product_occurrence//${id}.jpg`, leafletBox,
+  });
+  fakeRedisStore.set(key, JSON.stringify([
+    row('a', 'Orzechy nerkowca Alesto', '1/7/0-0-1-1'),
+    row('b', 'Pistacje kalifornijskie Alesto', '1/7/0-0-1-1'),
+    row('c', 'Orzechy nerkowca prażone Alesto', '1/8/0-0-1-1'),
+  ]));
+  try {
+    const get = async (query) => {
+      const res = createMockRes();
+      await promosHandler({ method: 'GET', query, headers: {} }, res);
+      return res.body.promos.map((p) => p.id);
+    };
+    assert.deepEqual(await get({ boxes: '1' }), ['a', 'b', 'c']);
+    assert.equal((await get({})).length, 2);
+  } finally {
+    if (before === undefined) fakeRedisStore.delete(key);
+    else fakeRedisStore.set(key, before);
+  }
+});
+
+test('the leaflet box key is the place on the page, and blank when Blix gives none', () => {
+  const offer = { leafletId: 5, pageNumber: 7, area: { topLeftCorner: { x: 0.1, y: 0.2 }, bottomRightCorner: { x: 0.5, y: 0.6 } } };
+  assert.equal(leafletBoxKey(offer), leafletBoxKey({ ...offer, name: 'inny produkt' }));
+  assert.notEqual(leafletBoxKey(offer), leafletBoxKey({ ...offer, pageNumber: 8 }));
+  assert.equal(leafletBoxKey({ leafletId: 5, pageNumber: 7 }), '');
 });

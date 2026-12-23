@@ -18,6 +18,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -47,6 +48,7 @@ import pl.spizarnia.app.model.AppLanguage
 import pl.spizarnia.app.model.CatalogTarget
 import pl.spizarnia.app.model.ShoppingItem
 import pl.spizarnia.app.model.Store
+import pl.spizarnia.app.model.StoreBasketLine
 import pl.spizarnia.app.model.StoreBasketSummary
 import pl.spizarnia.app.model.StorePromo
 import pl.spizarnia.app.model.UnitCode
@@ -296,6 +298,49 @@ fun ShoppingScreen(
                   )
                 }
               }
+            }
+          }
+
+          val cheapest = state.storeBasketSummaries.firstOrNull()
+          if (!state.isMultiStoreSplitEnabled && cheapest != null && state.storeBasketSummaries.any { it.promoMatchesCount > 0 }) {
+            Row(
+              modifier = Modifier
+                .fillMaxWidth()
+                .clip(RoundedCornerShape(18.dp))
+                .background(BgCard)
+                .clickable { showStoreSheet = true }
+                .padding(horizontal = 18.dp, vertical = 12.dp),
+              horizontalArrangement = Arrangement.spacedBy(12.dp),
+              verticalAlignment = Alignment.CenterVertically
+            ) {
+              StoreLogoTile(
+                storeId = cheapest.store.id,
+                storeName = cheapest.store.name,
+                size = 36.dp,
+                cornerRadius = 10.dp
+              )
+              Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                Text(
+                  text = str.compareStoresTitle,
+                  style = MaterialTheme.typography.bodySmall,
+                  color = TextSecondary
+                )
+                Text(
+                  text = str.cheapestStoreLine(cheapest.store.name, KitchenEngine.formatPln(cheapest.totalPln)),
+                  fontFamily = InterFamily,
+                  fontSize = 14.sp,
+                  fontWeight = FontWeight.SemiBold,
+                  color = TextPrimary,
+                  maxLines = 1,
+                  overflow = TextOverflow.Ellipsis
+                )
+              }
+              Icon(
+                imageVector = SpizarniaIcons.ChevronRight,
+                contentDescription = null,
+                tint = TextSecondary,
+                modifier = Modifier.size(18.dp)
+              )
             }
           }
         }
@@ -579,6 +624,7 @@ fun ShoppingScreen(
       stores = state.stores,
       selectedStoreId = state.selectedStoreId,
       summaries = state.storeBasketSummaries,
+      activeItemCount = state.shoppingList.count { !it.isChecked },
       lang = lang,
       onSelect = { id ->
         vm.selectStore(id)
@@ -1448,39 +1494,71 @@ fun SplitStoresBottomSheet(
   }
 }
 
+/**
+ * Picks the shop. With something on the list it is also the comparison: every store's total for the
+ * whole list, the cheapest first, each opening into the prices it is made of.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StoreSelectorBottomSheet(
   stores: List<Store>,
   selectedStoreId: String,
   summaries: List<StoreBasketSummary>,
+  activeItemCount: Int,
   lang: AppLanguage,
   onSelect: (String) -> Unit,
   onDismiss: () -> Unit
 ) {
   val str = stringsFor(lang)
+  val isComparison = summaries.any { it.promoMatchesCount > 0 && it.lines.isNotEmpty() }
+  val ordered = if (isComparison) summaries.map { it.store } else stores
+  val cheapestTotal = summaries.minOfOrNull { it.totalPln } ?: 0.0
+  var openedStoreId by rememberSaveable { mutableStateOf<String?>(null) }
+
   ModalBottomSheet(
     onDismissRequest = onDismiss,
     containerColor = BgCard,
     contentColor = TextPrimary
   ) {
-    Column(
+    LazyColumn(
       modifier = Modifier
         .fillMaxWidth()
-        .navigationBarsPadding()
-        .padding(horizontal = 20.dp, vertical = 8.dp),
+        .navigationBarsPadding(),
+      contentPadding = PaddingValues(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 20.dp),
       verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-      Text(
-        text = str.myStoreRow,
-        style = MaterialTheme.typography.titleLarge,
-        color = TextPrimary,
-        modifier = Modifier.padding(bottom = 4.dp)
-      )
-      stores.forEach { store ->
+      item(key = "title") {
+        Column(
+          modifier = Modifier.padding(bottom = 4.dp),
+          verticalArrangement = Arrangement.spacedBy(6.dp)
+        ) {
+          Text(
+            text = if (isComparison) str.compareStoresTitle else str.myStoreRow,
+            style = MaterialTheme.typography.titleLarge,
+            color = TextPrimary
+          )
+          if (isComparison) {
+            Text(
+              text = str.compareStoresHint,
+              style = MaterialTheme.typography.bodySmall,
+              color = TextSecondary
+            )
+            val unpriced = activeItemCount - (summaries.firstOrNull()?.lines?.size ?: 0)
+            if (unpriced > 0) {
+              Text(
+                text = str.itemsWithoutPrice(unpriced),
+                style = MaterialTheme.typography.bodySmall,
+                color = TextSecondary
+              )
+            }
+          }
+        }
+      }
+      items(ordered, key = { it.id }) { store ->
         val active = store.id == selectedStoreId
-        val summary = summaries.firstOrNull { it.store.id == store.id }
-        Row(
+        val summary = summaries.firstOrNull { it.store.id == store.id }?.takeIf { isComparison }
+        val opened = summary != null && openedStoreId == store.id
+        Column(
           modifier = Modifier
             .fillMaxWidth()
             .clip(RoundedCornerShape(16.dp))
@@ -1492,41 +1570,114 @@ fun StoreSelectorBottomSheet(
             )
             .clickable { onSelect(store.id) }
             .padding(12.dp),
-          horizontalArrangement = Arrangement.spacedBy(14.dp),
-          verticalAlignment = Alignment.CenterVertically
+          verticalArrangement = Arrangement.spacedBy(10.dp)
         ) {
-          StoreLogoTile(
-            storeId = store.id,
-            storeName = store.name,
-            size = 48.dp,
-            cornerRadius = 12.dp
-          )
-          Column(modifier = Modifier.weight(1f)) {
-            Text(
-              text = store.name,
-              style = MaterialTheme.typography.titleMedium,
-              color = TextPrimary
+          Row(
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+          ) {
+            StoreLogoTile(
+              storeId = store.id,
+              storeName = store.name,
+              size = 48.dp,
+              cornerRadius = 12.dp
             )
-            Text(
-              text = store.subtitle(lang),
-              style = MaterialTheme.typography.bodySmall,
-              color = TextSecondary,
-              maxLines = 1,
-              overflow = TextOverflow.Ellipsis
-            )
+            Column(modifier = Modifier.weight(1f)) {
+              Text(
+                text = store.name,
+                style = MaterialTheme.typography.titleMedium,
+                color = TextPrimary
+              )
+              Text(
+                text = summary?.let { s -> str.dealsOfTotal(s.lines.count { it.promo != null }, s.lines.size) } ?: store.subtitle(lang),
+                style = MaterialTheme.typography.bodySmall,
+                color = TextSecondary,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis
+              )
+            }
+            if (summary != null) {
+              val extra = summary.totalPln - cheapestTotal
+              Column(horizontalAlignment = Alignment.End) {
+                Text(
+                  text = "~${KitchenEngine.formatPln(summary.totalPln)}",
+                  fontFamily = ManropeFamily,
+                  fontWeight = FontWeight.ExtraBold,
+                  fontSize = 16.sp,
+                  color = TextPrimary
+                )
+                Text(
+                  text = when {
+                    store.id == ordered.first().id -> str.cheapestTag
+                    // Most of the sum is the usual price, so a few groszy say nothing.
+                    extra < STORE_TOTAL_TIE_PLN -> str.aboutTheSameTag
+                    else -> "+${KitchenEngine.formatPln(extra)}"
+                  },
+                  fontFamily = InterFamily,
+                  fontWeight = FontWeight.SemiBold,
+                  fontSize = 12.sp,
+                  color = if (extra < STORE_TOTAL_TIE_PLN) SoftGreenText else TextSecondary
+                )
+              }
+              Box(
+                modifier = Modifier
+                  .size(40.dp)
+                  .clip(RoundedCornerShape(12.dp))
+                  .clickable { openedStoreId = if (opened) null else store.id },
+                contentAlignment = Alignment.Center
+              ) {
+                Icon(
+                  imageVector = if (opened) SpizarniaIcons.ChevronUp else SpizarniaIcons.ChevronDown,
+                  contentDescription = str.showStorePrices,
+                  tint = TextSecondary,
+                  modifier = Modifier.size(20.dp)
+                )
+              }
+            }
           }
-          if (summary != null && summary.estimatedSavings > 0.0) {
-            Text(
-              text = "−${KitchenEngine.formatPln(summary.estimatedSavings)}",
-              fontFamily = ManropeFamily,
-              fontWeight = FontWeight.ExtraBold,
-              fontSize = 14.sp,
-              color = SoftGreenText
-            )
+          if (opened) {
+            summary?.lines.orEmpty().sortedBy { it.promo == null }.forEach { line -> StoreBasketLineRow(line, lang) }
           }
         }
       }
-      Spacer(Modifier.height(12.dp))
     }
+  }
+}
+
+/** Totals closer than this are the same for a shopper: the sums are estimates. */
+private const val STORE_TOTAL_TIE_PLN = 1.0
+
+@Composable
+private fun StoreBasketLineRow(line: StoreBasketLine, lang: AppLanguage) {
+  Row(
+    modifier = Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    Column(modifier = Modifier.weight(1f)) {
+      Text(
+        text = line.item.displayName(lang),
+        fontFamily = InterFamily,
+        fontSize = 13.5.sp,
+        color = TextPrimary,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis
+      )
+      Text(
+        text = line.promo?.productTitlePl ?: stringsFor(lang).usualPriceLabel,
+        fontFamily = InterFamily,
+        fontSize = 12.sp,
+        color = if (line.promo != null) SoftGreenText else TextTertiary,
+        maxLines = 1,
+        overflow = TextOverflow.Ellipsis
+      )
+    }
+    Text(
+      text = KitchenEngine.formatPln(line.pricePln),
+      fontFamily = ManropeFamily,
+      fontWeight = if (line.promo != null) FontWeight.ExtraBold else FontWeight.Normal,
+      fontSize = 13.5.sp,
+      color = if (line.promo != null) TextPrimary else TextSecondary
+    )
   }
 }

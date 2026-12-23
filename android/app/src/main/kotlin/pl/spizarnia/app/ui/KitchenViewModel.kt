@@ -122,11 +122,17 @@ enum class ScannerMode {
   PHOTO_PRODUCE
 }
 
+/** One card of the Promocje tab: a leaflet box, told by [promo] and made of the products in [variants]. */
 data class PromoWithUsage(
   val promo: StorePromo,
   val recipeUsageCount: Int,
-  val isInShoppingList: Boolean
-)
+  val isInShoppingList: Boolean,
+  val variants: List<StorePromo> = listOf(promo)
+) {
+  /** The lowest price in the box, when its products cost differently. */
+  val fromPrice: Double?
+    get() = variants.filter { it.hasPrice }.map { it.promoPrice }.distinct().takeIf { it.size > 1 }?.min()
+}
 
 data class SnackbarMessage(
   val text: String,
@@ -147,7 +153,7 @@ data class KitchenUiState(
   val isCookingStepsOpen: Boolean = false,
   val isProfileOpen: Boolean = false,
   val isInStoreModeOpen: Boolean = false,
-  val promoForDishesSheet: StorePromo? = null,
+  val promoForDishesSheet: PromoWithUsage? = null,
   val activeScannerMode: ScannerMode? = null,
   val isScannerBusy: Boolean = false,
   val parsedReceipt: ParsedPolishReceipt? = null,
@@ -603,11 +609,13 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   private suspend fun recomputeDerived(base: KitchenUiState): KitchenUiState =
     withContext(Dispatchers.Default) {
       val storePromos = base.promos.filter { it.storeId == base.selectedStoreId }
+      // Two thirds of a leaflet is no recipe ingredient; every recipe would scan it for nothing.
+      val cookingPromos = storePromos.filter { it.ingredientId.isNotBlank() }
       val now = clock()
       val slot = MealSlot.at(now.toLocalTime())
       val allEvals = KitchenEngine.sortRecipeEvaluations(
         evaluations = base.recipes.map { recipe ->
-          KitchenEngine.evaluateRecipe(recipe, base.pantry, storePromos, recipe.baseServings)
+          KitchenEngine.evaluateRecipe(recipe, base.pantry, cookingPromos, recipe.baseServings)
         },
         sortOrder = base.recipeSortOrder,
         slot = slot,
@@ -681,11 +689,16 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
       val shoppingIngIds = base.shoppingList.filter { !it.isChecked }.mapNotNull { it.ingredientId }.toSet()
       val shoppingPromoIds = base.shoppingList.filter { !it.isChecked }.mapNotNull { it.attachedPromoId }.toSet()
+      val usageOf = HashMap<Set<String>, Int>()
       val promosSorted = storePromos
-        .map { p ->
-          val usage = KitchenEngine.countRecipesUsingIngredient(p.ingredientId, base.recipes)
-          val inCart = p.id in shoppingPromoIds || (p.ingredientId.isNotBlank() && p.ingredientId in shoppingIngIds)
-          PromoWithUsage(p, usage, inCart)
+        .groupBy { it.boxKey.ifBlank { it.id } }.values
+        .map { box ->
+          val contents = LiveCatalogSync.promotionContents(box)
+          val ids = contents.mapNotNullTo(HashSet()) { it.ingredientId.ifBlank { null } }
+          val usage = usageOf.getOrPut(ids) { KitchenEngine.countRecipesUsingAny(ids, base.recipes) }
+          // A card of several products is ticked only for the very product that was picked from it.
+          val inCart = box.any { it.id in shoppingPromoIds } || (contents.size == 1 && ids.any { it in shoppingIngIds })
+          PromoWithUsage(LiveCatalogSync.boxCard(box), usage, inCart, contents)
         }
         // A "2+2 gratis" row carries no percentage and no price, yet it is half off: rank every
         // deal by what the shopper really saves so multi-buys are not buried at the bottom.
@@ -1522,8 +1535,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     _uiState.value = _uiState.value.copy(isInStoreModeOpen = open)
   }
 
-  fun setPromoForDishes(promo: StorePromo?) {
-    _uiState.value = _uiState.value.copy(promoForDishesSheet = promo)
+  fun setPromoForDishes(entry: PromoWithUsage?) {
+    _uiState.value = _uiState.value.copy(promoForDishesSheet = entry)
   }
 
   // ------------------------------------------------------------------ full-screen catalog
@@ -1720,12 +1733,10 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   /** The catalog with an empty search box: the user's own products, the best deals, the staples. */
   private fun buildCatalogBrowseRows(s: KitchenUiState): List<CatalogItemVariant> {
     val aisle = s.catalogSelectedAisle
-    val candidates = s.promos
-      .asSequence()
-      .filter { s.catalogStoreFilter == null || it.storeId == s.catalogStoreFilter }
+    val candidates = LiveCatalogSync
+      .foldBoxes(s.promos.filter { s.catalogStoreFilter == null || it.storeId == s.catalogStoreFilter })
       .map { catalogVariantOf(it) }
       .filter { aisle == null || it.aisle == aisle }
-      .toList()
     // Each deal's place in its own store's leaflet, so stores take turns instead of the first one in
     // the feed filling the whole screen.
     val seenPerStore = HashMap<String?, Int>()
@@ -2691,6 +2702,45 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     }
   }
 
+  /**
+   * Picks one product out of a leaflet box, or puts it back. A row of the same ingredient that is
+   * already on the list ("bread") becomes this product instead of a second one appearing next to it.
+   */
+  fun togglePromoVariant(promo: StorePromo) {
+    val snap = _uiState.value
+    val active = snap.shoppingList.filter { !it.isChecked }
+    val picked = active.firstOrNull { it.attachedPromoId == promo.id }
+    val plain = active.firstOrNull { !it.isStoreLocked && promo.ingredientId.isNotBlank() && it.ingredientId == promo.ingredientId }
+    // A deal the app attached by itself is not the shopper's choice yet: picking it makes it one.
+    if (picked != null && (picked.isStoreLocked || plain == null)) {
+      deleteShoppingItem(picked.id)
+      return
+    }
+    if (plain == null) {
+      addPromoToShopping(promo)
+      return
+    }
+    val chosen = KitchenEngine.attachPromoAndPackSize(
+      plain.copy(
+        namePl = promo.productTitlePl,
+        nameUk = promo.productTitleUk.ifBlank { promo.productTitlePl },
+        attachedPromoId = promo.id,
+        assignedStoreId = promo.storeId,
+        isStoreLocked = true,
+        imageUrl = promo.imageUrl
+      ),
+      snap.promos.filter { it.storeId == promo.storeId },
+      SeedCatalog.ingredients
+    )
+    updateState(
+      syncCloud = true,
+      persistBlock = { s -> db.replaceShopping(s.shoppingList) }
+    ) { s ->
+      s.copy(shoppingList = s.shoppingList.map { if (it.id == plain.id) chosen else it })
+    }
+    emitToast(stringsFor(snap.language).toastAddedToShopping(1))
+  }
+
   fun togglePromoInShopping(promo: StorePromo) {
     val snap = _uiState.value
     // Promos for products outside the recipe catalog have a blank ingredientId; match those by promo id only.
@@ -2702,11 +2752,15 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       deleteShoppingItem(existing.id)
       return
     }
+    addPromoToShopping(promo)
+  }
 
+  private fun addPromoToShopping(promo: StorePromo) {
+    val snap = _uiState.value
     val canonical = SeedCatalog.ingredients.firstOrNull { it.id == promo.ingredientId }
     val incoming = ShoppingItem(
       id = "shop-${UUID.randomUUID()}",
-      ingredientId = promoIngredientId,
+      ingredientId = promo.ingredientId.ifBlank { null },
       namePl = promo.productTitlePl.ifBlank { canonical?.namePl.orEmpty() },
       nameUk = promo.productTitleUk.ifBlank { canonical?.nameUk.orEmpty() },
       neededQty = promo.packQty,

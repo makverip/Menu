@@ -118,7 +118,8 @@ class SpizarniaDatabase(context: Context) :
         promo_badge_pl TEXT NOT NULL DEFAULT '',
         promo_badge_uk TEXT NOT NULL DEFAULT '',
         loyalty_card TEXT NOT NULL DEFAULT '',
-        limit_label TEXT NOT NULL DEFAULT ''
+        limit_label TEXT NOT NULL DEFAULT '',
+        box_key TEXT NOT NULL DEFAULT ''
       )
       """.trimIndent()
     )
@@ -284,6 +285,10 @@ class SpizarniaDatabase(context: Context) :
         runCatching { db.execSQL(sql) }
       }
       createCookingSessionTable(db)
+    }
+    if (oldVersion < 10) {
+      // Which promotions are printed in one leaflet box.
+      runCatching { db.execSQL("ALTER TABLE store_promos ADD COLUMN box_key TEXT NOT NULL DEFAULT ''") }
     }
     // The schema changed: re-apply the signed content pack on next sync.
     putSettingInternal(db, KEY_CONTENT_PACK_VERSION, "0")
@@ -637,7 +642,7 @@ class SpizarniaDatabase(context: Context) :
       SELECT id, store_id, ingredient_id, product_title_pl, product_title_uk,
              pack_qty, pack_unit_code, promo_price, regular_price, discount_percent, valid_label, image_url,
              mechanic_type, min_buy_qty, free_qty, second_discount_percent,
-             promo_badge_pl, promo_badge_uk, loyalty_card, limit_label
+             promo_badge_pl, promo_badge_uk, loyalty_card, limit_label, box_key
       FROM store_promos
       ORDER BY discount_percent DESC
       """.trimIndent(),
@@ -666,7 +671,8 @@ class SpizarniaDatabase(context: Context) :
             promoBadgePl = c.getString(16).orEmpty(),
             promoBadgeUk = c.getString(17).orEmpty(),
             loyaltyCard = c.getString(18).orEmpty(),
-            limitLabel = c.getString(19).orEmpty()
+            limitLabel = c.getString(19).orEmpty(),
+            boxKey = c.getString(20).orEmpty()
           )
         )
       }
@@ -696,6 +702,7 @@ class SpizarniaDatabase(context: Context) :
       put("promo_badge_uk", promo.promoBadgeUk)
       put("loyalty_card", promo.loyaltyCard)
       put("limit_label", promo.limitLabel)
+      put("box_key", promo.boxKey)
     }
     db.insertWithOnConflict("store_promos", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
   }
@@ -1094,7 +1101,7 @@ class SpizarniaDatabase(context: Context) :
 
   companion object {
     private const val DB_NAME = "spizarnia.db"
-    private const val DB_VERSION = 9
+    private const val DB_VERSION = 10
 
     /** Added in v9 (recipe v2); each runs on its own so a column that already exists cannot stop the rest. */
     private val V9_COLUMNS = listOf(

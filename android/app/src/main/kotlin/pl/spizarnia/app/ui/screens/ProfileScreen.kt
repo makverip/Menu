@@ -438,6 +438,7 @@ fun ProfileScreen(
       stores = state.stores,
       selectedStoreId = state.selectedStoreId,
       summaries = state.storeBasketSummaries,
+      activeItemCount = state.shoppingList.count { !it.isChecked },
       lang = lang,
       onSelect = { id ->
         vm.selectStore(id)

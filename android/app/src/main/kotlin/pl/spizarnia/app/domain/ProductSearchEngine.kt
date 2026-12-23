@@ -1,5 +1,6 @@
 package pl.spizarnia.app.domain
 
+import pl.spizarnia.app.data.LiveCatalogSync
 import pl.spizarnia.app.data.EanProductResult
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.AppLanguage
@@ -586,7 +587,10 @@ object ProductSearchEngine {
           .thenBy { if (it.first.hasPrice) it.first.promoPrice else Double.MAX_VALUE }
           .thenBy { it.first.storeId }
       )
-    for ((promo, canonical, _) in promoRows) {
+    // Products of one leaflet box share its photo: several hits in it are one row, a single hit is itself.
+    val canonicalOf = promoRows.associate { it.first.id to it.second }
+    for (promo in LiveCatalogSync.foldBoxes(promoRows.map { it.first })) {
+      val canonical = canonicalOf[promo.id]
       results.add(
         CatalogItemVariant(
           key = "promo:${promo.id}",

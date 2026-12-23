@@ -416,7 +416,12 @@ data class StorePromo(
   /** "Moja Biedronka", "Lidl Plus", "Kaufland Card" — empty when the deal needs no card. */
   val loyaltyCard: String = "",
   /** "Limit dzienny 6 szt." and similar leaflet small print. */
-  val limitLabel: String = ""
+  val limitLabel: String = "",
+  /**
+   * The leaflet box this row is printed in. While a feed is read it is the box's place in the leaflet;
+   * once grouped it is the same for every product of one promotion and blank for a product on its own.
+   */
+  val boxKey: String = ""
 ) {
   val packUnit: UnitCode get() = UnitCode.fromAny(packUnitCode)
 
@@ -566,11 +571,22 @@ data class RecipeEvaluation(
   val estimatedPromoSavings: Double
 )
 
+/** The whole shopping list priced in one store; see KitchenEngine.compareStoresForShoppingList. */
 data class StoreBasketSummary(
   val store: Store,
   val promoMatchesCount: Int,
   val estimatedPromoCost: Double,
-  val estimatedSavings: Double
+  val estimatedSavings: Double,
+  /** Every compared product: this store's leaflet price, or the usual price where it has no deal. */
+  val totalPln: Double = 0.0,
+  val lines: List<StoreBasketLine> = emptyList()
+)
+
+/** One product of the list in one store. [promo] is null when only the usual price is known. */
+data class StoreBasketLine(
+  val item: ShoppingItem,
+  val pricePln: Double,
+  val promo: StorePromo?
 )
 
 data class ShoppingBasketEstimate(

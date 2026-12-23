@@ -152,6 +152,21 @@ interface AppStrings {
   val priceInLeaflet: String
   val noPromosFound: String
   fun promosShownCount(count: Int): String
+  fun productsInPromo(count: Int): String
+  fun promoContentsTitle(count: Int): String
+  fun priceFrom(price: String): String
+  val dishesWithThesePromosTitle: String
+
+  // Store comparison
+  val compareStoresTitle: String
+  val compareStoresHint: String
+  fun cheapestStoreLine(store: String, price: String): String
+  val cheapestTag: String
+  val aboutTheSameTag: String
+  fun dealsOfTotal(deals: Int, total: Int): String
+  val usualPriceLabel: String
+  fun itemsWithoutPrice(count: Int): String
+  val showStorePrices: String
 
   // 5 · Profile
   val profileTitle: String
@@ -565,6 +580,27 @@ object UkStrings : AppStrings {
   override val priceInLeaflet = "Ціна в газетці"
   override val noPromosFound = "У цьому магазині немає акцій на такий продукт"
   override fun promosShownCount(count: Int) = "Акцій на продукти: $count"
+  override fun productsInPromo(count: Int): String {
+    val word = when {
+      count % 10 == 1 && count % 100 != 11 -> "продукт"
+      count % 10 in 2..4 && count % 100 !in 12..14 -> "продукти"
+      else -> "продуктів"
+    }
+    return "$count $word в акції"
+  }
+  override fun promoContentsTitle(count: Int) = "Що входить в акцію · $count"
+  override fun priceFrom(price: String) = "від $price"
+  override val dishesWithThesePromosTitle = "Страви з цими продуктами"
+  override val compareStoresTitle = "Порівняння магазинів"
+  override val compareStoresHint =
+    "Сума орієнтовна: ціни акцій узято з газеток. Де акції немає, стоїть звичайна ціна, однакова для всіх магазинів."
+  override fun cheapestStoreLine(store: String, price: String) = "Найдешевше: $store, ~$price"
+  override val cheapestTag = "Найдешевше"
+  override val aboutTheSameTag = "майже так само"
+  override fun dealsOfTotal(deals: Int, total: Int) = "За акцією: $deals з $total"
+  override val usualPriceLabel = "звичайна ціна"
+  override fun itemsWithoutPrice(count: Int) = "Без ціни, не враховано: $count"
+  override val showStorePrices = "Показати ціни продуктів"
 
   override val profileTitle = "Профіль"
   override val sharedPantryTitle = "Спільна комора"
@@ -1060,6 +1096,27 @@ object PlStrings : AppStrings {
   override val priceInLeaflet = "Cena w gazetce"
   override val noPromosFound = "Brak promocji na ten produkt w tym sklepie"
   override fun promosShownCount(count: Int) = "Promocje na produkty: $count"
+  override fun productsInPromo(count: Int): String {
+    val word = when {
+      count == 1 -> "produkt"
+      count % 10 in 2..4 && count % 100 !in 12..14 -> "produkty"
+      else -> "produktów"
+    }
+    return "$count $word w promocji"
+  }
+  override fun promoContentsTitle(count: Int) = "Co obejmuje promocja · $count"
+  override fun priceFrom(price: String) = "od $price"
+  override val dishesWithThesePromosTitle = "Dania z tymi produktami"
+  override val compareStoresTitle = "Porównanie sklepów"
+  override val compareStoresHint =
+    "Suma orientacyjna: ceny promocji pochodzą z gazetek. Gdzie promocji nie ma, liczymy zwykłą cenę, taką samą dla każdego sklepu."
+  override fun cheapestStoreLine(store: String, price: String) = "Najtaniej: $store, ~$price"
+  override val cheapestTag = "Najtaniej"
+  override val aboutTheSameTag = "prawie tyle samo"
+  override fun dealsOfTotal(deals: Int, total: Int) = "W promocji: $deals z $total"
+  override val usualPriceLabel = "zwykła cena"
+  override fun itemsWithoutPrice(count: Int) = "Bez ceny, nie wliczono: $count"
+  override val showStorePrices = "Pokaż ceny produktów"
 
   override val profileTitle = "Profil"
   override val sharedPantryTitle = "Wspólna spiżarnia"

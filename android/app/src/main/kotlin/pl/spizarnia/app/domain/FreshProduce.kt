@@ -34,11 +34,12 @@ object FreshProduce {
     rx("baton"), rx("cukierk"), rx("bombonier"), rx("czekolad"), rx("[żz]elk"), rx("galaretk"),
     rx("\\bciast"), rx("\\bbabka\\b"), rx("d[żz]em"), rx("konfitur"), rx("\\bwafl"), rx("pralin"), rx("na[łl][ęe]czowsk"), rx("polew"), rx("do mi[ęe]s"), rx("chips"),
     rx("chrupk"), rx("p[łl]atk"), rx("pierog"), rx("krokiet"), rx("\\bpizza\\b"), rx("frytk"),
-    rx("\\bsur[óo]wk[ai]\\b"), rx("\\bsa[łl]atk[ai]\\b"), rx("\\bzupa\\b"), rx("o smaku"),
+    rx("\\bsur[óo]wk[ai]\\b"), rx("\\bsa[łl]atk[ai]\\b"), rx("\\bzupa\\b"), rx("barszcz"), rx("pan pomidor"), rx("o smaku"),
     // dried, spices, sauces, oils
     rx("suszon"), rx("pra[żz]on"), rx("kandyzow"), rx("\\bpestki\\b"), rx("mielon"), rx("granulow"),
     rx("w proszku"), rx("\\bsos\\b"), rx("ketchup"), rx("\\bpasta\\b"), rx("\\bolej\\b"), rx("\\bocet\\b"),
     // household
+    rx("k[ąa]piel"), rx("prysznic"), rx("o zapachu"), rx("[śs]wiec[ae]"),
     rx("p[łl]yn"), rx("[śs]ciereczk"), rx("\\bsod[ay]\\b"), rx("\\bkwas(?:ek|ki)\\b"), rx("myd[łl]"),
     rx("szampon"), rx("balsam"), rx("od[śs]wie[żz]acz"), rx("kapsu[łl]k"), rx("tabletk"), rx("\\bkarma\\b")
   )

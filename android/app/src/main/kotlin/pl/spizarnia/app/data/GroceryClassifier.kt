@@ -224,6 +224,9 @@ object GroceryClassifier {
     return Kind.UNKNOWN
   }
 
+  /** Cosmetics, cleaning products and pet food, whatever food their name mentions ("Żel pod prysznic Kozie mleko"). */
+  fun isNeverGrocery(productName: String): Boolean = nonFoodStrongRx.containsMatchIn(normalize(productName))
+
   /** Leaflets that are clearly not groceries (toys, drugstore, non-food, alcohol catalogues). */
   fun isNonFoodLeaflet(leafletName: String): Boolean =
     nonFoodLeafletRx.containsMatchIn(normalize(leafletName).trim())

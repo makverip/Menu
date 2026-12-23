@@ -692,4 +692,84 @@ class CatalogAndPromoSyncTest {
     assertEquals("lemon", lemons.ingredientId)
     assertEquals("Лимон · Cytryny", lemons.productTitleUk)
   }
+
+  // ── Leaflet boxes ───────────────────────────────────────────────────────────────────────────
+
+  private fun boxRow(id: String, titlePl: String, box: String, ingredientId: String = "", price: Double = 0.0) =
+    blindRow(id, titlePl, ingredientId, "crop-$id", promoPrice = price).copy(boxKey = box)
+
+  @Test
+  fun `the box key is the place on the leaflet page`() {
+    fun offer(page: Int, x: String = "0.12") = kotlinx.serialization.json.Json.parseToJsonElement(
+      """{"leafletId":545214,"pageNumber":$page,"area":{"topLeftCorner":{"x":$x,"y":0.2},"bottomRightCorner":{"x":0.5,"y":0.61}}}"""
+    ) as kotlinx.serialization.json.JsonObject
+    assertEquals(LiveCatalogSync.leafletBoxKey(offer(7)), LiveCatalogSync.leafletBoxKey(offer(7)))
+    assertTrue(LiveCatalogSync.leafletBoxKey(offer(7)) != LiveCatalogSync.leafletBoxKey(offer(8)))
+    assertTrue(LiveCatalogSync.leafletBoxKey(offer(7)) != LiveCatalogSync.leafletBoxKey(offer(7, "0.13")))
+    assertEquals("", LiveCatalogSync.leafletBoxKey(kotlinx.serialization.json.JsonObject(emptyMap())))
+  }
+
+  @Test
+  fun `products of one leaflet box stay separate rows under one key`() {
+    val grouped = LiveCatalogSync.groupUmbrellaPromos(
+      listOf(
+        boxRow("n1", "Orzechy nerkowca Alesto", "1/7/a"),
+        boxRow("m1", "Mleko UHT Pilos", "1/9/a", "milk", 1.99),
+        boxRow("n2", "Pistacje kalifornijskie Alesto", "1/7/a")
+      )
+    )
+    assertEquals(listOf("n1", "n2", "m1"), grouped.map { it.id })
+    assertEquals(listOf("n1", "n1", ""), grouped.map { it.boxKey })
+  }
+
+  @Test
+  fun `unpriced look-alikes printed in two different boxes are two promotions`() {
+    val rows = listOf(
+      boxRow("a", "Orzechy nerkowca Alesto", "1/7/a"),
+      boxRow("b", "Orzechy nerkowca prażone Alesto", "1/8/a")
+    )
+    assertEquals(2, LiveCatalogSync.deduplicateUmbrellaPromos(rows).size)
+    assertEquals(1, LiveCatalogSync.deduplicateUmbrellaPromos(rows.map { it.copy(boxKey = "") }).size)
+  }
+
+  @Test
+  fun `a promotion lists its products once, without the row that names the box`() {
+    val box = listOf(
+      boxRow("h", "Dżemy Łowicz", "k"),
+      boxRow("a", "Dżem truskawkowy Łowicz", "k"),
+      boxRow("b", "Dżem wiśniowy Łowicz", "k"),
+      boxRow("c", "Dżem Łowicz wiśniowy", "k")
+    )
+    assertEquals(listOf("a", "b"), LiveCatalogSync.promotionContents(box).map { it.id })
+    assertEquals("Dżemy Łowicz", LiveCatalogSync.boxCard(box).productTitlePl)
+  }
+
+  @Test
+  fun `a box title keeps the words all its products share`() {
+    val box = listOf("edam", "gouda", "salami").map { boxRow(it, "Ser $it w plastrach XXL Pilos", "k", price = 11.99) }
+    assertEquals("Ser w plastrach XXL Pilos", LiveCatalogSync.boxCard(box).productTitlePl)
+  }
+
+  @Test
+  fun `a search hit on one product of a box shows that product, several hits show the box`() {
+    val box = listOf("edam", "gouda", "salami").map { boxRow(it, "Ser $it w plastrach XXL Pilos", "k", price = 11.99) }
+    assertEquals(listOf("Ser gouda w plastrach XXL Pilos"), LiveCatalogSync.foldBoxes(box.filter { it.id == "gouda" }).map { it.productTitlePl })
+    assertEquals(1, LiveCatalogSync.foldBoxes(box).size)
+  }
+
+  @Test
+  fun `cosmetics that name a food are not linked to it`() {
+    fun served(title: String, ingredientId: String) = requireNotNull(
+      LiveCatalogSync().parseServerPromo(
+        kotlinx.serialization.json.Json.parseToJsonElement(
+          """{"id":"x","storeId":"auchan","ingredientId":"$ingredientId","productTitlePl":"$title","productTitleUk":"$title","promoPrice":3.99}"""
+        ) as kotlinx.serialization.json.JsonObject
+      )
+    ).ingredientId
+    assertEquals("", served("Kula do kąpieli Auchan o zapachu jabłka i cynamonu", "apples"))
+    assertEquals("", served("Żel pod prysznic Kozie mleko Ziaja", "milk"))
+    assertEquals("", served("Barszcz czerwony Pan Pomidor", "tomatoes"))
+    assertEquals("milk", served("Mleko UHT Łaciate 3,2%", "milk"))
+    assertEquals("toilet_paper", served("Papier toaletowy Queen", "toilet_paper"))
+  }
 }

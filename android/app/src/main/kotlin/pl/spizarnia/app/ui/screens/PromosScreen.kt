@@ -48,8 +48,9 @@ fun PromosScreen(
       state.sortedStorePromos
     } else {
       state.sortedStorePromos.filter { entry ->
-        GroceryClassifier.normalize(entry.promo.productTitlePl).contains(q) ||
-          GroceryClassifier.normalize(entry.promo.productTitleUk).contains(q)
+        (entry.variants + entry.promo).any {
+          GroceryClassifier.normalize(it.productTitlePl).contains(q) || GroceryClassifier.normalize(it.productTitleUk).contains(q)
+        }
       }
     }
   }
@@ -184,7 +185,7 @@ fun PromosScreen(
           entry = pair[0],
           isPrimaryAccent = pair[0].promo.id == firstUnaddedPromoId,
           lang = lang,
-          onCardClick = { vm.setPromoForDishes(pair[0].promo) },
+          onCardClick = { vm.setPromoForDishes(pair[0]) },
           onToggleCart = { vm.togglePromoInShopping(pair[0].promo) },
           modifier = Modifier.weight(1f)
         )
@@ -193,7 +194,7 @@ fun PromosScreen(
             entry = pair[1],
             isPrimaryAccent = pair[1].promo.id == firstUnaddedPromoId,
             lang = lang,
-            onCardClick = { vm.setPromoForDishes(pair[1].promo) },
+            onCardClick = { vm.setPromoForDishes(pair[1]) },
             onToggleCart = { vm.togglePromoInShopping(pair[1].promo) },
             modifier = Modifier.weight(1f)
           )
@@ -216,7 +217,7 @@ fun PromosScreen(
   val activePromo = state.promoForDishesSheet
   if (activePromo != null) {
     PromoDishesBottomSheet(
-      promo = activePromo,
+      entry = activePromo,
       state = state,
       vm = vm,
       onDismiss = { vm.setPromoForDishes(null) }
@@ -234,6 +235,7 @@ private fun PromoGridCard(
   modifier: Modifier = Modifier
 ) {
   val promo = entry.promo
+  val isBox = entry.variants.size > 1
   val str = stringsFor(lang)
   val isTransparentPng = promo.imageUrl.endsWith(".png", ignoreCase = true)
   val badge = promo.badgeText(lang)
@@ -291,6 +293,17 @@ private fun PromoGridCard(
         overflow = TextOverflow.Ellipsis
       )
 
+      if (isBox) {
+        Text(
+          text = str.productsInPromo(entry.variants.size),
+          fontFamily = InterFamily,
+          fontSize = 12.sp,
+          fontWeight = FontWeight.SemiBold,
+          color = TextPrimary,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis
+        )
+      }
       if (entry.recipeUsageCount > 0) {
         Text(
           text = str.forYourDishesCount(entry.recipeUsageCount),
@@ -345,7 +358,7 @@ private fun PromoGridCard(
         Column(modifier = Modifier.weight(1f, fill = false)) {
           if (promo.hasPrice) {
             Text(
-              text = KitchenEngine.formatPln(promo.promoPrice),
+              text = entry.fromPrice?.let { str.priceFrom(KitchenEngine.formatPln(it)) } ?: KitchenEngine.formatPln(promo.promoPrice),
               fontFamily = ManropeFamily,
               fontSize = 18.sp,
               fontWeight = FontWeight.ExtraBold,
@@ -407,12 +420,17 @@ private fun PromoGridCard(
             .size(40.dp)
             .clip(RoundedCornerShape(12.dp))
             .background(btnBg)
-            .clickable(onClick = onToggleCart),
+            // Which of the box's products to buy is chosen inside it.
+            .clickable(onClick = if (isBox) onCardClick else onToggleCart),
           contentAlignment = Alignment.Center
         ) {
           Icon(
-            imageVector = if (entry.isInShoppingList) SpizarniaIcons.Check else SpizarniaIcons.Plus,
-            contentDescription = str.toListBtn,
+            imageVector = when {
+              entry.isInShoppingList -> SpizarniaIcons.Check
+              isBox -> SpizarniaIcons.ChevronRight
+              else -> SpizarniaIcons.Plus
+            },
+            contentDescription = if (isBox) str.promoContentsTitle(entry.variants.size) else str.toListBtn,
             tint = iconTint,
             modifier = Modifier.size(20.dp)
           )
@@ -425,23 +443,26 @@ private fun PromoGridCard(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun PromoDishesBottomSheet(
-  promo: StorePromo,
+  entry: PromoWithUsage,
   state: KitchenUiState,
   vm: KitchenViewModel,
   onDismiss: () -> Unit
 ) {
   val lang = state.language
   val str = stringsFor(lang)
-  val canonical = SeedCatalog.ingredients.firstOrNull { it.id == promo.ingredientId }
-  val ingLabel = canonical?.name(lang) ?: promo.productTitle(lang)
+  val promo = entry.promo
+  val isBox = entry.variants.size > 1
+  // Products outside the recipe catalog (blank ingredientId) aren't linked to any dish.
+  val ingredientIds = remember(entry) { entry.variants.mapNotNullTo(LinkedHashSet()) { it.ingredientId.ifBlank { null } } }
+  val canonical = SeedCatalog.ingredients.firstOrNull { it.id == ingredientIds.singleOrNull() }
+  val dishesTitle = if (ingredientIds.size > 1) str.dishesWithThesePromosTitle
+  else str.dishesWithIngredientTitle(canonical?.name(lang) ?: promo.productTitle(lang))
 
-  val matchingEvals = remember(promo.ingredientId, state.evaluations) {
-    // Products outside the recipe catalog (blank ingredientId) aren't linked to any dish.
-    if (promo.ingredientId.isBlank()) return@remember emptyList()
-    state.evaluations.filter { ev ->
-      ev.recipe.ingredients.any { it.ingredientId == promo.ingredientId }
-    }
+  val matchingEvals = remember(ingredientIds, state.evaluations) {
+    if (ingredientIds.isEmpty()) return@remember emptyList()
+    state.evaluations.filter { ev -> ev.recipe.ingredients.any { it.ingredientId in ingredientIds } }
   }
+  val pickedPromoIds = state.shoppingList.filter { !it.isChecked && it.isStoreLocked }.mapNotNullTo(HashSet()) { it.attachedPromoId }
 
   ModalBottomSheet(
     onDismissRequest = onDismiss,
@@ -455,98 +476,190 @@ private fun PromoDishesBottomSheet(
         .padding(horizontal = 20.dp, vertical = 10.dp),
       verticalArrangement = Arrangement.spacedBy(14.dp)
     ) {
-      // The whole leaflet cut-out, big enough to read the mechanic and the small print.
-      if (promo.imageUrl.isNotBlank()) {
-        Box(
-          modifier = Modifier
-            .fillMaxWidth()
-            .height(180.dp)
-            .clip(RoundedCornerShape(18.dp))
-            .background(PureWhite)
-        ) {
-          AsyncNetworkImage(
-            url = promo.imageUrl,
-            contentDescription = promo.productTitle(lang),
-            contentScale = ContentScale.Fit,
-            backgroundColor = PureWhite,
-            modifier = Modifier
-              .fillMaxSize()
-              .padding(10.dp)
+      LazyColumn(
+        modifier = Modifier.weight(1f, fill = false),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+      ) {
+        item(key = "promo_photo") {
+          Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            // The whole leaflet cut-out, big enough to read the mechanic and the small print.
+            if (promo.imageUrl.isNotBlank()) {
+              Box(
+                modifier = Modifier
+                  .fillMaxWidth()
+                  .height(180.dp)
+                  .clip(RoundedCornerShape(18.dp))
+                  .background(PureWhite)
+              ) {
+                AsyncNetworkImage(
+                  url = promo.imageUrl,
+                  contentDescription = promo.productTitle(lang),
+                  contentScale = ContentScale.Fit,
+                  backgroundColor = PureWhite,
+                  modifier = Modifier
+                    .fillMaxSize()
+                    .padding(10.dp)
+                )
+              }
+            }
+
+            val badge = promo.badgeText(lang)
+            if (badge.isNotBlank() || promo.loyaltyCard.isNotBlank() || promo.limitLabel.isNotBlank()) {
+              Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalAlignment = Alignment.CenterVertically
+              ) {
+                PromoBadgeChip(text = badge, isAccent = promo.isMultiBuy)
+                Column(modifier = Modifier.weight(1f)) {
+                  if (promo.loyaltyCard.isNotBlank()) {
+                    Text(
+                      text = promo.loyaltyCard,
+                      fontFamily = InterFamily,
+                      fontSize = 13.sp,
+                      fontWeight = FontWeight.SemiBold,
+                      color = SoftGreenText,
+                      maxLines = 1,
+                      overflow = TextOverflow.Ellipsis
+                    )
+                  }
+                  if (promo.limitLabel.isNotBlank()) {
+                    Text(
+                      text = promo.limitLabel,
+                      fontFamily = InterFamily,
+                      fontSize = 12.sp,
+                      color = TextTertiary,
+                      maxLines = 2,
+                      overflow = TextOverflow.Ellipsis
+                    )
+                  }
+                }
+              }
+            }
+
+            if (isBox) {
+              Text(
+                text = promo.productTitle(lang),
+                style = MaterialTheme.typography.titleLarge,
+                color = TextPrimary
+              )
+              Text(
+                text = str.promoContentsTitle(entry.variants.size),
+                fontFamily = InterFamily,
+                fontSize = 14.sp,
+                fontWeight = FontWeight.SemiBold,
+                color = TextSecondary
+              )
+            }
+          }
+        }
+
+        if (isBox) {
+          items(entry.variants, key = { "variant_${it.id}" }) { variant ->
+            PromoVariantRow(
+              variant = variant,
+              isPicked = variant.id in pickedPromoIds,
+              lang = lang,
+              onToggle = { vm.togglePromoVariant(variant) }
+            )
+          }
+        }
+
+        if (!isBox || matchingEvals.isNotEmpty()) {
+          item(key = "dishes_title") {
+            Text(
+              text = dishesTitle,
+              style = MaterialTheme.typography.titleLarge,
+              color = TextPrimary,
+              modifier = Modifier.padding(top = 6.dp)
+            )
+          }
+        }
+        if (matchingEvals.isEmpty() && !isBox) {
+          item(key = "no_dishes") {
+            Text(
+              text = str.noRecipesFound,
+              style = MaterialTheme.typography.bodyMedium,
+              color = TextSecondary
+            )
+          }
+        }
+        items(matchingEvals, key = { it.recipe.id }) { ev ->
+          CompactRecipeRowCard(
+            eval = ev,
+            lang = lang,
+            onClick = { vm.openRecipe(ev.recipe) }
           )
         }
       }
 
-      val badge = promo.badgeText(lang)
-      if (badge.isNotBlank() || promo.loyaltyCard.isNotBlank() || promo.limitLabel.isNotBlank()) {
-        Row(
-          modifier = Modifier.fillMaxWidth(),
-          horizontalArrangement = Arrangement.spacedBy(8.dp),
-          verticalAlignment = Alignment.CenterVertically
-        ) {
-          PromoBadgeChip(text = badge, isAccent = promo.isMultiBuy)
-          Column(modifier = Modifier.weight(1f)) {
-            if (promo.loyaltyCard.isNotBlank()) {
-              Text(
-                text = promo.loyaltyCard,
-                fontFamily = InterFamily,
-                fontSize = 13.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = SoftGreenText,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-              )
-            }
-            if (promo.limitLabel.isNotBlank()) {
-              Text(
-                text = promo.limitLabel,
-                fontFamily = InterFamily,
-                fontSize = 12.sp,
-                color = TextTertiary,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis
-              )
-            }
-          }
-        }
-      }
-
-      Text(
-        text = str.dishesWithIngredientTitle(ingLabel),
-        style = MaterialTheme.typography.titleLarge,
-        color = TextPrimary
-      )
-
-      if (matchingEvals.isEmpty()) {
-        Text(
-          text = str.noRecipesFound,
-          style = MaterialTheme.typography.bodyMedium,
-          color = TextSecondary
+      // A box has a button for each of its products instead.
+      if (!isBox) {
+        PrimaryGreenButton(
+          text = if (promo.hasPrice) "${str.toListBtn} · ${KitchenEngine.formatPln(promo.promoPrice)}" else str.toListBtn,
+          leadingIcon = SpizarniaIcons.Plus,
+          onClick = {
+            vm.togglePromoInShopping(promo)
+            onDismiss()
+          },
+          modifier = Modifier
+            .fillMaxWidth()
+            .padding(bottom = 12.dp)
         )
-      } else {
-        LazyColumn(
-          modifier = Modifier.heightIn(max = 420.dp),
-          verticalArrangement = Arrangement.spacedBy(10.dp)
-        ) {
-          items(matchingEvals, key = { it.recipe.id }) { ev ->
-            CompactRecipeRowCard(
-              eval = ev,
-              lang = lang,
-              onClick = { vm.openRecipe(ev.recipe) }
-            )
-          }
-        }
       }
+    }
+  }
+}
 
-      PrimaryGreenButton(
-        text = if (promo.hasPrice) "${str.toListBtn} · ${KitchenEngine.formatPln(promo.promoPrice)}" else str.toListBtn,
-        leadingIcon = SpizarniaIcons.Plus,
-        onClick = {
-          vm.togglePromoInShopping(promo)
-          onDismiss()
-        },
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(bottom = 12.dp)
+/** One product of a leaflet box: its name, its price when the leaflet prints one, and a button of its own. */
+@Composable
+private fun PromoVariantRow(
+  variant: StorePromo,
+  isPicked: Boolean,
+  lang: AppLanguage,
+  onToggle: () -> Unit
+) {
+  val str = stringsFor(lang)
+  Row(
+    modifier = Modifier
+      .fillMaxWidth()
+      .clip(RoundedCornerShape(14.dp))
+      .background(BgCard)
+      .clickable(onClick = onToggle)
+      .padding(start = 14.dp, top = 10.dp, end = 10.dp, bottom = 10.dp),
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+      Text(
+        text = variant.productTitle(lang),
+        fontFamily = InterFamily,
+        fontSize = 14.sp,
+        lineHeight = 18.sp,
+        color = TextPrimary,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis
+      )
+      Text(
+        text = if (variant.hasPrice) KitchenEngine.formatPln(variant.promoPrice) else str.priceInLeaflet,
+        fontFamily = InterFamily,
+        fontSize = 12.5.sp,
+        fontWeight = if (variant.hasPrice) FontWeight.Bold else FontWeight.Normal,
+        color = if (variant.hasPrice) TextPrimary else TextTertiary
+      )
+    }
+    Box(
+      modifier = Modifier
+        .size(40.dp)
+        .clip(RoundedCornerShape(12.dp))
+        .background(BgInput),
+      contentAlignment = Alignment.Center
+    ) {
+      Icon(
+        imageVector = if (isPicked) SpizarniaIcons.Check else SpizarniaIcons.Plus,
+        contentDescription = str.toListBtn,
+        tint = if (isPicked) AccentGreen else TextPrimary,
+        modifier = Modifier.size(20.dp)
       )
     }
   }

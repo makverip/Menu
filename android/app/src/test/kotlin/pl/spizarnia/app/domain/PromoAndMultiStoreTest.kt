@@ -378,4 +378,69 @@ class PromoAndMultiStoreTest {
     assertEquals("Nothing printed, nothing claimed", 0.0, plan.totalSplitSavingsPln, 0.001)
     assertTrue(plan.bestSingleStoreCostPln > plan.totalSplitCostPln)
   }
+
+  // ------------------------------------------------------------------ one list, every store
+
+  private fun need(id: String, qty: Double, unit: String): ShoppingItem {
+    val ing = catalog.first { it.id == id }
+    return ShoppingItem(id, id, ing.namePl, ing.nameUk, qty, unit, ing.aisle.id)
+  }
+
+  private fun priced(id: String, store: String, ingredientId: String, qty: Double, unit: String, price: Double) =
+    StorePromo(id, store, ingredientId, id, id, qty, unit, price, price, 0)
+
+  @Test
+  fun `stores are compared on the whole list, the cheapest first`() {
+    val list = listOf(need("milk", 1000.0, "ml"), need("butter", 200.0, "g"))
+    val usual = list.associate { it.ingredientId to catalog.first { c -> c.id == it.ingredientId }.referencePackPricePln }
+    val ranking = KitchenEngine.compareStoresForShoppingList(
+      list, stores,
+      listOf(priced("mleko", "biedronka", "milk", 1000.0, "ml", 2.99), priced("maslo", "lidl", "butter", 200.0, "g", 1.99)),
+      catalog
+    )
+    // One deal each, but butter at 1,99 takes more off the bill than milk at 2,99.
+    assertEquals(listOf("lidl", "biedronka"), ranking.map { it.store.id })
+    assertEquals(usual.getValue("milk") + 1.99, ranking[0].totalPln, 0.001)
+    assertEquals(usual.getValue("butter") + 2.99, ranking[1].totalPln, 0.001)
+    assertEquals(listOf(null, "maslo"), ranking[0].lines.map { it.promo?.id })
+  }
+
+  @Test
+  fun `an offer dearer than the usual price does not make its store dearer`() {
+    val list = listOf(need("eggs", 10.0, "pcs"))
+    val bio = priced("bio", "lidl", "eggs", 10.0, "pcs", 14.99)
+    val lidl = KitchenEngine.compareStoresForShoppingList(list, stores, listOf(bio), catalog).first { it.store.id == "lidl" }
+    assertEquals(0, lidl.promoMatchesCount)
+    assertEquals(catalog.first { it.id == "eggs" }.referencePackPricePln, lidl.totalPln, 0.001)
+    assertNull(KitchenEngine.attachPromoAndPackSize(list[0], listOf(bio), catalog).attachedPromoId)
+    // Picked by hand it is the shopper's own choice and costs what it costs.
+    val picked = list[0].copy(attachedPromoId = "bio", isStoreLocked = true)
+    assertEquals(14.99, KitchenEngine.estimateShoppingBasket(listOf(picked), listOf(bio), catalog).estimatedTotalPln, 0.001)
+  }
+
+  @Test
+  fun `a product with no usual price is left out of every store alike`() {
+    val gadget = ShoppingItem("x", null, "Wafelek", "Вафля", 1.0, "pcs", AisleCategory.SWEETS_SNACKS.id, attachedPromoId = "wafel")
+    val ranking = KitchenEngine.compareStoresForShoppingList(
+      listOf(need("milk", 1000.0, "ml"), gadget), stores, listOf(priced("wafel", "lidl", "", 1.0, "pcs", 2.49)), catalog
+    )
+    assertEquals(1, ranking.map { it.totalPln }.distinct().size)
+    assertTrue(ranking.all { it.lines.size == 1 })
+  }
+
+  @Test
+  fun `the comparison names the same sum as the shopping list`() {
+    val list = listOf(need("milk", 2000.0, "ml"), need("potatoes", 1500.0, "g"), need("eggs", 10.0, "pcs"))
+    val promos = listOf(priced("mleko", "lidl", "milk", 1000.0, "ml", 2.99), priced("ziemniaki", "lidl", "potatoes", 1000.0, "g", 0.99))
+    val lidl = KitchenEngine.compareStoresForShoppingList(list, stores, promos, catalog).first { it.store.id == "lidl" }
+    assertEquals(KitchenEngine.estimateShoppingBasket(list, promos, catalog).estimatedTotalPln, lidl.totalPln, 0.001)
+  }
+
+  @Test
+  fun `produce counted in pieces is billed by its weight, not by the kilo of the offer`() {
+    val onions = listOf(need("onion", 4.0, "pcs"))
+    val offer = priced("cebula", "lidl", "onion", 1000.0, "g", 3.49)
+    // Four onions are about 480 g.
+    assertEquals(1.68, KitchenEngine.estimateShoppingBasket(onions, listOf(offer), catalog).estimatedTotalPln, 0.001)
+  }
 }
