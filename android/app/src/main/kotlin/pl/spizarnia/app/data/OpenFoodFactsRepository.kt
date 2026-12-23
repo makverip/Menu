@@ -11,6 +11,7 @@ import kotlinx.serialization.json.contentOrNull
 import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import pl.spizarnia.app.domain.Lookalikes
 import pl.spizarnia.app.domain.PolishReceiptParser
 import pl.spizarnia.app.domain.ProductSearchEngine
 import pl.spizarnia.app.model.AisleCategory
@@ -133,7 +134,9 @@ class OpenFoodFactsRepository(
             val ingIdDb = c.getString(5)
             val aisleIdDb = c.getString(6).orEmpty()
 
-            val canonical = if (!ingIdDb.isNullOrBlank()) {
+            val canonical = if (Lookalikes.isBabyFood("$namePlRaw $brand")) {
+              null
+            } else if (!ingIdDb.isNullOrBlank()) {
               SeedCatalog.ingredients.firstOrNull { it.id == ingIdDb }
             } else {
               resolveCanonicalFromOffName(namePlRaw)
@@ -317,7 +320,8 @@ class OpenFoodFactsRepository(
     if (name.length < 2) return null
     val brand = str("brands").substringBefore(',').trim()
     val tags = p["categories_tags"]?.jsonArray?.mapNotNull { it.jsonPrimitive.contentOrNull }.orEmpty().toSet()
-    val canonical = categoryMap().ingredientFor(tags)
+    // Formula is filed under "milks" too, and no recipe is cooked from it.
+    val canonical = if (Lookalikes.isBabyFood("$name $brand")) null else categoryMap().ingredientFor(tags)
       ?.let { id -> SeedCatalog.ingredients.firstOrNull { it.id == id } }
       ?: resolveCanonicalFromOffName(name)
     val (qty, unit) = parseOffQuantity(str("quantity"))

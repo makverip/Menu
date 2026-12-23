@@ -252,7 +252,7 @@ object KitchenEngine {
     if (ingredientId.isNullOrBlank()) return emptyList()
     val usable = storePromos.filter {
       it.ingredientId == ingredientId && it.hasTerms && it.isCountable &&
-        !FreshProduce.isLookalike(ingredientId, it.productTitlePl)
+        !Lookalikes.isLookalike(ingredientId, it.productTitlePl)
     }
     if (usable.isEmpty()) return usable
     // A price-less deal is only usable if we can fall back to a reference price for the product.
@@ -993,9 +993,16 @@ object KitchenEngine {
     if (pinnedTo != null && storePromos.isNotEmpty() && storePromos.none { it.storeId == pinnedTo }) {
       return item.copy(buyPackQty = item.neededQty, buyPackUnitCode = item.unitCode)
     }
+    val offer = item.attachedPromoId?.let { pid -> storePromos.firstOrNull { it.id == pid } }
+    // The offer turned out to be another product than the row was taken for (formula, not milk). A
+    // row picked from the leaflet is that very product and follows it; a plain "milk" row lets it go.
+    val isMistaken = offer != null && !item.ingredientId.isNullOrBlank() && offer.ingredientId != item.ingredientId
+    if (isMistaken && item.namePl == offer?.productTitlePl) {
+      return attachPromoAndPackSize(item.copy(ingredientId = offer.ingredientId.ifBlank { null }), storePromos, catalog)
+    }
     // A promo the user picked explicitly stays attached; it may be a product that isn't a recipe ingredient.
-    val attached = item.attachedPromoId?.let { pid -> storePromos.firstOrNull { it.id == pid } }
-      ?.takeUnless { FreshProduce.isLookalike(item.ingredientId, it.productTitlePl) }
+    val attached = offer
+      ?.takeUnless { isMistaken || Lookalikes.isLookalike(item.ingredientId, it.productTitlePl) }
       ?.takeIf { item.isStoreLocked || (it.isCountable && isWorthTaking(item, it, catalog)) }
     // One the app chose gives way to a cheaper one: its small print may have turned up since.
     val better = if (attached != null && item.isStoreLocked) null else dealFor(item, storePromos, catalog)
@@ -1118,8 +1125,9 @@ object KitchenEngine {
   }
 
   /**
-   * Releases offers the list tied to a fresh product they only name ("Napój 3 Cytryny" under
-   * "Cytryna") and ties the row to a real one from the same store, if there is one.
+   * Releases offers the list tied to a product they only name ("Napój 3 Cytryny" under "Cytryna")
+   * and ties the row to a real one from the same store, if there is one. A row that is the lookalike
+   * itself ("Mleko Bebiko 2" added as milk) stays, but no longer counts as that product.
    */
   fun withoutLookalikeOffers(
     shopping: List<ShoppingItem>,
@@ -1128,8 +1136,12 @@ object KitchenEngine {
   ): List<ShoppingItem> {
     val byId = allPromos.associateBy { it.id }
     return shopping.map { item ->
-      val attached = byId[item.attachedPromoId] ?: return@map item
-      if (!FreshProduce.isLookalike(item.ingredientId, attached.productTitlePl)) return@map item
+      val attached = byId[item.attachedPromoId]
+      if (Lookalikes.isLookalike(item.ingredientId, item.namePl) && (attached?.productTitlePl == item.namePl || Lookalikes.isBabyFood(item.namePl))) {
+        return@map item.copy(ingredientId = null)
+      }
+      if (attached == null) return@map item
+      if (!Lookalikes.isLookalike(item.ingredientId, attached.productTitlePl)) return@map item
       attachPromoAndPackSize(item.copy(attachedPromoId = null), allPromos.filter { it.storeId == attached.storeId }, catalog)
     }
   }

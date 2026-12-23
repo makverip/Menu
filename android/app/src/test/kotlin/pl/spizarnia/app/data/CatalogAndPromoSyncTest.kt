@@ -795,8 +795,104 @@ class CatalogAndPromoSyncTest {
     mapOf(
       "Cytryny" to "lemon", "Limonki" to "lime", "Pomarańcze deserowe" to "orange", "Napój Coca-Cola" to "cola_drink",
       "Ketchup łagodny Pudliszki" to "ketchup", "Karkówka wieprzowa bez kości" to "pork_neck", "Makaron spaghetti Barilla" to "pasta",
-      "Pesto Genovese Barilla" to "pesto", "Łosoś atlantycki wędzony" to "salmon_fish", "Awokado" to "avocado"
+      "Pesto Genovese Barilla" to "pesto", "Łosoś atlantycki filet bez skóry" to "salmon_fish", "Awokado" to "avocado"
     ).forEach { (name, id) -> assertEquals(name, id, sync.resolveOffer(name, 9.99).ingredientId) }
+  }
+
+  private fun linked(ingredientId: String, titlePl: String, titleUk: String = titlePl, pack: Double = 1000.0, unit: String = "ml") =
+    sync.parseServerPromo(
+      Json.parseToJsonElement(
+        """{"id":"live_x","storeId":"lidl","ingredientId":"$ingredientId","productTitlePl":"$titlePl",
+          "productTitleUk":"$titleUk","packQty":$pack,"packUnitCode":"$unit","promoPrice":32.99}"""
+      ).jsonObject
+    )!!
+
+  @Test
+  fun `baby formula, porridge and jars are no milk, rice or pasta`() {
+    val baby = listOf(
+      "milk" to "Mleko Bebiko 2", "milk" to "Mleko następne Bio Combiotik 2 po 6 m-cu HiPP",
+      "milk" to "Mleko następne Bebilon Advance 3 po 6 m-cu", "milk" to "Mleko Nan Optipro Plus 2 Nestlé",
+      "milk" to "Mleko modyfikowane NAN Optipro 2 Nestlé", "milk" to "Mleko początkowe Humana 1",
+      "berries" to "Kaszka mleczno-ryżowa malina mniam BoboVita", "rice" to "Kaszka mleczno-ryżowa Nestlé",
+      "pasta" to "Danie dla niemowląt Spaghetti z kurczakiem Gerber", "plum" to "Deserek Śliwki Gerber",
+      "pasta" to "Słoiczek Pasta Bambini spaghetti z pomidorami i mozzarellą HiPP"
+    )
+    for ((servedId, title) in baby) {
+      val promo = linked(servedId, title, "Молоко свіже 1 л · $title")
+      assertEquals(title, "", promo.ingredientId)
+      assertEquals("the title must not call it milk", title, promo.productTitleUk)
+      assertEquals("a box is not a litre: $title", 1.0 to "pcs", promo.packQty to promo.packUnitCode)
+      assertEquals(title, "", sync.resolveOffer(title, 32.99).ingredientId)
+    }
+    for (title in listOf("Mleko UHT Łaciate 2%", "Mleko świeże bez laktozy Mleczna Dolina 2,0%")) {
+      assertEquals(title, "milk", linked("milk", title).ingredientId)
+    }
+    assertEquals("toilet_paper", linked("toilet_paper", "Papier toaletowy nawilżany dla niemowląt", pack = 8.0, unit = "pcs").ingredientId)
+  }
+
+  @Test
+  fun `the app's own rule outweighs the server's link`() {
+    val moved = listOf(
+      Triple("whole_chicken", "Pomysł na... soczysty kurczak z papryką i ziołami Winiary", ""),
+      Triple("whole_chicken", "Danie kurczak po chińsku Goong", ""),
+      Triple("chicken_fillet", "Filet z piersi kaczki bez kości ze skórą Kaufland", ""),
+      Triple("chicken_fillet", "Indyk - filet z piersi XXL Rzeźnik", "turkey_breast_fillet"),
+      Triple("turkey_breast_fillet", "Udo z indyka Kaufland", ""),
+      Triple("sugar", "Cukier wanilinowy Gellwe", "vanilla_sugar"),
+      Triple("baking_powder", "Soda oczyszczona Bakello", "baking_soda"),
+      Triple("tomato_passata", "Koncentrat pomidorowy Dawtona", "tomato_paste"),
+      Triple("milk_chocolate", "Czekolada gorzka 70% Deliss", "dark_chocolate"),
+      Triple("milk_chocolate", "Czekolada biała Allegro", ""),
+      Triple("salmon_fish", "Łosoś norweski wędzony na zimno w plastrach Marinero", "smoked_salmon"),
+      Triple("salmon_fish", "Łosoś pieczony z grzybami Marinero", ""),
+      Triple("walnuts", "Orzechy nerkowca Alesto", "cashews"),
+      Triple("butter", "Masło klarowane Mlekovita", "clarified_butter"),
+      Triple("butter", "Chipsy Wiejskie Ziemniaczki masło z solą Lorenz", "potato_chips_salted"),
+      Triple("butter_biscuits", "Ciastka Delicje Szampańskie o smaku pomarańczowym", ""),
+      Triple("cabbage", "Kapusta czerwona Dino", "red_cabbage"),
+      Triple("spirit_vinegar", "Ocet jabłkowy 6% Culineo", "apple_cider_vinegar"),
+      Triple("twarog", "Puszysty serek twarogowy Almette", "cream_cheese"),
+      Triple("plum", "Śliwki Bakaliowy Targ", "prunes"),
+      Triple("sausage", "Kabanosy Exclusive Tarczyński", "kabanosy_sausage"),
+      Triple("grapefruit_fruit", "Gin Ameris Grapefruit", ""),
+      Triple("juice", "Ser Sokół w plastrach Mlekovita", ""),
+      Triple("salmon_fish", "Polędwiczka łososiowa wiśnią wędzona Sława", ""),
+      Triple("salmon_fish", "Łososie wędzone Nautica i Deluxe", "smoked_salmon"),
+      Triple("potato_chips_salted", "Chipsy z jabłek", ""),
+      Triple("cabbage", "Kapusta zasmażana z grzybami Stąd Takie Dobre!", ""),
+      Triple("tomatoes", "Pomidory cherry gałązka", "cherry_tomatoes"),
+      Triple("pork_neck", "Karkówka ze śliwką Gzella", "")
+    )
+    for ((servedId, title, id) in moved) assertEquals(title, id, linked(servedId, title).ingredientId)
+
+    val kept = listOf(
+      "bread" to "Chleb litewski na zakwasie żytnim Oskroba", "mayo" to "Majonezy Kaufland", "yogurt" to "Skyry Kaufland",
+      "cola_drink" to "Napój gazowany Pepsi", "frozen_fries" to "Frytki karbowane Hortex", "sugar" to "Cukier Królewski",
+      "butter_biscuits" to "Herbatniki Petit Beurre Bonitki", "sausage" to "Kiełbasa śląska extra XXL Morliny",
+      // No rule of the app's own: the server's word is all there is.
+      "herring_fish" to "Śledzie Biedronka", "water" to "Woda mineralna niegazowana Cisowianka"
+    )
+    for ((id, title) in kept) assertEquals(title, id, linked(id, title).ingredientId)
+  }
+
+  @Test
+  fun `an offer moved to another product is named and packed as that product`() {
+    val soda = linked("baking_powder", "Soda oczyszczona Bakello", "Розпушувач · Soda oczyszczona Bakello", 30.0, "g")
+    assertEquals("Харчова сода · Soda oczyszczona Bakello", soda.productTitleUk)
+    assertEquals(80.0 to "g", soda.packQty to soda.packUnitCode)
+    // Where both agree, the server's pack stays: it may come from the leaflet.
+    val milk = linked("milk", "Mleko UHT Łaciate 2%", "Молоко · Mleko UHT", 500.0)
+    assertEquals(500.0 to "ml", milk.packQty to milk.packUnitCode)
+    assertEquals("Молоко · Mleko UHT", milk.productTitleUk)
+  }
+
+  @Test
+  fun `no catalog product is taken for a lookalike of itself`() {
+    for (c in SeedCatalog.ingredients) {
+      assertFalse(c.id, pl.spizarnia.app.domain.Lookalikes.isBabyFood(c.namePl))
+    }
+    assertFalse(pl.spizarnia.app.domain.Lookalikes.isBabyFood("Kaszka manna błyskawiczna"))
+    assertFalse(pl.spizarnia.app.domain.Lookalikes.isBabyFood("Chleb nan z czosnkiem"))
   }
 
   @Test

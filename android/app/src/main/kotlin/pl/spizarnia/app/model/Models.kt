@@ -623,7 +623,10 @@ data class StoreBasketSummary(
   /** Every compared product: this store's leaflet price, or the usual price where it has no deal. */
   val totalPln: Double = 0.0,
   val lines: List<StoreBasketLine> = emptyList()
-)
+) {
+  /** Whether a compared product is cheaper here thanks to a leaflet; without one the stores are equal. */
+  val hasComparedDeal: Boolean get() = lines.any { it.isDealPrice }
+}
 
 /** One product of the list in one store. [promo] is null when only the usual price is known. */
 data class StoreBasketLine(

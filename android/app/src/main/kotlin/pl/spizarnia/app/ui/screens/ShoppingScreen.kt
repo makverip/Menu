@@ -313,7 +313,7 @@ fun ShoppingScreen(
           }
 
           val cheapest = state.storeBasketSummaries.firstOrNull()
-          if (!state.isMultiStoreSplitEnabled && cheapest != null && state.storeBasketSummaries.any { it.promoMatchesCount > 0 }) {
+          if (!state.isMultiStoreSplitEnabled && cheapest != null && state.storeBasketSummaries.any { it.hasComparedDeal }) {
             Row(
               modifier = Modifier
                 .fillMaxWidth()
@@ -1546,7 +1546,7 @@ fun StoreSelectorBottomSheet(
   unreadDeals: Int = 0
 ) {
   val str = stringsFor(lang)
-  val isComparison = summaries.any { it.promoMatchesCount > 0 && it.lines.isNotEmpty() }
+  val isComparison = summaries.any { it.hasComparedDeal }
   val ordered = if (isComparison) summaries.map { it.store } else stores
   val cheapestTotal = summaries.minOfOrNull { it.totalPln } ?: 0.0
   var openedStoreId by rememberSaveable { mutableStateOf<String?>(null) }

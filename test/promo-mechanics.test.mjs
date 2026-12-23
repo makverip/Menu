@@ -207,3 +207,41 @@ test('withProvenDiscount: a cached promo that cannot say where its discount came
   assert.equal(multi.freeQty, 2);
   assert.equal(multi.promoBadgePl, '2+2 GRATIS');
 });
+
+test('baby formula, porridge, jars and seasoning mixes are no recipe ingredient', () => {
+  for (const name of [
+    'Mleko Bebiko 2', 'Mleko następne Bio Combiotik 2 po 6 m-cu HiPP', 'Mleko następne Bebilon Advance 3 po 6 m-cu',
+    'Mleko Nan Optipro Plus 2 Nestlé', 'Kaszka mleczno-ryżowa malina mniam BoboVita',
+    'Danie dla niemowląt Spaghetti z kurczakiem Gerber', 'Pomysł na... soczysty kurczak z papryką i ziołami Winiary', 'Double Wrap Sakura pieczony łosoś i awokado Sushi Sakura',
+  ]) assert.equal(id(name), null, name);
+  assert.equal(id('Mleko UHT Łaciate 2%'), 'milk');
+  assert.equal(id('Papier toaletowy nawilżany dla niemowląt'), 'toilet_paper');
+});
+
+test('an offer goes to the product it is, not to the one it is named after', () => {
+  const expected = {
+    'Filet z piersi kaczki bez kości ze skórą Kaufland': null,
+    'Indyk - filet z piersi XXL Rzeźnik': 'turkey_breast_fillet',
+    'Udo z indyka Kaufland': null,
+    'Danie kurczak po chińsku Goong': null,
+    'Cukier wanilinowy Gellwe': 'vanilla_sugar',
+    'Soda oczyszczona Bakello': 'baking_soda',
+    'Koncentrat pomidorowy Dawtona': 'tomato_paste',
+    'Czekolada gorzka 70% Deliss': 'dark_chocolate',
+    'Czekolada biała Allegro': null,
+    'Łosoś norweski wędzony na zimno w plastrach Marinero': 'smoked_salmon',
+    'Łosoś atlantycki filet bez skóry Deluxe': 'salmon_fish',
+    'Orzechy nerkowca Alesto': 'cashews',
+    'Ciastka Delicje Szampańskie o smaku pomarańczowym': null,
+    'Herbatniki Petit Beurre Bonitki': 'butter_biscuits',
+    'Puszysty serek twarogowy Almette': 'cream_cheese',
+    'Gin Ameris Grapefruit': null,
+    'Polędwiczka łososiowa wiśnią wędzona Sława': null,
+    'Łososie wędzone Nautica i Deluxe': 'smoked_salmon',
+    'Chipsy z jabłek': null,
+    'Kapusta z grzybami Taurus': null,
+    'Pomidory cherry gałązka': 'cherry_tomatoes',
+    'Pomidory śliwkowe': 'tomatoes',
+  };
+  for (const [name, ingredient] of Object.entries(expected)) assert.equal(id(name), ingredient, name);
+});

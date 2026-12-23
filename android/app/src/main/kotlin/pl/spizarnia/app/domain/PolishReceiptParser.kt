@@ -556,6 +556,7 @@ object PolishReceiptParser {
 
   private fun isReadyToEatKey(normKey: String): Boolean {
     if (normKey.isBlank()) return false
+    if (Lookalikes.isBabyFood(normKey)) return true
     if (toGoRx.containsMatchIn(normKey)) return true
     val product = normKey.split(purposeSplitRx, limit = 2).first()
     return sweetBakeryRx.containsMatchIn(product) ||
