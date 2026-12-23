@@ -28,9 +28,12 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
 
 /// The whole interface is the Compose code shared with the Android app.
 struct ComposeRoot: UIViewControllerRepresentable {
-  func makeUIViewController(context: Context) -> UIViewController {
+  // Spelled out, because the Kotlin code has a `Context` of its own.
+  typealias Place = UIViewControllerRepresentableContext<ComposeRoot>
+
+  func makeUIViewController(context: Place) -> UIViewController {
     MainViewControllerKt.MainViewController()
   }
 
-  func updateUIViewController(_ controller: UIViewController, context: Context) {}
+  func updateUIViewController(_ controller: UIViewController, context: Place) {}
 }
