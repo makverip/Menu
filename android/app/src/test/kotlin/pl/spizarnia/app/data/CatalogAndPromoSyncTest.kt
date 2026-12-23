@@ -772,4 +772,10 @@ class CatalogAndPromoSyncTest {
     assertEquals("milk", served("Mleko UHT Łaciate 3,2%", "milk"))
     assertEquals("toilet_paper", served("Papier toaletowy Queen", "toilet_paper"))
   }
+
+  @Test
+  fun `a long leaflet title is cut between words`() {
+    assertEquals("Oliwa z oliwek z pierwszego", LiveCatalogSync.shortTitle("Oliwa z oliwek z pierwszego tłoczenia Gallo Classico"))
+    assertEquals("Masło ekstra", LiveCatalogSync.shortTitle("Masło ekstra"))
+  }
 }

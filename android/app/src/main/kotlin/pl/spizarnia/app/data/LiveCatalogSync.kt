@@ -751,7 +751,7 @@ class LiveCatalogSync {
       // Offers that don't map to a recipe ingredient are still shown; they just aren't linked to dishes.
       ingredientId = rule?.ingredientId.orEmpty(),
       productTitlePl = fullPl.take(80),
-      productTitleUk = if (rule != null) "${rule.ukPrefix} · ${offer.name.take(36)}" else fullPl.take(80),
+      productTitleUk = if (rule != null) "${rule.ukPrefix} · ${shortTitle(offer.name)}" else fullPl.take(80),
       packQty = resolved.packQty,
       packUnitCode = resolved.unitCode,
       promoPrice = promoPrice,
@@ -1016,6 +1016,13 @@ class LiveCatalogSync {
     }
 
     private val spacesRx = Regex("\\s+")
+    /** Cut between words: "Oliwa z oliwek z pierwszego", not "… z pierwszego tłoczeni". */
+    internal fun shortTitle(name: String, max: Int = 36): String {
+      if (name.length <= max) return name
+      val cut = name.take(max + 1).substringBeforeLast(' ', "")
+      return cut.ifBlank { name.take(max) }.trimEnd(' ', ',', '-', '–', '(')
+    }
+
     private val titleSplitRx = Regex("[^a-z0-9%]+")
     private val pluralSuffixRx = Regex("^(?:e|y|i|a|ie)$")
 

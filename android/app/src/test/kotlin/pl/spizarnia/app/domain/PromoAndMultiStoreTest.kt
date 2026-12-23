@@ -443,4 +443,17 @@ class PromoAndMultiStoreTest {
     // Four onions are about 480 g.
     assertEquals(1.68, KitchenEngine.estimateShoppingBasket(onions, listOf(offer), catalog).estimatedTotalPln, 0.001)
   }
+
+  @Test
+  fun `the amount to buy is the one the price is for`() {
+    val perKilo = priced("ziemniaki", "lidl", "potatoes", 1000.0, "g", 0.99)
+    val loose = KitchenEngine.attachPromoAndPackSize(need("potatoes", 1500.0, "g"), listOf(perKilo), catalog)
+    assertEquals(1500.0, loose.buyPackQty, 0.001)
+    val onions = KitchenEngine.attachPromoAndPackSize(need("onion", 4.0, "pcs"), listOf(priced("cebula", "lidl", "onion", 1000.0, "g", 3.49)), catalog)
+    assertEquals(480.0, onions.buyPackQty, 0.001)
+    assertEquals("g", onions.buyPackUnitCode)
+    // Milk comes in cartons, so a litre and a half is still two of them.
+    val milk = KitchenEngine.attachPromoAndPackSize(need("milk", 1500.0, "ml"), listOf(priced("mleko", "lidl", "milk", 1000.0, "ml", 2.99)), catalog)
+    assertEquals(2000.0, milk.buyPackQty, 0.001)
+  }
 }

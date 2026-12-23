@@ -2866,11 +2866,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
           if (item.id != itemId) return@map item
           val rounded = KitchenEngine.roundQty(qty)
           val promo = item.attachedPromoId?.let { pid -> s.promos.firstOrNull { it.id == pid } }
-          val packs = promo?.let { KitchenEngine.packsNeededForMissing(rounded, unit, it) } ?: 1
-          item.copy(
-            neededQty = rounded,
-            unitCode = unit.id,
-            buyPackQty = if (promo != null) KitchenEngine.roundQty(promo.packQty * packs) else rounded,
+          val changed = item.copy(neededQty = rounded, unitCode = unit.id)
+          changed.copy(
+            buyPackQty = if (promo != null) KitchenEngine.buyQtyUnder(changed, promo, SeedCatalog.ingredients) else rounded,
             buyPackUnitCode = if (promo != null) promo.packUnitCode else unit.id,
             updatedAt = System.currentTimeMillis()
           )

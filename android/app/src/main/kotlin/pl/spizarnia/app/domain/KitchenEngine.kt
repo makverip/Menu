@@ -524,6 +524,15 @@ object KitchenEngine {
     promo: StorePromo,
     catalog: List<CanonicalIngredient>
   ): Double? {
+    val needBase = weighedGrams(item, promo, catalog) ?: return null
+    // Rounded half-up at the till: 1,5 kg × 9,99 zł/kg is 14,985 zł, which the shop charges as 14,99 zł.
+    // The epsilon absorbs the binary representation of 9,99, which lands just under 14,985.
+    val exact = needBase / promo.packQty * promo.promoPrice
+    return kotlin.math.round(exact * 100.0 + 1e-6) / 100.0
+  }
+
+  /** How many grams of a loose product [item] takes off the scales, or null when it is sold by the pack. */
+  private fun weighedGrams(item: ShoppingItem, promo: StorePromo, catalog: List<CanonicalIngredient>): Double? {
     if (promo.mechanicType != PromoMechanicType.SINGLE_DISCOUNT || !promo.hasPrice) return null
     if (promo.packUnit != UnitCode.GRAM) return null
     if (promo.packQty != 1000.0 && promo.packQty != 100.0) return null
@@ -535,12 +544,15 @@ object KitchenEngine {
         toBaseUnit(item.neededQty, item.unit) * (produceGramsPerPiece[item.ingredientId ?: return null] ?: return null)
       else -> return null
     }
-    if (needBase <= 0.0) return null
-    // Rounded half-up at the till: 1,5 kg × 9,99 zł/kg is 14,985 zł, which the shop charges as 14,99 zł.
-    // The epsilon absorbs the binary representation of 9,99, which lands just under 14,985.
-    val exact = needBase / promo.packQty * promo.promoPrice
-    return kotlin.math.round(exact * 100.0 + 1e-6) / 100.0
+    return needBase.takeIf { it > 0.0 }
   }
+
+  /** How much of [promo] to buy for [item], in the promo's unit: the very amount its price is worked out for. */
+  fun buyQtyUnder(item: ShoppingItem, promo: StorePromo, catalog: List<CanonicalIngredient>): Double =
+    roundQty(
+      weighedGrams(item, promo, catalog)
+        ?: (promo.packQty * packsNeededForMissing(item.neededQty, item.unit, promo))
+    )
 
   /** Catalog price of the packs this item needs, with no promo involved. */
   private fun shelfPrice(item: ShoppingItem, catalog: List<CanonicalIngredient>): Double {
@@ -897,10 +909,9 @@ object KitchenEngine {
       ?.takeIf { item.isStoreLocked || isWorthTaking(item, it, catalog) }
       ?: dealFor(item, storePromos, catalog)?.promo
     if (promo != null) {
-      val packs = packsNeededForMissing(item.neededQty, item.unit, promo)
       return item.copy(
         attachedPromoId = promo.id,
-        buyPackQty = roundQty(promo.packQty * packs),
+        buyPackQty = buyQtyUnder(item, promo, catalog),
         buyPackUnitCode = promo.packUnitCode
       )
     }
