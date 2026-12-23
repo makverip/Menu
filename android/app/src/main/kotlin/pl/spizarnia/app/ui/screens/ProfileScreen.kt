@@ -23,8 +23,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.LinkAnnotation
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextLinkStyles
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -343,10 +348,22 @@ fun ProfileScreen(
         )
       }
 
-      // 6. Data sources: the attribution required by the data licences (ODbL, CC BY-SA)
+      // 6. Data sources: the attribution required by the data licences (ODbL, CC BY-SA), with links to them
       AppCard(spacing = 8.dp) {
         Text(text = str.openDataLicensesRow, style = MaterialTheme.typography.titleMedium, color = TextPrimary)
-        Text(text = str.openDataLicensesBody, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+        val licenseBody = str.openDataLicensesBody
+        val linkedBody = remember(licenseBody) {
+          val linkStyle = TextLinkStyles(
+            style = SpanStyle(color = AccentGreen, textDecoration = TextDecoration.Underline)
+          )
+          buildAnnotatedString {
+            append(licenseBody)
+            for (span in DataSourceLinks.spans(licenseBody)) {
+              addLink(LinkAnnotation.Url(span.url, linkStyle), span.start, span.end)
+            }
+          }
+        }
+        Text(text = linkedBody, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
         TextLinkButton(
           text = str.privacyLink,
           onClick = { runCatching { uriHandler.openUri(PRIVACY_POLICY_URL) } }
