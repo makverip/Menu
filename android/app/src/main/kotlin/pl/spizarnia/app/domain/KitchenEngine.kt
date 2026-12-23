@@ -3,6 +3,7 @@ package pl.spizarnia.app.domain
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
 import java.util.UUID
+import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -1231,6 +1232,26 @@ object KitchenEngine {
       if (attached == null) return@map item
       if (!Lookalikes.isLookalike(item.ingredientId, attached.productTitlePl)) return@map item
       attachPromoAndPackSize(item.copy(attachedPromoId = null), allPromos.filter { it.storeId == attached.storeId }, catalog)
+    }
+  }
+
+  /**
+   * A row picked from the leaflet is so many packs of that very offer, and stays so many when the pack
+   * turns out to be of another size: one box of tomatoes taken for a kilo is one box of 500 g, not two.
+   */
+  fun inNewPacks(shopping: List<ShoppingItem>, before: List<StorePromo>, after: List<StorePromo>): List<ShoppingItem> {
+    val old = before.associateBy { it.id }
+    val new = after.associateBy { it.id }
+    return shopping.map { item ->
+      val was = old[item.attachedPromoId] ?: return@map item
+      val now = new[item.attachedPromoId] ?: return@map item
+      if (item.namePl != now.productTitlePl || was.packQty <= 0.0 || now.packQty <= 0.0) return@map item
+      if (was.packQty == now.packQty && was.packUnitCode == now.packUnitCode) return@map item
+      if (!areUnitsCompatible(item.unit, was.packUnit)) return@map item
+      val packs = toBaseUnit(item.neededQty, item.unit) / toBaseUnit(was.packQty, was.packUnit)
+      val whole = packs.roundToInt()
+      if (whole < 1 || abs(packs - whole) > 0.01) return@map item
+      item.copy(neededQty = roundQty(now.packQty * whole), unitCode = now.packUnitCode)
     }
   }
 

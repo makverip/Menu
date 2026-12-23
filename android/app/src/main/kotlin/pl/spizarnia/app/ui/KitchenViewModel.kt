@@ -701,7 +701,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     val promos = LeafletReadings.applyAll(promoFeed, boxReadings, s.storesWithoutCard)
     return s.copy(
       promos = promos,
-      shoppingList = KitchenEngine.rebindShoppingPromos(s.shoppingList, promos, s.selectedStoreId, SeedCatalog.ingredients)
+      shoppingList = KitchenEngine.rebindShoppingPromos(
+        KitchenEngine.inNewPacks(s.shoppingList, s.promos, promos), promos, s.selectedStoreId, SeedCatalog.ingredients
+      )
     )
   }
 

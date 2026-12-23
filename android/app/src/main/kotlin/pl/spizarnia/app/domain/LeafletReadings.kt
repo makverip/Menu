@@ -3,9 +3,13 @@ package pl.spizarnia.app.domain
 import kotlin.math.abs
 import kotlin.math.roundToInt
 import pl.spizarnia.app.data.GroceryClassifier
+import pl.spizarnia.app.data.SeedCatalog
+import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.BoxReadingStatus
 import pl.spizarnia.app.model.PromoMechanicType
 import pl.spizarnia.app.model.StorePromo
+import pl.spizarnia.app.model.UnitCode
+import pl.spizarnia.app.model.UnitGroup
 
 /** Puts what the phone read in the leaflet boxes ([LeafletBoxParser]) into the offers of the feed. */
 object LeafletReadings {
@@ -81,10 +85,42 @@ object LeafletReadings {
     )
   }
 
-  /** The pack the box's own unit price proves, unless the title states one: "Szynka 1,99" is for 100 g. */
+  private val soldInRolls = setOf("toilet_paper", "paper_towels")
+  private const val MAX_ROLLS = 50.0
+
+  /**
+   * The pack the box prints, unless the title states one: "Szynka 1,99" is for 100 g, "Pomidory 8,99"
+   * for 500 g. The feed knows only what such a product usually comes in.
+   */
   private fun withPack(promo: StorePromo, reading: LeafletBoxReading): StorePromo {
     if (reading.packQty <= 0.0 || GroceryClassifier.parsePackSize(promo.productTitlePl) != null) return promo
-    if (promo.packUnitCode == reading.packUnitCode && abs(promo.packQty - reading.packQty) < 1.0) return promo
-    return promo.copy(packQty = reading.packQty, packUnitCode = reading.packUnitCode)
+    // "60 szt." of moist wipes are no 60 rolls, and "1 kg" on a paper towel is what it soaks up.
+    val inRolls = reading.packUnitCode == LeafletBoxParser.ROLLS ||
+      reading.packUnitCode == UnitCode.PCS.id && reading.packQty <= MAX_ROLLS && !promo.productTitlePl.contains("nawil", ignoreCase = true)
+    if (promo.ingredientId in soldInRolls && !inRolls) return promo
+    if (promo.ingredientId !in soldInRolls && reading.packUnitCode == LeafletBoxParser.ROLLS) return promo
+    val own = promo.packUnit.group
+    val counted = own == UnitGroup.COUNT
+    val aisle = SeedCatalog.ingredient(promo.ingredientId)?.aisle
+    val unit = when (reading.packUnitCode) {
+      LeafletBoxParser.ROLLS -> UnitCode.PCS.id
+      // Nine eggs instead of ten, three kiwis instead of one; a box of 50 capsules is counted as one box.
+      UnitCode.PCS.id -> UnitCode.PCS.id.takeIf { counted && (promo.packQty > 1.0 || aisle != AisleCategory.HOUSEHOLD) }
+      // Three croissants of 60 g are three times the price: what is sold by the piece stays so, but for
+      // fruit priced by the kilo.
+      else -> when (own) {
+        UnitGroup.MASS -> UnitCode.GRAM.id
+        UnitGroup.VOLUME -> UnitCode.MILLILITER.id
+        UnitGroup.PACK -> null
+        UnitGroup.COUNT -> UnitCode.GRAM.id.takeIf { isPerWeight(reading) && aisle == AisleCategory.VEG_FRUIT }
+      }
+    } ?: return promo
+    if (promo.packUnitCode == unit && abs(promo.packQty - reading.packQty) < 1.0) return promo
+    // Mayonnaise and cream are sold by the gram and by the millilitre: near enough the same, and the
+    // recipes count in the product's own unit.
+    return promo.copy(packQty = reading.packQty, packUnitCode = unit)
   }
+
+  private fun isPerWeight(reading: LeafletBoxReading) =
+    reading.packUnitCode == UnitCode.GRAM.id && (reading.packQty == 1000.0 || reading.packQty == 100.0)
 }

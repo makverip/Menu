@@ -65,6 +65,42 @@ class LeafletBoxParserTest {
     assertEquals("", wrong.joinToString("\n"))
   }
 
+  @Test
+  fun `the pack is the one the box prints`() {
+    val text = checkNotNull(javaClass.classLoader!!.getResource("leaflet-packs.json")).readText()
+    val packs = Json.parseToJsonElement(text).jsonArray.map { it.jsonObject }
+    assertEquals(121, packs.size)
+    val wrong = packs.mapNotNull { o ->
+      val lines = o["lines"]!!.jsonArray.map { l ->
+        val a = l.jsonArray
+        OcrLine(a[0].jsonPrimitive.content, a[1].jsonPrimitive.int, a[2].jsonPrimitive.int, a[3].jsonPrimitive.int, a[4].jsonPrimitive.int)
+      }
+      val r = LeafletBoxParser.read(lines, o["price"]!!.jsonPrimitive.double, o["store"]!!.jsonPrimitive.content)
+      val expected = o["pack"]!!.jsonPrimitive.double to o["unit"]!!.jsonPrimitive.content
+      if (r.packQty to r.packUnitCode == expected) null else "${o["title"]}: expected $expected, read ${r.packQty} ${r.packUnitCode}"
+    }
+    assertEquals("", wrong.joinToString("\n"))
+  }
+
+  @Test
+  fun `two sizes on a photo leave the pack open`() {
+    val box = arrayOf("Masło Ekstra z Polskiej", "Mleczarni, 200 g", "Masło ekstra Polmlek, 250 g", "SUPERCENA", "199", "Limit dzienny 3 kg na kartę MB.")
+    assertEquals(0.0, LeafletBoxParser.read(lines(*box), 1.99, "biedronka").packQty, 0.0)
+    // Nor do two looks at one photo that read its size differently.
+    val looks = listOf(lines("Masło ekstra, 200 g", "SUPERCENA", "1,99"), lines("Masło ekstra, 290 g", "SUPERCENA", "1,99"))
+    assertEquals(0.0, LeafletBoxParser.readAll(looks, 1.99, "biedronka").packQty, 0.0)
+  }
+
+  @Test
+  fun `a unit price or a limit is no pack`() {
+    fun pack(vararg text: String) = LeafletBoxParser.read(lines(*text), 4.99, "biedronka").let { it.packQty to it.packUnitCode }
+    assertEquals(0.0 to "", pack("Ogórki", "SUPERCENA", "4,99", "Limit: 5 kg na kupon", "1 kg = 6,99", "12,02kg"))
+    assertEquals(1000.0 to "g", pack("Pomidory", "SUPERCENA", "4,99", "/kg", "0,50 zł/100 g"))
+    assertEquals(100.0 to "g", pack("Szynka wiejska", "SUPERCENA", "4,99", "Cena za 100 g przed obniżką", "6,49"))
+    assertEquals(900.0 to "g", pack("Frytki", "Aviko, 750 g +150 g", "SUPERCENA", "4,99"))
+    assertEquals(1000.0 to "g", pack("Łosoś", "SUPERCENA", "4,99 zł/kg", "porcja ok. 300 g"))
+  }
+
   private fun lines(vararg text: String) = text.mapIndexed { i, t -> OcrLine(t, 10, 10 + i * 30, 200, 34 + i * 30) }
 
   @Test
@@ -195,7 +231,7 @@ class LeafletBoxParserTest {
   @Test
   fun `a price Blix checked in the shop has no conditions`() {
     val r = LeafletBoxParser.read(lines("PRZEGLAD", "CEN", "Kupione za:", "blix", "Cebula", "2kg"), 7.99, "biedronka")
-    assertEquals(LeafletBoxReading(BoxReadingStatus.READ), r)
+    assertEquals(LeafletBoxReading(BoxReadingStatus.READ, packQty = 2000.0, packUnitCode = "g"), r)
   }
 
   @Test

@@ -137,6 +137,54 @@ class LeafletReadingsTest {
     assertEquals(5.97 + 3 * 5.99, price(1200.0, deal).first, 0.001)
   }
 
+  private fun read(qty: Double, unit: String) = LeafletBoxReading(BoxReadingStatus.READ, packQty = qty, packUnitCode = unit)
+
+  @Test
+  fun `tomatoes for 8,99 a 500 g pack cost 8,99, not half of it`() {
+    val feed = offer("tomatoes", 8.99, ingredient = "tomatoes", pack = 1000.0).copy(productTitlePl = "Pomidory śliwkowe", productTitleUk = "Помідори")
+    fun price(promo: StorePromo, grams: Double) = KitchenEngine.estimateShoppingItemPrice(
+      ShoppingItem(id = "t", ingredientId = "tomatoes", namePl = "Pomidor", nameUk = "Помідор", neededQty = grams, unitCode = UnitCode.GRAM.id, aisleId = AisleCategory.VEG_FRUIT.id, attachedPromoId = promo.id, isStoreLocked = true),
+      listOf(promo), SeedCatalog.ingredients
+    ).first
+    val pack = LeafletReadings.apply(feed, read(500.0, "g"))
+    assertEquals(8.99, price(pack, 500.0), 0.001)
+    assertEquals("Two packs for 700 g", 17.98, price(pack, 700.0), 0.001)
+    // By the kilo, half a kilo is half the price.
+    assertEquals(4.50, price(LeafletReadings.apply(feed, read(1000.0, "g")), 500.0), 0.001)
+  }
+
+  @Test
+  fun `a box picked from the leaflet stays one box when its size is read`() {
+    val before = offer("tomatoes", 8.99, ingredient = "tomatoes", pack = 1000.0).copy(productTitlePl = "Pomidory śliwkowe")
+    val after = LeafletReadings.apply(before, read(500.0, "g"))
+    fun row(name: String, grams: Double) = ShoppingItem(
+      id = "t", ingredientId = "tomatoes", namePl = name, nameUk = "Помідор", neededQty = grams, unitCode = UnitCode.GRAM.id,
+      aisleId = AisleCategory.VEG_FRUIT.id, attachedPromoId = before.id, isStoreLocked = true
+    )
+    fun needed(row: ShoppingItem) = KitchenEngine.inNewPacks(listOf(row), listOf(before), listOf(after)).single().neededQty
+    assertEquals(500.0, needed(row("Pomidory śliwkowe", 1000.0)), 0.0)
+    assertEquals(1000.0, needed(row("Pomidory śliwkowe", 2000.0)), 0.0)
+    assertEquals("A weight somebody typed", 700.0, needed(row("Pomidory śliwkowe", 700.0)), 0.0)
+    assertEquals("What a recipe needs", 1000.0, needed(row("Pomidor", 1000.0)), 0.0)
+  }
+
+  @Test
+  fun `a pack is put in the product's own unit`() {
+    fun apply(ingredient: String, qty: Double, unit: UnitCode, reading: LeafletBoxReading, title: String = "Produkt") =
+      LeafletReadings.apply(offer("x", 9.99, ingredient = ingredient, pack = qty).copy(productTitlePl = title, packUnitCode = unit.id), reading)
+        .let { it.packQty to it.packUnitCode }
+    assertEquals(9.0 to "pcs", apply("eggs", 10.0, UnitCode.PCS, read(9.0, "pcs")))
+    assertEquals(3.0 to "pcs", apply("kiwi", 1.0, UnitCode.PCS, read(3.0, "pcs")))
+    assertEquals("A box of capsules is one box", 1.0 to "pcs", apply("laundry_capsules", 1.0, UnitCode.PCS, read(50.0, "pcs")))
+    assertEquals(16.0 to "pcs", apply("toilet_paper", 8.0, UnitCode.PCS, read(16.0, LeafletBoxParser.ROLLS)))
+    assertEquals(8.0 to "pcs", apply("toilet_paper", 8.0, UnitCode.PCS, read(48.0, "pcs"), "Papier toaletowy nawilżany"))
+    assertEquals(2.0 to "pcs", apply("paper_towels", 2.0, UnitCode.PCS, read(1000.0, "g")))
+    assertEquals("Three croissants are three prices", 1.0 to "pcs", apply("croissant", 1.0, UnitCode.PCS, read(60.0, "g")))
+    assertEquals(1000.0 to "g", apply("mango_fruit", 1.0, UnitCode.PCS, read(1000.0, "g")))
+    assertEquals(700.0 to "g", apply("mayo", 400.0, UnitCode.GRAM, read(700.0, "ml")))
+    assertEquals(1.0 to "pack", apply("tea", 1.0, UnitCode.PACK, read(100.0, "g")))
+  }
+
   @Test
   fun `a pack the unit price proves replaces a guessed one, not one the title states`() {
     val reading = LeafletBoxReading(BoxReadingStatus.READ, packQty = 100.0, packUnitCode = "g")

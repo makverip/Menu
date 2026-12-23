@@ -40,8 +40,9 @@ data class LeafletBoxReading(
   val needsCard: Boolean = false,
   /** Packs a day the deal is limited to; 0 when no limit is printed. */
   val limitPacks: Int = 0,
-  /** The pack the price is for, when the printed unit price proves it; 0 otherwise. */
+  /** The pack the price is for: the one the printed unit price proves, else the only one printed; 0 when unknown. */
   val packQty: Double = 0.0,
+  /** "g", "ml", "pcs", or [LeafletBoxParser.ROLLS] for paper. */
   val packUnitCode: String = ""
 )
 
@@ -65,7 +66,10 @@ data class LeafletBoxReading(
 object LeafletBoxParser {
 
   /** Bumped whenever the rules change, so stored readings are made again. */
-  const val VERSION = 1
+  const val VERSION = 2
+
+  /** The [LeafletBoxReading.packUnitCode] of "8 rolek": pieces, but only of a product sold in rolls. */
+  const val ROLLS = "rolls"
 
   private const val MIN_LINES_TO_TRUST = 6
 
@@ -195,23 +199,65 @@ object LeafletBoxParser {
   /** "4 x 1 l": the bottles of a multipack, sold together. */
   private val timesSizeRx = Regex("(?<![0-9,.])([2-9]|1[0-9]|2[0-4]) ?x ?([0-9]{1,4}(?:[,.][0-9]{1,2})?) ?(kg|g|ml|l)(?![a-z0-9=])")
 
+  /** Sizes that are not the pack's: limits, the weight without brine, "każdy kolejny kilogram", a unit price. */
+  private val notPackRx = Regex("limit|odsacz|kupon|paragon|konto|\\bkart|zl ?/|kazdy|kolejn")
+  private val otherPriceRx = Regex("promocj|przed ?ob")
+
+  /** "kg" or "/100 g" alone beside the big price, "1 kg" often as "Tkg" and "/100 g" as "h00g". */
+  private val kiloLineRx = Regex("^[^a-z0-9]{0,2}[1tlij|]? ?kg[.,:]?$")
+  private val hundredLineRx = Regex("^(?:[/(|]{0,2}[1lihnt]|/) ?00 ?[g9][.,:]?$")
+
+  /** "Cena za 1 kg przed obniżką" names what both prices are for. */
+  private val priceBasisRx = Regex("cen[aoe] ?z?[ao]? ?(?:[1tlij|]? ?(kg)|[1li]00 ?g)(?![a-z0-9])")
+  private val smudgedOneRx = Regex("(?<![a-z0-9,.])[tlij|!] ?(kg|l)(?![a-z0-9])")
+
+  /** "500 g" alone on its line comes out as "500 9" or "5009"; "799" and "13 9" are prices. */
+  private val smudgedGramRx = Regex("^([1-9][0-9][05](?= )|[5-9][05](?= )|[1-9][0-9]0) ?9$")
+
+  /** "750 g + 150 g gratis" is a pack of 900 g. */
+  private val plusSizeRx = Regex("(?<![0-9,.x/])([0-9]{1,4}) ?(g|ml) ?\\+ ?([0-9]{1,4}) ?(g|ml)(?![a-z0-9=])")
+  private val afterUnitPriceRx = Regex("^ ?\\)? ?(?:=|/|[-+:]? ?[0-9]{1,3}[,.][0-9]{2}|[-:]? ?[0-9]{3,4}(?![0-9 ]))")
+  private val beforeUnitPriceRx = Regex("(?:\\b(?:za|do|po)|[/=+-]|[,.] ?[0-9]{2}) ?$")
+
+  private val rollsRx = Regex("(?:^|[a-z], ?)([1-9][0-9]?|[li]) ?rol[a-z]{1,3}[.,]?$")
+
+  /** "ziarno,300 g", "400 g/240 g", "250 mil", "1,75 I:" */
+  private val gluedCommaRx = Regex("(?<=[a-z]),(?=[0-9])")
+  /** "750/600 g": either of two kinds, each with its own unit price. */
+  private val twoSizesRx = Regex("(?<![0-9,.])([0-9]{2,4}) ?/ ?([0-9]{2,4}) ?(g|ml)(?![a-z0-9=])")
+  private val gluedSlashRx = Regex("(?<=[gl]) ?/ ?(?=[0-9])")
+  private val smudgedMlRx = Regex("(?<=[0-9]) ?m[il1]l(?![a-z0-9])")
+  private val smudgedLitreSizeRx = Regex("((?<![0-9,.])[0-9][,.][0-9]{1,2}|, 1) ?[i|!](?![a-z0-9])")
+
+  /** "0,7 l" read as "0,71": also the price of something, so only for a unit price to bear out. */
+  private val smudgedLitresRx = Regex("^([0-3],[0-9]{1,2}|[1-3])1$")
+  private val piecesRx = Regex("(?:^|[a-z], ?)([1-9][0-9]?) ?szt[.,:]*(?: ?opak[a-z]*)?$")
+  private val pieceUnitRx = Regex("(?<![0-9])[1li] ?szt[. ]*[=-]? ?([0-9]{1,2})[,.]([0-9]{2})|(?<![0-9,.])([0-9]{1,2})[,.]([0-9]{2}) ?z[l1it]? ?/ ?szt")
+
   /**
    * What the box says about an offer Blix prices at [price] (0 when it gives none), from the [lines]
    * found on its photo, [storeId] telling whose loyalty scheme to look for.
    */
-  fun read(lines: List<OcrLine>, price: Double, storeId: String): LeafletBoxReading = look(lines, price, storeId).reading
+  fun read(lines: List<OcrLine>, price: Double, storeId: String): LeafletBoxReading = readAll(listOf(lines), price, storeId)
 
   /**
    * The same from several [looks] at one photo, in its own size and enlarged: recognition loses other
    * lines each time, and what one look missed the next one often finds.
    */
-  fun readAll(looks: List<List<OcrLine>>, price: Double, storeId: String): LeafletBoxReading =
-    looks.map { look(it, price, storeId).reading }.reduce(::merge)
+  fun readAll(looks: List<List<OcrLine>>, price: Double, storeId: String): LeafletBoxReading {
+    val all = looks.map { look(it, price, storeId) }
+    val reading = all.map { it.reading }.reduce(::merge)
+    if (reading.status != BoxReadingStatus.READ || reading.packQty > 0.0) return reading
+    // Two sizes on one photo, or two readings of one size, leave it open which is the pack.
+    val (qty, unit) = all.flatMap { it.sizes }.distinct().singleOrNull() ?: return reading
+    return reading.copy(packQty = qty, packUnitCode = unit)
+  }
 
   /** Whether one look was enough: the price was seen, and what one pack costs if the price takes several. */
   fun isEnough(lines: List<OcrLine>, price: Double, storeId: String): Boolean = look(lines, price, storeId).isWhole
 
-  private class Look(val reading: LeafletBoxReading, val isWhole: Boolean)
+  /** [sizes] are the packs the photo names, for a [reading] whose own unit price proves none. */
+  private class Look(val reading: LeafletBoxReading, val isWhole: Boolean, val sizes: List<Pair<Double, String>> = emptyList())
 
   private fun merge(a: LeafletBoxReading, b: LeafletBoxReading): LeafletBoxReading {
     fun hasDeal(r: LeafletBoxReading) = r.status == BoxReadingStatus.READ && r.mechanicType != PromoMechanicType.SINGLE_DISCOUNT
@@ -247,7 +293,13 @@ object LeafletBoxParser {
     val seen = price > 0.0 && isPrinted(price, page, prices)
 
     // Blix's own price check in the shop ("Kupione za: 7,99"): a price that was paid, with no conditions.
-    if ("kupioneza" in all) return Look(LeafletBoxReading(BoxReadingStatus.READ), isWhole = true)
+    if ("kupioneza" in all) {
+      // The product and its pack are named right by that line; further off is a photo with whatever its label says.
+      val label = page.firstOrNull { "kupione" in it.compact }
+      val named = page.filter { statedSizes(listOf(it)).isNotEmpty() }
+      val sizes = statedSizes(if (label == null) named else listOfNotNull(named.minByOrNull { distance(it.src, label.src) }))
+      return Look(LeafletBoxReading(BoxReadingStatus.READ), isWhole = sizes.isNotEmpty(), sizes = sizes)
+    }
 
     val set = setPrice(page, all, price, prices)
     val deal = freeSet(page, all, set, price, prices) ?: secondDiscount(page, all) ?: set
@@ -264,7 +316,7 @@ object LeafletBoxParser {
     // "Taniej -30%" over a whole line of products has no price to print; "Cena regularna 6,49" is one.
     val plain = deal == null && price <= 0.0
     if (plain && percents.size != 1 && regular <= 0.0) return unread(BoxReadingStatus.UNREADABLE)
-    val pack = if (price > 0.0) provenPack(page, price) else null
+    val pack = if (price > 0.0) provenPack(page, price) ?: provenPieces(page, all, prices, price, regular, deal) else null
     val reading = LeafletBoxReading(
       status = BoxReadingStatus.READ,
       mechanicType = deal?.type ?: PromoMechanicType.SINGLE_DISCOUNT,
@@ -284,7 +336,7 @@ object LeafletBoxParser {
       packQty = pack?.first ?: 0.0,
       packUnitCode = pack?.second.orEmpty()
     )
-    return Look(reading, isWhole = if (deal != null) regular > 0.0 || price <= 0.0 else seen || plain)
+    return Look(reading, isWhole = if (deal != null) regular > 0.0 || price <= 0.0 else seen || plain, sizes = statedSizes(page))
   }
 
   private class Deal(
@@ -607,14 +659,16 @@ object LeafletBoxParser {
 
   /**
    * The pack [price] is for, when the box's own unit price proves it: "300 g" and "1 kg = 19,97"
-   * under 5,99 zł. Without that proof a size on the photo may be another product's.
+   * under 5,99 zł. Without that proof a size on the photo may be another product's, unless it is the
+   * only one there ([statedSizes]).
    */
   private fun provenPack(page: List<Line>, price: Double): Pair<Double, String>? {
-    val single = page.flatMap { l -> sizeRx.findAll(l.folded).mapNotNull { m -> sizeOf(m.groupValues[1], m.groupValues[2]) } }
-    val several = page.flatMap { l ->
-      timesSizeRx.findAll(l.folded).mapNotNull { m -> sizeOf(m.groupValues[2], m.groupValues[3])?.let { it.first * m.groupValues[1].toInt() to it.second } }
+    val texts = page.map { smudgedLitresRx.replace(sizeText(it), "$1 l") }
+    val single = texts.flatMap { t -> sizeRx.findAll(t).mapNotNull { m -> sizeOf(m.groupValues[1], m.groupValues[2]) } }
+    val several = texts.flatMap { t ->
+      timesSizeRx.findAll(t).mapNotNull { m -> sizeOf(m.groupValues[2], m.groupValues[3])?.let { it.first * m.groupValues[1].toInt() to it.second } }
     }
-    val sizes = (single + several).distinct()
+    val sizes = (single + several + texts.flatMap { summedSizes(it) }).distinct()
     for (l in page) {
       smudgedLitreRx.findAll(l.folded).forEach { m ->
         val amount = price / "${m.groupValues[1]}.${m.groupValues[2]}".toDouble().coerceAtLeast(0.01) * 1000.0
@@ -624,15 +678,87 @@ object LeafletBoxParser {
         val value = "${m.groupValues[1]}.${m.groupValues[2]}".toDouble()
         val after = l.folded.substring(m.range.last + 1)
         val unit = (unitAfterRx.find(after)?.groupValues?.get(1)
-          ?: unitBeforeRx.find(l.folded.substring(0, m.range.first))?.groupValues?.get(1)
+          ?: unitBeforeRx.find(smudgedOneRx.replace(l.folded.substring(0, m.range.first), "1 $1"))?.groupValues?.get(1)
           ?: "l".takeIf { maybeLitreRx.containsMatchIn(after) && !near(value, price) }
           ?: continue).replace(" ", "")
         if (value <= 0.0) continue
         val liquid = unit.last() in "l1t|\\"
         val per = if (unit.startsWith("100")) 100.0 else 1000.0
+        // "63,90 zł/kg" and nothing else: the price is per kilo.
+        if (near(value, price, 0.0)) return per to if (liquid) "ml" else "g"
         val amount = price / value * per
         sizes.firstOrNull { (qty, code) -> (code == "ml") == liquid && abs(qty - amount) <= amount * 0.012 }?.let { return it }
       }
+    }
+    return null
+  }
+
+  /**
+   * The packs the box names: "500 g" under the name, "1 kg" beside the price of what is weighed. On
+   * 279 boxes of December 2026 whose unit price proves the pack, 238 named one size only, and it was that
+   * pack on 237; the other one was a jar of gherkins, named with its brine and priced without.
+   */
+  private fun statedSizes(page: List<Line>): List<Pair<Double, String>> = page.flatMap { line ->
+    val t = line.folded
+    val basis = priceBasisRx.find(t)
+    val rolls = rollsRx.find(t)
+    when {
+      notPackRx.containsMatchIn(t) -> emptyList()
+      kiloLineRx.matches(t) || basis?.groupValues?.get(1) == "kg" -> listOf(1000.0 to "g")
+      hundredLineRx.matches(t) || basis != null -> listOf(100.0 to "g")
+      otherPriceRx.containsMatchIn(t) -> emptyList()
+      rolls != null -> listOf((rolls.groupValues[1].toDoubleOrNull() ?: 1.0) to ROLLS)
+      // "5 kg" at the edge of the photo may be the end of "1,25 kg".
+      line.src.left <= EDGE_PX && t.firstOrNull()?.isDigit() == true -> emptyList()
+      else -> sizesIn(sizeText(line))
+    }
+  }.distinct()
+
+  private const val EDGE_PX = 2
+
+  /** The line with the slips in its sizes undone. */
+  private fun sizeText(line: Line): String =
+    smudgedLitreSizeRx.replace(
+      smudgedMlRx.replace(
+        smudgedGramRx.replace(
+          smudgedOneRx.replace(gluedSlashRx.replace(twoSizesRx.replace(gluedCommaRx.replace(line.folded, ", "), "$1 $3 / $2 $3"), " / "), "1 $1"),
+          "$1 g"
+        ),
+        " ml"
+      ),
+      "$1 l"
+    )
+
+  private fun sizesIn(text: String): List<Pair<Double, String>> {
+    summedSizes(text).let { if (it.isNotEmpty()) return it }
+    val several = timesSizeRx.findAll(text).mapNotNull { m ->
+      sizeOf(m.groupValues[2], m.groupValues[3])?.let { it.first * m.groupValues[1].toInt() to it.second }
+    }.toList()
+    val rest = timesSizeRx.replace(text, " ")
+    return several + sizeRx.findAll(rest).filterNot { m ->
+      afterUnitPriceRx.containsMatchIn(rest.substring(m.range.last + 1)) || beforeUnitPriceRx.containsMatchIn(rest.substring(0, m.range.first)) ||
+        // "12,02kg" is 12,02 zł/kg with its "zł/" lost; a pack is 1,25 kg or 0,75 l.
+        m.groupValues[1].replace(',', '.').substringAfter('.', "").let { it.length == 2 && it.toInt() % 5 != 0 }
+    }.mapNotNull { m -> sizeOf(m.groupValues[1], m.groupValues[2])?.takeIf { it.first >= 20.0 } }
+  }
+
+  private fun summedSizes(text: String): List<Pair<Double, String>> = plusSizeRx.findAll(text)
+    .filter { it.groupValues[2] == it.groupValues[4] }
+    .map { it.groupValues[1].toDouble() + it.groupValues[3].toDouble() to it.groupValues[2] }.toList()
+
+  /** "9 szt." when "1,07 zł/szt." bears it out: a bare "3 szt." may be how many the deal takes. */
+  private fun provenPieces(page: List<Line>, all: String, prices: List<Price>, price: Double, regular: Double, deal: Deal?): Pair<Double, String>? {
+    val counts = page.mapNotNull { l -> piecesRx.find(l.folded)?.groupValues?.get(1)?.toInt() }.filter { it > 1 }
+    if (counts.isEmpty()) return null
+    // "Cena za sztukę 0,75 zł" over a box of 20 eggs.
+    if ("zasztuk" in all) {
+      counts.firstOrNull { n -> n >= 6 && prices.any { it.exact && abs(it.value * n - price) <= 0.0051 * n + 0.011 } }?.let { return it.toDouble() to "pcs" }
+    }
+    val inDeal = if (deal != null && deal.free > 0) price * (deal.packs - deal.free) / deal.packs else price
+    val totals = listOf(price, inDeal, regular).filter { it > 0.0 }
+    for (m in page.flatMap { pieceUnitRx.findAll(it.folded) }) {
+      val unit = "${m.groupValues[1]}${m.groupValues[3]}.${m.groupValues[2]}${m.groupValues[4]}".toDouble()
+      counts.firstOrNull { n -> totals.any { abs(unit * n - it) <= 0.0051 * n + 0.011 } }?.let { return it.toDouble() to "pcs" }
     }
     return null
   }
