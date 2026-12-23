@@ -447,7 +447,8 @@ private fun HeroRecipeCard(
             brightText = true
           )
         }
-        val topPromo = eval.details.mapNotNull { it.bestPromo }.maxByOrNull { it.discountPercent }
+        // Only discounts on what still has to be bought.
+        val topPromo = eval.details.filter { it.missingQty > 0 }.mapNotNull { it.bestPromo }.maxByOrNull { it.discountPercent }
         if (eval.missingCount > 0 && topPromo != null) {
           DiscountBadge(percent = topPromo.discountPercent)
         }

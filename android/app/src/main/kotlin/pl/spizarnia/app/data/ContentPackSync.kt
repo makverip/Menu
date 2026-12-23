@@ -39,8 +39,12 @@ class ContentPackSync(
   suspend fun sync(force: Boolean = false): Result = withContext(Dispatchers.IO) {
     val now = System.currentTimeMillis()
     val lastCheck = db.getSetting(SpizarniaDatabase.KEY_CONTENT_PACK_CHECKED_AT, "0").toLongOrNull() ?: 0L
-    if (!force && now - lastCheck < CHECK_INTERVAL_MS) return@withContext Result.Skipped
-    val current = db.getSetting(SpizarniaDatabase.KEY_CONTENT_PACK_VERSION, "0").toLongOrNull() ?: 0L
+    // Restored from a backup, which leaves the photos out: fetch and apply the pack again.
+    val photosMissing = db.contentPhotoUrls("file://${photoDir.absolutePath}")
+      .any { !File(it.removePrefix("file://")).exists() }
+    if (!force && !photosMissing && now - lastCheck < CHECK_INTERVAL_MS) return@withContext Result.Skipped
+    val current =
+      if (photosMissing) 0L else db.getSetting(SpizarniaDatabase.KEY_CONTENT_PACK_VERSION, "0").toLongOrNull() ?: 0L
 
     for (base in packBaseUrls) {
       if (!base.startsWith("https://")) continue

@@ -1,13 +1,12 @@
-<?xml version="1.0" encoding="utf-8"?><!--
-   Sample backup rules file; uncomment and customize as necessary.
-   See https://developer.android.com/guide/topics/data/autobackup
-   for details.
-   Note: This file is ignored for devices older than API 31
-   See https://developer.android.com/about/versions/12/backup-restore
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Backup on Android 11 and older (newer ones read data_extraction_rules.xml). Only the user's own data, and
+  only where the backup is end-to-end encrypted: the database holds the family code, which opens the shared
+  pantry like a password.
 -->
 <full-backup-content>
-    <!--
-   <include domain="sharedpref" path="."/>
-   <exclude domain="sharedpref" path="device.xml"/>
--->
+    <include domain="database" path="spizarnia.db" requireFlags="clientSideEncryption" />
+    <include domain="database" path="spizarnia.db-wal" requireFlags="clientSideEncryption" />
+    <include domain="file" path="produce_examples.bin" requireFlags="clientSideEncryption" />
+    <include domain="file" path="recipe_photos" requireFlags="clientSideEncryption" />
 </full-backup-content>

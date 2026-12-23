@@ -172,3 +172,12 @@ test('label data reaches everyone only when phones agree on it', async () => {
   assert.equal(found.product.ingredients, ing);
   assert.equal(found.product.nutrition.kcal, 61);
 });
+
+test('the abuse filter matches whole words, not food names that contain a stem', () => {
+  for (const ok of ['Grzyby shitake 150 g', 'Grzyby shiitake suszone', 'Marcipan', 'Masa marcipanowa']) {
+    assert.equal(textRejectionReason(ok), null, ok);
+  }
+  for (const bad of ['kurwa', 'Ty CIPA', 'wypierdalaj', 'spierdalaj stąd', 'shit happens', 'нахуй', 'сука']) {
+    assert.equal(textRejectionReason(bad), 'abuse', bad);
+  }
+});

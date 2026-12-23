@@ -250,7 +250,8 @@ object GroceryClassifier {
 
   private val sizeRx = Regex("(\\d+(?:[.,]\\d+)?) ?(kg|g|ml|l)$WORD_END")
   private val piecesRx = Regex("(\\d+) ?(?:szt|sztuk)$WORD_END")
-  private val multipackRx = Regex("(\\d+) ?(?:x|-pak|pak)$WORD_END")
+  // "4 x 150 g", "4x150g", "6x", "4-pak".
+  private val multipackRx = Regex("(\\d+) ?(?:[x×*] ?(?=\\d)|(?:x|-pak|pak)$WORD_END)")
 
   /** Pack size written in the name ("… 500 g", "… 4-pak 500 ml", "… 10 szt."), or null. */
   fun parsePackSize(productName: String): PackSize? {

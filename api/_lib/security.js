@@ -98,10 +98,22 @@ export function isAdmin(req, token = process.env.ADMIN_TOKEN) {
 }
 
 const BLOCKED_WORDS = [
-  'kurw', 'chuj', 'huj', 'pierdol', 'jeban', 'jebac', 'jebie', 'pizd', 'cipa', 'spierdal',
+  'kurw', 'chuj', 'huj', 'pierdol', 'pierdal', 'jeban', 'jebac', 'jebie', 'pizd', 'cipa', 'spierdal',
   'хуй', 'хуё', 'пизд', 'бляд', 'єбан', 'ебан', 'ебат', 'єбат', 'сука',
   'fuck', 'shit', 'cunt', 'nigger', 'nigga',
 ];
+
+// Food words that start with a blocked stem ("shitake" mushrooms).
+const ALLOWED_WORDS = ['shiitake', 'shitake'];
+
+// Stems count where a word starts, also after a Polish or Ukrainian verb prefix ("wypierdalaj",
+// "нахуй"), not anywhere inside a word: "marcipan" contains "cipa".
+const VERB_PREFIXES = [
+  'wy', 'od', 'ode', 'za', 'roz', 'prze', 'po', 'na', 'do', 'pod', 'nad', 'przy', 'ob', 'ws', 'ze', 'we', 'u', 'w', 's', 'z', 'o',
+  'на', 'по', 'за', 'від', 'роз', 'ви', 'при', 'до', 'об', 'у', 'с', 'з', 'о',
+];
+const BLOCKED_RX = new RegExp(`(?:^|[^\\p{L}])(?:${VERB_PREFIXES.join('|')})?(?:${BLOCKED_WORDS.join('|')})`, 'u');
+const ALLOWED_RX = new RegExp(`(?:^|[^\\p{L}])(?:${ALLOWED_WORDS.join('|')})\\p{L}*`, 'gu');
 
 /** Rejects links, contact details and obvious abuse in user-provided text. */
 export function textRejectionReason(text) {
@@ -110,7 +122,7 @@ export function textRejectionReason(text) {
   if (/[a-z0-9._%+-]+@[a-z0-9.-]+\.[a-z]{2,}/i.test(t)) return 'email';
   if (/(\+?\d[\s-]?){9,}/.test(t)) return 'phone';
   if (/[<>{}]|javascript:/i.test(t)) return 'markup';
-  if (BLOCKED_WORDS.some((w) => t.includes(w))) return 'abuse';
+  if (BLOCKED_RX.test(t.replace(ALLOWED_RX, ' '))) return 'abuse';
   return null;
 }
 

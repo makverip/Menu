@@ -121,6 +121,8 @@ class GroceryClassifierTest {
     assertEquals(GroceryClassifier.PackSize(225.0, "g"), GroceryClassifier.parsePackSize("Krewetki białe blanszowane Marinero 225 g"))
     assertEquals(GroceryClassifier.PackSize(1500.0, "g"), GroceryClassifier.parsePackSize("Ziemniaki jadalne myte 1,5 kg"))
     assertEquals(GroceryClassifier.PackSize(2000.0, "ml"), GroceryClassifier.parsePackSize("Piwo Heineken 4-pak 500 ml"))
+    assertEquals(GroceryClassifier.PackSize(600.0, "g"), GroceryClassifier.parsePackSize("Jogurt 4x150g"))
+    assertEquals(GroceryClassifier.PackSize(600.0, "g"), GroceryClassifier.parsePackSize("Jogurt naturalny 4 x 150 g"))
     assertEquals(GroceryClassifier.PackSize(10.0, "pcs"), GroceryClassifier.parsePackSize("Jaja z chowu ściółkowego 10 szt."))
     assertNull(GroceryClassifier.parsePackSize("Brokuł"))
   }

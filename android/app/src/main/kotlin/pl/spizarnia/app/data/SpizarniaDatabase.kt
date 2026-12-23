@@ -265,10 +265,8 @@ class SpizarniaDatabase(context: Context) :
     // Built-in recipe content (and cook_history photos) is no longer re-seeded per schema version:
     // [onOpen] re-seeds it whenever the bundled catalog's hash changes, which covers every upgrade.
     if (oldVersion < 3) {
+      // No rows are written here: the columns of later versions do not exist yet.
       createScannerTables(db)
-      for (promo in SeedCatalog.defaultPromos) {
-        insertPromoInternal(db, promo)
-      }
     }
     if (oldVersion < 4) {
       createScannerTables(db)
@@ -989,6 +987,18 @@ class SpizarniaDatabase(context: Context) :
     }
   }
 
+  private fun currentImageUrl(db: SQLiteDatabase, recipeId: String): String? =
+    db.rawQuery("SELECT image_url FROM recipes WHERE id = ?", arrayOf(recipeId)).use { c ->
+      if (c.moveToFirst()) c.getString(0) else null
+    }
+
+  /** Content-pack photo files the recipes point to; after a restore from a backup they are not there. */
+  fun contentPhotoUrls(photoUrlPrefix: String): List<String> =
+    readableDatabase.rawQuery(
+      "SELECT DISTINCT image_url FROM recipes WHERE image_url LIKE ?",
+      arrayOf("$photoUrlPrefix%")
+    ).use { c -> buildList { while (c.moveToNext()) add(c.getString(0)) } }
+
   /**
    * Applies a signature-verified content pack in one transaction.
    * [photoUrls] maps pack photo paths to verified local `file://` URLs.
@@ -1016,8 +1026,11 @@ class SpizarniaDatabase(context: Context) :
       }
       for (pr in pack.recipes) {
         if (pr.recipe.id in customIds) continue
-        val withPhoto = pr.recipe.copy(isCustom = false, imageUrl = photoUrls[pr.photo].orEmpty())
-        insertRecipePreservingFavorite(db, withPhoto)
+        // A pack entry without a photo changes only the text: the dish keeps the photo it has.
+        val imageUrl = photoUrls[pr.photo]
+          ?: currentImageUrl(db, pr.recipe.id)?.takeIf { it.isNotBlank() }
+          ?: builtins.byId(pr.recipe.id)?.imageUrl.orEmpty()
+        insertRecipePreservingFavorite(db, pr.recipe.copy(isCustom = false, imageUrl = imageUrl))
       }
       for (o in pack.photoOverrides) {
         val url = photoUrls[o.photo] ?: continue
