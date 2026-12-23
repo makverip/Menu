@@ -1,0 +1,514 @@
+package pl.spizarnia.app.ui.screens
+
+import androidx.compose.ui.semantics.Role
+import androidx.activity.compose.BackHandler
+import androidx.compose.ui.platform.LocalUriHandler
+import android.content.Intent
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import pl.spizarnia.app.data.FamilyCode
+import pl.spizarnia.app.model.*
+import pl.spizarnia.app.ui.KitchenUiState
+import pl.spizarnia.app.ui.KitchenViewModel
+import pl.spizarnia.app.data.CommunityClient
+import pl.spizarnia.app.ui.components.*
+import pl.spizarnia.app.ui.i18n.stringsFor
+import pl.spizarnia.app.ui.theme.*
+
+private enum class ProfileSubView {
+  MAIN,
+  FAVORITES,
+  HISTORY,
+  MY_RECIPES
+}
+
+@Composable
+fun ProfileScreen(
+  state: KitchenUiState,
+  vm: KitchenViewModel
+) {
+  val lang = state.language
+  val str = stringsFor(lang)
+  val context = LocalContext.current
+  val uriHandler = LocalUriHandler.current
+
+  var subView by remember { mutableStateOf(ProfileSubView.MAIN) }
+  var showJoinDialog by remember { mutableStateOf(false) }
+  var showSuggestDialog by remember { mutableStateOf(false) }
+  var showStoreSheet by remember { mutableStateOf(false) }
+  var showLangSheet by remember { mutableStateOf(false) }
+  var showNewRecipeSheet by remember { mutableStateOf(false) }
+
+  if (subView != ProfileSubView.MAIN) {
+    // The system "back" does what the arrow does: one level up, not out of the profile.
+    BackHandler { subView = ProfileSubView.MAIN }
+    ProfileLibrarySubScreen(
+      subView = subView,
+      state = state,
+      vm = vm,
+      onBack = { subView = ProfileSubView.MAIN }
+    )
+    return
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .background(BgPrimary)
+      .statusBarsPadding()
+      .navigationBarsPadding()
+  ) {
+    SubScreenHeader(
+      title = str.profileTitle,
+      backDescription = str.backBtn,
+      onBack = { vm.setProfileOpen(false) }
+    )
+    Column(
+      modifier = Modifier
+        .fillMaxSize()
+        .verticalScroll(rememberScrollState())
+        .padding(horizontal = Dims.Screen)
+        .padding(bottom = 20.dp),
+      verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+      // 1. Shared pantry
+      AppCard(spacing = 16.dp) {
+        Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+          Box(
+            modifier = Modifier
+              .size(44.dp)
+              .clip(AppShapes.Control)
+              .background(BgOnCard),
+            contentAlignment = Alignment.Center
+          ) {
+            Icon(
+              imageVector = SpizarniaIcons.FamilyUsers,
+              contentDescription = null,
+              tint = TextPrimary,
+              modifier = Modifier.size(22.dp)
+            )
+          }
+          Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(text = str.sharedPantryTitle, style = MaterialTheme.typography.titleMedium, color = TextPrimary)
+            Text(text = str.sharedPantrySubtitle, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+          }
+        }
+
+        val hasFamily = FamilyCode.isValid(state.familyCode)
+        val displayCode = FamilyCode.format(state.familyCode)
+        if (hasFamily) {
+          Column(
+            modifier = Modifier
+              .fillMaxWidth()
+              .clip(AppShapes.Control)
+              .background(BgOnCard)
+              .padding(horizontal = 16.dp, vertical = 12.dp),
+            verticalArrangement = Arrangement.spacedBy(2.dp)
+          ) {
+            Text(text = str.yourFamilyCodeLabel, style = MaterialTheme.typography.labelMedium, color = TextSecondary)
+            // Always one line: shrinks only on very narrow screens or with a large system font.
+            BasicText(
+              text = displayCode,
+              style = TextStyle(
+                fontFamily = ManropeFamily,
+                fontWeight = FontWeight.ExtraBold,
+                letterSpacing = 1.sp,
+                color = TextPrimary
+              ),
+              maxLines = 1,
+              softWrap = false,
+              autoSize = TextAutoSize.StepBased(minFontSize = 12.sp, maxFontSize = 20.sp, stepSize = 1.sp)
+            )
+          }
+        }
+        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+          val busy = state.isSyncingFamily
+          PrimaryGreenButton(
+            text = if (busy) "" else if (hasFamily) str.shareCodeBtn else str.createFamilyBtn,
+            enabled = !busy,
+            onClick = {
+              if (hasFamily) {
+                val intent = Intent(Intent.ACTION_SEND).apply {
+                  type = "text/plain"
+                  putExtra(Intent.EXTRA_TEXT, str.familyShareMessage(displayCode))
+                }
+                context.startActivity(Intent.createChooser(intent, str.shareCodeBtn))
+              } else {
+                vm.createFamily()
+              }
+            },
+            modifier = Modifier.fillMaxWidth()
+          )
+          if (busy) {
+            CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = TextPrimary)
+          }
+        }
+        TextLinkButton(
+          text = str.haveCodeJoinBtn,
+          onClick = { showJoinDialog = true },
+          modifier = Modifier.align(Alignment.CenterHorizontally)
+        )
+      }
+
+      // 2. Settings
+      ProfileGroup {
+        ProfileActionRow(
+          icon = SpizarniaIcons.Storefront,
+          title = str.myStoreRow,
+          trailingValue = state.selectedStore.name,
+          onClick = { showStoreSheet = true }
+        )
+        HorizontalDivider(thickness = 1.dp, color = LineRegular)
+        ProfileActionRow(
+          icon = SpizarniaIcons.Globe,
+          title = str.languageRow,
+          trailingValue = state.language.displayName,
+          onClick = { showLangSheet = true }
+        )
+        HorizontalDivider(thickness = 1.dp, color = LineRegular)
+        ProfileSwitchRow(
+          icon = SpizarniaIcons.PhoneScreen,
+          title = str.keepScreenOnRow,
+          hint = str.keepScreenOnHint,
+          checked = state.keepScreenOn,
+          onToggle = { vm.setKeepScreenOn(!state.keepScreenOn) }
+        )
+        HorizontalDivider(thickness = 1.dp, color = LineRegular)
+        ProfileSwitchRow(
+          icon = SpizarniaIcons.CookPot,
+          title = str.keepScreenOnCookingRow,
+          hint = str.keepScreenOnCookingHint,
+          checked = state.keepScreenOnCooking,
+          onToggle = { vm.setKeepScreenOnCooking(!state.keepScreenOnCooking) }
+        )
+      }
+
+      // 3. Library
+      val favCount = state.recipes.count { it.isFavorite }
+      val myRecipeCount = state.recipes.count { it.isCustom }
+      ProfileGroup {
+        ProfileActionRow(
+          icon = SpizarniaIcons.HeartOutline,
+          title = str.favoriteDishesRow,
+          trailingValue = favCount.toString(),
+          onClick = { subView = ProfileSubView.FAVORITES }
+        )
+        HorizontalDivider(thickness = 1.dp, color = LineRegular)
+        ProfileActionRow(
+          icon = SpizarniaIcons.Clock,
+          title = str.cookHistoryRow,
+          trailingValue = if (state.history.isNotEmpty()) state.history.size.toString() else null,
+          onClick = { subView = ProfileSubView.HISTORY }
+        )
+        HorizontalDivider(thickness = 1.dp, color = LineRegular)
+        if (myRecipeCount > 0) {
+          ProfileActionRow(
+            icon = SpizarniaIcons.EditPen,
+            title = str.myRecipesRow,
+            trailingValue = myRecipeCount.toString(),
+            onClick = { subView = ProfileSubView.MY_RECIPES }
+          )
+          HorizontalDivider(thickness = 1.dp, color = LineRegular)
+        }
+        ProfileActionRow(
+          icon = SpizarniaIcons.Plus,
+          title = str.addOwnRecipeRow,
+          trailingValue = null,
+          onClick = { showNewRecipeSheet = true }
+        )
+        HorizontalDivider(thickness = 1.dp, color = LineRegular)
+        ProfileActionRow(
+          icon = SpizarniaIcons.Sparkle,
+          title = str.suggestNewRecipeCta,
+          trailingValue = null,
+          onClick = { showSuggestDialog = true }
+        )
+      }
+
+      // 4. Data sources: the attribution required by the data licences (ODbL, CC BY-SA)
+      AppCard(spacing = 8.dp) {
+        Text(text = str.openDataLicensesRow, style = MaterialTheme.typography.titleMedium, color = TextPrimary)
+        Text(text = str.openDataLicensesBody, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+        TextLinkButton(
+          text = str.privacyLink,
+          onClick = { runCatching { uriHandler.openUri(PRIVACY_POLICY_URL) } }
+        )
+      }
+    }
+  }
+
+  if (showSuggestDialog) {
+    SuggestionDialog(
+      lang = lang,
+      kinds = listOf(CommunityClient.SuggestionKind.NEW_RECIPE, CommunityClient.SuggestionKind.OTHER),
+      onDismiss = { showSuggestDialog = false },
+      onSend = { kind, text ->
+        vm.submitSuggestion(kind, text, null)
+        showSuggestDialog = false
+      }
+    )
+  }
+
+  if (showJoinDialog) {
+    JoinFamilyDialog(
+      lang = lang,
+      onDismiss = { showJoinDialog = false },
+      onJoin = { code ->
+        vm.joinFamilyByCode(code)
+        showJoinDialog = false
+      }
+    )
+  }
+
+  if (showStoreSheet) {
+    StoreSelectorBottomSheet(
+      stores = state.stores,
+      selectedStoreId = state.selectedStoreId,
+      summaries = state.storeBasketSummaries,
+      lang = lang,
+      onSelect = { id ->
+        vm.selectStore(id)
+        showStoreSheet = false
+      },
+      onDismiss = { showStoreSheet = false }
+    )
+  }
+
+  if (showLangSheet) {
+    AppSheet(onDismiss = { showLangSheet = false }, title = str.languageRow) {
+      SegmentedTabBar(
+        items = listOf("Українська", "Polski"),
+        selectedIndex = if (lang == AppLanguage.UK) 0 else 1,
+        onSelect = { idx ->
+          vm.setLanguage(if (idx == 0) AppLanguage.UK else AppLanguage.PL)
+          showLangSheet = false
+        }
+      )
+    }
+  }
+
+  if (showNewRecipeSheet) {
+    CustomRecipeEditorSheet(
+      lang = lang,
+      initial = null,
+      hasFamily = FamilyCode.isValid(state.familyCode),
+      onDismiss = { showNewRecipeSheet = false },
+      onNotice = vm::showNotice,
+      onSave = { draft, photo ->
+        vm.saveCustomRecipe(draft, photo)
+        showNewRecipeSheet = false
+      }
+    )
+  }
+}
+
+/** Rows of one group on one card. */
+@Composable
+private fun ProfileGroup(content: @Composable ColumnScope.() -> Unit) =
+  AppCard(padding = PaddingValues(horizontal = 16.dp, vertical = 4.dp), spacing = 0.dp, content = content)
+
+@Composable
+private fun ProfileActionRow(
+  icon: ImageVector,
+  title: String,
+  trailingValue: String?,
+  onClick: () -> Unit
+) {
+  Row(
+    modifier = Modifier
+      .fillMaxWidth()
+      .heightIn(min = 60.dp)
+      .clickable(role = Role.Button, onClick = onClick)
+      .padding(vertical = 8.dp),
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    Icon(imageVector = icon, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(22.dp))
+    Text(
+      text = title,
+      style = MaterialTheme.typography.bodyLarge,
+      color = TextPrimary,
+      modifier = Modifier.weight(1f)
+    )
+    if (!trailingValue.isNullOrBlank()) {
+      Text(text = trailingValue, style = MaterialTheme.typography.bodyLarge, color = TextSecondary)
+    }
+    Icon(
+      imageVector = SpizarniaIcons.ChevronRight,
+      contentDescription = null,
+      tint = TextTertiary,
+      modifier = Modifier.size(20.dp)
+    )
+  }
+}
+
+@Composable
+private fun ProfileSwitchRow(
+  icon: ImageVector,
+  title: String,
+  hint: String,
+  checked: Boolean,
+  onToggle: () -> Unit
+) {
+  Row(
+    modifier = Modifier
+      .fillMaxWidth()
+      .heightIn(min = 60.dp)
+      .clickable(role = Role.Switch, onClick = onToggle)
+      .padding(vertical = 12.dp),
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    Icon(imageVector = icon, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(22.dp))
+    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+      Text(text = title, style = MaterialTheme.typography.bodyLarge, color = TextPrimary)
+      Text(text = hint, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+    }
+    AppSwitch(checked = checked, onToggle = onToggle)
+  }
+}
+
+@Composable
+private fun ProfileLibrarySubScreen(
+  subView: ProfileSubView,
+  state: KitchenUiState,
+  vm: KitchenViewModel,
+  onBack: () -> Unit
+) {
+  val lang = state.language
+  val str = stringsFor(lang)
+  fun open(recipe: Recipe) {
+    vm.setProfileOpen(false)
+    vm.openRecipe(recipe)
+  }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .background(BgPrimary)
+      .statusBarsPadding()
+      .navigationBarsPadding()
+  ) {
+    SubScreenHeader(
+      title = when (subView) {
+        ProfileSubView.FAVORITES -> str.favoriteDishesRow
+        ProfileSubView.MY_RECIPES -> str.myRecipesRow
+        else -> str.cookHistoryRow
+      },
+      backDescription = str.backBtn,
+      onBack = onBack
+    )
+    LazyColumn(
+      contentPadding = PaddingValues(start = Dims.Screen, end = Dims.Screen, bottom = 20.dp),
+      verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+      if (subView == ProfileSubView.HISTORY) {
+        if (state.history.isEmpty()) {
+          item(key = "empty") { EmptyStateCard(title = str.emptyHistoryHint) }
+        }
+        items(state.history, key = { it.id }) { h ->
+          val recipe = remember(h.recipeId, state.recipes) { state.recipes.firstOrNull { it.id == h.recipeId } }
+          HistoryRowCard(entry = h, recipe = recipe, lang = lang, onClick = recipe?.let { r -> { open(r) } })
+        }
+      } else {
+        val favorites = subView == ProfileSubView.FAVORITES
+        val shown = state.evaluations.filter { if (favorites) it.recipe.isFavorite else it.recipe.isCustom }
+        if (shown.isEmpty()) {
+          item(key = "empty") {
+            EmptyStateCard(title = if (favorites) str.emptyFavoritesHint else str.emptyMyRecipesHint)
+          }
+        }
+        items(shown, key = { it.recipe.id }) { ev ->
+          CompactRecipeRowCard(eval = ev, lang = lang, onClick = { open(ev.recipe) })
+        }
+      }
+    }
+  }
+}
+
+/** A cooked dish, drawn like every other dish row. A dish that no longer exists cannot be opened. */
+@Composable
+private fun HistoryRowCard(entry: CookHistoryEntry, recipe: Recipe?, lang: AppLanguage, onClick: (() -> Unit)?) {
+  val fmt = remember { SimpleDateFormat("dd.MM · HH:mm", Locale.getDefault()) }
+  Row(
+    modifier = Modifier
+      .fillMaxWidth()
+      .clip(AppShapes.Card)
+      .background(BgCard)
+      .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
+      .padding(12.dp),
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    AsyncNetworkImage(
+      url = entry.imageUrl,
+      contentDescription = null,
+      placeholderIconSize = 24.dp,
+      fallbackPlaceholder = recipe?.let { recipeEmojiPlaceholder(it, 40.sp) },
+      modifier = Modifier
+        .size(Dims.DishPhoto)
+        .clip(AppShapes.Control)
+    )
+    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+      Text(
+        text = entry.title(lang),
+        style = MaterialTheme.typography.titleMedium,
+        color = TextPrimary,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis
+      )
+      Text(
+        text = "${stringsFor(lang).servingsShort(entry.servings)} · ${fmt.format(Date(entry.cookedAt))}",
+        style = MaterialTheme.typography.bodySmall,
+        color = TextSecondary
+      )
+    }
+  }
+}
+
+@Composable
+private fun JoinFamilyDialog(
+  lang: AppLanguage,
+  onDismiss: () -> Unit,
+  onJoin: (String) -> Unit
+) {
+  val str = stringsFor(lang)
+  var code by remember { mutableStateOf("") }
+  AppDialog(
+    title = str.enterFamilyCodeTitle,
+    confirmText = str.joinBtn,
+    confirmEnabled = FamilyCode.isValid(code),
+    onConfirm = { onJoin(code) },
+    dismissText = str.cancelBtn,
+    onDismiss = onDismiss
+  ) {
+    SpizarniaInputField(
+      value = code,
+      onValueChange = { code = it.uppercase().take(FamilyCode.MAX_INPUT_LENGTH) },
+      placeholder = "ABCD-EFGH-JKMN",
+      modifier = Modifier.fillMaxWidth()
+    )
+  }
+}

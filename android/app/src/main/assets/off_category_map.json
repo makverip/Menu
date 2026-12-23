@@ -1,0 +1,704 @@
+{
+ "comment": "Open Food Facts categories_tags -> Spiżarnia canonical ingredient. First matching rule wins. Shared by tools/build_off_poland_db.py and OpenFoodFactsRepository (online fallback).",
+ "rules": [
+  {
+   "id": "eggs",
+   "any": [
+    "en:eggs",
+    "en:chicken-eggs"
+   ],
+   "none": [
+    "en:chocolate-eggs",
+    "en:pastas",
+    "en:egg-pastas"
+   ]
+  },
+  {
+   "id": "kefir",
+   "any": [
+    "en:kefirs",
+    "en:buttermilks",
+    "en:fermented-milks"
+   ],
+   "none": []
+  },
+  {
+   "id": "milk",
+   "any": [
+    "en:milks",
+    "en:uht-milks",
+    "en:semi-skimmed-milks",
+    "en:whole-milks",
+    "en:skimmed-milks"
+   ],
+   "none": [
+    "en:plant-milks",
+    "en:plant-based-milk-alternatives",
+    "en:milk-chocolates",
+    "en:flavoured-milks",
+    "en:powdered-milks",
+    "en:condensed-milks",
+    "en:chocolate-milks"
+   ]
+  },
+  {
+   "id": "butter",
+   "any": [
+    "en:butters"
+   ],
+   "none": [
+    "en:peanut-butters",
+    "en:nut-butters",
+    "en:margarines",
+    "en:plant-based-spreads",
+    "en:cocoa-butters"
+   ]
+  },
+  {
+   "id": "cottage_cheese",
+   "any": [
+    "en:cottage-cheeses",
+    "pl:serki-wiejskie"
+   ],
+   "none": []
+  },
+  {
+   "id": "twarog",
+   "any": [
+    "en:quark",
+    "en:tvorog",
+    "pl:twarogi",
+    "en:fromage-blanc"
+   ],
+   "none": [
+    "en:cheesecakes"
+   ]
+  },
+  {
+   "id": "mozzarella",
+   "any": [
+    "en:mozzarella"
+   ],
+   "none": [
+    "en:pizzas"
+   ]
+  },
+  {
+   "id": "hard_cheese",
+   "any": [
+    "en:goudas",
+    "en:edams",
+    "en:cheddars",
+    "en:emmentaler",
+    "en:hard-cheeses",
+    "en:semi-hard-cheeses",
+    "en:sliced-cheeses",
+    "en:grated-cheeses",
+    "en:parmigiano-reggiano"
+   ],
+   "none": [
+    "en:processed-cheeses",
+    "en:cream-cheeses"
+   ]
+  },
+  {
+   "id": "sour_cream",
+   "any": [
+    "en:sour-creams",
+    "en:smetana"
+   ],
+   "none": []
+  },
+  {
+   "id": "cream_30",
+   "any": [
+    "en:creams",
+    "en:whipping-creams",
+    "en:cooking-creams"
+   ],
+   "none": [
+    "en:ice-creams",
+    "en:sour-creams",
+    "en:cream-cheeses",
+    "en:desserts"
+   ]
+  },
+  {
+   "id": "yogurt",
+   "any": [
+    "en:yogurts",
+    "en:plain-yogurts",
+    "en:greek-style-yogurts",
+    "en:skyr"
+   ],
+   "none": [
+    "en:yogurt-drinks",
+    "en:frozen-yogurts"
+   ]
+  },
+  {
+   "id": "chicken_fillet",
+   "any": [
+    "en:chicken-breasts",
+    "en:chicken-fillets",
+    "en:chicken-breast-fillets"
+   ],
+   "none": [
+    "en:cooked-chicken-breasts",
+    "en:prepared-meats"
+   ]
+  },
+  {
+   "id": "minced_meat",
+   "any": [
+    "en:minced-meats",
+    "en:ground-meats",
+    "en:minced-pork",
+    "en:minced-beef"
+   ],
+   "none": []
+  },
+  {
+   "id": "pork_loin",
+   "any": [
+    "en:pork-loins",
+    "en:pork-chops",
+    "en:pork-meat"
+   ],
+   "none": [
+    "en:prepared-meats",
+    "en:hams"
+   ]
+  },
+  {
+   "id": "bacon_ham",
+   "any": [
+    "en:hams",
+    "en:bacons",
+    "en:cooked-hams",
+    "en:smoked-hams"
+   ],
+   "none": []
+  },
+  {
+   "id": "sausage",
+   "any": [
+    "en:sausages",
+    "en:frankfurters",
+    "en:kielbasa",
+    "en:kabanos"
+   ],
+   "none": [
+    "en:vegetarian-sausages",
+    "en:vegan-sausages"
+   ]
+  },
+  {
+   "id": "salmon_fish",
+   "any": [
+    "en:salmons",
+    "en:fishes",
+    "en:fish-fillets",
+    "en:smoked-salmons",
+    "en:tunas",
+    "en:herrings",
+    "en:mackerels"
+   ],
+   "none": [
+    "en:fish-sauces",
+    "en:fish-soups"
+   ]
+  },
+  {
+   "id": "potatoes",
+   "any": [
+    "en:potatoes"
+   ],
+   "none": [
+    "en:potato-crisps",
+    "en:chips-and-fries",
+    "en:french-fries",
+    "en:frozen-fried-potatoes",
+    "en:mashed-potatoes",
+    "en:potato-starches",
+    "en:dumplings"
+   ]
+  },
+  {
+   "id": "onion",
+   "any": [
+    "en:onions"
+   ],
+   "none": [
+    "en:fried-onions",
+    "en:onion-rings"
+   ]
+  },
+  {
+   "id": "carrot",
+   "any": [
+    "en:carrots"
+   ],
+   "none": [
+    "en:carrot-juices"
+   ]
+  },
+  {
+   "id": "tomatoes",
+   "any": [
+    "en:tomatoes",
+    "en:cherry-tomatoes"
+   ],
+   "none": [
+    "en:tomato-sauces",
+    "en:tomato-pastes",
+    "en:canned-tomatoes",
+    "en:tomato-juices",
+    "en:dried-tomatoes",
+    "en:ketchup"
+   ]
+  },
+  {
+   "id": "tomato_passata",
+   "any": [
+    "en:tomato-passata",
+    "en:passata",
+    "en:tomato-purees",
+    "en:tomato-pastes",
+    "en:canned-tomatoes",
+    "en:crushed-tomatoes",
+    "en:tomato-sauces"
+   ],
+   "none": [
+    "en:ketchup"
+   ]
+  },
+  {
+   "id": "cucumber",
+   "any": [
+    "en:cucumbers"
+   ],
+   "none": [
+    "en:pickled-cucumbers",
+    "en:gherkins"
+   ]
+  },
+  {
+   "id": "bell_pepper",
+   "any": [
+    "en:bell-peppers",
+    "en:sweet-peppers"
+   ],
+   "none": []
+  },
+  {
+   "id": "mushrooms",
+   "any": [
+    "en:mushrooms",
+    "en:button-mushrooms"
+   ],
+   "none": [
+    "en:mushroom-soups",
+    "en:mushroom-sauces",
+    "en:dried-mushrooms"
+   ]
+  },
+  {
+   "id": "beetroot",
+   "any": [
+    "en:beetroots",
+    "en:beets"
+   ],
+   "none": [
+    "en:beet-sugars",
+    "en:beetroot-juices"
+   ]
+  },
+  {
+   "id": "cabbage",
+   "any": [
+    "en:cabbages",
+    "en:sauerkrauts"
+   ],
+   "none": []
+  },
+  {
+   "id": "garlic",
+   "any": [
+    "en:garlic"
+   ],
+   "none": [
+    "en:garlic-sauces",
+    "en:garlic-breads"
+   ]
+  },
+  {
+   "id": "corn",
+   "any": [
+    "en:sweet-corns",
+    "en:canned-corn",
+    "en:corn"
+   ],
+   "none": [
+    "en:corn-flakes",
+    "en:popcorn",
+    "en:corn-chips",
+    "en:corn-flours",
+    "en:corn-oils"
+   ]
+  },
+  {
+   "id": "broccoli",
+   "any": [
+    "en:broccoli"
+   ],
+   "none": []
+  },
+  {
+   "id": "cauliflower",
+   "any": [
+    "en:cauliflowers"
+   ],
+   "none": []
+  },
+  {
+   "id": "spinach",
+   "any": [
+    "en:spinaches"
+   ],
+   "none": []
+  },
+  {
+   "id": "banana",
+   "any": [
+    "en:bananas"
+   ],
+   "none": [
+    "en:banana-chips",
+    "en:dried-bananas"
+   ]
+  },
+  {
+   "id": "apples",
+   "any": [
+    "en:apples"
+   ],
+   "none": [
+    "en:apple-juices",
+    "en:apple-sauces",
+    "en:apple-compotes",
+    "en:dried-apples",
+    "en:apple-chips",
+    "en:ciders"
+   ]
+  },
+  {
+   "id": "lemon",
+   "any": [
+    "en:lemons"
+   ],
+   "none": [
+    "en:lemon-juices",
+    "en:lemonades"
+   ]
+  },
+  {
+   "id": "oatmeal",
+   "any": [
+    "en:rolled-oats",
+    "en:oat-flakes",
+    "en:porridge-oats",
+    "en:oatmeals"
+   ],
+   "none": [
+    "en:biscuits",
+    "en:cereal-bars",
+    "en:mueslis"
+   ]
+  },
+  {
+   "id": "buckwheat",
+   "any": [
+    "en:buckwheat-groats",
+    "en:buckwheats",
+    "en:buckwheat"
+   ],
+   "none": [
+    "en:buckwheat-flours"
+   ]
+  },
+  {
+   "id": "rice",
+   "any": [
+    "en:rices",
+    "en:white-rices",
+    "en:basmati-rices",
+    "en:jasmine-rices",
+    "en:long-grain-rices",
+    "en:parboiled-rices"
+   ],
+   "none": [
+    "en:rice-cakes",
+    "en:rice-drinks",
+    "en:rice-noodles",
+    "en:puffed-rice"
+   ]
+  },
+  {
+   "id": "pasta",
+   "any": [
+    "en:pastas",
+    "en:dry-pastas",
+    "en:spaghetti",
+    "en:penne",
+    "en:fusilli",
+    "en:egg-pastas"
+   ],
+   "none": [
+    "en:instant-noodles",
+    "en:pasta-sauces",
+    "en:filled-pastas",
+    "en:pasta-dishes"
+   ]
+  },
+  {
+   "id": "flour",
+   "any": [
+    "en:wheat-flours",
+    "en:flours",
+    "en:cake-flours"
+   ],
+   "none": [
+    "en:corn-flours",
+    "en:potato-starches"
+   ]
+  },
+  {
+   "id": "breadcrumbs",
+   "any": [
+    "en:breadcrumbs",
+    "en:bread-crumbs"
+   ],
+   "none": []
+  },
+  {
+   "id": "rolls",
+   "any": [
+    "en:bread-rolls",
+    "en:buns",
+    "en:kaiser-rolls"
+   ],
+   "none": [
+    "en:hamburger-buns"
+   ]
+  },
+  {
+   "id": "bread",
+   "any": [
+    "en:breads",
+    "en:sliced-breads",
+    "en:rye-breads",
+    "en:wholemeal-breads",
+    "en:toast-breads",
+    "en:sandwich-breads"
+   ],
+   "none": [
+    "en:crispbreads",
+    "en:breadcrumbs",
+    "en:sweet-breads"
+   ]
+  },
+  {
+   "id": "pierogi_frozen",
+   "any": [
+    "en:pierogi",
+    "en:dumplings",
+    "pl:pierogi"
+   ],
+   "none": []
+  },
+  {
+   "id": "oil",
+   "any": [
+    "en:vegetable-oils",
+    "en:rapeseed-oils",
+    "en:sunflower-oils",
+    "en:olive-oils",
+    "en:extra-virgin-olive-oils",
+    "en:colza-oils"
+   ],
+   "none": [
+    "en:sprays"
+   ]
+  },
+  {
+   "id": "salt",
+   "any": [
+    "en:salts",
+    "en:table-salts",
+    "en:sea-salts"
+   ],
+   "none": []
+  },
+  {
+   "id": "black_pepper",
+   "any": [
+    "en:black-peppers",
+    "en:peppers-spice",
+    "en:ground-black-pepper"
+   ],
+   "none": []
+  },
+  {
+   "id": "sugar",
+   "any": [
+    "en:sugars",
+    "en:white-sugars",
+    "en:cane-sugars",
+    "en:granulated-sugars"
+   ],
+   "none": [
+    "en:sugar-free",
+    "en:icing-sugars",
+    "en:vanilla-sugars"
+   ]
+  },
+  {
+   "id": "honey",
+   "any": [
+    "en:honeys"
+   ],
+   "none": [
+    "en:honey-mustards"
+   ]
+  },
+  {
+   "id": "ketchup",
+   "any": [
+    "en:ketchup"
+   ],
+   "none": []
+  },
+  {
+   "id": "mayo",
+   "any": [
+    "en:mayonnaises"
+   ],
+   "none": []
+  },
+  {
+   "id": "mustard",
+   "any": [
+    "en:mustards"
+   ],
+   "none": [
+    "en:mustard-seeds"
+   ]
+  },
+  {
+   "id": "coffee",
+   "any": [
+    "en:coffees",
+    "en:ground-coffees",
+    "en:coffee-beans",
+    "en:instant-coffees"
+   ],
+   "none": [
+    "en:coffee-drinks",
+    "en:iced-coffees",
+    "en:coffee-capsules-2"
+   ]
+  },
+  {
+   "id": "tea",
+   "any": [
+    "en:teas",
+    "en:black-teas",
+    "en:green-teas",
+    "en:herbal-teas",
+    "en:tea-bags"
+   ],
+   "none": [
+    "en:iced-teas",
+    "en:tea-based-beverages"
+   ]
+  },
+  {
+   "id": "water",
+   "any": [
+    "en:waters",
+    "en:mineral-waters",
+    "en:spring-waters"
+   ],
+   "none": [
+    "en:flavored-waters",
+    "en:flavoured-waters"
+   ]
+  },
+  {
+   "id": "juice",
+   "any": [
+    "en:fruit-juices",
+    "en:orange-juices",
+    "en:apple-juices",
+    "en:multifruit-juices",
+    "en:juices-and-nectars"
+   ],
+   "none": []
+  }
+ ],
+ "aisles": [
+  {
+   "aisle": "veg_fruit",
+   "any": [
+    "en:fruits",
+    "en:vegetables",
+    "en:fresh-vegetables",
+    "en:fresh-fruits",
+    "en:fruits-and-vegetables-based-foods"
+   ]
+  },
+  {
+   "aisle": "meat_fish",
+   "any": [
+    "en:meats",
+    "en:fishes",
+    "en:seafood",
+    "en:prepared-meats",
+    "en:poultries"
+   ]
+  },
+  {
+   "aisle": "dairy_eggs",
+   "any": [
+    "en:dairies",
+    "en:cheeses",
+    "en:eggs",
+    "en:yogurts",
+    "en:milks"
+   ]
+  },
+  {
+   "aisle": "grains_bakery",
+   "any": [
+    "en:cereals-and-potatoes",
+    "en:breads",
+    "en:pastas",
+    "en:rices",
+    "en:flours",
+    "en:cereal-grains",
+    "en:breakfast-cereals"
+   ]
+  },
+  {
+   "aisle": "drinks",
+   "any": [
+    "en:beverages",
+    "en:waters",
+    "en:juices-and-nectars",
+    "en:coffees",
+    "en:teas"
+   ]
+  }
+ ]
+}

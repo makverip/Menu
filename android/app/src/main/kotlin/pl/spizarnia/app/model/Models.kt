@@ -1,0 +1,641 @@
+package pl.spizarnia.app.model
+
+import kotlinx.serialization.Serializable
+
+enum class AppLanguage(val code: String, val displayName: String) {
+  PL("pl", "Polski"),
+  UK("uk", "Українська");
+
+  companion object {
+    fun fromCode(code: String?): AppLanguage =
+      entries.firstOrNull { it.code.equals(code, ignoreCase = true) } ?: UK
+  }
+}
+
+enum class UnitGroup {
+  MASS,
+  VOLUME,
+  COUNT,
+  PACK
+}
+
+enum class UnitCode(
+  val id: String,
+  val group: UnitGroup,
+  val factorToBase: Double,
+  val labelPl: String,
+  val labelUk: String,
+  val smartStep: Double
+) {
+  GRAM("g", UnitGroup.MASS, 1.0, "g", "г", 50.0),
+  KILOGRAM("kg", UnitGroup.MASS, 1000.0, "kg", "кг", 0.5),
+  MILLILITER("ml", UnitGroup.VOLUME, 1.0, "ml", "мл", 100.0),
+  LITER("l", UnitGroup.VOLUME, 1000.0, "l", "л", 0.5),
+  PCS("pcs", UnitGroup.COUNT, 1.0, "szt.", "шт", 1.0),
+  /** Culinary sub-count of a loaf: a recipe asks for 4 slices, the shop sells whole loaves. */
+  SLICE("slice", UnitGroup.COUNT, 0.0625, "kromka", "скиб.", 1.0),
+  /** Culinary sub-count of a head of garlic: 10 cloves to one head. */
+  CLOVE("clove", UnitGroup.COUNT, 0.1, "ząbek", "зубч.", 1.0),
+  TBSP("tbsp", UnitGroup.VOLUME, 15.0, "łyżka", "ст. л.", 1.0),
+  TSP("tsp", UnitGroup.VOLUME, 5.0, "łyżeczka", "ч. л.", 1.0),
+  PACK("pack", UnitGroup.PACK, 1.0, "opak.", "уп", 1.0);
+
+  fun label(lang: AppLanguage): String = if (lang == AppLanguage.PL) labelPl else labelUk
+
+  companion object {
+    fun fromAny(raw: String?): UnitCode {
+      val clean = raw?.trim()?.lowercase().orEmpty()
+      return when (clean) {
+        "g", "г", "гр" -> GRAM
+        "kg", "кг" -> KILOGRAM
+        "ml", "мл" -> MILLILITER
+        "l", "л" -> LITER
+        "pcs", "szt", "szt.", "шт", "шт." -> PCS
+        "slice", "kromka", "kromki", "скиб", "скиб.", "скибочка" -> SLICE
+        "clove", "ząbek", "zabek", "ząbki", "zabki", "зубч", "зубч.", "зубчик", "зуб", "зуб.", "зубок" -> CLOVE
+        "tbsp", "łyżka", "łyżki", "ст.л.", "ст. л.", "ст.л" -> TBSP
+        "tsp", "łyżeczka", "ч.л.", "ч. л.", "ч.л" -> TSP
+        "pack", "opak", "opak.", "уп", "уп." -> PACK
+        else -> PCS
+      }
+    }
+  }
+}
+
+enum class AisleCategory(
+  val id: String,
+  val orderIndex: Int,
+  val titlePl: String,
+  val titleUk: String
+) {
+  VEG_FRUIT("veg_fruit", 1, "Warzywa i owoce", "Овочі та фрукти"),
+  MEAT_FISH("meat_fish", 2, "Mięso i ryby", "М'ясо та риба"),
+  DAIRY_EGGS("dairy_eggs", 3, "Nabiał i jajka", "Молочне та яйця"),
+  GRAINS_BAKERY("grains_bakery", 4, "Kasze, makarony i mąka", "Крупи та борошно"),
+  PANTRY_SPICES("pantry_spices", 5, "Spiżarnia, oleje i sosy", "Бакалія та соуси"),
+  FROZEN("frozen", 6, "Mrożonki i dania gotowe", "Заморожене та готові страви"),
+  SWEETS_SNACKS("sweets_snacks", 7, "Słodycze i przekąski", "Солодощі та снеки"),
+  DRINKS("drinks", 8, "Napoje", "Напої"),
+  HOUSEHOLD("household", 9, "Dom i chemia", "Дім та хімія");
+
+  fun title(lang: AppLanguage): String = if (lang == AppLanguage.PL) titlePl else titleUk
+
+  companion object {
+    fun fromId(id: String?): AisleCategory =
+      entries.firstOrNull { it.id == id } ?: PANTRY_SPICES
+  }
+}
+
+enum class RecipeCategory(
+  val id: String,
+  val titlePl: String,
+  val titleUk: String
+) {
+  ALL("all", "Wszystkie", "Усі"),
+  BREAKFAST("breakfast", "Śniadanie", "Сніданок"),
+  SOUP("soup", "Zupa", "Суп"),
+  LUNCH_DINNER("lunch", "Obiad", "Обід"),
+  SNACK("snack", "Sałatka / Przekąska", "Салат / Перекус");
+
+  fun title(lang: AppLanguage): String = if (lang == AppLanguage.PL) titlePl else titleUk
+
+  companion object {
+    fun fromId(id: String?): RecipeCategory =
+      entries.firstOrNull { it.id == id } ?: LUNCH_DINNER
+  }
+}
+
+enum class RecipeCuisine(
+  val id: String,
+  val titlePl: String,
+  val titleUk: String,
+  val shortPl: String = titlePl,
+  val shortUk: String = titleUk
+) {
+  ALL("all", "Wszystkie kuchnie", "Усі кухні", "Wszystkie", "Усі"),
+  UKRAINIAN("ukrainian", "Ukraińska", "Українська"),
+  POLISH("polish", "Polska", "Польська"),
+  ITALIAN("italian", "Włoska", "Італійська"),
+  ASIAN("asian", "Azjatycka", "Азійська"),
+  MEXICAN("mexican", "Meksykańska", "Мексиканська"),
+  MEDITERRANEAN("mediterranean", "Śródziemnomorska", "Середземноморська", "Śródziemn.", "Середземн."),
+  GEORGIAN("georgian", "Gruzińska i wschodnia", "Грузинська та східна", "Gruzińska", "Грузинська"),
+  HOME_CLASSIC("home_classic", "Domowa klasyka", "Домашня класика", "Klasyka", "Класика");
+
+  fun title(lang: AppLanguage): String = if (lang == AppLanguage.PL) titlePl else titleUk
+  fun shortTitle(lang: AppLanguage): String = if (lang == AppLanguage.PL) shortPl else shortUk
+
+  companion object {
+    val selectableCuisines: List<RecipeCuisine>
+      get() = entries.filter { it != ALL }
+
+    fun fromId(id: String?): RecipeCuisine =
+      entries.firstOrNull { it.id == id && it != ALL } ?: HOME_CLASSIC
+  }
+}
+
+enum class RecipeTimeFilter(
+  val id: String,
+  val titlePl: String,
+  val titleUk: String,
+  val chipPl: String,
+  val chipUk: String
+) {
+  ANY("any", "Dowolny czas", "Будь-який час", "Dowolny", "Будь-який"),
+  UNDER_15("u15", "Do 15 min", "До 15 хв", "≤ 15 min", "≤ 15 хв"),
+  UNDER_30("u30", "Do 30 min", "До 30 хв", "≤ 30 min", "≤ 30 хв"),
+  UNDER_45("u45", "Do 45 min", "До 45 хв", "≤ 45 min", "≤ 45 хв"),
+  OVER_45("o45", "Powyżej 45 min", "Понад 45 хв", "45+ min", "45+ хв");
+
+  fun title(lang: AppLanguage): String = if (lang == AppLanguage.PL) titlePl else titleUk
+  fun chipLabel(lang: AppLanguage): String = if (lang == AppLanguage.PL) chipPl else chipUk
+
+  fun matches(minutes: Int): Boolean = when (this) {
+    ANY -> true
+    UNDER_15 -> minutes <= 15
+    UNDER_30 -> minutes <= 30
+    UNDER_45 -> minutes <= 45
+    OVER_45 -> minutes > 45
+  }
+}
+
+enum class RecipeSortOrder(
+  val id: String,
+  val titlePl: String,
+  val titleUk: String
+) {
+  PANTRY_BEST("pantry", "Według składników w domu i promocji", "За продуктами вдома та знижками"),
+  FASTEST("fastest", "Najszybsze najpierw", "Найшвидші спочатку"),
+  MAX_SAVINGS("savings", "Największa oszczędność na promocjach", "Найбільша вигода за акціями");
+
+  fun title(lang: AppLanguage): String = if (lang == AppLanguage.PL) titlePl else titleUk
+}
+
+data class CanonicalIngredient(
+  val id: String,
+  val namePl: String,
+  val nameUk: String,
+  val aliases: List<String>,
+  val aisle: AisleCategory,
+  val defaultUnit: UnitCode,
+  val typicalPackQty: Double,
+  val lowStockBaseQty: Double = typicalPackQty * defaultUnit.factorToBase * 0.35,
+  val referencePackPricePln: Double = 5.99,
+  /** Optional catalog photo (Open Food Facts or a bundled asset); empty means "use the emoji/pack tile". */
+  val imageUrl: String = ""
+) {
+  fun name(lang: AppLanguage): String = if (lang == AppLanguage.PL) namePl else nameUk
+}
+
+@Serializable
+data class PantryItem(
+  val id: String,
+  val ingredientId: String?,
+  val namePl: String,
+  val nameUk: String,
+  val quantity: Double,
+  val unitCode: String,
+  val aisleId: String,
+  val updatedAt: Long = System.currentTimeMillis(),
+  val imageUrl: String = ""
+) {
+  val unit: UnitCode get() = UnitCode.fromAny(unitCode)
+  val aisle: AisleCategory get() = AisleCategory.fromId(aisleId)
+  fun displayName(lang: AppLanguage): String =
+    if (lang == AppLanguage.PL) namePl.ifBlank { nameUk } else nameUk.ifBlank { namePl }
+}
+
+@Serializable
+data class RecipeIngredient(
+  val ingredientId: String?,
+  val namePl: String,
+  val nameUk: String,
+  val quantity: Double,
+  val unitCode: String,
+  // Recipe v2 (every field has a default, so v1 JSON and family-sync JSON still decode).
+  /** Unique within the recipe; blank means [ingredientId]. Needed when one product is used twice. */
+  val key: String = "",
+  /** Ingredient group: dough | filling | sauce | topping | marinade | dressing | serve, or blank. */
+  val section: String = "",
+  val optional: Boolean = false,
+  /** linear | fixed | to_taste. */
+  val scaling: String = SCALING_LINEAR,
+  val notePl: String = "",
+  val noteUk: String = ""
+) {
+  val unit: UnitCode get() = UnitCode.fromAny(unitCode)
+  /** The key steps use for this ingredient: [key], else [ingredientId]. */
+  val effectiveKey: String get() = key.ifBlank { ingredientId.orEmpty() }
+  /**
+   * Whether lacking this line keeps the recipe from READY. An [optional] line never does, and neither does a
+   * basic seasoning added to taste ([BASIC_SEASONINGS] with [SCALING_TO_TASTE]): the cook can leave it out.
+   * Water, salt and pepper never block at all
+   * ([KitchenEngine] assumes every kitchen has them).
+   */
+  val blocksReadiness: Boolean
+    get() = !optional && !(scaling == SCALING_TO_TASTE && ingredientId in BASIC_SEASONINGS)
+  fun note(lang: AppLanguage): String =
+    if (lang == AppLanguage.PL) notePl.ifBlank { noteUk } else noteUk.ifBlank { notePl }
+
+  companion object {
+    const val SCALING_LINEAR = "linear"
+    const val SCALING_FIXED = "fixed"
+    const val SCALING_TO_TASTE = "to_taste"
+    /** Seasonings every kitchen has and a cook adds by taste; missing them never blocks READY. */
+    val BASIC_SEASONINGS: Set<String> = setOf("salt", "black_pepper")
+  }
+  fun displayName(lang: AppLanguage): String =
+    if (lang == AppLanguage.PL) namePl.ifBlank { nameUk } else nameUk.ifBlank { namePl }
+}
+
+@Serializable
+data class Recipe(
+  val id: String,
+  val titlePl: String,
+  val titleUk: String,
+  val categoryId: String,
+  val timeMinutes: Int,
+  val baseServings: Int,
+  val emoji: String = "",
+  val ingredients: List<RecipeIngredient>,
+  val stepsPl: List<String>,
+  val stepsUk: List<String>,
+  val isCustom: Boolean = false,
+  val isFavorite: Boolean = false,
+  val imageUrl: String = "",
+  val cuisineId: String = RecipeCuisine.HOME_CLASSIC.id,
+  /** A custom recipe the whole family sees and edits; false keeps it on this phone only. */
+  val sharedWithFamily: Boolean = false,
+  // Recipe v2 (content/schema/vocab.json; every field has a default so v1 JSON still decodes).
+  /** 1 = text steps only, 2 = structured [steps]. */
+  val schema: Int = 1,
+  /** Dish type (RecipeVocab.COURSES); blank → derived from [categoryId], see [effectiveCourseId]. */
+  val courseId: String = "",
+  val mealTimes: List<String> = emptyList(),
+  val tags: List<String> = emptyList(),
+  /** 1–3, 0 = unknown. */
+  val difficulty: Int = 0,
+  /** Hands-on minutes ([timeMinutes] stays the total); 0 = unknown. */
+  val activeMinutes: Int = 0,
+  val prepAhead: List<PrepAhead> = emptyList(),
+  /** portions | pieces | pan. */
+  val yieldMode: String = YIELD_PORTIONS,
+  /** Pieces or pans the base recipe makes; 0 = [baseServings] portions. */
+  val yieldCount: Int = 0,
+  val seasonMonths: List<Int> = emptyList(),
+  /** 0–100, for sorting. */
+  val popularity: Int = 0,
+  /** Structured steps; empty → the cooking mode uses [stepsPl] / [stepsUk]. */
+  val steps: List<RecipeStep> = emptyList()
+) {
+  /** A photo taken or picked on this phone (stays here; never synced to the family). */
+  val hasLocalPhoto: Boolean get() = imageUrl.startsWith("file://")
+
+  val category: RecipeCategory get() = RecipeCategory.fromId(categoryId)
+  val cuisine: RecipeCuisine get() = RecipeCuisine.fromId(cuisineId)
+  fun title(lang: AppLanguage): String =
+    if (lang == AppLanguage.PL) titlePl.ifBlank { titleUk } else titleUk.ifBlank { titlePl }
+  fun steps(lang: AppLanguage): List<String> =
+    if (lang == AppLanguage.PL) stepsPl.ifEmpty { stepsUk } else stepsUk.ifEmpty { stepsPl }
+
+  /** [courseId], or the course an old recipe's [categoryId] stands for. */
+  val effectiveCourseId: String get() = courseId.ifBlank { RecipeVocab.courseForCategory(categoryId) }
+  /** [mealTimes], or the meal times an old recipe's [categoryId] stands for. */
+  val effectiveMealTimes: List<String> get() = mealTimes.ifEmpty { RecipeVocab.mealTimesForCategory(categoryId) }
+  val hasStructuredSteps: Boolean get() = steps.isNotEmpty()
+  fun ingredientByKey(key: String): RecipeIngredient? = ingredients.firstOrNull { it.effectiveKey == key }
+
+  companion object {
+    const val YIELD_PORTIONS = "portions"
+    const val YIELD_PIECES = "pieces"
+    const val YIELD_PAN = "pan"
+  }
+}
+
+/** One structured step of a v2 recipe. Text may hold tokens: see pl.spizarnia.app.domain.StepTokens. */
+@Serializable
+data class RecipeStep(
+  /** Stable within the recipe ("s1"…); [after] refers to it. */
+  val id: String = "",
+  /** RecipeVocab.ACTIONS; blank when unknown. */
+  val action: String = "",
+  val textPl: String = "",
+  val textUk: String = "",
+  val uses: List<StepUse> = emptyList(),
+  val timer: StepTimer? = null,
+  /** low | medium | high, or blank. */
+  val heat: String = "",
+  val oven: OvenSetting? = null,
+  val tools: List<String> = emptyList(),
+  /** Runs on its own (simmering, rising): the cook may move on while its timer runs. */
+  val background: Boolean = false,
+  /** Ids of earlier steps this one waits for. */
+  val after: List<String> = emptyList(),
+  val sectionPl: String = "",
+  val sectionUk: String = "",
+  /** What "done" looks like ("aż cebula się zeszkli"). */
+  val cuePl: String = "",
+  val cueUk: String = "",
+  val photo: String = ""
+) {
+  fun text(lang: AppLanguage): String = if (lang == AppLanguage.PL) textPl.ifBlank { textUk } else textUk.ifBlank { textPl }
+  fun cue(lang: AppLanguage): String = if (lang == AppLanguage.PL) cuePl.ifBlank { cueUk } else cueUk.ifBlank { cuePl }
+  fun section(lang: AppLanguage): String =
+    if (lang == AppLanguage.PL) sectionPl.ifBlank { sectionUk } else sectionUk.ifBlank { sectionPl }
+}
+
+/** An ingredient a step uses: [part] of the recipe quantity (the parts of one key add up to 1). */
+@Serializable
+data class StepUse(val key: String, val part: Double = 1.0)
+
+/** A timer of [minSec] (a range when [maxSec] > [minSec]: signal at the minimum, reminder at the maximum). */
+@Serializable
+data class StepTimer(
+  val minSec: Int,
+  val maxSec: Int = minSec,
+  val labelPl: String = "",
+  val labelUk: String = ""
+)
+
+/** Oven setting; [mode] is RecipeVocab.OVEN_MODES. */
+@Serializable
+data class OvenSetting(val celsius: Int, val mode: String = "top_bottom", val preheat: Boolean = true)
+
+/** Something to do before cooking starts ("soak the beans overnight"). */
+@Serializable
+data class PrepAhead(val textPl: String, val textUk: String, val minutesBefore: Int)
+
+data class Store(
+  val id: String,
+  val name: String,
+  val subtitlePl: String,
+  val subtitleUk: String
+) {
+  fun subtitle(lang: AppLanguage): String = if (lang == AppLanguage.PL) subtitlePl else subtitleUk
+}
+
+/** How a leaflet deal is actually charged at the till. */
+@Serializable
+enum class PromoMechanicType {
+  /** One item, one promo price. */
+  SINGLE_DISCOUNT,
+
+  /** "Przy zakupie 2 szt." / "Każda z 2 sztuk: 3,49 zł" — [StorePromo.promoPrice] is the unit price from [StorePromo.minBuyQty] packs up. */
+  MULTI_BUY_PRICE,
+
+  /** "1+1 gratis", "2+2 gratis" — [StorePromo.minBuyQty] = buyX + freeY, [StorePromo.freeQty] = freeY. */
+  BUY_X_GET_Y_FREE,
+
+  /** "Drugi produkt 70% taniej" — [StorePromo.secondDiscountPercent] applies to the second pack only. */
+  SECOND_PERCENT_OFF
+}
+
+@Serializable
+data class StorePromo(
+  val id: String,
+  val storeId: String,
+  val ingredientId: String,
+  val productTitlePl: String,
+  val productTitleUk: String,
+  val packQty: Double,
+  val packUnitCode: String,
+  val promoPrice: Double,
+  val regularPrice: Double,
+  val discountPercent: Int,
+  val validLabel: String = "Gazetka tygodnia",
+  val imageUrl: String = "",
+  val mechanicType: PromoMechanicType = PromoMechanicType.SINGLE_DISCOUNT,
+  /** Packs the basket must hold before the deal applies (2 for "przy zakupie 2 szt.", 4 for "2+2 gratis"). */
+  val minBuyQty: Int = 1,
+  /** Packs out of [minBuyQty] that are free (2 for "2+2 gratis"). */
+  val freeQty: Int = 0,
+  /** Discount on the second pack only, for [PromoMechanicType.SECOND_PERCENT_OFF]. */
+  val secondDiscountPercent: Int = 0,
+  val promoBadgePl: String = "",
+  val promoBadgeUk: String = "",
+  /** "Moja Biedronka", "Lidl Plus", "Kaufland Card" — empty when the deal needs no card. */
+  val loyaltyCard: String = "",
+  /** "Limit dzienny 6 szt." and similar leaflet small print. */
+  val limitLabel: String = ""
+) {
+  val packUnit: UnitCode get() = UnitCode.fromAny(packUnitCode)
+
+  /** False for leaflet deals Blix lists without a price (e.g. "1+1 gratis"); the price is only in the leaflet. */
+  val hasPrice: Boolean get() = promoPrice > 0.0
+
+  val savingsAmount: Double get() = (regularPrice - promoPrice).coerceAtLeast(0.0)
+
+  /** True when the till only honours the deal from several packs up. */
+  val isMultiBuy: Boolean get() = minBuyQty > 1 || mechanicType != PromoMechanicType.SINGLE_DISCOUNT
+
+  /**
+   * Discount the shopper really gets once the whole multi-buy set is in the basket:
+   * 50% for "2+2 gratis", 35% for "drugi 70% taniej".
+   */
+  val effectiveDiscountPercent: Int
+    get() = when {
+      discountPercent > 0 -> discountPercent
+      mechanicType == PromoMechanicType.BUY_X_GET_Y_FREE -> (freeQty * 100) / minBuyQty.coerceAtLeast(1)
+      mechanicType == PromoMechanicType.SECOND_PERCENT_OFF -> secondDiscountPercent / 2
+      else -> 0
+    }
+
+  fun badgeText(lang: AppLanguage): String {
+    val custom = if (lang == AppLanguage.PL) promoBadgePl else promoBadgeUk
+    if (custom.isNotBlank()) return custom
+    val pl = lang == AppLanguage.PL
+    return when (mechanicType) {
+      PromoMechanicType.BUY_X_GET_Y_FREE -> {
+        val buyX = (minBuyQty - freeQty).coerceAtLeast(1)
+        if (pl) "$buyX+$freeQty GRATIS" else "$buyX+$freeQty БЕЗКОШТОВНО"
+      }
+      PromoMechanicType.SECOND_PERCENT_OFF ->
+        if (pl) "2. -$secondDiscountPercent%" else "2-й -$secondDiscountPercent%"
+      PromoMechanicType.MULTI_BUY_PRICE ->
+        if (pl) "Od $minBuyQty szt." else "Від $minBuyQty шт"
+      PromoMechanicType.SINGLE_DISCOUNT -> {
+        val pct = effectiveDiscountPercent
+        if (pct > 0) "-$pct%" else ""
+      }
+    }
+  }
+
+  fun productTitle(lang: AppLanguage): String =
+    if (lang == AppLanguage.PL) productTitlePl.ifBlank { productTitleUk } else productTitleUk.ifBlank { productTitlePl }
+}
+
+@Serializable
+data class ShoppingItem(
+  val id: String,
+  val ingredientId: String?,
+  val namePl: String,
+  val nameUk: String,
+  val neededQty: Double,
+  val unitCode: String,
+  val aisleId: String,
+  val attachedPromoId: String? = null,
+  val buyPackQty: Double = neededQty,
+  val buyPackUnitCode: String = unitCode,
+  val isChecked: Boolean = false,
+  val updatedAt: Long = System.currentTimeMillis(),
+  /** Store the multi-store split picked for this item, or the store the user pinned it to. */
+  val assignedStoreId: String? = null,
+  /** True when the user pinned the store by hand, so the optimizer must leave it alone. */
+  val isStoreLocked: Boolean = false,
+  val imageUrl: String = ""
+) {
+  val unit: UnitCode get() = UnitCode.fromAny(unitCode)
+  val buyPackUnit: UnitCode get() = UnitCode.fromAny(buyPackUnitCode)
+  val aisle: AisleCategory get() = AisleCategory.fromId(aisleId)
+  fun displayName(lang: AppLanguage): String =
+    if (lang == AppLanguage.PL) namePl.ifBlank { nameUk } else nameUk.ifBlank { namePl }
+}
+
+@Serializable
+data class CookHistoryEntry(
+  val id: String,
+  val recipeId: String,
+  val titlePl: String,
+  val titleUk: String,
+  val emoji: String = "",
+  val servings: Int,
+  val cookedAt: Long,
+  val imageUrl: String = ""
+) {
+  fun title(lang: AppLanguage): String =
+    if (lang == AppLanguage.PL) titlePl.ifBlank { titleUk } else titleUk.ifBlank { titlePl }
+}
+
+data class StarterPack(
+  val id: String,
+  val titlePl: String,
+  val titleUk: String,
+  val subtitlePl: String,
+  val subtitleUk: String,
+  val items: List<StarterPackEntry>
+) {
+  fun title(lang: AppLanguage): String = if (lang == AppLanguage.PL) titlePl else titleUk
+  fun subtitle(lang: AppLanguage): String = if (lang == AppLanguage.PL) subtitlePl else subtitleUk
+}
+
+data class StarterPackEntry(
+  val ingredientId: String,
+  val qty: Double,
+  val unit: UnitCode
+)
+
+enum class IngredientStatus {
+  ENOUGH,
+  ENOUGH_APPROX,
+  PARTIAL,
+  MISSING
+}
+
+enum class ReadinessLevel {
+  READY,
+  ALMOST,
+  MISSING
+}
+
+data class IngredientEval(
+  val recipeIngredient: RecipeIngredient,
+  val neededQty: Double,
+  val pantryItem: PantryItem?,
+  val haveQty: Double,
+  val haveUnit: UnitCode,
+  val missingQty: Double,
+  val willRemainQty: Double,
+  val status: IngredientStatus,
+  val bestPromo: StorePromo?
+) {
+  /** Short of this line and it counts: an optional line or a to-taste seasoning is never "missing". */
+  val blocksReady: Boolean get() = missingQty > 0.0 && recipeIngredient.blocksReadiness
+}
+
+data class RecipeEvaluation(
+  val recipe: Recipe,
+  val servings: Int,
+  val readiness: ReadinessLevel,
+  val matchPercent: Int,
+  val matchedCount: Int,
+  val missingCount: Int,
+  val totalCount: Int,
+  val details: List<IngredientEval>,
+  val promoMatchCount: Int,
+  val estimatedMissingPromoCost: Double,
+  val estimatedPromoSavings: Double
+)
+
+data class StoreBasketSummary(
+  val store: Store,
+  val promoMatchesCount: Int,
+  val estimatedPromoCost: Double,
+  val estimatedSavings: Double
+)
+
+data class ShoppingBasketEstimate(
+  val estimatedTotalPln: Double,
+  val estimatedSavingsPln: Double
+)
+
+/** Which list the full-screen catalog is adding to. */
+enum class CatalogTarget { SHOPPING, PANTRY }
+
+/** Where a catalog row came from, which decides how it is priced and pictured. */
+enum class CatalogSourceKind { STORE_PROMO, BRANDED_PRODUCT, CANONICAL_GENERIC, USER_CUSTOM }
+
+/** One row of the full-screen delivery-style catalog. */
+data class CatalogItemVariant(
+  /** Stable key for the lazy list; unique across all source kinds. */
+  val key: String,
+  val sourceKind: CatalogSourceKind,
+  val ingredientId: String?,
+  val ean: String? = null,
+  val namePl: String,
+  val nameUk: String,
+  val brand: String = "",
+  val aisle: AisleCategory,
+  val packQty: Double,
+  val packUnit: UnitCode,
+  val storeId: String? = null,
+  val promo: StorePromo? = null,
+  /** Promo or reference price; 0.0 when a branded shelf item has no known price. */
+  val estimatedPricePln: Double = 0.0,
+  val imageUrl: String = ""
+) {
+  fun displayName(lang: AppLanguage): String =
+    if (lang == AppLanguage.PL) namePl.ifBlank { nameUk } else nameUk.ifBlank { namePl }
+}
+
+/** "Add 3 more packs and each costs 3,49 zł instead of 4,99 zł." */
+data class MultiBuyNudge(
+  val requiredPacks: Int,
+  val currentPacks: Int,
+  val extraPacksNeeded: Int,
+  val unitPromoPricePln: Double,
+  val potentialSavingsPln: Double,
+  val badgeLabelPl: String,
+  val badgeLabelUk: String
+) {
+  fun badgeLabel(lang: AppLanguage): String =
+    if (lang == AppLanguage.PL) badgeLabelPl else badgeLabelUk
+}
+
+data class StoreSplitAllocation(
+  val store: Store,
+  val items: List<ShoppingItem>,
+  val subtotalPln: Double,
+  val savingsPln: Double,
+  val promoMatchCount: Int
+)
+
+data class MultiStoreSplitPlan(
+  val allocations: List<StoreSplitAllocation>,
+  val totalSplitCostPln: Double,
+  val totalSplitSavingsPln: Double,
+  val bestSingleStore: Store?,
+  val bestSingleStoreCostPln: Double,
+  val extraSavingsVsSingleStorePln: Double,
+  /** The whole list in its original order: active items carry the store the plan picked, checked ones are untouched. */
+  val reassignedItems: List<ShoppingItem>
+)

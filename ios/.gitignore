@@ -4,3 +4,5 @@ build/
 *.xcodeproj/
 app/Info.plist
 *.ipa
+vendor/
+app/UITests/Info.plist

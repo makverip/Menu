@@ -1,0 +1,273 @@
+package pl.spizarnia.app.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
+import androidx.compose.runtime.*
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import pl.spizarnia.app.domain.KitchenEngine
+import pl.spizarnia.app.model.AisleCategory
+import pl.spizarnia.app.model.AppLanguage
+import pl.spizarnia.app.model.CatalogTarget
+import pl.spizarnia.app.model.PantryItem
+import pl.spizarnia.app.ui.KitchenUiState
+import pl.spizarnia.app.ui.KitchenViewModel
+import pl.spizarnia.app.ui.ScannerMode
+import pl.spizarnia.app.ui.components.*
+import pl.spizarnia.app.ui.i18n.stringsFor
+import pl.spizarnia.app.ui.theme.*
+
+@Composable
+fun PantryScreen(
+  state: KitchenUiState,
+  vm: KitchenViewModel
+) {
+  val lang = state.language
+  val str = stringsFor(lang)
+
+  var editingItem by remember { mutableStateOf<PantryItem?>(null) }
+
+  val q = state.pantryQuery.trim().lowercase()
+  val visibleItems = remember(state.pantry, q) {
+    if (q.isEmpty()) state.pantry
+    else state.pantry.filter {
+      it.namePl.lowercase().contains(q) || it.nameUk.lowercase().contains(q)
+    }
+  }
+
+  val groupedByAisle = remember(visibleItems) {
+    AisleCategory.entries
+      .sortedBy { it.orderIndex }
+      .mapNotNull { aisle ->
+        val items = visibleItems.filter { it.aisle == aisle }
+        if (items.isEmpty()) null else aisle to items
+      }
+  }
+
+  LazyColumn(
+    modifier = Modifier
+      .fillMaxSize()
+      .background(BgPrimary),
+    contentPadding = PaddingValues(
+      start = Dims.Screen,
+      end = Dims.Screen,
+      top = 16.dp,
+      bottom = Dims.TabBottom
+    )
+  ) {
+    item(key = "pantry_header") {
+      Column(
+        modifier = Modifier.padding(bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+      ) {
+        Text(
+          text = str.pantryTitle,
+          style = MaterialTheme.typography.headlineLarge,
+          color = TextPrimary
+        )
+        Text(
+          text = if (q.isEmpty()) str.pantryCountSubtitle(state.pantry.size) else str.foundCount(visibleItems.size),
+          style = MaterialTheme.typography.bodyMedium,
+          color = TextSecondary
+        )
+      }
+    }
+
+    // The field filters the pantry; "+" opens the catalog with the same word already typed.
+    item(key = "pantry_input_row") {
+      Row(
+        modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        SpizarniaInputField(
+          value = state.pantryQuery,
+          onValueChange = vm::setPantryQuery,
+          placeholder = str.pantrySearchHint,
+          leadingIcon = SpizarniaIcons.Search,
+          keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+          modifier = Modifier.weight(1f)
+        )
+        Box(
+          modifier = Modifier
+            .size(Dims.Button)
+            .clip(AppShapes.Control)
+            .background(AccentGreen)
+            .clickable(role = Role.Button) { vm.openCatalog(CatalogTarget.PANTRY, state.pantryQuery) },
+          contentAlignment = Alignment.Center
+        ) {
+          Icon(
+            imageVector = SpizarniaIcons.Plus,
+            contentDescription = str.catalogAddToPantryTitle,
+            tint = OnAccentDark,
+            modifier = Modifier.size(22.dp)
+          )
+        }
+      }
+    }
+
+    item(key = "pantry_scan_row") {
+      Row(
+        modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
+      ) {
+        ScanShortcutTile(
+          label = str.scanQuickReceiptBtn,
+          icon = SpizarniaIcons.Receipt,
+          onClick = { vm.openScanner(ScannerMode.RECEIPT) },
+          modifier = Modifier.weight(1f)
+        )
+        ScanShortcutTile(
+          label = str.scanQuickBarcodeBtn,
+          icon = SpizarniaIcons.Barcode,
+          onClick = { vm.openScanner(ScannerMode.BARCODE) },
+          modifier = Modifier.weight(1f)
+        )
+        ScanShortcutTile(
+          label = str.scanQuickPhotoBtn,
+          icon = SpizarniaIcons.Camera,
+          onClick = { vm.openScanner(ScannerMode.PHOTO_PRODUCE) },
+          modifier = Modifier.weight(1f)
+        )
+      }
+    }
+
+    if (groupedByAisle.isEmpty()) {
+      item(key = "pantry_empty") {
+        if (q.isNotEmpty()) {
+          // Searched for something the pantry does not have: offer it from the catalog, already typed.
+          EmptyStateCard(
+            title = str.pantryNothingFound,
+            actionText = str.pantryAddFromCatalogBtn(state.pantryQuery.trim()),
+            actionIcon = SpizarniaIcons.Plus,
+            onAction = { vm.openCatalog(CatalogTarget.PANTRY, state.pantryQuery) }
+          )
+        } else {
+          EmptyStateCard(title = str.emptyPantryTitle, body = str.emptyPantryHint)
+        }
+      }
+    }
+
+    groupedByAisle.forEach { (aisle, itemsInAisle) ->
+      item(key = "aisle_${aisle.id}") {
+        Column(modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
+          SectionEyebrow(text = aisle.title(lang), modifier = Modifier.padding(bottom = 4.dp))
+          itemsInAisle.forEachIndexed { idx, item ->
+            key(item.id) {
+              PantryRow(
+                item = item,
+                lang = lang,
+                onOpen = { editingItem = item },
+                onDelete = { vm.deletePantryItemWithUndo(item) }
+              )
+            }
+            if (idx < itemsInAisle.lastIndex) {
+              HorizontalDivider(thickness = 1.dp, color = LineSubtle)
+            }
+          }
+        }
+      }
+    }
+  }
+
+  editingItem?.let { item ->
+    QuantitySheet(
+      title = item.displayName(lang),
+      initialQty = item.quantity,
+      initialUnit = item.unit,
+      lang = lang,
+      thumb = { ProductThumb(item = item, size = 56.dp) },
+      onDismiss = { editingItem = null },
+      onSave = { qty, unit ->
+        vm.updatePantryItemExact(item.id, qty, unit)
+        editingItem = null
+      },
+      onDelete = {
+        vm.deletePantryItemWithUndo(item)
+        editingItem = null
+      }
+    )
+  }
+}
+
+/** Picture · name · how much. Tapping it opens the sheet where the amount is changed. */
+@Composable
+private fun PantryRow(
+  item: PantryItem,
+  lang: AppLanguage,
+  onOpen: () -> Unit,
+  onDelete: () -> Unit
+) {
+  val fullName = item.displayName(lang)
+  val shortName = remember(fullName) { fullName.substringBefore(" · ").trim().ifBlank { fullName } }
+  SwipeToDeleteRow(itemKey = item.id, deleteLabel = stringsFor(lang).deleteBtn, onDelete = onDelete) {
+    Row(
+      modifier = Modifier
+        .fillMaxWidth()
+        .heightIn(min = 64.dp)
+        .clickable(role = Role.Button, onClick = onOpen)
+        .padding(vertical = 10.dp),
+      horizontalArrangement = Arrangement.spacedBy(12.dp),
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      ProductThumb(item = item, size = Dims.ProductPhoto)
+      Text(
+        text = shortName,
+        style = MaterialTheme.typography.bodyLarge,
+        fontWeight = FontWeight.Medium,
+        color = TextPrimary,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis,
+        modifier = Modifier.weight(1f)
+      )
+      Text(
+        text = KitchenEngine.formatQty(item.quantity, item.unit, lang),
+        style = MaterialTheme.typography.bodyLarge,
+        color = TextSecondary,
+        maxLines = 1
+      )
+    }
+  }
+}
+
+@Composable
+private fun ScanShortcutTile(
+  label: String,
+  icon: ImageVector,
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier
+) {
+  Column(
+    modifier = modifier
+      .height(68.dp)
+      .clip(AppShapes.Control)
+      .background(BgInput)
+      .clickable(role = Role.Button, onClick = onClick)
+      .padding(horizontal = 4.dp),
+    horizontalAlignment = Alignment.CenterHorizontally,
+    verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)
+  ) {
+    Icon(imageVector = icon, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(22.dp))
+    Text(
+      text = label,
+      style = MaterialTheme.typography.labelMedium,
+      color = TextPrimary,
+      maxLines = 1,
+      overflow = TextOverflow.Ellipsis
+    )
+  }
+}

@@ -3,10 +3,26 @@ import SwiftUI
 
 @main
 struct SpizarniaApp: App {
+  @UIApplicationDelegateAdaptor(AppDelegate.self) private var delegate
+
   var body: some Scene {
     WindowGroup {
       ComposeRoot().ignoresSafeArea()
     }
+  }
+}
+
+/// Runs before the first screen: gives the Kotlin code what only Swift can reach.
+final class AppDelegate: NSObject, UIApplicationDelegate {
+  func application(
+    _ application: UIApplication,
+    didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil
+  ) -> Bool {
+    IosPlatform.shared.openModel = { bytes, threads in
+      ProduceModel(bytes: bytes, threads: threads.int32Value)
+    }
+    MainViewControllerKt.startNotifications()
+    return true
   }
 }
 

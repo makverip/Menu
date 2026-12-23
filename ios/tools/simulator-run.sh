@@ -1,19 +1,27 @@
 #!/usr/bin/env bash
-# Installs the app in an iPhone simulator, starts it and takes a screenshot.
-# Usage: simulator-run.sh <Spizarnia.app> <folder for the results>
+# Installs the app in a fresh iPhone simulator and walks through its screens (app/UITests/ScreenTour.swift).
+# Run in ios/app after `xcodegen generate`. Usage: simulator-run.sh <folder for the results>
 set -euo pipefail
-app=$1 out=$2
-mkdir -p "$out"
-udid=$(xcrun simctl list devices available -j | python3 -c '
+mkdir -p "$1"
+out=$(cd "$1" && pwd)
+read -r runtime type < <(xcrun simctl list -j | python3 -c '
 import json, sys
-devices = [d for runtime, ds in json.load(sys.stdin)["devices"].items() if "iOS" in runtime for d in ds if d["name"].startswith("iPhone")]
-print(devices[-1]["udid"])')
-xcrun simctl list devices | grep "$udid"
+all = json.load(sys.stdin)
+runtime = [r for r in all["runtimes"] if r["isAvailable"] and r["platform"] == "iOS"][-1]
+phones = [t["identifier"] for t in runtime["supportedDeviceTypes"] if t["name"].startswith("iPhone")]
+wanted = [t for t in phones if t.endswith("iPhone-16")]
+print(runtime["identifier"], (wanted or phones)[0])')
+udid=$(xcrun simctl create Spizarnia "$type" "$runtime")
+echo "simulator: $type, $runtime"
+trap 'xcrun simctl delete "$udid" || true' EXIT
 xcrun simctl boot "$udid"
 xcrun simctl bootstatus "$udid" -b > /dev/null
-xcrun simctl install "$udid" "$app"
-xcrun simctl launch --stdout="$PWD/$out/app.log" --stderr="$PWD/$out/app-err.log" "$udid" pl.spizarnia.app
-sleep 15
-xcrun simctl io "$udid" screenshot "$out/01-start.png"
-xcrun simctl spawn "$udid" launchctl list | grep -q pl.spizarnia.app || { echo "The app is not running"; tail -50 "$out"/*.log; exit 1; }
-echo "The app is running"
+( xcrun simctl spawn "$udid" log stream --level info --predicate 'process == "Spizarnia"' > "$out/app.log" 2>&1 ) &
+stream=$!
+result=0
+TEST_RUNNER_SHOTS_DIR="$out" xcodebuild -project Spizarnia.xcodeproj -scheme Spizarnia -configuration Debug \
+  -destination "id=$udid" -derivedDataPath build ARCHS=arm64 test-without-building > "$out/xcodebuild.log" 2>&1 || result=$?
+kill $stream 2>/dev/null || true
+grep -E '^TOUR|error:|Fatal|crash' "$out/xcodebuild.log" || true
+cp -R ~/Library/Logs/DiagnosticReports/Spizarnia* "$out/" 2>/dev/null || true
+exit $result

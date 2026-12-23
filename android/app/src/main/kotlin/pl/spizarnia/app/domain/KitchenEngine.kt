@@ -1,0 +1,1403 @@
+package pl.spizarnia.app.domain
+
+import java.util.Locale
+import java.util.UUID
+import kotlin.math.ceil
+import kotlin.math.max
+import kotlin.math.roundToInt
+import pl.spizarnia.app.data.SeedCatalog
+import pl.spizarnia.app.model.*
+
+object KitchenEngine {
+
+  fun roundQty(value: Double): Double =
+    kotlin.math.round(value * 100.0) / 100.0
+
+  fun formatQty(qty: Double, unit: UnitCode, lang: AppLanguage): String {
+    val rounded = roundQty(qty)
+    if (unit == UnitCode.MILLILITER && rounded >= 1000.0 && rounded % 100.0 == 0.0) {
+      val liters = roundQty(rounded / 1000.0)
+      val lStr = if (liters % 1.0 == 0.0) liters.toInt().toString()
+      else String.format(Locale.GERMANY, "%.2f", liters).trimEnd('0').trimEnd(',')
+      return "$lStr ${UnitCode.LITER.label(lang)}"
+    }
+    if (unit == UnitCode.GRAM && rounded >= 1000.0 && rounded % 100.0 == 0.0) {
+      val kg = roundQty(rounded / 1000.0)
+      val kStr = if (kg % 1.0 == 0.0) kg.toInt().toString()
+      else String.format(Locale.GERMANY, "%.2f", kg).trimEnd('0').trimEnd(',')
+      return "$kStr ${UnitCode.KILOGRAM.label(lang)}"
+    }
+    val numStr = if (rounded % 1.0 == 0.0) {
+      rounded.toInt().toString()
+    } else {
+      String.format(Locale.GERMANY, "%.2f", rounded).trimEnd('0').trimEnd(',')
+    }
+    return "$numStr ${unit.label(lang)}"
+  }
+
+  fun formatPln(amount: Double): String =
+    String.format(Locale.GERMANY, "%.2f zł", roundQty(amount))
+
+  private val bracketsRx = Regex("\\([^)]*\\)")
+  private val spacesRx = Regex("\\s+")
+
+  fun cleanToken(raw: String): String {
+    val text = raw.lowercase().replace('’', '\'').replace('`', '\'')
+    // Nearly every name is already clean, and this runs for thousands of them at a time.
+    var tidy = true
+    for (i in text.indices) {
+      val c = text[i]
+      if (c == '(' || (c.isWhitespace() && (c != ' ' || (i > 0 && text[i - 1] == ' ')))) {
+        tidy = false
+        break
+      }
+    }
+    return (if (tidy) text else text.replace(bracketsRx, " ").replace(spacesRx, " ")).trim()
+  }
+
+  /** [id]'s catalog entry. The built-in catalog has an index; any other list is read through. */
+  internal fun List<CanonicalIngredient>.withId(id: String?): CanonicalIngredient? =
+    if (this === SeedCatalog.ingredients) SeedCatalog.ingredient(id) else firstOrNull { it.id == id }
+
+  fun areUnitsCompatible(a: UnitCode, b: UnitCode): Boolean =
+    a == b || a.group == b.group
+
+  fun toBaseUnit(qty: Double, unit: UnitCode): Double =
+    qty * unit.factorToBase
+
+  fun fromBaseUnit(baseQty: Double, targetUnit: UnitCode): Double =
+    roundQty(baseQty / targetUnit.factorToBase)
+
+  /**
+   * Grams of one whole piece for the few ingredients a recipe measures in slices or cloves while
+   * the pantry may hold them by weight: one loaf of bread is ~500 g, one head of garlic ~50 g.
+   */
+  private val gramsPerPiece: Map<String, Double> = mapOf(
+    "bread" to 500.0,
+    "garlic" to 50.0
+  )
+
+  /**
+   * Nobody keeps tap water, salt and pepper on a shopping list, and nobody abandons a cutlet
+   * because the pantry screen has no "Sól" row. Recipes still list them so the steps read right,
+   * but a missing one must never make a dish look un-cookable.
+   */
+  private val assumedHouseholdStaples = setOf("water", "salt", "black_pepper")
+
+  /**
+   * Cooking fats that stand in for each other for frying and sautéing. A recipe written with
+   * "olej" is perfectly cookable in butter, which is what the user actually has — refusing it was
+   * the difference between "14 missing ingredients" and a usable dinner list.
+   */
+  private val fryingFatSubstitutes: Map<String, List<String>> = mapOf(
+    "oil" to listOf("butter", "clarified_butter"),
+    "butter" to listOf("clarified_butter", "oil"),
+    "clarified_butter" to listOf("butter", "oil")
+  )
+
+  /** Above this the fat is the dish (deep-frying, pastry), not a film on the pan, and no swap applies. */
+  private const val MAX_SUBSTITUTABLE_OIL_BASE = 60.0
+  private const val MAX_SUBSTITUTABLE_BUTTER_BASE = 50.0
+
+  /** A swap is only real if there is enough of the stand-in to fry in. */
+  private const val MIN_SUBSTITUTE_FAT_BASE = 20.0
+
+  /**
+   * The cooking fat in [pantry] that can replace [ingredientId] at [neededBase], or null.
+   */
+  private fun substituteFat(
+    ingredientId: String?,
+    neededBase: Double,
+    recipe: Recipe,
+    pantry: List<PantryItem>
+  ): PantryItem? {
+    val id = ingredientId ?: return null
+    val candidates = fryingFatSubstitutes[id] ?: return null
+    val limit = when (id) {
+      "oil" -> MAX_SUBSTITUTABLE_OIL_BASE
+      else -> MAX_SUBSTITUTABLE_BUTTER_BASE
+    }
+    if (neededBase > limit) return null
+    // Butter in a dessert is a flavour, not a frying medium: no olej instead of masło in a cake.
+    if (id != "oil" && recipe.category == RecipeCategory.SNACK) return null
+    for (alt in candidates) {
+      val item = pantry.firstOrNull { it.ingredientId == alt } ?: continue
+      if (toBaseUnit(item.quantity, item.unit) >= MIN_SUBSTITUTE_FAT_BASE) return item
+    }
+    return null
+  }
+
+  /**
+   * [qty] expressed in [toUnit], bridging mass and count for the ingredients in [gramsPerPiece] so
+   * 500 g of bread in the pantry can answer a recipe asking for 4 kromki. Null when the two units
+   * cannot be related for this ingredient.
+   */
+  fun convertIngredientQty(
+    ingredientId: String?,
+    qty: Double,
+    fromUnit: UnitCode,
+    toUnit: UnitCode
+  ): Double? {
+    if (areUnitsCompatible(fromUnit, toUnit)) return fromBaseUnit(toBaseUnit(qty, fromUnit), toUnit)
+    val grams = gramsPerPiece[ingredientId ?: return null] ?: return null
+    val base = toBaseUnit(qty, fromUnit)
+    return when {
+      fromUnit.group == UnitGroup.MASS && toUnit.group == UnitGroup.COUNT ->
+        fromBaseUnit(base / grams, toUnit)
+      fromUnit.group == UnitGroup.COUNT && toUnit.group == UnitGroup.MASS ->
+        fromBaseUnit(base * grams, toUnit)
+      else -> null
+    }
+  }
+
+  /**
+   * Shopping quantity for a recipe amount: kromki and ząbki are culinary sub-counts, and nobody
+   * buys "4 kromki" in a shop — the list must say one loaf, one head of garlic.
+   */
+  fun toShoppingUnits(qty: Double, unit: UnitCode): Pair<Double, UnitCode> =
+    if (unit == UnitCode.SLICE || unit == UnitCode.CLOVE) {
+      max(1.0, ceil(toBaseUnit(qty, unit))) to UnitCode.PCS
+    } else {
+      qty to unit
+    }
+
+  private fun inShoppingUnits(item: ShoppingItem): ShoppingItem {
+    val (qty, unit) = toShoppingUnits(item.neededQty, item.unit)
+    return if (unit == item.unit) item else item.copy(neededQty = qty, unitCode = unit.id)
+  }
+
+  /**
+   * The catalog entry [rawName] *is*, or null when the name is something else.
+   *
+   * Only two things count as the same product: the exact name (ignoring case, diacritics and
+   * punctuation) or the same words in another inflection. Qualifying words always change the
+   * product, so "Булочки для бургерів" is not "Булочки", "Часниковий соус" is not "Часник" and
+   * "Мигдальне молоко" is not "Молоко" — those return null and the caller keeps the typed text.
+   */
+  fun resolveCanonical(rawName: String, catalog: List<CanonicalIngredient>): CanonicalIngredient? {
+    val token = cleanToken(rawName)
+    if (token.isEmpty()) return null
+
+    val normalized = ProductSearchEngine.normalizeName(token)
+    if (normalized.isNotEmpty()) {
+      catalog.firstOrNull { ing ->
+        ProductSearchEngine.normalizeName(ing.namePl) == normalized ||
+          ProductSearchEngine.normalizeName(ing.nameUk) == normalized ||
+          ing.aliases.any { ProductSearchEngine.normalizeName(it) == normalized }
+      }?.let { return it }
+    }
+
+    val words = ProductSearchEngine.significantWords(token)
+    if (words.isEmpty()) return null
+    return catalog.firstOrNull { ing ->
+      ProductSearchEngine.sameWordSet(words, ing.namePl) ||
+        ProductSearchEngine.sameWordSet(words, ing.nameUk) ||
+        ing.aliases.any { ProductSearchEngine.sameWordSet(words, it) }
+    }
+  }
+
+  fun findPantryMatch(
+    pantry: List<PantryItem>,
+    ingredientId: String?,
+    namePl: String,
+    nameUk: String
+  ): PantryItem? {
+    if (!ingredientId.isNullOrBlank()) {
+      pantry.firstOrNull { it.ingredientId == ingredientId }?.let { return it }
+    }
+    val targetPl = cleanToken(namePl)
+    val targetUk = cleanToken(nameUk)
+    return pantry.firstOrNull { item ->
+      val pPl = cleanToken(item.namePl)
+      val pUk = cleanToken(item.nameUk)
+      (targetPl.isNotEmpty() && (pPl == targetPl || pUk == targetPl)) ||
+        (targetUk.isNotEmpty() && (pPl == targetUk || pUk == targetUk))
+    }
+  }
+
+  fun isLowStock(item: PantryItem, catalog: List<CanonicalIngredient>): Boolean {
+    val canonical = catalog.withId(item.ingredientId)
+    if (canonical != null && areUnitsCompatible(item.unit, canonical.defaultUnit)) {
+      val haveBase = toBaseUnit(item.quantity, item.unit)
+      return haveBase > 0.0 && haveBase <= canonical.lowStockBaseQty
+    }
+    return when (item.unit) {
+      UnitCode.PCS -> item.quantity <= 2.0
+      UnitCode.GRAM -> item.quantity <= 120.0
+      UnitCode.MILLILITER -> item.quantity <= 250.0
+      UnitCode.KILOGRAM, UnitCode.LITER -> item.quantity <= 0.25
+      else -> item.quantity <= 1.0
+    }
+  }
+
+  fun countRecipesUsingIngredient(ingredientId: String, recipes: List<Recipe>): Int {
+    if (ingredientId.isBlank()) return 0
+    return recipes.count { r -> r.ingredients.any { it.ingredientId == ingredientId } }
+  }
+
+  /** [countRecipesUsingIngredient] for every ingredient at once: one read of the recipes, not one per offer. */
+  fun recipeCountsByIngredient(recipes: List<Recipe>): Map<String, Int> {
+    val counts = HashMap<String, Int>()
+    for (r in recipes) {
+      for (id in r.ingredients.mapNotNullTo(HashSet()) { it.ingredientId }) {
+        if (id.isNotBlank()) counts[id] = (counts[id] ?: 0) + 1
+      }
+    }
+    return counts
+  }
+
+  /**
+   * [catalog] lets price-less leaflet deals ("2+2 gratis" with no price in Blix) still be ranked:
+   * their effective discount is known from the mechanic even when the złoty amount is not.
+   */
+  fun bestPromoForIngredient(
+    ingredientId: String?,
+    storePromos: List<StorePromo>,
+    catalog: List<CanonicalIngredient> = emptyList()
+  ): StorePromo? = bestPromoForIngredient(ingredientId, StoreOffers(storePromos), catalog)
+
+  fun bestPromoForIngredient(
+    ingredientId: String?,
+    offers: StoreOffers,
+    catalog: List<CanonicalIngredient> = emptyList()
+  ): StorePromo? {
+    if (ingredientId.isNullOrBlank()) return null
+    val usable = offers.usableFor(ingredientId)
+    if (usable.isEmpty()) return null
+    // A price-less deal is only usable if we can fall back to a reference price for the product.
+    val hasReference = referencePackPrice(ingredientId, catalog) > 0.0
+    val candidates = usable.filter { it.hasPrice || hasReference }
+    if (candidates.isEmpty()) return null
+
+    // Leaflets mix "1,99 zł / 100 g" with "9,99 zł / 1 kg": the smaller złoty amount is the five
+    // times more expensive offer, so priced deals are compared per 100 g / 100 ml / piece.
+    val priced = candidates.mapNotNull { p ->
+      promoUnitCost(p, referencePriceForPromoPack(p, catalog))?.let { p to it }
+    }
+    if (priced.size == candidates.size && priced.size >= 2) {
+      val group = priced.first().first.packUnit.group
+      if (priced.all { it.first.packUnit.group == group }) {
+        return priced.minByOrNull { it.second }?.first
+      }
+    }
+    return candidates.maxWithOrNull(
+      compareBy<StorePromo> { it.effectiveDiscountPercent }.thenBy { if (it.hasPrice) 1 else 0 }
+    )
+  }
+
+  /** What one 100 g / 100 ml / piece really costs under this promo, or null without a usable price. */
+  private fun promoUnitCost(promo: StorePromo, fallbackRegularPrice: Double): Double? {
+    if (promo.packQty <= 0.0) return null
+    val packs = promo.minBuyQty.coerceAtLeast(1)
+    val perPack = calculatePromoCost(packs, promo, fallbackRegularPrice).totalPln / packs
+    if (perPack <= 0.0) return null
+    val packBase = toBaseUnit(promo.packQty, promo.packUnit)
+    if (packBase <= 0.0) return null
+    val scale = if (promo.packUnit.group == UnitGroup.COUNT) 1.0 else 100.0
+    return perPack / packBase * scale
+  }
+
+  /** What [packs] packs really cost at the till under [promo], plus the "add one more" hint. */
+  data class PromoCostCalc(
+    val totalPln: Double,
+    val savingsPln: Double,
+    val nudge: MultiBuyNudge?
+  )
+
+  /**
+   * The pack's price before the deal, when the leaflet printed one: above the promo price of a priced
+   * deal, or carried by a price-less "1+1 gratis" row. Null when nothing says — Blix publishes no
+   * regular prices, and a saving measured against the catalog's reference (a guess for a typical pack
+   * of that kind of product) is not a saving anybody was offered.
+   */
+  private fun leafletRegularPrice(promo: StorePromo): Double? = when {
+    promo.hasPrice && promo.regularPrice > promo.promoPrice -> promo.regularPrice
+    !promo.hasPrice && promo.regularPrice > 0.0 -> promo.regularPrice
+    else -> null
+  }
+
+  /** What one pack is likely to cost outside the deal: the leaflet's own price, else the catalog's. */
+  private fun estimatedRegularPrice(promo: StorePromo, fallbackRegularPrice: Double): Double =
+    leafletRegularPrice(promo) ?: fallbackRegularPrice.coerceAtLeast(promo.promoPrice)
+
+  /**
+   * The catalog reference price scaled to [promo]'s own pack: a 100 g counter portion is a quarter of
+   * the 400 g pack the reference is for. Without a common unit the catalog pack price is all there is.
+   */
+  fun referencePriceForPromoPack(promo: StorePromo, catalog: List<CanonicalIngredient>): Double {
+    val canonical = catalog.withId(promo.ingredientId) ?: return 0.0
+    val canonicalBase = toBaseUnit(canonical.typicalPackQty, canonical.defaultUnit)
+    val promoBase = toBaseUnit(promo.packQty, promo.packUnit)
+    if (!areUnitsCompatible(canonical.defaultUnit, promo.packUnit) || canonicalBase <= 0.0 || promoBase <= 0.0) {
+      return canonical.referencePackPricePln
+    }
+    return kotlin.math.round(canonical.referencePackPricePln * promoBase / canonicalBase * 100.0) / 100.0
+  }
+
+  private fun nudge(
+    required: Int,
+    current: Int,
+    unitPromoPrice: Double,
+    potentialSavings: Double,
+    pl: String,
+    uk: String
+  ) = MultiBuyNudge(
+    requiredPacks = required,
+    currentPacks = current,
+    extraPacksNeeded = (required - current).coerceAtLeast(0),
+    unitPromoPricePln = roundQty(unitPromoPrice),
+    potentialSavingsPln = roundQty(potentialSavings),
+    badgeLabelPl = pl,
+    badgeLabelUk = uk
+  )
+
+  /**
+   * Honest multi-buy arithmetic: a "2+2 gratis" basket holding only 2 packs pays full price for
+   * both, and "każda z 2 sztuk 3,49 zł" with a single pack costs the regular 4,99 zł.
+   *
+   * [fallbackRegularPrice] is the catalog reference price for one pack of the promo's size, used to
+   * bill packs the leaflet gives no price for (common for "1+1 gratis" rows). It is never the basis
+   * of a saving on a plain or "od 2 szt." deal: those save only what the leaflet says they save.
+   */
+  fun calculatePromoCost(
+    packs: Int,
+    promo: StorePromo,
+    fallbackRegularPrice: Double
+  ): PromoCostCalc {
+    val n = packs.coerceAtLeast(0)
+    if (n == 0) return PromoCostCalc(0.0, 0.0, null)
+
+    return when (promo.mechanicType) {
+      PromoMechanicType.SINGLE_DISCOUNT -> {
+        val unit = if (promo.hasPrice) promo.promoPrice else estimatedRegularPrice(promo, fallbackRegularPrice)
+        val known = leafletRegularPrice(promo)?.takeIf { promo.hasPrice }
+        PromoCostCalc(
+          totalPln = roundQty(n * unit),
+          savingsPln = known?.let { roundQty((n * (it - unit)).coerceAtLeast(0.0)) } ?: 0.0,
+          nudge = null
+        )
+      }
+
+      PromoMechanicType.MULTI_BUY_PRICE -> {
+        val required = promo.minBuyQty.coerceAtLeast(2)
+        val reg = estimatedRegularPrice(promo, fallbackRegularPrice)
+        val known = leafletRegularPrice(promo)
+        if (n >= required) {
+          PromoCostCalc(
+            totalPln = roundQty(n * promo.promoPrice),
+            savingsPln = known?.let { roundQty((n * (it - promo.promoPrice)).coerceAtLeast(0.0)) } ?: 0.0,
+            nudge = null
+          )
+        } else {
+          val missing = required - n
+          val potential = known?.let { (required * (it - promo.promoPrice)).coerceAtLeast(0.0) } ?: 0.0
+          PromoCostCalc(
+            totalPln = roundQty(n * reg),
+            savingsPln = 0.0,
+            nudge = nudge(
+              required, n, promo.promoPrice, potential,
+              pl = "Dodaj $missing szt. → ${formatPln(promo.promoPrice)}/szt.",
+              uk = "Додайте $missing шт → ${formatPln(promo.promoPrice)}/шт"
+            )
+          )
+        }
+      }
+
+      PromoMechanicType.BUY_X_GET_Y_FREE -> {
+        val setSize = promo.minBuyQty.coerceAtLeast(2)
+        val free = promo.freeQty.coerceIn(1, setSize - 1)
+        val buyX = setSize - free
+        val reg = when {
+          promo.regularPrice > 0.0 -> promo.regularPrice
+          promo.promoPrice > 0.0 -> promo.promoPrice * setSize / buyX
+          else -> fallbackRegularPrice
+        }
+        val groups = n / setSize
+        val rem = n % setSize
+        val total = groups * buyX * reg + rem * reg
+        val savings = groups * free * reg
+        // A part-finished set: the packs that would still come free are the whole point of the hint.
+        val hint = if (rem > 0) {
+          val missing = setSize - rem
+          val freeGain = minOf(missing, free) * reg
+          nudge(
+            required = (groups + 1) * setSize,
+            current = n,
+            unitPromoPrice = reg * buyX / setSize,
+            potentialSavings = freeGain,
+            pl = "Dodaj $missing szt. → ${formatPln(freeGain)} gratis",
+            uk = "Додайте $missing шт → ${formatPln(freeGain)} безкоштовно"
+          )
+        } else null
+        PromoCostCalc(roundQty(total), roundQty(savings), hint)
+      }
+
+      PromoMechanicType.SECOND_PERCENT_OFF -> {
+        val percent = promo.secondDiscountPercent.coerceIn(1, 100)
+        val reg = when {
+          promo.regularPrice > 0.0 -> promo.regularPrice
+          promo.promoPrice > 0.0 -> promo.promoPrice / (1.0 - percent / 200.0)
+          else -> fallbackRegularPrice
+        }
+        val pairs = n / 2
+        val rem = n % 2
+        val secondPrice = reg * (1.0 - percent / 100.0)
+        val total = pairs * (reg + secondPrice) + rem * reg
+        val savings = pairs * (reg - secondPrice)
+        val hint = if (rem > 0) {
+          nudge(
+            required = n + 1,
+            current = n,
+            unitPromoPrice = secondPrice,
+            potentialSavings = reg - secondPrice,
+            pl = "Drugi produkt -$percent%",
+            uk = "Другий товар -$percent%"
+          )
+        } else null
+        PromoCostCalc(roundQty(total), roundQty(savings), hint)
+      }
+    }
+  }
+
+  /** Catalog price of one pack, used whenever a leaflet row has no regular price of its own. */
+  fun referencePackPrice(ingredientId: String?, catalog: List<CanonicalIngredient>): Double =
+    catalog.withId(ingredientId)?.referencePackPricePln ?: 0.0
+
+  fun packsNeededForMissing(
+    missingQty: Double,
+    missingUnit: UnitCode,
+    promo: StorePromo
+  ): Int {
+    if (missingQty <= 0.0) return 1
+    if (!areUnitsCompatible(missingUnit, promo.packUnit)) return 1
+    val needBase = toBaseUnit(missingQty, missingUnit)
+    val packBase = toBaseUnit(promo.packQty, promo.packUnit)
+    if (packBase <= 0.0) return 1
+    return max(1, ceil(needBase / packBase).toInt())
+  }
+
+  fun estimateShoppingItemPrice(
+    item: ShoppingItem,
+    storePromos: List<StorePromo>,
+    catalog: List<CanonicalIngredient>
+  ): Pair<Double, StorePromo?> = estimateShoppingItemPrice(item, StoreOffers(storePromos), catalog)
+
+  fun estimateShoppingItemPrice(
+    item: ShoppingItem,
+    offers: StoreOffers,
+    catalog: List<CanonicalIngredient>
+  ): Pair<Double, StorePromo?> {
+    val e = estimateShoppingItem(item, offers, catalog)
+    return e.pricePln to e.promo
+  }
+
+  private data class ItemEstimate(val pricePln: Double, val savingsPln: Double, val promo: StorePromo?)
+
+  private fun estimateShoppingItem(
+    item: ShoppingItem,
+    offers: StoreOffers,
+    catalog: List<CanonicalIngredient>
+  ): ItemEstimate {
+    val attached = offers.withId(item.attachedPromoId)
+    if (attached != null && !attached.hasPrice && !attached.isMultiBuy) {
+      // The leaflet row carries no price (photo-only deal). Keep it attached so the badge and photo
+      // stay on the card, and bill the catalog shelf price instead.
+      return ItemEstimate(shelfPrice(item, catalog), 0.0, attached)
+    }
+    val promo = attached?.takeIf { it.hasPrice || it.isMultiBuy }
+      ?: bestPromoForIngredient(item.ingredientId, offers, catalog)
+      ?: return ItemEstimate(shelfPrice(item, catalog), 0.0, null)
+
+    weighedPromoCost(item, promo, catalog)?.let { cost ->
+      val share = cost / promo.promoPrice
+      val saving = leafletRegularPrice(promo)?.let { roundQty((share * (it - promo.promoPrice)).coerceAtLeast(0.0)) }
+      return ItemEstimate(cost, saving ?: 0.0, promo)
+    }
+    val packs = packsNeededForMissing(item.neededQty, item.unit, promo)
+    val calc = calculatePromoCost(packs, promo, referencePriceForPromoPack(promo, catalog))
+    return ItemEstimate(calc.totalPln, calc.savingsPln, promo)
+  }
+
+  /**
+   * Loose meat and produce are cut to order, so the price is linear in the weight: 1,5 kg of a
+   * 9,99 zł/kg schab is 14,99 zł, not two whole kilos. Only plain per-weight discounts on the
+   * weighed aisles qualify — a "2+2 gratis" pack deal is still bought by the pack.
+   */
+  private fun weighedPromoCost(
+    item: ShoppingItem,
+    promo: StorePromo,
+    catalog: List<CanonicalIngredient>
+  ): Double? {
+    if (promo.mechanicType != PromoMechanicType.SINGLE_DISCOUNT || !promo.hasPrice) return null
+    if (promo.packUnit != UnitCode.GRAM || !areUnitsCompatible(item.unit, UnitCode.GRAM)) return null
+    if (promo.packQty != 1000.0 && promo.packQty != 100.0) return null
+    val aisle = catalog.withId(item.ingredientId)?.aisle ?: return null
+    if (aisle != AisleCategory.VEG_FRUIT && aisle != AisleCategory.MEAT_FISH) return null
+    val needBase = toBaseUnit(item.neededQty, item.unit)
+    if (needBase <= 0.0) return null
+    // Rounded half-up at the till: 1,5 kg × 9,99 zł/kg is 14,985 zł, which the shop charges as 14,99 zł.
+    // The epsilon absorbs the binary representation of 9,99, which lands just under 14,985.
+    val exact = needBase / promo.packQty * promo.promoPrice
+    return kotlin.math.round(exact * 100.0 + 1e-6) / 100.0
+  }
+
+  /** Catalog price of the packs this item needs, with no promo involved. */
+  private fun shelfPrice(item: ShoppingItem, catalog: List<CanonicalIngredient>): Double {
+    val canonical = catalog.withId(item.ingredientId) ?: return 0.0
+    val packs = if (areUnitsCompatible(item.unit, canonical.defaultUnit)) {
+      val needBase = toBaseUnit(item.neededQty, item.unit)
+      val packBase = toBaseUnit(canonical.typicalPackQty, canonical.defaultUnit)
+      if (packBase > 0.0) max(1, ceil(needBase / packBase).toInt()) else 1
+    } else 1
+    return roundQty(canonical.referencePackPricePln * packs)
+  }
+
+  fun estimateShoppingBasket(
+    shopping: List<ShoppingItem>,
+    storePromos: List<StorePromo>,
+    catalog: List<CanonicalIngredient>
+  ): ShoppingBasketEstimate = estimateShoppingBasket(shopping, StoreOffers(storePromos), catalog)
+
+  fun estimateShoppingBasket(
+    shopping: List<ShoppingItem>,
+    offers: StoreOffers,
+    catalog: List<CanonicalIngredient>
+  ): ShoppingBasketEstimate {
+    var total = 0.0
+    var savings = 0.0
+    for (item in shopping.filter { !it.isChecked }) {
+      val estimate = estimateShoppingItem(item, offers, catalog)
+      total += estimate.pricePln
+      savings += estimate.savingsPln
+    }
+    return ShoppingBasketEstimate(
+      estimatedTotalPln = roundQty(total),
+      estimatedSavingsPln = roundQty(savings)
+    )
+  }
+
+  fun evaluateRecipe(
+    recipe: Recipe,
+    pantry: List<PantryItem>,
+    storePromos: List<StorePromo>,
+    targetServings: Int = recipe.baseServings,
+    catalog: List<CanonicalIngredient> = emptyList()
+  ): RecipeEvaluation = evaluateRecipe(recipe, PantryIndex(pantry), StoreOffers(storePromos), targetServings, catalog)
+
+  /** The same for many recipes in a row: the pantry and the offers are indexed once for all of them. */
+  fun evaluateRecipe(
+    recipe: Recipe,
+    pantry: PantryIndex,
+    offers: StoreOffers,
+    targetServings: Int = recipe.baseServings,
+    catalog: List<CanonicalIngredient> = emptyList()
+  ): RecipeEvaluation {
+    val safeBase = max(1, recipe.baseServings)
+    val servings = max(1, targetServings)
+    val scale = servings.toDouble() / safeBase.toDouble()
+
+    val totalCount = recipe.ingredients.size
+    if (totalCount == 0) {
+      return RecipeEvaluation(
+        recipe = recipe,
+        servings = servings,
+        readiness = ReadinessLevel.READY,
+        matchPercent = 100,
+        matchedCount = 0,
+        missingCount = 0,
+        totalCount = 0,
+        details = emptyList(),
+        promoMatchCount = 0,
+        estimatedMissingPromoCost = 0.0,
+        estimatedPromoSavings = 0.0
+      )
+    }
+
+    var coverageSum = 0.0
+    var matchedCount = 0
+    var missingCount = 0
+    var promoMatchCount = 0
+    var promoMissingCost = 0.0
+    var promoSavings = 0.0
+    val details = ArrayList<IngredientEval>(totalCount)
+
+    for (ing in recipe.ingredients) {
+      val neededQty = roundQty(ing.quantity * scale)
+      val needUnit = ing.unit
+      val pantryItem = pantry.match(ing.ingredientId, ing.namePl, ing.nameUk)
+      val promo = bestPromoForIngredient(ing.ingredientId, offers, catalog)
+      val fallbackPrice = promo?.let { referencePriceForPromoPack(it, catalog) } ?: 0.0
+
+      if (pantryItem == null || pantryItem.quantity <= 0.0) {
+        // Water, salt and pepper are assumed present in every kitchen.
+        if (ing.ingredientId in assumedHouseholdStaples) {
+          coverageSum += 1.0
+          matchedCount++
+          details.add(
+            IngredientEval(
+              recipeIngredient = ing,
+              neededQty = neededQty,
+              pantryItem = null,
+              haveQty = neededQty,
+              haveUnit = needUnit,
+              missingQty = 0.0,
+              willRemainQty = 0.0,
+              status = IngredientStatus.ENOUGH_APPROX,
+              bestPromo = promo
+            )
+          )
+          continue
+        }
+
+        if (!ing.blocksReadiness) {
+          // An optional line or a basic seasoning to taste: shown as missing, never counted or priced.
+          details.add(
+            IngredientEval(
+              recipeIngredient = ing,
+              neededQty = neededQty,
+              pantryItem = null,
+              haveQty = 0.0,
+              haveUnit = needUnit,
+              missingQty = neededQty,
+              willRemainQty = 0.0,
+              status = IngredientStatus.MISSING,
+              bestPromo = promo
+            )
+          )
+          continue
+        }
+
+        // Frying fat the recipe asks for, satisfied by whichever one is actually in the pantry.
+        val fat = substituteFat(ing.ingredientId, toBaseUnit(neededQty, needUnit), recipe, pantry.items)
+        if (fat != null) {
+          coverageSum += 1.0
+          matchedCount++
+          details.add(
+            IngredientEval(
+              recipeIngredient = ing,
+              neededQty = neededQty,
+              pantryItem = fat,
+              haveQty = fat.quantity,
+              haveUnit = fat.unit,
+              missingQty = 0.0,
+              willRemainQty = fat.quantity,
+              status = IngredientStatus.ENOUGH_APPROX,
+              bestPromo = promo
+            )
+          )
+          continue
+        }
+
+        missingCount++
+        if (promo != null) {
+          promoMatchCount++
+          val packs = packsNeededForMissing(neededQty, needUnit, promo)
+          val calc = calculatePromoCost(packs, promo, fallbackPrice)
+          promoMissingCost += calc.totalPln
+          promoSavings += calc.savingsPln
+        }
+        details.add(
+          IngredientEval(
+            recipeIngredient = ing,
+            neededQty = neededQty,
+            pantryItem = null,
+            haveQty = 0.0,
+            haveUnit = needUnit,
+            missingQty = neededQty,
+            willRemainQty = 0.0,
+            status = IngredientStatus.MISSING,
+            bestPromo = promo
+          )
+        )
+        continue
+      }
+
+      val haveUnit = pantryItem.unit
+      val compatible = areUnitsCompatible(haveUnit, needUnit)
+      // Bread bought by weight (500 g) against "4 kromki", garlic in grams against "2 ząbki".
+      val bridgedHaveQty = if (compatible) {
+        null
+      } else {
+        convertIngredientQty(ing.ingredientId, pantryItem.quantity, haveUnit, needUnit)
+      }
+      if (!compatible && bridgedHaveQty == null) {
+        coverageSum += 1.0
+        matchedCount++
+        details.add(
+          IngredientEval(
+            recipeIngredient = ing,
+            neededQty = neededQty,
+            pantryItem = pantryItem,
+            haveQty = pantryItem.quantity,
+            haveUnit = haveUnit,
+            missingQty = 0.0,
+            willRemainQty = pantryItem.quantity,
+            status = IngredientStatus.ENOUGH_APPROX,
+            bestPromo = promo
+          )
+        )
+        continue
+      }
+
+      // Both sides in the need-unit group's base, so the comparison is exact either way.
+      val needBase = toBaseUnit(neededQty, needUnit)
+      val haveBase = if (compatible) {
+        toBaseUnit(pantryItem.quantity, haveUnit)
+      } else {
+        toBaseUnit(bridgedHaveQty!!, needUnit)
+      }
+
+      if (haveBase >= needBase) {
+        coverageSum += 1.0
+        matchedCount++
+        val remain = if (compatible) {
+          max(0.0, fromBaseUnit(haveBase - needBase, haveUnit))
+        } else {
+          val remainInNeedUnit = fromBaseUnit(haveBase - needBase, needUnit)
+          max(0.0, convertIngredientQty(ing.ingredientId, remainInNeedUnit, needUnit, haveUnit) ?: 0.0)
+        }
+        details.add(
+          IngredientEval(
+            recipeIngredient = ing,
+            neededQty = neededQty,
+            pantryItem = pantryItem,
+            haveQty = pantryItem.quantity,
+            haveUnit = haveUnit,
+            missingQty = 0.0,
+            willRemainQty = remain,
+            status = IngredientStatus.ENOUGH,
+            bestPromo = promo
+          )
+        )
+      } else {
+        val ratio = if (needBase > 0.0) (haveBase / needBase).coerceIn(0.0, 1.0) else 0.0
+        coverageSum += ratio
+        val deficit = fromBaseUnit(needBase - haveBase, needUnit)
+        if (ing.blocksReadiness) missingCount++
+        if (promo != null && ing.blocksReadiness) {
+          promoMatchCount++
+          val packs = packsNeededForMissing(deficit, needUnit, promo)
+          val calc = calculatePromoCost(packs, promo, fallbackPrice)
+          promoMissingCost += calc.totalPln
+          promoSavings += calc.savingsPln
+        }
+        details.add(
+          IngredientEval(
+            recipeIngredient = ing,
+            neededQty = neededQty,
+            pantryItem = pantryItem,
+            haveQty = pantryItem.quantity,
+            haveUnit = haveUnit,
+            missingQty = deficit,
+            willRemainQty = 0.0,
+            status = IngredientStatus.PARTIAL,
+            bestPromo = promo
+          )
+        )
+      }
+    }
+
+    val matchPercent = ((coverageSum / totalCount.toDouble()) * 100.0).roundToInt()
+    val readiness = when {
+      missingCount == 0 -> ReadinessLevel.READY
+      missingCount <= 2 -> ReadinessLevel.ALMOST
+      else -> ReadinessLevel.MISSING
+    }
+
+    return RecipeEvaluation(
+      recipe = recipe,
+      servings = servings,
+      readiness = readiness,
+      matchPercent = matchPercent,
+      matchedCount = matchedCount,
+      missingCount = missingCount,
+      totalCount = totalCount,
+      details = details,
+      promoMatchCount = promoMatchCount,
+      estimatedMissingPromoCost = roundQty(promoMissingCost),
+      estimatedPromoSavings = roundQty(promoSavings)
+    )
+  }
+
+  private fun readinessRank(ev: RecipeEvaluation): Int = when (ev.readiness) {
+    ReadinessLevel.READY -> 0
+    ReadinessLevel.ALMOST -> 1
+    ReadinessLevel.MISSING -> 2
+  }
+
+  private val pantryBestComparator: Comparator<RecipeEvaluation> =
+    compareBy<RecipeEvaluation> { readinessRank(it) }
+      .thenBy { it.missingCount }
+      .thenByDescending { if (it.readiness != ReadinessLevel.READY) it.promoMatchCount else 0 }
+      .thenByDescending { it.matchPercent }
+      .thenByDescending { it.estimatedPromoSavings }
+      .thenBy { it.recipe.timeMinutes }
+
+  /**
+   * [slot] (a RecipeVocab meal time, see [MealSlot]) and [month] (1–12) only matter for
+   * PANTRY_BEST: after readiness, a dish that fits the slot goes first; in season and popular dishes
+   * break the remaining ties. With neither given the order is exactly the old one.
+   */
+  fun sortRecipeEvaluations(
+    evaluations: List<RecipeEvaluation>,
+    sortOrder: RecipeSortOrder = RecipeSortOrder.PANTRY_BEST,
+    slot: String? = null,
+    month: Int? = null
+  ): List<RecipeEvaluation> {
+    return when (sortOrder) {
+      RecipeSortOrder.PANTRY_BEST -> if (slot == null && month == null) {
+        evaluations.sortedWith(pantryBestComparator)
+      } else {
+        evaluations.sortedWith(
+          compareBy<RecipeEvaluation> { readinessRank(it) }
+            .thenBy { if (slot != null && fitsMealTime(it.recipe, slot)) 0 else 1 }
+            .thenBy { it.missingCount }
+            .thenByDescending { if (it.readiness != ReadinessLevel.READY) it.promoMatchCount else 0 }
+            .thenByDescending { it.matchPercent }
+            .thenByDescending { it.estimatedPromoSavings }
+            .thenBy { if (month != null && month in it.recipe.seasonMonths) 0 else 1 }
+            .thenByDescending { it.recipe.popularity }
+            .thenBy { it.recipe.timeMinutes }
+        )
+      }
+      RecipeSortOrder.FASTEST -> evaluations.sortedWith(
+        compareBy<RecipeEvaluation> { it.recipe.timeMinutes }
+          .thenBy { it.missingCount }
+          .thenByDescending { it.matchPercent }
+          .thenByDescending { it.promoMatchCount }
+      )
+      RecipeSortOrder.MAX_SAVINGS -> evaluations.sortedWith(
+        compareByDescending<RecipeEvaluation> { it.estimatedPromoSavings }
+          .thenByDescending { it.promoMatchCount }
+          .thenBy { it.missingCount }
+          .thenBy { it.recipe.timeMinutes }
+      )
+    }
+  }
+
+  fun mergeIntoPantry(
+    pantry: List<PantryItem>,
+    incoming: PantryItem
+  ): List<PantryItem> {
+    val mutable = pantry.toMutableList()
+    val idx = mutable.indexOfFirst { existing ->
+      val sameId = !incoming.ingredientId.isNullOrBlank() && existing.ingredientId == incoming.ingredientId
+      val sameName = cleanToken(existing.namePl) == cleanToken(incoming.namePl)
+      (sameId || sameName) && areUnitsCompatible(existing.unit, incoming.unit)
+    }
+
+    if (idx >= 0) {
+      val existing = mutable[idx]
+      val combinedBase = toBaseUnit(existing.quantity, existing.unit) + toBaseUnit(incoming.quantity, incoming.unit)
+      mutable[idx] = existing.copy(
+        quantity = fromBaseUnit(combinedBase, existing.unit),
+        updatedAt = System.currentTimeMillis()
+      )
+      return mutable
+    }
+
+    mutable.add(incoming.copy(quantity = roundQty(incoming.quantity)))
+    return mutable
+  }
+
+  fun attachPromoAndPackSize(
+    item: ShoppingItem,
+    storePromos: List<StorePromo>,
+    catalog: List<CanonicalIngredient>
+  ): ShoppingItem = attachPromoAndPackSize(item, StoreOffers(storePromos), catalog)
+
+  private fun attachPromoAndPackSize(
+    item: ShoppingItem,
+    offers: StoreOffers,
+    catalog: List<CanonicalIngredient>
+  ): ShoppingItem {
+    // A promo the user picked explicitly stays attached; it may be a product that isn't a recipe ingredient.
+    val promo = offers.withId(item.attachedPromoId)
+      ?.takeUnless { FreshProduce.isLookalike(item.ingredientId, it.productTitlePl) }
+      ?: bestPromoForIngredient(item.ingredientId, offers, catalog)
+    if (promo != null) {
+      val packs = packsNeededForMissing(item.neededQty, item.unit, promo)
+      return item.copy(
+        attachedPromoId = promo.id,
+        buyPackQty = roundQty(promo.packQty * packs),
+        buyPackUnitCode = promo.packUnitCode
+      )
+    }
+    val canonical = catalog.withId(item.ingredientId)
+    if (canonical != null && areUnitsCompatible(item.unit, canonical.defaultUnit)) {
+      val needBase = toBaseUnit(item.neededQty, item.unit)
+      val packBase = toBaseUnit(canonical.typicalPackQty, canonical.defaultUnit)
+      val packs = if (packBase > 0) max(1, ceil(needBase / packBase).toInt()) else 1
+      return item.copy(
+        attachedPromoId = null,
+        buyPackQty = roundQty(canonical.typicalPackQty * packs),
+        buyPackUnitCode = canonical.defaultUnit.id
+      )
+    }
+    return item.copy(
+      attachedPromoId = null,
+      buyPackQty = item.neededQty,
+      buyPackUnitCode = item.unitCode
+    )
+  }
+
+  fun mergeIntoShopping(
+    shopping: List<ShoppingItem>,
+    incomingRaw: ShoppingItem,
+    storePromos: List<StorePromo>,
+    catalog: List<CanonicalIngredient>
+  ): List<ShoppingItem> {
+    val incoming = inShoppingUnits(incomingRaw)
+    val mutable = shopping.toMutableList()
+    val idx = mutable.indexOfFirst { existing ->
+      val sameId = !incoming.ingredientId.isNullOrBlank() && existing.ingredientId == incoming.ingredientId
+      val sameName = cleanToken(existing.namePl) == cleanToken(incoming.namePl)
+      (sameId || sameName) && areUnitsCompatible(existing.unit, incoming.unit)
+    }
+
+    if (idx >= 0) {
+      val existing = mutable[idx]
+      val combinedBase = toBaseUnit(existing.neededQty, existing.unit) + toBaseUnit(incoming.neededQty, incoming.unit)
+      val updated = existing.copy(
+        neededQty = fromBaseUnit(combinedBase, existing.unit),
+        isChecked = false,
+        updatedAt = System.currentTimeMillis()
+      )
+      mutable[idx] = attachPromoAndPackSize(updated, storePromos, catalog)
+      return mutable
+    }
+
+    mutable.add(attachPromoAndPackSize(incoming, storePromos, catalog))
+    return mutable
+  }
+
+  fun findActiveShoppingMatch(
+    shopping: List<ShoppingItem>,
+    ingredientId: String?,
+    namePl: String,
+    nameUk: String
+  ): ShoppingItem? {
+    val active = shopping.filter { !it.isChecked }
+    if (!ingredientId.isNullOrBlank()) {
+      active.firstOrNull { it.ingredientId == ingredientId }?.let { return it }
+    }
+    val targetPl = cleanToken(namePl)
+    val targetUk = cleanToken(nameUk)
+    return active.firstOrNull { item ->
+      val sPl = cleanToken(item.namePl)
+      val sUk = cleanToken(item.nameUk)
+      (targetPl.isNotEmpty() && (sPl == targetPl || sUk == targetPl)) ||
+        (targetUk.isNotEmpty() && (sPl == targetUk || sUk == targetUk))
+    }
+  }
+
+  /**
+   * Ensures [incoming] is present in [shopping] with at least [incoming.neededQty],
+   * without duplicating or summing if the user already added it from the recipe screen.
+   */
+  fun ensureIngredientInShopping(
+    shopping: List<ShoppingItem>,
+    incomingRaw: ShoppingItem,
+    storePromos: List<StorePromo>,
+    catalog: List<CanonicalIngredient>
+  ): Pair<List<ShoppingItem>, Boolean> {
+    val incoming = inShoppingUnits(incomingRaw)
+    val existing = findActiveShoppingMatch(
+      shopping = shopping,
+      ingredientId = incoming.ingredientId,
+      namePl = incoming.namePl,
+      nameUk = incoming.nameUk
+    )
+    if (existing == null) {
+      val next = shopping + attachPromoAndPackSize(incoming, storePromos, catalog)
+      return next to true
+    }
+
+    if (areUnitsCompatible(existing.unit, incoming.unit)) {
+      val existingBase = toBaseUnit(existing.neededQty, existing.unit)
+      val incomingBase = toBaseUnit(incoming.neededQty, incoming.unit)
+      if (incomingBase > existingBase) {
+        val toppedUp = attachPromoAndPackSize(
+          existing.copy(
+            neededQty = fromBaseUnit(incomingBase, existing.unit),
+            updatedAt = System.currentTimeMillis()
+          ),
+          storePromos,
+          catalog
+        )
+        val next = shopping.map { if (it.id == existing.id) toppedUp else it }
+        return next to true
+      }
+    }
+    return shopping to false
+  }
+
+  /**
+   * Releases offers the list tied to a fresh product they only name ("Napój 3 Cytryny" under
+   * "Cytryna") and ties the row to a real one from the same store, if there is one.
+   */
+  fun withoutLookalikeOffers(
+    shopping: List<ShoppingItem>,
+    allPromos: List<StorePromo>,
+    catalog: List<CanonicalIngredient>
+  ): List<ShoppingItem> {
+    val byId = allPromos.associateBy { it.id }
+    return shopping.map { item ->
+      val attached = byId[item.attachedPromoId] ?: return@map item
+      if (!FreshProduce.isLookalike(item.ingredientId, attached.productTitlePl)) return@map item
+      attachPromoAndPackSize(item.copy(attachedPromoId = null), allPromos.filter { it.storeId == attached.storeId }, catalog)
+    }
+  }
+
+  fun rebindShoppingPromosForStore(
+    shopping: List<ShoppingItem>,
+    storePromos: List<StorePromo>,
+    catalog: List<CanonicalIngredient>
+  ): List<ShoppingItem> {
+    val offers = StoreOffers(storePromos)
+    return shopping.map { attachPromoAndPackSize(it, offers, catalog) }
+  }
+
+  fun compareStoresForShoppingList(
+    shopping: List<ShoppingItem>,
+    stores: List<Store>,
+    allPromos: List<StorePromo>,
+    catalog: List<CanonicalIngredient> = emptyList()
+  ): List<StoreBasketSummary> {
+    val activeItems = shopping.filter { !it.isChecked }
+    val week = WeekOffers.of(allPromos)
+    // Ranked by how far each store's deals undercut the shelf price of the same items: the savings a
+    // leaflet vouches for are shown, but most deals come with no regular price to measure against.
+    return stores.map { store ->
+      val promos = week.forStore(store.id)
+      var matches = 0
+      var cost = 0.0
+      var savings = 0.0
+      var gain = 0.0
+      for (item in activeItems) {
+        val deal = dealFor(item, promos, catalog) ?: continue
+        matches++
+        cost += deal.calc.totalPln
+        savings += deal.calc.savingsPln
+        gain += (shelfPrice(item, catalog) - deal.calc.totalPln).coerceAtLeast(0.0)
+      }
+      StoreBasketSummary(
+        store = store,
+        promoMatchesCount = matches,
+        estimatedPromoCost = roundQty(cost),
+        estimatedSavings = roundQty(savings)
+      ) to gain
+    }.sortedWith(
+      compareByDescending<Pair<StoreBasketSummary, Double>> { it.second }
+        .thenByDescending { it.first.estimatedSavings }
+        .thenByDescending { it.first.promoMatchesCount }
+    ).map { it.first }
+  }
+
+  private data class ItemDeal(val promo: StorePromo, val packs: Int, val calc: PromoCostCalc)
+
+  /** The best deal one shop's [offers] have for [item], or null. */
+  private fun dealFor(
+    item: ShoppingItem,
+    offers: StoreOffers,
+    catalog: List<CanonicalIngredient>
+  ): ItemDeal? {
+    val promo = bestPromoForIngredient(item.ingredientId, offers, catalog) ?: return null
+    val packs = packsNeededForMissing(item.neededQty, item.unit, promo)
+    val calc = calculatePromoCost(packs, promo, referencePriceForPromoPack(promo, catalog))
+    return ItemDeal(promo, packs, calc)
+  }
+
+  /** Below this, a second shop is not worth the trip and its items go back to the main store. */
+  const val MIN_WORTHWHILE_STORE_SAVINGS_PLN = 2.0
+
+  /**
+   * Splits the active list over the stores the user allowed, honouring locked items and dropping
+   * stores whose deals undercut the shelf price by under [MIN_WORTHWHILE_STORE_SAVINGS_PLN] in all —
+   * nobody drives to a second shop for 80 groszy. Items with no deal anywhere land in the primary
+   * store. The plan's savings are only those the leaflets vouch for.
+   *
+   * A ticked row counts for the shop it was bought in: that stop is being made anyway, so ticking one
+   * thing off never sends the rest of the shop's rows, and their prices, somewhere else.
+   */
+  fun optimizeMultiStoreSplit(
+    shopping: List<ShoppingItem>,
+    stores: List<Store>,
+    allowedStoreIds: Set<String>,
+    allPromos: List<StorePromo>,
+    catalog: List<CanonicalIngredient>,
+    fallbackPrimaryStoreId: String
+  ): MultiStoreSplitPlan {
+    val allowed = stores.filter { it.id in allowedStoreIds }
+      .ifEmpty { stores.filter { it.id == fallbackPrimaryStoreId } }
+      .ifEmpty { stores }
+    val active = shopping.filter { !it.isChecked }
+    if (allowed.isEmpty() || active.isEmpty()) {
+      return MultiStoreSplitPlan(emptyList(), 0.0, 0.0, null, 0.0, 0.0, shopping)
+    }
+
+    val week = WeekOffers.of(allPromos)
+
+    // 1. Every item goes to the allowed store whose deal costs least for it (locked items keep theirs).
+    //    A store's worth is how far its deals undercut the catalog shelf price of the same items: a
+    //    deal's own saving is mostly unknown (Blix prints no regular prices), its price never is.
+    val chosen = HashMap<String, String>()
+    val dealGain = HashMap<String, Double>()
+    val unplaced = ArrayList<ShoppingItem>()
+    fun gainAt(item: ShoppingItem, storeId: String): Double =
+      dealFor(item, week.forStore(storeId), catalog)
+        ?.let { (shelfPrice(item, catalog) - it.calc.totalPln).coerceAtLeast(0.0) } ?: 0.0
+    for (item in shopping) {
+      val boughtIn = item.assignedStoreId?.takeIf { item.isChecked && allowed.any { s -> s.id == it } } ?: continue
+      chosen[item.id] = boughtIn
+      dealGain[item.id] = gainAt(item, boughtIn)
+    }
+    for (item in active) {
+      val lockedStore = item.assignedStoreId?.takeIf { item.isStoreLocked && allowed.any { s -> s.id == it } }
+      if (lockedStore != null) {
+        chosen[item.id] = lockedStore
+        dealGain[item.id] = gainAt(item, lockedStore)
+        continue
+      }
+      val shelf = shelfPrice(item, catalog)
+      val best = allowed
+        .mapNotNull { s -> dealFor(item, week.forStore(s.id), catalog)?.let { s to it } }
+        .filter { it.second.calc.totalPln < shelf }
+        .minWithOrNull(
+          compareBy<Pair<Store, ItemDeal>> { it.second.calc.totalPln }
+            .thenByDescending { it.second.calc.savingsPln }
+            .thenBy { allowed.indexOf(it.first) }
+        )
+      if (best == null) {
+        unplaced.add(item)
+      } else {
+        chosen[item.id] = best.first.id
+        dealGain[item.id] = shelf - best.second.calc.totalPln
+      }
+    }
+
+    // 2. Fold marginal stores back into the one worth the most.
+    fun gainPerStore(): Map<String, Double> =
+      chosen.entries.groupBy({ it.value }, { dealGain[it.key] ?: 0.0 })
+        .mapValues { (_, v) -> v.sum() }
+
+    val topStoreId = gainPerStore().maxByOrNull { it.value }?.key
+      ?: allowed.firstOrNull { it.id == fallbackPrimaryStoreId }?.id
+      ?: allowed.first().id
+    for ((storeId, gain) in gainPerStore()) {
+      if (storeId == topStoreId || gain >= MIN_WORTHWHILE_STORE_SAVINGS_PLN) continue
+      val movable = chosen.filterValues { it == storeId }.keys
+        .mapNotNull { id -> active.firstOrNull { it.id == id } }
+        .filterNot { it.isStoreLocked }
+      for (item in movable) {
+        chosen[item.id] = topStoreId
+        dealGain[item.id] = gainAt(item, topStoreId)
+      }
+    }
+
+    // 3. Everything without a deal joins the primary store, so it stays one extra stop at most.
+    val primaryStoreId = gainPerStore().maxByOrNull { it.value }?.key
+      ?: allowed.firstOrNull { it.id == fallbackPrimaryStoreId }?.id
+      ?: allowed.first().id
+    for (item in unplaced) {
+      val lockedStore = item.assignedStoreId?.takeIf { item.isStoreLocked && allowed.any { s -> s.id == it } }
+      chosen[item.id] = lockedStore ?: primaryStoreId
+    }
+
+    // 4. Price each store's basket honestly: its own promos, catalog shelf price for the rest.
+    val allocations = allowed.mapNotNull { store ->
+      val items = active.filter { chosen[it.id] == store.id }
+      if (items.isEmpty()) return@mapNotNull null
+      var subtotal = 0.0
+      var savings = 0.0
+      var matches = 0
+      val assigned = items.map { item ->
+        val deal = dealFor(item, week.forStore(store.id), catalog)
+        if (deal != null) {
+          matches++
+          subtotal += deal.calc.totalPln
+          savings += deal.calc.savingsPln
+        } else {
+          subtotal += shelfPrice(item, catalog)
+        }
+        item.copy(assignedStoreId = store.id, attachedPromoId = deal?.promo?.id ?: item.attachedPromoId)
+      }
+      StoreSplitAllocation(
+        store = store,
+        items = assigned,
+        subtotalPln = roundQty(subtotal),
+        savingsPln = roundQty(savings),
+        promoMatchCount = matches
+      )
+    }
+
+    // 5. Compare with doing the whole list in one shop.
+    val singleStoreCosts = allowed.map { store ->
+      val promos = week.forStore(store.id)
+      store to active.sumOf { item ->
+        dealFor(item, promos, catalog)?.calc?.totalPln ?: shelfPrice(item, catalog)
+      }
+    }
+    val bestSingle = singleStoreCosts.minByOrNull { it.second }
+    val splitCost = allocations.sumOf { it.subtotalPln }
+
+    val assignedById = allocations.flatMap { it.items }.associateBy { it.id }
+    return MultiStoreSplitPlan(
+      allocations = allocations.sortedByDescending { it.savingsPln },
+      totalSplitCostPln = roundQty(splitCost),
+      totalSplitSavingsPln = roundQty(allocations.sumOf { it.savingsPln }),
+      bestSingleStore = bestSingle?.first,
+      bestSingleStoreCostPln = roundQty(bestSingle?.second ?: 0.0),
+      extraSavingsVsSingleStorePln = roundQty(((bestSingle?.second ?: splitCost) - splitCost).coerceAtLeast(0.0)),
+      reassignedItems = shopping.map { assignedById[it.id] ?: it }
+    )
+  }
+
+  data class CookTransactionResult(
+    val nextPantry: List<PantryItem>,
+    val nextShopping: List<ShoppingItem>,
+    val historyEntry: CookHistoryEntry,
+    val deductedCount: Int,
+    val addedToShoppingCount: Int
+  )
+
+  fun executeCookTransaction(
+    recipe: Recipe,
+    servings: Int,
+    pantry: List<PantryItem>,
+    shopping: List<ShoppingItem>,
+    storePromos: List<StorePromo>,
+    catalog: List<CanonicalIngredient>,
+    addMissingToShopping: Boolean = true,
+    addDepletedToShopping: Boolean = true,
+    /**
+     * What the cook changed on the summary: ingredient key (CookingScaler.ingredientKey) → amount
+     * to take from the pantry item, in the pantry item's unit (0 = "not used"). Lines without an
+     * override are deducted exactly as before; ENOUGH_APPROX lines are deducted only through one.
+     */
+    overrides: Map<String, Double> = emptyMap()
+  ): CookTransactionResult {
+    val eval = evaluateRecipe(recipe, pantry, storePromos, servings)
+    val mutablePantry = pantry.toMutableList()
+    var nextShopping = shopping
+    var deductedCount = 0
+    var addedToShopping = 0
+
+    eval.details.forEachIndexed { detailIdx, detail ->
+      val pItem = detail.pantryItem
+      val override = overrides[CookingScaler.ingredientKey(detail.recipeIngredient, detailIdx)]
+      // What stays in the pantry; null = this line takes nothing.
+      val remainQty: Double? = when {
+        pItem == null || detail.status == IngredientStatus.MISSING -> null
+        override != null -> {
+          val take = override.coerceIn(0.0, pItem.quantity)
+          if (take <= 0.0) null else max(0.0, roundQty(pItem.quantity - take))
+        }
+        detail.status == IngredientStatus.ENOUGH_APPROX -> null
+        else -> detail.willRemainQty
+      }
+      if (pItem != null && remainQty != null) {
+        val pIdx = mutablePantry.indexOfFirst { it.id == pItem.id }
+        if (pIdx >= 0) {
+          deductedCount++
+          if (remainQty <= 0.0) {
+            mutablePantry.removeAt(pIdx)
+            if (addDepletedToShopping && detail.missingQty <= 0.0) {
+              val canonical = catalog.withId(pItem.ingredientId)
+              val incoming = ShoppingItem(
+                id = "shop-${UUID.randomUUID()}",
+                ingredientId = pItem.ingredientId,
+                namePl = pItem.namePl,
+                nameUk = pItem.nameUk,
+                neededQty = detail.neededQty,
+                unitCode = detail.recipeIngredient.unitCode,
+                aisleId = canonical?.aisle?.id ?: pItem.aisleId
+              )
+              nextShopping = mergeIntoShopping(nextShopping, incoming, storePromos, catalog)
+              addedToShopping++
+            }
+          } else {
+            mutablePantry[pIdx] = pItem.copy(
+              quantity = remainQty,
+              updatedAt = System.currentTimeMillis()
+            )
+          }
+        }
+      }
+
+      if (addMissingToShopping && detail.blocksReady) {
+        val canonical = catalog.withId(detail.recipeIngredient.ingredientId)
+        val incoming = ShoppingItem(
+          id = "shop-${UUID.randomUUID()}",
+          ingredientId = detail.recipeIngredient.ingredientId,
+          namePl = detail.recipeIngredient.namePl,
+          nameUk = detail.recipeIngredient.nameUk,
+          neededQty = detail.missingQty,
+          unitCode = detail.recipeIngredient.unitCode,
+          aisleId = canonical?.aisle?.id ?: AisleCategory.PANTRY_SPICES.id
+        )
+        val (updatedShopping, wasAdded) = ensureIngredientInShopping(
+          nextShopping,
+          incoming,
+          storePromos,
+          catalog
+        )
+        nextShopping = updatedShopping
+        if (wasAdded) addedToShopping++
+      }
+    }
+
+    val history = CookHistoryEntry(
+      id = "hist-${UUID.randomUUID()}",
+      recipeId = recipe.id,
+      titlePl = recipe.titlePl,
+      titleUk = recipe.titleUk,
+      emoji = recipe.emoji,
+      servings = eval.servings,
+      cookedAt = System.currentTimeMillis(),
+      imageUrl = recipe.imageUrl
+    )
+
+    return CookTransactionResult(
+      nextPantry = mutablePantry,
+      nextShopping = nextShopping,
+      historyEntry = history,
+      deductedCount = deductedCount,
+      addedToShoppingCount = addedToShopping
+    )
+  }
+
+  data class MoveCheckedResult(
+    val nextPantry: List<PantryItem>,
+    val nextShopping: List<ShoppingItem>,
+    val movedCount: Int
+  )
+
+  fun moveCheckedShoppingToPantry(
+    pantry: List<PantryItem>,
+    shopping: List<ShoppingItem>
+  ): MoveCheckedResult {
+    val checked = shopping.filter { it.isChecked }
+    if (checked.isEmpty()) {
+      return MoveCheckedResult(pantry, shopping, 0)
+    }
+
+    var nextPantry = pantry
+    for (item in checked) {
+      val incomingPantry = PantryItem(
+        id = "pan-${UUID.randomUUID()}",
+        ingredientId = item.ingredientId,
+        namePl = item.namePl,
+        nameUk = item.nameUk,
+        quantity = if (item.buyPackQty > 0.0) item.buyPackQty else item.neededQty,
+        unitCode = item.buyPackUnitCode,
+        aisleId = item.aisleId,
+        updatedAt = System.currentTimeMillis()
+      )
+      nextPantry = mergeIntoPantry(nextPantry, incomingPantry)
+    }
+
+    val remaining = shopping.filterNot { it.isChecked }
+    return MoveCheckedResult(nextPantry, remaining, checked.size)
+  }
+}

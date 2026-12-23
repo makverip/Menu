@@ -1,0 +1,51 @@
+{
+  "embedder": "MediaPipe image_embedder MobileNetV3-Large float32 (Apache-2.0), input 224x224 RGB in [0,1]",
+  "head": "MLP 1280-512-34 (ReLU) on L2-normalised embeddings, file format SPH2",
+  "training_data": "GroceryStoreDataset (MIT) + Wikimedia Commons thumbnails, with bad-camera augmentation",
+  "classes": [
+    "apples",
+    "avocado",
+    "banana",
+    "beetroot",
+    "bell_pepper",
+    "berries",
+    "broccoli",
+    "cabbage",
+    "carrot",
+    "cauliflower",
+    "corn",
+    "cucumber",
+    "garlic",
+    "ginger",
+    "grapes",
+    "herbs",
+    "kiwi",
+    "lemon",
+    "lettuce",
+    "mandarin",
+    "mushrooms",
+    "onion",
+    "orange",
+    "peach",
+    "pear",
+    "pineapple",
+    "plum",
+    "potatoes",
+    "pumpkin",
+    "radish",
+    "spinach",
+    "tomatoes",
+    "watermelon",
+    "zucchini"
+  ],
+  "eval": {
+    "GroceryStoreDataset_test_bad_camera": {
+      "top1": 0.742,
+      "top3": 0.911
+    },
+    "GroceryStoreDataset_test_clean": {
+      "top1": 0.832,
+      "top3": 0.973
+    }
+  }
+}
