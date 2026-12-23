@@ -452,7 +452,7 @@ class LiveCatalogSync {
    * server-side. Returns null on any network/parse failure so the caller falls back to direct scraping.
    */
   private fun fetchServerPromoFeed(): List<StorePromo>? {
-    val body = httpGet("$BAKED_SERVER_URL/api/promos?live=1&boxes=1", timeoutMs = 7500) ?: return null
+    val body = httpGet("$BAKED_SERVER_URL/api/promos?live=1&boxes=1", SERVER_FEED_TIMEOUT_MS) ?: return null
     val root = runCatching { json.parseToJsonElement(body).jsonObject }.getOrNull() ?: return null
     val arr = (root["promos"] as? JsonArray) ?: return null
     // The deployed feed may still carry offers of leaflets that already ended ("Do 06.12" on the
@@ -890,6 +890,12 @@ class LiveCatalogSync {
       "chicken_wings", "chicken_drumsticks", "whole_chicken", "turkey_breast_fillet",
       "salmon_fish", "smoked_salmon", "fresh_salmon", "hard_cheese", "parmesan", "cheddar"
     )
+
+    /**
+     * The first request in two hours waits while the server reads some fifty leaflets. Giving up on it
+     * sooner means downloading them all here: a minute and four megabytes.
+     */
+    private const val SERVER_FEED_TIMEOUT_MS = 20_000
 
     /** Below this many promos across all stores, the server could not read Blix: read it here instead. */
     private const val MIN_RICH_SERVER_FEED_SIZE = 30
