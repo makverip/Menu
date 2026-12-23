@@ -20,7 +20,7 @@
   "baseServings": 6,
   "popularity": 46,
   "emoji": "💎",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_granatovyi_braslet.webp",
   "ingredients": [
     {
       "ingredientId": "chicken_fillet",

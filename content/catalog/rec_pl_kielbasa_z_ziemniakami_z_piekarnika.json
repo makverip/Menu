@@ -22,7 +22,7 @@
   "baseServings": 4,
   "popularity": 67,
   "emoji": "🌭",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_kielbasa_z_ziemniakami_z_piekarnika.webp",
   "ingredients": [
     {
       "ingredientId": "potatoes",

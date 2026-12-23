@@ -5,16 +5,22 @@
   "titleUk": "Мамалига",
   "categoryId": "lunch",
   "courseId": "side",
-  "mealTimes": ["lunch", "dinner"],
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "ukrainian",
-  "tags": ["budget", "few_ingredients"],
+  "tags": [
+    "budget",
+    "few_ingredients"
+  ],
   "timeMinutes": 25,
   "activeMinutes": 15,
   "difficulty": 1,
   "baseServings": 4,
   "popularity": 57,
   "emoji": "🌽",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_mamalyga.webp",
   "ingredients": [
     {
       "ingredientId": "cornmeal",
@@ -59,10 +65,17 @@
       "id": "s1",
       "action": "boil",
       "heat": "medium",
-      "tools": ["pot", "whisk"],
+      "tools": [
+        "pot",
+        "whisk"
+      ],
       "uses": [
-        { "key": "cornmeal" },
-        { "key": "salt" }
+        {
+          "key": "cornmeal"
+        },
+        {
+          "key": "salt"
+        }
       ],
       "textPl": "Zagotuj {q:750 ml} wody z {i:salt|solą}. Ciągle mieszając trzepaczką, wsyp cienkim strumieniem {i:cornmeal|kaszę kukurydzianą}, żeby nie powstały grudki.",
       "textUk": "Закип'ятіть {q:750 ml} води з {i:salt|сіллю}. Постійно помішуючи вінчиком, всипте тонкою цівкою {i:cornmeal|кукурудзяну крупу}, щоб не утворилися грудочки."
@@ -71,8 +84,14 @@
       "id": "s2",
       "action": "simmer",
       "heat": "low",
-      "tools": ["pot"],
-      "uses": [{ "key": "butter" }],
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
       "timer": {
         "minSec": 900,
         "maxSec": 1080,
@@ -88,8 +107,12 @@
       "id": "s3",
       "action": "serve",
       "uses": [
-        { "key": "feta_cheese" },
-        { "key": "sour_cream" }
+        {
+          "key": "feta_cheese"
+        },
+        {
+          "key": "sour_cream"
+        }
       ],
       "textPl": "Przełóż mamałygę na talerze, posyp pokruszoną {i:feta_cheese|bryndzą} i podawaj ze {i:sour_cream|śmietaną}.",
       "textUk": "Викладіть мамалигу на тарілки, посипте розкришеною {i:feta_cheese|бринзою} й подавайте зі {i:sour_cream|сметаною}."

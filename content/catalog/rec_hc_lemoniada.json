@@ -29,7 +29,7 @@
   ],
   "popularity": 95,
   "emoji": "🍋",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_lemoniada.webp",
   "ingredients": [
     {
       "ingredientId": "lemon",

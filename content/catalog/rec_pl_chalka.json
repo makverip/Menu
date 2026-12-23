@@ -21,7 +21,7 @@
   "yieldCount": 10,
   "popularity": 65,
   "emoji": "🍞",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_chalka.webp",
   "ingredients": [
     {
       "ingredientId": "flour",

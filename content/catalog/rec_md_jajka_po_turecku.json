@@ -5,34 +5,121 @@
   "titleUk": "Яйця по-турецьки",
   "categoryId": "breakfast",
   "courseId": "breakfast",
-  "mealTimes": ["breakfast"],
+  "mealTimes": [
+    "breakfast"
+  ],
   "cuisineId": "mediterranean",
-  "tags": ["quick", "no_oven"],
+  "tags": [
+    "quick",
+    "no_oven"
+  ],
   "timeMinutes": 15,
   "activeMinutes": 15,
   "difficulty": 2,
   "baseServings": 2,
   "popularity": 46,
   "emoji": "🍳",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_md_jajka_po_turecku.webp",
   "ingredients": [
-    { "ingredientId": "eggs", "namePl": "Jajka", "nameUk": "Яйця", "quantity": 4, "unitCode": "pcs", "notePl": "bardzo świeże", "noteUk": "дуже свіжі" },
-    { "ingredientId": "yogurt", "namePl": "Jogurt grecki lub gęsty naturalny", "nameUk": "Грецький або густий натуральний йогурт", "quantity": 250, "unitCode": "g" },
-    { "ingredientId": "garlic", "namePl": "Czosnek", "nameUk": "Часник", "quantity": 1, "unitCode": "clove" },
-    { "ingredientId": "butter", "namePl": "Masło", "nameUk": "Масло вершкове", "quantity": 30, "unitCode": "g" },
-    { "ingredientId": "paprika_sweet", "namePl": "Papryka słodka mielona", "nameUk": "Мелена солодка паприка", "quantity": 3, "unitCode": "g", "notePl": "1 łyżeczka", "noteUk": "1 чайна ложка" },
-    { "ingredientId": "paprika_hot", "namePl": "Papryka ostra lub płatki chili", "nameUk": "Гостра паприка або пластівці чилі", "quantity": 1, "unitCode": "g", "scaling": "to_taste", "optional": true },
-    { "ingredientId": "apple_cider_vinegar", "namePl": "Ocet jabłkowy", "nameUk": "Яблучний оцет", "quantity": 1, "unitCode": "tbsp", "scaling": "fixed" },
-    { "ingredientId": "salt", "namePl": "Sól", "nameUk": "Сіль", "quantity": 2, "unitCode": "g", "scaling": "to_taste" },
-    { "ingredientId": "herbs", "namePl": "Koperek", "nameUk": "Кріп", "quantity": 10, "unitCode": "g", "optional": true },
-    { "ingredientId": "bread", "namePl": "Chleb lub pita", "nameUk": "Хліб або піта", "quantity": 2, "unitCode": "slice", "optional": true }
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs",
+      "notePl": "bardzo świeże",
+      "noteUk": "дуже свіжі"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt grecki lub gęsty naturalny",
+      "nameUk": "Грецький або густий натуральний йогурт",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 чайна ложка"
+    },
+    {
+      "ingredientId": "paprika_hot",
+      "namePl": "Papryka ostra lub płatki chili",
+      "nameUk": "Гостра паприка або пластівці чилі",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "optional": true
+    },
+    {
+      "ingredientId": "apple_cider_vinegar",
+      "namePl": "Ocet jabłkowy",
+      "nameUk": "Яблучний оцет",
+      "quantity": 1,
+      "unitCode": "tbsp",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb lub pita",
+      "nameUk": "Хліб або піта",
+      "quantity": 2,
+      "unitCode": "slice",
+      "optional": true
+    }
   ],
   "steps": [
     {
       "id": "s1",
       "action": "mix",
-      "tools": ["bowl"],
-      "uses": [{ "key": "yogurt" }, { "key": "garlic" }, { "key": "salt" }],
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "salt"
+        }
+      ],
       "textPl": "Wymieszaj {i:yogurt|jogurt} o temperaturze pokojowej z przeciśniętym przez praskę {i:garlic|czosnkiem} i szczyptą {i:salt|soli}, po czym rozprowadź na dwóch talerzach.",
       "textUk": "Змішайте {i:yogurt|йогурт} кімнатної температури з видавленим через прес {i:garlic|часником} і дрібкою {i:salt|солі}, після чого розподіліть по двох тарілках."
     },
@@ -40,10 +127,29 @@
       "id": "s2",
       "action": "saute",
       "heat": "low",
-      "tools": ["pan"],
-      "after": ["s1"],
-      "uses": [{ "key": "butter" }, { "key": "paprika_sweet" }, { "key": "paprika_hot" }],
-      "timer": { "minSec": 60, "maxSec": 90, "labelPl": "Masło paprykowe", "labelUk": "Паприкове масло" },
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "paprika_sweet"
+        },
+        {
+          "key": "paprika_hot"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 90,
+        "labelPl": "Masło paprykowe",
+        "labelUk": "Паприкове масло"
+      },
       "textPl": "Roztop na małej patelni {i:butter|masło}, wsyp {i:paprika_sweet|słodką paprykę} i {i:paprika_hot|ostrą paprykę}, krótko podgrzej i zdejmij z ognia.",
       "textUk": "Розтопіть на невеликій сковороді {i:butter|вершкове масло}, всипте {i:paprika_sweet|солодку паприку} та {i:paprika_hot|гостру паприку}, коротко прогрійте й зніміть з вогню.",
       "cuePl": "masło się pieni, nabiera czerwonego koloru i pachnie przyprawami",
@@ -53,10 +159,27 @@
       "id": "s3",
       "action": "simmer",
       "heat": "low",
-      "tools": ["pot", "bowl"],
-      "after": ["s2"],
-      "uses": [{ "key": "apple_cider_vinegar" }, { "key": "eggs" }],
-      "timer": { "minSec": 180, "maxSec": 210, "labelPl": "Jajka w koszulkach", "labelUk": "Яйця пашот" },
+      "tools": [
+        "pot",
+        "bowl"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "apple_cider_vinegar"
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 210,
+        "labelPl": "Jajka w koszulkach",
+        "labelUk": "Яйця пашот"
+      },
       "textPl": "Zagotuj w garnku {q:1500 ml} wody, zmniejsz ogień, wlej {i:apple_cider_vinegar|ocet jabłkowy} i delikatnie wsuń {i:eggs|jajka} z miseczek do lekko wrzącej wody.",
       "textUk": "Закип'ятіть у каструлі {q:1500 ml} води, зменште вогонь, влийте {i:apple_cider_vinegar|яблучний оцет} і обережно опустіть {i:eggs|яйця} з мисочок у ледь киплячу воду.",
       "cuePl": "białko jest całkowicie ścięte, a żółtko w środku płynne",
@@ -65,8 +188,17 @@
     {
       "id": "s4",
       "action": "serve",
-      "after": ["s3"],
-      "uses": [{ "key": "herbs" }, { "key": "bread" }],
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "bread"
+        }
+      ],
       "textPl": "Wyjmij jajka łyżką cedzakową, ułóż na jogurcie, polej ciepłym masłem paprykowym, posyp posiekanym {i:herbs|koperkiem} i podawaj z {i:bread|pieczywem}.",
       "textUk": "Вийміть яйця шумівкою, викладіть на йогурт, полийте теплим паприковим маслом, посипте посіченим {i:herbs|кропом} і подавайте з {i:bread|хлібом}."
     }

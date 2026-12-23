@@ -24,7 +24,7 @@
   "baseServings": 3,
   "popularity": 46,
   "emoji": "🥣",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_serek_waniliowy_domowy.webp",
   "ingredients": [
     {
       "ingredientId": "twarog",

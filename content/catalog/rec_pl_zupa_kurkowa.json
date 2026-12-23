@@ -23,7 +23,7 @@
   ],
   "popularity": 64,
   "emoji": "🍲",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_zupa_kurkowa.webp",
   "ingredients": [
     {
       "ingredientId": "chanterelle_mushrooms",

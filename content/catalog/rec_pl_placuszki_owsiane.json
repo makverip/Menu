@@ -21,7 +21,7 @@
   "baseServings": 2,
   "popularity": 68,
   "emoji": "🥞",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_placuszki_owsiane.webp",
   "ingredients": [
     {
       "ingredientId": "oatmeal",

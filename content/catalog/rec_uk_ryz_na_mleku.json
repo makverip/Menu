@@ -21,7 +21,7 @@
   "baseServings": 3,
   "popularity": 76,
   "emoji": "🍚",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_ryz_na_mleku.webp",
   "ingredients": [
     {
       "ingredientId": "rice",

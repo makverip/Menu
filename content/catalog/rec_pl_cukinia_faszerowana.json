@@ -24,7 +24,7 @@
   ],
   "popularity": 67,
   "emoji": "🥒",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_cukinia_faszerowana.webp",
   "ingredients": [
     {
       "ingredientId": "zucchini",

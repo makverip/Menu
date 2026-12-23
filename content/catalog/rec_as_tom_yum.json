@@ -19,7 +19,7 @@
   "baseServings": 2,
   "popularity": 67,
   "emoji": "🦐",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_as_tom_yum.webp",
   "ingredients": [
     {
       "ingredientId": "shrimp_seafood",

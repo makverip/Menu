@@ -25,7 +25,7 @@
   ],
   "popularity": 60,
   "emoji": "🍆",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_it_parmigiana.webp",
   "ingredients": [
     {
       "ingredientId": "eggplant_vegetable",

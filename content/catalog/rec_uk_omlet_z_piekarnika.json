@@ -5,49 +5,125 @@
   "titleUk": "Омлет у духовці як у садочку",
   "categoryId": "breakfast",
   "courseId": "breakfast",
-  "mealTimes": ["breakfast"],
+  "mealTimes": [
+    "breakfast"
+  ],
   "cuisineId": "ukrainian",
-  "tags": ["oven", "kids", "few_ingredients", "budget"],
+  "tags": [
+    "oven",
+    "kids",
+    "few_ingredients",
+    "budget"
+  ],
   "timeMinutes": 35,
   "activeMinutes": 5,
   "difficulty": 1,
   "baseServings": 4,
   "popularity": 60,
   "emoji": "🍳",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_omlet_z_piekarnika.webp",
   "ingredients": [
-    { "ingredientId": "eggs", "namePl": "Jajka", "nameUk": "Яйця", "quantity": 6, "unitCode": "pcs" },
-    { "ingredientId": "milk", "namePl": "Mleko", "nameUk": "Молоко", "quantity": 300, "unitCode": "ml" },
-    { "ingredientId": "butter", "namePl": "Masło", "nameUk": "Масло вершкове", "quantity": 20, "unitCode": "g" },
-    { "ingredientId": "salt", "namePl": "Sól", "nameUk": "Сіль", "quantity": 3, "unitCode": "g", "notePl": "pół łyżeczki", "noteUk": "пів чайної ложки" },
-    { "ingredientId": "herbs", "namePl": "Koperek lub szczypiorek", "nameUk": "Кріп або зелена цибуля", "quantity": 10, "unitCode": "g", "optional": true }
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 6,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 300,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "pół łyżeczki",
+      "noteUk": "пів чайної ложки"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek lub szczypiorek",
+      "nameUk": "Кріп або зелена цибуля",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
   ],
   "steps": [
     {
       "id": "s1",
       "action": "mix",
-      "tools": ["bowl", "whisk"],
-      "uses": [{ "key": "eggs" }, { "key": "milk" }, { "key": "salt" }],
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "salt"
+        }
+      ],
       "textPl": "Wymieszaj w misce trzepaczką {i:eggs|jajka} z {i:milk|mlekiem} i {i:salt|solą} tylko do połączenia składników, nie ubijając piany.",
       "textUk": "Розмішайте в мисці вінчиком {i:eggs|яйця} з {i:milk|молоком} і {i:salt|сіллю} лише до об'єднання інгредієнтів, не збиваючи в піну."
     },
     {
       "id": "s2",
       "action": "pour",
-      "tools": ["baking_dish"],
-      "after": ["s1"],
-      "uses": [{ "key": "butter", "part": 0.5 }],
+      "tools": [
+        "baking_dish"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.5
+        }
+      ],
       "textPl": "Wysmaruj obficie {i:butter|masłem} małe, wysokie naczynie żaroodporne i wlej masę tak, aby sięgała mniej więcej do dwóch trzecich wysokości formy.",
       "textUk": "Щедро змастіть {i:butter|вершковим маслом} невелику високу жаростійку форму й вилийте масу так, щоб вона заповнила форму приблизно на дві третини висоти."
     },
     {
       "id": "s3",
       "action": "bake",
-      "oven": { "celsius": 190, "mode": "top_bottom", "preheat": true },
-      "tools": ["oven", "baking_dish"],
-      "after": ["s2"],
+      "oven": {
+        "celsius": 190,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "after": [
+        "s2"
+      ],
       "uses": [],
-      "timer": { "minSec": 1500, "maxSec": 1800, "labelPl": "Omlet w piekarniku", "labelUk": "Омлет у духовці" },
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Omlet w piekarniku",
+        "labelUk": "Омлет у духовці"
+      },
       "textPl": "Wstaw formę do nagrzanego piekarnika i piecz, nie otwierając drzwiczek w trakcie pieczenia.",
       "textUk": "Поставте форму в розігріту духовку й запікайте, не відчиняючи дверцят під час випікання.",
       "cuePl": "omlet jest wysoki, sprężysty, a na wierzchu ma rumianą skórkę",
@@ -56,8 +132,18 @@
     {
       "id": "s4",
       "action": "serve",
-      "after": ["s3"],
-      "uses": [{ "key": "butter", "part": 0.5 }, { "key": "herbs" }],
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.5
+        },
+        {
+          "key": "herbs"
+        }
+      ],
       "textPl": "Posmaruj gorący wierzch resztą {i:butter|masła}, pokrój wysoki omlet na kwadratowe porcje, posyp {i:herbs|ziołami} i podawaj na ciepło.",
       "textUk": "Змастіть гарячий верх рештою {i:butter|вершкового масла}, наріжте високий омлет квадратними порціями, посипте {i:herbs|зеленню} й подавайте теплим."
     }

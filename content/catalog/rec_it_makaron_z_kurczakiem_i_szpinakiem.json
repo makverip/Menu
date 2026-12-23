@@ -22,7 +22,7 @@
   "baseServings": 3,
   "popularity": 73,
   "emoji": "🍝",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_it_makaron_z_kurczakiem_i_szpinakiem.webp",
   "ingredients": [
     {
       "ingredientId": "pasta",

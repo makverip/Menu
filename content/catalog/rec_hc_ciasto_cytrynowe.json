@@ -21,7 +21,7 @@
   "yieldCount": 1,
   "popularity": 72,
   "emoji": "🍋",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_ciasto_cytrynowe.webp",
   "ingredients": [
     {
       "ingredientId": "butter",

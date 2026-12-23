@@ -21,7 +21,7 @@
   "baseServings": 4,
   "popularity": 62,
   "emoji": "🥗",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_salatka_z_porem.webp",
   "ingredients": [
     {
       "ingredientId": "leek_vegetable",

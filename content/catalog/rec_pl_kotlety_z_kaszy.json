@@ -21,7 +21,7 @@
   "baseServings": 4,
   "popularity": 63,
   "emoji": "🧆",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_kotlety_z_kaszy.webp",
   "ingredients": [
     {
       "ingredientId": "buckwheat",

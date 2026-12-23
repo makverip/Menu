@@ -22,7 +22,7 @@
   "baseServings": 2,
   "popularity": 61,
   "emoji": "🥣",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_owsianka_nocna.webp",
   "ingredients": [
     {
       "ingredientId": "oatmeal",

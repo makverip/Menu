@@ -18,7 +18,7 @@
   "baseServings": 4,
   "popularity": 80,
   "emoji": "🥟",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_pyzy.webp",
   "ingredients": [
     {
       "ingredientId": "potatoes",

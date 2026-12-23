@@ -22,7 +22,7 @@
   "yieldCount": 1,
   "popularity": 71,
   "emoji": "🥕",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_ciasto_marchewkowe.webp",
   "ingredients": [
     {
       "ingredientId": "carrot",

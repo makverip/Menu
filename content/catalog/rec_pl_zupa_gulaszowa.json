@@ -20,7 +20,7 @@
   "baseServings": 6,
   "popularity": 73,
   "emoji": "🍲",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_zupa_gulaszowa.webp",
   "ingredients": [
     {
       "ingredientId": "beef_meat",

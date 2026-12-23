@@ -22,7 +22,7 @@
   "baseServings": 4,
   "popularity": 98,
   "emoji": "🍅",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_pulpety_w_sosie_pomidorowym.webp",
   "ingredients": [
     {
       "ingredientId": "minced_meat",

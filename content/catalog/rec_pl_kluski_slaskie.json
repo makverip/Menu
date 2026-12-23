@@ -21,7 +21,7 @@
   "baseServings": 4,
   "popularity": 94,
   "emoji": "🥔",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_kluski_slaskie.webp",
   "ingredients": [
     {
       "ingredientId": "potatoes",

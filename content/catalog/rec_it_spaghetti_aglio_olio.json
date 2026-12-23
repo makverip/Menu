@@ -22,7 +22,7 @@
   "baseServings": 2,
   "popularity": 50,
   "emoji": "🍝",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_it_spaghetti_aglio_olio.webp",
   "ingredients": [
     {
       "ingredientId": "pasta",

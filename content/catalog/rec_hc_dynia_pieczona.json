@@ -5,17 +5,28 @@
   "titleUk": "Запечений гарбуз",
   "categoryId": "lunch",
   "courseId": "side",
-  "mealTimes": ["lunch", "dinner"],
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "home_classic",
-  "tags": ["oven", "sheet_pan", "few_ingredients"],
+  "tags": [
+    "oven",
+    "sheet_pan",
+    "few_ingredients"
+  ],
   "timeMinutes": 35,
   "activeMinutes": 10,
   "difficulty": 1,
   "baseServings": 4,
-  "seasonMonths": [9, 10, 11],
+  "seasonMonths": [
+    9,
+    10,
+    11
+  ],
   "popularity": 76,
   "emoji": "🎃",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_dynia_pieczona.webp",
   "ingredients": [
     {
       "ingredientId": "pumpkin",
@@ -68,14 +79,30 @@
     {
       "id": "s1",
       "action": "prep",
-      "tools": ["cutting_board", "bowl", "baking_tray"],
+      "tools": [
+        "cutting_board",
+        "bowl",
+        "baking_tray"
+      ],
       "uses": [
-        { "key": "pumpkin" },
-        { "key": "oil" },
-        { "key": "garlic" },
-        { "key": "herbes_de_provence" },
-        { "key": "salt" },
-        { "key": "black_pepper" }
+        {
+          "key": "pumpkin"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbes_de_provence"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
       ],
       "textPl": "Usuń pestki z {i:pumpkin|dyni}, pokrój ją w grubą kostkę i wymieszaj w misce z {i:oil|olejem}, przeciśniętym {i:garlic|czosnkiem}, {i:herbes_de_provence|ziołami prowansalskimi}, {i:salt|solą} i {i:black_pepper|pieprzem}. Rozłóż na blasze wyłożonej papierem do pieczenia.",
       "textUk": "Видаліть насіння з {i:pumpkin|гарбуза}, наріжте його крупними кубиками й змішайте в мисці з {i:oil|олією}, видавленим {i:garlic|часником}, {i:herbes_de_provence|прованськими травами}, {i:salt|сіллю} та {i:black_pepper|перцем}. Викладіть на деко, застелене пергаментом."
@@ -83,7 +110,10 @@
     {
       "id": "s2",
       "action": "roast",
-      "tools": ["oven", "baking_tray"],
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
       "oven": {
         "celsius": 200,
         "mode": "top_bottom",

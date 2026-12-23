@@ -25,7 +25,7 @@
   "yieldCount": 16,
   "popularity": 40,
   "emoji": "🥓",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_sliwki_w_boczku.webp",
   "ingredients": [
     {
       "ingredientId": "prunes",

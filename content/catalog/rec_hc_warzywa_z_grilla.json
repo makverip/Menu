@@ -5,17 +5,28 @@
   "titleUk": "Овочі на грилі",
   "categoryId": "lunch",
   "courseId": "side",
-  "mealTimes": ["lunch", "dinner"],
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "home_classic",
-  "tags": ["grill", "grill_season"],
+  "tags": [
+    "grill",
+    "grill_season"
+  ],
   "timeMinutes": 20,
   "activeMinutes": 10,
   "difficulty": 1,
   "baseServings": 4,
-  "seasonMonths": [6, 7, 8, 9],
+  "seasonMonths": [
+    6,
+    7,
+    8,
+    9
+  ],
   "popularity": 71,
   "emoji": "🫑",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_warzywa_z_grilla.webp",
   "ingredients": [
     {
       "ingredientId": "zucchini",
@@ -82,11 +93,19 @@
     {
       "id": "s1",
       "action": "slice",
-      "tools": ["cutting_board"],
+      "tools": [
+        "cutting_board"
+      ],
       "uses": [
-        { "key": "zucchini" },
-        { "key": "bell_pepper" },
-        { "key": "eggplant_vegetable" }
+        {
+          "key": "zucchini"
+        },
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "eggplant_vegetable"
+        }
       ],
       "textPl": "Umyj warzywa. Pokrój {i:zucchini|cukinię} i {i:eggplant_vegetable|bakłażana} w plasterki, a {i:bell_pepper|paprykę} oczyść z gniazd nasiennych i pokrój w paski.",
       "textUk": "Помийте овочі. Наріжте {i:zucchini|кабачок} і {i:eggplant_vegetable|баклажан} кружальцями, а {i:bell_pepper|солодкий перець} очистіть від насіння й наріжте смужками."
@@ -94,13 +113,25 @@
     {
       "id": "s2",
       "action": "mix",
-      "tools": ["bowl"],
+      "tools": [
+        "bowl"
+      ],
       "uses": [
-        { "key": "oil" },
-        { "key": "garlic" },
-        { "key": "dried_oregano" },
-        { "key": "salt" },
-        { "key": "black_pepper" }
+        {
+          "key": "oil"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "dried_oregano"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
       ],
       "textPl": "Wymieszaj warzywa w misce z {i:oil|olejem}, przeciśniętym {i:garlic|czosnkiem}, {i:dried_oregano|oregano}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
       "textUk": "Змішайте овочі в мисці з {i:oil|олією}, видавленим {i:garlic|часником}, {i:dried_oregano|орегано}, {i:salt|сіллю} та {i:black_pepper|перцем}."
@@ -109,7 +140,9 @@
       "id": "s3",
       "action": "grill",
       "heat": "high",
-      "tools": ["grill_pan"],
+      "tools": [
+        "grill_pan"
+      ],
       "uses": [],
       "timer": {
         "minSec": 360,

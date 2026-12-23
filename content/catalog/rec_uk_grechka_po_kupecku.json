@@ -22,7 +22,7 @@
   "baseServings": 4,
   "popularity": 64,
   "emoji": "🥘",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_grechka_po_kupecku.webp",
   "ingredients": [
     {
       "ingredientId": "buckwheat",

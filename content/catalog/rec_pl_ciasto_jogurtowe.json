@@ -23,7 +23,7 @@
   "yieldCount": 1,
   "popularity": 72,
   "emoji": "🍰",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_ciasto_jogurtowe.webp",
   "ingredients": [
     {
       "ingredientId": "yogurt",

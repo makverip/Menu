@@ -22,7 +22,7 @@
   "yieldCount": 1,
   "popularity": 67,
   "emoji": "🍞",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_chleb_na_zakwasie.webp",
   "ingredients": [
     {
       "ingredientId": "rye_flour",

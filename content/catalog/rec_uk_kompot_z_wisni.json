@@ -27,7 +27,7 @@
   ],
   "popularity": 65,
   "emoji": "🍒",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_kompot_z_wisni.webp",
   "ingredients": [
     {
       "ingredientId": "sour_cherries",

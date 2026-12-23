@@ -13,7 +13,9 @@ import { join } from 'node:path';
 import { ASPECT_RATIO, promptFor } from './style.mjs';
 import { HERE, MODEL, PRICE_PER_IMAGE_USD, RAW_DIR, ROOT, catalogIds, loadDishes, missingPhotoIds, rawImages } from './photos-lib.mjs';
 
-const API = 'https://generativelanguage.googleapis.com/v1beta';
+// GOOGLE_VERTEX=1 sends the requests to Vertex AI instead (a Google Cloud API key, billed to that Cloud project).
+const VERTEX = process.env.GOOGLE_VERTEX === '1';
+const API = VERTEX ? 'https://aiplatform.googleapis.com/v1/publishers/google' : 'https://generativelanguage.googleapis.com/v1beta';
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const opt = (name) => {
@@ -96,7 +98,7 @@ let useInteractions = false;
 async function generate(prompt) {
   if (!useInteractions) {
     const r = await post(`${API}/models/${MODEL}:generateContent`, {
-      contents: [{ parts: [{ text: prompt }] }],
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
       generationConfig: { responseModalities: ['TEXT', 'IMAGE'], imageConfig: { aspectRatio: ASPECT_RATIO } },
     });
     if (r.status === 200) return findImage(r.json);
@@ -104,7 +106,7 @@ async function generate(prompt) {
       // Billing or key problem: every further request would fail the same way.
       throw Object.assign(new Error(`HTTP ${r.status}: ${r.json?.error?.message || JSON.stringify(r.json).slice(0, 300)}`), { fatal: true });
     }
-    if (r.status !== 404 && r.status !== 400) throw new Error(`generateContent HTTP ${r.status}: ${JSON.stringify(r.json).slice(0, 300)}`);
+    if (VERTEX || (r.status !== 404 && r.status !== 400)) throw new Error(`generateContent HTTP ${r.status}: ${JSON.stringify(r.json).slice(0, 300)}`);
     console.warn(`  generateContent answered ${r.status}; switching to the Interactions API`);
     useInteractions = true;
   }

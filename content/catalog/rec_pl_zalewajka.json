@@ -19,7 +19,7 @@
   "baseServings": 6,
   "popularity": 59,
   "emoji": "🍲",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_zalewajka.webp",
   "ingredients": [
     {
       "ingredientId": "potatoes",

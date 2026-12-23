@@ -20,7 +20,7 @@
   "baseServings": 2,
   "popularity": 58,
   "emoji": "🥣",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_kasza_pszenna_na_mleku.webp",
   "ingredients": [
     {
       "ingredientId": "bulgur",

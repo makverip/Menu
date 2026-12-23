@@ -20,7 +20,7 @@
   "baseServings": 4,
   "popularity": 58,
   "emoji": "🥔",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_cepeliny.webp",
   "ingredients": [
     {
       "ingredientId": "potatoes",

@@ -5,17 +5,29 @@
   "titleUk": "Окрошка",
   "categoryId": "soup",
   "courseId": "soup",
-  "mealTimes": ["lunch", "dinner"],
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
   "cuisineId": "ukrainian",
-  "tags": ["no_oven", "quick", "make_ahead"],
+  "tags": [
+    "no_oven",
+    "quick",
+    "make_ahead"
+  ],
   "timeMinutes": 55,
   "activeMinutes": 15,
   "difficulty": 1,
   "baseServings": 4,
-  "seasonMonths": [5, 6, 7, 8],
+  "seasonMonths": [
+    5,
+    6,
+    7,
+    8
+  ],
   "popularity": 61,
   "emoji": "🥣",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_okroshka.webp",
   "ingredients": [
     {
       "ingredientId": "kefir",
@@ -95,10 +107,16 @@
       "id": "s1",
       "action": "boil",
       "heat": "medium",
-      "tools": ["pot"],
+      "tools": [
+        "pot"
+      ],
       "uses": [
-        { "key": "potatoes" },
-        { "key": "eggs" }
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "eggs"
+        }
       ],
       "timer": {
         "minSec": 1200,
@@ -114,13 +132,26 @@
     {
       "id": "s2",
       "action": "dice",
-      "tools": ["cutting_board", "bowl"],
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
       "uses": [
-        { "key": "cucumber" },
-        { "key": "radish" },
-        { "key": "pork_ham_cooked" },
-        { "key": "spring_onion" },
-        { "key": "herbs" }
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "radish"
+        },
+        {
+          "key": "pork_ham_cooked"
+        },
+        {
+          "key": "spring_onion"
+        },
+        {
+          "key": "herbs"
+        }
       ],
       "textPl": "Pokrój ziemniaki, jajka, {i:cucumber|ogórki}, {i:radish|rzodkiewkę} i {i:pork_ham_cooked|szynkę} w drobną kostkę. Posiekaj {i:spring_onion|szczypiorek} i {i:herbs|koperek}, przełóż wszystko do dużej miski.",
       "textUk": "Наріжте картоплю, яйця, {i:cucumber|огірки}, {i:radish|редиску} та {i:pork_ham_cooked|шинку} дрібними кубиками. Посічіть {i:spring_onion|зелену цибулю} і {i:herbs|кріп}, перекладіть усе у велику миску."
@@ -128,11 +159,19 @@
     {
       "id": "s3",
       "action": "mix",
-      "tools": ["bowl"],
+      "tools": [
+        "bowl"
+      ],
       "uses": [
-        { "key": "kefir" },
-        { "key": "salt" },
-        { "key": "black_pepper" }
+        {
+          "key": "kefir"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
       ],
       "textPl": "Zalej składniki schłodzonym {i:kefir|kefirem} i {q:250 ml} zimnej wody, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}, dokładnie wymieszaj.",
       "textUk": "Залийте інгредієнти охолодженим {i:kefir|кефіром} і {q:250 ml} холодної води, приправте {i:salt|сіллю} та {i:black_pepper|перцем}, ретельно перемішайте."

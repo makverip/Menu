@@ -20,7 +20,7 @@
   "baseServings": 4,
   "popularity": 95,
   "emoji": "🥔",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_zapiekanka_ziemniaczana.webp",
   "ingredients": [
     {
       "ingredientId": "potatoes",

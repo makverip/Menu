@@ -22,7 +22,7 @@
   "yieldCount": 1,
   "popularity": 72,
   "emoji": "🎂",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_tort_biszkoptowy.webp",
   "ingredients": [
     {
       "ingredientId": "eggs",

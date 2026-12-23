@@ -23,7 +23,7 @@
   "yieldCount": 8,
   "popularity": 75,
   "emoji": "🍞",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_pl_bulki_domowe.webp",
   "ingredients": [
     {
       "ingredientId": "flour",

@@ -22,7 +22,7 @@
   "baseServings": 2,
   "popularity": 59,
   "emoji": "🥬",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_smoothie_zielone.webp",
   "ingredients": [
     {
       "ingredientId": "spinach",

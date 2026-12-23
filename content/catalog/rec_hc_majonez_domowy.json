@@ -22,7 +22,7 @@
   "baseServings": 6,
   "popularity": 76,
   "emoji": "🥣",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_majonez_domowy.webp",
   "ingredients": [
     {
       "ingredientId": "eggs",

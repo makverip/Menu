@@ -19,7 +19,7 @@
   "baseServings": 4,
   "popularity": 66,
   "emoji": "🍗",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_kotlet_de_volaille.webp",
   "ingredients": [
     {
       "ingredientId": "chicken_fillet",

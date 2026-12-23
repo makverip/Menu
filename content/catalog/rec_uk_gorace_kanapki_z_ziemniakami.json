@@ -5,16 +5,24 @@
   "titleUk": "Гарячі бутерброди з картоплею",
   "categoryId": "breakfast",
   "courseId": "sandwich",
-  "mealTimes": ["breakfast", "dinner"],
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
   "cuisineId": "ukrainian",
-  "tags": ["budget", "no_oven", "quick", "few_ingredients"],
+  "tags": [
+    "budget",
+    "no_oven",
+    "quick",
+    "few_ingredients"
+  ],
   "timeMinutes": 15,
   "activeMinutes": 15,
   "difficulty": 1,
   "baseServings": 3,
   "popularity": 13,
   "emoji": "🥪",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_gorace_kanapki_z_ziemniakami.webp",
   "ingredients": [
     {
       "ingredientId": "bread",
@@ -90,16 +98,49 @@
     {
       "id": "s1",
       "action": "grate",
-      "tools": ["grater", "bowl", "cutting_board"],
-      "uses": [{ "key": "potatoes" }, { "key": "onion" }, { "key": "garlic" }, { "key": "herbs" }],
+      "tools": [
+        "grater",
+        "bowl",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
       "textPl": "Obierz i zetrzyj na grubych oczkach tarki {i:potatoes|ziemniaki} oraz {i:onion|cebulę}, po czym lekko odciśnij nadmiar soku. Dodaj przeciśnięty {i:garlic|czosnek} i drobno posiekany {i:herbs|koperek}.",
       "textUk": "Очистіть і натріть на крупній тертці {i:potatoes|картоплю} та {i:onion|цибулю}, після чого злегка відіжміть зайвий сік. Додайте видавлений через прес {i:garlic|часник} і дрібно посічений {i:herbs|кріп}."
     },
     {
       "id": "s2",
       "action": "spread",
-      "tools": ["bowl", "cutting_board"],
-      "uses": [{ "key": "eggs" }, { "key": "salt" }, { "key": "black_pepper" }, { "key": "bread" }],
+      "tools": [
+        "bowl",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "bread"
+        }
+      ],
       "textPl": "Wymieszaj starte warzywa z {i:eggs|jajkiem}, {i:salt|solą} i {i:black_pepper|pieprzem}, a następnie rozprowadź masę równą warstwą na jednej stronie kromek {i:bread|chleba}, lekko ją dociskając.",
       "textUk": "Змішайте натерті овочі з {i:eggs|яйцем}, {i:salt|сіллю} та {i:black_pepper|перцем}, а потім розподіліть масу рівним шаром на одному боці скибок {i:bread|хліба}, злегка притискаючи."
     },
@@ -107,9 +148,20 @@
       "id": "s3",
       "action": "fry",
       "heat": "medium",
-      "tools": ["pan"],
-      "uses": [{ "key": "oil" }],
-      "timer": { "minSec": 240, "maxSec": 300, "labelPl": "Strona z ziemniakami", "labelUk": "Бік із картоплею" },
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Strona z ziemniakami",
+        "labelUk": "Бік із картоплею"
+      },
       "textPl": "Rozgrzej {i:oil|olej} na patelni na średnim ogniu. Kładź kanapki ziemniakami do dołu i smaż bez przesuwania, aż warstwa ziemniaczana dobrze się zrumieni.",
       "textUk": "Розігрійте {i:oil|олію} на сковороді на середньому вогні. Викладайте бутерброди картоплею донизу і смажте, не рухаючи, доки картопляний шар добре не підрум'яниться.",
       "cuePl": "warstwa ziemniaków jest złocista i chrupiąca",
@@ -119,9 +171,16 @@
       "id": "s4",
       "action": "fry",
       "heat": "medium",
-      "tools": ["pan"],
+      "tools": [
+        "pan"
+      ],
       "uses": [],
-      "timer": { "minSec": 60, "maxSec": 120, "labelPl": "Strona z chlebem", "labelUk": "Бік із хлібом" },
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Strona z chlebem",
+        "labelUk": "Бік із хлібом"
+      },
       "textPl": "Odwróć kanapki na drugą stronę i krótko zrumień sam chleb, po czym zdejmij na ręcznik papierowy i podawaj na gorąco.",
       "textUk": "Переверніть бутерброди на другий бік і коротко підрум'яньте сам хліб, після чого викладіть на паперовий рушник і подавайте гарячими.",
       "cuePl": "spód chleba jest lekko przyrumieniony",

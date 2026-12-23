@@ -23,7 +23,7 @@
   "yieldCount": 16,
   "popularity": 74,
   "emoji": "🍪",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_hc_pieguski.webp",
   "ingredients": [
     {
       "ingredientId": "butter",

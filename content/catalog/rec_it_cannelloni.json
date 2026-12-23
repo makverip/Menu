@@ -19,7 +19,7 @@
   "baseServings": 6,
   "popularity": 73,
   "emoji": "🍝",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_it_cannelloni.webp",
   "ingredients": [
     {
       "ingredientId": "pasta",

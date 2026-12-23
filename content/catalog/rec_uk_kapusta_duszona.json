@@ -21,7 +21,7 @@
   "baseServings": 4,
   "popularity": 92,
   "emoji": "🥬",
-  "imageUrl": "",
+  "imageUrl": "asset:///recipes/rec_uk_kapusta_duszona.webp",
   "ingredients": [
     {
       "ingredientId": "cabbage",
