@@ -1,24 +1,15 @@
 package pl.spizarnia.app.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.model.AppLanguage
 import pl.spizarnia.app.model.Store
 import pl.spizarnia.app.ui.components.*
@@ -71,7 +62,7 @@ fun OnboardingScreen(
       }
 
       // 1. Language
-      Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+      Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         SectionEyebrow(str.onboardingLangLabel)
         SegmentedTabBar(
           items = listOf("Українська", "Polski"),
@@ -81,62 +72,17 @@ fun OnboardingScreen(
       }
 
       // 2. Store Picker (5 real Polish chains)
-      Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+      Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
         SectionEyebrow(str.onboardingStoreLabel)
-        Row(
-          modifier = Modifier.fillMaxWidth(),
-          horizontalArrangement = Arrangement.spacedBy(8.dp)
-        ) {
-          for (store in stores) {
-            val active = store.id == storeId
-            Column(
-              modifier = Modifier
-                .weight(1f)
-                .clip(RoundedCornerShape(14.dp))
-                .background(if (active) BgInput else Color.Transparent)
-                .border(
-                  width = if (active) 2.dp else 0.dp,
-                  color = if (active) TextPrimary else Color.Transparent,
-                  shape = RoundedCornerShape(14.dp)
-                )
-                .clickable { storeId = store.id }
-                .padding(vertical = 8.dp),
-              horizontalAlignment = Alignment.CenterHorizontally,
-              verticalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-              StoreLogoTile(
-                storeId = store.id,
-                storeName = store.name,
-                size = 48.dp,
-                cornerRadius = 14.dp
-              )
-              Text(
-                text = store.name,
-                fontFamily = InterFamily,
-                fontSize = 11.5.sp,
-                fontWeight = if (active) FontWeight.Bold else FontWeight.Normal,
-                color = if (active) TextPrimary else TextSecondary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis
-              )
-            }
-          }
-        }
+        StorePickerRow(stores = stores, selectedId = storeId, onSelect = { storeId = it })
       }
     }
 
-    // Sticky Bottom CTA
-    Box(
-      modifier = Modifier
-        .fillMaxWidth()
-        .background(BgPrimary)
-        .padding(horizontal = 20.dp, vertical = 16.dp)
-    ) {
+    BottomActionBar(aboveSystemBar = false) {
       PrimaryGreenButton(
         text = str.onboardingStartBtn,
         onClick = { onComplete(lang, storeId, emptySet()) },
-        height = 54.dp,
-        modifier = Modifier.fillMaxWidth()
+        modifier = Modifier.weight(1f)
       )
     }
   }

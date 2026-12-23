@@ -29,6 +29,7 @@ import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.SnackbarMessage
 import pl.spizarnia.app.ui.components.UndoToastOverlay
+import pl.spizarnia.app.ui.components.Dims
 import pl.spizarnia.app.ui.components.SpizarniaIcons
 import pl.spizarnia.app.ui.components.SpizarniaJarLogoTile
 import pl.spizarnia.app.ui.i18n.stringsFor
@@ -36,7 +37,9 @@ import pl.spizarnia.app.ui.theme.*
 
 @Composable
 fun SpizarniaApp(
-  vm: KitchenViewModel = viewModel()
+  vm: KitchenViewModel = viewModel(),
+  /** False while the iPhone's keyboard is open: the bottom bars would stand on top of it (on Android it covers them). */
+  showBottomBars: Boolean = true
 ) {
   val state by vm.uiState.collectAsStateWithLifecycle()
 
@@ -117,7 +120,7 @@ fun SpizarniaApp(
         ScannerScreen(state = state, vm = vm)
       }
       state.activeCatalogTarget != null -> {
-        ProductCatalogScreen(state = state, vm = vm)
+        ProductCatalogScreen(state = state, vm = vm, showFooter = showBottomBars)
       }
       state.isCookingStepsOpen && activeRecipe != null -> {
         CookingModeScreen(recipe = activeRecipe, state = state, vm = vm)
@@ -145,7 +148,7 @@ fun SpizarniaApp(
             AppTab.PROMOS -> PromosScreen(state = state, vm = vm)
           }
 
-          SpizarniaBottomNavBar(
+          if (showBottomBars) SpizarniaBottomNavBar(
             activeTab = state.activeTab,
             shoppingBadgeCount = state.uncheckedShoppingCount,
             cookLabel = str.tabCook,
@@ -195,7 +198,7 @@ fun SpizarniaApp(
         .align(Alignment.BottomCenter)
         .navigationBarsPadding()
         .imePadding()
-        .padding(start = 12.dp, end = 12.dp, bottom = toastBottomOffset(state))
+        .padding(start = Dims.Screen, end = Dims.Screen, bottom = toastBottomOffset(state))
     )
   }
 }
@@ -208,13 +211,14 @@ private fun toastBottomOffset(state: KitchenUiState): Dp {
     !state.isProfileOpen &&
     !state.isInStoreModeOpen
   return when {
-    onMainTabs && state.activeTab == AppTab.SHOPPING && state.shoppingList.isNotEmpty() -> 148.dp
-    onMainTabs -> 82.dp
-    state.activeScannerMode != null || state.activeCatalogTarget != null -> 80.dp
+    onMainTabs && state.activeTab == AppTab.SHOPPING && state.shoppingList.isNotEmpty() -> Dims.BottomNav + Dims.ActionBar + 12.dp
+    onMainTabs -> Dims.BottomNav + 12.dp
+    state.activeScannerMode != null || state.activeCatalogTarget != null -> Dims.ActionBar + 12.dp
     // Recipe card: its sticky "start cooking" bar is ~108 dp tall.
     state.openedRecipe != null && !state.isCookingStepsOpen -> 116.dp
     // Cooking mode: above its 64 dp step buttons and the timers dock.
     state.isCookingStepsOpen -> if (state.cookingSession?.timers?.isNotEmpty() == true) 150.dp else 96.dp
+    state.isInStoreModeOpen -> Dims.ActionBar + 12.dp
     else -> 20.dp
   }
 }
@@ -240,7 +244,7 @@ private fun SpizarniaBottomNavBar(
     Row(
       modifier = Modifier
         .fillMaxWidth()
-        .height(70.dp)
+        .height(Dims.BottomNav - 1.dp)
         .padding(horizontal = 8.dp),
       verticalAlignment = Alignment.CenterVertically
     ) {
@@ -306,14 +310,14 @@ private fun BottomNavItem(
         imageVector = icon,
         contentDescription = label,
         tint = if (selected) AccentGreen else TextTertiary,
-        modifier = Modifier.size(23.dp)
+        modifier = Modifier.size(24.dp)
       )
       if (badgeCount > 0) {
         Box(
           modifier = Modifier
             .align(Alignment.TopEnd)
-            .offset(x = 7.dp, y = (-4).dp)
-            .defaultMinSize(minWidth = 16.dp, minHeight = 16.dp)
+            .offset(x = 9.dp, y = (-5).dp)
+            .defaultMinSize(minWidth = 18.dp, minHeight = 18.dp)
             .clip(CircleShape)
             .background(TextPrimary)
             .padding(horizontal = 4.dp),
@@ -322,7 +326,7 @@ private fun BottomNavItem(
           Text(
             text = if (badgeCount > 99) "99+" else badgeCount.toString(),
             fontFamily = ManropeFamily,
-            fontSize = 10.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.ExtraBold,
             color = OnAccentDark
           )

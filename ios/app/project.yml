@@ -1,0 +1,79 @@
+# XcodeGen makes Spizarnia.xcodeproj from this file; the project itself is not kept in git.
+name: Spizarnia
+options:
+  bundleIdPrefix: pl.spizarnia
+  deploymentTarget:
+    iOS: "16.0"
+settings:
+  base:
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+    SWIFT_VERSION: "5.0"
+    TARGETED_DEVICE_FAMILY: "1"
+    ENABLE_USER_SCRIPT_SANDBOXING: "NO"
+targets:
+  Spizarnia:
+    type: application
+    platform: iOS
+    sources:
+      - Sources
+      - Resources
+      # The Android app's own files, copied as the folders "assets" and "res".
+      - path: ../../android/app/src/main/assets
+        type: folder
+        buildPhase: resources
+      - path: ../../android/app/src/main/res
+        type: folder
+        buildPhase: resources
+    dependencies:
+      - framework: ../vendor/TensorFlowLiteC.xcframework
+        embed: false
+      - sdk: libc++.tbd
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Spiżarnia
+        CFBundleDevelopmentRegion: pl
+        CFBundleLocalizations: [pl, uk]
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
+        CADisableMinimumFrameDurationOnPhone: true
+        ITSAppUsesNonExemptEncryption: false
+        NSCameraUsageDescription: Aparat służy do skanowania paragonów, kodów kreskowych i produktów oraz do zdjęć przepisów. Zdjęcia zostają w telefonie.
+        UILaunchScreen:
+          UIColorName: LaunchBackground
+        UIUserInterfaceStyle: Dark
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.spizarnia.app
+        TARGETED_DEVICE_FAMILY: "1"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        FRAMEWORK_SEARCH_PATHS: $(inherited) $(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)
+        OTHER_LDFLAGS: $(inherited) -framework Shared
+    preBuildScripts:
+      - name: Shared Kotlin code
+        basedOnDependencyAnalysis: false
+        script: |
+          cd "$SRCROOT/.."
+          ./gradlew :shared:embedAndSignAppleFrameworkForXcode
+  # The automatic walk through the screens (GitHub runs it in the simulator); not a part of the app.
+  SpizarniaUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [UITests]
+    dependencies:
+      - target: Spizarnia
+    info:
+      path: UITests/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: pl.spizarnia.app.uitests
+schemes:
+  Spizarnia:
+    build:
+      targets:
+        Spizarnia: all
+        SpizarniaUITests: [test]
+    test:
+      targets: [SpizarniaUITests]

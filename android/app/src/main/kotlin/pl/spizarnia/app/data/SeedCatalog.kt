@@ -153,6 +153,12 @@ object SeedCatalog {
   /** The one catalog the whole app reads: recipe staples plus the wider shop assortment. */
   val ingredients: List<CanonicalIngredient> = coreIngredients + ExtendedCatalog.ingredients
 
+  private val byId: Map<String, CanonicalIngredient> =
+    HashMap<String, CanonicalIngredient>(ingredients.size * 2).apply { ingredients.forEach { putIfAbsent(it.id, it) } }
+
+  /** The product with this id, without reading through all of [ingredients]. */
+  fun ingredient(id: String?): CanonicalIngredient? = id?.let { byId[it] }
+
   val starterPacks: List<StarterPack> = listOf(
     StarterPack(
       id = "pack_basics",

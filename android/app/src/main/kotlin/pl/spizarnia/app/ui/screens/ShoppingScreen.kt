@@ -1,54 +1,36 @@
 package pl.spizarnia.app.ui.screens
 
 import android.content.Intent
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.input.pointer.util.VelocityTracker
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import kotlin.math.roundToInt
-import kotlinx.coroutines.launch
 import pl.spizarnia.app.data.ProductVisuals
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.domain.KitchenEngine
+import pl.spizarnia.app.domain.StoreOffers
+import pl.spizarnia.app.domain.WeekOffers
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.AppLanguage
 import pl.spizarnia.app.model.CatalogTarget
 import pl.spizarnia.app.model.ShoppingItem
 import pl.spizarnia.app.model.Store
 import pl.spizarnia.app.model.StoreBasketSummary
-import pl.spizarnia.app.model.StorePromo
 import pl.spizarnia.app.model.UnitCode
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
@@ -57,13 +39,16 @@ import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
 
 /**
- * Promos that can apply to [item]: the shop the split (or the user) pinned it to, otherwise the
+ * Offers that can apply to [item]: the shop the split (or the user) pinned it to, otherwise the
  * shop selected for the whole app.
  */
-private fun promosForItem(state: KitchenUiState, item: ShoppingItem): List<StorePromo> {
-  val storeId = item.assignedStoreId ?: state.selectedStoreId
-  return state.promos.filter { it.storeId == storeId }
-}
+private fun offersFor(state: KitchenUiState, item: ShoppingItem): StoreOffers =
+  WeekOffers.of(state.promos).forStore(item.assignedStoreId ?: state.selectedStoreId)
+
+private fun byAisle(items: List<ShoppingItem>): List<Pair<AisleCategory, List<ShoppingItem>>> =
+  AisleCategory.entries
+    .sortedBy { it.orderIndex }
+    .mapNotNull { aisle -> items.filter { it.aisle == aisle }.takeIf { it.isNotEmpty() }?.let { aisle to it } }
 
 @Composable
 fun ShoppingScreen(
@@ -95,15 +80,7 @@ fun ShoppingScreen(
   val unchecked = remember(visibleItems) { visibleItems.filter { !it.isChecked } }
   val checked = remember(state.shoppingList) { state.shoppingList.filter { it.isChecked } }
   val uncheckedTotalCount = state.uncheckedShoppingCount
-
-  val groupedActive = remember(unchecked) {
-    AisleCategory.entries
-      .sortedBy { it.orderIndex }
-      .mapNotNull { aisle ->
-        val items = unchecked.filter { it.aisle == aisle }
-        if (items.isEmpty()) null else aisle to items
-      }
-  }
+  val groupedActive = remember(unchecked) { byAisle(unchecked) }
 
   Box(
     modifier = Modifier
@@ -113,18 +90,18 @@ fun ShoppingScreen(
     LazyColumn(
       modifier = Modifier.fillMaxSize(),
       contentPadding = PaddingValues(
-        start = 20.dp,
-        end = 20.dp,
+        start = Dims.Screen,
+        end = Dims.Screen,
         top = 16.dp,
-        bottom = 172.dp
+        bottom = if (state.shoppingList.isEmpty()) Dims.TabBottom else 196.dp
       ),
-      verticalArrangement = Arrangement.spacedBy(18.dp)
+      verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
-      // 1. Header: H1 "Список" + store pill (or split filter) + the green "add product" button
+      // 1. Title + the shop (or shops) the prices are for
       item(key = "shopping_header") {
         Row(
           modifier = Modifier.fillMaxWidth(),
-          horizontalArrangement = Arrangement.SpaceBetween,
+          horizontalArrangement = Arrangement.spacedBy(12.dp),
           verticalAlignment = Alignment.CenterVertically
         ) {
           Text(
@@ -133,85 +110,25 @@ fun ShoppingScreen(
             color = TextPrimary,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.weight(1f, fill = false)
+            modifier = Modifier.weight(1f)
           )
-          Spacer(Modifier.width(10.dp))
-          Row(
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-            verticalAlignment = Alignment.CenterVertically
-          ) {
-            if (state.isMultiStoreSplitEnabled) {
-              Row(
-                modifier = Modifier
-                  .height(44.dp)
-                  .clip(CircleShape)
-                  .background(BgInput)
-                  .clickable { showSplitStoresSheet = true }
-                  .padding(horizontal = 12.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-              ) {
-                Icon(
-                  imageVector = SpizarniaIcons.Sliders,
-                  contentDescription = str.splitPickStoresTitle,
-                  tint = TextPrimary,
-                  modifier = Modifier.size(18.dp)
-                )
-                Text(
-                  text = state.splitAllowedStoreIds.size.toString(),
-                  fontFamily = ManropeFamily,
-                  fontSize = 14.sp,
-                  fontWeight = FontWeight.ExtraBold,
-                  color = TextPrimary
-                )
-              }
-            } else {
-              Row(
-                modifier = Modifier
-                  .height(44.dp)
-                  .clip(CircleShape)
-                  .background(BgInput)
-                  .clickable { showStoreSheet = true }
-                  .padding(start = 6.dp, end = 10.dp),
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-              ) {
-                StoreLogoTile(
-                  storeId = state.selectedStore.id,
-                  storeName = state.selectedStore.name,
-                  size = 32.dp,
-                  padding = 4.dp,
-                  isCircular = true
-                )
-                Icon(
-                  imageVector = SpizarniaIcons.ChevronDown,
-                  contentDescription = state.selectedStore.name,
-                  tint = TextSecondary,
-                  modifier = Modifier.size(18.dp)
-                )
-              }
-            }
-
-            Box(
-              modifier = Modifier
-                .size(44.dp)
-                .clip(RoundedCornerShape(14.dp))
-                .background(AccentGreen)
-                .clickable { vm.openCatalog(CatalogTarget.SHOPPING) },
-              contentAlignment = Alignment.Center
-            ) {
-              Icon(
-                imageVector = SpizarniaIcons.Plus,
-                contentDescription = str.addFromCatalogCta,
-                tint = OnAccentDark,
-                modifier = Modifier.size(22.dp)
-              )
-            }
+          if (state.isMultiStoreSplitEnabled) {
+            StorePill(
+              label = str.splitStoresPill(state.splitAllowedStoreIds.size),
+              storeId = null,
+              onClick = { showSplitStoresSheet = true }
+            )
+          } else {
+            StorePill(
+              label = state.selectedStore.name,
+              storeId = state.selectedStore.id,
+              onClick = { showStoreSheet = true }
+            )
           }
         }
       }
 
-      // 2. Mode switch + basket / multi-store summary
+      // 2. One shop or several + what it all costs
       item(key = "shopping_estimate_card") {
         Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
           SegmentedTabBar(
@@ -219,194 +136,93 @@ fun ShoppingScreen(
             selectedIndex = if (state.isMultiStoreSplitEnabled) 1 else 0,
             onSelect = { vm.setMultiStoreSplitEnabled(it == 1) }
           )
-
-          Row(
-            modifier = Modifier
-              .fillMaxWidth()
-              .clip(RoundedCornerShape(18.dp))
-              .background(BgCard)
-              .padding(horizontal = 18.dp, vertical = 16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.Bottom
-          ) {
-            if (!state.isMultiStoreSplitEnabled) {
-              Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                  text = str.estimatedTotalLabel,
-                  style = MaterialTheme.typography.bodySmall,
-                  color = TextSecondary
-                )
-                Text(
-                  text = KitchenEngine.formatPln(state.basketEstimate.estimatedTotalPln),
-                  fontFamily = ManropeFamily,
-                  fontSize = 26.sp,
-                  fontWeight = FontWeight.ExtraBold,
-                  color = TextPrimary
-                )
+          if (state.isMultiStoreSplitEnabled) {
+            // "Is the extra stop worth it?" is the question here; plain savings only without an answer.
+            val extra = plan?.extraSavingsVsSingleStorePln ?: 0.0
+            val savings = plan?.totalSplitSavingsPln ?: 0.0
+            TotalCard(
+              label = str.splitTotalLabel,
+              total = state.shoppingTotalPln,
+              savings = when {
+                extra > 0.0 -> str.splitExtraSavings(KitchenEngine.formatPln(extra))
+                savings > 0.0 -> str.savingsLabel(KitchenEngine.formatPln(savings))
+                else -> ""
               }
-              if (state.basketEstimate.estimatedSavingsPln > 0.0) {
-                Text(
-                  text = str.savingsLabel(KitchenEngine.formatPln(state.basketEstimate.estimatedSavingsPln)),
-                  fontFamily = InterFamily,
-                  fontSize = 14.sp,
-                  fontWeight = FontWeight.SemiBold,
-                  color = SoftGreenText
-                )
-              }
-            } else {
-              Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
-                Text(
-                  text = str.splitTotalLabel,
-                  style = MaterialTheme.typography.bodySmall,
-                  color = TextSecondary
-                )
-                Text(
-                  text = KitchenEngine.formatPln(plan?.totalSplitCostPln ?: 0.0),
-                  fontFamily = ManropeFamily,
-                  fontSize = 26.sp,
-                  fontWeight = FontWeight.ExtraBold,
-                  color = TextPrimary
-                )
-              }
-              Column(
-                horizontalAlignment = Alignment.End,
-                verticalArrangement = Arrangement.spacedBy(3.dp)
-              ) {
-                val splitSavings = plan?.totalSplitSavingsPln ?: 0.0
-                if (splitSavings > 0.0) {
-                  Text(
-                    text = str.savingsLabel(KitchenEngine.formatPln(splitSavings)),
-                    fontFamily = InterFamily,
-                    fontSize = 14.sp,
-                    fontWeight = FontWeight.SemiBold,
-                    color = SoftGreenText
-                  )
-                }
-                // The only number that answers "is the extra stop worth it?".
-                val extra = plan?.extraSavingsVsSingleStorePln ?: 0.0
-                if (extra > 0.0) {
-                  Text(
-                    text = str.splitExtraSavings(KitchenEngine.formatPln(extra)),
-                    fontFamily = ManropeFamily,
-                    fontSize = 13.sp,
-                    fontWeight = FontWeight.ExtraBold,
-                    color = SoftGreenText,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-                  )
-                }
-              }
-            }
-          }
-        }
-      }
-
-      // 3. Store split tabs: "Усі (N)" + one pill per shop the plan uses
-      if (state.isMultiStoreSplitEnabled) {
-        item(key = "shopping_store_tabs") {
-          LazyRow(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-          ) {
-            item(key = "tab_all") {
-              StoreSplitTabPill(
-                label = str.allStoresTab(uncheckedTotalCount),
-                active = state.activeShoppingStoreTab == null,
-                onClick = { vm.setActiveShoppingStoreTab(null) }
-              )
-            }
-            items(plan?.allocations.orEmpty(), key = { "tab_${it.store.id}" }) { alloc ->
-              StoreSplitTabPill(
-                label = "${alloc.store.name} (${alloc.items.size}) · ${KitchenEngine.formatPln(alloc.subtotalPln)}",
-                active = state.activeShoppingStoreTab == alloc.store.id,
-                storeId = alloc.store.id,
-                onClick = { vm.setActiveShoppingStoreTab(alloc.store.id) }
-              )
-            }
+            )
+          } else {
+            val savings = state.basketEstimate.estimatedSavingsPln
+            TotalCard(
+              label = str.estimatedTotalLabel,
+              total = state.shoppingTotalPln,
+              savings = if (savings > 0.0) str.savingsLabel(KitchenEngine.formatPln(savings)) else ""
+            )
           }
         }
       }
 
       if (state.shoppingList.isEmpty()) {
         item(key = "empty_shopping") {
-          Column(
-            modifier = Modifier
-              .fillMaxWidth()
-              .clip(RoundedCornerShape(18.dp))
-              .background(BgCard)
-              .padding(22.dp),
-            verticalArrangement = Arrangement.spacedBy(14.dp)
-          ) {
-            Text(
-              text = str.emptyShoppingTitle,
-              style = MaterialTheme.typography.titleMedium,
-              color = TextPrimary
-            )
-            Text(
-              text = str.emptyShoppingBody,
-              style = MaterialTheme.typography.bodyMedium,
-              color = TextSecondary
-            )
-            PrimaryGreenButton(
-              text = str.addFromCatalogCta,
-              leadingIcon = SpizarniaIcons.Plus,
-              onClick = { vm.openCatalog(CatalogTarget.SHOPPING) },
-              modifier = Modifier.fillMaxWidth()
-            )
-          }
+          EmptyStateCard(
+            title = str.emptyShoppingTitle,
+            body = str.emptyShoppingBody,
+            actionText = str.addFromCatalogCta,
+            actionIcon = SpizarniaIcons.Plus,
+            onAction = { vm.openCatalog(CatalogTarget.SHOPPING) }
+          )
         }
       } else {
-        // 4. A second, always-visible way into the catalog, right above the aisles
+        // 3. The one way into the catalog
         item(key = "shopping_add_from_catalog") {
-          Row(
-            modifier = Modifier
-              .fillMaxWidth()
-              .height(46.dp)
-              .clip(RoundedCornerShape(14.dp))
-              .border(1.dp, LineRegular, RoundedCornerShape(14.dp))
-              .clickable { vm.openCatalog(CatalogTarget.SHOPPING) }
-              .padding(horizontal = 14.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp)
-          ) {
-            Icon(
-              imageVector = SpizarniaIcons.Plus,
-              contentDescription = null,
-              tint = AccentGreen,
-              modifier = Modifier.size(18.dp)
-            )
-            Text(
-              text = str.addFromCatalogCta,
-              fontFamily = InterFamily,
-              fontSize = 14.sp,
-              fontWeight = FontWeight.SemiBold,
-              color = TextPrimary,
-              maxLines = 1,
-              overflow = TextOverflow.Ellipsis
-            )
+          SecondaryGrayButton(
+            text = str.addFromCatalogCta,
+            leadingIcon = SpizarniaIcons.Plus,
+            onClick = { vm.openCatalog(CatalogTarget.SHOPPING) },
+            modifier = Modifier.fillMaxWidth()
+          )
+        }
+
+        // 4. One chip per shop the plan uses
+        if (state.isMultiStoreSplitEnabled) {
+          item(key = "shopping_store_tabs") {
+            LazyRow(
+              modifier = Modifier.edgeToEdge(),
+              contentPadding = PaddingValues(horizontal = Dims.Screen),
+              horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+              item(key = "tab_all") {
+                AppChip(
+                  label = str.allStoresTab(uncheckedTotalCount),
+                  selected = state.activeShoppingStoreTab == null,
+                  onClick = { vm.setActiveShoppingStoreTab(null) }
+                )
+              }
+              items(plan?.allocations.orEmpty(), key = { "tab_${it.store.id}" }) { alloc ->
+                AppChip(
+                  label = "${alloc.store.name} · ${KitchenEngine.formatPln(alloc.subtotalPln)}",
+                  selected = state.activeShoppingStoreTab == alloc.store.id,
+                  storeId = alloc.store.id,
+                  onClick = { vm.setActiveShoppingStoreTab(alloc.store.id) }
+                )
+              }
+            }
           }
         }
 
-        // 5. Aisle-grouped swipeable rows with steppers
+        // 5. What is still to buy, in the order of the shop's departments
         groupedActive.forEach { (aisle, itemsInAisle) ->
           item(key = "shop_aisle_${aisle.id}") {
             Column(modifier = Modifier.fillMaxWidth()) {
-              SectionEyebrow(
-                text = aisle.title(lang),
-                modifier = Modifier.padding(bottom = 2.dp)
-              )
+              SectionEyebrow(text = aisle.title(lang), modifier = Modifier.padding(bottom = 4.dp))
               itemsInAisle.forEachIndexed { idx, item ->
                 key(item.id) {
-                  SwipeableShoppingRow(
+                  ShoppingRow(
                     item = item,
                     state = state,
                     lang = lang,
                     onToggleChecked = { vm.toggleShoppingItemChecked(item.id) },
-                    onOpenEdit = { editingItem = item },
-                    onIncrement = { vm.incrementShoppingItemPacks(item.id) },
-                    onDecrement = { vm.decrementShoppingItemPacks(item.id) },
+                    onOpen = { editingItem = item },
                     onNudge = { requiredPacks -> vm.applyMultiBuyNudge(item.id, requiredPacks) },
-                    onSwipeDelete = { vm.deleteShoppingItemWithUndo(item) }
+                    onDelete = { vm.deleteShoppingItemWithUndo(item) }
                   )
                 }
                 if (idx < itemsInAisle.lastIndex) {
@@ -417,107 +233,69 @@ fun ShoppingScreen(
           }
         }
 
-        // 6. Collapsible "У кошику · N" + Unpack to Pantry
+        // 6. Already in the basket: folded away, the same rows inside
         if (checked.isNotEmpty()) {
           item(key = "in_cart_section") {
             Column(modifier = Modifier.fillMaxWidth()) {
-              HorizontalDivider(thickness = 1.dp, color = LineSubtle)
               Row(
                 modifier = Modifier
                   .fillMaxWidth()
                   .height(48.dp)
-                  .clickable { showCheckedItems = !showCheckedItems },
+                  .clip(AppShapes.Badge)
+                  .clickable(role = Role.Button) { showCheckedItems = !showCheckedItems },
                 horizontalArrangement = Arrangement.SpaceBetween,
                 verticalAlignment = Alignment.CenterVertically
               ) {
                 Text(
                   text = str.inCartHeader(checked.size),
-                  fontFamily = InterFamily,
-                  fontSize = 14.sp,
-                  fontWeight = FontWeight.SemiBold,
-                  color = TextTertiary
+                  style = MaterialTheme.typography.titleSmall,
+                  color = TextSecondary
                 )
                 Icon(
                   imageVector = if (showCheckedItems) SpizarniaIcons.ChevronUp else SpizarniaIcons.ChevronDown,
                   contentDescription = null,
-                  tint = TextTertiary,
-                  modifier = Modifier.size(18.dp)
+                  tint = TextSecondary,
+                  modifier = Modifier.size(20.dp)
                 )
               }
-
               if (showCheckedItems) {
-                checked.forEach { item ->
-                  Row(
-                    modifier = Modifier
-                      .fillMaxWidth()
-                      .height(48.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(12.dp)
-                  ) {
-                    SpizarniaCheckbox(
-                      checked = true,
-                      onToggle = { vm.toggleShoppingItemChecked(item.id) }
+                checked.forEachIndexed { idx, item ->
+                  key(item.id) {
+                    ShoppingRow(
+                      item = item,
+                      state = state,
+                      lang = lang,
+                      onToggleChecked = { vm.toggleShoppingItemChecked(item.id) },
+                      onOpen = { editingItem = item },
+                      onNudge = {},
+                      onDelete = { vm.deleteShoppingItemWithUndo(item) }
                     )
-                    Text(
-                      text = item.displayName(lang),
-                      style = MaterialTheme.typography.bodyLarge,
-                      color = TextTertiary,
-                      textDecoration = TextDecoration.LineThrough,
-                      maxLines = 1,
-                      overflow = TextOverflow.Ellipsis,
-                      modifier = Modifier.weight(1f)
-                    )
-                    Text(
-                      text = KitchenEngine.formatQty(item.buyPackQty, item.buyPackUnit, lang),
-                      style = MaterialTheme.typography.bodySmall,
-                      color = TextTertiary
-                    )
-                    // Bought-by-mistake items can leave the list without landing in the pantry.
-                    Box(
-                      modifier = Modifier
-                        .size(32.dp)
-                        .clip(RoundedCornerShape(10.dp))
-                        .clickable { vm.deleteShoppingItemWithUndo(item) },
-                      contentAlignment = Alignment.Center
-                    ) {
-                      Icon(
-                        imageVector = SpizarniaIcons.Trash,
-                        contentDescription = str.deleteBtn,
-                        tint = TextTertiary,
-                        modifier = Modifier.size(17.dp)
-                      )
-                    }
                   }
+                  if (idx < checked.lastIndex) HorizontalDivider(thickness = 1.dp, color = LineSubtle)
                 }
               }
-
-              Spacer(Modifier.height(8.dp))
-              SecondaryGrayButton(
-                text = str.moveBoughtToPantryBtn(checked.size),
-                leadingIcon = SpizarniaIcons.Check,
-                onClick = vm::moveCheckedShoppingToPantry,
-                modifier = Modifier.fillMaxWidth()
-              )
+              // With everything ticked the main button below does the same thing.
+              if (uncheckedTotalCount > 0) {
+                Spacer(Modifier.height(8.dp))
+                SecondaryGrayButton(
+                  text = str.moveBoughtToPantryBtn(checked.size),
+                  leadingIcon = SpizarniaIcons.Check,
+                  onClick = vm::moveCheckedShoppingToPantry,
+                  modifier = Modifier.fillMaxWidth()
+                )
+              }
             }
           }
         }
 
-        // Utility links (Share / Clear)
         item(key = "shopping_utilities") {
           Row(
-            modifier = Modifier
-              .fillMaxWidth()
-              .padding(top = 4.dp),
+            modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
           ) {
-            Text(
+            TextLinkButton(
               text = str.shareListBtn,
-              fontFamily = InterFamily,
-              fontSize = 13.5.sp,
-              fontWeight = FontWeight.SemiBold,
-              color = TextSecondary,
-              textDecoration = TextDecoration.Underline,
-              modifier = Modifier.clickable {
+              onClick = {
                 val shareBody = buildString {
                   appendLine("Spiżarnia · ${state.selectedStore.name}")
                   unchecked.forEach { i ->
@@ -531,43 +309,27 @@ fun ShoppingScreen(
                 context.startActivity(Intent.createChooser(intent, str.shareListBtn))
               }
             )
-            Text(
-              text = str.clearListBtn,
-              fontFamily = InterFamily,
-              fontSize = 13.5.sp,
-              fontWeight = FontWeight.SemiBold,
-              color = TextTertiary,
-              textDecoration = TextDecoration.Underline,
-              modifier = Modifier.clickable(onClick = vm::clearShoppingList)
-            )
+            TextLinkButton(text = str.clearListBtn, onClick = vm::clearShoppingListWithUndo)
           }
         }
       }
     }
 
-    // Floating Primary Green CTA: "Я в магазині"
+    // The screen's one green button, on its own bar: rows never show through or under it.
     if (state.shoppingList.isNotEmpty()) {
-      Box(
+      val allInCart = uncheckedTotalCount == 0 && checked.isNotEmpty()
+      BottomActionBar(
+        aboveSystemBar = false,
         modifier = Modifier
           .align(Alignment.BottomCenter)
-          .fillMaxWidth()
           .navigationBarsPadding()
-          .padding(start = 20.dp, end = 20.dp, bottom = 86.dp)
+          .padding(bottom = Dims.BottomNav)
       ) {
         PrimaryGreenButton(
-          text = if (uncheckedTotalCount == 0 && checked.isNotEmpty()) {
-            str.moveBoughtToPantryBtn(checked.size)
-          } else {
-            str.iAmInStoreBtn
-          },
+          text = if (allInCart) str.moveBoughtToPantryBtn(checked.size) else str.iAmInStoreBtn,
           onClick = {
-            if (uncheckedTotalCount == 0 && checked.isNotEmpty()) {
-              vm.moveCheckedShoppingToPantry()
-            } else {
-              vm.setInStoreModeOpen(true)
-            }
+            if (allInCart) vm.moveCheckedShoppingToPantry() else vm.setInStoreModeOpen(true)
           },
-          height = 52.dp,
           modifier = Modifier.fillMaxWidth()
         )
       }
@@ -598,96 +360,98 @@ fun ShoppingScreen(
     )
   }
 
-  val editTarget = editingItem
-  if (editTarget != null) {
-    // Re-read from state so the sheet shows the live quantity after a stepper tap.
-    val live = state.shoppingList.firstOrNull { it.id == editTarget.id } ?: editTarget
-    ShoppingItemEditSheet(
-      item = live,
+  editingItem?.let { item ->
+    ShoppingItemSheet(
+      item = item,
       state = state,
       lang = lang,
+      step = vm.stepFor(state, item),
       onDismiss = { editingItem = null },
       onSave = { qty, unit, storeId ->
-        vm.updateShoppingItemDetails(live.id, qty, unit, storeId, storeId != null)
+        vm.updateShoppingItemDetails(item.id, qty, unit, storeId, storeId != null)
         editingItem = null
       },
       onDelete = {
-        vm.deleteShoppingItemWithUndo(live)
+        vm.deleteShoppingItemWithUndo(item)
         editingItem = null
       }
     )
   }
 }
 
+/** Which shop the prices are for: logo (or a shop icon for several), name, chevron. */
 @Composable
-private fun StoreSplitTabPill(
-  label: String,
-  active: Boolean,
-  onClick: () -> Unit,
-  storeId: String? = null
-) {
+private fun StorePill(label: String, storeId: String?, onClick: () -> Unit) {
   Row(
     modifier = Modifier
-      .height(36.dp)
-      .clip(CircleShape)
-      .background(if (active) TextPrimary else BgInput)
-      .clickable(onClick = onClick)
-      .padding(start = if (storeId != null) 5.dp else 14.dp, end = 14.dp),
+      .height(Dims.ButtonSmall)
+      .clip(AppShapes.Pill)
+      .background(BgInput)
+      .clickable(role = Role.Button, onClick = onClick)
+      .padding(start = if (storeId != null) 8.dp else 14.dp, end = 12.dp),
     verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(6.dp)
+    horizontalArrangement = Arrangement.spacedBy(8.dp)
   ) {
     if (storeId != null) {
-      StoreLogoTile(
-        storeId = storeId,
-        storeName = label,
-        size = 20.dp,
-        padding = 2.dp,
-        isCircular = true
-      )
+      StoreLogoTile(storeId = storeId, storeName = "", size = 28.dp)
+    } else {
+      Icon(SpizarniaIcons.Storefront, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(20.dp))
     }
-    Text(
-      text = label,
-      fontFamily = InterFamily,
-      fontSize = 13.sp,
-      fontWeight = FontWeight.SemiBold,
-      color = if (active) OnAccentDark else TextSecondary,
-      maxLines = 1
+    Text(text = label, style = MaterialTheme.typography.labelLarge, color = TextPrimary, maxLines = 1)
+    Icon(
+      imageVector = SpizarniaIcons.ChevronDown,
+      contentDescription = null,
+      tint = TextSecondary,
+      modifier = Modifier.size(18.dp)
     )
   }
 }
 
+@Composable
+private fun TotalCard(label: String, total: Double, savings: String) {
+  AppCard(spacing = 2.dp) {
+    Text(text = label, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+    Text(
+      text = KitchenEngine.formatPln(total),
+      style = MaterialTheme.typography.headlineMedium,
+      color = TextPrimary
+    )
+    if (savings.isNotBlank()) {
+      Text(text = savings, style = MaterialTheme.typography.titleSmall, color = SoftGreenText)
+    }
+  }
+}
+
 /**
- * Shopping row in the shape a delivery app uses: checkbox · product photo · name with store badge,
- * quantity and promo badge · a `− N +` stepper with the price. Swipe right to delete.
+ * One thing to buy. Left: what and how much. Right: the price, alone. The quantity stands once and
+ * has no buttons around it: tapping the row opens [ShoppingItemSheet], where − and + are big.
+ *
+ * [large] is the shop: everything you look at or touch while walking grows, not only the row.
  */
 @Composable
-private fun SwipeableShoppingRow(
+private fun ShoppingRow(
   item: ShoppingItem,
   state: KitchenUiState,
   lang: AppLanguage,
   onToggleChecked: () -> Unit,
-  onOpenEdit: () -> Unit,
-  onIncrement: () -> Unit,
-  onDecrement: () -> Unit,
+  onOpen: () -> Unit,
   onNudge: (Int) -> Unit,
-  onSwipeDelete: () -> Unit,
-  largeTouch: Boolean = false
+  onDelete: () -> Unit,
+  large: Boolean = false,
+  showStore: Boolean = true
 ) {
   val str = stringsFor(lang)
-  val density = LocalDensity.current
-  val haptics = LocalHapticFeedback.current
-  val scope = rememberCoroutineScope()
 
-  val itemPromos = remember(item, state.promos, state.selectedStoreId) { promosForItem(state, item) }
-  val (estPrice, promo) = remember(item, itemPromos) {
-    KitchenEngine.estimateShoppingItemPrice(item, itemPromos, SeedCatalog.ingredients)
+  val offers = offersFor(state, item)
+  val (estPrice, promo) = remember(item, offers) {
+    KitchenEngine.estimateShoppingItemPrice(item, offers, SeedCatalog.ingredients)
   }
   val packs = remember(item, promo) {
     if (promo != null) KitchenEngine.packsNeededForMissing(item.neededQty, item.unit, promo) else 1
   }
   // "Add one more pack and the till honours 2+2" — the nudge that otherwise gets missed at the shelf.
-  val nudge = remember(packs, promo, item.ingredientId) {
-    promo?.let {
+  val nudge = remember(packs, promo, item.ingredientId, item.isChecked) {
+    promo?.takeIf { !item.isChecked }?.let {
       KitchenEngine.calculatePromoCost(
         packs,
         it,
@@ -697,214 +461,94 @@ private fun SwipeableShoppingRow(
   }
   val badge = promo?.badgeText(lang).orEmpty()
   // The split assigns a shop to every active row, and a hand-pinned row keeps its own.
-  val assignedStore = remember(item.assignedStoreId, state.stores) {
-    item.assignedStoreId?.let { id -> state.stores.firstOrNull { it.id == id } }
+  val assignedStore = remember(item.assignedStoreId, state.stores, showStore) {
+    item.assignedStoreId?.takeIf { showStore }?.let { id -> state.stores.firstOrNull { it.id == id } }
   }
   val visualKey = remember(item.ingredientId, item.namePl, item.nameUk, item.aisleId) {
     ProductVisuals.resolveKey(item.ingredientId, item.namePl, item.nameUk, item.aisle)
   }
   // "Молоко 1 л · Mleko UHT Łaciate 3,2%": the short half is the row title, the Polish shelf name
-  // belongs on the detail line below it.
+  // is in the sheet.
   val fullName = item.displayName(lang)
   val shortName = remember(fullName) { fullName.substringBefore(" · ").trim().ifBlank { fullName } }
-  val detailName = remember(fullName) {
-    if (fullName.contains(" · ")) fullName.substringAfter(" · ").trim() else ""
-  }
-  val promoTitle = promo?.productTitle(lang).orEmpty()
-  val subtitleText = when {
-    promoTitle.isNotBlank() && promoTitle != fullName && promoTitle != shortName -> promoTitle
-    else -> detailName
-  }
+  val dim = item.isChecked
 
-  val rowHeight = when {
-    nudge != null -> if (largeTouch) 100.dp else 94.dp
-    largeTouch -> 82.dp
-    else -> 74.dp
-  }
-
-  val dismissThresholdPx = with(density) { 104.dp.toPx() }
-  val offsetX = remember { Animatable(0f) }
-  var rowWidthPx by remember { mutableFloatStateOf(0f) }
-  var crossedThreshold by remember { mutableStateOf(false) }
-
-  val progress = (offsetX.value / dismissThresholdPx).coerceIn(0f, 1f)
-
-  // The row grows with its content — three lines or a nudge chip must never be clipped — but keeps
-  // the comfortable tap height as a floor.
-  Box(
-    modifier = Modifier
-      .fillMaxWidth()
-      .defaultMinSize(minHeight = rowHeight)
-      .onSizeChanged { rowWidthPx = it.width.toFloat() }
-      .clip(RoundedCornerShape(12.dp))
+  SwipeToDeleteRow(
+    itemKey = item.id,
+    deleteLabel = str.deleteBtn,
+    onDelete = onDelete,
+    minHeight = if (large) 88.dp else 68.dp
   ) {
-    SwipeDeleteReveal(
-      revealedPx = offsetX.value,
-      progress = progress,
-      label = str.deleteBtn,
-      modifier = Modifier.matchParentSize()
-    )
+    // The tick zone is the whole left end of the row, not just the little square.
+    Box(
+      modifier = Modifier
+        .size(width = if (large) 44.dp else 36.dp, height = if (large) 72.dp else 56.dp)
+        .clickable(role = Role.Checkbox, onClick = onToggleChecked),
+      contentAlignment = Alignment.CenterStart
+    ) {
+      SpizarniaCheckbox(checked = item.isChecked, onToggle = onToggleChecked, size = if (large) 28.dp else 24.dp)
+    }
 
     Row(
       modifier = Modifier
-        .fillMaxWidth()
-        .offset { IntOffset(offsetX.value.roundToInt(), 0) }
-        .clip(RoundedCornerShape(12.dp))
-        .background(BgPrimary)
-        .pointerInput(item.id) {
-          val velocityTracker = VelocityTracker()
-          detectHorizontalDragGestures(
-            onDragStart = {
-              crossedThreshold = false
-              velocityTracker.resetTracking()
-            },
-            onHorizontalDrag = { change, dragAmount ->
-              change.consume()
-              velocityTracker.addPosition(change.uptimeMillis, change.position)
-              val next = (offsetX.value + dragAmount).coerceAtLeast(0f)
-              val nowCrossed = next >= dismissThresholdPx
-              if (nowCrossed != crossedThreshold) {
-                crossedThreshold = nowCrossed
-                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-              }
-              scope.launch { offsetX.snapTo(next) }
-            },
-            onDragCancel = {
-              crossedThreshold = false
-              scope.launch { offsetX.animateTo(0f, spring(stiffness = Spring.StiffnessMediumLow)) }
-            },
-            onDragEnd = {
-              val velocityX = velocityTracker.calculateVelocity().x
-              val minFlingOffsetPx = dismissThresholdPx * 0.42f
-              val shouldDelete = offsetX.value >= dismissThresholdPx ||
-                (velocityX > 1100f && offsetX.value >= minFlingOffsetPx)
-              if (shouldDelete) {
-                val targetOut = if (rowWidthPx > 0f) rowWidthPx else dismissThresholdPx * 3f
-                scope.launch {
-                  offsetX.animateTo(targetOut, tween(durationMillis = 165))
-                  onSwipeDelete()
-                }
-              } else {
-                crossedThreshold = false
-                scope.launch { offsetX.animateTo(0f, spring(stiffness = Spring.StiffnessMediumLow)) }
-              }
-            }
-          )
-        },
+        .weight(1f)
+        .heightIn(min = if (large) 88.dp else 68.dp)
+        .clickable(role = Role.Button, onClick = onOpen)
+        .padding(vertical = 10.dp),
       verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(10.dp)
+      horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-      // Only the checkbox ticks the item off, so the rest of the row can open the editor.
-      SpizarniaCheckbox(
-        checked = item.isChecked,
-        onToggle = onToggleChecked,
-        size = if (largeTouch) 28.dp else 24.dp
-      )
-
       ProductThumb(
         imageUrl = item.imageUrl.ifBlank { promo?.imageUrl.orEmpty() },
         visualKey = visualKey,
         aisle = item.aisle,
-        size = 42.dp
+        size = if (large) 60.dp else Dims.ProductPhoto
       )
 
-      Column(
-        modifier = Modifier
-          .weight(1f)
-          .clickable(onClick = onOpenEdit)
-          .padding(vertical = 10.dp),
-        verticalArrangement = Arrangement.spacedBy(3.dp)
-      ) {
-        // Always what the user added — the promo wording goes on the line below.
+      Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
           text = shortName,
           fontFamily = InterFamily,
-          fontSize = if (largeTouch) 16.5.sp else 15.sp,
+          fontSize = if (large) 18.sp else 16.sp,
+          lineHeight = if (large) 23.sp else 21.sp,
           fontWeight = FontWeight.Medium,
-          color = if (item.isChecked) TextTertiary else TextPrimary,
-          textDecoration = if (item.isChecked) TextDecoration.LineThrough else null,
+          color = if (dim) TextTertiary else TextPrimary,
+          textDecoration = if (dim) TextDecoration.LineThrough else null,
+          maxLines = 2,
+          overflow = TextOverflow.Ellipsis
+        )
+        Text(
+          text = listOfNotNull(
+            KitchenEngine.formatQty(item.buyPackQty, item.buyPackUnit, lang),
+            assignedStore?.name
+          ).joinToString(" · "),
+          fontFamily = InterFamily,
+          fontSize = if (large) 16.sp else 14.sp,
+          lineHeight = if (large) 21.sp else 18.sp,
+          color = if (dim) TextTertiary else TextSecondary,
           maxLines = 1,
           overflow = TextOverflow.Ellipsis
         )
-
-        // Line 2 is only ever "[logo] Shop · 1 кг", so it can safely ellipsise.
-        Row(
-          verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(5.dp)
-        ) {
-          if (assignedStore != null) {
-            StoreLogoTile(
-              storeId = assignedStore.id,
-              storeName = assignedStore.name,
-              size = 16.dp,
-              padding = 2.dp,
-              isCircular = true
-            )
-          }
-          Text(
-            text = listOfNotNull(
-              assignedStore?.name,
-              KitchenEngine.formatQty(item.buyPackQty, item.buyPackUnit, lang)
-            ).joinToString(" · "),
-            fontFamily = InterFamily,
-            fontSize = 11.5.sp,
-            fontWeight = FontWeight.Medium,
-            color = TextSecondary,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-          )
-        }
-
-        // Line 3 gives the badge its own uncompressed slot: squeezed between the thumb and the
-        // stepper it used to collapse into an 8 dp white sliver, hiding "−37%" / "2+2 GRATIS".
-        if (badge.isNotBlank() || subtitleText.isNotBlank()) {
-          Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(6.dp)
-          ) {
-            if (badge.isNotBlank()) {
-              PromoBadgeChip(text = badge, compact = true)
-            }
-            if (subtitleText.isNotBlank()) {
-              Text(
-                text = subtitleText,
-                fontFamily = InterFamily,
-                fontSize = 11.5.sp,
-                color = TextTertiary,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-                modifier = Modifier.weight(1f)
-              )
-            }
-          }
-        }
-
         if (nudge != null) {
           Row(
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(4.dp),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
             modifier = Modifier
-              .clip(CircleShape)
-              .background(SoftGreenBg)
-              .border(1.dp, SoftGreenText.copy(alpha = 0.35f), CircleShape)
-              .clickable { onNudge(nudge.requiredPacks) }
-              .padding(horizontal = 8.dp, vertical = 3.dp)
+              .padding(top = 4.dp)
+              .height(Dims.Pill)
+              .clip(AppShapes.Pill)
+              .background(BgInput)
+              .clickable(role = Role.Button) { onNudge(nudge.requiredPacks) }
+              .padding(horizontal = 12.dp)
           ) {
-            Icon(
-              imageVector = SpizarniaIcons.Sparkle,
-              contentDescription = null,
-              tint = SoftGreenText,
-              modifier = Modifier.size(11.dp)
-            )
+            Icon(SpizarniaIcons.Sparkle, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(14.dp))
             Text(
               text = str.multiBuyNudgeChip(
                 if (lang == AppLanguage.PL) nudge.badgeLabelPl else nudge.badgeLabelUk,
                 nudge.extraPacksNeeded
               ),
-              fontFamily = InterFamily,
-              fontSize = 11.sp,
-              fontWeight = FontWeight.SemiBold,
-              color = SoftGreenText,
+              style = MaterialTheme.typography.labelSmall,
+              color = TextPrimary,
               maxLines = 1,
               overflow = TextOverflow.Ellipsis
             )
@@ -912,108 +556,36 @@ private fun SwipeableShoppingRow(
         }
       }
 
-      Column(
-        horizontalAlignment = Alignment.End,
-        verticalArrangement = Arrangement.spacedBy(3.dp)
-      ) {
-        CompactStepper(
-          label = KitchenEngine.formatQty(item.buyPackQty, item.buyPackUnit, lang),
-          onIncrement = onIncrement,
-          onDecrement = onDecrement,
-          onLabelTap = onOpenEdit
-        )
+      Column(horizontalAlignment = Alignment.End, verticalArrangement = Arrangement.spacedBy(4.dp)) {
         // A leaflet item with no printed price: never pass a generic shelf estimate off as the
         // discount the shop promised.
         val isUnpricedPromo = promo != null && !promo.hasPrice && !promo.isMultiBuy
-        if (isUnpricedPromo) {
+        val price = when {
+          isUnpricedPromo && estPrice > 0.0 -> "~${KitchenEngine.formatPln(estPrice)}"
+          isUnpricedPromo -> str.priceInLeaflet
+          estPrice > 0.0 -> KitchenEngine.formatPln(estPrice)
+          else -> ""
+        }
+        if (price.isNotBlank()) {
           Text(
-            text = if (estPrice > 0.0) "~${KitchenEngine.formatPln(estPrice)}" else str.priceInLeaflet,
-            fontFamily = if (estPrice > 0.0) ManropeFamily else InterFamily,
-            fontSize = if (estPrice > 0.0) 13.5.sp else 11.sp,
-            fontWeight = FontWeight.SemiBold,
-            color = if (estPrice > 0.0) TextSecondary else SoftGreenText,
-            maxLines = 1
-          )
-        } else if (estPrice > 0.0) {
-          Text(
-            text = KitchenEngine.formatPln(estPrice),
+            text = price,
             fontFamily = ManropeFamily,
-            fontSize = 14.sp,
+            fontSize = if (isUnpricedPromo && estPrice <= 0.0) 12.sp else 16.sp,
+            lineHeight = 21.sp,
             fontWeight = FontWeight.ExtraBold,
-            color = TextPrimary,
+            color = if (dim || isUnpricedPromo) TextSecondary else TextPrimary,
             maxLines = 1
           )
         }
+        if (badge.isNotBlank() && !dim) PromoBadgeChip(text = badge)
       }
     }
   }
 }
 
-@Composable
-private fun CompactStepper(
-  label: String,
-  onIncrement: () -> Unit,
-  onDecrement: () -> Unit,
-  onLabelTap: () -> Unit
-) {
-  Row(
-    modifier = Modifier
-      .height(34.dp)
-      .clip(RoundedCornerShape(11.dp))
-      .background(BgInput)
-      .border(1.dp, LineRegular, RoundedCornerShape(11.dp)),
-    verticalAlignment = Alignment.CenterVertically
-  ) {
-    Box(
-      modifier = Modifier
-        .fillMaxHeight()
-        .width(30.dp)
-        .clickable(onClick = onDecrement),
-      contentAlignment = Alignment.Center
-    ) {
-      Icon(
-        imageVector = SpizarniaIcons.Minus,
-        contentDescription = null,
-        tint = AccentGreen,
-        modifier = Modifier.size(15.dp)
-      )
-    }
-    Box(
-      modifier = Modifier
-        .fillMaxHeight()
-        .widthIn(min = 38.dp)
-        .clickable(onClick = onLabelTap)
-        .padding(horizontal = 2.dp),
-      contentAlignment = Alignment.Center
-    ) {
-      Text(
-        text = label,
-        fontFamily = ManropeFamily,
-        fontSize = 12.sp,
-        fontWeight = FontWeight.ExtraBold,
-        color = TextPrimary,
-        maxLines = 1
-      )
-    }
-    Box(
-      modifier = Modifier
-        .fillMaxHeight()
-        .width(30.dp)
-        .clickable(onClick = onIncrement),
-      contentAlignment = Alignment.Center
-    ) {
-      Icon(
-        imageVector = SpizarniaIcons.Plus,
-        contentDescription = null,
-        tint = AccentGreen,
-        modifier = Modifier.size(15.dp)
-      )
-    }
-  }
-}
-
 /**
- * Second-level Screen: Я в магазині -> Розкласти в комору
+ * Walking around the shop. Rows are grouped the way the shop is, and a ticked one stays where it is,
+ * crossed out: nothing slides under the finger, and a second tap takes the tick back.
  */
 @Composable
 fun InStoreModeScreen(
@@ -1025,357 +597,203 @@ fun InStoreModeScreen(
 
   val activeTabStoreId = state.activeShoppingStoreTab.takeIf { state.isMultiStoreSplitEnabled }
   val sourceItems = if (activeTabStoreId != null) {
-    state.shoppingItemsForActiveTab
+    // The tab holds only what is still to buy; keep what was ticked off for this shop in view.
+    val open = state.shoppingItemsForActiveTab
+    open + state.shoppingList.filter { item ->
+      item.isChecked && item.assignedStoreId == activeTabStoreId && open.none { it.id == item.id }
+    }
   } else if (state.isMultiStoreSplitEnabled) {
-    state.multiStorePlan?.reassignedItems ?: state.shoppingList
+    val planned = state.multiStorePlan?.reassignedItems ?: state.shoppingList
+    planned + state.shoppingList.filter { item -> planned.none { it.id == item.id } }
   } else {
     state.shoppingList
   }
-  val unchecked = sourceItems.filter { !it.isChecked }
-  val checked = sourceItems.filter { it.isChecked }
+  val checkedCount = sourceItems.count { it.isChecked }
 
-  // Walking around one shop: show that shop, not the app-wide selection.
-  val headerStore = activeTabStoreId?.let { id -> state.stores.firstOrNull { it.id == id } }
-    ?: state.selectedStore
+  // Several shops at once: one block per shop. One shop: its logo stands in the header instead.
+  val byStore: List<Pair<Store?, List<ShoppingItem>>> =
+    if (state.isMultiStoreSplitEnabled && activeTabStoreId == null) {
+      val known = state.stores.mapNotNull { store ->
+        sourceItems.filter { it.assignedStoreId == store.id }.takeIf { it.isNotEmpty() }?.let { store to it }
+      }
+      val ids = known.mapTo(HashSet()) { it.first.id }
+      val rest = sourceItems.filter { it.assignedStoreId !in ids }
+      if (rest.isEmpty()) known else known + (null to rest)
+    } else {
+      listOf(null to sourceItems)
+    }
+  val headerStore = when {
+    activeTabStoreId != null -> state.stores.firstOrNull { it.id == activeTabStoreId }
+    state.isMultiStoreSplitEnabled -> null
+    else -> state.selectedStore
+  }
 
   Column(
     modifier = Modifier
       .fillMaxSize()
       .background(BgPrimary)
       .statusBarsPadding()
-      .navigationBarsPadding()
   ) {
-    Row(
-      modifier = Modifier
-        .fillMaxWidth()
-        .padding(horizontal = 20.dp, vertical = 14.dp),
-      horizontalArrangement = Arrangement.SpaceBetween,
-      verticalAlignment = Alignment.CenterVertically
-    ) {
-      Row(
-        modifier = Modifier.weight(1f),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically
-      ) {
-        CircleIconButton(
-          icon = SpizarniaIcons.ChevronLeft,
-          contentDescription = str.exitStoreModeBtn,
-          onClick = { vm.setInStoreModeOpen(false) }
-        )
-        Column {
-          Text(
-            text = str.iAmInStoreBtn,
-            style = MaterialTheme.typography.headlineSmall,
-            color = TextPrimary
-          )
-          Text(
-            text = if (activeTabStoreId != null) headerStore.name else str.inStoreModeSubtitle,
-            style = MaterialTheme.typography.bodySmall,
-            color = SoftGreenText,
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis
-          )
-        }
-      }
-      StoreLogoTile(
-        storeId = headerStore.id,
-        storeName = headerStore.name,
-        size = 42.dp,
-        cornerRadius = 12.dp
-      )
-    }
-
+    SubScreenHeader(
+      title = str.iAmInStoreBtn,
+      subtitle = str.inStoreProgress(checkedCount, sourceItems.size),
+      backDescription = str.exitStoreModeBtn,
+      onBack = { vm.setInStoreModeOpen(false) },
+      trailing = headerStore?.let { store -> { StoreLogoTile(storeId = store.id, storeName = store.name) } }
+    )
     HorizontalDivider(thickness = 1.dp, color = LineSubtle)
 
     LazyColumn(
       modifier = Modifier.weight(1f),
-      contentPadding = PaddingValues(horizontal = 20.dp, vertical = 14.dp),
-      verticalArrangement = Arrangement.spacedBy(4.dp)
+      contentPadding = PaddingValues(start = Dims.Screen, end = Dims.Screen, top = 16.dp, bottom = 24.dp)
     ) {
-      items(unchecked, key = { it.id }) { item ->
-        SwipeableShoppingRow(
+      byStore.forEachIndexed { index, (store, items) ->
+        if (store != null) {
+          item(key = "instore_store_${store.id}") {
+            Row(
+              modifier = Modifier.padding(top = if (index == 0) 0.dp else 24.dp, bottom = 12.dp),
+              horizontalArrangement = Arrangement.spacedBy(12.dp),
+              verticalAlignment = Alignment.CenterVertically
+            ) {
+              StoreLogoTile(storeId = store.id, storeName = "")
+              Text(text = store.name, style = MaterialTheme.typography.titleLarge, color = TextPrimary)
+            }
+          }
+        }
+        inStoreRows(prefix = store?.id.orEmpty(), items = items, state = state, vm = vm, lang = lang)
+      }
+    }
+
+    // One button in one place. It waits, switched off, until something is in the basket; leaving
+    // the shop is the arrow at the top.
+    BottomActionBar {
+      PrimaryGreenButton(
+        text = str.moveBoughtToPantryBtn(checkedCount),
+        leadingIcon = SpizarniaIcons.Check,
+        enabled = checkedCount > 0,
+        onClick = vm::moveCheckedShoppingToPantry,
+        modifier = Modifier.fillMaxWidth()
+      )
+    }
+  }
+}
+
+private fun LazyListScope.inStoreRows(
+  prefix: String,
+  items: List<ShoppingItem>,
+  state: KitchenUiState,
+  vm: KitchenViewModel,
+  lang: AppLanguage
+) {
+  byAisle(items).forEachIndexed { index, (aisle, inAisle) ->
+    item(key = "instore_${prefix}_${aisle.id}") {
+      SectionEyebrow(
+        text = aisle.title(lang),
+        modifier = Modifier.padding(top = if (index == 0) 0.dp else 20.dp, bottom = 4.dp)
+      )
+    }
+    items(inAisle, key = { it.id }) { item ->
+      Column {
+        ShoppingRow(
           item = item,
           state = state,
           lang = lang,
           onToggleChecked = { vm.toggleShoppingItemChecked(item.id) },
-          onOpenEdit = { vm.toggleShoppingItemChecked(item.id) },
-          onIncrement = { vm.incrementShoppingItemPacks(item.id) },
-          onDecrement = { vm.decrementShoppingItemPacks(item.id) },
+          onOpen = { vm.toggleShoppingItemChecked(item.id) },
           onNudge = { requiredPacks -> vm.applyMultiBuyNudge(item.id, requiredPacks) },
-          onSwipeDelete = { vm.deleteShoppingItemWithUndo(item) },
-          largeTouch = true
+          onDelete = { vm.deleteShoppingItemWithUndo(item) },
+          large = true,
+          showStore = false
         )
-        HorizontalDivider(thickness = 1.dp, color = LineSubtle)
-      }
-
-      if (checked.isNotEmpty()) {
-        item(key = "instore_checked_header") {
-          SectionEyebrow(
-            text = str.inCartHeader(checked.size),
-            modifier = Modifier.padding(top = 18.dp, bottom = 6.dp)
-          )
-        }
-        items(checked, key = { "chk_${it.id}" }) { item ->
-          Row(
-            modifier = Modifier
-              .fillMaxWidth()
-              .height(56.dp),
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(12.dp)
-          ) {
-            SpizarniaCheckbox(
-              checked = true,
-              onToggle = { vm.toggleShoppingItemChecked(item.id) },
-              size = 28.dp
-            )
-            Text(
-              text = item.displayName(lang),
-              style = MaterialTheme.typography.bodyLarge,
-              color = TextTertiary,
-              textDecoration = TextDecoration.LineThrough,
-              maxLines = 1,
-              overflow = TextOverflow.Ellipsis,
-              modifier = Modifier.weight(1f)
-            )
-            Text(
-              text = KitchenEngine.formatQty(item.buyPackQty, item.buyPackUnit, lang),
-              style = MaterialTheme.typography.bodySmall,
-              color = TextTertiary
-            )
-            Box(
-              modifier = Modifier
-                .size(36.dp)
-                .clip(RoundedCornerShape(10.dp))
-                .clickable { vm.deleteShoppingItemWithUndo(item) },
-              contentAlignment = Alignment.Center
-            ) {
-              Icon(
-                imageVector = SpizarniaIcons.Trash,
-                contentDescription = str.deleteBtn,
-                tint = TextTertiary,
-                modifier = Modifier.size(18.dp)
-              )
-            }
-          }
-        }
-      }
-    }
-
-    Column(
-      modifier = Modifier
-        .fillMaxWidth()
-        .background(BgPrimary)
-    ) {
-      HorizontalDivider(thickness = 1.dp, color = LineSubtle)
-      Box(
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(horizontal = 20.dp, vertical = 14.dp)
-      ) {
-        if (checked.isNotEmpty()) {
-          PrimaryGreenButton(
-            text = str.moveBoughtToPantryBtn(checked.size),
-            leadingIcon = SpizarniaIcons.Check,
-            onClick = vm::moveCheckedShoppingToPantry,
-            height = 54.dp,
-            modifier = Modifier.fillMaxWidth()
-          )
-        } else {
-          SecondaryGrayButton(
-            text = str.exitStoreModeBtn,
-            onClick = { vm.setInStoreModeOpen(false) },
-            height = 52.dp,
-            modifier = Modifier.fillMaxWidth()
-          )
-        }
+        if (item.id != inAisle.last().id) HorizontalDivider(thickness = 1.dp, color = LineSubtle)
       }
     }
   }
 }
 
-/** Exact quantity, unit and store for one list row — plus the shelf photo to recognise it by. */
-@OptIn(ExperimentalMaterial3Api::class)
+/** Quantity, unit and shop of one row, plus the leaflet picture to recognise the product by. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ShoppingItemEditSheet(
+private fun ShoppingItemSheet(
   item: ShoppingItem,
   state: KitchenUiState,
   lang: AppLanguage,
+  step: Pair<Double, UnitCode>,
   onDismiss: () -> Unit,
   onSave: (Double, UnitCode, String?) -> Unit,
   onDelete: () -> Unit
 ) {
   val str = stringsFor(lang)
   val promo = remember(item, state.promos) {
-    item.attachedPromoId?.let { pid -> state.promos.firstOrNull { it.id == pid } }
+    KitchenEngine.estimateShoppingItemPrice(item, offersFor(state, item), SeedCatalog.ingredients).second
   }
   val photoUrl = item.imageUrl.ifBlank { promo?.imageUrl.orEmpty() }
   val visualKey = remember(item.ingredientId, item.namePl, item.nameUk, item.aisleId) {
     ProductVisuals.resolveKey(item.ingredientId, item.namePl, item.nameUk, item.aisle)
   }
+  // The same number the row shows. What the recipes ask for is only a note when it is less.
+  val buyQty = item.buyPackQty
+  val buyUnit = item.buyPackUnit
+  val needsLess = KitchenEngine.formatQty(item.neededQty, item.unit, lang) != KitchenEngine.formatQty(buyQty, buyUnit, lang)
+  val fullName = item.displayName(lang)
+  val promoTitle = promo?.productTitle(lang).orEmpty()
+  val note = listOfNotNull(
+    promoTitle.takeIf { it.isNotBlank() && it != fullName },
+    if (needsLess) str.neededQtyNote(KitchenEngine.formatQty(item.neededQty, item.unit, lang)) else null
+  ).joinToString("\n")
 
-  var unit by remember(item.id) { mutableStateOf(item.unit) }
-  var qtyText by remember(item.id) {
-    val start = item.neededQty
-    mutableStateOf(if (start % 1.0 == 0.0) start.toInt().toString() else start.toString())
-  }
   var chosenStoreId by remember(item.id) {
     mutableStateOf(item.assignedStoreId?.takeIf { item.isStoreLocked })
   }
 
-  ModalBottomSheet(
-    onDismissRequest = onDismiss,
-    containerColor = BgCard,
-    contentColor = TextPrimary
+  QuantitySheet(
+    title = fullName,
+    note = note,
+    initialQty = buyQty,
+    initialUnit = buyUnit,
+    lang = lang,
+    photoUrl = photoUrl,
+    thumb = if (photoUrl.isBlank()) {
+      { ProductThumb(visualKey = visualKey, aisle = item.aisle, size = 56.dp) }
+    } else {
+      null
+    },
+    step = { unit ->
+      if (KitchenEngine.areUnitsCompatible(unit, step.second)) {
+        KitchenEngine.fromBaseUnit(KitchenEngine.toBaseUnit(step.first, step.second), unit)
+      } else {
+        unit.smartStep
+      }
+    },
+    onDismiss = onDismiss,
+    onDelete = onDelete,
+    onSave = { qty, unit ->
+      // An untouched quantity keeps what the recipes really need, so only the shop changes.
+      if (qty == buyQty && unit == buyUnit) onSave(item.neededQty, item.unit, chosenStoreId)
+      else onSave(qty, unit, chosenStoreId)
+    }
   ) {
-    Column(
-      modifier = Modifier
-        .fillMaxWidth()
-        .navigationBarsPadding()
-        .padding(horizontal = 20.dp, vertical = 10.dp),
-      verticalArrangement = Arrangement.spacedBy(14.dp)
-    ) {
-      Text(
-        text = str.editShoppingItemTitle,
-        style = MaterialTheme.typography.titleLarge,
-        color = TextPrimary
-      )
-
-      // The real shelf package, large enough to recognise in the aisle.
-      if (photoUrl.isNotBlank()) {
-        Box(
-          modifier = Modifier
-            .fillMaxWidth()
-            .height(150.dp)
-            .clip(RoundedCornerShape(16.dp))
-            .background(PureWhite)
-        ) {
-          AsyncNetworkImage(
-            url = photoUrl,
-            contentDescription = item.displayName(lang),
-            contentScale = ContentScale.Fit,
-            backgroundColor = PureWhite,
-            modifier = Modifier
-              .fillMaxSize()
-              .padding(10.dp)
-          )
-        }
-      }
-
-      Row(
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically
-      ) {
-        if (photoUrl.isBlank()) {
-          ProductThumb(visualKey = visualKey, aisle = item.aisle, size = 48.dp)
-        }
-        Column(modifier = Modifier.weight(1f)) {
-          Text(
-            text = item.displayName(lang),
-            style = MaterialTheme.typography.titleMedium,
-            color = TextPrimary,
-            maxLines = 2,
-            overflow = TextOverflow.Ellipsis
-          )
-          if (promo != null && promo.badgeText(lang).isNotBlank()) {
-            Spacer(Modifier.height(4.dp))
-            PromoBadgeChip(text = promo.badgeText(lang), isAccent = promo.isMultiBuy, compact = true)
-          }
-        }
-      }
-
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically
-      ) {
-        Box(
-          modifier = Modifier
-            .size(52.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(BgInput)
-            .clickable {
-              val cur = qtyText.replace(',', '.').toDoubleOrNull() ?: 0.0
-              val next = (cur - unit.smartStep).coerceAtLeast(0.0)
-              qtyText = if (next % 1.0 == 0.0) next.toInt().toString() else next.toString()
-            },
-          contentAlignment = Alignment.Center
-        ) {
-          Icon(SpizarniaIcons.Minus, contentDescription = null, tint = TextPrimary)
-        }
-
-        SpizarniaInputField(
-          value = qtyText,
-          onValueChange = { qtyText = it },
-          placeholder = str.qtyLabel,
-          keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-          trailingClear = false,
-          modifier = Modifier.weight(1f)
-        )
-
-        Box(
-          modifier = Modifier
-            .size(52.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(BgInput)
-            .clickable {
-              val cur = qtyText.replace(',', '.').toDoubleOrNull() ?: 0.0
-              val next = cur + unit.smartStep
-              qtyText = if (next % 1.0 == 0.0) next.toInt().toString() else next.toString()
-            },
-          contentAlignment = Alignment.Center
-        ) {
-          Icon(SpizarniaIcons.Plus, contentDescription = null, tint = TextPrimary)
-        }
-      }
-
-      UnitPickerRow(selected = unit, lang = lang, onSelect = { unit = it })
-
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
       SectionEyebrow(text = str.pinToStoreLabel)
-      LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-        item(key = "store_auto") {
-          StoreSplitTabPill(
-            label = str.autoStoreOption,
-            active = chosenStoreId == null,
-            onClick = { chosenStoreId = null }
-          )
-        }
-        items(state.stores, key = { "pin_${it.id}" }) { store ->
-          StoreSplitTabPill(
+      FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+      ) {
+        AppChip(label = str.autoStoreOption, selected = chosenStoreId == null, onClick = { chosenStoreId = null })
+        state.stores.forEach { store ->
+          AppChip(
             label = store.name,
-            active = chosenStoreId == store.id,
+            selected = chosenStoreId == store.id,
             storeId = store.id,
             onClick = { chosenStoreId = store.id }
           )
         }
-      }
-
-      Row(
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(bottom = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
-      ) {
-        SecondaryGrayButton(
-          text = str.deleteBtn,
-          leadingIcon = SpizarniaIcons.Trash,
-          onClick = onDelete,
-          modifier = Modifier.weight(1f)
-        )
-        PrimaryGreenButton(
-          text = str.saveProductBtn,
-          onClick = {
-            val parsed = qtyText.replace(',', '.').toDoubleOrNull() ?: item.neededQty
-            onSave(parsed, unit, chosenStoreId)
-          },
-          modifier = Modifier.weight(1.4f)
-        )
       }
     }
   }
 }
 
 /** Which chains the split may use — "do których sklepów wejdziesz". */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SplitStoresBottomSheet(
   stores: List<Store>,
@@ -1384,71 +802,18 @@ fun SplitStoresBottomSheet(
   onToggle: (String) -> Unit,
   onDismiss: () -> Unit
 ) {
-  val str = stringsFor(lang)
-  ModalBottomSheet(
-    onDismissRequest = onDismiss,
-    containerColor = BgCard,
-    contentColor = TextPrimary
-  ) {
-    Column(
-      modifier = Modifier
-        .fillMaxWidth()
-        .navigationBarsPadding()
-        .padding(horizontal = 20.dp, vertical = 8.dp),
-      verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-      Text(
-        text = str.splitPickStoresTitle,
-        style = MaterialTheme.typography.titleLarge,
-        color = TextPrimary,
-        modifier = Modifier.padding(bottom = 4.dp)
+  AppSheet(onDismiss = onDismiss, title = stringsFor(lang).splitPickStoresTitle, spacing = 8.dp) {
+    stores.forEach { store ->
+      StoreChoiceRow(
+        store = store,
+        subtitle = store.subtitle(lang),
+        checked = store.id in allowedStoreIds,
+        onClick = { onToggle(store.id) }
       )
-      stores.forEach { store ->
-        val active = store.id in allowedStoreIds
-        Row(
-          modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(if (active) BgInput else Color.Transparent)
-            .border(
-              width = if (active) 1.5.dp else 1.dp,
-              color = if (active) AccentGreen else LineRegular,
-              shape = RoundedCornerShape(16.dp)
-            )
-            .clickable { onToggle(store.id) }
-            .padding(12.dp),
-          horizontalArrangement = Arrangement.spacedBy(14.dp),
-          verticalAlignment = Alignment.CenterVertically
-        ) {
-          StoreLogoTile(
-            storeId = store.id,
-            storeName = store.name,
-            size = 44.dp,
-            cornerRadius = 12.dp
-          )
-          Column(modifier = Modifier.weight(1f)) {
-            Text(
-              text = store.name,
-              style = MaterialTheme.typography.titleMedium,
-              color = TextPrimary
-            )
-            Text(
-              text = store.subtitle(lang),
-              style = MaterialTheme.typography.bodySmall,
-              color = TextSecondary,
-              maxLines = 1,
-              overflow = TextOverflow.Ellipsis
-            )
-          }
-          SpizarniaCheckbox(checked = active, onToggle = { onToggle(store.id) })
-        }
-      }
-      Spacer(Modifier.height(12.dp))
     }
   }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun StoreSelectorBottomSheet(
   stores: List<Store>,
@@ -1458,75 +823,28 @@ fun StoreSelectorBottomSheet(
   onSelect: (String) -> Unit,
   onDismiss: () -> Unit
 ) {
-  val str = stringsFor(lang)
-  ModalBottomSheet(
-    onDismissRequest = onDismiss,
-    containerColor = BgCard,
-    contentColor = TextPrimary
-  ) {
-    Column(
-      modifier = Modifier
-        .fillMaxWidth()
-        .navigationBarsPadding()
-        .padding(horizontal = 20.dp, vertical = 8.dp),
-      verticalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-      Text(
-        text = str.myStoreRow,
-        style = MaterialTheme.typography.titleLarge,
-        color = TextPrimary,
-        modifier = Modifier.padding(bottom = 4.dp)
-      )
-      stores.forEach { store ->
-        val active = store.id == selectedStoreId
-        val summary = summaries.firstOrNull { it.store.id == store.id }
-        Row(
-          modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(16.dp))
-            .background(if (active) BgInput else Color.Transparent)
-            .border(
-              width = if (active) 1.5.dp else 1.dp,
-              color = if (active) TextPrimary else LineRegular,
-              shape = RoundedCornerShape(16.dp)
-            )
-            .clickable { onSelect(store.id) }
-            .padding(12.dp),
-          horizontalArrangement = Arrangement.spacedBy(14.dp),
-          verticalAlignment = Alignment.CenterVertically
-        ) {
-          StoreLogoTile(
-            storeId = store.id,
-            storeName = store.name,
-            size = 48.dp,
-            cornerRadius = 12.dp
-          )
-          Column(modifier = Modifier.weight(1f)) {
+  AppSheet(onDismiss = onDismiss, title = stringsFor(lang).myStoreRow, spacing = 8.dp) {
+    stores.forEach { store ->
+      val savings = summaries.firstOrNull { it.store.id == store.id }?.estimatedSavings ?: 0.0
+      StoreChoiceRow(
+        store = store,
+        subtitle = store.subtitle(lang),
+        selected = store.id == selectedStoreId,
+        onClick = { onSelect(store.id) },
+        trailing = if (savings > 0.0) {
+          {
             Text(
-              text = store.name,
-              style = MaterialTheme.typography.titleMedium,
-              color = TextPrimary
-            )
-            Text(
-              text = store.subtitle(lang),
-              style = MaterialTheme.typography.bodySmall,
-              color = TextSecondary,
-              maxLines = 1,
-              overflow = TextOverflow.Ellipsis
-            )
-          }
-          if (summary != null && summary.estimatedSavings > 0.0) {
-            Text(
-              text = "−${KitchenEngine.formatPln(summary.estimatedSavings)}",
+              text = "−${KitchenEngine.formatPln(savings)}",
               fontFamily = ManropeFamily,
               fontWeight = FontWeight.ExtraBold,
               fontSize = 14.sp,
               color = SoftGreenText
             )
           }
+        } else {
+          null
         }
-      }
-      Spacer(Modifier.height(12.dp))
+      )
     }
   }
 }

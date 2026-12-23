@@ -23,7 +23,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -71,7 +70,7 @@ private const val UNDO_DURATION_MS = 4_500L
 /** How long a plain information message stays up. */
 private const val INFO_DURATION_MS = 2_600L
 
-private val ToastSurface = Color(0xFF1F242B)
+private val ToastSurface = Color(0xFF2A2A2A)
 
 private class LastMessage {
   var value: SnackbarMessage? = null
@@ -144,7 +143,7 @@ private fun UndoToastCard(
   val dragX = remember(message.id) { Animatable(0f) }
   val dragY = remember(message.id) { Animatable(0f) }
   val scope = rememberCoroutineScope()
-  val shape = RoundedCornerShape(16.dp)
+  val shape = AppShapes.Control
 
   Row(
     modifier = Modifier
@@ -182,7 +181,7 @@ private fun UndoToastCard(
         )
       }
       .heightIn(min = 52.dp)
-      .padding(start = 14.dp, end = 6.dp, top = 10.dp, bottom = 10.dp),
+      .padding(start = 14.dp, end = 4.dp, top = 4.dp, bottom = 4.dp),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(10.dp)
   ) {
@@ -195,7 +194,7 @@ private fun UndoToastCard(
     Text(
       text = message.text,
       fontFamily = InterFamily,
-      fontSize = 13.5.sp,
+      fontSize = 14.sp,
       fontWeight = FontWeight.Medium,
       color = TextPrimary,
       maxLines = 2,
@@ -205,18 +204,19 @@ private fun UndoToastCard(
     if (message.actionLabel != null) {
       Box(
         modifier = Modifier
-          .clip(RoundedCornerShape(10.dp))
+          .clip(AppShapes.Inner)
           .clickable {
             message.onAction?.invoke()
             currentOnDismiss()
           }
-          .padding(horizontal = 10.dp, vertical = 8.dp),
+          .heightIn(min = 44.dp)
+          .padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center
       ) {
         Text(
           text = message.actionLabel,
           fontFamily = InterFamily,
-          fontSize = 13.5.sp,
+          fontSize = 14.sp,
           fontWeight = FontWeight.Bold,
           color = AccentGreen,
           maxLines = 1
@@ -225,7 +225,7 @@ private fun UndoToastCard(
     }
     Box(
       modifier = Modifier
-        .size(28.dp)
+        .size(44.dp)
         .clip(CircleShape)
         .clickable { currentOnDismiss() },
       contentAlignment = Alignment.Center

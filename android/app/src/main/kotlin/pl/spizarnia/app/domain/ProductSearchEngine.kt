@@ -1,5 +1,6 @@
 package pl.spizarnia.app.domain
 
+import java.util.concurrent.ConcurrentHashMap
 import pl.spizarnia.app.data.EanProductResult
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.AppLanguage
@@ -437,10 +438,18 @@ object ProductSearchEngine {
   private fun wordMatchesStem(word: String, stem: String): Boolean =
     word.startsWith(stem) || (stem.length >= 4 && stem.startsWith(word) && word.length >= 3)
 
+  /** Titles already cut into words: each search goes through the same offers and catalog names again. */
+  private val wordsOfTitle = ConcurrentHashMap<String, List<String>>()
+
+  private fun wordsOf(title: String): List<String> {
+    if (wordsOfTitle.size > MAX_REMEMBERED_TITLES) wordsOfTitle.clear()
+    return wordsOfTitle.getOrPut(title) { tokenize(title) }
+  }
+
   /** How many of the typed words this text satisfies, counting a word as met by any of its stems. */
   private fun matchScore(queryWords: List<String>, stemsPerWord: List<List<String>>, text: String): Int {
     if (queryWords.isEmpty()) return 0
-    val words = tokenize(text)
+    val words = wordsOf(text)
     if (words.isEmpty()) return 0
     var hits = 0
     for (stems in stemsPerWord) {
@@ -570,7 +579,7 @@ object ProductSearchEngine {
     val promoRows = allPromos
       .filter { storeFilter == null || it.storeId == storeFilter }
       .mapNotNull { promo ->
-        val canonical = catalog.firstOrNull { it.id == promo.ingredientId }
+        val canonical = with(KitchenEngine) { catalog.withId(promo.ingredientId) }
         val hits = if (queryWords.isEmpty()) 0 else maxOf(
           score(promo.productTitlePl, promo.productTitleUk),
           canonical?.let { maxOf(score(it.namePl, it.nameUk), scoreAliases(queryWords, stems, it)) } ?: 0
@@ -726,6 +735,9 @@ object ProductSearchEngine {
    */
   fun variantIdentity(namePl: String, brand: String, packQty: Double, packUnit: UnitCode): String =
     "${normalizeName(namePl)}|${normalizeName(brand)}|${packQty.toInt()}|${packUnit.id}"
+
+  /** A week's offers and the catalog are some 6 000 titles; this only keeps old weeks from piling up. */
+  private const val MAX_REMEMBERED_TITLES = 20_000
 
   private const val GENERIC_LIMIT = 6
 

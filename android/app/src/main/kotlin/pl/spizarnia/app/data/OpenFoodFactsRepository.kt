@@ -2,6 +2,7 @@ package pl.spizarnia.app.data
 
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
+import androidx.core.database.getStringOrNull
 import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
@@ -130,11 +131,11 @@ class OpenFoodFactsRepository(
             val brand = c.getString(2).orEmpty()
             val qty = c.getDouble(3)
             val unitCode = c.getString(4).orEmpty()
-            val ingIdDb = c.getString(5)
+            val ingIdDb = c.getStringOrNull(5)
             val aisleIdDb = c.getString(6).orEmpty()
 
             val canonical = if (!ingIdDb.isNullOrBlank()) {
-              SeedCatalog.ingredients.firstOrNull { it.id == ingIdDb }
+              SeedCatalog.ingredient(ingIdDb)
             } else {
               resolveCanonicalFromOffName(namePlRaw)
             }
@@ -250,7 +251,7 @@ class OpenFoodFactsRepository(
   }
 
   private fun withCanonical(p: EanProductResult): EanProductResult {
-    val canonical = p.ingredientId?.let { id -> SeedCatalog.ingredients.firstOrNull { it.id == id } } ?: return p
+    val canonical = p.ingredientId?.let { id -> SeedCatalog.ingredient(id) } ?: return p
     return p.copy(ingredientId = canonical.id, aisleId = canonical.aisle.id)
   }
 
@@ -267,7 +268,7 @@ class OpenFoodFactsRepository(
       val p = root["product"]?.jsonObject ?: return@runCatching null
       fun str(k: String) = p[k]?.jsonPrimitive?.contentOrNull.orEmpty()
       val name = str("name").ifBlank { return@runCatching null }
-      val canonical = SeedCatalog.ingredients.firstOrNull { it.id == str("ingredientId") }
+      val canonical = SeedCatalog.ingredient(str("ingredientId"))
       EanProductResult(
         ean = code,
         ingredientId = canonical?.id,
@@ -318,7 +319,7 @@ class OpenFoodFactsRepository(
     val brand = str("brands").substringBefore(',').trim()
     val tags = p["categories_tags"]?.jsonArray?.mapNotNull { it.jsonPrimitive.contentOrNull }.orEmpty().toSet()
     val canonical = categoryMap().ingredientFor(tags)
-      ?.let { id -> SeedCatalog.ingredients.firstOrNull { it.id == id } }
+      ?.let { id -> SeedCatalog.ingredient(id) }
       ?: resolveCanonicalFromOffName(name)
     val (qty, unit) = parseOffQuantity(str("quantity"))
     val (packQty, packUnit) = resolvePackSize(qty, unit, canonical)
@@ -398,19 +399,13 @@ class OpenFoodFactsRepository(
     return searchBundledByGroups(stems.map { listOf(it) }, limit, stems.toSet())
   }
 
-  private fun likePatternsForStem(stem: String): Set<String> {
-    val escaped = escapeLike(stem)
-    val wildcardConsonants = escaped.replace(Regex("[lszcn]"), "_")
-    return buildSet {
-      add(escaped)
-      add(escaped.replaceFirstChar { it.uppercase() })
-      add(escaped.uppercase())
-      if (wildcardConsonants != escaped) {
-        add(wildcardConsonants)
-        add(wildcardConsonants.replaceFirstChar { it.uppercase() })
-      }
-    }
-  }
+  private val foldedConsonantRx = Regex("[lszcn]")
+
+  /**
+   * One pattern per stem: every pattern is compared with all 155 000 products. LIKE already ignores
+   * the case of Latin letters, and "_" stands for "l" as well as for the "ł" it was folded from.
+   */
+  private fun likePatternForStem(stem: String): String = escapeLike(stem).replace(foldedConsonantRx, "_")
 
   /**
    * [brandStems] are the stems that may also match the `brand` column. Stems auto-translated from
@@ -432,13 +427,12 @@ class OpenFoodFactsRepository(
       val groupClauses = trimmedGroups.map { group ->
         val sub = ArrayList<String>()
         for (stem in group) {
-          for (pat in likePatternsForStem(stem)) {
-            sub.add("name_pl LIKE ? ESCAPE '\\'")
-            args.add("%$pat%")
-            if (stem in brandStems) {
-              sub.add("brand LIKE ? ESCAPE '\\'")
-              args.add("%$pat%")
-            }
+          val pattern = "%${likePatternForStem(stem)}%"
+          sub.add("name_pl LIKE ? ESCAPE '\\'")
+          args.add(pattern)
+          if (stem in brandStems) {
+            sub.add("brand LIKE ? ESCAPE '\\'")
+            args.add(pattern)
           }
         }
         "(${sub.joinToString(" OR ")})"
@@ -460,7 +454,7 @@ class OpenFoodFactsRepository(
                   brand = c.getString(2).orEmpty(),
                   quantity = c.getDouble(3),
                   unitCode = c.getString(4).orEmpty(),
-                  ingredientId = c.getString(5),
+                  ingredientId = c.getStringOrNull(5),
                   aisleId = c.getString(6).orEmpty(),
                   imgRev = if (c.isNull(7)) null else c.getString(7)
                 )
@@ -500,7 +494,7 @@ class OpenFoodFactsRepository(
 
     return scored.map { (row, _) ->
       val canonical = row.ingredientId?.takeIf { it.isNotBlank() }
-        ?.let { id -> SeedCatalog.ingredients.firstOrNull { it.id == id } }
+        ?.let { id -> SeedCatalog.ingredient(id) }
       EanProductResult(
         ean = row.ean,
         ingredientId = canonical?.id ?: row.ingredientId,
@@ -618,7 +612,9 @@ class OpenFoodFactsRepository(
     private val foreignGenericOffNameRx =
       Regex("l[ée]gumes|gem[üu]se|haltbare|fr[üu]chte|\\bobst\\b", RegexOption.IGNORE_CASE)
 
-    private val anyLetterRx = Regex("[\\p{IsLatin}\\p{IsCyrillic}]")
+    /** A Latin or Cyrillic letter; by ranges, because the iPhone build has no \p{IsLatin}. */
+    private val anyLetterRx =
+      Regex("[A-Za-z\\u00C0-\\u00D6\\u00D8-\\u00F6\\u00F8-\\u02AF\\u1E00-\\u1EFF\\u0400-\\u052F]")
 
     /**
      * Whether a bundled Open Food Facts row is worth a tile of its own.
@@ -719,7 +715,7 @@ class OpenFoodFactsRepository(
       for (rule in ENGLISH_OFF_NAMES) {
         if (rule.exclude?.containsMatchIn(name) == true) continue
         if (!rule.include.containsMatchIn(name)) continue
-        SeedCatalog.ingredients.firstOrNull { it.id == rule.canonicalId }?.let { return it }
+        SeedCatalog.ingredient(rule.canonicalId)?.let { return it }
       }
       return PolishReceiptParser.matchProductToCatalog(name, SeedCatalog.ingredients)
         .takeIf { it.confidence >= STRICT_NAME_MATCH }?.canonical

@@ -5,14 +5,9 @@ import android.content.ActivityNotFoundException
 import android.content.pm.PackageManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -23,11 +18,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import kotlinx.coroutines.launch
@@ -37,8 +28,7 @@ import pl.spizarnia.app.domain.ProductLabel
 import pl.spizarnia.app.domain.ProductLabelParser
 import pl.spizarnia.app.model.AppLanguage
 import pl.spizarnia.app.model.UnitCode
-import pl.spizarnia.app.ui.components.SecondaryGrayButton
-import pl.spizarnia.app.ui.components.SpizarniaInputField
+import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
 import java.io.File
@@ -127,14 +117,8 @@ internal fun LabelCaptureCard(
     if (granted) launchCamera(kind) else cameraPermission.launch(Manifest.permission.CAMERA)
   }
 
-  LabelCardFrame {
-    Text(
-      text = str.labelHelpTitle,
-      fontFamily = ManropeFamily,
-      fontWeight = FontWeight.ExtraBold,
-      fontSize = 16.sp,
-      color = TextPrimary
-    )
+  AppCard {
+    Text(text = str.labelHelpTitle, style = MaterialTheme.typography.titleMedium, color = TextPrimary)
     Text(text = str.labelHelpHint, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
 
     listOf(
@@ -143,9 +127,9 @@ internal fun LabelCaptureCard(
       LabelPhoto.NUTRITION to str.labelNutritionBtn
     ).forEach { (kind, title) ->
       SecondaryGrayButton(
-        text = (if (kind in done) "✓ " else "") + title,
+        text = title,
+        leadingIcon = if (kind in done) SpizarniaIcons.Check else SpizarniaIcons.Camera,
         onClick = { onPhotoClick(kind) },
-        height = 44.dp,
         modifier = Modifier.fillMaxWidth()
       )
     }
@@ -175,7 +159,7 @@ internal fun LabelCaptureCard(
 @Composable
 internal fun LabelInfoCard(lang: AppLanguage, ingredients: String, nutrition: NutritionFacts?) {
   val str = stringsFor(lang)
-  LabelCardFrame {
+  AppCard {
     if (ingredients.isNotBlank()) {
       LabelHeader(str.labelIngredientsHeader)
       Text(text = ingredients, style = MaterialTheme.typography.bodySmall, color = TextPrimary)
@@ -185,21 +169,8 @@ internal fun LabelInfoCard(lang: AppLanguage, ingredients: String, nutrition: Nu
 }
 
 @Composable
-private fun LabelCardFrame(content: @Composable () -> Unit) {
-  Column(
-    modifier = Modifier
-      .fillMaxWidth()
-      .clip(RoundedCornerShape(22.dp))
-      .background(BgCard)
-      .border(1.dp, LineRegular, RoundedCornerShape(22.dp))
-      .padding(20.dp),
-    verticalArrangement = Arrangement.spacedBy(10.dp)
-  ) { content() }
-}
-
-@Composable
 private fun LabelHeader(text: String) {
-  Text(text = text, fontFamily = ManropeFamily, fontWeight = FontWeight.Bold, fontSize = 14.sp, color = TextPrimary)
+  Text(text = text, style = MaterialTheme.typography.titleSmall, color = TextPrimary)
 }
 
 @Composable
@@ -214,7 +185,7 @@ private fun NutritionRows(lang: AppLanguage, n: NutritionFacts) {
     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.SpaceBetween) {
       Text(text = str.nutrientName(key), style = MaterialTheme.typography.bodySmall, color = TextSecondary)
       Text(
-        text = if (value % 1.0 == 0.0) value.toInt().toString() else value.toString(),
+        text = if (value % 1.0 == 0.0) value.toInt().toString() else value.toString().replace('.', ','),
         style = MaterialTheme.typography.bodySmall,
         color = TextPrimary
       )
