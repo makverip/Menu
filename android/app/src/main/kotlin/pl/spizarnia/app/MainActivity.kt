@@ -2,6 +2,7 @@ package pl.spizarnia.app
 
 import android.content.Intent
 import android.graphics.Color
+import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -20,7 +21,14 @@ class MainActivity : ComponentActivity() {
   private val vm: KitchenViewModel by viewModels()
 
   override fun onCreate(savedInstanceState: Bundle?) {
+    // The launch theme was only for the splash screen, which the system draws before this runs.
+    setTheme(R.style.Theme_Spizarnia)
     super.onCreate(savedInstanceState)
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+      // Our first frame (LoadingScreen) is the same picture, so the splash screen just goes: the
+      // system's own exit animation would fade and move the jar first.
+      splashScreen.setOnExitAnimationListener { it.remove() }
+    }
     enableEdgeToEdge(
       statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
       navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT)

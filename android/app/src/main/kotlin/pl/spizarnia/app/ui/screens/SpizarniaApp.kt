@@ -3,6 +3,10 @@ package pl.spizarnia.app.ui.screens
 import android.app.Activity
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -30,8 +34,8 @@ import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.SnackbarMessage
 import pl.spizarnia.app.ui.components.UndoToastOverlay
 import pl.spizarnia.app.ui.components.Dims
+import pl.spizarnia.app.ui.components.LoadingScreen
 import pl.spizarnia.app.ui.components.SpizarniaIcons
-import pl.spizarnia.app.ui.components.SpizarniaJarLogoTile
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
 
@@ -85,18 +89,41 @@ fun SpizarniaApp(
     vm.handleSystemBack()
   }
 
-  if (!state.isLoaded) {
-    Box(
-      modifier = Modifier
-        .fillMaxSize()
-        .background(BgPrimary),
-      contentAlignment = Alignment.Center
-    ) {
-      SpizarniaJarLogoTile(tileSize = 76.dp, cornerRadius = 22.dp)
-    }
-    return
+  // The first screen takes long enough to draw for a fade started with it to be over before it is
+  // seen, so the loading screen stays until that first frame is out.
+  var isFirstScreenDrawn by remember { mutableStateOf(state.isLoaded) }
+  LaunchedEffect(state.isLoaded) {
+    if (!state.isLoaded) return@LaunchedEffect
+    withFrameNanos { }
+    isFirstScreenDrawn = true
   }
 
+  Box(modifier = Modifier.fillMaxSize()) {
+    if (state.isLoaded) {
+      LoadedApp(
+        state = state,
+        vm = vm,
+        showBottomBars = showBottomBars,
+        activeToast = activeToast,
+        onToastDismiss = { activeToast = null }
+      )
+    }
+    // Over the first screen, so that it fades into it instead of blinking out.
+    AnimatedVisibility(visible = !isFirstScreenDrawn, enter = EnterTransition.None, exit = fadeOut(tween(250))) {
+      LoadingScreen()
+    }
+  }
+}
+
+/** Everything there is once the kitchen is read from the database. */
+@Composable
+private fun LoadedApp(
+  state: KitchenUiState,
+  vm: KitchenViewModel,
+  showBottomBars: Boolean,
+  activeToast: SnackbarMessage?,
+  onToastDismiss: () -> Unit
+) {
   if (state.showOnboarding) {
     OnboardingScreen(
       initialLanguage = state.language,
@@ -192,7 +219,7 @@ fun SpizarniaApp(
     // sticky button, so it never covers what the user is about to tap.
     UndoToastOverlay(
       event = activeToast,
-      onDismiss = { activeToast = null },
+      onDismiss = onToastDismiss,
       closeContentDescription = str.closeBtn,
       modifier = Modifier
         .align(Alignment.BottomCenter)
