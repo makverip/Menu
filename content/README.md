@@ -45,7 +45,10 @@
 ```
 
 - `id` з тим самим значенням, що й у вбудованого рецепта (`rec_…`), повністю замінює його. Рецепти, які користувач створив сам, пакет ніколи не змінює і не видаляє.
-- `categoryId`: `breakfast` | `lunch` | `snack`; `unitCode`: `g kg ml l pcs tbsp tsp`.
+- `categoryId`: `breakfast` | `soup` | `lunch` | `snack`; `cuisineId` (необов'язково, за замовчуванням `home_classic`):
+  `ukrainian polish italian asian mexican mediterranean georgian home_classic`.
+- `unitCode`: `g kg ml l pcs tbsp tsp pack`, а також `slice` (kromka) і `clove` (ząbek). Останні дві лише в рецептах, не в штрихкодах.
+  Повний перелік правил: `lib/recipe-validate.js`, а на телефоні `ContentPackParser`; ці два переліки мають збігатися.
 - `photoCredit` обов'язковий для кожного фото, бо ліцензії CC BY/BY-SA вимагають вказувати автора.
 
 ## Вбудовані рецепти (`content/catalog/`)

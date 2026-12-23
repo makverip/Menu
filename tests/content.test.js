@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { generateKeyPairSync } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import { createSuggestionsHandler } from '../api/suggestions.js';
 import { createAdminHandler } from '../api/admin.js';
 import { createContentHandler } from '../api/content.js';
@@ -46,6 +47,19 @@ test('pack build validates recipes and names photos by content hash', () => {
   assert.ok(bad.errors.length >= 4);
   assert.equal(buildPack({ recipes: [{ ...recipe, photoCredit: '' }] }, [], () => WEBP, 1).errors.length, 1, 'photo credit is required');
   assert.equal(buildPack({ recipes: [recipe] }, [], () => Buffer.from('plain text'), 1).errors.length, 1, 'non-image rejected');
+});
+
+test('pack recipes may count bread in slices and garlic in cloves (fixture shared with ContentPackTest)', () => {
+  const source = JSON.parse(readFileSync(new URL('../test/fixtures/recipe-units.json', import.meta.url), 'utf8'));
+  const { pack, errors } = buildPack(
+    source,
+    [{ ean: '5900000000031', name: 'Chleb tostowy', quantity: 8, unit: 'slice' }],
+    () => WEBP,
+    1,
+  );
+  assert.deepEqual(errors, []);
+  assert.deepEqual(pack.recipes[0].ingredients.map((i) => i.unitCode), ['slice', 'clove', 'g']);
+  assert.equal(pack.barcodes[0].unit, 'pcs', 'barcodes never count slices');
 });
 
 test('pack signature verifies and detects any change', () => {

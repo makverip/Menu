@@ -1,0 +1,20 @@
+{
+  "recipes": [
+    {
+      "id": "community_garlic_toast",
+      "titlePl": "Grzanki czosnkowe",
+      "titleUk": "Часникові грінки",
+      "categoryId": "breakfast",
+      "cuisineId": "home_classic",
+      "timeMinutes": 10,
+      "baseServings": 2,
+      "ingredients": [
+        { "ingredientId": "bread", "namePl": "Chleb", "nameUk": "Хліб", "quantity": 4, "unitCode": "slice" },
+        { "ingredientId": "garlic", "namePl": "Czosnek", "nameUk": "Часник", "quantity": 2, "unitCode": "clove" },
+        { "ingredientId": "butter", "namePl": "Masło", "nameUk": "Вершкове масло", "quantity": 20, "unitCode": "g" }
+      ],
+      "stepsPl": ["Opiecz kromki chleba na suchej patelni.", "Natrzyj je czosnkiem i posmaruj masłem."],
+      "stepsUk": ["Підсмажте скибки хліба на сухій сковороді.", "Натріть їх часником і змастіть маслом."]
+    }
+  ]
+}
