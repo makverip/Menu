@@ -75,7 +75,7 @@ object BuiltinRecipeCatalog {
    * (and reported in [BuiltinRecipes.skipped]) instead of losing the whole catalog.
    */
   fun parse(text: String): BuiltinRecipes {
-    val root = json.parseToJsonElement(text.removePrefix("﻿")) as? JsonObject
+    val root = json.parseToJsonElement(text.removePrefix("\uFEFF")) as? JsonObject
       ?: return BuiltinRecipes("", emptyList(), listOf("catalog is not a JSON object"))
     val format = (root["format"] as? JsonPrimitive)?.contentOrNull?.toIntOrNull()
     if (format != SUPPORTED_FORMAT) {

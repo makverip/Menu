@@ -111,6 +111,8 @@ class CookingTimerService : Service() {
     }
   }
 
+  // Without the permission the phone shows nothing or refuses, and the refusal is caught.
+  @android.annotation.SuppressLint("MissingPermission")
   private fun render(session: CookingSessionState?, now: Long) {
     val display = TimerRuntime.display
     val notification = TimerNotifications.buildOngoing(this, session, now, display.lang, display.dish)

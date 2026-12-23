@@ -45,6 +45,9 @@ jobs:
           distribution: temurin
           java-version: 21
       - uses: android-actions/setup-android@v3
+        with:
+          # The action's default also asks for "tools", which Google no longer publishes.
+          packages: platform-tools
       # Caches Gradle's dependencies and build cache (written from main, read by pull requests)
       # and validates the checksum of gradle-wrapper.jar.
       - uses: gradle/actions/setup-gradle@v4
