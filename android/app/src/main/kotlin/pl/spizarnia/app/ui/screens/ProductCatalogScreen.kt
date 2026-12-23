@@ -612,7 +612,7 @@ private fun CatalogVariantTile(
             color = TextPrimary,
             maxLines = 1
           )
-          if (promo.regularPrice > promo.promoPrice) {
+          if (!promo.isMultiBuy && promo.regularPrice > promo.promoPrice) {
             Text(
               text = KitchenEngine.formatPln(promo.regularPrice),
               fontFamily = InterFamily,
@@ -683,9 +683,11 @@ private fun CatalogVariantTile(
         overflow = TextOverflow.Ellipsis
       )
 
+      if (promo != null) PromoTermsLines(promo, lang, fontSize = 11.5.sp)
+
       if (promo?.loyaltyCard?.isNotBlank() == true) {
         Text(
-          text = promo.loyaltyCard,
+          text = str.onlyWithCard(promo.loyaltyCard),
           fontFamily = InterFamily,
           fontSize = 11.sp,
           fontWeight = FontWeight.SemiBold,

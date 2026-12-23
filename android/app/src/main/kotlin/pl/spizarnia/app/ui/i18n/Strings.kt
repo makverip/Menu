@@ -150,6 +150,24 @@ interface AppStrings {
   fun dishesWithIngredientTitle(name: String): String
   val promoSearchHint: String
   val priceInLeaflet: String
+
+  /** What it takes to pay a deal's price, in the shopper's words. */
+  fun perPackWhenBuying(packs: Int): String
+  fun singlePackCosts(price: String): String
+  val singlePackFullPrice: String
+  fun takeAndPay(take: Int, pay: Int): String
+  fun secondPackCheaper(percent: Int): String
+  fun offUsualPrice(percent: Int): String
+  val conditionInLeaflet: String
+  val noPriceInLeaflet: String
+  fun onlyWithCard(card: String): String
+  fun packsLimit(packs: Int): String
+  val showInLeafletBtn: String
+  val leafletPageFailed: String
+  fun dealFromPacks(packs: Int): String
+  fun readingDealTerms(left: Int): String
+  val storeCardsRow: String
+  val storeCardsHint: String
   val noPromosFound: String
   fun promosShownCount(count: Int): String
   fun productsInPromo(count: Int): String
@@ -578,6 +596,22 @@ object UkStrings : AppStrings {
   override fun dishesWithIngredientTitle(name: String) = "Страви з продуктом: $name"
   override val promoSearchHint = "Пошук продукту в акціях"
   override val priceInLeaflet = "Ціна в газетці"
+  override fun perPackWhenBuying(packs: Int) = "за 1 шт при купівлі $packs"
+  override fun singlePackCosts(price: String) = "1 шт — $price"
+  override val singlePackFullPrice = "1 шт — без знижки"
+  override fun takeAndPay(take: Int, pay: Int) = "Берете $take, платите за $pay"
+  override fun secondPackCheaper(percent: Int) = if (percent >= 100) "Друга шт безкоштовно" else "Друга шт на $percent% дешевше"
+  override fun offUsualPrice(percent: Int) = "−$percent% від звичайної ціни"
+  override val conditionInLeaflet = "Є умова, дивіться в газетці"
+  override val noPriceInLeaflet = "Ціни в газетці немає"
+  override fun onlyWithCard(card: String) = "З карткою $card"
+  override fun packsLimit(packs: Int) = "Ліміт: $packs шт"
+  override val showInLeafletBtn = "Показати в газетці"
+  override val leafletPageFailed = "Не вдалося завантажити сторінку газетки"
+  override fun dealFromPacks(packs: Int) = "акція від $packs шт"
+  override fun readingDealTerms(left: Int) = "Ще читаємо умови акцій у газетках: $left. Суми можуть уточнитися."
+  override val storeCardsRow = "Картки магазинів"
+  override val storeCardsHint = "Ціни «з карткою» рахуємо лише там, де вона у вас є"
   override val noPromosFound = "У цьому магазині немає акцій на такий продукт"
   override fun promosShownCount(count: Int) = "Акцій на продукти: $count"
   override fun productsInPromo(count: Int): String {
@@ -1094,6 +1128,22 @@ object PlStrings : AppStrings {
   override fun dishesWithIngredientTitle(name: String) = "Dania ze składnikiem: $name"
   override val promoSearchHint = "Szukaj produktu w promocjach"
   override val priceInLeaflet = "Cena w gazetce"
+  override fun perPackWhenBuying(packs: Int) = "za szt. przy zakupie $packs"
+  override fun singlePackCosts(price: String) = "1 szt. – $price"
+  override val singlePackFullPrice = "1 szt. – bez rabatu"
+  override fun takeAndPay(take: Int, pay: Int) = "Bierzesz $take, płacisz za $pay"
+  override fun secondPackCheaper(percent: Int) = if (percent >= 100) "Druga szt. gratis" else "Druga szt. $percent% taniej"
+  override fun offUsualPrice(percent: Int) = "$percent% taniej od zwykłej ceny"
+  override val conditionInLeaflet = "Jest warunek, sprawdź w gazetce"
+  override val noPriceInLeaflet = "Gazetka nie podaje ceny"
+  override fun onlyWithCard(card: String) = "Z kartą $card"
+  override fun packsLimit(packs: Int) = "Limit: $packs szt."
+  override val showInLeafletBtn = "Pokaż w gazetce"
+  override val leafletPageFailed = "Nie udało się pobrać strony gazetki"
+  override fun dealFromPacks(packs: Int) = "promocja od $packs szt."
+  override fun readingDealTerms(left: Int) = "Czytamy jeszcze warunki promocji w gazetkach: $left. Kwoty mogą się zmienić."
+  override val storeCardsRow = "Karty sklepów"
+  override val storeCardsHint = "Ceny „z kartą” liczymy tylko tam, gdzie ją masz"
   override val noPromosFound = "Brak promocji na ten produkt w tym sklepie"
   override fun promosShownCount(count: Int) = "Promocje na produkty: $count"
   override fun productsInPromo(count: Int): String {

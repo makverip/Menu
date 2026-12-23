@@ -1,0 +1,36 @@
+package pl.spizarnia.app.ui.i18n
+
+import pl.spizarnia.app.domain.KitchenEngine
+import pl.spizarnia.app.model.BoxReadingStatus
+import pl.spizarnia.app.model.PromoMechanicType
+import pl.spizarnia.app.model.StorePromo
+
+/**
+ * The lines that go under an offer's price: how many packs it takes, and what a single one costs.
+ * Empty for a plain discount with a price, which needs no explaining.
+ */
+fun promoTerms(promo: StorePromo, str: AppStrings): List<String> {
+  if (promo.hasUnclearCondition) return listOf(str.conditionInLeaflet)
+  val single = promo.singlePackPrice?.let { str.singlePackCosts(KitchenEngine.formatPln(it)) }
+  val terms = when (promo.mechanicType) {
+    PromoMechanicType.SINGLE_DISCOUNT -> null
+    PromoMechanicType.MULTI_BUY_PRICE -> null
+    PromoMechanicType.BUY_X_GET_Y_FREE -> str.takeAndPay(promo.minBuyQty, promo.minBuyQty - promo.freeQty)
+    PromoMechanicType.SECOND_PERCENT_OFF -> str.secondPackCheaper(promo.secondDiscountPercent)
+  }
+  if (promo.hasPrice) {
+    if (!promo.isMultiBuy) return emptyList()
+    return listOf(str.perPackWhenBuying(promo.minBuyQty), single ?: str.singlePackFullPrice)
+  }
+  val noPrice = when {
+    single != null -> single
+    !promo.isMultiBuy && promo.discountPercent > 0 -> str.offUsualPrice(promo.discountPercent)
+    promo.boxStatus == BoxReadingStatus.READ -> str.noPriceInLeaflet
+    else -> str.priceInLeaflet
+  }
+  return listOfNotNull(terms, noPrice)
+}
+
+/** "Ліміт: 9 шт", or the feed's own words. */
+fun promoLimit(promo: StorePromo, str: AppStrings): String =
+  promo.limitLabel.ifBlank { if (promo.limitPacks > 0) str.packsLimit(promo.limitPacks) else "" }

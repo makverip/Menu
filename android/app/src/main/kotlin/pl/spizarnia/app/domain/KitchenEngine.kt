@@ -1,6 +1,7 @@
 package pl.spizarnia.app.domain
 
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import java.util.UUID
 import kotlin.math.ceil
 import kotlin.math.max
@@ -193,6 +194,11 @@ object KitchenEngine {
     }
   }
 
+  /** Every ingredient of every recipe is held against the pantry, so a name is cleaned once. */
+  private val cleanNames = ConcurrentHashMap<String, String>()
+
+  private fun cleanName(raw: String): String = cleanNames.getOrPut(raw) { cleanToken(raw) }
+
   fun findPantryMatch(
     pantry: List<PantryItem>,
     ingredientId: String?,
@@ -202,11 +208,11 @@ object KitchenEngine {
     if (!ingredientId.isNullOrBlank()) {
       pantry.firstOrNull { it.ingredientId == ingredientId }?.let { return it }
     }
-    val targetPl = cleanToken(namePl)
-    val targetUk = cleanToken(nameUk)
+    val targetPl = cleanName(namePl)
+    val targetUk = cleanName(nameUk)
     return pantry.firstOrNull { item ->
-      val pPl = cleanToken(item.namePl)
-      val pUk = cleanToken(item.nameUk)
+      val pPl = cleanName(item.namePl)
+      val pUk = cleanName(item.nameUk)
       (targetPl.isNotEmpty() && (pPl == targetPl || pUk == targetPl)) ||
         (targetUk.isNotEmpty() && (pPl == targetUk || pUk == targetUk))
     }
@@ -237,7 +243,75 @@ object KitchenEngine {
     return recipes.count { r -> r.ingredients.any { it.ingredientId in ids } }
   }
 
+  /** The offers [ingredientId]'s price can be worked out from. */
+  private fun usablePromos(
+    ingredientId: String?,
+    storePromos: List<StorePromo>,
+    catalog: List<CanonicalIngredient>
+  ): List<StorePromo> {
+    if (ingredientId.isNullOrBlank()) return emptyList()
+    val usable = storePromos.filter {
+      it.ingredientId == ingredientId && it.hasTerms && it.isCountable &&
+        !FreshProduce.isLookalike(ingredientId, it.productTitlePl)
+    }
+    if (usable.isEmpty()) return usable
+    // A price-less deal is only usable if we can fall back to a reference price for the product.
+    val hasReference = catalog.any { it.id == ingredientId && it.referencePackPricePln > 0.0 }
+    return usable.filter { it.hasPrice || hasReference }
+  }
+
   /**
+   * The offer that makes [neededQty] of the product cheapest. Butter at 1,99 zł "przy zakupie 3" costs
+   * 5,99 zł when one is needed, so a plain 4,49 zł elsewhere on the same shelf beats it then, and loses
+   * to it when three are.
+   */
+  private fun cheapestPromo(
+    candidates: List<StorePromo>,
+    neededUnit: UnitCode,
+    catalog: List<CanonicalIngredient>,
+    packs: (StorePromo) -> Int,
+    cost: (StorePromo) -> Double
+  ): StorePromo? {
+    if (candidates.size < 2) return candidates.firstOrNull()
+    fun perUnit(p: StorePromo) = promoUnitCost(p, referencePriceForPromoPack(p, catalog), packs(p)) ?: Double.MAX_VALUE
+    // Worked out once per offer: this runs for every ingredient of every recipe.
+    val costs = candidates.map { it to cost(it) }.filter { it.second > 0.0 }
+    val priced = costs.map { it.first }
+    if (priced.all { areUnitsCompatible(neededUnit, it.packUnit) }) {
+      val lowest = costs.minOfOrNull { it.second } ?: return null
+      val cheapest = costs.filter { it.second == lowest }
+      return if (cheapest.size == 1) cheapest.first().first else cheapest.minByOrNull { perUnit(it.first) }?.first
+    }
+    // "2 szt." of something sold by weight: how many packs that is nobody knows, one is assumed.
+    if (priced.isNotEmpty() && priced.all { it.packUnit.group == priced.first().packUnit.group }) {
+      return priced.minByOrNull { perUnit(it) }
+    }
+    return candidates.maxWithOrNull(
+      compareBy<StorePromo> { if (packs(it) >= it.minBuyQty) it.effectiveDiscountPercent else 0 }
+        .thenBy { if (it.hasPrice) 1 else 0 }
+    )
+  }
+
+  /** [bestPromoForIngredient] for a known need: a deal for three packs is judged by what one costs if one is needed. */
+  fun bestPromoForNeed(
+    ingredientId: String?,
+    neededQty: Double,
+    neededUnit: UnitCode,
+    storePromos: List<StorePromo>,
+    catalog: List<CanonicalIngredient>
+  ): StorePromo? {
+    val packs = { p: StorePromo -> packsNeededForMissing(neededQty, neededUnit, p) }
+    return cheapestPromo(usablePromos(ingredientId, storePromos, catalog), neededUnit, catalog, packs) { p ->
+      calculatePromoCost(packs(p), p, referencePriceForPromoPack(p, catalog)).totalPln
+    }
+  }
+
+  /** Whether [packs] packs are enough for [promo] to be charged as advertised. */
+  fun dealApplies(packs: Int, promo: StorePromo): Boolean = promo.isCountable && packs >= promo.minBuyQty
+
+  /**
+   * The best offer when the amount is not known: each deal is judged with its whole set in the basket.
+   *
    * [catalog] lets price-less leaflet deals ("2+2 gratis" with no price in Blix) still be ranked:
    * their effective discount is known from the mechanic even when the złoty amount is not.
    */
@@ -246,15 +320,7 @@ object KitchenEngine {
     storePromos: List<StorePromo>,
     catalog: List<CanonicalIngredient> = emptyList()
   ): StorePromo? {
-    if (ingredientId.isNullOrBlank()) return null
-    val usable = storePromos.filter {
-      it.ingredientId == ingredientId && (it.hasPrice || it.isMultiBuy) &&
-        !FreshProduce.isLookalike(ingredientId, it.productTitlePl)
-    }
-    if (usable.isEmpty()) return null
-    // A price-less deal is only usable if we can fall back to a reference price for the product.
-    val hasReference = catalog.any { it.id == ingredientId && it.referencePackPricePln > 0.0 }
-    val candidates = usable.filter { it.hasPrice || hasReference }
+    val candidates = usablePromos(ingredientId, storePromos, catalog)
     if (candidates.isEmpty()) return null
 
     // Leaflets mix "1,99 zł / 100 g" with "9,99 zł / 1 kg": the smaller złoty amount is the five
@@ -274,9 +340,12 @@ object KitchenEngine {
   }
 
   /** What one 100 g / 100 ml / piece really costs under this promo, or null without a usable price. */
-  private fun promoUnitCost(promo: StorePromo, fallbackRegularPrice: Double): Double? {
+  private fun promoUnitCost(
+    promo: StorePromo,
+    fallbackRegularPrice: Double,
+    packs: Int = promo.minBuyQty.coerceAtLeast(1)
+  ): Double? {
     if (promo.packQty <= 0.0) return null
-    val packs = promo.minBuyQty.coerceAtLeast(1)
     val perPack = calculatePromoCost(packs, promo, fallbackRegularPrice).totalPln / packs
     if (perPack <= 0.0) return null
     val packBase = toBaseUnit(promo.packQty, promo.packUnit)
@@ -354,10 +423,18 @@ object KitchenEngine {
   ): PromoCostCalc {
     val n = packs.coerceAtLeast(0)
     if (n == 0) return PromoCostCalc(0.0, 0.0, null)
+    if (promo.limitPacks in 1 until n) {
+      // "Limit dzienny 9 szt.": the tenth is rung up at the usual price.
+      val within = calculatePromoCost(promo.limitPacks, promo.copy(limitPacks = 0), fallbackRegularPrice)
+      val beyond = (n - promo.limitPacks) * estimatedRegularPrice(promo, fallbackRegularPrice)
+      return PromoCostCalc(roundQty(within.totalPln + beyond), within.savingsPln, null)
+    }
 
     return when (promo.mechanicType) {
       PromoMechanicType.SINGLE_DISCOUNT -> {
-        val unit = if (promo.hasPrice) promo.promoPrice else estimatedRegularPrice(promo, fallbackRegularPrice)
+        // "Taniej -30%" over a whole line of products names no price: it is taken off the usual one.
+        val unit = if (promo.hasPrice) promo.promoPrice
+        else roundQty(estimatedRegularPrice(promo, fallbackRegularPrice) * (1.0 - promo.discountPercent.coerceIn(0, 90) / 100.0))
         val known = leafletRegularPrice(promo)?.takeIf { promo.hasPrice }
         PromoCostCalc(
           totalPln = roundQty(n * unit),
@@ -370,25 +447,24 @@ object KitchenEngine {
         val required = promo.minBuyQty.coerceAtLeast(2)
         val reg = estimatedRegularPrice(promo, fallbackRegularPrice)
         val known = leafletRegularPrice(promo)
-        if (n >= required) {
-          PromoCostCalc(
-            totalPln = roundQty(n * promo.promoPrice),
-            savingsPln = known?.let { roundQty((n * (it - promo.promoPrice)).coerceAtLeast(0.0)) } ?: 0.0,
-            nudge = null
+        // "KAŻDA Z 3 SZTUK 1,99": three at a time. The fourth pack starts a new set and costs the usual price.
+        val each = if (promo.hasPrice) promo.promoPrice else reg
+        val inSets = n / required * required
+        val rem = n - inSets
+        val hint = if (rem > 0 && promo.hasPrice) {
+          val missing = required - rem
+          val potential = known?.let { (required * (it - each)).coerceAtLeast(0.0) } ?: 0.0
+          nudge(
+            inSets + required, n, each, potential,
+            pl = "Dodaj $missing szt. → ${formatPln(each)}/szt.",
+            uk = "Додайте $missing шт → ${formatPln(each)}/шт"
           )
-        } else {
-          val missing = required - n
-          val potential = known?.let { (required * (it - promo.promoPrice)).coerceAtLeast(0.0) } ?: 0.0
-          PromoCostCalc(
-            totalPln = roundQty(n * reg),
-            savingsPln = 0.0,
-            nudge = nudge(
-              required, n, promo.promoPrice, potential,
-              pl = "Dodaj $missing szt. → ${formatPln(promo.promoPrice)}/szt.",
-              uk = "Додайте $missing шт → ${formatPln(promo.promoPrice)}/шт"
-            )
-          )
-        }
+        } else null
+        PromoCostCalc(
+          totalPln = roundQty(inSets * each + rem * reg),
+          savingsPln = known?.let { roundQty((inSets * (it - each)).coerceAtLeast(0.0)) } ?: 0.0,
+          nudge = hint
+        )
       }
 
       PromoMechanicType.BUY_X_GET_Y_FREE -> {
@@ -481,13 +557,17 @@ object KitchenEngine {
     catalog: List<CanonicalIngredient>
   ): ItemEstimate {
     val attached = item.attachedPromoId?.let { pid -> storePromos.firstOrNull { it.id == pid } }
-    if (attached != null && !attached.hasPrice && !attached.isMultiBuy) {
-      // The leaflet row carries no price (photo-only deal). Keep it attached so the badge and photo
-      // stay on the card, and bill the catalog shelf price instead.
-      return ItemEstimate(shelfPrice(item, catalog), 0.0, attached)
+    if (attached != null && (!attached.hasTerms || !attached.isCountable)) {
+      // The leaflet row carries no price (photo-only deal), or one that takes a card the household has
+      // not got or a condition nobody could read. Keep it attached so the badge and photo stay on the
+      // card, and bill what the pack costs without the deal.
+      val regular = leafletRegularPrice(attached)?.takeIf { attached.hasPrice }
+      val packs = packsNeededForMissing(item.neededQty, item.unit, attached)
+      val usual = regular?.let { roundQty(it * packs) } ?: shelfPrice(item, catalog)
+      return ItemEstimate(maxOf(usual, if (attached.isCountable) 0.0 else attached.promoPrice * packs), 0.0, attached)
     }
     val promo = attached
-      ?.takeIf { (it.hasPrice || it.isMultiBuy) && (item.isStoreLocked || isWorthTaking(item, it, catalog)) }
+      ?.takeIf { item.isStoreLocked || isWorthTaking(item, it, catalog) }
       ?: dealFor(item, storePromos, catalog)?.promo
       ?: return ItemEstimate(shelfPrice(item, catalog), 0.0, null)
     val calc = promoCostFor(item, promo, catalog)
@@ -565,15 +645,17 @@ object KitchenEngine {
     return roundQty(canonical.referencePackPricePln * packs)
   }
 
+  /** The sum of the list's rows. One pinned to another shop is priced by [promosByStore], as its row is. */
   fun estimateShoppingBasket(
     shopping: List<ShoppingItem>,
     storePromos: List<StorePromo>,
-    catalog: List<CanonicalIngredient>
+    catalog: List<CanonicalIngredient>,
+    promosByStore: Map<String, List<StorePromo>> = emptyMap()
   ): ShoppingBasketEstimate {
     var total = 0.0
     var savings = 0.0
     for (item in shopping.filter { !it.isChecked }) {
-      val estimate = estimateShoppingItem(item, storePromos, catalog)
+      val estimate = estimateShoppingItem(item, item.assignedStoreId?.let { promosByStore[it] } ?: storePromos, catalog)
       total += estimate.pricePln
       savings += estimate.savingsPln
     }
@@ -623,7 +705,10 @@ object KitchenEngine {
       val neededQty = roundQty(ing.quantity * scale)
       val needUnit = ing.unit
       val pantryItem = findPantryMatch(pantry, ing.ingredientId, ing.namePl, ing.nameUk)
-      val promo = bestPromoForIngredient(ing.ingredientId, storePromos, catalog)
+      val have = pantryItem?.takeIf { areUnitsCompatible(it.unit, needUnit) }
+        ?.let { fromBaseUnit(toBaseUnit(it.quantity, it.unit), needUnit) } ?: 0.0
+      val toBuy = (neededQty - have).takeIf { it > 0.0 } ?: neededQty
+      val promo = bestPromoForNeed(ing.ingredientId, toBuy, needUnit, storePromos, catalog)
       val fallbackPrice = promo?.let { referencePriceForPromoPack(it, catalog) } ?: 0.0
 
       if (pantryItem == null || pantryItem.quantity <= 0.0) {
@@ -688,8 +773,8 @@ object KitchenEngine {
 
         missingCount++
         if (promo != null) {
-          promoMatchCount++
           val packs = packsNeededForMissing(neededQty, needUnit, promo)
+          if (dealApplies(packs, promo)) promoMatchCount++
           val calc = calculatePromoCost(packs, promo, fallbackPrice)
           promoMissingCost += calc.totalPln
           promoSavings += calc.savingsPln
@@ -773,8 +858,8 @@ object KitchenEngine {
         val deficit = fromBaseUnit(needBase - haveBase, needUnit)
         if (ing.blocksReadiness) missingCount++
         if (promo != null && ing.blocksReadiness) {
-          promoMatchCount++
           val packs = packsNeededForMissing(deficit, needUnit, promo)
+          if (dealApplies(packs, promo)) promoMatchCount++
           val calc = calculatePromoCost(packs, promo, fallbackPrice)
           promoMissingCost += calc.totalPln
           promoSavings += calc.savingsPln
@@ -903,11 +988,19 @@ object KitchenEngine {
     storePromos: List<StorePromo>,
     catalog: List<CanonicalIngredient>
   ): ShoppingItem {
+    // Pinned to another shop: this one's offers are no use to it, and its own must not get lost.
+    val pinnedTo = item.assignedStoreId?.takeIf { item.isStoreLocked }
+    if (pinnedTo != null && storePromos.isNotEmpty() && storePromos.none { it.storeId == pinnedTo }) {
+      return item.copy(buyPackQty = item.neededQty, buyPackUnitCode = item.unitCode)
+    }
     // A promo the user picked explicitly stays attached; it may be a product that isn't a recipe ingredient.
-    val promo = item.attachedPromoId?.let { pid -> storePromos.firstOrNull { it.id == pid } }
+    val attached = item.attachedPromoId?.let { pid -> storePromos.firstOrNull { it.id == pid } }
       ?.takeUnless { FreshProduce.isLookalike(item.ingredientId, it.productTitlePl) }
-      ?.takeIf { item.isStoreLocked || isWorthTaking(item, it, catalog) }
-      ?: dealFor(item, storePromos, catalog)?.promo
+      ?.takeIf { item.isStoreLocked || (it.isCountable && isWorthTaking(item, it, catalog)) }
+    // One the app chose gives way to a cheaper one: its small print may have turned up since.
+    val better = if (attached != null && item.isStoreLocked) null else dealFor(item, storePromos, catalog)
+      ?.takeIf { attached == null || it.calc.totalPln < promoCostFor(item, attached, catalog).totalPln - 0.005 }
+    val promo = better?.promo ?: attached
     if (promo != null) {
       return item.copy(
         attachedPromoId = promo.id,
@@ -1041,12 +1134,16 @@ object KitchenEngine {
     }
   }
 
-  fun rebindShoppingPromosForStore(
+  /** Every row's offer looked up anew in the shop the row is pinned to, or else in [selectedStoreId]. */
+  fun rebindShoppingPromos(
     shopping: List<ShoppingItem>,
-    storePromos: List<StorePromo>,
+    allPromos: List<StorePromo>,
+    selectedStoreId: String,
     catalog: List<CanonicalIngredient>
-  ): List<ShoppingItem> =
-    shopping.map { attachPromoAndPackSize(it, storePromos, catalog) }
+  ): List<ShoppingItem> {
+    val byStore = allPromos.groupBy { it.storeId }
+    return shopping.map { attachPromoAndPackSize(it, byStore[it.assignedStoreId ?: selectedStoreId].orEmpty(), catalog) }
+  }
 
   /**
    * The whole list priced in every store, the cheapest first. A product the store has a deal on costs
@@ -1071,13 +1168,14 @@ object KitchenEngine {
       for (item in activeItems) {
         // The same estimate the shopping list shows, so the two never name different sums.
         val estimate = estimateShoppingItem(item, promos, catalog)
-        val deal = estimate.promo?.takeIf { it.hasPrice || it.isMultiBuy }
+        val deal = estimate.promo?.takeIf { it.hasTerms && it.isCountable }
+        val applies = deal != null && dealApplies(packsNeededForMissing(item.neededQty, item.unit, deal), deal)
         if (deal != null) {
-          matches++
+          if (applies) matches++
           cost += estimate.pricePln
           savings += estimate.savingsPln
         }
-        if (shelfPrice(item, catalog) > 0.0) lines += StoreBasketLine(item, estimate.pricePln, deal)
+        if (shelfPrice(item, catalog) > 0.0) lines += StoreBasketLine(item, estimate.pricePln, deal, isDealPrice = applies)
       }
       StoreBasketSummary(
         store = store,
@@ -1105,7 +1203,12 @@ object KitchenEngine {
     storePromos: List<StorePromo>,
     catalog: List<CanonicalIngredient>
   ): ItemDeal? {
-    val promo = bestPromoForIngredient(item.ingredientId, storePromos, catalog) ?: return null
+    val candidates = usablePromos(item.ingredientId, storePromos, catalog)
+    val promo = cheapestPromo(
+      candidates, item.unit, catalog,
+      packs = { packsNeededForMissing(item.neededQty, item.unit, it) },
+      cost = { promoCostFor(item, it, catalog).totalPln }
+    ) ?: return null
     val packs = packsNeededForMissing(item.neededQty, item.unit, promo)
     if (!isWorthTaking(item, promo, catalog)) return null
     return ItemDeal(promo, packs, promoCostFor(item, promo, catalog))
@@ -1207,15 +1310,18 @@ object KitchenEngine {
       var savings = 0.0
       var matches = 0
       val assigned = items.map { item ->
-        val deal = dealFor(item, promosByStore[store.id].orEmpty(), catalog)
+        val promos = promosByStore[store.id].orEmpty()
+        val deal = dealFor(item, promos, catalog)
         if (deal != null) {
-          matches++
+          if (dealApplies(deal.packs, deal.promo)) matches++
           subtotal += deal.calc.totalPln
           savings += deal.calc.savingsPln
         } else {
           subtotal += shelfPrice(item, catalog)
         }
-        item.copy(assignedStoreId = store.id, attachedPromoId = deal?.promo?.id ?: item.attachedPromoId)
+        // Another shop's offer is no use here, however it came to be attached.
+        val own = deal?.promo?.id ?: item.attachedPromoId?.takeIf { id -> promos.any { it.id == id } }
+        item.copy(assignedStoreId = store.id, attachedPromoId = own)
       }
       StoreSplitAllocation(
         store = store,

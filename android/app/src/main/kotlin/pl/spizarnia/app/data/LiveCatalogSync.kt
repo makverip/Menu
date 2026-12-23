@@ -329,13 +329,21 @@ class LiveCatalogSync {
    * Streams a page line by line and returns the first line containing [marker], without keeping the
    * rest of the (multi-megabyte) leaflet page in memory.
    */
-  private fun httpFindLine(url: String, marker: String, timeoutMs: Int = 8000): String? {
+  /** The lines of a page that contain [markers], up to the one with the last of them. */
+  private fun httpFindLines(url: String, markers: List<String>, timeoutMs: Int = 8000): Map<String, String> {
     val conn = openGet(url, timeoutMs)
+    val found = HashMap<String, String>()
     return try {
-      if (conn.responseCode !in 200..299) return null
-      conn.inputStream.bufferedReader().useLines { lines -> lines.firstOrNull { it.contains(marker) } }
+      if (conn.responseCode !in 200..299) return found
+      conn.inputStream.bufferedReader().useLines { lines ->
+        for (line in lines) {
+          markers.firstOrNull { it !in found && line.contains(it) }?.let { found[it] = line }
+          if (markers.last() in found) break
+        }
+      }
+      found
     } catch (_: Exception) {
-      null
+      found
     } finally {
       conn.disconnect()
     }
@@ -474,7 +482,9 @@ class LiveCatalogSync {
       promoBadgeUk = obj.string("promoBadgeUk"),
       loyaltyCard = obj.string("loyaltyCard"),
       limitLabel = obj.string("limitLabel"),
-      boxKey = obj.string("leafletBox")
+      boxKey = obj.string("leafletBox"),
+      leafletPlace = obj.string("leafletBox"),
+      leafletPageUrl = obj.string("leafletPage")
     )
     return withProvenDiscount(served, obj.string("discountSource"))
   }
@@ -533,7 +543,8 @@ class LiveCatalogSync {
     val leafletId: Long,
     val start: LocalDateTime?,
     val end: LocalDateTime?,
-    val boxKey: String
+    val boxKey: String,
+    val pageUrl: String
   )
 
   /**
@@ -605,7 +616,9 @@ class LiveCatalogSync {
   }
 
   private fun fetchLeafletOffers(url: String): List<RawOffer> {
-    val line = httpFindLine(url, "window.offers") ?: return emptyList()
+    val lines = httpFindLines(url, listOf("window.leaflet =", "window.offers"))
+    val line = lines["window.offers"] ?: return emptyList()
+    val pageUrls = lines["window.leaflet ="]?.let { leafletPageUrls(it) }.orEmpty()
     val offersJson = windowOffersRx.find(line)?.groupValues?.getOrNull(1) ?: return emptyList()
     val arr = runCatching { json.parseToJsonElement(offersJson).jsonArray }.getOrNull() ?: return emptyList()
     return arr.mapNotNull { el ->
@@ -621,9 +634,24 @@ class LiveCatalogSync {
         leafletId = (obj["leafletId"] as? JsonPrimitive)?.longOrNull ?: 0L,
         start = offerDate(obj["dateStart"]),
         end = offerDate(obj["dateEnd"]),
-        boxKey = leafletBoxKey(obj)
+        boxKey = leafletBoxKey(obj),
+        pageUrl = pageUrls[(obj["pageNumber"] as? JsonPrimitive)?.intOrNull].orEmpty()
       )
     }
+  }
+
+  /** The picture of each page of a leaflet, by the page number its offers name. */
+  private fun leafletPageUrls(line: String): Map<Int, String> {
+    val from = line.indexOf('{')
+    val to = line.lastIndexOf('}')
+    if (from < 0 || to <= from) return emptyMap()
+    val pages = runCatching { json.parseToJsonElement(line.substring(from, to + 1)).jsonObject["pages"]?.jsonArray }.getOrNull()
+    return pages.orEmpty().mapNotNull { el ->
+      val page = el as? JsonObject ?: return@mapNotNull null
+      val number = (page["page"] as? JsonPrimitive)?.intOrNull ?: return@mapNotNull null
+      val address = page.string("image_url").substringBefore('?')
+      if (address.isEmpty()) null else number to "$address?ext=webp&bucket=$LEAFLET_PAGE_WIDTH"
+    }.toMap()
   }
 
   private fun JsonObject.string(key: String): String =
@@ -765,7 +793,9 @@ class LiveCatalogSync {
       secondDiscountPercent = multiBuy?.secondDiscountPercent ?: 0,
       promoBadgePl = multiBuy?.promoBadgePl ?: token?.first.orEmpty(),
       promoBadgeUk = multiBuy?.promoBadgeUk ?: token?.second.orEmpty(),
-      boxKey = offer.boxKey
+      boxKey = offer.boxKey,
+      leafletPlace = offer.boxKey,
+      leafletPageUrl = offer.pageUrl
     )
   }
 
@@ -773,7 +803,7 @@ class LiveCatalogSync {
     const val BAKED_SERVER_URL = "https://menu-spizarnia.vercel.app"
 
     /** Bumped when the promo feed changes shape, so cached promos from an older app version are refetched. */
-    const val PROMO_FEED_FORMAT = "all-groceries-v9-leaflet-boxes"
+    const val PROMO_FEED_FORMAT = "all-groceries-v10-leaflet-pages"
 
     /**
      * Blix prices a "DRUGI ZA 1 ZŁ" box at the token price itself (Ser Grana Padano Gusto Bello 200 g
@@ -815,6 +845,9 @@ class LiveCatalogSync {
     /** Leaflets starting within this many days are included (labelled "Od dd.MM"). */
     private const val UPCOMING_DAYS = 3L
     private const val MAX_LEAFLETS_PER_STORE = 20
+
+    /** Wide enough to read the small print of a page zoomed in (Blix serves 800, 1200, 2000 and 3000). */
+    private const val LEAFLET_PAGE_WIDTH = 2000
     private const val MAX_PRICE_GROSZE = 50_000.0
 
     /** Ingredients a Polish counter prices per 100 g when the leaflet shows a small number. */

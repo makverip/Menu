@@ -5,8 +5,11 @@ import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import kotlinx.serialization.json.Json
 import pl.spizarnia.app.domain.CookingSessionState
 import pl.spizarnia.app.domain.CookingTimers
+import pl.spizarnia.app.domain.LeafletBoxParser
+import pl.spizarnia.app.domain.LeafletBoxReading
 import pl.spizarnia.app.domain.LearnedReceiptMapping
 import pl.spizarnia.app.model.*
 
@@ -14,6 +17,7 @@ class SpizarniaDatabase(context: Context) :
   SQLiteOpenHelper(context.applicationContext, DB_NAME, null, DB_VERSION) {
 
   private val appContext: Context = context.applicationContext
+  private val json = Json { ignoreUnknownKeys = true }
 
   /** The bundled built-in recipes (assets/recipes/catalog.json), read once per process. */
   private val builtins: BuiltinRecipes get() = BuiltinRecipeCatalog.load(appContext)
@@ -119,12 +123,15 @@ class SpizarniaDatabase(context: Context) :
         promo_badge_uk TEXT NOT NULL DEFAULT '',
         loyalty_card TEXT NOT NULL DEFAULT '',
         limit_label TEXT NOT NULL DEFAULT '',
-        box_key TEXT NOT NULL DEFAULT ''
+        box_key TEXT NOT NULL DEFAULT '',
+        leaflet_place TEXT NOT NULL DEFAULT '',
+        leaflet_page_url TEXT NOT NULL DEFAULT ''
       )
       """.trimIndent()
     )
     db.execSQL("CREATE INDEX idx_promos_store ON store_promos(store_id)")
     db.execSQL("CREATE INDEX idx_promos_ingredient ON store_promos(ingredient_id)")
+    createLeafletReadingsTable(db)
 
     db.execSQL(
       """
@@ -289,6 +296,12 @@ class SpizarniaDatabase(context: Context) :
     if (oldVersion < 10) {
       // Which promotions are printed in one leaflet box.
       runCatching { db.execSQL("ALTER TABLE store_promos ADD COLUMN box_key TEXT NOT NULL DEFAULT ''") }
+    }
+    if (oldVersion < 11) {
+      // Where each offer is printed, and what the phone read in its box.
+      runCatching { db.execSQL("ALTER TABLE store_promos ADD COLUMN leaflet_place TEXT NOT NULL DEFAULT ''") }
+      runCatching { db.execSQL("ALTER TABLE store_promos ADD COLUMN leaflet_page_url TEXT NOT NULL DEFAULT ''") }
+      createLeafletReadingsTable(db)
     }
     // The schema changed: re-apply the signed content pack on next sync.
     putSettingInternal(db, KEY_CONTENT_PACK_VERSION, "0")
@@ -635,6 +648,59 @@ class SpizarniaDatabase(context: Context) :
     writableDatabase.update("recipes", cv, "id = ?", arrayOf(recipeId))
   }
 
+  /** What the phone read on the leaflets' photos ([LeafletBoxReading] as JSON), so each is read once. */
+  private fun createLeafletReadingsTable(db: SQLiteDatabase) {
+    db.execSQL(
+      """
+      CREATE TABLE IF NOT EXISTS leaflet_readings (
+        box_key TEXT PRIMARY KEY NOT NULL,
+        parser_version INTEGER NOT NULL,
+        reading_json TEXT NOT NULL,
+        read_at INTEGER NOT NULL
+      )
+      """.trimIndent()
+    )
+  }
+
+  fun loadLeafletReadings(): Map<String, LeafletBoxReading> {
+    val map = HashMap<String, LeafletBoxReading>()
+    readableDatabase.rawQuery(
+      "SELECT box_key, reading_json FROM leaflet_readings WHERE parser_version = ?",
+      arrayOf(LeafletBoxParser.VERSION.toString())
+    ).use { c ->
+      while (c.moveToNext()) {
+        runCatching { json.decodeFromString(LeafletBoxReading.serializer(), c.getString(1)) }.getOrNull()?.let { map[c.getString(0)] = it }
+      }
+    }
+    return map
+  }
+
+  fun saveLeafletReadings(readings: Map<String, LeafletBoxReading>) {
+    if (readings.isEmpty()) return
+    val now = System.currentTimeMillis()
+    val db = writableDatabase
+    db.beginTransaction()
+    try {
+      for ((key, reading) in readings) {
+        val cv = ContentValues().apply {
+          put("box_key", key)
+          put("parser_version", LeafletBoxParser.VERSION)
+          put("reading_json", json.encodeToString(LeafletBoxReading.serializer(), reading))
+          put("read_at", now)
+        }
+        db.insertWithOnConflict("leaflet_readings", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+      }
+      db.setTransactionSuccessful()
+    } finally {
+      db.endTransaction()
+    }
+  }
+
+  /** Leaflets last a week or two: readings a month old belong to ones long over. */
+  fun purgeLeafletReadings(olderThanMs: Long = 30L * 24 * 60 * 60 * 1000) {
+    writableDatabase.delete("leaflet_readings", "read_at < ?", arrayOf((System.currentTimeMillis() - olderThanMs).toString()))
+  }
+
   fun loadPromos(): List<StorePromo> {
     val list = ArrayList<StorePromo>()
     readableDatabase.rawQuery(
@@ -642,7 +708,8 @@ class SpizarniaDatabase(context: Context) :
       SELECT id, store_id, ingredient_id, product_title_pl, product_title_uk,
              pack_qty, pack_unit_code, promo_price, regular_price, discount_percent, valid_label, image_url,
              mechanic_type, min_buy_qty, free_qty, second_discount_percent,
-             promo_badge_pl, promo_badge_uk, loyalty_card, limit_label, box_key
+             promo_badge_pl, promo_badge_uk, loyalty_card, limit_label, box_key,
+             leaflet_place, leaflet_page_url
       FROM store_promos
       ORDER BY discount_percent DESC
       """.trimIndent(),
@@ -672,7 +739,9 @@ class SpizarniaDatabase(context: Context) :
             promoBadgeUk = c.getString(17).orEmpty(),
             loyaltyCard = c.getString(18).orEmpty(),
             limitLabel = c.getString(19).orEmpty(),
-            boxKey = c.getString(20).orEmpty()
+            boxKey = c.getString(20).orEmpty(),
+            leafletPlace = c.getString(21).orEmpty(),
+            leafletPageUrl = c.getString(22).orEmpty()
           )
         )
       }
@@ -703,6 +772,8 @@ class SpizarniaDatabase(context: Context) :
       put("loyalty_card", promo.loyaltyCard)
       put("limit_label", promo.limitLabel)
       put("box_key", promo.boxKey)
+      put("leaflet_place", promo.leafletPlace)
+      put("leaflet_page_url", promo.leafletPageUrl)
     }
     db.insertWithOnConflict("store_promos", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
   }
@@ -1101,7 +1172,7 @@ class SpizarniaDatabase(context: Context) :
 
   companion object {
     private const val DB_NAME = "spizarnia.db"
-    private const val DB_VERSION = 10
+    private const val DB_VERSION = 11
 
     /** Added in v9 (recipe v2); each runs on its own so a column that already exists cannot stop the rest. */
     private val V9_COLUMNS = listOf(

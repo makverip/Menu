@@ -55,6 +55,7 @@ import pl.spizarnia.app.model.UnitCode
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.components.*
+import pl.spizarnia.app.ui.i18n.promoTerms
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
 
@@ -299,6 +300,16 @@ fun ShoppingScreen(
                 }
               }
             }
+          }
+
+          // Until the leaflet boxes are read, a "buy three" price still passes for the price of one.
+          if (state.unreadListDeals > 0) {
+            Text(
+              text = str.readingDealTerms(state.unreadListDeals),
+              style = MaterialTheme.typography.bodySmall,
+              color = SoftGreenText,
+              modifier = Modifier.padding(horizontal = 18.dp)
+            )
           }
 
           val cheapest = state.storeBasketSummaries.firstOrNull()
@@ -630,7 +641,8 @@ fun ShoppingScreen(
         vm.selectStore(id)
         showStoreSheet = false
       },
-      onDismiss = { showStoreSheet = false }
+      onDismiss = { showStoreSheet = false },
+      unreadDeals = state.unreadListDeals
     )
   }
 
@@ -741,7 +753,9 @@ private fun SwipeableShoppingRow(
       ).nudge
     }
   }
-  val badge = promo?.badgeText(lang).orEmpty()
+  // One pack of butter "1,99 zł przy zakupie 3" is charged 5,99 zł: the row says what the deal takes.
+  val isShortOfDeal = promo != null && promo.isMultiBuy && !KitchenEngine.dealApplies(packs, promo)
+  val badge = if (isShortOfDeal) "" else promo?.badgeText(lang).orEmpty()
   // The split assigns a shop to every active row, and a hand-pinned row keeps its own.
   val assignedStore = remember(item.assignedStoreId, state.stores) {
     item.assignedStoreId?.let { id -> state.stores.firstOrNull { it.id == id } }
@@ -758,6 +772,10 @@ private fun SwipeableShoppingRow(
   }
   val promoTitle = promo?.productTitle(lang).orEmpty()
   val subtitleText = when {
+    promo != null && isShortOfDeal -> listOfNotNull(
+      if (promo.hasPrice) KitchenEngine.formatPln(promo.promoPrice) else promo.badgeText(lang),
+      promoTerms(promo, str).firstOrNull()
+    ).joinToString(if (promo.hasPrice) " " else " · ")
     promoTitle.isNotBlank() && promoTitle != fullName && promoTitle != shortName -> promoTitle
     else -> detailName
   }
@@ -916,13 +934,25 @@ private fun SwipeableShoppingRow(
                 text = subtitleText,
                 fontFamily = InterFamily,
                 fontSize = 11.5.sp,
-                color = TextTertiary,
-                maxLines = 1,
+                color = if (isShortOfDeal) TextSecondary else TextTertiary,
+                maxLines = if (isShortOfDeal) 2 else 1,
                 overflow = TextOverflow.Ellipsis,
                 modifier = Modifier.weight(1f)
               )
             }
           }
+        }
+
+        if (promo != null && promo.needsLoyaltyCard) {
+          Text(
+            text = str.onlyWithCard(promo.loyaltyCard),
+            fontFamily = InterFamily,
+            fontSize = 11.5.sp,
+            fontWeight = FontWeight.Medium,
+            color = TextSecondary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+          )
         }
 
         if (nudge != null) {
@@ -970,7 +1000,7 @@ private fun SwipeableShoppingRow(
         )
         // A leaflet item with no printed price: never pass a generic shelf estimate off as the
         // discount the shop promised.
-        val isUnpricedPromo = promo != null && !promo.hasPrice && !promo.isMultiBuy
+        val isUnpricedPromo = promo != null && ((!promo.hasPrice && !promo.isMultiBuy) || !promo.isCountable)
         if (isUnpricedPromo) {
           Text(
             text = if (estPrice > 0.0) "~${KitchenEngine.formatPln(estPrice)}" else str.priceInLeaflet,
@@ -1322,10 +1352,15 @@ private fun ShoppingItemEditSheet(
             maxLines = 2,
             overflow = TextOverflow.Ellipsis
           )
-          if (promo != null && promo.badgeText(lang).isNotBlank()) {
-            Spacer(Modifier.height(4.dp))
-            PromoBadgeChip(text = promo.badgeText(lang), isAccent = promo.isMultiBuy, compact = true)
-          }
+        }
+      }
+
+      if (promo != null) {
+        PromoOfferSummary(promo, lang)
+        if (promo.leafletPageUrl.isNotBlank()) {
+          var isLeafletOpen by remember { mutableStateOf(false) }
+          ShowInLeafletButton(lang, onClick = { isLeafletOpen = true })
+          if (isLeafletOpen) LeafletPageDialog(promo, lang, onDismiss = { isLeafletOpen = false })
         }
       }
 
@@ -1507,7 +1542,8 @@ fun StoreSelectorBottomSheet(
   activeItemCount: Int,
   lang: AppLanguage,
   onSelect: (String) -> Unit,
-  onDismiss: () -> Unit
+  onDismiss: () -> Unit,
+  unreadDeals: Int = 0
 ) {
   val str = stringsFor(lang)
   val isComparison = summaries.any { it.promoMatchesCount > 0 && it.lines.isNotEmpty() }
@@ -1543,6 +1579,13 @@ fun StoreSelectorBottomSheet(
               style = MaterialTheme.typography.bodySmall,
               color = TextSecondary
             )
+            if (unreadDeals > 0) {
+              Text(
+                text = str.readingDealTerms(unreadDeals),
+                style = MaterialTheme.typography.bodySmall,
+                color = SoftGreenText
+              )
+            }
             val unpriced = activeItemCount - (summaries.firstOrNull()?.lines?.size ?: 0)
             if (unpriced > 0) {
               Text(
@@ -1589,7 +1632,7 @@ fun StoreSelectorBottomSheet(
                 color = TextPrimary
               )
               Text(
-                text = summary?.let { s -> str.dealsOfTotal(s.lines.count { it.promo != null }, s.lines.size) } ?: store.subtitle(lang),
+                text = summary?.let { s -> str.dealsOfTotal(s.lines.count { it.isDealPrice }, s.lines.size) } ?: store.subtitle(lang),
                 style = MaterialTheme.typography.bodySmall,
                 color = TextSecondary,
                 maxLines = 1,
@@ -1636,7 +1679,7 @@ fun StoreSelectorBottomSheet(
             }
           }
           if (opened) {
-            summary?.lines.orEmpty().sortedBy { it.promo == null }.forEach { line -> StoreBasketLineRow(line, lang) }
+            summary?.lines.orEmpty().sortedBy { !it.isDealPrice }.forEach { line -> StoreBasketLineRow(line, lang) }
           }
         }
       }
@@ -1664,10 +1707,13 @@ private fun StoreBasketLineRow(line: StoreBasketLine, lang: AppLanguage) {
         overflow = TextOverflow.Ellipsis
       )
       Text(
-        text = line.promo?.productTitlePl ?: stringsFor(lang).usualPriceLabel,
+        // Butter for one pack is not "1,99 zł przy zakupie 3": the price beside it is the usual one.
+        text = line.promo?.let { p ->
+          if (line.isDealPrice) p.productTitlePl else "${stringsFor(lang).dealFromPacks(p.minBuyQty)} · ${p.productTitlePl}"
+        } ?: stringsFor(lang).usualPriceLabel,
         fontFamily = InterFamily,
         fontSize = 12.sp,
-        color = if (line.promo != null) SoftGreenText else TextTertiary,
+        color = if (line.isDealPrice) SoftGreenText else TextTertiary,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis
       )
@@ -1675,9 +1721,9 @@ private fun StoreBasketLineRow(line: StoreBasketLine, lang: AppLanguage) {
     Text(
       text = KitchenEngine.formatPln(line.pricePln),
       fontFamily = ManropeFamily,
-      fontWeight = if (line.promo != null) FontWeight.ExtraBold else FontWeight.Normal,
+      fontWeight = if (line.isDealPrice) FontWeight.ExtraBold else FontWeight.Normal,
       fontSize = 13.5.sp,
-      color = if (line.promo != null) TextPrimary else TextSecondary
+      color = if (line.isDealPrice) TextPrimary else TextSecondary
     )
   }
 }

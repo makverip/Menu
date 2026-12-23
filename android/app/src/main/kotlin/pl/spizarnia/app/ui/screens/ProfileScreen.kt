@@ -36,6 +36,7 @@ import pl.spizarnia.app.model.*
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.data.CommunityClient
+import pl.spizarnia.app.domain.LeafletReadings
 import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
@@ -327,6 +328,40 @@ fun ProfileScreen(
           onToggle = { vm.setKeepScreenOnCooking(!state.keepScreenOnCooking) },
           size = 22.dp
         )
+      }
+      HorizontalDivider(thickness = 1.dp, color = LineSubtle)
+      Column(modifier = Modifier.padding(vertical = 12.dp)) {
+        Text(
+          text = str.storeCardsRow,
+          style = MaterialTheme.typography.bodyLarge,
+          color = TextPrimary
+        )
+        Text(
+          text = str.storeCardsHint,
+          fontFamily = InterFamily,
+          fontSize = 12.sp,
+          color = TextTertiary
+        )
+        state.stores.filter { it.id in LeafletReadings.storesWithCard }.forEach { store ->
+          val hasCard = store.id !in state.storesWithoutCard
+          Row(
+            modifier = Modifier
+              .fillMaxWidth()
+              .heightIn(min = 48.dp)
+              .clickable { vm.setStoreCard(store.id, !hasCard) },
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+          ) {
+            StoreLogoTile(storeId = store.id, storeName = store.name, size = 28.dp, cornerRadius = 8.dp)
+            Text(
+              text = LeafletReadings.cardName(store.id),
+              style = MaterialTheme.typography.bodyMedium,
+              color = TextPrimary,
+              modifier = Modifier.weight(1f)
+            )
+            SpizarniaCheckbox(checked = hasCard, onToggle = { vm.setStoreCard(store.id, !hasCard) }, size = 22.dp)
+          }
+        }
       }
     }
 

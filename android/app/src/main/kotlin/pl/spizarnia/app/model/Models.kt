@@ -390,6 +390,19 @@ enum class PromoMechanicType {
   SECOND_PERCENT_OFF
 }
 
+/** How far the price box on a leaflet photo could be read. */
+@Serializable
+enum class BoxReadingStatus {
+  /** The box was read: it states its condition, or has none. */
+  READ,
+
+  /** The box states a condition ("przy zakupie…", "drugi…") that could not be made out. */
+  UNCLEAR,
+
+  /** Neither the price nor a condition could be found on the photo. */
+  UNREADABLE
+}
+
 @Serializable
 data class StorePromo(
   val id: String,
@@ -421,9 +434,35 @@ data class StorePromo(
    * The leaflet box this row is printed in. While a feed is read it is the box's place in the leaflet;
    * once grouped it is the same for every product of one promotion and blank for a product on its own.
    */
-  val boxKey: String = ""
+  val boxKey: String = "",
+  /** Where the offer is printed, "leaflet/page/x1-y1-x2-y2" with the corners in shares of the page. */
+  val leafletPlace: String = "",
+  /** Address of the picture of that leaflet page. */
+  val leafletPageUrl: String = "",
+  /** What came of reading the box on the photo; null until the phone has read it. */
+  val boxStatus: BoxReadingStatus? = null,
+  /** Packs a day the deal is limited to; 0 when the leaflet prints no limit. */
+  val limitPacks: Int = 0,
+  /** The deal needs a loyalty card this household does not have. */
+  val cardMissing: Boolean = false
 ) {
   val packUnit: UnitCode get() = UnitCode.fromAny(packUnitCode)
+
+  /** The leaflet states a condition nobody could make out: its price must not pass for the price of one pack. */
+  val hasUnclearCondition: Boolean
+    get() = boxStatus == BoxReadingStatus.UNCLEAR && mechanicType == PromoMechanicType.SINGLE_DISCOUNT
+
+  val needsLoyaltyCard: Boolean get() = loyaltyCard.isNotBlank()
+
+  /** Whether the basket may be priced by this deal; one that may not is shown, and the usual price is counted. */
+  val isCountable: Boolean get() = !hasUnclearCondition && !cardMissing
+
+  /** Something to work a price out from: the price itself, a multi-buy or a plain "-30%" on a whole line. */
+  val hasTerms: Boolean get() = hasPrice || isMultiBuy || discountPercent > 0
+
+  /** What one pack costs outside the deal, when the leaflet says so. */
+  val singlePackPrice: Double?
+    get() = regularPrice.takeIf { isMultiBuy && it > 0.0 && it > promoPrice }
 
   /** False for leaflet deals Blix lists without a price (e.g. "1+1 gratis"); the price is only in the leaflet. */
   val hasPrice: Boolean get() = promoPrice > 0.0
@@ -455,12 +494,16 @@ data class StorePromo(
         if (pl) "$buyX+$freeQty GRATIS" else "$buyX+$freeQty БЕЗКОШТОВНО"
       }
       PromoMechanicType.SECOND_PERCENT_OFF ->
-        if (pl) "2. -$secondDiscountPercent%" else "2-й -$secondDiscountPercent%"
+        if (pl) "Drugi -$secondDiscountPercent%" else "Другий -$secondDiscountPercent%"
       PromoMechanicType.MULTI_BUY_PRICE ->
         if (pl) "Od $minBuyQty szt." else "Від $minBuyQty шт"
       PromoMechanicType.SINGLE_DISCOUNT -> {
         val pct = effectiveDiscountPercent
-        if (pct > 0) "-$pct%" else ""
+        when {
+          pct > 0 -> "-$pct%"
+          hasUnclearCondition -> if (pl) "Z warunkiem" else "Є умова"
+          else -> ""
+        }
       }
     }
   }
@@ -586,7 +629,9 @@ data class StoreBasketSummary(
 data class StoreBasketLine(
   val item: ShoppingItem,
   val pricePln: Double,
-  val promo: StorePromo?
+  val promo: StorePromo?,
+  /** Whether [pricePln] is the deal's own price: one pack of a "przy zakupie 3" deal costs the usual one. */
+  val isDealPrice: Boolean = promo != null
 )
 
 data class ShoppingBasketEstimate(

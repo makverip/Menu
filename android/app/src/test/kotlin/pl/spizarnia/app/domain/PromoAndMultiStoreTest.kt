@@ -105,7 +105,7 @@ class PromoAndMultiStoreTest {
     assertEquals(14.00, cost(4, secondSeventy).savingsPln, 0.001)
 
     assertEquals(35, secondSeventy.effectiveDiscountPercent)
-    assertEquals("2. -70%", secondSeventy.badgeText(AppLanguage.PL))
+    assertEquals("Drugi -70%", secondSeventy.badgeText(AppLanguage.PL))
   }
 
   @Test
@@ -121,8 +121,10 @@ class PromoAndMultiStoreTest {
 
     assertEquals(6.98, cost(2, eachOfTwo).totalPln, 0.001)
     assertEquals(3.00, cost(2, eachOfTwo).savingsPln, 0.001)
-    assertEquals(10.47, cost(3, eachOfTwo).totalPln, 0.001)
-    assertEquals(4.50, cost(3, eachOfTwo).savingsPln, 0.001)
+    // "Każda z 2 sztuk": the third one starts a new pair and is rung up at 4,99 zł.
+    assertEquals(11.97, cost(3, eachOfTwo).totalPln, 0.001)
+    assertEquals(3.00, cost(3, eachOfTwo).savingsPln, 0.001)
+    assertEquals(1, cost(3, eachOfTwo).nudge!!.extraPacksNeeded)
     assertEquals(13.96, cost(4, eachOfTwo).totalPln, 0.001)
     assertEquals(6.00, cost(4, eachOfTwo).savingsPln, 0.001)
 
@@ -388,6 +390,23 @@ class PromoAndMultiStoreTest {
 
   private fun priced(id: String, store: String, ingredientId: String, qty: Double, unit: String, price: Double) =
     StorePromo(id, store, ingredientId, id, id, qty, unit, price, price, 0)
+
+  @Test
+  fun `a row pinned to another shop keeps its offer and its price in the total`() {
+    val lidl = priced("lidl-butter", "lidl", "butter", 200.0, "g", 1.99).copy(regularPrice = 4.99, mechanicType = PromoMechanicType.MULTI_BUY_PRICE, minBuyQty = 3)
+    val lidlOther = priced("lidl-bio", "lidl", "butter", 200.0, "g", 1.49)
+    val kaufland = priced("kaufland-butter", "kaufland", "butter", 200.0, "g", 5.99)
+    val milk = priced("kaufland-milk", "kaufland", "milk", 1000.0, "ml", 3.49)
+    val promos = listOf(lidl, lidlOther, kaufland, milk)
+    val pinned = need("butter", 600.0, "g").copy(assignedStoreId = "lidl", isStoreLocked = true, attachedPromoId = "lidl-butter")
+    val list = KitchenEngine.rebindShoppingPromos(listOf(pinned, need("milk", 1000.0, "ml")), promos, "kaufland", catalog)
+    assertEquals(listOf("lidl-butter", "kaufland-milk"), list.map { it.attachedPromoId })
+    val atKaufland = promos.filter { it.storeId == "kaufland" }
+    // Adding to the list looks only through the chosen shop's offers.
+    assertEquals("lidl-butter", KitchenEngine.attachPromoAndPackSize(list[0], atKaufland, catalog).attachedPromoId)
+    val total = KitchenEngine.estimateShoppingBasket(list, atKaufland, catalog, promos.groupBy { it.storeId }).estimatedTotalPln
+    assertEquals(3 * 1.99 + 3.49, total, 0.001)
+  }
 
   @Test
   fun `stores are compared on the whole list, the cheapest first`() {

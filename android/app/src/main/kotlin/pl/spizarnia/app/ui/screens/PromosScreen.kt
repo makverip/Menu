@@ -29,6 +29,8 @@ import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.PromoWithUsage
 import pl.spizarnia.app.ui.components.*
+import pl.spizarnia.app.ui.i18n.promoLimit
+import pl.spizarnia.app.ui.i18n.promoTerms
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
 
@@ -187,6 +189,7 @@ fun PromosScreen(
           lang = lang,
           onCardClick = { vm.setPromoForDishes(pair[0]) },
           onToggleCart = { vm.togglePromoInShopping(pair[0].promo) },
+          onShown = { vm.wantDealTerms(pair[0].promo.id) },
           modifier = Modifier.weight(1f)
         )
         if (pair.size > 1) {
@@ -196,6 +199,7 @@ fun PromosScreen(
             lang = lang,
             onCardClick = { vm.setPromoForDishes(pair[1]) },
             onToggleCart = { vm.togglePromoInShopping(pair[1].promo) },
+            onShown = { vm.wantDealTerms(pair[1].promo.id) },
             modifier = Modifier.weight(1f)
           )
         } else {
@@ -214,7 +218,10 @@ fun PromosScreen(
   }
 
   // Second-level Sheet: Страви з продуктом -> opens Рецепт
-  val activePromo = state.promoForDishesSheet
+  // The card as it is now: its small print may have been read since it was opened.
+  val activePromo = state.promoForDishesSheet?.let { opened ->
+    state.sortedStorePromos.firstOrNull { it.promo.id == opened.promo.id } ?: opened
+  }
   if (activePromo != null) {
     PromoDishesBottomSheet(
       entry = activePromo,
@@ -232,6 +239,7 @@ private fun PromoGridCard(
   lang: AppLanguage,
   onCardClick: () -> Unit,
   onToggleCart: () -> Unit,
+  onShown: () -> Unit,
   modifier: Modifier = Modifier
 ) {
   val promo = entry.promo
@@ -239,6 +247,7 @@ private fun PromoGridCard(
   val str = stringsFor(lang)
   val isTransparentPng = promo.imageUrl.endsWith(".png", ignoreCase = true)
   val badge = promo.badgeText(lang)
+  LaunchedEffect(promo.id) { onShown() }
 
   Column(
     modifier = modifier
@@ -326,9 +335,9 @@ private fun PromoGridCard(
       }
 
       // Leaflet small print the shopper needs at the shelf: loyalty card and daily limit.
-      if (promo.loyaltyCard.isNotBlank()) {
+      if (promo.needsLoyaltyCard) {
         Text(
-          text = promo.loyaltyCard,
+          text = str.onlyWithCard(promo.loyaltyCard),
           fontFamily = InterFamily,
           fontSize = 11.5.sp,
           fontWeight = FontWeight.SemiBold,
@@ -337,9 +346,9 @@ private fun PromoGridCard(
           overflow = TextOverflow.Ellipsis
         )
       }
-      if (promo.limitLabel.isNotBlank()) {
+      promoLimit(promo, str).takeIf { it.isNotBlank() }?.let { limit ->
         Text(
-          text = promo.limitLabel,
+          text = limit,
           fontFamily = InterFamily,
           fontSize = 11.5.sp,
           color = TextTertiary,
@@ -364,7 +373,7 @@ private fun PromoGridCard(
               fontWeight = FontWeight.ExtraBold,
               color = TextPrimary
             )
-          } else if (badge.isNotBlank()) {
+          } else if (badge.isNotBlank() && !promo.hasUnclearCondition) {
             // No price in the leaflet, but the mechanic itself is the headline: "2+2 GRATIS".
             Text(
               text = badge,
@@ -375,25 +384,9 @@ private fun PromoGridCard(
               maxLines = 2,
               overflow = TextOverflow.Ellipsis
             )
-            Text(
-              text = str.priceInLeaflet,
-              fontFamily = InterFamily,
-              fontSize = 11.5.sp,
-              color = TextTertiary,
-              maxLines = 1,
-              overflow = TextOverflow.Ellipsis
-            )
-          } else {
-            Text(
-              text = str.priceInLeaflet,
-              fontFamily = InterFamily,
-              fontSize = 13.sp,
-              fontWeight = FontWeight.SemiBold,
-              color = TextSecondary,
-              maxLines = 2
-            )
           }
-          if (promo.hasPrice && promo.regularPrice > promo.promoPrice) {
+          PromoTermsLines(promo, lang)
+          if (promo.hasPrice && !promo.isMultiBuy && promo.regularPrice > promo.promoPrice) {
             Text(
               text = KitchenEngine.formatPln(promo.regularPrice),
               fontFamily = InterFamily,
@@ -462,6 +455,8 @@ private fun PromoDishesBottomSheet(
     if (ingredientIds.isEmpty()) return@remember emptyList()
     state.evaluations.filter { ev -> ev.recipe.ingredients.any { it.ingredientId in ingredientIds } }
   }
+  var leafletFor by remember { mutableStateOf<StorePromo?>(null) }
+  leafletFor?.let { LeafletPageDialog(it, lang, onDismiss = { leafletFor = null }) }
   val pickedPromoIds = state.shoppingList.filter { !it.isChecked && it.isStoreLocked }.mapNotNullTo(HashSet()) { it.attachedPromoId }
 
   ModalBottomSheet(
@@ -503,38 +498,9 @@ private fun PromoDishesBottomSheet(
               }
             }
 
-            val badge = promo.badgeText(lang)
-            if (badge.isNotBlank() || promo.loyaltyCard.isNotBlank() || promo.limitLabel.isNotBlank()) {
-              Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-                verticalAlignment = Alignment.CenterVertically
-              ) {
-                PromoBadgeChip(text = badge, isAccent = promo.isMultiBuy)
-                Column(modifier = Modifier.weight(1f)) {
-                  if (promo.loyaltyCard.isNotBlank()) {
-                    Text(
-                      text = promo.loyaltyCard,
-                      fontFamily = InterFamily,
-                      fontSize = 13.sp,
-                      fontWeight = FontWeight.SemiBold,
-                      color = SoftGreenText,
-                      maxLines = 1,
-                      overflow = TextOverflow.Ellipsis
-                    )
-                  }
-                  if (promo.limitLabel.isNotBlank()) {
-                    Text(
-                      text = promo.limitLabel,
-                      fontFamily = InterFamily,
-                      fontSize = 12.sp,
-                      color = TextTertiary,
-                      maxLines = 2,
-                      overflow = TextOverflow.Ellipsis
-                    )
-                  }
-                }
-              }
+            PromoOfferSummary(promo, lang)
+            if (promo.leafletPageUrl.isNotBlank()) {
+              ShowInLeafletButton(lang, onClick = { leafletFor = promo })
             }
 
             if (isBox) {
@@ -596,7 +562,8 @@ private fun PromoDishesBottomSheet(
       // A box has a button for each of its products instead.
       if (!isBox) {
         PrimaryGreenButton(
-          text = if (promo.hasPrice) "${str.toListBtn} · ${KitchenEngine.formatPln(promo.promoPrice)}" else str.toListBtn,
+          // One pack goes on the list, and one does not get a price for three.
+          text = if (promo.hasPrice && !promo.isMultiBuy && promo.isCountable) "${str.toListBtn} · ${KitchenEngine.formatPln(promo.promoPrice)}" else str.toListBtn,
           leadingIcon = SpizarniaIcons.Plus,
           onClick = {
             vm.togglePromoInShopping(promo)
@@ -641,7 +608,8 @@ private fun PromoVariantRow(
         overflow = TextOverflow.Ellipsis
       )
       Text(
-        text = if (variant.hasPrice) KitchenEngine.formatPln(variant.promoPrice) else str.priceInLeaflet,
+        text = (listOfNotNull(variant.promoPrice.takeIf { variant.hasPrice }?.let { KitchenEngine.formatPln(it) }) +
+          promoTerms(variant, str)).joinToString(" · "),
         fontFamily = InterFamily,
         fontSize = 12.5.sp,
         fontWeight = if (variant.hasPrice) FontWeight.Bold else FontWeight.Normal,

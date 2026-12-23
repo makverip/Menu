@@ -6,10 +6,15 @@ import androidx.lifecycle.viewModelScope
 import java.io.File
 import java.time.LocalDateTime
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
 import kotlinx.coroutines.channels.BufferOverflow
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -18,13 +23,18 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import android.graphics.Bitmap
+import android.net.ConnectivityManager
 import pl.spizarnia.app.data.CanonicalPhotoCatalog
 import pl.spizarnia.app.data.CloudFamilyPayload
 import pl.spizarnia.app.data.CloudSyncClient
@@ -56,6 +66,9 @@ import pl.spizarnia.app.timers.TimerNotifications
 import pl.spizarnia.app.timers.TimerRuntime
 import pl.spizarnia.app.domain.CustomRecipeDraft
 import pl.spizarnia.app.domain.KitchenEngine
+import pl.spizarnia.app.domain.LeafletBoxParser
+import pl.spizarnia.app.domain.LeafletBoxReading
+import pl.spizarnia.app.domain.LeafletReadings
 import pl.spizarnia.app.domain.LearnedReceiptMapping
 import pl.spizarnia.app.domain.MealSlot
 import pl.spizarnia.app.domain.ParsedPolishReceipt
@@ -67,6 +80,7 @@ import pl.spizarnia.app.domain.RecipeDiet
 import pl.spizarnia.app.domain.RecipeQuery
 import pl.spizarnia.app.domain.RecipeSubmissionRules
 import pl.spizarnia.app.model.*
+import pl.spizarnia.app.scanner.LeafletPhotoOcr
 import pl.spizarnia.app.scanner.LiteRtProduceClassifier
 import pl.spizarnia.app.scanner.OfflineBarcodeScanner
 import pl.spizarnia.app.scanner.OfflineReceiptOcrEngine
@@ -77,6 +91,14 @@ private const val KEY_PROMO_FEED_FORMAT = "promo_feed_format"
 private const val PROMO_REFRESH_INTERVAL_MS = 3L * 60 * 60 * 1000
 private const val KEY_MULTI_STORE_SPLIT = "multi_store_split_enabled"
 private const val KEY_SPLIT_ALLOWED_STORES = "split_allowed_stores"
+private const val KEY_STORES_WITHOUT_CARD = "stores_without_loyalty_card"
+
+/** Leaflet boxes read before the screen is updated: few while somebody waits for them, many in the background. */
+private const val URGENT_BOXES_PER_ROUND = 8
+private const val BACKGROUND_BOXES_PER_ROUND = 16
+/** Background readings are shown this many at a time: every update sorts all the recipes anew. */
+private const val BACKGROUND_BOXES_SHOWN_AT_ONCE = 96
+private const val BOX_READERS = 3
 
 /** How often an open app asks the server for the family's changes. */
 private const val FAMILY_POLL_INTERVAL_MS = 60_000L
@@ -238,6 +260,10 @@ data class KitchenUiState(
   val keepScreenOnCooking: Boolean = true,
   val familyCode: String = "",
   val isSyncingPromos: Boolean = false,
+  /** Offers for products on the list whose leaflet box the phone has not read yet: their conditions are unknown. */
+  val unreadListDeals: Int = 0,
+  /** Stores whose loyalty card the household does not have; their card prices are not counted. */
+  val storesWithoutCard: Set<String> = emptySet(),
   val isSyncingFamily: Boolean = false,
   /** Custom recipes offered for everyone, by recipe id. */
   val recipeSubmissions: Map<String, RecipeSubmission> = emptyMap(),
@@ -352,6 +378,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   private val community = CommunityClient()
   val barcodeScanner = OfflineBarcodeScanner()
   private val receiptOcr = OfflineReceiptOcrEngine()
+  private val leafletOcr = LeafletPhotoOcr(application)
   private val produceClassifier = LiteRtProduceClassifier(application)
 
   private val _uiState = MutableStateFlow(KitchenUiState())
@@ -385,6 +412,23 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   /** The month the lists were last sorted for (the season bonus), so a new month triggers a re-sort. */
   private var lastSortMonth: Int = clock().monthValue
 
+  /** The offers as Blix gives them. [KitchenUiState.promos] is this with [boxReadings] put in. */
+  @Volatile
+  private var promoFeed: List<StorePromo> = emptyList()
+
+  /** What the phone read in the leaflet boxes, by [LeafletReadings.keyOf]. */
+  private val boxReadings = ConcurrentHashMap<String, LeafletBoxReading>()
+
+  /** Boxes whose photo could not be fetched; tried again after the next refresh. */
+  private val missedBoxes: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
+  /** Boxes on the screen right now, read ahead of the rest. */
+  private val wantedBoxes: MutableSet<String> = ConcurrentHashMap.newKeySet()
+  private val readBoxesTrigger = Channel<Unit>(Channel.CONFLATED)
+
+  /** Boxes read and saved in the background whose offers on the screen have not been updated yet. */
+  private val unshownBoxes: MutableSet<String> = ConcurrentHashMap.newKeySet()
+
   /** Serializes database writes so a slow persist can never overwrite a newer state. */
   private val persistMutex = Mutex()
 
@@ -413,7 +457,12 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
           .toSet()
           .ifEmpty { SeedCatalog.stores.map { it.id }.toSet() }
 
-        val promos = db.loadPromos()
+        val storesWithoutCard = db.getSetting(KEY_STORES_WITHOUT_CARD, "")
+          .split(',').map { it.trim() }.filterTo(HashSet()) { it.isNotEmpty() }
+        promoFeed = db.loadPromos()
+        db.purgeLeafletReadings()
+        boxReadings.putAll(db.loadLeafletReadings())
+        val promos = LeafletReadings.applyAll(promoFeed, boxReadings, storesWithoutCard)
         val pantry = withoutLeafletPhotos(db.loadPantry())
         val recipes = db.loadRecipes()
         val shopping = withoutForeignLeafletPhotos(
@@ -468,6 +517,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
             customProducts = customProducts,
             isMultiStoreSplitEnabled = splitEnabled,
             splitAllowedStoreIds = splitStores,
+            storesWithoutCard = storesWithoutCard,
             pantry = pantry,
             recipes = recipes,
             promos = promos,
@@ -490,6 +540,15 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       pendingLaunch?.let {
         pendingLaunch = null
         applyLaunchRequest(it)
+      }
+
+      viewModelScope.launch(Dispatchers.Default) { readLeafletBoxes() }
+      viewModelScope.launch(Dispatchers.Default) {
+        // A product added to the list, or another store: its offers' small print is needed first.
+        _uiState.map { s -> neededIngredients(s) to s.selectedStoreId }.distinctUntilChanged().collect {
+          countUnreadListDeals()
+          readBoxesTrigger.trySend(Unit)
+        }
       }
 
       // Background live sync of genuine Polish gazetka discounts & TheMealDB dishes
@@ -552,24 +611,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     _uiState.value = _uiState.value.copy(isSyncingPromos = true)
     val livePromos = liveCatalog.fetchLivePolishPromos()
     if (livePromos.isNotEmpty()) {
-      updateState(
-        persistBlock = { s ->
-          db.replacePromos(livePromos)
-          markPromosSynced()
-          db.replaceShopping(s.shoppingList)
-        }
-      ) { s ->
-        val storePromos = livePromos.filter { it.storeId == s.selectedStoreId }
-        s.copy(
-          isSyncingPromos = false,
-          promos = livePromos,
-          shoppingList = KitchenEngine.rebindShoppingPromosForStore(
-            s.shoppingList,
-            storePromos,
-            SeedCatalog.ingredients
-          )
-        )
-      }
+      takeFeed(livePromos)
     } else {
       _uiState.value = _uiState.value.copy(isSyncingPromos = false)
     }
@@ -580,29 +622,150 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       _uiState.value = _uiState.value.copy(isSyncingPromos = true)
       val livePromos = liveCatalog.fetchLivePolishPromos()
       if (livePromos.isNotEmpty()) {
-        updateState(
-          persistBlock = { s ->
-            db.replacePromos(livePromos)
-            markPromosSynced()
-            db.replaceShopping(s.shoppingList)
-          }
-        ) { s ->
-          val storePromos = livePromos.filter { it.storeId == s.selectedStoreId }
-          s.copy(
-            isSyncingPromos = false,
-            promos = livePromos,
-            shoppingList = KitchenEngine.rebindShoppingPromosForStore(
-              s.shoppingList,
-              storePromos,
-              SeedCatalog.ingredients
-            )
-          )
-        }
+        takeFeed(livePromos)
         val cnt = livePromos.count { it.storeId == _uiState.value.selectedStoreId }
         emitToast(stringsFor(_uiState.value.language).toastPromosUpdated(cnt))
       } else {
         _uiState.value = _uiState.value.copy(isSyncingPromos = false)
       }
+    }
+  }
+
+  /** A fresh feed: stored as it came, shown with everything the phone has already read in its boxes. */
+  private fun takeFeed(feed: List<StorePromo>) {
+    promoFeed = feed
+    missedBoxes.clear()
+    updateState(
+      persistBlock = { s ->
+        db.replacePromos(feed)
+        markPromosSynced()
+        db.replaceShopping(s.shoppingList)
+      }
+    ) { withDealTerms(it).copy(isSyncingPromos = false) }
+    countUnreadListDeals()
+    readBoxesTrigger.trySend(Unit)
+  }
+
+  /** The offers with their boxes' small print, and the list priced by them. */
+  private fun withDealTerms(s: KitchenUiState): KitchenUiState {
+    val promos = LeafletReadings.applyAll(promoFeed, boxReadings, s.storesWithoutCard)
+    return s.copy(
+      promos = promos,
+      shoppingList = KitchenEngine.rebindShoppingPromos(s.shoppingList, promos, s.selectedStoreId, SeedCatalog.ingredients)
+    )
+  }
+
+  private fun neededIngredients(s: KitchenUiState): Set<String> =
+    s.shoppingList.filter { !it.isChecked }.mapNotNullTo(HashSet()) { it.ingredientId?.ifBlank { null } }
+
+  private fun isUnread(key: String) = key.isNotEmpty() && !boxReadings.containsKey(key) && key !in missedBoxes
+
+  private fun countUnreadListDeals() {
+    val needed = neededIngredients(_uiState.value)
+    val left = promoFeed.filter { it.ingredientId in needed }.mapTo(HashSet()) { LeafletReadings.keyOf(it) }.count { isUnread(it) }
+    _uiState.update { if (it.unreadListDeals == left) it else it.copy(unreadListDeals = left) }
+  }
+
+  /** An offer came on the screen: its small print is wanted now. */
+  fun wantDealTerms(promoId: String) {
+    val key = promoFeed.firstOrNull { it.id == promoId }?.let { LeafletReadings.keyOf(it) } ?: return
+    if (isWaitedFor(key) && wantedBoxes.add(key)) readBoxesTrigger.trySend(Unit)
+  }
+
+  private fun isWaitedFor(key: String) = isUnread(key) || key in unshownBoxes
+
+  /**
+   * Boxes to read next: the ones on the screen, then those that could be on the shopping list, then —
+   * unless every megabyte is paid for — the chosen store's and all the others'.
+   */
+  private fun nextBoxes(): Map<String, StorePromo> {
+    val unread = LinkedHashMap<String, StorePromo>()
+    for (promo in promoFeed) {
+      val key = LeafletReadings.keyOf(promo)
+      if (isUnread(key)) unread.putIfAbsent(key, promo)
+    }
+    if (unread.isEmpty()) return unread
+    val state = _uiState.value
+    val needed = neededIngredients(state)
+    val neededKeys = promoFeed.filter { it.ingredientId in needed }.mapTo(HashSet()) { LeafletReadings.keyOf(it) }
+    val urgent = unread.filterKeys { it in wantedBoxes } + unread.filterKeys { it in neededKeys }
+    if (urgent.isNotEmpty()) return urgent.entries.take(URGENT_BOXES_PER_ROUND).associate { it.toPair() }
+    if (isNetworkMetered()) return emptyMap()
+    return unread.entries.sortedByDescending { it.value.storeId == state.selectedStoreId }
+      .take(BACKGROUND_BOXES_PER_ROUND).associate { it.toPair() }
+  }
+
+  private fun isNetworkMetered(): Boolean = runCatching {
+    getApplication<Application>().getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered
+  }.getOrDefault(true)
+
+  /** Reads the leaflet boxes nobody has read yet, for as long as there are any and the network answers. */
+  private suspend fun readLeafletBoxes() {
+    for (signal in readBoxesTrigger) {
+      // Two rounds in a row with nothing fetched: the network is gone, the next refresh tries again.
+      var emptyRounds = 0
+      while (emptyRounds < 2) {
+        val boxes = nextBoxes()
+        if (boxes.isEmpty()) break
+        val isBackground = boxes.size > URGENT_BOXES_PER_ROUND
+        // One at a time in the background: recognition takes several cores, and the app is in use.
+        val readers = Semaphore(if (isBackground) 1 else BOX_READERS)
+        val read = coroutineScope {
+          boxes.map { (key, promo) ->
+            async(Dispatchers.Default) {
+              readers.withPermit {
+                // Somebody is looking at a card: the rest of a background round can wait.
+                if (isBackground && wantedBoxes.any(::isWaitedFor)) return@withPermit null
+                val looks = leafletOcr.read(promo.imageUrl, keepPhoto = key in wantedBoxes) { lines ->
+                  runCatching { LeafletBoxParser.isEnough(lines, promo.promoPrice, promo.storeId) }.getOrDefault(false)
+                }
+                if (looks == null) missedBoxes.add(key)
+                looks?.let {
+                  key to runCatching { LeafletBoxParser.readAll(it, promo.promoPrice, promo.storeId) }
+                    .getOrDefault(LeafletBoxReading(BoxReadingStatus.UNREADABLE))
+                }
+              }
+            }
+          }.awaitAll().filterNotNull().toMap()
+        }
+        wantedBoxes.removeAll(boxes.keys)
+        if (read.isEmpty()) emptyRounds++ else {
+          emptyRounds = 0
+          keepReadings(read)
+        }
+        if (!isBackground || unshownBoxes.size >= BACKGROUND_BOXES_SHOWN_AT_ONCE || unshownBoxes.any { it in wantedBoxes }) {
+          showReadings()
+        }
+        countUnreadListDeals()
+      }
+      showReadings()
+    }
+  }
+
+  private suspend fun keepReadings(read: Map<String, LeafletBoxReading>) {
+    boxReadings.putAll(read)
+    unshownBoxes.addAll(read.keys)
+    // Not saved (a full disk) is only read again next time.
+    withContext(Dispatchers.IO) { runCatching { db.saveLeafletReadings(read) } }
+  }
+
+  private fun showReadings() {
+    if (unshownBoxes.isEmpty()) return
+    val shown = unshownBoxes.toSet()
+    updateState(persistBlock = { s -> db.replaceShopping(s.shoppingList) }) { withDealTerms(it) }
+    unshownBoxes.removeAll(shown)
+    wantedBoxes.removeAll(shown)
+  }
+
+  /** Whether the household has [storeId]'s loyalty card, and so pays the prices that need it. */
+  fun setStoreCard(storeId: String, hasCard: Boolean) {
+    updateState(
+      persistBlock = { s ->
+        db.setSetting(KEY_STORES_WITHOUT_CARD, s.storesWithoutCard.joinToString(","))
+        db.replaceShopping(s.shoppingList)
+      }
+    ) { s ->
+      withDealTerms(s.copy(storesWithoutCard = if (hasCard) s.storesWithoutCard - storeId else s.storesWithoutCard + storeId))
     }
   }
 
@@ -713,7 +876,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       val basketEst = KitchenEngine.estimateShoppingBasket(
         shopping = base.shoppingList,
         storePromos = storePromos,
-        catalog = SeedCatalog.ingredients
+        catalog = SeedCatalog.ingredients,
+        promosByStore = base.promos.groupBy { it.storeId }
       )
 
       val shoppingIngIds = base.shoppingList.filter { !it.isChecked }.mapNotNull { it.ingredientId }.toSet()
@@ -2128,15 +2292,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         db.replaceShopping(s.shoppingList)
       }
     ) { current ->
-      val storePromos = current.promos.filter { it.storeId == storeId }
-      val reboundShopping = KitchenEngine.rebindShoppingPromosForStore(
-        current.shoppingList,
-        storePromos,
-        SeedCatalog.ingredients
-      )
       current.copy(
         selectedStoreId = storeId,
-        shoppingList = reboundShopping
+        shoppingList = KitchenEngine.rebindShoppingPromos(current.shoppingList, current.promos, storeId, SeedCatalog.ingredients)
       )
     }
   }
@@ -2904,11 +3062,15 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     ) { s ->
       s.copy(
         shoppingList = s.shoppingList.map {
-          if (it.id == itemId) {
-            it.copy(assignedStoreId = assignedStoreId, isStoreLocked = lockStore && assignedStoreId != null)
-          } else {
-            it
-          }
+          if (it.id != itemId) return@map it
+          val moved = it.copy(assignedStoreId = assignedStoreId, isStoreLocked = lockStore && assignedStoreId != null)
+          if (assignedStoreId == it.assignedStoreId) return@map moved
+          // Another shop: the offer of the one before is of no use there.
+          KitchenEngine.attachPromoAndPackSize(
+            moved.copy(attachedPromoId = null),
+            s.promos.filter { p -> p.storeId == (assignedStoreId ?: s.selectedStoreId) },
+            SeedCatalog.ingredients
+          )
         }
       )
     }
@@ -3268,6 +3430,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   override fun onCleared() {
     barcodeScanner.close()
     receiptOcr.close()
+    leafletOcr.close()
     produceClassifier.close()
     offRepo.close()
     super.onCleared()
