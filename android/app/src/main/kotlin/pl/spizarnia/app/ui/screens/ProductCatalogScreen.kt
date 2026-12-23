@@ -49,7 +49,8 @@ import pl.spizarnia.app.ui.theme.*
 @Composable
 fun ProductCatalogScreen(
   state: KitchenUiState,
-  vm: KitchenViewModel
+  vm: KitchenViewModel,
+  showFooter: Boolean = true
 ) {
   val lang = state.language
   val str = stringsFor(lang)
@@ -204,7 +205,7 @@ fun ProductCatalogScreen(
       }
     }
 
-    BottomActionBar {
+    if (showFooter) BottomActionBar {
       Text(
         text = if (target == CatalogTarget.SHOPPING) {
           str.catalogShoppingFooter(

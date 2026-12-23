@@ -38,8 +38,8 @@ import pl.spizarnia.app.ui.theme.*
 @Composable
 fun SpizarniaApp(
   vm: KitchenViewModel = viewModel(),
-  /** False while the iPhone's keyboard is open: the tabs would stand on top of it (on Android it covers them). */
-  showTabs: Boolean = true
+  /** False while the iPhone's keyboard is open: the bottom bars would stand on top of it (on Android it covers them). */
+  showBottomBars: Boolean = true
 ) {
   val state by vm.uiState.collectAsStateWithLifecycle()
 
@@ -120,7 +120,7 @@ fun SpizarniaApp(
         ScannerScreen(state = state, vm = vm)
       }
       state.activeCatalogTarget != null -> {
-        ProductCatalogScreen(state = state, vm = vm)
+        ProductCatalogScreen(state = state, vm = vm, showFooter = showBottomBars)
       }
       state.isCookingStepsOpen && activeRecipe != null -> {
         CookingModeScreen(recipe = activeRecipe, state = state, vm = vm)
@@ -148,7 +148,7 @@ fun SpizarniaApp(
             AppTab.PROMOS -> PromosScreen(state = state, vm = vm)
           }
 
-          if (showTabs) SpizarniaBottomNavBar(
+          if (showBottomBars) SpizarniaBottomNavBar(
             activeTab = state.activeTab,
             shoppingBadgeCount = state.uncheckedShoppingCount,
             cookLabel = str.tabCook,

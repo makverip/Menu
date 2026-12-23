@@ -57,10 +57,6 @@ jobs:
           brew install xcodegen
           bash ios/tools/get-tflite.sh
           cd ios/app && xcodegen generate
-      - name: Start the simulator
-        if: matrix.part == 'checks'
-        working-directory: ios/app
-        run: bash ../tools/simulator-run.sh start
 
       - name: Build for the simulator
         id: sim

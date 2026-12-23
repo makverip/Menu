@@ -44,8 +44,10 @@ final class ScreenTour: XCTestCase {
     type("mleko", into: "Czego szukasz?")
     sleep(3)
     shot("katalog-szukanie")
-    tapFirst(startingWith: "Zwiększ ilość: ", orAny: "Mleko")
+    tapPlus()
     shot("katalog-wybrane")
+    closeKeyboard()
+    shot("katalog-bez-klawiatury")
     tapButton("Gotowe")
     waitFor("Szukaj w spiżarni…", 5)
     shot("spizarnia")
@@ -80,8 +82,9 @@ final class ScreenTour: XCTestCase {
     shot("lista-katalog")
     type("chleb", into: "Czego szukasz?")
     sleep(3)
-    tapFirst(startingWith: "Zwiększ ilość: ", orAny: "Chleb")
+    tapPlus()
     shot("lista-wybrane")
+    closeKeyboard()
     tapButton("Gotowe")
     waitFor("W 1 sklepie", 5)
     shot("lista")
@@ -127,9 +130,8 @@ final class ScreenTour: XCTestCase {
     type("klasyczne", into: "Danie lub produkt")
     sleep(3)
     shot("szukanie-dania")
-    app.swipeUp()
-    if app.keyboards.firstMatch.exists { miss("scrolling closes the keyboard") }
-    app.swipeDown()
+    closeKeyboard()
+    shot("szukanie-dania-bez-klawiatury")
     tapFirst(startingWith: "Domowe naleśniki klasyczne")
     sleep(2)
     shot("przepis")
@@ -253,12 +255,38 @@ final class ScreenTour: XCTestCase {
     press(app.buttons.matching(NSPredicate(format: "label == %@", label)).firstMatch, "button \(label)")
   }
 
-  private func tapField(_ index: Int) { press(app.textViews.element(boundBy: index), "field \(index)") }
+  private func tapField(_ index: Int) {
+    press(app.textViews.element(boundBy: index), "field \(index)")
+    if !app.keyboards.firstMatch.waitForExistence(timeout: 5) { miss("keyboard for field \(index)") }
+    sleep(1)
+  }
+
+  /// The "+" of the first product found. The card, a button too, carries the names of all that is in it.
+  private func tapPlus() {
+    let plus = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@ OR label BEGINSWITH %@", "Dodaj", "Zwiększ ilość"))
+    let found = plus.allElementsBoundByIndex.first { $0.frame.width < 60 && $0.frame.minY > 250 }
+    guard let found else {
+      miss("plus of a product")
+      return shot("brak")
+    }
+    press(found, found.label)
+  }
+
+  /// Scrolls the list a little, which must close the keyboard.
+  private func closeKeyboard() {
+    app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
+      .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)))
+    sleep(1)
+    if app.keyboards.firstMatch.exists { miss("scrolling closes the keyboard") }
+  }
 
   private func tapLastField() { tapField(max(app.textViews.count - 1, 0)) }
 
   /// A tab's icon and its text both carry its name.
-  private func tapTab(_ label: String) { press(any("==", "\(label), \(label)"), "tab \(label)") }
+  private func tapTab(_ label: String) {
+    // "Lista, Lista", or "Lista, 4, Lista" with a number on it.
+    press(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@ AND label ENDSWITH %@", label + ", ", ", " + label)).firstMatch, "tab \(label)")
+  }
 
   private func tapFirst(startingWith label: String, orAny other: String? = nil) {
     let element = any("BEGINSWITH", label)

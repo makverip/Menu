@@ -1,11 +1,8 @@
 #!/usr/bin/env bash
 # Walks through the app's screens (app/UITests/ScreenTour.swift) in a fresh iPhone simulator.
-# Run in ios/app after `xcodegen generate`:
-#   simulator-run.sh start       creates the simulator and lets it start in the background (during the build)
-#   simulator-run.sh <folder>    installs the built app there, walks through it and saves the results in the folder
+# Run in ios/app after `xcodegen generate` and the build. Usage: simulator-run.sh <folder for the results>
 set -euo pipefail
-if [ "$1" = start ] || [ ! -s simulator-id ]; then
-  read -r runtime type < <(xcrun simctl list -j | python3 -c '
+read -r runtime type < <(xcrun simctl list -j | python3 -c '
 import json, sys
 all = json.load(sys.stdin)
 runtime = max((r for r in all["runtimes"] if r["isAvailable"] and r["platform"] == "iOS"),
@@ -13,16 +10,12 @@ runtime = max((r for r in all["runtimes"] if r["isAvailable"] and r["platform"] 
 phones = [t["identifier"] for t in runtime["supportedDeviceTypes"] if t["name"].startswith("iPhone")]
 wanted = [t for t in phones if t.endswith("iPhone-16")]
 print(runtime["identifier"], (wanted or phones)[0])')
-  xcrun simctl create Spizarnia "$type" "$runtime" > simulator-id
-  echo "simulator: $type, $runtime"
-  xcrun simctl boot "$(cat simulator-id)"
-fi
-[ "$1" != start ] || exit 0
-
-udid=$(cat simulator-id)
+udid=$(xcrun simctl create Spizarnia "$type" "$runtime")
+echo "simulator: $type, $runtime"
 mkdir -p "$1"
 out=$(cd "$1" && pwd)
 trap 'xcrun simctl delete "$udid" || true' EXIT
+xcrun simctl boot "$udid"
 xcrun simctl bootstatus "$udid" -b > /dev/null
 echo "simulator ready: $(date +%H:%M:%S)"
 # Without the keyboard's own "slide to type" introduction over the first text field.

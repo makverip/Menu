@@ -6,4 +6,3 @@ app/Info.plist
 *.ipa
 vendor/
 app/UITests/Info.plist
-app/simulator-id

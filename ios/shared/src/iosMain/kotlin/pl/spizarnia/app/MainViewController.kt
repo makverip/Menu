@@ -64,7 +64,7 @@ fun MainViewController(): UIViewController = ComposeUIViewController(
     val keyboard = WindowInsets.ime
     val typing by remember(keyboard, density) { derivedStateOf { keyboard.getBottom(density) > 0 } }
     Box(Modifier.fillMaxSize().background(BgPrimary).closesKeyboard(LocalFocusManager.current).imePadding()) {
-      SpizarniaApp(vm = vm, showTabs = !typing)
+      SpizarniaApp(vm = vm, showBottomBars = !typing)
     }
   }
 }
