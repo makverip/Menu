@@ -105,8 +105,8 @@
           "key": "garlic"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój w drobną kostkę. Posiekaj {i:onion|cebulę} i {i:garlic|czosnek}.",
-      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте дрібними кубиками. Посічіть {i:onion|цибулю} та {i:garlic|часник}."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w drobną kostkę. Posiekaj {i:onion|cebulę} i {i:garlic|czosnek}.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте дрібними кубиками. Посічіть {i:onion|цибулю} та {i:garlic|часник}."
     },
     {
       "id": "s2",

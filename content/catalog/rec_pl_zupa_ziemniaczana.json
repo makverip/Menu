@@ -145,8 +145,8 @@
           "key": "parsley_root"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój w kostkę, a {i:carrot|marchew} i {i:parsley_root|korzeń pietruszki} obierz i pokrój w plasterki.",
-      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте кубиками, а {i:carrot|моркву} та {i:parsley_root|корінь петрушки} очистіть і наріжте кружальцями."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w kostkę, a {i:carrot|marchew} i {i:parsley_root|korzeń pietruszki} obierz i pokrój w plasterki.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками, а {i:carrot|моркву} та {i:parsley_root|корінь петрушки} очистіть і наріжте кружальцями."
     },
     {
       "id": "s2",

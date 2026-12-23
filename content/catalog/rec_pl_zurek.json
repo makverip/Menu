@@ -148,8 +148,8 @@
         "labelPl": "Ziemniaki",
         "labelUk": "Картопля"
       },
-      "textPl": "Dodaj plasterki {i:sausage|kiełbasy} i pokrojone w kostkę {i:potatoes|ziemniaki}, wlej {q:1200 ml} gorącej wody i gotuj.",
-      "textUk": "Додайте кружальця {i:sausage|ковбаси} й нарізану кубиками {i:potatoes|картоплю}, влийте {q:1200 ml} гарячої води та варіть.",
+      "textPl": "Dodaj plasterki {i:sausage|kiełbasy} i obrane, umyte i pokrojone w kostkę {i:potatoes|ziemniaki}, wlej {q:1200 ml} gorącej wody i gotuj.",
+      "textUk": "Додайте кружальця {i:sausage|ковбаси} та почищену, помиту й нарізану кубиками {i:potatoes|картоплю}, влийте {q:1200 ml} гарячої води та варіть.",
       "cuePl": "ziemniaki są miękkie",
       "cueUk": "картопля м'яка"
     },

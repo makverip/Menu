@@ -167,6 +167,7 @@
       "action": "fry",
       "heat": "medium",
       "tools": [
+        "pan",
         "pan"
       ],
       "uses": [
@@ -178,8 +179,8 @@
           "part": 0.25
         }
       ],
-      "textPl": "Osobno usmaż {i:eggs|jajka} jako jajka sadzone na reszcie {i:oil|oleju}.",
-      "textUk": "Окремо посмажте {i:eggs|яйця} у вигляді глазуньї на решті {i:oil|олії}."
+      "textPl": "Na drugiej patelni usmaż {i:eggs|jajka} jako jajka sadzone na reszcie {i:oil|oleju}.",
+      "textUk": "На другій сковороді посмажте {i:eggs|яйця} у вигляді глазуньї на решті {i:oil|олії}."
     },
     {
       "id": "s6",

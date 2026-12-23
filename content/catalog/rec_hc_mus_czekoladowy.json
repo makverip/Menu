@@ -74,7 +74,7 @@
         }
       ],
       "textPl": "Podgrzej w rondelku jedną trzecią {i:cream_30|śmietanki} do momentu, gdy zacznie parować.",
-      "textUk": "Підігрійте в каструльці третину {i:cream_30|вершків}, поки вони не почнуть парувати.",
+      "textUk": "Підігрійте в малій каструлі третину {i:cream_30|вершків}, поки вони не почнуть парувати.",
       "timer": {
         "minSec": 180,
         "maxSec": 300,

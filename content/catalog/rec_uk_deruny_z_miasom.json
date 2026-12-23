@@ -155,8 +155,8 @@
           "key": "potatoes"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki} i zetrzyj je razem z resztą {i:onion|cebuli} na drobnej tarce, a potem odciśnij sok na sicie.",
-      "textUk": "Очистіть {i:potatoes|картоплю} й натріть разом із рештою {i:onion|цибулі} на дрібній тертці, а потім відіжміть сік на ситі."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, zetrzyj je razem z resztą {i:onion|cebuli} na drobnej tarce, a potem odciśnij sok na sicie.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, натріть разом із рештою {i:onion|цибулі} на дрібній тертці, а потім відіжміть сік на ситі."
     },
     {
       "id": "s3",

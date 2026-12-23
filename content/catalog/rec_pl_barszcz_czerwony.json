@@ -215,6 +215,7 @@
       "action": "drain",
       "tools": [
         "sieve",
+        "pot",
         "pot"
       ],
       "after": [

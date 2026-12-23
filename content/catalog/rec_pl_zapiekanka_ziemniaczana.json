@@ -117,8 +117,8 @@
           "key": "potatoes"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój w cienkie plasterki o grubości około 3 mm.",
-      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте тонкими кружальцями завтовшки близько 3 мм."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w cienkie plasterki o grubości około 3 mm.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте тонкими кружальцями завтовшки близько 3 мм."
     },
     {
       "id": "s2",

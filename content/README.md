@@ -136,6 +136,8 @@
   (`linear|fixed|to_taste`), `notePl/noteUk`.
 - Крок: `{ id, action, textPl, textUk, uses: [{key, part}], timer: {minSec, maxSec, labelPl, labelUk}, heat,
   oven: {celsius, mode, preheat}, tools, background, after, sectionPl/Uk, cuePl/Uk }`.
+- `tools` — посуд для кроку. Якщо потрібна друга така сама каструля чи сковорода, поки перша зайнята, впишіть її двічі:
+  `["pot", "pot"]`; у списку перед готуванням буде «каструля ×2». Маленька каструля для яєць чи соусу — `saucepan`.
 - Токени в тексті кроку: `{i:key}`, `{i:key|відмінкова форма}`, `{q:1800 ml}`.
 
 Автор пише лише `courseId` і `steps`: `categoryId` і `stepsPl/stepsUk` для старих версій застосунку генеруються

@@ -96,7 +96,8 @@
       "heat": "medium",
       "tools": [
         "pot",
-        "cutting_board"
+        "cutting_board",
+        "saucepan"
       ],
       "uses": [
         {
@@ -112,8 +113,8 @@
         "labelPl": "Ziemniaki i jajka",
         "labelUk": "Картопля та яйця"
       },
-      "textPl": "Obierz {i:potatoes|ziemniaki}, pokrój w drobną kostkę i gotuj do miękkości; w drugim garnku ugotuj {i:eggs|jajka} na twardo.",
-      "textUk": "Очистьте {i:potatoes|картоплю}, наріжте дрібними кубиками й зваріть до м'якості; в іншій каструлі зваріть круто {i:eggs|яйця}."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w drobną kostkę i gotuj do miękkości; w rondelku ugotuj {i:eggs|jajka} na twardo.",
+      "textUk": "Очистьте і помийте {i:potatoes|картоплю}, наріжте дрібними кубиками й зваріть до м'якості; в малій каструлі зваріть круто {i:eggs|яйця}."
     },
     {
       "id": "s2",

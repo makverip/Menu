@@ -185,7 +185,7 @@
         "labelUk": "Жовткова суміш"
       },
       "textPl": "Wymieszaj w rondlu {i:eggs|żółtka} z {i:sugar|cukrem}, {i:vanilla_sugar|cukrem wanilinowym} i {i:sour_cream|śmietaną}. Podgrzewaj na małym ogniu, ciągle mieszając, aż masa lekko zgęstnieje (nie doprowadzaj do wrzenia), po czym ją przestudź.",
-      "textUk": "Змішайте в сотейнику {i:eggs|жовтки} з {i:sugar|цукром}, {i:vanilla_sugar|ванільним цукром} та {i:sour_cream|сметаною}. Прогрівайте на малому вогні, постійно помішуючи, доки суміш злегка не загусне (не доводьте до кипіння), після чого трохи остудіть.",
+      "textUk": "Змішайте в малій каструлі {i:eggs|жовтки} з {i:sugar|цукром}, {i:vanilla_sugar|ванільним цукром} та {i:sour_cream|сметаною}. Прогрівайте на малому вогні, постійно помішуючи, доки суміш злегка не загусне (не доводьте до кипіння), після чого трохи остудіть.",
       "cuePl": "masa jest ciepła, gładka i lekko gęstnieje",
       "cueUk": "маса тепла, гладка й злегка загусла"
     },

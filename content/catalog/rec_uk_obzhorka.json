@@ -129,7 +129,7 @@
         "labelUk": "Курка"
       },
       "textPl": "Zalej {i:chicken_fillet|pierś z kurczaka} w rondlu {q:1000 ml} wody z {i:salt|solą} i ugotuj na średnim ogniu.",
-      "textUk": "Залийте {i:chicken_fillet|куряче філе} у сотейнику {q:1000 ml} води з {i:salt|сіллю} та зваріть на середньому вогні.",
+      "textUk": "Залийте {i:chicken_fillet|куряче філе} у малій каструлі {q:1000 ml} води з {i:salt|сіллю} та зваріть на середньому вогні.",
       "cuePl": "mięso jest miękkie i białe w środku",
       "cueUk": "м'ясо м'яке та біле всередині"
     },

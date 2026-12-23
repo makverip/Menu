@@ -134,7 +134,8 @@ object RecipeV2Parser {
         timer = timer(s["timer"]),
         heat = s.str("heat").takeIf { it in RecipeVocab.HEAT }.orEmpty(),
         oven = oven(s["oven"]),
-        tools = s.strList("tools").filter { it in RecipeVocab.TOOLS }.distinct(),
+        // a repeated tool is meant: ["pot", "pot"] is a second pot
+        tools = s.strList("tools").filter { it in RecipeVocab.TOOLS }.take(12),
         background = s.bool("background") ?: false,
         after = s.strList("after").filter { it in seen }.distinct(),
         sectionPl = s.str("sectionPl").trim().take(40),

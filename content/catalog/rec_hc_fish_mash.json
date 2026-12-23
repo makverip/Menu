@@ -103,8 +103,8 @@
         "labelPl": "Ziemniaki",
         "labelUk": "Картопля"
       },
-      "textPl": "Obierz {i:potatoes|ziemniaki} i ugotuj w osolonej wodzie do miękkości.",
-      "textUk": "Почистіть {i:potatoes|картоплю} й відваріть у підсоленій воді до м'якості.",
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, ugotuj w osolonej wodzie do miękkości.",
+      "textUk": "Почистіть і помийте {i:potatoes|картоплю}, відваріть у підсоленій воді до м'якості.",
       "cuePl": "ziemniaki są miękkie po nakłuciu widelcem",
       "cueUk": "картопля м'яка, коли проколоти виделкою"
     },

@@ -109,7 +109,7 @@
         "labelUk": "Заправка"
       },
       "textPl": "W rondelku roztop {i:butter|masło}, dodaj {i:flour|mąkę} i mieszaj, nie dopuszczając do zbrązowienia.",
-      "textUk": "У ковші розтопіть {i:butter|масло}, додайте {i:flour|борошно} й помішуйте, не даючи підрум'янитися.",
+      "textUk": "У малій каструлі розтопіть {i:butter|масло}, додайте {i:flour|борошно} й помішуйте, не даючи підрум'янитися.",
       "cuePl": "masa jest gładka i jasna",
       "cueUk": "маса однорідна й світла"
     },

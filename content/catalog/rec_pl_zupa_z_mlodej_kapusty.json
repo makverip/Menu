@@ -153,8 +153,8 @@
           "key": "carrot"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój w kostkę, tak samo {i:tomatoes|pomidory}. {i:cabbage|Kapustę} poszatkuj, a {i:onion|cebulę} i {i:carrot|marchew} pokrój w drobną kostkę.",
-      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте кубиками, так само наріжте {i:tomatoes|помідори}. {i:cabbage|Капусту} нашаткуйте, а {i:onion|цибулю} та {i:carrot|моркву} наріжте дрібними кубиками."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w kostkę, tak samo {i:tomatoes|pomidory}. {i:cabbage|Kapustę} poszatkuj, a {i:onion|cebulę} i {i:carrot|marchew} pokrój w drobną kostkę.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками, так само наріжте {i:tomatoes|помідори}. {i:cabbage|Капусту} нашаткуйте, а {i:onion|цибулю} та {i:carrot|моркву} наріжте дрібними кубиками."
     },
     {
       "id": "s2",

@@ -92,8 +92,8 @@
         "labelPl": "Ziemniaki",
         "labelUk": "Картопля"
       },
-      "textPl": "Obierz {i:potatoes|ziemniaki}, włóż do garnka z osoloną wodą i ugotuj do miękkości.",
-      "textUk": "Очистіть {i:potatoes|картоплю}, покладіть у підсолену воду й варіть до м'якості.",
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, włóż do garnka z osoloną wodą i ugotuj do miękkości.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, покладіть у підсолену воду й варіть до м'якості.",
       "cuePl": "widelec wchodzi bez oporu",
       "cueUk": "виделка входить без зусиль"
     },

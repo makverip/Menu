@@ -168,7 +168,7 @@
         "labelUk": "Яйця"
       },
       "textPl": "W rondelku zalej {i:eggs|jajka} {q:800 ml} wody i ugotuj na twardo, a potem ostudź w zimnej wodzie i obierz.",
-      "textUk": "У сотейнику залийте {i:eggs|яйця} {q:800 ml} води та зваріть круто, а потім остудіть у холодній воді й очистіть."
+      "textUk": "У малій каструлі залийте {i:eggs|яйця} {q:800 ml} води та зваріть круто, а потім остудіть у холодній воді й очистіть."
     },
     {
       "id": "s3",

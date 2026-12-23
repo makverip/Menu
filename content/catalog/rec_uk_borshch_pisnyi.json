@@ -219,14 +219,15 @@
           "key": "cabbage"
         }
       ],
-      "textPl": "Obierz {i:beetroot|buraki}, {i:carrot|marchew}, {i:potatoes|ziemniaki} i {i:onion|cebulę}. Buraki i marchew zetrzyj na tarce o grubych oczkach, ziemniaki pokrój w kostkę, a cebulę posiekaj. Poszatkuj {i:cabbage|kapustę}.",
-      "textUk": "Очистіть {i:beetroot|буряк}, {i:carrot|моркву}, {i:potatoes|картоплю} та {i:onion|цибулю}. Буряк і моркву натріть на крупній тертці, картоплю наріжте кубиками, а цибулю дрібно поріжте. Нашаткуйте {i:cabbage|капусту}."
+      "textPl": "Obierz i umyj {i:beetroot|buraki}, {i:carrot|marchew}, {i:potatoes|ziemniaki} i {i:onion|cebulę}. Buraki i marchew zetrzyj na tarce o grubych oczkach, ziemniaki pokrój w kostkę, a cebulę posiekaj. Poszatkuj {i:cabbage|kapustę}.",
+      "textUk": "Очистіть і помийте {i:beetroot|буряк}, {i:carrot|моркву}, {i:potatoes|картоплю} та {i:onion|цибулю}. Буряк і моркву натріть на крупній тертці, картоплю наріжте кубиками, а цибулю дрібно поріжте. Нашаткуйте {i:cabbage|капусту}."
     },
     {
       "id": "s4",
       "action": "simmer",
       "heat": "low",
       "tools": [
+        "pot",
         "pot",
         "sieve"
       ],
@@ -241,8 +242,8 @@
         "labelPl": "Wywar grzybowy",
         "labelUk": "Грибний відвар"
       },
-      "textPl": "Pokrój namoczone grzyby i włóż do garnka, wlej przez sito wodę z namaczania i dolej {q:1500 ml} wody. Zagotuj i gotuj na małym ogniu.",
-      "textUk": "Наріжте розмоклі гриби й покладіть в каструлю, влийте крізь сито воду, в якій вони вимокали, і додайте {q:1500 ml} води. Доведіть до кипіння й варіть на малому вогні.",
+      "textPl": "Pokrój namoczone grzyby i włóż do drugiego garnka, wlej przez sito wodę z namaczania i dolej {q:1500 ml} wody. Zagotuj i gotuj na małym ogniu.",
+      "textUk": "Наріжте розмоклі гриби й покладіть у другу каструлю, влийте крізь сито воду, в якій вони вимокали, і додайте {q:1500 ml} води. Доведіть до кипіння й варіть на малому вогні.",
       "cuePl": "wywar pachnie grzybami, a grzyby są miękkie",
       "cueUk": "відвар пахне грибами, а гриби м'які"
     },
@@ -261,7 +262,7 @@
       "timer": {
         "minSec": 300,
         "maxSec": 420,
-        "labelPl": "Засмажка",
+        "labelPl": "Warzywa",
         "labelUk": "Засмажка"
       },
       "textPl": "Rozgrzej {i:oil|olej} na patelni i zeszklij na nim cebulę z marchewką.",

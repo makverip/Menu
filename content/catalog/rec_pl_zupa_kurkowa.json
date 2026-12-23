@@ -167,8 +167,8 @@
         "labelPl": "Zupa",
         "labelUk": "Суп"
       },
-      "textPl": "Wlej {i:chicken_stock|bulion}, dodaj pokrojone {i:potatoes|ziemniaki} i {i:carrot|marchew} i gotuj do miękkości.",
-      "textUk": "Влийте {i:chicken_stock|бульйон}, додайте нарізані {i:potatoes|картоплю} та {i:carrot|моркву} й варіть до м'якості."
+      "textPl": "Wlej {i:chicken_stock|bulion}, dodaj obrane, umyte i pokrojone {i:potatoes|ziemniaki} i {i:carrot|marchew} i gotuj do miękkości.",
+      "textUk": "Влийте {i:chicken_stock|бульйон}, додайте почищені, помиті й нарізані {i:potatoes|картоплю} та {i:carrot|моркву} й варіть до м'якості."
     },
     {
       "id": "s4",

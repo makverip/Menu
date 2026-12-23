@@ -184,8 +184,8 @@
         "labelPl": "Jajka",
         "labelUk": "Яйця"
       },
-      "textPl": "W osobnym garnku ugotuj {i:eggs|jajka} na twardo, a po ugotowaniu zalej je zimną wodą.",
-      "textUk": "В окремій каструлі зваріть {i:eggs|яйця} круто, а потім залийте холодною водою.",
+      "textPl": "W osobnym rondelku ugotuj {i:eggs|jajka} na twardo, a po ugotowaniu zalej je zimną wodą.",
+      "textUk": "В окремій малій каструлі зваріть {i:eggs|яйця} круто, а потім залийте холодною водою.",
       "cuePl": "żółtko jest ścięte",
       "cueUk": "жовток щільний"
     },
@@ -210,8 +210,8 @@
         "labelPl": "Ziemniaki",
         "labelUk": "Картопля"
       },
-      "textPl": "Dodaj {i:potatoes|ziemniaki} obrane i pokrojone w kostkę oraz łodygi botwiny i gotuj dalej.",
-      "textUk": "Додайте {i:potatoes|картоплю}, очищену й нарізану кубиками, та стебла бадилля і варіть далі.",
+      "textPl": "Dodaj {i:potatoes|ziemniaki} obrane, umyte i pokrojone w kostkę oraz łodygi botwiny i gotuj dalej.",
+      "textUk": "Додайте {i:potatoes|картоплю}, очищену, помиту й нарізану кубиками, та стебла бадилля і варіть далі.",
       "cuePl": "ziemniaki są miękkie",
       "cueUk": "картопля м'яка"
     },

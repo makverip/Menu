@@ -120,8 +120,8 @@
           "key": "carrot"
         }
       ],
-      "textPl": "Pokrój {i:chicken_thighs|kurczaka} na duże kawałki. Obierz i pokrój {i:potatoes|ziemniaki} w grubą kostkę, {i:onion|cebulę} w półplasterki, a {i:carrot|marchew} w półplasterki.",
-      "textUk": "Наріжте {i:chicken_thighs|курку} великими шматочками. Очистіть і наріжте {i:potatoes|картоплю} крупними кубиками, а {i:onion|цибулю} та {i:carrot|моркву} — півкружальцями."
+      "textPl": "Pokrój {i:chicken_thighs|kurczaka} na duże kawałki. Obierz, umyj i pokrój {i:potatoes|ziemniaki} w grubą kostkę, {i:onion|cebulę} w półplasterki, a {i:carrot|marchew} w półplasterki.",
+      "textUk": "Наріжте {i:chicken_thighs|курку} великими шматочками. Очистіть, помийте й наріжте {i:potatoes|картоплю} крупними кубиками, а {i:onion|цибулю} та {i:carrot|моркву} — півкружальцями."
     },
     {
       "id": "s2",

@@ -125,8 +125,8 @@
           "key": "millet_groats"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój w kostkę, {i:carrot|marchew} w plasterki, a {i:onion|cebulę} w drobną kostkę. {i:millet_groats|Kaszę jaglaną} przepłucz gorącą wodą.",
-      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте кубиками, {i:carrot|моркву} кружальцями, а {i:onion|цибулю} дрібними кубиками. {i:millet_groats|Пшоно} промийте гарячою водою."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w kostkę, {i:carrot|marchew} w plasterki, a {i:onion|cebulę} w drobną kostkę. {i:millet_groats|Kaszę jaglaną} przepłucz gorącą wodą.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками, {i:carrot|моркву} кружальцями, а {i:onion|цибулю} дрібними кубиками. {i:millet_groats|Пшоно} промийте гарячою водою."
     },
     {
       "id": "s2",

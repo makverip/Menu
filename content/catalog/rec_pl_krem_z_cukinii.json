@@ -122,8 +122,8 @@
           "key": "garlic"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki}, {i:onion|cebulę} i {i:garlic|czosnek}. Pokrój {i:zucchini|cukinie} i ziemniaki w grubą kostkę, a cebulę i czosnek posiekaj.",
-      "textUk": "Очистіть {i:potatoes|картоплю}, {i:onion|цибулю} та {i:garlic|часник}. Наріжте {i:zucchini|кабачки} і картоплю крупними кубиками, а цибулю з часником дрібно посічіть."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, {i:onion|cebulę} i {i:garlic|czosnek}. Pokrój {i:zucchini|cukinie} i ziemniaki w grubą kostkę, a cebulę i czosnek posiekaj.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, {i:onion|цибулю} та {i:garlic|часник}. Наріжте {i:zucchini|кабачки} і картоплю крупними кубиками, а цибулю з часником дрібно посічіть."
     },
     {
       "id": "s2",

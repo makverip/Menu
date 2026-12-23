@@ -193,7 +193,8 @@
       "action": "boil",
       "heat": "low",
       "tools": [
-        "saucepan"
+        "pot",
+        "pot"
       ],
       "background": true,
       "after": [
@@ -240,7 +241,7 @@
         "labelUk": "Борошняна заправка"
       },
       "textPl": "W rondelku roztop {i:butter|masło}, wsyp {i:flour|mąkę} i smaż, mieszając, aż zasmażka lekko się zezłoci.",
-      "textUk": "У сотейнику розтопіть {i:butter|масло}, всипте {i:flour|борошно} й підсмажуйте, помішуючи, доки борошняна заправка не стане ледь золотистою.",
+      "textUk": "У малій каструлі розтопіть {i:butter|масло}, всипте {i:flour|борошно} й підсмажуйте, помішуючи, доки борошняна заправка не стане ледь золотистою.",
       "cuePl": "zasmażka jest jasnozłota i pachnie orzechowo",
       "cueUk": "заправка світло-золотиста й пахне горіхами"
     },

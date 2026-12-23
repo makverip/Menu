@@ -136,7 +136,7 @@
         "labelUk": "Яйця"
       },
       "textPl": "W rondelku zalej {i:eggs|jajka} {q:800 ml} wody i ugotuj na twardo.",
-      "textUk": "У сотейнику залийте {i:eggs|яйця} {q:800 ml} води та зваріть круто."
+      "textUk": "У малій каструлі залийте {i:eggs|яйця} {q:800 ml} води та зваріть круто."
     },
     {
       "id": "s3",

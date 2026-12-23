@@ -186,8 +186,8 @@
         "labelPl": "Ziemniaki",
         "labelUk": "Картопля"
       },
-      "textPl": "Obierz {i:potatoes|ziemniaki}, pokrój w kostkę i dodaj do garnka. Gotuj dalej pod przykryciem.",
-      "textUk": "Очистіть {i:potatoes|картоплю}, наріжте кубиками й додайте в каструлю. Варіть далі під кришкою.",
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w kostkę i dodaj do garnka. Gotuj dalej pod przykryciem.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками й додайте в каструлю. Варіть далі під кришкою.",
       "cuePl": "ziemniaki są miękkie",
       "cueUk": "картопля м'яка"
     },

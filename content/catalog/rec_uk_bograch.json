@@ -141,8 +141,8 @@
           "key": "garlic"
         }
       ],
-      "textPl": "Pokrój {i:beef_meat|wołowinę} w grubą kostkę, a {i:onion|cebulę} i {i:garlic|czosnek} posiekaj. Obierz {i:potatoes|ziemniaki} i pokrój w kostkę razem z {i:bell_pepper|papryką} i {i:tomatoes|pomidorami}.",
-      "textUk": "Наріжте {i:beef_meat|яловичину} крупними кубиками, а {i:onion|цибулю} та {i:garlic|часник} посічіть. Очистіть {i:potatoes|картоплю} й наріжте кубиками разом із {i:bell_pepper|солодким перцем} і {i:tomatoes|помідорами}."
+      "textPl": "Pokrój {i:beef_meat|wołowinę} w grubą kostkę, a {i:onion|cebulę} i {i:garlic|czosnek} posiekaj. Obierz i umyj {i:potatoes|ziemniaki}, pokrój w kostkę razem z {i:bell_pepper|papryką} i {i:tomatoes|pomidorami}.",
+      "textUk": "Наріжте {i:beef_meat|яловичину} крупними кубиками, а {i:onion|цибулю} та {i:garlic|часник} посічіть. Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками разом із {i:bell_pepper|солодким перцем} і {i:tomatoes|помідорами}."
     },
     {
       "id": "s2",

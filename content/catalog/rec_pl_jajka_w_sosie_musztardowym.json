@@ -132,8 +132,8 @@
       },
       "cuePl": "ziemniaki są miękkie",
       "cueUk": "картопля м'яка",
-      "textPl": "Obierz {i:potatoes|ziemniaki}, pokrój na kawałki i gotuj w osolonej {i:salt|solą} wodzie do miękkości.",
-      "textUk": "Очистіть {i:potatoes|картоплю}, наріжте шматочками та зваріть у підсоленій {i:salt|сіллю} воді до м'якості."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój na kawałki i gotuj w osolonej {i:salt|solą} wodzie do miękkości.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте шматочками та зваріть у підсоленій {i:salt|сіллю} воді до м'якості."
     },
     {
       "id": "s2",
@@ -154,7 +154,7 @@
         "labelUk": "Яйця круто"
       },
       "textPl": "W osobnym rondelku ugotuj {i:eggs|jajka} na twardo. Zalej zimną wodą, ostudź, obierz i przekrój na połówki.",
-      "textUk": "В окремому сотейнику зваріть {i:eggs|яйця} круто. Залийте холодною водою, остудіть, очистіть від шкаралупи й розріжте навпіл."
+      "textUk": "В окремій малій каструлі зваріть {i:eggs|яйця} круто. Залийте холодною водою, остудіть, очистіть від шкаралупи й розріжте навпіл."
     },
     {
       "id": "s3",
@@ -183,8 +183,8 @@
       },
       "cuePl": "sos jest gładki i zgęstniał",
       "cueUk": "соус гладкий і загус",
-      "textPl": "Roztop {i:butter|masło}, wsyp {i:flour|mąkę} i mieszaj krótko, aby zrobić jasną zasmażkę. Wlewaj {i:milk|mleko} cienkim strumieniem, ciągle mieszając trzepaczką, aż sos zgęstnieje.",
-      "textUk": "Розтопіть {i:butter|масло}, всипте {i:flour|борошно} і коротко перемішайте, щоб вийшла світла борошняна заправка. Вливайте {i:milk|молоко} тонкою цівкою, постійно помішуючи вінчиком, доки соус не загусне."
+      "textPl": "Opłucz i wytrzyj rondelek, roztop w nim {i:butter|masło}, wsyp {i:flour|mąkę} i mieszaj krótko, aby zrobić jasną zasmażkę. Wlewaj {i:milk|mleko} cienkim strumieniem, ciągle mieszając trzepaczką, aż sos zgęstnieje.",
+      "textUk": "Сполосніть і витріть малу каструлю, розтопіть у ній {i:butter|масло}, всипте {i:flour|борошно} і коротко перемішайте, щоб вийшла світла борошняна заправка. Вливайте {i:milk|молоко} тонкою цівкою, постійно помішуючи вінчиком, доки соус не загусне."
     },
     {
       "id": "s4",

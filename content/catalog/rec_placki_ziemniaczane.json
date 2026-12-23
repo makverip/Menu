@@ -78,8 +78,8 @@
           "key": "onion"
         }
       ],
-      "textPl": "Zetrzyj {i:potatoes|ziemniaki} i {i:onion|cebulę} na drobnej tarce.",
-      "textUk": "Натріть {i:potatoes|картоплю} та {i:onion|цибулю} на дрібній тертці."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki} i {i:onion|cebulę}, zetrzyj na drobnej tarce.",
+      "textUk": "Почистіть і помийте {i:potatoes|картоплю} та {i:onion|цибулю}, натріть на дрібній тертці."
     },
     {
       "id": "s2",

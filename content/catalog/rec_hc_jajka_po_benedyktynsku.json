@@ -126,7 +126,7 @@
       "action": "boil",
       "heat": "low",
       "tools": [
-        "saucepan"
+        "pot"
       ],
       "uses": [
         {

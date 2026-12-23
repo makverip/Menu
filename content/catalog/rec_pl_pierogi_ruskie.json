@@ -141,8 +141,8 @@
           "key": "potatoes"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki}, pokrój na kawałki i ugotuj w osolonej wodzie do miękkości.",
-      "textUk": "Очистіть {i:potatoes|картоплю}, наріжте шматками й відваріть у підсоленій воді до м'якості."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój na kawałki i ugotuj w osolonej wodzie do miękkości.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте шматками й відваріть у підсоленій воді до м'якості."
     },
     {
       "id": "s2",

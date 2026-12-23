@@ -110,8 +110,8 @@
           "key": "onion"
         }
       ],
-      "textPl": "Odetnij zdrewniałe końce {i:asparagus_vegetable|szparagów}, a resztę pokrój na kawałki, odkładając kilka główek do dekoracji. Obierz i pokrój w kostkę {i:potatoes|ziemniaki} oraz posiekaj {i:onion|cebulę}.",
-      "textUk": "Відріжте тверді кінчики {i:asparagus_vegetable|спаржі}, а решту наріжте шматочками, відклавши кілька верхівок для подачі. Очистіть і наріжте кубиками {i:potatoes|картоплю}, посічіть {i:onion|цибулю}."
+      "textPl": "Odetnij zdrewniałe końce {i:asparagus_vegetable|szparagów}, a resztę pokrój na kawałki, odkładając kilka główek do dekoracji. Obierz, umyj i pokrój w kostkę {i:potatoes|ziemniaki} oraz posiekaj {i:onion|cebulę}.",
+      "textUk": "Відріжте тверді кінчики {i:asparagus_vegetable|спаржі}, а решту наріжте шматочками, відклавши кілька верхівок для подачі. Очистіть, помийте й наріжте кубиками {i:potatoes|картоплю}, посічіть {i:onion|цибулю}."
     },
     {
       "id": "s2",

@@ -110,7 +110,7 @@
         "labelUk": "Заправка"
       },
       "textPl": "Zetrzyj {i:cheddar|cheddar} na grubych oczkach tarki. W małym rondlu roztop {i:butter|masło}, wsyp {i:flour|mąkę} i mieszaj trzepaczką na małym ogniu bez rumienienia.",
-      "textUk": "Натріть {i:cheddar|чедер} на крупній тертці. У невеликому сотейнику розтопіть {i:butter|масло}, всипте {i:flour|борошно} й помішуйте вінчиком на малому вогні, не підрум'янюючи.",
+      "textUk": "Натріть {i:cheddar|чедер} на крупній тертці. У невеликій каструлі розтопіть {i:butter|масло}, всипте {i:flour|борошно} й помішуйте вінчиком на малому вогні, не підрум'янюючи.",
       "cuePl": "mąka połączyła się z masłem i lekko się pieni",
       "cueUk": "борошно з'єдналося з маслом і злегка піниться"
     },
@@ -137,7 +137,7 @@
         "labelUk": "Сирний соус"
       },
       "textPl": "Wlewaj stopniowo {i:milk|mleko}, ciągle mieszając trzepaczką, aż podstawa sosu lekko zgęstnieje. Zdejmij rondel z ognia, wsyp starty ser oraz {i:paprika_sweet|paprykę} i mieszaj do rozpuszczenia.",
-      "textUk": "Поступово вливайте {i:milk|молоко}, постійно помішуючи вінчиком, доки основа злегка не загусне. Зніміть сотейник з вогню, всипте натертий сир і {i:paprika_sweet|паприку} та перемішуйте до розтоплення.",
+      "textUk": "Поступово вливайте {i:milk|молоко}, постійно помішуючи вінчиком, доки основа злегка не загусне. Зніміть каструлю з вогню, всипте натертий сир і {i:paprika_sweet|паприку} та перемішуйте до розтоплення.",
       "cuePl": "sos jest gładki, lśniący i aksamitny",
       "cueUk": "соус гладкий, блискучий та однорідний"
     },

@@ -180,7 +180,7 @@
         "labelUk": "Мед"
       },
       "textPl": "W rondlu podgrzej {i:honey|miód}, {i:butter|masło}, {i:sugar|cukier}, {i:milk|mleko}, {i:cinnamon|cynamon}, {i:ground_ginger|imbir}, {i:cloves_spice|goździki}, {i:nutmeg|gałkę} i {i:cocoa|kakao}, aż wszystko się połączy. Nie gotuj długo.",
-      "textUk": "У сотейнику прогрійте {i:honey|мед}, {i:butter|масло}, {i:sugar|цукор}, {i:milk|молоко}, {i:cinnamon|корицю}, {i:ground_ginger|імбир}, {i:cloves_spice|гвоздику}, {i:nutmeg|мускатний горіх} та {i:cocoa|какао} до однорідності. Довго не кип'ятіть."
+      "textUk": "У малій каструлі прогрійте {i:honey|мед}, {i:butter|масло}, {i:sugar|цукор}, {i:milk|молоко}, {i:cinnamon|корицю}, {i:ground_ginger|імбир}, {i:cloves_spice|гвоздику}, {i:nutmeg|мускатний горіх} та {i:cocoa|какао} до однорідності. Довго не кип'ятіть."
     },
     {
       "id": "s2",

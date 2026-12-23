@@ -72,8 +72,8 @@
           "part": 0.34
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój je w słupki o grubości około 1 cm.",
-      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте брусочками завтовшки близько 1 см."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój je w słupki o grubości około 1 cm.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте брусочками завтовшки близько 1 см."
     },
     {
       "id": "s2",

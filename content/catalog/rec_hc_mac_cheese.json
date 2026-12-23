@@ -120,8 +120,8 @@
         "labelPl": "Zasmażka",
         "labelUk": "Засмажка"
       },
-      "textPl": "W garnku roztop {i:butter|masło}, wsyp {i:flour|mąkę} i smaż, mieszając.",
-      "textUk": "У каструлі розтопіть {i:butter|вершкове масло}, всипте {i:flour|борошно} і смажте, помішуючи."
+      "textPl": "W rondlu roztop {i:butter|masło}, wsyp {i:flour|mąkę} i smaż, mieszając.",
+      "textUk": "У малій каструлі розтопіть {i:butter|вершкове масло}, всипте {i:flour|борошно} і смажте, помішуючи."
     },
     {
       "id": "s3",

@@ -110,6 +110,7 @@
       "action": "boil",
       "heat": "medium",
       "tools": [
+        "pot",
         "pot"
       ],
       "background": true,
@@ -127,8 +128,8 @@
         "labelPl": "Ziemniaki i marchew",
         "labelUk": "Картопля й морква"
       },
-      "textPl": "W drugim garnku ugotuj {i:potatoes|ziemniaki} i {i:carrot|marchew} w skórkach, zalane {q:2000 ml} wody.",
-      "textUk": "У другій каструлі зваріть {i:potatoes|картоплю} та {i:carrot|моркву} в шкірці, залиті {q:2000 ml} води.",
+      "textPl": "Umyj {i:potatoes|ziemniaki} i {i:carrot|marchew} i ugotuj w drugim garnku, w skórkach, zalane {q:2000 ml} wody.",
+      "textUk": "Помийте {i:potatoes|картоплю} та {i:carrot|моркву} й зваріть у другій каструлі, в шкірці, залиті {q:2000 ml} води.",
       "cuePl": "widelec wchodzi w ziemniaka bez oporu",
       "cueUk": "виделка входить у картоплину без зусиль"
     },
@@ -152,7 +153,7 @@
         "labelUk": "Яйця"
       },
       "textPl": "W rondelku ugotuj {i:eggs|jajka} na twardo.",
-      "textUk": "У сотейнику зваріть {i:eggs|яйця} круто."
+      "textUk": "У малій каструлі зваріть {i:eggs|яйця} круто."
     },
     {
       "id": "s4",
@@ -231,7 +232,7 @@
   "prepAhead": [
     {
       "textPl": "Sałatka potrzebuje kilku godzin w lodówce przed podaniem: zrób ją rano lub dzień wcześniej, a warzywa i jajka możesz ugotować z wyprzedzeniem.",
-      "textUk": "Салату потрібно кілька годин у холодильнику перед подачею: приготуйте її зранку або за день, а овочі й яйця можна зварити заздалегідь.",
+      "textUk": "Салату потрібно кілька годин у холодильнику перед подачею: приготуйте його зранку або за день, а овочі й яйця можна зварити заздалегідь.",
       "minutesBefore": 360
     }
   ],

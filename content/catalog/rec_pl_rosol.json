@@ -236,6 +236,7 @@
       "action": "boil",
       "heat": "high",
       "tools": [
+        "pot",
         "pot"
       ],
       "after": [

@@ -188,8 +188,8 @@
           "key": "potatoes"
         }
       ],
-      "textPl": "Obierz {i:carrot|marchew}, {i:parsley_root|korzeń pietruszki}, {i:celeriac|seler} i {i:potatoes|ziemniaki}. Marchew, pietruszkę i seler pokrój w małą kostkę, a ziemniaki w nieco większą.",
-      "textUk": "Очистіть {i:carrot|моркву}, {i:parsley_root|корінь петрушки}, {i:celeriac|селеру} та {i:potatoes|картоплю}. Моркву, петрушку й селеру наріжте дрібними кубиками, а картоплю трохи крупніше."
+      "textPl": "Obierz i umyj {i:carrot|marchew}, {i:parsley_root|korzeń pietruszki}, {i:celeriac|seler} i {i:potatoes|ziemniaki}. Marchew, pietruszkę i seler pokrój w małą kostkę, a ziemniaki w nieco większą.",
+      "textUk": "Очистіть і помийте {i:carrot|моркву}, {i:parsley_root|корінь петрушки}, {i:celeriac|селеру} та {i:potatoes|картоплю}. Моркву, петрушку й селеру наріжте дрібними кубиками, а картоплю трохи крупніше."
     },
     {
       "id": "s4",

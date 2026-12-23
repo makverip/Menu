@@ -166,8 +166,8 @@
         "labelPl": "Jajka",
         "labelUk": "Яйця"
       },
-      "textPl": "W osobnym garnku ugotuj {i:eggs|jajka} na twardo, ostudź i obierz.",
-      "textUk": "В окремій каструлі зваріть круто {i:eggs|яйця}, охолодіть і очистьте."
+      "textPl": "W osobnym rondelku ugotuj {i:eggs|jajka} na twardo, ostudź i obierz.",
+      "textUk": "В окремій малій каструлі зваріть круто {i:eggs|яйця}, охолодіть і очистьте."
     },
     {
       "id": "s3",

@@ -154,8 +154,8 @@
         "labelPl": "Ziemniaki",
         "labelUk": "Картопля"
       },
-      "textPl": "Pokrój {i:potatoes|ziemniaki} w kostkę, zalej {q:1500 ml} wody, dodaj grzyby z wodą z moczenia, {i:bay_leaf|liść laurowy} i {i:salt|sól} i gotuj do miękkości.",
-      "textUk": "Наріжте {i:potatoes|картоплю} кубиками, залийте {q:1500 ml} води, додайте гриби з водою, в якій вони мокли, {i:bay_leaf|лавровий лист} і {i:salt|сіль} та варіть до м'якості."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w kostkę, zalej {q:1500 ml} wody, dodaj grzyby z wodą z moczenia, {i:bay_leaf|liść laurowy} i {i:salt|sól} i gotuj do miękkości.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками, залийте {q:1500 ml} води, додайте гриби з водою, в якій вони мокли, {i:bay_leaf|лавровий лист} і {i:salt|сіль} та варіть до м'якості."
     },
     {
       "id": "s3",

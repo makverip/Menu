@@ -173,8 +173,8 @@
           "key": "carrot"
         }
       ],
-      "textPl": "Dodaj {i:potatoes|ziemniaki} i {i:carrot|marchew} pokrojone w drobną kostkę (1 cm).",
-      "textUk": "Додайте {i:potatoes|картоплю} та {i:carrot|моркву}, нарізані дрібними кубиками (1 см)."
+      "textPl": "Dodaj obrane, umyte i pokrojone w drobną kostkę (1 cm) {i:potatoes|ziemniaki} i {i:carrot|marchew}.",
+      "textUk": "Додайте почищені, помиті й нарізані дрібними кубиками (1 см) {i:potatoes|картоплю} та {i:carrot|моркву}."
     },
     {
       "id": "s5",

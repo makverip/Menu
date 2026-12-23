@@ -161,6 +161,17 @@ test('unknown vocabulary values are dropped from the pack output, not the recipe
   assert.equal(out.ingredients[0].section, undefined);
 });
 
+test('a tool named twice stays twice: the step needs a second pot', () => {
+  const r = structuredClone(fixture.cases[0].recipe);
+  r.steps[0].tools = ['pot', 'sieve', 'pot', 'pot', 'pot', 'cauldron'];
+  const errors = [];
+  const warnings = [];
+  const out = validateRecipeV2Full(r, 'r', errors, warnings, vocab);
+  assert.deepEqual(errors, []);
+  assert.deepEqual(out.steps[0].tools, ['pot', 'sieve', 'pot', 'pot'], 'three of one kind at most');
+  assert.match(warnings.join(), /cauldron/);
+});
+
 test('more than 40 steps is an error', () => {
   const r = structuredClone(fixture.cases[0].recipe);
   r.steps = Array.from({ length: 41 }, (_, i) => ({ id: `s${i}`, action: 'mix', textPl: 'Mieszaj.', textUk: 'Мішайте.' }));

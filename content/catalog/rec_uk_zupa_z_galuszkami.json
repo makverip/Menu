@@ -169,8 +169,8 @@
           "key": "carrot"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój w kostkę. {i:onion|Cebulę} pokrój w drobną kostkę, a {i:carrot|marchew} zetrzyj na grubych oczkach.",
-      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте кубиками. {i:onion|Цибулю} наріжте дрібними кубиками, а {i:carrot|моркву} натріть на великій тертці."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w kostkę. {i:onion|Cebulę} pokrój w drobną kostkę, a {i:carrot|marchew} zetrzyj na grubych oczkach.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками. {i:onion|Цибулю} наріжте дрібними кубиками, а {i:carrot|моркву} натріть на великій тертці."
     },
     {
       "id": "s4",

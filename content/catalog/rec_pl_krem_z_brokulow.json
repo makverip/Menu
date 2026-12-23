@@ -130,8 +130,8 @@
           "key": "broccoli"
         }
       ],
-      "textPl": "Obierz {i:onion|cebulę}, {i:garlic|czosnek} i {i:potatoes|ziemniaki}, pokrój je grubo. {i:broccoli|Brokuł} podziel na różyczki, a łodygę obierz i pokrój w kostkę.",
-      "textUk": "Очистіть {i:onion|цибулю}, {i:garlic|часник} та {i:potatoes|картоплю}, грубо наріжте. {i:broccoli|Броколі} розділіть на суцвіття, а стебло очистіть і наріжте кубиками."
+      "textPl": "Obierz i umyj {i:onion|cebulę}, {i:garlic|czosnek} i {i:potatoes|ziemniaki}, pokrój je grubo. {i:broccoli|Brokuł} podziel na różyczki, a łodygę obierz i pokrój w kostkę.",
+      "textUk": "Очистіть і помийте {i:onion|цибулю}, {i:garlic|часник} та {i:potatoes|картоплю}, грубо наріжте. {i:broccoli|Броколі} розділіть на суцвіття, а стебло очистіть і наріжте кубиками."
     },
     {
       "id": "s2",

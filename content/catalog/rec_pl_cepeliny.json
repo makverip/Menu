@@ -109,8 +109,8 @@
         "labelPl": "Ziemniaki",
         "labelUk": "Картопля"
       },
-      "textPl": "Ugotuj około jednej trzeciej {i:potatoes|ziemniaków}, przeciśnij przez praskę i ostudź.",
-      "textUk": "Зваріть близько третини {i:potatoes|картоплі}, пропустіть через прес і остудіть."
+      "textPl": "Obierz i umyj wszystkie ziemniaki. Ugotuj około jednej trzeciej {i:potatoes|ziemniaków}, przeciśnij przez praskę i ostudź.",
+      "textUk": "Очистіть і помийте всю картоплю. Зваріть близько третини {i:potatoes|картоплі}, пропустіть через прес і остудіть."
     },
     {
       "id": "s2",

@@ -87,7 +87,7 @@
         "labelUk": "Молоко"
       },
       "textPl": "Podgrzej w rondelku {i:milk|mleko} na średnim ogniu, aż zacznie parować, ale go nie gotuj.",
-      "textUk": "Підігрійте в ковшику {i:milk|молоко} на середньому вогні, поки не піде пара, але не кип'ятіть.",
+      "textUk": "Підігрійте в малій каструлі {i:milk|молоко} на середньому вогні, поки не піде пара, але не кип'ятіть.",
       "cuePl": "z mleka unosi się para, przy brzegach są drobne bąbelki",
       "cueUk": "з молока йде пара, по краях дрібні бульбашки"
     },

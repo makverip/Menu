@@ -163,8 +163,8 @@
           "key": "potatoes"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój je na mniejsze kawałki, żeby szybciej się ugotowały.",
-      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте шматками, щоб швидше зварилася."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój je na mniejsze kawałki, żeby szybciej się ugotowały.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте шматками, щоб швидше зварилася."
     },
     {
       "id": "s4",

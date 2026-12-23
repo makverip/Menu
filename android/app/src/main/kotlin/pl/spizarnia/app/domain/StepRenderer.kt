@@ -167,6 +167,9 @@ data class OvenHint(val stepIndex: Int, val oven: OvenSetting, val minutesUntil:
 /** "Switch the oven on now": shown on step [stepIndex], with the settings of the first oven step. */
 data class OvenReminder(val stepIndex: Int, val oven: OvenSetting)
 
+/** One kind of kitchen tool and how many a recipe needs at the same time. */
+data class ToolNeed(val id: String, val count: Int)
+
 /** Small pure helpers over a recipe's [StepView]s (plan §B3: parallel work, oven preheating). */
 object CookingFlow {
   /** A step with no timer still takes the cook a moment. */
@@ -238,6 +241,10 @@ object CookingFlow {
     return null
   }
 
-  /** Union of the tools the steps use, in first-use order. */
-  fun tools(steps: List<StepView>): List<String> = steps.flatMap { it.tools }.distinct()
+  /**
+   * The tools the steps use, in first-use order, with how many of each. A step that names a pot
+   * twice needs a second one while the first is busy, so the recipe needs two.
+   */
+  fun tools(steps: List<StepView>): List<ToolNeed> =
+    steps.flatMap { it.tools }.distinct().map { tool -> ToolNeed(tool, steps.maxOf { s -> s.tools.count { it == tool } }) }
 }

@@ -137,8 +137,8 @@
           "key": "potatoes"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój w kostkę o boku około 2 cm.",
-      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте кубиками зі стороною близько 2 см."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w kostkę o boku około 2 cm.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками зі стороною близько 2 см."
     },
     {
       "id": "s2",

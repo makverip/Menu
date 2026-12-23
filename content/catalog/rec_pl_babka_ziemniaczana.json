@@ -148,8 +148,8 @@
           "key": "black_pepper"
         }
       ],
-      "textPl": "Zetrzyj {i:potatoes|ziemniaki} drobno, odlej nadmiar soku, dodaj {i:eggs|jajka}, {i:flour|mąkę}, boczek z cebulą, {i:marjoram|majeranek}, {i:salt|sól} i {i:black_pepper|pieprz}.",
-      "textUk": "Натріть {i:potatoes|картоплю} на дрібній тертці, злийте зайвий сік, додайте {i:eggs|яйця}, {i:flour|борошно}, бекон із цибулею, {i:marjoram|майоран}, {i:salt|сіль} і {i:black_pepper|перець}."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, zetrzyj drobno, odlej nadmiar soku, dodaj {i:eggs|jajka}, {i:flour|mąkę}, boczek z cebulą, {i:marjoram|majeranek}, {i:salt|sól} i {i:black_pepper|pieprz}.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, натріть на дрібній тертці, злийте зайвий сік, додайте {i:eggs|яйця}, {i:flour|борошно}, бекон із цибулею, {i:marjoram|майоран}, {i:salt|сіль} і {i:black_pepper|перець}."
     },
     {
       "id": "s3",

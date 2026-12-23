@@ -175,8 +175,8 @@
           "key": "onion"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój na ćwiartki lub grubsze kawałki, a {i:onion|cebulę} na duże cząstki.",
-      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте четвертинками чи великими шматками, а {i:onion|цибулю} крупними часточками."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój na ćwiartki lub grubsze kawałki, a {i:onion|cebulę} na duże cząstki.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте четвертинками чи великими шматками, а {i:onion|цибулю} крупними часточками."
     },
     {
       "id": "s4",

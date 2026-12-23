@@ -259,7 +259,7 @@
         "labelUk": "Борошняна заправка"
       },
       "textPl": "W czystym rondlu roztop {i:butter|masło}, dodaj {i:flour|mąkę} i smaż, ciągle mieszając, bez przyrumieniania.",
-      "textUk": "У чистому сотейнику розтопіть {i:butter|масло}, додайте {i:flour|борошно} й смажте, постійно помішуючи, не давши підрум'янитися.",
+      "textUk": "У чистій малій каструлі розтопіть {i:butter|масло}, додайте {i:flour|борошно} й смажте, постійно помішуючи, не давши підрум'янитися.",
       "cuePl": "masa jest jasnożółta i lekko się pieni",
       "cueUk": "маса світло-жовта й злегка пориста"
     },
@@ -311,7 +311,7 @@
         }
       ],
       "textPl": "Zdejmij sos z ognia. Wymieszaj {i:sour_cream|śmietanę} z kilkoma łyżkami gorącego sosu, wlej do rondla i dodaj posiekany {i:herbs|koperek}. Dopraw {i:salt|solą} i {i:black_pepper|pieprzem}.",
-      "textUk": "Зніміть соус з вогню. Змішайте {i:sour_cream|сметану} з кількома ложками гарячого соусу, влийте в сотейник і додайте посічений {i:herbs|кріп}. Приправте {i:salt|сіллю} та {i:black_pepper|перцем}."
+      "textUk": "Зніміть соус з вогню. Змішайте {i:sour_cream|сметану} з кількома ложками гарячого соусу, влийте у каструлю і додайте посічений {i:herbs|кріп}. Приправте {i:salt|сіллю} та {i:black_pepper|перцем}."
     },
     {
       "id": "s10",

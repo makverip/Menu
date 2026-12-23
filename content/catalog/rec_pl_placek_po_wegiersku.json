@@ -218,8 +218,8 @@
           "key": "black_pepper"
         }
       ],
-      "textPl": "Zetrzyj {i:potatoes|ziemniaki} na drobnych oczkach, odlej nadmiar soku i wymieszaj z {i:eggs|jajkiem}, {i:flour|mąką}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
-      "textUk": "Натріть {i:potatoes|картоплю} на дрібній тертці, злийте зайвий сік і змішайте з {i:eggs|яйцем}, {i:flour|борошном}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, zetrzyj na drobnych oczkach, odlej nadmiar soku i wymieszaj z {i:eggs|jajkiem}, {i:flour|mąką}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, натріть на дрібній тертці, злийте зайвий сік і змішайте з {i:eggs|яйцем}, {i:flour|борошном}, {i:salt|сіллю} та {i:black_pepper|перцем}."
     },
     {
       "id": "s4",

@@ -108,6 +108,7 @@
       "action": "simmer",
       "heat": "medium",
       "tools": [
+        "saucepan",
         "saucepan"
       ],
       "background": true,
@@ -123,7 +124,7 @@
         "labelUk": "Малиновий соус"
       },
       "textPl": "W drugim rondelku podgrzej {i:frozen_raspberries|maliny} z {q:2 tbsp} wody i gotuj, aż się rozpadną.",
-      "textUk": "В іншій каструльці підігрійте {i:frozen_raspberries|малину} з {q:2 tbsp} води й проваріть, поки ягоди не розпадуться.",
+      "textUk": "В іншій малій каструлі підігрійте {i:frozen_raspberries|малину} з {q:2 tbsp} води й проваріть, поки ягоди не розпадуться.",
       "cuePl": "maliny puściły sok i zrobił się gęsty sos",
       "cueUk": "малина пустила сік, і вийшов густий соус"
     },

@@ -128,6 +128,7 @@
       "heat": "medium",
       "tools": [
         "pan",
+        "pan",
         "saucepan",
         "toaster"
       ],
@@ -156,7 +157,7 @@
         "labelUk": "Додатки"
       },
       "textPl": "Na drugiej patelni z resztą {i:oil|oleju} zrumień połówki {i:mushrooms|pieczarek} i {i:tomatoes|pomidorów}. Podgrzej {i:baked_beans|fasolkę} w rondelku i zrób tosty z {i:bread|chleba}.",
-      "textUk": "На другій сковороді з рештою {i:oil|олії} підрум'яньте половинки {i:mushrooms|печериць} і {i:tomatoes|помідорів}. Розігрійте {i:baked_beans|квасолю} в сотейнику й підсушіть {i:bread|хліб}."
+      "textUk": "На другій сковороді з рештою {i:oil|олії} підрум'яньте половинки {i:mushrooms|печериць} і {i:tomatoes|помідорів}. Розігрійте {i:baked_beans|квасолю} в малій каструлі й підсушіть {i:bread|хліб}."
     },
     {
       "id": "s3",

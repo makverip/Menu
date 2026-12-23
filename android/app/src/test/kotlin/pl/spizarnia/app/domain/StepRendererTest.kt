@@ -93,6 +93,19 @@ class StepRendererTest {
   }
 
   @Test
+  fun `a second pot is counted only when one step needs both`() {
+    fun step(id: String, vararg tools: String) =
+      RecipeStep(id = id, textPl = "Gotuj.", textUk = "Варіть.", tools = tools.toList())
+    fun tools(vararg steps: RecipeStep) =
+      CookingFlow.tools(StepRenderer.render(structured.copy(steps = steps.toList()), 4, AppLanguage.UK))
+    assertEquals(listOf(ToolNeed("pot", 1)), tools(step("s1", "pot"), step("s2", "pot")))
+    assertEquals(
+      listOf(ToolNeed("pot", 2), ToolNeed("sieve", 1), ToolNeed("saucepan", 1)),
+      tools(step("s1", "pot"), step("s2", "pot", "sieve", "pot"), step("s3", "saucepan"))
+    )
+  }
+
+  @Test
   fun `text-only steps get timers and chips without rewriting the text`() {
     val legacy = structured.copy(
       steps = emptyList(),

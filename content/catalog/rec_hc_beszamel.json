@@ -98,7 +98,7 @@
         "labelUk": "Заправка"
       },
       "textPl": "Roztop {i:butter|masło} w rondlu na małym ogniu, wsyp {i:flour|mąkę} i mieszaj ciągle trzepaczką, nie dopuszczając do zrumienienia.",
-      "textUk": "Розтопіть {i:butter|масло} в сотейнику на малому вогні, всипте {i:flour|борошно} й постійно помішуйте вінчиком, не даючи борошняній заправці підрум'янитися.",
+      "textUk": "Розтопіть {i:butter|масло} в малій каструлі на малому вогні, всипте {i:flour|борошно} й постійно помішуйте вінчиком, не даючи борошняній заправці підрум'янитися.",
       "cuePl": "zasmażka jest jasna, gładka i lekko się pieni",
       "cueUk": "борошняна заправка світла, гладка й злегка піниться"
     },
@@ -144,7 +144,7 @@
         }
       ],
       "textPl": "Zdejmij rondel z ognia i dopraw gorący beszamel {i:nutmeg|gałką muszkatołową}, {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
-      "textUk": "Зніміть сотейник з вогню та приправте гарячий бешамель {i:nutmeg|мускатним горіхом}, {i:salt|сіллю} й {i:black_pepper|перцем}."
+      "textUk": "Зніміть каструлю з вогню та приправте гарячий бешамель {i:nutmeg|мускатним горіхом}, {i:salt|сіллю} й {i:black_pepper|перцем}."
     }
   ]
 }

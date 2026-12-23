@@ -151,8 +151,8 @@
           "key": "onion"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój je w ósemki, a {i:onion|cebulę} w grube półplasterki.",
-      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте часточками, а {i:onion|цибулю} — товстими півкільцями."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój je w ósemki, a {i:onion|cebulę} w grube półplasterki.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте часточками, а {i:onion|цибулю} — товстими півкільцями."
     },
     {
       "id": "s3",

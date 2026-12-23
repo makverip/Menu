@@ -484,7 +484,7 @@ private fun PrepPage(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
       ) {
-        for (tool in tools) ToolChip(tool, str)
+        for (tool in tools) ToolChip(tool.id, str, tool.count)
       }
     }
     Spacer(Modifier.height(8.dp))
@@ -723,7 +723,7 @@ private fun StepPage(
         step.oven?.let { oven ->
           MetaPill(icon = CookingIcons.Oven, text = str.ovenBadge(oven.celsius, oven.mode))
         }
-        for (tool in step.tools) ToolChip(tool, str)
+        for (tool in step.tools.distinct()) ToolChip(tool, str)
       }
     }
     if (bakingNote) {
@@ -1500,7 +1500,8 @@ private fun MetaPill(icon: ImageVector, text: String) {
 }
 
 @Composable
-private fun ToolChip(tool: String, str: AppStrings) = MetaPill(CookingIcons.tool(tool), str.toolName(tool))
+private fun ToolChip(tool: String, str: AppStrings, count: Int = 1) =
+  MetaPill(CookingIcons.tool(tool), if (count > 1) "${str.toolName(tool)} ×$count" else str.toolName(tool))
 
 /** Heat, oven or a tool: a fact to read, all three the same size. */
 @Composable

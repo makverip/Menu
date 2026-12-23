@@ -120,8 +120,8 @@
           "key": "rice"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki}, {i:carrot|marchew} i {i:onion|cebulę}. Ziemniaki pokrój w kostkę, cebulę posiekaj, marchew zetrzyj na tarce. Opłucz {i:rice|ryż}.",
-      "textUk": "Очистіть {i:potatoes|картоплю}, {i:carrot|моркву} та {i:onion|цибулю}. Картоплю наріжте кубиками, цибулю посічіть, моркву натріть на тертці. Промийте {i:rice|рис}."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, {i:carrot|marchew} i {i:onion|cebulę}. Ziemniaki pokrój w kostkę, cebulę posiekaj, marchew zetrzyj na tarce. Opłucz {i:rice|ryż}.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, {i:carrot|моркву} та {i:onion|цибулю}. Картоплю наріжте кубиками, цибулю посічіть, моркву натріть на тертці. Промийте {i:rice|рис}."
     },
     {
       "id": "s2",

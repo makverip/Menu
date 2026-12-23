@@ -141,8 +141,8 @@
         "labelPl": "Warzywa",
         "labelUk": "Овочі"
       },
-      "textPl": "Zagotuj {i:chicken_stock|bulion}, dodaj pokrojone w kostkę {i:potatoes|ziemniaki} i {i:carrot|marchew} i gotuj.",
-      "textUk": "Закип'ятіть {i:chicken_stock|бульйон}, додайте нарізані кубиками {i:potatoes|картоплю} та {i:carrot|моркву} й варіть."
+      "textPl": "Zagotuj {i:chicken_stock|bulion}, dodaj obrane, umyte i pokrojone w kostkę {i:potatoes|ziemniaki} i {i:carrot|marchew} i gotuj.",
+      "textUk": "Закип'ятіть {i:chicken_stock|бульйон}, додайте почищені, помиті й нарізані кубиками {i:potatoes|картоплю} та {i:carrot|моркву} й варіть."
     },
     {
       "id": "s3",

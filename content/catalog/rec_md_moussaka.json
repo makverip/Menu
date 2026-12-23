@@ -182,8 +182,8 @@
         "labelPl": "Warzywa",
         "labelUk": "Овочі"
       },
-      "textPl": "Pokrój {i:eggplant_vegetable|bakłażany} i {i:potatoes|ziemniaki} w plastry, skrop {i:oil|oliwą}, oprósz częścią {i:salt|soli} i upiecz do miękkości.",
-      "textUk": "Наріжте {i:eggplant_vegetable|баклажани} та {i:potatoes|картоплю} скибками, збризніть {i:oil|олією}, присипте частиною {i:salt|солі} й запечіть до м'якості."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}. Pokrój je razem z {i:eggplant_vegetable|bakłażanami} w plastry, skrop {i:oil|oliwą}, oprósz częścią {i:salt|soli} i upiecz do miękkości.",
+      "textUk": "Почистіть і помийте {i:potatoes|картоплю}. Наріжте її разом із {i:eggplant_vegetable|баклажанами} скибками, збризніть {i:oil|олією}, присипте частиною {i:salt|солі} й запечіть до м'якості."
     },
     {
       "id": "s2",

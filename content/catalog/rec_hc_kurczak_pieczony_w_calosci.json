@@ -176,8 +176,8 @@
           "key": "salt_potatoes"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki}, pokrój w ćwiartki i wymieszaj z {i:oil|olejem} i {i:salt_potatoes|solą}.",
-      "textUk": "Очистіть {i:potatoes|картоплю}, наріжте четвертинками й змішайте з {i:oil|олією} та {i:salt_potatoes|сіллю}."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w ćwiartki i wymieszaj z {i:oil|olejem} i {i:salt_potatoes|solą}.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте четвертинками й змішайте з {i:oil|олією} та {i:salt_potatoes|сіллю}."
     },
     {
       "id": "s5",

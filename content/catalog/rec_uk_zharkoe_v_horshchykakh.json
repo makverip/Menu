@@ -128,8 +128,8 @@
           "key": "onion"
         }
       ],
-      "textPl": "Pokrój {i:pork_shoulder|łopatkę wieprzową} i obrane {i:potatoes|ziemniaki} w grubą kostkę. {i:onion|Cebulę} posiekaj, {i:carrot|marchew} pokrój w półplasterki, a {i:mushrooms|pieczarki} w plastry.",
-      "textUk": "Наріжте {i:pork_shoulder|свинячу лопатку} та очищену {i:potatoes|картоплю} крупними кубиками. {i:onion|Цибулю} посічіть, {i:carrot|моркву} наріжте півкружальцями, а {i:mushrooms|печериці} — пластинками."
+      "textPl": "Pokrój {i:pork_shoulder|łopatkę wieprzową} i obrane i umyte {i:potatoes|ziemniaki} w grubą kostkę. {i:onion|Cebulę} posiekaj, {i:carrot|marchew} pokrój w półplasterki, a {i:mushrooms|pieczarki} w plastry.",
+      "textUk": "Наріжте {i:pork_shoulder|свинячу лопатку} та очищену й помиту {i:potatoes|картоплю} крупними кубиками. {i:onion|Цибулю} посічіть, {i:carrot|моркву} наріжте півкружальцями, а {i:mushrooms|печериці} — пластинками."
     },
     {
       "id": "s2",

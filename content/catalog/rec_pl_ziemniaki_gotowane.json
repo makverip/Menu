@@ -67,8 +67,8 @@
           "part": 0.34
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój większe bulwy na połówki lub ćwiartki, żeby były podobnej wielkości.",
-      "textUk": "Очистіть {i:potatoes|картоплю} й розріжте більші бульби навпіл або начетверо, щоб вони були однакового розміру."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój większe bulwy na połówki lub ćwiartki, żeby były podobnej wielkości.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, розріжте більші бульби навпіл або начетверо, щоб вони були однакового розміру."
     },
     {
       "id": "s2",

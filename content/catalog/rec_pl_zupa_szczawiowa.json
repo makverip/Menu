@@ -154,8 +154,8 @@
           "key": "potatoes"
         }
       ],
-      "textPl": "Obierz {i:carrot|marchew}, {i:parsley_root|korzeń pietruszki} i {i:potatoes|ziemniaki}. Marchew i pietruszkę pokrój w plasterki, a ziemniaki w kostkę.",
-      "textUk": "Очистіть {i:carrot|моркву}, {i:parsley_root|корінь петрушки} та {i:potatoes|картоплю}. Моркву й петрушку наріжте кружальцями, а картоплю кубиками."
+      "textPl": "Obierz i umyj {i:carrot|marchew}, {i:parsley_root|korzeń pietruszki} i {i:potatoes|ziemniaki}. Marchew i pietruszkę pokrój w plasterki, a ziemniaki w kostkę.",
+      "textUk": "Очистіть і помийте {i:carrot|моркву}, {i:parsley_root|корінь петрушки} та {i:potatoes|картоплю}. Моркву й петрушку наріжте кружальцями, а картоплю кубиками."
     },
     {
       "id": "s2",
@@ -206,8 +206,8 @@
         "labelPl": "Jajka",
         "labelUk": "Яйця"
       },
-      "textPl": "W osobnym garnku ugotuj {i:eggs|jajka} na twardo, a po ugotowaniu zalej je zimną wodą.",
-      "textUk": "В окремій каструлі зваріть {i:eggs|яйця} круто, а потім залийте холодною водою.",
+      "textPl": "W osobnym rondelku ugotuj {i:eggs|jajka} na twardo, a po ugotowaniu zalej je zimną wodą.",
+      "textUk": "В окремій малій каструлі зваріть {i:eggs|яйця} круто, а потім залийте холодною водою.",
       "cuePl": "żółtko jest ścięte",
       "cueUk": "жовток щільний"
     },

@@ -102,7 +102,7 @@
         "labelUk": "Прянощі"
       },
       "textPl": "Zagotuj w rondelku {q:500 ml} wody z {i:cinnamon|cynamonem}, {i:cloves_spice|goździkami} i plasterkami {i:orange|pomarańczy}, potem gotuj pod przykryciem.",
-      "textUk": "Доведіть до кипіння в ковшику {q:500 ml} води з {i:cinnamon|корицею}, {i:cloves_spice|гвоздикою} та скибочками {i:orange|апельсина}, потім варіть під кришкою.",
+      "textUk": "Доведіть до кипіння в малій каструлі {q:500 ml} води з {i:cinnamon|корицею}, {i:cloves_spice|гвоздикою} та скибочками {i:orange|апельсина}, потім варіть під кришкою.",
       "cuePl": "woda pachnie cynamonem i pomarańczą",
       "cueUk": "вода пахне корицею й апельсином"
     },
@@ -127,7 +127,7 @@
         "labelUk": "Чай"
       },
       "textPl": "Zdejmij rondelek z ognia, wrzuć {i:tea|herbatę} i zaparzaj.",
-      "textUk": "Зніміть ковшик з вогню, покладіть {i:tea|чай} і заварюйте.",
+      "textUk": "Зніміть каструлю з вогню, покладіть {i:tea|чай} і заварюйте.",
       "cuePl": "napar jest bursztynowy",
       "cueUk": "настій бурштинового кольору"
     },

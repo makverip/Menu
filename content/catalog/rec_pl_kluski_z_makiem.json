@@ -149,7 +149,7 @@
         "labelUk": "Заварювання маку"
       },
       "textPl": "W tym samym czasie podgrzej w rondlu {i:milk|mleko}, wsyp {i:poppy_seeds|mak mielony} oraz opłukane {i:raisins|rodzynki} i gotuj na małym ogniu, mieszając, aż mak napęcznieje.",
-      "textUk": "Тим часом підігрійте в сотейнику {i:milk|молоко}, всипте {i:poppy_seeds|мелений мак} і промиті {i:raisins|родзинки} та варіть на малому вогні, помішуючи, доки мак не набрякне.",
+      "textUk": "Тим часом підігрійте в малій каструлі {i:milk|молоко}, всипте {i:poppy_seeds|мелений мак} і промиті {i:raisins|родзинки} та варіть на малому вогні, помішуючи, доки мак не набрякне.",
       "cuePl": "mak wchłonął mleko, jest miękki i wilgotny",
       "cueUk": "мак увібрав молоко, став м'яким і соковитим"
     },
@@ -176,6 +176,7 @@
       "action": "mix",
       "tools": [
         "sieve",
+        "saucepan",
         "pot"
       ],
       "after": [
@@ -191,7 +192,7 @@
         }
       ],
       "textPl": "Zdejmij rondel z ognia i wmieszaj do gorącego maku {i:butter|masło}, {i:honey|miód}, skórkę pomarańczową oraz większość orzechów. Odcedź ugotowane kluski i delikatnie wymieszaj z masą makową.",
-      "textUk": "Зніміть сотейник з вогню та вмішайте в гарячий мак {i:butter|вершкове масло}, {i:honey|мед}, апельсинову цедру й більшу частину горіхів. Відцідіть зварену локшину й обережно перемішайте з маковою масою.",
+      "textUk": "Зніміть каструлю з вогню та вмішайте в гарячий мак {i:butter|вершкове масло}, {i:honey|мед}, апельсинову цедру й більшу частину горіхів. Відцідіть зварену локшину й обережно перемішайте з маковою масою.",
       "cuePl": "kluski są równomiernie pokryte błyszczącą masą z makiem i bakaliami",
       "cueUk": "локшина рівномірно вкрита блискучою масою з маком і сухофруктами"
     },

@@ -105,7 +105,7 @@
         }
       ],
       "textPl": "Podgrzej w rondlu {i:milk|mleko}, wymieszaj w nim trzepaczką {i:cocoa|kakao}, {i:sugar|cukier} i {i:salt|sól} tak, aby nie było grudek, i doprowadź do wrzenia.",
-      "textUk": "Підігрійте в сотейнику {i:milk|молоко}, розмішайте в ньому вінчиком {i:cocoa|какао}, {i:sugar|цукор} та {i:salt|сіль} без грудочок і доведіть до кипіння."
+      "textUk": "Підігрійте в малій каструлі {i:milk|молоко}, розмішайте в ньому вінчиком {i:cocoa|какао}, {i:sugar|цукор} та {i:salt|сіль} без грудочок і доведіть до кипіння."
     },
     {
       "id": "s2",

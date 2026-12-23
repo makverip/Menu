@@ -101,8 +101,8 @@
         "labelPl": "Warzywa",
         "labelUk": "Овочі"
       },
-      "textPl": "Ugotuj {i:potatoes|ziemniaki} i {i:carrot|marchew} w mundurkach.",
-      "textUk": "Відваріть {i:potatoes|картоплю} й {i:carrot|моркву} в шкірці.",
+      "textPl": "Umyj {i:potatoes|ziemniaki} i {i:carrot|marchew}, ugotuj w mundurkach.",
+      "textUk": "Помийте {i:potatoes|картоплю} й {i:carrot|моркву}, відваріть у шкірці.",
       "cuePl": "ziemniaki są miękkie po nakłuciu widelcem",
       "cueUk": "картопля м'яка, коли проколоти виделкою"
     },
@@ -127,8 +127,8 @@
         "labelPl": "Jajka",
         "labelUk": "Яйця"
       },
-      "textPl": "W osobnym garnku ugotuj {i:eggs|jajka} na twardo.",
-      "textUk": "В окремій каструлі зваріть {i:eggs|яйця} круто."
+      "textPl": "W osobnym rondelku ugotuj {i:eggs|jajka} na twardo.",
+      "textUk": "В окремій малій каструлі зваріть {i:eggs|яйця} круто."
     },
     {
       "id": "s3",

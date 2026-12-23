@@ -201,7 +201,8 @@
       "tools": [
         "sieve",
         "pot",
-        "cutting_board"
+        "cutting_board",
+        "pot"
       ],
       "after": [
         "s1"
@@ -249,7 +250,8 @@
       "heat": "high",
       "tools": [
         "pot",
-        "sieve"
+        "sieve",
+        "pot"
       ],
       "uses": [
         {

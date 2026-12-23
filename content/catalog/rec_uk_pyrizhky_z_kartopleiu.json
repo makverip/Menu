@@ -239,8 +239,8 @@
         "labelPl": "Ziemniaki",
         "labelUk": "Картопля"
       },
-      "textPl": "Obierz {i:potatoes|ziemniaki}, pokrój na kawałki, zalej {q:1500 ml} wody i gotuj do miękkości.",
-      "textUk": "Очистіть {i:potatoes|картоплю}, наріжте шматками, залийте {q:1500 ml} води й варіть до м'якості.",
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój na kawałki, zalej {q:1500 ml} wody i gotuj do miękkości.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте шматками, залийте {q:1500 ml} води й варіть до м'якості.",
       "cuePl": "nóż łatwo wchodzi w ziemniaki",
       "cueUk": "ніж легко входить у картоплю"
     },

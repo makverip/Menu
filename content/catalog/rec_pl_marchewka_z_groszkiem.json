@@ -151,7 +151,7 @@
         "labelUk": "Заправка"
       },
       "textPl": "W małym rondelku rozpuść {i:butter|masło}, dodaj {i:flour|mąkę} i smaż, mieszając, aż powstanie jasna zasmażka.",
-      "textUk": "У малому ковші розтопіть {i:butter|масло}, додайте {i:flour|борошно} й смажте, помішуючи, доки не вийде світла борошняна заправка.",
+      "textUk": "У малій каструлі розтопіть {i:butter|масло}, додайте {i:flour|борошно} й смажте, помішуючи, доки не вийде світла борошняна заправка.",
       "cuePl": "zasmażka jest jasna i lekko pachnie",
       "cueUk": "заправка світла й ледь пахне горіхами"
     },

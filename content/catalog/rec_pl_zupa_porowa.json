@@ -126,8 +126,8 @@
           "key": "carrot"
         }
       ],
-      "textPl": "Przekrój {i:leek_vegetable|pory} wzdłuż, wypłucz piasek spomiędzy warstw i pokrój białą i jasnozieloną część w półplasterki. Obierz {i:potatoes|ziemniaki} i {i:carrot|marchew}, pokrój w kostkę.",
-      "textUk": "Розріжте {i:leek_vegetable|порей} уздовж, вимийте пісок між шарами й наріжте білу та світло-зелену частину півкільцями. Очистіть {i:potatoes|картоплю} й {i:carrot|моркву}, наріжте кубиками."
+      "textPl": "Przekrój {i:leek_vegetable|pory} wzdłuż, wypłucz piasek spomiędzy warstw i pokrój białą i jasnozieloną część w półplasterki. Obierz i umyj {i:potatoes|ziemniaki} i {i:carrot|marchew}, pokrój w kostkę.",
+      "textUk": "Розріжте {i:leek_vegetable|порей} уздовж, вимийте пісок між шарами й наріжте білу та світло-зелену частину півкільцями. Очистіть і помийте {i:potatoes|картоплю} й {i:carrot|моркву}, наріжте кубиками."
     },
     {
       "id": "s2",

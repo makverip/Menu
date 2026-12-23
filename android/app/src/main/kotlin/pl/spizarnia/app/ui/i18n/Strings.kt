@@ -994,7 +994,7 @@ object UkStrings : AppStrings {
   override fun toolName(id: String) = when (id) {
     "pan" -> "сковорідка"
     "pot" -> "каструля"
-    "saucepan" -> "сотейник"
+    "saucepan" -> "мала каструля"
     "wok" -> "вок"
     "grill_pan" -> "сковорідка-гриль"
     "oven" -> "духовка"

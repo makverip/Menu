@@ -131,8 +131,8 @@
         "labelPl": "Ryż",
         "labelUk": "Рис"
       },
-      "textPl": "W tym samym rondlu zeszklij drobno posiekaną {i:onion|cebulę} i {i:garlic|czosnek} na {i:oil|oleju}, wsyp suchy {i:rice|ryż} i praż.",
-      "textUk": "У тому ж сотейнику пасеруйте дрібно нарізану {i:onion|цибулю} і {i:garlic|часник} на {i:oil|олії}, всипте сухий {i:rice|рис} і прогрівайте.",
+      "textPl": "W szerokim garnku zeszklij drobno posiekaną {i:onion|cebulę} i {i:garlic|czosnek} na {i:oil|oleju}, wsyp suchy {i:rice|ryż} i praż.",
+      "textUk": "У широкій каструлі пасеруйте дрібно нарізану {i:onion|цибулю} і {i:garlic|часник} на {i:oil|олії}, всипте сухий {i:rice|рис} і прогрівайте.",
       "cuePl": "ziarna są szkliste",
       "cueUk": "зерна напівпрозорі"
     },

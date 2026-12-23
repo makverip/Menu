@@ -113,7 +113,7 @@
       "action": "blanch",
       "heat": "high",
       "tools": [
-        "pot"
+        "saucepan"
       ],
       "after": [
         "s1"
@@ -128,8 +128,8 @@
         "labelPl": "Brokuł",
         "labelUk": "Броколі"
       },
-      "textPl": "Podziel {i:broccoli|brokuł} na małe różyczki, zblanszuj we wrzątku i odcedź.",
-      "textUk": "Розберіть {i:broccoli|броколі} на невеликі суцвіття, бланшуйте в окропі й відцідіть."
+      "textPl": "Podziel {i:broccoli|brokuł} na małe różyczki, zblanszuj w rondlu we wrzątku i odcedź.",
+      "textUk": "Розберіть {i:broccoli|броколі} на невеликі суцвіття, бланшуйте в малій каструлі в окропі й відцідіть."
     },
     {
       "id": "s4",

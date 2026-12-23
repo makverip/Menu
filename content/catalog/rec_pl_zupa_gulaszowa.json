@@ -258,8 +258,8 @@
           "key": "bell_pepper"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki} i {i:carrot|marchew}, z {i:bell_pepper|papryki} usuń gniazda nasienne. Pokrój wszystko w kostkę.",
-      "textUk": "Очистіть {i:potatoes|картоплю} та {i:carrot|моркву}, з {i:bell_pepper|перцю} видаліть насіння. Наріжте все кубиками."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki} i {i:carrot|marchew}, z {i:bell_pepper|papryki} usuń gniazda nasienne. Pokrój wszystko w kostkę.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю} та {i:carrot|моркву}, з {i:bell_pepper|перцю} видаліть насіння. Наріжте все кубиками."
     },
     {
       "id": "s6",

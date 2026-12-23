@@ -83,8 +83,8 @@
           "key": "potatoes"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój na równe kawałki.",
-      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте рівними шматками."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój na równe kawałki.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте рівними шматками."
     },
     {
       "id": "s2",

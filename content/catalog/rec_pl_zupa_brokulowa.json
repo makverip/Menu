@@ -127,8 +127,8 @@
           "key": "potatoes"
         }
       ],
-      "textPl": "Obierz {i:onion|cebulę}, {i:garlic|czosnek}, {i:carrot|marchew} i {i:potatoes|ziemniaki}. Cebulę i czosnek posiekaj, marchew pokrój w plasterki, a ziemniaki w kostkę.",
-      "textUk": "Очистіть {i:onion|цибулю}, {i:garlic|часник}, {i:carrot|моркву} та {i:potatoes|картоплю}. Цибулю й часник дрібно наріжте, моркву наріжте кружальцями, а картоплю кубиками."
+      "textPl": "Obierz i umyj {i:onion|cebulę}, {i:garlic|czosnek}, {i:carrot|marchew} i {i:potatoes|ziemniaki}. Cebulę i czosnek posiekaj, marchew pokrój w plasterki, a ziemniaki w kostkę.",
+      "textUk": "Очистіть і помийте {i:onion|цибулю}, {i:garlic|часник}, {i:carrot|моркву} та {i:potatoes|картоплю}. Цибулю й часник дрібно наріжте, моркву наріжте кружальцями, а картоплю кубиками."
     },
     {
       "id": "s2",

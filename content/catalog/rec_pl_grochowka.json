@@ -217,8 +217,8 @@
           "key": "sausage"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój w kostkę, {i:carrot|marchew} pokrój w półplasterki, a {i:onion|cebulę} w drobną kostkę. {i:sausage|Kiełbasę} pokrój w kostkę.",
-      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте кубиками, {i:carrot|моркву} наріжте півкружальцями, а {i:onion|цибулю} дрібними кубиками. {i:sausage|Ковбасу} наріжте кубиками."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w kostkę, {i:carrot|marchew} pokrój w półplasterki, a {i:onion|cebulę} w drobną kostkę. {i:sausage|Kiełbasę} pokrój w kostkę.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками, {i:carrot|моркву} наріжте півкружальцями, а {i:onion|цибулю} дрібними кубиками. {i:sausage|Ковбасу} наріжте кубиками."
     },
     {
       "id": "s5",

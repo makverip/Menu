@@ -172,8 +172,8 @@
           "key": "onion"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki}, {i:carrot|marchew} i {i:onion|cebulę}. Ziemniaki pokrój w kostkę, marchew zetrzyj na tarce o grubych oczkach, a cebulę posiekaj.",
-      "textUk": "Очистіть {i:potatoes|картоплю}, {i:carrot|моркву} та {i:onion|цибулю}. Картоплю наріжте кубиками, моркву натріть на крупній тертці, а цибулю дрібно поріжте."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, {i:carrot|marchew} i {i:onion|cebulę}. Ziemniaki pokrój w kostkę, marchew zetrzyj na tarce o grubych oczkach, a cebulę posiekaj.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, {i:carrot|моркву} та {i:onion|цибулю}. Картоплю наріжте кубиками, моркву натріть на крупній тертці, а цибулю дрібно поріжте."
     },
     {
       "id": "s4",
@@ -217,8 +217,8 @@
         "labelPl": "Jajka",
         "labelUk": "Яйця"
       },
-      "textPl": "W osobnym garnku ugotuj {i:eggs|jajka} na twardo, a po ugotowaniu zalej je zimną wodą.",
-      "textUk": "В окремій каструлі зваріть {i:eggs|яйця} круто, а потім залийте холодною водою.",
+      "textPl": "W osobnym rondelku ugotuj {i:eggs|jajka} na twardo, a po ugotowaniu zalej je zimną wodą.",
+      "textUk": "В окремій малій каструлі зваріть {i:eggs|яйця} круто, а потім залийте холодною водою.",
       "cuePl": "żółtko jest ścięte",
       "cueUk": "жовток щільний"
     },

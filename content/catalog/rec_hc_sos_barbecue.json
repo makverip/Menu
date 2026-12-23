@@ -114,7 +114,7 @@
         }
       ],
       "textPl": "Do rondelka włóż {i:ketchup|ketchup}, {i:brown_sugar|cukier}, {i:honey|miód}, {i:apple_cider_vinegar|ocet}, {i:worcestershire_sauce|sos Worcestershire}, {i:mustard|musztardę}, {i:paprika_smoked|paprykę} i przeciśnięty {i:garlic|czosnek}, a potem wlej {q:100 ml} wody.",
-      "textUk": "У сотейник покладіть {i:ketchup|кетчуп}, {i:brown_sugar|цукор}, {i:honey|мед}, {i:apple_cider_vinegar|оцет}, {i:worcestershire_sauce|вустерський соус}, {i:mustard|гірчицю}, {i:paprika_smoked|паприку} й пропущений через прес {i:garlic|часник}, потім влийте {q:100 ml} води."
+      "textUk": "У малу каструлю покладіть {i:ketchup|кетчуп}, {i:brown_sugar|цукор}, {i:honey|мед}, {i:apple_cider_vinegar|оцет}, {i:worcestershire_sauce|вустерський соус}, {i:mustard|гірчицю}, {i:paprika_smoked|паприку} й пропущений через прес {i:garlic|часник}, потім влийте {q:100 ml} води."
     },
     {
       "id": "s2",

@@ -114,8 +114,8 @@
         "labelPl": "Ziemniaki",
         "labelUk": "Картопля"
       },
-      "textPl": "Ugotuj jedną trzecią {i:potatoes|ziemniaków} w osolonej wodzie, odcedź i przeciśnij przez praskę. Wystudź.",
-      "textUk": "Зваріть третину {i:potatoes|картоплі} в підсоленій воді, відцідіть і пропустіть через прес. Остудіть."
+      "textPl": "Obierz i umyj wszystkie ziemniaki. Ugotuj jedną trzecią {i:potatoes|ziemniaków} w osolonej wodzie, odcedź i przeciśnij przez praskę. Wystudź.",
+      "textUk": "Очистіть і помийте всю картоплю. Зваріть третину {i:potatoes|картоплі} в підсоленій воді, відцідіть і пропустіть через прес. Остудіть."
     },
     {
       "id": "s2",

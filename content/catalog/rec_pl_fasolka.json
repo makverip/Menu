@@ -95,7 +95,7 @@
         "labelUk": "М'ясо"
       },
       "textPl": "Podsmaż {i:bacon_ham|boczek} i {i:sausage|kiełbasę} w rondlu na średnim ogniu, aż wytopi się tłuszcz.",
-      "textUk": "Обсмажте {i:bacon_ham|бекон} і {i:sausage|ковбасу} у сотейнику на середньому вогні до рум'яності.",
+      "textUk": "Обсмажте {i:bacon_ham|бекон} і {i:sausage|ковбасу} у малій каструлі на середньому вогні до рум'яності.",
       "cuePl": "tłuszcz się wytopił",
       "cueUk": "жир витопився"
     },

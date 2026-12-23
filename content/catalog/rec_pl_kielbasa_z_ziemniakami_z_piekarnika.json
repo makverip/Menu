@@ -118,8 +118,8 @@
           "key": "black_pepper"
         }
       ],
-      "textPl": "Pokrój {i:potatoes|ziemniaki} w ćwiartki, osusz i wymieszaj na blasze z {i:oil|olejem}, {i:paprika_sweet|papryką}, {i:salt|solą} i {i:black_pepper|pieprzem}. Włącz piekarnik.",
-      "textUk": "Наріжте {i:potatoes|картоплю} часточками, обсушіть і перемішайте на деку з {i:oil|олією}, {i:paprika_sweet|паприкою}, {i:salt|сіллю} та {i:black_pepper|перцем}. Увімкніть духовку."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w ćwiartki, osusz i wymieszaj na blasze z {i:oil|olejem}, {i:paprika_sweet|papryką}, {i:salt|solą} i {i:black_pepper|pieprzem}. Włącz piekarnik.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте часточками, обсушіть і перемішайте на деку з {i:oil|олією}, {i:paprika_sweet|паприкою}, {i:salt|сіллю} та {i:black_pepper|перцем}. Увімкніть духовку."
     },
     {
       "id": "s2",

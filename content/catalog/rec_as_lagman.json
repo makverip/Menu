@@ -252,14 +252,15 @@
         "labelPl": "Zupa",
         "labelUk": "Суп"
       },
-      "textPl": "Dorzuć pokrojone w kostkę {i:potatoes|ziemniaki} i paski {i:bell_pepper|papryki}, gotuj, aż ziemniaki będą miękkie, i dopraw {i:black_pepper|pieprzem}.",
-      "textUk": "Додайте нарізану кубиками {i:potatoes|картоплю} та смужки {i:bell_pepper|перцю}, варіть, доки картопля не стане м'якою, і приправте {i:black_pepper|перцем}."
+      "textPl": "Dorzuć obrane, umyte i pokrojone w kostkę {i:potatoes|ziemniaki} i paski {i:bell_pepper|papryki}, gotuj, aż ziemniaki będą miękkie, i dopraw {i:black_pepper|pieprzem}.",
+      "textUk": "Додайте почищену, помиту й нарізану кубиками {i:potatoes|картоплю} та смужки {i:bell_pepper|перцю}, варіть, доки картопля не стане м'якою, і приправте {i:black_pepper|перцем}."
     },
     {
       "id": "s5",
       "action": "boil",
       "heat": "high",
       "tools": [
+        "pot",
         "pot"
       ],
       "uses": [
@@ -273,8 +274,8 @@
         "labelPl": "Makaron",
         "labelUk": "Локшина"
       },
-      "textPl": "Ugotuj {i:pasta|makaron} osobno w osolonej wodzie, odcedź i nałóż do misek.",
-      "textUk": "Окремо зваріть {i:pasta|локшину} в підсоленій воді, відцідіть і розкладіть у миски."
+      "textPl": "Ugotuj {i:pasta|makaron} w osobnym garnku, w osolonej wodzie, odcedź i nałóż do misek.",
+      "textUk": "В окремій каструлі зваріть {i:pasta|локшину} в підсоленій воді, відцідіть і розкладіть у миски."
     },
     {
       "id": "s6",

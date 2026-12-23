@@ -144,8 +144,8 @@
           "key": "potatoes"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki} i pokrój na podobne kawałki.",
-      "textUk": "Очистіть {i:potatoes|картоплю} й наріжте однаковими шматками."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój na podobne kawałki.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте однаковими шматками."
     },
     {
       "id": "s2",

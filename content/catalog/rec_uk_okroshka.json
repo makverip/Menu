@@ -108,7 +108,8 @@
       "action": "boil",
       "heat": "medium",
       "tools": [
-        "pot"
+        "pot",
+        "saucepan"
       ],
       "uses": [
         {
@@ -124,8 +125,8 @@
         "labelPl": "Ziemniaki",
         "labelUk": "Картопля"
       },
-      "textPl": "Ugotuj {i:potatoes|ziemniaki} w mundurkach do miękkości, a osobno ugotuj {i:eggs|jajka} na twardo. Ostudź oba składniki i obierz.",
-      "textUk": "Зваріть {i:potatoes|картоплю} в мундирі до м'якості, а окремо зваріть {i:eggs|яйця} круто. Остудіть обидва інгредієнти й очистіть.",
+      "textPl": "Umyj {i:potatoes|ziemniaki} i ugotuj w mundurkach do miękkości, a w rondelku ugotuj {i:eggs|jajka} na twardo. Ostudź oba składniki i obierz.",
+      "textUk": "Помийте {i:potatoes|картоплю} й зваріть у мундирі до м'якості, а в малій каструлі зваріть {i:eggs|яйця} круто. Остудіть обидва інгредієнти й очистіть.",
       "cuePl": "ziemniaki są miękkie, a jajka ostudzone",
       "cueUk": "картопля м'яка, а яйця охолоджені"
     },

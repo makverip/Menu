@@ -165,7 +165,7 @@
         "labelUk": "Варіння маринаду"
       },
       "textPl": "Zagotuj w rondlu {q:500 ml} wody z {i:salt|solą}, {i:sugar|cukrem}, {i:oil|olejem}, {i:bay_leaf|liśćmi laurowymi} i {i:black_pepper|ziarnami pieprzu}, aż kryształki się rozpuszczą. Zdejmij z ognia, wlej {i:apple_cider_vinegar|ocet jabłkowy} i zalej kapustę gorącą marynatą.",
-      "textUk": "Доведіть до кипіння в сотейнику {q:500 ml} води із {i:salt|сіллю}, {i:sugar|цукром}, {i:oil|олією}, {i:bay_leaf|лавровим листом} і {i:black_pepper|перцем горошком} до розчинення кристалів. Зніміть з вогню, влийте {i:apple_cider_vinegar|яблучний оцет} і залийте капусту гарячим маринадом."
+      "textUk": "Доведіть до кипіння в малій каструлі {q:500 ml} води із {i:salt|сіллю}, {i:sugar|цукром}, {i:oil|олією}, {i:bay_leaf|лавровим листом} і {i:black_pepper|перцем горошком} до розчинення кристалів. Зніміть з вогню, влийте {i:apple_cider_vinegar|яблучний оцет} і залийте капусту гарячим маринадом."
     },
     {
       "id": "s3",

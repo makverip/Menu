@@ -88,7 +88,7 @@
         }
       ],
       "textPl": "Zagotuj w rondlu {i:milk|mleko} z {i:sugar|cukrem} i {i:salt|solą}, zmniejsz ogień i wsypuj cienkim strumieniem {i:cornmeal|kaszę kukurydzianą}, cały czas mieszając trzepaczką.",
-      "textUk": "Доведіть до кипіння в сотейнику {i:milk|молоко} з {i:sugar|цукром} та {i:salt|сіллю}, зменште вогонь і всипайте тонкою цівкою {i:cornmeal|кукурудзяну крупу}, постійно помішуючи вінчиком."
+      "textUk": "Доведіть до кипіння в малій каструлі {i:milk|молоко} з {i:sugar|цукром} та {i:salt|сіллю}, зменште вогонь і всипайте тонкою цівкою {i:cornmeal|кукурудзяну крупу}, постійно помішуючи вінчиком."
     },
     {
       "id": "s2",

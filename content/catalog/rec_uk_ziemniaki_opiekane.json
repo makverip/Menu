@@ -82,8 +82,8 @@
           "key": "potatoes"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki}, pokrój w plasterki grubości około 5 mm i osusz ręcznikiem papierowym.",
-      "textUk": "Очистіть {i:potatoes|картоплю}, наріжте кружальцями завтовшки близько 5 мм і обсушіть паперовим рушником."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w plasterki grubości około 5 mm i osusz ręcznikiem papierowym.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте кружальцями завтовшки близько 5 мм і обсушіть паперовим рушником."
     },
     {
       "id": "s2",

@@ -159,7 +159,7 @@
         "labelUk": "Яйця"
       },
       "textPl": "Ugotuj {i:eggs|jajka} na twardo w rondelku, a potem zalej je zimną wodą.",
-      "textUk": "Зваріть {i:eggs|яйця} круто в ковшику, а потім залийте їх холодною водою."
+      "textUk": "Зваріть {i:eggs|яйця} круто в малій каструлі, а потім залийте їх холодною водою."
     },
     {
       "id": "s2",
@@ -211,8 +211,8 @@
           "key": "garlic"
         }
       ],
-      "textPl": "Obierz {i:potatoes|ziemniaki}, {i:carrot|marchew} i {i:parsley_root|pietruszkę}, pokrój w kostkę. {i:garlic|Czosnek} posiekaj.",
-      "textUk": "Очистіть {i:potatoes|картоплю}, {i:carrot|моркву} та {i:parsley_root|корінь петрушки} й наріжте кубиками. {i:garlic|Часник} посічіть."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, {i:carrot|marchew} i {i:parsley_root|pietruszkę}, pokrój w kostkę. {i:garlic|Czosnek} posiekaj.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, {i:carrot|моркву} та {i:parsley_root|корінь петрушки} й наріжте кубиками. {i:garlic|Часник} посічіть."
     },
     {
       "id": "s4",

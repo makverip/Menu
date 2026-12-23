@@ -116,8 +116,8 @@
           "key": "garlic"
         }
       ],
-      "textPl": "Dokładnie opłucz {i:millet_groats|kaszę jaglaną} i przelej wrzątkiem, żeby pozbyć się goryczki. Obierz {i:potatoes|ziemniaki} i pokrój w kostkę. Posiekaj {i:onion|cebulę} i {i:garlic|czosnek}, a {i:salo|słoninę} pokrój w drobną kostkę.",
-      "textUk": "Ретельно промийте {i:millet_groats|пшоно} й обдайте окропом, щоб прибрати гіркоту. Очистіть {i:potatoes|картоплю} й наріжте кубиками. Посічіть {i:onion|цибулю} та {i:garlic|часник}, а {i:salo|сало} наріжте дрібними кубиками."
+      "textPl": "Dokładnie opłucz {i:millet_groats|kaszę jaglaną} i przelej wrzątkiem, żeby pozbyć się goryczki. Obierz i umyj {i:potatoes|ziemniaki}, pokrój w kostkę. Posiekaj {i:onion|cebulę} i {i:garlic|czosnek}, a {i:salo|słoninę} pokrój w drobną kostkę.",
+      "textUk": "Ретельно промийте {i:millet_groats|пшоно} й обдайте окропом, щоб прибрати гіркоту. Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками. Посічіть {i:onion|цибулю} та {i:garlic|часник}, а {i:salo|сало} наріжте дрібними кубиками."
     },
     {
       "id": "s2",

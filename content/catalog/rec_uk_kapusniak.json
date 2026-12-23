@@ -127,8 +127,8 @@
         "labelPl": "Ziemniaki",
         "labelUk": "Картопля"
       },
-      "textPl": "Obierz i pokrój w kostkę {i:potatoes|ziemniaki}, dodaj do garnka i gotuj.",
-      "textUk": "Очистіть і наріжте кубиками {i:potatoes|картоплю}, додайте в каструлю й варіть."
+      "textPl": "Obierz, umyj i pokrój w kostkę {i:potatoes|ziemniaki}, dodaj do garnka i gotuj.",
+      "textUk": "Очистіть, помийте й наріжте кубиками {i:potatoes|картоплю}, додайте в каструлю й варіть."
     },
     {
       "id": "s4",

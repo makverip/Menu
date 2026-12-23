@@ -42,6 +42,15 @@ test('built-in catalog asset: 635 unique recipes and a matching content hash', (
   assert.deepEqual(asset.recipes.map((r) => r.id), order, 'asset keeps the _index.json order');
 });
 
+test('a recipe with potatoes says to wash them', () => {
+  const { recipes } = JSON.parse(readFileSync(join(ROOT, 'android', 'app', 'src', 'main', 'assets', 'recipes', 'catalog.json'), 'utf8'));
+  const says = (steps, wash, potato) => steps.some((t) => t.toLowerCase().split(/(?<=\.)\s/).some((s) => wash.test(s) && potato.test(s)));
+  const silent = recipes.filter((r) => r.ingredients.some((i) => i.ingredientId === 'potatoes')).filter((r) => (
+    !says(r.steps.map((s) => s.textPl), /umy[jt]|myj|opłucz|wyszoruj/, /ziemniak|potatoes|warzywa/)
+    || !says(r.steps.map((s) => s.textUk), /помий|помит|промий|вимий/, /картоп|potatoes|овочі/)));
+  assert.deepEqual(silent.map((r) => r.id), []);
+});
+
 test('bundler orders by _index.json, then by id, and passes unknown fields through', () => {
   const files = {
     'b_recipe.json': recipe('b_recipe', { schema: 2, tags: ['kids'], futureField: { x: 1 } }),

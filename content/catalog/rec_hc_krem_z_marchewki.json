@@ -129,8 +129,8 @@
           "key": "ginger"
         }
       ],
-      "textPl": "Obierz {i:carrot|marchew}, {i:potatoes|ziemniaki}, {i:onion|cebulę}, {i:garlic|czosnek} i {i:ginger|imbir}. Marchew pokrój w plasterki, ziemniaki w kostkę, a resztę drobno posiekaj.",
-      "textUk": "Очистіть {i:carrot|моркву}, {i:potatoes|картоплю}, {i:onion|цибулю}, {i:garlic|часник} та {i:ginger|імбир}. Моркву наріжте кружальцями, картоплю кубиками, а решту дрібно поріжте."
+      "textPl": "Obierz i umyj {i:carrot|marchew}, {i:potatoes|ziemniaki}, {i:onion|cebulę}, {i:garlic|czosnek} i {i:ginger|imbir}. Marchew pokrój w plasterki, ziemniaki w kostkę, a resztę drobno posiekaj.",
+      "textUk": "Очистіть і помийте {i:carrot|моркву}, {i:potatoes|картоплю}, {i:onion|цибулю}, {i:garlic|часник} та {i:ginger|імбир}. Моркву наріжте кружальцями, картоплю кубиками, а решту дрібно поріжте."
     },
     {
       "id": "s2",

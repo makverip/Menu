@@ -113,7 +113,7 @@
         "s2"
       ],
       "tools": [
-        "pan"
+        "saucepan"
       ],
       "heat": "medium",
       "timer": {
@@ -133,7 +133,7 @@
         }
       ],
       "textPl": "Roztop {i:butter|masło} w małym rondelku, wsyp {i:breadcrumbs|bułkę tartą} i zrumień, mieszając. Polej szparagi i od razu podawaj.",
-      "textUk": "Розтопіть {i:butter|масло} в невеликому ковшику, всипте {i:breadcrumbs|панірувальні сухарі} й підрум'яньте, помішуючи. Полийте спаржу й одразу подавайте."
+      "textUk": "Розтопіть {i:butter|масло} в невеликій каструлі, всипте {i:breadcrumbs|панірувальні сухарі} й підрум'яньте, помішуючи. Полийте спаржу й одразу подавайте."
     }
   ]
 }

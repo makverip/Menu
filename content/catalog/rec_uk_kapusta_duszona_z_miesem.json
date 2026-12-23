@@ -153,8 +153,8 @@
           "key": "oil"
         }
       ],
-      "textPl": "Rozgrzej {i:oil|olej} w szerokim rondlu i smaż mięso partiami na mocnym ogniu, aż się zrumieni ze wszystkich stron.",
-      "textUk": "Розігрійте {i:oil|олію} в широкому сотейнику й смажте м'ясо порціями на сильному вогні, доки воно не підрум'яниться з усіх боків."
+      "textPl": "Rozgrzej {i:oil|olej} w szerokim garnku i smaż mięso partiami na mocnym ogniu, aż się zrumieni ze wszystkich stron.",
+      "textUk": "Розігрійте {i:oil|олію} в широкій каструлі й смажте м'ясо порціями на сильному вогні, доки воно не підрум'яниться з усіх боків."
     },
     {
       "id": "s4",
