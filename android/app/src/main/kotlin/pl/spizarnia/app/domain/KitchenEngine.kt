@@ -1588,22 +1588,59 @@ object KitchenEngine {
       return MoveCheckedResult(pantry, shopping, 0)
     }
 
-    var nextPantry = pantry
-    for (item in checked) {
-      val incomingPantry = PantryItem(
-        id = "pan-${UUID.randomUUID()}",
-        ingredientId = item.ingredientId,
-        namePl = item.namePl,
-        nameUk = item.nameUk,
-        quantity = if (item.buyPackQty > 0.0) item.buyPackQty else item.neededQty,
-        unitCode = item.buyPackUnitCode,
-        aisleId = item.aisleId,
-        updatedAt = System.currentTimeMillis()
-      )
-      nextPantry = mergeIntoPantry(nextPantry, incomingPantry)
-    }
-
+    val nextPantry = checked.fold(pantry) { acc, item -> mergeIntoPantry(acc, boughtItem(item)) }
     val remaining = shopping.filterNot { it.isChecked }
     return MoveCheckedResult(nextPantry, remaining, checked.size)
+  }
+
+  /** What stands in the pantry once [item] is bought: the pack it comes in, not what a recipe needs. */
+  private fun boughtItem(item: ShoppingItem) = PantryItem(
+    id = "pan-${UUID.randomUUID()}",
+    ingredientId = item.ingredientId,
+    namePl = item.namePl,
+    nameUk = item.nameUk,
+    quantity = if (item.buyPackQty > 0.0) item.buyPackQty else item.neededQty,
+    unitCode = item.buyPackUnitCode,
+    aisleId = item.aisleId,
+    updatedAt = System.currentTimeMillis()
+  )
+
+  /** One product put into the pantry: its row [after], and the same row [before], if there was one. */
+  data class MovedItem(
+    val nextPantry: List<PantryItem>,
+    val before: PantryItem?,
+    val after: PantryItem
+  )
+
+  /** [item] straight from the list to the pantry, ticked or not. */
+  fun moveItemToPantry(pantry: List<PantryItem>, item: ShoppingItem): MovedItem {
+    val next = mergeIntoPantry(pantry, boughtItem(item))
+    val was = pantry.associateBy { it.id }
+    val after = next.firstOrNull { was[it.id] != it } ?: next.last()
+    return MovedItem(next, before = was[after.id], after = after)
+  }
+
+  /**
+   * Takes back what [moveItemToPantry] added. A row nobody touched since returns to what it was; one
+   * that changed meanwhile (cooked from, edited) only loses the amount that had been added.
+   */
+  fun undoMoveToPantry(
+    pantry: List<PantryItem>,
+    moved: MovedItem,
+    now: Long = System.currentTimeMillis()
+  ): List<PantryItem> = pantry.mapNotNull { row ->
+    val before = moved.before
+    when {
+      row.id != moved.after.id -> row
+      row == moved.after -> before?.copy(updatedAt = now)
+      !areUnitsCompatible(row.unit, moved.after.unit) -> row
+      else -> {
+        val added = toBaseUnit(moved.after.quantity, moved.after.unit) -
+          (before?.let { toBaseUnit(it.quantity, it.unit) } ?: 0.0)
+        val left = toBaseUnit(row.quantity, row.unit) - added
+        if (left <= 1e-6) null
+        else row.copy(quantity = roundQty(fromBaseUnit(left, row.unit)), updatedAt = now)
+      }
+    }
   }
 }

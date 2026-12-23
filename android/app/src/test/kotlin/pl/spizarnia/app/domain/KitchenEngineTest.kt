@@ -2,6 +2,7 @@ package pl.spizarnia.app.domain
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import pl.spizarnia.app.data.LiveCatalogSync
@@ -89,6 +90,43 @@ class KitchenEngineTest {
     val butterInPantry = moveRes.nextPantry.firstOrNull { it.ingredientId == "butter" }
     assertNotNull(butterInPantry)
     assertEquals(200.0, butterInPantry?.quantity ?: 0.0, 0.01)
+  }
+
+  private val milkToBuy = ShoppingItem(
+    "s1", "milk", "Mleko", "Молоко", 200.0, "ml", AisleCategory.DAIRY_EGGS.id, buyPackQty = 1.0, buyPackUnitCode = "l"
+  )
+
+  @Test
+  fun `a product swiped to the pantry arrives as the pack it is sold in, and undo takes it away`() {
+    val moved = KitchenEngine.moveItemToPantry(emptyList(), milkToBuy)
+    assertEquals(1, moved.nextPantry.size)
+    assertEquals("milk", moved.after.ingredientId)
+    assertEquals(1.0, moved.after.quantity, 0.001)
+    assertEquals("l", moved.after.unitCode)
+    assertNull(moved.before)
+    assertTrue(KitchenEngine.undoMoveToPantry(moved.nextPantry, moved).isEmpty())
+  }
+
+  @Test
+  fun `undo gives the pantry row back as it was, with its own lying-time clock`() {
+    val old = PantryItem("p1", "milk", "Mleko", "Молоко", 300.0, "ml", AisleCategory.DAIRY_EGGS.id, stockedAt = 1_000L)
+    val eggs = PantryItem("p2", "eggs", "Jajka", "Яйця", 6.0, "pcs", AisleCategory.DAIRY_EGGS.id)
+    val moved = KitchenEngine.moveItemToPantry(listOf(old, eggs), milkToBuy)
+    assertEquals(1300.0, moved.nextPantry.first { it.id == "p1" }.quantity, 0.001)
+    val back = KitchenEngine.undoMoveToPantry(moved.nextPantry, moved, now = 5_000L)
+    assertEquals(listOf(old.copy(updatedAt = 5_000L), eggs), back)
+  }
+
+  @Test
+  fun `undo after some of it was used only takes back what had been added`() {
+    val old = PantryItem("p1", "milk", "Mleko", "Молоко", 300.0, "ml", AisleCategory.DAIRY_EGGS.id)
+    val moved = KitchenEngine.moveItemToPantry(listOf(old), milkToBuy)
+    fun leftAfterUsing(used: Double): Double? {
+      val pantry = moved.nextPantry.map { it.copy(quantity = it.quantity - used) }
+      return KitchenEngine.undoMoveToPantry(pantry, moved).firstOrNull()?.quantity
+    }
+    assertEquals(200.0, leftAfterUsing(100.0) ?: 0.0, 0.001)
+    assertNull("more was used than there had been", leftAfterUsing(500.0))
   }
 
   @Test

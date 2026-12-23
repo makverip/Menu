@@ -146,6 +146,11 @@ interface AppStrings {
   val shareListBtn: String
   fun packsNote(packs: Int, promoLabel: String): String
   fun toastShoppingDeleted(name: String): String
+  /** Under a list row swiped to the left. */
+  val swipeToPantry: String
+  fun toastItemToPantry(name: String): String
+  /** In the sheet of a product already ticked off: takes the tick back. */
+  val backToListBtn: String
   val toastListCleared: String
   val addFromCatalogCta: String
   val pinToStoreLabel: String
@@ -638,6 +643,9 @@ object UkStrings : AppStrings {
   override fun packsNote(packs: Int, promoLabel: String) =
     if (packs > 1) "$packs уп · $promoLabel" else promoLabel
   override fun toastShoppingDeleted(name: String) = "Прибрано зі списку: $name"
+  override val swipeToPantry = "В комору"
+  override fun toastItemToPantry(name: String) = "У коморі: $name"
+  override val backToListBtn = "Повернути до списку"
   override val toastListCleared = "Список очищено"
   override val addFromCatalogCta = "Додати продукти"
   override val pinToStoreLabel = "Магазин"
@@ -1213,6 +1221,9 @@ object PlStrings : AppStrings {
   override fun packsNote(packs: Int, promoLabel: String) =
     if (packs > 1) "$packs op. · $promoLabel" else promoLabel
   override fun toastShoppingDeleted(name: String) = "Usunięto z listy: $name"
+  override val swipeToPantry = "Do spiżarni"
+  override fun toastItemToPantry(name: String) = "W spiżarni: $name"
+  override val backToListBtn = "Przywróć na listę"
   override val toastListCleared = "Lista wyczyszczona"
   override val addFromCatalogCta = "Dodaj produkty"
   override val pinToStoreLabel = "Sklep"

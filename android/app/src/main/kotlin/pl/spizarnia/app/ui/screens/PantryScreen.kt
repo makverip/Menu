@@ -263,7 +263,7 @@ private fun PantryRow(
 ) {
   val fullName = item.displayName(lang)
   val shortName = remember(fullName) { fullName.substringBefore(" · ").trim().ifBlank { fullName } }
-  SwipeToDeleteRow(itemKey = item.id, deleteLabel = stringsFor(lang).deleteBtn, onDelete = onDelete) {
+  SwipeableRow(itemKey = item.id, toRight = deleteSwipe(stringsFor(lang).deleteBtn, onDelete)) {
     Row(
       modifier = Modifier
         .fillMaxWidth()

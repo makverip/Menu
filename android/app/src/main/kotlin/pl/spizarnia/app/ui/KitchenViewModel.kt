@@ -3259,6 +3259,46 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     )
   }
 
+  /** The other swipe: [item] leaves the list for the pantry, one tap away from coming back. */
+  fun moveShoppingItemToPantryWithUndo(item: ShoppingItem) {
+    var moved: KitchenEngine.MovedItem? = null
+    updateState(
+      syncCloud = true,
+      persistBlock = { s ->
+        db.replacePantry(s.pantry)
+        db.replaceShopping(s.shoppingList)
+      }
+    ) { s ->
+      // Gone meanwhile (another phone of the family): nothing to put away twice.
+      moved = if (s.shoppingList.none { it.id == item.id }) null else KitchenEngine.moveItemToPantry(s.pantry, item)
+      moved?.let { m -> s.copy(pantry = m.nextPantry, shoppingList = s.shoppingList.filterNot { it.id == item.id }) } ?: s
+    }
+    val done = moved ?: return
+    val lang = _uiState.value.language
+    val str = stringsFor(lang)
+    _snackbarEvents.tryEmit(
+      SnackbarMessage(
+        text = str.toastItemToPantry(item.displayName(lang)),
+        actionLabel = str.undoBtn,
+        onAction = {
+          updateState(
+            syncCloud = true,
+            persistBlock = { s ->
+              db.replacePantry(s.pantry)
+              db.replaceShopping(s.shoppingList)
+            }
+          ) { s ->
+            if (s.shoppingList.any { it.id == item.id }) s
+            else s.copy(
+              pantry = KitchenEngine.undoMoveToPantry(s.pantry, done),
+              shoppingList = s.shoppingList + item
+            )
+          }
+        }
+      )
+    )
+  }
+
   fun restoreShoppingItem(item: ShoppingItem) {
     updateState(
       syncCloud = true,

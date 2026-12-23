@@ -23,7 +23,10 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.customActions
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextDecoration
@@ -32,6 +35,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import kotlin.math.abs
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 import pl.spizarnia.app.model.AisleCategory
@@ -40,20 +44,29 @@ import pl.spizarnia.app.model.UnitCode
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
 
-/** A list row you swipe to the right to delete. Used by the pantry and the shopping list. */
+/** What the pantry and the shopping list both do on a swipe to the right. */
+fun deleteSwipe(label: String, onDelete: () -> Unit) =
+  SwipeAction(icon = SpizarniaIcons.Trash, label = label, armedColor = StateDanger, onSwiped = onDelete)
+
+/**
+ * A list row with an action under each end: [toRight] runs on a swipe to the right, [toLeft] on one
+ * to the left. Without [toLeft] the row does not move that way. The same two actions are offered to
+ * TalkBack by name.
+ */
 @Composable
-fun SwipeToDeleteRow(
+fun SwipeableRow(
   itemKey: Any,
-  deleteLabel: String,
-  onDelete: () -> Unit,
+  toRight: SwipeAction,
   modifier: Modifier = Modifier,
+  toLeft: SwipeAction? = null,
   minHeight: Dp = 64.dp,
   content: @Composable RowScope.() -> Unit
 ) {
   val density = LocalDensity.current
   val haptics = LocalHapticFeedback.current
   val scope = rememberCoroutineScope()
-  val currentOnDelete by rememberUpdatedState(onDelete)
+  val currentToRight by rememberUpdatedState(toRight)
+  val currentToLeft by rememberUpdatedState(toLeft)
 
   val dismissThresholdPx = with(density) { 104.dp.toPx() }
   val offsetX = remember { Animatable(0f) }
@@ -64,13 +77,25 @@ fun SwipeToDeleteRow(
     modifier = modifier
       .fillMaxWidth()
       .onSizeChanged { rowWidthPx = it.width.toFloat() }
+      .semantics {
+        customActions = listOfNotNull(toRight, toLeft).map { action ->
+          CustomAccessibilityAction(action.label) {
+            action.onSwiped()
+            true
+          }
+        }
+      }
   ) {
-    SwipeDeleteReveal(
-      revealedPx = offsetX.value,
-      progress = (offsetX.value / dismissThresholdPx).coerceIn(0f, 1f),
-      label = deleteLabel,
-      modifier = Modifier.matchParentSize()
-    )
+    val revealed = if (offsetX.value < 0f) toLeft else toRight
+    if (revealed != null) {
+      SwipeReveal(
+        action = revealed,
+        revealedPx = abs(offsetX.value),
+        progress = (abs(offsetX.value) / dismissThresholdPx).coerceIn(0f, 1f),
+        atEnd = offsetX.value < 0f,
+        modifier = Modifier.matchParentSize()
+      )
+    }
     Row(
       modifier = Modifier
         .fillMaxWidth()
@@ -87,8 +112,9 @@ fun SwipeToDeleteRow(
             onHorizontalDrag = { change, dragAmount ->
               change.consume()
               velocityTracker.addPosition(change.uptimeMillis, change.position)
-              val next = (offsetX.value + dragAmount).coerceAtLeast(0f)
-              val nowCrossed = next >= dismissThresholdPx
+              val dragged = offsetX.value + dragAmount
+              val next = if (currentToLeft == null) dragged.coerceAtLeast(0f) else dragged
+              val nowCrossed = abs(next) >= dismissThresholdPx
               if (nowCrossed != crossedThreshold) {
                 crossedThreshold = nowCrossed
                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
@@ -100,15 +126,18 @@ fun SwipeToDeleteRow(
               scope.launch { offsetX.animateTo(0f, spring(stiffness = Spring.StiffnessMediumLow)) }
             },
             onDragEnd = {
-              val velocityX = velocityTracker.calculateVelocity().x
+              // The same rule for both ways: far enough, or a quick flick in the same direction.
+              val side = if (offsetX.value < 0f) -1f else 1f
+              val pulled = abs(offsetX.value)
+              val velocity = velocityTracker.calculateVelocity().x * side
               val minFlingOffsetPx = dismissThresholdPx * 0.42f
-              val shouldDelete = offsetX.value >= dismissThresholdPx ||
-                (velocityX > 1100f && offsetX.value >= minFlingOffsetPx)
-              if (shouldDelete) {
+              val action = if (side < 0f) currentToLeft else currentToRight
+              val isSwiped = pulled >= dismissThresholdPx || (velocity > 1100f && pulled >= minFlingOffsetPx)
+              if (isSwiped && action != null) {
                 val targetOut = if (rowWidthPx > 0f) rowWidthPx else dismissThresholdPx * 3f
                 scope.launch {
-                  offsetX.animateTo(targetOut, tween(durationMillis = 165))
-                  currentOnDelete()
+                  offsetX.animateTo(targetOut * side, tween(durationMillis = 165))
+                  action.onSwiped()
                 }
               } else {
                 crossedThreshold = false

@@ -234,10 +234,10 @@ fun ShoppingScreen(
                     item = item,
                     state = state,
                     lang = lang,
-                    onToggleChecked = { vm.toggleShoppingItemChecked(item.id) },
                     onOpen = { editingItem = item },
                     onNudge = { requiredPacks -> vm.applyMultiBuyNudge(item.id, requiredPacks) },
-                    onDelete = { vm.deleteShoppingItemWithUndo(item) }
+                    onDelete = { vm.deleteShoppingItemWithUndo(item) },
+                    onMoveToPantry = { vm.moveShoppingItemToPantryWithUndo(item) }
                   )
                 }
                 if (idx < itemsInAisle.lastIndex) {
@@ -280,10 +280,10 @@ fun ShoppingScreen(
                       item = item,
                       state = state,
                       lang = lang,
-                      onToggleChecked = { vm.toggleShoppingItemChecked(item.id) },
                       onOpen = { editingItem = item },
                       onNudge = {},
-                      onDelete = { vm.deleteShoppingItemWithUndo(item) }
+                      onDelete = { vm.deleteShoppingItemWithUndo(item) },
+                      onMoveToPantry = { vm.moveShoppingItemToPantryWithUndo(item) }
                     )
                   }
                   if (idx < checked.lastIndex) HorizontalDivider(thickness = 1.dp, color = LineSubtle)
@@ -391,6 +391,10 @@ fun ShoppingScreen(
       onDelete = {
         vm.deleteShoppingItemWithUndo(item)
         editingItem = null
+      },
+      onUntick = {
+        vm.toggleShoppingItemChecked(item.id)
+        editingItem = null
       }
     )
   }
@@ -470,17 +474,20 @@ private fun CompareStoresRow(cheapest: StoreBasketSummary, lang: AppLanguage, on
  * One thing to buy. Left: what and how much. Right: the price, alone. The quantity stands once and
  * has no buttons around it: tapping the row opens [ShoppingItemSheet], where − and + are big.
  *
- * [large] is the shop: everything you look at or touch while walking grows, not only the row.
+ * On the list the row is swiped: to the right to delete it, to the left ([onMoveToPantry]) once it is
+ * at home. Ticking ([onToggleChecked]) is for the shop only, where [large] makes everything you look
+ * at or touch while walking bigger, not only the row.
  */
 @Composable
 private fun ShoppingRow(
   item: ShoppingItem,
   state: KitchenUiState,
   lang: AppLanguage,
-  onToggleChecked: () -> Unit,
   onOpen: () -> Unit,
   onNudge: (Int) -> Unit,
   onDelete: () -> Unit,
+  onToggleChecked: (() -> Unit)? = null,
+  onMoveToPantry: (() -> Unit)? = null,
   large: Boolean = false,
   showStore: Boolean = true
 ) {
@@ -528,20 +535,30 @@ private fun ShoppingRow(
   val shortName = remember(fullName) { fullName.substringBefore(" · ").trim().ifBlank { fullName } }
   val dim = item.isChecked
 
-  SwipeToDeleteRow(
+  SwipeableRow(
     itemKey = item.id,
-    deleteLabel = str.deleteBtn,
-    onDelete = onDelete,
+    toRight = deleteSwipe(str.deleteBtn, onDelete),
+    toLeft = onMoveToPantry?.let {
+      SwipeAction(
+        icon = SpizarniaIcons.PantryJar,
+        label = str.swipeToPantry,
+        armedColor = AccentGreen,
+        iconColor = AccentGreen,
+        onSwiped = it
+      )
+    },
     minHeight = if (large) 88.dp else 68.dp
   ) {
-    // The tick zone is the whole left end of the row, not just the little square.
-    Box(
-      modifier = Modifier
-        .size(width = if (large) 44.dp else 36.dp, height = if (large) 72.dp else 56.dp)
-        .clickable(role = Role.Checkbox, onClick = onToggleChecked),
-      contentAlignment = Alignment.CenterStart
-    ) {
-      SpizarniaCheckbox(checked = item.isChecked, onToggle = onToggleChecked, size = if (large) 28.dp else 24.dp)
+    if (onToggleChecked != null) {
+      // The tick zone is the whole left end of the row, not just the little square.
+      Box(
+        modifier = Modifier
+          .size(width = if (large) 44.dp else 36.dp, height = if (large) 72.dp else 56.dp)
+          .clickable(role = Role.Checkbox, onClick = onToggleChecked),
+        contentAlignment = Alignment.CenterStart
+      ) {
+        SpizarniaCheckbox(checked = item.isChecked, onToggle = onToggleChecked, size = if (large) 28.dp else 24.dp)
+      }
     }
 
     Row(
@@ -785,7 +802,8 @@ private fun ShoppingItemSheet(
   step: Pair<Double, UnitCode>,
   onDismiss: () -> Unit,
   onSave: (Double, UnitCode, String?) -> Unit,
-  onDelete: () -> Unit
+  onDelete: () -> Unit,
+  onUntick: () -> Unit
 ) {
   val str = stringsFor(lang)
   val promo = remember(item, state.promos) {
@@ -837,6 +855,10 @@ private fun ShoppingItemSheet(
       else onSave(qty, unit, chosenStoreId)
     }
   ) {
+    // Ticked by mistake: with everything in the basket there is no way back into the shop screen.
+    if (item.isChecked) {
+      SecondaryGrayButton(text = str.backToListBtn, onClick = onUntick, modifier = Modifier.fillMaxWidth())
+    }
     if (promo != null) {
       PromoOfferSummary(promo, lang)
       if (promo.leafletPageUrl.isNotBlank()) {
