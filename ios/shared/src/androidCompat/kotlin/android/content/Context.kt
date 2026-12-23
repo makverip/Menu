@@ -2,6 +2,7 @@
 
 package android.content
 
+import android.net.ConnectivityManager
 import android.net.Uri
 import android.os.Vibrator
 import android.os.VibratorManager
@@ -32,6 +33,7 @@ open class Context internal constructor() {
   @Suppress("UNCHECKED_CAST")
   fun <T : Any> getSystemService(service: Class<T>): T? = when (service.kotlin as KClass<*>) {
     VibratorManager::class -> VibratorManager as T
+    ConnectivityManager::class -> ConnectivityManager as T
     else -> null
   }
 

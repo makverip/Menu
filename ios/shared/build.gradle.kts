@@ -11,6 +11,7 @@ val androidSources = layout.projectDirectory.dir("../../android/app/src/main/kot
 // Their iPhone twins are named *.ios.kt, so that these patterns leave them in.
 val androidOnly = listOf(
   "**/MainActivity.kt",
+  "**/domain/PushPolicy.kt",
   "**/reminders/PantryReminders.kt",
   "**/ui/screens/CameraPreview.kt",
   "**/timers/AndroidTimerEffects.kt",
@@ -25,7 +26,7 @@ val androidTests = tasks.register<Sync>("androidTests") {
   from("../../android/app/src/test/kotlin")
   into(layout.buildDirectory.dir("androidTests"))
   // They look into classes with Java reflection, which Kotlin/Native does not have.
-  exclude("**/data/FamilyMergeV2Test.kt", "**/ui/components/SpizarniaIconsTest.kt", "**/ui/i18n/StringsTest.kt")
+  exclude("**/domain/PushPolicyTest.kt", "**/data/FamilyMergeV2Test.kt", "**/ui/components/SpizarniaIconsTest.kt", "**/ui/i18n/StringsTest.kt")
   filter { line: String -> Regex("fun `([^`]+)`").replace(line) { "fun `" + it.groupValues[1].replace(Regex("[^\\p{L}\\p{Nd}_ ]"), " ") + "`" } }
   filteringCharset = "UTF-8"
 }

@@ -50,7 +50,7 @@ private val SMOOTH = FilterMipmap(FilterMode.LINEAR, MipmapMode.LINEAR)
 
 /** A picture in memory. Drawn and scaled by Skia, the same engine Compose uses on iOS. */
 class Bitmap internal constructor(internal val skia: SkBitmap) {
-  enum class Config { ARGB_8888 }
+  enum class Config { ARGB_8888, RGB_565 }
   enum class CompressFormat { JPEG, PNG, WEBP }
 
   val width: Int get() = skia.width

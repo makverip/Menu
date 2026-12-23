@@ -746,7 +746,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   }
 
   private fun isNetworkMetered(): Boolean = runCatching {
-    getApplication<Application>().getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered
+    getApplication<Application>().getSystemService(ConnectivityManager::class.java)?.isActiveNetworkMetered ?: true
   }.getOrDefault(true)
 
   /** Reads the leaflet boxes nobody has read yet, for as long as there are any and the network answers. */

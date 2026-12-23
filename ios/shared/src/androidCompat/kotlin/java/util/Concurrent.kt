@@ -27,5 +27,37 @@ class ConcurrentHashMap<K, V>(private val map: HashMap<K, V> = HashMap()) : Muta
 
   fun putIfAbsent(key: K, value: V): V? = locked { map[key] ?: run { map[key] = value; null } }
 
-  companion object
+  companion object {
+    fun <T> newKeySet(): MutableSet<T> = LockedSet()
+  }
+}
+
+/** A set guarded by one lock. Going through it goes through a copy, so it never meets a change. */
+private class LockedSet<T> : AbstractMutableSet<T>() {
+  private val set = LinkedHashSet<T>()
+  private val lock = NSRecursiveLock()
+  private inline fun <R> locked(block: () -> R): R {
+    lock.lock()
+    try { return block() } finally { lock.unlock() }
+  }
+
+  override val size: Int get() = locked { set.size }
+  override fun contains(element: T) = locked { set.contains(element) }
+  override fun add(element: T) = locked { set.add(element) }
+  override fun remove(element: T) = locked { set.remove(element) }
+  override fun addAll(elements: Collection<T>) = locked { set.addAll(elements) }
+  override fun removeAll(elements: Collection<T>) = locked { set.removeAll(elements.toSet()) }
+  override fun retainAll(elements: Collection<T>) = locked { set.retainAll(elements.toSet()) }
+  override fun clear() = locked { set.clear() }
+
+  override fun iterator(): MutableIterator<T> {
+    val copy = locked { set.toList() }.iterator()
+    return object : MutableIterator<T> {
+      private var last: T? = null
+      override fun hasNext() = copy.hasNext()
+      override fun next(): T = copy.next().also { last = it }
+      @Suppress("UNCHECKED_CAST")
+      override fun remove() { this@LockedSet.remove(last as T) }
+    }
+  }
 }
