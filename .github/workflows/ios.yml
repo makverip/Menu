@@ -61,7 +61,7 @@ jobs:
         working-directory: ios/app
         run: |
           set -o pipefail
-          xcodebuild -project Spizarnia.xcodeproj -scheme Spizarnia -configuration Debug \
+          xcodebuild -project Spizarnia.xcodeproj -scheme Spizarnia -configuration Release \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
             ARCHS=arm64 build-for-testing | tee sim.log | grep -E '^(e: |error|\*\* )|error:|FAILED|BUILD' || { tail -80 sim.log; exit 1; }
       - if: always() && steps.sim.outcome != 'skipped' && steps.cache.outputs.cache-hit != 'true'

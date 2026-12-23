@@ -264,7 +264,7 @@ private fun ScanShortcutTile(
     Icon(imageVector = icon, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(22.dp))
     Text(
       text = label,
-      style = MaterialTheme.typography.labelMedium,
+      style = MaterialTheme.typography.labelSmall,
       color = TextPrimary,
       maxLines = 1,
       overflow = TextOverflow.Ellipsis
