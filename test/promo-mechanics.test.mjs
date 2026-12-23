@@ -212,7 +212,7 @@ test('baby formula, porridge, jars and seasoning mixes are no recipe ingredient'
   for (const name of [
     'Mleko Bebiko 2', 'Mleko następne Bio Combiotik 2 po 6 m-cu HiPP', 'Mleko następne Bebilon Advance 3 po 6 m-cu',
     'Mleko Nan Optipro Plus 2 Nestlé', 'Kaszka mleczno-ryżowa malina mniam BoboVita',
-    'Danie dla niemowląt Spaghetti z kurczakiem Gerber', 'Pomysł na... soczysty kurczak z papryką i ziołami Winiary', 'Double Wrap Sakura pieczony łosoś i awokado Sushi Sakura',
+    'Danie dla niemowląt Spaghetti z kurczakiem Gerber', 'Pomysł na... soczysty kurczak z papryką i ziołami Winiary', 'Double Wrap Sakura pieczony łosoś i awokado Sushi Sakura', 'Lunchbox makaron oliwki ser mozzarella kurczak Vital Fresh',
   ]) assert.equal(id(name), null, name);
   assert.equal(id('Mleko UHT Łaciate 2%'), 'milk');
   assert.equal(id('Papier toaletowy nawilżany dla niemowląt'), 'toilet_paper');

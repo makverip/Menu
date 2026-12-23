@@ -27,8 +27,8 @@ object Lookalikes {
       "\\bpo \\d+\\.? ?(?:m-cu|mies)|\\bkaszka (?:mleczn|zboz|wieloz|ryz|owsian)"
   )
 
-  /** Seasoning mixes sold under the name of the dish: "Pomysł na… soczysty kurczak", "Fix spaghetti". */
-  private val seasoningMix = rx("^(?:pomysl na|fix)\\b")
+  /** Sold under the name of a dish or its parts: "Pomysł na… soczysty kurczak", "Lunchbox … kurczak pomidory". */
+  private val seasoningMix = rx("^(?:pomysl na|fix|lunch ?box)\\b")
 
   /** Fruit and vegetables: ids that only the fresh (or plain frozen) product may claim. */
   private val ids: Set<String> =
@@ -53,6 +53,9 @@ object Lookalikes {
     rx("\\bciast"), rx("\\bbabka\\b"), rx("d[żz]em"), rx("konfitur"), rx("\\bwafl"), rx("pralin"), rx("na[łl][ęe]czowsk"), rx("polew"), rx("do mi[ęe]s"), rx("chips"),
     rx("chrupk"), rx("p[łl]atk"), rx("pierog"), rx("krokiet"), rx("\\bpizza\\b"), rx("frytk"),
     rx("\\bsur[óo]wk[ai]\\b"), rx("\\bsa[łl]atk[ai]\\b"), rx("\\bzupa\\b"), rx("barszcz"), rx("pan pomidor"), rx("o smaku"),
+    // meat, pasta and snacks with the taste of something: "Pasztet drobiowy pomidor"
+    rx("\\bpasztet"), rx("kie[łl]bas"), rx("\\bpar[óo]wk"), rx("\\bszynk"), rx("\\bkabanos"), rx("makaron"),
+    rx("\\bkasza\\b"), rx("hummus"), rx("guacamole"), rx("kraker"), rx("paluszki"), rx("tortill"), rx("kanapk"),
     // fish and sushi with a slice of something
     rx("[śs]led[źz]"), rx("[śs]ledzi"), rx("[łl]oso[śs]"), rx("\\bryb[aęy]\\b"), rx("\\bsushi\\b"), rx("\\bwrap\\b"),
     // dried, spices, sauces, oils

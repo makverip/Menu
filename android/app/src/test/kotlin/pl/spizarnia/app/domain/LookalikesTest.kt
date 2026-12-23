@@ -32,6 +32,20 @@ class LookalikesTest {
   }
 
   @Test
+  fun `pate, ready salads and pasta that name a vegetable are not that vegetable`() {
+    assertTrue(Lookalikes.isLookalike("tomatoes", "Pasztet drobiowy pomidor Profi"))
+    assertTrue(Lookalikes.isLookalike("beetroot", "Lunchbox kasza bulgur słonecznik ser solankowy buraki Vital Fresh"))
+    assertTrue(Lookalikes.isLookalike("cherry_tomatoes", "Lunchbox gyros pomidory koktajlowe kukurydza cebula"))
+    assertTrue(Lookalikes.isLookalike("mozzarella", "Lunchbox makaron oliwki ser mozzarella kurczak"))
+    assertTrue(Lookalikes.isLookalike("spinach", "Makaron świeży szpinak ricotta"))
+    assertFalse(Lookalikes.isLookalike("pate_liver", "Pasztet drobiowy pomidor Profi"))
+    for (title in listOf("Pomidory malinowe polskie luzem", "Pomidor gałązka", "Pomidory śliwkowe")) {
+      assertFalse(title, Lookalikes.isLookalike("tomatoes", title))
+    }
+    assertFalse(Lookalikes.isLookalike("beetroot", "Buraki czerwone gotowane Warzywniak"))
+  }
+
+  @Test
   fun `a list row tied to the drink moves to real lemons`() {
     val fixed = KitchenEngine.withoutLookalikeOffers(listOf(row("pr_drink")), listOf(drink, lemons), SeedCatalog.ingredients)
     assertEquals("pr_lemons", fixed.single().attachedPromoId)
