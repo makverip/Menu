@@ -42,8 +42,11 @@ fun PantryCheckupSheet(
   val answered = answeredIds.size
   val checkup = state.checkupItems.firstOrNull { it.item.id !in answeredIds }?.takeIf { answered < total }
 
+  // A product just taken out has its own message with "undo": "all checked" must not push it away.
+  var isUndoShown by remember { mutableStateOf(false) }
+
   LaunchedEffect(checkup == null) {
-    if (checkup == null) vm.closeCheckup(allDone = answered > 0)
+    if (checkup == null) vm.closeCheckup(allDone = answered > 0 && !isUndoShown)
   }
   if (checkup == null) return
 
@@ -52,6 +55,7 @@ fun PantryCheckupSheet(
   fun answer(answer: CheckupAnswer) {
     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
     answeredIds += checkup.item.id
+    isUndoShown = answer == CheckupAnswer.FINISHED || answer == CheckupAnswer.WASTED
     vm.answerCheckup(checkup.item.id, answer, addToShopping && answer == CheckupAnswer.FINISHED)
   }
 
