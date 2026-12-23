@@ -515,14 +515,21 @@ class LiveCatalogSync {
     return withProvenDiscount(served, obj.string("discountSource"))
   }
 
+  /**
+   * Whether the server's feed can stand in for reading the leaflets here. One that does not say which
+   * leaflet box a row comes from has thrown away all but one product of most boxes. One that does not
+   * say which page it is on reads only a few leaflets of each store (41 deals of Dino's 406), and
+   * leaves nothing to open with "show in the leaflet". Either only fills in for a store Blix fails for.
+   */
+  internal fun isFullFeed(feed: List<StorePromo>): Boolean =
+    feed.size >= MIN_RICH_SERVER_FEED_SIZE && feed.any { it.boxKey.isNotBlank() } && feed.any { it.leafletPageUrl.isNotBlank() }
+
   suspend fun fetchLivePolishPromos(): List<StorePromo> = withContext(Dispatchers.IO) {
     val storeIds = SeedCatalog.stores.map { it.id }
     decidedRules.clear()
 
     val serverFeed = runCatching { fetchServerPromoFeed() }.getOrNull()
-    // A server that does not say which leaflet box a row comes from has already thrown away all but
-    // one product of most boxes, so the leaflets are read directly and it only fills in for them.
-    if (serverFeed != null && serverFeed.size >= MIN_RICH_SERVER_FEED_SIZE && serverFeed.any { it.boxKey.isNotBlank() }) {
+    if (serverFeed != null && isFullFeed(serverFeed)) {
       val byStore = serverFeed.groupBy { it.storeId }
       val perStore = coroutineScope {
         storeIds.map { storeId ->

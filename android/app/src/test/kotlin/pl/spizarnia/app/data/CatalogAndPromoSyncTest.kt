@@ -313,6 +313,21 @@ class CatalogAndPromoSyncTest {
   }
 
   @Test
+  fun `a server feed without boxes or pages does not replace reading the leaflets`() {
+    fun feed(size: Int, box: String, page: String) = List(size) { i ->
+      requireNotNull(
+        sync.parseServerPromo(
+          promoJson(""""productTitlePl": "Ser $i", "leafletBox": "$box", "leafletPage": "$page"""")
+        )
+      )
+    }
+    assertFalse(sync.isFullFeed(feed(40, box = "", page = "")))
+    assertFalse(sync.isFullFeed(feed(40, box = "1/2/0-0-1-1", page = "")))
+    assertFalse(sync.isFullFeed(feed(5, box = "1/2/0-0-1-1", page = "https://imgproxy.blix.pl/p.jpg")))
+    assertTrue(sync.isFullFeed(feed(40, box = "1/2/0-0-1-1", page = "https://imgproxy.blix.pl/p.jpg")))
+  }
+
+  @Test
   fun `v3 feed decodes SECOND_PERCENT_OFF promos`() {
     val obj = Json.parseToJsonElement(
       """
