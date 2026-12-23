@@ -22,6 +22,24 @@ cd ios; .\gradlew.bat :shared:compileKotlinIosArm64
 
 Готовий додаток збирає GitHub на своєму Mac: `.github/workflows/ios.yml`. Результат — файл `Spizarnia-unsigned.ipa` (artifact `Spizarnia-ipa`) і знімки всіх екранів із симулятора (artifact `simulator`).
 
+## Встановлення на свій iPhone з Windows
+
+Без платного акаунта Apple додаток працює 7 днів, потім його треба встановити ще раз. Дані лишаються, якщо встановлювати поверх і з тим самим Apple ID.
+
+Один раз:
+
+1. Встановіть iTunes з Microsoft Store (<https://apple.co/ms>): без нього ПК не бачить iPhone.
+2. Встановіть iloader (`iloader-windows-x64.msi`) лише з <https://github.com/nab138/iloader/releases>. Це безкоштовна програма з відкритим кодом, яка підписує додаток вашим Apple ID.
+3. Під'єднайте iPhone кабелем і натисніть на ньому «Довіряти».
+
+Щоразу:
+
+1. На сторінці збірки в GitHub (Actions → iPhone app) завантажте `Spizarnia-ipa` і розпакуйте: всередині `Spizarnia-unsigned.ipa`.
+2. В iloader увійдіть у свій Apple ID і виберіть імпорт файлу `.ipa`.
+3. Перший раз на iPhone: Параметри → Приватність і безпека → Режим розробника → увімкнути й перезапустити. Потім Параметри → Загальні → VPN і керування пристроєм → довіряти своєму Apple ID.
+
+Пароль від Apple ID вводьте самі. Такі програми входять в Apple неофіційним способом, тому краще мати для цього окремий Apple ID.
+
 ## Коли змінюється Android-додаток
 
 - Звичайний код екранів і логіки потрапляє на iPhone сам.

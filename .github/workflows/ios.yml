@@ -2,7 +2,8 @@ name: iPhone app
 
 # Builds the iPhone app on GitHub's Mac: a run in the simulator with pictures of the screens and the
 # unit tests, then an unsigned .ipa to sign and install from any computer (ios/README.md).
-# One job, because a second free Mac often cannot be had. Uses no secrets.
+# A free Mac is often hard to get, so it waits in two queues and the first Mac that comes does all the work.
+# Uses no secrets.
 on:
   push:
     branches: ['claude/ios-*']
@@ -11,6 +12,7 @@ on:
 
 permissions:
   contents: read
+  actions: read
 
 concurrency:
   group: ios-${{ github.ref }}
@@ -18,9 +20,24 @@ concurrency:
 
 jobs:
   iphone:
-    runs-on: macos-26
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [macos-26, macos-15]
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 120
     steps:
+      - name: Is this the first Mac
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 10
+          first=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" \
+            --jq '[.jobs[] | select(.status == "in_progress" or (.steps | length) > 0)] | sort_by(.started_at, .id) | .[0].labels[0]')
+          echo "first: $first"
+          [ "$first" = "${{ matrix.os }}" ] || { echo "$first does the work, nothing to do here"; exit 1; }
+          if [ "${{ matrix.os }}" = macos-15 ]; then sudo xcode-select -s /Applications/Xcode_26.3.app; fi
+          xcodebuild -version
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
@@ -31,7 +48,7 @@ jobs:
             ~/.gradle/caches/modules-2
             ~/.gradle/wrapper
             ios/vendor
-          key: ios-${{ hashFiles('ios/gradle/libs.versions.toml', 'ios/gradle/wrapper/gradle-wrapper.properties', 'ios/tools/get-tflite.sh') }}
+          key: ios-${{ matrix.os }}-${{ hashFiles('ios/gradle/libs.versions.toml', 'ios/gradle/wrapper/gradle-wrapper.properties', 'ios/tools/get-tflite.sh') }}
       - name: Tools
         run: |
           brew install xcodegen

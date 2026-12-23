@@ -7,7 +7,8 @@ out=$(cd "$1" && pwd)
 read -r runtime type < <(xcrun simctl list -j | python3 -c '
 import json, sys
 all = json.load(sys.stdin)
-runtime = [r for r in all["runtimes"] if r["isAvailable"] and r["platform"] == "iOS"][-1]
+runtime = max((r for r in all["runtimes"] if r["isAvailable"] and r["platform"] == "iOS"),
+              key=lambda r: [int(n) for n in r["version"].split(".")])
 phones = [t["identifier"] for t in runtime["supportedDeviceTypes"] if t["name"].startswith("iPhone")]
 wanted = [t for t in phones if t.endswith("iPhone-16")]
 print(runtime["identifier"], (wanted or phones)[0])')
