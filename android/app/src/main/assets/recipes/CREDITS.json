@@ -6236,5 +6236,405 @@
     "license": "CC0 1.0",
     "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
     "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_chicken_butter_pan.webp",
+    "title": "Złocisty filet z kurczaka z patelni",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_chicken_egg_flour_cutlets.webp",
+    "title": "Kotlety z kurczaka w jajku i mące",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_chicken_fried_potatoes.webp",
+    "title": "Smażone ziemniaki z kurczakiem na jednej patelni",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_chicken_mash.webp",
+    "title": "Kremowe purée ziemniaczane z podsmażonym kurczakiem",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_chicken_pasta_milk_sauce.webp",
+    "title": "Makaron z kurczakiem w szybkim sosie mleczno-masłowym",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_chicken_pasta_tomato.webp",
+    "title": "Makaron z kurczakiem w sosie pomidorowym",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_chicken_fried_rice_egg.webp",
+    "title": "Smażony ryż z kurczakiem i jajkiem",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_chicken_noodle_potato_soup.webp",
+    "title": "Prosty domowy rosół z kurczakiem, ziemniakami i makaronem",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP, carrot pieces recoloured to match the recipe"
+  },
+  {
+    "asset": "recipes/rec_eh_chicken_rice_soup.webp",
+    "title": "Domowa zupa ryżowa z kurczakiem",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP, carrot pieces recoloured to match the recipe"
+  },
+  {
+    "asset": "recipes/rec_eh_chicken_chopped_patties_mayo.webp",
+    "title": "Siekane placuszki z kurczaka z majonezem",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_chicken_warm_salad.webp",
+    "title": "Ciepła sałatka z kurczakiem, jajkiem i pomidorem",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_chicken_tomato_toast.webp",
+    "title": "Ciepłe tosty z kurczakiem, pomidorem i majonezem",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_chicken_omelette.webp",
+    "title": "Omlet z podsmażonym kurczakiem i pomidorami",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_chicken_onion_cream.webp",
+    "title": "Kurczak duszony w cebuli i śmietanie",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_chicken_thighs_potatoes_oven.webp",
+    "title": "Pieczone udka z kurczaka z ziemniakami",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_chicken_drumsticks_garlic.webp",
+    "title": "Pałki z kurczaka z patelni w złocistej skórce",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_chicken_wings_soy_glaze.webp",
+    "title": "Chrupiące skrzydełka w glazurze sojowo-ketchupowej",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_chicken_liver_onion.webp",
+    "title": "Wątróbka drobiowa smażona z cebulką",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_schabowy_classic.webp",
+    "title": "Klasyczny kotlet schabowy z patelni",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_pork_fried_potatoes.webp",
+    "title": "Smażona wieprzowina z ziemniakami po domowemu",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_pork_gravy_pasta.webp",
+    "title": "Wieprzowina w prostym sosie własnym z makaronem",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_pork_neck_onion.webp",
+    "title": "Soczysta karkówka z patelni z cebulką",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_pork_ribs_glazed.webp",
+    "title": "Pieczone żeberka wieprzowe w glazurze",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_minced_cutlets_bread_milk.webp",
+    "title": "Domowe kotlety mielone z patelni",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_pasta_minced_navy.webp",
+    "title": "Makaron z podsmażonym mięsem mielonym (po flotsku)",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_spaghetti_meat_tomato.webp",
+    "title": "Spaghetti z szybkim sosem mięsno-pomidorowym",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_buckwheat_minced.webp",
+    "title": "Kasza gryczana z mięsem mielonym na jednej patelni",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_meatballs_rice_tomato.webp",
+    "title": "Pulpeciki w sosie pomidorowym z ryżem",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_meatball_potato_soup.webp",
+    "title": "Szybka zupa z klopsikami i ziemniakami",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_potato_minced_bake.webp",
+    "title": "Zapiekanka ziemniaczana z mięsem mielonym",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_beef_goulash_potatoes.webp",
+    "title": "Prosty gulasz wołowy z ziemniakami",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_sausage_fried_potatoes.webp",
+    "title": "Kiełbasa smażona z ziemniakami z patelni",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_sausage_eggs_toast.webp",
+    "title": "Kiełbaski lub parówki z jajecznicą i tostami",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_pasta_bacon_egg.webp",
+    "title": "Makaron z chrupiącym boczkiem i jajkiem",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_bacon_eggs_tomatoes.webp",
+    "title": "Jajecznica na boczku z pomidorami",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_bacon_fried_rice.webp",
+    "title": "Smażony ryż z boczkiem i jajkiem",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_butter_fried_potatoes.webp",
+    "title": "Złociste ziemniaki smażone na maśle",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_potatoes_fried_egg.webp",
+    "title": "Smażone ziemniaki z jajkiem sadzonym",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_classic_mash.webp",
+    "title": "Domowe purée ziemniaczane na mleku i maśle",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
+  },
+  {
+    "asset": "recipes/rec_eh_potato_pancakes.webp",
+    "title": "Chrupiące placki ziemniaczane (deruny)",
+    "source": "generated",
+    "generator": "gemini-3.1-flash-lite-image",
+    "author": "",
+    "license": "CC0 1.0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "changes": "generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP"
   }
 ]
