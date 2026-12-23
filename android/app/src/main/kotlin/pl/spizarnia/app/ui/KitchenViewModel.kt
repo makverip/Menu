@@ -606,6 +606,35 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     }
   }
 
+  private class LeafletBox(
+    val card: StorePromo,
+    val contents: List<StorePromo>,
+    val rowIds: List<String>,
+    val ingredientIds: Set<String>
+  )
+
+  /** The last answer of [leafletBoxes] with the feed and store it was for. */
+  @Volatile
+  private var lastBoxes: Triple<List<StorePromo>, String, List<LeafletBox>>? = null
+
+  /** A store's cards. Kept until the feed or the store changes: every tap recomputes the screen's state. */
+  private fun leafletBoxes(promos: List<StorePromo>, storeId: String): List<LeafletBox> {
+    lastBoxes?.let { (feed, store, boxes) -> if (feed === promos && store == storeId) return boxes }
+    val boxes = promos.filter { it.storeId == storeId }
+      .groupBy { it.boxKey.ifBlank { it.id } }.values
+      .map { box ->
+        val contents = LiveCatalogSync.promotionContents(box)
+        LeafletBox(
+          card = LiveCatalogSync.boxCard(box),
+          contents = contents,
+          rowIds = box.map { it.id },
+          ingredientIds = contents.mapNotNullTo(HashSet()) { it.ingredientId.ifBlank { null } }
+        )
+      }
+    lastBoxes = Triple(promos, storeId, boxes)
+    return boxes
+  }
+
   private suspend fun recomputeDerived(base: KitchenUiState): KitchenUiState =
     withContext(Dispatchers.Default) {
       val storePromos = base.promos.filter { it.storeId == base.selectedStoreId }
@@ -690,15 +719,13 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       val shoppingIngIds = base.shoppingList.filter { !it.isChecked }.mapNotNull { it.ingredientId }.toSet()
       val shoppingPromoIds = base.shoppingList.filter { !it.isChecked }.mapNotNull { it.attachedPromoId }.toSet()
       val usageOf = HashMap<Set<String>, Int>()
-      val promosSorted = storePromos
-        .groupBy { it.boxKey.ifBlank { it.id } }.values
+      val promosSorted = leafletBoxes(base.promos, base.selectedStoreId)
         .map { box ->
-          val contents = LiveCatalogSync.promotionContents(box)
-          val ids = contents.mapNotNullTo(HashSet()) { it.ingredientId.ifBlank { null } }
-          val usage = usageOf.getOrPut(ids) { KitchenEngine.countRecipesUsingAny(ids, base.recipes) }
+          val usage = usageOf.getOrPut(box.ingredientIds) { KitchenEngine.countRecipesUsingAny(box.ingredientIds, base.recipes) }
           // A card of several products is ticked only for the very product that was picked from it.
-          val inCart = box.any { it.id in shoppingPromoIds } || (contents.size == 1 && ids.any { it in shoppingIngIds })
-          PromoWithUsage(LiveCatalogSync.boxCard(box), usage, inCart, contents)
+          val inCart = box.rowIds.any { it in shoppingPromoIds } ||
+            (box.contents.size == 1 && box.ingredientIds.any { it in shoppingIngIds })
+          PromoWithUsage(box.card, usage, inCart, box.contents)
         }
         // A "2+2 gratis" row carries no percentage and no price, yet it is half off: rank every
         // deal by what the shopper really saves so multi-buys are not buried at the bottom.

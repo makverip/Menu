@@ -9,6 +9,7 @@ import java.time.format.DateTimeFormatter
 import java.time.format.DateTimeParseException
 import java.time.temporal.ChronoUnit
 import java.util.Locale
+import java.util.concurrent.ConcurrentHashMap
 import java.util.zip.CRC32
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
@@ -371,22 +372,51 @@ class LiveCatalogSync {
    * `include` is tested against the [productHead] only, so a flavour list can never claim the
    * offer; `exclude` keeps looking at the full name, so "Schab ze śliwką" can still be ruled out.
    */
-  private fun matchRule(name: String): OfferRule? {
+  private fun matchRule(name: String): OfferRule? =
+    decidedRules.getOrPut(name) { synchronized(compiledRules) { Decision(decideRule(name)) } }.rule
+
+  private fun decideRule(name: String): OfferRule? {
     // Both spellings are tested because `\b` is ASCII-only in Java regex: "Śliwki" never starts a
     // word boundary, so "sliwki" from the folded name is what the `\b[śs]liwk` pattern can see.
     val norm = GroceryClassifier.normalize(name)
     val head = productHead(name)
     val normHead = productHead(norm)
+    // Two thirds of a leaflet is no recipe ingredient at all; one pass tells.
+    if (!anyInclude.hits(head, normHead)) return null
     // "Żel pod prysznic Kozie mleko", "Kula do kąpieli o zapachu jabłka": only household rules may claim them.
     val notGrocery = GroceryClassifier.isNeverGrocery(name)
-    for (r in rules) {
-      if (notGrocery && r.ingredientId !in householdIds) continue
-      if (r.exclude.any { it.containsMatchIn(name) || it.containsMatchIn(norm) }) continue
-      if (FreshProduce.isLookalike(r.ingredientId, name)) continue
-      if (r.include.any { it.containsMatchIn(head) || it.containsMatchIn(normHead) }) return r
+    for (c in compiledRules) {
+      if (notGrocery && c.rule.ingredientId !in householdIds) continue
+      if (!c.include.hits(head, normHead) || c.exclude.hits(name, norm)) continue
+      if (FreshProduce.isLookalike(c.rule.ingredientId, name)) continue
+      return c.rule
     }
     return null
   }
+
+  /**
+   * Patterns that keep their matchers. On Android every new matcher owns native memory, and the
+   * rules tried on thousands of leaflet rows took two gigabytes of it. Not safe to share between
+   * threads: used only under the lock in [matchRule].
+   */
+  private class Patterns(patterns: List<Regex>) {
+    private val matchers = patterns.map { it.toPattern().matcher("") }
+    fun hits(a: String, b: String): Boolean =
+      matchers.any { it.reset(a).find() || (b != a && it.reset(b).find()) }
+  }
+
+  private class CompiledRule(val rule: OfferRule) {
+    val include = Patterns(rule.include)
+    val exclude = Patterns(rule.exclude)
+  }
+
+  private class Decision(val rule: OfferRule?)
+
+  private val compiledRules: List<CompiledRule> = rules.map { CompiledRule(it) }
+  private val anyInclude = Patterns(listOf(rx(rules.flatMap { it.include }.joinToString("|") { "(?:${it.pattern})" })))
+
+  /** One product is printed in many leaflets, and asked about several times on the way. */
+  private val decidedRules = ConcurrentHashMap<String, Decision>()
 
   /**
    * Fetches the server-enriched v3 multi-buy feed (`/api/promos?live=1`): OCR-decoded Biedronka/Lidl
@@ -451,6 +481,7 @@ class LiveCatalogSync {
 
   suspend fun fetchLivePolishPromos(): List<StorePromo> = withContext(Dispatchers.IO) {
     val storeIds = SeedCatalog.stores.map { it.id }
+    decidedRules.clear()
 
     val serverFeed = runCatching { fetchServerPromoFeed() }.getOrNull()
     // A server that does not say which leaflet box a row comes from has already thrown away all but
@@ -872,9 +903,9 @@ class LiveCatalogSync {
 
     /** Longest word-by-word common prefix of several titles, compared with diacritics folded. */
     private fun commonWordPrefix(titles: List<String>): List<String> {
-      var prefix = titles.first().trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+      var prefix = titles.first().trim().split(spacesRx).filter { it.isNotEmpty() }
       for (title in titles.drop(1)) {
-        val words = title.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
+        val words = title.trim().split(spacesRx).filter { it.isNotEmpty() }
         var i = 0
         while (i < prefix.size && i < words.size &&
           GroceryClassifier.normalize(prefix[i]) == GroceryClassifier.normalize(words[i])
@@ -899,8 +930,8 @@ class LiveCatalogSync {
       val prefix = commonWordPrefix(titles)
       if (prefix.size >= 2) {
         val flavourOnly = titles.all { title ->
-          val tail = title.split(Regex("\\s+")).drop(prefix.size).joinToString(" ").trim()
-          val rest = packSizeTailRx.replace(tail, " ").replace(Regex("\\s+"), " ").trim()
+          val tail = title.split(spacesRx).drop(prefix.size).joinToString(" ").trim()
+          val rest = packSizeTailRx.replace(tail, " ").replace(spacesRx, " ").trim()
           rest.isEmpty() || flavourTailMarkerRx.containsMatchIn(rest)
         }
         if (flavourOnly) {
@@ -917,7 +948,7 @@ class LiveCatalogSync {
       // all the products share at both ends ("Ser" + "w plastrach XXL Pilos").
       boxHeaders(titles).minByOrNull { it.length }?.let { return it }
       if (prefix.isNotEmpty() && titles.size > 2 || prefix.size >= 2) {
-        val rests = titles.map { it.split(Regex("\\s+")).drop(prefix.size) }
+        val rests = titles.map { it.split(spacesRx).drop(prefix.size) }
         var tail = rests.first().asReversed()
         for (rest in rests.drop(1)) {
           tail = tail.zip(rest.asReversed()).takeWhile { (a, b) -> GroceryClassifier.normalize(a) == GroceryClassifier.normalize(b) }.map { it.first }
@@ -946,7 +977,7 @@ class LiveCatalogSync {
       val headers = boxHeaders(group.map { it.productTitlePl.trim() }.distinct()).toSet()
       val products = group.filter { it.productTitlePl.trim() !in headers }.ifEmpty { group }
       return products
-        .groupBy { p -> GroceryClassifier.normalize(p.productTitlePl).split(Regex("[^a-z0-9%]+")).filter { it.isNotEmpty() }.toSortedSet() }
+        .groupBy { p -> GroceryClassifier.normalize(p.productTitlePl).split(titleSplitRx).filter { it.isNotEmpty() }.toSortedSet() }
         .values
         .map { same -> same.maxWith(compareBy({ if (it.hasPrice) 1 else 0 }, { if (it.ingredientId.isNotBlank()) 1 else 0 })) }
     }
@@ -984,6 +1015,8 @@ class LiveCatalogSync {
       return a.size > 2 && b.size > 2 && a[2] == b[2]
     }
 
+    private val spacesRx = Regex("\\s+")
+    private val titleSplitRx = Regex("[^a-z0-9%]+")
     private val pluralSuffixRx = Regex("^(?:e|y|i|a|ie)$")
 
     /** "oleje" is the plural of "olej", "kawy" of "kawa", "soki" of "sok": the head of a box header. */
