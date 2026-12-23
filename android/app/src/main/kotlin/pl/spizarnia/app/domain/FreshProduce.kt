@@ -27,6 +27,7 @@ object FreshProduce {
     rx("(?<!\\bna )(?<!\\bdo )\\bsok(?:i|u|iem)?\\b"), rx("nap[óo]j"), rx("\\bnektar\\b"), rx("oran[żz]ad"),
     rx("lemoniad"), rx("\\bpiwo\\b"), rx("radler"), rx("\\bwino\\b"), rx("(?<!\\bna )kompot"), rx("herbat"),
     rx("ice tea"), rx("izotoni"), rx("energetyczn"), rx("smoothie"), rx("koktajl\\b"), rx("\\bsyrop\\b"),
+    rx("\\blikier"), rx("w[óo]dk"), rx("\\brum\\b"),
     // dairy, desserts, baby food
     rx("\\bserek\\b"), rx("jogurt"), rx("\\bskyr\\b"), rx("\\bdeser(?:ek|y|ki)?\\b"), rx("\\blody\\b"),
     rx("\\bmus\\b"), rx("kaszk"), rx("obiadek"), rx("\\bkrem\\b"),
@@ -35,11 +36,14 @@ object FreshProduce {
     rx("\\bciast"), rx("\\bbabka\\b"), rx("d[żz]em"), rx("konfitur"), rx("\\bwafl"), rx("pralin"), rx("na[łl][ęe]czowsk"), rx("polew"), rx("do mi[ęe]s"), rx("chips"),
     rx("chrupk"), rx("p[łl]atk"), rx("pierog"), rx("krokiet"), rx("\\bpizza\\b"), rx("frytk"),
     rx("\\bsur[óo]wk[ai]\\b"), rx("\\bsa[łl]atk[ai]\\b"), rx("\\bzupa\\b"), rx("barszcz"), rx("pan pomidor"), rx("o smaku"),
+    // fish and sushi with a slice of something
+    rx("[śs]led[źz]"), rx("[śs]ledzi"), rx("[łl]oso[śs]"), rx("\\bryb[aęy]\\b"), rx("\\bsushi\\b"), rx("\\bwrap\\b"),
     // dried, spices, sauces, oils
+    rx("^sk[óo]rka"),
     rx("suszon"), rx("pra[żz]on"), rx("kandyzow"), rx("\\bpestki\\b"), rx("mielon"), rx("granulow"),
     rx("w proszku"), rx("\\bsos\\b"), rx("ketchup"), rx("\\bpasta\\b"), rx("\\bolej\\b"), rx("\\bocet\\b"),
     // household
-    rx("k[ąa]piel"), rx("prysznic"), rx("o zapachu"), rx("[śs]wiec[ae]"),
+    rx("k[ąa]piel"), rx("prysznic"), rx("o zapachu"), rx("zapachow"), rx("[śs]wiec[ae]"),
     rx("p[łl]yn"), rx("[śs]ciereczk"), rx("\\bsod[ay]\\b"), rx("\\bkwas(?:ek|ki)\\b"), rx("myd[łl]"),
     rx("szampon"), rx("balsam"), rx("od[śs]wie[żz]acz"), rx("kapsu[łl]k"), rx("tabletk"), rx("\\bkarma\\b")
   )

@@ -103,7 +103,7 @@ class LiveCatalogSync {
     OfferRule("butter", 200.0, "g", 7.49, "Масло вершкове", listOf(rx("\\bmas[łl]o\\b")), listOf(rx("orzechow"), rx("migda[łl]"), rx("cia[łl]a"), rx("kosmet"), rx("maselnicz"), rx("klarowan"), rx("chips"))),
     OfferRule("milk", 1000.0, "ml", 3.99, "Молоко 1 л", listOf(rx("\\bmleko\\b")), listOf(rx("kokosow"), rx("zag[ęe]szcz"), rx("proszk"), rx("modyfikow"), rx("czekolad"), rx("cia[łl]a"), rx("czyszcz"), rx("nast[ęe]pn"), rx("junior"), rx("bebi"), rx("\\bnan\\b"))),
     OfferRule("eggs", 10.0, "pcs", 10.49, "Яйця 10 шт", listOf(rx("\\bjaja\\b"), rx("\\bjajka\\b")), listOf(rx("czekolad"), rx("kinder"), rx("niespodzian"), rx("majonez"), rx("makaron"))),
-    OfferRule("twarog", 250.0, "g", 5.49, "Сир кисломолочний", listOf(rx("twar[óo]g"), rx("ser bia[łl]y"), rx("serek wiejski")), listOf(rx("sernik"))),
+    OfferRule("twarog", 250.0, "g", 5.49, "Сир кисломолочний", listOf(rx("twar[óo]g"), rx("ser bia[łl]y"), rx("serek wiejski")), listOf(rx("sernik"), rx("^deser\\b"))),
     // Polish ripened cheeses are sold under their regional name ("Ser Koryciński", "Ser Tylżycki"):
     // matching only "ser żółty" left them to be claimed by whatever their flavour list named.
     OfferRule(
@@ -137,7 +137,7 @@ class LiveCatalogSync {
     OfferRule("berries", 250.0, "g", 11.99, "Полуниця", listOf(rx("truskawk")), berryExcludes),
     OfferRule("berries", 250.0, "g", 11.99, "Лохина", listOf(rx("bor[óo]wk")), berryExcludes),
     OfferRule("berries", 250.0, "g", 11.99, "Малина", listOf(rx("malin")), berryExcludes),
-    OfferRule("pasta", 500.0, "g", 6.49, "Макарони", listOf(rx("\\bmakaron\\b"), rx("\\bspaghetti\\b")), listOf(rx("makaronik"), rx("zupk"))),
+    OfferRule("pasta", 500.0, "g", 6.49, "Макарони", listOf(rx("\\bmakaron\\b"), rx("\\bspaghetti\\b")), listOf(rx("makaronik"), rx("zupk"), rx("^sos\\b"), rx("pomys[łl] na"), rx("dla niemowl"), rx("obiadek"), rx("s[łl]oiczek"))),
     OfferRule("rice", 400.0, "g", 6.29, "Рис", listOf(rx("\\bry[żz]\\b")), listOf(rx("wafle"), rx("nap[óo]j"), rx("mleko"))),
     OfferRule("buckwheat", 400.0, "g", 5.99, "Гречка", listOf(rx("kasza gryczana"))),
     OfferRule("oatmeal", 500.0, "g", 4.99, "Вівсянка", listOf(rx("p[łl]atki owsiane")), listOf(rx("ciastk"), rx("baton"))),
@@ -151,7 +151,7 @@ class LiveCatalogSync {
     OfferRule("feta_cheese", 200.0, "g", 6.49, "Сир фета", listOf(rx("ser feta"), rx("ser sa[łl]atkow"), rx("\\bfavita\\b"))),
     OfferRule("cream_cheese", 150.0, "g", 4.99, "Крем-сир", listOf(rx("serek [śs]mietankow"), rx("\\balmette\\b"), rx("\\bphiladelphia\\b"), rx("tw[óo]j smak"))),
     OfferRule("tuna_canned", 160.0, "g", 6.99, "Тунець консервований", listOf(rx("\\btu[ńn]czyk\\b")), listOf(rx("karm"), rx("kot"))),
-    OfferRule("salmon_fish", 250.0, "g", 16.99, "Лосось / Риба", listOf(rx("\\b[łl]oso[śs]\\b"), rx("filet z dorsza"), rx("filet z miruny")), listOf(rx("karm"))),
+    OfferRule("salmon_fish", 250.0, "g", 16.99, "Лосось / Риба", listOf(rx("\\b[łl]oso[śs]\\b"), rx("filet z dorsza"), rx("filet z miruny")), listOf(rx("karm"), rx("\\bsushi\\b"), rx("\\bwrap\\b"))),
     OfferRule("beef_meat", 1000.0, "g", 39.99, "Яловичина", listOf(rx("wo[łl]owin"), rx("udziec wo[łl]ow"), rx("gulaszowe wo[łl]ow")), listOf(rx("karm"), rx("mielon")) + processedMeat),
     OfferRule("soy_sauce", 150.0, "ml", 6.99, "Соєвий соус", listOf(rx("sos sojow"))),
     OfferRule("coconut_milk", 400.0, "ml", 6.49, "Кокосове молоко", listOf(rx("mleczko kokosow"), rx("mleko kokosow"))),
@@ -178,7 +178,7 @@ class LiveCatalogSync {
     OfferRule("cranberry_sauce", 200.0, "g", 6.49, "Журавлиний соус", listOf(rx("[żz]urawina do"))),
     OfferRule("canned_beans", 400.0, "g", 3.99, "Квасоля консервована", listOf(rx("fasola czerwona"), rx("fasola bia[łl]a"))),
     OfferRule("chickpeas", 400.0, "g", 4.29, "Нут", listOf(rx("ciecierzyc"))),
-    OfferRule("pesto", 190.0, "g", 6.99, "Соус песто", listOf(rx("\\bpesto\\b"))),
+    OfferRule("pesto", 190.0, "g", 6.99, "Соус песто", listOf(rx("\\bpesto\\b")), listOf(rx("\\bserek\\b"), rx("\\bser\\b"), rx("oliwki"))),
     OfferRule("olives", 150.0, "g", 5.49, "Оливки", listOf(rx("\\boliwki\\b"))),
     OfferRule("pickles", 400.0, "g", 6.49, "Квашені огірки", listOf(rx("og[óo]rki kiszon"))),
     OfferRule("sauerkraut", 500.0, "g", 4.99, "Квашена капуста", listOf(rx("kapusta kiszon"))),
@@ -215,7 +215,7 @@ class LiveCatalogSync {
     OfferRule("milk_chocolate", 100.0, "g", 5.99, "Молочний шоколад", listOf(rx("czekolada mleczna"))),
     OfferRule("dark_chocolate", 100.0, "g", 6.49, "Чорний шоколад", listOf(rx("czekolada gorzka"))),
     OfferRule("potato_chips_salted", 150.0, "g", 6.99, "Солоні чіпси", listOf(rx("\\bchipsy\\b"))),
-    OfferRule("cola_drink", 1000.0, "ml", 5.99, "Кола", listOf(rx("\\bcola\\b"))),
+    OfferRule("cola_drink", 1000.0, "ml", 5.99, "Кола", listOf(rx("\\bcola\\b")), listOf(rx("\\brum\\b"), rx("whisk"), rx("jack daniel"), rx("koktajl"))),
     OfferRule("whole_bean_coffee", 1000.0, "g", 34.99, "Кава в зернах", listOf(rx("kawa ziarnista"))),
     OfferRule("smoked_salmon", 100.0, "g", 15.99, "Копчений лосось", listOf(rx("[łl]oso[śs] w[ęe]dzony"))),
     OfferRule("fresh_salmon", 300.0, "g", 22.99, "Свіже філе лосося", listOf(rx("[łl]oso[śs] [śs]wie[żz]y"))),
@@ -223,7 +223,7 @@ class LiveCatalogSync {
     OfferRule("chicken_wings", 1000.0, "g", 15.99, "Курячі крильця", listOf(rx("skrzyde[łl]ka")), processedMeat),
     OfferRule("chicken_drumsticks", 1000.0, "g", 12.99, "Курячі гомілки", listOf(rx("pa[łl]ki z kurczaka"), rx("podudzia z kurczaka")), processedMeat),
     OfferRule("pork_ribs", 1000.0, "g", 19.99, "Свинячі реберця", listOf(rx("[żz]eberka")), processedMeat),
-    OfferRule("pork_neck", 1000.0, "g", 17.99, "Свиняча шия", listOf(rx("kark[óo]wk")), processedMeat),
+    OfferRule("pork_neck", 1000.0, "g", 17.99, "Свиняча шия", listOf(rx("kark[óo]wk")), processedMeat + rx("pomys[łl] na")),
     OfferRule("brie_cheese", 150.0, "g", 11.99, "Брі", listOf(rx("\\bbrie\\b"))),
     OfferRule("mascarpone", 250.0, "g", 9.99, "Маскарпоне", listOf(rx("mascarpone"))),
     OfferRule("hummus", 200.0, "g", 7.99, "Хумус", listOf(rx("hummus"))),
@@ -271,7 +271,7 @@ class LiveCatalogSync {
     OfferRule("sugar", 1000.0, "g", 4.49, "Цукор", listOf(rx("cukier bia[łl]y"), rx("cukier kryszta[łl]"))),
     OfferRule("cocoa", 150.0, "g", 6.99, "Какао", listOf(rx("\\bkakao\\b")), listOf(rx("ciast"), rx("wafel"), rx("czekolad"), rx("kulki"), rx("nap[óo]j"), rx("rogal"), rx("croissant"))),
     OfferRule("mayo", 400.0, "g", 7.99, "Майонез", listOf(rx("\\bmajonez\\b"))),
-    OfferRule("ketchup", 450.0, "g", 6.49, "Кетчуп", listOf(rx("\\bketchup\\b"))),
+    OfferRule("ketchup", 450.0, "g", 6.49, "Кетчуп", listOf(rx("\\bketchup\\b")), listOf(rx("chrupk"), rx("chips"))),
     OfferRule("mustard", 200.0, "g", 3.99, "Гірчиця", listOf(rx("\\bmusztarda\\b")), lookalikeExcludes),
     OfferRule("honey", 400.0, "g", 16.99, "Мед", listOf(rx("\\bmi[óo]d\\b")), listOf(rx("pitny"), rx("orzeszk")) + lookalikeExcludes),
     OfferRule("salt", 1000.0, "g", 2.49, "Сіль", listOf(rx("s[óo]l kuchenna"), rx("s[óo]l warzona"), rx("s[óo]l morska")), listOf(rx("zmywark"), rx("k[ąa]piel"))),
@@ -965,6 +965,10 @@ class LiveCatalogSync {
         val head = heads.getValue(t) ?: return@filter false
         val named = titles.count { it != t && heads.getValue(it)?.let { w -> isPluralHeadOf(head, w) } == true }
         " marki " in t.lowercase(Locale.ROOT) || (named > 0 && named * 2 >= titles.size - 1)
+      }.let { found ->
+        // Next to a bare "Śledzie" the longer "Śledzie po kołobrzesku" is one of the herrings.
+        val bare = found.filter { ' ' !in it.trim() }.mapTo(HashSet()) { heads.getValue(it) }
+        found.filter { ' ' !in it.trim() || heads.getValue(it) !in bare }
       }
     }
 
@@ -1077,6 +1081,12 @@ class LiveCatalogSync {
     }
 
     /** Keeps the Ukrainian title's "Олія · …" prefix while its Polish suffix follows the new base. */
+    private fun isAllOneIngredient(group: List<StorePromo>): Boolean {
+      val products = promotionContents(group)
+      val known = products.filter { it.ingredientId.isNotBlank() }
+      return known.map { it.ingredientId }.distinct().size <= 1 && (known.isEmpty() || known.size * 2 > products.size)
+    }
+
     private fun umbrellaTitleUk(representative: StorePromo, titlePl: String): String {
       val uk = representative.productTitleUk
       if (uk.contains(" · ")) return "${uk.substringBefore(" · ")} · $titlePl".take(64)
@@ -1214,9 +1224,9 @@ class LiveCatalogSync {
       val titlePl = umbrellaTitle(group, representative)
       return representative.copy(
         productTitlePl = titlePl,
-        // "Кава · …" fits only a box of coffee, not one of coffee and tea.
-        productTitleUk = if (group.mapTo(HashSet()) { it.ingredientId }.apply { remove("") }.size > 1) titlePl
-        else umbrellaTitleUk(representative, titlePl)
+        // "Кава · …" fits only a box of coffee, not one of coffee and tea, nor one where a single
+        // product of seven is coffee.
+        productTitleUk = if (isAllOneIngredient(group)) umbrellaTitleUk(representative, titlePl) else titlePl
       )
     }
   }

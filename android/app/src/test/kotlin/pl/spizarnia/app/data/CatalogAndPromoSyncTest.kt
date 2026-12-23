@@ -778,4 +778,39 @@ class CatalogAndPromoSyncTest {
     assertEquals("Oliwa z oliwek z pierwszego", LiveCatalogSync.shortTitle("Oliwa z oliwek z pierwszego tłoczenia Gallo Classico"))
     assertEquals("Masło ekstra", LiveCatalogSync.shortTitle("Masło ekstra"))
   }
+
+  @Test
+  fun `liqueurs, sauces, seasonings and snacks are not the food they are named after`() {
+    val sync = LiveCatalogSync()
+    listOf(
+      "Likier Soplica Party wiśnia cytryna 21%", "Likier Soplica Party limonka mięta 21%",
+      "Likier Soplica Egzotyczna kaktus arbuz 21%", "Zestaw Rum Bacardí Carta Blanca + Coca-Cola Zero",
+      "Koktajl Jack Daniel's & Coca-Cola", "Śledź filety z żurawiną kolendrą liśćmi limonki",
+      "Skórka pomarańczowa Bakalland", "Patyczki zapachowe D-Aroma Pomarańcza z cynamonem",
+      "Chrupki kukurydziane Cheetos Ketchup", "Pomysł na... Pełne danie Karkówka Winiary",
+      "Pomysł na... Spaghetti po bolońsku Winiary", "Sos spaghetti Culineo",
+      "Danie dla niemowląt spaghetti po bolońsku BoboVita", "Oliwki bez pestek z pesto Deluxe",
+      "Double Wrap Sakura pieczony łosoś i awokado Sushi Sakura"
+    ).forEach { assertFalse(it, sync.resolveOffer(it, 9.99).ingredientId in setOf("lemon", "lime", "watermelon", "cola_drink", "orange", "ketchup", "pork_neck", "pasta", "pesto", "salmon_fish", "avocado")) }
+    mapOf(
+      "Cytryny" to "lemon", "Limonki" to "lime", "Pomarańcze deserowe" to "orange", "Napój Coca-Cola" to "cola_drink",
+      "Ketchup łagodny Pudliszki" to "ketchup", "Karkówka wieprzowa bez kości" to "pork_neck", "Makaron spaghetti Barilla" to "pasta",
+      "Pesto Genovese Barilla" to "pesto", "Łosoś atlantycki wędzony" to "salmon_fish", "Awokado" to "avocado"
+    ).forEach { (name, id) -> assertEquals(name, id, sync.resolveOffer(name, 9.99).ingredientId) }
+  }
+
+  @Test
+  fun `a box is not named after the ingredient of one of its products`() {
+    fun row(n: Int, title: String, id: String = "", uk: String = title) = StorePromo(
+      id = "r$n", storeId = "biedronka", ingredientId = id, productTitlePl = title, productTitleUk = uk, packQty = 1.0,
+      packUnitCode = "pcs", promoPrice = 0.0, regularPrice = 0.0, discountPercent = 0, validLabel = "", imageUrl = "x", boxKey = "b"
+    )
+    val box = listOf(
+      row(1, "Śledź w sosie pomidorowym Marinero"), row(2, "Śledzie po kołobrzesku Kapitan Navi"), row(3, "Śledzie"),
+      row(4, "Śledź z limonką Marinero", "lime", "Лайм · Śledź z limonką"), row(5, "Śledź filety a'la matjas Marinero")
+    )
+    assertEquals("Śledzie", LiveCatalogSync.boxCard(box).productTitleUk)
+    // Only the row that names the whole box is left out of its contents.
+    assertEquals(listOf("r1", "r2", "r4", "r5"), LiveCatalogSync.promotionContents(box).map { it.id })
+  }
 }
