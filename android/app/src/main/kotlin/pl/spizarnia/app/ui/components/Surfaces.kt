@@ -311,7 +311,10 @@ fun EmptyStateCard(
   }
 }
 
-/** The five shops side by side. The chosen one is outlined in white. */
+/**
+ * The five shops side by side. The chosen one is outlined in white. A longer name gets a wider tile, so
+ * the outline goes round "Biedronka", not through it.
+ */
 @Composable
 fun StorePickerRow(stores: List<Store>, selectedId: String, onSelect: (String) -> Unit) {
   Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
@@ -319,7 +322,7 @@ fun StorePickerRow(stores: List<Store>, selectedId: String, onSelect: (String) -
       val active = store.id == selectedId
       Column(
         modifier = Modifier
-          .weight(1f)
+          .weight(store.name.length + 10f)
           .clip(AppShapes.Control)
           .background(if (active) BgInput else Color.Transparent)
           .border(1.5.dp, if (active) TextPrimary else Color.Transparent, AppShapes.Control)
@@ -331,10 +334,11 @@ fun StorePickerRow(stores: List<Store>, selectedId: String, onSelect: (String) -
         StoreLogoTile(storeId = store.id, storeName = store.name)
         Text(
           text = store.name,
-          style = MaterialTheme.typography.labelMedium,
+          style = MaterialTheme.typography.labelSmall,
           color = if (active) TextPrimary else TextSecondary,
           maxLines = 1,
-          softWrap = false
+          overflow = TextOverflow.Ellipsis,
+          modifier = Modifier.padding(horizontal = 4.dp)
         )
       }
     }

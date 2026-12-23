@@ -281,7 +281,7 @@ fun QuantityEditor(
   }
 }
 
-/** The six units a shopper actually writes on a list: г · кг · мл · л · шт · уп. */
+/** The six units a shopper actually writes on a list: г · кг · мл · л · шт · уп. Tap one or drag the tile. */
 @Composable
 fun UnitPickerRow(
   selected: UnitCode,
@@ -297,7 +297,7 @@ fun UnitPickerRow(
     UnitCode.PCS,
     UnitCode.PACK
   )
-  SegmentedTabBar(
+  SegmentedSlider(
     items = units.map { it.label(lang) },
     selectedIndex = units.indexOf(selected),
     onSelect = { onSelect(units[it]) },
