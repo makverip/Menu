@@ -1,10 +1,16 @@
 package java.nio
 
+import kotlin.experimental.ExperimentalObjCRefinement
+import kotlin.native.HiddenFromObjC
+
 class ByteOrder private constructor(private val name: String) {
   override fun toString() = name
 
   companion object {
+    // Apple's C headers have macros with these two names, so Swift must not see them.
+    @HiddenFromObjC
     val BIG_ENDIAN = ByteOrder("BIG_ENDIAN")
+    @HiddenFromObjC
     val LITTLE_ENDIAN = ByteOrder("LITTLE_ENDIAN")
 
     /** Every iPhone is little-endian. */

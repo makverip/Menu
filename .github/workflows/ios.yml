@@ -41,7 +41,8 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
-      - uses: actions/cache@v4
+      - uses: actions/cache/restore@v4
+        id: cache
         with:
           path: |
             ~/.konan
@@ -63,6 +64,15 @@ jobs:
           xcodebuild -project Spizarnia.xcodeproj -scheme Spizarnia -configuration Debug \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
             ARCHS=arm64 build-for-testing | tee sim.log | grep -E '^(e: |error|\*\* )|error:|FAILED|BUILD' || { tail -80 sim.log; exit 1; }
+      - if: always() && steps.sim.outcome != 'skipped' && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.konan
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+            ios/vendor
+          key: ios-${{ matrix.os }}-${{ hashFiles('ios/gradle/libs.versions.toml', 'ios/gradle/wrapper/gradle-wrapper.properties', 'ios/tools/get-tflite.sh') }}
       - name: Walk through the screens
         id: tour
         continue-on-error: true

@@ -33,7 +33,7 @@ kotlin {
   compilerOptions {
     // The JVM names Kotlin code uses without an import (System, Math, String.format) are declared in package kotlin.
     freeCompilerArgs.addAll("-Xallow-kotlin-package", "-Xexpect-actual-classes")
-    optIn.addAll("kotlinx.cinterop.ExperimentalForeignApi", "kotlinx.cinterop.BetaInteropApi", "androidx.compose.ui.ExperimentalComposeUiApi")
+    optIn.addAll("kotlinx.cinterop.ExperimentalForeignApi", "kotlinx.cinterop.BetaInteropApi", "androidx.compose.ui.ExperimentalComposeUiApi", "kotlin.experimental.ExperimentalObjCRefinement")
   }
 
   listOf(iosArm64(), iosSimulatorArm64()).forEach { target ->
