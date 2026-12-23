@@ -1,3 +1,5 @@
 <resources>
     <string name="app_name">Spiżarnia</string>
+    <!-- In the list of apps to share a file with. -->
+    <string name="share_receipt_label">Spiżarnia: paragon</string>
 </resources>

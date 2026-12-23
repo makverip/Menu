@@ -64,10 +64,16 @@ object BitmapLoader {
     uri: Uri,
     maxDimPx: Int = 1920
   ): Bitmap? = withContext(Dispatchers.IO) {
-    val rawBytes = runCatching {
-      context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-    }.getOrNull() ?: return@withContext null
-    if (rawBytes.size < 128) return@withContext null
+    runCatching { context.contentResolver.openInputStream(uri)?.use { it.readBytes() } }.getOrNull()
+      ?.let { decodeOriented(it, maxDimPx) }
+  }
+
+  /**
+   * The picture the right way up, its longer side at most [maxDimPx]. One more than [tallRatio] times
+   * as high as it is wide keeps its width instead: made to fit, a long receipt could not be read.
+   */
+  internal fun decodeOriented(rawBytes: ByteArray, maxDimPx: Int, tallRatio: Double = Double.MAX_VALUE): Bitmap? {
+    if (rawBytes.size < 128) return null
 
     val exifOrientation = runCatching {
       ExifInterface(rawBytes.inputStream()).getAttributeInt(
@@ -78,10 +84,14 @@ object BitmapLoader {
 
     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     BitmapFactory.decodeByteArray(rawBytes, 0, rawBytes.size, bounds)
-    if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return@withContext null
+    if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
 
+    val isTall = bounds.outHeight > bounds.outWidth * tallRatio
     var sample = 1
-    while (bounds.outWidth / sample > maxDimPx || bounds.outHeight / sample > maxDimPx) {
+    while (
+      if (isTall) bounds.outWidth.toLong() / sample * (bounds.outHeight / sample) > MAX_TALL_PIXELS
+      else bounds.outWidth / sample > maxDimPx || bounds.outHeight / sample > maxDimPx
+    ) {
       sample *= 2
     }
 
@@ -93,10 +103,12 @@ object BitmapLoader {
         inSampleSize = sample
         inPreferredConfig = Bitmap.Config.ARGB_8888
       }
-    ) ?: return@withContext null
+    ) ?: return null
 
-    applyExifOrientation(decoded, exifOrientation)
+    return applyExifOrientation(decoded, exifOrientation)
   }
+
+  private const val MAX_TALL_PIXELS = 16_000_000L
 
   fun rotateBitmapIfNeeded(bitmap: Bitmap, rotationDegrees: Int): Bitmap {
     if (rotationDegrees % 360 == 0) return bitmap
@@ -197,10 +209,13 @@ class OfflineReceiptOcrEngine {
    * 2. if the result still looks weak, brute-force the other 90° orientations and a
    *    contrast-stretched grayscale copy (faded or crumpled thermal paper),
    * 3. keep whichever pass reads most like a receipt (price columns, PARAGON/SUMA markers).
+   *
+   * [isPrintout]: a page of a PDF or a picture an app drew, which has nothing to straighten or brighten.
    */
-  suspend fun recognizeReceiptText(bitmap: Bitmap): String = withContext(Dispatchers.Default) {
+  suspend fun recognizeReceiptText(bitmap: Bitmap, isPrintout: Boolean = false): String = withContext(Dispatchers.Default) {
     val base = downscale(bitmap, MAX_OCR_SIDE)
-    var best = runPass(base)
+    var best = runPass(base, if (isPrintout) PRINTOUT_TIMEOUT_MS else FIRST_PASS_TIMEOUT_MS)
+    if (isPrintout) return@withContext best.text
 
     val angle = best.medianAngle
     if (angle != null && abs(angle) >= 1.5f) {
@@ -242,10 +257,10 @@ class OfflineReceiptOcrEngine {
     best.text
   }
 
-  private suspend fun runPass(bmp: Bitmap): OcrPass {
+  private suspend fun runPass(bmp: Bitmap, timeoutMs: Long = OCR_PASS_TIMEOUT_MS): OcrPass {
     // ML Kit occasionally never settles its Task (low memory, huge bitmap): cap every pass.
     val visionText = runCatching {
-      withTimeoutOrNull(OCR_PASS_TIMEOUT_MS) { recognizer.process(InputImage.fromBitmap(bmp, 0)).await() }
+      withTimeoutOrNull(timeoutMs) { recognizer.process(InputImage.fromBitmap(bmp, 0)).await() }
     }.getOrNull() ?: return OcrPass("", 0.0, null, bmp)
     val text = reconstructSpatialRows(visionText)
     return OcrPass(text, receiptLikeness(text), medianLineAngle(visionText), bmp)
@@ -410,6 +425,10 @@ class OfflineReceiptOcrEngine {
     private const val LABEL_ENOUGH_CHARS = 60
     private const val GOOD_RECEIPT_SCORE = 14.0
     private const val OCR_PASS_TIMEOUT_MS = 4500L
+
+    /** The first one also waits for the recogniser to load, and the app may have been opened by this very receipt. */
+    private const val FIRST_PASS_TIMEOUT_MS = 10_000L
+    private const val PRINTOUT_TIMEOUT_MS = 20_000L
     private val priceRx = Regex("""\d+\s?[.,]\s?\d{2}\b""")
     // Digital app receipts (Moja Biedronka) carry no PARAGON/PTU header, only "NON-FISCAL RECEIPT"
     // and Discount/Rabat rows — without them Pass 1 scores low and we burn 5 pointless passes.

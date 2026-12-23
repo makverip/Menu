@@ -277,6 +277,7 @@ interface AppStrings {
   val capturePhotoBtn: String
   val pickFromGalleryBtn: String
   val scanningInProgress: String
+  fun scanningStep(step: Int, steps: Int): String
   val scanAgainBtn: String
 
   // Receipt review
@@ -286,6 +287,14 @@ interface AppStrings {
   val receiptAddBarcodeBtn: String
   fun receiptTotal(amount: String): String
   val receiptEmptyResult: String
+  val receiptFromFileBtn: String
+  /** Under the camera: a receipt need not fit in one picture. */
+  val receiptPartsHint: String
+  /** The same while more is being added to a list already read. */
+  fun receiptAddingHint(items: Int): String
+  val receiptAddPhotoBtn: String
+  val receiptNothingNew: String
+  fun receiptNotOpened(count: Int): String
   val receiptEditItemTitle: String
   val receiptLearnedHint: String
   fun receiptHiddenSummary(count: Int, kinds: String): String
@@ -769,6 +778,7 @@ object UkStrings : AppStrings {
   override val capturePhotoBtn = "Зробити знімок"
   override val pickFromGalleryBtn = "З галереї"
   override val scanningInProgress = "Розпізнаємо…"
+  override fun scanningStep(step: Int, steps: Int) = "Розпізнаємо $step з $steps…"
   override val scanAgainBtn = "Сканувати ще"
 
   override val receiptReviewTitle = "З чека"
@@ -777,6 +787,12 @@ object UkStrings : AppStrings {
   override val receiptAddBarcodeBtn = "Додати код"
   override fun receiptTotal(amount: String) = "Разом $amount"
   override val receiptEmptyResult = "Не бачимо товарів на цьому чеку. Спробуйте чіткіше фото."
+  override val receiptFromFileBtn = "Файл, PDF"
+  override val receiptPartsHint = "Довгий чек можна зняти частинами або вибрати кілька фото."
+  override fun receiptAddingHint(items: Int) = "У списку вже $items поз. Зніміть решту чека або інший чек."
+  override val receiptAddPhotoBtn = "Ще фото"
+  override val receiptNothingNew = "Нових товарів на цьому фото немає"
+  override fun receiptNotOpened(count: Int) = if (count == 1) "Не вдалося відкрити файл" else "Не вдалося відкрити файли: $count"
   override val receiptEditItemTitle = "Виправити товар"
   override val receiptLearnedHint = "Наступного разу розпізнаємо правильно."
   override fun receiptHiddenSummary(count: Int, kinds: String) = "Приховано $count поз.: $kinds"
@@ -786,7 +802,7 @@ object UkStrings : AppStrings {
   override val receiptShowHiddenBtn = "Показати"
   override fun receiptAllHidden(count: Int) =
     "На чеку лише готова їжа, снеки чи побутові товари ($count поз.), тому в комору нічого не потрапить. Їх можна показати й додати вручну."
-  override fun addRecognizedToPantryBtn(count: Int) = "Додати в комору · $count"
+  override fun addRecognizedToPantryBtn(count: Int) = "У комору · $count"
 
   override val barcodeHintText = "Наведіть камеру на штрихкод"
   override val barcodeManualPlaceholder = "Або введіть код"
@@ -1347,6 +1363,7 @@ object PlStrings : AppStrings {
   override val capturePhotoBtn = "Zrób zdjęcie"
   override val pickFromGalleryBtn = "Z galerii"
   override val scanningInProgress = "Rozpoznawanie…"
+  override fun scanningStep(step: Int, steps: Int) = "Rozpoznawanie $step z $steps…"
   override val scanAgainBtn = "Skanuj ponownie"
 
   override val receiptReviewTitle = "Z paragonu"
@@ -1355,6 +1372,12 @@ object PlStrings : AppStrings {
   override val receiptAddBarcodeBtn = "Dodaj kod"
   override fun receiptTotal(amount: String) = "Razem $amount"
   override val receiptEmptyResult = "Nie widać produktów na tym paragonie. Spróbuj wyraźniejszego zdjęcia."
+  override val receiptFromFileBtn = "Plik, PDF"
+  override val receiptPartsHint = "Długi paragon możesz sfotografować w częściach albo wybrać kilka zdjęć."
+  override fun receiptAddingHint(items: Int) = "Na liście jest już $items poz. Zrób zdjęcie reszty paragonu albo innego paragonu."
+  override val receiptAddPhotoBtn = "Dodaj zdjęcie"
+  override val receiptNothingNew = "Na tym zdjęciu nie ma nowych produktów"
+  override fun receiptNotOpened(count: Int) = if (count == 1) "Nie udało się otworzyć pliku" else "Nie udało się otworzyć plików: $count"
   override val receiptEditItemTitle = "Popraw produkt"
   override val receiptLearnedHint = "Następnym razem rozpoznamy go poprawnie."
   override fun receiptHiddenSummary(count: Int, kinds: String) = "Ukryto $count poz.: $kinds"
@@ -1364,7 +1387,7 @@ object PlStrings : AppStrings {
   override val receiptShowHiddenBtn = "Pokaż"
   override fun receiptAllHidden(count: Int) =
     "Na paragonie jest tylko gotowe jedzenie, przekąski lub artykuły niespożywcze ($count poz.), więc nic nie trafi do spiżarni. Możesz je pokazać i dodać ręcznie."
-  override fun addRecognizedToPantryBtn(count: Int) = "Dodaj do spiżarni · $count"
+  override fun addRecognizedToPantryBtn(count: Int) = "Do spiżarni · $count"
 
   override val barcodeHintText = "Skieruj aparat na kod kreskowy"
   override val barcodeManualPlaceholder = "Lub wpisz kod"

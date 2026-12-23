@@ -2,6 +2,7 @@ package pl.spizarnia.app
 
 import android.content.Intent
 import android.graphics.Color
+import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -9,6 +10,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import androidx.core.content.IntentCompat
 import pl.spizarnia.app.reminders.EXTRA_OPEN_CHECKUP
 import pl.spizarnia.app.timers.TimerNotifications
 import pl.spizarnia.app.timers.TimerRuntime
@@ -66,6 +68,11 @@ class MainActivity : ComponentActivity() {
   }
 
   private fun handleLaunchIntent(intent: Intent?) {
+    val receipts = intent?.let { IntentCompat.getParcelableArrayListExtra(it, ReceiptShareActivity.EXTRA_RECEIPTS, Uri::class.java) }
+    if (!receipts.isNullOrEmpty()) {
+      vm.handleLaunchRequest(KitchenViewModel.LaunchRequest.Receipts(receipts))
+      return
+    }
     if (intent?.getBooleanExtra(EXTRA_OPEN_CHECKUP, false) == true) {
       vm.handleLaunchRequest(KitchenViewModel.LaunchRequest.PantryCheckup)
       return

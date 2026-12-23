@@ -7,6 +7,7 @@ import android.content.ActivityNotFoundException
 import android.content.Context
 import android.graphics.toBitmap
 import android.net.Uri
+import androidx.activity.result.PickVisualMediaRequest
 import java.io.File
 import java.io.toByteArray
 import pl.spizarnia.app.ios.NotificationPermission
@@ -21,18 +22,23 @@ import platform.AVFoundation.requestAccessForMediaType
 import platform.Foundation.NSItemProvider
 import platform.Foundation.NSURL
 import platform.PhotosUI.PHPickerConfiguration
+import platform.PhotosUI.PHPickerConfigurationSelectionOrdered
 import platform.PhotosUI.PHPickerFilter
 import platform.PhotosUI.PHPickerResult
 import platform.PhotosUI.PHPickerViewController
 import platform.PhotosUI.PHPickerViewControllerDelegateProtocol
 import platform.UIKit.UIApplication
 import platform.UIKit.UIApplicationOpenSettingsURLString
+import platform.UIKit.UIDocumentPickerDelegateProtocol
+import platform.UIKit.UIDocumentPickerViewController
 import platform.UIKit.UIImage
 import platform.UIKit.UIImagePickerController
 import platform.UIKit.UIImagePickerControllerDelegateProtocol
 import platform.UIKit.UIImagePickerControllerOriginalImage
 import platform.UIKit.UIImagePickerControllerSourceType
 import platform.UIKit.UINavigationControllerDelegateProtocol
+import platform.UniformTypeIdentifiers.UTType
+import platform.UniformTypeIdentifiers.UTTypeImage
 import platform.darwin.NSObject
 
 abstract class ActivityResultContract<I, O> {
@@ -123,21 +129,79 @@ object ActivityResultContracts {
         }
       }
       delegate = answer
-      present(PHPickerViewController(PHPickerConfiguration().apply {
-        filter = PHPickerFilter.imagesFilter
-        selectionLimit = 1
-      }).apply { setDelegate(answer) })
+      present(photoPicker(1, answer))
     }
 
-    private fun read(photo: NSItemProvider, deliver: (Uri?) -> Unit) {
-      photo.loadDataRepresentationForTypeIdentifier("public.image") { data, _ ->
-        val uri = runCatching {
-          val file = File(Context.app.cacheDir, "camera/picked.jpg")
-          UIImage(data = data!!).saveTo(file)
-          Uri.fromFile(file)
-        }.getOrNull()
-        onMain { deliver(uri) }
+    private fun read(photo: NSItemProvider, deliver: (Uri?) -> Unit) = photo.save("picked.jpg", deliver)
+  }
+
+  object PickVisualMedia {
+    sealed interface VisualMediaType
+    object ImageOnly : VisualMediaType
+  }
+
+  /** The same picker for up to [maxItems] photos, in the order they were tapped. */
+  class PickMultipleVisualMedia(private val maxItems: Int) : ActivityResultContract<PickVisualMediaRequest, List<Uri>>() {
+    private var delegate: NSObject? = null
+
+    override fun launch(input: PickVisualMediaRequest, deliver: (List<Uri>) -> Unit) {
+      val answer = object : NSObject(), PHPickerViewControllerDelegateProtocol {
+        override fun picker(picker: PHPickerViewController, didFinishPicking: List<*>) {
+          picker.dismissViewControllerAnimated(true, null)
+          delegate = null
+          save(didFinishPicking.mapNotNull { (it as? PHPickerResult)?.itemProvider }, emptyList(), deliver)
+        }
       }
+      delegate = answer
+      present(photoPicker(maxItems, answer))
+    }
+
+    private fun save(left: List<NSItemProvider>, saved: List<Uri>, deliver: (List<Uri>) -> Unit) {
+      val photo = left.firstOrNull() ?: return deliver(saved)
+      photo.save("picked-${left.size}.jpg") { save(left.drop(1), saved + listOfNotNull(it), deliver) }
+    }
+  }
+
+  /** The iPhone's "Files": each chosen file is copied into the app, where it can be read. */
+  class OpenMultipleDocuments : ActivityResultContract<Array<String>, List<Uri>>() {
+    private var delegate: NSObject? = null
+
+    override fun launch(input: Array<String>, deliver: (List<Uri>) -> Unit) {
+      val answer = object : NSObject(), UIDocumentPickerDelegateProtocol {
+        override fun documentPicker(controller: UIDocumentPickerViewController, didPickDocumentsAtURLs: List<*>) =
+          finish(didPickDocumentsAtURLs.mapNotNull { (it as? NSURL)?.path }.map { Uri.fromFile(File(it)) })
+
+        override fun documentPickerWasCancelled(controller: UIDocumentPickerViewController) = finish(emptyList())
+
+        private fun finish(files: List<Uri>) {
+          delegate = null
+          deliver(files)
+        }
+      }
+      delegate = answer
+      val types = input.mapNotNull { if (it == "image/*") UTTypeImage else UTType.typeWithMIMEType(it) }
+      present(UIDocumentPickerViewController(forOpeningContentTypes = types, asCopy = true).apply {
+        allowsMultipleSelection = true
+        setDelegate(answer)
+      })
+    }
+  }
+
+  private fun photoPicker(most: Int, answer: PHPickerViewControllerDelegateProtocol) =
+    PHPickerViewController(PHPickerConfiguration().apply {
+      filter = PHPickerFilter.imagesFilter
+      selectionLimit = most.toLong()
+      if (most > 1) selection = PHPickerConfigurationSelectionOrdered
+    }).apply { setDelegate(answer) }
+
+  private fun NSItemProvider.save(name: String, deliver: (Uri?) -> Unit) {
+    loadDataRepresentationForTypeIdentifier("public.image") { data, _ ->
+      val uri = runCatching {
+        val file = File(Context.app.cacheDir, "camera/$name")
+        UIImage(data = data!!).saveTo(file)
+        Uri.fromFile(file)
+      }.getOrNull()
+      onMain { deliver(uri) }
     }
   }
 }

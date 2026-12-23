@@ -5,6 +5,7 @@ import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.ImageAnalysis
 import androidx.camera.core.ImageCapture
@@ -53,6 +54,7 @@ import pl.spizarnia.app.model.AppLanguage
 import pl.spizarnia.app.model.UnitCode
 import pl.spizarnia.app.scanner.BitmapLoader
 import pl.spizarnia.app.scanner.ProduceClassificationResult
+import pl.spizarnia.app.scanner.ReceiptFiles
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.ScannerMode
@@ -85,7 +87,8 @@ fun ScannerScreen(
   }
 
   LaunchedEffect(Unit) {
-    if (!hasCameraPermission) {
+    // A receipt shared from another app is being read already: it needs no camera.
+    if (!hasCameraPermission && !state.isScannerBusy) {
       permissionLauncher.launch(Manifest.permission.CAMERA)
     }
   }
@@ -97,13 +100,12 @@ fun ScannerScreen(
       scope.launch {
         // The spinner starts the instant a picture is picked — decoding a 12 MP photo is not free.
         vm.setScannerBusy(true)
-        val maxDim = if (mode == ScannerMode.RECEIPT) 2200 else 1280
-        val bmp = BitmapLoader.decodeOrientedBitmap(context, uri, maxDimPx = maxDim)
+        val bmp = BitmapLoader.decodeOrientedBitmap(context, uri, maxDimPx = 1280)
         if (bmp == null) {
           vm.setScannerBusy(false)
         } else {
           when (mode) {
-            ScannerMode.RECEIPT -> vm.processReceiptBitmap(bmp)
+            ScannerMode.RECEIPT -> Unit // Has pickers of its own, for several at once.
             ScannerMode.BARCODE -> vm.processBarcodeBitmap(bmp)
             ScannerMode.PHOTO_PRODUCE -> vm.processProducePhotoBitmap(bmp)
           }
@@ -111,6 +113,12 @@ fun ScannerScreen(
       }
     }
   }
+
+  val receiptPhotos = rememberLauncherForActivityResult(
+    ActivityResultContracts.PickMultipleVisualMedia(ReceiptFiles.MAX_FILES),
+    vm::processReceiptFiles
+  )
+  val receiptFiles = rememberLauncherForActivityResult(ActivityResultContracts.OpenMultipleDocuments(), vm::processReceiptFiles)
 
   Column(
     modifier = Modifier
@@ -151,7 +159,7 @@ fun ScannerScreen(
       when (mode) {
         ScannerMode.RECEIPT -> {
           val parsed = state.parsedReceipt
-          if (parsed != null) {
+          if (parsed != null && !state.isAddingToReceipt) {
             ReceiptReviewSection(
               state = state,
               vm = vm
@@ -160,9 +168,11 @@ fun ScannerScreen(
             ReceiptCaptureSection(
               hasCameraPermission = hasCameraPermission,
               isBusy = state.isScannerBusy,
+              hint = if (parsed != null) str.receiptAddingHint(parsed.items.size) else str.receiptPartsHint,
               lang = lang,
               onRequestCamera = { permissionLauncher.launch(Manifest.permission.CAMERA) },
-              onPickGallery = { galleryLauncher.launch("image/*") },
+              onPickGallery = { receiptPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
+              onPickFile = { receiptFiles.launch(arrayOf("application/pdf", "image/*")) },
               onCaptured = vm::processReceiptBitmap
             )
           }
@@ -221,7 +231,7 @@ fun ScannerScreen(
               modifier = Modifier.size(32.dp)
             )
             Text(
-              text = str.scanningInProgress,
+              text = if (state.scannerSteps > 1) str.scanningStep(state.scannerStep, state.scannerSteps) else str.scanningInProgress,
               style = MaterialTheme.typography.bodyMedium,
               color = TextPrimary
             )
@@ -346,9 +356,11 @@ private fun CameraPermissionCard(
 private fun ReceiptCaptureSection(
   hasCameraPermission: Boolean,
   isBusy: Boolean,
+  hint: String,
   lang: AppLanguage,
   onRequestCamera: () -> Unit,
   onPickGallery: () -> Unit,
+  onPickFile: () -> Unit,
   onCaptured: (Bitmap) -> Unit
 ) {
   val str = stringsFor(lang)
@@ -378,18 +390,33 @@ private fun ReceiptCaptureSection(
       )
     }
 
-    Row(
+    Text(
+      text = hint,
+      style = MaterialTheme.typography.bodySmall,
+      color = TextSecondary,
+      textAlign = TextAlign.Center,
+      modifier = Modifier.fillMaxWidth()
+    )
+    Column(
       modifier = Modifier
         .fillMaxWidth()
         .padding(bottom = 12.dp),
-      horizontalArrangement = Arrangement.spacedBy(8.dp)
+      verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-      SecondaryGrayButton(
-        text = str.pickFromGalleryBtn,
-        leadingIcon = SpizarniaIcons.ImageGallery,
-        onClick = onPickGallery,
-        modifier = Modifier.weight(1f)
-      )
+      Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        SecondaryGrayButton(
+          text = str.pickFromGalleryBtn,
+          leadingIcon = SpizarniaIcons.ImageGallery,
+          onClick = onPickGallery,
+          modifier = Modifier.weight(1f)
+        )
+        SecondaryGrayButton(
+          text = str.receiptFromFileBtn,
+          leadingIcon = SpizarniaIcons.Receipt,
+          onClick = onPickFile,
+          modifier = Modifier.weight(1f)
+        )
+      }
       if (hasCameraPermission) {
         PrimaryGreenButton(
           text = str.capturePhotoBtn,
@@ -398,7 +425,7 @@ private fun ReceiptCaptureSection(
           onClick = {
             captureBitmapFromCamera(context, imageCaptureRef.value, onCaptured)
           },
-          modifier = Modifier.weight(1f)
+          modifier = Modifier.fillMaxWidth()
         )
       }
     }
@@ -577,8 +604,9 @@ private fun ReceiptReviewSection(
 
       BottomActionBar(aboveSystemBar = false) {
         SecondaryGrayButton(
-          text = str.scanAgainBtn,
-          onClick = vm::resetCurrentScanResult,
+          text = str.receiptAddPhotoBtn,
+          leadingIcon = SpizarniaIcons.Camera,
+          onClick = vm::addToReceipt,
           modifier = Modifier.weight(1f)
         )
         PrimaryGreenButton(

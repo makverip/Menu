@@ -36,6 +36,23 @@
             </intent-filter>
         </activity>
 
+        <!-- "Share" in a shop's app, the gallery or mail: an electronic receipt, or several pictures of one. -->
+        <activity
+            android:name=".ReceiptShareActivity"
+            android:excludeFromRecents="true"
+            android:exported="true"
+            android:label="@string/share_receipt_label"
+            android:noHistory="true"
+            android:theme="@android:style/Theme.NoDisplay">
+            <intent-filter android:label="@string/share_receipt_label">
+                <action android:name="android.intent.action.SEND" />
+                <action android:name="android.intent.action.SEND_MULTIPLE" />
+                <category android:name="android.intent.category.DEFAULT" />
+                <data android:mimeType="application/pdf" />
+                <data android:mimeType="image/*" />
+            </intent-filter>
+        </activity>
+
         <!-- Kitchen countdown timers: ongoing notification while a timer runs or rings. -->
         <service
             android:name=".timers.CookingTimerService"

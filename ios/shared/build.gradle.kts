@@ -11,8 +11,10 @@ val androidSources = layout.projectDirectory.dir("../../android/app/src/main/kot
 // Their iPhone twins are named *.ios.kt, so that these patterns leave them in.
 val androidOnly = listOf(
   "**/MainActivity.kt",
+  "**/ReceiptShareActivity.kt",
   "**/domain/PushPolicy.kt",
   "**/reminders/PantryReminders.kt",
+  "**/scanner/PdfPages.kt",
   "**/ui/screens/CameraPreview.kt",
   "**/timers/AndroidTimerEffects.kt",
   "**/timers/CookingTimer*.kt",

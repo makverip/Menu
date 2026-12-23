@@ -876,6 +876,17 @@ object PolishReceiptParser {
     }
   }
 
+  /** What the whole receipt came to, when its total is in [rawText]. */
+  internal fun totalOf(rawText: String): Double? =
+    rawText.lineSequence().firstNotNullOfOrNull { sumaAmountRx.find(normalizeOcrLine(it.trim())) }
+      ?.let { it.groupValues[1].replace(',', '.').toDoubleOrNull() }
+
+  /** Whether a receipt begins in [rawText]. */
+  internal fun hasHeading(rawText: String): Boolean = rawText.lineSequence().any { headerMarkerRx.containsMatchIn(normalizeOcrLine(it.trim())) }
+
+  /** Whether [rawText] reaches the end of the products. */
+  internal fun hasTotal(rawText: String): Boolean = rawText.lineSequence().any { footerMarkerRx.containsMatchIn(normalizeOcrLine(it.trim())) }
+
   private data class RawExtractedItem(
     val rawSource: String,
     /** Grows when the printer wrapped the pack size onto the next line ("Tost Maślany" + "500g"). */
@@ -1315,6 +1326,11 @@ object PolishReceiptParser {
     }
   }
 
+  private val mergedRowsRx = Regex("^(\\d{1,3})× ")
+
+  /** How many rows of the receipt [line] stands for: it may have been put together before. */
+  private fun rowsIn(line: RecognizedReceiptLine): Int = mergedRowsRx.find(line.rawLine)?.groupValues?.get(1)?.toInt() ?: 1
+
   /**
    * Collapses rows of the same product into one. Self-checkout tills and the Moja Biedronka app
    * print two identical packs as two "1.0 x" rows, which must reach the pantry as one row of two.
@@ -1360,7 +1376,7 @@ object PolishReceiptParser {
         lineTotalPln = if (hasTotal) KitchenEngine.roundQty(group.sumOf { it.lineTotalPln ?: 0.0 }) else null,
         confidence = group.maxOf { it.confidence },
         isSelected = group.any { it.isSelected },
-        rawLine = "${group.size}× ${first.rawLine}"
+        rawLine = "${group.sumOf(::rowsIn)}× ${mergedRowsRx.replace(first.rawLine, "")}"
       )
     }
   }
