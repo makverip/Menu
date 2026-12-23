@@ -1,11 +1,14 @@
 package pl.spizarnia.app.timers
 
 import android.content.Context
+import android.util.Log
+import kotlin.concurrent.Volatile
 import pl.spizarnia.app.domain.CookingSessionState
 import pl.spizarnia.app.domain.CookingTimer
 import pl.spizarnia.app.domain.CookingTimers
 import pl.spizarnia.app.domain.TimerAlarms
 import pl.spizarnia.app.ios.NotificationPermission
+import pl.spizarnia.app.ios.onMain
 import pl.spizarnia.app.model.AppLanguage
 import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.i18n.stringsFor
@@ -48,18 +51,25 @@ object TimerNotifications {
 
   private val center get() = UNUserNotificationCenter.currentNotificationCenter()
 
-  /** What was asked for last, so that an unchanged session asks iOS for nothing. */
-  private var planned: Map<String, Ring> = emptyMap()
+  /** What was asked for last, so that an unchanged session asks iOS for nothing; null before the first time. */
+  @Volatile
+  private var planned: Map<String, Ring>? = null
 
   private data class Ring(val at: Long, val title: String, val text: String, val timerId: String, val stepIndex: Int)
 
   fun enabled(context: Context): Boolean = NotificationPermission.granted
 
   internal fun sync(session: CookingSessionState?, now: Long, lang: AppLanguage, dish: String, appVisible: Boolean) {
-    val wanted = plan(session, now, lang, dish, appVisible)
-    val before = planned
+    // iOS loses what is asked for without the permission, so rings are planned only with it. The app asks
+    // for its state on every return, and comes here again with the answer and after the cook's "Allow".
+    if (!NotificationPermission.known) return
+    val wanted = if (NotificationPermission.granted) plan(session, now, lang, dish, appVisible) else emptyMap()
+    val last = planned
     planned = wanted
+    if (last == null) forgetOldRings()
+    val before = last.orEmpty()
     if (wanted == before) return
+    Log.i("TimerNotifications", "${wanted.size} rings planned, the first in ${wanted.values.firstOrNull()?.let { (it.at - now) / 1000 }} s")
     val gone = before.keys.filter { wanted[it] != before[it] }
     center.removePendingNotificationRequestsWithIdentifiers(gone)
     center.removeDeliveredNotificationsWithIdentifiers(gone)
@@ -69,9 +79,9 @@ object TimerNotifications {
   }
 
   /** After a new start of the app: nothing from the last one is kept that the session no longer needs. */
-  internal fun forgetOldRings() {
+  private fun forgetOldRings() {
     center.getPendingNotificationRequestsWithCompletionHandler { requests ->
-      val old = requests.orEmpty().map { (it as UNNotificationRequest).identifier }.filter { it.startsWith("ring|") && it !in planned }
+      val old = requests.orEmpty().map { (it as UNNotificationRequest).identifier }.filter { it.startsWith("ring|") && it !in planned.orEmpty() }
       center.removePendingNotificationRequestsWithIdentifiers(old)
       center.removeDeliveredNotificationsWithIdentifiers(old)
     }
@@ -92,7 +102,7 @@ object TimerNotifications {
           val until = current + TimerAlarms.RING_DURATION_MS
           if (!appVisible && now < until) {
             val passed = (now - current) / REPEAT_MS
-            add(Start(t, current, until, if (planned.isEmpty()) now + 1_000L else current + (passed + 1) * REPEAT_MS))
+            add(Start(t, current, until, if (planned.isNullOrEmpty()) now + 1_000L else current + (passed + 1) * REPEAT_MS))
           }
           t.reminderAtEpochMs?.takeIf { it > now }?.let { add(Start(t, it, it + TimerAlarms.RING_DURATION_MS, it)) }
         }
@@ -137,7 +147,7 @@ object TimerNotifications {
   private fun add(id: String, content: UNMutableNotificationContent, inMs: Long) {
     val trigger = UNTimeIntervalNotificationTrigger.triggerWithTimeInterval((inMs / 1000.0).coerceAtLeast(0.5), repeats = false)
     center.addNotificationRequest(UNNotificationRequest.requestWithIdentifier(id, content, trigger)) { error ->
-      if (error != null) android.util.Log.w("TimerNotifications", "Not scheduled: ${error.localizedDescription}")
+      if (error != null) Log.w("TimerNotifications", "Not scheduled: ${error.localizedDescription}")
     }
   }
 
@@ -195,12 +205,17 @@ object TimerNotifications {
 
     /** Changes the session from outside the app, and tells iOS it may suspend it only when all is written. */
     private fun change(done: () -> Unit, change: (CookingSessionState, Long) -> CookingSessionState) {
-      background {
-        val store = TimerRuntime.store(context)
-        store.load()
-        store.mutate(change)
-        store.flush()
-        done()
+      // iOS may have started the app just for this.
+      NotificationPermission.refresh {
+        background {
+          val store = TimerRuntime.store(context)
+          store.load()
+          store.mutate(change)
+          store.resync()
+          store.flush()
+          // Answered after everything asked for above.
+          center.getPendingNotificationRequestsWithCompletionHandler { onMain(done) }
+        }
       }
     }
   }

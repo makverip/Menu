@@ -13,10 +13,16 @@ internal object NotificationPermission {
   var granted = false
     private set
 
+  /** False until iOS has answered for the first time. */
+  @Volatile
+  var known = false
+    private set
+
   fun refresh(done: () -> Unit = {}) {
     UNUserNotificationCenter.currentNotificationCenter().getNotificationSettingsWithCompletionHandler { settings ->
       val status = settings?.authorizationStatus
       granted = status == UNAuthorizationStatusAuthorized || status == UNAuthorizationStatusProvisional
+      known = true
       onMain(done)
     }
   }
@@ -25,6 +31,7 @@ internal object NotificationPermission {
     UNUserNotificationCenter.currentNotificationCenter()
       .requestAuthorizationWithOptions(UNAuthorizationOptionAlert or UNAuthorizationOptionSound) { ok, _ ->
         granted = ok
+        known = true
         onMain { answer(ok) }
       }
   }

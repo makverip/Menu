@@ -46,7 +46,8 @@ final class ScreenTour: XCTestCase {
     shot("katalog-szukanie")
     tapFirst(startingWith: "Zwiększ ilość: ", orAny: "Mleko")
     shot("katalog-wybrane")
-    tapIfThere("Gotowe")
+    tapButton("Gotowe")
+    waitFor("Szukaj w spiżarni…", 5)
     shot("spizarnia")
 
     // The scanner (the simulator has no camera)
@@ -64,20 +65,31 @@ final class ScreenTour: XCTestCase {
     tapIfThere("Szukaj")
     sleep(6)
     shot("skaner-kod-wynik")
+    tapLastField()
+    shot("skaner-ilosc-klawiatura")
+    tapButton("Dodaj do spiżarni")
+    sleep(1)
+    shot("skaner-dodane")
 
     // Shopping list
     restart()
     tapTab("Lista")
     shot("lista-pusta")
-    tapFirst(startingWith: "Dodaj produkty", orAny: "Dodaj")
-    sleep(2)
+    tapButton("Dodaj produkty")
+    waitFor("Czego szukasz?", 10)
     shot("lista-katalog")
     type("chleb", into: "Czego szukasz?")
     sleep(3)
     tapFirst(startingWith: "Zwiększ ilość: ", orAny: "Chleb")
     shot("lista-wybrane")
-    tapIfThere("Gotowe")
+    tapButton("Gotowe")
+    waitFor("W 1 sklepie", 5)
     shot("lista")
+    tapButton("Jestem w sklepie")
+    sleep(1)
+    shot("w-sklepie")
+    back()
+    shot("lista-po-sklepie")
 
     // Promotions come from the network
     tapTab("Promocje")
@@ -96,12 +108,28 @@ final class ScreenTour: XCTestCase {
     shot("historia")
     back()
     shot("profil-po-powrocie")
+    app.swipeDown()
+    tapButton("Mam kod — dołącz")
+    tapLastField()
+    shot("kod-rodziny-klawiatura")
+    tapButton("Anuluj")
+    app.swipeUp()
+    tapButton("Dodaj własny przepis")
+    sleep(1)
+    shot("wlasny-przepis")
+    tapField(0)
+    shot("wlasny-przepis-klawiatura")
+    tapField(1)
+    shot("wlasny-przepis-liczby")
 
     // A dish whose second step has a timer of one minute
     restart()
     type("klasyczne", into: "Danie lub produkt")
     sleep(3)
     shot("szukanie-dania")
+    app.swipeUp()
+    if app.keyboards.firstMatch.exists { miss("scrolling closes the keyboard") }
+    app.swipeDown()
     tapFirst(startingWith: "Domowe naleśniki klasyczne")
     sleep(2)
     shot("przepis")
@@ -117,39 +145,61 @@ final class ScreenTour: XCTestCase {
     sleep(1)
     shot("gotowanie-krok-2")
     tapFirst(startingWith: "Start ")
-    let started = Date()
+    var started = Date()
     sleep(1)
     shot("pytanie-o-powiadomienia")
     tapIfThere("Zezwól")
     allowSystem()
     shot("minutnik")
 
-    // The timer must ring with the app in the background
+    // The timer must ring with the app in the background, and "Stop" on the notification must end it.
     XCUIDevice.shared.press(.home)
-    let ring = system.descendants(matching: .any)
-      .matching(NSPredicate(format: "label CONTAINS[c] %@ OR label CONTAINS[c] %@", "Czas minął", "Jedna strona")).firstMatch
-    if ring.waitForExistence(timeout: 95) {
-      note(String(format: "the timer rang %.0f s after its start", Date().timeIntervalSince(started)))
+    if let ring = waitForRing(since: started) {
       shot("powiadomienie", of: system)
-      ring.tap()
-      sleep(3)
-      shot("po-dotknieciu-powiadomienia")
-    } else {
-      miss("notification of the timer")
-      shot("bez-powiadomienia", of: system)
-      app.activate()
-      sleep(2)
-      shot("po-powrocie")
+      ring.press(forDuration: 1.5)
+      sleep(1)
+      shot("powiadomienie-przyciski", of: system)
+      let stop = system.buttons["Stop"].firstMatch
+      if stop.waitForExistence(timeout: 3) {
+        stop.tap()
+        if ringing().waitForExistence(timeout: 40) { miss("silence after Stop on the notification") }
+      } else {
+        miss("Stop on the notification")
+      }
     }
+    app.activate()
+    sleep(2)
+    shot("po-stop")
+
+    // The second time the notification is tapped: the app opens on the ringing timer.
     tapIfThere("Stop")
-    tap("Wyjdź z gotowania")
-    shot("wyjscie")
-    tapIfThere("Zakończ i wyłącz minutniki")
-    shot("po-wyjsciu")
+    tapFirst(startingWith: "Start ")
+    started = Date()
+    sleep(1)
+    XCUIDevice.shared.press(.home)
+    if let ring = waitForRing(since: started) {
+      ring.tap()
+      waitFor("Czas minął!", 10)
+      shot("po-dotknieciu-powiadomienia")
+    }
+    app.activate()
+    tapButton("Stop")
+    tapButton("Zakończ")
+    sleep(1)
+    shot("koniec-gotowania")
+    tapButton("Gotowe")
+    sleep(2)
+    shot("po-gotowaniu")
 
     restart()
     tapTab("Lista")
     shot("lista-po-ponownym-uruchomieniu")
+    tapTab("Gotuj")
+    tap("Profil")
+    app.swipeUp()
+    tapIfThere("Historia gotowania")
+    waitForPrefix("Domowe naleśniki klasyczne", 5)
+    shot("historia-po-gotowaniu")
 
     XCTAssert(missing.isEmpty, "Not found: \(missing)")
   }
@@ -166,6 +216,28 @@ final class ScreenTour: XCTestCase {
     app.descendants(matching: .any).matching(NSPredicate(format: "label \(format) %@", label)).firstMatch
   }
 
+  /// The notification of the one-minute timer, on screen now.
+  private func ringing() -> XCUIElement {
+    system.descendants(matching: .any)
+      .matching(NSPredicate(format: "label CONTAINS[c] %@ OR label CONTAINS[c] %@", "Czas minął", "Jedna strona")).firstMatch
+  }
+
+  private func waitForRing(since start: Date) -> XCUIElement? {
+    let ring = ringing()
+    if ring.waitForExistence(timeout: 75) {
+      note(String(format: "the timer rang %.0f s after its start: %@", Date().timeIntervalSince(start), ring.label))
+      return ring
+    }
+    miss("notification of the timer")
+    // Perhaps it is only in the Notification Centre.
+    system.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.0))
+      .press(forDuration: 0.1, thenDragTo: system.coordinate(withNormalizedOffset: CGVector(dx: 0.2, dy: 0.8)))
+    sleep(2)
+    shot("centrum-powiadomien", of: system)
+    XCUIDevice.shared.press(.home)
+    return nil
+  }
+
   private func waitFor(_ label: String, _ seconds: TimeInterval) {
     if !any("==", label).waitForExistence(timeout: seconds) { miss(label) }
   }
@@ -175,6 +247,15 @@ final class ScreenTour: XCTestCase {
   }
 
   private func tap(_ label: String) { press(any("==", label), label) }
+
+  /// Where a text beside it begins with the same words.
+  private func tapButton(_ label: String) {
+    press(app.buttons.matching(NSPredicate(format: "label == %@", label)).firstMatch, "button \(label)")
+  }
+
+  private func tapField(_ index: Int) { press(app.textViews.element(boundBy: index), "field \(index)") }
+
+  private func tapLastField() { tapField(max(app.textViews.count - 1, 0)) }
 
   /// A tab's icon and its text both carry its name.
   private func tapTab(_ label: String) { press(any("==", "\(label), \(label)"), "tab \(label)") }
@@ -199,6 +280,7 @@ final class ScreenTour: XCTestCase {
       shot("brak")
       return
     }
+    if !element.isHittable { note("covered: \(label)") }
     let start = Date()
     element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
     note(String(format: "tap %@: %.1f s", label, Date().timeIntervalSince(start)))

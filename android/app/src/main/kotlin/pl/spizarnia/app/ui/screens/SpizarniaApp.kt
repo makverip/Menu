@@ -37,7 +37,9 @@ import pl.spizarnia.app.ui.theme.*
 
 @Composable
 fun SpizarniaApp(
-  vm: KitchenViewModel = viewModel()
+  vm: KitchenViewModel = viewModel(),
+  /** False while the iPhone's keyboard is open: the tabs would stand on top of it (on Android it covers them). */
+  showTabs: Boolean = true
 ) {
   val state by vm.uiState.collectAsStateWithLifecycle()
 
@@ -146,7 +148,7 @@ fun SpizarniaApp(
             AppTab.PROMOS -> PromosScreen(state = state, vm = vm)
           }
 
-          SpizarniaBottomNavBar(
+          if (showTabs) SpizarniaBottomNavBar(
             activeTab = state.activeTab,
             shoppingBadgeCount = state.uncheckedShoppingCount,
             cookLabel = str.tabCook,
