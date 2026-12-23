@@ -6,7 +6,6 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,11 +20,15 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import pl.spizarnia.app.ui.theme.InterFamily
-import pl.spizarnia.app.ui.theme.PureWhite
+import pl.spizarnia.app.ui.theme.BgInput
+import pl.spizarnia.app.ui.theme.StateDanger
+import pl.spizarnia.app.ui.theme.TextSecondary
 import kotlin.math.roundToInt
 
 /** Space between the delete pill and the row sliding off it, so the row's photo never touches it. */
 private val SwipeDeleteGap = 8.dp
+
+private val SwipeArmed = Color(0xFF303030)
 
 /** Side padding the label needs inside the pill before it is shown at all. */
 private val SwipeDeleteLabelPadding = 10.dp
@@ -34,7 +37,7 @@ private val SwipeDeleteLabelPadding = 10.dp
 private val SwipeDeleteLabelFade = 14.dp
 
 /**
- * The red "delete" pill revealed under a row swiped to the right, [revealedPx] wide minus a small
+ * The "delete" pill revealed under a row swiped to the right, [revealedPx] wide minus a small
  * gap. The trash icon sits centred; the label appears under it only once the pill is wide enough
  * to show it whole, so it is never cut to "U". Put it in the row's Box with
  * `Modifier.matchParentSize()`, under the sliding foreground.
@@ -50,15 +53,16 @@ fun SwipeDeleteReveal(
   val pillPx = revealedPx - with(density) { SwipeDeleteGap.toPx() }
   if (pillPx < 1f) return
 
-  val bg = lerp(Color(0xFF2B1216), Color(0xFFD63B4B), progress)
-  val fg = lerp(Color(0xFFFF7A88), PureWhite, progress)
+  // Grey while you pull; the red label arrives with the point of no return.
+  val bg = lerp(BgInput, SwipeArmed, progress)
+  val fg = if (progress >= 1f) StateDanger else TextSecondary
 
   Box(modifier) {
     Box(
       modifier = Modifier
         .fillMaxHeight()
         .width(with(density) { pillPx.toDp() })
-        .clip(RoundedCornerShape(12.dp))
+        .clip(AppShapes.Control)
         .background(bg)
     ) {
       Layout(

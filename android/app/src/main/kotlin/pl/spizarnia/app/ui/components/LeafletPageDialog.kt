@@ -98,7 +98,7 @@ fun LeafletPageDialog(promo: StorePromo, lang: AppLanguage, onDismiss: () -> Uni
           text = str.leafletPageFailed,
           color = Color.White,
           fontFamily = InterFamily,
-          fontSize = 15.sp,
+          fontSize = 16.sp,
           modifier = Modifier.padding(24.dp)
         )
         else -> CircularProgressIndicator(color = AccentGreen)

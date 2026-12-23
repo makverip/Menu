@@ -31,6 +31,11 @@ fun promoTerms(promo: StorePromo, str: AppStrings): List<String> {
   return listOfNotNull(terms, noPrice)
 }
 
+/** "З карткою Moja Biedronka · Ліміт: 9 шт". */
+fun promoSmallPrint(promo: StorePromo, str: AppStrings): String =
+  listOf(if (promo.needsLoyaltyCard) str.onlyWithCard(promo.loyaltyCard) else "", promoLimit(promo, str))
+    .filter { it.isNotBlank() }.joinToString(" · ")
+
 /** "Ліміт: 9 шт", or the feed's own words. */
 fun promoLimit(promo: StorePromo, str: AppStrings): String =
   promo.limitLabel.ifBlank { if (promo.limitPacks > 0) str.packsLimit(promo.limitPacks) else "" }

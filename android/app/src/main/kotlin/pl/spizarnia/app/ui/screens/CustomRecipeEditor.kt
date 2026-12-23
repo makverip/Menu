@@ -1,5 +1,7 @@
 package pl.spizarnia.app.ui.screens
 
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.graphics.Color
 import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.pm.PackageManager
@@ -8,14 +10,9 @@ import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -25,10 +22,8 @@ import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.core.content.FileProvider
 import java.io.File
@@ -63,7 +58,7 @@ private const val RECIPE_PHOTO_MAX_PX = 1600
  * Bottom sheet to write a new custom recipe or edit one. Ingredients are tied to the product
  * catalog as you type (pick a suggestion), so the "is everything at home" check can count them.
  */
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
 fun CustomRecipeEditorSheet(
   lang: AppLanguage,
@@ -86,7 +81,7 @@ fun CustomRecipeEditorSheet(
   var rows by remember {
     mutableStateOf(
       initial?.let { CustomRecipeBuilder.rowsOf(it, lang) }?.ifEmpty { null }
-        ?: listOf(DraftIngredient("", "300", UnitCode.GRAM), DraftIngredient("", "2", UnitCode.PCS))
+        ?: listOf(DraftIngredient("", "", UnitCode.GRAM), DraftIngredient("", "", UnitCode.GRAM))
     )
   }
   var stepsText by remember { mutableStateOf(initial?.steps(lang)?.joinToString("\n").orEmpty()) }
@@ -123,63 +118,98 @@ fun CustomRecipeEditorSheet(
     if (uri != null) acceptPhoto(uri)
   }
 
-  val canSave = title.isNotBlank() &&
-    rows.any { it.name.isNotBlank() && CustomRecipeBuilder.parseQty(it.qtyText) != null }
+  // A named row without an amount would be dropped on save, so it is asked for instead.
+  val noQty = rows.firstOrNull { it.name.isNotBlank() && CustomRecipeBuilder.parseQty(it.qtyText) == null }
+  val missing = when {
+    title.isBlank() -> str.saveNeedsTitle
+    rows.none { it.name.isNotBlank() } -> str.saveNeedsIngredient
+    noQty != null -> str.saveNeedsQty(noQty.name.trim())
+    else -> null
+  }
 
-  ModalBottomSheet(
-    onDismissRequest = onDismiss,
-    sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
-    containerColor = BgCard,
-    contentColor = TextPrimary
+  AppSheet(
+    onDismiss = onDismiss,
+    title = if (initial == null) str.newRecipeTitle else str.editRecipeTitle,
+    spacing = 20.dp,
+    footer = {
+      Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        if (missing != null) {
+          Text(
+            text = missing,
+            style = MaterialTheme.typography.bodySmall,
+            color = TextSecondary,
+            textAlign = TextAlign.Center,
+            modifier = Modifier.fillMaxWidth()
+          )
+        }
+        PrimaryGreenButton(
+          text = str.saveRecipeBtn,
+          enabled = missing == null,
+          onClick = {
+            onSave(
+              CustomRecipeDraft(
+                recipeId = initial?.id,
+                title = title,
+                category = category,
+                timeMinutes = timeText.toIntOrNull() ?: 25,
+                servings = servingsText.toIntOrNull() ?: 2,
+                ingredients = rows,
+                stepsText = stepsText,
+                sharedWithFamily = shared
+              ),
+              photoChange
+            )
+          },
+          modifier = Modifier.fillMaxWidth()
+        )
+      }
+    }
   ) {
-    Column(
-      modifier = Modifier
-        .fillMaxWidth()
-        .navigationBarsPadding()
-        .imePadding()
-        .verticalScroll(rememberScrollState())
-        .padding(horizontal = 20.dp, vertical = 12.dp),
-      verticalArrangement = Arrangement.spacedBy(12.dp)
-    ) {
-      Text(
-        text = if (initial == null) str.newRecipeTitle else str.editRecipeTitle,
-        style = MaterialTheme.typography.titleLarge,
-        color = TextPrimary
-      )
-
+    FormField(str.recipeNameLabel) {
       SpizarniaInputField(
         value = title,
         onValueChange = { title = it.take(120) },
-        placeholder = str.recipeNameLabel,
+        placeholder = "",
         modifier = Modifier.fillMaxWidth()
       )
+    }
 
-      Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      FormField(str.timeMinLabel, Modifier.weight(1f)) {
         SpizarniaInputField(
           value = timeText,
           onValueChange = { timeText = it.filter(Char::isDigit).take(4) },
-          placeholder = str.timeMinLabel,
+          placeholder = "",
           keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
           trailingClear = false,
-          modifier = Modifier.weight(1f)
+          modifier = Modifier.fillMaxWidth()
         )
+      }
+      FormField(str.servingsLabel, Modifier.weight(1f)) {
         SpizarniaInputField(
           value = servingsText,
           onValueChange = { servingsText = it.filter(Char::isDigit).take(2) },
-          placeholder = str.servingsLabel,
+          placeholder = "",
           keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
           trailingClear = false,
-          modifier = Modifier.weight(1f)
+          modifier = Modifier.fillMaxWidth()
         )
       }
+    }
 
-      SegmentedTabBar(
-        items = EDITOR_CATEGORIES.map { it.title(lang) },
-        selectedIndex = EDITOR_CATEGORIES.indexOf(category).coerceAtLeast(0),
-        onSelect = { idx -> category = EDITOR_CATEGORIES[idx] }
-      )
+    FormField(str.dishTypeLabel) {
+      FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
+      ) {
+        EDITOR_CATEGORIES.forEach { c ->
+          AppChip(label = c.title(lang), selected = c == category, onClick = { category = c })
+        }
+      }
+    }
 
-      // Ingredients: name (tied to the catalog via suggestions), then amount and unit.
+    // Name (tied to the catalog via suggestions), then amount and unit.
+    FormField(str.ingredientsLabel, spacing = 16.dp) {
       rows.forEachIndexed { idx, row ->
         IngredientEditorRow(
           lang = lang,
@@ -194,45 +224,45 @@ fun CustomRecipeEditorSheet(
           }
         )
       }
-
-      SecondaryGrayButton(
-        text = str.addIngredientRowBtn,
-        leadingIcon = SpizarniaIcons.Plus,
-        onClick = { rows = rows + DraftIngredient("", "100", UnitCode.GRAM) },
-        height = 44.dp,
-        modifier = Modifier.fillMaxWidth()
-      )
-
       if (rows.any { it.name.isNotBlank() && it.ingredientId == null }) {
         Text(
           text = str.ingredientNotInCatalogHint,
           style = MaterialTheme.typography.bodySmall,
-          color = TextTertiary
+          color = TextSecondary
         )
       }
+      SecondaryGrayButton(
+        text = str.addIngredientRowBtn,
+        leadingIcon = SpizarniaIcons.Plus,
+        onClick = { rows = rows + DraftIngredient("", "", UnitCode.GRAM) },
+        modifier = Modifier.fillMaxWidth()
+      )
+    }
 
+    FormField(str.stepsLabel) {
       SpizarniaInputField(
         value = stepsText,
         onValueChange = { stepsText = it.take(4000) },
         placeholder = str.stepsInputHint,
         singleLine = false,
-        modifier = Modifier
-          .fillMaxWidth()
-          .heightIn(min = 52.dp)
+        minLines = 4,
+        trailingClear = false,
+        modifier = Modifier.fillMaxWidth()
       )
+    }
 
-      // Photo: kept on this phone only.
-      Text(str.recipePhotoLabel, style = MaterialTheme.typography.titleSmall, color = TextPrimary)
+    // Photo: kept on this phone only.
+    FormField(str.recipePhotoLabel) {
       val change = photoChange
       val shownUrl = initial?.imageUrl.orEmpty().takeIf { change is RecipePhotoChange.Keep }.orEmpty()
       if (change is RecipePhotoChange.Replace || shownUrl.isNotBlank()) {
         Row(
-          horizontalArrangement = Arrangement.spacedBy(10.dp),
+          horizontalArrangement = Arrangement.spacedBy(12.dp),
           verticalAlignment = Alignment.CenterVertically
         ) {
           val thumb = Modifier
-            .size(width = 120.dp, height = 84.dp)
-            .clip(RoundedCornerShape(12.dp))
+            .size(width = 120.dp, height = Dims.DishPhoto)
+            .clip(AppShapes.Control)
           if (change is RecipePhotoChange.Replace) {
             Image(
               bitmap = remember(change.bitmap) { change.bitmap.asImageBitmap() },
@@ -246,16 +276,16 @@ fun CustomRecipeEditorSheet(
           SecondaryGrayButton(
             text = str.removePhotoBtn,
             leadingIcon = SpizarniaIcons.Trash,
-            height = 44.dp,
-            onClick = { photoChange = RecipePhotoChange.Remove }
+            danger = true,
+            onClick = { photoChange = RecipePhotoChange.Remove },
+            modifier = Modifier.weight(1f)
           )
         }
       }
-      Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
+      Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         SecondaryGrayButton(
           text = str.takePhotoBtn,
           leadingIcon = SpizarniaIcons.Camera,
-          height = 44.dp,
           modifier = Modifier.weight(1f),
           onClick = {
             val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
@@ -266,15 +296,14 @@ fun CustomRecipeEditorSheet(
         SecondaryGrayButton(
           text = str.pickPhotoBtn,
           leadingIcon = SpizarniaIcons.ImageGallery,
-          height = 44.dp,
           modifier = Modifier.weight(1f),
           onClick = { pickImage.launch("image/*") }
         )
       }
-      Text(str.photoLocalHint, style = MaterialTheme.typography.bodySmall, color = TextTertiary)
+      Text(str.photoLocalHint, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+    }
 
-      // Who sees it.
-      Text(str.recipeScopeLabel, style = MaterialTheme.typography.titleSmall, color = TextPrimary)
+    FormField(str.recipeScopeLabel) {
       SegmentedTabBar(
         items = listOf(str.scopeOnlyMe, str.scopeFamily),
         selectedIndex = if (shared) 1 else 0,
@@ -289,30 +318,21 @@ fun CustomRecipeEditorSheet(
       if (scopeHint != null) {
         Text(scopeHint, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
       }
-
-      PrimaryGreenButton(
-        text = str.saveRecipeBtn,
-        enabled = canSave,
-        onClick = {
-          onSave(
-            CustomRecipeDraft(
-              recipeId = initial?.id,
-              title = title,
-              category = category,
-              timeMinutes = timeText.toIntOrNull() ?: 25,
-              servings = servingsText.toIntOrNull() ?: 2,
-              ingredients = rows,
-              stepsText = stepsText,
-              sharedWithFamily = shared
-            ),
-            photoChange
-          )
-        },
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(bottom = 14.dp)
-      )
     }
+  }
+}
+
+/** A label over what it names, so a field never stands there as a bare "25". */
+@Composable
+private fun FormField(
+  label: String,
+  modifier: Modifier = Modifier,
+  spacing: androidx.compose.ui.unit.Dp = 8.dp,
+  content: @Composable ColumnScope.() -> Unit
+) {
+  Column(modifier = modifier, verticalArrangement = Arrangement.spacedBy(spacing)) {
+    Text(text = label, style = MaterialTheme.typography.titleSmall, color = TextSecondary)
+    content()
   }
 }
 
@@ -329,7 +349,7 @@ private fun IngredientEditorRow(
 ) {
   val str = stringsFor(lang)
   val linked = row.ingredientId != null
-  Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+  Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
     Row(
       horizontalArrangement = Arrangement.spacedBy(8.dp),
       verticalAlignment = Alignment.CenterVertically
@@ -347,20 +367,13 @@ private fun IngredientEditorRow(
         modifier = Modifier.weight(1f)
       )
       if (canRemove) {
-        Box(
-          modifier = Modifier
-            .size(36.dp)
-            .clip(CircleShape)
-            .clickable(onClick = onRemove),
-          contentAlignment = Alignment.Center
-        ) {
-          Icon(
-            imageVector = SpizarniaIcons.Close,
-            contentDescription = str.removeIngredientCd,
-            tint = TextTertiary,
-            modifier = Modifier.size(18.dp)
-          )
-        }
+        CircleIconButton(
+          icon = SpizarniaIcons.Close,
+          contentDescription = str.removeIngredientCd,
+          onClick = onRemove,
+          backgroundColor = Color.Transparent,
+          iconTint = TextTertiary
+        )
       }
     }
 
@@ -372,25 +385,25 @@ private fun IngredientEditorRow(
       }
       if (suggestions.isNotEmpty()) {
         FlowRow(
-          horizontalArrangement = Arrangement.spacedBy(6.dp),
-          verticalArrangement = Arrangement.spacedBy(6.dp)
+          horizontalArrangement = Arrangement.spacedBy(8.dp),
+          verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
           suggestions.forEach { ing ->
-            Text(
-              text = ing.name(lang),
-              fontFamily = InterFamily,
-              fontSize = 13.sp,
-              fontWeight = FontWeight.SemiBold,
-              color = TextPrimary,
-              modifier = Modifier
-                .clip(RoundedCornerShape(10.dp))
-                .background(BgInput)
-                .border(1.dp, AccentGreen.copy(alpha = 0.45f), RoundedCornerShape(10.dp))
-                .clickable {
-                  val unit = if (row.unit.group == ing.defaultUnit.group) row.unit else ing.defaultUnit
-                  onChange(row.copy(name = ing.name(lang), ingredientId = ing.id, unit = unit))
-                }
-                .padding(horizontal = 10.dp, vertical = 7.dp)
+            AppChip(
+              label = ing.name(lang),
+              selected = false,
+              onClick = {
+                // Eggs count in pieces: when the unit has to change, "300" from the grams goes too.
+                val sameKind = row.unit.group == ing.defaultUnit.group
+                onChange(
+                  row.copy(
+                    name = ing.name(lang),
+                    ingredientId = ing.id,
+                    unit = if (sameKind) row.unit else ing.defaultUnit,
+                    qtyText = if (sameKind) row.qtyText else ""
+                  )
+                )
+              }
             )
           }
         }
@@ -421,24 +434,27 @@ private fun UnitPicker(lang: AppLanguage, unit: UnitCode, onPick: (UnitCode) -> 
   Box {
     Box(
       modifier = Modifier
-        .height(52.dp)
-        .widthIn(min = 64.dp)
-        .clip(RoundedCornerShape(14.dp))
-        .background(BgInput)
+        .height(Dims.Button)
+        .widthIn(min = 72.dp)
+        .clip(AppShapes.Control)
+        .background(LocalControlColor.current)
         .clickable(onClickLabel = str.unitPickerCd) { open = true }
-        .padding(horizontal = 14.dp),
+        .padding(horizontal = 16.dp),
       contentAlignment = Alignment.Center
     ) {
-      Text(unit.label(lang), color = TextPrimary, fontWeight = FontWeight.SemiBold)
+      Text(unit.label(lang), style = MaterialTheme.typography.titleMedium, color = TextPrimary)
     }
     DropdownMenu(
       expanded = open,
       onDismissRequest = { open = false },
-      containerColor = BgInput
+      containerColor = BgOnCard
     ) {
       UnitCode.entries.forEach { u ->
         DropdownMenuItem(
-          text = { Text(u.label(lang), color = if (u == unit) AccentGreen else TextPrimary) },
+          text = { Text(u.label(lang), style = MaterialTheme.typography.bodyLarge, color = TextPrimary) },
+          trailingIcon = if (u == unit) {
+            { Icon(SpizarniaIcons.Check, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(20.dp)) }
+          } else null,
           onClick = {
             onPick(u)
             open = false

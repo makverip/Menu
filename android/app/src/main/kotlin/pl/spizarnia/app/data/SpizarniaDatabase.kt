@@ -5,6 +5,7 @@ import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
+import androidx.core.database.getStringOrNull
 import kotlinx.serialization.json.Json
 import pl.spizarnia.app.domain.CookingSessionState
 import pl.spizarnia.app.domain.CookingTimers
@@ -422,7 +423,7 @@ class SpizarniaDatabase(context: Context) :
         list.add(
           PantryItem(
             id = c.getString(0),
-            ingredientId = c.getString(1),
+            ingredientId = c.getStringOrNull(1),
             namePl = c.getString(2),
             nameUk = c.getString(3),
             quantity = c.getDouble(4),
@@ -490,18 +491,18 @@ class SpizarniaDatabase(context: Context) :
         list.add(
           ShoppingItem(
             id = c.getString(0),
-            ingredientId = c.getString(1),
+            ingredientId = c.getStringOrNull(1),
             namePl = c.getString(2),
             nameUk = c.getString(3),
             neededQty = c.getDouble(4),
             unitCode = c.getString(5),
             aisleId = c.getString(6),
-            attachedPromoId = c.getString(7),
+            attachedPromoId = c.getStringOrNull(7),
             buyPackQty = c.getDouble(8),
             buyPackUnitCode = c.getString(9),
             isChecked = c.getInt(10) != 0,
             updatedAt = c.getLong(11),
-            assignedStoreId = c.getString(12),
+            assignedStoreId = c.getStringOrNull(12),
             isStoreLocked = c.getInt(13) != 0,
             imageUrl = c.getString(14).orEmpty()
           )
@@ -886,7 +887,7 @@ class SpizarniaDatabase(context: Context) :
         val key = c.getString(0)
         map[key] = LearnedReceiptMapping(
           rawKey = key,
-          ingredientId = c.getString(1),
+          ingredientId = c.getStringOrNull(1),
           namePl = c.getString(2),
           nameUk = c.getString(3),
           unitCode = c.getString(4),
@@ -1003,7 +1004,7 @@ class SpizarniaDatabase(context: Context) :
       val name = c.getString(1)
       return EanProductResult(
         ean = c.getString(0),
-        ingredientId = c.getString(4),
+        ingredientId = c.getStringOrNull(4),
         namePl = name,
         nameUk = name,
         brand = "",
@@ -1023,7 +1024,7 @@ class SpizarniaDatabase(context: Context) :
       if (c.moveToFirst()) {
         return EanProductResult(
           ean = c.getString(0),
-          ingredientId = c.getString(1),
+          ingredientId = c.getStringOrNull(1),
           namePl = c.getString(2),
           nameUk = c.getString(3),
           brand = "",

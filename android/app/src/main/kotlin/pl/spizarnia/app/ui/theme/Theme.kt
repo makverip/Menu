@@ -87,12 +87,19 @@ val SpizarniaTypography = Typography(
     fontWeight = FontWeight.SemiBold,
     lineHeight = 21.sp
   ),
-  // Item Name: Inter 500 · 15sp
+  // Field Label / small heading: Inter 600 · 14sp
+  titleSmall = TextStyle(
+    fontFamily = InterFamily,
+    fontSize = 14.sp,
+    fontWeight = FontWeight.SemiBold,
+    lineHeight = 18.sp
+  ),
+  // Item Name: Inter 500 · 16sp
   bodyLarge = TextStyle(
     fontFamily = InterFamily,
-    fontSize = 15.sp,
+    fontSize = 16.sp,
     fontWeight = FontWeight.Medium,
-    lineHeight = 20.sp
+    lineHeight = 21.sp
   ),
   // Meta / Subtitle: Inter 400 · 14sp
   bodyMedium = TextStyle(
@@ -101,12 +108,12 @@ val SpizarniaTypography = Typography(
     fontWeight = FontWeight.Normal,
     lineHeight = 19.sp
   ),
-  // Small Note: Inter 400 · 13sp
+  // Small Note: Inter 400 · 14sp
   bodySmall = TextStyle(
     fontFamily = InterFamily,
-    fontSize = 13.sp,
+    fontSize = 14.sp,
     fontWeight = FontWeight.Normal,
-    lineHeight = 17.sp
+    lineHeight = 18.sp
   ),
   // Button / Segment: Inter 600 · 14sp
   labelLarge = TextStyle(
@@ -115,10 +122,10 @@ val SpizarniaTypography = Typography(
     fontWeight = FontWeight.SemiBold,
     lineHeight = 18.sp
   ),
-  // Eyebrow / Section Header: Inter 600 · 13sp uppercase
+  // Eyebrow / Section Header: Inter 600 · 12sp uppercase
   labelMedium = TextStyle(
     fontFamily = InterFamily,
-    fontSize = 13.sp,
+    fontSize = 12.sp,
     fontWeight = FontWeight.SemiBold,
     lineHeight = 16.sp,
     letterSpacing = 0.8.sp

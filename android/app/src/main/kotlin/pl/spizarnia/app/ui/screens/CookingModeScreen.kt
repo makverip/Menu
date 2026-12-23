@@ -20,7 +20,6 @@ import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.horizontalScroll
@@ -31,15 +30,12 @@ import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.*
 import androidx.compose.runtime.snapshots.SnapshotStateMap
 import androidx.compose.ui.Alignment
@@ -89,31 +85,18 @@ import pl.spizarnia.app.domain.StepView
 import pl.spizarnia.app.model.*
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
-import pl.spizarnia.app.ui.components.CookingIcons
-import pl.spizarnia.app.ui.components.ProductThumb
-import pl.spizarnia.app.ui.components.SpizarniaCheckbox
-import pl.spizarnia.app.ui.components.SpizarniaIcons
+import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.AppStrings
 import pl.spizarnia.app.ui.i18n.PlStrings
 import pl.spizarnia.app.ui.i18n.UkStrings
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
 
-// Status colours of the cooking mode (the app palette has only the green accent).
-private val CookRed = Color(0xFFFF6B6B)
-private val CookRedBg = Color(0xFF2A1416)
-private val CookAmber = Color(0xFFF5B841)
-private val CookAmberBg = Color(0xFF2A2113)
-
-/** Minimum touch height of the mode's main controls (plan §B1: ≥ 64 dp, wet hands, 50–70 cm away). */
-private val BigTouch = 64.dp
-
 /**
  * The visual cooking mode (plan §B3): "Przygotuj" page, one step per page in a horizontal pager,
  * "Smacznego!" summary. Session (page, servings, timers) lives in the ViewModel and the
  * `cooking_session` row; this screen only renders it.
  */
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CookingModeScreen(
   recipe: Recipe,
@@ -150,6 +133,8 @@ fun CookingModeScreen(
   var showOverview by remember { mutableStateOf(false) }
   var showServings by remember { mutableStateOf(false) }
   var showExit by remember { mutableStateOf(false) }
+  // Closed once, the "notifications are off" line stays closed for this cooking.
+  var notifOffClosed by rememberSaveable(recipe.id) { mutableStateOf(false) }
 
   // Background timers: the notification permission is explained and asked for once, on the first
   // timer the cook starts (Android 13+); refused, the timer still rings in the open app.
@@ -195,81 +180,73 @@ fun CookingModeScreen(
       .statusBarsPadding()
       .navigationBarsPadding()
   ) {
-    // Top bar: ✕ · title and servings · ⚙ servings
+    // Top bar: ✕ · dish and step · servings. The pages do not repeat any of it.
     Row(
       modifier = Modifier
         .fillMaxWidth()
-        .padding(horizontal = 12.dp, vertical = 8.dp),
+        .padding(horizontal = Dims.Screen, vertical = 8.dp),
       verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(10.dp)
+      horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-      RoundIconButton(icon = SpizarniaIcons.Close, contentDescription = str.cookExitCd, onClick = ::requestExit)
+      CircleIconButton(icon = SpizarniaIcons.Close, contentDescription = str.cookExitCd, onClick = ::requestExit)
       Column(modifier = Modifier.weight(1f)) {
         Text(
           text = recipe.title(lang),
-          fontFamily = ManropeFamily,
-          fontSize = 18.sp,
-          fontWeight = FontWeight.ExtraBold,
+          style = MaterialTheme.typography.titleMedium,
           color = TextPrimary,
-          maxLines = 2,
+          maxLines = if (currentStep == null) 2 else 1,
           overflow = TextOverflow.Ellipsis
         )
-        Text(
-          text = when (currentPage) {
-            0 -> str.cookPrepTitle
-            finishPage -> str.finishTitle
-            else -> buildString {
-              append(str.stepProgress(currentPage, steps.size))
-              if (!currentStep?.section.isNullOrBlank()) append(" · ").append(currentStep!!.section)
-            }
-          },
-          style = MaterialTheme.typography.bodySmall,
-          color = TextSecondary,
-          maxLines = 1,
-          overflow = TextOverflow.Ellipsis
-        )
+        if (currentStep != null) {
+          Text(
+            text = listOf(str.stepProgress(currentPage, steps.size), currentStep.section)
+              .filter { it.isNotBlank() }.joinToString(" · "),
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextSecondary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+          )
+        }
       }
       Row(
         modifier = Modifier
-          .heightIn(min = 52.dp)
-          .clip(RoundedCornerShape(16.dp))
+          .heightIn(min = Dims.ButtonSmall)
+          .clip(AppShapes.Control)
           .background(BgInput)
           .clickable(role = Role.Button) { showServings = true }
           .semantics(mergeDescendants = true) { contentDescription = "${str.cookServingsCd}: ${yieldLabel(recipe, servings, str)}" }
-          .padding(horizontal = 12.dp, vertical = 8.dp),
+          .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
+        horizontalArrangement = Arrangement.spacedBy(8.dp)
       ) {
-        Icon(CookingIcons.Servings, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(22.dp))
+        Icon(CookingIcons.Servings, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(20.dp))
         Text(
           text = yieldLabel(recipe, servings, str),
-          fontFamily = InterFamily,
-          fontSize = 14.sp,
-          fontWeight = FontWeight.SemiBold,
+          style = MaterialTheme.typography.titleSmall,
           color = TextPrimary,
           maxLines = 1
         )
       }
     }
 
-    // Progress: one segment per page, tap opens the overview sheet.
+    // Progress: one segment per step, so "step 1 of 4" fills one of four. Tap: all steps.
     Row(
       modifier = Modifier
         .fillMaxWidth()
-        .heightIn(min = 28.dp)
+        .height(32.dp)
         .clickable(role = Role.Button) { showOverview = true }
         .semantics { contentDescription = str.cookProgressCd }
-        .padding(horizontal = 16.dp, vertical = 10.dp),
+        .padding(horizontal = Dims.Screen),
       horizontalArrangement = Arrangement.spacedBy(4.dp),
       verticalAlignment = Alignment.CenterVertically
     ) {
-      for (p in 0 until pageCount) {
+      for (p in 1..steps.size) {
         Box(
           modifier = Modifier
             .weight(1f)
             .height(6.dp)
-            .clip(RoundedCornerShape(99.dp))
-            .background(if (p <= currentPage) AccentGreen else BgInput)
+            .clip(AppShapes.Pill)
+            .background(if (p <= currentPage) TextPrimary else BgInput)
         )
       }
     }
@@ -319,15 +296,17 @@ fun CookingModeScreen(
     TimerPermissionNotices(
       state = state,
       session = session,
-      notificationsOn = notificationsOn,
+      showNotificationsOff = !notificationsOn && !notifOffClosed,
       str = str,
+      onNotifOffClosed = { notifOffClosed = true },
       onExactHintDone = vm::markExactAlarmHintDone
     )
 
-    // Timers dock: every running timer, tap jumps to its step.
-    if (session.timers.isNotEmpty()) {
+    // Timers of the other steps; the timer of this step is on the page itself. Tap: its step.
+    val elsewhere = session.timers.filter { it.stepIndex != currentPage - 1 }
+    if (elsewhere.isNotEmpty()) {
       TimersDock(
-        timers = session.timers,
+        timers = elsewhere,
         now = now,
         lang = lang,
         str = str,
@@ -335,25 +314,27 @@ fun CookingModeScreen(
       )
     }
 
-    HorizontalDivider(thickness = 1.dp, color = LineSubtle)
-    Row(
-      modifier = Modifier
-        .fillMaxWidth()
-        .padding(horizontal = 12.dp, vertical = 10.dp),
-      horizontalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
+    BottomActionBar(aboveSystemBar = false) {
       if (currentPage > 0) {
-        BigButton(
-          text = "◀  ${str.cookPrevBtn}",
+        SecondaryGrayButton(
+          text = str.cookPrevBtn,
+          leadingIcon = SpizarniaIcons.ChevronLeft,
           onClick = { goTo(currentPage - 1) },
-          primary = false,
+          height = Dims.ButtonLarge,
           modifier = Modifier.weight(1f)
         )
       }
-      when (currentPage) {
-        finishPage -> BigButton(
-          text = str.finishAndDeductBtn,
-          onClick = {
+      PrimaryGreenButton(
+        text = when (currentPage) {
+          finishPage -> str.finishAndDeductBtn
+          0 -> str.cookStartStepsBtn
+          finishPage - 1 -> str.cookToSummaryBtn
+          else -> str.cookNextBtn
+        },
+        leadingIcon = if (currentPage == finishPage) SpizarniaIcons.Check else null,
+        trailingIcon = if (currentPage == finishPage) null else SpizarniaIcons.ChevronRight,
+        onClick = {
+          if (currentPage == finishPage) {
             val overrides = CookingDeduction.overrides(CookingDeduction.lines(eval), takes)
             if (markFavourite && !recipe.isFavorite) vm.toggleFavorite(recipe.id)
             vm.finishCookingAndDeduct(
@@ -363,29 +344,13 @@ fun CookingModeScreen(
               addDepletedToShopping = addDepleted,
               overrides = overrides
             )
-          },
-          primary = true,
-          modifier = Modifier.weight(1.6f)
-        )
-        0 -> BigButton(
-          text = "${str.cookStartStepsBtn}  ▶",
-          onClick = { goTo(1) },
-          primary = true,
-          modifier = Modifier.weight(1f)
-        )
-        finishPage - 1 -> BigButton(
-          text = "${str.cookToSummaryBtn}  ▶",
-          onClick = { goTo(finishPage) },
-          primary = true,
-          modifier = Modifier.weight(1f)
-        )
-        else -> BigButton(
-          text = "${str.cookNextBtn}  ▶",
-          onClick = { goTo(currentPage + 1) },
-          primary = true,
-          modifier = Modifier.weight(1f)
-        )
-      }
+          } else {
+            goTo(currentPage + 1)
+          }
+        },
+        height = Dims.ButtonLarge,
+        modifier = Modifier.weight(1f)
+      )
     }
   }
 
@@ -415,83 +380,47 @@ fun CookingModeScreen(
   }
 
   if (showNotifAsk) {
-    AlertDialog(
-      onDismissRequest = {
-        showNotifAsk = false
-        vm.markNotificationsAsked()
-      },
-      containerColor = BgCard,
-      titleContentColor = TextPrimary,
-      textContentColor = TextSecondary,
-      icon = { Icon(CookingIcons.Timer, contentDescription = null, tint = SoftGreenText, modifier = Modifier.size(32.dp)) },
-      title = { Text(str.notifAskTitle, style = MaterialTheme.typography.titleLarge) },
-      text = {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-          Text(str.notifAskBody)
-          BigButton(
-            text = str.notifAskAllowBtn,
-            onClick = {
-              showNotifAsk = false
-              vm.markNotificationsAsked()
-              if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
-              }
-            },
-            primary = true,
-            modifier = Modifier.fillMaxWidth()
-          )
-          BigButton(
-            text = str.notifAskLaterBtn,
-            onClick = {
-              showNotifAsk = false
-              vm.markNotificationsAsked()
-            },
-            primary = false,
-            modifier = Modifier.fillMaxWidth()
-          )
+    val close = {
+      showNotifAsk = false
+      vm.markNotificationsAsked()
+    }
+    AppDialog(
+      title = str.notifAskTitle,
+      text = str.notifAskBody,
+      confirmText = str.notifAskAllowBtn,
+      onConfirm = {
+        close()
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+          notifPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
         }
       },
-      confirmButton = {}
+      extraText = str.notifAskLaterBtn,
+      onExtra = close,
+      buttonHeight = Dims.ButtonLarge,
+      onDismiss = close
     )
   }
 
+  // Green keeps you cooking; leaving is grey, and what also stops the timers is marked as such.
   if (showExit) {
-    AlertDialog(
-      onDismissRequest = { showExit = false },
-      containerColor = BgCard,
-      titleContentColor = TextPrimary,
-      textContentColor = TextSecondary,
-      title = { Text(str.exitCookingTitle, style = MaterialTheme.typography.titleLarge) },
-      text = {
-        Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-          Text(str.exitCookingBody)
-          BigButton(
-            text = str.exitCookingKeepBtn,
-            onClick = {
-              showExit = false
-              vm.closeCookingSteps()
-            },
-            primary = true,
-            modifier = Modifier.fillMaxWidth()
-          )
-          BigButton(
-            text = str.exitCookingEndBtn,
-            onClick = {
-              showExit = false
-              vm.endCookingSession()
-            },
-            primary = false,
-            modifier = Modifier.fillMaxWidth()
-          )
-          BigButton(
-            text = str.exitCookingStayBtn,
-            onClick = { showExit = false },
-            primary = false,
-            modifier = Modifier.fillMaxWidth()
-          )
-        }
+    AppDialog(
+      title = str.exitCookingTitle,
+      text = str.exitCookingBody,
+      confirmText = str.exitCookingStayBtn,
+      onConfirm = { showExit = false },
+      extraText = str.exitCookingKeepBtn,
+      onExtra = {
+        showExit = false
+        vm.closeCookingSteps()
       },
-      confirmButton = {}
+      dismissText = str.exitCookingEndBtn,
+      dismissDanger = true,
+      onDismissButton = {
+        showExit = false
+        vm.endCookingSession()
+      },
+      buttonHeight = Dims.ButtonLarge,
+      onDismiss = { showExit = false }
     )
   }
 }
@@ -522,9 +451,7 @@ private fun PrepPage(
   ) {
     Text(
       text = str.cookPrepTitle,
-      fontFamily = ManropeFamily,
-      fontSize = 28.sp,
-      fontWeight = FontWeight.ExtraBold,
+      style = MaterialTheme.typography.headlineLarge,
       color = TextPrimary,
       modifier = Modifier.semantics { heading() }
     )
@@ -533,27 +460,18 @@ private fun PrepPage(
       NoticeCard(
         icon = CookingIcons.Timer,
         text = if (lang == AppLanguage.PL) p.textPl.ifBlank { p.textUk } else p.textUk.ifBlank { p.textPl },
-        tint = CookAmber,
-        background = CookAmberBg
+        warning = true
       )
     }
     if (ovenHint != null) {
       NoticeCard(
         icon = CookingIcons.Oven,
-        text = str.cookOvenPreheat(ovenHint.oven.celsius, ovenHint.oven.mode, ovenHint.minutesUntil),
-        tint = SoftGreenText,
-        background = SoftGreenBg
+        text = str.cookOvenPreheat(ovenHint.oven.celsius, ovenHint.oven.mode, ovenHint.minutesUntil)
       )
     }
 
-    SectionTitle(str.cookPrepIngredientsHeader)
-    Column(
-      modifier = Modifier
-        .fillMaxWidth()
-        .clip(RoundedCornerShape(20.dp))
-        .background(BgCard)
-        .padding(horizontal = 14.dp, vertical = 4.dp)
-    ) {
+    SectionEyebrow(str.cookPrepIngredientsHeader)
+    AppCard(padding = PaddingValues(horizontal = 16.dp, vertical = 4.dp), spacing = 0.dp) {
       eval.details.forEachIndexed { idx, detail ->
         PrepIngredientRow(detail = detail, k = k, state = state, vm = vm, str = str, lang = lang)
         if (idx < eval.details.lastIndex) HorizontalDivider(thickness = 1.dp, color = LineSubtle)
@@ -561,7 +479,7 @@ private fun PrepPage(
     }
 
     if (tools.isNotEmpty()) {
-      SectionTitle(str.cookToolsHeader)
+      SectionEyebrow(str.cookToolsHeader)
       FlowRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
@@ -586,11 +504,11 @@ private fun PrepIngredientRow(
   val name = ing.displayName(lang)
   val amount = remember(ing, k) { CookingScaler.scale(ing, k) }
   val amountText = CookingScaler.format(amount, lang)
-  val (statusText, statusColor) = when (detail.status) {
-    IngredientStatus.ENOUGH -> str.cookStatusHave to AccentGreen
-    IngredientStatus.ENOUGH_APPROX -> str.cookStatusOtherUnits to AccentGreen
-    IngredientStatus.PARTIAL -> str.cookStatusPartly(CookingScaler.formatQty(detail.haveQty, detail.haveUnit, lang)) to CookAmber
-    IngredientStatus.MISSING -> str.cookStatusMissing to CookRed
+  // "At home" and "missing" need no words: a green tick, or a button that puts it on the list.
+  val statusText = when (detail.status) {
+    IngredientStatus.ENOUGH, IngredientStatus.MISSING -> null
+    IngredientStatus.ENOUGH_APPROX -> str.cookStatusOtherUnits
+    IngredientStatus.PARTIAL -> str.cookStatusPartly(CookingScaler.formatQty(detail.haveQty, detail.haveUnit, lang))
   }
   val needsBuying = detail.status == IngredientStatus.PARTIAL || detail.status == IngredientStatus.MISSING
   val inShopping = needsBuying && KitchenEngine.findActiveShoppingMatch(
@@ -602,71 +520,57 @@ private fun PrepIngredientRow(
   Row(
     modifier = Modifier
       .fillMaxWidth()
-      .heightIn(min = 60.dp)
-      .padding(vertical = 8.dp),
+      .heightIn(min = 68.dp)
+      .padding(vertical = 10.dp),
     horizontalArrangement = Arrangement.spacedBy(12.dp),
     verticalAlignment = Alignment.CenterVertically
   ) {
-    IngredientThumb(ing, size = 44.dp)
+    IngredientThumb(ing, size = Dims.ProductPhoto)
     Column(
       modifier = Modifier
         .weight(1f)
-        .semantics(mergeDescendants = true) {}
+        .semantics(mergeDescendants = true) {},
+      verticalArrangement = Arrangement.spacedBy(2.dp)
     ) {
+      Text(text = name, style = MaterialTheme.typography.titleMedium, color = TextPrimary)
       Text(
-        text = name,
-        fontFamily = InterFamily,
-        fontSize = 17.sp,
-        fontWeight = FontWeight.SemiBold,
-        color = TextPrimary
-      )
-      Text(
-        text = buildString {
-          append(amountText)
-          val note = ing.note(lang)
-          if (note.isNotBlank()) append(" · ").append(note)
-          if (ing.optional) append(" · (opc.)".takeIf { lang == AppLanguage.PL } ?: " · (необов.)")
-        },
-        fontFamily = InterFamily,
-        fontSize = 15.sp,
+        text = listOf(
+          amountText,
+          ing.note(lang),
+          if (ing.optional) str.optionalIngredient.lowercase() else ""
+        ).filter { it.isNotBlank() }.joinToString(" · "),
+        style = MaterialTheme.typography.bodyMedium,
         color = TextSecondary
       )
-      Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        Box(
-          Modifier
-            .size(10.dp)
-            .clip(CircleShape)
-            .background(statusColor)
+      if (statusText != null) {
+        Text(
+          text = statusText,
+          style = MaterialTheme.typography.bodyMedium,
+          color = if (needsBuying) StateWarn else TextSecondary
         )
-        Text(text = statusText, fontFamily = InterFamily, fontSize = 13.sp, color = statusColor)
       }
       if (amount.roughlyRounded) {
-        Text(text = str.eggsRoundedNote, fontFamily = InterFamily, fontSize = 12.sp, color = CookAmber)
+        Text(text = str.eggsRoundedNote, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
       }
     }
     if (needsBuying) {
-      Box(
-        modifier = Modifier
-          .heightIn(min = 48.dp)
-          .clip(RoundedCornerShape(12.dp))
-          .background(if (inShopping) SoftGreenBg else BgInput)
-          .border(1.dp, if (inShopping) AccentGreen.copy(alpha = 0.45f) else LineRegular, RoundedCornerShape(12.dp))
-          .clickable(role = Role.Button) { vm.toggleRecipeIngredientInShopping(detail) }
-          .semantics {
-            contentDescription = if (inShopping) str.removeIngredientFromListContentDesc(name)
-            else str.addIngredientToListContentDesc(name)
-          }
-          .padding(horizontal = 12.dp, vertical = 8.dp),
-        contentAlignment = Alignment.Center
-      ) {
-        Text(
-          text = if (inShopping) "✓ ${str.cookInList}" else "+ ${str.cookAddToList}",
-          fontFamily = InterFamily,
-          fontSize = 14.sp,
-          fontWeight = FontWeight.SemiBold,
-          color = if (inShopping) SoftGreenText else TextPrimary
-        )
-      }
+      SecondaryGrayButton(
+        text = if (inShopping) str.cookInList else str.cookAddToList,
+        leadingIcon = if (inShopping) SpizarniaIcons.Check else SpizarniaIcons.Plus,
+        onClick = { vm.toggleRecipeIngredientInShopping(detail) },
+        height = Dims.ButtonSmall,
+        modifier = Modifier.semantics {
+          contentDescription = if (inShopping) str.removeIngredientFromListContentDesc(name)
+          else str.addIngredientToListContentDesc(name)
+        }
+      )
+    } else {
+      Icon(
+        imageVector = SpizarniaIcons.Check,
+        contentDescription = str.cookStatusHave,
+        tint = AccentGreen,
+        modifier = Modifier.size(24.dp)
+      )
     }
   }
 }
@@ -693,7 +597,6 @@ private fun StepPage(
   val statusByKey = remember(eval) {
     eval.details.mapIndexed { i, d -> CookingScaler.ingredientKey(d.recipeIngredient, i) to d.status }.toMap()
   }
-  val backgroundTimers = session.timers.filter { it.background && it.stepIndex < step.index }
   val parallel = remember(steps, step.index) { CookingFlow.parallelStep(steps, step.index) }
   val bakingNote = recipe.effectiveCourseId == "baking" && k != 1.0 &&
     (step.oven != null || step.action == "bake" || step.action == "roast")
@@ -714,62 +617,36 @@ private fun StepPage(
       .padding(horizontal = 20.dp, vertical = 12.dp),
     verticalArrangement = Arrangement.spacedBy(16.dp)
   ) {
-    for (t in backgroundTimers) {
-      val left = CookingTimers.remainingMs(t, now)
-      NoticeCard(
-        icon = CookingIcons.Background,
-        text = str.backgroundBanner(
-          t.label(lang).ifBlank { str.timerDefaultLabel(t.stepIndex + 1) },
-          CookingTimers.formatClock(left.coerceAtLeast(0))
-        ),
-        tint = SoftGreenText,
-        background = SoftGreenBg,
-        onClick = { onGoToStep(t.stepIndex) }
-      )
-    }
-
     // The oven needs ~12 minutes before the first oven step: switch it on during this one.
     if (ovenReminder != null && ovenReminder.stepIndex == step.index) {
       NoticeCard(
         icon = CookingIcons.Oven,
         text = str.ovenTurnOnBanner(ovenReminder.oven.celsius, ovenReminder.oven.mode),
-        tint = CookAmber,
-        background = CookAmberBg
+        warning = true
       )
     }
 
-    if (step.section.isNotBlank()) {
-      Text(
-        text = step.section.uppercase(),
-        fontFamily = InterFamily,
-        fontSize = 14.sp,
-        fontWeight = FontWeight.Bold,
-        color = AccentGreen,
-        letterSpacing = 1.sp
-      )
-    }
-
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+    // What to do, in one picture and one word; the number of the step stands in the top bar.
+    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(16.dp)) {
       Box(
         modifier = Modifier
           .size(88.dp)
-          .clip(RoundedCornerShape(26.dp))
+          .clip(AppShapes.Card)
           .background(BgCard),
         contentAlignment = Alignment.Center
       ) {
         Icon(
           imageVector = CookingIcons.action(step.action),
-          contentDescription = str.actionName(step.action).ifBlank { null },
+          contentDescription = null,
           tint = TextPrimary,
-          modifier = Modifier.size(64.dp)
+          modifier = Modifier.size(60.dp)
         )
       }
       Text(
-        text = str.stepProgress(step.index + 1, steps.size),
-        fontFamily = ManropeFamily,
-        fontSize = 16.sp,
-        fontWeight = FontWeight.Bold,
-        color = TextSecondary
+        text = str.actionName(step.action),
+        style = MaterialTheme.typography.headlineMedium,
+        color = TextPrimary,
+        modifier = Modifier.weight(1f)
       )
     }
 
@@ -796,56 +673,50 @@ private fun StepPage(
 
     if (step.ingredients.isNotEmpty()) {
       FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalArrangement = Arrangement.spacedBy(10.dp)
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
       ) {
         for (card in step.ingredients) {
-          val color = when (statusByKey[card.key]) {
-            IngredientStatus.MISSING -> CookRed
-            IngredientStatus.PARTIAL -> CookAmber
-            else -> LineRegular
-          }
+          val missing = statusByKey[card.key] == IngredientStatus.MISSING
           Row(
             modifier = Modifier
-              .clip(RoundedCornerShape(16.dp))
+              .clip(AppShapes.Control)
               .background(BgCard)
-              .border(1.dp, color, RoundedCornerShape(16.dp))
               .clearAndSetSemantics {
                 contentDescription = str.ingredientChipCd(card.ingredient.displayName(lang), card.amountText)
               }
-              .padding(horizontal = 10.dp, vertical = 8.dp),
+              .padding(start = 8.dp, end = 16.dp, top = 8.dp, bottom = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(10.dp)
+            horizontalArrangement = Arrangement.spacedBy(12.dp)
           ) {
-            IngredientThumb(card.ingredient, size = 40.dp)
+            IngredientThumb(card.ingredient, size = Dims.ProductPhoto)
             Column {
-              Text(
-                text = card.ingredient.displayName(lang),
-                fontFamily = InterFamily,
-                fontSize = 15.sp,
-                fontWeight = FontWeight.SemiBold,
-                color = TextPrimary
-              )
-              Text(
-                text = card.amountText,
-                fontFamily = ManropeFamily,
-                fontSize = 17.sp,
-                fontWeight = FontWeight.ExtraBold,
-                color = SoftGreenText
-              )
+              Text(text = card.ingredient.displayName(lang), fontFamily = InterFamily, fontSize = 16.sp, color = TextSecondary)
+              Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
+                if (card.amountText.isNotBlank()) {
+                  Text(
+                    text = card.amountText,
+                    fontFamily = ManropeFamily,
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    color = TextPrimary
+                  )
+                }
+                if (missing) Text(text = str.cookStatusMissing, style = MaterialTheme.typography.bodyMedium, color = StateWarn)
+              }
             }
           }
         }
       }
       if (step.ingredients.any { it.amount.roughlyRounded }) {
-        Text(text = str.eggsRoundedNote, fontFamily = InterFamily, fontSize = 13.sp, color = CookAmber)
+        Text(text = str.eggsRoundedNote, style = MaterialTheme.typography.bodyLarge, color = TextSecondary)
       }
     }
 
     val hasMeta = step.heat.isNotBlank() || step.oven != null || step.tools.isNotEmpty()
     if (hasMeta) {
       FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(8.dp)
       ) {
         if (step.heat.isNotBlank()) HeatIndicator(step.heat, str)
@@ -856,22 +727,22 @@ private fun StepPage(
       }
     }
     if (bakingNote) {
-      Text(text = str.bakingTimeNote, fontFamily = InterFamily, fontSize = 15.sp, color = CookAmber)
+      Text(text = str.bakingTimeNote, style = MaterialTheme.typography.bodyLarge, color = StateWarn)
     }
 
     step.timers.forEachIndexed { i, spec ->
       val timerId = CookingTimers.timerId(step.id, i)
       val running = session.timers.firstOrNull { it.id == timerId }
       if (running == null) {
-        BigButton(
-          text = "${str.timerStartBtn(CookingTimers.formatSpec(spec.minSec, spec.maxSec, lang))}",
+        SecondaryGrayButton(
+          text = str.timerStartBtn(CookingTimers.formatSpec(spec.minSec, spec.maxSec, lang)),
           onClick = {
             val stepNo = step.index + 1
             vm.startCookingTimer(step, i, PlStrings.timerDefaultLabel(stepNo), UkStrings.timerDefaultLabel(stepNo))
             onTimerStarted()
           },
-          primary = true,
-          icon = CookingIcons.Timer,
+          leadingIcon = CookingIcons.Timer,
+          height = Dims.ButtonLarge,
           modifier = Modifier.fillMaxWidth()
         )
       } else {
@@ -879,15 +750,13 @@ private fun StepPage(
       }
     }
     if (step.fromText && (step.timers.isNotEmpty() || step.ingredients.isNotEmpty())) {
-      Text(text = str.textStepHint, fontFamily = InterFamily, fontSize = 12.sp, color = TextTertiary)
+      Text(text = str.textStepHint, style = MaterialTheme.typography.bodyMedium, color = TextTertiary)
     }
 
     if (parallel != null && session.timers.any { it.stepIndex == step.index }) {
       NoticeCard(
         icon = CookingIcons.Background,
         text = str.parallelHint(parallel + 1),
-        tint = TextPrimary,
-        background = BgCard,
         onClick = { onGoToStep(parallel) }
       )
     }
@@ -910,57 +779,45 @@ private fun FinishPage(
   onMarkFavourite: (Boolean) -> Unit
 ) {
   val lines = remember(eval) { CookingDeduction.lines(eval) }
+  // The numbers are right for most dinners, so the controls stay folded until a row is tapped.
+  var openKey by remember { mutableStateOf<String?>(null) }
   Column(
     modifier = Modifier
       .fillMaxSize()
       .verticalScroll(rememberScrollState())
-      .padding(horizontal = 20.dp, vertical = 12.dp),
-    verticalArrangement = Arrangement.spacedBy(14.dp)
+      .padding(horizontal = Dims.Screen, vertical = 12.dp),
+    verticalArrangement = Arrangement.spacedBy(16.dp)
   ) {
-    Text(
-      text = str.finishTitle,
-      fontFamily = ManropeFamily,
-      fontSize = 32.sp,
-      fontWeight = FontWeight.ExtraBold,
-      color = TextPrimary,
-      modifier = Modifier.semantics { heading() }
-    )
-    Text(text = str.finishSubtitle, style = MaterialTheme.typography.bodyLarge, color = TextSecondary)
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+      Text(
+        text = str.finishTitle,
+        style = MaterialTheme.typography.headlineLarge,
+        color = TextPrimary,
+        modifier = Modifier.semantics { heading() }
+      )
+      Text(text = str.finishSubtitle, style = MaterialTheme.typography.bodyLarge, color = TextSecondary)
+    }
 
-    Column(
-      modifier = Modifier
-        .fillMaxWidth()
-        .clip(RoundedCornerShape(20.dp))
-        .background(BgCard)
-        .padding(horizontal = 14.dp, vertical = 4.dp)
-    ) {
+    AppCard(padding = PaddingValues(horizontal = 16.dp, vertical = 4.dp), spacing = 0.dp) {
       lines.forEachIndexed { idx, line ->
-        DeductionRow(line = line, takes = takes, str = str, lang = lang)
+        DeductionRow(
+          line = line,
+          takes = takes,
+          open = openKey == line.key,
+          onOpen = { openKey = if (openKey == line.key) null else line.key },
+          str = str,
+          lang = lang
+        )
         if (idx < lines.lastIndex) HorizontalDivider(thickness = 1.dp, color = LineSubtle)
       }
     }
 
-    Column(
-      modifier = Modifier
-        .fillMaxWidth()
-        .clip(RoundedCornerShape(18.dp))
-        .background(BgCard)
-        .padding(horizontal = 16.dp, vertical = 6.dp)
-    ) {
+    AppCard(padding = PaddingValues(horizontal = 16.dp, vertical = 4.dp), spacing = 0.dp) {
       ToggleRow(str.optAddDepletedLabel, addDepleted) { onAddDepleted(!addDepleted) }
+      HorizontalDivider(thickness = 1.dp, color = LineSubtle)
       ToggleRow(str.optAddMissingLabel, addMissing) { onAddMissing(!addMissing) }
-      if (recipe.isFavorite) {
-        Row(
-          modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 56.dp),
-          verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-          Icon(SpizarniaIcons.HeartFilled, contentDescription = null, tint = AccentGreen, modifier = Modifier.size(22.dp))
-          Text(str.inFavouritesRow, style = MaterialTheme.typography.bodyMedium, color = TextPrimary)
-        }
-      } else {
+      if (!recipe.isFavorite) {
+        HorizontalDivider(thickness = 1.dp, color = LineSubtle)
         ToggleRow(str.markFavouriteRow, markFavourite) { onMarkFavourite(!markFavourite) }
       }
     }
@@ -972,75 +829,95 @@ private fun FinishPage(
 private fun DeductionRow(
   line: DeductionLine,
   takes: SnapshotStateMap<String, Double>,
+  open: Boolean,
+  onOpen: () -> Unit,
   str: AppStrings,
   lang: AppLanguage
 ) {
   val name = line.ingredient.displayName(lang)
-  val manual = line.key in takes
   val value = takes[line.key] ?: line.defaultTake
+  // In the pantry in other units ("1 pack" against "200 g"): nothing is taken off until asked for.
+  val untouchedApprox = line.approx && line.key !in takes
   Column(
-    modifier = Modifier
-      .fillMaxWidth()
-      .padding(vertical = 10.dp),
+    modifier = Modifier.fillMaxWidth().padding(vertical = 4.dp),
     verticalArrangement = Arrangement.spacedBy(8.dp)
   ) {
-    Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-      IngredientThumb(line.ingredient, size = 40.dp)
-      Column(modifier = Modifier.weight(1f)) {
-        Text(name, fontFamily = InterFamily, fontSize = 17.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+    Row(
+      modifier = Modifier
+        .fillMaxWidth()
+        .heightIn(min = 60.dp)
+        .clip(AppShapes.Inner)
+        .then(if (line.adjustable) Modifier.clickable(role = Role.Button, onClick = onOpen) else Modifier)
+        .padding(vertical = 6.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+      IngredientThumb(line.ingredient, size = Dims.ProductPhoto)
+      Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(name, style = MaterialTheme.typography.titleMedium, color = TextPrimary)
         Text(
-          text = str.deductInRecipe(CookingScaler.formatQty(line.neededQty, line.neededUnit, lang)),
-          fontFamily = InterFamily,
-          fontSize = 13.sp,
-          color = TextTertiary
+          text = when {
+            !line.adjustable -> str.deductMissing
+            untouchedApprox -> str.deductOtherUnits
+            else -> str.deductLeft(CookingScaler.formatQty((line.maxTake - value).coerceAtLeast(0.0), line.unit, lang))
+          },
+          style = MaterialTheme.typography.bodyMedium,
+          color = TextSecondary
         )
       }
-      when {
-        !line.adjustable -> Text(str.deductMissing, fontFamily = InterFamily, fontSize = 14.sp, color = CookRed)
-        line.approx && !manual -> Text(
-          text = str.deductOtherUnits,
-          fontFamily = InterFamily,
-          fontSize = 13.sp,
-          color = CookAmber,
-          textAlign = TextAlign.End,
-          modifier = Modifier.widthIn(max = 150.dp)
-        )
-        else -> Text(
-          text = "−${CookingScaler.formatQty(value, line.unit, lang)}",
+      if (line.adjustable) {
+        Text(
+          text = when {
+            untouchedApprox || value <= 0.0 -> "0"
+            else -> "−${CookingScaler.formatQty(value, line.unit, lang)}"
+          },
           fontFamily = ManropeFamily,
           fontSize = 18.sp,
           fontWeight = FontWeight.ExtraBold,
-          color = if (value > 0.0) SoftGreenText else TextTertiary
+          color = if (untouchedApprox || value <= 0.0) TextTertiary else TextPrimary
+        )
+        Icon(
+          imageVector = if (open) SpizarniaIcons.ChevronUp else SpizarniaIcons.ChevronDown,
+          contentDescription = null,
+          tint = TextTertiary,
+          modifier = Modifier.size(20.dp)
         )
       }
     }
-    if (!line.adjustable) return@Column
-    if (line.approx && !manual) {
-      SmallAction(str.deductManualBtn) { takes[line.key] = 0.0 }
-      return@Column
-    }
-    Row(
-      verticalAlignment = Alignment.CenterVertically,
-      horizontalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
+    if (open && line.adjustable) {
       val step = CookingDeduction.step(line)
-      StepperButton(SpizarniaIcons.Minus, str.decrementQtyContentDesc(name)) {
-        takes[line.key] = CookingDeduction.clamp(line, value - step)
-      }
-      StepperButton(SpizarniaIcons.Plus, str.incrementQtyContentDesc(name)) {
-        takes[line.key] = CookingDeduction.clamp(line, value + step)
+      Row(verticalAlignment = Alignment.CenterVertically) {
+        SquareIconButton(
+          icon = SpizarniaIcons.Minus,
+          contentDescription = str.decrementQtyContentDesc(name),
+          onClick = { takes[line.key] = CookingDeduction.clamp(line, value - step) },
+          size = Dims.Button
+        )
+        Text(
+          text = CookingScaler.formatQty(value, line.unit, lang),
+          style = MaterialTheme.typography.titleLarge,
+          color = TextPrimary,
+          textAlign = TextAlign.Center,
+          modifier = Modifier.weight(1f)
+        )
+        SquareIconButton(
+          icon = SpizarniaIcons.Plus,
+          contentDescription = str.incrementQtyContentDesc(name),
+          onClick = { takes[line.key] = CookingDeduction.clamp(line, value + step) },
+          size = Dims.Button
+        )
       }
       Text(
-        text = str.deductLeft(CookingScaler.formatQty((line.maxTake - value).coerceAtLeast(0.0), line.unit, lang)),
-        fontFamily = InterFamily,
-        fontSize = 13.sp,
+        text = str.deductInRecipe(CookingScaler.formatQty(line.neededQty, line.neededUnit, lang)),
+        style = MaterialTheme.typography.bodyMedium,
         color = TextSecondary,
-        modifier = Modifier.weight(1f)
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth()
       )
-    }
-    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-      SmallAction(str.deductNotUsedBtn) { takes[line.key] = 0.0 }
-      SmallAction(str.deductUsedAllBtn) { takes[line.key] = line.maxTake }
+      Row(modifier = Modifier.padding(bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        SecondaryGrayButton(str.deductNotUsedBtn, { takes[line.key] = 0.0 }, Modifier.weight(1f), height = Dims.ButtonSmall)
+        SecondaryGrayButton(str.deductUsedAllBtn, { takes[line.key] = line.maxTake }, Modifier.weight(1f), height = Dims.ButtonSmall)
+      }
     }
   }
 }
@@ -1060,40 +937,45 @@ private fun TimersDock(
     modifier = Modifier
       .fillMaxWidth()
       .horizontalScroll(rememberScrollState())
-      .padding(horizontal = 12.dp, vertical = 6.dp),
+      .padding(horizontal = Dims.Screen, vertical = 8.dp),
     horizontalArrangement = Arrangement.spacedBy(8.dp)
   ) {
     for (t in timers.sortedBy { CookingTimers.remainingMs(it, now) }) {
       val left = CookingTimers.remainingMs(t, now)
       val done = CookingTimers.isFinished(t, now)
       val label = t.label(lang).ifBlank { str.timerDefaultLabel(t.stepIndex + 1) }
-      val time = if (t.isPaused) "⏸ ${CookingTimers.formatClock(left)}" else CookingTimers.formatClock(left)
+      val clock = CookingTimers.formatClock(left)
+      val time = if (t.isPaused) "${str.timerPausedLabel} $clock" else clock
       Row(
         modifier = Modifier
-          .heightIn(min = 48.dp)
-          .clip(RoundedCornerShape(24.dp))
-          .background(if (done) CookRedBg else BgCard)
-          .border(1.dp, if (done) CookRed else LineRegular, RoundedCornerShape(24.dp))
+          .heightIn(min = Dims.ButtonSmall)
+          .clip(AppShapes.Pill)
+          .background(BgInput)
           .clickable(role = Role.Button) { onOpen(t) }
           .clearAndSetSemantics { contentDescription = str.timerPillCd(label, time) }
-          .padding(horizontal = 14.dp, vertical = 8.dp),
+          .padding(horizontal = 16.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
       ) {
         Icon(
           imageVector = if (done) CookingIcons.TimerDone else CookingIcons.Timer,
           contentDescription = null,
-          tint = if (done) CookRed else SoftGreenText,
+          tint = if (done) StateDanger else TextSecondary,
           modifier = Modifier.size(20.dp)
         )
-        Text(label, fontFamily = InterFamily, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary, maxLines = 1)
-        Text(time, fontFamily = ManropeFamily, fontSize = 16.sp, fontWeight = FontWeight.ExtraBold, color = if (done) CookRed else SoftGreenText)
+        Text(label, style = MaterialTheme.typography.bodyLarge, color = TextSecondary, maxLines = 1)
+        Text(
+          text = time,
+          fontFamily = ManropeFamily,
+          fontSize = 16.sp,
+          fontWeight = FontWeight.ExtraBold,
+          color = if (done) StateDanger else TextPrimary
+        )
       }
     }
   }
 }
 
-@OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RunningTimerCard(
   timer: CookingTimer,
@@ -1104,49 +986,59 @@ private fun RunningTimerCard(
 ) {
   val left = CookingTimers.remainingMs(timer, now)
   val done = CookingTimers.isFinished(timer, now)
-  Column(
-    modifier = Modifier
-      .fillMaxWidth()
-      .clip(RoundedCornerShape(22.dp))
-      .background(if (done) CookRedBg else SoftGreenBg)
-      .border(1.dp, if (done) CookRed else AccentGreen.copy(alpha = 0.4f), RoundedCornerShape(22.dp))
-      .padding(16.dp),
-    horizontalAlignment = Alignment.CenterHorizontally,
-    verticalArrangement = Arrangement.spacedBy(10.dp)
-  ) {
+  AppCard(spacing = 8.dp) {
     val label = timer.label(lang)
     if (label.isNotBlank() || timer.isReminder) {
       Text(
         text = if (timer.isReminder) "$label · ${str.timerReminderTitle}" else label,
-        fontFamily = InterFamily,
-        fontSize = 16.sp,
-        fontWeight = FontWeight.SemiBold,
-        color = TextSecondary
+        style = MaterialTheme.typography.bodyLarge,
+        color = TextSecondary,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.fillMaxWidth()
       )
     }
     Text(
       text = CookingTimers.formatClock(left),
       fontFamily = ManropeFamily,
       fontSize = 56.sp,
+      lineHeight = 64.sp,
       fontWeight = FontWeight.ExtraBold,
-      color = if (done) CookRed else TextPrimary,
-      modifier = Modifier.semantics { contentDescription = "${label.ifBlank { str.timerDoneTitle }} ${CookingTimers.formatClock(left)}" }
+      color = if (done) StateDanger else TextPrimary,
+      textAlign = TextAlign.Center,
+      modifier = Modifier
+        .fillMaxWidth()
+        .semantics { contentDescription = "${label.ifBlank { str.timerDoneTitle }} ${CookingTimers.formatClock(left)}" }
     )
-    FlowRow(
-      horizontalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterHorizontally),
-      verticalArrangement = Arrangement.spacedBy(8.dp)
-    ) {
-      if (!done) {
-        if (timer.isPaused) {
-          SmallAction(str.timerResumeBtn, big = true) { vm.resumeCookingTimer(timer.id) }
-        } else {
-          SmallAction(str.timerPauseBtn, big = true) { vm.pauseCookingTimer(timer.id) }
-        }
-      }
-      SmallAction(str.timerPlusMinuteBtn, big = true) { vm.addCookingTimerMinute(timer.id) }
-      SmallAction(if (done) str.timerStopBtn else str.timerCancelBtn, big = true) {
-        if (done) vm.dismissCookingTimer(timer.id) else vm.cancelCookingTimer(timer.id)
-      }
+    Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      SecondaryGrayButton(
+        text = when {
+          done -> str.timerStopBtn
+          timer.isPaused -> str.timerResumeBtn
+          else -> str.timerPauseBtn
+        },
+        onClick = {
+          when {
+            done -> vm.dismissCookingTimer(timer.id)
+            timer.isPaused -> vm.resumeCookingTimer(timer.id)
+            else -> vm.pauseCookingTimer(timer.id)
+          }
+        },
+        height = Dims.ButtonLarge,
+        modifier = Modifier.weight(1f)
+      )
+      SecondaryGrayButton(
+        text = str.timerPlusMinuteBtn,
+        onClick = { vm.addCookingTimerMinute(timer.id) },
+        height = Dims.ButtonLarge,
+        modifier = Modifier.weight(1f)
+      )
+    }
+    if (!done) {
+      TextLinkButton(
+        text = str.timerCancelBtn,
+        onClick = { vm.cancelCookingTimer(timer.id) },
+        modifier = Modifier.align(Alignment.CenterHorizontally)
+      )
     }
   }
 }
@@ -1179,51 +1071,54 @@ fun CookingTimerAlert(
   Box(
     modifier = Modifier
       .fillMaxSize()
-      .background(BgPrimary.copy(alpha = 0.97f))
+      .background(BgPrimary)
       .pointerInput(Unit) { detectTapGestures { } }
       .statusBarsPadding()
       .navigationBarsPadding()
-      .padding(24.dp),
-    contentAlignment = Alignment.Center
+      .padding(Dims.Screen)
   ) {
     Column(
-      modifier = Modifier.verticalScroll(rememberScrollState()),
+      modifier = Modifier
+        .align(Alignment.Center)
+        .padding(bottom = 180.dp)
+        .verticalScroll(rememberScrollState()),
       horizontalAlignment = Alignment.CenterHorizontally,
-      verticalArrangement = Arrangement.spacedBy(18.dp)
+      verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
       Box(
         modifier = Modifier
           .size(120.dp)
           .clip(CircleShape)
-          .background(CookRedBg)
-          .border(2.dp, CookRed, CircleShape),
+          .background(BgCard),
         contentAlignment = Alignment.Center
       ) {
-        Icon(CookingIcons.TimerDone, contentDescription = null, tint = CookRed, modifier = Modifier.size(72.dp))
+        Icon(CookingIcons.TimerDone, contentDescription = null, tint = StateDanger, modifier = Modifier.size(64.dp))
       }
       Text(
         text = if (isReminder) str.timerReminderTitle else str.timerDoneTitle,
-        fontFamily = ManropeFamily,
-        fontSize = 32.sp,
-        fontWeight = FontWeight.ExtraBold,
+        style = MaterialTheme.typography.headlineLarge,
         color = TextPrimary,
         textAlign = TextAlign.Center,
         modifier = Modifier.semantics { heading() }
       )
       Text(
         text = label,
-        fontFamily = InterFamily,
-        fontSize = 22.sp,
-        fontWeight = FontWeight.SemiBold,
+        style = MaterialTheme.typography.titleLarge,
         color = TextSecondary,
-        textAlign = TextAlign.Center,
-        modifier = Modifier.clickable(role = Role.Button, onClick = onOpenStep)
+        textAlign = TextAlign.Center
       )
-      BigButton(text = str.timerStopBtn, onClick = onStop, primary = true, modifier = Modifier.fillMaxWidth())
-      BigButton(text = str.timerPlusMinuteBtn, onClick = onPlusMinute, primary = false, modifier = Modifier.fillMaxWidth())
       if (waiting > 0) {
-        Text(str.timerMoreWaiting(waiting), fontFamily = InterFamily, fontSize = 15.sp, color = CookAmber)
+        Text(str.timerMoreWaiting(waiting), style = MaterialTheme.typography.bodyLarge, color = TextSecondary)
       }
+      TextLinkButton(text = str.timerOpenStepBtn, onClick = onOpenStep)
+    }
+    // Always in the same place at the bottom, where a wet thumb expects them.
+    Column(
+      modifier = Modifier.align(Alignment.BottomCenter),
+      verticalArrangement = Arrangement.spacedBy(8.dp)
+    ) {
+      PrimaryGreenButton(str.timerStopBtn, onStop, Modifier.fillMaxWidth(), height = Dims.ButtonLarge)
+      SecondaryGrayButton(str.timerPlusMinuteBtn, onPlusMinute, Modifier.fillMaxWidth(), height = Dims.ButtonLarge)
     }
   }
 }
@@ -1357,72 +1252,67 @@ private fun openExactAlarmSettings(context: Context) {
 private fun TimerPermissionNotices(
   state: KitchenUiState,
   session: CookingSessionState,
-  notificationsOn: Boolean,
+  showNotificationsOff: Boolean,
   str: AppStrings,
+  onNotifOffClosed: () -> Unit,
   onExactHintDone: () -> Unit
 ) {
   val context = LocalContext.current
   val exactAllowed = rememberExactAlarmsAllowed()
   val anyRunning = session.timers.any { !it.isPaused }
-  val showNotifOff = session.timers.isNotEmpty() && !notificationsOn &&
+  val showNotifOff = session.timers.isNotEmpty() && showNotificationsOff &&
     (state.notificationsAsked || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU)
   val showExact = anyRunning && !exactAllowed && !state.exactAlarmHintDone &&
     Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
-  if (!showNotifOff && !showExact) return
-  Column(
-    modifier = Modifier
-      .fillMaxWidth()
-      .padding(horizontal = 12.dp, vertical = 4.dp),
-    verticalArrangement = Arrangement.spacedBy(6.dp)
-  ) {
-    if (showNotifOff) {
-      Row(
-        modifier = Modifier
-          .fillMaxWidth()
-          .clip(RoundedCornerShape(14.dp))
-          .background(CookAmberBg)
-          .padding(start = 12.dp, end = 6.dp, top = 6.dp, bottom = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-      ) {
+  // One at a time: two of them would push the step off the screen.
+  when {
+    showNotifOff -> NoticeStrip(
+      text = str.notifOffLine,
+      action = str.notifOffBtn,
+      closeDescription = str.closeBtn,
+      onAction = { openNotificationSettings(context) },
+      onClose = onNotifOffClosed
+    )
+    showExact -> NoticeStrip(
+      text = str.exactAlarmHint,
+      action = str.exactAlarmBtn,
+      closeDescription = str.closeBtn,
+      onAction = {
+        onExactHintDone()
+        openExactAlarmSettings(context)
+      },
+      onClose = onExactHintDone
+    )
+  }
+}
+
+/** A hint above the bottom bar: says what is wrong, offers the fix, and can be closed. */
+@Composable
+private fun NoticeStrip(
+  text: String,
+  action: String,
+  closeDescription: String,
+  onAction: () -> Unit,
+  onClose: () -> Unit
+) {
+  Box(modifier = Modifier.padding(horizontal = Dims.Screen, vertical = 8.dp)) {
+    AppCard(padding = PaddingValues(start = 16.dp, end = 4.dp, top = 4.dp, bottom = 12.dp), spacing = 4.dp) {
+      Row(verticalAlignment = Alignment.Top) {
         Text(
-          text = str.notifOffLine,
-          fontFamily = InterFamily,
-          fontSize = 13.sp,
-          color = CookAmber,
-          modifier = Modifier.weight(1f)
+          text = text,
+          style = MaterialTheme.typography.bodyMedium,
+          color = TextPrimary,
+          modifier = Modifier.weight(1f).padding(top = 12.dp)
         )
-        SmallAction(str.notifOffBtn) { openNotificationSettings(context) }
+        CircleIconButton(
+          icon = SpizarniaIcons.Close,
+          contentDescription = closeDescription,
+          onClick = onClose,
+          backgroundColor = Color.Transparent,
+          iconTint = TextTertiary
+        )
       }
-    }
-    if (showExact) {
-      Row(
-        modifier = Modifier
-          .fillMaxWidth()
-          .clip(RoundedCornerShape(14.dp))
-          .background(BgCard)
-          .padding(start = 12.dp, end = 4.dp, top = 6.dp, bottom = 6.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-      ) {
-        Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-          Text(text = str.exactAlarmHint, fontFamily = InterFamily, fontSize = 13.sp, color = TextSecondary)
-          SmallAction(str.exactAlarmBtn) {
-            onExactHintDone()
-            openExactAlarmSettings(context)
-          }
-        }
-        Box(
-          modifier = Modifier
-            .size(44.dp)
-            .clip(CircleShape)
-            .clickable(role = Role.Button, onClick = onExactHintDone)
-            .semantics { contentDescription = str.closeBtn },
-          contentAlignment = Alignment.Center
-        ) {
-          Icon(SpizarniaIcons.Close, contentDescription = null, tint = TextTertiary, modifier = Modifier.size(18.dp))
-        }
-      }
+      SecondaryGrayButton(text = action, onClick = onAction, height = Dims.ButtonSmall)
     }
   }
 }
@@ -1430,7 +1320,6 @@ private fun TimerPermissionNotices(
 // ---------------------------------------------------------------------------------------------
 // Sheets and dialogs
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 private fun StepsOverviewSheet(
   steps: List<StepView>,
@@ -1440,17 +1329,8 @@ private fun StepsOverviewSheet(
   onPick: (Int) -> Unit,
   onDismiss: () -> Unit
 ) {
-  ModalBottomSheet(onDismissRequest = onDismiss, containerColor = BgCard) {
-    Text(
-      text = str.cookStepsOverviewTitle,
-      style = MaterialTheme.typography.titleLarge,
-      color = TextPrimary,
-      modifier = Modifier.padding(horizontal = 20.dp, vertical = 8.dp)
-    )
-    LazyColumn(
-      contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 32.dp),
-      verticalArrangement = Arrangement.spacedBy(6.dp)
-    ) {
+  AppSheet(onDismiss = onDismiss, title = str.cookStepsOverviewTitle, scrollable = false) {
+    LazyColumn {
       item(key = "prep") { OverviewRow(null, str.cookPrepTitle, currentPage == 0) { onPick(0) } }
       itemsIndexed(steps, key = { _, s -> s.id + s.index }) { i, s ->
         OverviewRow(s, s.plainText, currentPage == i + 1) { onPick(i + 1) }
@@ -1465,19 +1345,19 @@ private fun OverviewRow(step: StepView?, text: String, current: Boolean, onClick
   Row(
     modifier = Modifier
       .fillMaxWidth()
-      .heightIn(min = 56.dp)
-      .clip(RoundedCornerShape(14.dp))
-      .background(if (current) BgInput else Color.Transparent)
+      .heightIn(min = 64.dp)
+      .clip(AppShapes.Inner)
       .clickable(role = Role.Button, onClick = onClick)
-      .padding(12.dp),
+      .padding(vertical = 10.dp),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(12.dp)
   ) {
+    // White circle: you are here.
     Box(
       modifier = Modifier
         .size(36.dp)
         .clip(CircleShape)
-        .background(if (current) AccentGreen else BgInput),
+        .background(if (current) TextPrimary else BgOnCard),
       contentAlignment = Alignment.Center
     ) {
       if (step != null) {
@@ -1485,19 +1365,21 @@ private fun OverviewRow(step: StepView?, text: String, current: Boolean, onClick
           text = "${step.index + 1}",
           fontFamily = ManropeFamily,
           fontWeight = FontWeight.ExtraBold,
-          fontSize = 15.sp,
+          fontSize = 16.sp,
           color = if (current) OnAccentDark else TextPrimary
         )
       } else {
-        Icon(CookingIcons.Ingredients, contentDescription = null, tint = if (current) OnAccentDark else TextPrimary, modifier = Modifier.size(20.dp))
+        Icon(
+          imageVector = CookingIcons.Ingredients,
+          contentDescription = null,
+          tint = if (current) OnAccentDark else TextPrimary,
+          modifier = Modifier.size(20.dp)
+        )
       }
-    }
-    if (step != null) {
-      Icon(CookingIcons.action(step.action), contentDescription = null, tint = TextSecondary, modifier = Modifier.size(26.dp))
     }
     Text(
       text = text,
-      style = MaterialTheme.typography.bodyMedium,
+      style = MaterialTheme.typography.bodyLarge,
       color = if (current) TextPrimary else TextSecondary,
       maxLines = 3,
       overflow = TextOverflow.Ellipsis,
@@ -1515,38 +1397,36 @@ private fun ServingsDialog(
   onChange: (Int) -> Unit,
   onDismiss: () -> Unit
 ) {
-  AlertDialog(
-    onDismissRequest = onDismiss,
-    containerColor = BgCard,
-    titleContentColor = TextPrimary,
-    textContentColor = TextSecondary,
-    title = { Text(str.cookServingsTitle, style = MaterialTheme.typography.titleLarge) },
-    text = {
-      Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
-        Row(
-          modifier = Modifier.fillMaxWidth(),
-          verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.SpaceBetween
-        ) {
-          StepperButton(SpizarniaIcons.Minus, str.cookServingsCd, size = BigTouch) { onChange(servings - 1) }
-          Text(
-            text = yieldLabel(recipe, servings, str),
-            fontFamily = ManropeFamily,
-            fontSize = 22.sp,
-            fontWeight = FontWeight.ExtraBold,
-            color = TextPrimary,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.weight(1f)
-          )
-          StepperButton(SpizarniaIcons.Plus, str.cookServingsCd, size = BigTouch) { onChange(servings + 1) }
-        }
-        if (warn) Text(str.cookServingsWarning, color = CookAmber, fontSize = 14.sp)
-      }
-    },
-    confirmButton = {
-      BigButton(text = str.catalogDoneBtn, onClick = onDismiss, primary = true, modifier = Modifier.widthIn(min = 120.dp))
+  AppDialog(
+    title = str.cookServingsTitle,
+    confirmText = str.catalogDoneBtn,
+    onConfirm = onDismiss,
+    onDismiss = onDismiss
+  ) {
+    Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
+      SquareIconButton(
+        icon = SpizarniaIcons.Minus,
+        contentDescription = str.decrementQtyContentDesc(str.servingsLabel),
+        onClick = { onChange(servings - 1) },
+        size = Dims.ButtonLarge,
+        enabled = servings > 1
+      )
+      Text(
+        text = yieldLabel(recipe, servings, str),
+        style = MaterialTheme.typography.headlineSmall,
+        color = TextPrimary,
+        textAlign = TextAlign.Center,
+        modifier = Modifier.weight(1f)
+      )
+      SquareIconButton(
+        icon = SpizarniaIcons.Plus,
+        contentDescription = str.incrementQtyContentDesc(str.servingsLabel),
+        onClick = { onChange(servings + 1) },
+        size = Dims.ButtonLarge
+      )
     }
-  )
+    if (warn) Text(str.cookServingsWarning, style = MaterialTheme.typography.bodyMedium, color = StateWarn)
+  }
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1561,20 +1441,20 @@ private fun yieldLabel(recipe: Recipe, servings: Int, str: AppStrings): String {
   return str.servingsShort(servings)
 }
 
+/**
+ * The step with its ingredients in bold: "Podsmaż **cebulę (1 szt.)**, dodaj…". No coloured boxes:
+ * they broke in half at the end of a line and pushed the comma away.
+ */
 private fun stepText(step: StepView): AnnotatedString = buildAnnotatedString {
+  val strong = SpanStyle(fontWeight = FontWeight.ExtraBold)
   for (seg in step.segments) {
     when (seg) {
       is RenderedSegment.Text -> append(seg.text)
-      is RenderedSegment.IngredientChip -> withStyle(
-        SpanStyle(color = SoftGreenText, background = SoftGreenBg, fontWeight = FontWeight.Bold)
-      ) {
-        append("\u00A0" + seg.label)
-        if (seg.amountText.isNotBlank()) append(" · " + seg.amountText)
-        append("\u00A0")
+      is RenderedSegment.IngredientChip -> withStyle(strong) {
+        append(seg.label)
+        if (seg.amountText.isNotBlank()) append(" (" + seg.amountText.replace(' ', '\u00A0') + ")")
       }
-      is RenderedSegment.Quantity -> withStyle(SpanStyle(color = SoftGreenText, fontWeight = FontWeight.Bold)) {
-        append(seg.text)
-      }
+      is RenderedSegment.Quantity -> withStyle(strong) { append(seg.text) }
     }
   }
 }
@@ -1582,7 +1462,7 @@ private fun stepText(step: StepView): AnnotatedString = buildAnnotatedString {
 @Composable
 private fun IngredientThumb(ing: RecipeIngredient, size: Dp) {
   val aisle = remember(ing.ingredientId) {
-    SeedCatalog.ingredients.firstOrNull { it.id == ing.ingredientId }?.aisle ?: AisleCategory.PANTRY_SPICES
+    SeedCatalog.ingredient(ing.ingredientId)?.aisle ?: AisleCategory.PANTRY_SPICES
   }
   val key = remember(ing.ingredientId, ing.namePl, ing.nameUk) {
     ProductVisuals.resolveKey(ing.ingredientId, ing.namePl, ing.nameUk, aisle)
@@ -1598,95 +1478,78 @@ private fun HeatIndicator(heat: String, str: AppStrings) {
     "high" -> 3
     else -> 0
   }
-  Row(
-    modifier = Modifier
-      .heightIn(min = 44.dp)
-      .clip(RoundedCornerShape(14.dp))
-      .background(BgCard)
-      .clearAndSetSemantics { contentDescription = str.heatName(heat) }
-      .padding(horizontal = 12.dp, vertical = 8.dp),
-    verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(2.dp)
-  ) {
-    for (i in 1..3) {
-      Icon(
-        CookingIcons.Flame,
-        contentDescription = null,
-        tint = if (i <= level) CookAmber else LineRegular,
-        modifier = Modifier.size(22.dp)
-      )
+  FactPill(contentDescription = str.heatName(heat), text = str.heatName(heat)) {
+    Row {
+      for (i in 1..3) {
+        Icon(
+          imageVector = CookingIcons.Flame,
+          contentDescription = null,
+          tint = if (i <= level) StateWarn else TextDisabled,
+          modifier = Modifier.size(20.dp)
+        )
+      }
     }
-    Spacer(Modifier.width(6.dp))
-    Text(str.heatName(heat), fontFamily = InterFamily, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
   }
 }
 
 @Composable
 private fun MetaPill(icon: ImageVector, text: String) {
-  Row(
-    modifier = Modifier
-      .heightIn(min = 44.dp)
-      .clip(RoundedCornerShape(14.dp))
-      .background(BgCard)
-      .semantics(mergeDescendants = true) {}
-      .padding(horizontal = 12.dp, vertical = 8.dp),
-    verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(8.dp)
-  ) {
-    Icon(icon, contentDescription = null, tint = CookAmber, modifier = Modifier.size(22.dp))
-    Text(text, fontFamily = InterFamily, fontSize = 15.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
+  FactPill(contentDescription = text, text = text) {
+    Icon(icon, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(20.dp))
   }
 }
 
 @Composable
-private fun ToolChip(tool: String, str: AppStrings) {
+private fun ToolChip(tool: String, str: AppStrings) = MetaPill(CookingIcons.tool(tool), str.toolName(tool))
+
+/** Heat, oven or a tool: a fact to read, all three the same size. */
+@Composable
+private fun FactPill(contentDescription: String, text: String, glyph: @Composable () -> Unit) {
   Row(
     modifier = Modifier
-      .heightIn(min = 40.dp)
-      .clip(RoundedCornerShape(12.dp))
-      .background(BgInput)
-      .semantics(mergeDescendants = true) {}
-      .padding(horizontal = 10.dp, vertical = 6.dp),
+      .heightIn(min = 44.dp)
+      .clip(AppShapes.Control)
+      .background(BgCard)
+      .clearAndSetSemantics { this.contentDescription = contentDescription }
+      .padding(horizontal = 12.dp),
     verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.spacedBy(6.dp)
+    horizontalArrangement = Arrangement.spacedBy(8.dp)
   ) {
-    Icon(CookingIcons.tool(tool), contentDescription = null, tint = TextSecondary, modifier = Modifier.size(20.dp))
-    Text(str.toolName(tool), fontFamily = InterFamily, fontSize = 14.sp, color = TextPrimary)
+    glyph()
+    Text(text, style = MaterialTheme.typography.bodyLarge, color = TextPrimary)
   }
 }
 
+/** Something to know before going on. [warning] only tints the icon: the text says the rest. */
 @Composable
 private fun NoticeCard(
   icon: ImageVector,
   text: String,
-  tint: Color,
-  background: Color,
+  warning: Boolean = false,
   onClick: (() -> Unit)? = null
 ) {
   Row(
     modifier = Modifier
       .fillMaxWidth()
-      .clip(RoundedCornerShape(16.dp))
-      .background(background)
+      .clip(AppShapes.Card)
+      .background(BgCard)
       .then(if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick) else Modifier)
       .semantics(mergeDescendants = true) {}
-      .padding(horizontal = 14.dp, vertical = 12.dp),
+      .padding(16.dp),
     verticalAlignment = Alignment.CenterVertically,
     horizontalArrangement = Arrangement.spacedBy(12.dp)
   ) {
-    Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(24.dp))
-    Text(text, fontFamily = InterFamily, fontSize = 16.sp, fontWeight = FontWeight.SemiBold, color = tint, modifier = Modifier.weight(1f))
+    Icon(
+      imageVector = icon,
+      contentDescription = null,
+      tint = if (warning) StateWarn else TextSecondary,
+      modifier = Modifier.size(24.dp)
+    )
+    Text(text, style = MaterialTheme.typography.bodyLarge, color = TextPrimary, modifier = Modifier.weight(1f))
+    if (onClick != null) {
+      Icon(SpizarniaIcons.ChevronRight, contentDescription = null, tint = TextTertiary, modifier = Modifier.size(20.dp))
+    }
   }
-}
-
-@Composable
-private fun SectionTitle(text: String) {
-  Text(
-    text = text.uppercase(),
-    style = MaterialTheme.typography.labelMedium,
-    color = TextTertiary,
-    modifier = Modifier.semantics { heading() }
-  )
 }
 
 @Composable
@@ -1694,93 +1557,13 @@ private fun ToggleRow(text: String, checked: Boolean, onToggle: () -> Unit) {
   Row(
     modifier = Modifier
       .fillMaxWidth()
-      .heightIn(min = 56.dp)
-      .clickable(role = Role.Checkbox, onClick = onToggle)
-      .padding(vertical = 6.dp),
+      .heightIn(min = 60.dp)
+      .clickable(role = Role.Switch, onClick = onToggle)
+      .padding(vertical = 8.dp),
     horizontalArrangement = Arrangement.spacedBy(12.dp),
     verticalAlignment = Alignment.CenterVertically
   ) {
-    SpizarniaCheckbox(checked = checked, onToggle = onToggle)
-    Text(text = text, style = MaterialTheme.typography.bodyMedium, color = TextPrimary, modifier = Modifier.weight(1f))
-  }
-}
-
-@Composable
-private fun SmallAction(text: String, big: Boolean = false, onClick: () -> Unit) {
-  Box(
-    modifier = Modifier
-      .heightIn(min = if (big) 52.dp else 44.dp)
-      .clip(RoundedCornerShape(12.dp))
-      .background(BgInput)
-      .border(1.dp, LineRegular, RoundedCornerShape(12.dp))
-      .clickable(role = Role.Button, onClick = onClick)
-      .padding(horizontal = 14.dp, vertical = 8.dp),
-    contentAlignment = Alignment.Center
-  ) {
-    Text(text, fontFamily = InterFamily, fontSize = if (big) 16.sp else 14.sp, fontWeight = FontWeight.SemiBold, color = TextPrimary)
-  }
-}
-
-@Composable
-private fun StepperButton(icon: ImageVector, contentDescription: String, size: Dp = 48.dp, onClick: () -> Unit) {
-  Box(
-    modifier = Modifier
-      .size(size)
-      .clip(RoundedCornerShape(14.dp))
-      .background(BgInput)
-      .clickable(role = Role.Button, onClick = onClick),
-    contentAlignment = Alignment.Center
-  ) {
-    Icon(icon, contentDescription = contentDescription, tint = TextPrimary, modifier = Modifier.size(22.dp))
-  }
-}
-
-@Composable
-private fun RoundIconButton(icon: ImageVector, contentDescription: String, onClick: () -> Unit) {
-  Box(
-    modifier = Modifier
-      .size(52.dp)
-      .clip(CircleShape)
-      .background(BgInput)
-      .clickable(role = Role.Button, onClick = onClick),
-    contentAlignment = Alignment.Center
-  ) {
-    Icon(icon, contentDescription = contentDescription, tint = TextPrimary, modifier = Modifier.size(24.dp))
-  }
-}
-
-/** The mode's big button: at least 64 dp high, text wraps instead of being cut at 200% font. */
-@Composable
-private fun BigButton(
-  text: String,
-  onClick: () -> Unit,
-  primary: Boolean,
-  modifier: Modifier = Modifier,
-  icon: ImageVector? = null
-) {
-  Row(
-    modifier = modifier
-      .heightIn(min = BigTouch)
-      .clip(RoundedCornerShape(18.dp))
-      .background(if (primary) AccentGreen else BgInput)
-      .clickable(role = Role.Button, onClick = onClick)
-      .padding(horizontal = 16.dp, vertical = 10.dp),
-    verticalAlignment = Alignment.CenterVertically,
-    horizontalArrangement = Arrangement.Center
-  ) {
-    if (icon != null) {
-      Icon(icon, contentDescription = null, tint = if (primary) OnAccentDark else TextPrimary, modifier = Modifier.size(26.dp))
-      Spacer(Modifier.width(8.dp))
-    }
-    Text(
-      text = text,
-      fontFamily = InterFamily,
-      fontSize = 18.sp,
-      fontWeight = FontWeight.Bold,
-      color = if (primary) OnAccentDark else TextPrimary,
-      textAlign = TextAlign.Center,
-      maxLines = 3,
-      overflow = TextOverflow.Ellipsis
-    )
+    Text(text = text, style = MaterialTheme.typography.bodyLarge, color = TextPrimary, modifier = Modifier.weight(1f))
+    AppSwitch(checked = checked, onToggle = onToggle)
   }
 }

@@ -404,7 +404,7 @@ class PromoAndMultiStoreTest {
     val atKaufland = promos.filter { it.storeId == "kaufland" }
     // Adding to the list looks only through the chosen shop's offers.
     assertEquals("lidl-butter", KitchenEngine.attachPromoAndPackSize(list[0], atKaufland, catalog).attachedPromoId)
-    val total = KitchenEngine.estimateShoppingBasket(list, atKaufland, catalog, promos.groupBy { it.storeId }).estimatedTotalPln
+    val total = KitchenEngine.estimateShoppingBasket(list, StoreOffers(atKaufland), catalog, WeekOffers.of(promos)).estimatedTotalPln
     assertEquals(3 * 1.99 + 3.49, total, 0.001)
   }
 
