@@ -19,6 +19,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import pl.spizarnia.app.domain.CheckupItem
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.AppLanguage
@@ -48,6 +49,9 @@ fun PantryScreen(
       it.namePl.lowercase().contains(q) || it.nameUk.lowercase().contains(q)
     }
   }
+
+  // Days lying for the products the check-up wants to ask about; their row says so.
+  val dueDays = remember(state.checkupItems) { state.checkupItems.associate { it.item.id to it.daysLying } }
 
   val groupedByAisle = remember(visibleItems) {
     AisleCategory.entries
@@ -84,6 +88,13 @@ fun PantryScreen(
           style = MaterialTheme.typography.bodyMedium,
           color = TextSecondary
         )
+      }
+    }
+
+    // "Is anything finished?": only when something has lain long enough to ask about.
+    if (state.checkupItems.isNotEmpty() && q.isEmpty()) {
+      item(key = "pantry_checkup_banner") {
+        PantryCheckupBanner(items = state.checkupItems, lang = lang, onClick = vm::openCheckup)
       }
     }
 
@@ -171,6 +182,7 @@ fun PantryScreen(
               PantryRow(
                 item = item,
                 lang = lang,
+                daysLying = dueDays[item.id],
                 onOpen = { editingItem = item },
                 onDelete = { vm.deletePantryItemWithUndo(item) }
               )
@@ -183,6 +195,8 @@ fun PantryScreen(
       }
     }
   }
+
+  if (state.isCheckupOpen) PantryCheckupSheet(state = state, vm = vm)
 
   editingItem?.let { item ->
     QuantitySheet(
@@ -204,11 +218,46 @@ fun PantryScreen(
   }
 }
 
+/** "Check the pantry: maybe milk and eggs are finished". Opens the questions. */
+@Composable
+private fun PantryCheckupBanner(items: List<CheckupItem>, lang: AppLanguage, onClick: () -> Unit) {
+  val str = stringsFor(lang)
+  val shown = items.take(3).map { it.item.displayName(lang).substringBefore(" · ").trim() }
+  Row(
+    modifier = Modifier
+      .padding(bottom = 16.dp)
+      .fillMaxWidth()
+      .clip(AppShapes.Card)
+      .background(BgCard)
+      .clickable(role = Role.Button, onClick = onClick)
+      .padding(16.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(12.dp)
+  ) {
+    Box(
+      modifier = Modifier.size(44.dp).clip(AppShapes.Control).background(BgOnCard),
+      contentAlignment = Alignment.Center
+    ) {
+      Icon(SpizarniaIcons.Clock, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(22.dp))
+    }
+    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+      Text(text = str.checkupBannerTitle, style = MaterialTheme.typography.titleMedium, color = TextPrimary)
+      Text(
+        text = str.checkupBannerSubtitle(shown, items.size - shown.size),
+        style = MaterialTheme.typography.bodyMedium,
+        color = TextSecondary
+      )
+    }
+    Icon(SpizarniaIcons.ChevronRight, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(20.dp))
+  }
+}
+
 /** Picture · name · how much. Tapping it opens the sheet where the amount is changed. */
 @Composable
 private fun PantryRow(
   item: PantryItem,
   lang: AppLanguage,
+  daysLying: Int?,
   onOpen: () -> Unit,
   onDelete: () -> Unit
 ) {
@@ -225,15 +274,23 @@ private fun PantryRow(
       verticalAlignment = Alignment.CenterVertically
     ) {
       ProductThumb(item = item, size = Dims.ProductPhoto)
-      Text(
-        text = shortName,
-        style = MaterialTheme.typography.bodyLarge,
-        fontWeight = FontWeight.Medium,
-        color = TextPrimary,
-        maxLines = 2,
-        overflow = TextOverflow.Ellipsis,
-        modifier = Modifier.weight(1f)
-      )
+      Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Text(
+          text = shortName,
+          style = MaterialTheme.typography.bodyLarge,
+          fontWeight = FontWeight.Medium,
+          color = TextPrimary,
+          maxLines = 2,
+          overflow = TextOverflow.Ellipsis
+        )
+        if (daysLying != null) {
+          Text(
+            text = stringsFor(lang).checkupLyingShort(daysLying),
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextSecondary
+          )
+        }
+      }
       Text(
         text = KitchenEngine.formatQty(item.quantity, item.unit, lang),
         style = MaterialTheme.typography.bodyLarge,

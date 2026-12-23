@@ -8,6 +8,7 @@ import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
+import pl.spizarnia.app.reminders.EXTRA_OPEN_CHECKUP
 import pl.spizarnia.app.timers.TimerNotifications
 import pl.spizarnia.app.timers.TimerRuntime
 import pl.spizarnia.app.ui.KitchenViewModel
@@ -57,6 +58,10 @@ class MainActivity : ComponentActivity() {
   }
 
   private fun handleLaunchIntent(intent: Intent?) {
+    if (intent?.getBooleanExtra(EXTRA_OPEN_CHECKUP, false) == true) {
+      vm.handleLaunchRequest(KitchenViewModel.LaunchRequest.PantryCheckup)
+      return
+    }
     when (intent?.getStringExtra(TimerNotifications.EXTRA_OPEN)) {
       TimerNotifications.OPEN_COOKING -> {
         val step = intent.getIntExtra(TimerNotifications.EXTRA_STEP_INDEX, -1)

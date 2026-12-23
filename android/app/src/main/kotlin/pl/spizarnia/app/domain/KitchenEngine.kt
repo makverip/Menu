@@ -1026,18 +1026,42 @@ object KitchenEngine {
       (sameId || sameName) && areUnitsCompatible(existing.unit, incoming.unit)
     }
 
+    val now = System.currentTimeMillis()
     if (idx >= 0) {
       val existing = mutable[idx]
       val combinedBase = toBaseUnit(existing.quantity, existing.unit) + toBaseUnit(incoming.quantity, incoming.unit)
+      // Buying more of what is already there starts the lying-time clock over.
       mutable[idx] = existing.copy(
         quantity = fromBaseUnit(combinedBase, existing.unit),
-        updatedAt = System.currentTimeMillis()
-      )
+        updatedAt = now
+      ).restocked(now)
       return mutable
     }
 
-    mutable.add(incoming.copy(quantity = roundQty(incoming.quantity)))
+    // A product the app has never seen starts its clock now; a restored one keeps its own.
+    mutable.add(
+      incoming.copy(
+        quantity = roundQty(incoming.quantity),
+        stockedAt = if (incoming.stockedAt > 0L) incoming.stockedAt else now
+      )
+    )
     return mutable
+  }
+
+  /**
+   * [item] with a new quantity (manual edit, `+`/`−`, catalog counter). More than before counts as
+   * buying more, so the lying-time clock restarts; less (or the same) leaves it alone.
+   */
+  fun withQuantity(
+    item: PantryItem,
+    newQty: Double,
+    newUnit: UnitCode,
+    now: Long = System.currentTimeMillis()
+  ): PantryItem {
+    val grew = areUnitsCompatible(item.unit, newUnit) &&
+      toBaseUnit(newQty, newUnit) > toBaseUnit(item.quantity, item.unit) + 1e-6
+    val changed = item.copy(quantity = roundQty(newQty), unitCode = newUnit.id, updatedAt = now)
+    return if (grew) changed.restocked(now) else changed
   }
 
   fun attachPromoAndPackSize(

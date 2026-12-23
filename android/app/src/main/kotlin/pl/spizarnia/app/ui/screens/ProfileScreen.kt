@@ -1,7 +1,10 @@
 package pl.spizarnia.app.ui.screens
 
 import androidx.compose.ui.semantics.Role
+import android.Manifest
 import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.ui.platform.LocalUriHandler
 import android.content.Intent
 import androidx.compose.foundation.background
@@ -34,6 +37,7 @@ import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.data.CommunityClient
 import pl.spizarnia.app.domain.LeafletReadings
+import pl.spizarnia.app.reminders.PantryReminderScheduler
 import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
@@ -61,6 +65,11 @@ fun ProfileScreen(
   var showStoreSheet by remember { mutableStateOf(false) }
   var showLangSheet by remember { mutableStateOf(false) }
   var showNewRecipeSheet by remember { mutableStateOf(false) }
+
+  // Android 13+ asks for the notification permission only when the user turns the reminder on.
+  val askPushPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+    if (granted) vm.setRemindersPush(true) else vm.showNotice(str.toastPushDenied)
+  }
 
   if (subView != ProfileSubView.MAIN) {
     // The system "back" does what the arrow does: one level up, not out of the profile.
@@ -206,7 +215,66 @@ fun ProfileScreen(
         )
       }
 
-      // 3. Loyalty cards: prices that need one count only where the household has it
+      // 3. Questions about products that have lain long, and how many people the times are scaled for
+      ProfileGroup {
+        ProfileSwitchRow(
+          icon = SpizarniaIcons.Clock,
+          title = str.remindersRow,
+          hint = str.remindersHint,
+          checked = state.remindersInApp,
+          onToggle = { vm.setRemindersInApp(!state.remindersInApp) }
+        )
+        if (state.remindersInApp) {
+          if (PantryReminderScheduler.isSupported) {
+            HorizontalDivider(thickness = 1.dp, color = LineRegular)
+            ProfileSwitchRow(
+              icon = SpizarniaIcons.PhoneScreen,
+              title = str.pushRow,
+              hint = str.pushHint,
+              checked = state.remindersPush,
+              onToggle = {
+                when {
+                  state.remindersPush -> vm.setRemindersPush(false)
+                  PantryReminderScheduler.canPost(context) -> vm.setRemindersPush(true)
+                  else -> askPushPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+              }
+            )
+            if (state.remindersPush) {
+              HorizontalDivider(thickness = 1.dp, color = LineRegular)
+              ProfileStepperRow(
+                icon = SpizarniaIcons.Clock,
+                title = str.pushHourRow,
+                value = "${state.remindersHour}:00",
+                canDecrement = state.remindersHour > 8,
+                canIncrement = state.remindersHour < 21,
+                onChange = { vm.setRemindersHour(state.remindersHour + it) }
+              )
+            }
+          }
+          HorizontalDivider(thickness = 1.dp, color = LineRegular)
+          ProfileStepperRow(
+            icon = SpizarniaIcons.FamilyUsers,
+            title = str.householdRow,
+            hint = str.householdHint,
+            value = state.householdSize.toString(),
+            canDecrement = state.householdSize > 1,
+            canIncrement = state.householdSize < 5,
+            onChange = { vm.setHouseholdSize(state.householdSize + it) }
+          )
+          if (state.usageLog.isNotEmpty()) {
+            HorizontalDivider(thickness = 1.dp, color = LineRegular)
+            ProfileActionRow(
+              icon = SpizarniaIcons.Refresh,
+              title = str.resetLearningRow,
+              trailingValue = state.usageLog.size.toString(),
+              onClick = vm::resetLearning
+            )
+          }
+        }
+      }
+
+      // 4. Loyalty cards: prices that need one count only where the household has it
       AppCard(spacing = 4.dp) {
         Text(text = str.storeCardsRow, style = MaterialTheme.typography.titleMedium, color = TextPrimary)
         Text(text = str.storeCardsHint, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
@@ -233,7 +301,7 @@ fun ProfileScreen(
         }
       }
 
-      // 4. Library
+      // 5. Library
       val favCount = state.recipes.count { it.isFavorite }
       val myRecipeCount = state.recipes.count { it.isCustom }
       ProfileGroup {
@@ -275,7 +343,7 @@ fun ProfileScreen(
         )
       }
 
-      // 5. Data sources: the attribution required by the data licences (ODbL, CC BY-SA)
+      // 6. Data sources: the attribution required by the data licences (ODbL, CC BY-SA)
       AppCard(spacing = 8.dp) {
         Text(text = str.openDataLicensesRow, style = MaterialTheme.typography.titleMedium, color = TextPrimary)
         Text(text = str.openDataLicensesBody, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
@@ -417,6 +485,39 @@ private fun ProfileSwitchRow(
       Text(text = hint, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
     }
     AppSwitch(checked = checked, onToggle = onToggle)
+  }
+}
+
+/** A number to set with − and +. */
+@Composable
+private fun ProfileStepperRow(
+  icon: ImageVector,
+  title: String,
+  value: String,
+  canDecrement: Boolean,
+  canIncrement: Boolean,
+  onChange: (Int) -> Unit,
+  hint: String? = null
+) {
+  Row(
+    modifier = Modifier.fillMaxWidth().heightIn(min = 60.dp).padding(vertical = 8.dp),
+    horizontalArrangement = Arrangement.spacedBy(12.dp),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    Icon(imageVector = icon, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(22.dp))
+    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+      Text(text = title, style = MaterialTheme.typography.bodyLarge, color = TextPrimary)
+      if (hint != null) Text(text = hint, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+    }
+    ValueStepper(
+      value = value,
+      onDecrement = { onChange(-1) },
+      onIncrement = { onChange(1) },
+      decrementEnabled = canDecrement,
+      incrementEnabled = canIncrement,
+      decrementDesc = "$title −",
+      incrementDesc = "$title +"
+    )
   }
 }
 

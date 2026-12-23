@@ -20,6 +20,7 @@ import pl.spizarnia.app.model.PantryItem
 import pl.spizarnia.app.model.Recipe
 import pl.spizarnia.app.model.ShoppingItem
 import pl.spizarnia.app.model.StorePromo
+import pl.spizarnia.app.model.UsageObservation
 
 @Serializable
 data class CloudFamilyPayload(
@@ -46,7 +47,9 @@ data class CreatedFamily(val code: String, val rev: Long)
 /** The family's shared pantry and shopping list (the server's "main" document). */
 data class FamilyMainDoc(
   val pantry: List<PantryItem> = emptyList(),
-  val shoppingList: List<ShoppingItem> = emptyList()
+  val shoppingList: List<ShoppingItem> = emptyList(),
+  /** How fast this family uses products up; shared so every phone learns from every answer. */
+  val usage: List<UsageObservation> = emptyList()
 )
 
 /** What the server holds now. A null document did not change since the revisions the phone sent. */
@@ -169,7 +172,8 @@ class CloudSyncClient {
     val state = JsonObject(
       mapOf(
         "pantry" to json.encodeToJsonElement(ListSerializer(PantryItem.serializer()), doc.pantry),
-        "shoppingList" to json.encodeToJsonElement(ListSerializer(ShoppingItem.serializer()), doc.shoppingList)
+        "shoppingList" to json.encodeToJsonElement(ListSerializer(ShoppingItem.serializer()), doc.shoppingList),
+        "usage" to json.encodeToJsonElement(ListSerializer(UsageObservation.serializer()), doc.usage)
       )
     )
     return putDoc(baseUrl, familyCode, "main", state, baseRev) { decodeMain(it) }
@@ -231,7 +235,8 @@ class CloudSyncClient {
     val obj = state as? JsonObject ?: return FamilyMainDoc()
     return FamilyMainDoc(
       pantry = decodeList(obj["pantry"], PantryItem.serializer()),
-      shoppingList = decodeList(obj["shoppingList"], ShoppingItem.serializer())
+      shoppingList = decodeList(obj["shoppingList"], ShoppingItem.serializer()),
+      usage = decodeList(obj["usage"], UsageObservation.serializer())
     )
   }
 

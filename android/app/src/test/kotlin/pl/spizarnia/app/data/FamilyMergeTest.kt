@@ -84,8 +84,10 @@ class FamilyMergeTest {
   fun `an edit on only one side is taken as is`() {
     val base = listOf(pantry("milk", qty = 1.0))
     val remoteEdit = pantry("milk", qty = 0.4, at = 200L)
-    assertEquals(listOf(remoteEdit), FamilyMerge.mergePantry(base, base, listOf(remoteEdit)))
-    assertEquals(listOf(remoteEdit), FamilyMerge.mergePantry(base, listOf(remoteEdit), base))
+    // Old data without a stock time gets its last edit filled in; nothing else changes.
+    val expected = listOf(remoteEdit.copy(stockedAt = 200L))
+    assertEquals(expected, FamilyMerge.mergePantry(base, base, listOf(remoteEdit)))
+    assertEquals(expected, FamilyMerge.mergePantry(base, listOf(remoteEdit), base))
   }
 
   @Test
@@ -173,6 +175,38 @@ class FamilyMergeTest {
     assertEquals(listOf("custom-1", "custom-2"), merged.map { it.id })
     assertEquals("Zupa pomidorowa", merged[0].titlePl)
     assertEquals(25, merged[0].timeMinutes)
+  }
+
+  private fun clock(id: String, stocked: Long, remindAfter: Long = 0L, snoozes: Int = 0, qty: Double = 1.0, at: Long = 100L) =
+    pantry(id, qty = qty, at = at).copy(stockedAt = stocked, remindAfter = remindAfter, snoozeCount = snoozes)
+
+  @Test
+  fun `the reminder clock fields survive a merge`() {
+    val base = listOf(clock("milk", stocked = 50))
+    val local = listOf(clock("milk", stocked = 50, remindAfter = 900, snoozes = 1, at = 200))
+    val remote = listOf(clock("milk", stocked = 50, qty = 0.5, at = 150))
+    val merged = FamilyMerge.mergePantry(base, local, remote).single()
+    assertEquals(900L, merged.remindAfter)
+    assertEquals(1, merged.snoozeCount)
+    assertEquals(50L, merged.stockedAt)
+    assertEquals(0.5, merged.quantity, 1e-9)
+  }
+
+  @Test
+  fun `a restock on one phone cancels the still-have answer given on the other`() {
+    val base = listOf(clock("milk", stocked = 50))
+    val snoozedElsewhere = listOf(clock("milk", stocked = 50, remindAfter = 900, snoozes = 2, at = 200))
+    val restockedHere = listOf(clock("milk", stocked = 700, qty = 2.0, at = 700))
+    val merged = FamilyMerge.mergePantry(base, restockedHere, snoozedElsewhere).single()
+    assertEquals(700L, merged.stockedAt)
+    assertEquals(0L, merged.remindAfter)
+    assertEquals(0, merged.snoozeCount)
+  }
+
+  @Test
+  fun `items from before the reminder clock get their last edit as stock time`() {
+    val merged = FamilyMerge.mergePantry(emptyList(), listOf(pantry("old", at = 321)), emptyList()).single()
+    assertEquals(321L, merged.stockedAt)
   }
 
   @Test

@@ -91,6 +91,38 @@ interface AppStrings {
   val emptyPantryHint: String
   fun incrementQtyContentDesc(name: String): String
   fun toastPantryDeleted(name: String): String
+  fun toastCheckupFinished(name: String): String
+  fun toastCheckupWasted(name: String): String
+
+  // Pantry check-up ("is it finished?")
+  val checkupBannerTitle: String
+  fun checkupBannerSubtitle(names: List<String>, extra: Int): String
+  fun checkupProgress(number: Int, total: Int): String
+  val checkupQuestionFinished: String
+  val checkupQuestionFresh: String
+  fun checkupLyingLong(days: Int): String
+  fun checkupLyingShort(days: Int): String
+  val checkupYesFinished: String
+  val checkupStillHave: String
+  val checkupLittleLeft: String
+  val checkupWasted: String
+  val checkupAddToShopping: String
+  val checkupStillFresh: String
+  val checkupAlreadyEaten: String
+  val checkupLater: String
+  val checkupAllDoneToast: String
+  val remindersRow: String
+  val remindersHint: String
+  val householdRow: String
+  val householdHint: String
+  val resetLearningRow: String
+  val pushChannelName: String
+  val pushTitle: String
+  val pushRow: String
+  val pushHint: String
+  val pushHourRow: String
+  val toastPushDenied: String
+  val toastLearningReset: String
   val undoBtn: String
   val closeBtn: String
   val backBtn: String
@@ -548,6 +580,41 @@ object UkStrings : AppStrings {
   override val emptyPantryHint = "Додайте продукти через поле зверху або відскануйте чек чи штрихкод."
   override fun incrementQtyContentDesc(name: String) = "Додати кількість: $name"
   override fun toastPantryDeleted(name: String) = "Видалено: $name"
+  override fun toastCheckupFinished(name: String) = "$name закінчилось — прибрано з комори"
+  override fun toastCheckupWasted(name: String) = "$name викинуто — прибрано з комори"
+
+  override val checkupBannerTitle = "Перевірте комору"
+  override fun checkupBannerSubtitle(names: List<String>, extra: Int) =
+    "Можливо, закінчилось: " + names.joinToString(", ") + if (extra > 0) " і ще $extra" else ""
+  override fun checkupProgress(number: Int, total: Int) = "Питання $number з $total"
+  override val checkupQuestionFinished = "Чи закінчилось?"
+  override val checkupQuestionFresh = "Ще свіже?"
+  override fun checkupLyingLong(days: Int) = when {
+    days <= 0 -> "Додано сьогодні"
+    else -> "Лежить $days ${ukDays(days)}"
+  }
+  override fun checkupLyingShort(days: Int) = "лежить $days ${ukDays(days)}"
+  override val checkupYesFinished = "Так, закінчилось"
+  override val checkupStillHave = "Ще є"
+  override val checkupLittleLeft = "Лишилось трохи"
+  override val checkupWasted = "Викинули"
+  override val checkupAddToShopping = "Додати в покупки"
+  override val checkupStillFresh = "Ще свіже"
+  override val checkupAlreadyEaten = "Вже з'їли"
+  override val checkupLater = "Пізніше"
+  override val checkupAllDoneToast = "Комору перевірено"
+  override val remindersRow = "Нагадувати про продукти"
+  override val remindersHint = "Спитаємо, чи закінчився продукт, що довго лежить"
+  override val householdRow = "Людей у домі"
+  override val householdHint = "Щоб точніше рахувати, на скільки вистачає продуктів"
+  override val resetLearningRow = "Скинути навчання"
+  override val pushChannelName = "Нагадування про комору"
+  override val pushTitle = "Перевірте комору"
+  override val pushRow = "Сповіщення"
+  override val pushHint = "Раз на день, лише коли є що перевірити"
+  override val pushHourRow = "Година сповіщення"
+  override val toastPushDenied = "Сповіщення вимкнені в налаштуваннях телефону"
+  override val toastLearningReset = "Навчання скинуто"
   override val undoBtn = "Повернути"
   override val closeBtn = "Закрити"
   override val backBtn = "Назад"
@@ -1087,6 +1154,42 @@ object PlStrings : AppStrings {
   override val emptyPantryHint = "Dodaj produkty powyżej albo zeskanuj paragon lub kod kreskowy."
   override fun incrementQtyContentDesc(name: String) = "Zwiększ ilość: $name"
   override fun toastPantryDeleted(name: String) = "Usunięto: $name"
+  override fun toastCheckupFinished(name: String) = "$name się skończyło — usunięto ze spiżarni"
+  override fun toastCheckupWasted(name: String) = "$name wyrzucono — usunięto ze spiżarni"
+
+  override val checkupBannerTitle = "Sprawdź spiżarnię"
+  override fun checkupBannerSubtitle(names: List<String>, extra: Int) =
+    "Być może się skończyło: " + names.joinToString(", ") + if (extra > 0) " i jeszcze $extra" else ""
+  override fun checkupProgress(number: Int, total: Int) = "Pytanie $number z $total"
+  override val checkupQuestionFinished = "Czy się skończyło?"
+  override val checkupQuestionFresh = "Jeszcze świeże?"
+  override fun checkupLyingLong(days: Int) = when {
+    days <= 0 -> "Dodano dzisiaj"
+    days == 1 -> "Leży 1 dzień"
+    else -> "Leży $days dni"
+  }
+  override fun checkupLyingShort(days: Int) = if (days == 1) "leży 1 dzień" else "leży $days dni"
+  override val checkupYesFinished = "Tak, skończyło się"
+  override val checkupStillHave = "Jeszcze jest"
+  override val checkupLittleLeft = "Zostało trochę"
+  override val checkupWasted = "Wyrzucone"
+  override val checkupAddToShopping = "Dodaj do zakupów"
+  override val checkupStillFresh = "Jeszcze świeże"
+  override val checkupAlreadyEaten = "Już zjedzone"
+  override val checkupLater = "Później"
+  override val checkupAllDoneToast = "Spiżarnia sprawdzona"
+  override val remindersRow = "Przypominaj o produktach"
+  override val remindersHint = "Zapytamy, czy produkt, który długo leży, się skończył"
+  override val householdRow = "Osób w domu"
+  override val householdHint = "Aby dokładniej liczyć, na jak długo starcza produktów"
+  override val resetLearningRow = "Zresetuj naukę"
+  override val pushChannelName = "Przypomnienia o spiżarni"
+  override val pushTitle = "Sprawdź spiżarnię"
+  override val pushRow = "Powiadomienia"
+  override val pushHint = "Raz dziennie, tylko gdy jest co sprawdzić"
+  override val pushHourRow = "Godzina powiadomienia"
+  override val toastPushDenied = "Powiadomienia są wyłączone w ustawieniach telefonu"
+  override val toastLearningReset = "Nauka zresetowana"
   override val undoBtn = "Cofnij"
   override val closeBtn = "Zamknij"
   override val backBtn = "Wróć"
@@ -1556,4 +1659,16 @@ private fun productsUk(n: Int): String = when {
   n % 10 == 1 && n % 100 != 11 -> "$n продукт"
   n % 10 in 2..4 && n % 100 !in 12..14 -> "$n продукти"
   else -> "$n продуктів"
+}
+
+/** "1 день", "2 дні", "5 днів", "11 днів", "22 дні". */
+private fun ukDays(n: Int): String {
+  val mod100 = n % 100
+  val mod10 = n % 10
+  return when {
+    mod100 in 11..14 -> "днів"
+    mod10 == 1 -> "день"
+    mod10 in 2..4 -> "дні"
+    else -> "днів"
+  }
 }

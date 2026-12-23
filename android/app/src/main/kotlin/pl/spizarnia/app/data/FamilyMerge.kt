@@ -3,6 +3,8 @@ package pl.spizarnia.app.data
 import pl.spizarnia.app.model.PantryItem
 import pl.spizarnia.app.model.Recipe
 import pl.spizarnia.app.model.ShoppingItem
+import pl.spizarnia.app.model.UsageObservation
+import pl.spizarnia.app.domain.UsageStats
 
 /**
  * Three-way merge for the family's shared lists.
@@ -60,12 +62,35 @@ object FamilyMerge {
     a.size == b.size && a.associateBy(id) == b.associateBy(id)
 
   fun sameMain(a: FamilyMainDoc, b: FamilyMainDoc): Boolean =
-    sameItems(a.pantry, b.pantry) { it.id } && sameItems(a.shoppingList, b.shoppingList) { it.id }
+    sameItems(a.pantry, b.pantry) { it.id } &&
+      sameItems(a.shoppingList, b.shoppingList) { it.id } &&
+      sameItems(a.usage, b.usage) { it.id }
 
   fun sameRecipes(a: List<Recipe>, b: List<Recipe>): Boolean = sameItems(a, b) { it.id }
 
   fun mergePantry(base: List<PantryItem>, local: List<PantryItem>, remote: List<PantryItem>): List<PantryItem> =
-    mergeById(base, local, remote, { it.id }, ::mergePantryItem)
+    mergeById(base, local, remote, { it.id }, ::mergePantryItem).map { it.withKnownStockTime() }
+
+  /** Items from before the reminder clock existed carry no stock time; their last edit stands in for it. */
+  private fun PantryItem.withKnownStockTime(): PantryItem =
+    if (stockedAt > 0L) this else copy(stockedAt = updatedAt)
+
+  /**
+   * The reminder clock is one unit: when one phone restocked the product its clock (and the
+   * "still have" answers that belong to the old stock) wins; otherwise the later answer wins.
+   */
+  private fun reminderClockOwner(l: PantryItem, r: PantryItem): PantryItem = when {
+    l.stocked != r.stocked -> if (l.stocked > r.stocked) l else r
+    l.remindAfter != r.remindAfter -> if (l.remindAfter > r.remindAfter) l else r
+    else -> if (l.snoozeCount >= r.snoozeCount) l else r
+  }
+
+  /**
+   * The family's usage history: what either phone added is kept, what one side cleared stays
+   * cleared, and only the newest few answers per product remain.
+   */
+  fun mergeUsage(base: List<UsageObservation>, local: List<UsageObservation>, remote: List<UsageObservation>): List<UsageObservation> =
+    UsageStats.trimmed(mergeById(base, local, remote, { it.id }) { _, l, _ -> l })
 
   fun mergeShopping(base: List<ShoppingItem>, local: List<ShoppingItem>, remote: List<ShoppingItem>): List<ShoppingItem> =
     mergeById(base, local, remote, { it.id }, ::mergeShoppingItem)
@@ -86,6 +111,7 @@ object FamilyMerge {
       else -> p.of { it.quantity to it.unitCode }
     }
     val (ingredientId, namePl, nameUk) = p.of { Triple(it.ingredientId, it.namePl, it.nameUk) }
+    val clock = reminderClockOwner(l, r)
     return PantryItem(
       id = l.id,
       ingredientId = ingredientId,
@@ -95,7 +121,10 @@ object FamilyMerge {
       unitCode = unitCode,
       aisleId = p.of { it.aisleId },
       updatedAt = maxOf(l.updatedAt, r.updatedAt),
-      imageUrl = p.of { it.imageUrl }
+      imageUrl = p.of { it.imageUrl },
+      stockedAt = clock.stocked,
+      remindAfter = clock.remindAfter,
+      snoozeCount = clock.snoozeCount
     )
   }
 

@@ -371,4 +371,59 @@ class KitchenEngineTest {
     assertTrue(!KitchenEngine.isLowStock(loaf, SeedCatalog.ingredients))
     assertTrue(KitchenEngine.isLowStock(crust, SeedCatalog.ingredients))
   }
+
+  private fun stockItem(qty: Double, unit: UnitCode = UnitCode.MILLILITER, stocked: Long = 1_000L) = PantryItem(
+    id = "p1",
+    ingredientId = "milk",
+    namePl = "Mleko",
+    nameUk = "Молоко",
+    quantity = qty,
+    unitCode = unit.id,
+    aisleId = AisleCategory.DAIRY_EGGS.id,
+    updatedAt = 1_000L,
+    stockedAt = stocked,
+    remindAfter = 9_000L,
+    snoozeCount = 2
+  )
+
+  @Test
+  fun `buying more of a pantry product restarts its lying-time clock`() {
+    val merged = KitchenEngine.mergeIntoPantry(
+      listOf(stockItem(500.0)),
+      stockItem(1000.0).copy(id = "p2", stockedAt = 0L)
+    ).single()
+    assertEquals(1500.0, merged.quantity, 1e-9)
+    assertTrue(merged.stockedAt > 1_000L)
+    assertEquals(0L, merged.remindAfter)
+    assertEquals(0, merged.snoozeCount)
+  }
+
+  @Test
+  fun `a brand new pantry product gets a stock time`() {
+    val added = KitchenEngine.mergeIntoPantry(emptyList(), stockItem(500.0).copy(stockedAt = 0L)).single()
+    assertTrue(added.stockedAt > 0L)
+  }
+
+  @Test
+  fun `using up part of a product keeps its clock and answers`() {
+    val used = KitchenEngine.withQuantity(stockItem(1000.0), 400.0, UnitCode.MILLILITER, now = 5_000L)
+    assertEquals(1_000L, used.stockedAt)
+    assertEquals(9_000L, used.remindAfter)
+    assertEquals(2, used.snoozeCount)
+    assertEquals(5_000L, used.updatedAt)
+  }
+
+  @Test
+  fun `raising the amount counts as restocking`() {
+    val more = KitchenEngine.withQuantity(stockItem(400.0), 1000.0, UnitCode.MILLILITER, now = 5_000L)
+    assertEquals(5_000L, more.stockedAt)
+    assertEquals(0L, more.remindAfter)
+    assertEquals(0, more.snoozeCount)
+  }
+
+  @Test
+  fun `changing the unit to an equal amount does not restock`() {
+    val same = KitchenEngine.withQuantity(stockItem(1000.0), 1.0, UnitCode.LITER, now = 5_000L)
+    assertEquals(1_000L, same.stockedAt)
+  }
 }

@@ -17,6 +17,7 @@ class StringsTest {
         when (type) {
           Int::class.javaPrimitiveType, Int::class.java -> 1
           String::class.java -> "x"
+          List::class.java -> listOf("x", "y")
           else -> error("StringsTest does not know how to stub AppStrings param type: $type")
         }
       }
