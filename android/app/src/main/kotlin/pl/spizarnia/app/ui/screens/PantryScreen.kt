@@ -69,6 +69,11 @@ fun PantryScreen(
     }
   }
 
+  // Days lying for the products the check-up wants to ask about; their row says so.
+  val dueDays = remember(state.checkupItems) {
+    state.checkupItems.associate { it.item.id to it.daysLying }
+  }
+
   val groupedByAisle = remember(visibleItems) {
     AisleCategory.entries
       .sortedBy { it.orderIndex }
@@ -102,6 +107,17 @@ fun PantryScreen(
           text = str.pantryCountSubtitle(state.pantry.size),
           style = MaterialTheme.typography.bodyMedium,
           color = TextSecondary
+        )
+      }
+    }
+
+    // "Is anything finished?" card: only when something has lain long enough to ask about
+    if (state.remindersInApp && state.checkupItems.isNotEmpty()) {
+      item(key = "pantry_checkup_banner") {
+        PantryCheckupBanner(
+          items = state.checkupItems,
+          lang = lang,
+          onClick = vm::openCheckup
         )
       }
     }
@@ -219,6 +235,7 @@ fun PantryScreen(
                 SwipeablePantryRow(
                   item = item,
                   lang = lang,
+                  daysLying = dueDays[item.id],
                   onEdit = { editingItem = item },
                   onIncrement = { vm.incrementPantryItem(item.id) },
                   onDecrement = { vm.decrementPantryItem(item.id) },
@@ -233,6 +250,10 @@ fun PantryScreen(
         }
       }
     }
+  }
+
+  if (state.isCheckupOpen) {
+    PantryCheckupSheet(state = state, vm = vm)
   }
 
   // Second-level sheet: Редагувати продукт (adding now happens in the full-screen catalog)
@@ -262,6 +283,7 @@ fun PantryScreen(
 private fun SwipeablePantryRow(
   item: PantryItem,
   lang: AppLanguage,
+  daysLying: Int?,
   onEdit: () -> Unit,
   onIncrement: () -> Unit,
   onDecrement: () -> Unit,
@@ -382,14 +404,25 @@ private fun SwipeablePantryRow(
       ) {
         ProductThumb(item = item, size = 40.dp)
         Spacer(Modifier.width(12.dp))
-        Text(
-          text = item.displayName(lang),
-          style = MaterialTheme.typography.bodyLarge,
-          color = TextPrimary,
-          maxLines = 1,
-          overflow = TextOverflow.Ellipsis,
-          modifier = Modifier.weight(1f)
-        )
+        Column(modifier = Modifier.weight(1f)) {
+          Text(
+            text = item.displayName(lang),
+            style = MaterialTheme.typography.bodyLarge,
+            color = TextPrimary,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis
+          )
+          if (daysLying != null) {
+            Text(
+              text = str.checkupLyingShort(daysLying),
+              fontFamily = InterFamily,
+              fontSize = 12.sp,
+              fontWeight = FontWeight.Medium,
+              color = SoftGreenText,
+              maxLines = 1
+            )
+          }
+        }
       }
 
       PantryQtyStepper(
@@ -407,6 +440,62 @@ private fun SwipeablePantryRow(
         onLabelTap = onEdit
       )
     }
+  }
+}
+
+/** Tappable card at the top of the pantry: "Check the pantry — maybe milk and eggs are finished". */
+@Composable
+private fun PantryCheckupBanner(
+  items: List<pl.spizarnia.app.domain.CheckupItem>,
+  lang: AppLanguage,
+  onClick: () -> Unit
+) {
+  val str = stringsFor(lang)
+  val shown = items.take(3).map { it.item.displayName(lang) }
+  Row(
+    modifier = Modifier
+      .fillMaxWidth()
+      .clip(RoundedCornerShape(18.dp))
+      .background(BgCard)
+      .clickable(onClick = onClick)
+      .padding(14.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(12.dp)
+  ) {
+    Box(
+      modifier = Modifier
+        .size(44.dp)
+        .clip(RoundedCornerShape(14.dp))
+        .background(SoftGreenBg),
+      contentAlignment = Alignment.Center
+    ) {
+      Icon(
+        imageVector = SpizarniaIcons.Clock,
+        contentDescription = null,
+        tint = SoftGreenText,
+        modifier = Modifier.size(22.dp)
+      )
+    }
+    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+      Text(
+        text = str.checkupBannerTitle(),
+        style = MaterialTheme.typography.titleMedium,
+        color = TextPrimary
+      )
+      Text(
+        text = str.checkupBannerSubtitle(shown, items.size - shown.size),
+        style = MaterialTheme.typography.bodySmall,
+        color = TextSecondary,
+        maxLines = 2,
+        overflow = TextOverflow.Ellipsis
+      )
+    }
+    Icon(
+      imageVector = SpizarniaIcons.ChevronRight,
+      contentDescription = null,
+      tint = TextTertiary,
+      modifier = Modifier.size(18.dp)
+    )
   }
 }
 

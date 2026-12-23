@@ -44,14 +44,20 @@ import pl.spizarnia.app.data.RecipeSubmissionStore
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.data.SpizarniaDatabase
 import pl.spizarnia.app.ui.components.PhotoCredits
+import pl.spizarnia.app.domain.CheckupAnswer
+import pl.spizarnia.app.domain.CheckupItem
 import pl.spizarnia.app.domain.CustomRecipeBuilder
 import pl.spizarnia.app.domain.CustomRecipeDraft
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.domain.LearnedReceiptMapping
+import pl.spizarnia.app.domain.PantryCheckup
 import pl.spizarnia.app.domain.ParsedPolishReceipt
 import pl.spizarnia.app.domain.PolishReceiptParser
 import pl.spizarnia.app.domain.ProductSearchEngine
 import pl.spizarnia.app.domain.RecognizedReceiptLine
+import pl.spizarnia.app.domain.UsageStats
+import pl.spizarnia.app.reminders.DEFAULT_REMINDER_HOUR
+import pl.spizarnia.app.reminders.PantryReminderScheduler
 import pl.spizarnia.app.domain.RecipeSubmissionRules
 import pl.spizarnia.app.model.*
 import pl.spizarnia.app.scanner.LiteRtProduceClassifier
@@ -161,6 +167,10 @@ data class KitchenUiState(
   val almostCount: Int = 0,
   val allCount: Int = 0,
   val lowStockItems: List<PantryItem> = emptyList(),
+  /** Pantry products that have lain long enough to ask "is it finished?" about, most pressing first. */
+  val checkupItems: List<CheckupItem> = emptyList(),
+  /** How fast this household used products up (answers to "is it finished?"), shared in the family. */
+  val usageLog: List<UsageObservation> = emptyList(),
   val basketEstimate: ShoppingBasketEstimate = ShoppingBasketEstimate(0.0, 0.0),
   val sortedStorePromos: List<PromoWithUsage> = emptyList(),
   val storeBasketSummaries: List<StoreBasketSummary> = emptyList(),
@@ -195,6 +205,13 @@ data class KitchenUiState(
 
   // Settings & Sync
   val keepScreenOn: Boolean = true,
+  /** Show the "check the pantry" card and questions. */
+  val remindersInApp: Boolean = true,
+  val remindersPush: Boolean = false,
+  val remindersHour: Int = DEFAULT_REMINDER_HOUR,
+  /** People the household's usage times are scaled for (the table is written for two). */
+  val householdSize: Int = PantryCheckup.BASELINE_HOUSEHOLD,
+  val isCheckupOpen: Boolean = false,
   val familyCode: String = "",
   val isSyncingPromos: Boolean = false,
   val isSyncingFamily: Boolean = false,
@@ -328,6 +345,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   /** Serializes database writes so a slow persist can never overwrite a newer state. */
   private val persistMutex = Mutex()
+  private val catalogById = SeedCatalog.ingredients.associateBy { it.id }
 
   init {
     viewModelScope.launch(Dispatchers.Default) {
@@ -339,6 +357,12 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         val storeId = db.getSetting(SpizarniaDatabase.KEY_SELECTED_STORE, "lidl")
         val lang = AppLanguage.fromCode(db.getSetting(SpizarniaDatabase.KEY_LANGUAGE, "uk"))
         val keepAwake = db.getSetting(SpizarniaDatabase.KEY_KEEP_SCREEN_ON, "true") == "true"
+        val remindersInApp = db.getSetting(SpizarniaDatabase.KEY_REMINDERS_IN_APP, "true") == "true"
+        val remindersPush = db.getSetting(SpizarniaDatabase.KEY_REMINDERS_PUSH, "false") == "true"
+        val remindersHour = db.getSetting(SpizarniaDatabase.KEY_REMINDERS_HOUR, "")
+          .toIntOrNull()?.coerceIn(0, 23) ?: DEFAULT_REMINDER_HOUR
+        val householdSize = db.getSetting(SpizarniaDatabase.KEY_HOUSEHOLD_SIZE, "")
+          .toIntOrNull()?.coerceIn(1, 5) ?: PantryCheckup.BASELINE_HOUSEHOLD
         // Family codes are issued by the server. Older builds generated short codes
         // locally; the server no longer accepts those, so drop them (local-only mode).
         val storedCode = db.getSetting(SpizarniaDatabase.KEY_FAMILY_CODE, "")
@@ -356,6 +380,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
         val promos = db.loadPromos()
         val pantry = withoutLeafletPhotos(db.loadPantry())
+        val usageLog = db.loadUsage()
         val recipes = db.loadRecipes()
         val shopping = withoutForeignLeafletPhotos(db.loadShopping(), promos)
         val history = db.loadHistory()
@@ -372,17 +397,26 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
             isMultiStoreSplitEnabled = splitEnabled,
             splitAllowedStoreIds = splitStores,
             pantry = pantry,
+            usageLog = usageLog,
             recipes = recipes,
             promos = promos,
             shoppingList = shopping,
             history = history,
             keepScreenOn = keepAwake,
+            remindersInApp = remindersInApp,
+            remindersPush = remindersPush,
+            remindersHour = remindersHour,
+            householdSize = householdSize,
             familyCode = famCode,
             recipeSubmissions = submissions
           )
         )
       }
       _uiState.value = initial
+      // WorkManager keeps the schedule across restarts; this only repairs it (e.g. after a data clear).
+      if (initial.remindersPush) {
+        PantryReminderScheduler.apply(getApplication(), true, initial.remindersHour, replace = false)
+      }
 
       // Background live sync of genuine Polish gazetka discounts & TheMealDB dishes
       syncLivePromosAndRecipesSilently()
@@ -555,6 +589,11 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       }
 
       val lowStock = base.pantry.filter { KitchenEngine.isLowStock(it, SeedCatalog.ingredients) }
+      val checkups = if (base.remindersInApp) {
+        PantryCheckup.due(base.pantry, System.currentTimeMillis(), base.householdSize, catalogById, base.usageLog)
+      } else {
+        emptyList()
+      }
       val basketEst = KitchenEngine.estimateShoppingBasket(
         shopping = base.shoppingList,
         storePromos = storePromos,
@@ -610,6 +649,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         almostCount = almostCnt,
         allCount = allCnt,
         lowStockItems = lowStock,
+        checkupItems = checkups,
         basketEstimate = basketEst,
         sortedStorePromos = promosSorted,
         storeBasketSummaries = summaries,
@@ -647,6 +687,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         almostCount = computed.almostCount,
         allCount = computed.allCount,
         lowStockItems = computed.lowStockItems,
+        checkupItems = computed.checkupItems,
         basketEstimate = computed.basketEstimate,
         sortedStorePromos = computed.sortedStorePromos,
         storeBasketSummaries = computed.storeBasketSummaries,
@@ -1505,10 +1546,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         }
         CatalogTarget.PANTRY -> {
           val existing = s.findCatalogPantryMatch(variant)
-          val updated = catalogPantryItem(variant, existing).copy(
-            quantity = rounded,
-            unitCode = unit.id
-          )
+          val updated = KitchenEngine.withQuantity(catalogPantryItem(variant, existing), rounded, unit)
           s.copy(
             pantry = if (existing == null) s.pantry + updated
             else s.pantry.map { if (it.id == existing.id) updated else it }
@@ -1584,10 +1622,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       return if (existing == null) s.pantry else s.pantry.filterNot { it.id == existing.id }
     }
     val qty = KitchenEngine.roundQty(variant.packQty * packs)
-    val updated = catalogPantryItem(variant, existing).copy(
-      quantity = qty,
-      unitCode = variant.packUnit.id
-    )
+    val updated = KitchenEngine.withQuantity(catalogPantryItem(variant, existing), qty, variant.packUnit)
     return if (existing == null) s.pantry + updated
     else s.pantry.map { if (it.id == existing.id) updated else it }
   }
@@ -1600,7 +1635,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       nameUk = variant.nameUk.ifBlank { variant.namePl },
       quantity = variant.packQty,
       unitCode = variant.packUnit.id,
-      aisleId = variant.aisle.id
+      aisleId = variant.aisle.id,
+      stockedAt = System.currentTimeMillis()
     )
     return base.copy(
       ingredientId = variant.ingredientId ?: base.ingredientId,
@@ -1748,6 +1784,103 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         shoppingList = reboundShopping
       )
     }
+  }
+
+  fun setRemindersInApp(enabled: Boolean) {
+    updateState(
+      persistBlock = { db.setSetting(SpizarniaDatabase.KEY_REMINDERS_IN_APP, enabled.toString()) }
+    ) { it.copy(remindersInApp = enabled, isCheckupOpen = it.isCheckupOpen && enabled) }
+  }
+
+  /** Turns the daily pantry notification on or off (the permission is asked by the screen first). */
+  fun setRemindersPush(enabled: Boolean) {
+    val hour = _uiState.value.remindersHour
+    updateState(
+      persistBlock = { db.setSetting(SpizarniaDatabase.KEY_REMINDERS_PUSH, enabled.toString()) }
+    ) { it.copy(remindersPush = enabled) }
+    PantryReminderScheduler.apply(getApplication(), enabled, hour, replace = true)
+  }
+
+  fun setRemindersHour(hour: Int) {
+    val clean = hour.coerceIn(0, 23)
+    val on = _uiState.value.remindersPush
+    updateState(
+      persistBlock = { db.setSetting(SpizarniaDatabase.KEY_REMINDERS_HOUR, clean.toString()) }
+    ) { it.copy(remindersHour = clean) }
+    if (on) PantryReminderScheduler.apply(getApplication(), true, clean, replace = true)
+  }
+
+  fun setHouseholdSize(size: Int) {
+    val clean = size.coerceIn(1, 5)
+    updateState(
+      persistBlock = { db.setSetting(SpizarniaDatabase.KEY_HOUSEHOLD_SIZE, clean.toString()) }
+    ) { it.copy(householdSize = clean) }
+  }
+
+  // Pantry check-up: "is it finished?"
+  fun openCheckup() {
+    if (_uiState.value.checkupItems.isEmpty()) return
+    _uiState.value = _uiState.value.copy(isCheckupOpen = true)
+  }
+
+  fun closeCheckup(allDone: Boolean = false) {
+    val snap = _uiState.value
+    if (!snap.isCheckupOpen) return
+    _uiState.value = snap.copy(isCheckupOpen = false)
+    if (allDone) {
+      _snackbarEvents.tryEmit(SnackbarMessage(text = stringsFor(snap.language).checkupAllDoneToast))
+    }
+  }
+
+  /**
+   * Records the user's [answer] about one product. "Finished" and "thrown away" take it out of the
+   * pantry (with an undo toast); "finished" can also put it on the shopping list.
+   */
+  fun answerCheckup(itemId: String, answer: CheckupAnswer, addToShopping: Boolean = false) {
+    val snap = _uiState.value
+    val checkup = snap.checkupItems.firstOrNull { it.item.id == itemId } ?: return
+    if (snap.pantry.none { it.id == itemId }) return
+    val now = System.currentTimeMillis()
+    // A "finished" answer teaches the app how fast this household uses the product up.
+    val learned = if (answer == CheckupAnswer.FINISHED) {
+      UsageStats.observationFor(checkup, now, snap.householdSize, catalogById)
+    } else null
+    updateState(
+      syncCloud = true,
+      persistBlock = { s ->
+        db.replacePantry(s.pantry)
+        db.replaceUsage(s.usageLog)
+      }
+    ) { s ->
+      s.copy(
+        pantry = PantryCheckup.applyAnswer(s.pantry, checkup, answer, now, s.householdSize, catalogById, s.usageLog),
+        usageLog = if (learned == null) s.usageLog else UsageStats.trimmed(s.usageLog + learned)
+      )
+    }
+    if (answer == CheckupAnswer.FINISHED || answer == CheckupAnswer.WASTED) {
+      if (addToShopping && answer == CheckupAnswer.FINISHED) addLowStockItemToShopping(checkup.item)
+      val str = stringsFor(snap.language)
+      _snackbarEvents.tryEmit(
+        SnackbarMessage(
+          text = if (answer == CheckupAnswer.FINISHED) {
+            str.toastCheckupFinished(checkup.item.displayName(snap.language))
+          } else {
+            str.toastCheckupWasted(checkup.item.displayName(snap.language))
+          },
+          actionLabel = str.undoBtn,
+          onAction = { restorePantryItem(checkup.item) }
+        )
+      )
+    }
+  }
+
+  /** Forgets what was learned about this household; the table's starting values apply again. */
+  fun resetLearning() {
+    updateState(
+      syncCloud = true,
+      persistBlock = { s -> db.replaceUsage(s.usageLog) }
+    ) { it.copy(usageLog = emptyList()) }
+    emitToast(stringsFor(_uiState.value.language).toastLearningReset)
   }
 
   fun setKeepScreenOn(enabled: Boolean) {
@@ -2144,11 +2277,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     ) { s ->
       s.copy(
         pantry = s.pantry.map {
-          if (it.id == itemId) it.copy(
-            quantity = KitchenEngine.roundQty(newQty),
-            unitCode = newUnit.id,
-            updatedAt = System.currentTimeMillis()
-          ) else it
+          if (it.id == itemId) KitchenEngine.withQuantity(it, newQty, newUnit) else it
         }
       )
     }
@@ -2510,7 +2639,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   private fun Recipe.forFamily(): Recipe =
     copy(isFavorite = false, isCustom = true, sharedWithFamily = true, imageUrl = "")
 
-  private fun familyMainOf(s: KitchenUiState) = FamilyMainDoc(s.pantry, s.shoppingList)
+  private fun familyMainOf(s: KitchenUiState) = FamilyMainDoc(s.pantry, s.shoppingList, s.usageLog)
 
   /** Creates a new family on the server (which picks the code) and uploads this device's state. */
   fun createFamily() {
@@ -2569,7 +2698,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
                   familyCode = cleanCode,
                   isSyncingFamily = false,
                   pantry = main.pantry,
-                  shoppingList = main.shoppingList
+                  shoppingList = main.shoppingList,
+                  usageLog = main.usage
                 )
               }
             }
@@ -2592,6 +2722,10 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   /** Called by the UI while the app is on screen: fetches the family's changes now and every minute. */
   fun onAppForeground() {
+    // A new day may have made more products due for a question.
+    derivedTrigger.tryEmit(Unit)
+    // Being in the app answers any pantry push: the next one is not "ignored".
+    viewModelScope.launch(Dispatchers.IO) { db.setSetting(SpizarniaDatabase.KEY_PUSH_IGNORED, "0") }
     familyPollJob?.cancel()
     familyPollJob = viewModelScope.launch {
       uiState.first { it.isLoaded }
@@ -2655,7 +2789,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
           applyFamilyState(alsoSave = { familySync.saveMain(code, rev, doc) }) { s ->
             s.copy(
               pantry = FamilyMerge.mergePantry(baseDoc.pantry, s.pantry, doc.pantry),
-              shoppingList = FamilyMerge.mergeShopping(baseDoc.shoppingList, s.shoppingList, doc.shoppingList)
+              shoppingList = FamilyMerge.mergeShopping(baseDoc.shoppingList, s.shoppingList, doc.shoppingList),
+              usageLog = FamilyMerge.mergeUsage(baseDoc.usage, s.usageLog, doc.usage)
             )
           }
         }
@@ -2754,6 +2889,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         db.inTransaction {
           db.replacePantry(now.pantry)
           db.replaceShopping(now.shoppingList)
+          db.replaceUsage(now.usageLog)
           for ((id, recipe) in newCustom) if (oldCustom[id] != recipe) db.saveRecipe(recipe)
           for (id in oldCustom.keys - newCustom.keys) db.deleteRecipe(id)
           alsoSave()

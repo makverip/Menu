@@ -2,6 +2,7 @@ package pl.spizarnia.app.ui.screens
 
 import androidx.compose.ui.platform.LocalUriHandler
 import android.content.Intent
+import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -295,6 +296,173 @@ fun ProfileScreen(
       }
     }
 
+    // 2b. Pantry reminders: on/off and how many people the usage times are scaled for.
+    // Android 13+ asks for the notification permission only when the user turns the push on.
+    val pushContext = LocalContext.current
+    val askPushPermission = rememberLauncherForActivityResult(
+      androidx.activity.result.contract.ActivityResultContracts.RequestPermission()
+    ) { granted ->
+      if (granted) vm.setRemindersPush(true) else vm.showNotice(str.toastPushDenied)
+    }
+    fun togglePush(enable: Boolean) {
+      when {
+        !enable -> vm.setRemindersPush(false)
+        pl.spizarnia.app.reminders.PantryReminderScheduler.canPost(pushContext) -> vm.setRemindersPush(true)
+        else -> askPushPermission.launch(android.Manifest.permission.POST_NOTIFICATIONS)
+      }
+    }
+    Column(
+      modifier = Modifier
+        .fillMaxWidth()
+        .clip(RoundedCornerShape(22.dp))
+        .background(BgCard)
+        .padding(horizontal = 16.dp, vertical = 4.dp)
+    ) {
+      Row(
+        modifier = Modifier
+          .fillMaxWidth()
+          .heightIn(min = 60.dp)
+          .clickable { vm.setRemindersInApp(!state.remindersInApp) }
+          .padding(vertical = 10.dp),
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalAlignment = Alignment.CenterVertically
+      ) {
+        Icon(
+          imageVector = SpizarniaIcons.Clock,
+          contentDescription = null,
+          tint = TextSecondary,
+          modifier = Modifier.size(22.dp)
+        )
+        Column(modifier = Modifier.weight(1f)) {
+          Text(
+            text = str.remindersRow,
+            style = MaterialTheme.typography.bodyLarge,
+            color = TextPrimary
+          )
+          Text(
+            text = str.remindersHint,
+            fontFamily = InterFamily,
+            fontSize = 12.sp,
+            color = TextTertiary
+          )
+        }
+        SpizarniaCheckbox(
+          checked = state.remindersInApp,
+          onToggle = { vm.setRemindersInApp(!state.remindersInApp) },
+          size = 22.dp
+        )
+      }
+      if (state.remindersInApp) {
+        HorizontalDivider(thickness = 1.dp, color = LineSubtle)
+        Row(
+          modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 60.dp)
+            .clickable { togglePush(!state.remindersPush) }
+            .padding(vertical = 10.dp),
+          horizontalArrangement = Arrangement.spacedBy(12.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          Icon(
+            imageVector = SpizarniaIcons.PhoneScreen,
+            contentDescription = null,
+            tint = TextSecondary,
+            modifier = Modifier.size(22.dp)
+          )
+          Column(modifier = Modifier.weight(1f)) {
+            Text(
+              text = str.pushRow,
+              style = MaterialTheme.typography.bodyLarge,
+              color = TextPrimary
+            )
+            Text(
+              text = str.pushHint,
+              fontFamily = InterFamily,
+              fontSize = 12.sp,
+              color = TextTertiary
+            )
+          }
+          SpizarniaCheckbox(
+            checked = state.remindersPush,
+            onToggle = { togglePush(!state.remindersPush) },
+            size = 22.dp
+          )
+        }
+        if (state.remindersPush) {
+          HorizontalDivider(thickness = 1.dp, color = LineSubtle)
+          Row(
+            modifier = Modifier
+              .fillMaxWidth()
+              .heightIn(min = 60.dp)
+              .padding(vertical = 10.dp),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+          ) {
+            Icon(
+              imageVector = SpizarniaIcons.Clock,
+              contentDescription = null,
+              tint = TextSecondary,
+              modifier = Modifier.size(22.dp)
+            )
+            Text(
+              text = str.pushHourRow,
+              style = MaterialTheme.typography.bodyLarge,
+              color = TextPrimary,
+              modifier = Modifier.weight(1f)
+            )
+            StepperPill(
+              label = "%02d:00".format(state.remindersHour),
+              onMinus = if (state.remindersHour > 8) ({ vm.setRemindersHour(state.remindersHour - 1) }) else null,
+              onPlus = if (state.remindersHour < 21) ({ vm.setRemindersHour(state.remindersHour + 1) }) else null
+            )
+          }
+        }
+        HorizontalDivider(thickness = 1.dp, color = LineSubtle)
+        Row(
+          modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 60.dp)
+            .padding(vertical = 10.dp),
+          horizontalArrangement = Arrangement.spacedBy(12.dp),
+          verticalAlignment = Alignment.CenterVertically
+        ) {
+          Icon(
+            imageVector = SpizarniaIcons.FamilyUsers,
+            contentDescription = null,
+            tint = TextSecondary,
+            modifier = Modifier.size(22.dp)
+          )
+          Column(modifier = Modifier.weight(1f)) {
+            Text(
+              text = str.householdRow,
+              style = MaterialTheme.typography.bodyLarge,
+              color = TextPrimary
+            )
+            Text(
+              text = str.householdHint,
+              fontFamily = InterFamily,
+              fontSize = 12.sp,
+              color = TextTertiary
+            )
+          }
+          StepperPill(
+            label = state.householdSize.toString(),
+            onMinus = if (state.householdSize > 1) ({ vm.setHouseholdSize(state.householdSize - 1) }) else null,
+            onPlus = if (state.householdSize < 5) ({ vm.setHouseholdSize(state.householdSize + 1) }) else null
+          )
+        }
+        if (state.usageLog.isNotEmpty()) {
+          HorizontalDivider(thickness = 1.dp, color = LineSubtle)
+          ProfileActionRow(
+            icon = SpizarniaIcons.Refresh,
+            title = str.resetLearningRow,
+            trailingValue = state.usageLog.size.toString(),
+            onClick = vm::resetLearning
+          )
+        }
+      }
+    }
+
     // 3. Library Group: Улюблені страви · Історія приготування · Додати власний рецепт
     val favCount = state.recipes.count { it.isFavorite }
     Column(
@@ -496,6 +664,55 @@ private fun FamilyCodeButton(
         modifier = Modifier.size(18.dp),
         strokeWidth = 2.dp,
         color = OnAccentDark
+      )
+    }
+  }
+}
+
+@Composable
+private fun StepperPill(label: String, onMinus: (() -> Unit)?, onPlus: (() -> Unit)?) {
+  Row(
+    modifier = Modifier
+      .height(36.dp)
+      .clip(RoundedCornerShape(11.dp))
+      .background(BgInput),
+    verticalAlignment = Alignment.CenterVertically
+  ) {
+    Box(
+      modifier = Modifier
+        .fillMaxHeight()
+        .width(34.dp)
+        .clickable(enabled = onMinus != null) { onMinus?.invoke() },
+      contentAlignment = Alignment.Center
+    ) {
+      Icon(
+        imageVector = SpizarniaIcons.Minus,
+        contentDescription = null,
+        tint = if (onMinus != null) TextSecondary else TextTertiary.copy(alpha = 0.4f),
+        modifier = Modifier.size(15.dp)
+      )
+    }
+    Text(
+      text = label,
+      fontFamily = ManropeFamily,
+      fontSize = 14.sp,
+      fontWeight = FontWeight.Bold,
+      color = TextPrimary,
+      modifier = Modifier.widthIn(min = 22.dp),
+      textAlign = androidx.compose.ui.text.style.TextAlign.Center
+    )
+    Box(
+      modifier = Modifier
+        .fillMaxHeight()
+        .width(34.dp)
+        .clickable(enabled = onPlus != null) { onPlus?.invoke() },
+      contentAlignment = Alignment.Center
+    ) {
+      Icon(
+        imageVector = SpizarniaIcons.Plus,
+        contentDescription = null,
+        tint = if (onPlus != null) AccentGreen else TextTertiary.copy(alpha = 0.4f),
+        modifier = Modifier.size(15.dp)
       )
     }
   }

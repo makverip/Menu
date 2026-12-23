@@ -197,13 +197,42 @@ data class PantryItem(
   val unitCode: String,
   val aisleId: String,
   val updatedAt: Long = System.currentTimeMillis(),
-  val imageUrl: String = ""
+  val imageUrl: String = "",
+  /**
+   * When the product was last stocked up (bought, scanned, added). Unlike [updatedAt] it is not
+   * touched by `−`, edits or cooking, so it says how long the product has really been lying there.
+   * 0 = unknown (old data); [stocked] then falls back to [updatedAt].
+   */
+  val stockedAt: Long = 0L,
+  /** Do not ask "is it finished?" about this product before this moment (the user said "still have"). */
+  val remindAfter: Long = 0L,
+  /** How many times in a row the user answered "still have"; spaces the next questions out. */
+  val snoozeCount: Int = 0
 ) {
   val unit: UnitCode get() = UnitCode.fromAny(unitCode)
   val aisle: AisleCategory get() = AisleCategory.fromId(aisleId)
+
+  /** The moment the stock-up clock starts from. */
+  val stocked: Long get() = if (stockedAt > 0L) stockedAt else updatedAt
+
+  /** The same product freshly bought: the lying-time clock and any "still have" answers start over. */
+  fun restocked(now: Long): PantryItem = copy(stockedAt = now, remindAfter = 0L, snoozeCount = 0)
+
   fun displayName(lang: AppLanguage): String =
     if (lang == AppLanguage.PL) namePl.ifBlank { nameUk } else nameUk.ifBlank { namePl }
 }
+
+/**
+ * One time this household used up a product: how many days one reference pack took, already
+ * scaled to a household of two. The family's own usage history; it never leaves the family.
+ */
+@Serializable
+data class UsageObservation(
+  val id: String,
+  val ingredientId: String,
+  val useDays: Double,
+  val at: Long
+)
 
 @Serializable
 data class RecipeIngredient(

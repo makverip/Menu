@@ -42,11 +42,15 @@ class SpizarniaDatabase(context: Context) :
         unit_code TEXT NOT NULL,
         aisle_id TEXT NOT NULL,
         updated_at INTEGER NOT NULL,
-        image_url TEXT NOT NULL DEFAULT ''
+        image_url TEXT NOT NULL DEFAULT '',
+        stocked_at INTEGER NOT NULL DEFAULT 0,
+        remind_after INTEGER NOT NULL DEFAULT 0,
+        snooze_count INTEGER NOT NULL DEFAULT 0
       )
       """.trimIndent()
     )
     db.execSQL("CREATE INDEX idx_pantry_ingredient ON pantry_items(ingredient_id)")
+    createUsageTable(db)
 
     db.execSQL(
       """
@@ -280,6 +284,12 @@ class SpizarniaDatabase(context: Context) :
       // Existing custom recipes stay on this phone until their owner shares them with the family.
       runCatching { db.execSQL("ALTER TABLE recipes ADD COLUMN shared_with_family INTEGER NOT NULL DEFAULT 0") }
     }
+    if (oldVersion < 9) {
+      // Pantry "how long has it been lying here" clock; known items start counting from their last edit.
+      for (sql in V9_COLUMNS) runCatching { db.execSQL(sql) }
+      runCatching { db.execSQL("UPDATE pantry_items SET stocked_at = updated_at WHERE stocked_at = 0") }
+      createUsageTable(db)
+    }
     // Built-in recipes may have been re-seeded above: re-apply the signed content pack on next sync.
     putSettingInternal(db, KEY_CONTENT_PACK_VERSION, "0")
     putSettingInternal(db, KEY_CONTENT_PACK_CHECKED_AT, "0")
@@ -325,7 +335,11 @@ class SpizarniaDatabase(context: Context) :
   fun loadPantry(): List<PantryItem> {
     val list = ArrayList<PantryItem>()
     readableDatabase.rawQuery(
-      "SELECT id, ingredient_id, name_pl, name_uk, quantity, unit_code, aisle_id, updated_at, image_url FROM pantry_items ORDER BY name_pl COLLATE NOCASE ASC",
+      """
+      SELECT id, ingredient_id, name_pl, name_uk, quantity, unit_code, aisle_id, updated_at, image_url,
+             stocked_at, remind_after, snooze_count
+      FROM pantry_items ORDER BY name_pl COLLATE NOCASE ASC
+      """.trimIndent(),
       null
     ).use { c ->
       while (c.moveToNext()) {
@@ -339,12 +353,59 @@ class SpizarniaDatabase(context: Context) :
             unitCode = c.getString(5),
             aisleId = c.getString(6),
             updatedAt = c.getLong(7),
-            imageUrl = c.getString(8).orEmpty()
+            imageUrl = c.getString(8).orEmpty(),
+            stockedAt = c.getLong(9),
+            remindAfter = c.getLong(10),
+            snoozeCount = c.getInt(11)
           )
         )
       }
     }
     return list
+  }
+
+  private fun createUsageTable(db: SQLiteDatabase) {
+    db.execSQL(
+      """
+      CREATE TABLE IF NOT EXISTS pantry_usage (
+        id TEXT PRIMARY KEY NOT NULL,
+        ingredient_id TEXT NOT NULL,
+        use_days REAL NOT NULL,
+        at INTEGER NOT NULL
+      )
+      """.trimIndent()
+    )
+  }
+
+  /** What this household learned about how fast it uses products up (see UsageStats). */
+  fun loadUsage(): List<UsageObservation> {
+    val list = ArrayList<UsageObservation>()
+    readableDatabase.rawQuery("SELECT id, ingredient_id, use_days, at FROM pantry_usage ORDER BY at ASC", null).use { c ->
+      while (c.moveToNext()) {
+        list.add(UsageObservation(c.getString(0), c.getString(1), c.getDouble(2), c.getLong(3)))
+      }
+    }
+    return list
+  }
+
+  fun replaceUsage(items: List<UsageObservation>) {
+    val db = writableDatabase
+    db.beginTransaction()
+    try {
+      db.delete("pantry_usage", null, null)
+      for (o in items) {
+        val cv = ContentValues().apply {
+          put("id", o.id)
+          put("ingredient_id", o.ingredientId)
+          put("use_days", o.useDays)
+          put("at", o.at)
+        }
+        db.insertWithOnConflict("pantry_usage", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+      }
+      db.setTransactionSuccessful()
+    } finally {
+      db.endTransaction()
+    }
   }
 
   /** Runs [block] in one transaction; the replace/save calls inside join it, so all land or none. */
@@ -376,6 +437,9 @@ class SpizarniaDatabase(context: Context) :
           put("aisle_id", item.aisleId)
           put("updated_at", item.updatedAt)
           put("image_url", item.imageUrl)
+          put("stocked_at", item.stockedAt)
+          put("remind_after", item.remindAfter)
+          put("snooze_count", item.snoozeCount)
         }
         db.insert("pantry_items", null, cv)
       }
@@ -1008,7 +1072,7 @@ class SpizarniaDatabase(context: Context) :
 
   companion object {
     private const val DB_NAME = "spizarnia.db"
-    private const val DB_VERSION = 8
+    private const val DB_VERSION = 9
 
     /** Added in v7; each runs on its own so a column that already exists cannot stop the rest. */
     private val V7_COLUMNS = listOf(
@@ -1026,11 +1090,25 @@ class SpizarniaDatabase(context: Context) :
       "ALTER TABLE pantry_items ADD COLUMN image_url TEXT NOT NULL DEFAULT ''"
     )
 
+    /** Added in v9: the pantry reminder clock. */
+    private val V9_COLUMNS = listOf(
+      "ALTER TABLE pantry_items ADD COLUMN stocked_at INTEGER NOT NULL DEFAULT 0",
+      "ALTER TABLE pantry_items ADD COLUMN remind_after INTEGER NOT NULL DEFAULT 0",
+      "ALTER TABLE pantry_items ADD COLUMN snooze_count INTEGER NOT NULL DEFAULT 0"
+    )
+
     const val KEY_SELECTED_STORE = "selected_store"
     const val KEY_LANGUAGE = "language"
     const val KEY_FAMILY_CODE = "family_code"
     const val KEY_API_BASE_URL = "api_base_url"
     const val KEY_KEEP_SCREEN_ON = "keep_screen_on"
+    const val KEY_REMINDERS_IN_APP = "reminders_in_app"
+    const val KEY_HOUSEHOLD_SIZE = "household_size"
+    const val KEY_REMINDERS_PUSH = "reminders_push"
+    const val KEY_REMINDERS_HOUR = "reminders_hour"
+    /** When the last pantry push was sent, and how many in a row went unanswered. */
+    const val KEY_PUSH_LAST_AT = "reminders_push_last_at"
+    const val KEY_PUSH_IGNORED = "reminders_push_ignored"
     const val KEY_ONBOARDING_DONE = "onboarding_done"
     const val KEY_LAST_PROMO_SYNC = "last_promo_sync"
     const val KEY_LAST_RECIPE_SYNC = "last_recipe_sync"

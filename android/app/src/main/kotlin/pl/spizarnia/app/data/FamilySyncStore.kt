@@ -5,6 +5,7 @@ import kotlinx.serialization.json.Json
 import pl.spizarnia.app.model.PantryItem
 import pl.spizarnia.app.model.Recipe
 import pl.spizarnia.app.model.ShoppingItem
+import pl.spizarnia.app.model.UsageObservation
 
 /**
  * Remembers, per family document, the server copy this phone last merged or saved and its
@@ -21,7 +22,8 @@ class FamilySyncStore(private val db: SpizarniaDatabase) {
     val code: String,
     val rev: Long,
     val pantry: List<PantryItem> = emptyList(),
-    val shoppingList: List<ShoppingItem> = emptyList()
+    val shoppingList: List<ShoppingItem> = emptyList(),
+    val usage: List<UsageObservation> = emptyList()
   )
 
   @Serializable
@@ -39,13 +41,13 @@ class FamilySyncStore(private val db: SpizarniaDatabase) {
   fun loadMain(code: String): Base<FamilyMainDoc>? {
     val stored = decode(KEY_MAIN) { json.decodeFromString(StoredMain.serializer(), it) } ?: return null
     if (stored.code != code) return null
-    return Base(stored.rev, FamilyMainDoc(stored.pantry, stored.shoppingList))
+    return Base(stored.rev, FamilyMainDoc(stored.pantry, stored.shoppingList, stored.usage))
   }
 
   fun saveMain(code: String, rev: Long, doc: FamilyMainDoc) {
     db.setSetting(
       KEY_MAIN,
-      json.encodeToString(StoredMain.serializer(), StoredMain(code, rev, doc.pantry, doc.shoppingList))
+      json.encodeToString(StoredMain.serializer(), StoredMain(code, rev, doc.pantry, doc.shoppingList, doc.usage))
     )
   }
 

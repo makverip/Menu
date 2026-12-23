@@ -1,5 +1,7 @@
 package pl.spizarnia.app.ui.screens
 
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.withTimeoutOrNull
 import android.app.Activity
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
@@ -35,9 +37,20 @@ import pl.spizarnia.app.ui.theme.*
 
 @Composable
 fun SpizarniaApp(
+  openCheckupRequested: Boolean = false,
+  onCheckupRequestHandled: () -> Unit = {},
   vm: KitchenViewModel = viewModel()
 ) {
   val state by vm.uiState.collectAsStateWithLifecycle()
+
+  // A pantry notification was tapped: show the check-up once the data is in.
+  LaunchedEffect(openCheckupRequested) {
+    if (openCheckupRequested) {
+      withTimeoutOrNull(3_000) { vm.uiState.first { it.isLoaded && it.checkupItems.isNotEmpty() } }
+      vm.openCheckup()
+      onCheckupRequestHandled()
+    }
+  }
 
   // While the app is on screen, fetch the family's changes now and once a minute.
   LifecycleStartEffect(vm) {
