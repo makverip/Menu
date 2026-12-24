@@ -101,7 +101,7 @@
         }
       ],
       "textPl": "Przekrój {i:cherry_tomatoes|pomidorki} na połówki, {i:cucumber|ogórka} pokrój w półplasterki i razem z {i:salad_mix|mixem sałat} rozłóż na talerzach.",
-      "textUk": "Розріжте {i:cherry_tomatoes|помідори чері} навпіл, {i:cucumber|огірок} наріжте півкружальцями й разом з міксом салатів ({i:salad_mix|мікс}) розкладіть по тарілках."
+      "textUk": "Розріжте {i:cherry_tomatoes|помідори чері} навпіл, {i:cucumber|огірок} наріжте півкружальцями й разом з {i:salad_mix|міксом салатів} розкладіть по тарілках."
     },
     {
       "id": "s2",

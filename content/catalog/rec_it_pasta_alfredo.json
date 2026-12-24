@@ -109,7 +109,7 @@
         "labelUk": "Макарони"
       },
       "textPl": "Ugotuj {i:pasta|makaron} al dente w wodzie z {i:salt|solą}, a przed odcedzeniem zachowaj pół szklanki wody z gotowania.",
-      "textUk": "Відваріть {i:pasta|пасту} до стану al dente у добре посоленій воді ({i:salt|сіль}), а перед зливанням збережіть півсклянки води від варіння.",
+      "textUk": "Відваріть {i:pasta|пасту} до стану al dente у воді з {i:salt|сіллю}, а перед зливанням збережіть півсклянки води від варіння.",
       "cuePl": "makaron jest al dente",
       "cueUk": "паста al dente"
     },
