@@ -157,8 +157,8 @@
         "labelPl": "Farsz",
         "labelUk": "Начинка"
       },
-      "textPl": "Dodaj suchy {i:rice|ryż}, starte {i:tomatoes|pomidory}, posiekane {i:herbs|zioła} i {i:salt|sól} i duś.",
-      "textUk": "Додайте сухий {i:rice|рис}, натерті {i:tomatoes|помідори}, посічену {i:herbs|зелень} і {i:salt|сіль} та тушкуйте.",
+      "textPl": "Dodaj suchy {i:rice|ryż}, większość startych {i:tomatoes|pomidorów}, posiekane {i:herbs|zioła} i {i:salt|sól} i duś.",
+      "textUk": "Додайте сухий {i:rice|рис}, більшу частину натертих {i:tomatoes|помідорів}, посічену {i:herbs|зелень} і {i:salt|сіль} та тушкуйте.",
       "cuePl": "ryż wchłonął część soku",
       "cueUk": "рис увібрав частину соку"
     },

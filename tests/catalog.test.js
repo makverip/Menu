@@ -42,6 +42,13 @@ test('built-in catalog asset: 635 unique recipes and a matching content hash', (
   assert.deepEqual(asset.recipes.map((r) => r.id), order, 'asset keeps the _index.json order');
 });
 
+test('built-in recipes have no warnings: every amount a step shows is whole or a named portion', () => {
+  const { files, order } = readCatalogDir();
+  const built = buildCatalog(files, order, () => true);
+  assert.deepEqual(built.errors, []);
+  assert.deepEqual(built.warnings, []);
+});
+
 test('a recipe with potatoes says to wash them', () => {
   const { recipes } = JSON.parse(readFileSync(join(ROOT, 'android', 'app', 'src', 'main', 'assets', 'recipes', 'catalog.json'), 'utf8'));
   const says = (steps, wash, potato) => steps.some((t) => t.toLowerCase().split(/(?<=\.)\s/).some((s) => wash.test(s) && potato.test(s)));

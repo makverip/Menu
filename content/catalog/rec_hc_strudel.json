@@ -161,8 +161,8 @@
           "part": 0.6
         }
       ],
-      "textPl": "Układaj płaty {i:filo_dough|ciasta filo} jeden na drugim, każdy smarując {i:butter|masłem}. Posyp bułką, rozłóż odsączone jabłka wzdłuż dłuższego boku, zwiń, podwijając końce, i ułóż szwem do dołu na blasze.",
-      "textUk": "Складайте листи {i:filo_dough|тіста філо} один на одний, кожен змащуючи {i:butter|маслом}. Посипте сухарями, викладіть відціджені яблука вздовж довгого краю, згорніть, підгортаючи кінці, і покладіть на деко швом донизу."
+      "textPl": "Układaj płaty {i:filo_dough|ciasta filo} jeden na drugim, każdy smarując częścią {i:butter|masła}. Posyp bułką, rozłóż odsączone jabłka wzdłuż dłuższego boku, zwiń, podwijając końce, i ułóż szwem do dołu na blasze.",
+      "textUk": "Складайте листи {i:filo_dough|тіста філо} один на одний, кожен змащуючи частиною {i:butter|масла}. Посипте сухарями, викладіть відціджені яблука вздовж довгого краю, згорніть, підгортаючи кінці, і покладіть на деко швом донизу."
     },
     {
       "id": "s4",

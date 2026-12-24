@@ -354,8 +354,8 @@
           "part": 0.5
         }
       ],
-      "textPl": "Posmaruj pirożki roztrzepanym {i:eggs|jajkiem}.",
-      "textUk": "Змастіть пиріжки збитим {i:eggs|яйцем}."
+      "textPl": "Posmaruj pirożki resztą roztrzepanych {i:eggs|jajek}.",
+      "textUk": "Змастіть пиріжки рештою збитих {i:eggs|яєць}."
     },
     {
       "id": "s11",

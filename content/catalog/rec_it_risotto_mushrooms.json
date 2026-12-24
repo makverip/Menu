@@ -100,8 +100,8 @@
         "labelPl": "Pieczarki",
         "labelUk": "Печериці"
       },
-      "textPl": "Podsmaż {i:mushrooms|pieczarki} na {i:butter|maśle} i przełóż na talerz.",
-      "textUk": "Обсмажте {i:mushrooms|печериці} на {i:butter|вершковому маслі} й відкладіть на тарілку.",
+      "textPl": "Podsmaż {i:mushrooms|pieczarki} na części {i:butter|masła} i przełóż na talerz.",
+      "textUk": "Обсмажте {i:mushrooms|печериці} на частині {i:butter|вершкового масла} й відкладіть на тарілку.",
       "cuePl": "pieczarki są złote",
       "cueUk": "печериці золотисті"
     },
@@ -169,8 +169,8 @@
           "key": "parmesan"
         }
       ],
-      "textPl": "Zdejmij z ognia, wmieszaj zimne {i:butter|masło}, starty {i:parmesan|parmezan} oraz usmażone pieczarki.",
-      "textUk": "Зніміть із вогню, енергійно вмішайте холодне {i:butter|вершкове масло}, {i:parmesan|пармезан} і підсмажені гриби."
+      "textPl": "Zdejmij z ognia, wmieszaj resztę zimnego {i:butter|masła}, starty {i:parmesan|parmezan} oraz usmażone pieczarki.",
+      "textUk": "Зніміть із вогню, енергійно вмішайте решту холодного {i:butter|вершкового масла}, {i:parmesan|пармезан} і підсмажені гриби."
     },
     {
       "id": "s6",

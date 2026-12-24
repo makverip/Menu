@@ -175,8 +175,8 @@
         "labelPl": "Jedna strona",
         "labelUk": "Один бік"
       },
-      "textPl": "Obsmaż hreczanyki na średnim ogniu na {i:oil|oleju}, każdą stronę na złoty kolor.",
-      "textUk": "Обсмажте гречаники на середньому вогні на {i:oil|олії}, кожен бік до рум'яної скоринки."
+      "textPl": "Obsmaż hreczanyki na średnim ogniu na reszcie {i:oil|oleju}, każdą stronę na złoty kolor.",
+      "textUk": "Обсмажте гречаники на середньому вогні на решті {i:oil|олії}, кожен бік до рум'яної скоринки."
     },
     {
       "id": "s6",

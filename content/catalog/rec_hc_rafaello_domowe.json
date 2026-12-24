@@ -79,8 +79,8 @@
           "part": 0.8
         }
       ],
-      "textPl": "Wymieszaj dokładnie w misce miękkie lub roztopione {i:butter|masło} z {i:condensed_milk|mlekiem skondensowanym}, a następnie wsyp {i:coconut_flakes|wiórki kokosowe} i połącz na gęstą masę.",
-      "textUk": "Ретельно змішайте в мисці м'яке або розтоплене {i:butter|вершкове масло} зі {i:condensed_milk|згущеним молоком}, потім всипте {i:coconut_flakes|кокосову стружку} і перемішайте до густої маси.",
+      "textPl": "Wymieszaj dokładnie w misce miękkie lub roztopione {i:butter|masło} z {i:condensed_milk|mlekiem skondensowanym}, a następnie wsyp większość {i:coconut_flakes|wiórków kokosowych} i połącz na gęstą masę.",
+      "textUk": "Ретельно змішайте в мисці м'яке або розтоплене {i:butter|вершкове масло} зі {i:condensed_milk|згущеним молоком}, потім всипте більшу частину {i:coconut_flakes|кокосової стружки} і перемішайте до густої маси.",
       "cuePl": "wszystkie wiórki są równomiernie zwilżone słodką masą",
       "cueUk": "уся стружка рівномірно просочена солодкою масою"
     },

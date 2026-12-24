@@ -106,8 +106,8 @@
         "labelPl": "Tortille",
         "labelUk": "Тортильї"
       },
-      "textPl": "Pokrój {i:tortilla|tortille} w trójkąty i podsmażaj partiami na {i:oil|oleju}, a potem odsącz na ręczniku papierowym.",
-      "textUk": "Наріжте {i:tortilla|тортильї} трикутниками й підсмажуйте порціями на {i:oil|олії}, а потім викладіть на паперовий рушник.",
+      "textPl": "Pokrój {i:tortilla|tortille} w trójkąty i podsmażaj partiami na większości {i:oil|oleju}, a potem odsącz na ręczniku papierowym.",
+      "textUk": "Наріжте {i:tortilla|тортильї} трикутниками й підсмажуйте порціями на більшій частині {i:oil|олії}, а потім викладіть на паперовий рушник.",
       "cuePl": "trójkąty są złote i chrupiące",
       "cueUk": "трикутники золотисті й хрусткі"
     },

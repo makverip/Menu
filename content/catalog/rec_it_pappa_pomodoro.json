@@ -106,8 +106,8 @@
         "labelPl": "Cebula",
         "labelUk": "Цибуля"
       },
-      "textPl": "Na {i:oil|oliwie} zeszklij posiekaną {i:onion|cebulę} i {i:garlic|czosnek}.",
-      "textUk": "На {i:oil|оливковій олії} спасеруйте посічені {i:onion|цибулю} й {i:garlic|часник}.",
+      "textPl": "Na większej części {i:oil|oliwy} zeszklij posiekaną {i:onion|cebulę} i {i:garlic|czosnek}.",
+      "textUk": "На більшій частині {i:oil|оливкової олії} спасеруйте посічені {i:onion|цибулю} й {i:garlic|часник}.",
       "cuePl": "cebula jest szklista",
       "cueUk": "цибуля прозора"
     },

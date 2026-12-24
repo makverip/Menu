@@ -178,8 +178,8 @@
           "part": 0.75
         }
       ],
-      "textPl": "Podawaj ze {i:sour_cream|śmietaną}.",
-      "textUk": "Подавайте зі {i:sour_cream|сметаною}."
+      "textPl": "Podawaj z pozostałą {i:sour_cream|śmietaną}.",
+      "textUk": "Подавайте з рештою {i:sour_cream|сметани}."
     }
   ]
 }

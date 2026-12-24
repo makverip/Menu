@@ -179,8 +179,8 @@
         "labelPl": "Wyrabianie ciasta",
         "labelUk": "Замішування тіста"
       },
-      "textPl": "Wlej ciepłe {i:milk|mleko}, przestudzone {i:butter|masło} i jedno {i:eggs|jajko}, po czym zagnieć miękkie, elastyczne ciasto.",
-      "textUk": "Влийте тепле {i:milk|молоко}, трохи охолоджене {i:butter|масло} та одне {i:eggs|яйце}, потім замісіть м'яке еластичне тісто.",
+      "textPl": "Wlej ciepłe {i:milk|mleko}, przestudzone {i:butter|masło} i pierwsze {i:eggs|jajko}, po czym zagnieć miękkie, elastyczne ciasto.",
+      "textUk": "Влийте тепле {i:milk|молоко}, трохи охолоджене {i:butter|масло} та перше {i:eggs|яйце}, потім замісіть м'яке еластичне тісто.",
       "cuePl": "ciasto jest gładkie i nie klei się do rąk",
       "cueUk": "тісто гладке й не липне до рук"
     },
@@ -316,8 +316,8 @@
           "part": 0.5
         }
       ],
-      "textPl": "Posmaruj pirożki roztrzepanym {i:eggs|jajkiem}.",
-      "textUk": "Змастіть пиріжки збитим {i:eggs|яйцем}."
+      "textPl": "Posmaruj pirożki drugim, roztrzepanym {i:eggs|jajkiem}.",
+      "textUk": "Змастіть пиріжки другим, збитим {i:eggs|яйцем}."
     },
     {
       "id": "s10",

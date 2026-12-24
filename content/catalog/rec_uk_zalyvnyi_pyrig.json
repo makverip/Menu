@@ -272,8 +272,8 @@
           "key": "baking_powder"
         }
       ],
-      "textPl": "Roztrzep w misce {i:eggs_dough|jajka} z {i:salt_dough|solą} i {i:sugar|cukrem}. Wlej {i:kefir|kefir} oraz roztopione {i:butter|masło}, wsyp {i:flour|mąkę} z {i:baking_powder|proszkiem do pieczenia} i wymieszaj trzepaczką na gładkie ciasto.",
-      "textUk": "Збийте в мисці {i:eggs_dough|яйця} із {i:salt_dough|сіллю} та {i:sugar|цукром}. Влийте {i:kefir|кефір} і розтоплене {i:butter|вершкове масло}, всипте {i:flour|борошно} з {i:baking_powder|розпушувачем} і розмішайте вінчиком до однорідного тіста.",
+      "textPl": "Roztrzep w misce {i:eggs_dough|jajka} z {i:salt_dough|solą} i {i:sugar|cukrem}. Wlej {i:kefir|kefir} oraz większość roztopionego {i:butter|masła}, wsyp {i:flour|mąkę} z {i:baking_powder|proszkiem do pieczenia} i wymieszaj trzepaczką na gładkie ciasto.",
+      "textUk": "Збийте в мисці {i:eggs_dough|яйця} із {i:salt_dough|сіллю} та {i:sugar|цукром}. Влийте {i:kefir|кефір} і більшу частину розтопленого {i:butter|вершкового масла}, всипте {i:flour|борошно} з {i:baking_powder|розпушувачем} і розмішайте вінчиком до однорідного тіста.",
       "cuePl": "ciasto ma gęstość śmietany i nie ma grudek",
       "cueUk": "тісто має густину сметани й без грудочок"
     },

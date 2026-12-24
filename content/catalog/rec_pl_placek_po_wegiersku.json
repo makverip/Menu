@@ -240,8 +240,8 @@
         "labelPl": "Placek",
         "labelUk": "Дерун"
       },
-      "textPl": "Na dobrze rozgrzanym {i:oil|oleju} rozsmaruj cienko duży placek i smaż z obu stron na chrupiąco. Usmaż tak 4 placki.",
-      "textUk": "На добре розігрітій {i:oil|олії} розподіліть тонким шаром великий дерун і смажте з обох боків до хрусткої скоринки. Так посмажте 4 деруни.",
+      "textPl": "Na reszcie dobrze rozgrzanego {i:oil|oleju} rozsmaruj cienko duży placek i smaż z obu stron na chrupiąco. Usmaż tak 4 placki.",
+      "textUk": "На решті добре розігрітої {i:oil|олії} розподіліть тонким шаром великий дерун і смажте з обох боків до хрусткої скоринки. Так посмажте 4 деруни.",
       "cuePl": "brzegi są ciemnozłote i chrupiące",
       "cueUk": "краї темно-золотисті й хрусткі"
     },

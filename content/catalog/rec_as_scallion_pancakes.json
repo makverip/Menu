@@ -127,8 +127,8 @@
           "key": "herbs"
         }
       ],
-      "textPl": "Posmaruj każdy placek {i:oil|olejem}, posyp {i:salt|solą} i posiekaną {i:herbs|dymką}.",
-      "textUk": "Змастіть кожен корж {i:oil|олією}, приправте {i:salt|сіллю} і посипте посіченою {i:herbs|зеленою цибулею}."
+      "textPl": "Posmaruj każdy placek częścią {i:oil|oleju}, posyp {i:salt|solą} i posiekaną {i:herbs|dymką}.",
+      "textUk": "Змастіть кожен корж частиною {i:oil|олії}, приправте {i:salt|сіллю} і посипте посіченою {i:herbs|зеленою цибулею}."
     },
     {
       "id": "s5",
@@ -155,8 +155,8 @@
         "labelPl": "Pierwsza strona",
         "labelUk": "Перший бік"
       },
-      "textPl": "Smaż placki na rozgrzanym {i:oil|oleju} z jednej strony.",
-      "textUk": "Смажте коржі на розігрітій {i:oil|олії} з одного боку."
+      "textPl": "Smaż placki na reszcie rozgrzanego {i:oil|oleju} z jednej strony.",
+      "textUk": "Смажте коржі на решті розігрітої {i:oil|олії} з одного боку."
     },
     {
       "id": "s7",

@@ -260,8 +260,8 @@
           "part": 0.1
         }
       ],
-      "textPl": "Rozwałkuj ciasto partiami na cienki placek (około 2 mm) na oprószonej {i:flour|mąką} stolnicy i wytnij szklanką kółka.",
-      "textUk": "Розкачайте тісто частинами в тонкий пласт (близько 2 мм) на присипаному {i:flour|борошном} столі й виріжте склянкою кружальця."
+      "textPl": "Rozwałkuj ciasto partiami na cienki placek (około 2 mm) na stolnicy oprószonej resztą {i:flour|mąki} i wytnij szklanką kółka.",
+      "textUk": "Розкачайте тісто частинами в тонкий пласт (близько 2 мм) на столі, присипаному рештою {i:flour|борошна}, й виріжте склянкою кружальця."
     },
     {
       "id": "s8",

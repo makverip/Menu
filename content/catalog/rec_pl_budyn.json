@@ -86,8 +86,8 @@
           "part": 0.2
         }
       ],
-      "textPl": "Rozmieszaj w szklance {i:potato_starch|mąkę ziemniaczaną} i {i:cocoa|kakao} z {q:100 ml} zimnego {i:milk|mleka} na gładką zawiesinę bez grudek.",
-      "textUk": "Розмішайте в склянці {i:potato_starch|крохмаль} і {i:cocoa|какао} з {q:100 ml} холодного {i:milk|молока} до гладкості, без грудочок."
+      "textPl": "Rozmieszaj w szklance {i:potato_starch|mąkę ziemniaczaną} i {i:cocoa|kakao} z częścią zimnego {i:milk|mleka} na gładką zawiesinę bez grudek.",
+      "textUk": "Розмішайте в склянці {i:potato_starch|крохмаль} і {i:cocoa|какао} з частиною холодного {i:milk|молока} до гладкості, без грудочок."
     },
     {
       "id": "s2",

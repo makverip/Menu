@@ -244,8 +244,8 @@
           "part": 0.1
         }
       ],
-      "textPl": "Rozwałkuj ciasto partiami na cienki placek na oprószonej {i:flour|mąką} stolnicy i wytnij szklanką kółka o średnicy około 8 cm.",
-      "textUk": "Розкачайте тісто частинами в тонкий пласт на присипаному {i:flour|борошном} столі й виріжте склянкою кружальця діаметром близько 8 см."
+      "textPl": "Rozwałkuj ciasto partiami na cienki placek na stolnicy oprószonej resztą {i:flour|mąki} i wytnij szklanką kółka o średnicy około 8 cm.",
+      "textUk": "Розкачайте тісто частинами в тонкий пласт на столі, присипаному рештою {i:flour|борошна}, й виріжте склянкою кружальця діаметром близько 8 см."
     },
     {
       "id": "s8",

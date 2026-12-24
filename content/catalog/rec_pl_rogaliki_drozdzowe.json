@@ -121,8 +121,8 @@
           "key": "salt"
         }
       ],
-      "textPl": "Z {i:flour|mąki}, {i:dry_yeast|drożdży}, ciepłego {i:milk|mleka}, {i:sugar|cukru}, {i:butter|masła}, {i:eggs|jajka} i {i:salt|soli} wyrób miękkie ciasto.",
-      "textUk": "З {i:flour|борошна}, {i:dry_yeast|дріжджів}, теплого {i:milk|молока}, {i:sugar|цукру}, {i:butter|масла}, {i:eggs|яйця} та {i:salt|солі} замісіть м'яке тісто."
+      "textPl": "Z {i:flour|mąki}, {i:dry_yeast|drożdży}, ciepłego {i:milk|mleka}, {i:sugar|cukru}, {i:butter|masła}, pierwszego {i:eggs|jajka} i {i:salt|soli} wyrób miękkie ciasto.",
+      "textUk": "З {i:flour|борошна}, {i:dry_yeast|дріжджів}, теплого {i:milk|молока}, {i:sugar|цукру}, {i:butter|масла}, першого {i:eggs|яйця} та {i:salt|солі} замісіть м'яке тісто."
     },
     {
       "id": "s2",
@@ -195,8 +195,8 @@
         "labelPl": "Rogaliki",
         "labelUk": "Рогалики"
       },
-      "textPl": "Posmaruj rozmąconym {i:eggs|jajkiem} i piecz na złoto. Po ostygnięciu posyp {i:powdered_sugar|cukrem pudrem}.",
-      "textUk": "Змастіть збитим {i:eggs|яйцем} і випікайте до золотистості. Остиглі посипте {i:powdered_sugar|цукровою пудрою}.",
+      "textPl": "Posmaruj drugim, rozmąconym {i:eggs|jajkiem} i piecz na złoto. Po ostygnięciu posyp {i:powdered_sugar|cukrem pudrem}.",
+      "textUk": "Змастіть другим, збитим {i:eggs|яйцем} і випікайте до золотистості. Остиглі посипте {i:powdered_sugar|цукровою пудрою}.",
       "cuePl": "rogaliki są złote",
       "cueUk": "рогалики золотисті"
     }

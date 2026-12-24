@@ -146,8 +146,8 @@
         "labelPl": "Naleśnik",
         "labelUk": "Млинець"
       },
-      "textPl": "Usmaż 8 cienkich naleśników na lekko natłuszczonej patelni, smarując ją {i:oil|olejem}.",
-      "textUk": "Посмажте 8 тонких млинців на ледь змащеній сковороді, змащуючи її {i:oil|олією}."
+      "textPl": "Usmaż 8 cienkich naleśników na lekko natłuszczonej patelni, smarując ją odrobiną {i:oil|oleju}.",
+      "textUk": "Посмажте 8 тонких млинців на ледь змащеній сковороді, змащуючи її трохи {i:oil|олією}."
     },
     {
       "id": "s3",
@@ -183,8 +183,8 @@
         "labelPl": "Farsz",
         "labelUk": "Начинка"
       },
-      "textPl": "Na {i:oil|oleju} zeszklij {i:onion|cebulę}, dodaj {i:minced_meat|mięso} i smaż, aż całkiem przestanie być różowe. Dopraw {i:marjoram|majerankiem}, {i:salt|solą} i {i:black_pepper|pieprzem} i przestudź.",
-      "textUk": "На {i:oil|олії} спасеруйте {i:onion|цибулю}, додайте {i:minced_meat|фарш} і смажте, доки повністю не зникне рожевий колір. Приправте {i:marjoram|майораном}, {i:salt|сіллю} та {i:black_pepper|перцем} і трохи остудіть."
+      "textPl": "Na części {i:oil|oleju} zeszklij {i:onion|cebulę}, dodaj {i:minced_meat|mięso} i smaż, aż całkiem przestanie być różowe. Dopraw {i:marjoram|majerankiem}, {i:salt|solą} i {i:black_pepper|pieprzem} i przestudź.",
+      "textUk": "На частині {i:oil|олії} спасеруйте {i:onion|цибулю}, додайте {i:minced_meat|фарш} і смажте, доки повністю не зникне рожевий колір. Приправте {i:marjoram|майораном}, {i:salt|сіллю} та {i:black_pepper|перцем} і трохи остудіть."
     },
     {
       "id": "s4",
@@ -212,8 +212,8 @@
           "key": "breadcrumbs"
         }
       ],
-      "textPl": "Obtocz krokiety w rozmąconych {i:eggs|jajkach} i {i:breadcrumbs|bułce tartej}.",
-      "textUk": "Обваляйте крокети у збитих {i:eggs|яйцях} та {i:breadcrumbs|сухарях}."
+      "textPl": "Obtocz krokiety w pozostałych rozmąconych {i:eggs|jajkach} i {i:breadcrumbs|bułce tartej}.",
+      "textUk": "Обваляйте крокети у решті збитих {i:eggs|яєць} та {i:breadcrumbs|сухарях}."
     },
     {
       "id": "s6",
@@ -234,8 +234,8 @@
         "labelPl": "Krokiety",
         "labelUk": "Крокети"
       },
-      "textPl": "Smaż na {i:oil|oleju} na średnim ogniu z obu stron na złoto, aż będą gorące w środku.",
-      "textUk": "Смажте на {i:oil|олії} на середньому вогні з обох боків до золотистості, доки не прогріються всередині.",
+      "textPl": "Smaż na reszcie {i:oil|oleju} na średnim ogniu z obu stron na złoto, aż będą gorące w środku.",
+      "textUk": "Смажте на решті {i:oil|олії} на середньому вогні з обох боків до золотистості, доки не прогріються всередині.",
       "cuePl": "panierka jest złota i chrupiąca",
       "cueUk": "паніровка золотиста й хрустка"
     }

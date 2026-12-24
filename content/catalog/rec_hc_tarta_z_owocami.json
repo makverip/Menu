@@ -116,8 +116,8 @@
           "key": "eggs"
         }
       ],
-      "textPl": "Posiekaj {i:flour|mąkę} z {i:butter|masłem} i {i:powdered_sugar|cukrem pudrem} na okruchy, dodaj {i:eggs|jajko} i szybko zagnieć ciasto.",
-      "textUk": "Порубайте {i:flour|борошно} з {i:butter|маслом} та {i:powdered_sugar|цукровою пудрою} в крихту, додайте {i:eggs|яйце} й швидко замісіть тісто."
+      "textPl": "Posiekaj {i:flour|mąkę} z {i:butter|masłem} i większą częścią {i:powdered_sugar|cukru pudru} na okruchy, dodaj {i:eggs|jajko} i szybko zagnieć ciasto.",
+      "textUk": "Порубайте {i:flour|борошно} з {i:butter|маслом} та більшою частиною {i:powdered_sugar|цукрової пудри} в крихту, додайте {i:eggs|яйце} й швидко замісіть тісто."
     },
     {
       "id": "s2",
