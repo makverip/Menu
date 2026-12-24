@@ -2160,7 +2160,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       attachedPromoId = promo?.id,
       assignedStoreId = promo?.storeId ?: base.assignedStoreId,
       isStoreLocked = if (promo != null) true else base.isStoreLocked,
-      imageUrl = variant.imageUrl.ifBlank { base.imageUrl }
+      imageUrl = OfferPictures.lasting(variant.imageUrl).ifBlank { base.imageUrl }
     )
   }
 
@@ -2196,7 +2196,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       nameUk = variant.nameUk.ifBlank { variant.namePl },
       aisleId = variant.aisle.id,
       updatedAt = System.currentTimeMillis(),
-      imageUrl = variant.imageUrl.ifBlank { base.imageUrl }
+      imageUrl = OfferPictures.lasting(variant.imageUrl).ifBlank { base.imageUrl }
     )
   }
 
@@ -3041,7 +3041,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         attachedPromoId = promo.id,
         assignedStoreId = promo.storeId,
         isStoreLocked = true,
-        imageUrl = promo.imageUrl
+        imageUrl = OfferPictures.lasting(promo.imageUrl)
       ),
       snap.promos.filter { it.storeId == promo.storeId },
       SeedCatalog.ingredients
@@ -3087,7 +3087,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       // (instead of switching the whole app over) is what lets a Biedronka and a Lidl deal coexist.
       assignedStoreId = promo.storeId,
       isStoreLocked = true,
-      imageUrl = promo.imageUrl
+      imageUrl = OfferPictures.lasting(promo.imageUrl)
     )
 
     updateState(

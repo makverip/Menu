@@ -11,6 +11,7 @@ import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.AppLanguage
 import pl.spizarnia.app.model.BoxReadingStatus
+import pl.spizarnia.app.model.OfferPictures
 import pl.spizarnia.app.model.PriceKind
 import pl.spizarnia.app.model.ShoppingItem
 import pl.spizarnia.app.model.StoreFeed
@@ -95,6 +96,15 @@ class ServerFeedTest {
     val promo = only("")
     assertEquals("", promo.imageUrl)
     assertTrue(CanonicalPhotoCatalog.photoUrlFor(promo.ingredientId).isNotBlank())
+  }
+
+  @Test
+  fun `a leaflet photo stays with its offer, a cut-out may be kept`() {
+    val fragment = "${LiveCatalogSync.BAKED_SERVER_URL}/api/promos?photo=l0123456789abcd"
+    val cutout = "${LiveCatalogSync.BAKED_SERVER_URL}/api/promos?photo=p0123456789abcd"
+    assertEquals("", OfferPictures.lasting(fragment))
+    assertEquals(cutout, OfferPictures.lasting(cutout))
+    assertEquals("asset://photos/milk.webp", OfferPictures.lasting("asset://photos/milk.webp"))
   }
 
   @Test

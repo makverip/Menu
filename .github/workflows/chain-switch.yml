@@ -1,6 +1,7 @@
 name: Chain switch
 
-# Takes a chain's offers or pictures off the air (or puts them back) without a deploy or an app update.
+# Takes a chain's offers off the air, or changes its pictures from fragments of the leaflet to cut-out
+# products, without a deploy or an app update. Phones follow within about ten minutes, at once when opened.
 # Everything else in the app (recipes, lists, pantry) is untouched.
 on:
   workflow_dispatch:
@@ -16,10 +17,10 @@ on:
         required: true
         options: [offers, photos]
       state:
-        description: 'On or off'
+        description: 'Offers: on or off. Photos: leaflet, cutout or off'
         type: choice
         required: true
-        options: ['off', 'on']
+        options: ['cutout', 'leaflet', 'off', 'on']
 
 permissions:
   contents: read

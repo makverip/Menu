@@ -41,6 +41,15 @@ test('a deal without any price promises only its percentage', () => {
   assert.deepEqual(prices({ percent: 40 }), [0, 0, 40]);
 });
 
+test('a percentage does not make up the price it was taken from', () => {
+  assert.deepEqual(prices({ price: 5, percent: 40 }), [5, 0, 40]);
+});
+
+test('two sizes at one price are two rows', () => {
+  const [small, big] = [250, 500].map((qty) => toPromo(offer({ price: 5, pack: { qty, unit: 'g' } })));
+  assert.notEqual(small.id, big.id);
+});
+
 test('an offer that cannot be trusted is refused', () => {
   assert.equal(offer({ price: 7, singlePrice: 6 }), null);
   assert.equal(offer({ price: 600 }), null);

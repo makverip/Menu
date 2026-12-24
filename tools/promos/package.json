@@ -9,6 +9,6 @@
     "tesseract.js": "^6.0.1"
   },
   "scripts": {
-    "test": "node --test biedronka.test.mjs cutout.test.mjs"
+    "test": "node --test biedronka.test.mjs cutout.test.mjs leaflet-photos.test.mjs"
   }
 }

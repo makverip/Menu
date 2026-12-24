@@ -82,42 +82,70 @@ test('a chain switched off is gone within a minute, on every server instance, an
   assert.equal(store(await get(), 'biedronka').status, 'ok');
 });
 
-test('pictures are off until switched on, and each chain has its own switch', async () => {
-  const { put, get } = setup();
-  await put({ photos: [{ id: PRODUCT, from: 'biedronka', webp: WEBP }] });
+const LEAFLET = 'l0123456789abcd';
+const photoAt = (id) => `https://menu-spizarnia.vercel.app/api/promos?photo=${id}`;
+
+test('an offer shows its leaflet photo, and the cut-out product as soon as the chain is switched', async () => {
+  const { put, get, newFeed } = setup();
+  await put({ photos: [{ id: PRODUCT, from: 'biedronka', webp: WEBP }, { id: LEAFLET, from: 'biedronka', webp: WEBP }] });
   await put({ products: [{ id: PRODUCT, name: 'Masło Ekstra Mleczna Dolina, 200 g', photo: 'ok', photoFrom: 'biedronka' }] });
-  await put(reading());
-  assert.equal((await get()).body.promos[0].imageUrl, '');
-  assert.equal((await get({ photo: PRODUCT })).statusCode, 404);
-
-  await put({ switches: { dino: { photos: true } } });
-  assert.equal((await get()).body.promos[0].imageUrl, '');
-
-  await put({ switches: { biedronka: { photos: true } } });
-  assert.equal((await get()).body.promos[0].imageUrl, `https://menu-spizarnia.vercel.app/api/promos?photo=${PRODUCT}`);
-  const photo = await get({ photo: PRODUCT });
+  await put(reading([offer({ leafletPhoto: LEAFLET })]));
+  const [row] = (await get()).body.promos;
+  assert.equal(row.imageUrl, photoAt(LEAFLET));
+  assert.ok(!('leafletPhoto' in row));
+  const photo = await get({ photo: LEAFLET });
   assert.equal(photo.statusCode, 200);
   assert.equal(photo.headers['Content-Type'], 'image/webp');
   assert.deepEqual(photo.body, Buffer.from(WEBP, 'base64'));
 
-  await put({ switches: { biedronka: { photos: false } } });
+  // Another chain's switch changes nothing here.
+  await put({ switches: { dino: { photos: 'cutout' } } });
+  assert.equal((await get()).body.promos[0].imageUrl, photoAt(LEAFLET));
+
+  await put({ switches: { biedronka: { photos: 'cutout' } } });
+  assert.equal((await get()).body.promos[0].imageUrl, photoAt(PRODUCT));
+  assert.equal((await get({ photo: LEAFLET })).statusCode, 404, 'the fragment is not served any more');
+  assert.equal((await get({ photo: LEAFLET }, newFeed())).statusCode, 404);
+  assert.equal((await get({ photo: PRODUCT })).statusCode, 200);
+
+  await put({ switches: { biedronka: { photos: 'off' } } });
   assert.equal((await get()).body.promos[0].imageUrl, '');
   assert.equal((await get({ photo: PRODUCT })).statusCode, 404);
   // The offers themselves do not depend on the pictures.
   assert.equal((await get()).body.promos.length, 1);
+
+  await put({ switches: { biedronka: { photos: 'leaflet' } } });
+  assert.equal((await get()).body.promos[0].imageUrl, photoAt(LEAFLET));
 });
 
-test('a picture belongs to the chain it was cut from, whoever sells the product', async () => {
+test('an offer without a leaflet photo shows the cut-out product, and without that nothing', async () => {
+  const { put, get } = setup();
+  await put(reading());
+  assert.equal((await get()).body.promos[0].imageUrl, '');
+  await put({ photos: [{ id: PRODUCT, from: 'biedronka', webp: WEBP }] });
+  await put({ products: [{ id: PRODUCT, name: 'Masło Ekstra Mleczna Dolina, 200 g', photo: 'ok', photoFrom: 'biedronka' }] });
+  await put(reading([offer({ leafletPhoto: '../../secret' })]));
+  assert.equal((await get()).body.promos[0].imageUrl, photoAt(PRODUCT));
+});
+
+test('a cut-out belongs to the chain it was cut from, whoever sells the product', async () => {
   const { put, get } = setup();
   await put({ photos: [{ id: PRODUCT, from: 'biedronka', webp: WEBP }] });
   await put({ products: [{ id: PRODUCT, name: 'Kawa Tchibo', photo: 'ok', photoFrom: 'biedronka' }] });
   await put(reading([offer({ storeId: 'dino' })], 'dino'));
-  await put({ switches: { dino: { photos: true } } });
-  assert.equal((await get()).body.promos[0].imageUrl, '');
-  await put({ switches: { biedronka: { photos: true } } });
   assert.ok((await get()).body.promos[0].imageUrl);
-  await put({ switches: { biedronka: { offers: false } } });
+  await put({ switches: { biedronka: { photos: 'off' } } });
+  assert.equal((await get()).body.promos[0].imageUrl, '');
+  await put({ switches: { biedronka: { photos: 'cutout', offers: false } } });
   assert.equal((await get()).body.promos[0].imageUrl, '', 'a chain off altogether has no pictures either');
+});
+
+test('the workflow learns which leaflet photos are there already', async () => {
+  const { put, get, feed } = setup();
+  assert.deepEqual(await feed.leafletPhotoIds(), []);
+  await put(reading([offer({ leafletPhoto: LEAFLET }), offer({ name: 'Kakao DecoMorreno, 150 g' })]));
+  assert.deepEqual(await feed.leafletPhotoIds(), [LEAFLET]);
+  assert.equal((await get({ leafletPhotos: '1' })).statusCode, 401);
 });
 
 test('ended offers go at midnight in Warsaw; a chain without any says so', async () => {
@@ -158,7 +186,7 @@ test('what cannot be vouched for is not stored', async () => {
   ]));
   assert.deepEqual((await get()).body.promos, []);
   for (const bad of [{}, { reading: { storeId: 'kaufland', offers: [] } }, { reading: { storeId: 'lidl' } }, { switches: { tesco: { offers: false } } },
-    { switches: { lidl: { offers: 'no' } } }, { switches: {} }, { products: 'all' }, { promos: [] }, { switches: { lidl: { offers: false } }, products: [] }]) {
+    { switches: { lidl: { offers: 'no' } } }, { switches: { lidl: { photos: true } } }, { switches: { lidl: { photos: 'on' } } }, { switches: {} }, { products: 'all' }, { promos: [] }, { switches: { lidl: { offers: false } }, products: [] }]) {
     assert.equal((await put(bad)).statusCode, 400, JSON.stringify(bad));
   }
   const saved = await put({ photos: [{ id: PRODUCT, from: 'lidl', webp: Buffer.alloc(300).toString('base64') }, { id: '../x', from: 'lidl', webp: WEBP }] });
@@ -195,9 +223,9 @@ test('a phone learns of a flipped switch from a short answer', async () => {
   const before = (await get({ status: '1' })).body;
   assert.deepEqual(Object.keys(before), ['switchesMark']);
   assert.equal((await get()).body.switchesMark, before.switchesMark);
-  await put({ switches: { lidl: { photos: true } } });
+  await put({ switches: { lidl: { photos: 'cutout' } } });
   const photosOn = (await get({ status: '1' })).body.switchesMark;
   assert.notEqual(photosOn, before.switchesMark);
-  await put({ switches: { lidl: { photos: false, offers: false } } });
+  await put({ switches: { lidl: { photos: 'leaflet', offers: false } } });
   assert.ok(![photosOn, before.switchesMark].includes((await get({ status: '1' })).body.switchesMark));
 });

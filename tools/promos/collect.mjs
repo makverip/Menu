@@ -1,13 +1,14 @@
 /**
  * Reads the current offers of every chain off the chain's own site and hands them to the server.
  *
- *   node tools/promos/collect.mjs [--only dino,lidl] [--out dist/promos] [--photos biedronka] [--max-photos 60]
+ *   node tools/promos/collect.mjs [--only dino,lidl] [--out dist/promos] [--cutout-minutes 35]
  *
  * PROMO_PUSH_URL and PROMO_ADMIN_TOKEN: where the offers go; without them everything stays in --out.
  *
  * A chain that cannot be read changes nothing on the server, so its last good offers stay until they end.
- * Pictures are cut out only for products the catalogue has none of, and only for chains whose pictures
- * are switched on at the server (--photos names chains for a local trial).
+ * Every offer gets its photo from the leaflet while its chain's pictures stand at "leaflet". After the
+ * offers are sent, the time left goes to cutting the products out of their pictures, so that they are
+ * ready the moment a chain is switched to "cutout" (--cutout-minutes 0 leaves that out: it is heavy work).
  */
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
@@ -15,7 +16,7 @@ import { parseArgs } from 'node:util';
 import { ProductCatalog, describe } from '../../lib/catalog/products.js';
 import { readAuchanOffers, tesseractTsv } from '../../lib/chains/auchan.js';
 import { readDinoOffers } from '../../lib/chains/dino.js';
-import { LEAFLET_PAGES, READ_CHAINS } from '../../lib/chains/feed.js';
+import { LEAFLET_PAGES, READ_CHAINS, readSwitches } from '../../lib/chains/feed.js';
 import { fetchBytes } from '../../lib/chains/http.js';
 import { readLidlOffers } from '../../lib/chains/lidl.js';
 import { groceriesOf, toPromos } from '../../lib/chains/to-promos.js';
@@ -37,7 +38,7 @@ async function readJson(path, otherwise) {
   }
 }
 
-/** Each reader: the caches it keeps between runs → its offers. */
+/** Each reader: the caches it keeps between runs → its offers, for Lidl with the pages' pictures. */
 const READERS = {
   async biedronka({ cache, now }) {
     const [{ createOcr }, { readBiedronkaOffers }] = await Promise.all([import('./ocr.mjs'), import('./biedronka.mjs')]);
@@ -49,7 +50,11 @@ const READERS = {
     }
   },
   dino: async ({ cache, now }) => (await readDinoOffers({ now, detailsCache: cache.dino ??= {}, log })).offers,
-  lidl: async ({ now }) => (await readLidlOffers({ now, log })).offers,
+  lidl: async ({ now, pagesOf }) => {
+    const { offers, leaflets } = await readLidlOffers({ now, log });
+    for (const leaflet of leaflets) pagesOf[leaflet.id] = leaflet.pages;
+    return offers;
+  },
   auchan: ({ cache, now }) => readAuchanOffers({ now, ended: cache.auchan ??= {}, ocrTsv: tesseractTsv, log }),
 };
 
@@ -67,6 +72,10 @@ class Server {
 
   async switches() {
     return (await this.#send(`${this.url}?switches=1`)).switches;
+  }
+
+  async leafletPhotos() {
+    return new Set((await this.#send(`${this.url}?leafletPhotos=1`)).ids);
   }
 
   async products() {
@@ -100,7 +109,8 @@ export function picturesWanted(offers, catalog, chains) {
 }
 
 /** Cuts out the pictures wanted, page by page. @returns {Promise<{id:string, from:string, webp:Buffer}[]>} */
-async function cutPictures(wanted, allOffers, catalog, max) {
+async function cutPictures(wanted, allOffers, catalog, minutes) {
+  const until = Date.now() + minutes * 60_000;
   const [{ createCutter, createSegmenter, loadPage }, { createMarkReader }] = await Promise.all([import('./cutout.mjs'), import('./chain-marks.mjs')]);
   // Most pictures of Dino come without a background: the network is only loaded for one that has it.
   let segmenter = null;
@@ -113,10 +123,13 @@ async function cutPictures(wanted, allOffers, catalog, max) {
   const marks = await createMarkReader({ cacheDir: join(CACHE_DIR, 'tessdata') });
   const photos = [];
   const refused = {};
-  const list = wanted.slice(0, max).sort((a, b) => a.picture.url.localeCompare(b.picture.url));
+  const list = [...wanted].sort((a, b) => a.picture.url.localeCompare(b.picture.url));
   let page = null;
+  let tried = 0;
   try {
     for (const offer of list) {
+      if (Date.now() > until) break;
+      tried += 1;
       let result;
       try {
         if (page?.url !== offer.picture.url) page = { url: offer.picture.url, bytes: await fetchBytes(offer.picture.url) };
@@ -140,8 +153,38 @@ async function cutPictures(wanted, allOffers, catalog, max) {
   } finally {
     await Promise.all([segmenter?.close(), marks.close()]);
   }
-  log(`pictures: ${photos.length} cut out of ${list.length} tried, ${wanted.length - list.length} left for the next run; refused: ${JSON.stringify(refused)}`);
+  log(`pictures: ${photos.length} cut out of ${tried} tried, ${list.length - tried} left for the next run; refused: ${JSON.stringify(refused)}`);
   return photos;
+}
+
+/**
+ * Names the leaflet photo of each offer in `offer.leafletPhoto`: those the server has already (`known`),
+ * and those made and sent now. An offer without one keeps ''.
+ */
+export async function addLeafletPhotos(offers, { known, isWanted, pagesOf, putPhotos, make }) {
+  const { leafletPhotoId, makeLeafletPhotos } = await import('./leaflet-photos.mjs');
+  const wanted = [];
+  for (const offer of offers) {
+    const id = leafletPhotoId(offer);
+    offer.leafletPhoto = known.has(id) ? id : '';
+    if (!offer.leafletPhoto && isWanted(offer)) wanted.push(offer);
+  }
+  let made = 0;
+  let waiting = [];
+  const send = async () => {
+    const batch = waiting;
+    waiting = [];
+    await putPhotos(batch.map(({ offer, webp }) => ({ id: leafletPhotoId(offer), from: offer.storeId, webp })));
+    for (const { offer } of batch) offer.leafletPhoto = leafletPhotoId(offer);
+    made += batch.length;
+  };
+  const onPhoto = async (offer, webp) => {
+    waiting.push({ offer, webp });
+    if (waiting.length >= PHOTOS_PER_PUSH) await send();
+  };
+  if (wanted.length) await (make ?? makeLeafletPhotos)(wanted, { onPhoto, pagesOf, cacheDir: join(CACHE_DIR, 'tessdata'), log });
+  await send();
+  log(`leaflet photos: ${made} made of ${wanted.length} wanted, ${offers.filter((o) => o.leafletPhoto).length} of ${offers.length} offers have one`);
 }
 
 const chunks = (list, size) => Array.from({ length: Math.ceil(list.length / size) }, (_, i) => list.slice(i * size, (i + 1) * size));
@@ -151,8 +194,7 @@ async function main() {
     options: {
       only: { type: 'string' },
       out: { type: 'string', default: 'dist/promos' },
-      photos: { type: 'string' },
-      'max-photos': { type: 'string', default: '60' },
+      'cutout-minutes': { type: 'string', default: '35' },
     },
   });
   const now = new Date();
@@ -169,15 +211,15 @@ async function main() {
   // Without the server's catalogue every product would look new and get a second card.
   const productsFile = join(args.out, 'products.json');
   const catalog = new ProductCatalog(server ? await server.products() : await readJson(productsFile, []));
-  const switches = server ? await server.switches() : {};
-  const photoChains = args.photos ? args.photos.split(',') : chains.filter((id) => switches[id]?.photos && switches[id].offers);
+  const switches = server ? await server.switches() : readSwitches(null);
+  const pagesOf = {};
 
   const readings = [];
   const failed = [];
   for (const storeId of chains) {
     const started = Date.now();
     try {
-      const all = await READERS[storeId]({ cache, now });
+      const all = await READERS[storeId]({ cache, now, pagesOf });
       const offers = groceriesOf(all).map((offer) => {
         const { product } = catalog.link(offer, now);
         return { ...offer, productId: product.id };
@@ -193,23 +235,35 @@ async function main() {
   for (const [key, page] of Object.entries(cache.biedronka ?? {})) if (page.seen < oldest) delete cache.biedronka[key];
   await writeFile(CACHE_FILE, JSON.stringify(cache));
 
-  const offers = readings.flatMap((r) => r.offers);
-  const wanted = picturesWanted(offers, catalog, photoChains);
-  const photos = wanted.length ? await cutPictures(wanted, offers, catalog, Number(args['max-photos'])) : [];
-
-  for (const reading of readings) await writeFile(join(args.out, `${reading.storeId}.json`), JSON.stringify(reading, null, 1));
-  if (server) {
-    // The pictures first: a product is only said to have one once it is there.
-    for (const part of chunks(photos, PHOTOS_PER_PUSH)) await server.put({ photos: part.map((p) => ({ ...p, webp: p.webp.toString('base64') })) });
+  await mkdir(join(args.out, 'photos'), { recursive: true });
+  /** Sends pictures, or keeps them where there is no server. */
+  const putPhotos = async (photos) => {
+    if (server) for (const part of chunks(photos, PHOTOS_PER_PUSH)) await server.put({ photos: part.map((p) => ({ ...p, webp: p.webp.toString('base64') })) });
+    else for (const p of photos) await writeFile(join(args.out, 'photos', `${p.id}.webp`), p.webp);
+  };
+  /** Sends the products changed since the last time, and the offers. */
+  const putOffers = async () => {
+    for (const reading of readings) await writeFile(join(args.out, `${reading.storeId}.json`), JSON.stringify(reading, null, 1));
+    if (!server) return writeFile(productsFile, JSON.stringify(catalog, null, 1));
     const changed = [...catalog.changed].map((id) => catalog.products.get(id));
+    catalog.changed.clear();
     for (const part of chunks(changed, 500)) await server.put({ products: part });
     for (const reading of readings) await server.put({ reading });
-    log(`sent: ${readings.map((r) => r.storeId).join(', ') || 'nothing'}; ${changed.length} products, ${photos.length} pictures`);
-  } else {
-    await writeFile(productsFile, JSON.stringify(catalog, null, 1));
-    await mkdir(join(args.out, 'photos'), { recursive: true });
-    for (const p of photos) await writeFile(join(args.out, 'photos', `${p.id}.webp`), p.webp);
-    log(`kept in ${args.out}: no PROMO_PUSH_URL`);
+    return log(`sent: ${readings.map((r) => r.storeId).join(', ') || 'nothing'}; ${changed.length} products`);
+  };
+
+  const offers = readings.flatMap((r) => r.offers);
+  const isShown = (offer, ...modes) => switches[offer.storeId].offers && modes.includes(switches[offer.storeId].photos);
+  // A picture is always sent before the offer or the product that names it.
+  await addLeafletPhotos(offers, { known: server ? await server.leafletPhotos() : new Set(), isWanted: (o) => isShown(o, 'leaflet'), pagesOf, putPhotos });
+  await putOffers();
+
+  const minutes = Number(args['cutout-minutes']);
+  const wanted = minutes > 0 ? picturesWanted(offers, catalog, chains.filter((id) => switches[id].offers && switches[id].photos !== 'off')) : [];
+  if (wanted.length) {
+    const cutouts = await cutPictures(wanted, offers, catalog, minutes);
+    await putPhotos(cutouts);
+    await putOffers();
   }
   // A red run is how the owner learns that a chain has changed its site.
   if (failed.length) process.exitCode = 1;

@@ -70,7 +70,7 @@ jobs:
           path: .cache
           key: chain-leaflets-${{ github.run_id }}
 
-      # What was read, as facts: no picture of a leaflet leaves the run.
+      # What was read, as facts: the pictures go to the server only.
       - uses: actions/upload-artifact@v4
         if: always()
         with:

@@ -136,7 +136,8 @@ const PAGE = page(block('PILOS', 'Ser gouda', '300 g', '1 kg = 28,30'), regular(
 const flyer = (slug, extra = {}) =>
   JSON.stringify({
     success: true,
-    flyer: { name: 'Gazetka', title: slug, offerStartDate: '2026-12-21', offerEndDate: '2027-01-03', pdfUrl: `https://assets.example/${slug}.pdf`, ...extra },
+    flyer: { name: 'Gazetka', title: slug, offerStartDate: '2026-12-21', offerEndDate: '2027-01-03', pdfUrl: `https://assets.example/${slug}.pdf`,
+      pages: [{ number: 1, image: 'https://imgproxy.example/small.jpg', zoom: `https://imgproxy.example/${slug}-1.jpg` }], ...extra },
   });
 const related = (slug, extra = {}) => ({ slug, name: 'Gazetka', title: slug, endDate: '2027-01-03T23:59:59+01:00', ...extra });
 const link = (slug) => `<a href="/l/pl/gazetki/${slug}/ar/0">x</a>`;
@@ -175,6 +176,7 @@ test('leaflets of the list and the related ones, without alcohol and ended ones'
     url: 'https://www.lidl.pl/l/pl/gazetki/jedzenie/ar/0',
     from: '2026-12-21',
     to: '2027-01-03',
+    pages: ['https://imgproxy.example/jedzenie-1.jpg'],
     offers: 1,
   });
 });

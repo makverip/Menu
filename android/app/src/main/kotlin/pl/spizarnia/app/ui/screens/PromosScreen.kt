@@ -12,6 +12,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import pl.spizarnia.app.data.GroceryClassifier
@@ -20,6 +21,7 @@ import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.AppLanguage
+import pl.spizarnia.app.model.OfferPictures
 import pl.spizarnia.app.model.StoreFeedStatus
 import pl.spizarnia.app.model.StorePromo
 import pl.spizarnia.app.ui.KitchenUiState
@@ -287,12 +289,14 @@ private fun PromoSheet(
   ) {
     LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
       item(key = "promo_photo") {
+        // A piece of a leaflet brings its own ground, a package stands on a white one.
+        val isLeafletPhoto = OfferPictures.isLeafletPhoto(promo.imageUrl)
         Box(
           modifier = Modifier
             .fillMaxWidth()
-            .height(200.dp)
+            .height(if (isLeafletPhoto) 280.dp else 200.dp)
             .clip(AppShapes.Control)
-            .background(PureWhite)
+            .background(if (isLeafletPhoto) Color.Transparent else PureWhite)
         ) {
           ProductThumb(
             imageUrl = promo.imageUrl,
@@ -300,7 +304,7 @@ private fun PromoSheet(
             aisle = aisle,
             size = 112.dp,
             fillContainer = true,
-            modifier = Modifier.fillMaxSize().padding(8.dp)
+            modifier = Modifier.fillMaxSize().padding(if (isLeafletPhoto) 0.dp else 8.dp)
           )
         }
       }

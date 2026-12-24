@@ -438,6 +438,18 @@ enum class PriceKind {
   REGULAR
 }
 
+/** The pictures the server gives with the offers. */
+object OfferPictures {
+  /** A photo from a chain's leaflet; the others are cut-out packages from the server's own catalogue. */
+  fun isLeafletPhoto(url: String): Boolean = "/api/promos?photo=l" in url
+
+  /**
+   * The picture to keep with a product of the user's own, in the list or the pantry. A leaflet photo is
+   * shown with its offer only: it goes with the offer, and when its chain takes such photos off the air.
+   */
+  fun lasting(url: String): String = if (isLeafletPhoto(url)) "" else url
+}
+
 @Serializable
 data class StorePromo(
   val id: String,
@@ -451,7 +463,7 @@ data class StorePromo(
   val regularPrice: Double,
   val discountPercent: Int,
   val validLabel: String = "Gazetka tygodnia",
-  /** A picture of the bare package from our own server; blank when it has none. */
+  /** The offer's photo from our own server, see [OfferPictures]; blank when it has none. */
   val imageUrl: String = "",
   val mechanicType: PromoMechanicType = PromoMechanicType.SINGLE_DISCOUNT,
   /** Packs the basket must hold before the deal applies (2 for "przy zakupie 2 szt.", 4 for "2+2 gratis"). */

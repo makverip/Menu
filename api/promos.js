@@ -10,10 +10,12 @@ import { isAdmin } from './_lib/security.js';
  *   GET                       the offers of every chain, and how each chain stands (`stores`)
  *   GET ?store=lidl           one chain
  *   GET ?status=1             only `switchesMark`, by which a phone sees that a switch was flipped
- *   GET ?photo=<product id>   a product's own cut-out picture, while its chain's pictures are on
+ *   GET ?photo=<id>           a fragment of a leaflet or a cut-out product, while its chain's switch allows it
  *   GET ?products=1           the product catalogue, on from `&after=<id>` (token)
+ *   GET ?leafletPhotos=1      ids of the leaflet photos the current offers have (token)
  *   GET ?switches=1           the switches (token)
- *   PUT { switches: { lidl: { offers: false } } }   takes a chain's offers or pictures off (token)
+ *   PUT { switches: { lidl: { offers: false } } }   takes a chain's offers off (token)
+ *   PUT { switches: { lidl: { photos: 'cutout' } } }   'leaflet', 'cutout' or 'off' (token)
  *   PUT { reading | products | photos }             from the workflow (token)
  */
 
@@ -43,7 +45,7 @@ export function createPromosHandler(getFeed = defaultFeed) {
 
     // PROMO_ADMIN_TOKEN when set, else the moderation ADMIN_TOKEN both GitHub and Vercel already hold.
     const mayManage = () => isAdmin(req, process.env.PROMO_ADMIN_TOKEN) || isAdmin(req);
-    const isManaging = req.method === 'PUT' || req.query?.products === '1' || req.query?.switches === '1';
+    const isManaging = req.method === 'PUT' || ['products', 'switches', 'leafletPhotos'].some((what) => req.query?.[what] === '1');
     if (isManaging && !mayManage()) return res.status(401).json({ error: 'Unauthorized' });
 
     const feed = getFeed();
@@ -54,6 +56,7 @@ export function createPromosHandler(getFeed = defaultFeed) {
       if (req.method === 'PUT') return await save(feed, req.body || {}, res);
       if (req.query?.photo) return await sendPhoto(feed, String(req.query.photo), res);
       if (req.query?.products === '1') return res.status(200).json(await feed.products(String(req.query.after ?? '')));
+      if (req.query?.leafletPhotos === '1') return res.status(200).json({ ids: await feed.leafletPhotoIds() });
       if (req.query?.switches === '1') return res.status(200).json({ switches: await feed.switches() });
 
       if (req.query?.status === '1') return res.status(200).json({ switchesMark: switchesMark(await feed.switches()) });

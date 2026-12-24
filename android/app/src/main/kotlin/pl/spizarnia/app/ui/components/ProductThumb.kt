@@ -36,6 +36,7 @@ import kotlinx.coroutines.withContext
 import pl.spizarnia.app.data.CanonicalPhotoCatalog
 import pl.spizarnia.app.data.ProductVisuals
 import pl.spizarnia.app.model.AisleCategory
+import pl.spizarnia.app.model.OfferPictures
 import pl.spizarnia.app.model.PantryItem
 import pl.spizarnia.app.model.ShoppingItem
 import pl.spizarnia.app.ui.theme.BgInput
@@ -212,8 +213,11 @@ private fun NetworkPhotoStage(
   modifier: Modifier,
   size: Dp,
   fillContainer: Boolean,
+  photoAlignment: Alignment = Alignment.Center,
   onFailed: (() -> Unit)? = null
 ) {
+  // A fragment of a leaflet fills the tile and brings its own ground.
+  val isLeafletPhoto = OfferPictures.isLeafletPhoto(url)
   // Catalog photos are shot on white or shipped with a transparent background, so the tile keeps a
   // clean light surface instead of the dark card colour.
   val corner = RoundedCornerShape(if (fillContainer) 14.dp else size * 0.28f)
@@ -230,7 +234,9 @@ private fun NetworkPhotoStage(
       url = url,
       contentDescription = null,
       contentScale = ContentScale.Fit,
+      alignment = photoAlignment,
       backgroundColor = PureWhite,
+      isGroundMatched = isLeafletPhoto,
       placeholderIconSize = 0.dp,
       onFailed = onFailed,
       fallbackPlaceholder = {
@@ -243,7 +249,7 @@ private fun NetworkPhotoStage(
       },
       modifier = Modifier
         .fillMaxSize()
-        .padding(size * 0.08f)
+        .padding(if (isLeafletPhoto) 0.dp else size * 0.08f)
     )
   }
 }
@@ -261,7 +267,9 @@ fun ProductThumb(
   aisle: AisleCategory,
   modifier: Modifier = Modifier,
   size: Dp = 40.dp,
-  fillContainer: Boolean = false
+  fillContainer: Boolean = false,
+  /** Where in a wider tile the photo stands. */
+  photoAlignment: Alignment = Alignment.Center
 ) {
   var isBroken by remember(imageUrl) { mutableStateOf(false) }
   if (imageUrl.isBlank() || isBroken) {
@@ -280,6 +288,7 @@ fun ProductThumb(
     modifier = modifier,
     size = size,
     fillContainer = fillContainer,
+    photoAlignment = photoAlignment,
     onFailed = { isBroken = true }
   )
 }

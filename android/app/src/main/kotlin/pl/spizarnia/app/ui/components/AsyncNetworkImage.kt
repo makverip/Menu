@@ -18,8 +18,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
@@ -146,14 +148,27 @@ internal object ImageCacheManager {
   }
 }
 
+/** The middle colour of the picture's left and right edges, channel by channel. */
+private fun ImageBitmap.sideColor(): Color {
+  val sides = listOf(0, width - 1).flatMap { x ->
+    val column = toPixelMap(startX = x, startY = 0, width = 1, height = height)
+    (0 until height).map { column[0, it] }
+  }
+  fun middle(channel: (Color) -> Float): Float = sides.map(channel).sorted()[sides.size / 2]
+  return Color(middle { it.red }, middle { it.green }, middle { it.blue })
+}
+
 @Composable
 fun AsyncNetworkImage(
   url: String,
   contentDescription: String?,
   modifier: Modifier = Modifier,
   contentScale: ContentScale = ContentScale.Crop,
+  alignment: Alignment = Alignment.Center,
   placeholderIconSize: Dp = 28.dp,
-  backgroundColor: androidx.compose.ui.graphics.Color = BgPhotoSlot,
+  backgroundColor: Color = BgPhotoSlot,
+  /** Whether what the picture leaves free takes the colour of its sides, as for a piece cut from a page. */
+  isGroundMatched: Boolean = false,
   fallbackPlaceholder: (@Composable () -> Unit)? = null,
   onFailed: (() -> Unit)? = null
 ) {
@@ -173,8 +188,9 @@ fun AsyncNetworkImage(
     }
   }
 
+  val ground = remember(bitmap, isGroundMatched) { bitmap?.takeIf { isGroundMatched }?.sideColor() }
   Box(
-    modifier = modifier.background(backgroundColor),
+    modifier = modifier.background(ground ?: backgroundColor),
     contentAlignment = Alignment.Center
   ) {
     val currentBmp = bitmap
@@ -183,6 +199,7 @@ fun AsyncNetworkImage(
         bitmap = currentBmp,
         contentDescription = contentDescription,
         contentScale = contentScale,
+        alignment = alignment,
         modifier = Modifier.fillMaxSize()
       )
     } else if (fallbackPlaceholder != null) {
