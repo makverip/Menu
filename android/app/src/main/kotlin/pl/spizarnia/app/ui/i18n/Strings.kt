@@ -302,6 +302,12 @@ interface AppStrings {
   val receiptAddPhotoBtn: String
   val receiptNothingNew: String
   fun receiptNotOpened(count: Int): String
+  fun receiptPartsUnread(count: Int): String
+  fun receiptFilesLeftOut(count: Int): String
+  fun receiptPagesLeftOut(count: Int): String
+  val receiptClosed: String
+  val photoNotTaken: String
+  val barcodeShopScaleHint: String
   val receiptEditItemTitle: String
   val receiptLearnedHint: String
   fun receiptHiddenSummary(count: Int, kinds: String): String
@@ -825,6 +831,12 @@ object UkStrings : AppStrings {
   override val receiptAddPhotoBtn = "Ще фото"
   override val receiptNothingNew = "Нових товарів на цьому фото немає"
   override fun receiptNotOpened(count: Int) = if (count == 1) "Не вдалося відкрити файл" else "Не вдалося відкрити файли: $count"
+  override fun receiptPartsUnread(count: Int) = if (count == 1) "Одну частину чека не прочитано: список неповний" else "Не прочитано частин чека: $count. Список неповний"
+  override fun receiptFilesLeftOut(count: Int) = "Забагато файлів за раз, не прочитано: $count"
+  override fun receiptPagesLeftOut(count: Int) = "Документ задовгий, не прочитано сторінок: $count"
+  override val receiptClosed = "Чек закрито"
+  override val photoNotTaken = "Фото не вдалося. Спробуйте ще раз або виберіть із галереї"
+  override val barcodeShopScaleHint = "Це код з ваг магазину. Впишіть назву і вагу з етикетки."
   override val receiptEditItemTitle = "Виправити товар"
   override val receiptLearnedHint = "Наступного разу розпізнаємо правильно."
   override fun receiptHiddenSummary(count: Int, kinds: String) = "Приховано $count поз.: $kinds"
@@ -1438,6 +1450,12 @@ object PlStrings : AppStrings {
   override val receiptAddPhotoBtn = "Dodaj zdjęcie"
   override val receiptNothingNew = "Na tym zdjęciu nie ma nowych produktów"
   override fun receiptNotOpened(count: Int) = if (count == 1) "Nie udało się otworzyć pliku" else "Nie udało się otworzyć plików: $count"
+  override fun receiptPartsUnread(count: Int) = if (count == 1) "Nie odczytano jednej części paragonu: lista jest niepełna" else "Nieodczytane części paragonu: $count. Lista jest niepełna"
+  override fun receiptFilesLeftOut(count: Int) = "Za dużo plików naraz, nieodczytane: $count"
+  override fun receiptPagesLeftOut(count: Int) = "Dokument jest za długi, nieodczytane strony: $count"
+  override val receiptClosed = "Paragon zamknięty"
+  override val photoNotTaken = "Zdjęcie się nie udało. Spróbuj ponownie albo wybierz z galerii"
+  override val barcodeShopScaleHint = "To kod z wagi w sklepie. Wpisz nazwę i wagę z etykiety."
   override val receiptEditItemTitle = "Popraw produkt"
   override val receiptLearnedHint = "Następnym razem rozpoznamy go poprawnie."
   override fun receiptHiddenSummary(count: Int, kinds: String) = "Ukryto $count poz.: $kinds"

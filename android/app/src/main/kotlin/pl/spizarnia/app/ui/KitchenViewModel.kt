@@ -53,6 +53,7 @@ import pl.spizarnia.app.data.RecipeSubmission
 import pl.spizarnia.app.data.RecipeSubmissionStore
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.data.SpizarniaDatabase
+import pl.spizarnia.app.domain.ScannedProduct
 import pl.spizarnia.app.ui.components.PhotoCredits
 import pl.spizarnia.app.domain.CheckupAnswer
 import pl.spizarnia.app.domain.CheckupItem
@@ -428,6 +429,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   val barcodeScanner = OfflineBarcodeScanner()
   private val receiptOcr = OfflineReceiptOcrEngine()
   private var receiptJob: Job? = null
+  private var barcodeJob: Job? = null
 
   /** The text of every picture on the receipt under review: a row on two of them is bought once. */
   private val receiptTexts = ArrayList<String>()
@@ -1100,6 +1102,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   fun openScanner(mode: ScannerMode) {
     receiptJob?.cancel()
+    barcodeJob?.cancel()
     _uiState.value = _uiState.value.copy(
       activeScannerMode = mode,
       isScannerBusy = false,
@@ -1114,6 +1117,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   fun closeScanner() {
     receiptJob?.cancel()
+    barcodeJob?.cancel()
     _uiState.value = _uiState.value.copy(
       activeScannerMode = null,
       isScannerBusy = false,
@@ -1128,6 +1132,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   fun switchScannerMode(mode: ScannerMode) {
     receiptJob?.cancel()
+    barcodeJob?.cancel()
     _uiState.value = _uiState.value.copy(
       activeScannerMode = mode,
       isScannerBusy = false,
@@ -1152,6 +1157,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   fun resetCurrentScanResult() {
     receiptJob?.cancel()
+    barcodeJob?.cancel()
     val s = _uiState.value
     _uiState.value = when (s.activeScannerMode) {
       ScannerMode.RECEIPT -> s.copy(parsedReceipt = null, isAddingToReceipt = false, isScannerBusy = false)
@@ -1161,69 +1167,110 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     }
   }
 
+  private fun offerReceiptBack(receipt: ParsedPolishReceipt) {
+    val str = stringsFor(_uiState.value.language)
+    _snackbarEvents.tryEmit(
+      SnackbarMessage(
+        text = str.receiptClosed,
+        actionLabel = str.undoBtn,
+        onAction = {
+          _uiState.update {
+            if (it.parsedReceipt != null || it.isScannerBusy) it
+            else it.copy(activeScannerMode = ScannerMode.RECEIPT, parsedReceipt = receipt, isAddingToReceipt = false)
+          }
+        }
+      )
+    )
+  }
+
   /** Lets the gallery picker show the spinner the instant a picture is chosen. */
   fun setScannerBusy(busy: Boolean) {
     _uiState.value = _uiState.value.copy(isScannerBusy = busy)
   }
 
-  fun processReceiptBitmap(bitmap: Bitmap) = readReceipt(1) { _, onPicture ->
-    onPicture(bitmap, false)
-    true
+  fun processReceiptBitmap(bitmap: Bitmap) {
+    // The camera hands its picture over a moment later: the scanner may be closed by then.
+    if (_uiState.value.activeScannerMode != ScannerMode.RECEIPT) return
+    readReceipt(1) { _, _, onPicture ->
+      onPicture(bitmap, false)
+      true
+    }
   }
 
   /** Photos and PDFs together, of one receipt or of several. */
   fun processReceiptFiles(files: List<Uri>) {
-    val chosen = files.distinct().take(ReceiptFiles.MAX_FILES)
+    val all = files.distinct()
+    val chosen = all.take(ReceiptFiles.MAX_FILES)
     if (chosen.isEmpty()) return
-    readReceipt(chosen.size) { i, onPicture -> ReceiptFiles.forEachPicture(getApplication(), chosen[i], onPicture) }
+    readReceipt(chosen.size, filesLeftOut = all.size - chosen.size) { i, onLeftOut, onPicture ->
+      ReceiptFiles.forEachPicture(getApplication(), chosen[i], onLeftOut, onPicture)
+    }
   }
 
   /**
    * Reads [count] files, [open] handing over the pictures in each, into the list to review — or adds
    * them to it, when that is what the camera was opened for.
    */
-  private fun readReceipt(count: Int, open: suspend (Int, suspend (Bitmap, Boolean) -> Unit) -> Boolean) {
+  private fun readReceipt(
+    count: Int,
+    filesLeftOut: Int = 0,
+    open: suspend (Int, (Int) -> Unit, suspend (Bitmap, Boolean) -> Unit) -> Boolean
+  ) {
     receiptJob?.cancel()
     _uiState.update { it.copy(isScannerBusy = true, scannerStep = 1, scannerSteps = count) }
     receiptJob = viewModelScope.launch {
       val before = _uiState.value.run { parsedReceipt.takeIf { isAddingToReceipt } }
-      if (before == null) receiptTexts.clear()
+      // Remembered only together with the products read from them: the user may leave halfway.
+      val texts = ArrayList(if (before == null) emptyList() else receiptTexts)
       val known = withContext(Dispatchers.IO) { runCatching { db.loadReceiptUserDictionary() }.getOrDefault(emptyMap()) }
       val parts = ArrayList<ParsedPolishReceipt>()
       var unopened = 0
+      var unread = 0
+      var pagesLeftOut = 0
       for (i in 0 until count) {
         _uiState.update { it.copy(scannerStep = i + 1) }
         val pieces = ArrayList<String>()
         val isOpened = withContext(Dispatchers.Default) {
-          open(i) { picture, isPrintout -> readReceiptPicture(picture, isPrintout)?.let(pieces::add) }
+          open(i, { pagesLeftOut += it }) { picture, isPrintout ->
+            val text = readReceiptPicture(picture, isPrintout)
+            if (text != null) pieces += text else unread++
+          }
         }
         if (!isOpened) unopened++
         for (text in ReceiptParts.receiptsIn(pieces)) {
           withContext(Dispatchers.Default) {
-            runCatching { PolishReceiptParser.parseReceipt(ReceiptParts.withoutRepeats(receiptTexts, text), SeedCatalog.ingredients, known) }
+            runCatching { PolishReceiptParser.parseReceipt(ReceiptParts.withoutRepeats(texts, text), SeedCatalog.ingredients, known) }
           }.onSuccess(parts::add)
-          receiptTexts.add(text)
+          texts.add(text)
         }
       }
       val hasNew = parts.any { it.items.isNotEmpty() || it.skippedItems.isNotEmpty() }
       // Nothing could be opened: the camera stays, there is no receipt to say anything about.
       val read = if (unopened == count) before else ReceiptParts.combine(listOfNotNull(before) + parts)
+      receiptTexts.clear()
+      receiptTexts.addAll(texts)
       _uiState.update {
         val done = it.copy(isScannerBusy = false, scannerStep = 0, scannerSteps = 0)
         // Another screen has been opened meanwhile.
         if (it.activeScannerMode != ScannerMode.RECEIPT) done else done.copy(parsedReceipt = read, isAddingToReceipt = false)
       }
       val str = stringsFor(_uiState.value.language)
-      if (unopened > 0) emitToast(str.receiptNotOpened(unopened)) else if (before != null && !hasNew) emitToast(str.receiptNothingNew)
+      val notes = listOfNotNull(
+        str.receiptNotOpened(unopened).takeIf { unopened > 0 },
+        str.receiptPartsUnread(unread).takeIf { unread > 0 },
+        str.receiptFilesLeftOut(filesLeftOut).takeIf { filesLeftOut > 0 },
+        str.receiptPagesLeftOut(pagesLeftOut).takeIf { pagesLeftOut > 0 }
+      )
+      if (notes.isNotEmpty()) emitToast(notes.joinToString(" ")) else if (before != null && !hasNew) emitToast(str.receiptNothingNew)
     }
   }
 
   /**
-   * The text of one picture. Reading is heavy and gives up in the end, so a blurry photo can never
-   * leave the spinner running.
+   * The text of one picture, null when it could not be read. Reading is heavy and gives up in the
+   * end, so a blurry photo can never leave the spinner running.
    */
   private suspend fun readReceiptPicture(picture: Bitmap, isPrintout: Boolean): String? = try {
-    withTimeoutOrNull(RECEIPT_PICTURE_TIMEOUT_MS) { receiptOcr.recognizeReceiptText(picture, isPrintout) }
+    receiptOcr.recognizeReceiptText(picture, isPrintout, RECEIPT_PICTURE_TIMEOUT_MS)
   } catch (e: CancellationException) {
     throw e
   } catch (_: Throwable) {
@@ -1285,7 +1332,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       unitCode = editedUnit.id,
       aisleId = finalAisleId,
       confidence = 1.0,
-      isSelected = true
+      isSelected = true,
+      isEdited = true
     )
 
     _uiState.value = _uiState.value.copy(
@@ -1368,7 +1416,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     if (clean.length < 8) return
     if (_uiState.value.isScannerBusy) return
 
-    viewModelScope.launch {
+    barcodeJob = viewModelScope.launch {
       _uiState.value = _uiState.value.copy(isScannerBusy = true)
       val product = withContext(Dispatchers.IO) { offRepo.lookupBarcode(clean) }
       val hint = if (product == null) withContext(Dispatchers.IO) { offRepo.manufacturerHint(clean) } else null
@@ -1382,7 +1430,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   }
 
   fun processBarcodeBitmap(bitmap: Bitmap) {
-    viewModelScope.launch {
+    barcodeJob?.cancel()
+    barcodeJob = viewModelScope.launch {
       _uiState.value = _uiState.value.copy(isScannerBusy = true)
       val code = barcodeScanner.scanBitmap(bitmap)
       if (code != null) {
@@ -1423,23 +1472,17 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
     val snap = _uiState.value
     val existingProd = snap.scannedBarcodeProduct
-    val canonical = existingProd?.ingredientId?.let { id -> SeedCatalog.ingredient(id) }
-      ?: KitchenEngine.resolveCanonical(cleanName, SeedCatalog.ingredients)
-
-    val namePl = if (existingProd != null && cleanName == existingProd.displayName(snap.language)) {
-      existingProd.namePl
-    } else {
-      canonical?.namePl ?: cleanName
-    }
-    val nameUk = if (existingProd != null && cleanName == existingProd.displayName(snap.language)) {
-      existingProd.nameUk
-    } else {
-      canonical?.nameUk ?: cleanName
-    }
+    val keptProd = existingProd?.takeIf { cleanName == it.displayName(snap.language).trim() }
+    // Another name is another product: what the database knew about the barcode no longer counts.
+    val named = ScannedProduct.named(cleanName, snap.language, SeedCatalog.ingredients)
+    val canonical = keptProd?.ingredientId?.let { id -> SeedCatalog.ingredient(id) } ?: named.canonical
+    val namePl = keptProd?.namePl ?: named.namePl
+    val nameUk = keptProd?.nameUk ?: named.nameUk
     val aisleId = (canonical?.aisle ?: existingProd?.aisle ?: AisleCategory.PANTRY_SPICES).id
 
     // Remember unknown or user-customized EAN in local SQLite
-    if (ean.length >= 8 && (existingProd == null || cleanName != existingProd.displayName(snap.language))) {
+    val isSizeCorrected = keptProd != null && ScannedProduct.isSizeCorrected(keptProd.quantity, keptProd.unit, qty, unit)
+    if (ean.length >= 8 && (keptProd == null || isSizeCorrected)) {
       viewModelScope.launch(Dispatchers.IO) {
         db.saveUserEanProduct(
           ean = ean,
@@ -1451,7 +1494,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
           aisleId = aisleId
         )
         // Product unknown to Open Food Facts: share the name so other households get it automatically
-        if (existingProd == null || !existingProd.fromOpenFoodFacts) {
+        if (keptProd == null && (existingProd == null || !existingProd.fromOpenFoodFacts)) {
           offRepo.contributeToCommunity(
             ean = ean,
             name = cleanName,
@@ -1643,7 +1686,13 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         openCheckup()
       }
       is LaunchRequest.Receipts -> {
-        openScanner(ScannerMode.RECEIPT)
+        // A receipt still under review is added to: its corrections are the user's work.
+        if (_uiState.value.parsedReceipt != null) {
+          switchScannerMode(ScannerMode.RECEIPT)
+          addToReceipt()
+        } else {
+          openScanner(ScannerMode.RECEIPT)
+        }
         processReceiptFiles(request.files)
       }
     }
@@ -2309,6 +2358,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
           }
           s.parsedReceipt != null || s.scannedBarcodeCode != null || s.produceClassification != null -> {
             resetCurrentScanResult()
+            if (s.activeScannerMode == ScannerMode.RECEIPT && s.parsedReceipt != null) offerReceiptBack(s.parsedReceipt)
           }
           else -> closeScanner()
         }
@@ -3395,6 +3445,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         }
         if (FamilyCode.isValid(_uiState.value.familyCode)) syncFamilyNow(pull = true)
         refreshSubmissionStatuses()
+        withContext(Dispatchers.IO) { runCatching { offRepo.sendWaitingVotes() } }
         delay(FAMILY_POLL_INTERVAL_MS)
       }
     }

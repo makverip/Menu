@@ -24,6 +24,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -43,8 +44,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.compose.LifecycleResumeEffect
 import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
+import pl.spizarnia.app.data.OpenFoodFactsRepository
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.domain.ProductLabel
@@ -80,16 +83,17 @@ fun ScannerScreen(
     )
   }
 
-  val permissionLauncher = rememberLauncherForActivityResult(
-    contract = ActivityResultContracts.RequestPermission()
-  ) { granted ->
-    hasCameraPermission = granted
+  val requestCamera = rememberCameraRequest { hasCameraPermission = it }
+  LifecycleResumeEffect(context) {
+    // It may have been allowed in the settings meanwhile.
+    hasCameraPermission = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
+    onPauseOrDispose { }
   }
 
   LaunchedEffect(Unit) {
     // A receipt shared from another app is being read already: it needs no camera.
     if (!hasCameraPermission && !state.isScannerBusy) {
-      permissionLauncher.launch(Manifest.permission.CAMERA)
+      requestCamera(false)
     }
   }
 
@@ -103,6 +107,7 @@ fun ScannerScreen(
         val bmp = BitmapLoader.decodeOrientedBitmap(context, uri, maxDimPx = 1280)
         if (bmp == null) {
           vm.setScannerBusy(false)
+          vm.showNotice(str.receiptNotOpened(1))
         } else {
           when (mode) {
             ScannerMode.RECEIPT -> Unit // Has pickers of its own, for several at once.
@@ -112,6 +117,11 @@ fun ScannerScreen(
         }
       }
     }
+  }
+
+  val onNoPhoto = {
+    vm.setScannerBusy(false)
+    vm.showNotice(str.photoNotTaken)
   }
 
   val receiptPhotos = rememberLauncherForActivityResult(
@@ -170,10 +180,11 @@ fun ScannerScreen(
               isBusy = state.isScannerBusy,
               hint = if (parsed != null) str.receiptAddingHint(parsed.items.size) else str.receiptPartsHint,
               lang = lang,
-              onRequestCamera = { permissionLauncher.launch(Manifest.permission.CAMERA) },
+              onRequestCamera = { requestCamera(true) },
               onPickGallery = { receiptPhotos.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)) },
               onPickFile = { receiptFiles.launch(arrayOf("application/pdf", "image/*")) },
-              onCaptured = vm::processReceiptBitmap
+              onShoot = { vm.setScannerBusy(true) },
+              onCaptured = { shot -> if (shot != null) vm.processReceiptBitmap(shot) else onNoPhoto() }
             )
           }
         }
@@ -182,7 +193,7 @@ fun ScannerScreen(
           BarcodeScannerSection(
             state = state,
             hasCameraPermission = hasCameraPermission,
-            onRequestCamera = { permissionLauncher.launch(Manifest.permission.CAMERA) },
+            onRequestCamera = { requestCamera(true) },
             onPickGallery = { galleryLauncher.launch("image/*") },
             vm = vm
           )
@@ -202,9 +213,10 @@ fun ScannerScreen(
               hasCameraPermission = hasCameraPermission,
               isBusy = state.isScannerBusy,
               lang = lang,
-              onRequestCamera = { permissionLauncher.launch(Manifest.permission.CAMERA) },
+              onRequestCamera = { requestCamera(true) },
               onPickGallery = { galleryLauncher.launch("image/*") },
-              onCaptured = vm::processProducePhotoBitmap
+              onShoot = { vm.setScannerBusy(true) },
+              onCaptured = { shot -> if (shot != null) vm.processProducePhotoBitmap(shot) else onNoPhoto() }
             )
           }
         }
@@ -361,7 +373,8 @@ private fun ReceiptCaptureSection(
   onRequestCamera: () -> Unit,
   onPickGallery: () -> Unit,
   onPickFile: () -> Unit,
-  onCaptured: (Bitmap) -> Unit
+  onShoot: () -> Unit,
+  onCaptured: (Bitmap?) -> Unit
 ) {
   val str = stringsFor(lang)
   val context = LocalContext.current
@@ -423,6 +436,7 @@ private fun ReceiptCaptureSection(
           leadingIcon = SpizarniaIcons.Camera,
           enabled = !isBusy,
           onClick = {
+            onShoot()
             captureBitmapFromCamera(context, imageCaptureRef.value, onCaptured)
           },
           modifier = Modifier.fillMaxWidth()
@@ -712,7 +726,7 @@ private fun ReceiptLineEditSheet(
       SecondaryGrayButton(text = str.cancelBtn, onClick = onDismiss, modifier = Modifier.weight(1f))
       PrimaryGreenButton(
         text = str.saveBtn,
-        enabled = name.isNotBlank(),
+        enabled = name.isNotBlank() && (parseQty(qtyText) ?: 0.0) > 0.0,
         onClick = { onSave(name, parseQty(qtyText) ?: 1.0, unit) },
         modifier = Modifier.weight(1f)
       )
@@ -860,27 +874,31 @@ private fun BarcodeConfirmCard(
   onConfirm: (String, Double, UnitCode, ProductLabel?) -> Unit
 ) {
   val str = stringsFor(lang)
-  var label by remember(ean) { mutableStateOf(ProductLabel()) }
-  var name by remember(ean, product) {
+  // Saveable: the label is photographed in the camera app, and the phone may close this one meanwhile.
+  var label by rememberSaveable(ean, stateSaver = ProductLabelSaver) { mutableStateOf(ProductLabel()) }
+  var name by rememberSaveable(ean, product?.namePl) {
     // Unknown product: start with the manufacturer's brand so only the product name needs typing
     mutableStateOf(product?.displayName(lang) ?: hint?.brand?.let { "$it " }.orEmpty())
   }
 
+  val isShopScaleCode = OpenFoodFactsRepository.isShopScaleCode(ean)
   val matchedCanonical = remember(name) {
     if (product == null && name.isNotBlank()) {
       KitchenEngine.resolveCanonical(name, SeedCatalog.ingredients)
     } else null
   }
 
-  var unit by remember(ean, product) {
+  var unit by rememberSaveable(ean, product?.namePl) {
     mutableStateOf(product?.unit ?: UnitCode.PCS)
   }
-  var qtyText by remember(ean, product) {
+  var qtyText by rememberSaveable(ean, product?.namePl) {
     mutableStateOf(qtyFieldText(product?.quantity ?: 1.0))
   }
 
+  var sizedFor by rememberSaveable(ean) { mutableStateOf<String?>(null) }
   LaunchedEffect(matchedCanonical?.id) {
-    if (product == null && matchedCanonical != null) {
+    if (product == null && matchedCanonical != null && matchedCanonical.id != sizedFor) {
+      sizedFor = matchedCanonical.id
       unit = matchedCanonical.defaultUnit
       qtyText = qtyFieldText(matchedCanonical.typicalPackQty)
     }
@@ -907,6 +925,9 @@ private fun BarcodeConfirmCard(
             style = MaterialTheme.typography.bodySmall,
             color = TextSecondary
           )
+          if (product == null && isShopScaleCode) {
+            Text(text = str.barcodeShopScaleHint, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+          }
           if (product == null && hint != null) {
             Text(
               text = str.barcodeManufacturerHint(hint.brand),
@@ -931,7 +952,7 @@ private fun BarcodeConfirmCard(
         )
       }
 
-      if (product == null) {
+      if (product == null && !isShopScaleCode) {
         // Not in any database yet: a few photos of the pack let the next person find it ready-made.
         LabelCaptureCard(
           lang = lang,
@@ -947,7 +968,7 @@ private fun BarcodeConfirmCard(
             }
           }
         )
-      } else if (product.ingredients.isNotBlank() || product.nutrition != null) {
+      } else if (product != null && (product.ingredients.isNotBlank() || product.nutrition != null)) {
         LabelInfoCard(lang = lang, ingredients = product.ingredients, nutrition = product.nutrition)
       }
 
@@ -965,7 +986,7 @@ private fun BarcodeConfirmCard(
       )
       PrimaryGreenButton(
         text = if (appendsToReceipt) str.receiptAddBarcodeBtn else str.addToPantrySingleBtn,
-        enabled = name.isNotBlank(),
+        enabled = name.isNotBlank() && (parseQty(qtyText) ?: 0.0) > 0.0,
         onClick = { onConfirm(name, parseQty(qtyText) ?: 1.0, unit, label.takeUnless { it.isEmpty }) },
         modifier = Modifier.weight(1f)
       )
@@ -980,7 +1001,8 @@ private fun ProduceCaptureSection(
   lang: AppLanguage,
   onRequestCamera: () -> Unit,
   onPickGallery: () -> Unit,
-  onCaptured: (Bitmap) -> Unit
+  onShoot: () -> Unit,
+  onCaptured: (Bitmap?) -> Unit
 ) {
   val str = stringsFor(lang)
   val context = LocalContext.current
@@ -1033,6 +1055,7 @@ private fun ProduceCaptureSection(
           leadingIcon = SpizarniaIcons.Camera,
           enabled = !isBusy,
           onClick = {
+            onShoot()
             captureBitmapFromCamera(context, imageCaptureRef.value, onCaptured)
           },
           modifier = Modifier.weight(1f)
@@ -1149,7 +1172,7 @@ private fun ProduceTop3ResultSection(
       )
       PrimaryGreenButton(
         text = str.addToPantrySingleBtn,
-        enabled = chosen != null,
+        enabled = chosen != null && (parseQty(qtyText) ?: 0.0) > 0.0,
         onClick = { if (chosen != null) onConfirm(chosen, parseQty(qtyText) ?: 1.0, unit) },
         modifier = Modifier.weight(1f)
       )

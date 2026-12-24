@@ -97,7 +97,29 @@ object ProductSearchEngine {
     if (a == b) return true
     if (a.length < 3 || b.length < 3) return false
     val p = commonPrefixLength(a, b)
-    return p >= 3 && a.length - p <= 2 && b.length - p <= 2
+    if (p < 3) return false
+    val endA = a.substring(p)
+    val endB = b.substring(p)
+    return endA in caseEndings && endB in caseEndings ||
+      (endA to endB) in vowelEndings || (endB to endA) in vowelEndings
+  }
+
+  /** What is left of a noun or an adjective after its stem. "ек", "ad" or "оп" make another word: ser and serek. */
+  private val caseEndings: Set<String> = setOf(
+    "", "a", "e", "i", "o", "u", "y", "ow", "om", "ie", "ia", "iu", "io", "ii", "ej", "ym", "im", "ych", "ich", "ami", "ach",
+    "а", "е", "и", "і", "о", "у", "ю", "я", "є", "ї", "й", "ь", "ів", "ив", "ей", "ам", "ям", "ою", "ею", "ій", "ий", "их", "ої", "ои", "ьо"
+  )
+
+  /** Pairs of endings with a vowel that comes and goes: ogórek/ogórki, банка/банок, marchew/marchwi. */
+  private val vowelEndings: Set<Pair<String, String>> = buildSet {
+    for (end in listOf("", "a", "i", "o", "u", "ow")) add("ek" to "k$end")
+    for (end in listOf("а", "и", "і", "о", "у", "ів", "ив")) {
+      add("ок" to "к$end")
+      add("ек" to "к$end")
+    }
+    add("ew" to "wi")
+    add("ec" to "ce")
+    add("ець" to "ці")
   }
 
   /**

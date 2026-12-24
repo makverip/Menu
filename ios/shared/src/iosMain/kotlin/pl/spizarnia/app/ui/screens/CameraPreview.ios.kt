@@ -66,8 +66,9 @@ internal fun CameraPreview(
   UIKitView(factory = { PreviewView(camera.session) }, modifier = modifier)
 }
 
-internal fun captureBitmapFromCamera(context: Context, imageCapture: ImageCapture?, onBitmap: (Bitmap) -> Unit) {
-  imageCapture?.take(onBitmap)
+/** Takes a photo. [onResult] gets null when there is none, and is called on the main thread. */
+internal fun captureBitmapFromCamera(context: Context, imageCapture: ImageCapture?, onResult: (Bitmap?) -> Unit) {
+  if (imageCapture == null) onResult(null) else imageCapture.take(onResult)
 }
 
 private class PreviewView(session: AVCaptureSession) : UIView(CGRectMake(0.0, 0.0, 0.0, 0.0)) {
@@ -119,14 +120,14 @@ private class BackCamera(photos: Boolean, analyzer: ImageAnalysis.Analyzer?) {
   fun start() = dispatch_async(control) { session.startRunning() }
   fun stop() = dispatch_async(control) { session.stopRunning() }
 
-  private fun takePhoto(onBitmap: (Bitmap) -> Unit) {
-    if (photoOutput.connectionWithMediaType(AVMediaTypeVideo) == null || photoDelegate != null) return
+  private fun takePhoto(onResult: (Bitmap?) -> Unit) {
+    if (photoOutput.connectionWithMediaType(AVMediaTypeVideo) == null || photoDelegate != null) return onResult(null)
     val answer = object : NSObject(), AVCapturePhotoCaptureDelegateProtocol {
       override fun captureOutput(output: AVCapturePhotoOutput, didFinishProcessingPhoto: AVCapturePhoto, error: NSError?) {
         val photo = didFinishProcessingPhoto.fileDataRepresentation()?.let { UIImage(data = it) }?.toBitmap(MAX_PHOTO_SIDE)
         onMain {
           photoDelegate = null
-          if (photo != null) onBitmap(photo)
+          onResult(photo)
         }
       }
     }
