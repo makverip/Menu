@@ -45,13 +45,16 @@ abstract class ActivityResultContract<I, O> {
   internal abstract fun launch(input: I, deliver: (O) -> Unit)
 }
 
-/** The longest side of a photo handed to the app; no reader needs more. */
-private const val MAX_PHOTO_SIDE = 3000
+/**
+ * The largest photo handed to the app, in pixels. Not a limit of its longest side: a receipt saved by a
+ * shop's app is a strip 1080 wide and 8000 high, whose letters would become too small to read.
+ */
+private const val MAX_PHOTO_PIXELS = 14_000_000.0
 
 /** Saves the photo as the shared code expects it: a JPEG, the right way up. */
 private fun UIImage.saveTo(file: File) {
   file.parentFile?.mkdirs()
-  file.outputStream().use { toBitmap(MAX_PHOTO_SIDE).compress(android.graphics.Bitmap.CompressFormat.JPEG, 92, it) }
+  file.outputStream().use { toBitmap(maxPixels = MAX_PHOTO_PIXELS).compress(android.graphics.Bitmap.CompressFormat.JPEG, 92, it) }
 }
 
 object ActivityResultContracts {
@@ -169,9 +172,16 @@ object ActivityResultContracts {
     override fun launch(input: Array<String>, deliver: (List<Uri>) -> Unit) {
       val answer = object : NSObject(), UIDocumentPickerDelegateProtocol {
         override fun documentPicker(controller: UIDocumentPickerViewController, didPickDocumentsAtURLs: List<*>) =
-          finish(didPickDocumentsAtURLs.mapNotNull { (it as? NSURL)?.path }.map { Uri.fromFile(File(it)) })
+          finish(didPickDocumentsAtURLs.mapNotNull { (it as? NSURL)?.path }.mapIndexed { i, path -> Uri.fromFile(readable(File(path), i)) })
 
         override fun documentPickerWasCancelled(controller: UIDocumentPickerViewController) = finish(emptyList())
+
+        /** The iPhone camera's own format is known to iOS only, so such a picture is saved as a JPEG. */
+        private fun readable(file: File, index: Int): File {
+          if (file.name.substringAfterLast('.').lowercase() !in setOf("heic", "heif")) return file
+          val photo = UIImage.imageWithContentsOfFile(file.realPath) ?: return file
+          return runCatching { File(Context.app.cacheDir, "camera/document-$index.jpg").also { photo.saveTo(it) } }.getOrDefault(file)
+        }
 
         private fun finish(files: List<Uri>) {
           delegate = null

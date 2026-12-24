@@ -22,10 +22,11 @@ import platform.Foundation.NSURLSession
 import platform.Foundation.NSURLSessionConfiguration
 import platform.Foundation.dataTaskWithRequest
 import platform.Foundation.setValue
-import platform.darwin.DISPATCH_TIME_FOREVER
+import platform.darwin.DISPATCH_TIME_NOW
 import platform.darwin.dispatch_semaphore_create
 import platform.darwin.dispatch_semaphore_signal
 import platform.darwin.dispatch_semaphore_wait
+import platform.darwin.dispatch_time
 import kotlin.concurrent.AtomicReference
 
 class MalformedURLException(message: String) : IOException(message)
@@ -87,11 +88,15 @@ class HttpURLConnection internal constructor(private val spec: String) : URLConn
     }
     val done = dispatch_semaphore_create(0)
     val result = AtomicReference<Answer?>(null)
-    session.dataTaskWithRequest(request) { data: NSData?, response: NSURLResponse?, error: NSError? ->
+    val task = session.dataTaskWithRequest(request) { data: NSData?, response: NSURLResponse?, error: NSError? ->
       result.value = Answer(response as? NSHTTPURLResponse, data, error)
       dispatch_semaphore_signal(done)
-    }.resume()
-    dispatch_semaphore_wait(done, DISPATCH_TIME_FOREVER)
+    }
+    task.resume()
+    // The answer is held in memory as a whole, so an endless one is stopped while it is coming.
+    while (dispatch_semaphore_wait(done, dispatch_time(DISPATCH_TIME_NOW, CHECK_EVERY_NS)) != 0L) {
+      if (task.countOfBytesReceived > MAX_BYTES) task.cancel()
+    }
     result.value!!.also { answer = it }
   }
 
@@ -120,6 +125,9 @@ class HttpURLConnection internal constructor(private val spec: String) : URLConn
   fun disconnect() {}
 
   private companion object {
+    /** More than anything the app loads (the content pack may have 16 MB). */
+    const val MAX_BYTES = 32L * 1024 * 1024
+    const val CHECK_EVERY_NS = 100_000_000L
     val session: NSURLSession = NSURLSession.sessionWithConfiguration(
       NSURLSessionConfiguration.ephemeralSessionConfiguration.apply { HTTPMaximumConnectionsPerHost = 8 }
     )
