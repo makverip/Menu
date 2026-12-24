@@ -170,7 +170,8 @@ fetch('/api/family', { headers: { 'X-Family-Code': code } })
 
 ```
 ADMIN_TOKEN=<випадковий рядок, щонайменше 24 символи>   # /admin.html та експорт штрихкодів
-NETWORK_SALT=<випадковий рядок>                          # необов'язково
+NETWORK_SALT=<випадковий рядок>                          # бажано: сіль для хешів мереж; без неї береться похідна від токена бази
+PROMO_ADMIN_TOKEN=<інший випадковий рядок>               # окремий токен для збору акцій; той самий задайте в секретах GitHub
 GITHUB_CONTENT_TOKEN=<fine-grained token лише на цей репозиторій: Contents + Pull requests, read and write>
 GITHUB_CONTENT_REPO=makverip/Menu                        # для кнопки «Створити PR» у /admin.html
 ```

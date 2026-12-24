@@ -6,6 +6,7 @@ import java.io.InputStream
 import java.io.OutputStream
 import kotlin.math.ceil
 import kotlin.math.roundToInt
+import kotlin.math.sqrt
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.convert
 import kotlinx.cinterop.useContents
@@ -172,12 +173,12 @@ class Bitmap internal constructor(internal val skia: SkBitmap) {
   }
 }
 
-/** Draws the photo the right way up (iOS keeps the camera's turn beside the pixels), at most [maxSide] long. */
-internal fun UIImage.toBitmap(maxSide: Int): Bitmap {
+/** Draws the photo the right way up (iOS keeps the camera's turn beside the pixels), at most [maxSide] long and of [maxPixels]. */
+internal fun UIImage.toBitmap(maxSide: Int = Int.MAX_VALUE, maxPixels: Double = Double.MAX_VALUE): Bitmap {
   var w = 0.0
   var h = 0.0
   size.useContents { w = width * scale; h = height * scale }
-  val f = minOf(1.0, maxSide / maxOf(w, h))
+  val f = minOf(1.0, maxSide / maxOf(w, h), sqrt(maxPixels / (w * h)))
   val width = (w * f).roundToInt().coerceAtLeast(1)
   val height = (h * f).roundToInt().coerceAtLeast(1)
   val bytes = ByteArray(width * height * 4)

@@ -29,8 +29,10 @@ async function loadBarcodes() {
     const r = await fetch(url, { headers: { Authorization: `Bearer ${token}` } });
     if (!r.ok) throw new Error(`Barcode export failed: HTTP ${r.status}`);
     const body = await r.json();
-    console.log(`Fetched ${body.products?.length || 0} community barcodes`);
-    return body.products || [];
+    // Signed names go to every phone, so the pack takes only those a moderator approved.
+    const approved = (body.products || []).filter((p) => p.locked === true);
+    console.log(`Fetched ${body.products?.length || 0} community barcodes, ${approved.length} approved`);
+    return approved;
   }
   const file = join(CONTENT, 'barcodes.json');
   return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')).barcodes || [] : [];

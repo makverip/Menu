@@ -11,13 +11,24 @@
  * with "Contents: read".
  */
 
+import { allowCaller, createMemoryLimiter } from '../lib/request-guard.js';
+
 export const PACK_BRANCH = 'content-pack';
 const PATH_RX = /^(pack\.json|pack\.json\.sig|photos\/[0-9a-f]{64}\.(webp|jpg|png))$/;
 const TYPES = { json: 'application/json', sig: 'text/plain; charset=utf-8', webp: 'image/webp', jpg: 'image/jpeg', png: 'image/png' };
 /** Vercel functions answer with at most 4.5 MB; photos are capped at 700 KB by the pack builder. */
 const MAX_BYTES = 4 * 1024 * 1024;
 
-export function createContentHandler(fetchImpl = globalThis.fetch, env = process.env) {
+/**
+ * The CDN keeps one copy per address, query string included, so only the plain address is served:
+ * anything added to it would reach GitHub each time. (`path` comes from the rewrite in vercel.json,
+ * which may repeat it under the number of the matched group.)
+ */
+function hasExtraQuery(query, path) {
+  return Object.entries(query || {}).some(([key, value]) => key !== 'path' && !(/^\d$/.test(key) && value === path));
+}
+
+export function createContentHandler(fetchImpl = globalThis.fetch, env = process.env, limiter = createMemoryLimiter(60)) {
   return async function handler(req, res) {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('X-Content-Type-Options', 'nosniff');
@@ -26,7 +37,7 @@ export function createContentHandler(fetchImpl = globalThis.fetch, env = process
       return res.status(405).json({ error: 'Method not allowed' });
     }
     const path = String(req.query?.path || '');
-    if (!PATH_RX.test(path)) {
+    if (!PATH_RX.test(path) || hasExtraQuery(req.query, path)) {
       res.setHeader('Cache-Control', 'public, s-maxage=3600');
       return res.status(404).json({ error: 'Not found' });
     }
@@ -35,6 +46,9 @@ export function createContentHandler(fetchImpl = globalThis.fetch, env = process
       res.setHeader('Cache-Control', 'no-store');
       return res.status(503).json({ error: 'Content hosting is not configured' });
     }
+
+    // Only what the CDN has no copy of comes here.
+    if (!allowCaller(limiter, req, res)) return;
 
     const headers = {
       Accept: 'application/vnd.github.raw',

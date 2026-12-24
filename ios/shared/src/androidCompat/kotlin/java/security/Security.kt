@@ -33,7 +33,9 @@ import platform.Foundation.CFBridgingRelease
 import platform.Foundation.CFBridgingRetain
 import platform.Foundation.NSData
 import platform.Foundation.NSNumber
+import platform.Security.SecItemAdd
 import platform.Security.SecItemCopyMatching
+import platform.Security.SecItemDelete
 import platform.Security.SecKeyCopyExternalRepresentation
 import platform.Security.SecKeyCopyPublicKey
 import platform.Security.SecKeyCreateRandomKey
@@ -43,6 +45,7 @@ import platform.Security.SecKeyRef
 import platform.Security.SecKeyVerifySignature
 import platform.Security.errSecSuccess
 import platform.Security.kSecAttrAccessible
+import platform.Security.kSecAttrAccount
 import platform.Security.kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
 import platform.Security.kSecAttrApplicationTag
 import platform.Security.kSecAttrIsPermanent
@@ -52,10 +55,13 @@ import platform.Security.kSecAttrKeySizeInBits
 import platform.Security.kSecAttrKeyType
 import platform.Security.kSecAttrKeyTypeECSECPrimeRandom
 import platform.Security.kSecClass
+import platform.Security.kSecClassGenericPassword
 import platform.Security.kSecClassKey
 import platform.Security.kSecKeyAlgorithmECDSASignatureMessageX962SHA256
 import platform.Security.kSecPrivateKeyAttrs
+import platform.Security.kSecReturnData
 import platform.Security.kSecReturnRef
+import platform.Security.kSecValueData
 
 open class GeneralSecurityException(message: String?) : Exception(message)
 class InvalidKeyException(message: String?) : GeneralSecurityException(message)
@@ -192,6 +198,52 @@ class KeyStore private constructor() {
 
   companion object {
     fun getInstance(type: String) = KeyStore()
+  }
+}
+
+/** All this app keeps in the keychain. */
+object Keychain {
+  fun clear() {
+    dictionary(kSecClass to kSecClassKey) { SecItemDelete(it) }
+    dictionary(kSecClass to kSecClassGenericPassword) { SecItemDelete(it) }
+  }
+}
+
+/** Short secrets, readable only on this device; they are in no copy that another one could open. */
+object KeychainText {
+  fun read(name: String): String? = withText(name) { account ->
+    dictionary(kSecClass to kSecClassGenericPassword, kSecAttrAccount to account, kSecReturnData to kCFBooleanTrue) { query ->
+      memScoped {
+        val found = alloc<CFTypeRefVar>()
+        if (SecItemCopyMatching(query, found.ptr) != errSecSuccess) null
+        else (CFBridgingRelease(found.value) as? NSData)?.toByteArray()?.decodeToString()
+      }
+    }
+  }
+
+  fun write(name: String, text: String): Boolean {
+    delete(name)
+    return withText(name) { account ->
+      withData(text.encodeToByteArray()) { value ->
+        dictionary(
+          kSecClass to kSecClassGenericPassword,
+          kSecAttrAccount to account,
+          kSecValueData to value,
+          kSecAttrAccessible to kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+        ) { SecItemAdd(it, null) == errSecSuccess }
+      }
+    }
+  }
+
+  fun delete(name: String) {
+    withText(name) { account ->
+      dictionary(kSecClass to kSecClassGenericPassword, kSecAttrAccount to account) { SecItemDelete(it) }
+    }
+  }
+
+  private inline fun <R> withText(text: String, block: (CFTypeRef) -> R): R {
+    val value = CFBridgingRetain(text)!!
+    try { return block(value) } finally { CFRelease(value) }
   }
 }
 

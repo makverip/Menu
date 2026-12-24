@@ -326,7 +326,7 @@ class LiveCatalogSync {
       setRequestProperty("Accept", "application/json")
     }
     try {
-      if (conn.responseCode in 200..299) conn.inputStream.bufferedReader().use { it.readText() } else null
+      if (conn.responseCode in 200..299) conn.inputStream.readTextAtMost() else null
     } finally {
       conn.disconnect()
     }

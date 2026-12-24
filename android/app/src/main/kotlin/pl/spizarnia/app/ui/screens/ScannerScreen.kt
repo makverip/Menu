@@ -762,6 +762,8 @@ private fun BarcodeScannerSection(
       lang = lang,
       onScanAgain = vm::resetCurrentScanResult,
       readLabel = vm::readLabelPhoto,
+      sharesName = state.sharesBarcodeNames,
+      onSharesNameChange = vm::setSharesBarcodeNames,
       onConfirm = { name, qty, unit, label ->
         vm.confirmScannedBarcodeItem(scannedEan, name, qty, unit, label)
       }
@@ -857,6 +859,8 @@ private fun BarcodeConfirmCard(
   lang: AppLanguage,
   onScanAgain: () -> Unit,
   readLabel: suspend (Bitmap) -> String,
+  sharesName: Boolean,
+  onSharesNameChange: (Boolean) -> Unit,
   onConfirm: (String, Double, UnitCode, ProductLabel?) -> Unit
 ) {
   val str = stringsFor(lang)
@@ -929,9 +933,26 @@ private fun BarcodeConfirmCard(
           name = name,
           lang = lang
         )
+        // What Open Food Facts does not know can help others, but only if the user wants it sent.
+        if (product == null || !product.fromOpenFoodFacts) {
+          Row(
+            modifier = Modifier
+              .fillMaxWidth()
+              .heightIn(min = 48.dp)
+              .clickable(role = Role.Checkbox) { onSharesNameChange(!sharesName) },
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically
+          ) {
+            SpizarniaCheckbox(checked = sharesName, onToggle = { onSharesNameChange(!sharesName) })
+            Column(modifier = Modifier.weight(1f)) {
+              Text(text = str.shareBarcodeNameLabel, style = MaterialTheme.typography.bodyMedium, color = TextPrimary)
+              Text(text = str.shareBarcodeNameHint, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+            }
+          }
+        }
       }
 
-      if (product == null) {
+      if (product == null && sharesName) {
         // Not in any database yet: a few photos of the pack let the next person find it ready-made.
         LabelCaptureCard(
           lang = lang,
@@ -947,7 +968,7 @@ private fun BarcodeConfirmCard(
             }
           }
         )
-      } else if (product.ingredients.isNotBlank() || product.nutrition != null) {
+      } else if (product != null && (product.ingredients.isNotBlank() || product.nutrition != null)) {
         LabelInfoCard(lang = lang, ingredients = product.ingredients, nutrition = product.nutrition)
       }
 

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { createProductsHandler, sanitizeEan, sanitizeProduct } from '../api/products.js';
 import { createAdminHandler } from '../api/admin.js';
 import { computeConsensus, nameSimilarity, normalizeName } from '../api/_lib/consensus.js';
-import { textRejectionReason, verifyDeviceEnvelope } from '../api/_lib/security.js';
+import { networkKey, textRejectionReason, verifyDeviceEnvelope } from '../api/_lib/security.js';
 import { createDevice, createFakeRedis, createMockRes } from './helpers.js';
 
 const NOW = Date.UTC(2026, 10, 28, 12, 0, 0);
@@ -21,6 +21,23 @@ async function vote(handler, device, name, ip, extra = {}) {
     },
     res,
   );
+  return res;
+}
+
+/** The names waiting for the moderator. */
+async function waiting(redis) {
+  process.env.ADMIN_TOKEN = ADMIN;
+  const res = createMockRes();
+  await createAdminHandler(() => redis)({ method: 'POST', headers: { authorization: `Bearer ${ADMIN}` }, body: { action: 'listNames' } }, res);
+  delete process.env.ADMIN_TOKEN;
+  return res.body.items;
+}
+
+async function approve(redis, product) {
+  process.env.ADMIN_TOKEN = ADMIN;
+  const res = createMockRes();
+  await createAdminHandler(() => redis)({ method: 'POST', headers: { authorization: `Bearer ${ADMIN}` }, body: { action: 'lockEan', ean: EAN, product } }, res);
+  delete process.env.ADMIN_TOKEN;
   return res;
 }
 
@@ -66,17 +83,25 @@ test('signed envelope: tampering, foreign keys and stale timestamps are rejected
   assert.equal(verifyDeviceEnvelope(env, NOW + 11 * 60 * 1000).error, 'Stale request');
 });
 
-test('a product becomes public only after independent devices agree', async () => {
+test('a name is offered to the moderator once independent devices agree, and is public once approved', async () => {
   const redis = createFakeRedis();
   const handler = createProductsHandler(() => redis, () => NOW);
   const [a, b, c] = [createDevice(), createDevice(), createDevice()];
 
   assert.equal((await vote(handler, a, 'Mleko Łaciate 3,2%', '10.0.0.1')).body.accepted, false);
-  assert.equal((await lookup(handler)).found, false, 'one vote is not enough');
+  assert.equal((await waiting(redis)).length, 0, 'one vote is not enough');
   await vote(handler, b, 'mleko laciate 3.2%', '10.0.0.2');
-  assert.equal((await lookup(handler)).found, false, 'same network, two devices');
+  assert.equal((await waiting(redis)).length, 0, 'same network, two devices');
   const third = await vote(handler, c, 'Mleko Łaciate 3,2%', '192.168.5.9');
-  assert.equal(third.body.accepted, true);
+  assert.equal(third.body.ok, true);
+  assert.equal(third.body.accepted, false, 'agreeing is not approval');
+  assert.equal((await lookup(handler)).found, false, 'no phone sees it before a person approved it');
+
+  const [proposal] = await waiting(redis);
+  await approve(redis, proposal);
+  assert.equal((await waiting(redis)).length, 0);
+  // Later votes for something else change nothing.
+  for (const ip of ['1.1.1.1', '2.2.2.2', '3.3.3.3', '4.4.4.4']) await vote(handler, createDevice(), 'Trutka na szczury', ip);
 
   const found = await lookup(handler);
   assert.equal(found.found, true);
@@ -108,8 +133,9 @@ test('rate limit per device', async () => {
   const handler = createProductsHandler(() => redis, () => NOW);
   const a = createDevice();
   let last;
-  for (let i = 0; i < 301; i++) last = await vote(handler, a, `Produkt ${i}`, '1.2.3.4');
+  for (let i = 0; i < 301; i++) last = await vote(handler, a, `Produkt ${i}`, `1.2.3.${i % 200}`);
   assert.equal(last.statusCode, 429);
+  assert.equal(last.body.error, 'Too many submissions');
 });
 
 test('admin can lock, ban, block a device and export; requires the token', async () => {
@@ -127,13 +153,15 @@ test('admin can lock, ban, block a device and export; requires the token', async
 
   const devs = [createDevice(), createDevice(), createDevice()];
   for (const [i, d] of devs.entries()) await vote(products, d, 'Kefir', `10.${i}.0.1`);
-  assert.equal((await lookup(products)).found, true);
+  assert.equal((await waiting(redis)).length, 1);
+  process.env.ADMIN_TOKEN = ADMIN;
 
   const details = await call({ action: 'eanDetails', ean: EAN });
   assert.equal(details.body.votes.length, 3);
   const blocked = await call({ action: 'blockDevice', deviceId: details.body.votes[0].deviceId });
   assert.equal(blocked.body.withdrawnVotes, 1);
-  assert.equal((await lookup(products)).found, false, 'two remaining votes are below the threshold');
+  assert.equal((await waiting(redis)).length, 0, 'two remaining votes are below the threshold');
+  process.env.ADMIN_TOKEN = ADMIN;
 
   await call({ action: 'lockEan', ean: EAN, product: { name: 'Kefir naturalny 400 g', quantity: 400, unit: 'g', aisleId: 'dairy_eggs' } });
   assert.equal((await lookup(products)).product.name, 'Kefir naturalny 400 g');
@@ -167,6 +195,7 @@ test('label data reaches everyone only when phones agree on it', async () => {
   assert.equal(r1.statusCode, 200);
   await vote(h, createDevice(), 'Jogurt Polski 400 g', '2.2.2.2', label(ing.replace('pasteryzowane', 'pasteryzowane '), 61));
   await vote(h, createDevice(), 'Jogurt Polski 400g', '3.3.3.3', label('Wrong text entirely about something else', 99));
+  await approve(redis, (await waiting(redis))[0]);
   const found = await lookup(h);
   assert.equal(found.found, true);
   assert.equal(found.product.ingredients, ing);
@@ -180,4 +209,60 @@ test('the abuse filter matches whole words, not food names that contain a stem',
   for (const bad of ['kurwa', 'Ty CIPA', 'wypierdalaj', 'spierdalaj stąd', 'shit happens', 'нахуй', 'сука']) {
     assert.equal(textRejectionReason(bad), 'abuse', bad);
   }
+});
+
+test('a phone refused by the limit on new phones stays refused when it asks again', async () => {
+  const redis = createFakeRedis();
+  const handler = createProductsHandler(() => redis, () => NOW);
+  for (let i = 0; i < 5; i++) assert.equal((await vote(handler, createDevice(), 'Kefir', '10.0.0.1')).statusCode, 200);
+  const sixth = createDevice();
+  assert.equal((await vote(handler, sixth, 'Kefir', '10.0.0.1')).statusCode, 429);
+  assert.equal((await vote(handler, sixth, 'Kefir', '10.0.0.1')).statusCode, 429);
+  assert.equal(await redis.hlen(`ean:${EAN}:v`), 5, 'nothing of it is stored');
+});
+
+test('the export for the signed pack holds only approved names', async () => {
+  const redis = createFakeRedis();
+  const handler = createProductsHandler(() => redis, () => NOW);
+  for (let i = 0; i < 3; i++) await vote(handler, createDevice(), 'Kefir', `10.${i}.0.1`);
+  const read = async () => {
+    process.env.ADMIN_TOKEN = ADMIN;
+    const res = createMockRes();
+    await handler({ method: 'GET', query: { export: '1' }, headers: { authorization: `Bearer ${ADMIN}` } }, res);
+    delete process.env.ADMIN_TOKEN;
+    return res.body.products;
+  };
+  assert.deepEqual(await read(), []);
+  await approve(redis, (await waiting(redis))[0]);
+  const [product] = await read();
+  assert.equal(product.name, 'Kefir');
+  assert.equal(product.locked, true, 'the pack builder looks for this mark');
+});
+
+test('lookups from one address are limited without touching the database', async () => {
+  let reads = 0;
+  const redis = { async hget() { reads++; return null; } };
+  const handler = createProductsHandler(() => redis, () => NOW);
+  let last;
+  for (let i = 0; i < 130; i++) {
+    last = createMockRes();
+    await handler({ method: 'GET', query: { ean: EAN }, headers: { 'x-forwarded-for': '9.9.9.9' } }, last);
+  }
+  assert.equal(last.statusCode, 429);
+  assert.ok(Number(last.headers['Retry-After']) >= 1);
+  assert.equal(reads, 120);
+});
+
+test('the salt of network hashes is a secret wherever there is a database', () => {
+  const req = { headers: { 'x-forwarded-for': '10.1.2.3' } };
+  const fallback = networkKey(req);
+  process.env.KV_REST_API_URL = 'https://db.example';
+  process.env.KV_REST_API_TOKEN = 'secret-of-the-database';
+  const derived = networkKey(req);
+  process.env.NETWORK_SALT = 'chosen';
+  const chosen = networkKey(req);
+  delete process.env.KV_REST_API_URL;
+  delete process.env.KV_REST_API_TOKEN;
+  delete process.env.NETWORK_SALT;
+  assert.equal(new Set([fallback, derived, chosen]).size, 3);
 });

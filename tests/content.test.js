@@ -247,6 +247,9 @@ test('/content relays the signed pack from the content-pack branch and lets the 
   assert.equal((await get('pack.json.sig')).headers['Content-Type'], 'text/plain; charset=utf-8');
   assert.equal((await get(`photos/${'a'.repeat(64)}.webp`)).statusCode, 404, 'missing on the branch');
   const before = seen.length;
+  const res = createMockRes();
+  await handler({ method: 'GET', query: { path: 'pack.json', x: '1' } }, res);
+  assert.equal(res.statusCode, 404, 'an address with something added to it has no copy at the CDN');
   for (const bad of ['../secrets', 'content/recipes.json', 'photos/x.webp', 'pack.json?x', `photos/${'a'.repeat(64)}.svg`]) {
     assert.equal((await get(bad)).statusCode, 404, bad);
   }
@@ -255,4 +258,30 @@ test('/content relays the signed pack from the content-pack branch and lets the 
   const unconfigured = createMockRes();
   await createContentHandler(fetchImpl, {})({ method: 'GET', query: { path: 'pack.json' } }, unconfigured);
   assert.equal(unconfigured.statusCode, 503);
+});
+
+test('notes do not push offered recipes out of the queue, and a dropped recipe is answered', async () => {
+  process.env.ADMIN_TOKEN = 'test-admin-token-0123456789abcdef';
+  const redis = createFakeRedis();
+  let clock = NOW;
+  const handler = createSuggestionsHandler(() => redis, () => clock, { limit: () => ({ success: true }) });
+  let n = 0;
+  const send = async (payload) => {
+    n++;
+    const res = createMockRes();
+    await handler({ method: 'POST', headers: { 'x-forwarded-for': `10.${n >> 8}.${n & 255}.1` }, body: createDevice().envelope({ ts: clock, ...payload }) }, res);
+    return res.body.id;
+  };
+  const first = await send({ kind: 'recipe_submission', recipe: offered, consent: true });
+  // Stand-ins for a full queue of notes.
+  await redis.lpush('suggestions:ids', ...Array.from({ length: 2000 }, (_, i) => `s_note_${i}`));
+  await send({ kind: 'other', text: 'one more note' });
+  const admin = createAdminHandler(() => redis, () => null, () => NOW);
+  const items = async () => (await adminCall(admin, { action: 'listSuggestions' })).body.items.map((s) => s.id);
+  assert.ok((await items()).includes(first));
+
+  await redis.lpush('suggestions:recipe_ids', ...Array.from({ length: 499 }, (_, i) => `s_recipe_${i}`));
+  await send({ kind: 'recipe_submission', recipe: offered, consent: true });
+  assert.equal(JSON.parse(await redis.hget('suggestion_status', first)).status, 'rejected');
+  delete process.env.ADMIN_TOKEN;
 });

@@ -16,7 +16,8 @@ import org.json.JSONObject
  *
  * Safety rules:
  *  - HTTPS only; pack.json is applied only if pack.json.sig verifies with PUBLIC_KEY_B64;
- *  - the pack version must be newer than the one already applied (no rollback to an older pack);
+ *  - the pack version must be newer than the one already applied, and never older than the newest one
+ *    this phone has seen, also after an app update or a restore has reset the applied one;
  *  - every photo must match the SHA-256 and size listed in the signed pack and decode as an image;
  *  - any failure leaves the current recipes untouched and the app keeps working offline.
  */
@@ -46,12 +47,20 @@ class ContentPackSync(
     val current =
       if (photosMissing) 0L else db.getSetting(SpizarniaDatabase.KEY_CONTENT_PACK_VERSION, "0").toLongOrNull() ?: 0L
 
+    // Kept apart from the applied version, which starts from 0 again when the recipes have to be rebuilt.
+    val newestSeen = maxOf(
+      db.getSetting(KEY_NEWEST_VERSION, "0").toLongOrNull() ?: 0L,
+      db.getSetting(SpizarniaDatabase.KEY_CONTENT_PACK_VERSION, "0").toLongOrNull() ?: 0L
+    )
+
     for (base in packBaseUrls) {
       if (!base.startsWith("https://")) continue
       val packBytes = httpGetBytes("$base/pack.json", MAX_PACK_BYTES) ?: continue
       val signature = httpGetBytes("$base/pack.json.sig", 1024)?.toString(Charsets.UTF_8) ?: continue
       if (!PackSignature.verify(packBytes, signature, publicKeyB64)) continue
       val pack = ContentPackParser.parse(packBytes.toString(Charsets.UTF_8)) ?: continue
+      if (pack.version < newestSeen) continue // a mirror left behind: the next one may have the current pack
+      if (pack.version > newestSeen) db.setSetting(KEY_NEWEST_VERSION, pack.version.toString())
       db.setSetting(SpizarniaDatabase.KEY_CONTENT_PACK_CHECKED_AT, now.toString())
       if (pack.version <= current) return@withContext Result.UpToDate
 
@@ -146,6 +155,7 @@ class ContentPackSync(
     )
 
     const val CREDITS_FILE = "content_credits.json"
+    private const val KEY_NEWEST_VERSION = "content_pack_newest_seen"
     private const val MAX_PACK_BYTES = 16 * 1024 * 1024
     private const val CHECK_INTERVAL_MS = 6L * 60 * 60 * 1000
 

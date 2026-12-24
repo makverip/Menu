@@ -266,7 +266,7 @@ class OpenFoodFactsRepository(
     }
     try {
       if (conn.responseCode != 200) return@runCatching null
-      val root = json.parseToJsonElement(conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }).jsonObject
+      val root = json.parseToJsonElement(conn.inputStream.readTextAtMost()).jsonObject
       if (root["found"]?.jsonPrimitive?.contentOrNull != "true") return@runCatching null
       val p = root["product"]?.jsonObject ?: return@runCatching null
       fun str(k: String) = p[k]?.jsonPrimitive?.contentOrNull.orEmpty()
@@ -305,7 +305,7 @@ class OpenFoodFactsRepository(
     }
     try {
       if (conn.responseCode != 200) return@runCatching null
-      val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+      val body = conn.inputStream.readTextAtMost()
       val root = json.parseToJsonElement(body).jsonObject
       val product = root["product"]?.jsonObject ?: return@runCatching null
       productFromOff(code, product)
@@ -548,7 +548,7 @@ class OpenFoodFactsRepository(
       }
       try {
         if (conn.responseCode != 200) return@runCatching emptyMap()
-        val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+        val body = conn.inputStream.readTextAtMost()
         val products = json.parseToJsonElement(body).jsonObject["products"]?.jsonArray.orEmpty()
         products.mapNotNull { el ->
           val o = el.jsonObject

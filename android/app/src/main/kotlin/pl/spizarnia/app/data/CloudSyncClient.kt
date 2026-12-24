@@ -27,6 +27,7 @@ data class CloudFamilyPayload(
   val pantry: List<PantryItem> = emptyList(),
   val shoppingList: List<ShoppingItem> = emptyList(),
   val customRecipes: List<Recipe> = emptyList(),
+  val usage: List<UsageObservation> = emptyList(),
   val updatedAt: String? = null
 )
 
@@ -52,22 +53,23 @@ data class FamilyMainDoc(
   val usage: List<UsageObservation> = emptyList()
 )
 
+/** One document as the server holds it; [serverNow] is the server's clock when it answered. */
+data class FamilyCopy<T>(val rev: Long, val doc: T, val serverNow: Long? = null)
+
 /** What the server holds now. A null document did not change since the revisions the phone sent. */
 data class FamilyRemote(
-  val mainRev: Long,
-  val main: FamilyMainDoc?,
-  val recipesRev: Long,
-  val recipes: List<Recipe>?
+  val main: FamilyCopy<FamilyMainDoc>?,
+  val recipes: FamilyCopy<List<Recipe>>?
 )
 
 sealed interface FamilyPutOutcome<out T> {
   data class Saved(val rev: Long) : FamilyPutOutcome<Nothing>
 
-  /** Another phone saved first; [current] is the server's copy at [rev] to merge with. */
-  data class Conflict<T>(val rev: Long, val current: T) : FamilyPutOutcome<T>
+  /** Another phone saved first; [current] is the server's copy to merge with. */
+  data class Conflict<T>(val current: FamilyCopy<T>) : FamilyPutOutcome<T>
 }
 
-/** The family code is unknown to the server (never created, or malformed). */
+/** The family code is unknown to the server (never created, deleted, or malformed). */
 class FamilyNotFoundException : Exception("Family not found")
 
 class FamilySyncHttpException(val status: Int) : Exception("HTTP $status")
@@ -97,7 +99,7 @@ class CloudSyncClient {
       try {
         val code = conn.responseCode
         if (code !in 200..299) error("HTTP $code")
-        val body = conn.inputStream.bufferedReader().use { it.readText() }
+        val body = conn.inputStream.readTextAtMost()
         json.decodeFromString(CloudPromosResponse.serializer(), body).promos
       } finally {
         conn.disconnect()
@@ -112,14 +114,16 @@ class CloudSyncClient {
   suspend fun createFamily(baseUrl: String, initialState: CloudFamilyPayload): Result<CreatedFamily> =
     withContext(Dispatchers.IO) {
       runCatching {
-        val reqBody = json.encodeToString(CloudFamilyCreateRequest.serializer(), CloudFamilyCreateRequest(initialState))
+        val reqBody = withoutDefaults(
+          json.encodeToJsonElement(CloudFamilyCreateRequest.serializer(), CloudFamilyCreateRequest(initialState))
+        ).toString()
         val conn = openJson(baseUrl, "/api/family/create", "POST")
         try {
           conn.doOutput = true
           conn.outputStream.use { it.write(reqBody.toByteArray(Charsets.UTF_8)) }
           val status = conn.responseCode
           if (status !in 200..299) throw FamilySyncHttpException(status)
-          val body = conn.inputStream.bufferedReader().use { it.readText() }
+          val body = conn.inputStream.readTextAtMost()
           val created = json.decodeFromString(CloudFamilyCreateResponse.serializer(), body)
           val code = FamilyCode.normalize(created.code) ?: error("Server returned an invalid family code")
           CreatedFamily(code, created.rev)
@@ -145,22 +149,53 @@ class CloudSyncClient {
       if (knownRevs != null) conn.setRequestProperty("X-Family-Revs", "${knownRevs.first},${knownRevs.second}")
       try {
         val status = conn.responseCode
-        if (status == 404) throw FamilyNotFoundException()
-        if (status !in 200..299) throw FamilySyncHttpException(status)
-        val body = json.parseToJsonElement(conn.inputStream.bufferedReader().use { it.readText() }).jsonObject
+        if (status !in 200..299) throw failure(status, conn)
+        val body = json.parseToJsonElement(conn.inputStream.readTextAtMost()).jsonObject
         val stateUnchanged = body["stateUnchanged"]?.jsonPrimitive?.booleanOrNull == true
         val recipesUnchanged = body["recipesUnchanged"]?.jsonPrimitive?.booleanOrNull == true
         FamilyRemote(
-          mainRev = body["rev"]?.jsonPrimitive?.longOrNull ?: 0L,
-          main = if (stateUnchanged) null else decodeMain(body["state"]),
-          recipesRev = body["recipesRev"]?.jsonPrimitive?.longOrNull ?: 0L,
-          recipes = if (recipesUnchanged) null else decodeList(body["recipes"], Recipe.serializer())
+          main = if (stateUnchanged) null else FamilyCopy(body.long("rev") ?: 0L, decodeMain(body["state"]), body.long("now")),
+          recipes = if (recipesUnchanged) null else {
+            FamilyCopy(body.long("recipesRev") ?: 0L, decodeList(body["recipes"], Recipe.serializer()), body.long("now"))
+          }
         )
       } finally {
         conn.disconnect()
       }
     }
   }
+
+  /**
+   * Deletes the family for everybody. The phones keep their own copies and learn at their next
+   * request that the code is no longer known.
+   */
+  suspend fun deleteFamily(baseUrl: String, familyCode: String): Result<Unit> = withContext(Dispatchers.IO) {
+    runCatching {
+      val code = FamilyCode.normalize(familyCode) ?: throw FamilyNotFoundException()
+      val conn = openJson(baseUrl, "/api/family", "DELETE", code)
+      try {
+        val status = conn.responseCode
+        if (status !in 200..299) throw failure(status, conn)
+      } finally {
+        conn.disconnect()
+      }
+    }
+  }
+
+  /**
+   * Only the family service itself may say that a family does not exist: a 404 of the hosting (a
+   * wrong or half-deployed address) must not make a phone give its family up.
+   */
+  private fun failure(status: Int, conn: HttpURLConnection): Exception {
+    if (status != 404) return FamilySyncHttpException(status)
+    val isAnswer = runCatching {
+      val body = json.parseToJsonElement(conn.errorStream.readTextAtMost()).jsonObject
+      body["found"]?.jsonPrimitive?.booleanOrNull == false || body["error"]?.jsonPrimitive?.content == "Family not found"
+    }.getOrDefault(false)
+    return if (isAnswer) FamilyNotFoundException() else FamilySyncHttpException(status)
+  }
+
+  private fun JsonObject.long(name: String): Long? = this[name]?.jsonPrimitive?.longOrNull
 
   /** Saves the pantry and shopping list if the server is still at [baseRev]. */
   suspend fun putFamilyMain(
@@ -205,7 +240,7 @@ class CloudSyncClient {
       val reqBody = JsonObject(
         mapOf(
           "doc" to JsonPrimitive(doc),
-          "state" to state,
+          "state" to withoutDefaults(state),
           "baseRev" to JsonPrimitive(baseRev)
         )
       ).toString()
@@ -214,17 +249,15 @@ class CloudSyncClient {
         conn.doOutput = true
         conn.outputStream.use { it.write(reqBody.toByteArray(Charsets.UTF_8)) }
         val status = conn.responseCode
-        if (status == 404) throw FamilyNotFoundException()
         if (status == 409) {
-          val body = json.parseToJsonElement(conn.errorStream.bufferedReader().use { it.readText() }).jsonObject
+          val body = json.parseToJsonElement(conn.errorStream.readTextAtMost()).jsonObject
           return@runCatching FamilyPutOutcome.Conflict(
-            rev = body["rev"]?.jsonPrimitive?.longOrNull ?: 0L,
-            current = decodeCurrent(body["state"])
+            FamilyCopy(body.long("rev") ?: 0L, decodeCurrent(body["state"]), body.long("now"))
           )
         }
-        if (status !in 200..299) throw FamilySyncHttpException(status)
-        val body = json.parseToJsonElement(conn.inputStream.bufferedReader().use { it.readText() }).jsonObject
-        FamilyPutOutcome.Saved(body["rev"]?.jsonPrimitive?.longOrNull ?: 0L)
+        if (status !in 200..299) throw failure(status, conn)
+        val body = json.parseToJsonElement(conn.inputStream.readTextAtMost()).jsonObject
+        FamilyPutOutcome.Saved(body.long("rev") ?: 0L)
       } finally {
         conn.disconnect()
       }
@@ -244,6 +277,30 @@ class CloudSyncClient {
   private fun <T> decodeList(element: JsonElement?, serializer: KSerializer<T>): List<T> {
     val array = element as? JsonArray ?: return emptyList()
     return array.mapNotNull { runCatching { json.decodeFromJsonElement(serializer, it) }.getOrNull() }
+  }
+
+  companion object {
+    /** Fields every app version fills in by itself when they are missing. */
+    private val LEFT_OUT = mapOf(
+      "imageUrl" to "",
+      "stockedAt" to "0",
+      "remindAfter" to "0",
+      "snoozeCount" to "0",
+      "isChecked" to "false",
+      "isStoreLocked" to "false",
+      "attachedPromoId" to "null",
+      "assignedStoreId" to "null"
+    )
+
+    /** The same lists in fewer bytes: a family document has a size limit. */
+    internal fun withoutDefaults(element: JsonElement): JsonElement = when (element) {
+      is JsonObject -> JsonObject(
+        element.filterNot { (key, v) -> v is JsonPrimitive && key in LEFT_OUT && LEFT_OUT[key] == v.content }
+          .mapValues { withoutDefaults(it.value) }
+      )
+      is JsonArray -> JsonArray(element.map(::withoutDefaults))
+      else -> element
+    }
   }
 
   private fun openJson(baseUrl: String, path: String, method: String, familyCode: String? = null): HttpURLConnection {

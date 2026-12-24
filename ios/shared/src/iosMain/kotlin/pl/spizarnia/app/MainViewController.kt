@@ -26,6 +26,7 @@ import androidx.compose.ui.window.ComposeUIViewController
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import pl.spizarnia.app.ios.NotificationPermission
+import pl.spizarnia.app.ios.prepareStorage
 import pl.spizarnia.app.timers.TimerNotifications
 import pl.spizarnia.app.timers.TimerRuntime
 import pl.spizarnia.app.timers.background
@@ -52,6 +53,8 @@ fun MainViewController(): UIViewController = ComposeUIViewController(
       onStopOrDispose {
         TimerRuntime.setAppVisible(Activity, false)
         background { TimerRuntime.store(Activity).flush() }
+        // iOS stops the app within a second or two: keep it going until the family has the last change.
+        vm.sendFamilyChangesNow()?.let { sending -> background { sending.join() } }
       }
     }
     DisposableEffect(vm) {
@@ -80,6 +83,7 @@ private fun Modifier.closesKeyboard(focus: FocusManager): Modifier =
 /** Called once by Swift, before the first screen: a tap on a notification may be what started the app. */
 @Suppress("unused")
 fun startNotifications() {
+  prepareStorage()
   UNUserNotificationCenter.currentNotificationCenter().delegate = Notifications.delegate
 }
 

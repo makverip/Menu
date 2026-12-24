@@ -1,6 +1,7 @@
 import { Redis } from '@upstash/redis';
 import { redisCredentials } from '../lib/redis-env.js';
 import { ChainFeed, switchesMark } from '../lib/chains/feed.js';
+import { allowCaller, createMemoryLimiter } from '../lib/request-guard.js';
 import { isAdmin } from './_lib/security.js';
 
 /**
@@ -33,7 +34,7 @@ function defaultFeed() {
   return shared;
 }
 
-export function createPromosHandler(getFeed = defaultFeed) {
+export function createPromosHandler(getFeed = defaultFeed, limiter = createMemoryLimiter(600)) {
   return async function handler(req, res) {
     res.setHeader('Access-Control-Allow-Origin', '*');
     res.setHeader('Access-Control-Allow-Methods', 'GET, PUT, OPTIONS');
@@ -42,6 +43,8 @@ export function createPromosHandler(getFeed = defaultFeed) {
     res.setHeader('Cache-Control', 'no-store');
     if (req.method === 'OPTIONS') return res.status(200).end();
     if (req.method !== 'GET' && req.method !== 'PUT') return res.status(405).json({ error: 'Method not allowed' });
+    // Room for a screen full of product pictures; the workflow's pushes carry a token instead.
+    if (req.method === 'GET' && !allowCaller(limiter, req, res)) return;
 
     // PROMO_ADMIN_TOKEN when set, else the moderation ADMIN_TOKEN both GitHub and Vercel already hold.
     const mayManage = () => isAdmin(req, process.env.PROMO_ADMIN_TOKEN) || isAdmin(req);

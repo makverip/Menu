@@ -9,8 +9,11 @@ object TimerAlarmScheduler {
 
   /** "Remind me in N h" for [recipeId] at [at]; replaces an earlier reminder of the same dish. */
   fun schedulePrepReminder(context: Context, recipeId: String, at: Long) {
-    val db = SpizarniaDatabase.shared(context)
-    val lang = TimerRuntime.language(db)
-    TimerNotifications.schedulePrepReady(recipeId, TimerRuntime.recipeTitle(db, recipeId, lang) ?: return, at, lang)
+    // Called from the screen, and the database may be busy with a long write.
+    background {
+      val db = SpizarniaDatabase.shared(context)
+      val lang = TimerRuntime.language(db)
+      TimerRuntime.recipeTitle(db, recipeId, lang)?.let { TimerNotifications.schedulePrepReady(recipeId, it, at, lang) }
+    }
   }
 }

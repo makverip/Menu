@@ -12,21 +12,28 @@
     h1 { font-size: 24px; } h2 { font-size: 18px; margin-top: 28px; } h3 { font-size: 16px; margin-top: 20px; }
     .meta { font-size: 14px; opacity: .7; }
     hr { margin: 40px 0; border: 0; border-top: 1px solid #8884; }
+    mark { padding: 0 4px; }
     nav a { margin-right: 12px; }
   </style>
 </head>
 <body>
   <h1>Spiżarnia: які дані ми зберігаємо</h1>
-  <p class="meta">Оновлено 6 грудня 2026 · <a href="#pl">Wersja polska</a></p>
+  <p class="meta">Оновлено 24 грудня 2026 · <a href="#pl">Wersja polska</a></p>
 
   <p>Застосунок працює без облікового запису: немає імені, e-mail, телефону чи пароля. Більшість даних
   ніколи не покидає телефон.</p>
 
+  <h2>Хто відповідає за дані</h2>
+  <!-- OWNER: fill in before the release (both languages): name, contact address. -->
+  <p>Розробник: <mark>[заповнити: ім'я або назва розробника]</mark>. Питання про дані та прохання про їх видалення:
+  <mark>[заповнити: адреса для звернень]</mark>.</p>
+
   <h2>Лише на телефоні</h2>
   <ul>
-    <li>Запаси, список покупок, історія приготування, обране.</li>
+    <li>Історія приготування й обране; запаси та список покупок, доки ви не створили сім'ю або не приєдналися до неї.</li>
     <li>Ваші рецепти з позначкою «Тільки я» і всі фото рецептів.</li>
-    <li>Фото чеків і штрихкодів: вони розпізнаються на самому телефоні й нікуди не надсилаються.</li>
+    <li>Фото чеків, штрихкодів, етикеток і продуктів: вони розпізнаються на самому телефоні й нікуди не надсилаються.</li>
+    <li>Телефон може зробити копію цих даних у вашому обліковому записі Google чи Apple, якщо ви ввімкнули резервне копіювання.</li>
   </ul>
 
   <h2>На нашому сервері</h2>
@@ -36,6 +43,9 @@
     <li>Запаси, список покупок і рецепти з позначкою «Моя сім'я». Фото рецептів і обране не надсилаються.</li>
     <li>Нагадування «чи закінчилось?»: для кожного продукту ми зберігаємо лише скільки днів ваша сім'я його використовувала (до 5 останніх відповідей). Це потрібно, щоб нагадування краще підходили саме вам. Дані належать лише вашій сім'ї, не об'єднуються з даними інших користувачів. Їх можна стерти кнопкою «Скинути навчання» в профілі.</li>
     <li>Доступ до цих даних має кожен, хто знає код сім'ї. Не діліться кодом з чужими людьми.</li>
+    <li>Коли ви приєднуєтеся до сім'ї, ваші запаси, список і рецепти «Моя сім'я» додаються до сімейних.</li>
+    <li>Дані лежать на сервері, доки хтось із сім'ї не видалить її в профілі («Вийти із сім'ї» → «Видалити сім'ю для всіх»).
+    Якщо просто вийти, вони лишаються в решти сім'ї. <!-- OWNER: decide whether unused families expire. --><mark>[заповнити: через скільки часу видаляються сім'ї, якими ніхто не користується]</mark></li>
   </ul>
   <h3>Пропозиції та рецепти «для всіх»</h3>
   <ul>
@@ -43,52 +53,72 @@
     <li>Рецепт надсилається лише після того, як ви поставите позначку згоди. Його перевіряє модератор: схвалений
     рецепт публікується для всіх користувачів без імені автора, а модератор може його відредагувати
     (переклад, оформлення). Відхилений рецепт видаляється з черги, телефон бачить лише статус.</li>
+    <li><mark>[заповнити: скільки зберігаються розглянуті пропозиції та їх статуси]</mark></li>
   </ul>
-  <h3>Назви невідомих штрихкодів</h3>
+  <h3>Назви невідомих штрихкодів (лише якщо ви поставили позначку «Поділитися назвою з іншими»)</h3>
   <ul>
-    <li>Штрихкод, назва, кількість, одиниця, анонімний ідентифікатор телефону і час. Назва стає спільною лише
-    тоді, коли її підтвердять кілька телефонів з різних мереж.</li>
+    <li>Штрихкод, введена назва, кількість, одиниця, категорія продукту, текст складу й харчової цінності, прочитаний
+    телефоном з етикетки, анонімний ідентифікатор телефону і час. Фото етикетки не надсилаються.</li>
+    <li>Назва стає спільною лише тоді, коли її підтвердять кілька телефонів з різних мереж і схвалить модератор.
+    Голоси зберігаються рік після останнього голосу за цей код; схвалена назва лишається в каталозі без зв'язку з вами.</li>
   </ul>
   <h3>Технічні дані</h3>
   <ul>
-    <li><b>Анонімний ідентифікатор телефону</b> — хеш публічного ключа, створеного в Android Keystore.
+    <li><b>Анонімний ідентифікатор телефону</b> — хеш публічного ключа, створеного в сховищі ключів телефону (Android Keystore,
+    на iPhone — Keychain).
     Приватний ключ не покидає телефон. Ідентифікатор потрібен, щоб один телефон мав один голос і щоб
-    можна було заблокувати спам.</li>
-    <li><b>Мережа</b> — хеш (із сіллю) частини IP-адреси, для обмеження кількості запитів. Саму IP-адресу ми
+    можна було заблокувати спам. Він надсилається лише з пропозиціями, рецептами «для всіх» і назвами
+    штрихкодів; запис про нього зникає через рік без використання, запис про заблокований телефон лишається.</li>
+    <li><b>Мережа</b> — хеш (із сіллю) IP-адреси або її частини, для обмеження кількості запитів і для підрахунку голосів з різних мереж.
+    Лічильники запитів зникають щонайбільше за добу, хеш мережі біля голосу — разом з голосом. Саму IP-адресу ми
     не зберігаємо; хостинг (Vercel) може тимчасово вести власні технічні журнали.</li>
   </ul>
 
   <h2>Інші сервіси</h2>
   <ul>
-    <li><b>Open Food Facts</b> — коли ви скануєте штрихкод, телефон надсилає туди сам штрихкод, щоб дізнатися назву продукту.</li>
-    <li><b>TheMealDB</b>, <b>Wikimedia Commons</b> — звідти завантажуються рецепти й фото.
-    Ці сервіси бачать звичайний запит від телефону, але не отримують ваших даних із застосунку.</li>
+    <li><b>Open Food Facts</b> — телефон надсилає туди штрихкод, який ви сканували, а під час пошуку в каталозі
+    продуктів — штрихкоди знайдених товарів, для яких немає фото (до 24 за раз). Звідти ж завантажуються фото товарів.</li>
+    <li><b>TheMealDB</b>, <b>Wikimedia Commons</b> — звідти завантажуються фото продуктів, один раз для кожного.
+    В адресі фото є назва продукту, тож ці сервіси можуть побачити, фото яких продуктів завантажив ваш телефон.</li>
+    <li><b>GitHub Pages</b> — запасне місце, звідки телефон бере спільний набір рецептів, коли наш сервер недоступний.</li>
+    <li><b>Google ML Kit</b> (лише Android) — розпізнає текст і штрихкоди на самому телефоні. Фото й розпізнаний текст
+    Google не отримує, але бібліотека сама може надсилати Google технічну звітність: модель телефону, версію системи й
+    застосунку, мову, країну, тип мережі, відомості про роботу розпізнавання. Застосунок не вмикає і не читає цих звітів.</li>
+    <li><b>Google Fonts</b> — лише на нашій вебсторінці, не в застосунку: браузер завантажує звідти шрифти.</li>
+    <li>Кожен із цих сервісів бачить IP-адресу вашого телефону, як і будь-який сайт.</li>
     <li><b>Акції магазинів</b> — телефон запитує їх лише в нашого сервера. Наш сервер збирає ціни з відкритих
     сайтів торгових мереж; жодні дані про вас мережам не передаються. Кнопка «Показати в газетці» чи
     «Відкрити сайт мережі» відкриває сайт цієї мережі у вашому браузері.</li>
-    <li>Реклами, аналітики й трекерів у застосунку немає.</li>
+    <li>Реклами в застосунку немає, і ми не стежимо за тим, як ви ним користуєтеся.</li>
   </ul>
 
   <h2>Видалення</h2>
   <ul>
     <li>Видаліть застосунок або очистьте його дані, щоб стерти все, що зберігається на телефоні.</li>
-    <li>Щоб видалити дані сім'ї чи надіслані пропозиції з сервера, напишіть через «Запропонувати страву» → «Інше»
+    <li>Дані сім'ї з сервера видаляє кнопка «Вийти із сім'ї» в профілі, якщо позначити «Видалити сім'ю для всіх».
+    Робіть це до видалення застосунку: без коду сім'ї ми не можемо знайти її дані.</li>
+    <li>Щоб видалити надіслані пропозиції, напишіть нам на адресу вгорі або через «Запропонувати страву» → «Інше»
     в профілі застосунку.</li>
   </ul>
 
   <hr>
 
   <h1 id="pl">Spiżarnia: jakie dane przechowujemy</h1>
-  <p class="meta">Aktualizacja: 6 grudnia 2026</p>
+  <p class="meta">Aktualizacja: 24 grudnia 2026</p>
 
   <p>Aplikacja działa bez konta: nie ma imienia, e-maila, telefonu ani hasła. Większość danych nigdy nie
   opuszcza telefonu.</p>
 
+  <h2>Kto odpowiada za dane</h2>
+  <p>Twórca aplikacji: <mark>[do uzupełnienia: imię i nazwisko lub nazwa]</mark>. Pytania o dane i prośby o ich usunięcie:
+  <mark>[do uzupełnienia: adres kontaktowy]</mark>.</p>
+
   <h2>Tylko na telefonie</h2>
   <ul>
-    <li>Zapasy, lista zakupów, historia gotowania, ulubione.</li>
+    <li>Historia gotowania i ulubione; zapasy i lista zakupów, dopóki nie utworzysz rodziny lub do niej nie dołączysz.</li>
     <li>Twoje przepisy oznaczone „Tylko ja” i wszystkie zdjęcia przepisów.</li>
-    <li>Zdjęcia paragonów i kodów kreskowych: są rozpoznawane na telefonie i nigdzie nie są wysyłane.</li>
+    <li>Zdjęcia paragonów, kodów kreskowych, etykiet i produktów: są rozpoznawane na telefonie i nigdzie nie są wysyłane.</li>
+    <li>Telefon może zapisać kopię tych danych na Twoim koncie Google lub Apple, jeśli masz włączoną kopię zapasową.</li>
   </ul>
 
   <h2>Na naszym serwerze</h2>
@@ -98,6 +128,9 @@
     <li>Zapasy, lista zakupów i przepisy oznaczone „Moja rodzina”. Zdjęcia przepisów i ulubione nie są wysyłane.</li>
     <li>Przypomnienia „czy się skończyło?”: dla każdego produktu zapisujemy tylko, ile dni Twoja rodzina go zużywała (do 5 ostatnich odpowiedzi). Dzięki temu przypomnienia lepiej pasują do Waszych nawyków. Dane należą wyłącznie do Twojej rodziny i nie są łączone z danymi innych użytkowników. Można je wymazać przyciskiem „Zresetuj naukę” w profilu.</li>
     <li>Dostęp do tych danych ma każdy, kto zna kod rodziny. Nie udostępniaj kodu obcym osobom.</li>
+    <li>Gdy dołączasz do rodziny, Twoje zapasy, lista i przepisy „Moja rodzina” są dodawane do rodzinnych.</li>
+    <li>Dane są na serwerze, dopóki ktoś z rodziny nie usunie jej w profilu („Opuść rodzinę” → „Usuń rodzinę dla wszystkich”).
+    Jeśli tylko ją opuścisz, zostają u pozostałych. <mark>[do uzupełnienia: po jakim czasie usuwane są nieużywane rodziny]</mark></li>
   </ul>
   <h3>Propozycje i przepisy „dla wszystkich”</h3>
   <ul>
@@ -105,35 +138,51 @@
     <li>Przepis jest wysyłany dopiero po zaznaczeniu zgody. Sprawdza go moderator: zatwierdzony przepis jest
     publikowany dla wszystkich użytkowników bez imienia autora, a moderator może go zredagować (tłumaczenie,
     forma). Odrzucony przepis jest usuwany z kolejki, telefon widzi tylko status.</li>
+    <li><mark>[do uzupełnienia: jak długo przechowywane są rozpatrzone propozycje i ich statusy]</mark></li>
   </ul>
-  <h3>Nazwy nieznanych kodów kreskowych</h3>
+  <h3>Nazwy nieznanych kodów kreskowych (tylko jeśli zaznaczysz „Udostępnij nazwę innym”)</h3>
   <ul>
-    <li>Kod kreskowy, nazwa, ilość, jednostka, anonimowy identyfikator telefonu i czas. Nazwa staje się wspólna
-    dopiero wtedy, gdy potwierdzi ją kilka telefonów z różnych sieci.</li>
+    <li>Kod kreskowy, wpisana nazwa, ilość, jednostka, kategoria produktu, tekst składu i wartości odżywczych odczytany
+    przez telefon z etykiety, anonimowy identyfikator telefonu i czas. Zdjęcia etykiety nie są wysyłane.</li>
+    <li>Nazwa staje się wspólna dopiero wtedy, gdy potwierdzi ją kilka telefonów z różnych sieci i zatwierdzi moderator.
+    Głosy są przechowywane przez rok od ostatniego głosu na dany kod; zatwierdzona nazwa zostaje w katalogu bez związku z Tobą.</li>
   </ul>
   <h3>Dane techniczne</h3>
   <ul>
-    <li><b>Anonimowy identyfikator telefonu</b> — skrót klucza publicznego utworzonego w Android Keystore.
-    Klucz prywatny nie opuszcza telefonu. Identyfikator pozwala, by jeden telefon miał jeden głos, i pomaga blokować spam.</li>
-    <li><b>Sieć</b> — skrót (z solą) części adresu IP, do limitów zapytań. Samego adresu IP nie przechowujemy;
+    <li><b>Anonimowy identyfikator telefonu</b> — skrót klucza publicznego utworzonego w magazynie kluczy telefonu (Android Keystore,
+    na iPhonie — Keychain).
+    Klucz prywatny nie opuszcza telefonu. Identyfikator pozwala, by jeden telefon miał jeden głos, i pomaga blokować spam.
+    Jest wysyłany tylko z propozycjami, przepisami „dla wszystkich” i nazwami kodów; wpis o nim znika po roku bez użycia,
+    wpis o zablokowanym telefonie zostaje.</li>
+    <li><b>Sieć</b> — skrót (z solą) adresu IP lub jego części, do limitów zapytań i liczenia głosów z różnych sieci.
+    Liczniki zapytań znikają najpóźniej po dobie, skrót sieci przy głosie — razem z głosem. Samego adresu IP nie przechowujemy;
     hosting (Vercel) może tymczasowo prowadzić własne dzienniki techniczne.</li>
   </ul>
 
   <h2>Inne usługi</h2>
   <ul>
-    <li><b>Open Food Facts</b> — po zeskanowaniu kodu telefon wysyła tam sam kod, aby poznać nazwę produktu.</li>
-    <li><b>TheMealDB</b>, <b>Wikimedia Commons</b> — stamtąd pobierane są przepisy i zdjęcia.
-    Te usługi widzą zwykłe zapytanie z telefonu, ale nie dostają Twoich danych z aplikacji.</li>
+    <li><b>Open Food Facts</b> — telefon wysyła tam zeskanowany kod kreskowy, a podczas szukania w katalogu produktów
+    kody znalezionych towarów, które nie mają zdjęcia (do 24 naraz). Stamtąd pobierane są też zdjęcia towarów.</li>
+    <li><b>TheMealDB</b>, <b>Wikimedia Commons</b> — stamtąd pobierane są zdjęcia produktów, każde raz.
+    Adres zdjęcia zawiera nazwę produktu, więc te usługi mogą zobaczyć, zdjęcia jakich produktów pobrał Twój telefon.</li>
+    <li><b>GitHub Pages</b> — zapasowe miejsce, z którego telefon bierze wspólny zestaw przepisów, gdy nasz serwer nie działa.</li>
+    <li><b>Google ML Kit</b> (tylko Android) — rozpoznaje tekst i kody na samym telefonie. Zdjęć ani odczytanego tekstu
+    Google nie dostaje, ale biblioteka może sama wysyłać do Google raporty techniczne: model telefonu, wersję systemu i
+    aplikacji, język, kraj, typ sieci, informacje o działaniu rozpoznawania. Aplikacja ich nie włącza i nie czyta.</li>
+    <li><b>Google Fonts</b> — tylko na naszej stronie internetowej, nie w aplikacji: przeglądarka pobiera stamtąd czcionki.</li>
+    <li>Każda z tych usług widzi adres IP Twojego telefonu, jak każda strona internetowa.</li>
     <li><b>Promocje sklepów</b> — telefon pyta o nie wyłącznie nasz serwer. Nasz serwer zbiera ceny z publicznych
     stron sieci handlowych; żadne dane o Tobie nie trafiają do sieci. Przycisk „Pokaż w gazetce” lub
     „Otwórz stronę sieci” otwiera stronę tej sieci w Twojej przeglądarce.</li>
-    <li>W aplikacji nie ma reklam, analityki ani trackerów.</li>
+    <li>W aplikacji nie ma reklam i nie śledzimy, jak z niej korzystasz.</li>
   </ul>
 
   <h2>Usuwanie</h2>
   <ul>
     <li>Usuń aplikację lub wyczyść jej dane, aby skasować wszystko, co jest na telefonie.</li>
-    <li>Aby usunąć dane rodziny lub wysłane propozycje z serwera, napisz przez „Zaproponuj danie” → „Inne”
+    <li>Dane rodziny usuwa z serwera przycisk „Opuść rodzinę” w profilu, jeśli zaznaczysz „Usuń rodzinę dla wszystkich”.
+    Zrób to przed usunięciem aplikacji: bez kodu rodziny nie możemy znaleźć jej danych.</li>
+    <li>Aby usunąć wysłane propozycje, napisz do nas na adres podany wyżej albo przez „Zaproponuj danie” → „Inne”
     w profilu aplikacji.</li>
   </ul>
 </body>

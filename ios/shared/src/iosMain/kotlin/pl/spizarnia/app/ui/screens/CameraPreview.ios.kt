@@ -120,7 +120,9 @@ private class BackCamera(photos: Boolean, analyzer: ImageAnalysis.Analyzer?) {
   fun stop() = dispatch_async(control) { session.stopRunning() }
 
   private fun takePhoto(onBitmap: (Bitmap) -> Unit) {
-    if (photoOutput.connectionWithMediaType(AVMediaTypeVideo) == null || photoDelegate != null) return
+    // Not started yet, or taken by a call: iOS answers a photo asked for now by closing the app.
+    val connection = photoOutput.connectionWithMediaType(AVMediaTypeVideo) ?: return
+    if (!session.running || !connection.active || !connection.enabled || photoDelegate != null) return
     val answer = object : NSObject(), AVCapturePhotoCaptureDelegateProtocol {
       override fun captureOutput(output: AVCapturePhotoOutput, didFinishProcessingPhoto: AVCapturePhoto, error: NSError?) {
         val photo = didFinishProcessingPhoto.fileDataRepresentation()?.let { UIImage(data = it) }?.toBitmap(MAX_PHOTO_SIDE)

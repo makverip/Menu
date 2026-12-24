@@ -69,6 +69,8 @@ class MainActivity : ComponentActivity() {
 
   private fun handleLaunchIntent(intent: Intent?) {
     val receipts = intent?.let { IntentCompat.getParcelableArrayListExtra(it, ReceiptShareActivity.EXTRA_RECEIPTS, Uri::class.java) }
+      // Any app can start this screen, so the addresses are checked here too.
+      ?.filter { ReceiptShareActivity.isFromAnotherApp(it, packageName) }
     if (!receipts.isNullOrEmpty()) {
       vm.handleLaunchRequest(KitchenViewModel.LaunchRequest.Receipts(receipts))
       return

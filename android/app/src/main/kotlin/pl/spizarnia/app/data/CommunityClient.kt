@@ -28,8 +28,8 @@ object DeviceIdentity {
 
   private fun keyStore() = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
 
-  @Synchronized
-  private fun ensureKey(): Pair<PrivateKey, ByteArray> {
+  // A block, not @Synchronized: on the iPhone only the block locks.
+  private fun ensureKey(): Pair<PrivateKey, ByteArray> = synchronized(this) {
     val ks = keyStore()
     if (!ks.containsAlias(ALIAS)) {
       KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_EC, "AndroidKeyStore").apply {
@@ -43,7 +43,7 @@ object DeviceIdentity {
       }
     }
     val entry = ks.getEntry(ALIAS, null) as KeyStore.PrivateKeyEntry
-    return entry.privateKey to entry.certificate.publicKey.encoded
+    entry.privateKey to entry.certificate.publicKey.encoded
   }
 
   /** Signed envelope { payload, publicKey, signature } understood by api/_lib/security.js. */
@@ -167,7 +167,7 @@ class CommunityClient(private val baseUrl: String = LiveCatalogSync.BAKED_SERVER
       }
       try {
         if (conn.responseCode != 200) return@runCatching null
-        val text = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+        val text = conn.inputStream.readTextAtMost()
         json.decodeFromString(StatusesResponse.serializer(), text).statuses
       } finally {
         conn.disconnect()
@@ -199,7 +199,7 @@ class CommunityClient(private val baseUrl: String = LiveCatalogSync.BAKED_SERVER
       try {
         conn.outputStream.use { it.write(body.toByteArray(Charsets.UTF_8)) }
         val code = conn.responseCode
-        val text = if (code == 200) conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() } else null
+        val text = if (code == 200) conn.inputStream.readTextAtMost() else null
         code to text
       } finally {
         conn.disconnect()

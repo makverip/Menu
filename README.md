@@ -73,8 +73,8 @@ Lekki serverless backend obsługujący aktualizację promocji oraz opcjonalną s
 - Wyłączniki: oferty i zdjęcia każdej sieci wyłącza się osobno, bez wdrożenia i bez aktualizacji aplikacji — w GitHubie *Actions → Chain switch* albo `node tools/promos/switch.mjs biedronka offers off`. Zdjęcia mają trzy stany: `leaflet` (fragment gazetki, domyślnie), `cutout` (same wycięte produkty) i `off`. Gdy sieć ma zastrzeżenia: `node tools/promos/switch.mjs biedronka photos cutout`. Wycięte produkty powstają w tle przy każdym zbieraniu ofert, więc zamiana działa od razu; oferta bez wyciętego zdjęcia pokazuje własny rysunek aplikacji.
 - Katalog produktów (`lib/catalog/`): oferta jest łączona z istniejącym produktem tylko przy pewności co najmniej 85% i zgodnej marce, wariancie i opakowaniu; w innym wypadku powstaje nowa karta. Zdjęcie jest wycinane tylko dla nowych produktów (`tools/promos/cutout.mjs`).
 - `POST /api/family/create` (body `{ state? }`) — tworzy nową rodzinę; **kod generuje serwer** (12 znaków, kryptograficznie losowy, np. `ABCD-EFGH-JKMN`). Klient nie może wybrać własnego kodu.
-- `GET / PUT /api/family` (nagłówek `X-Family-Code: <kod>`, PUT body `{ state }`) — synchronizacja spiżarni i listy zakupów rodziny. `PUT` działa tylko dla istniejących kodów (nieznany kod → `404`).
-- Limity: 30 zapytań/min na IP dla `/api/family*` (dodatkowo 10 nowych rodzin/godz. na IP), stan rodziny maks. 100 KB (`413` powyżej). Logika w `lib/family.js`.
+- `GET / PUT / DELETE /api/family` (nagłówek `X-Family-Code: <kod>`, PUT body `{ doc, state, baseRev }`) — synchronizacja spiżarni, listy zakupów i przepisów rodziny. `PUT` działa tylko dla istniejących kodów (nieznany kod → `404`) i tylko z wersją, którą telefon ostatnio widział (`baseRev`). `DELETE` usuwa dane rodziny dla wszystkich.
+- Limity: 120 zapytań/min na rodzinę i 300/min na adres (dodatkowo 10 nowych rodzin/godz. na adres), stan rodziny maks. 300 KB (`413` powyżej). Logika w `lib/family.js`.
 
 ### Testy backendu i silnika webowego
 ```bash

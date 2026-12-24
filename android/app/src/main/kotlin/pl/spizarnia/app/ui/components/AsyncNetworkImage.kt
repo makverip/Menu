@@ -34,6 +34,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import pl.spizarnia.app.ui.theme.BgPhotoSlot
 import pl.spizarnia.app.ui.theme.TextTertiary
+import pl.spizarnia.app.data.MAX_PHOTO_BYTES
+import pl.spizarnia.app.data.readAtMost
 
 internal object ImageCacheManager {
   // 20 MB in-memory bitmap cache
@@ -70,7 +72,11 @@ internal object ImageCacheManager {
       inSampleSize = sample
       inPreferredConfig = Bitmap.Config.ARGB_8888
     }
-    return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOpts)
+    return try {
+      BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOpts)
+    } catch (_: OutOfMemoryError) {
+      null
+    }
   }
 
   suspend fun loadBitmap(context: Context, url: String): Bitmap? {
@@ -115,7 +121,7 @@ internal object ImageCacheManager {
   /** The photo's file as the server has it, from the disk cache or else the network. */
   private suspend fun photoBytes(context: Context, url: String): ByteArray? = withContext(Dispatchers.IO) {
     val diskFile = cacheFile(context, url)
-    if (diskFile.exists() && diskFile.length() > 200) {
+    if (diskFile.exists() && diskFile.length() in 201..MAX_PHOTO_BYTES.toLong()) {
       runCatching { diskFile.readBytes() }.getOrNull()?.takeIf { isPicture(it) }?.let { return@withContext it }
     }
     val conn = runCatching {
@@ -130,7 +136,7 @@ internal object ImageCacheManager {
     }.getOrNull() ?: return@withContext null
     try {
       if (conn.responseCode !in 200..299) return@withContext null
-      val bytes = conn.inputStream.use { it.readBytes() }
+      val bytes = conn.inputStream.use { it.readAtMost(MAX_PHOTO_BYTES) }
       if (bytes.size <= 200) return@withContext null
       runCatching { diskFile.writeBytes(bytes) }
       bytes
