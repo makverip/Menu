@@ -26,7 +26,7 @@
     {
       "ingredientId": "couscous",
       "namePl": "Kasza kuskus",
-      "nameUk": "Кус-кус",
+      "nameUk": "Кускус",
       "quantity": 200,
       "unitCode": "g"
     },
@@ -73,7 +73,7 @@
         "minSec": 300,
         "maxSec": 420,
         "labelPl": "Kuskus",
-        "labelUk": "Кус-кус"
+        "labelUk": "Кускус"
       },
       "cuePl": "woda jest całkowicie wchłonięta",
       "cueUk": "вода повністю вбралася",
@@ -86,7 +86,7 @@
         }
       ],
       "textPl": "Wsyp {i:couscous|kuskus} do miski, dodaj {i:salt|sól}, zalej wrzątkiem, przykryj talerzem i odstaw.",
-      "textUk": "Висипте {i:couscous|кус-кус} у миску, додайте {i:salt|сіль}, залийте окропом, накрийте тарілкою й залиште."
+      "textUk": "Висипте {i:couscous|кускус} у миску, додайте {i:salt|сіль}, залийте окропом, накрийте тарілкою й залиште."
     },
     {
       "id": "s3",
@@ -104,7 +104,7 @@
         }
       ],
       "textPl": "Dodaj {i:butter|masło} i rozluźnij {i:couscous|kuskus} widelcem, aż będzie sypki.",
-      "textUk": "Додайте {i:butter|масло} й розпушіть {i:couscous|кус-кус} виделкою, доки не стане розсипчастим."
+      "textUk": "Додайте {i:butter|масло} й розпушіть {i:couscous|кускус} виделкою, доки не стане розсипчастим."
     }
   ]
 }

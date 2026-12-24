@@ -2,7 +2,7 @@
   "id": "rec_pl_jajko_sadzone",
   "schema": 2,
   "titlePl": "Jajko sadzone",
-  "titleUk": "Яєчня-глазунья",
+  "titleUk": "Яєчня-оката",
   "categoryId": "breakfast",
   "courseId": "breakfast",
   "mealTimes": [
@@ -125,7 +125,7 @@
         }
       ],
       "textPl": "Oprósz jajka {i:salt|solą} i {i:black_pepper|pieprzem}, podawaj od razu z {i:bread|chlebem}.",
-      "textUk": "Посоліть яйця {i:salt|сіллю}, поперчіть {i:black_pepper|перцем} і подавайте одразу з {i:bread|хлібом}."
+      "textUk": "Приправте яйця {i:salt|сіллю} та {i:black_pepper|перцем} і подавайте одразу з {i:bread|хлібом}."
     }
   ]
 }

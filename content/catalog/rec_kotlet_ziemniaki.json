@@ -139,7 +139,7 @@
         }
       ],
       "textPl": "Rozbij {i:chicken_fillet|filety z kurczaka} na cienkie kotlety i oprósz je {i:salt|solą} i {i:black_pepper|pieprzem}.",
-      "textUk": "Відбийте {i:chicken_fillet|куряче філе} на тонкі відбивні, посоліть {i:salt|сіллю} й поперчіть {i:black_pepper|перцем}."
+      "textUk": "Відбийте {i:chicken_fillet|куряче філе} на тонкі відбивні, приправте {i:salt|сіллю} й поперчіть {i:black_pepper|перцем}."
     },
     {
       "id": "s4",

@@ -104,8 +104,8 @@
           "key": "brown_sugar"
         }
       ],
-      "textPl": "Rozetrzyj miękkie {i:butter|masło} z {i:brown_sugar|brązowym cukrem} na gładką masę.",
-      "textUk": "Розітріть м'яке {i:butter|масло} з {i:brown_sugar|коричневим цукром} до однорідної маси."
+      "textPl": "Rozgrzej piekarnik do 180°C. Rozetrzyj miękkie {i:butter|masło} z {i:brown_sugar|brązowym cukrem} na gładką masę.",
+      "textUk": "Розігрійте духовку до 180°C. Розітріть м'яке {i:butter|масло} з {i:brown_sugar|коричневим цукром} до однорідної маси."
     },
     {
       "id": "s2",

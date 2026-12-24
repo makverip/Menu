@@ -37,8 +37,8 @@
       "nameUk": "Цукор",
       "quantity": 50,
       "unitCode": "g",
-      "notePl": "4 czubate łyżeczki",
-      "noteUk": "4 ч. ложки з гіркою"
+      "notePl": "4 płaskie łyżki",
+      "noteUk": "4 ст. ложки без гірки"
     },
     {
       "ingredientId": "vanilla_sugar",

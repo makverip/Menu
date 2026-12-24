@@ -12,7 +12,7 @@
   "tags": [
     "oven"
   ],
-  "timeMinutes": 75,
+  "timeMinutes": 95,
   "activeMinutes": 25,
   "difficulty": 1,
   "baseServings": 12,
@@ -196,7 +196,7 @@
       "textPl": "Piecz, aż ciasto i kruszonka się zrumienią.",
       "textUk": "Випікайте, доки пиріг і крихта не підрум'яняться.",
       "cuePl": "patyczek wbity w ciasto wychodzi suchy",
-      "cueUk": "дерев'яна паличка з тіста виходить сухою"
+      "cueUk": "дерев'яна паличка, вийнята з пирога, суха"
     },
     {
       "id": "s6",

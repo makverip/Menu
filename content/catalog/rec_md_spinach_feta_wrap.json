@@ -119,8 +119,8 @@
           "key": "feta_cheese"
         }
       ],
-      "textPl": "Wymieszaj ciepły szpinak z pokruszoną {i:feta_cheese|fetą}.",
-      "textUk": "Додайте до теплого шпинату розкришений сир {i:feta_cheese|фета}."
+      "textPl": "Dodaj pokruszoną {i:feta_cheese|fetę} do jajek ze szpinakiem i wymieszaj.",
+      "textUk": "Додайте розкришений сир {i:feta_cheese|фета} до яєць зі шпинатом і перемішайте."
     },
     {
       "id": "s4",

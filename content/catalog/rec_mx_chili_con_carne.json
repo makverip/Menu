@@ -2,7 +2,7 @@
   "id": "rec_mx_chili_con_carne",
   "schema": 2,
   "titlePl": "Gęste Chili con carne z czerwoną fasolą i kukurydzą",
-  "titleUk": "Насичене Чілі кон карне з червоною квасолею та кукурудзою",
+  "titleUk": "Насичене чилі кон карне з червоною квасолею та кукурудзою",
   "categoryId": "lunch",
   "courseId": "main",
   "mealTimes": [
@@ -198,7 +198,7 @@
         }
       ],
       "textPl": "Wlej {i:canned_tomatoes|pomidory z puszki} oraz {q:100 ml} wody, wsyp odsączoną {i:canned_beans|fasolę} i {i:corn|kukurydzę}, dopraw {i:salt|solą}.",
-      "textUk": "Влийте {i:canned_tomatoes|консервовані томати} й {q:100 ml} води, додайте промиту {i:canned_beans|квасолю} та {i:corn|кукурудзу}, посоліть {i:salt|сіллю}."
+      "textUk": "Влийте {i:canned_tomatoes|консервовані томати} й {q:100 ml} води, додайте промиту {i:canned_beans|квасолю} та {i:corn|кукурудзу}, приправте {i:salt|сіллю}."
     },
     {
       "id": "s5",
@@ -210,12 +210,12 @@
       "timer": {
         "minSec": 1200,
         "labelPl": "Chili",
-        "labelUk": "Чілі"
+        "labelUk": "Чилі"
       },
       "textPl": "Duś pod przykryciem na małym ogniu.",
       "textUk": "Тушкуйте під кришкою на малому вогні.",
       "cuePl": "chili jest gęste i aromatyczne",
-      "cueUk": "чілі густе й ароматне"
+      "cueUk": "чилі густе й ароматне"
     }
   ]
 }

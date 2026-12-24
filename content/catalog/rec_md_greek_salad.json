@@ -78,6 +78,21 @@
       "quantity": 0.5,
       "unitCode": "pcs",
       "section": "dressing"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "dried_oregano",
+      "namePl": "Oregano suszone",
+      "nameUk": "Сушений орегано",
+      "quantity": 1,
+      "unitCode": "g"
     }
   ],
   "steps": [
@@ -139,10 +154,16 @@
       "uses": [
         {
           "key": "feta_cheese"
+        },
+        {
+          "key": "dried_oregano"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
-      "textPl": "Na wierzchu ułóż gruby plaster lub większe kostki {i:feta_cheese|sera feta} i oprósz czarnym pieprzem.",
-      "textUk": "Зверху викладіть велику скибку або великі кубики {i:feta_cheese|сиру фета} та приправте чорним перцем."
+      "textPl": "Na wierzchu ułóż gruby plaster lub większe kostki {i:feta_cheese|sera feta} oprósz {i:dried_oregano|oregano} i czarnym {i:black_pepper|pieprzem}.",
+      "textUk": "Зверху викладіть велику скибку або великі кубики {i:feta_cheese|сиру фета} посипте {i:dried_oregano|орегано} та приправте чорним {i:black_pepper|перцем}."
     }
   ]
 }

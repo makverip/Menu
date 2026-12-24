@@ -2,7 +2,7 @@
   "id": "rec_md_salatka_z_halloumi",
   "schema": 2,
   "titlePl": "Sałatka z grillowanym halloumi",
-  "titleUk": "Салат з халумі",
+  "titleUk": "Салат зі смаженим халумі",
   "categoryId": "snack",
   "courseId": "salad",
   "mealTimes": [
@@ -101,7 +101,7 @@
         }
       ],
       "textPl": "Przekrój {i:cherry_tomatoes|pomidorki} na połówki, {i:cucumber|ogórka} pokrój w półplasterki i razem z {i:salad_mix|mixem sałat} rozłóż na talerzach.",
-      "textUk": "Розріжте {i:cherry_tomatoes|помідори чері} навпіл, {i:cucumber|огірок} наріжте півкружальцями й разом з {i:salad_mix|мікс салатів} розкладіть по тарілках."
+      "textUk": "Розріжте {i:cherry_tomatoes|помідори чері} навпіл, {i:cucumber|огірок} наріжте півкружальцями й разом з міксом салатів ({i:salad_mix|мікс}) розкладіть по тарілках."
     },
     {
       "id": "s2",

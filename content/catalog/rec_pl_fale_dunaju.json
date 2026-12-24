@@ -147,8 +147,8 @@
           "key": "sour_cherries"
         }
       ],
-      "textPl": "Włącz piekarnik. Połowę ciasta wyłóż do formy, do reszty dodaj {i:cocoa|kakao} i rozsmaruj na jasnym. Ułóż {i:sour_cherries|wiśnie}, lekko je wciskając.",
-      "textUk": "Увімкніть духовку. Половину тіста викладіть у форму, у решту додайте {i:cocoa|какао} та розмажте поверх світлого. Викладіть {i:sour_cherries|вишні}, трохи втискаючи їх."
+      "textPl": "Włącz piekarnik. Połowę ciasta wyłóż do formy (blacha około 25 × 35 cm, wyłożona papierem), do reszty dodaj {i:cocoa|kakao} i rozsmaruj na jasnym. Ułóż {i:sour_cherries|wiśnie}, lekko je wciskając.",
+      "textUk": "Увімкніть духовку. Половину тіста викладіть у форму (деко близько 25 × 35 см, застелене пергаментом), у решту додайте {i:cocoa|какао} та розмажте поверх світлого. Викладіть {i:sour_cherries|вишні}, трохи втискаючи їх."
     },
     {
       "id": "s3",

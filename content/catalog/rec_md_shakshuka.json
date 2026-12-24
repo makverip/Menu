@@ -70,6 +70,14 @@
       "unitCode": "ml"
     },
     {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
       "ingredientId": "herbs",
       "namePl": "Zielenina",
       "nameUk": "Зелень",
@@ -120,6 +128,9 @@
       "uses": [
         {
           "key": "canned_tomatoes"
+        },
+        {
+          "key": "salt"
         }
       ],
       "timer": {
@@ -127,8 +138,8 @@
         "labelPl": "Sos",
         "labelUk": "Соус"
       },
-      "textPl": "Wlej {i:canned_tomatoes|krojone pomidory z puszki}, posól i gotuj bez przykrycia.",
-      "textUk": "Влийте {i:canned_tomatoes|консервовані томати у власному соку}, підсоліть і уварюйте без кришки.",
+      "textPl": "Wlej {i:canned_tomatoes|krojone pomidory z puszki}, dodaj {i:salt|sól} i gotuj bez przykrycia.",
+      "textUk": "Влийте {i:canned_tomatoes|консервовані томати у власному соку}, додайте {i:salt|сіль} й уварюйте без кришки.",
       "cuePl": "sos jest gęsty",
       "cueUk": "соус загустів"
     },
@@ -179,7 +190,7 @@
         }
       ],
       "textPl": "Posyp świeżą {i:herbs|natką pietruszki} i podawaj z pieczywem.",
-      "textUk": "Посипте свіжою {i:herbs|зеленню} та подавайте гарячою."
+      "textUk": "Посипте свіжою {i:herbs|петрушкою} та подавайте з хлібом."
     }
   ]
 }

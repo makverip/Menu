@@ -14,7 +14,7 @@
     "quick",
     "kids"
   ],
-  "timeMinutes": 15,
+  "timeMinutes": 25,
   "activeMinutes": 15,
   "difficulty": 1,
   "baseServings": 2,
@@ -69,6 +69,22 @@
       "nameUk": "Олія",
       "quantity": 15,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -97,6 +113,12 @@
         },
         {
           "key": "oil"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
       "timer": {
@@ -104,8 +126,8 @@
         "labelPl": "Farsz",
         "labelUk": "Начинка"
       },
-      "textPl": "Usmaż {i:chicken_fillet|kurczaka} i {i:bell_pepper|paprykę} na rozgrzanym {i:oil|oleju}, dopraw solą i pieprzem.",
-      "textUk": "Обсмажте {i:chicken_fillet|куряче філе} та {i:bell_pepper|солодкий перець} на розігрітій {i:oil|олії}, приправте сіллю й перцем.",
+      "textPl": "Usmaż {i:chicken_fillet|kurczaka} i {i:bell_pepper|paprykę} na rozgrzanym {i:oil|oleju}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Обсмажте {i:chicken_fillet|куряче філе} та {i:bell_pepper|солодкий перець} на розігрітій {i:oil|олії}, приправте {i:salt|сіллю} й {i:black_pepper|перцем}.",
       "cuePl": "kurczak jest ścięty i złocisty",
       "cueUk": "курка схопилася й золотиста"
     },
@@ -126,8 +148,8 @@
           "key": "corn"
         }
       ],
-      "textPl": "Połóż {i:tortilla|tortillę} na suchej, czystej patelni, na jednej połowie ułóż warstwę startego {i:hard_cheese|sera}, kurczaka z papryką, {i:corn|kukurydzę} i znów ser.",
-      "textUk": "Покладіть {i:tortilla|тортилью} на суху сковороду, на одну половину насипте шар тертого {i:hard_cheese|сиру}, викладіть курку з перцем, {i:corn|кукурудзу} і ще трохи сиру."
+      "textPl": "Połóż {i:tortilla|tortillę} na suchej, czystej patelni, na jednej połowie ułóż warstwę startego {i:hard_cheese|sera}, kurczaka z papryką, {i:corn|kukurydzę} i znów ser. Na jedną tortillę zużyj połowę sera, kurczaka i kukurydzy; następne kroki powtórz z drugą.",
+      "textUk": "Покладіть {i:tortilla|тортилью} на суху сковороду, на одну половину насипте шар тертого {i:hard_cheese|сиру}, викладіть курку з перцем, {i:corn|кукурудзу} і ще трохи сиру. На одну тортилью використайте половину сиру, курки й кукурудзи; наступні кроки повторіть із другою."
     },
     {
       "id": "s4",

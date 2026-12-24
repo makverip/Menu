@@ -126,7 +126,8 @@
           "key": "tortilla"
         },
         {
-          "key": "oil"
+          "key": "oil",
+          "part": 0.5
         }
       ],
       "timer": {
@@ -134,8 +135,8 @@
         "labelPl": "Chipsy",
         "labelUk": "Чипси"
       },
-      "textPl": "Opiecz paski {i:tortilla|tortilli} na {i:oil|oleju} na chrupiące chipsy i odłóż na talerz.",
-      "textUk": "Підсмажте смужки {i:tortilla|тортильї} на {i:oil|олії} до золотистого хрускоту й відкладіть на тарілку.",
+      "textPl": "Opiecz paski {i:tortilla|tortilli} na części {i:oil|oleju} na chrupiące chipsy i odłóż na talerz.",
+      "textUk": "Підсмажте смужки {i:tortilla|тортильї} на частині {i:oil|олії} до золотистого хрускоту й відкладіть на тарілку.",
       "cuePl": "paski są złote i chrupiące",
       "cueUk": "смужки золотисті й хрусткі"
     },
@@ -158,6 +159,10 @@
         },
         {
           "key": "paprika_hot"
+        },
+        {
+          "key": "oil",
+          "part": 0.5
         }
       ],
       "timer": {
@@ -165,8 +170,8 @@
         "labelPl": "Kurczak",
         "labelUk": "Курка"
       },
-      "textPl": "W garnku podsmaż pokrojonego w kostkę {i:chicken_fillet|kurczaka} z {i:onion|cebulą}, z {i:cumin|kminem rzymskim} i {i:paprika_hot|ostrą papryką}.",
-      "textUk": "У каструлі обсмажте кубики {i:chicken_fillet|курячого філе} з {i:onion|цибулею}, {i:cumin|зірою} та {i:paprika_hot|гострою паприкою}.",
+      "textPl": "W garnku na reszcie {i:oil|oleju} podsmaż pokrojonego w kostkę {i:chicken_fillet|kurczaka} z {i:onion|cebulą}, z {i:cumin|kminem rzymskim} i {i:paprika_hot|ostrą papryką}.",
+      "textUk": "У каструлі на решті {i:oil|олії} обсмажте кубики {i:chicken_fillet|курячого філе} з {i:onion|цибулею}, {i:cumin|зірою} та {i:paprika_hot|гострою паприкою}.",
       "cuePl": "kurczak jest biały i zarumieniony",
       "cueUk": "курка біла й зарум'янена"
     },

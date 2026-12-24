@@ -138,8 +138,8 @@
         "labelPl": "Ubijanie masła",
         "labelUk": "Збивання масла"
       },
-      "textPl": "Ubij mikserem miękkie {i:butter|masło} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym} na jasną, puszystą masę.",
-      "textUk": "Збийте міксером м'яке {i:butter|масло} з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром} до світлої пишної маси.",
+      "textPl": "Rozgrzej piekarnik do 170°C. Ubij mikserem miękkie {i:butter|masło} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym} na jasną, puszystą masę.",
+      "textUk": "Розігрійте духовку до 170°C. Збийте міксером м'яке {i:butter|масло} з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром} до світлої пишної маси.",
       "cuePl": "masa jest jasna i puszysta",
       "cueUk": "маса світла й пишна"
     },

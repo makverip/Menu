@@ -59,7 +59,7 @@
         }
       ],
       "textPl": "Przelej {i:millet_groats|kaszę} na sitku wrzątkiem, a potem zimną wodą, żeby nie była gorzka.",
-      "textUk": "Ошпарте {i:millet_groats|крупу} окропом на друшляку, а потім промийте холодною водою, щоб не була гірка."
+      "textUk": "Ошпарте {i:millet_groats|крупу} окропом на ситі, а потім промийте холодною водою, щоб не була гірка."
     },
     {
       "id": "s2",
@@ -101,7 +101,7 @@
         "minSec": 600,
         "maxSec": 600,
         "labelPl": "Dochodzenie",
-        "labelUk": "Дозрівання"
+        "labelUk": "Настоювання"
       },
       "uses": [],
       "textPl": "Zdejmij garnek z ognia i zostaw kaszę pod przykryciem, żeby doszła.",

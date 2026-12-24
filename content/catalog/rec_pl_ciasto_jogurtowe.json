@@ -103,8 +103,8 @@
           "key": "oil"
         }
       ],
-      "textPl": "W misce roztrzep {i:eggs|jajka} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym}. Dodaj {i:yogurt|jogurt} oraz {i:oil|olej} i dokładnie wymieszaj.",
-      "textUk": "У мисці збийте {i:eggs|яйця} з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром}. Додайте {i:yogurt|йогурт} та {i:oil|олію} й ретельно перемішайте."
+      "textPl": "Rozgrzej piekarnik do 180°C. W misce roztrzep {i:eggs|jajka} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym}. Dodaj {i:yogurt|jogurt} oraz {i:oil|olej} i dokładnie wymieszaj.",
+      "textUk": "Розігрійте духовку до 180°C. У мисці збийте {i:eggs|яйця} з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром}. Додайте {i:yogurt|йогурт} та {i:oil|олію} й ретельно перемішайте."
     },
     {
       "id": "s2",

@@ -70,6 +70,14 @@
       "quantity": 5,
       "unitCode": "g",
       "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -145,10 +153,13 @@
         },
         {
           "key": "chicken_fillet"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
-      "textPl": "Wymieszaj resztę {i:oil|oliwy} z sokiem z {i:lemon|cytryny}, przeciśniętym {i:garlic|czosnkiem}, {i:salt|solą} i pieprzem, a potem obtocz w marynacie {i:chicken_fillet|filety z kurczaka}.",
-      "textUk": "Змішайте решту {i:oil|олії} з соком {i:lemon|лимона}, видавленим {i:garlic|часником}, {i:salt|сіллю} й перцем, а потім обваляйте в маринаді {i:chicken_fillet|куряче філе}.",
+      "textPl": "Wymieszaj resztę {i:oil|oliwy} z sokiem z {i:lemon|cytryny}, przeciśniętym {i:garlic|czosnkiem}, {i:salt|solą} i {i:black_pepper|pieprzem}, a potem obtocz w marynacie {i:chicken_fillet|filety z kurczaka}.",
+      "textUk": "Змішайте решту {i:oil|олії} з соком {i:lemon|лимона}, видавленим {i:garlic|часником}, {i:salt|сіллю} й {i:black_pepper|перцем}, а потім обваляйте в маринаді {i:chicken_fillet|куряче філе}.",
       "tools": [
         "bowl"
       ],

@@ -81,6 +81,14 @@
       "nameUk": "Олія",
       "quantity": 40,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -148,10 +156,15 @@
         "labelPl": "Sos",
         "labelUk": "Соус"
       },
-      "textPl": "Wlej sos na patelnię, posól i gotuj.",
-      "textUk": "Вилийте соус на сковороду, підсоліть і варіть.",
+      "textPl": "Wlej sos na patelnię, dodaj {i:salt|sól} i gotuj.",
+      "textUk": "Вилийте соус на сковороду, додайте {i:salt|сіль} і варіть.",
       "cuePl": "sos zgęstniał",
-      "cueUk": "соус загус"
+      "cueUk": "соус загус",
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ]
     },
     {
       "id": "s4",
@@ -197,8 +210,8 @@
           "key": "sour_cream"
         }
       ],
-      "textPl": "Nałóż chilaquiles na talerze, połóż jajka, posyp startym {i:hard_cheese|serem} i resztą {i:onion|cebuli}, dodaj łyżkę {i:sour_cream|śmietany}.",
-      "textUk": "Розкладіть чилакілес по тарілках, зверху — яйця, посипте тертим {i:hard_cheese|сиром} і рештою {i:onion|цибулі}, додайте ложку {i:sour_cream|сметани}."
+      "textPl": "Nałóż chilaquiles na talerze, połóż jajka, posyp startym {i:hard_cheese|serem} i resztą {i:onion|cebuli}, dodaj {i:sour_cream|śmietanę}.",
+      "textUk": "Розкладіть чилакілес по тарілках, зверху — яйця, посипте тертим {i:hard_cheese|сиром} і рештою {i:onion|цибулі}, додайте {i:sour_cream|сметану}."
     }
   ]
 }

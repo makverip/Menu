@@ -107,7 +107,7 @@
         "minSec": 60,
         "maxSec": 90,
         "labelPl": "Zasmażka",
-        "labelUk": "Заправка"
+        "labelUk": "Засмажка"
       },
       "textPl": "Zetrzyj {i:cheddar|cheddar} na grubych oczkach tarki. W małym rondlu roztop {i:butter|masło}, wsyp {i:flour|mąkę} i mieszaj trzepaczką na małym ogniu bez rumienienia.",
       "textUk": "Натріть {i:cheddar|чедер} на крупній тертці. У невеликій каструлі розтопіть {i:butter|масло}, всипте {i:flour|борошно} й помішуйте вінчиком на малому вогні, не підрум'янюючи.",

@@ -206,8 +206,8 @@
           "key": "kajmak_spread"
         }
       ],
-      "textPl": "Wyłóż dno prostokątnej formy (około 20 × 30 cm) pierwszą warstwą {i:butter_biscuits|herbatników}, rozprowadź na nich {i:kajmak_spread|masę kajmakową} i przykryj drugą warstwą herbatników.",
-      "textUk": "Вистеліть дно прямокутної форми (близько 20 × 30 см) першим шаром {i:butter_biscuits|вершкового печива}, рівномірно розподіліть зверху {i:kajmak_spread|карамельну масу каймак} і накрийте другим шаром печива."
+      "textPl": "Wyłóż dno prostokątnej formy (około 20 × 30 cm) pierwszą warstwą {i:butter_biscuits|herbatników}, rozprowadź na nich {i:kajmak_spread|masę kajmakową} i przykryj drugą warstwą herbatników (ilość przy tym kroku jest na obie warstwy).",
+      "textUk": "Вистеліть дно прямокутної форми (близько 20 × 30 см) першим шаром {i:butter_biscuits|вершкового печива}, рівномірно розподіліть зверху {i:kajmak_spread|карамельну масу каймак} і накрийте другим шаром печива (кількість у цьому кроці — на обидва шари)."
     },
     {
       "id": "s5",

@@ -144,7 +144,7 @@
         "labelUk": "Курка"
       },
       "textPl": "Rozgrzej {i:oil|olej} na patelni i podsmaż na nim {i:chicken_fillet|kurczaka} z {i:onion|cebulą}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді й обсмажте на ній {i:chicken_fillet|курку} з {i:onion|цибулею}, посоліть {i:salt|сіллю} й поперчіть {i:black_pepper|перцем}.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й обсмажте на ній {i:chicken_fillet|курку} з {i:onion|цибулею}, приправте {i:salt|сіллю} й поперчіть {i:black_pepper|перцем}.",
       "cuePl": "mięso jest białe i lekko zrumienione",
       "cueUk": "м'ясо біле й злегка підрум'янене"
     },
