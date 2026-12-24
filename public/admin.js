@@ -107,12 +107,42 @@
     }
   }
 
+  /** Names several phones agreed on; approving one fixes it for everybody, as the moderator edited it. */
+  async function loadNames() {
+    const { items, total } = await call({ action: 'listNames' });
+    const box = $('names');
+    box.replaceChildren(el('p', { className: 'meta', textContent: total ? `Чекають: ${total}` : 'Немає нових назв' }));
+    for (const p of items) {
+      const name = el('input', { value: p.name, size: 40 });
+      const approve = el('button', { textContent: 'Схвалити' });
+      approve.onclick = () => run(async () => {
+        const { ean, ...product } = p;
+        await call({ action: 'lockEan', ean, product: { ...product, name: name.value } });
+        await loadNames();
+      });
+      const refuse = el('button', { className: 'danger', textContent: 'Відхилити' });
+      refuse.onclick = () => run(async () => {
+        if (!confirm('Відхилити назву? Цей штрихкод більше не пропонуватиметься, доки ви не знімете рішення.')) return;
+        await call({ action: 'banEan', ean: p.ean });
+        await loadNames();
+      });
+      const n = p.nutrition;
+      const label = [p.ingredients && `Склад: ${p.ingredients}`,
+        n && `На 100 г/мл: ${Object.entries(n).map(([k, v]) => `${k} ${v}`).join(', ')}`].filter(Boolean).join('\n');
+      box.append(el('div', { className: 'card' }, [
+        el('div', { className: 'meta', textContent: `EAN ${p.ean} · ${p.quantity} ${UNIT[p.unit] || p.unit} · ${p.aisleId} · голосів: ${p.votes || '?'}` }),
+        ...(label ? [el('div', { className: 'text', textContent: label })] : []),
+        el('div', { className: 'row' }, [name, approve, refuse]),
+      ]));
+    }
+  }
+
   async function loadEan() {
     const ean = $('ean').value.trim();
     const d = await call({ action: 'eanDetails', ean });
     const box = $('eanDetails');
     box.replaceChildren();
-    const accepted = d.accepted ? `Для всіх: ${d.accepted.name} (${d.accepted.quantity} ${d.accepted.unit})` : 'Для всіх: ще немає консенсусу';
+    const accepted = d.accepted ? `Для всіх: ${d.accepted.name} (${d.accepted.quantity} ${d.accepted.unit})` : 'Для всіх: схваленої назви немає';
     box.append(el('p', { textContent: accepted + (d.admin ? ` · рішення адміна: ${d.admin.status}` : '') }));
     const rows = d.votes.map((v) => {
       const block = el('button', { className: 'danger', textContent: 'Блок' });
@@ -138,10 +168,11 @@
   $('saveToken').onclick = () => {
     sessionStorage.setItem(tokenKey, $('token').value.trim());
     $('token').value = '';
-    run(loadSuggestions);
+    run(async () => { await loadSuggestions(); await loadNames(); });
   };
   $('logout').onclick = () => { sessionStorage.removeItem(tokenKey); setStatus('Вийшли'); };
   $('loadSuggestions').onclick = () => run(loadSuggestions);
+  $('loadNames').onclick = () => run(loadNames);
   $('loadEan').onclick = () => run(loadEan);
   $('banEan').onclick = () => run(async () => { await call({ action: 'banEan', ean: $('ean').value.trim() }); await loadEan(); });
   $('clearEan').onclick = () => run(async () => { await call({ action: 'clearEan', ean: $('ean').value.trim() }); await loadEan(); });

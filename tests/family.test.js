@@ -54,13 +54,16 @@ function createFakeRedis() {
       store.set(key, value);
       return 'OK';
     },
+    async del(...keys) {
+      return keys.filter((k) => store.delete(k)).length;
+    },
     async eval(script, keys, args) {
       assert.equal(script, CAS_SCRIPT);
       const [docKey, revKey, familyKey] = keys;
       const [json, baseRev] = args;
       if (!store.has(familyKey)) return [-1];
       const cur = Number(store.get(revKey) ?? 0);
-      if (baseRev !== '' && Number(baseRev) !== cur) return [0, cur, store.get(docKey) ?? ''];
+      if (Number(baseRev) !== cur) return [0, cur, store.get(docKey) ?? ''];
       store.set(docKey, json);
       store.set(revKey, String(cur + 1));
       return [1, cur + 1];
@@ -81,14 +84,16 @@ function createFakeLimiter(max = Infinity) {
   };
 }
 
-function setup({ limit, createLimit, generate } = {}) {
+function setup({ limit, addressLimit, createLimit, generate } = {}) {
   const redis = createFakeRedis();
-  const limiter = createFakeLimiter(limit);
+  const familyLimiter = createFakeLimiter(limit);
+  const addressLimiter = createFakeLimiter(addressLimit);
   const createLimiter = createFakeLimiter(createLimit);
-  const deps = () => ({ redis, limiter, createLimiter });
+  const deps = () => ({ redis, familyLimiter, addressLimiter, createLimiter });
   return {
     redis,
-    limiter,
+    familyLimiter,
+    addressLimiter,
     createLimiter,
     family: createFamilyHandler(deps),
     create: createFamilyCreateHandler(deps, generate),
@@ -211,7 +216,7 @@ test('PUT /api/family updates an existing family', async () => {
   const { create, family, redis } = setup();
   const { body } = await call(create, req('POST', { body: { state: { pantry: [] } } }));
 
-  const res = await call(family, req('PUT', { code: body.code, body: { state: { pantry: [{ id: 'x' }] } } }));
+  const res = await call(family, req('PUT', { code: body.code, body: { state: { pantry: [{ id: 'x' }] }, baseRev: 1 } }));
   assert.equal(res.statusCode, 200);
   assert.equal(res.body.success, true);
   assert.deepEqual(JSON.parse(redis.store.get(`kitchen_family:${body.code}`)).pantry, [{ id: 'x' }]);
@@ -220,7 +225,7 @@ test('PUT /api/family updates an existing family', async () => {
 test('PUT /api/family rejects client-chosen codes (cannot create a family)', async () => {
   const { family, redis } = setup();
   const chosen = 'ABCDEFGHJKMN'; // well-formed but never issued by the server
-  const res = await call(family, req('PUT', { code: chosen, body: { state: { pantry: [] } } }));
+  const res = await call(family, req('PUT', { code: chosen, body: { state: { pantry: [] }, baseRev: 1 } }));
   assert.equal(res.statusCode, 404);
   assert.equal(redis.store.size, 0);
 
@@ -238,13 +243,13 @@ test('PUT /api/family validates state shape', async () => {
   }
 });
 
-test('state body is capped at 100 KB', async () => {
+test('state body is capped at 300 KB', async () => {
   const { create, family, redis } = setup();
   const { body } = await call(create, req('POST', { body: {} }));
   const before = redis.store.get(`kitchen_family:${body.code}`);
 
   const big = { pantry: [{ note: 'x'.repeat(MAX_STATE_BYTES) }] };
-  const put = await call(family, req('PUT', { code: body.code, body: { state: big } }));
+  const put = await call(family, req('PUT', { code: body.code, body: { state: big, baseRev: 1 } }));
   assert.equal(put.statusCode, 413);
   assert.equal(redis.store.get(`kitchen_family:${body.code}`), before);
 
@@ -253,34 +258,73 @@ test('state body is capped at 100 KB', async () => {
 
   // Multi-byte characters count by UTF-8 bytes, not string length.
   const utf8 = { pantry: [{ note: 'ż'.repeat(MAX_STATE_BYTES / 2 + 10) }] };
-  const putUtf8 = await call(family, req('PUT', { code: body.code, body: { state: utf8 } }));
+  const putUtf8 = await call(family, req('PUT', { code: body.code, body: { state: utf8, baseRev: 1 } }));
   assert.equal(putUtf8.statusCode, 413);
 
   // Declared Content-Length over the limit is rejected before parsing state.
   const declared = await call(
     family,
-    req('PUT', { code: body.code, body: { state: {} }, headers: { 'content-length': String(MAX_STATE_BYTES * 2) } })
+    req('PUT', { code: body.code, body: { state: {}, baseRev: 1 }, headers: { 'content-length': String(MAX_STATE_BYTES * 2) } })
   );
   assert.equal(declared.statusCode, 413);
 
   // Just under the limit is fine.
   const ok = { pantry: [{ note: 'x'.repeat(MAX_STATE_BYTES - 200) }] };
-  assert.equal((await call(family, req('PUT', { code: body.code, body: { state: ok } }))).statusCode, 200);
+  assert.equal((await call(family, req('PUT', { code: body.code, body: { state: ok, baseRev: 1 } }))).statusCode, 200);
 });
 
-test('requests are rate-limited per client IP with 429 + Retry-After', async () => {
-  const { family, limiter } = setup({ limit: 3 });
-  const code = generateFamilyCode();
+test('requests are limited per family with 429 + Retry-After, whatever address they come from', async () => {
+  const { create, family, familyLimiter, addressLimiter } = setup({ limit: 3 });
+  const code = (await call(create, req('POST', { body: {} }))).body.code;
   for (let i = 0; i < 3; i++) {
-    assert.equal((await call(family, req('GET', { code, ip: '198.51.100.1' }))).statusCode, 404);
+    assert.equal((await call(family, req('GET', { code, ip: `198.51.100.${i}` }))).statusCode, 200);
   }
-  const blocked = await call(family, req('GET', { code, ip: '198.51.100.1' }));
+  const blocked = await call(family, req('GET', { code, ip: '198.51.100.9' }));
   assert.equal(blocked.statusCode, 429);
   assert.ok(Number(blocked.headers['Retry-After']) >= 1);
 
-  // A different IP is unaffected.
-  assert.equal((await call(family, req('GET', { code, ip: '198.51.100.2' }))).statusCode, 404);
-  assert.equal(limiter.calls.get('198.51.100.1'), 4);
+  // Another family behind the same address is unaffected.
+  const other = (await call(create, req('POST', { body: {} }))).body.code;
+  assert.equal((await call(family, req('GET', { code: other, ip: '198.51.100.9' }))).statusCode, 200);
+
+  // Neither the code nor the address is written down for this.
+  const names = [...familyLimiter.calls.keys(), ...addressLimiter.calls.keys()].join(' ');
+  assert.ok(!names.includes(code) && !names.includes('198.51.100'), names);
+});
+
+test('one address trying many codes is stopped too', async () => {
+  const { family } = setup({ addressLimit: 3 });
+  const tries = [];
+  for (let i = 0; i < 4; i++) tries.push((await call(family, req('GET', { code: generateFamilyCode() }))).statusCode);
+  assert.deepEqual(tries, [404, 404, 404, 429]);
+});
+
+test('DELETE removes the family with all its documents, and later saves are refused', async () => {
+  const { create, family, redis } = setup();
+  const { code } = (await call(create, req('POST', { body: { state: { pantry: [{ id: 'x' }] } } }))).body;
+  await call(family, req('PUT', { code, body: { doc: 'recipes', state: { recipes: [] }, baseRev: 0 } }));
+  assert.equal((await call(family, req('DELETE', { code }))).statusCode, 200);
+  assert.equal(redis.store.size, 0);
+
+  const read = await call(family, req('GET', { code }));
+  assert.equal(read.statusCode, 404);
+  assert.equal(read.body.found, false, 'by this the app tells a deleted family from a broken address');
+  const saved = await call(family, req('PUT', { code, body: { state: { pantry: [] }, baseRev: 1 } }));
+  assert.equal(saved.statusCode, 404);
+  assert.equal(saved.body.found, false);
+  assert.equal(redis.store.size, 0);
+  assert.equal((await call(family, req('DELETE', { code }))).statusCode, 404);
+});
+
+test('a database error is logged without the family code or its data', async (t) => {
+  const code = generateFamilyCode();
+  const lines = [];
+  t.mock.method(console, 'error', (...args) => lines.push(args.join(' ')));
+  const redis = { async mget() { throw new Error(`max requests limit exceeded, command was: ["mget","kitchen_family:${code}"]`); } };
+  const family = createFamilyHandler(() => ({ redis }));
+  assert.equal((await call(family, req('GET', { code }))).statusCode, 500);
+  assert.match(lines.join(), /max requests limit exceeded/);
+  assert.ok(!lines.join().includes(code));
 });
 
 test('family creation has its own tighter limit', async () => {
@@ -352,12 +396,12 @@ test('PUT with a stale baseRev is refused with 409 and the current state, nothin
   assert.equal(retry.body.rev, 3);
 });
 
-test('PUT without baseRev (web app, older Android builds) still overwrites and bumps the revision', async () => {
+test('PUT without baseRev is refused, so nobody overwrites the family unchecked', async () => {
   const env = setup();
   const code = await newFamily(env);
   const res = await call(env.family, req('PUT', { code, body: { state: { pantry: [{ id: 'legacy' }] } } }));
-  assert.equal(res.statusCode, 200);
-  assert.equal(res.body.rev, 2);
+  assert.equal(res.statusCode, 400);
+  assert.deepEqual((await call(env.family, req('GET', { code }))).body.state.pantry, []);
 });
 
 test('PUT rejects a malformed baseRev and an unknown document', async () => {
@@ -393,21 +437,21 @@ test('recipes document is validated and capped separately from the pantry', asyn
   const env = setup();
   const code = await newFamily(env);
   for (const state of [undefined, {}, { recipes: 'x' }, { recipes: [{ title: 'no id' }] }]) {
-    const res = await call(env.family, req('PUT', { code, body: { doc: 'recipes', state } }));
+    const res = await call(env.family, req('PUT', { code, body: { doc: 'recipes', state, baseRev: 0 } }));
     assert.equal(res.statusCode, 400, JSON.stringify(state));
   }
-  // Bigger than the pantry limit but under the recipes one: fine.
-  const roomy = { recipes: [{ id: 'r', note: 'x'.repeat(MAX_STATE_BYTES + 10) }] };
-  assert.equal((await call(env.family, req('PUT', { code, body: { doc: 'recipes', state: roomy } }))).statusCode, 200);
+  // Just under the limit is fine.
+  const roomy = { recipes: [{ id: 'r', note: 'x'.repeat(MAX_RECIPES_BYTES - 200) }] };
+  assert.equal((await call(env.family, req('PUT', { code, body: { doc: 'recipes', state: roomy, baseRev: 0 } }))).statusCode, 200);
   const huge = { recipes: [{ id: 'r', note: 'x'.repeat(MAX_RECIPES_BYTES) }] };
-  assert.equal((await call(env.family, req('PUT', { code, body: { doc: 'recipes', state: huge } }))).statusCode, 413);
+  assert.equal((await call(env.family, req('PUT', { code, body: { doc: 'recipes', state: huge, baseRev: 1 } }))).statusCode, 413);
 });
 
 test('writing recipes for a family that does not exist is refused', async () => {
   const env = setup();
   const res = await call(
     env.family,
-    req('PUT', { code: generateFamilyCode(), body: { doc: 'recipes', state: { recipes: [] } } })
+    req('PUT', { code: generateFamilyCode(), body: { doc: 'recipes', state: { recipes: [] }, baseRev: 0 } })
   );
   assert.equal(res.statusCode, 404);
   assert.equal(env.redis.store.size, 0);

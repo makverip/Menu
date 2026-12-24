@@ -1,6 +1,7 @@
 import { randomBytes } from 'node:crypto';
-import { defaultRedis, sanitizeEan, touchDevice } from './_lib/catalog-store.js';
+import { defaultRedis, isDeviceBlocked, sanitizeEan } from './_lib/catalog-store.js';
 import { networkKey, parseStored, setCors, textRejectionReason, verifyDeviceEnvelope, withinLimit } from './_lib/security.js';
+import { allowCaller, createMemoryLimiter } from '../lib/request-guard.js';
 import { recipeTexts, validateRecipeFields } from '../lib/recipe-validate.js';
 
 /**
@@ -22,7 +23,9 @@ export const KINDS = new Set(['recipe_photo', 'recipe_fix', 'new_recipe', 'barco
 export const STATUS_KEY = 'suggestion_status';
 export const SUGGESTION_ID_RX = /^s_[a-z0-9_]{4,40}$/;
 const DAY = 60 * 60 * 24;
-const MAX_STORED = 2000;
+/** Texts and offered recipes wait in lists of their own, so notes cannot push a recipe out unseen. */
+export const QUEUES = { text: 'suggestions:ids', recipe: 'suggestions:recipe_ids' };
+const MAX_STORED = { text: 2000, recipe: 500 };
 /** A recipe with 40 ingredients and 30 steps in two languages fits; a vote needs far less. */
 const MAX_PAYLOAD = 24000;
 const MAX_STATUS_IDS = 20;
@@ -101,11 +104,12 @@ async function readStatuses(redis, query) {
   return statuses;
 }
 
-export function createSuggestionsHandler(getRedis = defaultRedis, now = () => Date.now()) {
+export function createSuggestionsHandler(getRedis = defaultRedis, now = () => Date.now(), limiter = createMemoryLimiter(60)) {
   return async function handler(req, res) {
     setCors(res, 'GET, POST, OPTIONS');
     if (req.method === 'OPTIONS') return res.status(200).end();
     if (req.method !== 'POST' && req.method !== 'GET') return res.status(405).json({ error: 'Method not allowed' });
+    if (!allowCaller(limiter, req, res)) return;
 
     const redis = getRedis();
     if (!redis) return res.status(503).json({ error: 'Suggestions are not configured' });
@@ -136,8 +140,8 @@ export function createSuggestionsHandler(getRedis = defaultRedis, now = () => Da
         recipe = checked.recipe;
       }
 
-      const dev = await touchDevice(redis, env.deviceId);
-      if (dev.blocked) return res.status(403).json({ error: 'Device blocked' });
+      // Read only: a suggestion does not make a phone known to the barcode votes, which limit new phones.
+      if (await isDeviceBlocked(redis, env.deviceId)) return res.status(403).json({ error: 'Device blocked' });
       const net = networkKey(req);
       const day = new Date(now()).toISOString().slice(0, 10);
       if (!(await withinLimit(redis, `rl:sdev:${env.deviceId}:${day}`, 10, DAY))) {
@@ -150,11 +154,14 @@ export function createSuggestionsHandler(getRedis = defaultRedis, now = () => Da
       const stored = { ...s, id, deviceId: env.deviceId, createdAt: now(), ...(recipe ? { recipe } : {}) };
       if (recipe && !stored.text) stored.text = recipe.titleUk;
       await redis.hset('suggestions', { [id]: JSON.stringify(stored) });
-      await redis.lpush('suggestions:ids', id);
-      const overflow = await redis.lrange('suggestions:ids', MAX_STORED, -1);
+      const queue = recipe ? 'recipe' : 'text';
+      await redis.lpush(QUEUES[queue], id);
+      const overflow = await redis.lrange(QUEUES[queue], MAX_STORED[queue], -1);
       if (overflow?.length) {
-        await redis.ltrim('suggestions:ids', 0, MAX_STORED - 1);
+        await redis.ltrim(QUEUES[queue], 0, MAX_STORED[queue] - 1);
         await redis.hdel('suggestions', ...overflow);
+        // Nobody will look at these any more: their authors must not wait for an answer.
+        if (recipe) for (const gone of overflow) await setSubmissionStatus(redis, gone, { status: 'rejected', ts: now() });
       }
       if (recipe) await setSubmissionStatus(redis, id, { status: 'pending', ts: now() });
       return res.status(200).json({ ok: true, id });

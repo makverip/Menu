@@ -1,7 +1,8 @@
 /**
  * Consensus for crowd-sourced barcode names.
  *
- * A product becomes visible to everyone only when several independent phones agree:
+ * A name is put before the moderator only when several independent phones agree (nothing here
+ * reaches other phones by itself):
  *  - at least MIN_DEVICES different device keys gave a similar name,
  *  - those devices come from at least MIN_NETWORKS different networks,
  *  - and the agreeing group holds at least MIN_SHARE of all votes for the barcode.
@@ -13,6 +14,8 @@ export const MIN_DEVICES = 3;
 export const MIN_NETWORKS = 2;
 export const MIN_SHARE = 0.7;
 export const SIMILARITY_THRESHOLD = 0.72;
+/** Every label text is compared with every other, so only the newest few are. */
+const MAX_LABEL_TEXTS = 12;
 
 const FOLD = { ł: 'l', Ł: 'l', đ: 'd', ß: 'ss', ø: 'o', æ: 'ae', œ: 'oe' };
 
@@ -140,7 +143,7 @@ export function computeConsensus(votes, opts = {}) {
 
 /** OCR never reads a label the same way twice: take the text the others resemble most, if at least two agree. */
 export function consensusIngredients(members) {
-  const texts = members.map((m) => (typeof m.ingredients === 'string' ? m.ingredients.trim() : '')).filter(Boolean);
+  const texts = members.map((m) => (typeof m.ingredients === 'string' ? m.ingredients.trim() : '')).filter(Boolean).slice(-MAX_LABEL_TEXTS);
   if (texts.length < 2) return '';
   let best = '';
   let bestScore = -1;

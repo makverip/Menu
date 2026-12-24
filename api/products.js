@@ -1,32 +1,38 @@
 import {
+  KEEP_SECONDS,
   MAX_VOTERS_PER_EAN,
+  admitDevice,
   defaultRedis,
-  getAccepted,
+  getApproved,
+  listAccepted,
   recomputeEan,
   sanitizeEan,
   sanitizeProduct,
-  touchDevice,
 } from './_lib/catalog-store.js';
-import { isAdmin, networkKey, parseStored, setCors, textRejectionReason, verifyDeviceEnvelope, withinLimit } from './_lib/security.js';
+import { allowCaller, createMemoryLimiter } from '../lib/request-guard.js';
+import { isAdmin, networkKey, setCors, textRejectionReason, verifyDeviceEnvelope, withinLimit } from './_lib/security.js';
 
 export { sanitizeEan, sanitizeProduct };
 
 /**
  * Shared Spiżarnia product catalog for barcodes that Open Food Facts does not know.
  *
- * GET  /api/products?ean=5900000000000   -> { found, product }   (only names several phones agreed on)
+ * GET  /api/products?ean=5900000000000   -> { found, product }   (only names a moderator approved)
  * GET  /api/products?export=1            -> { products }         (admin token; used to build the signed pack)
- * POST /api/products  signed envelope    -> { ok, accepted }
+ * POST /api/products  signed envelope    -> { ok, accepted }   (accepted: this barcode has an approved name)
  *      payload: { ean, name, quantity, unit, ingredientId, aisleId, ts }
+ *
+ * Votes only propose: when several phones agree, the name waits for the moderator (/admin.html).
  */
 
 const DAY = 60 * 60 * 24;
-const LIMITS = { perDevice: 300, perNetwork: 1000, newDevicesPerNetwork: 5 };
+const LIMITS = { perDevice: 300, perNetwork: 1000 };
 
-export function createProductsHandler(getRedis = defaultRedis, now = () => Date.now()) {
+export function createProductsHandler(getRedis = defaultRedis, now = () => Date.now(), limiter = createMemoryLimiter(120)) {
   return async function handler(req, res) {
     setCors(res);
     if (req.method === 'OPTIONS') return res.status(200).end();
+    if (!allowCaller(limiter, req, res)) return;
 
     const redis = getRedis();
     if (!redis) return res.status(503).json({ error: 'Product catalog is not configured' });
@@ -35,15 +41,11 @@ export function createProductsHandler(getRedis = defaultRedis, now = () => Date.
       if (req.method === 'GET') {
         if (req.query?.export) {
           if (!isAdmin(req)) return res.status(401).json({ error: 'Unauthorized' });
-          const all = (await redis.hgetall('community:accepted')) || {};
-          const products = Object.entries(all)
-            .map(([ean, v]) => ({ ...(parseStored(v) || {}), ean }))
-            .filter((p) => p.name);
-          return res.status(200).json({ products });
+          return res.status(200).json({ products: (await listAccepted(redis)).approved });
         }
         const ean = sanitizeEan(req.query?.ean);
         if (!ean) return res.status(400).json({ error: 'Invalid EAN' });
-        const product = await getAccepted(redis, ean);
+        const product = await getApproved(redis, ean);
         if (!product?.name) return res.status(200).json({ found: false });
         return res.status(200).json({ found: true, product: { ...product, ean } });
       }
@@ -64,27 +66,28 @@ export function createProductsHandler(getRedis = defaultRedis, now = () => Date.
 
         const net = networkKey(req);
         const day = new Date(now()).toISOString().slice(0, 10);
-        const dev = await touchDevice(redis, deviceId);
-        if (dev.blocked) return res.status(403).json({ error: 'Device blocked' });
-        if (dev.isNew && !(await withinLimit(redis, `rl:newdev:${net}:${day}`, LIMITS.newDevicesPerNetwork, DAY))) {
-          return res.status(429).json({ error: 'Too many new devices' });
-        }
-        if (!(await withinLimit(redis, `rl:pdev:${deviceId}:${day}`, LIMITS.perDevice, DAY))) {
+        // Every limit comes before the first write.
+        if (!(await withinLimit(redis, `rl:pnet:${net}:${day}`, LIMITS.perNetwork, DAY))) {
           return res.status(429).json({ error: 'Too many submissions' });
         }
-        if (!(await withinLimit(redis, `rl:pnet:${net}:${day}`, LIMITS.perNetwork, DAY))) {
+        const admitted = await admitDevice(redis, deviceId, net, now());
+        if (admitted === 'blocked') return res.status(403).json({ error: 'Device blocked' });
+        if (admitted === 'limited') return res.status(429).json({ error: 'Too many new devices' });
+        if (!(await withinLimit(redis, `rl:pdev:${deviceId}:${day}`, LIMITS.perDevice, DAY))) {
           return res.status(429).json({ error: 'Too many submissions' });
         }
 
         const votesKey = `ean:${ean}:v`;
         const already = await redis.hget(votesKey, deviceId);
         if (!already && (await redis.hlen(votesKey)) >= MAX_VOTERS_PER_EAN) {
-          return res.status(200).json({ ok: true, accepted: Boolean(await getAccepted(redis, ean)) });
+          return res.status(200).json({ ok: true, accepted: Boolean(await getApproved(redis, ean)) });
         }
         await redis.hset(votesKey, { [deviceId]: JSON.stringify({ ...product, net, ts: now() }) });
         await redis.sadd(`dev:${deviceId}:eans`, ean);
+        await redis.expire(votesKey, KEEP_SECONDS);
+        await redis.expire(`dev:${deviceId}:eans`, KEEP_SECONDS);
         const result = await recomputeEan(redis, ean);
-        return res.status(200).json({ ok: true, accepted: Boolean(result.accepted) });
+        return res.status(200).json({ ok: true, accepted: Boolean(result.locked) });
       }
 
       return res.status(405).json({ error: 'Method not allowed' });
