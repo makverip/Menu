@@ -32,6 +32,10 @@ object CookingScaler {
 
   fun factor(recipe: Recipe, servings: Int): Double = factor(servings, recipe.baseServings)
 
+  /** How many times more of [ingredient] the servings call for: a "fixed" one (a bay leaf) stays as it is. */
+  fun factorFor(ingredient: RecipeIngredient, k: Double): Double =
+    if (ingredient.scaling == RecipeIngredient.SCALING_FIXED) 1.0 else k
+
   /**
    * The key the cooking mode uses for the ingredient at [index]: its v2 key or ingredientId, else a
    * positional key so ingredients of text-only and custom recipes are still addressable.
@@ -45,8 +49,7 @@ object CookingScaler {
     if (ingredient.scaling == RecipeIngredient.SCALING_TO_TASTE) {
       return ScaledAmount(ingredient.quantity * part, unit, toTaste = true)
     }
-    val factor = if (ingredient.scaling == RecipeIngredient.SCALING_FIXED) 1.0 else k
-    val raw = ingredient.quantity * part * factor
+    val raw = ingredient.quantity * part * factorFor(ingredient, k)
     return round(raw, unit, isEgg(ingredient))
   }
 

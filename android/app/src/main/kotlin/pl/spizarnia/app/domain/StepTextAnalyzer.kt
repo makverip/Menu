@@ -28,7 +28,8 @@ data class TextAnalysis(
  */
 object StepTextAnalyzer {
 
-  private const val NUM = "\\d+(?:[.,]\\d+)?"
+  /** "15", "2,5", "1/2", "1 1/2", "½", "1½". */
+  private const val NUM = "\\d+\\s*[½¼¾]|[½¼¾]|(?:\\d+\\s+)?\\d/\\d|\\d+(?:[.,]\\d+)?"
 
   private enum class TimeUnit(val seconds: Int) { SEC(1), MIN(60), HOUR(3600) }
 
@@ -50,7 +51,7 @@ object StepTextAnalyzer {
   private val UNIT_BY_WORD: Map<String, TimeUnit> = UNIT_WORDS.toMap()
 
   private val DURATION_RX = Regex(
-    "(?<![\\p{L}\\d])($NUM)(?:\\s*(?:-|–|—|do|до)\\s*($NUM))?\\s*(" +
+    "(?<![\\p{L}\\d/])($NUM)(?:\\s*(?:-|–|—|do|до)\\s*($NUM))?\\s*(" +
       UNIT_WORDS.joinToString("|") { Regex.escape(it.first) } +
       ")(?![\\p{L}])",
     setOf(RegexOption.IGNORE_CASE)
@@ -62,8 +63,34 @@ object StepTextAnalyzer {
     Regex("(?<![\\p{L}])півтори\\s+годин\\p{L}*", RegexOption.IGNORE_CASE) to 5400,
     Regex("(?<![\\p{L}])pół\\s*godzin\\p{L}*", RegexOption.IGNORE_CASE) to 1800,
     Regex("(?<![\\p{L}])пів\\s*годин\\p{L}*", RegexOption.IGNORE_CASE) to 1800,
-    Regex("(?<![\\p{L}])kwadrans\\p{L}*", RegexOption.IGNORE_CASE) to 900
+    Regex("(?<![\\p{L}])kwadrans\\p{L}*", RegexOption.IGNORE_CASE) to 900,
+    Regex("(?<![\\p{L}])(?:godzinę|годину)(?![\\p{L}])", RegexOption.IGNORE_CASE) to 3600
   )
+
+  /** "1 godzinę 30 minut", "1 год і 20 хв": what may stand between the two. */
+  private val HOUR_AND_RX = Regex("\\s*(?:i|oraz|і|й|та)?\\s*", RegexOption.IGNORE_CASE)
+
+  /** "co 5 minut", "кожні 5 хвилин": how often, not how long. */
+  private val EVERY_RX =
+    Regex("(?<![\\p{L}])(?:co|każde|що|кожні|кожну|кожних)\\s+(?:ok\\.|około|приблизно)?\\s*$", RegexOption.IGNORE_CASE)
+
+  /** "10 minut przed końcem", "за 5 хвилин до кінця": a moment, not a wait. */
+  private val BEFORE_END_RX = Regex(
+    "^\\s*(?:przed\\s+(?:końcem|zakończeniem|podaniem|upływem)|(?:до|перед)\\s+(?:кінц|завершенн|закінченн|подач|подаванн))",
+    RegexOption.IGNORE_CASE
+  )
+
+  private val OVEN_RX = Regex(
+    "piekarnik|termoobieg|grill|(?<![\\p{L}])(?:u|za|wy|do|pod)?piecz(?:emy|cie)?(?![\\p{L}])|(?<![\\p{L}])piecu(?![\\p{L}])|" +
+      "духов|запік|запеч|випік|випеч|спеч|(?<![\\p{L}])печ[іеи]|пект|конвекц|обдув|гриль",
+    RegexOption.IGNORE_CASE
+  )
+
+  /** Oil, milk, water and the middle of a roast have a temperature of their own. */
+  private val NOT_OVEN_RX =
+    Regex("ole[jz]|tłuszcz|mlek|wod[aęyzą]|syrop|środku|wewnątrz|termometr|олі|жир|молок|вод[аиоу]|сироп|середин|термометр", RegexOption.IGNORE_CASE)
+
+  private val SENTENCE_END = charArrayOf('.', '!', '?', ';', '\n')
 
   private val TEMP_RX = Regex(
     "(?<![\\d])(\\d{2,3})\\s*(?:°\\s*[CС]?|℃|stopni\\p{L}*|stopnie|градус\\p{L}*)",
@@ -130,7 +157,7 @@ object StepTextAnalyzer {
   fun analyze(text: String, recipe: Recipe, lang: AppLanguage): TextAnalysis {
     val lower = text.lowercase()
     val durations = findDurations(text)
-    val temp = TEMP_RX.find(text)?.groupValues?.get(1)?.toIntOrNull()?.takeIf { it in 50..300 }
+    val temp = findOvenCelsius(text)
     val ovenMode = when {
       lower.contains("termoobieg") || lower.contains("конвекц") || lower.contains("обдув") -> "fan"
       lower.contains("grill") && temp != null || lower.contains("гриль") && temp != null -> "grill"
@@ -145,6 +172,21 @@ object StepTextAnalyzer {
       action = guessAction(lower),
       ingredientKeys = mentionedIngredients(text, recipe, lang)
     )
+  }
+
+  /** The first temperature that is the oven's, by the words around it. */
+  private fun findOvenCelsius(text: String): Int? {
+    val hasOven = OVEN_RX.containsMatchIn(text)
+    if (!hasOven) return null
+    for (m in TEMP_RX.findAll(text)) {
+      val celsius = m.groupValues[1].toIntOrNull()?.takeIf { it in 50..300 } ?: continue
+      val before = text.substring(text.lastIndexOfAny(SENTENCE_END, m.range.first) + 1, m.range.first)
+      val sentenceEnd = text.indexOfAny(SENTENCE_END, m.range.last + 1).let { if (it < 0) text.length else it }
+      // The clause the number stands in: "natrzyj olejem, piecz w 180°C" is about the oven.
+      if (NOT_OVEN_RX.containsMatchIn(before.substringAfterLast(','))) continue
+      if (OVEN_RX.containsMatchIn(before + text.substring(m.range.last + 1, sentenceEnd)) || celsius >= 120) return celsius
+    }
+    return null
   }
 
   /** All durations, in the order they appear; values outside 5 s – 24 h are ignored. */
@@ -164,12 +206,44 @@ object StepTextAnalyzer {
         if (found.none { it.range.overlaps(m.range) }) found += FoundDuration(seconds, seconds, m.range)
       }
     }
-    return found.sortedBy { it.range.first }
+    return joinHoursAndMinutes(found.sortedBy { it.range.first }, text).filterNot { d ->
+      EVERY_RX.containsMatchIn(text.substring(0, d.range.first)) || BEFORE_END_RX.containsMatchIn(text.substring(d.range.last + 1))
+    }
+  }
+
+  /** "1 godzinę 30 minut" is one wait of an hour and a half. */
+  private fun joinHoursAndMinutes(found: List<FoundDuration>, text: String): List<FoundDuration> {
+    val joined = ArrayList<FoundDuration>(found.size)
+    for (d in found) {
+      val hours = joined.lastOrNull()
+      val isRest = hours != null && hours.minSec == hours.maxSec && hours.minSec % 3600 == 0 &&
+        d.minSec == d.maxSec && d.minSec < 3600 && d.minSec % 60 == 0 &&
+        HOUR_AND_RX.matches(text.substring(hours.range.last + 1, d.range.first))
+      if (isRest) {
+        val sum = hours!!.minSec + d.minSec
+        joined[joined.lastIndex] = FoundDuration(sum, sum, hours.range.first..d.range.last)
+      } else {
+        joined += d
+      }
+    }
+    return joined
   }
 
   private fun IntRange.overlaps(other: IntRange) = first <= other.last && other.first <= last
 
-  private fun parseNumber(raw: String): Double? = raw.replace(',', '.').toDoubleOrNull()
+  private fun parseNumber(raw: String): Double? {
+    val glyph = when (raw.last()) {
+      '½' -> 0.5
+      '¼' -> 0.25
+      '¾' -> 0.75
+      else -> null
+    }
+    if (glyph != null) return glyph + (raw.dropLast(1).trim().toDoubleOrNull() ?: 0.0)
+    if ('/' !in raw) return raw.replace(',', '.').toDoubleOrNull()
+    val whole = raw.substringBefore('/').dropLast(1).trim().toDoubleOrNull() ?: 0.0
+    val below = raw.substringAfter('/').toDoubleOrNull()?.takeIf { it > 0.0 } ?: return null
+    return whole + (raw.substringBefore('/').takeLast(1).toDoubleOrNull() ?: return null) / below
+  }
 
   private fun guessAction(lower: String): String {
     var best: Pair<Int, String>? = null

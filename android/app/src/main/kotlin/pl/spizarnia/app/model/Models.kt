@@ -46,7 +46,7 @@ enum class UnitCode(
     fun fromAny(raw: String?): UnitCode {
       val clean = raw?.trim()?.lowercase().orEmpty()
       return when (clean) {
-        "g", "г", "гр" -> GRAM
+        "g", "gr", "г", "гр" -> GRAM
         "kg", "кг" -> KILOGRAM
         "ml", "мл" -> MILLILITER
         "l", "л" -> LITER
@@ -682,6 +682,17 @@ enum class ReadinessLevel {
   MISSING
 }
 
+/** One pantry row a recipe line is cooked from. Amounts are in the row's own unit. */
+data class PantryTake(
+  val item: PantryItem,
+  /** What the recipe's earlier lines leave of the row. */
+  val available: Double,
+  /** What this line takes of it. */
+  val take: Double,
+  /** Pieces related to grams by a typical weight: near the truth, not measured. */
+  val isEstimate: Boolean = false
+)
+
 data class IngredientEval(
   val recipeIngredient: RecipeIngredient,
   val neededQty: Double,
@@ -691,7 +702,9 @@ data class IngredientEval(
   val missingQty: Double,
   val willRemainQty: Double,
   val status: IngredientStatus,
-  val bestPromo: StorePromo?
+  val bestPromo: StorePromo?,
+  /** The pantry rows behind this line, [pantryItem] first. Empty when the product is not at home. */
+  val takes: List<PantryTake> = emptyList()
 ) {
   /** Short of this line and it counts: an optional line or a to-taste seasoning is never "missing". */
   val blocksReady: Boolean get() = missingQty > 0.0 && recipeIngredient.blocksReadiness

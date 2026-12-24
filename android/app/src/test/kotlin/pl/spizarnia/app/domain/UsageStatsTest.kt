@@ -63,8 +63,24 @@ class UsageStatsTest {
     assertTrue(UsageStats.learnedUseDays(10.0, log) < 12.0)
   }
 
-  @Test fun `finished answer after some days gives an observation for two people`() {
-    val o = UsageStats.observationFor(checkup(daysLying = 8), now, householdSize = 4, catalog)
+  @Test fun `a yes to the first question never makes the known time longer`() {
+    val table = ShelfLife.profileFor(ingredient.id, ingredient.namePl, ingredient.nameUk, ingredient.aisle).useDays
+    var log = emptyList<UsageObservation>()
+    repeat(10) { n ->
+      val days = kotlin.math.ceil(1.5 * UsageStats.learnedUseDays(table, log)).toInt()
+      log = UsageStats.trimmed(log + UsageStats.observationFor(checkup(days), now + n, 2, catalog, log)!!)
+    }
+    assertEquals(table, UsageStats.learnedUseDays(table, log), 1e-6)
+  }
+
+  @Test fun `four packs in twelve days are three days a pack`() {
+    val c = checkup(daysLying = 12).let { it.copy(item = it.item.copy(quantity = it.item.quantity * 4, snoozeCount = 1)) }
+    assertEquals(3.0, UsageStats.observationFor(c, now, 2, catalog)!!.useDays, 1e-9)
+  }
+
+  @Test fun `finished answer after still have gives an observation for two people`() {
+    val asked = checkup(daysLying = 8).let { it.copy(item = it.item.copy(snoozeCount = 1)) }
+    val o = UsageStats.observationFor(asked, now, householdSize = 4, catalog)
     assertNotNull(o)
     assertEquals(ingredient.id, o!!.ingredientId)
     // 8 days for four people is 16 days for the baseline household of two.

@@ -47,8 +47,11 @@ internal fun CameraPreview(
     val cameraProviderFuture = ProcessCameraProvider.getInstance(context)
     val analysisExecutor = Executors.newSingleThreadExecutor()
     var boundProvider: ProcessCameraProvider? = null
+    var isGone = false
 
     val listener = Runnable {
+      // The camera took so long that the user has left: turned on now, nobody would turn it off.
+      if (isGone) return@Runnable
       val provider = runCatching { cameraProviderFuture.get() }.getOrNull() ?: return@Runnable
       boundProvider = provider
       val preview = Preview.Builder().build().also {
@@ -89,6 +92,7 @@ internal fun CameraPreview(
     cameraProviderFuture.addListener(listener, ContextCompat.getMainExecutor(context))
 
     onDispose {
+      isGone = true
       imageCaptureRef?.value = null
       runCatching { boundProvider?.unbindAll() }
       analysisExecutor.shutdown()
@@ -101,30 +105,33 @@ internal fun CameraPreview(
   )
 }
 
+/** Turning a full-size picture upright takes a moment, so it is not done on the main thread. */
+private val shotExecutor = Executors.newSingleThreadExecutor { work -> Thread(work, "camera-shot").apply { isDaemon = true } }
+
+/** Takes a photo. [onResult] gets null when there is none, and is called on the main thread. */
 internal fun captureBitmapFromCamera(
   context: Context,
   imageCapture: ImageCapture?,
-  onBitmap: (Bitmap) -> Unit
+  onResult: (Bitmap?) -> Unit
 ) {
-  val cap = imageCapture ?: return
+  val cap = imageCapture ?: return onResult(null)
+  val main = ContextCompat.getMainExecutor(context)
   cap.takePicture(
-    ContextCompat.getMainExecutor(context),
+    shotExecutor,
     object : ImageCapture.OnImageCapturedCallback() {
       override fun onCaptureSuccess(image: ImageProxy) {
         val bmp = try {
           val raw = runCatching { image.toBitmap() }.getOrNull()
           val rot = image.imageInfo.rotationDegrees
-          if (raw != null) BitmapLoader.rotateBitmapIfNeeded(raw, rot) else null
+          raw?.let { runCatching { BitmapLoader.rotateBitmapIfNeeded(it, rot) }.getOrNull() }
         } finally {
           image.close()
         }
-        if (bmp != null) {
-          onBitmap(bmp)
-        }
+        main.execute { onResult(bmp) }
       }
 
       override fun onError(exception: ImageCaptureException) {
-        // Handled silently; user can retry or pick from gallery
+        main.execute { onResult(null) }
       }
     }
   )

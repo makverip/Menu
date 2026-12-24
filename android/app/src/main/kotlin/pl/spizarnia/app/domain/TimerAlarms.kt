@@ -1,5 +1,6 @@
 package pl.spizarnia.app.domain
 
+import java.time.LocalTime
 import pl.spizarnia.app.model.PrepAhead
 
 /**
@@ -11,6 +12,9 @@ object TimerAlarms {
   /** A ring nobody reacts to stops after this long; the timer stays "finished" in the dock. */
   const val RING_DURATION_MS = 5 * 60_000L
 
+  /** The dish of a timer that ended longer ago is long done, one way or the other. */
+  private const val WORTH_TELLING_MS = 6 * 60 * 60_000L
+
   /**
    * When the current ring of [t] began: its end, or the reminder at the range maximum once that
    * moment has passed too. Null while the timer still counts down or is paused.
@@ -18,8 +22,24 @@ object TimerAlarms {
   fun ringStartedAt(t: CookingTimer, now: Long): Long? {
     if (!CookingTimers.isFinished(t, now)) return null
     val reminder = t.reminderAtEpochMs
-    return if (reminder != null && now >= reminder) reminder else t.endsAtEpochMs
+    return if (reminder != null && now >= reminder) maxOf(reminder, t.endsAtEpochMs) else t.endsAtEpochMs
   }
+
+  /** One ring of one timer: a timer that rings again (+1 min, the range maximum) has another key. */
+  fun ringKey(t: CookingTimer, ringStart: Long): String = "${t.id}@$ringStart"
+
+  /** The rings that have begun, silent ones too, by [ringKey]. */
+  fun begun(session: CookingSessionState?, now: Long): Map<String, CookingTimer> =
+    session?.timers.orEmpty().mapNotNull { t -> ringStartedAt(t, now)?.let { ringKey(t, it) to t } }.toMap()
+
+  /**
+   * Timers whose ring is over although nobody was told ([told] holds the keys of the rings that were
+   * shown): the phone woke up too late, or was off. Worth one "ended N min ago", not hours later.
+   */
+  fun missed(session: CookingSessionState?, now: Long, told: Set<String>): Map<String, CookingTimer> =
+    begun(session, now).filter { (key, t) ->
+      key !in told && !isRinging(t, now) && now - ringStartedAt(t, now)!! < WORTH_TELLING_MS
+    }
 
   /** True while [t] rings: finished, and its ring started less than [RING_DURATION_MS] ago. */
   fun isRinging(t: CookingTimer, now: Long): Boolean {
@@ -92,7 +112,45 @@ object PrepAheadPlan {
   fun leadMinutes(items: List<PrepAhead>): Int? =
     items.maxOfOrNull { it.minutesBefore }?.takeIf { it > 0 }
 
-  /** When "Remind me in N h" should ring: now plus the longest lead time. */
-  fun reminderAt(items: List<PrepAhead>, now: Long): Long? =
-    leadMinutes(items)?.let { now + it * 60_000L }
+  /**
+   * When "Remind me in N h" should come: now plus the longest lead time, but not at night. Beans put
+   * to soak at five in the evening are not worth waking anyone at three: the morning is soon enough.
+   */
+  fun reminder(items: List<PrepAhead>, now: Long, localNow: LocalTime): PrepReminder? =
+    leadMinutes(items)?.let { awake(now + it * 60_000L, now, localNow) }
+
+  /** [at], or the next morning when it falls into the night. [localNow] is what the clock shows at [now]. */
+  fun awake(at: Long, now: Long, localNow: LocalTime): PrepReminder {
+    val sinceMidnight = localNow.toSecondOfDay() + (at - now) / 1000
+    val ofDay = sinceMidnight.mod(DAY_SEC)
+    val shift = when {
+      ofDay < MORNING_SEC -> MORNING_SEC - ofDay
+      ofDay >= NIGHT_SEC -> DAY_SEC - ofDay + MORNING_SEC
+      else -> 0L
+    }
+    val moved = sinceMidnight + shift
+    val minute = (moved.mod(DAY_SEC) / 60).toInt()
+    return PrepReminder(at + shift * 1000, minute / 60, minute % 60, moved.floorDiv(DAY_SEC).toInt())
+  }
+
+  private const val DAY_SEC = 24 * 3600L
+  private const val MORNING_SEC = 8 * 3600L
+  private const val NIGHT_SEC = 22 * 3600L
+}
+
+/** A "prepare ahead" reminder: the moment, and how the cook reads it ("tomorrow at 8:00"). */
+data class PrepReminder(val at: Long, val hour: Int, val minute: Int, val inDays: Int) {
+  val clock: String get() = "$hour:${minute.toString().padStart(2, '0')}"
+}
+
+/** The reminders that wait, recipe id → moment, kept in the settings: the system forgets its alarms on a restart. */
+object PrepReminders {
+  const val KEY = "prep_reminders"
+
+  fun encode(reminders: Map<String, Long>): String = reminders.entries.joinToString("\n") { "${it.value} ${it.key}" }
+
+  fun decode(raw: String): Map<String, Long> = raw.lineSequence().mapNotNull { line ->
+    val at = line.substringBefore(' ').toLongOrNull() ?: return@mapNotNull null
+    line.substringAfter(' ', "").takeIf { it.isNotBlank() }?.let { it to at }
+  }.toMap()
 }

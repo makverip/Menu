@@ -36,4 +36,4 @@ object ImageAnalysis {
 }
 
 /** Takes one photo with the running camera; made by the camera view (ios/…/CameraPreview.kt). */
-class ImageCapture internal constructor(internal val take: ((android.graphics.Bitmap) -> Unit) -> Unit)
+class ImageCapture internal constructor(internal val take: ((android.graphics.Bitmap?) -> Unit) -> Unit)

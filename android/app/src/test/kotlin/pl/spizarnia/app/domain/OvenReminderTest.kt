@@ -60,15 +60,17 @@ class OvenReminderTest {
   }
 
   @Test
-  fun `background steps run meanwhile and do not count`() {
+  fun `the oven waits for the background step, the hands do not`() {
     val steps = listOf(
       step(0, timerMin = 12),
       step(1, timerMin = 30, background = true),
       step(2, timerMin = 5),
       step(3, oven = fan180)
     )
-    // s3 (5) + s2 (0, background) = 5; + s1 (12) = 17 ≥ 12 → step 0.
-    assertEquals(0, CookingFlow.ovenReminder(steps)!!.stepIndex)
+    // s2 ends at 42, so the oven goes on at 30: 18 minutes into s3, which began at 12.
+    val r = CookingFlow.ovenReminder(steps)!!
+    assertEquals(2, r.stepIndex)
+    assertEquals(18, r.minutesLater)
   }
 
   @Test
@@ -83,5 +85,14 @@ class OvenReminderTest {
     assertNull(CookingFlow.ovenReminder(listOf(step(0, oven = fan180), step(1))))
     val noPreheat = OvenSetting(celsius = 200, preheat = false)
     assertNull(CookingFlow.ovenReminder(listOf(step(0, timerMin = 20), step(1, oven = noPreheat))))
+  }
+
+  @Test
+  fun `dough that rises for two hours needs the oven near the end of it`() {
+    val steps = listOf(step(0), step(1, timerMin = 120, background = true), step(2, oven = fan180))
+    val r = CookingFlow.ovenReminder(steps)!!
+    assertEquals(1, r.stepIndex)
+    assertEquals(108, r.minutesLater)
+    assertEquals(123, CookingFlow.ovenHint(steps)!!.minutesUntil)
   }
 }

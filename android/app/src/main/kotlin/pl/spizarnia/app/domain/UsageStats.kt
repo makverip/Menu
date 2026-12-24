@@ -2,6 +2,7 @@ package pl.spizarnia.app.domain
 
 import java.util.UUID
 import pl.spizarnia.app.model.CanonicalIngredient
+import pl.spizarnia.app.model.PantryItem
 import pl.spizarnia.app.model.UsageObservation
 
 /**
@@ -23,26 +24,41 @@ object UsageStats {
   /**
    * The observation a "finished" answer about [checkup] gives, or null when it says nothing
    * (a hand-typed product, or one that was added today).
+   *
+   * The question comes later than the product should have run out, so a "yes" to the first one only
+   * says that it did not last longer: it never makes the known time ([usage]) longer. After "still
+   * have" the days do count in full.
    */
   fun observationFor(
     checkup: CheckupItem,
     now: Long,
     householdSize: Int,
-    catalog: Map<String, CanonicalIngredient>
+    catalog: Map<String, CanonicalIngredient>,
+    usage: List<UsageObservation> = emptyList()
   ): UsageObservation? {
     val id = checkup.item.ingredientId ?: return null
     if (checkup.daysLying < 1) return null
     val profile = ShelfLife.profileFor(id, checkup.item.namePl, checkup.item.nameUk, checkup.item.aisle)
-    val perReferencePack = checkup.daysLying / packScale(profile, catalog[id])
+    val perReferencePack = checkup.daysLying / amountScale(checkup.item, profile, catalog[id])
     val forTwoPeople = perReferencePack * householdSize.coerceIn(1, 5) / PantryCheckup.BASELINE_HOUSEHOLD
-    return UsageObservation("use-${UUID.randomUUID()}", id, forTwoPeople, now)
+    val known = learnedUseDays(profile.useDays, usage.filter { it.ingredientId == id })
+    val days = if (checkup.item.snoozeCount > 0) forTwoPeople else minOf(forTwoPeople, known)
+    return UsageObservation("use-${UUID.randomUUID()}", id, days, now)
   }
 
-  /** How much of the table's reference amount a typical pack is (1 when the table is per pack). */
-  private fun packScale(profile: ShelfProfile, canonical: CanonicalIngredient?): Double {
-    val ref = profile.refBaseQty ?: return 1.0
-    val pack = canonical?.let { KitchenEngine.toBaseUnit(it.typicalPackQty, it.defaultUnit) } ?: return 1.0
-    return (pack / ref).coerceIn(0.1, 4.0)
+  /**
+   * How many of the table's reference amounts were bought: four litres of milk in twelve days are
+   * three days a litre. A row partly used up already counts as at least one typical pack.
+   */
+  private fun amountScale(item: PantryItem, profile: ShelfProfile, canonical: CanonicalIngredient?): Double {
+    if (canonical == null) return 1.0
+    val pack = KitchenEngine.toBaseUnit(canonical.typicalPackQty, canonical.defaultUnit)
+    val ref = profile.refBaseQty ?: pack
+    if (ref <= 0.0) return 1.0
+    val have = if (KitchenEngine.areUnitsCompatible(item.unit, canonical.defaultUnit)) {
+      maxOf(pack, KitchenEngine.toBaseUnit(item.quantity, item.unit))
+    } else pack
+    return (have / ref).coerceIn(0.1, 4.0)
   }
 
   /** The table's days to use up the reference amount, pulled towards what this family did. */

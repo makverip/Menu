@@ -18,6 +18,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.compositionLocalOf
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -131,13 +132,16 @@ private fun ButtonFrame(
       lineHeight = if (height >= Dims.ButtonLarge) 22.sp else 20.sp,
       color = fg,
       textAlign = TextAlign.Center,
-      maxLines = if (height >= Dims.ButtonLarge) 2 else 1,
+      maxLines = 2,
       overflow = TextOverflow.Ellipsis,
       modifier = Modifier.weight(1f, fill = false)
     )
     if (iconAtEnd) glyph()
   }
 }
+
+/** What a screen reader calls the "×" that empties a field, in the app's language. */
+val LocalClearLabel = staticCompositionLocalOf { "" }
 
 /** The one main action of a screen, sheet or dialog. Never two at once, never for deleting. */
 @Composable
@@ -292,7 +296,7 @@ fun SegmentedTabBar(
       Box(
         modifier = Modifier
           .weight(if (items.size > 2) label.length + 4f else 1f)
-          .height(44.dp)
+          .heightIn(min = 44.dp)
           .clip(AppShapes.Inner)
           .background(if (active) TextPrimary else Color.Transparent)
           .selectable(selected = active, role = Role.Tab) { onSelect(idx) }
@@ -305,7 +309,9 @@ fun SegmentedTabBar(
           fontWeight = FontWeight.SemiBold,
           fontSize = 14.sp,
           color = if (active) OnAccentDark else TextSecondary,
-          maxLines = 1,
+          lineHeight = 17.sp,
+          textAlign = TextAlign.Center,
+          maxLines = 2,
           overflow = TextOverflow.Ellipsis
         )
       }
@@ -327,7 +333,7 @@ fun AppChip(
   val fg = if (selected) OnAccentDark else TextPrimary
   Row(
     modifier = modifier
-      .height(Dims.Chip)
+      .heightIn(min = Dims.Chip)
       .clip(AppShapes.Pill)
       .background(if (selected) TextPrimary else LocalControlColor.current)
       .selectable(selected = selected, role = Role.Button, onClick = onClick)
@@ -569,7 +575,7 @@ fun SpizarniaInputField(
       ) {
         Icon(
           imageVector = SpizarniaIcons.Close,
-          contentDescription = null,
+          contentDescription = LocalClearLabel.current,
           tint = TextTertiary,
           modifier = Modifier.size(18.dp)
         )

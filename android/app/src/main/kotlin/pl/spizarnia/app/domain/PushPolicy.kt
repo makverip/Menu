@@ -21,6 +21,9 @@ object PushPolicy {
 
   const val MAX_NAMES = 3
 
+  /** A reminder later than this after its hour is skipped until the next day. */
+  private const val LATE_HOURS = 3
+
   /** The products to mention now, or null when this is not the moment for a push. */
   fun pick(
     due: List<CheckupItem>,
@@ -33,6 +36,12 @@ object PushPolicy {
     val gap = if (ignoredInRow >= IGNORED_LIMIT) IGNORED_GAP_MS else MIN_GAP_MS
     if (lastPushAt > 0L && now - lastPushAt < gap) return null
     return worth
+  }
+
+  /** Whether it is [hour] or not much later. */
+  fun isAround(nowMs: Long, hour: Int, zone: TimeZone = TimeZone.getDefault()): Boolean {
+    val at = Calendar.getInstance(zone).apply { timeInMillis = nowMs }.get(Calendar.HOUR_OF_DAY)
+    return (at - hour).mod(24) < LATE_HOURS
   }
 
   /** Milliseconds from [nowMs] to the next [hour]:00 on the local clock, at least a minute away. */

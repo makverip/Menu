@@ -200,7 +200,7 @@ class OfflineReceiptOcrEngine {
     runCatching { recognizer.close() }
   }
 
-  private class OcrPass(val text: String, val score: Double, val medianAngle: Float?, val bitmap: Bitmap)
+  private class OcrPass(val text: String, val score: Double, val medianAngle: Float?, val bitmap: Bitmap, val isRead: Boolean = true)
 
   /**
    * Robust receipt OCR for real-world phone photos:
@@ -211,33 +211,41 @@ class OfflineReceiptOcrEngine {
    * 3. keep whichever pass reads most like a receipt (price columns, PARAGON/SUMA markers).
    *
    * [isPrintout]: a page of a PDF or a picture an app drew, which has nothing to straighten or brighten.
+   * After [timeoutMs] the best pass so far is the answer; null when not one was finished.
    */
-  suspend fun recognizeReceiptText(bitmap: Bitmap, isPrintout: Boolean = false): String = withContext(Dispatchers.Default) {
+  suspend fun recognizeReceiptText(bitmap: Bitmap, isPrintout: Boolean, timeoutMs: Long): String? {
+    var best: OcrPass? = null
+    withTimeoutOrNull(timeoutMs) { readReceipt(bitmap, isPrintout) { best = it } }
+    return best?.takeIf { it.isRead }?.text
+  }
+
+  private suspend fun readReceipt(bitmap: Bitmap, isPrintout: Boolean, onBetter: (OcrPass) -> Unit) = withContext(Dispatchers.Default) {
     val base = downscale(bitmap, MAX_OCR_SIDE)
     var best = runPass(base, if (isPrintout) PRINTOUT_TIMEOUT_MS else FIRST_PASS_TIMEOUT_MS)
-    if (isPrintout) return@withContext best.text
+    onBetter(best)
+    if (isPrintout) return@withContext
 
     val angle = best.medianAngle
     if (angle != null && abs(angle) >= 1.5f) {
       val straightened = rotate(base, -angle)
       val pass = runPass(straightened)
       if (pass.score >= best.score) best = pass
+      onBetter(best)
     }
 
     if (best.score < GOOD_RECEIPT_SCORE) {
       for (deg in intArrayOf(90, 180, 270)) {
         val pass = runPass(rotate(best.bitmap, deg.toFloat()))
         if (pass.score > best.score) best = pass
+        onBetter(best)
         if (best.score >= GOOD_RECEIPT_SCORE) break
       }
     }
 
     if (best.score < GOOD_RECEIPT_SCORE) {
       val pass = runPass(enhanceContrast(best.bitmap))
-      if (pass.score > best.score) best = pass
+      if (pass.score > best.score) onBetter(pass)
     }
-
-    best.text
   }
 
   /**
@@ -261,7 +269,7 @@ class OfflineReceiptOcrEngine {
     // ML Kit occasionally never settles its Task (low memory, huge bitmap): cap every pass.
     val visionText = runCatching {
       withTimeoutOrNull(timeoutMs) { recognizer.process(InputImage.fromBitmap(bmp, 0)).await() }
-    }.getOrNull() ?: return OcrPass("", 0.0, null, bmp)
+    }.getOrNull() ?: return OcrPass("", 0.0, null, bmp, isRead = false)
     val text = reconstructSpatialRows(visionText)
     return OcrPass(text, receiptLikeness(text), medianLineAngle(visionText), bmp)
   }

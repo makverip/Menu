@@ -75,6 +75,7 @@ fun ProductCatalogScreen(
       .fillMaxSize()
       .background(BgPrimary)
       .statusBarsPadding()
+      .imePadding()
   ) {
     SubScreenHeader(
       title = if (target == CatalogTarget.SHOPPING) str.catalogAddToListTitle else str.catalogAddToPantryTitle,
@@ -244,7 +245,7 @@ fun ProductCatalogScreen(
       },
       onDelete = current?.let {
         {
-          vm.setCatalogVariantExactQty(variant, 0.0, it.second)
+          vm.deleteCatalogVariantWithUndo(variant)
           openedVariant = null
         }
       },

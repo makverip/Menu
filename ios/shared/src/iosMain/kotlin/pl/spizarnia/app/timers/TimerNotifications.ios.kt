@@ -144,6 +144,9 @@ object TimerNotifications {
     add("prep|$recipeId", content, at - System.currentTimeMillis())
   }
 
+  internal fun cancelPrepReady(recipeId: String) =
+    center.removePendingNotificationRequestsWithIdentifiers(listOf("prep|$recipeId"))
+
   private fun add(id: String, content: UNMutableNotificationContent, inMs: Long) {
     val trigger = UNTimeIntervalNotificationTrigger.triggerWithTimeInterval((inMs / 1000.0).coerceAtLeast(0.5), repeats = false)
     center.addNotificationRequest(UNNotificationRequest.requestWithIdentifier(id, content, trigger)) { error ->

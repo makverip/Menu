@@ -78,4 +78,36 @@ class StepTextAnalyzerTest {
     val uk = StepTextAnalyzer.analyze("Додайте моркву і картоплю.", recipe, AppLanguage.UK)
     assertEquals(listOf("carrot", "potatoes"), uk.ingredientKeys)
   }
+
+  @Test
+  fun `fractions and hours with minutes are one wait`() {
+    assertEquals(listOf(1800 to 1800), durations("Gotuj 1/2 godziny."))
+    assertEquals(listOf(5400 to 5400), durations("Варіть 1½ години."))
+    assertEquals(listOf(5400 to 5400), durations("Gotuj 1 1/2 godziny."))
+    assertEquals(listOf(5400 to 5400), durations("Piecz 1 godzinę 30 minut."))
+    assertEquals(listOf(4800 to 4800), durations("Печіть 1 годину і 20 хвилин."))
+    assertEquals(listOf(4500 to 4500), durations("Piecz 1 h 15 min"))
+    assertEquals(listOf(3600 to 3600), durations("Piecz godzinę."))
+    // Two waits stay two.
+    assertEquals(listOf(3600 to 3600, 600 to 600), durations("Piecz 1 godzinę, potem jeszcze 10 minut."))
+  }
+
+  @Test
+  fun `how often and how long before the end are not waits`() {
+    assertEquals(listOf(1200 to 1200), durations("Gotuj 20 minut, mieszając co 5 minut."))
+    assertEquals(emptyList<Pair<Int, Int>>(), durations("Помішуйте кожні 5 хвилин."))
+    assertEquals(emptyList<Pair<Int, Int>>(), durations("Dodaj śmietanę 10 minut przed końcem."))
+    assertEquals(emptyList<Pair<Int, Int>>(), durations("Додайте зелень за 5 хвилин до кінця."))
+  }
+
+  @Test
+  fun `only the oven's temperature switches the oven on`() {
+    fun celsius(text: String, lang: AppLanguage = AppLanguage.PL) = StepTextAnalyzer.analyze(text, recipe, lang).celsius
+    assertNull(celsius("Podgrzej mleko do 60°C."))
+    assertNull(celsius("Розігрійте олію до 170°C.", AppLanguage.UK))
+    assertNull(celsius("Piecz, aż w środku będzie 75°C."))
+    assertEquals(180, celsius("Natrzyj olejem, piecz w 180°C."))
+    assertEquals(200, celsius("Włącz piekarnik. Rozgrzej do 200°C."))
+    assertEquals(180, celsius("Поставте в духовку при 180°C.", AppLanguage.UK))
+  }
 }

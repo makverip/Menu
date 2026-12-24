@@ -11,15 +11,20 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -27,11 +32,13 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import pl.spizarnia.app.data.FamilyCode
 import pl.spizarnia.app.domain.TimerAlarms
 import pl.spizarnia.app.ui.AppTab
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.SnackbarMessage
+import pl.spizarnia.app.ui.components.LocalClearLabel
 import pl.spizarnia.app.ui.components.UndoToastOverlay
 import pl.spizarnia.app.ui.components.Dims
 import pl.spizarnia.app.ui.components.LoadingScreen
@@ -100,13 +107,15 @@ fun SpizarniaApp(
 
   Box(modifier = Modifier.fillMaxSize()) {
     if (state.isLoaded) {
-      LoadedApp(
-        state = state,
-        vm = vm,
-        showBottomBars = showBottomBars,
-        activeToast = activeToast,
-        onToastDismiss = { activeToast = null }
-      )
+      CompositionLocalProvider(LocalClearLabel provides stringsFor(state.language).clearFieldBtn) {
+        LoadedApp(
+          state = state,
+          vm = vm,
+          showBottomBars = showBottomBars,
+          activeToast = activeToast,
+          onToastDismiss = { activeToast = null }
+        )
+      }
     }
     // Over the first screen, so that it fades into it instead of blinking out.
     AnimatedVisibility(visible = !isFirstScreenDrawn, enter = EnterTransition.None, exit = fadeOut(tween(250))) {
@@ -135,6 +144,11 @@ private fun LoadedApp(
   }
 
   val str = stringsFor(state.language)
+  // Back from a dish, the profile or the scanner, a tab stands where it was left.
+  val tabStates = rememberSaveableStateHolder()
+  // The recipe being written: its id, blank for a new one. Kept here, over the screens, so that
+  // neither a turned phone nor the camera taking the app's place loses it.
+  var editedRecipeId by rememberSaveable { mutableStateOf<String?>(null) }
 
   Box(
     modifier = Modifier
@@ -153,10 +167,10 @@ private fun LoadedApp(
         CookingModeScreen(recipe = activeRecipe, state = state, vm = vm)
       }
       activeRecipe != null -> {
-        RecipeDetailScreen(recipe = activeRecipe, state = state, vm = vm)
+        RecipeDetailScreen(recipe = activeRecipe, state = state, vm = vm, onEdit = { editedRecipeId = activeRecipe.id })
       }
       state.isProfileOpen -> {
-        ProfileScreen(state = state, vm = vm)
+        ProfileScreen(state = state, vm = vm, onNewRecipe = { editedRecipeId = "" })
       }
       state.isInStoreModeOpen -> {
         InStoreModeScreen(state = state, vm = vm)
@@ -168,11 +182,13 @@ private fun LoadedApp(
             .fillMaxSize()
             .statusBarsPadding()
         ) {
-          when (state.activeTab) {
-            AppTab.COOK -> RecipesScreen(state = state, vm = vm)
-            AppTab.PANTRY -> PantryScreen(state = state, vm = vm)
-            AppTab.SHOPPING -> ShoppingScreen(state = state, vm = vm)
-            AppTab.PROMOS -> PromosScreen(state = state, vm = vm)
+          tabStates.SaveableStateProvider(state.activeTab.name) {
+            when (state.activeTab) {
+              AppTab.COOK -> RecipesScreen(state = state, vm = vm)
+              AppTab.PANTRY -> PantryScreen(state = state, vm = vm)
+              AppTab.SHOPPING -> ShoppingScreen(state = state, vm = vm)
+              AppTab.PROMOS -> PromosScreen(state = state, vm = vm)
+            }
           }
 
           if (showBottomBars) SpizarniaBottomNavBar(
@@ -186,6 +202,31 @@ private fun LoadedApp(
             modifier = Modifier.align(Alignment.BottomCenter)
           )
         }
+      }
+    }
+
+    // While a dish is cooked the sheet waits, with everything written in it.
+    val editorStates = rememberSaveableStateHolder()
+    editedRecipeId?.takeIf { !state.isCookingStepsOpen }?.let { id ->
+      val initial = state.recipes.firstOrNull { it.id == id }
+      val key = "recipe-editor"
+      fun close() {
+        editedRecipeId = null
+        editorStates.removeState(key)
+      }
+      // Deleted meanwhile by someone in the family: what is written becomes a new recipe.
+      editorStates.SaveableStateProvider(key) {
+        CustomRecipeEditorSheet(
+          lang = state.language,
+          initial = initial,
+          hasFamily = FamilyCode.isValid(state.familyCode),
+          onDismiss = ::close,
+          onNotice = vm::showNotice,
+          onSave = { draft, photo ->
+            vm.saveCustomRecipe(draft, photo)
+            close()
+          }
+        )
       }
     }
 
@@ -209,8 +250,8 @@ private fun LoadedApp(
         onPlusMinute = { vm.addCookingTimerMinute(timer.id) },
         onOpenStep = {
           vm.dismissCookingTimer(timer.id)
-          vm.resumeCookingSession()
-          vm.setCookingPage(timer.stepIndex + 1)
+          // As from the notification: the scanner or the catalogue closes, or it would hide the step.
+          vm.handleLaunchRequest(KitchenViewModel.LaunchRequest.Cooking(timer.stepIndex))
         }
       )
     }
@@ -324,9 +365,11 @@ private fun BottomNavItem(
   Column(
     modifier = modifier
       .fillMaxHeight()
-      .clickable(
+      .selectable(
+        selected = selected,
         interactionSource = interactionSource,
         indication = null,
+        role = Role.Tab,
         onClick = onClick
       ),
     horizontalAlignment = Alignment.CenterHorizontally,
@@ -335,7 +378,7 @@ private fun BottomNavItem(
     Box {
       Icon(
         imageVector = icon,
-        contentDescription = label,
+        contentDescription = null,
         tint = if (selected) AccentGreen else TextTertiary,
         modifier = Modifier.size(24.dp)
       )

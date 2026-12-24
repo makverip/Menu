@@ -66,5 +66,16 @@ object ListUndo {
     return kept + before.filter { it.id !in became && it.id !in present }.map { it.copy(updatedAt = at) }
   }
 
+  /** What the dishes had asked for, except in rows that another action changed since. */
+  fun needs(now: DishNeeds, before: DishNeeds, after: DishNeeds): DishNeeds {
+    val rows = LinkedHashMap(now.rows)
+    for (id in before.rows.keys + after.rows.keys) {
+      if (now.rows[id] != after.rows[id]) continue
+      val was = before.rows[id]
+      if (was == null) rows.remove(id) else rows[id] = was
+    }
+    return DishNeeds(rows)
+  }
+
   private const val EPSILON = 1e-6
 }

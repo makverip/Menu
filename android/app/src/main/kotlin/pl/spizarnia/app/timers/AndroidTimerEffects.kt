@@ -21,14 +21,24 @@ class AndroidTimerEffects(
     val (lang, dish) = display(db, session).also { TimerRuntime.display = it }
 
     runCatching { TimerAlarmScheduler.scheduleWake(context, TimerAlarms.nextWakeUp(session, now)) }
+    runCatching { CookingTimerClock.keep(context, db, session) }
     runCatching {
+      val isVisible = TimerRuntime.appVisible.value
       TimerNotifications.ensureChannels(context, lang)
-      TimerNotifications.syncRinging(context, session, now, lang, dish, TimerRuntime.appVisible.value)
+      TimerNotifications.syncRinging(context, session, now, lang, dish, isVisible)
+      val canTell = isVisible || TimerNotifications.enabled(context)
+      val told = db.getSetting(KEY_TOLD, "").split('\n').filterTo(LinkedHashSet()) { it.isNotEmpty() }
+      if (!isVisible && canTell) TimerNotifications.postMissed(context, TimerAlarms.missed(session, now, told), now, lang, dish)
+      val nowTold = TimerAlarms.begun(session, now).keys.filterTo(LinkedHashSet()) { canTell || it in told }
+      if (nowTold != told) db.setSetting(KEY_TOLD, nowTold.joinToString("\n"))
     }
     if (TimerAlarms.needsService(session, now)) CookingTimerService.ensureStarted(context)
   }
 
   companion object {
+    /** The rings the cook was told of, by [TimerAlarms.ringKey]. */
+    private const val KEY_TOLD = "cooking_rings_told"
+
     /** The app's language and the session's dish name in it (blocking database reads). */
     fun display(db: SpizarniaDatabase, session: CookingSessionState?): TimerRuntime.Display {
       val lang = runCatching { AppLanguage.fromCode(db.getSetting(SpizarniaDatabase.KEY_LANGUAGE, "uk")) }

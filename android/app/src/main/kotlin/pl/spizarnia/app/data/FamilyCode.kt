@@ -19,6 +19,22 @@ object FamilyCode {
 
   fun isValid(raw: String): Boolean = normalize(raw) != null
 
+  private const val CYRILLIC = "АВЕКМНРСТХУ"
+  private const val LATIN = "ABEKMHPCTXY"
+
+  /** What a person typed or pasted, as the field shows it: no spaces, and Latin for the Cyrillic letters that look the same. */
+  fun typed(raw: String): String = raw.uppercase()
+    .filterNot { it.isWhitespace() }
+    .map { ch -> CYRILLIC.indexOf(ch).let { if (it >= 0) LATIN[it] else ch } }
+    .joinToString("")
+    .take(MAX_INPUT_LENGTH)
+
+  /** Whether [typed] cannot become a code by typing on: a sign no code has, or the wrong length. */
+  fun isMistyped(typed: String): Boolean {
+    val signs = typed.filterNot { it == '-' }
+    return signs.any { it !in ALPHABET } || signs.length > LENGTH
+  }
+
   /** "ABCDEFGHJKMN" → "ABCD-EFGH-JKMN". Leaves other input untouched. */
   fun format(code: String): String =
     if (code.length == LENGTH) code.chunked(4).joinToString("-") else code

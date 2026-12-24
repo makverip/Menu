@@ -6,8 +6,10 @@ import androidx.lifecycle.viewModelScope
 import java.io.File
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.LocalTime
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
+import kotlin.math.ceil
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -56,6 +58,7 @@ import pl.spizarnia.app.data.RecipeSubmission
 import pl.spizarnia.app.data.RecipeSubmissionStore
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.data.SpizarniaDatabase
+import pl.spizarnia.app.domain.ScannedProduct
 import pl.spizarnia.app.ui.components.PhotoCredits
 import pl.spizarnia.app.domain.CheckupAnswer
 import pl.spizarnia.app.domain.CheckupItem
@@ -64,6 +67,7 @@ import pl.spizarnia.app.domain.CookingSessionState
 import pl.spizarnia.app.domain.CookingTimers
 import pl.spizarnia.app.domain.CustomRecipeBuilder
 import pl.spizarnia.app.domain.PrepAheadPlan
+import pl.spizarnia.app.domain.PrepReminders
 import pl.spizarnia.app.domain.StepView
 import pl.spizarnia.app.timers.TimerAlarmScheduler
 import pl.spizarnia.app.timers.TimerNotifications
@@ -75,6 +79,7 @@ import pl.spizarnia.app.domain.LoyaltyCards
 import pl.spizarnia.app.domain.LearnedReceiptMapping
 import pl.spizarnia.app.domain.MealSlot
 import pl.spizarnia.app.domain.PantryCheckup
+import pl.spizarnia.app.domain.DishNeeds
 import pl.spizarnia.app.domain.PantryIndex
 import pl.spizarnia.app.domain.ParsedPolishReceipt
 import pl.spizarnia.app.domain.PolishReceiptParser
@@ -103,6 +108,7 @@ private const val KEY_SWITCHES_MARK = "promo_switches_mark"
 /** How often an app left open asks whether a chain was switched off; opening it always asks. */
 private const val SWITCHES_CHECK_INTERVAL_MS = 10L * 60 * 1000
 private const val KEY_SHARES_BARCODE_NAMES = "shares_barcode_names"
+private const val KEY_DISH_NEEDS = "shopping_dish_needs"
 private const val KEY_MULTI_STORE_SPLIT = "multi_store_split_enabled"
 private const val KEY_SPLIT_ALLOWED_STORES = "split_allowed_stores"
 private const val KEY_STORES_WITHOUT_CARD = "stores_without_loyalty_card"
@@ -206,6 +212,8 @@ data class KitchenUiState(
   val recipes: List<Recipe> = emptyList(),
   val promos: List<StorePromo> = emptyList(),
   val shoppingList: List<ShoppingItem> = emptyList(),
+  /** Which dish asked for how much of the list's rows. */
+  val dishNeeds: DishNeeds = DishNeeds(),
   val history: List<CookHistoryEntry> = emptyList(),
 
   // Derived fast-access UI lists
@@ -274,6 +282,8 @@ data class KitchenUiState(
 
   // Settings & Sync
   val keepScreenOn: Boolean = true,
+  /** "Prepare ahead" reminders asked for: recipe id → moment. Past ones may still be in here. */
+  val prepReminders: Map<String, Long> = emptyMap(),
   /** "Nie wygaszaj ekranu podczas gotowania": keeps the screen on while the cooking mode is open. */
   val keepScreenOnCooking: Boolean = true,
   /** Show the "check the pantry" card and questions. */
@@ -337,7 +347,7 @@ data class KitchenUiState(
     get() {
       val tab = activeShoppingStoreTab ?: return shoppingList
       val plan = multiStorePlan ?: return shoppingList.filter { it.assignedStoreId == tab }
-      return plan.reassignedItems.filter { it.isChecked || it.assignedStoreId == tab }
+      return plan.reassignedItems.filter { it.assignedStoreId == tab }
     }
 
   /** The list [activeCatalogTarget] is filling, used by the catalog's `− N +` counters. */
@@ -369,13 +379,17 @@ data class KitchenUiState(
     )
   }
 
-  fun findCatalogPantryMatch(variant: CatalogItemVariant): PantryItem? =
-    KitchenEngine.findPantryMatch(
+  /** The product's row in the pantry; of several, the one counted in the units of the variant's pack. */
+  fun findCatalogPantryMatch(variant: CatalogItemVariant): PantryItem? {
+    val match = KitchenEngine.findPantryMatch(
       pantry = pantry,
       ingredientId = variant.ingredientId,
       namePl = variant.namePl,
       nameUk = variant.nameUk
-    )
+    ) ?: return null
+    if (match.unit.group == variant.packUnit.group || match.ingredientId.isNullOrBlank()) return match
+    return pantry.firstOrNull { it.ingredientId == match.ingredientId && it.unit.group == variant.packUnit.group } ?: match
+  }
 
   /** Whole packs of [variant] already in the target list; 0 when it is not there yet. */
   fun catalogPackCount(variant: CatalogItemVariant): Int {
@@ -383,7 +397,10 @@ data class KitchenUiState(
     if (qty <= 0.0) return 0
     val packBase = variant.packQty * variant.packUnit.factorToBase
     if (packBase <= 0.0 || unit.group != variant.packUnit.group) return 1
-    return Math.round(qty * unit.factorToBase / packBase).toInt().coerceAtLeast(1)
+    val packs = qty * unit.factorToBase / packBase
+    // An opened pack counts too: 300 g and a new kilo are two, so every "+" shows.
+    if (activeCatalogTarget == CatalogTarget.PANTRY) return ceil(packs - 0.01).toInt().coerceAtLeast(1)
+    return Math.round(packs).toInt().coerceAtLeast(1)
   }
 
   /** Exact amount in the target list, for the counter's "tap the number" dialog. */
@@ -423,6 +440,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   val barcodeScanner = OfflineBarcodeScanner()
   private val receiptOcr = OfflineReceiptOcrEngine()
   private var receiptJob: Job? = null
+  private var barcodeJob: Job? = null
 
   /** The text of every picture on the receipt under review: a row on two of them is bought once. */
   private val receiptTexts = ArrayList<String>()
@@ -514,6 +532,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         val usageLog = db.loadUsage()
         val recipes = db.loadRecipes()
         val shopping = KitchenEngine.withoutLookalikeOffers(db.loadShopping(), promos, SeedCatalog.ingredients)
+        val prepReminders = PrepReminders.decode(db.getSetting(PrepReminders.KEY, ""))
+        val dishNeeds = DishNeeds.decode(db.getSetting(KEY_DISH_NEEDS, ""))
         val history = db.loadHistory()
         val customProducts = db.loadUserCustomProducts()
         val submissions = submissionStore.load().associateBy { it.recipeId }
@@ -569,6 +589,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
             recipes = recipes,
             promos = promos,
             shoppingList = shopping,
+            dishNeeds = dishNeeds,
+            prepReminders = prepReminders,
             history = history,
             keepScreenOn = keepAwake,
             remindersInApp = remindersInApp,
@@ -1118,6 +1140,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   fun openScanner(mode: ScannerMode) {
     receiptJob?.cancel()
+    barcodeJob?.cancel()
     _uiState.value = _uiState.value.copy(
       activeScannerMode = mode,
       isScannerBusy = false,
@@ -1132,6 +1155,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   fun closeScanner() {
     receiptJob?.cancel()
+    barcodeJob?.cancel()
     _uiState.value = _uiState.value.copy(
       activeScannerMode = null,
       isScannerBusy = false,
@@ -1146,6 +1170,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   fun switchScannerMode(mode: ScannerMode) {
     receiptJob?.cancel()
+    barcodeJob?.cancel()
     _uiState.value = _uiState.value.copy(
       activeScannerMode = mode,
       isScannerBusy = false,
@@ -1170,6 +1195,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   fun resetCurrentScanResult() {
     receiptJob?.cancel()
+    barcodeJob?.cancel()
     val s = _uiState.value
     _uiState.value = when (s.activeScannerMode) {
       ScannerMode.RECEIPT -> s.copy(parsedReceipt = null, isAddingToReceipt = false, isScannerBusy = false)
@@ -1179,69 +1205,110 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     }
   }
 
+  private fun offerReceiptBack(receipt: ParsedPolishReceipt) {
+    val str = stringsFor(_uiState.value.language)
+    _snackbarEvents.tryEmit(
+      SnackbarMessage(
+        text = str.receiptClosed,
+        actionLabel = str.undoBtn,
+        onAction = {
+          _uiState.update {
+            if (it.parsedReceipt != null || it.isScannerBusy) it
+            else it.copy(activeScannerMode = ScannerMode.RECEIPT, parsedReceipt = receipt, isAddingToReceipt = false)
+          }
+        }
+      )
+    )
+  }
+
   /** Lets the gallery picker show the spinner the instant a picture is chosen. */
   fun setScannerBusy(busy: Boolean) {
     _uiState.value = _uiState.value.copy(isScannerBusy = busy)
   }
 
-  fun processReceiptBitmap(bitmap: Bitmap) = readReceipt(1) { _, onPicture ->
-    onPicture(bitmap, false)
-    true
+  fun processReceiptBitmap(bitmap: Bitmap) {
+    // The camera hands its picture over a moment later: the scanner may be closed by then.
+    if (_uiState.value.activeScannerMode != ScannerMode.RECEIPT) return
+    readReceipt(1) { _, _, onPicture ->
+      onPicture(bitmap, false)
+      true
+    }
   }
 
   /** Photos and PDFs together, of one receipt or of several. */
   fun processReceiptFiles(files: List<Uri>) {
-    val chosen = files.distinct().take(ReceiptFiles.MAX_FILES)
+    val all = files.distinct()
+    val chosen = all.take(ReceiptFiles.MAX_FILES)
     if (chosen.isEmpty()) return
-    readReceipt(chosen.size) { i, onPicture -> ReceiptFiles.forEachPicture(getApplication(), chosen[i], onPicture) }
+    readReceipt(chosen.size, filesLeftOut = all.size - chosen.size) { i, onLeftOut, onPicture ->
+      ReceiptFiles.forEachPicture(getApplication(), chosen[i], onLeftOut, onPicture)
+    }
   }
 
   /**
    * Reads [count] files, [open] handing over the pictures in each, into the list to review — or adds
    * them to it, when that is what the camera was opened for.
    */
-  private fun readReceipt(count: Int, open: suspend (Int, suspend (Bitmap, Boolean) -> Unit) -> Boolean) {
+  private fun readReceipt(
+    count: Int,
+    filesLeftOut: Int = 0,
+    open: suspend (Int, (Int) -> Unit, suspend (Bitmap, Boolean) -> Unit) -> Boolean
+  ) {
     receiptJob?.cancel()
     _uiState.update { it.copy(isScannerBusy = true, scannerStep = 1, scannerSteps = count) }
     receiptJob = viewModelScope.launch {
       val before = _uiState.value.run { parsedReceipt.takeIf { isAddingToReceipt } }
-      if (before == null) receiptTexts.clear()
+      // Remembered only together with the products read from them: the user may leave halfway.
+      val texts = ArrayList(if (before == null) emptyList() else receiptTexts)
       val known = withContext(Dispatchers.IO) { runCatching { db.loadReceiptUserDictionary() }.getOrDefault(emptyMap()) }
       val parts = ArrayList<ParsedPolishReceipt>()
       var unopened = 0
+      var unread = 0
+      var pagesLeftOut = 0
       for (i in 0 until count) {
         _uiState.update { it.copy(scannerStep = i + 1) }
         val pieces = ArrayList<String>()
         val isOpened = withContext(Dispatchers.Default) {
-          open(i) { picture, isPrintout -> readReceiptPicture(picture, isPrintout)?.let(pieces::add) }
+          open(i, { pagesLeftOut += it }) { picture, isPrintout ->
+            val text = readReceiptPicture(picture, isPrintout)
+            if (text != null) pieces += text else unread++
+          }
         }
         if (!isOpened) unopened++
         for (text in ReceiptParts.receiptsIn(pieces)) {
           withContext(Dispatchers.Default) {
-            runCatching { PolishReceiptParser.parseReceipt(ReceiptParts.withoutRepeats(receiptTexts, text), SeedCatalog.ingredients, known) }
+            runCatching { PolishReceiptParser.parseReceipt(ReceiptParts.withoutRepeats(texts, text), SeedCatalog.ingredients, known) }
           }.onSuccess(parts::add)
-          receiptTexts.add(text)
+          texts.add(text)
         }
       }
       val hasNew = parts.any { it.items.isNotEmpty() || it.skippedItems.isNotEmpty() }
       // Nothing could be opened: the camera stays, there is no receipt to say anything about.
       val read = if (unopened == count) before else ReceiptParts.combine(listOfNotNull(before) + parts)
+      receiptTexts.clear()
+      receiptTexts.addAll(texts)
       _uiState.update {
         val done = it.copy(isScannerBusy = false, scannerStep = 0, scannerSteps = 0)
         // Another screen has been opened meanwhile.
         if (it.activeScannerMode != ScannerMode.RECEIPT) done else done.copy(parsedReceipt = read, isAddingToReceipt = false)
       }
       val str = stringsFor(_uiState.value.language)
-      if (unopened > 0) emitToast(str.receiptNotOpened(unopened)) else if (before != null && !hasNew) emitToast(str.receiptNothingNew)
+      val notes = listOfNotNull(
+        str.receiptNotOpened(unopened).takeIf { unopened > 0 },
+        str.receiptPartsUnread(unread).takeIf { unread > 0 },
+        str.receiptFilesLeftOut(filesLeftOut).takeIf { filesLeftOut > 0 },
+        str.receiptPagesLeftOut(pagesLeftOut).takeIf { pagesLeftOut > 0 }
+      )
+      if (notes.isNotEmpty()) emitToast(notes.joinToString(" ")) else if (before != null && !hasNew) emitToast(str.receiptNothingNew)
     }
   }
 
   /**
-   * The text of one picture. Reading is heavy and gives up in the end, so a blurry photo can never
-   * leave the spinner running.
+   * The text of one picture, null when it could not be read. Reading is heavy and gives up in the
+   * end, so a blurry photo can never leave the spinner running.
    */
   private suspend fun readReceiptPicture(picture: Bitmap, isPrintout: Boolean): String? = try {
-    withTimeoutOrNull(RECEIPT_PICTURE_TIMEOUT_MS) { receiptOcr.recognizeReceiptText(picture, isPrintout) }
+    receiptOcr.recognizeReceiptText(picture, isPrintout, RECEIPT_PICTURE_TIMEOUT_MS)
   } catch (e: CancellationException) {
     throw e
   } catch (_: Throwable) {
@@ -1303,7 +1370,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       unitCode = editedUnit.id,
       aisleId = finalAisleId,
       confidence = 1.0,
-      isSelected = true
+      isSelected = true,
+      isEdited = true
     )
 
     _uiState.value = _uiState.value.copy(
@@ -1386,7 +1454,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     if (clean.length < 8) return
     if (_uiState.value.isScannerBusy) return
 
-    viewModelScope.launch {
+    barcodeJob = viewModelScope.launch {
       _uiState.value = _uiState.value.copy(isScannerBusy = true)
       val product = withContext(Dispatchers.IO) { offRepo.lookupBarcode(clean) }
       val hint = if (product == null) withContext(Dispatchers.IO) { offRepo.manufacturerHint(clean) } else null
@@ -1400,7 +1468,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   }
 
   fun processBarcodeBitmap(bitmap: Bitmap) {
-    viewModelScope.launch {
+    barcodeJob?.cancel()
+    barcodeJob = viewModelScope.launch {
       _uiState.value = _uiState.value.copy(isScannerBusy = true)
       val code = barcodeScanner.scanBitmap(bitmap)
       if (code != null) {
@@ -1441,23 +1510,17 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
     val snap = _uiState.value
     val existingProd = snap.scannedBarcodeProduct
-    val canonical = existingProd?.ingredientId?.let { id -> SeedCatalog.ingredient(id) }
-      ?: KitchenEngine.resolveCanonical(cleanName, SeedCatalog.ingredients)
-
-    val namePl = if (existingProd != null && cleanName == existingProd.displayName(snap.language)) {
-      existingProd.namePl
-    } else {
-      canonical?.namePl ?: cleanName
-    }
-    val nameUk = if (existingProd != null && cleanName == existingProd.displayName(snap.language)) {
-      existingProd.nameUk
-    } else {
-      canonical?.nameUk ?: cleanName
-    }
+    val keptProd = existingProd?.takeIf { cleanName == it.displayName(snap.language).trim() }
+    // Another name is another product: what the database knew about the barcode no longer counts.
+    val named = ScannedProduct.named(cleanName, snap.language, SeedCatalog.ingredients)
+    val canonical = keptProd?.ingredientId?.let { id -> SeedCatalog.ingredient(id) } ?: named.canonical
+    val namePl = keptProd?.namePl ?: named.namePl
+    val nameUk = keptProd?.nameUk ?: named.nameUk
     val aisleId = (canonical?.aisle ?: existingProd?.aisle ?: AisleCategory.PANTRY_SPICES).id
 
     // Remember unknown or user-customized EAN in local SQLite
-    if (ean.length >= 8 && (existingProd == null || cleanName != existingProd.displayName(snap.language))) {
+    val isSizeCorrected = keptProd != null && ScannedProduct.isSizeCorrected(keptProd.quantity, keptProd.unit, qty, unit)
+    if (ean.length >= 8 && (keptProd == null || isSizeCorrected)) {
       viewModelScope.launch(Dispatchers.IO) {
         db.saveUserEanProduct(
           ean = ean,
@@ -1468,8 +1531,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
           unitCode = unit.id,
           aisleId = aisleId
         )
-        // Product unknown to Open Food Facts: other households get the name too, if the user agreed.
-        if (snap.sharesBarcodeNames && (existingProd == null || !existingProd.fromOpenFoodFacts)) {
+        // Product unknown to Open Food Facts: other households get its new name too, if the user agreed.
+        if (snap.sharesBarcodeNames && keptProd == null && (existingProd == null || !existingProd.fromOpenFoodFacts)) {
           offRepo.contributeToCommunity(
             ean = ean,
             name = cleanName,
@@ -1577,9 +1640,11 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   }
 
   fun openRecipe(recipe: Recipe) {
-    _uiState.value = _uiState.value.copy(
+    val s = _uiState.value
+    _uiState.value = s.copy(
       openedRecipeId = recipe.id,
-      openedRecipeServings = recipe.baseServings,
+      // A dish that is being cooked is opened for the people it is cooked for.
+      openedRecipeServings = s.cookingSession?.takeIf { it.recipeId == recipe.id }?.servings ?: recipe.baseServings,
       isCookingStepsOpen = false,
       promoForDishesSheet = null
     )
@@ -1592,15 +1657,20 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     )
   }
 
+  /** A family's own recipe may be written for a whole wedding. */
+  private fun maxServingsOf(s: KitchenUiState, recipeId: String?): Int =
+    maxOf(16, s.recipes.firstOrNull { it.id == recipeId }?.baseServings ?: 0)
+
   fun setOpenedRecipeServings(servings: Int) {
-    _uiState.value = _uiState.value.copy(openedRecipeServings = servings.coerceIn(1, 16))
+    _uiState.update { s -> s.copy(openedRecipeServings = servings.coerceIn(1, maxServingsOf(s, s.openedRecipeId))) }
   }
 
   // ------------------------------------------------------------------ cooking mode
 
   /**
    * "Zacznij gotować" on the recipe card: continues the session of this dish, or starts a new one
-   * for the servings chosen on the card (a session of another dish is replaced, timers and all).
+   * for the servings chosen on the card (a session of another dish is replaced,
+   * timers and all: the card asks first).
    */
   fun openCookingSteps() {
     val snap = _uiState.value
@@ -1658,13 +1728,12 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         openCheckup()
       }
       is LaunchRequest.Receipts -> {
-        if (_uiState.value.parsedReceipt == null) {
-          openScanner(ScannerMode.RECEIPT)
+        // A receipt being checked stays with what was corrected in it, and the new file joins it.
+        if (_uiState.value.parsedReceipt != null) {
+          switchScannerMode(ScannerMode.RECEIPT)
+          addToReceipt()
         } else {
-          // A receipt is being checked: what was corrected in it stays, and the new file joins it.
-          _uiState.update {
-            it.copy(activeScannerMode = ScannerMode.RECEIPT, isAddingToReceipt = true, barcodeAppendsToReceipt = false)
-          }
+          openScanner(ScannerMode.RECEIPT)
         }
         processReceiptFiles(request.files)
       }
@@ -1747,7 +1816,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   /** ⚙ in the mode: rescales every chip and `{q:}` amount; timers keep running untouched. */
   fun setCookingServings(servings: Int) {
-    val n = servings.coerceIn(1, 16)
+    val n = _uiState.value.let { s -> servings.coerceIn(1, maxServingsOf(s, s.cookingSession?.recipeId)) }
     mutateCookingSession { s, now -> CookingTimers.withServings(s, n, now) }
     _uiState.update { it.copy(openedRecipeServings = n) }
   }
@@ -1824,15 +1893,34 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   /**
    * "Remind me in N h" on the "prepare ahead" sheet: one notification after the longest lead time
-   * of the recipe's [Recipe.prepAhead] items, through the same alarm path as the timers.
+   * of the recipe's [Recipe.prepAhead] items (in the morning, if that is at night).
    */
   fun schedulePrepReminder(recipe: Recipe) {
     val app = getApplication<Application>()
-    val minutes = PrepAheadPlan.leadMinutes(recipe.prepAhead) ?: return
-    val at = PrepAheadPlan.reminderAt(recipe.prepAhead, System.currentTimeMillis()) ?: return
-    TimerAlarmScheduler.schedulePrepReminder(app, recipe.id, at)
+    val reminder = PrepAheadPlan.reminder(recipe.prepAhead, System.currentTimeMillis(), LocalTime.now()) ?: return
+    TimerAlarmScheduler.schedulePrepReminder(app, recipe.id, reminder.at)
+    changePrepReminders { it + (recipe.id to reminder.at) }
     val str = stringsFor(_uiState.value.language)
-    emitToast(if (TimerNotifications.enabled(app)) str.prepReminderSetToast(minutes) else str.prepReminderNoNotifToast)
+    if (!TimerNotifications.enabled(app)) return emitToast(str.prepReminderNoNotifToast)
+    _snackbarEvents.tryEmit(
+      SnackbarMessage(
+        text = str.prepReminderSetToast(str.reminderMoment(reminder.clock, reminder.inDays)),
+        actionLabel = str.undoBtn,
+        onAction = { cancelPrepReminder(recipe.id) }
+      )
+    )
+  }
+
+  fun cancelPrepReminder(recipeId: String) {
+    TimerAlarmScheduler.cancelPrepReminder(getApplication<Application>(), recipeId)
+    changePrepReminders { it - recipeId }
+  }
+
+  private fun changePrepReminders(change: (Map<String, Long>) -> Map<String, Long>) {
+    val now = System.currentTimeMillis()
+    updateState(
+      persistBlock = { s -> db.setSetting(PrepReminders.KEY, PrepReminders.encode(s.prepReminders)) }
+    ) { s -> s.copy(prepReminders = change(s.prepReminders.filterValues { it > now })) }
   }
 
   fun setProfileOpen(open: Boolean) {
@@ -2083,17 +2171,10 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   // ------------------------------------------------------------------ catalog `− N +` counters
 
+  /** One more pack of [variant] in the list the catalog is filling, without closing it. */
   fun incrementCatalogVariant(variant: CatalogItemVariant) {
-    val current = _uiState.value.catalogPackCount(variant)
-    setCatalogVariantPacks(variant, current + 1)
-  }
-
-  /** Writes [packs] packs of [variant] into the list the catalog is filling, without closing it. */
-  private fun setCatalogVariantPacks(variant: CatalogItemVariant, packs: Int) {
     val target = _uiState.value.activeCatalogTarget ?: return
-    if (variant.sourceKind == CatalogSourceKind.USER_CUSTOM && packs > 0) {
-      rememberUserCustomProduct(variant)
-    }
+    if (variant.sourceKind == CatalogSourceKind.USER_CUSTOM) rememberUserCustomProduct(variant)
     updateState(
       syncCloud = true,
       persistBlock = { s ->
@@ -2104,16 +2185,26 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       }
     ) { s ->
       when (target) {
-        CatalogTarget.SHOPPING -> s.copy(shoppingList = shoppingWithPacks(s, variant, packs))
-        CatalogTarget.PANTRY -> s.copy(pantry = pantryWithPacks(s, variant, packs))
+        CatalogTarget.SHOPPING -> s.copy(shoppingList = shoppingWithPacks(s, variant, s.catalogPackCount(variant) + 1))
+        // Onto what is really there; an amount in other units ("3 pieces") keeps its own row.
+        CatalogTarget.PANTRY -> s.copy(pantry = KitchenEngine.mergeIntoPantry(s.pantry, catalogPantryItem(variant, null)))
       }
+    }
+  }
+
+  fun deleteCatalogVariantWithUndo(variant: CatalogItemVariant) {
+    val s = _uiState.value
+    when (s.activeCatalogTarget) {
+      CatalogTarget.SHOPPING -> s.findCatalogShoppingMatch(variant)?.let { deleteShoppingItemWithUndo(it) }
+      CatalogTarget.PANTRY -> s.findCatalogPantryMatch(variant)?.let { deletePantryItemWithUndo(it) }
+      null -> Unit
     }
   }
 
   fun setCatalogVariantExactQty(variant: CatalogItemVariant, qty: Double, unit: UnitCode) {
     val target = _uiState.value.activeCatalogTarget ?: return
     if (qty <= 0.0) {
-      setCatalogVariantPacks(variant, 0)
+      deleteCatalogVariantWithUndo(variant)
       return
     }
     if (variant.sourceKind == CatalogSourceKind.USER_CUSTOM) rememberUserCustomProduct(variant)
@@ -2159,9 +2250,6 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     packs: Int
   ): List<ShoppingItem> {
     val existing = s.findCatalogShoppingMatch(variant)
-    if (packs <= 0) {
-      return if (existing == null) s.shoppingList else s.shoppingList.filterNot { it.id == existing.id }
-    }
     val qty = KitchenEngine.roundQty(variant.packQty * packs)
     var updated = catalogShoppingItem(variant, existing).copy(
       neededQty = qty,
@@ -2207,21 +2295,6 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       isStoreLocked = if (promo != null) true else base.isStoreLocked,
       imageUrl = OfferPictures.lasting(variant.imageUrl).ifBlank { base.imageUrl }
     )
-  }
-
-  private fun pantryWithPacks(
-    s: KitchenUiState,
-    variant: CatalogItemVariant,
-    packs: Int
-  ): List<PantryItem> {
-    val existing = s.findCatalogPantryMatch(variant)
-    if (packs <= 0) {
-      return if (existing == null) s.pantry else s.pantry.filterNot { it.id == existing.id }
-    }
-    val qty = KitchenEngine.roundQty(variant.packQty * packs)
-    val updated = KitchenEngine.withQuantity(catalogPantryItem(variant, existing), qty, variant.packUnit)
-    return if (existing == null) s.pantry + updated
-    else s.pantry.map { if (it.id == existing.id) updated else it }
   }
 
   private fun catalogPantryItem(variant: CatalogItemVariant, existing: PantryItem?): PantryItem {
@@ -2327,6 +2400,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
           }
           s.parsedReceipt != null || s.scannedBarcodeCode != null || s.produceClassification != null -> {
             resetCurrentScanResult()
+            if (s.activeScannerMode == ScannerMode.RECEIPT && s.parsedReceipt != null) offerReceiptBack(s.parsedReceipt)
           }
           else -> closeScanner()
         }
@@ -2444,7 +2518,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     val now = System.currentTimeMillis()
     // A "finished" answer teaches the app how fast this household uses the product up.
     val learned = if (answer == CheckupAnswer.FINISHED) {
-      UsageStats.observationFor(checkup, now, snap.householdSize, catalogById)
+      UsageStats.observationFor(checkup, now, snap.householdSize, catalogById, snap.usageLog)
     } else null
     updateState(
       syncCloud = true,
@@ -2633,102 +2707,44 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     }
   }
 
-  fun toggleRecipeIngredientInShopping(detail: IngredientEval) {
+  /** Puts what [eval]'s dish is short of [detail]'s product on the list, or takes that back. */
+  fun toggleRecipeIngredientInShopping(eval: RecipeEvaluation, detail: IngredientEval) {
     if (detail.missingQty <= 0.0) return
-    val snap = _uiState.value
-    val existing = KitchenEngine.findActiveShoppingMatch(
-      shopping = snap.shoppingList,
-      ingredientId = detail.recipeIngredient.ingredientId,
-      namePl = detail.recipeIngredient.namePl,
-      nameUk = detail.recipeIngredient.nameUk
-    )
-    if (existing != null) {
-      deleteShoppingItemWithUndo(existing)
-      return
-    }
-
-    val canonical = SeedCatalog.ingredient(detail.recipeIngredient.ingredientId)
-    val incoming = ShoppingItem(
-      id = "shop-${UUID.randomUUID()}",
-      ingredientId = detail.recipeIngredient.ingredientId,
-      namePl = detail.recipeIngredient.namePl,
-      nameUk = detail.recipeIngredient.nameUk,
-      neededQty = detail.missingQty,
-      unitCode = detail.recipeIngredient.unitCode,
-      aisleId = canonical?.aisle?.id ?: AisleCategory.PANTRY_SPICES.id
-    )
-
+    var gone: ShoppingItem? = null
     updateState(
       syncCloud = true,
-      persistBlock = { s -> db.replaceShopping(s.shoppingList) }
+      persistBlock = ::persistListWithNeeds
     ) { s ->
-      val (nextShop, _) = KitchenEngine.ensureIngredientInShopping(
-        s.shoppingList,
-        incoming,
-        s.selectedStorePromos,
-        SeedCatalog.ingredients
-      )
-      s.copy(shoppingList = nextShop)
+      if (s.dishNeeds.isOnList(eval, detail, s.shoppingList)) {
+        val r = s.dishNeeds.remove(eval, detail, s.shoppingList, s.selectedStorePromos, SeedCatalog.ingredients)
+        gone = r.gone
+        s.copy(shoppingList = r.shopping, dishNeeds = r.needs)
+      } else {
+        gone = null
+        val a = s.dishNeeds.add(eval, DishNeeds.linesLike(eval, detail), s.shoppingList, s.selectedStorePromos, SeedCatalog.ingredients)
+        s.copy(shoppingList = a.shopping, dishNeeds = a.needs)
+      }
     }
+    gone?.let { showShoppingDeleted(it) }
+  }
+
+  private suspend fun persistListWithNeeds(s: KitchenUiState) {
+    db.replaceShopping(s.shoppingList)
+    db.setSetting(KEY_DISH_NEEDS, DishNeeds.encode(s.dishNeeds))
   }
 
   fun addMissingFromRecipeToShopping(recipe: Recipe, servings: Int = recipe.baseServings) {
-    val snap = _uiState.value
-    val eval = KitchenEngine.evaluateRecipe(recipe, snap.pantry, snap.selectedStorePromos, servings)
-    val missingDetails = eval.details.filter { it.blocksReady }
-    if (missingDetails.isEmpty()) return
-
-    var checkShop = snap.shoppingList
-    var addedCount = 0
-    for (d in missingDetails) {
-      val canonical = SeedCatalog.ingredient(d.recipeIngredient.ingredientId)
-      val incoming = ShoppingItem(
-        id = "shop-${UUID.randomUUID()}",
-        ingredientId = d.recipeIngredient.ingredientId,
-        namePl = d.recipeIngredient.namePl,
-        nameUk = d.recipeIngredient.nameUk,
-        neededQty = d.missingQty,
-        unitCode = d.recipeIngredient.unitCode,
-        aisleId = canonical?.aisle?.id ?: AisleCategory.PANTRY_SPICES.id
-      )
-      val (updated, wasAdded) = KitchenEngine.ensureIngredientInShopping(
-        checkShop,
-        incoming,
-        snap.selectedStorePromos,
-        SeedCatalog.ingredients
-      )
-      checkShop = updated
-      if (wasAdded) addedCount++
-    }
-    if (addedCount == 0) return
-
+    var added = 0
     updateState(
       syncCloud = true,
-      persistBlock = { s -> db.replaceShopping(s.shoppingList) }
+      persistBlock = ::persistListWithNeeds
     ) { s ->
-      var nextShop = s.shoppingList
-      for (d in missingDetails) {
-        val canonical = SeedCatalog.ingredient(d.recipeIngredient.ingredientId)
-        val incoming = ShoppingItem(
-          id = "shop-${UUID.randomUUID()}",
-          ingredientId = d.recipeIngredient.ingredientId,
-          namePl = d.recipeIngredient.namePl,
-          nameUk = d.recipeIngredient.nameUk,
-          neededQty = d.missingQty,
-          unitCode = d.recipeIngredient.unitCode,
-          aisleId = canonical?.aisle?.id ?: AisleCategory.PANTRY_SPICES.id
-        )
-        val (updated, _) = KitchenEngine.ensureIngredientInShopping(
-          nextShop,
-          incoming,
-          s.selectedStorePromos,
-          SeedCatalog.ingredients
-        )
-        nextShop = updated
-      }
-      s.copy(shoppingList = nextShop)
+      val eval = KitchenEngine.evaluateRecipe(recipe, s.pantry, s.selectedStorePromos, servings)
+      val r = s.dishNeeds.addMissing(eval, s.shoppingList, s.selectedStorePromos, SeedCatalog.ingredients)
+      added = r.addedCount
+      s.copy(shoppingList = r.shopping, dishNeeds = r.needs)
     }
-    emitToast(stringsFor(snap.language).toastAddedToShopping(addedCount))
+    if (added > 0) emitToast(stringsFor(_uiState.value.language).toastAddedToShopping(added))
   }
 
   /**
@@ -2753,7 +2769,11 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       catalog = SeedCatalog.ingredients,
       addMissingToShopping = addMissingToShopping,
       addDepletedToShopping = addDepletedToShopping,
-      overrides = overrides
+      overrides = overrides,
+      dishNeeds = snap.dishNeeds
+    )
+    val nextPantry = PantryCheckup.afterUse(
+      snap.pantry, tx.nextPantry, System.currentTimeMillis(), snap.householdSize, catalogById, snap.usageLog
     )
 
     // The dish is done: its session and timers end (a session of another dish is left alone).
@@ -2762,7 +2782,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       syncCloud = true,
       persistBlock = { s ->
         db.replacePantry(s.pantry)
-        db.replaceShopping(s.shoppingList)
+        persistListWithNeeds(s)
         db.insertHistory(tx.historyEntry)
       }
     ) { s ->
@@ -2770,8 +2790,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         openedRecipeId = null,
         isCookingStepsOpen = false,
         cookingSession = cookingStore.current(),
-        pantry = tx.nextPantry,
+        pantry = nextPantry,
         shoppingList = tx.nextShopping,
+        dishNeeds = tx.nextNeeds,
         history = listOf(tx.historyEntry) + s.history.take(29)
       )
     }
@@ -2782,24 +2803,31 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       SnackbarMessage(
         text = str.toastCooked(recipe.title(snap.language), tx.deductedCount, tx.addedToShoppingCount),
         actionLabel = str.undoBtn,
-        onAction = { undoCooking(snap, tx.nextPantry, tx.nextShopping, tx.historyEntry.id) }
+        onAction = { undoCooking(snap, nextPantry, tx.nextShopping, tx.nextNeeds, tx.historyEntry.id) }
       )
     )
   }
 
   /** "Cofnij" after finishing a dish: what it took and added is taken back, the history entry gone. */
-  private fun undoCooking(before: KitchenUiState, pantryAfter: List<PantryItem>, shoppingAfter: List<ShoppingItem>, historyId: String) {
+  private fun undoCooking(
+    before: KitchenUiState,
+    pantryAfter: List<PantryItem>,
+    shoppingAfter: List<ShoppingItem>,
+    needsAfter: DishNeeds,
+    historyId: String
+  ) {
     updateState(
       syncCloud = true,
       persistBlock = { s ->
         db.replacePantry(s.pantry)
-        db.replaceShopping(s.shoppingList)
+        persistListWithNeeds(s)
         db.deleteHistory(historyId)
       }
     ) { s ->
       s.copy(
         pantry = ListUndo.pantry(s.pantry, before.pantry, pantryAfter),
         shoppingList = ListUndo.shopping(s.shoppingList, before.shoppingList, shoppingAfter),
+        dishNeeds = ListUndo.needs(s.dishNeeds, before.dishNeeds, needsAfter),
         history = s.history.filterNot { it.id == historyId }
       )
     }
@@ -3248,9 +3276,13 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   }
 
   fun deleteShoppingItemWithUndo(item: ShoppingItem) {
+    deleteShoppingItem(item.id)
+    showShoppingDeleted(item)
+  }
+
+  private fun showShoppingDeleted(item: ShoppingItem) {
     val lang = _uiState.value.language
     val str = stringsFor(lang)
-    deleteShoppingItem(item.id)
     _snackbarEvents.tryEmit(
       SnackbarMessage(
         text = str.toastShoppingDeleted(item.displayName(lang)),
@@ -3535,6 +3567,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         }
         if (FamilyCode.isValid(_uiState.value.familyCode)) syncFamilyNow(pull = true)
         refreshSubmissionStatuses()
+        // Labels still waiting to be sent go only while the user agrees to share.
+        if (_uiState.value.sharesBarcodeNames) withContext(Dispatchers.IO) { runCatching { offRepo.sendWaitingVotes() } }
         delay(FAMILY_POLL_INTERVAL_MS)
       }
     }

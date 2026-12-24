@@ -43,17 +43,24 @@ object TimerAlarmScheduler {
   /** "Remind me in N h" for [recipeId] at [at]; replaces an earlier reminder of the same dish. */
   fun schedulePrepReminder(context: Context, recipeId: String, at: Long) {
     val am = context.getSystemService(AlarmManager::class.java) ?: return
+    set(context, am, at, prepIntent(context, recipeId))
+  }
+
+  fun cancelPrepReminder(context: Context, recipeId: String) {
+    context.getSystemService(AlarmManager::class.java)?.cancel(prepIntent(context, recipeId))
+  }
+
+  private fun prepIntent(context: Context, recipeId: String): PendingIntent {
     val intent = Intent(context, CookingTimerReceiver::class.java)
       .setAction(CookingTimerReceiver.ACTION_PREP_READY)
       .setData(Uri.parse("spizarnia://prep/$recipeId"))
       .putExtra(CookingTimerReceiver.EXTRA_RECIPE_ID, recipeId)
-    val pi = PendingIntent.getBroadcast(
+    return PendingIntent.getBroadcast(
       context,
       REQUEST_PREP,
       intent,
       PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
     )
-    set(context, am, at, pi)
   }
 
   private fun set(context: Context, am: AlarmManager, at: Long, pi: PendingIntent) {

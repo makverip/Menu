@@ -44,4 +44,23 @@ class ListUndoTest {
     assertEquals(2, merged.size)
     assertTrue(merged.first { it.id == "a" }.isChecked)
   }
+
+  @Test
+  fun `the date of the next question comes back with the product`() {
+    val before = listOf(item("flour", 500.0).copy(remindAfter = 10))
+    val after = listOf(item("flour", 300.0).copy(remindAfter = 70))
+    val back = ListUndo.pantry(after, before, after, at = 9)
+    assertEquals(listOf(before.single().copy(updatedAt = 9)), back)
+  }
+
+  @Test
+  fun `what the dish asked for is forgotten, what another dish asked for since stays`() {
+    val soup = DishNeed(100.0, 100.0, "WEIGHT")
+    val before = DishNeeds(mapOf("flour" to mapOf("soup" to soup), "salt" to mapOf("soup" to soup)))
+    val after = DishNeeds(before.rows + ("flour" to mapOf("soup" to soup, "cake" to soup)) + ("sugar" to mapOf("cake" to soup)))
+    val now = DishNeeds(after.rows + ("sugar" to mapOf("cake" to soup, "tea" to soup)))
+    val back = ListUndo.needs(now, before, after)
+    assertEquals(before.rows + ("sugar" to now.rows.getValue("sugar")), back.rows)
+    assertEquals(before, ListUndo.needs(after, before, after))
+  }
 }

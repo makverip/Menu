@@ -32,13 +32,18 @@ object ReceiptFiles {
   /**
    * Hands over the pictures to read in the file at [uri], one at a time: a long one in pieces cut
    * between its rows. `isPrintout` is true for pictures that are sharp and the right way up already.
-   * False when the file cannot be opened.
+   * False when the file cannot be opened; [onLeftOut] hears how many pages of a long PDF are not read.
    */
-  suspend fun forEachPicture(context: Context, uri: Uri, onPicture: suspend (Bitmap, isPrintout: Boolean) -> Unit): Boolean {
+  suspend fun forEachPicture(
+    context: Context,
+    uri: Uri,
+    onLeftOut: (Int) -> Unit,
+    onPicture: suspend (Bitmap, isPrintout: Boolean) -> Unit
+  ): Boolean {
     val bytes = withContext(Dispatchers.IO) {
       runCatching { context.contentResolver.openInputStream(uri)?.use { it.readAtMost(MAX_BYTES) } }.getOrNull()
     } ?: return false
-    if (isPdf(bytes)) return forEachPdfPage(context, bytes) { page -> forEachPiece(page) { onPicture(it, true) } }
+    if (isPdf(bytes)) return forEachPdfPage(context, bytes, onLeftOut) { page -> forEachPiece(page) { onPicture(it, true) } }
     val picture = withContext(Dispatchers.IO) { BitmapLoader.decodeOriented(bytes, PHOTO_SIDE_PX, PRINTOUT_RATIO) } ?: return false
     if (picture.height < picture.width * PRINTOUT_RATIO) onPicture(picture, false) else forEachPiece(picture) { onPicture(it, true) }
     return true
