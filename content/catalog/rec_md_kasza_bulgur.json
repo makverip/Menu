@@ -75,8 +75,7 @@
           "key": "oil"
         },
         {
-          "key": "bulgur",
-          "part": 0.5
+          "key": "bulgur"
         }
       ],
       "textPl": "Rozgrzej {i:oil|oliwę} w rondlu, wsyp {i:bulgur|kaszę} i podsmaż, mieszając. W tym czasie zagotuj wodę ({q:400 ml}) w czajniku.",
@@ -103,7 +102,7 @@
       "uses": [
         {
           "key": "bulgur",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "salt"

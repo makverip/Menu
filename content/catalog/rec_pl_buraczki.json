@@ -99,8 +99,7 @@
       "cueUk": "ніж входить у буряк без зусиль",
       "uses": [
         {
-          "key": "beetroot",
-          "part": 0.34
+          "key": "beetroot"
         }
       ],
       "textPl": "Dokładnie wyszoruj {i:beetroot|buraki}, włóż w skórce do garnka i zalej {q:1500 ml} wody. Gotuj pod przykryciem.",
@@ -119,7 +118,7 @@
       "uses": [
         {
           "key": "beetroot",
-          "part": 0.33
+          "part": 0
         }
       ],
       "textPl": "Przelej {i:beetroot|buraki} zimną wodą, obierz ze skórki i zetrzyj na tarce o grubych oczkach.",
@@ -175,7 +174,7 @@
       "uses": [
         {
           "key": "beetroot",
-          "part": 0.33
+          "part": 0
         },
         {
           "key": "sugar"

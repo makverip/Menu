@@ -93,8 +93,7 @@
       ],
       "uses": [
         {
-          "key": "eggs",
-          "part": 0.5
+          "key": "eggs"
         }
       ],
       "timer": {
@@ -118,7 +117,7 @@
       "uses": [
         {
           "key": "eggs",
-          "part": 0.5
+          "part": 0
         }
       ],
       "textPl": "Obierz {i:eggs|jajka} ze skorupek i zetrzyj na tarce o grubych oczkach prosto do miski.",

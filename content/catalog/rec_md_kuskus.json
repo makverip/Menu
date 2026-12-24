@@ -79,8 +79,7 @@
       "cueUk": "вода повністю вбралася",
       "uses": [
         {
-          "key": "couscous",
-          "part": 0.5
+          "key": "couscous"
         },
         {
           "key": "salt"
@@ -101,7 +100,7 @@
         },
         {
           "key": "couscous",
-          "part": 0.5
+          "part": 0
         }
       ],
       "textPl": "Dodaj {i:butter|masło} i rozluźnij {i:couscous|kuskus} widelcem, aż będzie sypki.",

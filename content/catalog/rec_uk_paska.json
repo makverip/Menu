@@ -211,8 +211,7 @@
           "key": "eggs"
         },
         {
-          "key": "egg_glaze",
-          "part": 0.5
+          "key": "egg_glaze"
         },
         {
           "key": "sugar",
@@ -222,8 +221,7 @@
           "key": "vanilla_sugar"
         },
         {
-          "key": "lemon",
-          "part": 0.5
+          "key": "lemon"
         }
       ],
       "timer": {
@@ -365,14 +363,14 @@
       "uses": [
         {
           "key": "egg_glaze",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "powdered_sugar"
         },
         {
           "key": "lemon",
-          "part": 0.5
+          "part": 0
         }
       ],
       "textPl": "Ubij białko z {i:egg_glaze|jajka} z {i:powdered_sugar|cukrem pudrem} i odrobiną soku z {i:lemon|cytryny} na gęsty lukier. Rozsmaruj go na wierzchu pasek.",

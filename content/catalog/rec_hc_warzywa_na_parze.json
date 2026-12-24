@@ -80,16 +80,13 @@
       ],
       "uses": [
         {
-          "key": "broccoli",
-          "part": 0.5
+          "key": "broccoli"
         },
         {
-          "key": "carrot",
-          "part": 0.5
+          "key": "carrot"
         },
         {
-          "key": "cauliflower",
-          "part": 0.5
+          "key": "cauliflower"
         }
       ],
       "textPl": "Obierz {i:carrot|marchew} i pokrój w plasterki. Umyj {i:broccoli|brokuł} i {i:cauliflower|kalafior}, podziel na małe różyczki.",
@@ -117,15 +114,15 @@
       "uses": [
         {
           "key": "broccoli",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "carrot",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "cauliflower",
-          "part": 0.5
+          "part": 0
         }
       ],
       "textPl": "Zagotuj w garnku wodę ({q:500 ml}), ustaw na nim sitko lub wkład do gotowania na parze, ułóż {i:carrot|marchew} na spodzie, a na niej {i:cauliflower|kalafior} i {i:broccoli|brokuł}. Przykryj i gotuj na parze (możesz też użyć multicookera w trybie gotowania na parze).",

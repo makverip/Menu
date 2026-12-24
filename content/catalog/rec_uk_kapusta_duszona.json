@@ -115,16 +115,13 @@
       ],
       "uses": [
         {
-          "key": "cabbage",
-          "part": 0.5
+          "key": "cabbage"
         },
         {
-          "key": "onion",
-          "part": 0.5
+          "key": "onion"
         },
         {
-          "key": "carrot",
-          "part": 0.5
+          "key": "carrot"
         }
       ],
       "textPl": "Poszatkuj {i:cabbage|kapustę}, {i:onion|cebulę} pokrój w kostkę, a {i:carrot|marchew} zetrzyj na tarce o grubych oczkach.",
@@ -154,11 +151,11 @@
         },
         {
           "key": "onion",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "carrot",
-          "part": 0.5
+          "part": 0
         }
       ],
       "textPl": "W dużym garnku z grubym dnem rozgrzej {i:oil|olej} i podsmaż {i:onion|cebulę} z {i:carrot|marchewką}, mieszając.",
@@ -185,7 +182,7 @@
       "uses": [
         {
           "key": "cabbage",
-          "part": 0.5
+          "part": 0
         }
       ],
       "textPl": "Dodaj {i:cabbage|kapustę} i smaż, od czasu do czasu mieszając.",
@@ -215,8 +212,7 @@
           "key": "tomato_paste"
         },
         {
-          "key": "bay_leaf",
-          "part": 0.5
+          "key": "bay_leaf"
         },
         {
           "key": "sugar"
@@ -237,7 +233,7 @@
       "uses": [
         {
           "key": "bay_leaf",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "black_pepper"

@@ -65,8 +65,7 @@
       ],
       "uses": [
         {
-          "key": "green_beans_fresh",
-          "part": 0.34
+          "key": "green_beans_fresh"
         }
       ],
       "textPl": "Umyj {i:green_beans_fresh|fasolkę} i odetnij końcówki z obu stron.",
@@ -93,7 +92,7 @@
       "uses": [
         {
           "key": "green_beans_fresh",
-          "part": 0.33
+          "part": 0
         },
         {
           "key": "salt"
@@ -114,7 +113,7 @@
       "uses": [
         {
           "key": "green_beans_fresh",
-          "part": 0.33
+          "part": 0
         }
       ],
       "textPl": "Odcedź {i:green_beans_fresh|fasolkę} na sitku.",

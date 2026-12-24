@@ -79,8 +79,7 @@
       ],
       "uses": [
         {
-          "key": "frankfurters_thin",
-          "part": 0.5
+          "key": "frankfurters_thin"
         }
       ],
       "background": true,
@@ -103,12 +102,10 @@
       ],
       "uses": [
         {
-          "key": "onion",
-          "part": 0.5
+          "key": "onion"
         },
         {
-          "key": "pickles",
-          "part": 0.5
+          "key": "pickles"
         }
       ],
       "textPl": "W tym czasie pokrój {i:onion|cebulę} w drobną kostkę, a {i:pickles|ogórek} w cienkie plasterki.",
@@ -123,8 +120,7 @@
       ],
       "uses": [
         {
-          "key": "hotdog_buns",
-          "part": 0.5
+          "key": "hotdog_buns"
         }
       ],
       "timer": {
@@ -147,11 +143,11 @@
       "uses": [
         {
           "key": "hotdog_buns",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "frankfurters_thin",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "ketchup"
@@ -161,11 +157,11 @@
         },
         {
           "key": "onion",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "pickles",
-          "part": 0.5
+          "part": 0
         }
       ],
       "textPl": "Włóż do każdej bułki parówkę, polej {i:ketchup|ketchupem} i {i:mustard|musztardą}, a na wierzch dodaj {i:onion|cebulę} i {i:pickles|ogórek}.",

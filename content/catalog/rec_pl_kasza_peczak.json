@@ -53,8 +53,7 @@
       ],
       "uses": [
         {
-          "key": "pearl_barley",
-          "part": 0.5
+          "key": "pearl_barley"
         }
       ],
       "textPl": "Przepłucz {i:pearl_barley|kaszę} na sitku zimną wodą.",
@@ -76,7 +75,7 @@
         },
         {
           "key": "pearl_barley",
-          "part": 0.5
+          "part": 0
         }
       ],
       "textPl": "Zagotuj {q:600 ml} wody z {i:salt|solą}, wsyp {i:pearl_barley|kaszę} i zamieszaj.",

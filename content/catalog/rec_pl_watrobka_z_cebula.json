@@ -105,8 +105,7 @@
       },
       "uses": [
         {
-          "key": "chicken_liver",
-          "part": 0.5
+          "key": "chicken_liver"
         },
         {
           "key": "milk"
@@ -164,7 +163,7 @@
       "uses": [
         {
           "key": "chicken_liver",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "flour"

@@ -55,8 +55,7 @@
       ],
       "uses": [
         {
-          "key": "millet_groats",
-          "part": 0.5
+          "key": "millet_groats"
         }
       ],
       "textPl": "Przelej {i:millet_groats|kaszę} na sitku wrzątkiem, a potem zimną wodą, żeby nie była gorzka.",
@@ -83,7 +82,7 @@
       "uses": [
         {
           "key": "millet_groats",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "salt"

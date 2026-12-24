@@ -81,8 +81,7 @@
       ],
       "uses": [
         {
-          "key": "hard_cheese",
-          "part": 0.5
+          "key": "hard_cheese"
         },
         {
           "key": "mayo"
@@ -112,7 +111,7 @@
         },
         {
           "key": "hard_cheese",
-          "part": 0.5
+          "part": 0
         }
       ],
       "textPl": "Ułóż kromki {i:bread|chleba} na blasze, na każdą połóż {i:pork_ham_cooked|szynkę} i plasterek {i:tomatoes|pomidora}, a na wierzch masę serową.",
