@@ -44,6 +44,7 @@ import pl.spizarnia.app.data.CommunityClient
 import pl.spizarnia.app.data.FamilyCode
 import pl.spizarnia.app.data.RecipeSubmission
 import pl.spizarnia.app.ui.components.*
+import pl.spizarnia.app.ui.i18n.promoPriceNote
 import pl.spizarnia.app.ui.i18n.TagGroups
 import pl.spizarnia.app.ui.i18n.courseLabel
 import pl.spizarnia.app.ui.i18n.mealSlotHint
@@ -782,7 +783,9 @@ fun RecipeDetailScreen(
             val subLine = when {
               isAvailable -> null
               inShopping -> str.inShoppingBadge
-              promo != null && promo.hasPrice -> "${state.selectedStore.name} · ${KitchenEngine.formatPln(promo.promoPrice)}"
+              promo != null && promo.hasPrice ->
+                listOf(state.selectedStore.name, KitchenEngine.formatPln(promo.promoPrice), promoPriceNote(promo, str))
+                  .filter { it.isNotBlank() }.joinToString(" · ")
               // Says why this line is not counted in "2 missing".
               !detail.blocksReady -> str.optionalIngredient
               else -> null

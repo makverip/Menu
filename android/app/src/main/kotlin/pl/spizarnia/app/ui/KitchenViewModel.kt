@@ -46,6 +46,7 @@ import pl.spizarnia.app.data.FamilyPutOutcome
 import pl.spizarnia.app.data.FamilyRemote
 import pl.spizarnia.app.data.FamilySyncStore
 import pl.spizarnia.app.data.LiveCatalogSync
+import pl.spizarnia.app.data.keepingUnread
 import pl.spizarnia.app.data.OpenFoodFactsRepository
 import pl.spizarnia.app.data.RecipeSubmission
 import pl.spizarnia.app.data.RecipeSubmissionStore
@@ -674,7 +675,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   }
 
   /** A fresh answer of the server: it replaces what was stored, an empty one too. */
-  private fun takeFeed(feed: PromoFeed) {
+  private fun takeFeed(answer: PromoFeed) {
+    val feed = answer.keepingUnread(promoFeed)
     promoFeed = feed.promos
     offersDay = LiveCatalogSync.today()
     updateState(
@@ -2575,7 +2577,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       nameUk = detail.recipeIngredient.nameUk
     )
     if (existing != null) {
-      deleteShoppingItem(existing.id)
+      deleteShoppingItemWithUndo(existing)
       return
     }
 
@@ -3027,7 +3029,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     val plain = active.firstOrNull { !it.isStoreLocked && promo.ingredientId.isNotBlank() && it.ingredientId == promo.ingredientId }
     // A deal the app attached by itself is not the shopper's choice yet: picking it makes it one.
     if (picked != null && (picked.isStoreLocked || plain == null)) {
-      deleteShoppingItem(picked.id)
+      deleteShoppingItemWithUndo(picked)
       return
     }
     if (plain == null) {
@@ -3062,8 +3064,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     val existing = snap.shoppingList.firstOrNull {
       !it.isChecked && (it.attachedPromoId == promo.id || (promoIngredientId != null && it.ingredientId == promoIngredientId))
     }
+    // The row may be the shopper's own "Masło", not one this offer put there: it can be taken back.
     if (existing != null) {
-      deleteShoppingItem(existing.id)
+      deleteShoppingItemWithUndo(existing)
       return
     }
     addPromoToShopping(promo)

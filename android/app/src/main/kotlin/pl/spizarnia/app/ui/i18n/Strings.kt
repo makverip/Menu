@@ -192,6 +192,8 @@ interface AppStrings {
   val promosSubtitle: String
   val refreshLivePromosBtn: String
   val chainsSourceLabel: String
+  /** When the server last read the chosen chain: "24.12". */
+  fun offersReadOn(day: String): String
   /** Under an offer's details: a leaflet may be read wrong or be out of date. */
   val shopPriceDecides: String
   fun lowestPrice30Line(price: String): String
@@ -700,6 +702,7 @@ object UkStrings : AppStrings {
   override val promosSubtitle = "Спершу — те, що є у ваших рецептах"
   override val refreshLivePromosBtn = "Оновити газетки"
   override val chainsSourceLabel = "Ціни з офіційних сайтів мереж"
+  override fun offersReadOn(day: String) = "прочитано $day"
   override val shopPriceDecides = "Остаточну ціну визначає магазин"
   override fun lowestPrice30Line(price: String) = "Найнижча ціна за 30 днів: $price"
   override fun storeHasNoLeaflet(store: String) = "$store зараз не має газетки з продуктами"
@@ -1291,6 +1294,7 @@ object PlStrings : AppStrings {
   override val promosSubtitle = "Najpierw składniki z Twoich przepisów"
   override val refreshLivePromosBtn = "Odśwież gazetki"
   override val chainsSourceLabel = "Ceny z oficjalnych stron sieci"
+  override fun offersReadOn(day: String) = "odczytane $day"
   override val shopPriceDecides = "O cenie decyduje sklep"
   override fun lowestPrice30Line(price: String) = "Najniższa cena z 30 dni: $price"
   override fun storeHasNoLeaflet(store: String) = "$store nie ma teraz gazetki z żywnością"
