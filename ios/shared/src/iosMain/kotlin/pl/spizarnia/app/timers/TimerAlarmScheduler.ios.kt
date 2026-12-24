@@ -13,4 +13,7 @@ object TimerAlarmScheduler {
     val lang = TimerRuntime.language(db)
     TimerNotifications.schedulePrepReady(recipeId, TimerRuntime.recipeTitle(db, recipeId, lang) ?: return, at, lang)
   }
+
+  @Suppress("UNUSED_PARAMETER")
+  fun cancelPrepReminder(context: Context, recipeId: String) = TimerNotifications.cancelPrepReady(recipeId)
 }

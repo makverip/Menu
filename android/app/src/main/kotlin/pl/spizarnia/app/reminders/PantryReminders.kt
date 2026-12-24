@@ -11,8 +11,8 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.content.ContextCompat
 import androidx.work.CoroutineWorker
-import androidx.work.ExistingPeriodicWorkPolicy
-import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.ExistingWorkPolicy
+import androidx.work.OneTimeWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
 import java.util.concurrent.TimeUnit
@@ -29,8 +29,12 @@ import pl.spizarnia.app.ui.i18n.stringsFor
 const val EXTRA_OPEN_CHECKUP = "pl.spizarnia.app.OPEN_CHECKUP"
 
 private const val CHANNEL_ID = "pantry_checkup"
-private const val NOTIFICATION_ID = 4101
-private const val WORK_NAME = "pantry_reminder_daily"
+// 4101 is the cooking timers' (TimerNotifications.ONGOING_ID).
+private const val NOTIFICATION_ID = 4102
+private const val WORK_NAME = "pantry_reminder_next"
+
+/** The check of older versions: it repeated every 24 hours from the last run, later and later. */
+private const val OLD_WORK_NAME = "pantry_reminder_daily"
 
 const val DEFAULT_REMINDER_HOUR = 18
 
@@ -50,14 +54,18 @@ object PantryReminderScheduler {
       work.cancelUniqueWork(WORK_NAME)
       return
     }
-    val request = PeriodicWorkRequestBuilder<PantryReminderWorker>(24, TimeUnit.HOURS)
+    work.cancelUniqueWork(OLD_WORK_NAME)
+    enqueue(context, hour, if (replace) ExistingWorkPolicy.REPLACE else ExistingWorkPolicy.KEEP)
+  }
+
+  /** The next day's check, asked for by the one that is running: always at [hour], however late this one came. */
+  internal fun scheduleNext(context: Context, hour: Int) = enqueue(context, hour, ExistingWorkPolicy.APPEND_OR_REPLACE)
+
+  private fun enqueue(context: Context, hour: Int, policy: ExistingWorkPolicy) {
+    val request = OneTimeWorkRequestBuilder<PantryReminderWorker>()
       .setInitialDelay(PushPolicy.delayUntilHour(System.currentTimeMillis(), hour), TimeUnit.MILLISECONDS)
       .build()
-    work.enqueueUniquePeriodicWork(
-      WORK_NAME,
-      if (replace) ExistingPeriodicWorkPolicy.UPDATE else ExistingPeriodicWorkPolicy.KEEP,
-      request
-    )
+    WorkManager.getInstance(context).enqueueUniqueWork(WORK_NAME, policy, request)
   }
 
   fun canPost(context: Context): Boolean {
@@ -78,10 +86,14 @@ class PantryReminderWorker(context: Context, params: WorkerParameters) : Corouti
     // The app's own instance, left open: two helpers must never upgrade the file at once.
     val db = SpizarniaDatabase.shared(context)
     if (db.getSetting(SpizarniaDatabase.KEY_REMINDERS_PUSH, "false") != "true") return Result.success()
+    val now = System.currentTimeMillis()
+    val hour = db.getSetting(SpizarniaDatabase.KEY_REMINDERS_HOUR, "").toIntOrNull()?.coerceIn(0, 23) ?: DEFAULT_REMINDER_HOUR
+    PantryReminderScheduler.scheduleNext(context, hour)
     if (db.getSetting(SpizarniaDatabase.KEY_REMINDERS_IN_APP, "true") != "true") return Result.success()
     if (!PantryReminderScheduler.canPost(context)) return Result.success()
+    // The system may hold work back for hours: a question for the evening is not asked at night.
+    if (!PushPolicy.isAround(now, hour)) return Result.success()
 
-    val now = System.currentTimeMillis()
     val household = db.getSetting(SpizarniaDatabase.KEY_HOUSEHOLD_SIZE, "").toIntOrNull()?.coerceIn(1, 5)
       ?: PantryCheckup.BASELINE_HOUSEHOLD
     val due = PantryCheckup.due(
@@ -116,7 +128,7 @@ class PantryReminderWorker(context: Context, params: WorkerParameters) : Corouti
       0,
       Intent(context, MainActivity::class.java)
         .putExtra(EXTRA_OPEN_CHECKUP, true)
-        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TOP),
+        .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP or Intent.FLAG_ACTIVITY_CLEAR_TOP),
       PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
     )
     val notification = NotificationCompat.Builder(context, CHANNEL_ID)

@@ -3,6 +3,7 @@ package pl.spizarnia.app.timers
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
+import java.time.LocalTime
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -10,12 +11,15 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import pl.spizarnia.app.data.SpizarniaDatabase
 import pl.spizarnia.app.domain.CookingTimers
+import pl.spizarnia.app.domain.PrepAheadPlan
+import pl.spizarnia.app.domain.PrepReminders
 import pl.spizarnia.app.model.AppLanguage
 
 /**
  * Not exported. Receives the wake-up alarm (something must ring now), the ring notification's
- * "Stop" / "+1 min" / swipe-away, and the "prepare ahead" reminder. Works in a fresh process too:
- * the store reads the session from the database first.
+ * "Stop" / "+1 min" / swipe-away, the "prepare ahead" reminder, and the system's own news: the phone
+ * was restarted (its alarms are gone) or its clock was moved. Works in a fresh process too: the store
+ * reads the session from the database first.
  */
 class CookingTimerReceiver : BroadcastReceiver() {
 
@@ -49,13 +53,33 @@ class CookingTimerReceiver : BroadcastReceiver() {
       ACTION_PREP_READY -> {
         val recipeId = intent.getStringExtra(EXTRA_RECIPE_ID) ?: return
         val db = SpizarniaDatabase.shared(context)
+        db.setSetting(PrepReminders.KEY, PrepReminders.encode(PrepReminders.decode(db.getSetting(PrepReminders.KEY, "")) - recipeId))
         val lang = AppLanguage.fromCode(db.getSetting(SpizarniaDatabase.KEY_LANGUAGE, "uk"))
         val (pl, uk) = db.loadRecipeTitle(recipeId) ?: return
         TimerNotifications.postPrepReady(context, recipeId, if (lang == AppLanguage.PL) pl.ifBlank { uk } else uk.ifBlank { pl }, lang)
       }
+      Intent.ACTION_BOOT_COMPLETED -> {
+        store.resync()
+        restorePrepReminders(context)
+      }
+      Intent.ACTION_TIME_CHANGED -> {
+        val movedBy = CookingTimerClock.movedBy(context, SpizarniaDatabase.shared(context))
+        if (movedBy != 0L) store.mutate { s, _ -> CookingTimers.movedBy(s, movedBy) }
+        store.resync()
+      }
     }
     // The row is written and the alarm, notifications and service are in step before we return.
     store.flush()
+  }
+
+  /** One that came due while the phone was off is given now (in the morning, if that is the night). */
+  private fun restorePrepReminders(context: Context) {
+    val db = SpizarniaDatabase.shared(context)
+    val now = System.currentTimeMillis()
+    for ((recipeId, at) in PrepReminders.decode(db.getSetting(PrepReminders.KEY, ""))) {
+      val next = if (at > now) at else PrepAheadPlan.awake(now + 60_000L, now, LocalTime.now()).at
+      TimerAlarmScheduler.schedulePrepReminder(context, recipeId, next)
+    }
   }
 
   companion object {

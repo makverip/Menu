@@ -76,13 +76,13 @@ class StepRendererTest {
   }
 
   @Test
-  fun `oven hint counts foreground work before the first oven step`() {
+  fun `oven hint counts the work and the waiting before the first oven step`() {
     val views = StepRenderer.render(structured, 4, AppLanguage.PL)
     val hint = CookingFlow.ovenHint(views)!!
     assertEquals(3, hint.stepIndex)
     assertEquals(180, hint.oven.celsius)
-    // s1 timer 5 min + s2 background (0) + s3 untimed (3 min)
-    assertEquals(8, hint.minutesUntil)
+    // s1 timer 5 min + s2 simmering 20 min; s3 is done meanwhile.
+    assertEquals(25, hint.minutesUntil)
   }
 
   @Test

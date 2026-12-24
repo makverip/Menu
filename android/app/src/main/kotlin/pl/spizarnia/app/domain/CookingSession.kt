@@ -177,9 +177,15 @@ object CookingTimers {
   fun addTime(session: CookingSessionState, timerId: String, deltaMs: Long, now: Long): CookingSessionState =
     update(session, timerId, now) { t ->
       when {
-        t.isPaused -> t.copy(pausedRemainingMs = t.pausedRemainingMs!! + deltaMs)
+        // While paused both times are counted from the pause, see [pause].
+        t.isPaused -> (t.pausedRemainingMs!! + deltaMs).let { left ->
+          t.copy(pausedRemainingMs = left, reminderAtEpochMs = t.reminderAtEpochMs?.takeIf { it > left })
+        }
         isFinished(t, now) -> t.copy(endsAtEpochMs = now + deltaMs, reminderAtEpochMs = null)
-        else -> t.copy(endsAtEpochMs = t.endsAtEpochMs + deltaMs)
+        // Longer than the range's maximum: there is only one moment left to ring at.
+        else -> (t.endsAtEpochMs + deltaMs).let { end ->
+          t.copy(endsAtEpochMs = end, reminderAtEpochMs = t.reminderAtEpochMs?.takeIf { it > end })
+        }
       }
     }
 
@@ -206,6 +212,16 @@ object CookingTimers {
 
   fun withStep(session: CookingSessionState, stepIndex: Int, now: Long): CookingSessionState =
     if (session.stepIndex == stepIndex) session else session.copy(stepIndex = stepIndex.coerceAtLeast(0), updatedAt = now)
+
+  /** The phone's clock was moved by [byMs]: the timers move with it and keep what was left. */
+  fun movedBy(session: CookingSessionState, byMs: Long): CookingSessionState = session.copy(
+    startedAt = session.startedAt + byMs,
+    updatedAt = session.updatedAt + byMs,
+    timers = session.timers.map { t ->
+      if (t.isPaused) t
+      else t.copy(endsAtEpochMs = t.endsAtEpochMs + byMs, reminderAtEpochMs = t.reminderAtEpochMs?.plus(byMs))
+    }
+  )
 
   /** Servings change rescales amounts only: timers keep running untouched. */
   fun withServings(session: CookingSessionState, servings: Int, now: Long): CookingSessionState =

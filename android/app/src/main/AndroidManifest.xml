@@ -10,6 +10,7 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_SPECIAL_USE" />
     <uses-permission android:name="android.permission.WAKE_LOCK" />
+    <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
     <!-- Granted by the user in system settings; USE_EXACT_ALARM is deliberately not used (Play policy). -->
     <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
@@ -64,7 +65,13 @@
         <!-- Wake-up alarm of the timers, notification actions (Stop, +1 min), prepare-ahead reminder. -->
         <receiver
             android:name=".timers.CookingTimerReceiver"
-            android:exported="false" />
+            android:exported="false">
+            <intent-filter>
+                <!-- A restart forgets every alarm; a moved clock would move the timers. -->
+                <action android:name="android.intent.action.BOOT_COMPLETED" />
+                <action android:name="android.intent.action.TIME_SET" />
+            </intent-filter>
+        </receiver>
 
         <!-- Hands the camera app a file to write a recipe photo into (cache/camera only). -->
         <provider

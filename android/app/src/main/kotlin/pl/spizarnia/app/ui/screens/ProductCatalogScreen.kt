@@ -244,7 +244,7 @@ fun ProductCatalogScreen(
       },
       onDelete = current?.let {
         {
-          vm.setCatalogVariantExactQty(variant, 0.0, it.second)
+          vm.deleteCatalogVariantWithUndo(variant)
           openedVariant = null
         }
       },

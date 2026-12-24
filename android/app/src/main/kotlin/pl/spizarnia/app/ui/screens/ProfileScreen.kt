@@ -57,7 +57,8 @@ private enum class ProfileSubView {
 @Composable
 fun ProfileScreen(
   state: KitchenUiState,
-  vm: KitchenViewModel
+  vm: KitchenViewModel,
+  onNewRecipe: () -> Unit
 ) {
   val lang = state.language
   val str = stringsFor(lang)
@@ -69,7 +70,6 @@ fun ProfileScreen(
   var showSuggestDialog by remember { mutableStateOf(false) }
   var showStoreSheet by remember { mutableStateOf(false) }
   var showLangSheet by remember { mutableStateOf(false) }
-  var showNewRecipeSheet by remember { mutableStateOf(false) }
 
   // Android 13+ asks for the notification permission only when the user turns the reminder on.
   val askPushPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -337,7 +337,7 @@ fun ProfileScreen(
           icon = SpizarniaIcons.Plus,
           title = str.addOwnRecipeRow,
           trailingValue = null,
-          onClick = { showNewRecipeSheet = true }
+          onClick = onNewRecipe
         )
         HorizontalDivider(thickness = 1.dp, color = LineRegular)
         ProfileActionRow(
@@ -421,20 +421,6 @@ fun ProfileScreen(
         }
       )
     }
-  }
-
-  if (showNewRecipeSheet) {
-    CustomRecipeEditorSheet(
-      lang = lang,
-      initial = null,
-      hasFamily = FamilyCode.isValid(state.familyCode),
-      onDismiss = { showNewRecipeSheet = false },
-      onNotice = vm::showNotice,
-      onSave = { draft, photo ->
-        vm.saveCustomRecipe(draft, photo)
-        showNewRecipeSheet = false
-      }
-    )
   }
 }
 

@@ -1,5 +1,9 @@
 package pl.spizarnia.app.ui.screens
 
+import android.Manifest
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -30,6 +34,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
+import java.time.LocalTime
 import pl.spizarnia.app.domain.CookingSessionState
 import pl.spizarnia.app.domain.CookingTimers
 import pl.spizarnia.app.domain.DishNeeds
@@ -596,7 +601,8 @@ fun CompactRecipeRowCard(
 fun RecipeDetailScreen(
   recipe: Recipe,
   state: KitchenUiState,
-  vm: KitchenViewModel
+  vm: KitchenViewModel,
+  onEdit: () -> Unit
 ) {
   val lang = state.language
   val str = stringsFor(lang)
@@ -607,14 +613,22 @@ fun RecipeDetailScreen(
   }
 
   var showSuggestDialog by remember { mutableStateOf(false) }
-  var showEditor by remember(recipe.id) { mutableStateOf(false) }
   var showDeleteConfirm by remember(recipe.id) { mutableStateOf(false) }
   var showOfferDialog by remember(recipe.id) { mutableStateOf(false) }
   var showPrepAsk by remember(recipe.id) { mutableStateOf(false) }
   // A dish that needs preparing ahead asks "is it done?" first, unless its session is already on.
-  val startCooking: () -> Unit = {
+  val beginCooking: () -> Unit = {
     val continuing = state.cookingSession?.recipeId == recipe.id
     if (recipe.prepAhead.isNotEmpty() && !continuing) showPrepAsk = true else vm.openCookingSteps()
+  }
+  // One session at a time: another dish on the stove, with its steps and timers, is not dropped unasked.
+  val otherCooking = state.cookingSession?.takeIf { it.recipeId != recipe.id && (it.timers.isNotEmpty() || it.stepIndex > 0) }
+  var showOtherAsk by remember(recipe.id) { mutableStateOf(false) }
+  val startCooking: () -> Unit = { if (otherCooking != null) showOtherAsk = true else beginCooking() }
+  // A reminder is of no use without notifications: ask for them first (Android 13+).
+  val notificationsOn = rememberNotificationsEnabled()
+  val remindPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+    vm.schedulePrepReminder(recipe)
   }
 
   // The clock and the system icons stay readable over a bright photo and over text scrolled under them.
@@ -870,7 +884,7 @@ fun RecipeDetailScreen(
             SecondaryGrayButton(
               text = str.editRecipeBtn,
               leadingIcon = SpizarniaIcons.EditPen,
-              onClick = { showEditor = true },
+              onClick = onEdit,
               modifier = Modifier.weight(1f)
             )
             SecondaryGrayButton(
@@ -910,20 +924,6 @@ fun RecipeDetailScreen(
       }
     }
 
-    if (showEditor) {
-      CustomRecipeEditorSheet(
-        lang = lang,
-        initial = recipe,
-        hasFamily = FamilyCode.isValid(state.familyCode),
-        onDismiss = { showEditor = false },
-        onNotice = vm::showNotice,
-        onSave = { draft, photo ->
-          vm.saveCustomRecipe(draft, photo)
-          showEditor = false
-        }
-      )
-    }
-
     if (showOfferDialog) {
       OfferRecipeDialog(
         recipe = recipe,
@@ -932,7 +932,7 @@ fun RecipeDetailScreen(
         onDismiss = { showOfferDialog = false },
         onEdit = {
           showOfferDialog = false
-          showEditor = true
+          onEdit()
         },
         onSend = {
           vm.offerRecipeForEveryone(recipe.id, consent = true)
@@ -957,17 +957,42 @@ fun RecipeDetailScreen(
       )
     }
 
+    if (showOtherAsk) {
+      AppDialog(
+        title = str.otherDishTitle(state.cookingRecipe?.title(lang).orEmpty()),
+        text = str.otherDishBody,
+        confirmText = str.otherDishReturnBtn,
+        onConfirm = {
+          showOtherAsk = false
+          vm.resumeCookingSession()
+        },
+        extraText = str.otherDishStartBtn,
+        onExtra = {
+          showOtherAsk = false
+          beginCooking()
+        },
+        dismissText = str.cancelBtn,
+        onDismiss = { showOtherAsk = false }
+      )
+    }
+
     if (showPrepAsk) {
       PrepAheadSheet(
         items = recipe.prepAhead,
         lang = lang,
+        reminderAt = state.prepReminders[recipe.id]?.takeIf { it > System.currentTimeMillis() },
+        onCancelReminder = { vm.cancelPrepReminder(recipe.id) },
         onStart = {
           showPrepAsk = false
           vm.openCookingSteps()
         },
         onRemind = {
           showPrepAsk = false
-          vm.schedulePrepReminder(recipe)
+          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU && !notificationsOn) {
+            remindPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+          } else {
+            vm.schedulePrepReminder(recipe)
+          }
         },
         onDismiss = { showPrepAsk = false }
       )
@@ -1102,6 +1127,9 @@ private fun PrepAheadRow(item: PrepAhead, lang: AppLanguage) {
 private fun PrepAheadSheet(
   items: List<PrepAhead>,
   lang: AppLanguage,
+  /** The reminder that waits already; null when none does. */
+  reminderAt: Long?,
+  onCancelReminder: () -> Unit,
   onStart: () -> Unit,
   onRemind: () -> Unit,
   onDismiss: () -> Unit
@@ -1114,7 +1142,15 @@ private fun PrepAheadSheet(
     }
     Column(modifier = Modifier.padding(top = 8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
       PrimaryGreenButton(text = str.prepAheadYesBtn, onClick = onStart, modifier = Modifier.fillMaxWidth())
-      if (lead != null) {
+      if (reminderAt != null) {
+        val moment = PrepAheadPlan.awake(reminderAt, System.currentTimeMillis(), LocalTime.now())
+        SecondaryGrayButton(text = str.prepReminderCancelBtn, onClick = onCancelReminder, modifier = Modifier.fillMaxWidth())
+        Text(
+          text = str.prepReminderWaiting(str.reminderMoment(moment.clock, moment.inDays)),
+          style = MaterialTheme.typography.bodyMedium,
+          color = TextSecondary
+        )
+      } else if (lead != null) {
         SecondaryGrayButton(
           text = str.prepAheadRemindBtn(lead),
           onClick = onRemind,

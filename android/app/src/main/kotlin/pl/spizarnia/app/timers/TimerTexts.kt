@@ -23,6 +23,12 @@ object TimerTexts {
     return if (TimerAlarms.isReminderRing(timer, now)) str.timerReminderTitle else str.timerNotifDoneText
   }
 
+  /** "Час вийшов 12 хв тому", for a ring that came too late to ring. */
+  fun missedText(ringStart: Long, now: Long, lang: AppLanguage): String {
+    val str = stringsFor(lang)
+    return str.timerMissedText(str.durationShort(((now - ringStart) / 60_000L).toInt().coerceAtLeast(1)))
+  }
+
   /** The ongoing notification's line: the nearest timer's label, "+N" for the other active ones. */
   fun ongoingText(focus: OngoingFocus, now: Long, lang: AppLanguage): String {
     val base = if (focus.ringing) {

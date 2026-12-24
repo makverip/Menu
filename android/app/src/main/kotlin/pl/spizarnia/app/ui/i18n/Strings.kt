@@ -503,13 +503,32 @@ interface AppStrings {
   val exactAlarmHint: String
   val exactAlarmBtn: String
   fun ovenTurnOnBanner(celsius: Int, mode: String): String
+  /** The same, [minutes] into a long step. */
+  fun ovenTurnOnLaterBanner(celsius: Int, mode: String, minutes: Int): String
   val prepAheadBlockTitle: String
   fun prepAheadLead(minutes: Int): String
   val prepAheadAskTitle: String
   val prepAheadAskBody: String
   val prepAheadYesBtn: String
   fun prepAheadRemindBtn(minutes: Int): String
-  fun prepReminderSetToast(minutes: Int): String
+  /** "завтра о 8:00". */
+  fun reminderMoment(clock: String, inDays: Int): String
+  fun prepReminderSetToast(moment: String): String
+  fun prepReminderWaiting(moment: String): String
+  val prepReminderCancelBtn: String
+  val notifChannelPrep: String
+  /** [ago] from [durationShort]. */
+  fun timerMissedText(ago: String): String
+  val finishTimersTitle: String
+  fun finishTimersBody(timers: String): String
+  fun otherDishTitle(dish: String): String
+  val otherDishBody: String
+  val otherDishReturnBtn: String
+  val otherDishStartBtn: String
+  val discardRecipeTitle: String
+  val discardRecipeBody: String
+  val discardBtn: String
+  val keepWritingBtn: String
   val prepReminderNoNotifToast: String
 }
 
@@ -1093,13 +1112,35 @@ object UkStrings : AppStrings {
     "Щоб таймер дзвонив точно вчасно, навіть коли телефон спить, дозвольте застосунку «Будильники й нагадування»."
   override val exactAlarmBtn = "Відкрити налаштування"
   override fun ovenTurnOnBanner(celsius: Int, mode: String) = "Увімкніть духовку: $celsius°C, ${ovenModeName(mode)}"
+  override fun ovenTurnOnLaterBanner(celsius: Int, mode: String, minutes: Int) =
+    "Увімкніть духовку приблизно через ${durationShort(minutes)}: $celsius°C, ${ovenModeName(mode)}"
   override val prepAheadBlockTitle = "Підготуйте заздалегідь"
   override fun prepAheadLead(minutes: Int) = "за ${durationShort(minutes)}"
   override val prepAheadAskTitle = "Чи зроблено?"
   override val prepAheadAskBody = "Для цієї страви дещо треба підготувати заздалегідь:"
   override val prepAheadYesBtn = "Так, починаємо"
   override fun prepAheadRemindBtn(minutes: Int) = "Нагадати через ${durationShort(minutes)}"
-  override fun prepReminderSetToast(minutes: Int) = "Нагадаю через ${durationShort(minutes)}"
+  override fun reminderMoment(clock: String, inDays: Int) = when (inDays) {
+    0 -> "о $clock"
+    1 -> "завтра о $clock"
+    2 -> "післязавтра о $clock"
+    else -> "через $inDays дн. о $clock"
+  }
+  override fun prepReminderSetToast(moment: String) = "Нагадаю $moment"
+  override fun prepReminderWaiting(moment: String) = "Нагадування: $moment"
+  override val prepReminderCancelBtn = "Скасувати нагадування"
+  override val notifChannelPrep = "Підготовка заздалегідь"
+  override fun timerMissedText(ago: String) = "Час вийшов $ago тому"
+  override val finishTimersTitle = "Таймер ще працює"
+  override fun finishTimersBody(timers: String) = "Якщо завершити зараз, він вимкнеться: $timers"
+  override fun otherDishTitle(dish: String) = "Ще готується: $dish"
+  override val otherDishBody = "Готувати можна одну страву за раз. Якщо почати нову, кроки й таймери цієї зникнуть."
+  override val otherDishReturnBtn = "Повернутися до неї"
+  override val otherDishStartBtn = "Почати нову страву"
+  override val discardRecipeTitle = "Закрити без збереження?"
+  override val discardRecipeBody = "Усе, що ви вписали, зникне."
+  override val discardBtn = "Не зберігати"
+  override val keepWritingBtn = "Писати далі"
   override val prepReminderNoNotifToast = "Сповіщення вимкнено: нагадування не з'явиться"
 }
 
@@ -1684,13 +1725,35 @@ object PlStrings : AppStrings {
     "Aby minutnik dzwonił punktualnie także wtedy, gdy telefon śpi, zezwól aplikacji na „Alarmy i przypomnienia”."
   override val exactAlarmBtn = "Otwórz ustawienia"
   override fun ovenTurnOnBanner(celsius: Int, mode: String) = "Włącz piekarnik: $celsius°C, ${ovenModeName(mode)}"
+  override fun ovenTurnOnLaterBanner(celsius: Int, mode: String, minutes: Int) =
+    "Włącz piekarnik za ok. ${durationShort(minutes)}: $celsius°C, ${ovenModeName(mode)}"
   override val prepAheadBlockTitle = "Przygotuj wcześniej"
   override fun prepAheadLead(minutes: Int) = "${durationShort(minutes)} wcześniej"
   override val prepAheadAskTitle = "Czy to już zrobione?"
   override val prepAheadAskBody = "To danie wymaga wcześniejszego przygotowania:"
   override val prepAheadYesBtn = "Tak, zaczynamy"
   override fun prepAheadRemindBtn(minutes: Int) = "Przypomnij za ${durationShort(minutes)}"
-  override fun prepReminderSetToast(minutes: Int) = "Przypomnę za ${durationShort(minutes)}"
+  override fun reminderMoment(clock: String, inDays: Int) = when (inDays) {
+    0 -> "o $clock"
+    1 -> "jutro o $clock"
+    2 -> "pojutrze o $clock"
+    else -> "za $inDays dni o $clock"
+  }
+  override fun prepReminderSetToast(moment: String) = "Przypomnę $moment"
+  override fun prepReminderWaiting(moment: String) = "Przypomnienie: $moment"
+  override val prepReminderCancelBtn = "Anuluj przypomnienie"
+  override val notifChannelPrep = "Przygotowanie wcześniej"
+  override fun timerMissedText(ago: String) = "Czas minął $ago temu"
+  override val finishTimersTitle = "Minutnik jeszcze działa"
+  override fun finishTimersBody(timers: String) = "Jeśli skończysz teraz, wyłączy się: $timers"
+  override fun otherDishTitle(dish: String) = "Jeszcze się gotuje: $dish"
+  override val otherDishBody = "Gotować można jedno danie naraz. Jeśli zaczniesz nowe, kroki i minutniki tego znikną."
+  override val otherDishReturnBtn = "Wróć do niego"
+  override val otherDishStartBtn = "Zacznij nowe danie"
+  override val discardRecipeTitle = "Zamknąć bez zapisywania?"
+  override val discardRecipeBody = "Wszystko, co tu wpisano, zniknie."
+  override val discardBtn = "Nie zapisuj"
+  override val keepWritingBtn = "Pisz dalej"
   override val prepReminderNoNotifToast = "Powiadomienia wyłączone: przypomnienie się nie pojawi"
 }
 

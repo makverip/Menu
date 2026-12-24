@@ -6,8 +6,10 @@ import androidx.lifecycle.viewModelScope
 import java.io.File
 import java.time.LocalDate
 import java.time.LocalDateTime
+import java.time.LocalTime
 import java.util.UUID
 import java.util.concurrent.ConcurrentHashMap
+import kotlin.math.ceil
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -59,6 +61,7 @@ import pl.spizarnia.app.domain.CookingSessionState
 import pl.spizarnia.app.domain.CookingTimers
 import pl.spizarnia.app.domain.CustomRecipeBuilder
 import pl.spizarnia.app.domain.PrepAheadPlan
+import pl.spizarnia.app.domain.PrepReminders
 import pl.spizarnia.app.domain.StepView
 import pl.spizarnia.app.timers.TimerAlarmScheduler
 import pl.spizarnia.app.timers.TimerNotifications
@@ -271,6 +274,8 @@ data class KitchenUiState(
 
   // Settings & Sync
   val keepScreenOn: Boolean = true,
+  /** "Prepare ahead" reminders asked for: recipe id → moment. Past ones may still be in here. */
+  val prepReminders: Map<String, Long> = emptyMap(),
   /** "Nie wygaszaj ekranu podczas gotowania": keeps the screen on while the cooking mode is open. */
   val keepScreenOnCooking: Boolean = true,
   /** Show the "check the pantry" card and questions. */
@@ -362,13 +367,17 @@ data class KitchenUiState(
     )
   }
 
-  fun findCatalogPantryMatch(variant: CatalogItemVariant): PantryItem? =
-    KitchenEngine.findPantryMatch(
+  /** The product's row in the pantry; of several, the one counted in the units of the variant's pack. */
+  fun findCatalogPantryMatch(variant: CatalogItemVariant): PantryItem? {
+    val match = KitchenEngine.findPantryMatch(
       pantry = pantry,
       ingredientId = variant.ingredientId,
       namePl = variant.namePl,
       nameUk = variant.nameUk
-    )
+    ) ?: return null
+    if (match.unit.group == variant.packUnit.group || match.ingredientId.isNullOrBlank()) return match
+    return pantry.firstOrNull { it.ingredientId == match.ingredientId && it.unit.group == variant.packUnit.group } ?: match
+  }
 
   /** Whole packs of [variant] already in the target list; 0 when it is not there yet. */
   fun catalogPackCount(variant: CatalogItemVariant): Int {
@@ -376,7 +385,10 @@ data class KitchenUiState(
     if (qty <= 0.0) return 0
     val packBase = variant.packQty * variant.packUnit.factorToBase
     if (packBase <= 0.0 || unit.group != variant.packUnit.group) return 1
-    return Math.round(qty * unit.factorToBase / packBase).toInt().coerceAtLeast(1)
+    val packs = qty * unit.factorToBase / packBase
+    // An opened pack counts too: 300 g and a new kilo are two, so every "+" shows.
+    if (activeCatalogTarget == CatalogTarget.PANTRY) return ceil(packs - 0.01).toInt().coerceAtLeast(1)
+    return Math.round(packs).toInt().coerceAtLeast(1)
   }
 
   /** Exact amount in the target list, for the counter's "tap the number" dialog. */
@@ -505,6 +517,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         val usageLog = db.loadUsage()
         val recipes = db.loadRecipes()
         val shopping = KitchenEngine.withoutLookalikeOffers(db.loadShopping(), promos, SeedCatalog.ingredients)
+        val prepReminders = PrepReminders.decode(db.getSetting(PrepReminders.KEY, ""))
         val dishNeeds = DishNeeds.decode(db.getSetting(KEY_DISH_NEEDS, ""))
         val history = db.loadHistory()
         val customProducts = db.loadUserCustomProducts()
@@ -562,6 +575,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
             promos = promos,
             shoppingList = shopping,
             dishNeeds = dishNeeds,
+            prepReminders = prepReminders,
             history = history,
             keepScreenOn = keepAwake,
             remindersInApp = remindersInApp,
@@ -1545,9 +1559,11 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   }
 
   fun openRecipe(recipe: Recipe) {
-    _uiState.value = _uiState.value.copy(
+    val s = _uiState.value
+    _uiState.value = s.copy(
       openedRecipeId = recipe.id,
-      openedRecipeServings = recipe.baseServings,
+      // A dish that is being cooked is opened for the people it is cooked for.
+      openedRecipeServings = s.cookingSession?.takeIf { it.recipeId == recipe.id }?.servings ?: recipe.baseServings,
       isCookingStepsOpen = false,
       promoForDishesSheet = null
     )
@@ -1568,7 +1584,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   /**
    * "Zacznij gotować" on the recipe card: continues the session of this dish, or starts a new one
-   * for the servings chosen on the card (a session of another dish is replaced, timers and all).
+   * for the servings chosen on the card (a session of another dish is replaced,
+   * timers and all: the card asks first).
    */
   fun openCookingSteps() {
     val snap = _uiState.value
@@ -1785,15 +1802,34 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   /**
    * "Remind me in N h" on the "prepare ahead" sheet: one notification after the longest lead time
-   * of the recipe's [Recipe.prepAhead] items, through the same alarm path as the timers.
+   * of the recipe's [Recipe.prepAhead] items (in the morning, if that is at night).
    */
   fun schedulePrepReminder(recipe: Recipe) {
     val app = getApplication<Application>()
-    val minutes = PrepAheadPlan.leadMinutes(recipe.prepAhead) ?: return
-    val at = PrepAheadPlan.reminderAt(recipe.prepAhead, System.currentTimeMillis()) ?: return
-    TimerAlarmScheduler.schedulePrepReminder(app, recipe.id, at)
+    val reminder = PrepAheadPlan.reminder(recipe.prepAhead, System.currentTimeMillis(), LocalTime.now()) ?: return
+    TimerAlarmScheduler.schedulePrepReminder(app, recipe.id, reminder.at)
+    changePrepReminders { it + (recipe.id to reminder.at) }
     val str = stringsFor(_uiState.value.language)
-    emitToast(if (TimerNotifications.enabled(app)) str.prepReminderSetToast(minutes) else str.prepReminderNoNotifToast)
+    if (!TimerNotifications.enabled(app)) return emitToast(str.prepReminderNoNotifToast)
+    _snackbarEvents.tryEmit(
+      SnackbarMessage(
+        text = str.prepReminderSetToast(str.reminderMoment(reminder.clock, reminder.inDays)),
+        actionLabel = str.undoBtn,
+        onAction = { cancelPrepReminder(recipe.id) }
+      )
+    )
+  }
+
+  fun cancelPrepReminder(recipeId: String) {
+    TimerAlarmScheduler.cancelPrepReminder(getApplication<Application>(), recipeId)
+    changePrepReminders { it - recipeId }
+  }
+
+  private fun changePrepReminders(change: (Map<String, Long>) -> Map<String, Long>) {
+    val now = System.currentTimeMillis()
+    updateState(
+      persistBlock = { s -> db.setSetting(PrepReminders.KEY, PrepReminders.encode(s.prepReminders)) }
+    ) { s -> s.copy(prepReminders = change(s.prepReminders.filterValues { it > now })) }
   }
 
   fun setProfileOpen(open: Boolean) {
@@ -2044,17 +2080,10 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   // ------------------------------------------------------------------ catalog `− N +` counters
 
+  /** One more pack of [variant] in the list the catalog is filling, without closing it. */
   fun incrementCatalogVariant(variant: CatalogItemVariant) {
-    val current = _uiState.value.catalogPackCount(variant)
-    setCatalogVariantPacks(variant, current + 1)
-  }
-
-  /** Writes [packs] packs of [variant] into the list the catalog is filling, without closing it. */
-  private fun setCatalogVariantPacks(variant: CatalogItemVariant, packs: Int) {
     val target = _uiState.value.activeCatalogTarget ?: return
-    if (variant.sourceKind == CatalogSourceKind.USER_CUSTOM && packs > 0) {
-      rememberUserCustomProduct(variant)
-    }
+    if (variant.sourceKind == CatalogSourceKind.USER_CUSTOM) rememberUserCustomProduct(variant)
     updateState(
       syncCloud = true,
       persistBlock = { s ->
@@ -2065,16 +2094,26 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       }
     ) { s ->
       when (target) {
-        CatalogTarget.SHOPPING -> s.copy(shoppingList = shoppingWithPacks(s, variant, packs))
-        CatalogTarget.PANTRY -> s.copy(pantry = pantryWithPacks(s, variant, packs))
+        CatalogTarget.SHOPPING -> s.copy(shoppingList = shoppingWithPacks(s, variant, s.catalogPackCount(variant) + 1))
+        // Onto what is really there; an amount in other units ("3 pieces") keeps its own row.
+        CatalogTarget.PANTRY -> s.copy(pantry = KitchenEngine.mergeIntoPantry(s.pantry, catalogPantryItem(variant, null)))
       }
+    }
+  }
+
+  fun deleteCatalogVariantWithUndo(variant: CatalogItemVariant) {
+    val s = _uiState.value
+    when (s.activeCatalogTarget) {
+      CatalogTarget.SHOPPING -> s.findCatalogShoppingMatch(variant)?.let { deleteShoppingItemWithUndo(it) }
+      CatalogTarget.PANTRY -> s.findCatalogPantryMatch(variant)?.let { deletePantryItemWithUndo(it) }
+      null -> Unit
     }
   }
 
   fun setCatalogVariantExactQty(variant: CatalogItemVariant, qty: Double, unit: UnitCode) {
     val target = _uiState.value.activeCatalogTarget ?: return
     if (qty <= 0.0) {
-      setCatalogVariantPacks(variant, 0)
+      deleteCatalogVariantWithUndo(variant)
       return
     }
     if (variant.sourceKind == CatalogSourceKind.USER_CUSTOM) rememberUserCustomProduct(variant)
@@ -2120,9 +2159,6 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     packs: Int
   ): List<ShoppingItem> {
     val existing = s.findCatalogShoppingMatch(variant)
-    if (packs <= 0) {
-      return if (existing == null) s.shoppingList else s.shoppingList.filterNot { it.id == existing.id }
-    }
     val qty = KitchenEngine.roundQty(variant.packQty * packs)
     var updated = catalogShoppingItem(variant, existing).copy(
       neededQty = qty,
@@ -2168,21 +2204,6 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       isStoreLocked = if (promo != null) true else base.isStoreLocked,
       imageUrl = variant.imageUrl.ifBlank { base.imageUrl }
     )
-  }
-
-  private fun pantryWithPacks(
-    s: KitchenUiState,
-    variant: CatalogItemVariant,
-    packs: Int
-  ): List<PantryItem> {
-    val existing = s.findCatalogPantryMatch(variant)
-    if (packs <= 0) {
-      return if (existing == null) s.pantry else s.pantry.filterNot { it.id == existing.id }
-    }
-    val qty = KitchenEngine.roundQty(variant.packQty * packs)
-    val updated = KitchenEngine.withQuantity(catalogPantryItem(variant, existing), qty, variant.packUnit)
-    return if (existing == null) s.pantry + updated
-    else s.pantry.map { if (it.id == existing.id) updated else it }
   }
 
   private fun catalogPantryItem(variant: CatalogItemVariant, existing: PantryItem?): PantryItem {

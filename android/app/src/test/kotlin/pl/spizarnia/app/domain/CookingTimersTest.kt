@@ -101,4 +101,12 @@ class CookingTimersTest {
     assertTrue(CookingTimers.decode("not json").isEmpty())
     assertTrue(CookingTimers.decode("").isEmpty())
   }
+
+  @Test
+  fun `a moved clock leaves what was left on the timers`() {
+    val s = CookingTimers.start(CookingTimers.newSession("r", 2, t0), "a", "s2", 1, minSec = 300, maxSec = 600, now = t0)
+    val moved = CookingTimers.movedBy(s, 3_600_000)
+    assertEquals(300_000, CookingTimers.remainingMs(moved.timers.single(), t0 + 3_600_000))
+    assertEquals(t0 + 3_600_000 + 600_000, moved.timers.single().reminderAtEpochMs)
+  }
 }

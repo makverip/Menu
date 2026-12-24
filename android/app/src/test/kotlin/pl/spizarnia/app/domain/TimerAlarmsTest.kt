@@ -1,5 +1,6 @@
 package pl.spizarnia.app.domain
 
+import java.time.LocalTime
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -102,7 +103,55 @@ class TimerAlarmsTest {
   fun `prepare-ahead reminder comes after the longest lead time`() {
     val items = listOf(PrepAhead("Namocz fasolę", "Замочіть квасолю", 480), PrepAhead("Zamarynuj", "Замаринуйте", 120))
     assertEquals(480, PrepAheadPlan.leadMinutes(items))
-    assertEquals(t0 + 480 * 60_000L, PrepAheadPlan.reminderAt(items, t0))
-    assertNull(PrepAheadPlan.reminderAt(emptyList(), t0))
+    val at = PrepAheadPlan.reminder(items, t0, LocalTime.of(9, 30))!!
+    assertEquals(t0 + 480 * 60_000L, at.at)
+    assertEquals("17:30", at.clock)
+    assertEquals(0, at.inDays)
+    assertNull(PrepAheadPlan.reminder(emptyList(), t0, LocalTime.of(9, 30)))
+  }
+
+  @Test
+  fun `a reminder that would come at night waits for the morning`() {
+    val beans = listOf(PrepAhead("Namocz fasolę", "Замочіть квасолю", 600))
+    // 17:00 + 10 h = 3:00: at 8:00 instead, five hours later.
+    val night = PrepAheadPlan.reminder(beans, t0, LocalTime.of(17, 0))!!
+    assertEquals(t0 + 15 * 3_600_000L, night.at)
+    assertEquals("8:00", night.clock)
+    assertEquals(1, night.inDays)
+    // 13:00 + 10 h = 23:00, too late as well.
+    assertEquals(t0 + 19 * 3_600_000L, PrepAheadPlan.reminder(beans, t0, LocalTime.of(13, 0))!!.at)
+  }
+
+  @Test
+  fun `waiting reminders survive the settings`() {
+    val waiting = mapOf("rec_pl_fasolka" to 5L, "custom 1" to 7L)
+    assertEquals(waiting, PrepReminders.decode(PrepReminders.encode(waiting)))
+    assertTrue(PrepReminders.decode("").isEmpty())
+  }
+
+  @Test
+  fun `a ring that came too late is told once`() {
+    val s = CookingTimers.start(session(), "a", "s2", 1, minSec = 60, now = t0)
+    val late = t0 + 60_000 + ring + 60_000
+    val missed = TimerAlarms.missed(s, late, told = emptySet())
+    assertEquals(listOf("a"), missed.values.map { it.id })
+    assertTrue(TimerAlarms.missed(s, late, told = missed.keys).isEmpty())
+    // While it rings there is nothing to catch up on, and the next day it is of no use.
+    assertTrue(TimerAlarms.missed(s, t0 + 61_000, told = emptySet()).isEmpty())
+    assertTrue(TimerAlarms.missed(s, t0 + 24 * 3_600_000L, told = emptySet()).isEmpty())
+  }
+
+  @Test
+  fun `a range prolonged past its maximum rings at its new end`() {
+    var s = CookingTimers.start(session(), "a", "s2", 1, minSec = 480, maxSec = 600, now = t0)
+    repeat(10) { s = CookingTimers.addTime(s, "a", 60_000, t0) } // 18 minutes
+    assertTrue(TimerAlarms.ringing(s, t0 + 601_000).isEmpty())
+    assertEquals(listOf("a"), TimerAlarms.ringing(s, t0 + 18 * 60_000L + 1_000).map { it.id })
+    // Paused, prolonged and resumed: the same.
+    var p = CookingTimers.start(session(), "a", "s2", 1, minSec = 480, maxSec = 600, now = t0)
+    p = CookingTimers.pause(p, "a", t0)
+    repeat(10) { p = CookingTimers.addTime(p, "a", 60_000, t0) }
+    p = CookingTimers.resume(p, "a", t0)
+    assertEquals(listOf("a"), TimerAlarms.ringing(p, t0 + 18 * 60_000L + 1_000).map { it.id })
   }
 }

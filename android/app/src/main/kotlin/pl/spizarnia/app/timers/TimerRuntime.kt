@@ -45,7 +45,21 @@ object TimerRuntime {
       }
     }
 
-  /** The activity started or stopped: hand the ringing over between the in-app alert and the notification. */
+  private var startedActivities = 0
+
+  /** Counted, because a new activity starts before the one it replaces stops. */
+  fun activityStarted(context: Context) {
+    startedActivities++
+    setAppVisible(context, true)
+  }
+
+  /** [isRecreated]: a rotation is not leaving, the same screen is back in a moment. */
+  fun activityStopped(context: Context, isRecreated: Boolean) {
+    startedActivities = (startedActivities - 1).coerceAtLeast(0)
+    if (startedActivities == 0 && !isRecreated) setAppVisible(context, false)
+  }
+
+  /** The app came or went: hand the ringing over between the in-app alert and the notification. */
   fun setAppVisible(context: Context, visible: Boolean) {
     if (_appVisible.value == visible) return
     _appVisible.value = visible

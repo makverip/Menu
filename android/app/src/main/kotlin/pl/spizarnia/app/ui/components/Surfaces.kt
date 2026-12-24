@@ -12,10 +12,13 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.SheetValue
 import androidx.compose.material3.Text
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -67,11 +70,17 @@ fun AppSheet(
   scrollable: Boolean = true,
   spacing: androidx.compose.ui.unit.Dp = 16.dp,
   footer: (@Composable RowScope.() -> Unit)? = null,
+  /** Asked when the sheet is swiped down or left by a tap outside: false keeps it where it is. "Back" goes to [onDismiss]. */
+  canDismiss: () -> Boolean = { true },
   content: @Composable ColumnScope.() -> Unit
 ) {
+  val latestCanDismiss by rememberUpdatedState(canDismiss)
   ModalBottomSheet(
     onDismissRequest = onDismiss,
-    sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
+    sheetState = rememberModalBottomSheetState(
+      skipPartiallyExpanded = true,
+      confirmValueChange = { it != SheetValue.Hidden || latestCanDismiss() }
+    ),
     shape = androidx.compose.foundation.shape.RoundedCornerShape(topStart = 20.dp, topEnd = 20.dp),
     containerColor = BgCard,
     contentColor = TextPrimary
