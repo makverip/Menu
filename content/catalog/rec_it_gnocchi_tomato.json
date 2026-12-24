@@ -61,6 +61,14 @@
       "nameUk": "Олія",
       "quantity": 15,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -98,6 +106,10 @@
       "uses": [
         {
           "key": "tomato_passata"
+        },
+        {
+          "key": "salt",
+          "part": 0.3
         }
       ],
       "timer": {
@@ -105,8 +117,8 @@
         "labelPl": "Sos",
         "labelUk": "Соус"
       },
-      "textPl": "Wlej {i:tomato_passata|passatę pomidorową}, posól i gotuj.",
-      "textUk": "Влийте {i:tomato_passata|томатну пасату}, посоліть і готуйте.",
+      "textPl": "Wlej {i:tomato_passata|passatę pomidorową}, dodaj {i:salt|sól} i gotuj.",
+      "textUk": "Влийте {i:tomato_passata|томатну пасату}, додайте {i:salt|сіль} і готуйте.",
       "cuePl": "sos jest lekko gęsty",
       "cueUk": "соус злегка загустів"
     },
@@ -123,6 +135,10 @@
       "uses": [
         {
           "key": "gnocchi"
+        },
+        {
+          "key": "salt",
+          "part": 0.7
         }
       ],
       "timer": {
@@ -130,8 +146,8 @@
         "labelPl": "Gnocchi",
         "labelUk": "Ньокі"
       },
-      "textPl": "W międzyczasie wrzuć {i:gnocchi|gnocchi} na osolony wrzątek i wyjmij łyżką cedzakową od razu po wypłynięciu.",
-      "textUk": "Паралельно опустіть {i:gnocchi|ньокі} в киплячу підсолену воду й дістаньте шумівкою одразу після спливання.",
+      "textPl": "W międzyczasie wrzuć {i:gnocchi|gnocchi} do wrzątku z {i:salt|solą} i wyjmij łyżką cedzakową od razu po wypłynięciu.",
+      "textUk": "Паралельно опустіть {i:gnocchi|ньокі} в окріп із {i:salt|сіллю} й дістаньте шумівкою одразу після спливання.",
       "cuePl": "gnocchi wypłynęły na powierzchnię",
       "cueUk": "ньокі спливли на поверхню"
     },

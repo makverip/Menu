@@ -10,7 +10,7 @@
     "dinner"
   ],
   "cuisineId": "polish",
-  "timeMinutes": 35,
+  "timeMinutes": 45,
   "activeMinutes": 30,
   "difficulty": 2,
   "baseServings": 3,
@@ -62,7 +62,7 @@
       "ingredientId": "oil",
       "namePl": "Olej",
       "nameUk": "Олія",
-      "quantity": 30,
+      "quantity": 90,
       "unitCode": "ml"
     },
     {
@@ -125,9 +125,6 @@
       "tools": [
         "cutting_board"
       ],
-      "after": [
-        "s2"
-      ],
       "uses": [
         {
           "key": "chicken_fillet"
@@ -150,9 +147,6 @@
       "tools": [
         "bowl"
       ],
-      "after": [
-        "s2"
-      ],
       "uses": [
         {
           "key": "eggs"
@@ -162,7 +156,7 @@
         }
       ],
       "textPl": "Obtocz kotlety w {i:eggs|jajku} i {i:breadcrumbs|bułce tartej}.",
-      "textUk": "Обмокніть відбивні в {i:eggs|яйці} та {i:breadcrumbs|сухарях}."
+      "textUk": "Вмочіть відбивні в {i:eggs|яйце} й обваляйте в {i:breadcrumbs|сухарях}."
     },
     {
       "id": "s5",

@@ -14,7 +14,7 @@
     "grill",
     "grill_season"
   ],
-  "timeMinutes": 20,
+  "timeMinutes": 35,
   "activeMinutes": 10,
   "difficulty": 1,
   "baseServings": 4,
@@ -152,8 +152,8 @@
       },
       "cuePl": "warzywa są miękkie z ciemnymi paskami z grilla",
       "cueUk": "овочі м'які з темними смужками від гриля",
-      "textPl": "Rozgrzej patelnię grillową lub grill i piecz warzywa z obu stron, aż się zrumienią.",
-      "textUk": "Розігрійте сковороду-гриль або гриль і смажте овочі з обох боків до рум'яності."
+      "textPl": "Rozgrzej patelnię grillową lub grill i piecz warzywa partiami z obu stron, aż się zrumienią.",
+      "textUk": "Розігрійте сковороду-гриль або гриль і смажте овочі порціями з обох боків до рум'яності."
     },
     {
       "id": "s4",

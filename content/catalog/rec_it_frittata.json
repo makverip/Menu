@@ -61,6 +61,14 @@
       "nameUk": "Масло вершкове",
       "quantity": 15,
       "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -81,10 +89,13 @@
         {
           "key": "hard_cheese",
           "part": 0.5
+        },
+        {
+          "key": "salt"
         }
       ],
-      "textPl": "Roztrzep {i:eggs|jajka} z {i:milk|mlekiem}, szczyptą soli i połową startego {i:hard_cheese|sera}.",
-      "textUk": "Збийте {i:eggs|яйця} з {i:milk|молоком}, дрібкою солі та половиною натертого {i:hard_cheese|сиру}."
+      "textPl": "Roztrzep {i:eggs|jajka} z {i:milk|mlekiem}, szczyptą {i:salt|soli} i połową startego {i:hard_cheese|sera}.",
+      "textUk": "Збийте {i:eggs|яйця} з {i:milk|молоком}, дрібкою {i:salt|солі} та половиною натертого {i:hard_cheese|сиру}."
     },
     {
       "id": "s2",
@@ -107,9 +118,9 @@
         "labelUk": "Шпинат"
       },
       "textPl": "Rozpuść {i:butter|masło} na patelni, dodaj {i:spinach|liście szpinaku} i podduś.",
-      "textUk": "Розтопіть {i:butter|вершкове масло} на сковороді, додайте {i:spinach|шпинат} і припустіть.",
+      "textUk": "Розтопіть {i:butter|вершкове масло} на сковороді, додайте {i:spinach|шпинат} і злегка потушкуйте.",
       "cuePl": "szpinak zwiądł",
-      "cueUk": "шпинат змарнів"
+      "cueUk": "шпинат зів'яв"
     },
     {
       "id": "s3",

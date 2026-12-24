@@ -75,6 +75,14 @@
       "nameUk": "Олія",
       "quantity": 15,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -130,10 +138,13 @@
         },
         {
           "key": "pasta"
+        },
+        {
+          "key": "salt"
         }
       ],
-      "textPl": "Wlej {i:tomato_passata|passatę pomidorową} oraz {q:350 ml} gorącej wody, wsyp suchy {i:pasta|makaron}, posól i dokładnie wymieszaj.",
-      "textUk": "Влийте {i:tomato_passata|томатну пасату} й {q:350 ml} гарячої води, всипте суху {i:pasta|пасту}, підсоліть і перемішайте."
+      "textPl": "Wlej {i:tomato_passata|passatę pomidorową} oraz {q:350 ml} gorącej wody, wsyp suchy {i:pasta|makaron}, dodaj {i:salt|sól} i dokładnie wymieszaj.",
+      "textUk": "Влийте {i:tomato_passata|томатну пасату} й {q:350 ml} гарячої води, всипте суху {i:pasta|пасту}, додайте {i:salt|сіль} і перемішайте."
     },
     {
       "id": "s4",

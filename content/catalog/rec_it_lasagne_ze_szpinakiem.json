@@ -148,8 +148,8 @@
         "labelPl": "Szpinak",
         "labelUk": "Шпинат"
       },
-      "textPl": "Na części {i:butter|masła} zeszklij {i:onion|cebulę} i {i:garlic|czosnek}, dodaj {i:frozen_spinach|szpinak} i odparuj. Zdejmij z ognia, wmieszaj {i:ricotta_cheese|ricottę}, {i:salt|sól} i {i:black_pepper|pieprz}.",
-      "textUk": "На частині {i:butter|масла} спасеруйте {i:onion|цибулю} та {i:garlic|часник}, додайте {i:frozen_spinach|шпинат} і випарте вологу. Зніміть з вогню, вмішайте {i:ricotta_cheese|рікоту}, {i:salt|сіль} і {i:black_pepper|перець}."
+      "textPl": "Posiekaj cebulę i czosnek. Na części {i:butter|masła} zeszklij {i:onion|cebulę} i {i:garlic|czosnek}, dodaj {i:frozen_spinach|szpinak} i odparuj. Zdejmij z ognia, wmieszaj {i:ricotta_cheese|ricottę}, {i:salt|sól} i {i:black_pepper|pieprz}.",
+      "textUk": "Посічіть цибулю й часник. На частині {i:butter|масла} спасеруйте {i:onion|цибулю} та {i:garlic|часник}, додайте {i:frozen_spinach|шпинат} і випарте вологу. Зніміть з вогню, вмішайте {i:ricotta_cheese|рікоту}, {i:salt|сіль} і {i:black_pepper|перець}."
     },
     {
       "id": "s2",
@@ -239,7 +239,7 @@
         "labelUk": "Відпочинок"
       },
       "textPl": "Odstaw przed krojeniem.",
-      "textUk": "Залиште перед нарізанням."
+      "textUk": "Дайте постояти перед нарізанням."
     }
   ]
 }

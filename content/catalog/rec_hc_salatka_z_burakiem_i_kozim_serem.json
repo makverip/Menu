@@ -10,9 +10,7 @@
     "dinner"
   ],
   "cuisineId": "home_classic",
-  "tags": [
-    "oven"
-  ],
+  "tags": [],
   "timeMinutes": 15,
   "activeMinutes": 15,
   "difficulty": 1,

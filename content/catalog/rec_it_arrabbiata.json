@@ -2,7 +2,7 @@
   "id": "rec_it_arrabbiata",
   "schema": 2,
   "titlePl": "Penne all'Arrabbiata w pikantnym sosie pomidorowym",
-  "titleUk": "Пенне Арраббіата в пікантному томатно-часниковому соусі",
+  "titleUk": "Пенне Арраббіата в пікантному томатному соусі",
   "categoryId": "lunch",
   "courseId": "main",
   "mealTimes": [
@@ -48,6 +48,14 @@
       "unitCode": "pcs"
     },
     {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
       "ingredientId": "parmesan",
       "namePl": "Parmezan / Grana Padano",
       "nameUk": "Пармезан",
@@ -82,6 +90,10 @@
       "uses": [
         {
           "key": "pasta"
+        },
+        {
+          "key": "salt",
+          "part": 0.8
         }
       ],
       "timer": {
@@ -90,8 +102,8 @@
         "labelPl": "Penne",
         "labelUk": "Пенне"
       },
-      "textPl": "Wstaw wodę na makaron i ugotuj {i:pasta|penne} w osolonej wodzie minutę krócej niż na opakowaniu.",
-      "textUk": "Поставте варитися {i:pasta|пасту} у підсоленій воді на 1 хвилину менше, ніж зазначено на пакуванні.",
+      "textPl": "Wstaw wodę na makaron i ugotuj {i:pasta|penne} w wodzie z {i:salt|solą} minutę krócej niż na opakowaniu.",
+      "textUk": "Поставте варитися {i:pasta|пасту} у воді з {i:salt|сіллю} на 1 хвилину менше, ніж зазначено на пакуванні.",
       "cuePl": "makaron jest prawie al dente",
       "cueUk": "паста майже al dente"
     },
@@ -136,6 +148,10 @@
       "uses": [
         {
           "key": "canned_tomatoes"
+        },
+        {
+          "key": "salt",
+          "part": 0.2
         }
       ],
       "timer": {
@@ -143,8 +159,8 @@
         "labelPl": "Sos",
         "labelUk": "Соус"
       },
-      "textPl": "Wlej krojone {i:canned_tomatoes|pomidory z puszki}, posól i gotuj na średnim ogniu.",
-      "textUk": "Влийте {i:canned_tomatoes|консервовані томати у власному соку}, підсоліть і уварюйте на середньому вогні.",
+      "textPl": "Wlej krojone {i:canned_tomatoes|pomidory z puszki}, dodaj {i:salt|sól} i gotuj na średnim ogniu.",
+      "textUk": "Влийте {i:canned_tomatoes|консервовані томати у власному соку}, додайте {i:salt|сіль} й уварюйте на середньому вогні.",
       "cuePl": "sos zgęstniał",
       "cueUk": "соус загустів"
     },

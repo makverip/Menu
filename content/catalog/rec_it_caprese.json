@@ -50,6 +50,14 @@
       "unitCode": "ml"
     },
     {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
       "ingredientId": "black_pepper",
       "namePl": "Pieprz czarny",
       "nameUk": "Перець чорний",
@@ -94,10 +102,13 @@
         },
         {
           "key": "black_pepper"
+        },
+        {
+          "key": "salt"
         }
       ],
-      "textPl": "Tuż przed podaniem skrop {i:pesto|sosem pesto} i {i:oil|oliwą}, oprósz świeżo mielonym {i:black_pepper|pieprzem} i szczyptą soli.",
-      "textUk": "Перед подачею полийте {i:pesto|соусом песто} й {i:oil|олією} та приправте свіжомеленим {i:black_pepper|чорним перцем} і дрібкою солі."
+      "textPl": "Tuż przed podaniem skrop {i:pesto|sosem pesto} i {i:oil|oliwą}, oprósz świeżo mielonym {i:black_pepper|pieprzem} i szczyptą {i:salt|soli}.",
+      "textUk": "Перед подачею полийте {i:pesto|соусом песто} й {i:oil|олією} та приправте свіжомеленим {i:black_pepper|чорним перцем} і дрібкою {i:salt|солі}."
     }
   ]
 }

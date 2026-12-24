@@ -92,8 +92,8 @@
       },
       "cuePl": "makaron jest miękki",
       "cueUk": "макарони м'які",
-      "textPl": "W lekko osolonej {i:salt|solą} wrzącej wodzie ({q:1500 ml}) ugotuj {i:pasta|makaron} do miękkości i odcedź.",
-      "textUk": "У злегка підсоленому {i:salt|сіллю} окропі ({q:1500 ml}) зваріть {i:pasta|макарони} до м'якості і злийте воду."
+      "textPl": "We wrzącej wodzie z niewielką ilością {i:salt|soli} ({q:1500 ml}) ugotuj {i:pasta|makaron} do miękkości i odcedź.",
+      "textUk": "В окропі з невеликою кількістю {i:salt|солі} ({q:1500 ml}) зваріть {i:pasta|макарони} до м'якості і злийте воду."
     },
     {
       "id": "s2",
