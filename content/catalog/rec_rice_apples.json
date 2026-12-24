@@ -1,8 +1,8 @@
 {
   "id": "rec_rice_apples",
   "schema": 2,
-  "titlePl": "Ryż zapiekany z jabłkami i śmietaną",
-  "titleUk": "Солодкий рис із яблуками та сметаною",
+  "titlePl": "Ryż na mleku z jabłkami",
+  "titleUk": "Солодкий рис на молоці з яблуками",
   "categoryId": "snack",
   "courseId": "dessert",
   "mealTimes": [
@@ -14,7 +14,7 @@
     "kids",
     "budget"
   ],
-  "timeMinutes": 25,
+  "timeMinutes": 35,
   "activeMinutes": 20,
   "difficulty": 1,
   "baseServings": 3,
@@ -31,7 +31,7 @@
       "ingredientId": "milk",
       "namePl": "Mleko",
       "nameUk": "Молоко",
-      "quantity": 400,
+      "quantity": 800,
       "unitCode": "ml"
     },
     {
@@ -80,8 +80,8 @@
         }
       ],
       "timer": {
-        "minSec": 900,
-        "maxSec": 1200,
+        "minSec": 1200,
+        "maxSec": 1500,
         "labelPl": "Ryż na mleku",
         "labelUk": "Рис на молоці"
       },

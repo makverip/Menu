@@ -13,7 +13,7 @@
   "tags": [
     "kids"
   ],
-  "timeMinutes": 25,
+  "timeMinutes": 35,
   "activeMinutes": 25,
   "difficulty": 2,
   "baseServings": 3,
@@ -44,7 +44,7 @@
       "ingredientId": "milk",
       "namePl": "Mleko",
       "nameUk": "Молоко",
-      "quantity": 150,
+      "quantity": 250,
       "unitCode": "ml"
     },
     {
@@ -112,8 +112,14 @@
       "tools": [
         "bowl"
       ],
-      "textPl": "Wlej ciepłe mleko do suchych składników i zagnieć miękkie, lepkie ciasto.",
-      "textUk": "Влийте тепле молоко до сухих інгредієнтів і замісіть м'яке, липке тісто."
+      "textPl": "Wlej ciepłe mleko do suchych składników , zagnieć miękkie, lepkie ciasto i odstaw, żeby kasza napęczniała.",
+      "textUk": "Влийте тепле молоко до сухих інгредієнтів , замісіть м'яке, липке тісто й залиште, щоб крупа набубнявіла.",
+      "timer": {
+        "minSec": 300,
+        "maxSec": 600,
+        "labelPl": "Ciasto",
+        "labelUk": "Тісто"
+      }
     },
     {
       "id": "s4",

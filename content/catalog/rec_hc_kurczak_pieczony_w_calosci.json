@@ -115,8 +115,8 @@
           "key": "whole_chicken"
         }
       ],
-      "textPl": "Wyjmij z jamy {i:whole_chicken|kurczaka} podroby, opłucz go i dokładnie osusz ręcznikiem papierowym.",
-      "textUk": "Вийміть із порожнини {i:whole_chicken|курки} потрухи, промийте її й ретельно обсушіть паперовим рушником."
+      "textPl": "Wyjmij z jamy {i:whole_chicken|kurczaka} podroby i dokładnie osusz go ręcznikiem papierowym, nie myjąc.",
+      "textUk": "Вийміть із порожнини {i:whole_chicken|курки} потрухи й ретельно обсушіть її паперовим рушником, не промиваючи."
     },
     {
       "id": "s2",

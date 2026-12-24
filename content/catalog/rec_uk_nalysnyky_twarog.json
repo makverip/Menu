@@ -13,7 +13,7 @@
   "tags": [
     "kids"
   ],
-  "timeMinutes": 35,
+  "timeMinutes": 45,
   "activeMinutes": 30,
   "difficulty": 2,
   "baseServings": 3,
@@ -160,14 +160,15 @@
         }
       ],
       "timer": {
-        "minSec": 360,
+        "minSec": 720,
+        "maxSec": 900,
         "labelPl": "Naleśniki",
         "labelUk": "Налисники"
       },
-      "textPl": "Podsmaż naleśniki na roztopionym {i:butter|maśle} na małym ogniu pod przykryciem.",
-      "textUk": "Протушкуйте налисники на розтопленому {i:butter|вершковому маслі} під кришкою на слабкому вогні.",
-      "cuePl": "naleśniki są ciepłe i lekko zarumienione",
-      "cueUk": "налисники гарячі й злегка підрум'янені"
+      "textPl": "Podsmaż naleśniki na roztopionym {i:butter|maśle} na małym ogniu pod przykryciem, raz je obracając.",
+      "textUk": "Протушкуйте налисники на розтопленому {i:butter|вершковому маслі} під кришкою на слабкому вогні, один раз перевернувши.",
+      "cuePl": "nadzienie jest ścięte i gorące w środku",
+      "cueUk": "начинка схопилася й гаряча всередині"
     },
     {
       "id": "s6",

@@ -13,7 +13,7 @@
   "tags": [
     "budget"
   ],
-  "timeMinutes": 35,
+  "timeMinutes": 55,
   "activeMinutes": 25,
   "difficulty": 2,
   "yieldMode": "pieces",
@@ -106,7 +106,7 @@
       "id": "s3",
       "action": "roll",
       "after": [
-        "s1"
+        "s2"
       ],
       "textPl": "Podziel ciasto na 4 części i każdą rozwałkuj cienko na okrągły placek.",
       "textUk": "Поділіть тісто на 4 частини й кожну тонко розкачайте в круглий корж."

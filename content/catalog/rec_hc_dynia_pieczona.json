@@ -104,8 +104,8 @@
           "key": "black_pepper"
         }
       ],
-      "textPl": "Usuń pestki z {i:pumpkin|dyni}, pokrój ją w grubą kostkę i wymieszaj w misce z {i:oil|olejem}, przeciśniętym {i:garlic|czosnkiem}, {i:herbes_de_provence|ziołami prowansalskimi}, {i:salt|solą} i {i:black_pepper|pieprzem}. Rozłóż na blasze wyłożonej papierem do pieczenia.",
-      "textUk": "Видаліть насіння з {i:pumpkin|гарбуза}, наріжте його крупними кубиками й змішайте в мисці з {i:oil|олією}, видавленим {i:garlic|часником}, {i:herbes_de_provence|прованськими травами}, {i:salt|сіллю} та {i:black_pepper|перцем}. Викладіть на деко, застелене пергаментом."
+      "textPl": "Usuń pestki z {i:pumpkin|dyni}, obierz ją (dynię hokkaido można zostawić ze skórką), pokrój w grubą kostkę i wymieszaj w misce z {i:oil|olejem}, przeciśniętym {i:garlic|czosnkiem}, {i:herbes_de_provence|ziołami prowansalskimi}, {i:salt|solą} i {i:black_pepper|pieprzem}. Rozłóż na blasze wyłożonej papierem do pieczenia.",
+      "textUk": "Видаліть насіння з {i:pumpkin|гарбуза}, очистьте від шкірки (гарбуз хокайдо можна не чистити), наріжте крупними кубиками й змішайте в мисці з {i:oil|олією}, видавленим {i:garlic|часником}, {i:herbes_de_provence|прованськими травами}, {i:salt|сіллю} та {i:black_pepper|перцем}. Викладіть на деко, застелене пергаментом."
     },
     {
       "id": "s2",

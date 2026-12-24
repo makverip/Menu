@@ -130,4 +130,12 @@ class CookingScalerTest {
     val custom = RecipeIngredient(null, "Coś", "Щось", 1.0, "pcs")
     assertEquals("#3", CookingScaler.ingredientKey(custom, 3))
   }
+
+  @Test
+  fun `a few tea bags of a packet are not rounded up to half a packet`() {
+    val tea = RecipeIngredient("tea", "Herbata", "Чай", 0.06, "pack")
+    assertEquals(0.06, CookingScaler.scale(tea, 1.0).qty, 1e-9)
+    assertEquals(0.12, CookingScaler.scale(tea, 2.0).qty, 1e-9)
+    assertEquals(0.5, CookingScaler.round(0.4, UnitCode.PACK, egg = false).qty, 1e-9)
+  }
 }

@@ -111,8 +111,8 @@
           "key": "cocoa"
         }
       ],
-      "textPl": "Podawaj od razu w kubeczkach lub pucharkach; dla wersji czekoladowej przesiej do masy {i:cocoa|kakao} i krótko wymieszaj.",
-      "textUk": "Подавайте одразу в чашках або креманках; для шоколадного варіанта просійте в масу {i:cocoa|какао} й коротко перемішайте."
+      "textPl": "Podawaj od razu w kubeczkach lub pucharkach; dla wersji czekoladowej przesiej do masy {i:cocoa|kakao} i krótko wymieszaj. To deser z surowych żółtek: nie podawaj go małym dzieciom, kobietom w ciąży, osobom starszym i chorym.",
+      "textUk": "Подавайте одразу в чашках або креманках; для шоколадного варіанта просійте в масу {i:cocoa|какао} й коротко перемішайте. Це десерт із сирих жовтків: не давайте його малим дітям, вагітним, літнім і хворим людям."
     }
   ]
 }

@@ -13,7 +13,7 @@
     "make_ahead",
     "budget"
   ],
-  "timeMinutes": 50,
+  "timeMinutes": 70,
   "activeMinutes": 30,
   "difficulty": 2,
   "baseServings": 4,
@@ -178,12 +178,15 @@
         }
       ],
       "timer": {
-        "minSec": 720,
+        "minSec": 1500,
         "labelPl": "Kapuśniak",
-        "labelUk": "Капусняк"
+        "labelUk": "Капусняк",
+        "maxSec": 1800
       },
       "textPl": "Do garnka włóż odciśniętą i pokrojoną {i:sauerkraut|kapustę kiszoną} oraz podsmażone warzywa i gotuj razem.",
-      "textUk": "Покладіть у каструлю відтиснуту й нарізану {i:sauerkraut|квашену капусту} та засмажку й варіть разом."
+      "textUk": "Покладіть у каструлю відтиснуту й нарізану {i:sauerkraut|квашену капусту} та засмажку й варіть разом.",
+      "cuePl": "kapusta jest miękka",
+      "cueUk": "капуста м'яка"
     },
     {
       "id": "s6",
