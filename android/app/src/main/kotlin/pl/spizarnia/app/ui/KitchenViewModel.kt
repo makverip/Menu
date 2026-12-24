@@ -101,6 +101,7 @@ private const val PROMO_REFRESH_INTERVAL_MS = 3L * 60 * 60 * 1000
 private const val KEY_SWITCHES_MARK = "promo_switches_mark"
 /** How often an app left open asks whether a chain was switched off; opening it always asks. */
 private const val SWITCHES_CHECK_INTERVAL_MS = 10L * 60 * 1000
+private const val KEY_SHARES_BARCODE_NAMES = "shares_barcode_names"
 private const val KEY_MULTI_STORE_SPLIT = "multi_store_split_enabled"
 private const val KEY_SPLIT_ALLOWED_STORES = "split_allowed_stores"
 private const val KEY_STORES_WITHOUT_CARD = "stores_without_loyalty_card"
@@ -290,6 +291,8 @@ data class KitchenUiState(
   val isSyncingFamily: Boolean = false,
   /** This phone's changes have not been reaching the family for a while. */
   val isFamilyOutOfSync: Boolean = false,
+  /** The user agreed that names typed for unknown barcodes are sent, to be shown to others. */
+  val sharesBarcodeNames: Boolean = false,
   /** Custom recipes offered for everyone, by recipe id. */
   val recipeSubmissions: Map<String, RecipeSubmission> = emptyMap(),
   val isSubmittingRecipe: Boolean = false
@@ -482,6 +485,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         val remindersPush = db.getSetting(SpizarniaDatabase.KEY_REMINDERS_PUSH, "false") == "true"
         val remindersHour = db.getSetting(SpizarniaDatabase.KEY_REMINDERS_HOUR, "")
           .toIntOrNull()?.coerceIn(0, 23) ?: DEFAULT_REMINDER_HOUR
+        val sharesBarcodeNames = db.getSetting(KEY_SHARES_BARCODE_NAMES, "false") == "true"
         val householdSize = db.getSetting(SpizarniaDatabase.KEY_HOUSEHOLD_SIZE, "")
           .toIntOrNull()?.coerceIn(1, 5) ?: PantryCheckup.BASELINE_HOUSEHOLD
         // Family codes are issued by the server. Older builds generated short codes
@@ -569,6 +573,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
             remindersInApp = remindersInApp,
             remindersPush = remindersPush,
             remindersHour = remindersHour,
+            sharesBarcodeNames = sharesBarcodeNames,
             householdSize = householdSize,
             familyCode = famCode,
             recipeSubmissions = submissions
@@ -1457,8 +1462,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
           unitCode = unit.id,
           aisleId = aisleId
         )
-        // Product unknown to Open Food Facts: share the name so other households get it automatically
-        if (existingProd == null || !existingProd.fromOpenFoodFacts) {
+        // Product unknown to Open Food Facts: other households get the name too, if the user agreed.
+        if (snap.sharesBarcodeNames && (existingProd == null || !existingProd.fromOpenFoodFacts)) {
           offRepo.contributeToCommunity(
             ean = ean,
             name = cleanName,
@@ -1647,7 +1652,14 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         openCheckup()
       }
       is LaunchRequest.Receipts -> {
-        openScanner(ScannerMode.RECEIPT)
+        if (_uiState.value.parsedReceipt == null) {
+          openScanner(ScannerMode.RECEIPT)
+        } else {
+          // A receipt is being checked: what was corrected in it stays, and the new file joins it.
+          _uiState.update {
+            it.copy(activeScannerMode = ScannerMode.RECEIPT, isAddingToReceipt = true, barcodeAppendsToReceipt = false)
+          }
+        }
         processReceiptFiles(request.files)
       }
     }
@@ -2387,6 +2399,10 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     ) { it.copy(remindersHour = clean) }
     if (on) PantryReminderScheduler.apply(getApplication(), true, clean, replace = true)
   }
+
+  fun setSharesBarcodeNames(isOn: Boolean) = updateState(
+    persistBlock = { db.setSetting(KEY_SHARES_BARCODE_NAMES, isOn.toString()) }
+  ) { it.copy(sharesBarcodeNames = isOn) }
 
   fun setHouseholdSize(size: Int) {
     val clean = size.coerceIn(1, 5)

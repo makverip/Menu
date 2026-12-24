@@ -37,11 +37,14 @@ class ReceiptShareActivity : Activity() {
   private fun sharedFiles(intent: Intent): List<Uri> {
     val one = IntentCompat.getParcelableExtra(intent, Intent.EXTRA_STREAM, Uri::class.java).takeIf { intent.action == Intent.ACTION_SEND }
     val several = if (intent.action == Intent.ACTION_SEND_MULTIPLE) IntentCompat.getParcelableArrayListExtra(intent, Intent.EXTRA_STREAM, Uri::class.java) else null
-    // A "file://" address could point at this app's own files, which the sender has no right to.
-    return (listOfNotNull(one) + several.orEmpty()).filter { it.scheme == "content" && it.authority?.startsWith(packageName) != true }
+    return (listOfNotNull(one) + several.orEmpty()).filter { isFromAnotherApp(it, packageName) }
   }
 
   companion object {
     const val EXTRA_RECEIPTS = "pl.spizarnia.app.receipts"
+
+    /** A "file://" address could point at this app's own files, which the sender has no right to. */
+    fun isFromAnotherApp(file: Uri, packageName: String): Boolean =
+      file.scheme == "content" && file.authority?.startsWith(packageName) != true
   }
 }

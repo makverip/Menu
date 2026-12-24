@@ -99,7 +99,7 @@ class CloudSyncClient {
       try {
         val code = conn.responseCode
         if (code !in 200..299) error("HTTP $code")
-        val body = conn.inputStream.bufferedReader().use { it.readText() }
+        val body = conn.inputStream.readTextAtMost()
         json.decodeFromString(CloudPromosResponse.serializer(), body).promos
       } finally {
         conn.disconnect()
@@ -123,7 +123,7 @@ class CloudSyncClient {
           conn.outputStream.use { it.write(reqBody.toByteArray(Charsets.UTF_8)) }
           val status = conn.responseCode
           if (status !in 200..299) throw FamilySyncHttpException(status)
-          val body = conn.inputStream.bufferedReader().use { it.readText() }
+          val body = conn.inputStream.readTextAtMost()
           val created = json.decodeFromString(CloudFamilyCreateResponse.serializer(), body)
           val code = FamilyCode.normalize(created.code) ?: error("Server returned an invalid family code")
           CreatedFamily(code, created.rev)
@@ -150,7 +150,7 @@ class CloudSyncClient {
       try {
         val status = conn.responseCode
         if (status !in 200..299) throw failure(status, conn)
-        val body = json.parseToJsonElement(conn.inputStream.bufferedReader().use { it.readText() }).jsonObject
+        val body = json.parseToJsonElement(conn.inputStream.readTextAtMost()).jsonObject
         val stateUnchanged = body["stateUnchanged"]?.jsonPrimitive?.booleanOrNull == true
         val recipesUnchanged = body["recipesUnchanged"]?.jsonPrimitive?.booleanOrNull == true
         FamilyRemote(
@@ -189,7 +189,7 @@ class CloudSyncClient {
   private fun failure(status: Int, conn: HttpURLConnection): Exception {
     if (status != 404) return FamilySyncHttpException(status)
     val isAnswer = runCatching {
-      val body = json.parseToJsonElement(conn.errorStream.bufferedReader().use { it.readText() }).jsonObject
+      val body = json.parseToJsonElement(conn.errorStream.readTextAtMost()).jsonObject
       body["found"]?.jsonPrimitive?.booleanOrNull == false || body["error"]?.jsonPrimitive?.content == "Family not found"
     }.getOrDefault(false)
     return if (isAnswer) FamilyNotFoundException() else FamilySyncHttpException(status)
@@ -250,13 +250,13 @@ class CloudSyncClient {
         conn.outputStream.use { it.write(reqBody.toByteArray(Charsets.UTF_8)) }
         val status = conn.responseCode
         if (status == 409) {
-          val body = json.parseToJsonElement(conn.errorStream.bufferedReader().use { it.readText() }).jsonObject
+          val body = json.parseToJsonElement(conn.errorStream.readTextAtMost()).jsonObject
           return@runCatching FamilyPutOutcome.Conflict(
             FamilyCopy(body.long("rev") ?: 0L, decodeCurrent(body["state"]), body.long("now"))
           )
         }
         if (status !in 200..299) throw failure(status, conn)
-        val body = json.parseToJsonElement(conn.inputStream.bufferedReader().use { it.readText() }).jsonObject
+        val body = json.parseToJsonElement(conn.inputStream.readTextAtMost()).jsonObject
         FamilyPutOutcome.Saved(body.long("rev") ?: 0L)
       } finally {
         conn.disconnect()

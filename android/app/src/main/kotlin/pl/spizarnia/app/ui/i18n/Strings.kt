@@ -324,6 +324,8 @@ interface AppStrings {
   val barcodeLookupBtn: String
   val barcodeFoundLabel: String
   val barcodeUnknownLabel: String
+  val shareBarcodeNameLabel: String
+  val shareBarcodeNameHint: String
   val labelHelpTitle: String
   val labelHelpHint: String
   val labelFrontBtn: String
@@ -838,8 +840,10 @@ object UkStrings : AppStrings {
   override val barcodeLookupBtn = "Знайти"
   override val barcodeFoundLabel = "Знайдено"
   override val barcodeUnknownLabel = "Цього коду ще немає. Введіть назву — додаток її запам'ятає."
+  override val shareBarcodeNameLabel = "Поділитися назвою з іншими"
+  override val shareBarcodeNameHint = "Штрихкод, назва, кількість і текст етикетки підуть на сервер без вашого імені. Інші побачать їх після перевірки."
   override val labelHelpTitle = "Допоможіть наступним"
-  override val labelHelpHint = "Сфотографуйте етикетку: текст розпізнається на телефоні, самі фото нікуди не надсилаються. Він з'явиться в усіх, коли кілька людей прочитають його однаково."
+  override val labelHelpHint = "Сфотографуйте етикетку: текст розпізнається на телефоні, самі фото нікуди не надсилаються. Він з'явиться в усіх, коли кілька людей прочитають його однаково і його перевірить модератор."
   override val labelFrontBtn = "Лицьова сторона"
   override val labelIngredientsBtn = "Склад"
   override val labelNutritionBtn = "Харчова цінність"
@@ -1439,8 +1443,10 @@ object PlStrings : AppStrings {
   override val barcodeLookupBtn = "Szukaj"
   override val barcodeFoundLabel = "Znaleziono"
   override val barcodeUnknownLabel = "Tego kodu jeszcze nie ma. Wpisz nazwę, a aplikacja ją zapamięta."
+  override val shareBarcodeNameLabel = "Udostępnij nazwę innym"
+  override val shareBarcodeNameHint = "Kod, nazwa, ilość i tekst z etykiety trafią na serwer bez Twojego imienia. Inni zobaczą je po sprawdzeniu."
   override val labelHelpTitle = "Pomóż kolejnym osobom"
-  override val labelHelpHint = "Zrób zdjęcie etykiety: tekst jest rozpoznawany na telefonie, same zdjęcia nigdzie nie są wysyłane. Pojawi się u wszystkich, gdy kilka osób odczyta go tak samo."
+  override val labelHelpHint = "Zrób zdjęcie etykiety: tekst jest rozpoznawany na telefonie, same zdjęcia nigdzie nie są wysyłane. Pojawi się u wszystkich, gdy kilka osób odczyta go tak samo i sprawdzi go moderator."
   override val labelFrontBtn = "Przód opakowania"
   override val labelIngredientsBtn = "Skład"
   override val labelNutritionBtn = "Wartość odżywcza"
