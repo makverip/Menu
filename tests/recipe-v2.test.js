@@ -308,3 +308,16 @@ test('legacy text: odd durations read as minutes and seconds, no double brackets
   const plain = { ...step, textPl: 'Smaż.', textUk: 'Смажте.', uses: [], timer: { minSec: 90, maxSec: 120 } };
   assert.equal(legacyStepText(plain, recipe, 'pl'), 'Smaż (1 min 30 s – 2 min).');
 });
+
+test('tags that the steps contradict are reported', () => {
+  const warningsFor = (tags, step) => {
+    const warnings = [];
+    validateRecipeV2Full({ ...structuredClone(fixture.cases[0].recipe), tags, steps: [step] }, 'r', [], warnings, vocab);
+    return warnings.filter((w) => w.startsWith('r.tags:'));
+  };
+  const step = (action, extra) => ({ id: 's1', action, textPl: 'Przygotuj danie.', textUk: 'Приготуйте страву.', ...extra });
+  assert.equal(warningsFor(['no_cook'], step('boil')).length, 1);
+  assert.equal(warningsFor(['no_cook'], step('toast')).length, 0);
+  assert.equal(warningsFor(['air_fryer'], step('bake', { tools: ['oven'] })).length, 1);
+  assert.equal(warningsFor(['air_fryer'], step('bake', { tools: ['air_fryer'] })).length, 0);
+});
