@@ -8,7 +8,7 @@
     "dev": "npx serve public",
     "build": "echo 'Build completed'",
     "start": "npx serve public",
-    "test": "node --experimental-test-module-mocks --test tests/engine.test.js tests/chain-feed.test.js tests/chain-promos.test.js tests/product-catalog.test.js tests/products.test.js tests/content.test.js tests/family.test.js tests/catalog.test.js tests/catalog-audit.test.js tests/dish-research.test.js tests/recipe-v2.test.js tests/recipe-photos.test.js test/promo-mechanics.test.mjs test/auchan-pdf-parser.test.mjs test/chains-auchan.test.mjs test/chains-biedronka.test.mjs test/chains-dino.test.mjs test/chains-lidl.test.mjs"
+    "test": "node --experimental-test-module-mocks --test tests/engine.test.js tests/chain-feed.test.js tests/chain-promos.test.js tests/product-catalog.test.js tests/products.test.js tests/content.test.js tests/family.test.js tests/catalog.test.js tests/catalog-audit.test.js tests/dish-research.test.js tests/recipe-v2.test.js tests/recipe-photos.test.js test/promo-mechanics.test.mjs test/auchan-pdf-parser.test.mjs test/chains-auchan.test.mjs test/chains-dino.test.mjs test/chains-lidl.test.mjs"
   },
   "keywords": [
     "menu",

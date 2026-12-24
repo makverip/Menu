@@ -1,10 +1,10 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { listBiedronkaLeaflets, parseLeafletLinks, parseLeafletPages, parseLeafletUuid } from '../lib/chains/biedronka.js';
+import { listBiedronkaLeaflets, parseLeafletLinks, parseLeafletPages, parseLeafletUuid } from '../../lib/chains/biedronka.js';
 import {
   checkNumbers, dealFromDigits, finishName, kindsOf, packFromUnitPrice, parseCondition, parseOldPrice, parsePageDates, parsePercent,
   parseUnitPrice, prettyName, priceUnder, readBlock, tidyLine,
-} from '../tools/promos/biedronka-page.mjs';
+} from './biedronka-page.mjs';
 
 const UUID = '01234567-89ab-cdef-0123-456789abcdef';
 

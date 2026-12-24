@@ -28,8 +28,16 @@ jobs:
         with:
           node-version: 22
           cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            tools/promos/package-lock.json
       - run: npm ci
       - run: npm test
+      # The leaflet reader has packages of its own (pictures, OCR), so its tests run apart.
+      - run: npm ci --prefix tools/promos --no-audit --no-fund
+        env:
+          ONNXRUNTIME_NODE_INSTALL: skip
+      - run: npm test --prefix tools/promos
 
   android:
     name: Android unit tests, lint, debug build
