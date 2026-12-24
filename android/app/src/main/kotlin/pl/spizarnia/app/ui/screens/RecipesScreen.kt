@@ -704,7 +704,7 @@ fun RecipeDetailScreen(
           )
           CircleIconButton(
             icon = if (recipe.isFavorite) SpizarniaIcons.HeartFilled else SpizarniaIcons.HeartOutline,
-            contentDescription = str.favoriteDishesRow,
+            contentDescription = if (recipe.isFavorite) str.removeFavoriteBtn else str.addFavoriteBtn,
             onClick = { vm.toggleFavorite(recipe.id) },
             backgroundColor = BgPrimary.copy(alpha = 0.90f),
             iconTint = TextPrimary

@@ -336,7 +336,7 @@ data class KitchenUiState(
     get() {
       val tab = activeShoppingStoreTab ?: return shoppingList
       val plan = multiStorePlan ?: return shoppingList.filter { it.assignedStoreId == tab }
-      return plan.reassignedItems.filter { it.isChecked || it.assignedStoreId == tab }
+      return plan.reassignedItems.filter { it.assignedStoreId == tab }
     }
 
   /** The list [activeCatalogTarget] is filling, used by the catalog's `− N +` counters. */
@@ -1619,8 +1619,12 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     )
   }
 
+  /** A family's own recipe may be written for a whole wedding. */
+  private fun maxServingsOf(s: KitchenUiState, recipeId: String?): Int =
+    maxOf(16, s.recipes.firstOrNull { it.id == recipeId }?.baseServings ?: 0)
+
   fun setOpenedRecipeServings(servings: Int) {
-    _uiState.value = _uiState.value.copy(openedRecipeServings = servings.coerceIn(1, 16))
+    _uiState.update { s -> s.copy(openedRecipeServings = servings.coerceIn(1, maxServingsOf(s, s.openedRecipeId))) }
   }
 
   // ------------------------------------------------------------------ cooking mode
@@ -1774,7 +1778,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   /** ⚙ in the mode: rescales every chip and `{q:}` amount; timers keep running untouched. */
   fun setCookingServings(servings: Int) {
-    val n = servings.coerceIn(1, 16)
+    val n = _uiState.value.let { s -> servings.coerceIn(1, maxServingsOf(s, s.cookingSession?.recipeId)) }
     mutateCookingSession { s, now -> CookingTimers.withServings(s, n, now) }
     _uiState.update { it.copy(openedRecipeServings = n) }
   }
@@ -2472,7 +2476,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     val now = System.currentTimeMillis()
     // A "finished" answer teaches the app how fast this household uses the product up.
     val learned = if (answer == CheckupAnswer.FINISHED) {
-      UsageStats.observationFor(checkup, now, snap.householdSize, catalogById)
+      UsageStats.observationFor(checkup, now, snap.householdSize, catalogById, snap.usageLog)
     } else null
     updateState(
       syncCloud = true,
@@ -2707,6 +2711,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       overrides = overrides,
       dishNeeds = snap.dishNeeds
     )
+    val nextPantry = PantryCheckup.afterUse(
+      snap.pantry, tx.nextPantry, System.currentTimeMillis(), snap.householdSize, catalogById, snap.usageLog
+    )
     val previousPantry = snap.pantry
     val previousShopping = snap.shoppingList
 
@@ -2724,7 +2731,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         openedRecipeId = null,
         isCookingStepsOpen = false,
         cookingSession = cookingStore.current(),
-        pantry = tx.nextPantry,
+        pantry = nextPantry,
         shoppingList = tx.nextShopping,
         dishNeeds = tx.nextNeeds,
         history = listOf(tx.historyEntry) + s.history.take(29)

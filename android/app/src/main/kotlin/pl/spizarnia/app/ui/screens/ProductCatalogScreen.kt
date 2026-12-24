@@ -75,6 +75,7 @@ fun ProductCatalogScreen(
       .fillMaxSize()
       .background(BgPrimary)
       .statusBarsPadding()
+      .imePadding()
   ) {
     SubScreenHeader(
       title = if (target == CatalogTarget.SHOPPING) str.catalogAddToListTitle else str.catalogAddToPantryTitle,

@@ -518,9 +518,15 @@ object ProductSearchEngine {
   // ---------------------------------------------------------------- natural input
 
   private val trailingQtyRx = Regex(
-    """[\s,]+(\d+(?:[.,]\d+)?)\s*(kg|g|gr|ml|l|szt\.?|sztuk[ai]?|pcs|opak\.?|шт\.?|г|кг|мл|л|уп\.?)?\s*$""",
+    """(?:\s+|(?<!\d),\s*|,\s+)(?:(\d{1,2})\s*[xх×*]\s*)?(\d+(?:[.,]\d+)?)\s*(kg|gr|g|ml|l|szt\.?|sztuk[ai]?|pcs|opak\.?|шт\.?|гр|г|кг|мл|л|уп\.?)?\s*$""",
     RegexOption.IGNORE_CASE
   )
+
+  /** What makes a bare number after it part of the name: "typ 500", "nr 1", "3 w 1". */
+  private val numberInNameRx = Regex("""(?:^|\s)(?:typ|тип|nr|№|номер|\d+\s*[wвz])\.?$""", RegexOption.IGNORE_CASE)
+
+  /** Without a unit only so many pieces are believed; "Mąka 500" is a kind of flour. */
+  private const val MAX_BARE_PIECES = 99.0
 
   /**
    * Splits "Булочки для бургерів 4 шт" into the product name and `(4.0, PCS)`.
@@ -532,9 +538,11 @@ object ProductSearchEngine {
     val m = trailingQtyRx.find(trimmed) ?: return trimmed to null
     val name = trimmed.substring(0, m.range.first).trim()
     if (name.isEmpty()) return trimmed to null
-    val qty = m.groupValues[1].replace(',', '.').toDoubleOrNull()?.takeIf { it > 0.0 }
+    val each = m.groupValues[2].replace(',', '.').toDoubleOrNull()?.takeIf { it > 0.0 }
       ?: return trimmed to null
-    val unitRaw = m.groupValues[2].trim().trimEnd('.')
+    val qty = each * (m.groupValues[1].toIntOrNull()?.coerceAtLeast(1) ?: 1)
+    val unitRaw = m.groupValues[3].trim().trimEnd('.')
+    if (unitRaw.isEmpty() && (qty > MAX_BARE_PIECES || qty % 1.0 != 0.0 || numberInNameRx.containsMatchIn(name))) return trimmed to null
     val unit = if (unitRaw.isEmpty()) UnitCode.PCS else UnitCode.fromAny(unitRaw)
     return name to (qty to unit)
   }

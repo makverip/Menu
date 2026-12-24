@@ -62,6 +62,21 @@ fun ProfileScreen(
 ) {
   val lang = state.language
   val str = stringsFor(lang)
+  var isAskingReset by remember { mutableStateOf(false) }
+  if (isAskingReset) {
+    AppDialog(
+      title = str.resetLearningAsk,
+      text = str.resetLearningAskBody,
+      confirmText = str.resetLearningRow,
+      confirmDanger = true,
+      onConfirm = {
+        isAskingReset = false
+        vm.resetLearning()
+      },
+      dismissText = str.cancelBtn,
+      onDismiss = { isAskingReset = false }
+    )
+  }
   val context = LocalContext.current
   val uriHandler = LocalUriHandler.current
 
@@ -273,7 +288,7 @@ fun ProfileScreen(
               icon = SpizarniaIcons.Refresh,
               title = str.resetLearningRow,
               trailingValue = state.usageLog.size.toString(),
-              onClick = vm::resetLearning
+              onClick = { isAskingReset = true }
             )
           }
         }
@@ -639,9 +654,12 @@ private fun JoinFamilyDialog(
   ) {
     SpizarniaInputField(
       value = code,
-      onValueChange = { code = it.uppercase().take(FamilyCode.MAX_INPUT_LENGTH) },
+      onValueChange = { code = FamilyCode.typed(it) },
       placeholder = "ABCD-EFGH-JKMN",
       modifier = Modifier.fillMaxWidth()
     )
+    if (FamilyCode.isMistyped(code)) {
+      Text(text = str.familyCodeMistyped, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+    }
   }
 }

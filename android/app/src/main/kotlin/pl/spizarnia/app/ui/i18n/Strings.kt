@@ -116,6 +116,12 @@ interface AppStrings {
   val householdRow: String
   val householdHint: String
   val resetLearningRow: String
+  val resetLearningAsk: String
+  val resetLearningAskBody: String
+  val familyCodeMistyped: String
+  val clearFieldBtn: String
+  val addFavoriteBtn: String
+  val removeFavoriteBtn: String
   val pushChannelName: String
   val pushTitle: String
   val pushRow: String
@@ -564,8 +570,8 @@ object UkStrings : AppStrings {
   override val allDishesSection = "Усі рецепти"
   override fun minutesShort(min: Int) = if (min < 120) "$min хв" else durationShort(roundLongMinutes(min))
   override fun servingsShort(count: Int) = when {
-    count == 1 -> "1 порція"
-    count in 2..4 -> "$count порції"
+    count % 10 == 1 && count % 100 != 11 -> "$count порція"
+    count % 10 in 2..4 && count % 100 !in 12..14 -> "$count порції"
     else -> "$count порцій"
   }
   override val emptyPantryTitle = "Комора поки порожня"
@@ -606,7 +612,7 @@ object UkStrings : AppStrings {
   override val nextStepBtn = "Наступний крок"
   override val finishAndDeductBtn = "Готово"
   override val optAddDepletedLabel = "Додати у список продукти, що закінчаться"
-  override val optAddMissingLabel = "Додати бракуючі продукти у список"
+  override val optAddMissingLabel = "Додати у список продукти, яких бракує"
   override val deleteCustomRecipeBtn = "Видалити"
 
   override val pantryTitle = "Комора"
@@ -654,6 +660,12 @@ object UkStrings : AppStrings {
   override val householdRow = "Людей у домі"
   override val householdHint = "Щоб точніше рахувати, на скільки вистачає продуктів"
   override val resetLearningRow = "Скинути навчання"
+  override val resetLearningAsk = "Скинути навчання?"
+  override val resetLearningAskBody = "Додаток забуде, на скільки днів вам вистачає продуктів. Якщо ви в сім'ї — то для всіх у ній."
+  override val familyCodeMistyped = "Перевірте код: 12 знаків, латинські літери й цифри. У коді немає 0, 1, I, L та O."
+  override val clearFieldBtn = "Очистити"
+  override val addFavoriteBtn = "Додати в улюблені"
+  override val removeFavoriteBtn = "Прибрати з улюблених"
   override val pushChannelName = "Нагадування про комору"
   override val pushTitle = "Перевірте комору"
   override val pushRow = "Сповіщення"
@@ -890,7 +902,11 @@ object UkStrings : AppStrings {
   override fun toastCooked(title: String, deducted: Int, toShop: Int) =
     "«$title» готово · списано $deducted прод." + if (toShop > 0) " · у список: $toShop" else ""
   override fun toastMovedToPantry(count: Int) = "Розкладено в комору: $count прод."
-  override fun toastPromosUpdated(count: Int) = "Оновлено $count акцій із газеток"
+  override fun toastPromosUpdated(count: Int) = when {
+    count % 10 == 1 && count % 100 != 11 -> "Оновлено $count акцію із газеток"
+    count % 10 in 2..4 && count % 100 !in 12..14 -> "Оновлено $count акції із газеток"
+    else -> "Оновлено $count акцій із газеток"
+  }
   override val toastSyncSuccess = "Сімейну комору синхронізовано"
   override val toastFamilyCreated = "Код сім'ї створено — поділіться ним з рідними"
   override val toastFamilyNotFound = "Такого коду сім'ї не існує"
@@ -1014,8 +1030,8 @@ object UkStrings : AppStrings {
   override val textStepHint = "Таймери й продукти знайдено в тексті рецепта"
   override val finishTitle = "Смачного!"
   override val finishSubtitle = "Це спишеться з комори. Торкніться, щоб змінити."
-  override val deductNotUsedBtn = "Не використав"
-  override val deductUsedAllBtn = "Використав усе"
+  override val deductNotUsedBtn = "Не використано"
+  override val deductUsedAllBtn = "Використано все"
   override val deductOtherUnits = "Не списано — інші одиниці"
   override val deductMissing = "Немає в коморі"
   override fun deductLeft(qty: String) = "залишиться $qty"
@@ -1087,7 +1103,7 @@ object UkStrings : AppStrings {
     "steam" -> "Готуйте на пару"
     "bake" -> "Запікайте"
     "roast" -> "Запікайте"
-    "grill" -> "Гриль"
+    "grill" -> "Готуйте на грилі"
     "toast" -> "Підсушіть"
     "blend" -> "Збийте блендером"
     "mash" -> "Розімніть"
@@ -1183,7 +1199,7 @@ object PlStrings : AppStrings {
   override fun minutesShort(min: Int) = if (min < 120) "$min min" else durationShort(roundLongMinutes(min))
   override fun servingsShort(count: Int) = when {
     count == 1 -> "1 porcja"
-    count in 2..4 -> "$count porcje"
+    count % 10 in 2..4 && count % 100 !in 12..14 -> "$count porcje"
     else -> "$count porcji"
   }
   override val emptyPantryTitle = "Spiżarnia jest pusta"
@@ -1273,6 +1289,12 @@ object PlStrings : AppStrings {
   override val householdRow = "Osób w domu"
   override val householdHint = "Aby dokładniej liczyć, na jak długo starcza produktów"
   override val resetLearningRow = "Zresetuj naukę"
+  override val resetLearningAsk = "Zresetować naukę?"
+  override val resetLearningAskBody = "Aplikacja zapomni, na ile dni starczają wam produkty. Jeśli jesteś w rodzinie, to dla wszystkich."
+  override val familyCodeMistyped = "Sprawdź kod: 12 znaków, litery bez polskich znaków i cyfry. W kodzie nie ma 0, 1, I, L ani O."
+  override val clearFieldBtn = "Wyczyść"
+  override val addFavoriteBtn = "Dodaj do ulubionych"
+  override val removeFavoriteBtn = "Usuń z ulubionych"
   override val pushChannelName = "Przypomnienia o spiżarni"
   override val pushTitle = "Sprawdź spiżarnię"
   override val pushRow = "Powiadomienia"
@@ -1509,7 +1531,11 @@ object PlStrings : AppStrings {
   override fun toastCooked(title: String, deducted: Int, toShop: Int) =
     "Ugotowano „$title” · odjęto $deducted prod." + if (toShop > 0) " · na listę: $toShop" else ""
   override fun toastMovedToPantry(count: Int) = "Przeniesiono do spiżarni: $count prod."
-  override fun toastPromosUpdated(count: Int) = "Pobrano $count aktualnych promocji"
+  override fun toastPromosUpdated(count: Int) = when {
+    count == 1 -> "Pobrano 1 aktualną promocję"
+    count % 10 in 2..4 && count % 100 !in 12..14 -> "Pobrano $count aktualne promocje"
+    else -> "Pobrano $count aktualnych promocji"
+  }
   override val toastSyncSuccess = "Wspólna spiżarnia zsynchronizowana"
   override val toastFamilyCreated = "Kod rodziny utworzony — udostępnij go bliskim"
   override val toastFamilyNotFound = "Taki kod rodziny nie istnieje"
@@ -1579,7 +1605,7 @@ object PlStrings : AppStrings {
   override val submissionPending = "W weryfikacji"
   override val submissionAccepted = "Przyjęty, wkrótce w aplikacji"
   override val submissionPublished = "Dodany dla wszystkich"
-  override val submissionRejected = "Nie przyjęty"
+  override val submissionRejected = "Nieprzyjęty"
 
   override val cookPrepTitle = "Przygotuj"
   override val cookPrepIngredientsHeader = "Składniki"
@@ -1633,8 +1659,8 @@ object PlStrings : AppStrings {
   override val textStepHint = "Minutniki i składniki znalezione w tekście przepisu"
   override val finishTitle = "Smacznego!"
   override val finishSubtitle = "Tyle zejdzie ze spiżarni. Dotknij, aby zmienić."
-  override val deductNotUsedBtn = "Nie użyłem"
-  override val deductUsedAllBtn = "Zużyłem całość"
+  override val deductNotUsedBtn = "Nieużyte"
+  override val deductUsedAllBtn = "Zużyte w całości"
   override val deductOtherUnits = "Nie odliczono — inne jednostki"
   override val deductMissing = "Brak w spiżarni"
   override fun deductLeft(qty: String) = "zostanie $qty"

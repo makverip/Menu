@@ -46,7 +46,7 @@ enum class UnitCode(
     fun fromAny(raw: String?): UnitCode {
       val clean = raw?.trim()?.lowercase().orEmpty()
       return when (clean) {
-        "g", "г", "гр" -> GRAM
+        "g", "gr", "г", "гр" -> GRAM
         "kg", "кг" -> KILOGRAM
         "ml", "мл" -> MILLILITER
         "l", "л" -> LITER

@@ -39,6 +39,7 @@ import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.promoTerms
 import pl.spizarnia.app.ui.i18n.stringsFor
+import pl.spizarnia.app.ui.shoppingShareText
 import pl.spizarnia.app.ui.theme.*
 
 /**
@@ -303,12 +304,7 @@ fun ShoppingScreen(
             TextLinkButton(
               text = str.shareListBtn,
               onClick = {
-                val shareBody = buildString {
-                  appendLine("Spiżarnia · ${state.selectedStore.name}")
-                  unchecked.forEach { i ->
-                    appendLine("• ${i.displayName(lang)} — ${KitchenEngine.formatQty(i.neededQty, i.unit, lang)}")
-                  }
-                }
+                val shareBody = state.shoppingShareText(unchecked)
                 val intent = Intent(Intent.ACTION_SEND).apply {
                   type = "text/plain"
                   putExtra(Intent.EXTRA_TEXT, shareBody)
@@ -497,7 +493,7 @@ private fun ShoppingRow(
       KitchenEngine.calculatePromoCost(
         packs,
         it,
-        KitchenEngine.referencePackPrice(item.ingredientId, SeedCatalog.ingredients)
+        KitchenEngine.referencePriceForPromoPack(it, SeedCatalog.ingredients)
       ).nudge
     }
   }
@@ -544,7 +540,7 @@ private fun ShoppingRow(
       // The tick zone is the whole left end of the row, not just the little square.
       Box(
         modifier = Modifier
-          .size(width = if (large) 44.dp else 36.dp, height = if (large) 72.dp else 56.dp)
+          .size(width = 48.dp, height = if (large) 72.dp else 56.dp)
           .clickable(role = Role.Checkbox, onClick = onToggleChecked),
         contentAlignment = Alignment.CenterStart
       ) {
@@ -606,8 +602,8 @@ private fun ShoppingRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             modifier = Modifier
-              .padding(top = 4.dp)
-              .height(Dims.Pill)
+              .minimumInteractiveComponentSize()
+              .heightIn(min = Dims.Pill)
               .clip(AppShapes.Pill)
               .background(BgInput)
               .clickable(role = Role.Button) { onNudge(nudge.requiredPacks) }
@@ -964,7 +960,7 @@ fun StoreSelectorBottomSheet(
           }
           Box(
             modifier = Modifier
-              .size(width = 32.dp, height = Dims.ButtonSmall)
+              .size(48.dp)
               .clip(AppShapes.Badge)
               .clickable(role = Role.Button) { openedStoreId = if (opened) null else store.id },
             contentAlignment = Alignment.Center

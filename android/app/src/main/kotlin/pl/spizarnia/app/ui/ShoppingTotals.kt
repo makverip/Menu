@@ -52,8 +52,11 @@ internal fun KitchenUiState.withShoppingTotals(): KitchenUiState {
     sortedStorePromos = markedInList(sortedStorePromos, shoppingList),
     multiStorePlan = plan,
     // A tab for a store that is no longer in the plan would show an empty list forever.
-    activeShoppingStoreTab = activeShoppingStoreTab
-      ?.takeIf { tab -> plan == null || plan.allocations.any { it.store.id == tab } }
+    // One whose last row was just ticked stays until the basket is emptied.
+    activeShoppingStoreTab = activeShoppingStoreTab?.takeIf { tab ->
+      plan == null || plan.allocations.any { it.store.id == tab } ||
+        shoppingList.any { it.isChecked && it.assignedStoreId == tab }
+    }
   )
 }
 

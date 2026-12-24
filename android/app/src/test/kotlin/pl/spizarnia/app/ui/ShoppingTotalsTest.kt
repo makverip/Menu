@@ -114,12 +114,36 @@ class ShoppingTotalsTest {
   }
 
   @Test
-  fun `a shop's tab closes only when nothing is left to buy there`() {
+  fun `a shop's tab closes only when it has no row left, ticked or not`() {
     val before = state(split = true).copy(activeShoppingStoreTab = "biedronka").withShoppingTotals()
     assertEquals("biedronka", before.activeShoppingStoreTab)
     val one = before.withTickToggled("row-butter", 1L).withShoppingTotals()
     assertEquals("biedronka", one.activeShoppingStoreTab)
-    assertNull(one.withTickToggled("row-coffee", 2L).withShoppingTotals().activeShoppingStoreTab)
+    val all = one.withTickToggled("row-coffee", 2L).withShoppingTotals()
+    assertEquals("biedronka", all.activeShoppingStoreTab)
+    assertEquals(setOf("row-butter", "row-coffee"), all.shoppingItemsForActiveTab.map { it.id }.toSet())
+    val emptied = all.copy(shoppingList = all.shoppingList.filter { !it.isChecked }).withShoppingTotals()
+    assertNull(emptied.activeShoppingStoreTab)
+  }
+
+  @Test
+  fun `a shop's tab does not show what was bought in another shop`() {
+    val s = state(split = true).withTickToggled("row-butter", 1L).copy(activeShoppingStoreTab = "kaufland").withShoppingTotals()
+    assertEquals(setOf("row-oil", "row-hard_cheese"), s.shoppingItemsForActiveTab.map { it.id }.toSet())
+  }
+
+  @Test
+  fun `a shared list names the shop its rows are for`() {
+    val split = state(split = true)
+    val name = split.stores.associate { it.id to it.name }
+    val tab = split.copy(activeShoppingStoreTab = "biedronka")
+    val one = tab.shoppingShareText(tab.shoppingItemsForActiveTab).lines()
+    assertEquals("Spiżarnia · ${name["biedronka"]}", one.first())
+    assertTrue(one.any { "butter" in it } && one.none { "oil" in it })
+    val all = split.shoppingShareText(split.multiStorePlan!!.reassignedItems).lines()
+    assertEquals("Spiżarnia", all.first())
+    assertTrue(all.indexOf(name["biedronka"]) in 0 until all.indexOfFirst { "butter" in it })
+    assertTrue(all.indexOf(name["kaufland"]) in 0 until all.indexOfFirst { "oil" in it })
   }
 
   @Test

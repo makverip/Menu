@@ -11,10 +11,12 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.saveable.rememberSaveableStateHolder
 import androidx.compose.ui.Alignment
@@ -22,6 +24,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -35,6 +38,7 @@ import pl.spizarnia.app.ui.AppTab
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.SnackbarMessage
+import pl.spizarnia.app.ui.components.LocalClearLabel
 import pl.spizarnia.app.ui.components.UndoToastOverlay
 import pl.spizarnia.app.ui.components.Dims
 import pl.spizarnia.app.ui.components.LoadingScreen
@@ -103,13 +107,15 @@ fun SpizarniaApp(
 
   Box(modifier = Modifier.fillMaxSize()) {
     if (state.isLoaded) {
-      LoadedApp(
-        state = state,
-        vm = vm,
-        showBottomBars = showBottomBars,
-        activeToast = activeToast,
-        onToastDismiss = { activeToast = null }
-      )
+      CompositionLocalProvider(LocalClearLabel provides stringsFor(state.language).clearFieldBtn) {
+        LoadedApp(
+          state = state,
+          vm = vm,
+          showBottomBars = showBottomBars,
+          activeToast = activeToast,
+          onToastDismiss = { activeToast = null }
+        )
+      }
     }
     // Over the first screen, so that it fades into it instead of blinking out.
     AnimatedVisibility(visible = !isFirstScreenDrawn, enter = EnterTransition.None, exit = fadeOut(tween(250))) {
@@ -359,9 +365,11 @@ private fun BottomNavItem(
   Column(
     modifier = modifier
       .fillMaxHeight()
-      .clickable(
+      .selectable(
+        selected = selected,
         interactionSource = interactionSource,
         indication = null,
+        role = Role.Tab,
         onClick = onClick
       ),
     horizontalAlignment = Alignment.CenterHorizontally,
@@ -370,7 +378,7 @@ private fun BottomNavItem(
     Box {
       Icon(
         imageVector = icon,
-        contentDescription = label,
+        contentDescription = null,
         tint = if (selected) AccentGreen else TextTertiary,
         modifier = Modifier.size(24.dp)
       )
