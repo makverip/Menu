@@ -8,6 +8,11 @@
  *   node tools/promos/enrich-promos.mjs --out dist/promos/promos-v3.json --no-ocr
  *   node tools/promos/enrich-promos.mjs --max-new 200          # OCR at most 200 new cutouts
  *   node tools/promos/enrich-promos.mjs --auchan-pdf https://…/2617_INTERNET.pdf
+ *   node tools/promos/enrich-promos.mjs --out dist/promos/promos-v3.json --pdf-offers dist/promos/pdf-offers.json
+ *
+ * `--pdf-offers` adds the offers OCR'd with RapidOCR from image-only PDF leaflets by
+ * pdf-leaflets.mjs (Auchan's weekly gazetka, which Blix does not index). When they bring Auchan
+ * above AUCHAN_BLIX_OFFER_FLOOR, the tesseract page reader below is not needed and is skipped.
  *
  * Needs `npm ci` in tools/promos (tesseract.js and sharp). Blix itself publishes only the promo
  * price; the cutout is where the discount is printed. Readings are cached per cutout, so a run
@@ -38,6 +43,7 @@ import {
   resolvePromoPackSize,
   selectGroceries,
 } from './promo-mechanics.mjs';
+import { mergePdfLeafletItems } from './pdf-offer-extractor.mjs';
 import { cutoutIdOf, readLeafletBox, sanitizeLeafletReading } from '../../lib/leaflet-box.js';
 import { createLeafletOcr, LEAFLET_OCR_VERSION } from './leaflet-ocr.mjs';
 import {
@@ -443,12 +449,30 @@ function readingFor(item, textsById) {
   return sanitizeLeafletReading(reading) ? { id, reading } : null;
 }
 
+/**
+ * The terms of an offer OCR'd from a PDF leaflet (pdf-offer-extractor.mjs): its banner text, plus
+ * the pre-discount price printed next to the tag ("6,98*") when the banner names none. Null for
+ * offers that came from Blix.
+ */
+function pdfLeafletMechanics(item, discountFromBlix) {
+  if (item.bannerText == null) return null;
+  const mechanics = parsePromoBannerText(item.bannerText, item.priceGrosze, discountFromBlix);
+  const knownRegular = Number(item.offer.regularPriceGrosze || 0) / 100;
+  if (!(mechanics.regularPrice > 0) && knownRegular > item.priceGrosze / 100) {
+    return { ...mechanics, regularPrice: knownRegular };
+  }
+  return mechanics;
+}
+
 function buildPromo(item, boxReading) {
   const { storeId, offer, priceGrosze } = item;
   const matcher = matchOfferToIngredient(offer.name);
   const discountFromBlix = Number(offer.percentDiscount || 0);
   // The box's confirmed reading, else whatever the offer's own name says ("… 2+1 gratis").
-  const mechanics = boxReading?.reading ?? parsePromoBannerText(offer.name, priceGrosze, discountFromBlix);
+  const mechanics =
+    boxReading?.reading ??
+    pdfLeafletMechanics(item, discountFromBlix) ??
+    parsePromoBannerText(offer.name, priceGrosze, discountFromBlix);
   // Only what the leaflet box says (its percentage, its "przed obniżką" price, a multi-buy) or
   // Blix's own percentage — never the catalog reference price, which made "-90%" out of 0,99 zł/100 g.
   const pricing = resolveLeafletPricing({ priceGrosze, blixPercent: discountFromBlix, mechanics });
@@ -532,7 +556,17 @@ async function main() {
       }
     })
   );
-  const allOffers = perStore.flat();
+  const pdfOffersPath = arg('--pdf-offers');
+  let pdfOffers = [];
+  if (pdfOffersPath) {
+    try {
+      pdfOffers = JSON.parse(await readFile(path.resolve(pdfOffersPath), 'utf8')).offers || [];
+    } catch (err) {
+      console.error(`Could not read ${pdfOffersPath}:`, err.message || err);
+    }
+  }
+  const allOffers = mergePdfLeafletItems(perStore.flat(), pdfOffers);
+  if (pdfOffers.length) console.log(`PDF leaflets: ${pdfOffers.length} offers read, ${allOffers.filter((i) => i.bannerText != null).length} grocery offers kept`);
 
   const auchanBlixOffers = allOffers.filter((o) => o.storeId === 'auchan').length;
   const auchanExplicitPdfs = [arg('--auchan-pdf')].filter(Boolean);

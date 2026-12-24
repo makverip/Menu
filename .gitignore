@@ -57,3 +57,5 @@ tools/product-pack/raw/
 tools/recipe-photos/raw/
 
 .cache/
+
+__pycache__/

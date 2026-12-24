@@ -4,7 +4,9 @@ name: Promo enrichment
 # "cena przed obniżką 1,39", "DRUGI 42% TANIEJ", "-47% przy zakupie 6", "Aktywuj kupon Lidl Plus") and
 # PUTs the readings to the live `/api/promos` feed (Vercel + Upstash Redis), which lays them over the
 # offers it scrapes from Blix itself. Blix publishes only the promo price: the box is the one place
-# the discount is printed. This never touches GitHub Pages — that's content-pack.yml's job.
+# the discount is printed. Auchan's weekly gazetka is not on Blix at all: its image-only PDF is also
+# OCR'd page by page with RapidOCR (free, CPU only) by tools/promos/pdf-leaflets.mjs into the
+# promos-v3.json artifact. This never touches GitHub Pages — that's content-pack.yml's job.
 on:
   push:
     branches: [main]
@@ -58,8 +60,33 @@ jobs:
           restore-keys: |
             promo-ocr-cache-
 
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: tools/promos/pdf_leaflets/requirements.txt
+
+      - name: Install PDF leaflet OCR (PyMuPDF + RapidOCR)
+        run: pip install -r tools/promos/pdf_leaflets/requirements.txt
+
+      # One JSON of OCR boxes per leaflet PDF, so each leaflet is OCR'd once, not every 6 hours.
+      - name: Cache PDF leaflet OCR
+        uses: actions/cache@v4
+        with:
+          path: .cache/pdf-ocr
+          key: pdf-ocr-${{ github.run_id }}
+          restore-keys: |
+            pdf-ocr-
+
+      # A failure here must not hold back the Blix feed for every other store.
+      - name: OCR image-only PDF leaflets (Auchan)
+        continue-on-error: true
+        run: node tools/promos/pdf-leaflets.mjs --out dist/promos/pdf-offers.json
+        env:
+          PDF_OCR_PYTHON: python
+
       - name: Scrape leaflets, read price boxes, push readings
-        run: node tools/promos/enrich-promos.mjs --out dist/promos/promos-v3.json
+        run: node tools/promos/enrich-promos.mjs --out dist/promos/promos-v3.json --pdf-offers dist/promos/pdf-offers.json
         env:
           PROMO_PUSH_URL: ${{ vars.PROMO_PUSH_URL || 'https://menu-spizarnia.vercel.app/api/promos' }}
           # The moderation token, which the API also accepts, unless a promo-only one is set.
@@ -80,6 +107,7 @@ jobs:
           name: promos-v3
           path: |
             dist/promos/promos-v3.json
+            dist/promos/pdf-offers.json
             dist/promos/leaflet-readings.json
           retention-days: 7
           if-no-files-found: warn
