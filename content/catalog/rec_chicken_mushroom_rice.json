@@ -58,6 +58,22 @@
       "nameUk": "Олія",
       "quantity": 30,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -72,6 +88,10 @@
       "uses": [
         {
           "key": "rice"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
         }
       ],
       "timer": {
@@ -79,8 +99,8 @@
         "labelPl": "Ryż",
         "labelUk": "Рис"
       },
-      "textPl": "Wsyp {i:rice|ryż} do osolonego wrzątku i ugotuj na sypko.",
-      "textUk": "Всипте {i:rice|рис} у киплячу підсолену воду й зваріть до розсипчастості.",
+      "textPl": "Wsyp {i:rice|ryż} do wrzątku z {i:salt|solą} i ugotuj na sypko.",
+      "textUk": "Всипте {i:rice|рис} в окріп із {i:salt|сіллю} й зваріть до розсипчастості.",
       "cuePl": "ziarna są miękkie, ale sypkie",
       "cueUk": "зерна м'які, але розсипчасті"
     },
@@ -112,6 +132,13 @@
         },
         {
           "key": "onion"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
         }
       ],
       "timer": {
@@ -119,8 +146,8 @@
         "labelPl": "Kurczak",
         "labelUk": "Курка"
       },
-      "textPl": "Rozgrzej {i:oil|olej} na patelni i podsmaż na nim {i:chicken_fillet|kurczaka} z {i:onion|cebulą}.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді й обсмажте на ній {i:chicken_fillet|курку} з {i:onion|цибулею}.",
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i podsmaż na nim {i:chicken_fillet|kurczaka} z {i:onion|cebulą}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й обсмажте на ній {i:chicken_fillet|курку} з {i:onion|цибулею}, посоліть {i:salt|сіллю} й поперчіть {i:black_pepper|перцем}.",
       "cuePl": "mięso jest białe i lekko zrumienione",
       "cueUk": "м'ясо біле й злегка підрум'янене"
     },

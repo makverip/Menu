@@ -83,6 +83,28 @@
       "nameUk": "Олія",
       "quantity": 15,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "cumin",
+      "namePl": "Kmin rzymski",
+      "nameUk": "Зіра",
+      "quantity": 4,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka",
+      "nameUk": "Солодка паприка",
+      "quantity": 4,
+      "unitCode": "g"
     }
   ],
   "steps": [
@@ -139,6 +161,12 @@
         },
         {
           "key": "chili_pepper"
+        },
+        {
+          "key": "cumin"
+        },
+        {
+          "key": "paprika_sweet"
         }
       ],
       "timer": {
@@ -146,8 +174,8 @@
         "labelPl": "Warzywa",
         "labelUk": "Овочі"
       },
-      "textPl": "Dodaj {i:bell_pepper|paprykę}, {i:garlic|czosnek} i {i:chili_pepper|papryczkę chili} i smaż dalej.",
-      "textUk": "Додайте {i:bell_pepper|солодкий перець}, {i:garlic|часник} та {i:chili_pepper|чилі} й обсмажте далі."
+      "textPl": "Dodaj {i:bell_pepper|paprykę}, {i:garlic|czosnek} i {i:chili_pepper|papryczkę chili} z {i:cumin|kminem rzymskim} i {i:paprika_sweet|papryką mieloną} i smaż dalej.",
+      "textUk": "Додайте {i:bell_pepper|солодкий перець}, {i:garlic|часник} та {i:chili_pepper|чилі} із {i:cumin|зірою} та {i:paprika_sweet|меленою паприкою} й обсмажте далі."
     },
     {
       "id": "s4",
@@ -164,10 +192,13 @@
         },
         {
           "key": "corn"
+        },
+        {
+          "key": "salt"
         }
       ],
-      "textPl": "Wlej {i:canned_tomatoes|pomidory z puszki} oraz {q:100 ml} wody, wsyp odsączoną {i:canned_beans|fasolę} i {i:corn|kukurydzę}.",
-      "textUk": "Влийте {i:canned_tomatoes|консервовані томати} й {q:100 ml} води, додайте промиту {i:canned_beans|квасолю} та {i:corn|кукурудзу}."
+      "textPl": "Wlej {i:canned_tomatoes|pomidory z puszki} oraz {q:100 ml} wody, wsyp odsączoną {i:canned_beans|fasolę} i {i:corn|kukurydzę}, dopraw {i:salt|solą}.",
+      "textUk": "Влийте {i:canned_tomatoes|консервовані томати} й {q:100 ml} води, додайте промиту {i:canned_beans|квасолю} та {i:corn|кукурудзу}, посоліть {i:salt|сіллю}."
     },
     {
       "id": "s5",

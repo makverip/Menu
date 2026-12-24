@@ -13,8 +13,8 @@
   "tags": [
     "freezer_friendly"
   ],
-  "timeMinutes": 55,
-  "activeMinutes": 35,
+  "timeMinutes": 100,
+  "activeMinutes": 45,
   "difficulty": 2,
   "baseServings": 4,
   "imageUrl": "asset:///recipes/rec_golabki.webp",
@@ -53,6 +53,29 @@
       "nameUk": "Томатна пасата",
       "quantity": 400,
       "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
     }
   ],
   "steps": [
@@ -84,6 +107,10 @@
       "uses": [
         {
           "key": "rice"
+        },
+        {
+          "key": "salt",
+          "part": 0.3
         }
       ],
       "timer": {
@@ -91,8 +118,8 @@
         "labelPl": "Ryż",
         "labelUk": "Рис"
       },
-      "textPl": "Ugotuj {i:rice|ryż} do półmiękkości.",
-      "textUk": "Відваріть {i:rice|рис} до напівготовності.",
+      "textPl": "Ugotuj {i:rice|ryż} do półmiękkości w wodzie z {i:salt|solą}.",
+      "textUk": "Відваріть {i:rice|рис} до напівготовності у воді з {i:salt|сіллю}.",
       "cuePl": "ziarna są jeszcze twarde w środku",
       "cueUk": "зерна всередині ще тверді"
     },
@@ -109,10 +136,13 @@
       "uses": [
         {
           "key": "onion"
+        },
+        {
+          "key": "oil"
         }
       ],
-      "textPl": "Podsmaż drobno posiekaną {i:onion|cebulę} na patelni.",
-      "textUk": "Підсмажте дрібно нарізану {i:onion|цибулю} на сковороді.",
+      "textPl": "Podsmaż drobno posiekaną {i:onion|cebulę} na {i:oil|oleju}.",
+      "textUk": "Підсмажте дрібно нарізану {i:onion|цибулю} на {i:oil|олії}.",
       "cuePl": "cebula jest złota",
       "cueUk": "цибуля золотиста"
     },
@@ -125,10 +155,17 @@
       "uses": [
         {
           "key": "minced_meat"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
         }
       ],
-      "textPl": "Wymieszaj {i:minced_meat|mięso mielone} z ryżem i podsmażoną cebulą.",
-      "textUk": "Змішайте {i:minced_meat|фарш} із рисом і підсмаженою цибулею."
+      "textPl": "Wymieszaj {i:minced_meat|mięso mielone} z ryżem, podsmażoną cebulą, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Змішайте {i:minced_meat|фарш} із рисом, підсмаженою цибулею, {i:salt|сіллю} та {i:black_pepper|перцем}."
     },
     {
       "id": "s5",
@@ -148,15 +185,20 @@
       "uses": [
         {
           "key": "tomato_passata"
+        },
+        {
+          "key": "salt",
+          "part": 0.2
         }
       ],
       "timer": {
-        "minSec": 2100,
+        "minSec": 3000,
         "labelPl": "Gołąbki",
-        "labelUk": "Голубці"
+        "labelUk": "Голубці",
+        "maxSec": 3600
       },
-      "textPl": "Ułóż gołąbki ciasno w garnku, zalej {i:tomato_passata|passatą pomidorową} i duś na małym ogniu pod przykryciem.",
-      "textUk": "Щільно викладіть голубці в каструлю, залийте {i:tomato_passata|томатною пасатою} й тушкуйте під кришкою на малому вогні.",
+      "textPl": "Ułóż gołąbki ciasno w garnku, zalej {i:tomato_passata|passatą pomidorową} wymieszaną z {q:450 ml} wody i {i:salt|solą} i duś na małym ogniu pod przykryciem.",
+      "textUk": "Щільно викладіть голубці в каструлю, залийте {i:tomato_passata|томатною пасатою}, змішаною з {q:450 ml} води та {i:salt|сіллю}, й тушкуйте під кришкою на малому вогні.",
       "cuePl": "kapusta jest miękka, a farsz ugotowany",
       "cueUk": "капуста м'яка, начинка готова"
     }
