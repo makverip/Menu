@@ -601,6 +601,10 @@ object KitchenEngine {
     catalog: List<CanonicalIngredient>
   ): ItemEstimate {
     val attached = offers.withId(item.attachedPromoId)
+    // The product picked from the leaflet is gone from its shop: the usual price, not another one's deal.
+    if (attached == null && isMissingPick(item, catalog) && offers.all.any { it.storeId == item.assignedStoreId }) {
+      return ItemEstimate(shelfPrice(item, catalog), 0.0, null)
+    }
     if (attached != null && (!attached.hasTerms || !attached.isCountable)) {
       // The leaflet row carries no price (photo-only deal), or one that takes a card the household has
       // not got or a condition nobody could read. Keep it attached so the badge and photo stay on the
@@ -1083,6 +1087,10 @@ object KitchenEngine {
       return item.copy(buyPackQty = item.neededQty, buyPackUnitCode = item.unitCode)
     }
     val offer = offers.withId(item.attachedPromoId)
+    // Missing from this download (a chain not read, say): the pick is kept for when it comes back.
+    if (offer == null && isMissingPick(item, catalog)) {
+      return item.copy(buyPackQty = item.neededQty, buyPackUnitCode = item.unitCode)
+    }
     // The offer turned out to be another product than the row was taken for (formula, not milk). A
     // row picked from the leaflet is that very product and follows it; a plain "milk" row lets it go.
     val isMistaken = offer != null && !item.ingredientId.isNullOrBlank() && offer.ingredientId != item.ingredientId
@@ -1121,6 +1129,13 @@ object KitchenEngine {
       buyPackUnitCode = item.unitCode
     )
   }
+
+  /**
+   * Whether [item] is a product picked from a leaflet, to be asked when its offer is not there: it is
+   * held to its shop and goes by the leaflet's title, not by the ingredient's own name.
+   */
+  private fun isMissingPick(item: ShoppingItem, catalog: List<CanonicalIngredient>): Boolean =
+    item.isStoreLocked && item.attachedPromoId != null && catalog.withId(item.ingredientId)?.namePl != item.namePl
 
   fun mergeIntoShopping(
     shopping: List<ShoppingItem>,

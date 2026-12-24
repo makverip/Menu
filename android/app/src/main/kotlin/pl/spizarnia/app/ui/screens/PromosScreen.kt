@@ -15,6 +15,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import pl.spizarnia.app.data.offersReadDay
 import pl.spizarnia.app.data.GroceryClassifier
 import pl.spizarnia.app.data.ProductVisuals
 import pl.spizarnia.app.data.SeedCatalog
@@ -143,7 +144,10 @@ fun PromosScreen(
 
     item(key = "promos_source_caption") {
       Text(
-        text = str.chainsSourceLabel,
+        text = listOf(
+          str.chainsSourceLabel,
+          offersReadDay(state.promoStores[state.selectedStoreId]?.readAt.orEmpty()).let { if (it.isEmpty()) "" else str.offersReadOn(it) }
+        ).filter { it.isNotEmpty() }.joinToString(" · "),
         style = MaterialTheme.typography.labelMedium,
         color = TextTertiary
       )

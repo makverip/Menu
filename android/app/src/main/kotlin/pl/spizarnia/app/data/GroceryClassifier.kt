@@ -230,11 +230,15 @@ object GroceryClassifier {
   // "4 x 150 g", "4x150g", "6x", "4-pak".
   private val multipackRx = Regex("(\\d+) ?(?:[x×*] ?(?=\\d)|(?:x|-pak|pak)$WORD_END)")
 
+  /** On a bag the litres are how much it holds, not how much is sold. */
+  private val bagRx = Regex("\\bwor(?:ki|ek|eczki|k[óo]w)\\b")
+
   /** Pack size written in the name ("… 500 g", "… 4-pak 500 ml", "… 10 szt."), or null. */
   fun parsePackSize(productName: String): PackSize? {
     val n = normalize(productName)
     val multiplier = multipackRx.find(n)?.groupValues?.get(1)?.toIntOrNull()?.takeIf { it in 2..48 } ?: 1
-    sizeRx.find(n)?.let { m ->
+    val bag = bagRx.containsMatchIn(n)
+    sizeRx.findAll(n).firstOrNull { !bag || it.groupValues[2] == "kg" || it.groupValues[2] == "g" }?.let { m ->
       val value = m.groupValues[1].replace(',', '.').toDoubleOrNull() ?: return@let
       if (value <= 0) return@let
       val (qty, unit) = when (m.groupValues[2]) {

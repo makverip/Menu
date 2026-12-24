@@ -113,7 +113,7 @@ test('baby formula, porridge, jars and seasoning mixes are no recipe ingredient'
     'Danie dla niemowląt Spaghetti z kurczakiem Gerber', 'Pomysł na... soczysty kurczak z papryką i ziołami Winiary', 'Double Wrap Sakura pieczony łosoś i awokado Sushi Sakura', 'Lunchbox makaron oliwki ser mozzarella kurczak Vital Fresh',
   ]) assert.equal(id(name), null, name);
   assert.equal(id('Mleko UHT Łaciate 2%'), 'milk');
-  assert.equal(id('Papier toaletowy nawilżany dla niemowląt'), 'toilet_paper');
+  assert.equal(id('Papier toaletowy nawilżany dla niemowląt'), 'moist_toilet_paper');
 });
 
 test('an offer goes to the product it is, not to the one it is named after', () => {

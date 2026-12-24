@@ -31,6 +31,13 @@ fun promoTerms(promo: StorePromo, str: AppStrings): List<String> {
   return listOfNotNull(terms, noPrice)
 }
 
+/** What has to stand beside a price quoted on its own, as in a recipe: the condition and the card. */
+fun promoPriceNote(promo: StorePromo, str: AppStrings): String =
+  listOfNotNull(
+    if (promo.isMultiBuy) promoTerms(promo, str).firstOrNull() else null,
+    if (promo.needsLoyaltyCard) str.onlyWithCard(promo.loyaltyCard) else null
+  ).joinToString(" · ")
+
 /** "З карткою Moja Biedronka · Ліміт: 9 шт". */
 fun promoSmallPrint(promo: StorePromo, str: AppStrings): String =
   listOf(if (promo.needsLoyaltyCard) str.onlyWithCard(promo.loyaltyCard) else "", promoLimit(promo, str))

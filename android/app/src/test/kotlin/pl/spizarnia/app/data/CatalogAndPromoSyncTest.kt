@@ -705,7 +705,7 @@ class CatalogAndPromoSyncTest {
     for (title in listOf("Mleko UHT Łaciate 2%", "Mleko świeże bez laktozy Mleczna Dolina 2,0%")) {
       assertEquals(title, "milk", linked("milk", title).ingredientId)
     }
-    assertEquals("toilet_paper", linked("toilet_paper", "Papier toaletowy nawilżany dla niemowląt", pack = 8.0, unit = "pcs").ingredientId)
+    assertEquals("moist_toilet_paper", linked("toilet_paper", "Papier toaletowy nawilżany dla niemowląt", pack = 8.0, unit = "pcs").ingredientId)
   }
 
   @Test
@@ -755,9 +755,12 @@ class CatalogAndPromoSyncTest {
 
   @Test
   fun `an offer moved to another product is named and packed as that product`() {
-    val soda = linked("baking_powder", "Soda oczyszczona Bakello", "Розпушувач · Soda oczyszczona Bakello", 30.0, "g")
+    val soda = linked("baking_powder", "Soda oczyszczona Bakello", "Розпушувач · Soda oczyszczona Bakello", 1.0, "pcs")
     assertEquals("Харчова сода · Soda oczyszczona Bakello", soda.productTitleUk)
     assertEquals(80.0 to "g", soda.packQty to soda.packUnitCode)
+    // A size the server read off the leaflet stays: no usual pack of this app's takes its place.
+    val read = linked("baking_powder", "Soda oczyszczona Bakello", pack = 70.0, unit = "g")
+    assertEquals(70.0 to "g", read.packQty to read.packUnitCode)
     // Where both agree, the server's pack stays: it may come from the leaflet.
     val milk = linked("milk", "Mleko UHT Łaciate 2%", "Молоко · Mleko UHT", 500.0)
     assertEquals(500.0 to "ml", milk.packQty to milk.packUnitCode)
