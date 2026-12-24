@@ -110,11 +110,8 @@ internal object ImageCacheManager {
     }
   }
 
-  /**
-   * The photo's file as the server has it, from the disk cache or the network. [keep] stores a fresh
-   * one for next time; reading through every leaflet photo once must not fill the phone.
-   */
-  suspend fun photoBytes(context: Context, url: String, keep: Boolean = true): ByteArray? = withContext(Dispatchers.IO) {
+  /** The photo's file as the server has it, from the disk cache or else the network. */
+  private suspend fun photoBytes(context: Context, url: String): ByteArray? = withContext(Dispatchers.IO) {
     val diskFile = cacheFile(context, url)
     if (diskFile.exists() && diskFile.length() > 200) {
       runCatching { diskFile.readBytes() }.getOrNull()?.takeIf { isPicture(it) }?.let { return@withContext it }
@@ -133,7 +130,7 @@ internal object ImageCacheManager {
       if (conn.responseCode !in 200..299) return@withContext null
       val bytes = conn.inputStream.use { it.readBytes() }
       if (bytes.size <= 200) return@withContext null
-      if (keep) runCatching { diskFile.writeBytes(bytes) }
+      runCatching { diskFile.writeBytes(bytes) }
       bytes
     } catch (_: Exception) {
       null
@@ -157,7 +154,8 @@ fun AsyncNetworkImage(
   contentScale: ContentScale = ContentScale.Crop,
   placeholderIconSize: Dp = 28.dp,
   backgroundColor: androidx.compose.ui.graphics.Color = BgPhotoSlot,
-  fallbackPlaceholder: (@Composable () -> Unit)? = null
+  fallbackPlaceholder: (@Composable () -> Unit)? = null,
+  onFailed: (() -> Unit)? = null
 ) {
   val context = LocalContext.current
   var bitmap by remember(url) {
@@ -169,6 +167,8 @@ fun AsyncNetworkImage(
       val loaded = ImageCacheManager.loadBitmap(context, url)
       if (loaded != null) {
         bitmap = loaded.asImageBitmap()
+      } else {
+        onFailed?.invoke()
       }
     }
   }

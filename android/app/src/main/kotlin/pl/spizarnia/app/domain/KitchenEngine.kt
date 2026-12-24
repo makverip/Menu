@@ -344,7 +344,7 @@ object KitchenEngine {
   /**
    * The best offer when the amount is not known: each deal is judged with its whole set in the basket.
    *
-   * [catalog] lets price-less leaflet deals ("2+2 gratis" with no price in Blix) still be ranked:
+   * [catalog] lets price-less leaflet deals ("2+2 gratis" with no price printed) still be ranked:
    * their effective discount is known from the mechanic even when the złoty amount is not.
    */
   fun bestPromoForIngredient(
@@ -401,8 +401,8 @@ object KitchenEngine {
 
   /**
    * The pack's price before the deal, when the leaflet printed one: above the promo price of a priced
-   * deal, or carried by a price-less "1+1 gratis" row. Null when nothing says — Blix publishes no
-   * regular prices, and a saving measured against the catalog's reference (a guess for a typical pack
+   * deal, or carried by a price-less "1+1 gratis" row. Null when nothing says — many offers name
+   * no price without the deal, and a saving measured against the catalog's reference (a guess for a typical pack
    * of that kind of product) is not a saving anybody was offered.
    */
   private fun leafletRegularPrice(promo: StorePromo): Double? = when {
@@ -833,7 +833,7 @@ object KitchenEngine {
         missingCount++
         if (promo != null) {
           val packs = packsNeededForMissing(neededQty, needUnit, promo)
-          if (dealApplies(packs, promo)) promoMatchCount++
+          if (dealApplies(packs, promo) && promo.isPromotion) promoMatchCount++
           val calc = calculatePromoCost(packs, promo, fallbackPrice)
           promoMissingCost += calc.totalPln
           promoSavings += calc.savingsPln
@@ -918,7 +918,7 @@ object KitchenEngine {
         if (ing.blocksReadiness) missingCount++
         if (promo != null && ing.blocksReadiness) {
           val packs = packsNeededForMissing(deficit, needUnit, promo)
-          if (dealApplies(packs, promo)) promoMatchCount++
+          if (dealApplies(packs, promo) && promo.isPromotion) promoMatchCount++
           val calc = calculatePromoCost(packs, promo, fallbackPrice)
           promoMissingCost += calc.totalPln
           promoSavings += calc.savingsPln
@@ -1093,7 +1093,7 @@ object KitchenEngine {
     val attached = offer
       ?.takeUnless { isMistaken || Lookalikes.isLookalike(item.ingredientId, it.productTitlePl) }
       ?.takeIf { item.isStoreLocked || (it.isCountable && isWorthTaking(item, it, catalog)) }
-    // One the app chose gives way to a cheaper one: its small print may have turned up since.
+    // One the app chose gives way to a cheaper one: the offers may have changed since.
     val better = if (attached != null && item.isStoreLocked) null else dealFor(item, offers, catalog)
       ?.takeIf { attached == null || it.calc.totalPln < promoCostFor(item, attached, catalog).totalPln - 0.005 }
     val promo = better?.promo ?: attached
@@ -1293,11 +1293,11 @@ object KitchenEngine {
         val deal = estimate.promo?.takeIf { it.hasTerms && it.isCountable }
         val applies = deal != null && dealApplies(packsNeededForMissing(item.neededQty, item.unit, deal), deal)
         if (deal != null) {
-          if (applies) matches++
+          if (applies && deal.isPromotion) matches++
           cost += estimate.pricePln
           savings += estimate.savingsPln
         }
-        if (shelfPrice(item, catalog) > 0.0) lines += StoreBasketLine(item, estimate.pricePln, deal, isDealPrice = applies)
+        if (shelfPrice(item, catalog) > 0.0) lines += StoreBasketLine(item, estimate.pricePln, deal, isShopPrice = applies)
       }
       StoreBasketSummary(
         store = store,
@@ -1365,7 +1365,7 @@ object KitchenEngine {
 
     // 1. Every item goes to the allowed store whose deal costs least for it (locked items keep theirs).
     //    A store's worth is how far its deals undercut the catalog shelf price of the same items: a
-    //    deal's own saving is mostly unknown (Blix prints no regular prices), its price never is.
+    //    deal's own saving is often unknown (no price without it is printed), its price never is.
     val chosen = HashMap<String, String>()
     val dealGain = HashMap<String, Double>()
     val unplaced = ArrayList<ShoppingItem>()
@@ -1440,7 +1440,7 @@ object KitchenEngine {
         val offers = week.forStore(store.id)
         val deal = dealFor(item, offers, catalog)
         if (deal != null) {
-          if (dealApplies(deal.packs, deal.promo)) matches++
+          if (dealApplies(deal.packs, deal.promo) && deal.promo.isPromotion) matches++
           subtotal += deal.calc.totalPln
           savings += deal.calc.savingsPln
         } else {

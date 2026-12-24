@@ -14,8 +14,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -209,7 +211,8 @@ private fun NetworkPhotoStage(
   aisle: AisleCategory,
   modifier: Modifier,
   size: Dp,
-  fillContainer: Boolean
+  fillContainer: Boolean,
+  onFailed: (() -> Unit)? = null
 ) {
   // Catalog photos are shot on white or shipped with a transparent background, so the tile keeps a
   // clean light surface instead of the dark card colour.
@@ -229,6 +232,7 @@ private fun NetworkPhotoStage(
       contentScale = ContentScale.Fit,
       backgroundColor = PureWhite,
       placeholderIconSize = 0.dp,
+      onFailed = onFailed,
       fallbackPlaceholder = {
         Icon(
           imageVector = SpizarniaIcons.forAisle(aisle),
@@ -246,8 +250,9 @@ private fun NetworkPhotoStage(
 
 /**
  * Tile that prefers the real product photo stored with the item (bundled Open Food Facts extract,
- * a leaflet cut-out or a picture fetched online and cached in SQLite) and only falls back to the
- * bundled pack / canonical photo / aisle icon when there is no picture at all.
+ * the server's picture of an offer's package or a picture fetched online and cached in SQLite) and
+ * falls back to the canonical photo / bundled pack / aisle icon when there is no picture or it does
+ * not load.
  */
 @Composable
 fun ProductThumb(
@@ -258,7 +263,8 @@ fun ProductThumb(
   size: Dp = 40.dp,
   fillContainer: Boolean = false
 ) {
-  if (imageUrl.isBlank()) {
+  var isBroken by remember(imageUrl) { mutableStateOf(false) }
+  if (imageUrl.isBlank() || isBroken) {
     ProductThumb(
       visualKey = visualKey,
       aisle = aisle,
@@ -273,7 +279,8 @@ fun ProductThumb(
     aisle = aisle,
     modifier = modifier,
     size = size,
-    fillContainer = fillContainer
+    fillContainer = fillContainer,
+    onFailed = { isBroken = true }
   )
 }
 

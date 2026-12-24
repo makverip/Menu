@@ -191,7 +191,16 @@ interface AppStrings {
   val promoDishesTitle: String
   val promosSubtitle: String
   val refreshLivePromosBtn: String
-  val liveBlixSourceLabel: String
+  val chainsSourceLabel: String
+  /** Under an offer's details: a leaflet may be read wrong or be out of date. */
+  val shopPriceDecides: String
+  fun lowestPrice30Line(price: String): String
+  fun storeHasNoLeaflet(store: String): String
+  fun storeOffersUnavailable(store: String): String
+  val openStorePageBtn: String
+  val noCurrentPromos: String
+  val pickAnotherStore: String
+  val toastPromosNotLoaded: String
   val promoSearchHint: String
   val clearSearchBtn: String
   val priceInLeaflet: String
@@ -207,10 +216,8 @@ interface AppStrings {
   val noPriceInLeaflet: String
   fun onlyWithCard(card: String): String
   fun packsLimit(packs: Int): String
-  val showInLeafletBtn: String
-  val leafletPageFailed: String
+  fun showInLeafletBtn(page: Int): String
   fun dealFromPacks(packs: Int): String
-  fun readingDealTerms(left: Int): String
   val storeCardsRow: String
   val storeCardsHint: String
   val noPromosFound: String
@@ -692,7 +699,15 @@ object UkStrings : AppStrings {
   override val promoDishesTitle = "Страви з цим продуктом"
   override val promosSubtitle = "Спершу — те, що є у ваших рецептах"
   override val refreshLivePromosBtn = "Оновити газетки"
-  override val liveBlixSourceLabel = "Справжні ціни з актуальних газеток Польщі"
+  override val chainsSourceLabel = "Ціни з офіційних сайтів мереж"
+  override val shopPriceDecides = "Остаточну ціну визначає магазин"
+  override fun lowestPrice30Line(price: String) = "Найнижча ціна за 30 днів: $price"
+  override fun storeHasNoLeaflet(store: String) = "$store зараз не має газетки з продуктами"
+  override fun storeOffersUnavailable(store: String) = "Ми не можемо автоматично отримати пропозиції мережі $store"
+  override val openStorePageBtn = "Відкрити сайт мережі"
+  override val noCurrentPromos = "Немає актуальних акцій. Перевірте інтернет і оновіть."
+  override val pickAnotherStore = "Оберіть магазин вище"
+  override val toastPromosNotLoaded = "Не вдалося завантажити акції. Перевірте інтернет"
   override val promoSearchHint = "Пошук продукту в акціях"
   override val clearSearchBtn = "Очистити пошук"
   override val priceInLeaflet = "Ціна в газетці"
@@ -706,10 +721,8 @@ object UkStrings : AppStrings {
   override val noPriceInLeaflet = "Ціни в газетці немає"
   override fun onlyWithCard(card: String) = "З карткою $card"
   override fun packsLimit(packs: Int) = "Ліміт: $packs шт"
-  override val showInLeafletBtn = "Показати в газетці"
-  override val leafletPageFailed = "Не вдалося завантажити сторінку газетки"
+  override fun showInLeafletBtn(page: Int) = if (page > 0) "Показати в газетці, стор. $page" else "Показати в газетці"
   override fun dealFromPacks(packs: Int) = "акція від $packs шт"
-  override fun readingDealTerms(left: Int) = "Ще читаємо умови акцій у газетках: $left. Суми можуть уточнитися."
   override val storeCardsRow = "Картки магазинів"
   override val storeCardsHint = "Ціни «з карткою» рахуємо лише там, де вона у вас є"
   override val noPromosFound = "Немає такої акції в цьому магазині"
@@ -1277,7 +1290,15 @@ object PlStrings : AppStrings {
   override val promoDishesTitle = "Dania z tym produktem"
   override val promosSubtitle = "Najpierw składniki z Twoich przepisów"
   override val refreshLivePromosBtn = "Odśwież gazetki"
-  override val liveBlixSourceLabel = "Prawdziwe ceny z aktualnych gazetek w Polsce"
+  override val chainsSourceLabel = "Ceny z oficjalnych stron sieci"
+  override val shopPriceDecides = "O cenie decyduje sklep"
+  override fun lowestPrice30Line(price: String) = "Najniższa cena z 30 dni: $price"
+  override fun storeHasNoLeaflet(store: String) = "$store nie ma teraz gazetki z żywnością"
+  override fun storeOffersUnavailable(store: String) = "Nie możemy automatycznie pobrać ofert sieci $store"
+  override val openStorePageBtn = "Otwórz stronę sieci"
+  override val noCurrentPromos = "Brak aktualnych promocji. Sprawdź internet i odśwież."
+  override val pickAnotherStore = "Wybierz sklep powyżej"
+  override val toastPromosNotLoaded = "Nie udało się pobrać promocji. Sprawdź internet"
   override val promoSearchHint = "Szukaj produktu w promocjach"
   override val clearSearchBtn = "Wyczyść wyszukiwanie"
   override val priceInLeaflet = "Cena w gazetce"
@@ -1291,10 +1312,8 @@ object PlStrings : AppStrings {
   override val noPriceInLeaflet = "Gazetka nie podaje ceny"
   override fun onlyWithCard(card: String) = "Z kartą $card"
   override fun packsLimit(packs: Int) = "Limit: $packs szt."
-  override val showInLeafletBtn = "Pokaż w gazetce"
-  override val leafletPageFailed = "Nie udało się pobrać strony gazetki"
+  override fun showInLeafletBtn(page: Int) = if (page > 0) "Pokaż w gazetce, str. $page" else "Pokaż w gazetce"
   override fun dealFromPacks(packs: Int) = "promocja od $packs szt."
-  override fun readingDealTerms(left: Int) = "Czytamy jeszcze warunki promocji w gazetkach: $left. Kwoty mogą się zmienić."
   override val storeCardsRow = "Karty sklepów"
   override val storeCardsHint = "Ceny „z kartą” liczymy tylko tam, gdzie ją masz"
   override val noPromosFound = "Brak takiej promocji w tym sklepie"

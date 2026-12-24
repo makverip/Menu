@@ -113,7 +113,7 @@ fun ProductCatalogScreen(
           onClick = vm::toggleCatalogOnlyPromos
         )
       }
-      items(state.stores, key = { "filter_${it.id}" }) { store ->
+      items(state.promoShops, key = { "filter_${it.id}" }) { store ->
         val active = state.catalogStoreFilter == store.id
         AppChip(
           label = store.name,

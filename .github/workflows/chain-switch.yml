@@ -1,0 +1,42 @@
+name: Chain switch
+
+# Takes a chain's offers or pictures off the air (or puts them back) without a deploy or an app update.
+# Everything else in the app (recipes, lists, pantry) is untouched.
+on:
+  workflow_dispatch:
+    inputs:
+      chain:
+        description: Chain
+        type: choice
+        required: true
+        options: [biedronka, lidl, kaufland, auchan, dino, all]
+      what:
+        description: What to switch
+        type: choice
+        required: true
+        options: [offers, photos]
+      state:
+        description: 'On or off'
+        type: choice
+        required: true
+        options: ['off', 'on']
+
+permissions:
+  contents: read
+
+jobs:
+  switch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/promos/switch.mjs "$CHAIN" "$WHAT" "$STATE"
+        env:
+          CHAIN: ${{ inputs.chain }}
+          WHAT: ${{ inputs.what }}
+          STATE: ${{ inputs.state }}
+          PROMO_PUSH_URL: ${{ vars.PROMO_PUSH_URL || 'https://menu-spizarnia.vercel.app/api/promos' }}
+          PROMO_ADMIN_TOKEN: ${{ secrets.PROMO_ADMIN_TOKEN || secrets.ADMIN_TOKEN }}

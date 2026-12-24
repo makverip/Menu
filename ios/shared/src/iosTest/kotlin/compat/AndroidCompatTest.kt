@@ -191,9 +191,9 @@ class AndroidCompatTest {
     assertEquals(LocalDate.of(2028, 2, 29), LocalDate.of(2028, 3, 1).minusDays(1))
     assertEquals(365L, ChronoUnit.DAYS.between(LocalDate.of(2026, 1, 1), LocalDate.of(2027, 1, 1)))
     for (day in -200_000L..200_000L step 37) assertEquals(day, LocalDate.ofEpochDay(day).toEpochDay())
-    val blix = DateTimeFormatter.ofPattern("MMMM d, yyyy HH:mm", Locale.ENGLISH)
-    assertEquals(LocalDateTime.of(2026, 7, 5, 23, 59), LocalDateTime.parse("July 5, 2026 23:59", blix))
-    assertEquals("July 5, 2026 23:59", LocalDateTime.of(2026, 7, 5, 23, 59).format(blix))
+    val english = DateTimeFormatter.ofPattern("MMMM d, yyyy HH:mm", Locale.ENGLISH)
+    assertEquals(LocalDateTime.of(2026, 7, 5, 23, 59), LocalDateTime.parse("July 5, 2026 23:59", english))
+    assertEquals("July 5, 2026 23:59", LocalDateTime.of(2026, 7, 5, 23, 59).format(english))
     val sql = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
     assertEquals("2026-07-05 03:04:05", LocalDateTime.parse("2026-07-05 03:04:05", sql).format(sql))
     assertFailsWith<java.time.format.DateTimeParseException> { LocalDateTime.parse("2026-02-30 00:00:00", sql) }

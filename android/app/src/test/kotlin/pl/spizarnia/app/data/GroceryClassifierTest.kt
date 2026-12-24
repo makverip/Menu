@@ -1,13 +1,11 @@
 package pl.spizarnia.app.data
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
-import org.junit.Assert.assertTrue
 import org.junit.Test
 import pl.spizarnia.app.data.GroceryClassifier.Kind
 
-/** Product names below are real offers from Biedronka, Lidl, Kaufland and Dino leaflets on Blix. */
+/** Product names below are real offers from Biedronka, Lidl, Kaufland and Dino leaflets. */
 class GroceryClassifierTest {
 
   private fun assertKind(expected: Kind, vararg names: String) {
@@ -97,23 +95,6 @@ class GroceryClassifierTest {
       "Zestaw Dove Unwrap & Awaken",
       "Czapka Cholewiński"
     )
-  }
-
-  @Test
-  fun unknownNamesFollowTheLeaflet() {
-    val names = listOf("Brokuł", "Masło ekstra Pilos 82%", "Schiacciata", "Dezodorant w sprayu Adidas Ice Dive")
-    assertEquals(listOf(true, true, true, false), GroceryClassifier.selectGroceries(names))
-
-    val toyCatalogue = listOf("Klocki LEGO 43012", "Puzzle Trefl", "Arka Noego Dumel Discovery", "Brokuł")
-    assertEquals(listOf(false, false, false, true), GroceryClassifier.selectGroceries(toyCatalogue))
-  }
-
-  @Test
-  fun nonFoodLeafletsAreSkipped() {
-    listOf("Oferta Kaufland - Non Food", "Katalog zabawek", "Oferta Kaufland: drogeria", "Karta Win", "Katalog alkoholi mocnych", "Katalog")
-      .forEach { assertTrue(it, GroceryClassifier.isNonFoodLeaflet(it)) }
-    listOf("Od czwartku", "Gazetka Tygodnia", "Oferta od czwartku", "Gazetka 48 / 2026", "Warzywa i owoce - przegląd cen", "Festiwal wędlin")
-      .forEach { assertFalse(it, GroceryClassifier.isNonFoodLeaflet(it)) }
   }
 
   @Test

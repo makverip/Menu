@@ -6,6 +6,7 @@ import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import pl.spizarnia.app.data.LiveCatalogSync
+import pl.spizarnia.app.data.SamplePromos
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.data.TestBuiltinCatalog
 import pl.spizarnia.app.model.*
@@ -38,7 +39,7 @@ class KitchenEngineTest {
       PantryItem("5", "salt", "Sól", "Сіль", 200.0, "g", AisleCategory.PANTRY_SPICES.id)
     )
 
-    val biedronkaPromos = SeedCatalog.defaultPromos.filter { it.storeId == "biedronka" }
+    val biedronkaPromos = SamplePromos.all.filter { it.storeId == "biedronka" }
     val eval = KitchenEngine.evaluateRecipe(recipe, pantry, biedronkaPromos)
 
     assertEquals(ReadinessLevel.ALMOST, eval.readiness)
@@ -57,7 +58,7 @@ class KitchenEngineTest {
       PantryItem("p2", "eggs", "Jajka", "Яйця", 6.0, "pcs", AisleCategory.DAIRY_EGGS.id),
       PantryItem("p3", "milk", "Mleko", "Молоко", 500.0, "ml", AisleCategory.DAIRY_EGGS.id)
     )
-    val biedronkaPromos = SeedCatalog.defaultPromos.filter { it.storeId == "biedronka" }
+    val biedronkaPromos = SamplePromos.all.filter { it.storeId == "biedronka" }
 
     val tx = KitchenEngine.executeCookTransaction(
       recipe = recipe,
@@ -140,7 +141,7 @@ class KitchenEngineTest {
     val ranking = KitchenEngine.compareStoresForShoppingList(
       shopping = shopping,
       stores = SeedCatalog.stores,
-      allPromos = SeedCatalog.defaultPromos
+      allPromos = SamplePromos.all
     )
 
     assertEquals("biedronka", ranking.first().store.id)
@@ -155,7 +156,7 @@ class KitchenEngineTest {
     assertTrue(KitchenEngine.isLowStock(lowEggs, SeedCatalog.ingredients))
     assertTrue(!KitchenEngine.isLowStock(fullEggs, SeedCatalog.ingredients))
 
-    val lidlPromos = SeedCatalog.defaultPromos.filter { it.storeId == "lidl" }
+    val lidlPromos = SamplePromos.all.filter { it.storeId == "lidl" }
     val shopping = listOf(
       ShoppingItem("s1", "avocado", "Awokado", "Авокадо", 1.0, "pcs", AisleCategory.VEG_FRUIT.id),
       ShoppingItem("s2", "berries", "Borówki", "Лохина", 250.0, "g", AisleCategory.VEG_FRUIT.id)
@@ -250,7 +251,7 @@ class KitchenEngineTest {
 
   @Test
   fun `ensureIngredientInShopping avoids duplicates and tops up smaller quantities`() {
-    val biedronkaPromos = SeedCatalog.defaultPromos.filter { it.storeId == "biedronka" }
+    val biedronkaPromos = SamplePromos.all.filter { it.storeId == "biedronka" }
     val onion1 = ShoppingItem("s1", "onion", "Cebula", "Цибуля", 1.0, "pcs", AisleCategory.VEG_FRUIT.id)
 
     val (listAfterFirst, addedFirst) = KitchenEngine.ensureIngredientInShopping(

@@ -419,17 +419,23 @@ enum class PromoMechanicType {
   SECOND_PERCENT_OFF
 }
 
-/** How far the price box on a leaflet photo could be read. */
+/** Whether the server read what it takes to pay an offer's price. */
 @Serializable
 enum class BoxReadingStatus {
-  /** The box was read: it states its condition, or has none. */
+  /** The conditions were read: the offer states its condition, or has none. */
   READ,
 
-  /** The box states a condition ("przy zakupie…", "drugi…") that could not be made out. */
-  UNCLEAR,
+  /** The conditions are not known, so the price must not pass for the price of one pack. */
+  UNCLEAR
+}
 
-  /** Neither the price nor a condition could be found on the photo. */
-  UNREADABLE
+/** What kind of price a leaflet prints. */
+@Serializable
+enum class PriceKind {
+  PROMO,
+
+  /** The shop itself calls it its new regular price: a price to count with, but no discount. */
+  REGULAR
 }
 
 @Serializable
@@ -445,6 +451,7 @@ data class StorePromo(
   val regularPrice: Double,
   val discountPercent: Int,
   val validLabel: String = "Gazetka tygodnia",
+  /** A picture of the bare package from our own server; blank when it has none. */
   val imageUrl: String = "",
   val mechanicType: PromoMechanicType = PromoMechanicType.SINGLE_DISCOUNT,
   /** Packs the basket must hold before the deal applies (2 for "przy zakupie 2 szt.", 4 for "2+2 gratis"). */
@@ -464,11 +471,17 @@ data class StorePromo(
    * once grouped it is the same for every product of one promotion and blank for a product on its own.
    */
   val boxKey: String = "",
-  /** Where the offer is printed, "leaflet/page/x1-y1-x2-y2" with the corners in shares of the page. */
-  val leafletPlace: String = "",
-  /** Address of the picture of that leaflet page. */
-  val leafletPageUrl: String = "",
-  /** What came of reading the box on the photo; null until the phone has read it. */
+  /** Page of the chain's own website where the leaflet can be opened; blank when there is none. */
+  val leafletUrl: String = "",
+  /** Page number in that leaflet; 0 when unknown. */
+  val leafletPageNo: Int = 0,
+  val priceKind: PriceKind = PriceKind.PROMO,
+  /** The lowest price of the 30 days before the cut; 0 when the leaflet prints none. */
+  val lowestPrice30: Double = 0.0,
+  /** First and last day of the offer, "YYYY-MM-DD"; blank when unknown. */
+  val startsAt: String = "",
+  val endsAt: String = "",
+  /** Whether the conditions of the price are known; null when the feed does not say. */
   val boxStatus: BoxReadingStatus? = null,
   /** Packs a day the deal is limited to; 0 when the leaflet prints no limit. */
   val limitPacks: Int = 0,
@@ -481,10 +494,13 @@ data class StorePromo(
   val hasUnclearCondition: Boolean
     get() = boxStatus == BoxReadingStatus.UNCLEAR && mechanicType == PromoMechanicType.SINGLE_DISCOUNT
 
+  /** "Od 28.12": announced, not in the shop yet. The label is worked out anew every day. */
+  val isUpcoming: Boolean get() = startsAt.isNotBlank() && validLabel.startsWith("Od ")
+
   val needsLoyaltyCard: Boolean get() = loyaltyCard.isNotBlank()
 
   /** Whether the basket may be priced by this deal; one that may not is shown, and the usual price is counted. */
-  val isCountable: Boolean get() = !hasUnclearCondition && !cardMissing
+  val isCountable: Boolean get() = !hasUnclearCondition && !cardMissing && !isUpcoming
 
   /** Something to work a price out from: the price itself, a multi-buy or a plain "-30%" on a whole line. */
   val hasTerms: Boolean get() = hasPrice || isMultiBuy || discountPercent > 0
@@ -493,10 +509,13 @@ data class StorePromo(
   val singlePackPrice: Double?
     get() = regularPrice.takeIf { isMultiBuy && it > 0.0 && it > promoPrice }
 
-  /** False for leaflet deals Blix lists without a price (e.g. "1+1 gratis"); the price is only in the leaflet. */
+  /** False for leaflet deals that name no price (e.g. "1+1 gratis"). */
   val hasPrice: Boolean get() = promoPrice > 0.0
 
   val savingsAmount: Double get() = (regularPrice - promoPrice).coerceAtLeast(0.0)
+
+  /** A regular price is counted like any other, but it is not an offer to boast about. */
+  val isPromotion: Boolean get() = priceKind == PriceKind.PROMO
 
   /** True when the till only honours the deal from several packs up. */
   val isMultiBuy: Boolean get() = minBuyQty > 1 || mechanicType != PromoMechanicType.SINGLE_DISCOUNT
@@ -507,6 +526,7 @@ data class StorePromo(
    */
   val effectiveDiscountPercent: Int
     get() = when {
+      !isPromotion -> 0
       discountPercent > 0 -> discountPercent
       mechanicType == PromoMechanicType.BUY_X_GET_Y_FREE -> (freeQty * 100) / minBuyQty.coerceAtLeast(1)
       mechanicType == PromoMechanicType.SECOND_PERCENT_OFF -> secondDiscountPercent / 2
@@ -514,6 +534,7 @@ data class StorePromo(
     }
 
   fun badgeText(lang: AppLanguage): String {
+    if (!isPromotion) return if (lang == AppLanguage.PL) "Cena regularna" else "Звичайна ціна"
     val custom = if (lang == AppLanguage.PL) promoBadgePl else promoBadgeUk
     if (custom.isNotBlank()) return custom
     val pl = lang == AppLanguage.PL
@@ -540,6 +561,38 @@ data class StorePromo(
   fun productTitle(lang: AppLanguage): String =
     if (lang == AppLanguage.PL) productTitlePl.ifBlank { productTitleUk } else productTitleUk.ifBlank { productTitlePl }
 }
+
+/** How the server's reading of one chain went. */
+@Serializable
+enum class StoreFeedStatus {
+  OK,
+
+  /** The chain publishes no current grocery leaflet. */
+  EMPTY,
+
+  /** The server cannot read the chain's offers automatically. */
+  UNAVAILABLE,
+
+  /** The chain is switched off on the server: the app shows nothing of it among the offers. */
+  OFF
+}
+
+/** What the server said about one chain; [leafletUrl] is the chain's own leaflet page. */
+@Serializable
+data class StoreFeed(
+  val storeId: String,
+  val status: StoreFeedStatus,
+  val readAt: String = "",
+  val leafletUrl: String = ""
+)
+
+/** One answer of the server: the offers and how each chain was read. */
+data class PromoFeed(
+  val promos: List<StorePromo>,
+  val stores: List<StoreFeed>,
+  /** Changes when a chain's offers or pictures are switched on or off on the server. */
+  val switchesMark: String = ""
+)
 
 @Serializable
 data class ShoppingItem(
@@ -653,8 +706,8 @@ data class StoreBasketSummary(
   val totalPln: Double = 0.0,
   val lines: List<StoreBasketLine> = emptyList()
 ) {
-  /** Whether a compared product is cheaper here thanks to a leaflet; without one the stores are equal. */
-  val hasComparedDeal: Boolean get() = lines.any { it.isDealPrice }
+  /** Whether a compared price is the store's own, from its leaflet; without one the stores are equal. */
+  val hasComparedDeal: Boolean get() = lines.any { it.isShopPrice }
 }
 
 /** One product of the list in one store. [promo] is null when only the usual price is known. */
@@ -662,9 +715,12 @@ data class StoreBasketLine(
   val item: ShoppingItem,
   val pricePln: Double,
   val promo: StorePromo?,
-  /** Whether [pricePln] is the deal's own price: one pack of a "przy zakupie 3" deal costs the usual one. */
-  val isDealPrice: Boolean = promo != null
-)
+  /** Whether [pricePln] is what the leaflet names: one pack of a "przy zakupie 3" deal costs the usual one. */
+  val isShopPrice: Boolean = promo != null
+) {
+  /** Whether that price is a promotion, not the shop's regular one. */
+  val isDealPrice: Boolean get() = isShopPrice && promo?.isPromotion == true
+}
 
 data class ShoppingBasketEstimate(
   val estimatedTotalPln: Double,

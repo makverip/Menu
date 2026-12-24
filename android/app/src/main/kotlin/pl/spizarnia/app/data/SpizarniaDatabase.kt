@@ -6,11 +6,10 @@ import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
 import androidx.core.database.getStringOrNull
+import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import pl.spizarnia.app.domain.CookingSessionState
 import pl.spizarnia.app.domain.CookingTimers
-import pl.spizarnia.app.domain.LeafletBoxParser
-import pl.spizarnia.app.domain.LeafletBoxReading
 import pl.spizarnia.app.domain.LearnedReceiptMapping
 import pl.spizarnia.app.model.*
 
@@ -105,38 +104,7 @@ class SpizarniaDatabase(context: Context) :
     db.execSQL("CREATE INDEX idx_rec_ing_recipe ON recipe_ingredients(recipe_id)")
     createCookingSessionTable(db)
 
-    db.execSQL(
-      """
-      CREATE TABLE store_promos (
-        id TEXT PRIMARY KEY NOT NULL,
-        store_id TEXT NOT NULL,
-        ingredient_id TEXT NOT NULL,
-        product_title_pl TEXT NOT NULL,
-        product_title_uk TEXT NOT NULL,
-        pack_qty REAL NOT NULL,
-        pack_unit_code TEXT NOT NULL,
-        promo_price REAL NOT NULL,
-        regular_price REAL NOT NULL,
-        discount_percent INTEGER NOT NULL,
-        valid_label TEXT NOT NULL,
-        image_url TEXT NOT NULL DEFAULT '',
-        mechanic_type TEXT NOT NULL DEFAULT 'SINGLE_DISCOUNT',
-        min_buy_qty INTEGER NOT NULL DEFAULT 1,
-        free_qty INTEGER NOT NULL DEFAULT 0,
-        second_discount_percent INTEGER NOT NULL DEFAULT 0,
-        promo_badge_pl TEXT NOT NULL DEFAULT '',
-        promo_badge_uk TEXT NOT NULL DEFAULT '',
-        loyalty_card TEXT NOT NULL DEFAULT '',
-        limit_label TEXT NOT NULL DEFAULT '',
-        box_key TEXT NOT NULL DEFAULT '',
-        leaflet_place TEXT NOT NULL DEFAULT '',
-        leaflet_page_url TEXT NOT NULL DEFAULT ''
-      )
-      """.trimIndent()
-    )
-    db.execSQL("CREATE INDEX idx_promos_store ON store_promos(store_id)")
-    db.execSQL("CREATE INDEX idx_promos_ingredient ON store_promos(ingredient_id)")
-    createLeafletReadingsTable(db)
+    for (sql in PROMOS_SCHEMA) db.execSQL(sql)
 
     db.execSQL(
       """
@@ -258,7 +226,6 @@ class SpizarniaDatabase(context: Context) :
   override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
     if (oldVersion < 2) {
       runCatching { db.execSQL("ALTER TABLE recipes ADD COLUMN image_url TEXT NOT NULL DEFAULT ''") }
-      runCatching { db.execSQL("ALTER TABLE store_promos ADD COLUMN image_url TEXT NOT NULL DEFAULT ''") }
       runCatching { db.execSQL("ALTER TABLE cook_history ADD COLUMN image_url TEXT NOT NULL DEFAULT ''") }
       putSettingInternal(db, KEY_ONBOARDING_DONE, "true")
     }
@@ -296,16 +263,7 @@ class SpizarniaDatabase(context: Context) :
       }
       createCookingSessionTable(db)
     }
-    if (oldVersion < 10) {
-      // Which promotions are printed in one leaflet box.
-      runCatching { db.execSQL("ALTER TABLE store_promos ADD COLUMN box_key TEXT NOT NULL DEFAULT ''") }
-    }
-    if (oldVersion < 11) {
-      // Where each offer is printed, and what the phone read in its box.
-      runCatching { db.execSQL("ALTER TABLE store_promos ADD COLUMN leaflet_place TEXT NOT NULL DEFAULT ''") }
-      runCatching { db.execSQL("ALTER TABLE store_promos ADD COLUMN leaflet_page_url TEXT NOT NULL DEFAULT ''") }
-      createLeafletReadingsTable(db)
-    }
+    // Versions 10 and 11 only changed the offers cache, which version 13 rebuilds.
     if (oldVersion < 12) {
       // Pantry "how long has it been lying here" clock; known items start counting from their last edit.
       for (sql in V12_COLUMNS) {
@@ -313,6 +271,11 @@ class SpizarniaDatabase(context: Context) :
       }
       runCatching { db.execSQL("UPDATE pantry_items SET stocked_at = updated_at WHERE stocked_at = 0") }
       createUsageTable(db)
+    }
+    if (oldVersion < 13) {
+      // Offers come from our server alone now. The stored ones are thrown away, and so are the
+      // picture addresses the household's rows kept from where the app used to read them.
+      for (sql in V13_SQL) runCatching { db.execSQL(sql) }
     }
     // The schema changed: re-apply the signed content pack on next sync.
     putSettingInternal(db, KEY_CONTENT_PACK_VERSION, "0")
@@ -352,8 +315,8 @@ class SpizarniaDatabase(context: Context) :
       insertRecipeInternal(db, recipe)
     }
     putSettingInternal(db, KEY_BUILTIN_CATALOG_HASH, catalog.contentHash)
-    // No promos until the first sync: SeedCatalog.defaultPromos are samples with made-up prices, and
-    // on a first launch without internet they stayed on screen as if they were this week's leaflet.
+    // No promos until the first sync: made-up samples, shown on a first launch without internet, stayed
+    // on screen as if they were this week's leaflet.
   }
 
   /**
@@ -713,68 +676,16 @@ class SpizarniaDatabase(context: Context) :
     writableDatabase.update("recipes", cv, "id = ?", arrayOf(recipeId))
   }
 
-  /** What the phone read on the leaflets' photos ([LeafletBoxReading] as JSON), so each is read once. */
-  private fun createLeafletReadingsTable(db: SQLiteDatabase) {
-    db.execSQL(
-      """
-      CREATE TABLE IF NOT EXISTS leaflet_readings (
-        box_key TEXT PRIMARY KEY NOT NULL,
-        parser_version INTEGER NOT NULL,
-        reading_json TEXT NOT NULL,
-        read_at INTEGER NOT NULL
-      )
-      """.trimIndent()
-    )
-  }
-
-  fun loadLeafletReadings(): Map<String, LeafletBoxReading> {
-    val map = HashMap<String, LeafletBoxReading>()
-    readableDatabase.rawQuery(
-      "SELECT box_key, reading_json FROM leaflet_readings WHERE parser_version = ?",
-      arrayOf(LeafletBoxParser.VERSION.toString())
-    ).use { c ->
-      while (c.moveToNext()) {
-        runCatching { json.decodeFromString(LeafletBoxReading.serializer(), c.getString(1)) }.getOrNull()?.let { map[c.getString(0)] = it }
-      }
-    }
-    return map
-  }
-
-  fun saveLeafletReadings(readings: Map<String, LeafletBoxReading>) {
-    if (readings.isEmpty()) return
-    val now = System.currentTimeMillis()
-    val db = writableDatabase
-    db.beginTransaction()
-    try {
-      for ((key, reading) in readings) {
-        val cv = ContentValues().apply {
-          put("box_key", key)
-          put("parser_version", LeafletBoxParser.VERSION)
-          put("reading_json", json.encodeToString(LeafletBoxReading.serializer(), reading))
-          put("read_at", now)
-        }
-        db.insertWithOnConflict("leaflet_readings", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
-      }
-      db.setTransactionSuccessful()
-    } finally {
-      db.endTransaction()
-    }
-  }
-
-  /** Leaflets last a week or two: readings a month old belong to ones long over. */
-  fun purgeLeafletReadings(olderThanMs: Long = 30L * 24 * 60 * 60 * 1000) {
-    writableDatabase.delete("leaflet_readings", "read_at < ?", arrayOf((System.currentTimeMillis() - olderThanMs).toString()))
-  }
-
   fun loadPromos(): List<StorePromo> {
     val list = ArrayList<StorePromo>()
     readableDatabase.rawQuery(
       """
       SELECT id, store_id, ingredient_id, product_title_pl, product_title_uk,
-             pack_qty, pack_unit_code, promo_price, regular_price, discount_percent, valid_label, image_url,
+             pack_qty, pack_unit_code, promo_price, regular_price, discount_percent, valid_label,
              mechanic_type, min_buy_qty, free_qty, second_discount_percent,
              promo_badge_pl, promo_badge_uk, loyalty_card, limit_label, box_key,
-             leaflet_place, leaflet_page_url
+             leaflet_url, leaflet_page_no, price_kind, lowest_price_30, starts_at, ends_at,
+             box_status, limit_packs, image_url
       FROM store_promos
       ORDER BY discount_percent DESC
       """.trimIndent(),
@@ -794,19 +705,25 @@ class SpizarniaDatabase(context: Context) :
             regularPrice = c.getDouble(8),
             discountPercent = c.getInt(9),
             validLabel = c.getString(10),
-            imageUrl = c.getString(11).orEmpty(),
-            mechanicType = runCatching { PromoMechanicType.valueOf(c.getString(12).orEmpty()) }
+            mechanicType = runCatching { PromoMechanicType.valueOf(c.getString(11).orEmpty()) }
               .getOrDefault(PromoMechanicType.SINGLE_DISCOUNT),
-            minBuyQty = c.getInt(13).coerceAtLeast(1),
-            freeQty = c.getInt(14),
-            secondDiscountPercent = c.getInt(15),
-            promoBadgePl = c.getString(16).orEmpty(),
-            promoBadgeUk = c.getString(17).orEmpty(),
-            loyaltyCard = c.getString(18).orEmpty(),
-            limitLabel = c.getString(19).orEmpty(),
-            boxKey = c.getString(20).orEmpty(),
-            leafletPlace = c.getString(21).orEmpty(),
-            leafletPageUrl = c.getString(22).orEmpty()
+            minBuyQty = c.getInt(12).coerceAtLeast(1),
+            freeQty = c.getInt(13),
+            secondDiscountPercent = c.getInt(14),
+            promoBadgePl = c.getString(15).orEmpty(),
+            promoBadgeUk = c.getString(16).orEmpty(),
+            loyaltyCard = c.getString(17).orEmpty(),
+            limitLabel = c.getString(18).orEmpty(),
+            boxKey = c.getString(19).orEmpty(),
+            leafletUrl = c.getString(20).orEmpty(),
+            leafletPageNo = c.getInt(21),
+            priceKind = runCatching { PriceKind.valueOf(c.getString(22).orEmpty()) }.getOrDefault(PriceKind.PROMO),
+            lowestPrice30 = c.getDouble(23),
+            startsAt = c.getString(24).orEmpty(),
+            endsAt = c.getString(25).orEmpty(),
+            boxStatus = c.getString(26).orEmpty().let { name -> BoxReadingStatus.entries.firstOrNull { it.name == name } },
+            limitPacks = c.getInt(27),
+            imageUrl = c.getString(28).orEmpty()
           )
         )
       }
@@ -837,14 +754,20 @@ class SpizarniaDatabase(context: Context) :
       put("loyalty_card", promo.loyaltyCard)
       put("limit_label", promo.limitLabel)
       put("box_key", promo.boxKey)
-      put("leaflet_place", promo.leafletPlace)
-      put("leaflet_page_url", promo.leafletPageUrl)
+      put("leaflet_url", promo.leafletUrl)
+      put("leaflet_page_no", promo.leafletPageNo)
+      put("price_kind", promo.priceKind.name)
+      put("lowest_price_30", promo.lowestPrice30)
+      put("starts_at", promo.startsAt)
+      put("ends_at", promo.endsAt)
+      put("box_status", promo.boxStatus?.name.orEmpty())
+      put("limit_packs", promo.limitPacks)
     }
     db.insertWithOnConflict("store_promos", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
   }
 
+  /** Stores one answer of the server; an empty one means there are no offers now. */
   fun replacePromos(promos: List<StorePromo>) {
-    if (promos.isEmpty()) return
     val db = writableDatabase
     db.beginTransaction()
     try {
@@ -856,6 +779,14 @@ class SpizarniaDatabase(context: Context) :
     } finally {
       db.endTransaction()
     }
+  }
+
+  fun loadStoreFeeds(): List<StoreFeed> = runCatching {
+    json.decodeFromString(ListSerializer(StoreFeed.serializer()), getSetting(KEY_STORE_FEEDS, "[]"))
+  }.getOrDefault(emptyList())
+
+  fun saveStoreFeeds(stores: List<StoreFeed>) {
+    setSetting(KEY_STORE_FEEDS, json.encodeToString(ListSerializer(StoreFeed.serializer()), stores))
   }
 
   fun loadHistory(): List<CookHistoryEntry> {
@@ -1252,7 +1183,7 @@ class SpizarniaDatabase(context: Context) :
 
   companion object {
     private const val DB_NAME = "spizarnia.db"
-    private const val DB_VERSION = 12
+    private const val DB_VERSION = 13
 
     /** Added in v9 (recipe v2); each runs on its own so a column that already exists cannot stop the rest. */
     private val V9_COLUMNS = listOf(
@@ -1288,6 +1219,61 @@ class SpizarniaDatabase(context: Context) :
       "ALTER TABLE pantry_items ADD COLUMN remind_after INTEGER NOT NULL DEFAULT 0",
       "ALTER TABLE pantry_items ADD COLUMN snooze_count INTEGER NOT NULL DEFAULT 0"
     )
+
+    /** Where the app read leaflets before version 13; it takes nothing from there any more. */
+    private const val RETIRED_PHOTO_HOST = "blix.pl"
+
+    fun isRetiredPhoto(url: String): Boolean = url.contains(RETIRED_PHOTO_HOST)
+
+    /** The offers cache. It is filled anew from the server, so nothing in it has to survive an upgrade. */
+    internal val PROMOS_SCHEMA: List<String> = listOf(
+      """
+      CREATE TABLE store_promos (
+        id TEXT PRIMARY KEY NOT NULL,
+        store_id TEXT NOT NULL,
+        ingredient_id TEXT NOT NULL,
+        product_title_pl TEXT NOT NULL,
+        product_title_uk TEXT NOT NULL,
+        pack_qty REAL NOT NULL,
+        pack_unit_code TEXT NOT NULL,
+        promo_price REAL NOT NULL,
+        regular_price REAL NOT NULL,
+        discount_percent INTEGER NOT NULL,
+        valid_label TEXT NOT NULL,
+        image_url TEXT NOT NULL DEFAULT '',
+        mechanic_type TEXT NOT NULL DEFAULT 'SINGLE_DISCOUNT',
+        min_buy_qty INTEGER NOT NULL DEFAULT 1,
+        free_qty INTEGER NOT NULL DEFAULT 0,
+        second_discount_percent INTEGER NOT NULL DEFAULT 0,
+        promo_badge_pl TEXT NOT NULL DEFAULT '',
+        promo_badge_uk TEXT NOT NULL DEFAULT '',
+        loyalty_card TEXT NOT NULL DEFAULT '',
+        limit_label TEXT NOT NULL DEFAULT '',
+        box_key TEXT NOT NULL DEFAULT '',
+        leaflet_url TEXT NOT NULL DEFAULT '',
+        leaflet_page_no INTEGER NOT NULL DEFAULT 0,
+        price_kind TEXT NOT NULL DEFAULT 'PROMO',
+        lowest_price_30 REAL NOT NULL DEFAULT 0,
+        starts_at TEXT NOT NULL DEFAULT '',
+        ends_at TEXT NOT NULL DEFAULT '',
+        box_status TEXT NOT NULL DEFAULT '',
+        limit_packs INTEGER NOT NULL DEFAULT 0
+      )
+      """.trimIndent(),
+      "CREATE INDEX idx_promos_store ON store_promos(store_id)",
+      "CREATE INDEX idx_promos_ingredient ON store_promos(ingredient_id)"
+    )
+
+    /** v13: only caches are dropped; rows of the household keep everything but a retired picture address. */
+    internal val V13_SQL: List<String> = listOf(
+      "DROP TABLE IF EXISTS store_promos",
+      "DROP TABLE IF EXISTS leaflet_readings",
+      "UPDATE pantry_items SET image_url = '' WHERE image_url LIKE '%$RETIRED_PHOTO_HOST%'",
+      "UPDATE shopping_items SET image_url = '' WHERE image_url LIKE '%$RETIRED_PHOTO_HOST%'",
+      "UPDATE user_custom_products SET image_url = '' WHERE image_url LIKE '%$RETIRED_PHOTO_HOST%'"
+    ) + PROMOS_SCHEMA
+
+    private const val KEY_STORE_FEEDS = "promo_store_feeds"
 
     const val KEY_SELECTED_STORE = "selected_store"
     const val KEY_LANGUAGE = "language"

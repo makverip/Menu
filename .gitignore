@@ -57,3 +57,4 @@ tools/product-pack/raw/
 tools/recipe-photos/raw/
 
 .cache/
+dist/promos/

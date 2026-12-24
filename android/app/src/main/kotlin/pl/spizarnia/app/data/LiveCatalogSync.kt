@@ -3,38 +3,33 @@ package pl.spizarnia.app.data
 import java.net.HttpURLConnection
 import java.net.URL
 import java.time.LocalDate
-import java.time.LocalDateTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import java.time.format.DateTimeParseException
 import java.time.temporal.ChronoUnit
 import java.util.Locale
 import java.util.concurrent.ConcurrentHashMap
-import java.util.zip.CRC32
 import kotlin.math.roundToInt
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.coroutineScope
-import kotlinx.coroutines.sync.Semaphore
-import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.JsonArray
-import kotlinx.serialization.json.JsonElement
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.JsonPrimitive
+import kotlinx.serialization.json.booleanOrNull
 import kotlinx.serialization.json.doubleOrNull
 import kotlinx.serialization.json.intOrNull
-import kotlinx.serialization.json.longOrNull
-import kotlinx.serialization.json.jsonArray
 import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import pl.spizarnia.app.domain.Lookalikes
+import pl.spizarnia.app.model.BoxReadingStatus
+import pl.spizarnia.app.model.PriceKind
+import pl.spizarnia.app.model.PromoFeed
 import pl.spizarnia.app.model.PromoMechanicType
 import pl.spizarnia.app.model.Recipe
 import pl.spizarnia.app.model.RecipeIngredient
 import pl.spizarnia.app.model.AisleCategory
+import pl.spizarnia.app.model.StoreFeed
+import pl.spizarnia.app.model.StoreFeedStatus
 import pl.spizarnia.app.model.StorePromo
 
 class LiveCatalogSync {
@@ -302,72 +297,27 @@ class LiveCatalogSync {
     OfferRule("baguette", 1.0, "pcs", 2.99, "Багет", listOf(rx("\\bbagietk")), listOf(rx("czosn"), rx("\\bserem\\b"), rx("cheese"), rx("guseppe"), rx("cebul")))
   )
 
-  private val windowOffersRx = Regex("""window\.offers\s*=\s*(\[[^\r\n]*\])""")
-  private val leafletCardRx = Regex(
-    """data-brand-slug="([a-z0-9-]+)"\s+data-leaflet-id="(\d+)"\s+data-leaflet-name="([^"]*)"[^>]*?data-date-start="([^"]+)"\s+data-date-end="([^"]+)""""
-  )
-  private val cardDateFormat = DateTimeFormatter.ofPattern("MMMM d, yyyy HH:mm", Locale.ENGLISH)
-  private val offerDateFormat = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss")
-  private val labelDateFormat = DateTimeFormatter.ofPattern("dd.MM")
-  private val warsaw: ZoneId = ZoneId.of("Europe/Warsaw")
-
   private val householdIds: Set<String> =
     SeedCatalog.ingredients.filter { it.aisle == AisleCategory.HOUSEHOLD }.mapTo(HashSet()) { it.id }
 
-  /** Caps concurrent leaflet downloads across all stores (each page is ~200 KB gzipped). */
-  private val leafletDownloads = Semaphore(6)
-
   private fun rx(pattern: String) = Regex(pattern, RegexOption.IGNORE_CASE)
 
-  private fun openGet(url: String, timeoutMs: Int): HttpURLConnection =
-    (URL(url).openConnection() as HttpURLConnection).apply {
+  /** The body of a successful answer, or null when the server cannot be reached or says no. */
+  private fun httpGet(url: String): String? = runCatching {
+    val conn = (URL(url).openConnection() as HttpURLConnection).apply {
       requestMethod = "GET"
-      connectTimeout = timeoutMs
-      readTimeout = timeoutMs
+      connectTimeout = SERVER_FEED_TIMEOUT_MS
+      readTimeout = SERVER_FEED_TIMEOUT_MS
       instanceFollowRedirects = true
-      setRequestProperty(
-        "User-Agent",
-        "Mozilla/5.0 (Linux; Android 15; Pixel 8) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Mobile Safari/537.36"
-      )
-      setRequestProperty("Accept", "text/html,application/json,*/*")
+      setRequestProperty("User-Agent", "Mozilla/5.0 (Android 15; Spizarnia/2.0)")
+      setRequestProperty("Accept", "application/json")
     }
-
-  private fun httpGet(url: String, timeoutMs: Int = 5500): String? {
-    val conn = openGet(url, timeoutMs)
-    return try {
-      if (conn.responseCode in 200..299) {
-        conn.inputStream.bufferedReader().use { it.readText() }
-      } else null
-    } catch (_: Exception) {
-      null
+    try {
+      if (conn.responseCode in 200..299) conn.inputStream.bufferedReader().use { it.readText() } else null
     } finally {
       conn.disconnect()
     }
-  }
-
-  /**
-   * Streams a page line by line and returns the first line containing [marker], without keeping the
-   * rest of the (multi-megabyte) leaflet page in memory.
-   */
-  /** The lines of a page that contain [markers], up to the one with the last of them. */
-  private fun httpFindLines(url: String, markers: List<String>, timeoutMs: Int = 8000): Map<String, String> {
-    val conn = openGet(url, timeoutMs)
-    val found = HashMap<String, String>()
-    return try {
-      if (conn.responseCode !in 200..299) return found
-      conn.inputStream.bufferedReader().useLines { lines ->
-        for (line in lines) {
-          markers.firstOrNull { it !in found && line.contains(it) }?.let { found[it] = line }
-          if (markers.last() in found) break
-        }
-      }
-      found
-    } catch (_: Exception) {
-      found
-    } finally {
-      conn.disconnect()
-    }
-  }
+  }.getOrNull()
 
   /**
    * Anatomical cuts, oils and grains where "z …" names the product itself ("Filet z kurczaka",
@@ -447,19 +397,54 @@ class LiveCatalogSync {
   private val decidedRules = ConcurrentHashMap<String, Decision>()
 
   /**
-   * Fetches the server-enriched v3 multi-buy feed (`/api/promos?live=1`): OCR-decoded Biedronka/Lidl
-   * `BUY_X_GET_Y_FREE` / `SECOND_PERCENT_OFF` / `MULTI_BUY_PRICE` deals, already classified and deduped
-   * server-side. Returns null on any network/parse failure so the caller falls back to direct scraping.
+   * The offers our server gathers from the chains' own websites, or null when it cannot be reached:
+   * the phone then keeps what it has. It never fills a store with anything of its own.
    */
-  private fun fetchServerPromoFeed(): List<StorePromo>? {
-    val body = httpGet("$BAKED_SERVER_URL/api/promos?live=1&boxes=1", SERVER_FEED_TIMEOUT_MS) ?: return null
+  suspend fun fetchLivePolishPromos(): PromoFeed? = withContext(Dispatchers.IO) {
+    decidedRules.clear()
+    httpGet("$BAKED_SERVER_URL/api/promos?live=1&boxes=1")?.let { parseServerFeed(it) }
+  }
+
+  /**
+   * The mark of the server's switches (see [PromoFeed.switchesMark]) without its offers: a few bytes,
+   * asked for whenever the app is opened. Null when the server cannot be reached or does not say.
+   */
+  suspend fun fetchSwitchesMark(): String? = withContext(Dispatchers.IO) {
+    httpGet("$BAKED_SERVER_URL/api/promos?status=1")?.let(::parseSwitchesMark)
+  }
+
+  internal fun parseSwitchesMark(body: String): String? =
+    runCatching { json.parseToJsonElement(body).jsonObject.string("switchesMark") }.getOrNull()?.ifEmpty { null }
+
+  /**
+   * The server's answer as the app may show it, or null when it is none. Only offers read from the
+   * chains themselves (`source: "chains"`) are taken: a server that does not say so is an older one.
+   */
+  internal fun parseServerFeed(body: String, today: LocalDate = today()): PromoFeed? {
     val root = runCatching { json.parseToJsonElement(body).jsonObject }.getOrNull() ?: return null
+    if (root.string("source") != FEED_SOURCE) return null
     val arr = (root["promos"] as? JsonArray) ?: return null
-    // The deployed feed may still carry offers of leaflets that already ended ("Do 06.12" on the
-    // 9th): those are no promotion any more, and they were the stale duplicates on the Promocje tab.
-    val today = LocalDate.now(warsaw)
-    return arr.mapNotNull { el -> (el as? JsonObject)?.let(::parseServerPromo) }
-      .filterNot { isExpiredLabel(it.validLabel, today) }
+    val promos = arr.mapNotNull { el -> (el as? JsonObject)?.let(::parseServerPromo) }
+      .filterNot { isEnded(it, today) }
+    val stores = (root["stores"] as? JsonArray).orEmpty().mapNotNull { el -> (el as? JsonObject)?.let(::parseStore) }
+    val switchedOff = stores.filter { it.status == StoreFeedStatus.OFF }.mapTo(HashSet()) { it.storeId }
+    return PromoFeed(groupUmbrellaPromos(promos.filterNot { it.storeId in switchedOff }), stores, root.string("switchesMark"))
+  }
+
+  private fun parseStore(obj: JsonObject): StoreFeed? {
+    val storeId = obj.string("storeId").ifEmpty { return null }
+    val status = StoreFeedStatus.entries.firstOrNull { it.name.equals(obj.string("status"), ignoreCase = true) } ?: return null
+    return StoreFeed(storeId, status, obj.string("readAt"), webPage(obj.string("leafletUrl")))
+  }
+
+  /** An address the browser may be sent to, or "". */
+  private fun webPage(url: String): String = url.takeIf { it.startsWith("https://") }.orEmpty()
+
+  /** A picture our own server serves, or "": the phone takes none from a chain or anyone else. */
+  private fun ownPicture(url: String): String = when {
+    url.startsWith("$BAKED_SERVER_URL/") -> url
+    url.startsWith("/") && !url.startsWith("//") -> BAKED_SERVER_URL + url
+    else -> ""
   }
 
   private val ownRuleIds: Set<String> = rules.mapTo(HashSet()) { it.ingredientId }
@@ -484,262 +469,59 @@ class LiveCatalogSync {
     }
     val mechanicType = PromoMechanicType.entries.firstOrNull { it.name == obj.string("mechanicType") }
       ?: PromoMechanicType.SINGLE_DISCOUNT
-    val promoPrice = (obj["promoPrice"] as? JsonPrimitive)?.doubleOrNull ?: 0.0
-    // The server's pack is that of the product it took the offer for: a litre of "milk" for a box of formula.
-    val ownPack = if (ingredientId != servedId) resolveOffer(titlePl, promoPrice) else null
-    val served = StorePromo(
+    val promoPrice = obj.number("promoPrice")
+    val servedQty = (obj["packQty"] as? JsonPrimitive)?.doubleOrNull ?: 1.0
+    val servedUnit = obj.string("packUnitCode").ifBlank { "pcs" }
+    // The server's pack is that of the product it took the offer for: a litre of "milk" for a box of
+    // formula. One it took for nothing keeps the size the leaflet states; "1 pcs" states none.
+    val ownPack = if (ingredientId != servedId && (servedId.isNotBlank() || (servedQty == 1.0 && servedUnit == "pcs"))) {
+      resolveOffer(titlePl, promoPrice)
+    } else null
+    // "Nowa cena regularna" is a price to pay, never a saving.
+    val isRegular = obj.string("priceKind") == "regular"
+    return StorePromo(
       id = obj.string("id").ifBlank { "live_${storeId}_${titlePl.hashCode()}" },
       storeId = storeId,
       ingredientId = ingredientId,
       productTitlePl = titlePl,
       productTitleUk = titleUk,
-      packQty = ownPack?.packQty ?: (obj["packQty"] as? JsonPrimitive)?.doubleOrNull ?: 1.0,
-      packUnitCode = ownPack?.unitCode ?: obj.string("packUnitCode").ifBlank { "pcs" },
+      packQty = ownPack?.packQty ?: servedQty,
+      packUnitCode = ownPack?.unitCode ?: servedUnit,
       promoPrice = promoPrice,
-      regularPrice = (obj["regularPrice"] as? JsonPrimitive)?.doubleOrNull ?: 0.0,
-      discountPercent = (obj["discountPercent"] as? JsonPrimitive)?.intOrNull ?: 0,
+      regularPrice = if (isRegular) promoPrice else obj.number("regularPrice"),
+      discountPercent = if (isRegular) 0 else obj.int("discountPercent"),
       validLabel = obj.string("validLabel").ifBlank { "Gazetka tygodnia" },
-      imageUrl = obj.string("imageUrl"),
+      imageUrl = ownPicture(obj.string("imageUrl")),
       mechanicType = mechanicType,
-      minBuyQty = (obj["minBuyQty"] as? JsonPrimitive)?.intOrNull ?: 1,
-      freeQty = (obj["freeQty"] as? JsonPrimitive)?.intOrNull ?: 0,
-      secondDiscountPercent = (obj["secondDiscountPercent"] as? JsonPrimitive)?.intOrNull ?: 0,
+      minBuyQty = obj.int("minBuyQty").coerceAtLeast(1),
+      freeQty = obj.int("freeQty"),
+      secondDiscountPercent = obj.int("secondDiscountPercent"),
       promoBadgePl = obj.string("promoBadgePl"),
       promoBadgeUk = obj.string("promoBadgeUk"),
       loyaltyCard = obj.string("loyaltyCard"),
       limitLabel = obj.string("limitLabel"),
       boxKey = obj.string("leafletBox"),
-      leafletPlace = obj.string("leafletBox"),
-      leafletPageUrl = obj.string("leafletPage")
+      leafletUrl = webPage(obj.string("leafletUrl")),
+      leafletPageNo = obj.int("leafletPageNo").coerceAtLeast(0),
+      priceKind = if (isRegular) PriceKind.REGULAR else PriceKind.PROMO,
+      lowestPrice30 = obj.number("lowestPrice30").coerceAtLeast(0.0),
+      startsAt = obj.string("startsAt"),
+      endsAt = obj.string("endsAt"),
+      boxStatus = when ((obj["conditionKnown"] as? JsonPrimitive)?.booleanOrNull) {
+        true -> BoxReadingStatus.READ
+        false -> BoxReadingStatus.UNCLEAR
+        null -> null
+      },
+      limitPacks = obj.int("limitPacks").coerceAtLeast(0)
     )
-    return withProvenDiscount(served, obj.string("discountSource"))
-  }
-
-  /**
-   * Whether the server's feed can stand in for reading the leaflets here. One that does not say which
-   * leaflet box a row comes from has thrown away all but one product of most boxes. One that does not
-   * say which page it is on reads only a few leaflets of each store (41 deals of Dino's 406), and
-   * leaves nothing to open with "show in the leaflet". Either only fills in for a store Blix fails for.
-   */
-  internal fun isFullFeed(feed: List<StorePromo>): Boolean =
-    feed.size >= MIN_RICH_SERVER_FEED_SIZE && feed.any { it.boxKey.isNotBlank() } && feed.any { it.leafletPageUrl.isNotBlank() }
-
-  suspend fun fetchLivePolishPromos(): List<StorePromo> = withContext(Dispatchers.IO) {
-    val storeIds = SeedCatalog.stores.map { it.id }
-    decidedRules.clear()
-
-    val serverFeed = runCatching { fetchServerPromoFeed() }.getOrNull()
-    if (serverFeed != null && isFullFeed(serverFeed)) {
-      val byStore = serverFeed.groupBy { it.storeId }
-      val perStore = coroutineScope {
-        storeIds.map { storeId ->
-          async {
-            val fromServer = byStore[storeId].orEmpty()
-            if (fromServer.size >= MIN_PROMOS_PER_STORE) {
-              fromServer
-            } else {
-              val servedIngIds = fromServer.map { it.ingredientId }.filter { it.isNotBlank() }.toSet()
-              val direct = runCatching { scrapeBlixStore(storeId) }.getOrDefault(emptyList())
-                .filterNot { it.ingredientId in servedIngIds }
-              // Only leaflet data: SeedCatalog.defaultPromos are samples with made-up prices, and
-              // mixed in here they passed for this week's deals of a store Blix could not be read for.
-              fromServer + direct
-            }
-          }
-        }.awaitAll()
-      }
-      return@withContext groupUmbrellaPromos(perStore.flatten())
-    }
-
-    // Server feed unreachable or near empty: read Blix directly. A store it cannot be read for has
-    // no promos rather than sample ones.
-    val perStore = coroutineScope {
-      storeIds.map { storeId ->
-        async {
-          val direct = runCatching { scrapeBlixStore(storeId) }.getOrDefault(emptyList())
-          val served = serverFeed.orEmpty().filter { it.storeId == storeId }
-          if (direct.size >= MIN_PROMOS_PER_STORE || direct.size >= served.size) direct else served
-        }
-      }.awaitAll()
-    }
-    groupUmbrellaPromos(perStore.flatten())
-  }
-
-  private data class LeafletRef(val url: String, val name: String, val start: LocalDateTime?, val end: LocalDateTime?)
-
-  private data class RawOffer(
-    val name: String,
-    val brand: String,
-    val priceGrosze: Double,
-    val percentDiscount: Int,
-    val imageUrl: String,
-    val leafletId: Long,
-    val start: LocalDateTime?,
-    val end: LocalDateTime?,
-    val boxKey: String,
-    val pageUrl: String
-  )
-
-  /**
-   * All grocery promotions currently in a store's Blix leaflets: every current or about-to-start
-   * leaflet is read (not only the main one), and every food/drink offer in it is kept. Appliances,
-   * cosmetics, cleaning products, pet food, toys, plants and alcohol are left out (see [GroceryClassifier]).
-   */
-  private suspend fun scrapeBlixStore(storeId: String): List<StorePromo> {
-    val storeHtml = httpGet("https://blix.pl/sklep/$storeId/") ?: return emptyList()
-    val now = LocalDateTime.now(warsaw)
-    val leaflets = findCurrentLeaflets(storeId, storeHtml, now)
-
-    val offersPerLeaflet = coroutineScope {
-      leaflets.map { leaflet ->
-        async { leafletDownloads.withPermit { runCatching { fetchLeafletOffers(leaflet.url) }.getOrDefault(emptyList()) } }
-      }.awaitAll()
-    }
-
-    // One product per store, keyed by its name alone. The same item appears in several leaflets, often
-    // once without a price ("Majonez dekoracyjny Winiary" at 0) and once with it (9,97 zł) — always keep
-    // the priced copy, and the cheapest one when several are priced.
-    val byName = LinkedHashMap<String, StorePromo>()
-    for (offers in offersPerLeaflet) {
-      val keep = GroceryClassifier.selectGroceries(offers.map { it.name })
-      offers.forEachIndexed { i, offer ->
-        if (!keep[i] && matchRule(offer.name) == null) return@forEachIndexed
-        if (offer.end != null && offer.end.isBefore(now)) return@forEachIndexed
-        if (offer.start != null && offer.start.isAfter(now.plusDays(UPCOMING_DAYS))) return@forEachIndexed
-        // Price 0 = Blix lists the deal without a price (multi-buy etc.); it's still a promotion, so keep it.
-        if (offer.priceGrosze < 0.0 || offer.priceGrosze > MAX_PRICE_GROSZE) return@forEachIndexed
-        val key = GroceryClassifier.normalize(offer.name)
-        val candidate = toStorePromo(storeId, offer, key + "|" + offer.priceGrosze.roundToInt(), now)
-        val existing = byName[key]
-        val better = existing == null ||
-          (candidate.promoPrice > 0.0 && existing.promoPrice <= 0.0) ||
-          (candidate.promoPrice > 0.0 && existing.promoPrice > 0.0 && candidate.promoPrice < existing.promoPrice)
-        if (better) byName[key] = candidate
-      }
-    }
-    return byName.values.toList()
-  }
-
-  private fun findCurrentLeaflets(storeId: String, storeHtml: String, now: LocalDateTime): List<LeafletRef> {
-    val byUrl = LinkedHashMap<String, LeafletRef>()
-    for (m in leafletCardRx.findAll(storeHtml)) {
-      if (m.groupValues[1] != storeId) continue
-      val url = "https://blix.pl/sklep/$storeId/gazetka/${m.groupValues[2]}/"
-      if (url in byUrl) continue
-      byUrl[url] = LeafletRef(
-        url = url,
-        name = m.groupValues[3].replace("&amp;", "&"),
-        start = parseOrNull(m.groupValues[4].trim(), cardDateFormat),
-        end = parseOrNull(m.groupValues[5].trim(), cardDateFormat)
-      )
-    }
-    if (byUrl.isEmpty()) {
-      // Page layout changed: fall back to every leaflet link and let the offer dates do the filtering.
-      val linkRx = Regex("""(?:https://blix\.pl)?(/sklep/$storeId/gazetka/\d+/)""", RegexOption.IGNORE_CASE)
-      for (m in linkRx.findAll(storeHtml)) {
-        val url = "https://blix.pl${m.groupValues[1]}"
-        byUrl.getOrPut(url) { LeafletRef(url, "", null, null) }
-      }
-    }
-    return byUrl.values
-      .filter { it.end == null || !it.end.isBefore(now) }
-      .filter { it.start == null || !it.start.isAfter(now.plusDays(UPCOMING_DAYS)) }
-      .filterNot { GroceryClassifier.isNonFoodLeaflet(it.name) }
-      .take(MAX_LEAFLETS_PER_STORE)
-  }
-
-  private fun fetchLeafletOffers(url: String): List<RawOffer> {
-    val lines = httpFindLines(url, listOf("window.leaflet =", "window.offers"))
-    val line = lines["window.offers"] ?: return emptyList()
-    val pageUrls = lines["window.leaflet ="]?.let { leafletPageUrls(it) }.orEmpty()
-    val offersJson = windowOffersRx.find(line)?.groupValues?.getOrNull(1) ?: return emptyList()
-    val arr = runCatching { json.parseToJsonElement(offersJson).jsonArray }.getOrNull() ?: return emptyList()
-    return arr.mapNotNull { el ->
-      val obj = el as? JsonObject ?: return@mapNotNull null
-      val name = obj.string("name").trim()
-      if (name.isEmpty()) return@mapNotNull null
-      RawOffer(
-        name = name,
-        brand = obj.string("brandName").trim(),
-        priceGrosze = (obj["price"] as? JsonPrimitive)?.doubleOrNull ?: 0.0,
-        percentDiscount = (obj["percentDiscount"] as? JsonPrimitive)?.intOrNull ?: 0,
-        imageUrl = obj.string("image").trim(),
-        leafletId = (obj["leafletId"] as? JsonPrimitive)?.longOrNull ?: 0L,
-        start = offerDate(obj["dateStart"]),
-        end = offerDate(obj["dateEnd"]),
-        boxKey = leafletBoxKey(obj),
-        pageUrl = pageUrls[(obj["pageNumber"] as? JsonPrimitive)?.intOrNull].orEmpty()
-      )
-    }
-  }
-
-  /** The picture of each page of a leaflet, by the page number its offers name. */
-  private fun leafletPageUrls(line: String): Map<Int, String> {
-    val from = line.indexOf('{')
-    val to = line.lastIndexOf('}')
-    if (from < 0 || to <= from) return emptyMap()
-    val pages = runCatching { json.parseToJsonElement(line.substring(from, to + 1)).jsonObject["pages"]?.jsonArray }.getOrNull()
-    return pages.orEmpty().mapNotNull { el ->
-      val page = el as? JsonObject ?: return@mapNotNull null
-      val number = (page["page"] as? JsonPrimitive)?.intOrNull ?: return@mapNotNull null
-      val address = page.string("image_url").substringBefore('?')
-      if (address.isEmpty()) null else number to "$address?ext=webp&bucket=$LEAFLET_PAGE_WIDTH"
-    }.toMap()
   }
 
   private fun JsonObject.string(key: String): String =
     (this[key] as? JsonPrimitive)?.takeIf { it.isString }?.content.orEmpty()
 
-  private fun offerDate(el: JsonElement?): LocalDateTime? {
-    val raw = (el as? JsonObject)?.string("date").orEmpty()
-    return if (raw.length >= 19) parseOrNull(raw.take(19), offerDateFormat) else null
-  }
+  private fun JsonObject.number(key: String): Double = (this[key] as? JsonPrimitive)?.doubleOrNull ?: 0.0
 
-  private fun parseOrNull(text: String, format: DateTimeFormatter): LocalDateTime? =
-    try {
-      LocalDateTime.parse(text, format)
-    } catch (_: DateTimeParseException) {
-      null
-    }
-
-  internal data class MultiBuyHints(
-    val mechanicType: PromoMechanicType,
-    val minBuyQty: Int,
-    val freeQty: Int,
-    val secondDiscountPercent: Int,
-    val promoBadgePl: String,
-    val promoBadgeUk: String
-  )
-
-  private val buyXGetYRx = Regex("""(\d+)\s*\+\s*(\d+)\s*(?:szt\.?\s*)?gratis""", RegexOption.IGNORE_CASE)
-  private val secondPercentOffRx1 = Regex("""drug[aiy]?\w*\s*(?:produkt\s*)?-?\s*(\d{2})\s*%\s*(?:ta[nń]iej)?""", RegexOption.IGNORE_CASE)
-  private val secondPercentOffRx2 = Regex("""2\.?\s*produkt\s*-?(\d{2})\s*%""", RegexOption.IGNORE_CASE)
-  private val multiBuyPriceRx = Regex("""(?:przy zakupie|ka[żz]d[ąa] z|kup)\s*(\d+)\s*(?:szt|opak|butel|pusz)""", RegexOption.IGNORE_CASE)
-
-  /** Parses "1+1 gratis", "2+2 gratis", "drugi produkt 70% taniej", "przy zakupie 2 szt." from a leaflet title. */
-  internal fun parseMultiBuyHints(name: String): MultiBuyHints? {
-    val buyXGetY = buyXGetYRx.find(name)
-    if (buyXGetY != null) {
-      val x = buyXGetY.groupValues[1].toIntOrNull() ?: 1
-      val y = buyXGetY.groupValues[2].toIntOrNull() ?: 0
-      return MultiBuyHints(PromoMechanicType.BUY_X_GET_Y_FREE, x + y, y, 0, "$x+$y GRATIS", "$x+$y БЕЗКОШТОВНО")
-    }
-    val secondOff = secondPercentOffRx1.find(name) ?: secondPercentOffRx2.find(name)
-    if (secondOff != null) {
-      val pct = secondOff.groupValues[1].toIntOrNull() ?: 0
-      if (pct in 1..90) {
-        return MultiBuyHints(PromoMechanicType.SECOND_PERCENT_OFF, 2, 0, pct, "Drugi -$pct%", "Другий -$pct%")
-      }
-    }
-    val multiBuy = multiBuyPriceRx.find(name)
-    if (multiBuy != null) {
-      val qty = multiBuy.groupValues[1].toIntOrNull() ?: 1
-      if (qty >= 2) {
-        return MultiBuyHints(PromoMechanicType.MULTI_BUY_PRICE, qty, 0, 0, "Przy zakupie $qty szt.", "При купівлі $qty шт")
-      }
-    }
-    return null
-  }
+  private fun JsonObject.int(key: String): Int = (this[key] as? JsonPrimitive)?.intOrNull ?: 0
 
   private val per100gRx = Regex("""\bza\s*100\s*g\b|/\s*100\s*g\b""", RegexOption.IGNORE_CASE)
   private val perKgRx = Regex("""\bna\s+wag[ęe]\b|\bza\s*1?\s*kg\b|/\s*kg\b""", RegexOption.IGNORE_CASE)
@@ -775,113 +557,14 @@ class LiveCatalogSync {
     )
   }
 
-  private fun toStorePromo(storeId: String, offer: RawOffer, dedupeKey: String, now: LocalDateTime): StorePromo {
-    val rule = matchRule(offer.name)
-    val multiBuy = parseMultiBuyHints(offer.name)
-    val token = if (multiBuy == null) tokenPriceBadge(offer.priceGrosze) else null
-    // "DRUGI ZA 1 ZŁ": Blix's 1,00 zł is the second pack's price, not this one's.
-    val promoPrice = if (token != null) 0.0 else kotlin.math.round(offer.priceGrosze) / 100.0
-
-    // Blix publishes no regular price, and its own percentage has been 0 on every offer so far. A
-    // discount is shown only when Blix gives one: the rule's reference price is a guess for a typical
-    // pack of that kind of product and turned 0,99 zł/100 g sausages into "-90%".
-    var discountPct = 0
-    var regularPrice = promoPrice
-    if (promoPrice > 0.0 && offer.percentDiscount in 1..89) {
-      discountPct = offer.percentDiscount
-      regularPrice = kotlin.math.round((promoPrice / (1.0 - discountPct / 100.0)) * 100.0) / 100.0
-    }
-
-    val brand = offer.brand
-    val fullPl = if (brand.isNotEmpty() && !offer.name.contains(brand, ignoreCase = true) && !brand.equals(storeId, ignoreCase = true)) {
-      "${offer.name} $brand"
-    } else offer.name
-
-    val validLabel = when {
-      offer.start != null && offer.start.isAfter(now) -> "Od ${offer.start.format(labelDateFormat)}"
-      offer.end != null -> "Do ${offer.end.format(labelDateFormat)}"
-      else -> "Gazetka tygodnia"
-    }
-
-    val resolved = resolveOffer(offer.name, promoPrice)
-    val crc = CRC32().apply { update(dedupeKey.toByteArray()) }.value.toString(16)
-
-    return StorePromo(
-      id = "live_${storeId}_${offer.leafletId}_$crc",
-      storeId = storeId,
-      // Offers that don't map to a recipe ingredient are still shown; they just aren't linked to dishes.
-      ingredientId = rule?.ingredientId.orEmpty(),
-      productTitlePl = fullPl.take(80),
-      productTitleUk = if (rule != null) "${rule.ukPrefix} · ${shortTitle(offer.name)}" else fullPl.take(80),
-      packQty = resolved.packQty,
-      packUnitCode = resolved.unitCode,
-      promoPrice = promoPrice,
-      regularPrice = regularPrice,
-      discountPercent = discountPct.coerceIn(0, 90),
-      validLabel = validLabel,
-      imageUrl = offer.imageUrl,
-      mechanicType = multiBuy?.mechanicType ?: PromoMechanicType.SINGLE_DISCOUNT,
-      minBuyQty = multiBuy?.minBuyQty ?: 1,
-      freeQty = multiBuy?.freeQty ?: 0,
-      secondDiscountPercent = multiBuy?.secondDiscountPercent ?: 0,
-      promoBadgePl = multiBuy?.promoBadgePl ?: token?.first.orEmpty(),
-      promoBadgeUk = multiBuy?.promoBadgeUk ?: token?.second.orEmpty(),
-      boxKey = offer.boxKey,
-      leafletPlace = offer.boxKey,
-      leafletPageUrl = offer.pageUrl
-    )
-  }
-
   companion object {
     const val BAKED_SERVER_URL = "https://menu-spizarnia.vercel.app"
 
     /** Bumped when the promo feed changes shape, so cached promos from an older app version are refetched. */
-    const val PROMO_FEED_FORMAT = "all-groceries-v11-own-rules"
+    const val PROMO_FEED_FORMAT = "chains-v1"
 
-    /**
-     * Blix prices a "DRUGI ZA 1 ZŁ" box at the token price itself (Ser Grana Padano Gusto Bello 200 g
-     * at 1,00 zł, 16,19 zł before the deal) and a "… za 1 grosz" box at 0,01 zł. Leaflet prices end in
-     * ,99 / ,49: on 9.12.2026 the only offers priced at exactly 1,00 zł were such boxes, and Dino's
-     * "Kufel z przyprawami Tyskie" for 1 zł with a beer — hence the wording of the badge.
-     */
-    internal fun tokenPriceBadge(priceGrosze: Double): Pair<String, String>? =
-      when (priceGrosze.roundToInt()) {
-        100 -> "Za 1 zł przy zakupie" to "За 1 zł при покупці"
-        1 -> "Za 1 gr przy zakupie" to "За 1 gr при покупці"
-        else -> null
-      }
-
-    /**
-     * A server promo as the app may show it. The feed says where a discount came from
-     * (`discountSource`: "leaflet" when the leaflet printed it, "mechanic" for the arithmetic of a
-     * "2+2 gratis"); a promo that does not say is from a server older than that, which made discounts
-     * up — a flat "-18%" on three quarters of the feed and "-90%" from a reference price — so it keeps
-     * its price and loses the discount. A token 1,00 zł price becomes the price-less deal it is.
-     */
-    internal fun withProvenDiscount(promo: StorePromo, discountSource: String): StorePromo {
-      if (discountSource.isNotBlank()) return promo
-      val token = if (promo.mechanicType == PromoMechanicType.SINGLE_DISCOUNT) {
-        tokenPriceBadge(promo.promoPrice * 100.0)
-      } else null
-      if (token != null) {
-        return promo.copy(
-          promoPrice = 0.0,
-          regularPrice = 0.0,
-          discountPercent = 0,
-          promoBadgePl = promo.promoBadgePl.ifBlank { token.first },
-          promoBadgeUk = promo.promoBadgeUk.ifBlank { token.second }
-        )
-      }
-      return promo.copy(regularPrice = promo.promoPrice, discountPercent = 0)
-    }
-
-    /** Leaflets starting within this many days are included (labelled "Od dd.MM"). */
-    private const val UPCOMING_DAYS = 3L
-    private const val MAX_LEAFLETS_PER_STORE = 20
-
-    /** Wide enough to read the small print of a page zoomed in (Blix serves 800, 1200, 2000 and 3000). */
-    private const val LEAFLET_PAGE_WIDTH = 2000
-    private const val MAX_PRICE_GROSZE = 50_000.0
+    /** What the server calls offers it read on the chains' own websites. */
+    private const val FEED_SOURCE = "chains"
 
     /** Ingredients a Polish counter prices per 100 g when the leaflet shows a small number. */
     private val COUNTER_PRICED_IDS = setOf(
@@ -891,17 +574,8 @@ class LiveCatalogSync {
       "salmon_fish", "smoked_salmon", "fresh_salmon", "hard_cheese", "parmesan", "cheddar"
     )
 
-    /**
-     * The first request in two hours waits while the server reads some fifty leaflets. Giving up on it
-     * sooner means downloading them all here: a minute and four megabytes.
-     */
+    /** A cold server may gather the chains' offers while the request waits. */
     private const val SERVER_FEED_TIMEOUT_MS = 20_000
-
-    /** Below this many promos across all stores, the server could not read Blix: read it here instead. */
-    private const val MIN_RICH_SERVER_FEED_SIZE = 30
-
-    /** Below this many promos for one store, the feed is not really covering it and Blix is read here too. */
-    private const val MIN_PROMOS_PER_STORE = 12
 
     // ── Umbrella promo deduplication ──────────────────────────────────────────────────────────
 
@@ -936,35 +610,8 @@ class LiveCatalogSync {
       return if (words.size >= 2) "${words[0]} ${words[1]}" else ""
     }
 
-    /**
-     * The leaflet crop a promo points at, ignoring size/query params, or "" when it only carries a
-     * generic fallback icon — two different products sharing `Milk.png` are not one promotion.
-     */
-    private fun leafletCutoutKey(imageUrl: String): String {
-      val url = imageUrl.trim()
-      if (url.isEmpty() || !url.contains("blix.pl", ignoreCase = true)) return ""
-      return url.substringBefore('#').substringBefore('?').lowercase(Locale.ROOT)
-    }
-
-    /**
-     * Where in the leaflet Blix found an offer: leaflet, page and the box's corners. Blix cuts a
-     * separate photo for every product it lists, so the products of one box have different photo
-     * addresses that show the same picture; their corners are identical to the digit.
-     */
-    internal fun leafletBoxKey(offer: JsonObject): String {
-      fun JsonObject.number(key: String) = (this[key] as? JsonPrimitive)?.doubleOrNull
-      val area = offer["area"] as? JsonObject ?: return ""
-      val from = area["topLeftCorner"] as? JsonObject ?: return ""
-      val to = area["bottomRightCorner"] as? JsonObject ?: return ""
-      val leaflet = (offer["leafletId"] as? JsonPrimitive)?.longOrNull ?: return ""
-      val page = (offer["pageNumber"] as? JsonPrimitive)?.intOrNull ?: return ""
-      val corners = listOf(from.number("x"), from.number("y"), to.number("x"), to.number("y"))
-      if (corners.any { it == null }) return ""
-      return "$leaflet/$page/" + corners.joinToString("-")
-    }
-
     private fun dealSignature(p: StorePromo): String =
-      "${(p.promoPrice * 100).roundToInt()}|${p.mechanicType.name}|${p.minBuyQty}|${p.freeQty}|${p.secondDiscountPercent}"
+      "${(p.promoPrice * 100).roundToInt()}|${p.mechanicType.name}|${p.minBuyQty}|${p.freeQty}|${p.secondDiscountPercent}|${p.priceKind.name}"
 
     /**
      * Words a base title must never end on: two flavours of one oil share the prefix
@@ -1078,8 +725,8 @@ class LiveCatalogSync {
       p.promoPrice <= 0.0 && p.mechanicType == PromoMechanicType.SINGLE_DISCOUNT
 
     /**
-     * Whether two titles that already share their two leading words also share the brand. Blix
-     * appends the brand as the last word ("Olej słonecznikowy Wyborny"), so either one's last word
+     * Whether two titles that already share their two leading words also share the brand. Titles
+     * tend to end on the brand ("Olej słonecznikowy Wyborny"), so either one's last word
      * appearing in the other counts; so does the same third word, where a brand printed inside the
      * name sits ("Lody familijne Carte D'Or Tiramisu" / "… Carte D'Or Pistachio"). A shared
      * descriptor further on is not enough: "Kawa ziarnista Café Crema Jacobs" and "… Dallmayr …
@@ -1124,12 +771,43 @@ class LiveCatalogSync {
       if (headerWords.size !in 2..3 || variantWords.size < 2) return false
       if (!isPluralHeadOf(headerWords[0], variantWords[0])) return false
       val brand = headerWords.last()
-      // the variant's own last word, where Blix puts the brand: "Kawy rozpuszczalne Cafe d'Or" boils
+      // the variant's own last word, where the brand usually stands: "Kawy rozpuszczalne Cafe d'Or" boils
       // down to the brand "cafe", which Jacobs' "Kawa ziarnista Café Crema Jacobs" also contains
       if (brand.length < 3 || variantWords.last() != brand) return false
       val ingHeader = header.ingredientId.trim()
       val ingVariant = variant.ingredientId.trim()
       return ingHeader.isEmpty() || ingVariant.isEmpty() || ingHeader == ingVariant
+    }
+
+    private val warsaw: ZoneId = ZoneId.of("Europe/Warsaw")
+
+    /** The day the leaflets live by. */
+    fun today(): LocalDate = LocalDate.now(warsaw)
+
+    private val labelDateFormat = DateTimeFormatter.ofPattern("dd.MM")
+
+    private val isoDayRx = Regex("(\\d{4})-(\\d{2})-(\\d{2})")
+
+    /** A "YYYY-MM-DD" day, or null for anything else. */
+    private fun dayOrNull(text: String): LocalDate? {
+      val (year, month, day) = isoDayRx.matchEntire(text)?.destructured ?: return null
+      return runCatching { LocalDate.of(year.toInt(), month.toInt(), day.toInt()) }.getOrNull()
+    }
+
+    /** Whether [promo] is over on [today]: by its last day when known, else by what its label says. */
+    internal fun isEnded(promo: StorePromo, today: LocalDate): Boolean =
+      dayOrNull(promo.endsAt)?.isBefore(today) ?: isExpiredLabel(promo.validLabel, today)
+
+    /**
+     * [promos] as they stand on [today]: the ended ones gone, and "Od 28.12" turned into "Do 03.01"
+     * from the first day on, without a new download.
+     */
+    fun offersOn(promos: List<StorePromo>, today: LocalDate): List<StorePromo> = promos.mapNotNull { promo ->
+      if (isEnded(promo, today)) return@mapNotNull null
+      val start = dayOrNull(promo.startsAt) ?: return@mapNotNull promo
+      val end = dayOrNull(promo.endsAt) ?: return@mapNotNull promo
+      val label = if (start.isAfter(today)) "Od ${start.format(labelDateFormat)}" else "Do ${end.format(labelDateFormat)}"
+      if (label == promo.validLabel) promo else promo.copy(validLabel = label)
     }
 
     private val endLabelRx = Regex("^Do (\\d{1,2})\\.(\\d{1,2})$")
@@ -1167,12 +845,12 @@ class LiveCatalogSync {
 
     /**
      * One leaflet box can advertise a whole product line at once ("WSZYSTKIE OLEJE WYBORNY, 1 L —
-     * DRUGI ZA 1 ZŁ — MIESZAJ DOWOLNIE"), and Blix indexes every flavour printed inside it as its
-     * own offer row — all of them sharing the same cutout photo, price and mechanic. Without this
-     * the Promocje tab showed the identical card four times over.
+     * DRUGI ZA 1 ZŁ — MIESZAJ DOWOLNIE"), and a feed may list every flavour of it as an offer of its
+     * own, all at one price and mechanic. Without this the Promocje tab showed the identical card
+     * four times over.
      *
      * Two offers of the same store are the same umbrella promotion when either
-     *   (A) they are printed in the very same leaflet box or point at the same cutout crop, or
+     *   (A) the feed says they are printed in the very same leaflet box, or
      *   (B) they carry the same deal signature (price + mechanic + quantities) and name the same
      *       product line: same ingredient id plus the same leading two words, or — when neither
      *       maps to an ingredient — just the same leading two words. A signature with no price and
@@ -1180,9 +858,9 @@ class LiveCatalogSync {
      *   (C) they carry the same deal signature and either list the very same words in another
      *       order, or one of them is the box's own header row — a plural head noun plus the brand
      *       ("Oleje Wyborny", "Oleje smakowe Kujawski") — and the other is a singular variant of
-     *       that brand from the same leaflet run. Blix gives every variant its own crop URL and its
-     *       own second word, so (A) and (B) alone kept "Oleje Wyborny", "Olej słonecznikowy
-     *       Wyborny" and "Olej rzepakowy …" as three cards of one "drugi za 1 zł" box.
+     *       that brand from the same leaflet run. Every variant has its own second word, so (B)
+     *       alone kept "Oleje Wyborny", "Olej słonecznikowy Wyborny" and "Olej rzepakowy …" as three
+     *       cards of one "drugi za 1 zł" box.
      *
      * Groups keep the position of their first member, so a stable feed stays stable.
      */
@@ -1209,22 +887,15 @@ class LiveCatalogSync {
 
       val titleWords = promos.map { umbrellaTitleWords(it.productTitlePl) }
       val byBox = HashMap<String, Int>()
-      val byCutout = HashMap<String, Int>()
       val byCampaign = HashMap<String, MutableList<Int>>()
       val bySameWords = HashMap<String, Int>()
       val byFamily = HashMap<String, MutableList<Int>>()
       promos.forEachIndexed { i, promo ->
-        // (A) the very same leaflet box or crop — several variants printed inside one promo box
+        // (A) the very same leaflet box — several variants printed inside one promo box
         if (promo.boxKey.isNotEmpty()) {
           val key = "${promo.storeId}|${promo.boxKey}"
           val first = byBox[key]
           if (first == null) byBox[key] = i else union(first, i)
-        }
-        val cutout = leafletCutoutKey(promo.imageUrl)
-        if (cutout.isNotEmpty()) {
-          val key = "${promo.storeId}|$cutout"
-          val first = byCutout[key]
-          if (first == null) byCutout[key] = i else union(first, i)
         }
         // (B) the same campaign across variants and across leaflets. When the feed knows nothing of
         // the deal ("Cena w gazetce": no price, no multi-buy) the signature proves nothing, so the

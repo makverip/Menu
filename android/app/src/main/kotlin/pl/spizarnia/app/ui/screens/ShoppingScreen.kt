@@ -160,14 +160,6 @@ fun ShoppingScreen(
               savings = if (savings > 0.0) str.savingsLabel(KitchenEngine.formatPln(savings)) else ""
             )
           }
-          // Until the leaflet boxes are read, a "buy three" price still passes for the price of one.
-          if (state.unreadListDeals > 0) {
-            Text(
-              text = str.readingDealTerms(state.unreadListDeals),
-              style = MaterialTheme.typography.bodyMedium,
-              color = TextSecondary
-            )
-          }
           val cheapest = state.storeBasketSummaries.firstOrNull()
           if (!state.isMultiStoreSplitEnabled && cheapest != null && state.storeBasketSummaries.any { it.hasComparedDeal }) {
             CompareStoresRow(cheapest, lang, onClick = { showStoreSheet = true })
@@ -357,7 +349,6 @@ fun ShoppingScreen(
       selectedStoreId = state.selectedStoreId,
       summaries = state.storeBasketSummaries,
       activeItemCount = state.uncheckedShoppingCount,
-      unreadDeals = state.unreadListDeals,
       lang = lang,
       onSelect = { id ->
         vm.selectStore(id)
@@ -792,7 +783,7 @@ private fun LazyListScope.inStoreRows(
   }
 }
 
-/** Quantity, unit and shop of one row, plus the leaflet picture to recognise the product by. */
+/** Quantity, unit and shop of one row, plus the product's picture to recognise it by. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ShoppingItemSheet(
@@ -861,11 +852,7 @@ private fun ShoppingItemSheet(
     }
     if (promo != null) {
       PromoOfferSummary(promo, lang)
-      if (promo.leafletPageUrl.isNotBlank()) {
-        var isLeafletOpen by remember { mutableStateOf(false) }
-        ShowInLeafletButton(lang, onClick = { isLeafletOpen = true })
-        if (isLeafletOpen) LeafletPageDialog(promo, lang, onDismiss = { isLeafletOpen = false })
-      }
+      if (promo.leafletUrl.isNotBlank()) ShowInLeafletButton(promo, lang)
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
       SectionEyebrow(text = str.pinToStoreLabel)
@@ -918,7 +905,6 @@ fun StoreSelectorBottomSheet(
   selectedStoreId: String,
   summaries: List<StoreBasketSummary>,
   activeItemCount: Int,
-  unreadDeals: Int,
   lang: AppLanguage,
   onSelect: (String) -> Unit,
   onDismiss: () -> Unit
@@ -942,11 +928,9 @@ fun StoreSelectorBottomSheet(
   var openedStoreId by rememberSaveable { mutableStateOf<String?>(null) }
   AppSheet(onDismiss = onDismiss, title = str.compareStoresTitle, subtitle = str.compareStoresHint, spacing = 8.dp) {
     val unpriced = activeItemCount - summaries.first().lines.size
-    val caveats = listOfNotNull(
-      if (unreadDeals > 0) str.readingDealTerms(unreadDeals) else null,
-      if (unpriced > 0) str.itemsWithoutPrice(unpriced) else null
-    )
-    caveats.forEach { Text(text = it, style = MaterialTheme.typography.bodyMedium, color = TextSecondary) }
+    if (unpriced > 0) {
+      Text(text = str.itemsWithoutPrice(unpriced), style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+    }
     summaries.forEachIndexed { index, summary ->
       val store = summary.store
       val opened = openedStoreId == store.id
@@ -1028,7 +1012,7 @@ private fun StoreBasketLineRow(line: StoreBasketLine, lang: AppLanguage) {
       Text(
         // Butter for one pack is not "1,99 zł przy zakupie 3": the price beside it is the usual one.
         text = line.promo?.let { p ->
-          if (line.isDealPrice) p.productTitlePl else "${str.dealFromPacks(p.minBuyQty)} · ${p.productTitlePl}"
+          if (line.isShopPrice) p.productTitlePl else "${str.dealFromPacks(p.minBuyQty)} · ${p.productTitlePl}"
         } ?: str.usualPriceLabel,
         style = MaterialTheme.typography.labelMedium,
         color = if (line.isDealPrice) SoftGreenText else TextTertiary,

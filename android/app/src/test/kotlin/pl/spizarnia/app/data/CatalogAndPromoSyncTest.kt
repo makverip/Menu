@@ -61,7 +61,7 @@ class CatalogAndPromoSyncTest {
 
   // ── Umbrella promo deduplication ────────────────────────────────────────────────────────────
 
-  private fun oilVariant(id: String, titlePl: String, titleUk: String, imageUrl: String) = StorePromo(
+  private fun oilVariant(id: String, titlePl: String, titleUk: String, boxKey: String) = StorePromo(
     id = id,
     storeId = "biedronka",
     ingredientId = "oil",
@@ -73,7 +73,7 @@ class CatalogAndPromoSyncTest {
     regularPrice = 0.0,
     discountPercent = 0,
     validLabel = "Do 10.12",
-    imageUrl = imageUrl,
+    boxKey = boxKey,
     mechanicType = PromoMechanicType.SECOND_PERCENT_OFF,
     minBuyQty = 2,
     secondDiscountPercent = 90,
@@ -82,16 +82,16 @@ class CatalogAndPromoSyncTest {
   )
 
   /**
-   * Blix indexes every flavour printed inside the one "WSZYSTKIE OLEJE WYBORNY, 1 L — DRUGI ZA 1 ZŁ"
-   * box as its own offer row, across two pages of active leaflets — hence two cutouts for four rows.
+   * The server sends every flavour printed inside the one "WSZYSTKIE OLEJE WYBORNY, 1 L — DRUGI ZA
+   * 1 ZŁ" box as a row of its own, here across two pages of the leaflet: two boxes for four rows.
    */
-  private val cutoutA = "https://imgproxy.blix.pl/product_occurrence//8e1f-aaa.jpg?size=400"
-  private val cutoutB = "https://imgproxy.blix.pl/product_occurrence//7d2c-bbb.jpg"
+  private val boxA = "545463/4/a"
+  private val boxB = "545463/5/a"
   private val wybornyRows = listOf(
-    oilVariant("w1", "Olej rzepakowy Wyborny z oliwą z oliwek 1 l", "Олія · Olej rzepakowy Wyborny z oliwą", cutoutA),
-    oilVariant("w2", "Olej rzepakowy Wyborny z pestek winogron 1 l", "Олія · Olej rzepakowy Wyborny z pestek", "$cutoutA&bucket=2000"),
-    oilVariant("w3", "Olej rzepakowy z oliwą z oliwek 5% 1 l", "Олія · Olej rzepakowy z oliwą z oliwek", cutoutB),
-    oilVariant("w4", "Olej rzepakowy z pestek winogron 1 l", "Олія · Olej rzepakowy z pestek winogron", cutoutB)
+    oilVariant("w1", "Olej rzepakowy Wyborny z oliwą z oliwek 1 l", "Олія · Olej rzepakowy Wyborny z oliwą", boxA),
+    oilVariant("w2", "Olej rzepakowy Wyborny z pestek winogron 1 l", "Олія · Olej rzepakowy Wyborny z pestek", boxA),
+    oilVariant("w3", "Olej rzepakowy z oliwą z oliwek 5% 1 l", "Олія · Olej rzepakowy z oliwą z oliwek", boxB),
+    oilVariant("w4", "Olej rzepakowy z pestek winogron 1 l", "Олія · Olej rzepakowy z pestek winogron", boxB)
   )
 
   @Test
@@ -121,7 +121,7 @@ class CatalogAndPromoSyncTest {
   }
 
   @Test
-  fun `the same leaflet cutout in two different stores is never merged`() {
+  fun `the same leaflet box in two different stores is never merged`() {
     val deduped = LiveCatalogSync.deduplicateUmbrellaPromos(
       listOf(wybornyRows[0], wybornyRows[0].copy(id = "w1b", storeId = "lidl"))
     )
@@ -130,8 +130,8 @@ class CatalogAndPromoSyncTest {
 
   @Test
   fun `the representative of a collapsed group is the priced, deepest-discount entry`() {
-    // Both rows are the same leaflet crop, so they group even though only one carries a price.
-    val unpriced = oilVariant("u", "Olej rzepakowy Wyborny z oliwą z oliwek 1 l", "Олія · x", cutoutA)
+    // Both rows are printed in the same box, so they group even though only one carries a price.
+    val unpriced = oilVariant("u", "Olej rzepakowy Wyborny z oliwą z oliwek 1 l", "Олія · x", boxA)
     val priced = unpriced.copy(id = "p", productTitlePl = "Olej rzepakowy Wyborny z pestek winogron 1 l", promoPrice = 7.99, discountPercent = 25)
     val deduped = LiveCatalogSync.deduplicateUmbrellaPromos(listOf(unpriced, priced))
     assertEquals(1, deduped.size)
@@ -147,32 +147,30 @@ class CatalogAndPromoSyncTest {
   }
 
   /**
-   * A "Cena w gazetce" row of the live Biedronka feed of 9 Dec 2026: no price, no multi-buy, its
-   * own crop. Blix lists the "WSZYSTKIE OLEJE WYBORNY — DRUGI ZA 1 ZŁ" box as a header row plus one
-   * such row per flavour.
+   * A "Cena w gazetce" row of the Biedronka leaflet of 9 Dec 2026: no price and no multi-buy. The
+   * "WSZYSTKIE OLEJE WYBORNY — DRUGI ZA 1 ZŁ" box may come as a header row plus one such row per
+   * flavour, none of them saying which box it is in.
    */
   private fun blindRow(
     id: String,
     titlePl: String,
     ingredientId: String,
-    crop: String,
     validLabel: String = "Do 06.12",
     storeId: String = "biedronka",
     promoPrice: Double = 0.0
   ) = StorePromo(
-    id, storeId, ingredientId, titlePl, titlePl, 1.0, "pcs", promoPrice, promoPrice, 0, validLabel,
-    "https://imgproxy.blix.pl/product_occurrence//$crop.jpg"
+    id, storeId, ingredientId, titlePl, titlePl, 1.0, "pcs", promoPrice, promoPrice, 0, validLabel
   )
 
   @Test
-  fun `a box header row and its flavours, each with its own crop, collapse into one card`() {
+  fun `a box header row and its flavours collapse into one card`() {
     val deduped = LiveCatalogSync.deduplicateUmbrellaPromos(
       listOf(
-        blindRow("h", "Oleje Wyborny", "", "01084b95"),
-        blindRow("a", "Olej rzepakowy z oliwą z oliwek 5% Wyborny", "oil", "dc2ca131"),
-        blindRow("b", "Olej słonecznikowy Wyborny", "oil", "d8f3c281"),
-        blindRow("c", "Olej rzepakowy z pestek winogron Wyborny", "oil", "99f6b938"),
-        blindRow("d", "Olej rzepakowy Wyborny z pestek winogron", "oil", "28304480")
+        blindRow("h", "Oleje Wyborny", ""),
+        blindRow("a", "Olej rzepakowy z oliwą z oliwek 5% Wyborny", "oil"),
+        blindRow("b", "Olej słonecznikowy Wyborny", "oil"),
+        blindRow("c", "Olej rzepakowy z pestek winogron Wyborny", "oil"),
+        blindRow("d", "Olej rzepakowy Wyborny z pestek winogron", "oil")
       )
     )
     assertEquals(1, deduped.size)
@@ -185,8 +183,8 @@ class CatalogAndPromoSyncTest {
   fun `the same title words in another order are one offer`() {
     val deduped = LiveCatalogSync.deduplicateUmbrellaPromos(
       listOf(
-        blindRow("x", "Ciasto Cytryniak Oskroba", "", "f74a902a", validLabel = "Do 09.12"),
-        blindRow("y", "Ciasto Oskroba Cytryniak", "", "a46e363a", validLabel = "Do 10.12")
+        blindRow("x", "Ciasto Cytryniak Oskroba", "", validLabel = "Do 09.12"),
+        blindRow("y", "Ciasto Oskroba Cytryniak", "", validLabel = "Do 10.12")
       )
     )
     assertEquals(1, deduped.size)
@@ -196,13 +194,13 @@ class CatalogAndPromoSyncTest {
   fun `unpriced look-alikes of different brands stay apart, even next to a box header`() {
     val deduped = LiveCatalogSync.deduplicateUmbrellaPromos(
       listOf(
-        blindRow("j1", "Kawa ziarnista Krönung Jacobs", "coffee", "j1"),
-        blindRow("j2", "Kawa ziarnista Café Crema Jacobs", "coffee", "j2"),
-        blindRow("d1", "Kawa ziarnista Home Barista Caffe Crema Forte Dallmayr", "coffee", "d1"),
-        blindRow("n1", "Kawa rozpuszczalna Classic Nescafé", "", "n1"),
+        blindRow("j1", "Kawa ziarnista Krönung Jacobs", "coffee"),
+        blindRow("j2", "Kawa ziarnista Café Crema Jacobs", "coffee"),
+        blindRow("d1", "Kawa ziarnista Home Barista Caffe Crema Forte Dallmayr", "coffee"),
+        blindRow("n1", "Kawa rozpuszczalna Classic Nescafé", ""),
         // "d'Or" is too short to count, so this header's brand is just "cafe" — still not Jacobs' "Café Crema"
-        blindRow("c0", "Kawy rozpuszczalne Cafe d'Or", "", "c0"),
-        blindRow("c1", "Kawa mielona Parana Cafe d'Or", "coffee", "c1")
+        blindRow("c0", "Kawy rozpuszczalne Cafe d'Or", ""),
+        blindRow("c1", "Kawa mielona Parana Cafe d'Or", "coffee")
       )
     )
     assertEquals(listOf("j1", "d1", "n1", "c1"), deduped.map { it.id })
@@ -212,8 +210,8 @@ class CatalogAndPromoSyncTest {
   fun `a priced deal needs no brand match - the signature itself is the evidence`() {
     val deduped = LiveCatalogSync.deduplicateUmbrellaPromos(
       listOf(
-        blindRow("m1", "Czekoladki Merci klasyczne", "milk_chocolate", "m1", promoPrice = 15.89),
-        blindRow("m2", "Czekoladki Merci świąteczne", "milk_chocolate", "m2", promoPrice = 15.89)
+        blindRow("m1", "Czekoladki Merci klasyczne", "milk_chocolate", promoPrice = 15.89),
+        blindRow("m2", "Czekoladki Merci świąteczne", "milk_chocolate", promoPrice = 15.89)
       )
     )
     assertEquals(1, deduped.size)
@@ -223,9 +221,9 @@ class CatalogAndPromoSyncTest {
   fun `a header only claims variants of its own store and leaflet run`() {
     val deduped = LiveCatalogSync.deduplicateUmbrellaPromos(
       listOf(
-        blindRow("h", "Oleje Wyborny", "", "h", validLabel = "Do 13.12"),
-        blindRow("v", "Olej słonecznikowy Wyborny", "oil", "v"),
-        blindRow("l", "Olej słonecznikowy Wyborny", "oil", "l", validLabel = "Do 13.12", storeId = "lidl")
+        blindRow("h", "Oleje Wyborny", "", validLabel = "Do 13.12"),
+        blindRow("v", "Olej słonecznikowy Wyborny", "oil"),
+        blindRow("l", "Olej słonecznikowy Wyborny", "oil", validLabel = "Do 13.12", storeId = "lidl")
       )
     )
     assertEquals(3, deduped.size)
@@ -243,49 +241,6 @@ class CatalogAndPromoSyncTest {
     for (label in listOf("Skarbonka", "Od 11.12", "Gazetka tygodnia", "", "Do 31.02")) {
       assertFalse(label, LiveCatalogSync.isExpiredLabel(label, today))
     }
-  }
-
-  // ── Curated Auchan leaflet defaults ─────────────────────────────────────────────────────────
-
-  @Test
-  fun `Auchan ships the full December leaflet, not a handful of pantry items`() {
-    val auchan = SeedCatalog.defaultPromos.filter { it.storeId == "auchan" }
-    assertEquals(22, auchan.size)
-    val catalogIds = SeedCatalog.ingredients.mapTo(HashSet()) { it.id }
-    for (promo in auchan) {
-      assertTrue("${promo.id} has no ingredient id", promo.ingredientId.isNotBlank())
-      assertTrue("${promo.ingredientId} is not a catalog ingredient", promo.ingredientId in catalogIds)
-      assertTrue("${promo.id} has no photo", promo.imageUrl.startsWith("https://"))
-      assertTrue("${promo.id} has no price", promo.promoPrice > 0.0)
-      assertTrue("${promo.id} is not cheaper than its regular price", promo.regularPrice > promo.promoPrice)
-    }
-    assertEquals(22, auchan.map { it.id }.distinct().size)
-    // Deduplication must not swallow any of them: 22 genuinely different products
-    assertEquals(22, LiveCatalogSync.deduplicateUmbrellaPromos(auchan).size)
-  }
-
-  @Test
-  fun `the curated Auchan deals carry their real v3 mechanics`() {
-    val byId = SeedCatalog.defaultPromos.associateBy { it.id }
-
-    val cream = requireNotNull(byId["pr_auch_cream"])
-    assertEquals(PromoMechanicType.SECOND_PERCENT_OFF, cream.mechanicType)
-    assertEquals(60, cream.secondDiscountPercent)
-    assertEquals(2, cream.minBuyQty)
-    assertEquals(3.13, cream.promoPrice, 0.001)
-
-    val tomatoes = requireNotNull(byId["pr_auch_tomatoes"])
-    assertEquals(PromoMechanicType.MULTI_BUY_PRICE, tomatoes.mechanicType)
-    assertEquals(2, tomatoes.minBuyQty)
-
-    val apples = requireNotNull(byId["pr_auch_apples"])
-    assertEquals(PromoMechanicType.SINGLE_DISCOUNT, apples.mechanicType)
-    assertEquals(48, apples.discountPercent)
-    assertEquals(1000.0, apples.packQty, 0.001)
-
-    val laundry = requireNotNull(byId["pr_auch_laundry"])
-    assertEquals("Skarbonka", laundry.loyaltyCard)
-    assertEquals("Skarbonka", laundry.validLabel)
   }
 
   @Test
@@ -310,21 +265,6 @@ class CatalogAndPromoSyncTest {
     assertEquals("Moja Biedronka", promo.loyaltyCard)
     assertEquals("Limit dzienny 6 szt.", promo.limitLabel)
     assertTrue(promo.isMultiBuy)
-  }
-
-  @Test
-  fun `a server feed without boxes or pages does not replace reading the leaflets`() {
-    fun feed(size: Int, box: String, page: String) = List(size) { i ->
-      requireNotNull(
-        sync.parseServerPromo(
-          promoJson(""""productTitlePl": "Ser $i", "leafletBox": "$box", "leafletPage": "$page"""")
-        )
-      )
-    }
-    assertFalse(sync.isFullFeed(feed(40, box = "", page = "")))
-    assertFalse(sync.isFullFeed(feed(40, box = "1/2/0-0-1-1", page = "")))
-    assertFalse(sync.isFullFeed(feed(5, box = "1/2/0-0-1-1", page = "https://imgproxy.blix.pl/p.jpg")))
-    assertTrue(sync.isFullFeed(feed(40, box = "1/2/0-0-1-1", page = "https://imgproxy.blix.pl/p.jpg")))
   }
 
   @Test
@@ -400,27 +340,6 @@ class CatalogAndPromoSyncTest {
     val promo = sync.parseServerPromo(obj)
     requireNotNull(promo)
     assertEquals("burger_buns", promo.ingredientId)
-  }
-
-  @Test
-  fun `multi-buy title hints are parsed from leaflet offer names`() {
-    val buyXGetY = sync.parseMultiBuyHints("Mleko UHT Łaciate 1 l 2+2 gratis")
-    requireNotNull(buyXGetY)
-    assertEquals(PromoMechanicType.BUY_X_GET_Y_FREE, buyXGetY.mechanicType)
-    assertEquals(4, buyXGetY.minBuyQty)
-    assertEquals(2, buyXGetY.freeQty)
-
-    val secondOff = sync.parseMultiBuyHints("Parówki drobiowe Berlinki 300 g drugi produkt 70% taniej")
-    requireNotNull(secondOff)
-    assertEquals(PromoMechanicType.SECOND_PERCENT_OFF, secondOff.mechanicType)
-    assertEquals(70, secondOff.secondDiscountPercent)
-
-    val multiBuy = sync.parseMultiBuyHints("Masło Ekstra 200 g przy zakupie 2 szt.")
-    requireNotNull(multiBuy)
-    assertEquals(PromoMechanicType.MULTI_BUY_PRICE, multiBuy.mechanicType)
-    assertEquals(2, multiBuy.minBuyQty)
-
-    assertNull(sync.parseMultiBuyHints("Jogurt naturalny Bakoma 400 g"))
   }
 
   @Test
@@ -607,51 +526,6 @@ class CatalogAndPromoSyncTest {
     assertEquals("minced_meat", sync.resolveOffer("Mięso mielone z łopatki wieprzowej", 12.49).ingredientId)
   }
 
-  // ── Discounts only from the leaflet ──────────────────────────────────────────────────────────
-
-  private fun serverPromo(json: String): StorePromo =
-    sync.parseServerPromo(Json.parseToJsonElement(json).jsonObject)!!
-
-  @Test
-  fun `a server promo that does not say where its discount came from keeps its price and loses the discount`() {
-    // What the old server sent for Olej Wyborny: 12,89 zł "-18%" off a made-up 15,73 zł.
-    val flat = serverPromo(
-      """{"id":"live_a","storeId":"biedronka","productTitlePl":"Olej rzepakowy Wyborny 1 l","productTitleUk":"",
-         "packQty":1000,"packUnitCode":"ml","promoPrice":12.89,"regularPrice":15.73,"discountPercent":18}"""
-    )
-    assertEquals(12.89, flat.promoPrice, 0.001)
-    assertEquals(12.89, flat.regularPrice, 0.001)
-    assertEquals(0, flat.discountPercent)
-    assertEquals(0, flat.effectiveDiscountPercent)
-
-    val printed = serverPromo(
-      """{"id":"pr_auch_cream","storeId":"auchan","productTitlePl":"Śmietana 30% 200 g","productTitleUk":"",
-         "packQty":200,"packUnitCode":"g","promoPrice":3.13,"regularPrice":4.48,"discountPercent":30,
-         "discountSource":"leaflet"}"""
-    )
-    assertEquals(30, printed.discountPercent)
-    assertEquals(4.48, printed.regularPrice, 0.001)
-  }
-
-  @Test
-  fun `a 1,00 zl token price is a za 1 zl przy zakupie deal with no pack price`() {
-    // Biedronka 7.12-13.12: "DRUGI ZA 1 zł" Grana Padano, 16,19 zł before the deal; Blix says 1,00 zł.
-    val grana = serverPromo(
-      """{"id":"live_b","storeId":"biedronka","productTitlePl":"Ser Grana Padano Gusto Bello","productTitleUk":"",
-         "packQty":150,"packUnitCode":"g","promoPrice":1.0,"regularPrice":11.99,"discountPercent":90}"""
-    )
-    assertEquals(0.0, grana.promoPrice, 0.001)
-    assertFalse(grana.hasPrice)
-    assertEquals(0, grana.discountPercent)
-    assertEquals("Za 1 zł przy zakupie", grana.promoBadgePl)
-    assertEquals("За 1 zł при покупці", grana.promoBadgeUk)
-
-    assertEquals("Za 1 zł przy zakupie" to "За 1 zł при покупці", LiveCatalogSync.tokenPriceBadge(100.0))
-    assertEquals("Za 1 gr przy zakupie" to "За 1 gr при покупці", LiveCatalogSync.tokenPriceBadge(1.0))
-    assertNull(LiveCatalogSync.tokenPriceBadge(99.0))
-    assertNull(LiveCatalogSync.tokenPriceBadge(149.0))
-  }
-
   // ── Fresh fruit and vegetables versus products that only name them ──────────────────────────
 
   @Test
@@ -711,18 +585,7 @@ class CatalogAndPromoSyncTest {
   // ── Leaflet boxes ───────────────────────────────────────────────────────────────────────────
 
   private fun boxRow(id: String, titlePl: String, box: String, ingredientId: String = "", price: Double = 0.0) =
-    blindRow(id, titlePl, ingredientId, "crop-$id", promoPrice = price).copy(boxKey = box)
-
-  @Test
-  fun `the box key is the place on the leaflet page`() {
-    fun offer(page: Int, x: String = "0.12") = kotlinx.serialization.json.Json.parseToJsonElement(
-      """{"leafletId":545214,"pageNumber":$page,"area":{"topLeftCorner":{"x":$x,"y":0.2},"bottomRightCorner":{"x":0.5,"y":0.61}}}"""
-    ) as kotlinx.serialization.json.JsonObject
-    assertEquals(LiveCatalogSync.leafletBoxKey(offer(7)), LiveCatalogSync.leafletBoxKey(offer(7)))
-    assertTrue(LiveCatalogSync.leafletBoxKey(offer(7)) != LiveCatalogSync.leafletBoxKey(offer(8)))
-    assertTrue(LiveCatalogSync.leafletBoxKey(offer(7)) != LiveCatalogSync.leafletBoxKey(offer(7, "0.13")))
-    assertEquals("", LiveCatalogSync.leafletBoxKey(kotlinx.serialization.json.JsonObject(emptyMap())))
-  }
+    blindRow(id, titlePl, ingredientId, promoPrice = price).copy(boxKey = box)
 
   @Test
   fun `products of one leaflet box stay separate rows under one key`() {

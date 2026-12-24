@@ -41,7 +41,7 @@ import pl.spizarnia.app.model.*
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.data.CommunityClient
-import pl.spizarnia.app.domain.LeafletReadings
+import pl.spizarnia.app.domain.LoyaltyCards
 import pl.spizarnia.app.reminders.PantryReminderScheduler
 import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.stringsFor
@@ -283,7 +283,7 @@ fun ProfileScreen(
       AppCard(spacing = 4.dp) {
         Text(text = str.storeCardsRow, style = MaterialTheme.typography.titleMedium, color = TextPrimary)
         Text(text = str.storeCardsHint, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
-        state.stores.filter { it.id in LeafletReadings.storesWithCard }.forEach { store ->
+        state.stores.filter { it.id in LoyaltyCards.storesWithCard }.forEach { store ->
           val hasCard = store.id !in state.storesWithoutCard
           val onToggle = { vm.setStoreCard(store.id, !hasCard) }
           Row(
@@ -296,7 +296,7 @@ fun ProfileScreen(
           ) {
             StoreLogoTile(storeId = store.id, storeName = store.name, size = 28.dp)
             Text(
-              text = LeafletReadings.cardName(store.id),
+              text = LoyaltyCards.cardName(store.id),
               style = MaterialTheme.typography.bodyLarge,
               color = TextPrimary,
               modifier = Modifier.weight(1f)
@@ -401,7 +401,6 @@ fun ProfileScreen(
       selectedStoreId = state.selectedStoreId,
       summaries = state.storeBasketSummaries,
       activeItemCount = state.uncheckedShoppingCount,
-      unreadDeals = state.unreadListDeals,
       lang = lang,
       onSelect = { id ->
         vm.selectStore(id)

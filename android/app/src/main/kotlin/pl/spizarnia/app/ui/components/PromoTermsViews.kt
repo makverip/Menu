@@ -9,6 +9,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.dp
@@ -77,15 +78,26 @@ fun PromoOfferSummary(promo: StorePromo, lang: AppLanguage, from: Double? = null
     promoSmallPrint(promo, str).takeIf { it.isNotBlank() }?.let {
       Text(text = it, style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
     }
+    // A box's products each have their own lowest price, shown on their rows.
+    if (from == null && promo.lowestPrice30 > 0.0) {
+      Text(
+        text = str.lowestPrice30Line(KitchenEngine.formatPln(promo.lowestPrice30)),
+        style = MaterialTheme.typography.bodyMedium,
+        color = TextSecondary
+      )
+    }
+    Text(text = str.shopPriceDecides, style = MaterialTheme.typography.labelMedium, color = TextTertiary)
   }
 }
 
+/** Opens the leaflet on the chain's own website, in the browser; for an offer that has such a page. */
 @Composable
-fun ShowInLeafletButton(lang: AppLanguage, onClick: () -> Unit) {
+fun ShowInLeafletButton(promo: StorePromo, lang: AppLanguage) {
+  val uriHandler = LocalUriHandler.current
   SecondaryGrayButton(
-    text = stringsFor(lang).showInLeafletBtn,
+    text = stringsFor(lang).showInLeafletBtn(promo.leafletPageNo),
     leadingIcon = SpizarniaIcons.PromoTag,
-    onClick = onClick,
+    onClick = { runCatching { uriHandler.openUri(promo.leafletUrl) } },
     modifier = Modifier.fillMaxWidth()
   )
 }
