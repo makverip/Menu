@@ -60,6 +60,14 @@
       "nameUk": "Сметана",
       "quantity": 100,
       "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 7,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -104,10 +112,13 @@
         },
         {
           "key": "flour"
+        },
+        {
+          "key": "salt"
         }
       ],
-      "textPl": "Wymieszaj masę z {i:eggs|jajkiem}, {i:flour|mąką} oraz szczyptą soli.",
-      "textUk": "Додайте {i:eggs|яйце}, {i:flour|борошно} і дрібку солі та перемішайте."
+      "textPl": "Wymieszaj masę z {i:eggs|jajkiem}, {i:flour|mąką} oraz {i:salt|solą}.",
+      "textUk": "Додайте {i:eggs|яйце}, {i:flour|борошно} і {i:salt|сіль} та перемішайте."
     },
     {
       "id": "s4",

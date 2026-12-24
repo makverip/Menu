@@ -233,8 +233,8 @@
           "part": 0.5
         }
       ],
-      "textPl": "Wsyp makaron do patelni z mięsem, wymieszaj i podgrzewaj chwilę, żeby smaki się połączyły. Dopraw {i:salt|solą} do smaku.",
-      "textUk": "Висипте макарони на сковороду до фаршу, перемішайте й прогрійте, щоб смаки поєдналися. Досоліть за смаком {i:salt|сіллю}."
+      "textPl": "Wsyp makaron do patelni z mięsem, wymieszaj i podgrzewaj chwilę, żeby smaki się połączyły. Dopraw {i:salt|solą}.",
+      "textUk": "Висипте макарони на сковороду до фаршу, перемішайте й прогрійте, щоб смаки поєдналися. Приправте {i:salt|сіллю}."
     },
     {
       "id": "s7",

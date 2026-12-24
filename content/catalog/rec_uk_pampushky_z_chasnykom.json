@@ -272,8 +272,8 @@
           "key": "oil_dressing"
         }
       ],
-      "textPl": "W czasie pieczenia drobno posiekaj {i:herbs|koperek}, przeciśnij {i:garlic|czosnek} przez praskę, rozetrzyj go z {i:salt_dressing|solą} i wymieszaj z {i:oil_dressing|olejem} oraz {q:2 tbsp} chłodnej wody.",
-      "textUk": "Під час випікання дрібно посічіть {i:herbs|кріп}, видавіть {i:garlic|часник} через прес, розітріть його із {i:salt_dressing|сіллю} та змішайте з {i:oil_dressing|олією} і {q:2 tbsp} холодної води."
+      "textPl": "W czasie pieczenia drobno posiekaj {i:herbs|koperek}, przeciśnij {i:garlic|czosnek} przez praskę, rozetrzyj go z {i:salt_dressing|solą} i wymieszaj z {i:oil_dressing|olejem}. Wlej {q:2 tbsp} chłodnej wody i jeszcze raz wymieszaj.",
+      "textUk": "Під час випікання дрібно посічіть {i:herbs|кріп}, видавіть {i:garlic|часник} через прес, розітріть його із {i:salt_dressing|сіллю} та змішайте з {i:oil_dressing|олією}. Долийте {q:2 tbsp} холодної води й знову перемішайте."
     },
     {
       "id": "s8",

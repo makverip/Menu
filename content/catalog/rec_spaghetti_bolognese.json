@@ -67,6 +67,22 @@
       "nameUk": "Олія",
       "quantity": 15,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -135,6 +151,13 @@
       "uses": [
         {
           "key": "tomato_passata"
+        },
+        {
+          "key": "salt",
+          "part": 0.4
+        },
+        {
+          "key": "black_pepper"
         }
       ],
       "timer": {
@@ -142,8 +165,8 @@
         "labelPl": "Sos",
         "labelUk": "Соус"
       },
-      "textPl": "Wlej {i:tomato_passata|passatę pomidorową}, dopraw solą i duś na małym ogniu.",
-      "textUk": "Влийте {i:tomato_passata|томатну пасату}, посоліть і тушкуйте на малому вогні.",
+      "textPl": "Wlej {i:tomato_passata|passatę pomidorową}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i duś na małym ogniu.",
+      "textUk": "Влийте {i:tomato_passata|томатну пасату}, додайте {i:salt|сіль} і {i:black_pepper|перець} та тушкуйте на малому вогні.",
       "cuePl": "sos zgęstniał",
       "cueUk": "соус загустів"
     },
@@ -154,12 +177,13 @@
       "tools": [
         "pot"
       ],
-      "after": [
-        "s4"
-      ],
       "uses": [
         {
           "key": "pasta"
+        },
+        {
+          "key": "salt",
+          "part": 0.6
         }
       ],
       "timer": {
@@ -168,8 +192,8 @@
         "labelPl": "Makaron",
         "labelUk": "Макарони"
       },
-      "textPl": "Ugotuj {i:pasta|spaghetti} w osolonym wrzątku zgodnie z instrukcją na opakowaniu.",
-      "textUk": "Зваріть {i:pasta|спагеті} у підсоленому окропі за інструкцією на упаковці.",
+      "textPl": "Ugotuj {i:pasta|spaghetti} we wrzątku z {i:salt|solą} zgodnie z instrukcją na opakowaniu.",
+      "textUk": "Зваріть {i:pasta|спагеті} в окропі з {i:salt|сіллю} за інструкцією на упаковці.",
       "cuePl": "makaron jest al dente",
       "cueUk": "макарони al dente"
     },

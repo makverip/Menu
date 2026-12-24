@@ -25,7 +25,7 @@
     {
       "ingredientId": "herring_fish",
       "namePl": "Filety śledziowe (w oleju lub matjas)",
-      "nameUk": "Філе оселедця (в олії або мариноване)",
+      "nameUk": "Філе оселедця (в олії або матіас)",
       "quantity": 300,
       "unitCode": "g"
     },
@@ -211,8 +211,8 @@
           "key": "salt"
         }
       ],
-      "textPl": "Na płaskim półmisku ułóż warstwy: śledź z cebulą, ziemniaki, marchew, jajka i buraki, każdą oprócz pierwszej posmaruj {i:mayo|majonezem}, a ziemniaki lekko posól {i:salt|solą}.",
-      "textUk": "На пласкому блюді викладіть шари: оселедець із цибулею, картопля, морква, яйця й буряк; кожен, окрім першого, змастіть {i:mayo|майонезом}, а картоплю злегка присоліть {i:salt|сіллю}."
+      "textPl": "Na płaskim półmisku ułóż warstwy: śledź z cebulą, ziemniaki, marchew, jajka i buraki, każdą oprócz pierwszej posmaruj {i:mayo|majonezem}, a ziemniaki lekko dopraw {i:salt|solą}.",
+      "textUk": "На пласкому блюді викладіть шари: оселедець із цибулею, картоплю, моркву, яйця й буряк; кожен, окрім першого, змастіть {i:mayo|майонезом}, а картоплю злегка приправте {i:salt|сіллю}."
     },
     {
       "id": "s8",

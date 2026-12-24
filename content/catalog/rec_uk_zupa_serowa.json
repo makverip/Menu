@@ -11,10 +11,9 @@
   "cuisineId": "ukrainian",
   "tags": [
     "one_pot",
-    "quick",
     "kids"
   ],
-  "timeMinutes": 35,
+  "timeMinutes": 50,
   "activeMinutes": 25,
   "difficulty": 1,
   "baseServings": 4,

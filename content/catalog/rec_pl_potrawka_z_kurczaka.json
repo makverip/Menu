@@ -183,7 +183,7 @@
         "labelUk": "Курка"
       },
       "textPl": "Włóż mięso i warzywa do garnka, zalej {q:700 ml} wody, dodaj {i:bay_leaf|liście laurowe}, {i:allspice|ziele angielskie} i połowę {i:salt|soli}, zagotuj i gotuj pod przykryciem.",
-      "textUk": "Покладіть м'ясо й овочі в каструлю, залийте {q:700 ml} води, додайте {i:bay_leaf|лавровий лист}, {i:allspice|перець душистий} та половину {i:salt|солі}, доведіть до кипіння й варіть під кришкою.",
+      "textUk": "Покладіть м'ясо й овочі в каструлю, залийте {q:700 ml} води, додайте {i:bay_leaf|лавровий лист}, {i:allspice|перець духмяний} та половину {i:salt|солі}, доведіть до кипіння й варіть під кришкою.",
       "cuePl": "mięso jest miękkie, a marchew miękka",
       "cueUk": "м'ясо м'яке, а морква м'яка"
     },

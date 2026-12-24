@@ -292,8 +292,8 @@
           "key": "sesame"
         }
       ],
-      "textPl": "Wysmaruj formę do pieczenia resztą {i:butter|masła}. Wylej połowę ciasta na dno, rozłóż równomiernie farsz z kapusty, zalej pozostałym ciastem i posyp wierzch {i:sesame|sezamem}.",
-      "textUk": "Змастіть форму для випікання рештою {i:butter|масла}. Вилийте половину тіста на дно, рівномірно розкладіть капустяну начинку, залийте рештою тіста й посипте зверху {i:sesame|кунжутом}."
+      "textPl": "Wysmaruj formę (około 20 × 30 cm lub o średnicy 24 cm) resztą {i:butter|masła}. Wylej połowę ciasta na dno, rozłóż równomiernie farsz z kapusty, zalej pozostałym ciastem i posyp wierzch {i:sesame|sezamem}.",
+      "textUk": "Змастіть форму (приблизно 20 × 30 см або діаметром 24 см) рештою {i:butter|масла}. Вилийте половину тіста на дно, рівномірно розкладіть капустяну начинку, залийте рештою тіста й посипте зверху {i:sesame|кунжутом}."
     },
     {
       "id": "s6",

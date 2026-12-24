@@ -10,7 +10,6 @@
   ],
   "cuisineId": "ukrainian",
   "tags": [
-    "grill",
     "one_pot"
   ],
   "timeMinutes": 110,
@@ -141,8 +140,8 @@
           "key": "garlic"
         }
       ],
-      "textPl": "Pokrój {i:beef_meat|wołowinę} w grubą kostkę, a {i:onion|cebulę} i {i:garlic|czosnek} posiekaj. Obierz i umyj {i:potatoes|ziemniaki}, pokrój w kostkę razem z {i:bell_pepper|papryką} i {i:tomatoes|pomidorami}.",
-      "textUk": "Наріжте {i:beef_meat|яловичину} крупними кубиками, а {i:onion|цибулю} та {i:garlic|часник} посічіть. Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками разом із {i:bell_pepper|солодким перцем} і {i:tomatoes|помідорами}."
+      "textPl": "Pokrój {i:beef_meat|wołowinę} w grubą kostkę, a {i:onion|cebulę} i {i:garlic|czosnek} posiekaj. Obierz i umyj {i:potatoes|ziemniaki}, pokrój w kostkę i trzymaj w zimnej wodzie, żeby nie ściemniały. {i:bell_pepper|Paprykę} i {i:tomatoes|pomidory} pokrój w kostkę.",
+      "textUk": "Наріжте {i:beef_meat|яловичину} крупними кубиками, а {i:onion|цибулю} та {i:garlic|часник} посічіть. Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками й тримайте в холодній воді, щоб не потемніла. {i:bell_pepper|Солодкий перець} і {i:tomatoes|помідори} наріжте кубиками."
     },
     {
       "id": "s2",
@@ -218,8 +217,8 @@
         "labelPl": "Bogracz",
         "labelUk": "Бограч"
       },
-      "textPl": "Dodaj ziemniaki, paprykę, pomidory i czosnek, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}. Gotuj na małym ogniu do miękkości warzyw.",
-      "textUk": "Додайте картоплю, перець, помідори й часник, приправте {i:salt|сіллю} та {i:black_pepper|перцем}. Варіть на малому вогні до м'якості овочів.",
+      "textPl": "Dodaj odcedzone ziemniaki, paprykę, pomidory i czosnek, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}. Gotuj na małym ogniu do miękkości warzyw.",
+      "textUk": "Додайте відціджену картоплю, перець, помідори й часник, приправте {i:salt|сіллю} та {i:black_pepper|перцем}. Варіть на малому вогні до м'якості овочів.",
       "cuePl": "ziemniaki są miękkie, a zupa gęsta i aromatyczna",
       "cueUk": "картопля м'яка, а бограч густий і ароматний"
     },

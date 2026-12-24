@@ -134,7 +134,7 @@
         "labelUk": "Варіння розсолу"
       },
       "textPl": "Zagotuj w rondlu {q:500 ml} wody z {i:salt|solą}, {i:sugar|cukrem}, {i:bay_leaf|liśćmi laurowymi}, {i:allspice|zielem angielskim} i {i:black_pepper|ziarnami pieprzu}, po czym zdejmij z ognia i całkowicie ostudź do temperatury pokojowej.",
-      "textUk": "Доведіть до кипіння в малій каструлі {q:500 ml} води із {i:salt|сіллю}, {i:sugar|цукром}, {i:bay_leaf|лавровим листом}, {i:allspice|душистим перцем} і {i:black_pepper|перцем горошком}, після чого зніміть з вогню та повністю остудіть до кімнатної температури."
+      "textUk": "Доведіть до кипіння в малій каструлі {q:500 ml} води із {i:salt|сіллю}, {i:sugar|цукром}, {i:bay_leaf|лавровим листом}, {i:allspice|духмяним перцем} і {i:black_pepper|перцем горошком}, після чого зніміть з вогню та повністю остудіть до кімнатної температури."
     },
     {
       "id": "s2",

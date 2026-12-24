@@ -1,8 +1,8 @@
 {
   "id": "rec_uk_nalysnyky_twarog",
   "schema": 2,
-  "titlePl": "Zapiekane naleśniki ze słodkim twarogiem i masłem",
-  "titleUk": "Налисники з солодким сиром, запечені у вершковому маслі",
+  "titlePl": "Naleśniki ze słodkim twarogiem podsmażane na maśle",
+  "titleUk": "Налисники з солодким сиром, підсмажені на вершковому маслі",
   "categoryId": "breakfast",
   "courseId": "breakfast",
   "mealTimes": [
@@ -70,6 +70,13 @@
       "nameUk": "Сметана",
       "quantity": 80,
       "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do ciasta",
+      "nameUk": "Олія для тіста",
+      "quantity": 1,
+      "unitCode": "tbsp"
     }
   ],
   "steps": [
@@ -93,10 +100,13 @@
         {
           "key": "sugar",
           "part": 0.1111
+        },
+        {
+          "key": "oil"
         }
       ],
-      "textPl": "Zmiksuj {i:eggs|jajka} z {i:milk|mlekiem}, {i:flour|mąką} i łyżeczką {i:sugar|cukru} na gładkie, rzadkie ciasto naleśnikowe.",
-      "textUk": "Збийте {i:eggs|яйця} з {i:milk|молоком}, {i:flour|борошном} і чайною ложкою {i:sugar|цукру} до однорідного рідкого тіста без грудочок.",
+      "textPl": "Zmiksuj {i:eggs|jajka} z {i:milk|mlekiem}, {i:flour|mąką} i łyżeczką {i:sugar|cukru} na gładkie, rzadkie ciasto naleśnikowe. Wlej też {i:oil|olej} i wymieszaj.",
+      "textUk": "Збийте {i:eggs|яйця} з {i:milk|молоком}, {i:flour|борошном} і чайною ложкою {i:sugar|цукру} до однорідного рідкого тіста без грудочок. Влийте також {i:oil|олію} і перемішайте.",
       "cuePl": "ciasto jest rzadkie i bez grudek",
       "cueUk": "тісто рідке й без грудочок"
     },

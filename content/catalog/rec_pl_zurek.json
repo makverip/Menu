@@ -102,8 +102,8 @@
         "labelPl": "Jajka",
         "labelUk": "Яйця"
       },
-      "textPl": "Wrzuć {i:eggs|jajka} do wrzątku i ugotuj na twardo.",
-      "textUk": "Опустіть {i:eggs|яйця} в окріп і зваріть круто.",
+      "textPl": "Wrzuć {i:eggs|jajka} do wrzątku i ugotuj na twardo, a potem od razu przełóż je do zimnej wody.",
+      "textUk": "Опустіть {i:eggs|яйця} в окріп, зваріть круто й одразу перекладіть у холодну воду.",
       "cuePl": "żółtko jest ścięte",
       "cueUk": "жовток зварився"
     },
@@ -164,14 +164,8 @@
     {
       "id": "s4",
       "action": "cool",
-      "textPl": "Ostudź jajka w zimnej wodzie, obierz je i przekrój na połówki.",
-      "textUk": "Охолодіть яйця в холодній воді, очистіть і розріжте навпіл.",
-      "timer": {
-        "minSec": 180,
-        "maxSec": 300,
-        "labelPl": "Jajka",
-        "labelUk": "Яйця"
-      },
+      "textPl": "Ostudzone jajka obierz i przekrój na połówki.",
+      "textUk": "Охолоджені яйця очистіть і розріжте навпіл.",
       "after": [
         "s3"
       ]
