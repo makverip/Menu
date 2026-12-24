@@ -60,7 +60,7 @@ class LiveCatalogSync {
   private val processedPork = "w[ęe]dz|parzon|pieczon|gotowan|dojrzew|plast|konserw"
 
   /** Signs of a cut still to be cooked: "Boczek bez żeberek", "Szynka wieprzowa z kością", "… surowy". */
-  private val rawCut = "surow|[śs]wie[żz][ya]\\b|bez [żz]eb|z [żz]ebe?r|bez ko[śs]c|z ko[śs]ci|\\bb/k\\b|\\bz/k\\b|\\bkulka\\b"
+  private val rawCut = "ze sk[óo]r|do pieczenia|surow|[śs]wie[żz][ya]\\b|bez [żz]eb|z [żz]ebe?r|bez ko[śs]c|z ko[śs]ci|\\bb/k\\b|\\bz/k\\b|\\bkulka\\b"
 
   /**
    * Sweets, snacks, teas, cheeses and baked goods that merely *name* a fruit, vegetable or

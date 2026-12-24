@@ -29,6 +29,7 @@ test('raw pork is not sliced ham or smoked bacon', () => {
   links([
     ['Boczek wieprzowy bez żeberek', 'raw_bacon'],
     ['Boczek surowy kg', 'raw_bacon'],
+    ['Boczek ze skórą do pieczenia', 'raw_bacon'],
     ['Boczek wędzony bez żeberek', 'bacon_ham'],
     ['Boczek w plastrach 150 g', 'bacon_ham'],
     ['Szynka wieprzowa z kością kg', ''],

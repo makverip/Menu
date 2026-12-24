@@ -39,6 +39,7 @@ class OfferLinksTest {
     assertLinks(
       "Boczek wieprzowy bez żeberek" to "raw_bacon",
       "Boczek surowy kg" to "raw_bacon",
+      "Boczek ze skórą do pieczenia" to "raw_bacon",
       "Boczek wędzony bez żeberek" to "bacon_ham",
       "Boczek w plastrach 150 g" to "bacon_ham",
       "Szynka wieprzowa z kością kg" to "",

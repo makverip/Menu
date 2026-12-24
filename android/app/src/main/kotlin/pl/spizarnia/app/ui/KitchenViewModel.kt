@@ -607,7 +607,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   private fun syncLivePromosAndRecipesSilently() {
     viewModelScope.launch {
-      if (promosNeedRefresh()) syncLivePromosSilently()
+      refreshPromosIfDue()
 
       // Signed content pack: recipe / photo changes and community barcodes
       if (contentPack.sync() is ContentPackSync.Result.Applied) {
@@ -649,6 +649,10 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     } else {
       _uiState.value = _uiState.value.copy(isSyncingPromos = false)
     }
+  }
+
+  private suspend fun refreshPromosIfDue() {
+    if (promosNeedRefresh() && !_uiState.value.isSyncingPromos) syncLivePromosSilently()
   }
 
   /** A chain's offers or pictures were switched off (or on) since the last download: fetch them anew. */
@@ -3419,7 +3423,11 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         if (System.currentTimeMillis() - switchesCheckedAt >= SWITCHES_CHECK_INTERVAL_MS) {
           switchesCheckedAt = System.currentTimeMillis()
           // On its own: leaving the app must not cut a download short.
-          viewModelScope.launch { followServerSwitches() }
+          // An app left in memory for days gets the new offers too, not only the ended ones dropped.
+          viewModelScope.launch {
+            refreshPromosIfDue()
+            followServerSwitches()
+          }
         }
         if (FamilyCode.isValid(_uiState.value.familyCode)) syncFamilyNow(pull = true)
         refreshSubmissionStatuses()
