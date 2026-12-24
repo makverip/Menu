@@ -2,7 +2,7 @@
   "id": "rec_as_tom_kha",
   "schema": 2,
   "titlePl": "Aromatyczna tajska zupa Tom Kha z kurczakiem i mleczkiem kokosowym",
-  "titleUk": "Ароматний тайський суп Том Кха з куркою, печерицями та лаймом",
+  "titleUk": "Ароматний тайський суп Том Кха з куркою та кокосовим молоком",
   "categoryId": "soup",
   "courseId": "soup",
   "mealTimes": [
@@ -69,6 +69,14 @@
       "unitCode": "ml"
     },
     {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
       "ingredientId": "chili_pepper",
       "namePl": "Papryczka chili",
       "nameUk": "Перець чилі",
@@ -121,7 +129,7 @@
         "labelUk": "Курка"
       },
       "textPl": "Dodaj cienko pokrojonego {i:chicken_fillet|kurczaka} i ćwiartki {i:mushrooms|pieczarek} i gotuj na małym ogniu.",
-      "textUk": "Додайте тонкі скибочки {i:chicken_fillet|курячого філе} й четвертинки {i:mushrooms|печериць} та варіть на помірному вогні.",
+      "textUk": "Додайте тонкі скибочки {i:chicken_fillet|курячого філе} й четвертинки {i:mushrooms|печериць} та варіть на малому вогні.",
       "cuePl": "kurczak jest biały i miękki",
       "cueUk": "курка біла й м'яка"
     },
@@ -162,10 +170,13 @@
       "uses": [
         {
           "key": "lime"
+        },
+        {
+          "key": "salt"
         }
       ],
-      "textPl": "Zdejmij z ognia i wyciśnij sok z całej {i:lime|limonki} — to on nadaje zupie charakterystyczną świeżość.",
-      "textUk": "Зніміть каструлю з плити й влийте свіжовичавлений сік цілого {i:lime|лайма}, щоб суп набув фірмової свіжості."
+      "textPl": "Zdejmij z ognia i wyciśnij sok z całej {i:lime|limonki} — to on nadaje zupie charakterystyczną świeżość. Spróbuj i w razie potrzeby dodaj {i:salt|sól}.",
+      "textUk": "Зніміть каструлю з плити й влийте свіжовичавлений сік цілого {i:lime|лайма}, щоб суп набув фірмової свіжості. Скуштуйте й за потреби досоліть ({i:salt|сіль})."
     }
   ]
 }

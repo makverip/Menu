@@ -2,7 +2,7 @@
   "id": "rec_fresh_salad",
   "schema": 2,
   "titlePl": "Wiosenna sałatka z pomidorów i ogórka",
-  "titleUk": "Свіжий овочевий салат зі сметаною",
+  "titleUk": "Весняний салат з помідорів та огірків",
   "categoryId": "snack",
   "courseId": "salad",
   "mealTimes": [
@@ -67,7 +67,7 @@
         "cutting_board"
       ],
       "textPl": "Pokrój pomidory i ogórki, posiekaj świeży koperek lub szczypiorek.",
-      "textUk": "Наріжте помідори й огірки, дрібно посічіть зелень."
+      "textUk": "Наріжте помідори й огірки, дрібно посічіть свіжий кріп або зелену цибулю."
     },
     {
       "id": "s2",

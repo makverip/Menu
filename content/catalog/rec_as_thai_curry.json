@@ -1,7 +1,7 @@
 {
   "id": "rec_as_thai_curry",
   "schema": 2,
-  "titlePl": "Tajskie kokosowe curry z kurczakiem i papryką",
+  "titlePl": "Tajskie kokosowe curry z kurczakiem, papryką i ryżem",
   "titleUk": "Тайське кокосове карі з куркою, солодким перцем і рисом",
   "categoryId": "lunch",
   "courseId": "main",
@@ -72,6 +72,14 @@
       "nameUk": "Олія",
       "quantity": 15,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -86,6 +94,10 @@
       "uses": [
         {
           "key": "rice"
+        },
+        {
+          "key": "salt",
+          "part": 0.7
         }
       ],
       "timer": {
@@ -93,8 +105,8 @@
         "labelPl": "Ryż",
         "labelUk": "Рис"
       },
-      "textPl": "Wstaw {i:rice|ryż} do gotowania w osolonej wodzie.",
-      "textUk": "Поставте варитися {i:rice|рис} у підсоленій воді."
+      "textPl": "Wstaw {i:rice|ryż} do gotowania w wodzie z {i:salt|solą}.",
+      "textUk": "Поставте варитися {i:rice|рис} у воді з {i:salt|сіллю}."
     },
     {
       "id": "s2",
@@ -179,10 +191,14 @@
       "uses": [
         {
           "key": "lime"
+        },
+        {
+          "key": "salt",
+          "part": 0.3
         }
       ],
-      "textPl": "Na koniec dopraw świeżym sokiem z {i:lime|limonki} i szczyptą soli, a podawaj z ryżem.",
-      "textUk": "Наприкінці збалансуйте смак свіжим соком {i:lime|лайма} й дрібкою солі, а подавайте з рисом."
+      "textPl": "Na koniec dopraw świeżym sokiem z {i:lime|limonki} i szczyptą {i:salt|soli}. Podawaj z ryżem.",
+      "textUk": "Наприкінці збалансуйте смак свіжим соком {i:lime|лайма} й дрібкою {i:salt|солі}. Подавайте з рисом."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "id": "rec_ge_gavazma_salad",
   "schema": 2,
-  "titlePl": "Sałatka po tbilisku z pomidorów, ogórków i dressingu orzechowego",
+  "titlePl": "Sałatka po tbilisku z pomidorów i ogórków z dressingiem orzechowym",
   "titleUk": "Салат по-тбіліськи з томатами, огірками та горіховою заправкою",
   "categoryId": "snack",
   "courseId": "salad",
@@ -63,10 +63,18 @@
       "unitCode": "ml"
     },
     {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
       "ingredientId": "lemon",
       "namePl": "Cytryna",
       "nameUk": "Лимон",
-      "quantity": 1,
+      "quantity": 0.5,
       "unitCode": "pcs"
     }
   ],
@@ -78,7 +86,7 @@
         "cutting_board"
       ],
       "textPl": "Pokrój dojrzałe pomidory i ogórki na większe cząstki, a cebulę w bardzo cienkie piórka.",
-      "textUk": "Наріжте стиглі помідори та огірки крупними скибочками, а цибулю тонкими півкільцями."
+      "textUk": "Наріжте стиглі помідори та огірки великими часточками, а цибулю тонкими півкільцями."
     },
     {
       "id": "s2",
@@ -95,10 +103,13 @@
         },
         {
           "key": "oil"
+        },
+        {
+          "key": "salt"
         }
       ],
-      "textPl": "Bardzo drobno posiekaj lub zblenduj {i:walnuts|orzechy włoskie} z łyżką soku z {i:lemon|cytryny}, {i:oil|olejem}, łyżką wody i szczyptą soli na gładką pastę.",
-      "textUk": "Дуже дрібно посічіть або перебийте блендером {i:walnuts|волоські горіхи} з ложкою соку {i:lemon|лимона}, {i:oil|олією}, ложкою води та дрібкою солі в густу заправку.",
+      "textPl": "Bardzo drobno posiekaj lub zblenduj {i:walnuts|orzechy włoskie} z łyżką soku z {i:lemon|cytryny}, {i:oil|olejem}, łyżką wody i szczyptą {i:salt|soli} na gładką pastę.",
+      "textUk": "Дуже дрібно посічіть або перебийте блендером {i:walnuts|волоські горіхи} з ложкою соку {i:lemon|лимона}, {i:oil|олією}, ложкою води та дрібкою {i:salt|солі} в густу заправку.",
       "cuePl": "dressing jest gładki i gęsty",
       "cueUk": "заправка однорідна й густа"
     },

@@ -13,7 +13,7 @@
   "timeMinutes": 30,
   "activeMinutes": 20,
   "difficulty": 1,
-  "baseServings": 2,
+  "baseServings": 4,
   "imageUrl": "asset:///recipes/rec_chicken_mushroom_rice.webp",
   "isFavorite": true,
   "ingredients": [
@@ -109,9 +109,6 @@
       "action": "dice",
       "tools": [
         "cutting_board"
-      ],
-      "after": [
-        "s1"
       ],
       "textPl": "Pokrój pierś z kurczaka i cebulę w kostkę.",
       "textUk": "Наріжте куряче філе й цибулю кубиками."

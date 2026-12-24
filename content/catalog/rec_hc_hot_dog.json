@@ -165,7 +165,7 @@
         }
       ],
       "textPl": "Włóż do każdej bułki parówkę, polej {i:ketchup|ketchupem} i {i:mustard|musztardą}, a na wierzch dodaj {i:onion|cebulę} i {i:pickles|ogórek}.",
-      "textUk": "Вкладіть у кожну булочку сосиску, збризніть {i:ketchup|кетчупом} і {i:mustard|гірчицею}, а зверху додайте {i:onion|цибулю} та {i:pickles|огірок}."
+      "textUk": "Вкладіть у кожну булочку сосиску, полийте {i:ketchup|кетчупом} і {i:mustard|гірчицею}, а зверху додайте {i:onion|цибулю} та {i:pickles|огірок}."
     }
   ],
   "imageUrl": "asset:///recipes/rec_hc_hot_dog.webp"

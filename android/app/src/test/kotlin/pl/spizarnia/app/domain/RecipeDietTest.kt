@@ -42,7 +42,7 @@ class RecipeDietTest {
   @Test
   fun `tricky products carry the right flags`() {
     assertEquals(setOf(DietFlag.EGG), flags("mayo"))
-    assertEquals(setOf(DietFlag.DAIRY), flags("pesto"))
+    assertEquals(setOf(DietFlag.DAIRY, DietFlag.RENNET), flags("pesto"))
     assertEquals(setOf(DietFlag.GLUTEN), flags("soy_sauce"))
     assertEquals(setOf(DietFlag.GLUTEN), flags("oatmeal"))
     assertEquals(setOf(DietFlag.GLUTEN), flags("zurek_starter"))

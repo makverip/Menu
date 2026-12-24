@@ -75,6 +75,13 @@
       "unitCode": "g"
     },
     {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
       "ingredientId": "salt",
       "namePl": "Sól",
       "nameUk": "Сіль",
@@ -186,6 +193,9 @@
         },
         {
           "key": "tomato_passata"
+        },
+        {
+          "key": "oil"
         }
       ],
       "timer": {
@@ -194,8 +204,8 @@
         "labelPl": "Warzywa",
         "labelUk": "Овочі"
       },
-      "textPl": "Na patelni podsmaż {i:onion|cebulę}, {i:beetroot|starte buraki} i {i:carrot|marchew}, a na koniec wmieszaj {i:tomato_passata|passatę}.",
-      "textUk": "На сковороді обсмажте {i:onion|цибулю}, {i:beetroot|тертий буряк} і {i:carrot|моркву}, а наприкінці вмішайте {i:tomato_passata|томатну пасату}.",
+      "textPl": "Na patelni na {i:oil|oleju} podsmaż {i:onion|cebulę}, {i:beetroot|starte buraki} i {i:carrot|marchew}, a na koniec wmieszaj {i:tomato_passata|passatę}.",
+      "textUk": "На сковороді на {i:oil|олії} обсмажте {i:onion|цибулю}, {i:beetroot|тертий буряк} і {i:carrot|моркву}, а наприкінці вмішайте {i:tomato_passata|томатну пасату}.",
       "cuePl": "warzywa zmiękły",
       "cueUk": "овочі стали м'якими"
     },

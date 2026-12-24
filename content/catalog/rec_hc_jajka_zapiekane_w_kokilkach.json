@@ -114,8 +114,8 @@
           "key": "pork_ham_cooked"
         }
       ],
-      "textPl": "Natłuść {i:butter|masłem} cztery kokilki lub małe naczynka żaroodporne, wlej na dno po łyżce {i:cream_30|śmietanki} i ułóż pokrojoną {i:pork_ham_cooked|szynkę}.",
-      "textUk": "Змастіть {i:butter|маслом} чотири кокотниці або маленькі жароміцні формочки, влийте на дно по ложці {i:cream_30|вершків} і викладіть нарізану {i:pork_ham_cooked|шинку}."
+      "textPl": "Natłuść {i:butter|masłem} cztery kokilki lub małe naczynka żaroodporne, wlej na dno po pół łyżki {i:cream_30|śmietanki} i ułóż pokrojoną {i:pork_ham_cooked|szynkę}.",
+      "textUk": "Змастіть {i:butter|маслом} чотири кокотниці або маленькі жароміцні формочки, влийте на дно по пів ложки {i:cream_30|вершків} і викладіть нарізану {i:pork_ham_cooked|шинку}."
     },
     {
       "id": "s2",

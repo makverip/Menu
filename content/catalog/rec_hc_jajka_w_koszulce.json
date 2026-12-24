@@ -157,8 +157,8 @@
           "key": "black_pepper"
         }
       ],
-      "textPl": "Połóż jajka na grzankach i oprósz {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
-      "textUk": "Покладіть яйця на грінки й посоліть {i:salt|сіллю}, поперчіть {i:black_pepper|перцем}."
+      "textPl": "Połóż jajka na grzankach i dopraw {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
+      "textUk": "Покладіть яйця на грінки й приправте {i:salt|сіллю} та {i:black_pepper|перцем}."
     }
   ]
 }

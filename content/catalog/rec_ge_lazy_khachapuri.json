@@ -2,7 +2,7 @@
   "id": "rec_ge_lazy_khachapuri",
   "schema": 2,
   "titlePl": "Szybkie chaczapuri z patelni z ciągnącym się serem",
-  "titleUk": "Лінивий хачапурі на пательні з тягучим сиром",
+  "titleUk": "Ліниве хачапурі на пательні з тягучим сиром",
   "categoryId": "breakfast",
   "courseId": "breakfast",
   "mealTimes": [
@@ -60,6 +60,14 @@
       "nameUk": "Масло вершкове",
       "quantity": 20,
       "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -93,10 +101,13 @@
         },
         {
           "key": "hard_cheese"
+        },
+        {
+          "key": "salt"
         }
       ],
-      "textPl": "W misce roztrzep {i:eggs|jajko} z {i:milk|mlekiem} i szczyptą soli, wsyp {i:flour|mąkę}, a następnie wmieszaj starte sery: {i:mozzarella|mozzarellę} i {i:hard_cheese|ser żółty}.",
-      "textUk": "У мисці збийте {i:eggs|яйце} з {i:milk|молоком} і дрібкою солі, додайте {i:flour|борошно}, а потім вмішайте весь натертий сир: {i:mozzarella|моцарелу} й {i:hard_cheese|твердий сир}."
+      "textPl": "W misce roztrzep {i:eggs|jajko} z {i:milk|mlekiem} i szczyptą {i:salt|soli}, wsyp {i:flour|mąkę}, a następnie wmieszaj starte sery: {i:mozzarella|mozzarellę} i {i:hard_cheese|ser żółty}.",
+      "textUk": "У мисці збийте {i:eggs|яйце} з {i:milk|молоком} і дрібкою {i:salt|солі}, додайте {i:flour|борошно}, а потім вмішайте весь натертий сир: {i:mozzarella|моцарелу} й {i:hard_cheese|твердий сир}."
     },
     {
       "id": "s3",
@@ -133,7 +144,7 @@
         "labelPl": "Druga strona",
         "labelUk": "Другий бік"
       },
-      "textPl": "Obróć placek za pomocą talerza i smaż kolejne.",
+      "textPl": "Obróć placek za pomocą talerza i smaż jeszcze kilka minut.",
       "textUk": "Переверніть хачапурі за допомогою тарілки та підрум'яньте ще.",
       "cuePl": "placek jest złoty z obu stron",
       "cueUk": "корж золотистий з обох боків"

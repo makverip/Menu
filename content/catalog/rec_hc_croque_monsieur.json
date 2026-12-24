@@ -173,8 +173,8 @@
           "key": "pork_ham_cooked"
         }
       ],
-      "textPl": "Ułóż dwie kromki {i:bread|chleba} na blasze wyłożonej papierem do pieczenia, posmaruj je {i:dijon_mustard|musztardą} i cienką warstwą beszamelu, nałóż {i:pork_ham_cooked|szynkę} oraz połowę sera, przykryj pozostałymi kromkami, a wierzch posmaruj resztą sosu i posyp pozostałym serem.",
-      "textUk": "Викладіть дві скибки {i:bread|хліба} на деко з пергаментом, змастіть їх {i:dijon_mustard|гірчицею} й тонким шаром бешамелю, покладіть {i:pork_ham_cooked|шинку} та половину сиру, накрийте рештою скибок, а зверху розподіліть решту соусу й посипте сиром, що залишився."
+      "textPl": "Przygotuj {i:bread|chleb}. Dwie kromki ułóż na blasze wyłożonej papierem do pieczenia, posmaruj je {i:dijon_mustard|musztardą} i cienką warstwą beszamelu, nałóż {i:pork_ham_cooked|szynkę} oraz połowę sera, przykryj pozostałymi kromkami, a wierzch posmaruj resztą sosu i posyp pozostałym serem.",
+      "textUk": "Підготуйте {i:bread|хліб}. Дві скибки викладіть на деко з пергаментом, змастіть їх {i:dijon_mustard|гірчицею} й тонким шаром бешамелю, покладіть {i:pork_ham_cooked|шинку} та половину сиру, накрийте рештою скибок, а зверху розподіліть решту соусу й посипте сиром, що залишився."
     },
     {
       "id": "s4",

@@ -298,8 +298,8 @@
           "key": "eggs"
         }
       ],
-      "textPl": "Weź arkusz {i:filo_dough|ciasta} złożony na pół, przy krótszym brzegu połóż 3 łyżki farszu, zawiń boki i zwiń ciasno w rulonik. Koniec posmaruj roztrzepanym {i:eggs|jajkiem}, a nieużywane arkusze przykryj wilgotną ściereczką.",
-      "textUk": "Візьміть аркуш {i:filo_dough|тіста}, складений навпіл, біля коротшого краю покладіть 3 столові ложки начинки, загорніть боки й щільно згорніть у рулетик. Кінець змастіть збитим {i:eggs|яйцем}, а невикористані аркуші накрийте вологою серветкою."
+      "textPl": "Rozdziel arkusze {i:filo_dough|ciasta}. Na jeden arkusz złożony na pół, przy krótszym brzegu połóż 3 łyżki farszu, zawiń boki i zwiń ciasno w rulonik. Koniec posmaruj roztrzepanym {i:eggs|jajkiem}, a nieużywane arkusze przykryj wilgotną ściereczką.",
+      "textUk": "Розділіть аркуші {i:filo_dough|тіста}. На один аркуш, складений навпіл, біля коротшого краю покладіть 3 столові ложки начинки, загорніть боки й щільно згорніть у рулетик. Кінець змастіть збитим {i:eggs|яйцем}, а невикористані аркуші накрийте вологою серветкою."
     },
     {
       "id": "s8",

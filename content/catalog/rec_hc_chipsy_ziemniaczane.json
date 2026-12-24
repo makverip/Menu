@@ -12,7 +12,6 @@
   "cuisineId": "home_classic",
   "tags": [
     "oven",
-    "air_fryer",
     "budget",
     "kids"
   ],
@@ -125,7 +124,7 @@
       ],
       "uses": [],
       "textPl": "Rozłóż plasterki w jednej warstwie, bez nakładania, na dwóch blachach wyłożonych papierem do pieczenia.",
-      "textUk": "Викладіть кружальця в один шар, без накладання, на два деко, вистелені папером для випікання."
+      "textUk": "Викладіть кружальця в один шар, без накладання, на два дека, вистелені папером для випікання."
     },
     {
       "id": "s6",
@@ -149,7 +148,7 @@
       "cuePl": "chipsy są złote, a brzegi lekko zwinięte",
       "cueUk": "чипси золотисті, а краї трохи загнуті",
       "textPl": "Piecz w nagrzanym piekarniku, w połowie czasu zamień blachy miejscami i wyjmij chipsy, które już się zarumieniły.",
-      "textUk": "Випікайте в розігрітій духовці, посередині часу поміняйте деко місцями та вийміть чипси, які вже зарум'янилися."
+      "textUk": "Випікайте в розігрітій духовці, на середині випікання поміняйте дека місцями та вийміть чипси, які вже зарум'янилися."
     },
     {
       "id": "s7",

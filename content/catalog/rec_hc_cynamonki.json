@@ -50,6 +50,14 @@
       "section": "dough"
     },
     {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
       "ingredientId": "flour",
       "namePl": "Mąka pszenna",
       "nameUk": "Пшеничне борошно",
@@ -97,8 +105,8 @@
       "quantity": 10,
       "unitCode": "g",
       "section": "filling",
-      "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "notePl": "4 łyżeczki",
+      "noteUk": "4 ч. ложки"
     }
   ],
   "steps": [
@@ -126,10 +134,13 @@
         },
         {
           "key": "eggs"
+        },
+        {
+          "key": "salt"
         }
       ],
-      "textPl": "Wymieszaj ciepłe {i:milk|mleko} z {i:dry_yeast|drożdżami} i {i:sugar|cukrem}. Dodaj {i:eggs|jajko}, {i:flour|mąkę} i miękkie {i:butter|masło}, następnie wyrób gładkie, elastyczne ciasto.",
-      "textUk": "Змішайте тепле {i:milk|молоко} з {i:dry_yeast|дріжджами} та {i:sugar|цукром}. Додайте {i:eggs|яйце}, {i:flour|борошно} і м'яке {i:butter|масло}, після чого вимісіть гладке еластичне тісто.",
+      "textPl": "Wymieszaj ciepłe {i:milk|mleko} z {i:dry_yeast|drożdżami}, {i:sugar|cukrem} i {i:salt|solą}. Dodaj {i:eggs|jajko}, {i:flour|mąkę} i miękkie {i:butter|masło}, następnie wyrób gładkie, elastyczne ciasto.",
+      "textUk": "Змішайте тепле {i:milk|молоко} з {i:dry_yeast|дріжджами}, {i:sugar|цукром} і {i:salt|сіллю}. Додайте {i:eggs|яйце}, {i:flour|борошно} і м'яке {i:butter|масло}, після чого вимісіть гладке еластичне тісто.",
       "cuePl": "ciasto odstaje od ścianek miski",
       "cueUk": "тісто відстає від стінок миски"
     },

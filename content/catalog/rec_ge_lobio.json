@@ -2,7 +2,7 @@
   "id": "rec_ge_lobio",
   "schema": 2,
   "titlePl": "Gruzińskie lobio z czerwonej fasoli z orzechami włoskimi",
-  "titleUk": "Пряне грузинське лобіо з червоної квасолі та горіхів",
+  "titleUk": "Грузинське лобіо з червоної квасолі з волоськими горіхами",
   "categoryId": "lunch",
   "courseId": "main",
   "mealTimes": [
@@ -22,8 +22,8 @@
   "ingredients": [
     {
       "ingredientId": "canned_beans",
-      "namePl": "Fasola konserwowa",
-      "nameUk": "Квасоля консервована",
+      "namePl": "Fasola czerwona konserwowa",
+      "nameUk": "Квасоля червона консервована",
       "quantity": 400,
       "unitCode": "g"
     },
@@ -68,6 +68,22 @@
       "nameUk": "Олія",
       "quantity": 20,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -148,7 +164,7 @@
         "pan"
       ],
       "textPl": "Lekko rozgnieć tłuczkiem około jednej czwartej ziaren fasoli prosto na patelni, aby sos stał się naturalnie gęsty i kremowy.",
-      "textUk": "Злегка розімніть лопаткою приблизно чверть квасолин просто на сковороді, щоб соус став густим і оксамитовим.",
+      "textUk": "Злегка розімніть товкачиком приблизно чверть квасолин просто на сковороді, щоб соус став густим і оксамитовим.",
       "cuePl": "sos jest gęsty i kremowy",
       "cueUk": "соус густий і оксамитовий"
     },
@@ -168,6 +184,12 @@
         },
         {
           "key": "herbs"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
       "timer": {
@@ -175,8 +197,8 @@
         "labelPl": "Lobio",
         "labelUk": "Лобіо"
       },
-      "textPl": "Wmieszaj {i:walnuts|orzechy włoskie}, {i:garlic|czosnek} i {i:herbs|zieleninę} do gorącego lobio i podgrzewaj.",
-      "textUk": "Вмішайте {i:walnuts|волоські горіхи}, {i:garlic|часник} і {i:herbs|зелень} у гаряче лобіо й прогрійте."
+      "textPl": "Wmieszaj {i:walnuts|orzechy włoskie}, {i:garlic|czosnek} i {i:herbs|zieleninę} do gorącego lobio, dodaj {i:salt|sól} i {i:black_pepper|pieprz} i podgrzewaj.",
+      "textUk": "Вмішайте {i:walnuts|волоські горіхи}, {i:garlic|часник} і {i:herbs|зелень} у гаряче лобіо, додайте {i:salt|сіль} та {i:black_pepper|перець} і прогрійте."
     }
   ]
 }
