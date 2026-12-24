@@ -178,8 +178,8 @@
           "key": "almonds"
         }
       ],
-      "textPl": "Włącz piekarnik. Wylep dwie formy tej samej wielkości ciastem, posmaruj {i:raspberry_jam|dżemem}, rozłóż pianę i posyp {i:almonds|migdałami}.",
-      "textUk": "Увімкніть духовку. Викладіть тісто у дві форми однакового розміру, змастіть {i:raspberry_jam|джемом}, розподіліть піну й посипте {i:almonds|мигдалем}."
+      "textPl": "Włącz piekarnik. Wylep dwie formy tej samej wielkości ciastem, posmaruj {i:raspberry_jam|dżemem}, rozłóż pianę i posyp {i:almonds|migdałami}. Formy o wymiarach około 25 × 35 cm wyłóż wcześniej papierem.",
+      "textUk": "Увімкніть духовку. Викладіть тісто у дві форми однакового розміру, змастіть {i:raspberry_jam|джемом}, розподіліть піну й посипте {i:almonds|мигдалем}. Форми розміром приблизно 25 × 35 см заздалегідь застеліть пергаментом."
     },
     {
       "id": "s5",

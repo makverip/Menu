@@ -58,7 +58,7 @@
     {
       "ingredientId": "paprika_hot",
       "namePl": "Papryka ostra",
-      "nameUk": "Гострий перець",
+      "nameUk": "Гостра паприка (мелена)",
       "quantity": 1,
       "unitCode": "g",
       "scaling": "to_taste"
@@ -153,8 +153,8 @@
         "labelPl": "Mięso",
         "labelUk": "М'ясо"
       },
-      "textPl": "Pokrój {i:pork_shoulder|łopatkę} w kostkę i obsmaż na części {i:oil|oleju}, potem dodaj {i:onion|cebulę} i {i:garlic|czosnek}.",
-      "textUk": "Наріжте {i:pork_shoulder|лопатку} кубиками й обсмажте на частині {i:oil|олії}, потім додайте {i:onion|цибулю} та {i:garlic|часник}."
+      "textPl": "Pokrój {i:pork_shoulder|łopatkę} w kostkę i obsmaż na części {i:oil|oleju}, potem dodaj posiekaną {i:onion|cebulę} i {i:garlic|czosnek}.",
+      "textUk": "Наріжте {i:pork_shoulder|лопатку} кубиками й обсмажте на частині {i:oil|олії}, потім додайте нарізану {i:onion|цибулю} та посічений {i:garlic|часник}."
     },
     {
       "id": "s2",

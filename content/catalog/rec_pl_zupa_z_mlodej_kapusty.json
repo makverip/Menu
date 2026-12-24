@@ -203,8 +203,8 @@
         "labelPl": "Ziemniaki",
         "labelUk": "Картопля"
       },
-      "textPl": "Wlej {i:chicken_stock|bulion}, dodaj ziemniaki, {i:bay_leaf|liść laurowy} i {i:allspice|ziele angielskie}. Gotuj od zagotowania.",
-      "textUk": "Влийте {i:chicken_stock|бульйон}, додайте картоплю, {i:bay_leaf|лавровий лист} і {i:allspice|духмяний перець}. Варіть від моменту закипання."
+      "textPl": "Wlej {i:chicken_stock|bulion}, dodaj ziemniaki, {i:bay_leaf|liść laurowy} i {i:allspice|ziele angielskie}. Zagotuj i gotuj dalej przez chwilę.",
+      "textUk": "Влийте {i:chicken_stock|бульйон}, додайте картоплю, {i:bay_leaf|лавровий лист} і {i:allspice|духмяний перець}. Доведіть до кипіння й проваріть."
     },
     {
       "id": "s4",

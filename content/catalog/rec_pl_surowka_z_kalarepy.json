@@ -109,7 +109,7 @@
         }
       ],
       "textPl": "Obierz grubo {i:kohlrabi|kalarepę}, odcinając twarde włókna przy skórce, i obierz {i:carrot|marchew}. Zetrzyj oba warzywa na tarce o grubych oczkach do miski.",
-      "textUk": "Товсто очистіть {i:kohlrabi|кольрабі}, зрізаючи тверді волокна під шкіркою, і очистіть {i:carrot|моркву}. Натріть обидва овочі на крупній тертці в миску."
+      "textUk": "Очистіть {i:kohlrabi|кольрабі}, зрізаючи шкірку товстим шаром разом із твердими волокнами, і очистіть {i:carrot|моркву}. Натріть обидва овочі на грубій тертці в миску."
     },
     {
       "id": "s2",

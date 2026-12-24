@@ -2,7 +2,7 @@
   "id": "rec_pl_koktajl_z_maslanki",
   "schema": 2,
   "titlePl": "Koktajl z maślanki z owocami",
-  "titleUk": "Коктейль на кефірі з ягодами",
+  "titleUk": "Коктейль на маслянці з ягодами",
   "categoryId": "snack",
   "courseId": "drink",
   "mealTimes": [
@@ -32,7 +32,7 @@
     {
       "ingredientId": "kefir",
       "namePl": "Maślanka",
-      "nameUk": "Кефір",
+      "nameUk": "Маслянка",
       "quantity": 400,
       "unitCode": "g",
       "notePl": "około 2 szklanek",
@@ -80,7 +80,7 @@
         "labelUk": "Збивання"
       },
       "textPl": "Umyj {i:berries|owoce}, usuń szypułki i zmiksuj je z {i:kefir|maślanką} oraz {i:honey|miodem} na gładki koktajl.",
-      "textUk": "Помийте {i:berries|ягоди}, приберіть хвостики й збийте їх блендером із {i:kefir|кефіром} та {i:honey|медом} до однорідного коктейлю.",
+      "textUk": "Помийте {i:berries|ягоди}, приберіть хвостики й збийте їх блендером із {i:kefir|маслянкою} та {i:honey|медом} до однорідного коктейлю.",
       "cuePl": "koktajl jest gładki i różowy",
       "cueUk": "коктейль однорідний і рожевий"
     },

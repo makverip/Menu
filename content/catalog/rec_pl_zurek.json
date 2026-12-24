@@ -2,7 +2,7 @@
   "id": "rec_pl_zurek",
   "schema": 2,
   "titlePl": "Tradycyjny żurek z białą kiełbasą i jajkiem",
-  "titleUk": "Традиційний польський журек із ковбасою та яйцем",
+  "titleUk": "Традиційний польський журек із білою ковбасою та яйцем",
   "categoryId": "soup",
   "courseId": "soup",
   "mealTimes": [
@@ -26,9 +26,9 @@
       "unitCode": "ml"
     },
     {
-      "ingredientId": "sausage",
-      "namePl": "Kiełbasa",
-      "nameUk": "Ковбаса",
+      "ingredientId": "white_sausage",
+      "namePl": "Biała kiełbasa",
+      "nameUk": "Біла ковбаса",
       "quantity": 350,
       "unitCode": "g"
     },
@@ -73,6 +73,14 @@
       "nameUk": "Сметана",
       "quantity": 80,
       "unitCode": "g"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -137,7 +145,7 @@
       "background": true,
       "uses": [
         {
-          "key": "sausage"
+          "key": "white_sausage"
         },
         {
           "key": "potatoes"
@@ -148,8 +156,8 @@
         "labelPl": "Ziemniaki",
         "labelUk": "Картопля"
       },
-      "textPl": "Dodaj plasterki {i:sausage|kiełbasy} i obrane, umyte i pokrojone w kostkę {i:potatoes|ziemniaki}, wlej {q:1200 ml} gorącej wody i gotuj.",
-      "textUk": "Додайте кружальця {i:sausage|ковбаси} та почищену, помиту й нарізану кубиками {i:potatoes|картоплю}, влийте {q:1200 ml} гарячої води та варіть.",
+      "textPl": "Dodaj plasterki {i:white_sausage|kiełbasy} i obrane, umyte i pokrojone w kostkę {i:potatoes|ziemniaki}, wlej {q:1200 ml} gorącej wody i gotuj.",
+      "textUk": "Додайте кружальця {i:white_sausage|ковбаси} та почищену, помиту й нарізану кубиками {i:potatoes|картоплю}, влийте {q:1200 ml} гарячої води та варіть.",
       "cuePl": "ziemniaki są miękkie",
       "cueUk": "картопля м'яка"
     },
@@ -201,10 +209,13 @@
       "uses": [
         {
           "key": "sour_cream"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
-      "textPl": "Rozrób {i:sour_cream|śmietanę} kilkoma łyżkami gorącej zupy, wlej do garnka i dopraw pieprzem.",
-      "textUk": "Розведіть {i:sour_cream|сметану} кількома ложками гарячого супу, влийте в каструлю й приправте чорним перцем."
+      "textPl": "Rozrób {i:sour_cream|śmietanę} kilkoma łyżkami gorącej zupy, wlej do garnka i dopraw {i:black_pepper|pieprzem}.",
+      "textUk": "Розведіть {i:sour_cream|сметану} кількома ложками гарячого супу, влийте в каструлю й приправте чорним {i:black_pepper|перцем}."
     },
     {
       "id": "s7",

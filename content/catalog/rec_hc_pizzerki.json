@@ -94,7 +94,7 @@
         }
       ],
       "textPl": "Przekrój {i:rolls|bułki} wzdłuż na połówki, pokrój {i:bacon_ham|szynkę} w kostkę, {i:mushrooms|pieczarki} w bardzo cienkie plasterki, a {i:hard_cheese|ser} zetrzyj na tarce o grubych oczkach.",
-      "textUk": "Розріжте {i:rolls|булочки} уздовж навпіл, наріжте {i:bacon_ham|шинку} кубиками, {i:mushrooms|печериці} дуже тонкими пластинками, а {i:hard_cheese|сир} натріть на крупній тертці."
+      "textUk": "Розріжте {i:rolls|булочки} уздовж навпіл, наріжте {i:bacon_ham|шинку} кубиками, {i:mushrooms|печериці} дуже тонкими пластинками, а {i:hard_cheese|сир} натріть на грубій тертці."
     },
     {
       "id": "s2",

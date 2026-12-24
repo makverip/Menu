@@ -142,7 +142,7 @@
         }
       ],
       "textPl": "Przełóż sałatkę na talerze i zetrzyj na wierzch grubo {i:feta_cheese|ser}. Podaj od razu.",
-      "textUk": "Розкладіть салат по тарілках і натріть зверху щедро {i:feta_cheese|сир} на крупній тертці. Подайте одразу."
+      "textUk": "Розкладіть салат по тарілках і натріть зверху щедро {i:feta_cheese|сир} на грубій тертці. Подайте одразу."
     }
   ],
   "imageUrl": "asset:///recipes/rec_md_salatka_szopska.webp"

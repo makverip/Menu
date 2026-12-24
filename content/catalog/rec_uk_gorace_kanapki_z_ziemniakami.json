@@ -118,7 +118,7 @@
         }
       ],
       "textPl": "Obierz, umyj i zetrzyj na grubych oczkach tarki {i:potatoes|ziemniaki} oraz {i:onion|cebulę}, po czym lekko odciśnij nadmiar soku. Dodaj przeciśnięty {i:garlic|czosnek} i drobno posiekany {i:herbs|koperek}.",
-      "textUk": "Очистіть, помийте й натріть на крупній тертці {i:potatoes|картоплю} та {i:onion|цибулю}, після чого злегка відіжміть зайвий сік. Додайте видавлений через прес {i:garlic|часник} і дрібно посічений {i:herbs|кріп}."
+      "textUk": "Очистіть, помийте й натріть на грубій тертці {i:potatoes|картоплю} та {i:onion|цибулю}, після чого злегка відіжміть зайвий сік. Додайте видавлений через прес {i:garlic|часник} і дрібно посічений {i:herbs|кріп}."
     },
     {
       "id": "s2",

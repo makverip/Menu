@@ -20,14 +20,14 @@
   "timeMinutes": 20,
   "activeMinutes": 10,
   "difficulty": 1,
-  "baseServings": 4,
+  "baseServings": 3,
   "popularity": 87,
   "emoji": "🍝",
   "ingredients": [
     {
       "ingredientId": "pasta",
-      "namePl": "Makaron (nitki lub świderki)",
-      "nameUk": "Макарони (вермішель або спіральки)",
+      "namePl": "Makaron (świderki)",
+      "nameUk": "Макарони (спіральки)",
       "quantity": 250,
       "unitCode": "g"
     },

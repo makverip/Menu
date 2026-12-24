@@ -29,7 +29,7 @@
     {
       "ingredientId": "cucumber",
       "namePl": "Ogórki gruntowe małe",
-      "nameUk": "Невеликі грунтові огірки",
+      "nameUk": "Невеликі ґрунтові огірки",
       "quantity": 8,
       "unitCode": "pcs"
     },
@@ -70,7 +70,7 @@
     {
       "ingredientId": "salt",
       "namePl": "Sól niejodowana",
-      "nameUk": "Сіль некопана",
+      "nameUk": "Сіль нейодована",
       "quantity": 30,
       "unitCode": "g"
     }
@@ -129,8 +129,8 @@
           "key": "allspice"
         }
       ],
-      "textPl": "Do dużego słoika włóż połowę {i:herbs|kopru}, czosnek, {i:bay_leaf|liście laurowe} i {i:allspice|ziele angielskie}. Ułóż pionowo ogórki i przykryj resztą kopru.",
-      "textUk": "У великий слоїк покладіть половину {i:herbs|кропу}, часник, {i:bay_leaf|лавровий лист} та {i:allspice|духмяний перець}. Щільно поставте огірки сторч і накрийте рештою кропу."
+      "textPl": "Do dużego słoika włóż połowę przygotowanego ({i:herbs|koper}), czosnek, {i:bay_leaf|liście laurowe} i {i:allspice|ziele angielskie}. Ułóż pionowo ogórki i przykryj resztą kopru.",
+      "textUk": "У великий слоїк покладіть половину приготованого ({i:herbs|кріп}), часник, {i:bay_leaf|лавровий лист} та {i:allspice|духмяний перець}. Щільно поставте огірки сторч і накрийте рештою кропу."
     },
     {
       "id": "s4",

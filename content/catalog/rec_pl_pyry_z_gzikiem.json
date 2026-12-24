@@ -16,10 +16,10 @@
     "few_ingredients",
     "no_oven"
   ],
-  "timeMinutes": 30,
+  "timeMinutes": 40,
   "activeMinutes": 10,
   "difficulty": 1,
-  "baseServings": 4,
+  "baseServings": 3,
   "popularity": 51,
   "emoji": "🥔",
   "imageUrl": "asset:///recipes/rec_pl_pyry_z_gzikiem.webp",

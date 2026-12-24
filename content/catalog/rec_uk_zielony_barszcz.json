@@ -173,7 +173,7 @@
         }
       ],
       "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, {i:carrot|marchew} i {i:onion|cebulę}. Ziemniaki pokrój w kostkę, marchew zetrzyj na tarce o grubych oczkach, a cebulę posiekaj.",
-      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, {i:carrot|моркву} та {i:onion|цибулю}. Картоплю наріжте кубиками, моркву натріть на крупній тертці, а цибулю дрібно поріжте."
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, {i:carrot|моркву} та {i:onion|цибулю}. Картоплю наріжте кубиками, моркву натріть на грубій тертці, а цибулю дрібно поріжте."
     },
     {
       "id": "s4",

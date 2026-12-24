@@ -14,7 +14,7 @@
     "oven",
     "kids"
   ],
-  "timeMinutes": 18,
+  "timeMinutes": 28,
   "activeMinutes": 15,
   "difficulty": 1,
   "baseServings": 2,
@@ -68,6 +68,22 @@
       "nameUk": "Зелень",
       "quantity": 15,
       "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -105,6 +121,12 @@
         },
         {
           "key": "butter"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
       "timer": {
@@ -112,8 +134,8 @@
         "labelPl": "Farsz",
         "labelUk": "Начинка"
       },
-      "textPl": "Smaż {i:mushrooms|pieczarki} i {i:onion|cebulę} na {i:butter|maśle}, aż odparuje cała woda, i dopraw solą oraz pieprzem.",
-      "textUk": "Обсмажте {i:mushrooms|печериці} та {i:onion|цибулю} на {i:butter|вершковому маслі} до випаровування вологи, і приправте сіллю та перцем.",
+      "textPl": "Smaż {i:mushrooms|pieczarki} i {i:onion|cebulę} na {i:butter|maśle}, aż odparuje cała woda, i dopraw {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
+      "textUk": "Обсмажте {i:mushrooms|печериці} та {i:onion|цибулю} на {i:butter|вершковому маслі} до випаровування вологи, і приправте {i:salt|сіллю} та {i:black_pepper|перцем}.",
       "cuePl": "woda odparowała, farsz jest złocisty",
       "cueUk": "волога википіла, начинка золотиста"
     },
@@ -132,7 +154,7 @@
         }
       ],
       "textPl": "Przekrój {i:rolls|bułki} wzdłuż na pół, nałóż gorący farsz pieczarkowy i obficie posyp startym {i:hard_cheese|serem żółtym}.",
-      "textUk": "Розріжте {i:rolls|булочки} (або багет) уздовж навпіл, викладіть грибну начинку та щедро засипте тертим {i:hard_cheese|твердим сиром}."
+      "textUk": "Розріжте {i:rolls|булочки} уздовж навпіл, викладіть грибну начинку та щедро засипте тертим {i:hard_cheese|твердим сиром}."
     },
     {
       "id": "s5",

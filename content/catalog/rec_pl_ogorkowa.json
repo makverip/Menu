@@ -12,7 +12,7 @@
   "tags": [
     "make_ahead"
   ],
-  "timeMinutes": 35,
+  "timeMinutes": 50,
   "activeMinutes": 25,
   "difficulty": 2,
   "baseServings": 4,
@@ -66,6 +66,22 @@
       "nameUk": "Зелень",
       "quantity": 20,
       "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -95,6 +111,9 @@
         },
         {
           "key": "carrot"
+        },
+        {
+          "key": "salt"
         }
       ],
       "timer": {
@@ -102,8 +121,8 @@
         "labelPl": "Zupa",
         "labelUk": "Суп"
       },
-      "textPl": "Włóż {i:chicken_fillet|kurczaka}, {i:potatoes|ziemniaki} i {i:carrot|marchewkę} do garnka, zalej {q:1500 ml} wody i gotuj do miękkości ziemniaków.",
-      "textUk": "Покладіть {i:chicken_fillet|курку}, {i:potatoes|картоплю} й {i:carrot|моркву} в каструлю, залийте {q:1500 ml} води та варіть до готовності картоплі.",
+      "textPl": "Włóż {i:chicken_fillet|kurczaka}, {i:potatoes|ziemniaki} i {i:carrot|marchewkę} do garnka, zalej {q:1500 ml} wody, dodaj {i:salt|sól} i gotuj do miękkości ziemniaków.",
+      "textUk": "Покладіть {i:chicken_fillet|курку}, {i:potatoes|картоплю} й {i:carrot|моркву} в каструлю, залийте {q:1500 ml} води, додайте {i:salt|сіль} та варіть до готовності картоплі.",
       "cuePl": "ziemniaki są miękkie",
       "cueUk": "картопля м'яка"
     },
@@ -132,7 +151,7 @@
         "labelUk": "Огірки"
       },
       "textPl": "Zetrzyj {i:pickles|ogórki kiszone} na tarce o grubych oczkach i podduś na {i:butter|maśle}.",
-      "textUk": "Натріть {i:pickles|квашені огірки} на крупній тертці й притушкуйте на {i:butter|вершковому маслі}."
+      "textUk": "Натріть {i:pickles|квашені огірки} на грубій тертці й притушкуйте на {i:butter|вершковому маслі}."
     },
     {
       "id": "s4",
@@ -161,10 +180,13 @@
         },
         {
           "key": "herbs"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
-      "textPl": "Rozrób {i:sour_cream|śmietanę} kilkoma łyżkami gorącego wywaru, wlej do zupy i posyp świeżym {i:herbs|koperkiem}.",
-      "textUk": "Розведіть {i:sour_cream|сметану} кількома ложками гарячого бульйону, влийте в суп і щедро посипте {i:herbs|кропом}."
+      "textPl": "Rozrób {i:sour_cream|śmietanę} kilkoma łyżkami gorącego wywaru, wlej do zupy i posyp świeżym {i:herbs|koperkiem}. Dopraw {i:black_pepper|pieprzem} i w razie potrzeby dosól.",
+      "textUk": "Розведіть {i:sour_cream|сметану} кількома ложками гарячого бульйону, влийте в суп і щедро посипте {i:herbs|кропом}. Приправте {i:black_pepper|перцем} й за потреби досоліть."
     }
   ]
 }

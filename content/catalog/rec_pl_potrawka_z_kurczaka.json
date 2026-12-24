@@ -10,7 +10,6 @@
   ],
   "cuisineId": "polish",
   "tags": [
-    "one_pot",
     "kids",
     "no_oven"
   ],
@@ -55,7 +54,7 @@
     {
       "ingredientId": "allspice",
       "namePl": "Ziele angielskie",
-      "nameUk": "Перець душистий",
+      "nameUk": "Духмяний перець",
       "quantity": 1,
       "unitCode": "g",
       "scaling": "fixed",

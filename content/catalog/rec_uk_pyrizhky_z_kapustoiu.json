@@ -216,7 +216,7 @@
         "minSec": 3600,
         "maxSec": 4500,
         "labelPl": "Wyrastanie ciasta",
-        "labelUk": "Підйом тіста"
+        "labelUk": "Підходження тіста"
       },
       "textPl": "Przykryj ciasto ściereczką i zostaw w cieple do wyrośnięcia. W tym czasie przygotuj farsz.",
       "textUk": "Накрийте тісто рушником і залиште в теплі, щоб воно піднялося. Тим часом приготуйте начинку.",
@@ -242,7 +242,7 @@
         }
       ],
       "textPl": "Poszatkuj {i:cabbage|kapustę}, drobno posiekaj {i:onion|cebulę} i zetrzyj {i:carrot|marchewkę} na tarce o grubych oczkach.",
-      "textUk": "Нашаткуйте {i:cabbage|капусту}, дрібно наріжте {i:onion|цибулю} і натріть {i:carrot|моркву} на крупній тертці."
+      "textUk": "Нашаткуйте {i:cabbage|капусту}, дрібно наріжте {i:onion|цибулю} і натріть {i:carrot|моркву} на грубій тертці."
     },
     {
       "id": "s5",

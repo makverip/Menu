@@ -148,8 +148,8 @@
         "labelPl": "Wyrabianie",
         "labelUk": "Замішування"
       },
-      "textPl": "Wsyp {i:flour|mąkę} (trochę zostaw do podsypania) do miski z {i:salt_dough|solą}, dodaj {i:eggs|jajko} i {i:oil_dough|olej}, wlej {q:250 ml} ciepłej wody. Zagnieć gładkie, elastyczne ciasto.",
-      "textUk": "Всипте {i:flour|борошно} (трохи залиште для підсипання) в миску із {i:salt_dough|сіллю}, додайте {i:eggs|яйце} та {i:oil_dough|олію}, влийте {q:250 ml} теплої води. Замісіть гладке еластичне тісто."
+      "textPl": "Wsyp większość {i:flour|mąki} do miski z {i:salt_dough|solą}, dodaj {i:eggs|jajko} i {i:oil_dough|olej}, wlej {q:200 ml} ciepłej wody. Zagnieć gładkie, elastyczne ciasto.",
+      "textUk": "Всипте більшу частину {i:flour|борошна} в миску із {i:salt_dough|сіллю}, додайте {i:eggs|яйце} та {i:oil_dough|олію}, влийте {q:200 ml} теплої води. Замісіть гладке еластичне тісто."
     },
     {
       "id": "s2",

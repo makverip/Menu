@@ -130,7 +130,7 @@
         "minSec": 600,
         "maxSec": 900,
         "labelPl": "Zaczyn",
-        "labelUk": "Розчин"
+        "labelUk": "Опара"
       },
       "cuePl": "na mleku jest pianka",
       "cueUk": "на молоці утворилася піна",
@@ -177,7 +177,7 @@
         "minSec": 2700,
         "maxSec": 3600,
         "labelPl": "Wyrastanie",
-        "labelUk": "Підйом тіста"
+        "labelUk": "Підходження тіста"
       },
       "cuePl": "ciasto podwoiło objętość i ma bąble",
       "cueUk": "тісто збільшилося вдвічі й має бульбашки",

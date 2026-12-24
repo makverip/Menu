@@ -33,7 +33,7 @@
     {
       "ingredientId": "pollock_fillet",
       "namePl": "Filet z mintaja",
-      "nameUk": "Філе минтаю",
+      "nameUk": "Філе минтая",
       "quantity": 600,
       "unitCode": "g"
     },
@@ -219,7 +219,7 @@
         "labelUk": "Риба"
       },
       "cuePl": "ryba jest nieprzezroczysta i rozdziela się na płatki",
-      "cueUk": "риба непрозора й розпадається на пластівці",
+      "cueUk": "риба непрозора й легко розшаровується виделкою",
       "uses": [
         {
           "key": "oil",
@@ -231,7 +231,7 @@
         }
       ],
       "textPl": "Ułóż filety na warzywach, polej resztą {i:oil|oleju}, dołóż plasterki pozostałej {i:lemon|cytryny} i piecz dalej.",
-      "textUk": "Покладіть філе на овочі, полийте решту {i:oil|олії}, додайте часточки решти {i:lemon|лимона} й запікайте далі."
+      "textUk": "Покладіть філе на овочі, полийте рештою {i:oil|олії}, додайте кружальця решти {i:lemon|лимона} й запікайте далі."
     },
     {
       "id": "s5",
