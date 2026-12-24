@@ -110,8 +110,8 @@
           "key": "dried_oregano"
         }
       ],
-      "textPl": "Ułóż połówki bułek na blasze, posmaruj je {i:tomato_passata|passatą}, posyp połową {i:dried_oregano|oregano}, rozłóż szynkę z pieczarkami, przykryj startym serem i oprósz resztą oregano.",
-      "textUk": "Викладіть половинки булочок на деко, змастіть їх {i:tomato_passata|пасатою}, посипте половиною {i:dried_oregano|орегано}, розкладіть шинку з печерицями, вкрийте тертим сиром і присипте рештою орегано."
+      "textPl": "Ułóż połówki bułek na blasze, posmaruj je {i:tomato_passata|passatą}, rozłóż szynkę z pieczarkami i przykryj startym serem. {i:dried_oregano|Oregano} podziel na pół: jedną częścią posyp passatę, a drugą wierzch.",
+      "textUk": "Викладіть половинки булочок на деко, змастіть їх {i:tomato_passata|пасатою}, розкладіть шинку з печерицями й накрийте тертим сиром. {i:dried_oregano|Орегано} розділіть навпіл: однією частиною присипте пасату, другою — верх."
     },
     {
       "id": "s3",

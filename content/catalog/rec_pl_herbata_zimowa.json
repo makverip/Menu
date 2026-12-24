@@ -126,8 +126,8 @@
         "labelPl": "Herbata",
         "labelUk": "Чай"
       },
-      "textPl": "Zdejmij rondelek z ognia, wrzuć {i:tea|herbatę} i zaparzaj.",
-      "textUk": "Зніміть каструлю з вогню, покладіть {i:tea|чай} і заварюйте.",
+      "textPl": "Zdejmij rondelek z ognia, wrzuć {i:tea|herbatę} (na 2 porcje to 2 torebki) i zaparzaj.",
+      "textUk": "Зніміть каструлю з вогню, покладіть {i:tea|чай} (на 2 порції це 2 пакетики) і заварюйте.",
       "cuePl": "napar jest bursztynowy",
       "cueUk": "настій бурштинового кольору"
     },

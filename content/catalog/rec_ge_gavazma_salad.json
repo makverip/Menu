@@ -108,8 +108,8 @@
           "key": "salt"
         }
       ],
-      "textPl": "Bardzo drobno posiekaj lub zblenduj {i:walnuts|orzechy włoskie} z łyżką soku z {i:lemon|cytryny}, {i:oil|olejem}, łyżką wody i szczyptą {i:salt|soli} na gładką pastę.",
-      "textUk": "Дуже дрібно посічіть або перебийте блендером {i:walnuts|волоські горіхи} з ложкою соку {i:lemon|лимона}, {i:oil|олією}, ложкою води та дрібкою {i:salt|солі} в густу заправку.",
+      "textPl": "Bardzo drobno posiekaj lub zblenduj {i:walnuts|orzechy włoskie} z sokiem z {i:lemon|cytryny} (około łyżki), {i:oil|olejem}, łyżką wody i szczyptą {i:salt|soli} na gładką pastę.",
+      "textUk": "Дуже дрібно посічіть або перебийте блендером {i:walnuts|волоські горіхи} з соком {i:lemon|лимона} (близько ложки), {i:oil|олією}, ложкою води та дрібкою {i:salt|солі} в густу заправку.",
       "cuePl": "dressing jest gładki i gęsty",
       "cueUk": "заправка однорідна й густа"
     },

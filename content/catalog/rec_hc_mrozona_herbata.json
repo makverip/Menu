@@ -88,8 +88,8 @@
         "labelPl": "Herbata",
         "labelUk": "Чай"
       },
-      "textPl": "Zalej {i:tea|herbatę} {q:600 ml} wrzątku w dzbanku i zaparzaj pod przykryciem.",
-      "textUk": "Залийте {i:tea|чай} {q:600 ml} окропу в глечику й заварюйте під накриттям.",
+      "textPl": "Zalej {i:tea|herbatę} (na 4 porcje to 3 torebki) {q:600 ml} wrzątku w dzbanku i zaparzaj pod przykryciem.",
+      "textUk": "Залийте {i:tea|чай} (на 4 порції це 3 пакетики) {q:600 ml} окропу в глечику й заварюйте під накриттям.",
       "cuePl": "napar jest ciemny i mocny",
       "cueUk": "настій темний і міцний"
     },

@@ -145,8 +145,8 @@
         "labelPl": "Przyprawy",
         "labelUk": "Приправи"
       },
-      "textPl": "Na {i:oil|oleju} zeszklij {i:onion|cebulę}, dodaj {i:garlic|czosnek}, starty {i:ginger|imbir}, {i:turmeric|kurkumę} i {i:curry_paste_spice|curry}.",
-      "textUk": "На {i:oil|олії} спасеруйте {i:onion|цибулю}, додайте {i:garlic|часник}, тертий {i:ginger|імбир}, {i:turmeric|куркуму} та {i:curry_paste_spice|карі}."
+      "textPl": "Na {i:oil|oleju} zeszklij posiekaną {i:onion|cebulę}, dodaj posiekany {i:garlic|czosnek}, starty {i:ginger|imbir}, {i:turmeric|kurkumę} i {i:curry_paste_spice|curry}.",
+      "textUk": "На {i:oil|олії} спасеруйте посічену {i:onion|цибулю}, додайте посічений {i:garlic|часник}, тертий {i:ginger|імбир}, {i:turmeric|куркуму} та {i:curry_paste_spice|карі}."
     },
     {
       "id": "s2",

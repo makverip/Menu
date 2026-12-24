@@ -1,7 +1,7 @@
 {
   "id": "rec_as_cucumber_salad",
   "schema": 2,
-  "titlePl": "Rozgniecione ogórki po azjatycku z czosnkiem i sezamem",
+  "titlePl": "Rozgniecione ogórki po azjatycku z czosnkiem, sosem sojowym i sezamem",
   "titleUk": "Биті огірки по-азійськи з часником, соєвим соусом і кунжутом",
   "categoryId": "snack",
   "courseId": "salad",
@@ -117,7 +117,7 @@
         }
       ],
       "textPl": "Wymieszaj {i:soy_sauce|sos sojowy}, sok z połowy {i:lime|limonki}, {i:oil|olej} oraz drobno posiekany {i:garlic|czosnek}.",
-      "textUk": "Змішайте {i:soy_sauce|соєвий соус}, сік половини {i:lime|лайма}, {i:oil|олію} та дрібно натертий {i:garlic|часник}."
+      "textUk": "Змішайте {i:soy_sauce|соєвий соус}, сік половини {i:lime|лайма}, {i:oil|олію} та дрібно посічений {i:garlic|часник}."
     },
     {
       "id": "s4",

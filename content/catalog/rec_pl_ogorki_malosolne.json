@@ -129,8 +129,8 @@
           "key": "allspice"
         }
       ],
-      "textPl": "Do dużego słoika włóż połowę przygotowanego ({i:herbs|koper}), czosnek, {i:bay_leaf|liście laurowe} i {i:allspice|ziele angielskie}. Ułóż pionowo ogórki i przykryj resztą kopru.",
-      "textUk": "У великий слоїк покладіть половину приготованого ({i:herbs|кріп}), часник, {i:bay_leaf|лавровий лист} та {i:allspice|духмяний перець}. Щільно поставте огірки сторч і накрийте рештою кропу."
+      "textPl": "Podziel {i:herbs|koper} na dwie części. Do dużego słoika włóż jedną z nich, czosnek, {i:bay_leaf|liście laurowe} i {i:allspice|ziele angielskie}. Ułóż pionowo ogórki i przykryj resztą kopru.",
+      "textUk": "Розділіть {i:herbs|кріп} на дві частини. У великий слоїк покладіть одну з них, часник, {i:bay_leaf|лавровий лист} та {i:allspice|духмяний перець}. Щільно поставте огірки сторч і накрийте рештою кропу."
     },
     {
       "id": "s4",
