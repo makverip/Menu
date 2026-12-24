@@ -83,7 +83,7 @@
         }
       ],
       "textPl": "Rozgrzej piekarnik do 200°C (góra-dół). Przekrój plastry {i:smoked_bacon_slices|boczku} w poprzek na pół, a do środka każdej {i:prunes|suszonej śliwki} wsuń po jednym {i:almonds|migdale}.",
-      "textUk": "Розігрійте духовку до 200°C (верх-низ). Розріжте скибочки {i:smoked_bacon_slices|бекону} впоперек навпіл, а всередину кожної штуки {i:prunes|чорносливу} вкладіть по одному {i:almonds|мигдалю}."
+      "textUk": "Розігрійте духовку до 200°C (верх-низ). Розріжте скибочки {i:smoked_bacon_slices|бекону} впоперек навпіл, а всередину кожної {i:prunes|чорносливини} вкладіть по одному {i:almonds|мигдалю}."
     },
     {
       "id": "s2",

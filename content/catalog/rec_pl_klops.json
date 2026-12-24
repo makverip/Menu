@@ -137,8 +137,8 @@
         "labelPl": "Jajka",
         "labelUk": "Яйця"
       },
-      "textPl": "Ugotuj na twardo 3 {i:eggs|jajka}, ostudź w zimnej wodzie i obierz. {i:rolls|Bułkę} namocz w {i:milk|mleku}.",
-      "textUk": "Зваріть круто 3 {i:eggs|яйця}, охолодіть у холодній воді й очистьте. {i:rolls|Булочку} замочіть у {i:milk|молоці}."
+      "textPl": "Ugotuj na twardo większość {i:eggs|jajek}, a jedno zostaw surowe, ostudź w zimnej wodzie i obierz. {i:rolls|Bułkę} namocz w {i:milk|mleku}.",
+      "textUk": "Зваріть круто більшість {i:eggs|яєць}, а одне залиште сирим, охолодіть у холодній воді й очистьте. {i:rolls|Булочку} замочіть у {i:milk|молоці}."
     },
     {
       "id": "s2",

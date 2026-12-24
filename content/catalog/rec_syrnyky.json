@@ -1,7 +1,7 @@
 {
   "id": "rec_syrnyky",
   "schema": 2,
-  "titlePl": "Placuszki twarogowe (Serniczki)",
+  "titlePl": "Placuszki twarogowe (syrniki)",
   "titleUk": "Домашні сирники",
   "categoryId": "breakfast",
   "courseId": "breakfast",
@@ -84,8 +84,8 @@
           "part": 0.7
         }
       ],
-      "textPl": "Wymieszaj {i:twarog|twaróg} z {i:eggs|jajkiem}, {i:sugar|cukrem} i {i:flour|mąką} na jednolitą masę.",
-      "textUk": "Змішайте {i:twarog|кисломолочний сир} з {i:eggs|яйцем}, {i:sugar|цукром} та {i:flour|борошном} до однорідної маси."
+      "textPl": "Wymieszaj {i:twarog|twaróg} z {i:eggs|jajkiem}, {i:sugar|cukrem} i większością {i:flour|mąki} na jednolitą masę.",
+      "textUk": "Змішайте {i:twarog|кисломолочний сир} з {i:eggs|яйцем}, {i:sugar|цукром} та більшою частиною {i:flour|борошна} до однорідної маси."
     },
     {
       "id": "s2",
@@ -96,8 +96,8 @@
           "part": 0.3
         }
       ],
-      "textPl": "Uformuj zgrabne placuszki i obtocz je lekko w {i:flour|mące}.",
-      "textUk": "Сформуйте акуратні сирники й злегка обваляйте в {i:flour|борошні}."
+      "textPl": "Uformuj zgrabne placuszki i obtocz je lekko w reszcie {i:flour|mąki}.",
+      "textUk": "Сформуйте акуратні сирники й злегка обваляйте в решті {i:flour|борошна}."
     },
     {
       "id": "s3",

@@ -37,7 +37,7 @@
     {
       "ingredientId": "kefir",
       "namePl": "Maślanka lub kefir",
-      "nameUk": "Кефір",
+      "nameUk": "Маслянка або кефір",
       "quantity": 300,
       "unitCode": "g"
     },
@@ -190,8 +190,8 @@
       "cuePl": "panierka jest złota i chrupiąca, a sok przy kości przejrzysty",
       "cueUk": "паніровка золотиста й хрустка, а сік біля кістки прозорий",
       "uses": [],
-      "textPl": "Piecz w nagrzanym piekarniku, w połowie czasu obróć pałki. Możesz też piec je porcjami we frytkownicy beztłuszczowej w 190 °C.",
-      "textUk": "Запікайте в розігрітій духовці, на половині часу переверніть гомілки. Можна також запікати їх порціями в аерогрилі при 190 °C."
+      "textPl": "Piecz w nagrzanym piekarniku, w połowie czasu obróć pałki. Możesz też piec je porcjami we frytkownicy beztłuszczowej w 190 °C przez 22–25 minut, obracając w połowie.",
+      "textUk": "Запікайте в розігрітій духовці, на половині часу переверніть гомілки. Можна також запікати їх порціями в аерогрилі при 190 °C 22–25 хвилин, перевернувши посередині."
     },
     {
       "id": "s5",

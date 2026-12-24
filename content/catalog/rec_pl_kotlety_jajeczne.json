@@ -109,8 +109,8 @@
         "labelPl": "Jajka",
         "labelUk": "Яйця"
       },
-      "textPl": "Ugotuj {i:eggs|jajka} na twardo, zostawiając jedno surowe. Ostudź w zimnej wodzie, obierz i drobno posiekaj.",
-      "textUk": "Зваріть круто {i:eggs|яйця}, залишивши одне сирим. Остудіть у холодній воді, очистьте й дрібно посічіть."
+      "textPl": "Ugotuj większość {i:eggs|jajek} na twardo, jedno zostawiając surowe. Ostudź w zimnej wodzie, obierz i drobno posiekaj.",
+      "textUk": "Зваріть круто більшість {i:eggs|яєць}, одне залиште сирим. Остудіть у холодній воді, очистьте й дрібно посічіть."
     },
     {
       "id": "s2",

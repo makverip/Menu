@@ -48,7 +48,7 @@
       "nameUk": "Панірувальні сухарі",
       "quantity": 40,
       "unitCode": "g",
-      "notePl": "około 3 łyżki",
+      "notePl": "około 3 łyżek",
       "noteUk": "близько 3 столових ложок"
     },
     {
@@ -107,7 +107,7 @@
       "nameUk": "Борошно",
       "quantity": 30,
       "unitCode": "g",
-      "notePl": "około 2 łyżki",
+      "notePl": "około 2 łyżek",
       "noteUk": "близько 2 столових ложок"
     },
     {
@@ -261,7 +261,7 @@
       "textPl": "W czystym rondlu roztop {i:butter|masło}, dodaj {i:flour|mąkę} i smaż, ciągle mieszając, bez przyrumieniania.",
       "textUk": "У чистій малій каструлі розтопіть {i:butter|масло}, додайте {i:flour|борошно} й смажте, постійно помішуючи, не давши підрум'янитися.",
       "cuePl": "masa jest jasnożółta i lekko się pieni",
-      "cueUk": "маса світло-жовта й злегка пориста"
+      "cueUk": "маса світло-жовта й злегка піниться"
     },
     {
       "id": "s8",

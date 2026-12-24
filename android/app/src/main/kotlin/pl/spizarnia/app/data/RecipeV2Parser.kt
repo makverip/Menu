@@ -163,7 +163,7 @@ object RecipeV2Parser {
       val u = e as? JsonObject ?: return@mapNotNull null
       val key = u.str("key")
       val part = if (u["part"] == null) 1.0 else u.double("part") ?: return@mapNotNull null
-      if (key !in keys || part <= 0.0 || part > 1.0) null else StepUse(key, part)
+      if (key !in keys || part < 0.0 || part > 1.0) null else StepUse(key, part)
     }.distinctBy { it.key }
 
   private fun timer(el: JsonElement?): StepTimer? {

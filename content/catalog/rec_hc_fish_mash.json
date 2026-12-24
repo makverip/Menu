@@ -114,9 +114,6 @@
       "tools": [
         "cutting_board"
       ],
-      "after": [
-        "s1"
-      ],
       "uses": [
         {
           "key": "salmon_fish"
@@ -133,9 +130,6 @@
       "action": "coat",
       "tools": [
         "bowl"
-      ],
-      "after": [
-        "s1"
       ],
       "uses": [
         {
@@ -170,7 +164,7 @@
         "labelUk": "Риба"
       },
       "textPl": "Smaż rybę na rozgrzanym {i:oil|oleju}, odwracając w połowie czasu.",
-      "textUk": "Смажте рибу на розігрітій {i:oil|олії}, перевернувши на півдорозі.",
+      "textUk": "Смажте рибу на розігрітій {i:oil|олії}, перевернувши через половину часу.",
       "cuePl": "panierka jest złota",
       "cueUk": "паніровка золотиста"
     },

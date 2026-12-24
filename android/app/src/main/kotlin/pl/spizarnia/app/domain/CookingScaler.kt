@@ -23,7 +23,7 @@ data class ScaledAmount(
 /**
  * Servings scaling for the cooking mode (plan §B6): factor `k = servings / baseServings`, the
  * ingredient's `scaling` rule (linear / fixed / to_taste) and kitchen rounding — pieces to ½,
- * eggs to whole ones, grams and millilitres to 5 or 10, spoons to ¼. Times never scale.
+ * eggs to whole ones, grams and millilitres to 5 or 10, spoons to ¼, a small share of a pack to 0.01. Times never scale.
  */
 object CookingScaler {
 
@@ -65,7 +65,8 @@ object CookingScaler {
       }
       UnitCode.KILOGRAM, UnitCode.LITER -> max(0.05, roundTo(raw, 0.05))
       UnitCode.TBSP, UnitCode.TSP -> max(0.25, roundTo(raw, 0.25))
-      UnitCode.PACK -> max(0.5, roundTo(raw, 0.5))
+      // a recipe may take a few tea bags out of a packet: half a pack would be ten times too much
+      UnitCode.PACK -> if (raw < 0.25) max(0.01, roundTo(raw, 0.01)) else max(0.5, roundTo(raw, 0.5))
     }
     val rough = egg && abs(rounded - raw) / raw > 0.25
     return ScaledAmount(KitchenEngine.roundQty(rounded), unit, roughlyRounded = rough)

@@ -12,7 +12,7 @@
   "tags": [
     "oven"
   ],
-  "timeMinutes": 110,
+  "timeMinutes": 150,
   "activeMinutes": 40,
   "difficulty": 2,
   "baseServings": 12,
@@ -149,8 +149,8 @@
           "key": "raspberry_jam"
         }
       ],
-      "textPl": "Włącz piekarnik. Wylep formę ciastem z lodówki, posmaruj {i:raspberry_jam|dżemem} i zetrzyj na to ciasto kakaowe.",
-      "textUk": "Увімкніть духовку. Викладіть у форму тісто з холодильника, змастіть {i:raspberry_jam|джемом} і натріть зверху тісто з какао."
+      "textPl": "Włącz piekarnik. Wylep formę (około 25 × 35 cm, wyłożoną papierem) ciastem z lodówki, posmaruj {i:raspberry_jam|dżemem} i zetrzyj na to ciasto kakaowe.",
+      "textUk": "Увімкніть духовку. Викладіть у форму (приблизно 25 × 35 см, застелену пергаментом) тісто з холодильника, змастіть {i:raspberry_jam|джемом} і натріть зверху тісто з какао."
     },
     {
       "id": "s5",

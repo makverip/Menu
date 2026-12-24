@@ -130,7 +130,7 @@
         }
       ],
       "textPl": "Obierz {i:onion|cebulę} i pokrój w kostkę. Obierz {i:carrot|marchew} i zetrzyj na tarce o grubych oczkach. Umyj {i:zucchini|cukinię} i pokrój w średnią kostkę.",
-      "textUk": "Очистіть {i:onion|цибулю} та наріжте кубиками. Очистіть {i:carrot|моркву} й натріть на крупній тертці. Помийте {i:zucchini|кабачки} та наріжте середніми кубиками."
+      "textUk": "Очистіть {i:onion|цибулю} та наріжте кубиками. Очистіть {i:carrot|моркву} й натріть на грубій тертці. Помийте {i:zucchini|кабачки} та наріжте середніми кубиками."
     },
     {
       "id": "s2",

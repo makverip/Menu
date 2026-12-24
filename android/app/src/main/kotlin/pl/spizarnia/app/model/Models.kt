@@ -373,7 +373,10 @@ data class RecipeStep(
     if (lang == AppLanguage.PL) sectionPl.ifBlank { sectionUk } else sectionUk.ifBlank { sectionPl }
 }
 
-/** An ingredient a step uses: [part] of the recipe quantity (the parts of one key add up to 1). */
+/**
+ * An ingredient a step uses: [part] of the recipe quantity (the parts of one key add up to 1).
+ * [part] 0 is a mention of a product another step measures: it is shown without an amount.
+ */
 @Serializable
 data class StepUse(val key: String, val part: Double = 1.0)
 

@@ -90,11 +90,11 @@ object StepRenderer {
           if (ing == null) {
             RenderedSegment.Text(seg.form.ifBlank { seg.key })
           } else {
-            val amount = CookingScaler.scale(ing, k, partByKey[seg.key] ?: 1.0)
+            val part = partByKey[seg.key] ?: 1.0
             RenderedSegment.IngredientChip(
               key = seg.key,
               label = seg.form.ifBlank { ing.displayName(lang).lowercase() },
-              amountText = CookingScaler.format(amount, lang),
+              amountText = amountText(CookingScaler.scale(ing, k, part), part, lang),
               ingredient = ing
             )
           }
@@ -109,8 +109,9 @@ object StepRenderer {
     val keys = (step.uses.map { it.key } + StepTokens.ingredientKeys(step.text(lang))).distinct()
     val cards = keys.mapNotNull { key ->
       val ing = recipe.ingredientByKey(key) ?: return@mapNotNull null
-      val amount = CookingScaler.scale(ing, k, partByKey[key] ?: 1.0)
-      StepIngredient(key, ing, amount, CookingScaler.format(amount, lang))
+      val part = partByKey[key] ?: 1.0
+      val amount = CookingScaler.scale(ing, k, part)
+      StepIngredient(key, ing, amount, amountText(amount, part, lang))
     }
     return StepView(
       index = index,
@@ -129,6 +130,10 @@ object StepRenderer {
       fromText = false
     )
   }
+
+  /** A mention (`part: 0`) names a product another step measures, so it carries no amount. */
+  private fun amountText(amount: ScaledAmount, part: Double, lang: AppLanguage): String =
+    if (part == 0.0) "" else CookingScaler.format(amount, lang)
 
   fun renderText(recipe: Recipe, text: String, index: Int, k: Double, lang: AppLanguage): StepView {
     val analysis = StepTextAnalyzer.analyze(text, recipe, lang)

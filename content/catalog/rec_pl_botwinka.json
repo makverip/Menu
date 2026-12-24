@@ -10,9 +10,7 @@
     "lunch"
   ],
   "cuisineId": "polish",
-  "tags": [
-    "one_pot"
-  ],
+  "tags": [],
   "seasonMonths": [
     5,
     6,
@@ -98,7 +96,7 @@
     {
       "ingredientId": "sour_cream",
       "namePl": "Śmietana 18%",
-      "nameUk": "Сметана",
+      "nameUk": "Сметана 18%",
       "quantity": 100,
       "unitCode": "g"
     },

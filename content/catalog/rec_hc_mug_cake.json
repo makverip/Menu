@@ -58,8 +58,8 @@
       "quantity": 2,
       "unitCode": "g",
       "scaling": "fixed",
-      "notePl": "0,25 łyżeczki",
-      "noteUk": "0,25 ч. ложки"
+      "notePl": "0,5 łyżeczki",
+      "noteUk": "0,5 ч. ложки"
     },
     {
       "ingredientId": "milk",

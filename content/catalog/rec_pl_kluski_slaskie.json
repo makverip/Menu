@@ -227,8 +227,8 @@
         "labelPl": "Kluski",
         "labelUk": "Кнедлі"
       },
-      "textPl": "Zagotuj {q:3000 ml} wody z {i:salt|solą} i wrzuć jedną próbną kluskę; jeśli się rozpadnie, dodaj do ciasta odrobinę mąki. Pozostałe kluski gotuj porcjami na małym ogniu.",
-      "textUk": "Доведіть до кипіння {q:3000 ml} води з {i:salt|сіллю} й опустіть один пробний кнедель; якщо він розвалиться, додайте до тіста трохи борошна. Решту кнедлів варіть порціями на малому вогні.",
+      "textPl": "Zagotuj {q:3000 ml} wody z {i:salt|solą} i wrzuć jedną próbną kluskę; jeśli się rozpadnie, dodaj do ciasta odrobinę mąki ziemniaczanej. Pozostałe kluski gotuj porcjami na małym ogniu.",
+      "textUk": "Доведіть до кипіння {q:3000 ml} води з {i:salt|сіллю} й опустіть один пробний кнедель; якщо він розвалиться, додайте до тіста трохи картопляного крохмалю. Решту кнедлів варіть порціями на малому вогні.",
       "cuePl": "kluski wypłynęły na powierzchnię i są sprężyste",
       "cueUk": "кнедлі сплили на поверхню й пружні"
     },

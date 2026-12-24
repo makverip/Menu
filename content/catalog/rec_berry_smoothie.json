@@ -1,7 +1,7 @@
 {
   "id": "rec_berry_smoothie",
   "schema": 2,
-  "titlePl": "Koktajl bananowo-truskawkowy na jogurcie",
+  "titlePl": "Koktajl bananowo-jagodowy na jogurcie",
   "titleUk": "Бананово-ягідний смузі на йогурті",
   "categoryId": "snack",
   "courseId": "drink",
@@ -80,7 +80,7 @@
       "textPl": "Miksuj na gładki koktajl.",
       "textUk": "Збийте до кремової текстури.",
       "cuePl": "koktajl jest gładki i kremowy",
-      "cueUk": "смузі однорідний і кремовий"
+      "cueUk": "смузі однорідне й кремове"
     }
   ]
 }

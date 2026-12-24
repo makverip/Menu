@@ -56,6 +56,14 @@
       "unitCode": "ml"
     },
     {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
       "ingredientId": "herbs",
       "namePl": "Zielenina",
       "nameUk": "Зелень",
@@ -70,7 +78,7 @@
       "tools": [
         "cutting_board"
       ],
-      "textPl": "Pokrój pomidory i mozzarellę w drobną kostkę, a zieleninę posiekaj.",
+      "textPl": "Pokrój pomidory (bez nadmiaru pestek) i mozzarellę w drobną kostkę, a zieleninę posiekaj.",
       "textUk": "Наріжте помідори (без зайвого насіння) та моцарелу дрібними кубиками, а зелень посічіть."
     },
     {
@@ -92,10 +100,13 @@
         },
         {
           "key": "herbs"
+        },
+        {
+          "key": "salt"
         }
       ],
-      "textPl": "Wymieszaj {i:tomatoes|pomidory} i {i:mozzarella|mozzarellę} z połową {i:oil|oliwy}, posiekaną {i:herbs|zieleniną} i szczyptą soli.",
-      "textUk": "Заправте {i:tomatoes|помідори} та {i:mozzarella|моцарелу} половиною {i:oil|олії}, {i:herbs|зеленню} та дрібкою солі."
+      "textPl": "Wymieszaj {i:tomatoes|pomidory} i {i:mozzarella|mozzarellę} z połową {i:oil|oliwy}, posiekaną {i:herbs|zieleniną} i szczyptą {i:salt|soli}.",
+      "textUk": "Заправте {i:tomatoes|помідори} та {i:mozzarella|моцарелу} половиною {i:oil|олії}, {i:herbs|зеленню} та дрібкою {i:salt|солі}."
     },
     {
       "id": "s3",

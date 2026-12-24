@@ -103,7 +103,7 @@
       "cuePl": "kasza wchłonęła całą wodę, jest miękka i sypka",
       "cueUk": "гречка ввібрала всю воду, стала м'якою та розсипчастою",
       "textPl": "Doprowadź do wrzenia, po czym przykryj garnek i gotuj na małym ogniu bez mieszania, aż kasza wchłonie wodę.",
-      "textUk": "Доведіть до кипіння, після чого накрийте каструлю кришкою й варіть на малому вогні не перемішуючи, доки крупа не вбере воду."
+      "textUk": "Доведіть до кипіння, після чого накрийте каструлю кришкою й варіть на малому вогні, не перемішуючи, доки крупа не вбере воду."
     },
     {
       "id": "s3",
@@ -133,7 +133,7 @@
         "labelUk": "Прогрівання з молоком"
       },
       "textPl": "Dodaj do kaszy {i:butter|masło}, wlej {i:milk|mleko} i krótko podgrzej razem bez gotowania, a następnie rozłóż do miseczek i osłódź {i:sugar|cukrem}.",
-      "textUk": "Додайте до гречки {i:butter|масло}, влийте {i:milk|молоко} й коротко прогрійте разом не доводячи до кипіння, а потім розкладіть по мисках і підсолодіть {i:sugar|цукром}."
+      "textUk": "Додайте до гречки {i:butter|масло}, влийте {i:milk|молоко} й коротко прогрійте разом, не доводячи до кипіння, а потім розкладіть по мисках і підсолодіть {i:sugar|цукром}."
     }
   ]
 }

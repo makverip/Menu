@@ -30,8 +30,8 @@
     },
     {
       "ingredientId": "butter",
-      "namePl": "Masło zimne",
-      "nameUk": "Холодне вершкове масло",
+      "namePl": "Masło miękkie",
+      "nameUk": "М'яке вершкове масло",
       "quantity": 80,
       "unitCode": "g",
       "section": "filling"

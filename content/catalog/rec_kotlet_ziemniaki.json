@@ -10,7 +10,7 @@
     "dinner"
   ],
   "cuisineId": "polish",
-  "timeMinutes": 35,
+  "timeMinutes": 45,
   "activeMinutes": 30,
   "difficulty": 2,
   "baseServings": 3,
@@ -62,8 +62,24 @@
       "ingredientId": "oil",
       "namePl": "Olej",
       "nameUk": "Олія",
-      "quantity": 30,
+      "quantity": 90,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -87,6 +103,10 @@
       "uses": [
         {
           "key": "potatoes"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
         }
       ],
       "timer": {
@@ -94,8 +114,8 @@
         "labelPl": "Ziemniaki",
         "labelUk": "Картопля"
       },
-      "textPl": "Włóż {i:potatoes|ziemniaki} do garnka z osoloną wodą i ugotuj do miękkości.",
-      "textUk": "Покладіть {i:potatoes|картоплю} в каструлю з підсоленою водою й варіть до м'якості.",
+      "textPl": "Włóż {i:potatoes|ziemniaki} do garnka z wodą i {i:salt|solą} i ugotuj do miękkości.",
+      "textUk": "Покладіть {i:potatoes|картоплю} в каструлю з водою та {i:salt|сіллю} й варіть до м'якості.",
       "cuePl": "widelec wchodzi bez oporu",
       "cueUk": "виделка входить без зусиль"
     },
@@ -105,25 +125,27 @@
       "tools": [
         "cutting_board"
       ],
-      "after": [
-        "s2"
-      ],
       "uses": [
         {
           "key": "chicken_fillet"
+        },
+        {
+          "key": "salt",
+          "part": 0.3
+        },
+        {
+          "key": "black_pepper",
+          "part": 0.5
         }
       ],
-      "textPl": "Rozbij {i:chicken_fillet|filety z kurczaka} na cienkie kotlety.",
-      "textUk": "Відбийте {i:chicken_fillet|куряче філе} на тонкі відбивні."
+      "textPl": "Rozbij {i:chicken_fillet|filety z kurczaka} na cienkie kotlety i oprósz je {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Відбийте {i:chicken_fillet|куряче філе} на тонкі відбивні, приправте {i:salt|сіллю} й поперчіть {i:black_pepper|перцем}."
     },
     {
       "id": "s4",
       "action": "coat",
       "tools": [
         "bowl"
-      ],
-      "after": [
-        "s2"
       ],
       "uses": [
         {
@@ -134,7 +156,7 @@
         }
       ],
       "textPl": "Obtocz kotlety w {i:eggs|jajku} i {i:breadcrumbs|bułce tartej}.",
-      "textUk": "Обмокніть відбивні в {i:eggs|яйці} та {i:breadcrumbs|сухарях}."
+      "textUk": "Вмочіть відбивні в {i:eggs|яйце} й обваляйте в {i:breadcrumbs|сухарях}."
     },
     {
       "id": "s5",
@@ -172,10 +194,18 @@
         },
         {
           "key": "sour_cream"
+        },
+        {
+          "key": "salt",
+          "part": 0.2
+        },
+        {
+          "key": "black_pepper",
+          "part": 0.5
         }
       ],
-      "textPl": "Pokrój {i:cucumber|ogórki} w cienkie plasterki i wymieszaj ze {i:sour_cream|śmietaną} na mizerię.",
-      "textUk": "Наріжте {i:cucumber|огірки} тонкими кружальцями й заправте {i:sour_cream|сметаною} — це мізерія."
+      "textPl": "Pokrój {i:cucumber|ogórki} w cienkie plasterki i wymieszaj ze {i:sour_cream|śmietaną} na mizerię; dopraw ją {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Наріжте {i:cucumber|огірки} тонкими кружальцями й заправте {i:sour_cream|сметаною} — це мізерія; приправте її {i:salt|сіллю} та {i:black_pepper|перцем}."
     },
     {
       "id": "s7",

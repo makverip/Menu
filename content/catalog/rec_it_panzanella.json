@@ -43,8 +43,8 @@
     },
     {
       "ingredientId": "onion",
-      "namePl": "Cebula",
-      "nameUk": "Цибуля",
+      "namePl": "Czerwona cebula",
+      "nameUk": "Червона цибуля",
       "quantity": 1,
       "unitCode": "pcs"
     },
@@ -57,8 +57,8 @@
     },
     {
       "ingredientId": "herbs",
-      "namePl": "Zielenina",
-      "nameUk": "Зелень",
+      "namePl": "Świeża bazylia",
+      "nameUk": "Свіжий базилік",
       "quantity": 15,
       "unitCode": "g",
       "optional": true

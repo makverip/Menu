@@ -76,6 +76,14 @@
       "nameUk": "Олія",
       "quantity": 20,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -90,6 +98,9 @@
       "uses": [
         {
           "key": "rice"
+        },
+        {
+          "key": "salt"
         }
       ],
       "timer": {
@@ -97,8 +108,8 @@
         "labelPl": "Ryż",
         "labelUk": "Рис"
       },
-      "textPl": "Wypłucz {i:rice|ryż} w zimnej wodzie i ugotuj pod przykryciem w lekko osolonej wodzie.",
-      "textUk": "Промийте {i:rice|рис} до прозорої води й відваріть під кришкою на малому вогні.",
+      "textPl": "Wypłucz {i:rice|ryż} w zimnej wodzie i ugotuj pod przykryciem w wodzie z niewielką ilością {i:salt|soli}.",
+      "textUk": "Промийте {i:rice|рис} до прозорої води й відваріть під кришкою на малому вогні у воді з {i:salt|сіллю}.",
       "cuePl": "ryż wchłonął całą wodę",
       "cueUk": "рис увібрав усю воду"
     },

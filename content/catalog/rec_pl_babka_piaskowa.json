@@ -142,8 +142,8 @@
           "key": "eggs"
         }
       ],
-      "textPl": "Oddziel białka od żółtek {i:eggs|jajek} i odstaw białka w czystej, suchej misce.",
-      "textUk": "Відокремте білки від жовтків {i:eggs|яєць} і залиште білки в чистій сухій мисці."
+      "textPl": "Rozgrzej piekarnik do 170°C. Oddziel białka od żółtek {i:eggs|jajek} i odstaw białka w czystej, suchej misce.",
+      "textUk": "Розігрійте духовку до 170°C. Відокремте білки від жовтків {i:eggs|яєць} і залиште білки в чистій сухій мисці."
     },
     {
       "id": "s2",

@@ -2,7 +2,7 @@
   "id": "rec_hc_kanapka_z_lososiem",
   "schema": 2,
   "titlePl": "Kanapka z łososiem wędzonym",
-  "titleUk": "Бутерброд з червоною рибою",
+  "titleUk": "Бутерброд з копченим лососем",
   "categoryId": "breakfast",
   "courseId": "sandwich",
   "mealTimes": [
@@ -41,7 +41,7 @@
     {
       "ingredientId": "smoked_salmon",
       "namePl": "Łosoś wędzony w plastrach",
-      "nameUk": "Слабосолений або копчений лосось",
+      "nameUk": "Копчений лосось скибочками",
       "quantity": 100,
       "unitCode": "g"
     },
@@ -119,7 +119,7 @@
         }
       ],
       "textPl": "Posmaruj kromki {i:bread|chleba} {i:cream_cheese|serkiem śmietankowym}, ułóż plasterki ogórka oraz {i:smoked_salmon|łososia}, skrop sokiem z {i:lemon|cytryny} i posyp koperkiem oraz świeżo mielonym {i:black_pepper|pieprzem}.",
-      "textUk": "Змастіть скибки {i:bread|хліба} {i:cream_cheese|крем-сиром}, викладіть кружальця огірка та скибочки {i:smoked_salmon|лосося}, збризніть соком {i:lemon|лимона} й посипте кропом і свіжомеленим {i:black_pepper|перцем}."
+      "textUk": "Змастіть скибки {i:bread|хліба} {i:cream_cheese|крем-сиром}, викладіть кружальця огірка та скибочки копченого {i:smoked_salmon|лосося}, збризніть соком {i:lemon|лимона} й посипте кропом і свіжомеленим {i:black_pepper|перцем}."
     }
   ]
 }

@@ -107,16 +107,13 @@
       ],
       "uses": [
         {
-          "key": "lettuce",
-          "part": 0.5
+          "key": "lettuce"
         },
         {
-          "key": "tomatoes",
-          "part": 0.5
+          "key": "tomatoes"
         },
         {
-          "key": "cucumber",
-          "part": 0.5
+          "key": "cucumber"
         }
       ],
       "textPl": "Pokrój {i:tomatoes|pomidory} i {i:cucumber|ogórek} w półplasterki, a {i:lettuce|sałatę} umyj, osusz i porwij na kawałki.",
@@ -131,8 +128,7 @@
       ],
       "uses": [
         {
-          "key": "chicken_fillet",
-          "part": 0.3333
+          "key": "chicken_fillet"
         },
         {
           "key": "chicken_seasoning"
@@ -160,7 +156,7 @@
         },
         {
           "key": "chicken_fillet",
-          "part": 0.3333
+          "part": 0
         }
       ],
       "after": [
@@ -186,8 +182,7 @@
       ],
       "uses": [
         {
-          "key": "tortilla",
-          "part": 0.5
+          "key": "tortilla"
         }
       ],
       "timer": {
@@ -210,26 +205,26 @@
       "uses": [
         {
           "key": "tortilla",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "garlic_sauce"
         },
         {
           "key": "lettuce",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "tomatoes",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "cucumber",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "chicken_fillet",
-          "part": 0.3333
+          "part": 0
         }
       ],
       "textPl": "Posmaruj {i:tortilla|placki} {i:garlic_sauce|sosem}, nałóż {i:lettuce|sałatę}, {i:tomatoes|pomidory}, {i:cucumber|ogórek} i kurczaka, zagnij boki i ciasno zwiń.",

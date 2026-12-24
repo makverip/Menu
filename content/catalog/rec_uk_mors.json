@@ -11,12 +11,11 @@
   ],
   "cuisineId": "ukrainian",
   "tags": [
-    "quick",
     "few_ingredients",
     "make_ahead",
     "no_oven"
   ],
-  "timeMinutes": 20,
+  "timeMinutes": 50,
   "activeMinutes": 12,
   "difficulty": 1,
   "baseServings": 4,
@@ -109,8 +108,8 @@
         }
       ],
       "timer": {
-        "minSec": 180,
-        "maxSec": 300,
+        "minSec": 1800,
+        "maxSec": 2400,
         "labelPl": "Przestygnięcie",
         "labelUk": "Охолодження"
       },

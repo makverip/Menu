@@ -1,7 +1,7 @@
 {
   "id": "rec_uk_stewed_potatoes_pork",
   "schema": 2,
-  "titlePl": "Domowa pieczeń ziemniaczana z wieprzowiną",
+  "titlePl": "Duszone ziemniaki z wieprzowiną po domowemu",
   "titleUk": "Домашня печеня (тушкована картопля зі свининою)",
   "categoryId": "lunch",
   "courseId": "main",
@@ -67,6 +67,22 @@
       "nameUk": "Зелень",
       "quantity": 20,
       "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -127,10 +143,16 @@
       "uses": [
         {
           "key": "potatoes"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
-      "textPl": "Wrzuć obrane, umyte i pokrojone na większe kawałki {i:potatoes|ziemniaki}, posól, popieprz i zalej gorącą wodą do 2/3 wysokości ziemniaków.",
-      "textUk": "Всипте очищену, помиту й крупно нарізану {i:potatoes|картоплю}, посоліть, поперчіть і влийте гарячу воду приблизно на 2/3 висоти картоплі."
+      "textPl": "Wrzuć obrane, umyte i pokrojone na większe kawałki {i:potatoes|ziemniaki}, dodaj {i:salt|sól} i {i:black_pepper|pieprz} oraz zalej gorącą wodą do 2/3 wysokości ziemniaków.",
+      "textUk": "Всипте очищену, помиту й крупно нарізану {i:potatoes|картоплю}, додайте {i:salt|сіль} і {i:black_pepper|перець} та влийте гарячу воду приблизно на 2/3 висоти картоплі."
     },
     {
       "id": "s4",

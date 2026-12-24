@@ -58,7 +58,7 @@
     {
       "ingredientId": "paprika_hot",
       "namePl": "Papryka ostra",
-      "nameUk": "Гострий перець",
+      "nameUk": "Гостра паприка (мелена)",
       "quantity": 1,
       "unitCode": "g",
       "scaling": "to_taste"
@@ -153,8 +153,8 @@
         "labelPl": "Mięso",
         "labelUk": "М'ясо"
       },
-      "textPl": "Pokrój {i:pork_shoulder|łopatkę} w kostkę i obsmaż na części {i:oil|oleju}, potem dodaj {i:onion|cebulę} i {i:garlic|czosnek}.",
-      "textUk": "Наріжте {i:pork_shoulder|лопатку} кубиками й обсмажте на частині {i:oil|олії}, потім додайте {i:onion|цибулю} та {i:garlic|часник}."
+      "textPl": "Pokrój {i:pork_shoulder|łopatkę} w kostkę i obsmaż na części {i:oil|oleju}, potem dodaj posiekaną {i:onion|cebulę} i {i:garlic|czosnek}.",
+      "textUk": "Наріжте {i:pork_shoulder|лопатку} кубиками й обсмажте на частині {i:oil|олії}, потім додайте нарізану {i:onion|цибулю} та посічений {i:garlic|часник}."
     },
     {
       "id": "s2",
@@ -240,8 +240,8 @@
         "labelPl": "Placek",
         "labelUk": "Дерун"
       },
-      "textPl": "Na dobrze rozgrzanym {i:oil|oleju} rozsmaruj cienko duży placek i smaż z obu stron na chrupiąco. Usmaż tak 4 placki.",
-      "textUk": "На добре розігрітій {i:oil|олії} розподіліть тонким шаром великий дерун і смажте з обох боків до хрусткої скоринки. Так посмажте 4 деруни.",
+      "textPl": "Na reszcie dobrze rozgrzanego {i:oil|oleju} rozsmaruj cienko duży placek i smaż z obu stron na chrupiąco. Usmaż tak 4 placki.",
+      "textUk": "На решті добре розігрітої {i:oil|олії} розподіліть тонким шаром великий дерун і смажте з обох боків до хрусткої скоринки. Так посмажте 4 деруни.",
       "cuePl": "brzegi są ciemnozłote i chrupiące",
       "cueUk": "краї темно-золотисті й хрусткі"
     },

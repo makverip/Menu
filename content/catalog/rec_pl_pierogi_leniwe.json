@@ -228,8 +228,8 @@
           "key": "sour_cream"
         }
       ],
-      "textPl": "Wyjmij leniwe łyżką cedzakową, polej zrumienioną bułką, posyp {i:sugar|cukrem} i podawaj ze {i:sour_cream|śmietaną}.",
-      "textUk": "Виймайте ліниві вареники шумівкою, полийте підсмаженими сухарями, посипте {i:sugar|цукром} і подавайте зі {i:sour_cream|сметаною}."
+      "textPl": "Wyjmij leniwe łyżką cedzakową, polej zrumienioną bułką, posyp resztą {i:sugar|cukru} i podawaj ze {i:sour_cream|śmietaną}.",
+      "textUk": "Виймайте ліниві вареники шумівкою, полийте підсмаженими сухарями, посипте рештою {i:sugar|цукру} і подавайте зі {i:sour_cream|сметаною}."
     }
   ]
 }

@@ -66,8 +66,8 @@
           "key": "eggs"
         }
       ],
-      "textPl": "Włącz piekarnik, blachę wyłóż papierem. Użyj bardzo świeżych {i:eggs|jajek}, sparz skorupki i oddziel białka do suchej, czystej miski.",
-      "textUk": "Увімкніть духовку, деко застеліть пергаментом. Візьміть дуже свіжі {i:eggs|яйця}, ошпарте шкаралупу й відділіть білки в суху чисту миску."
+      "textPl": "Włącz piekarnik na 100°C (góra-dół), blachę wyłóż papierem. Użyj bardzo świeżych {i:eggs|jajek}, sparz skorupki i oddziel białka do suchej, czystej miski.",
+      "textUk": "Увімкніть духовку на 100°C (верх і низ), деко застеліть пергаментом. Візьміть дуже свіжі {i:eggs|яйця}, ошпарте шкаралупу й відділіть білки в суху чисту миску."
     },
     {
       "id": "s2",

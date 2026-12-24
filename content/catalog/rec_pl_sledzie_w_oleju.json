@@ -2,7 +2,7 @@
   "id": "rec_pl_sledzie_w_oleju",
   "schema": 2,
   "titlePl": "Śledzie w oleju z cebulą",
-  "titleUk": "Оселедець з цибулею",
+  "titleUk": "Оселедець в олії з цибулею",
   "categoryId": "snack",
   "courseId": "snack",
   "mealTimes": [
@@ -75,7 +75,7 @@
         "labelUk": "Вимочування оселедця"
       },
       "textPl": "Zalej {i:herring_fish|filety śledziowe} zimną wodą i wstaw do lodówki, żeby straciły nadmiar soli. W połowie czasu zmień wodę.",
-      "textUk": "Залийте {i:herring_fish|філе оселедця} холодною водою й поставте в холодильник, щоб вийшла зайва сіль. Посередині часу змініть воду.",
+      "textUk": "Залийте {i:herring_fish|філе оселедця} холодною водою й поставте в холодильник, щоб вийшла зайва сіль. Коли мине половина цього часу, змініть воду.",
       "cuePl": "spróbowany kawałek jest przyjemnie słony",
       "cueUk": "шматочок на смак приємно солоний"
     },

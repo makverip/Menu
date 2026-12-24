@@ -94,8 +94,8 @@
       "quantity": 30,
       "unitCode": "g",
       "optional": true,
-      "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
     },
     {
       "ingredientId": "sour_cream",

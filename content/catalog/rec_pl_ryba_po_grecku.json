@@ -170,10 +170,10 @@
         "labelPl": "Ryba",
         "labelUk": "Риба"
       },
-      "textPl": "Obtocz kawałki w {i:flour|mące} i smaż na {i:oil|oleju} z obu stron, aż ryba będzie biała w środku.",
-      "textUk": "Обваляйте шматки в {i:flour|борошні} й смажте на {i:oil|олії} з обох боків, доки риба всередині не стане білою.",
+      "textPl": "Obtocz kawałki w {i:flour|mące} i smaż na części {i:oil|oleju} z obu stron, aż ryba będzie biała w środku.",
+      "textUk": "Обваляйте шматки в {i:flour|борошні} й смажте на частині {i:oil|олії} з обох боків, доки риба всередині не стане білою.",
       "cuePl": "mięso łatwo dzieli się na płatki",
-      "cueUk": "м'ясо легко ділиться на пластівці"
+      "cueUk": "м'ясо легко розшаровується виделкою"
     },
     {
       "id": "s3",
@@ -197,7 +197,7 @@
         }
       ],
       "textPl": "Zetrzyj {i:carrot|marchew}, {i:parsnip_root|pietruszkę} i {i:celeriac|seler} na grubych oczkach, a {i:onion|cebulę} pokrój w kostkę.",
-      "textUk": "Натріть {i:carrot|моркву}, {i:parsnip_root|петрушку} та {i:celeriac|селеру} на крупній тертці, а {i:onion|цибулю} наріжте кубиками."
+      "textUk": "Натріть {i:carrot|моркву}, {i:parsnip_root|петрушку} та {i:celeriac|селеру} на грубій тертці, а {i:onion|цибулю} наріжте кубиками."
     },
     {
       "id": "s4",

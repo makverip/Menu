@@ -27,8 +27,8 @@
   "imageUrl": "asset:///recipes/rec_md_krewetki_z_czosnkiem.webp",
   "prepAhead": [
     {
-      "textPl": "Jeśli używasz mrożonych krewetek, rozmroź je wcześniej w zimnej wodzie lub w lodówce.",
-      "textUk": "Якщо використовуєте заморожені креветки, заздалегідь розморозьте їх у холодній воді або в холодильнику.",
+      "textPl": "Jeśli używasz mrożonych krewetek, rozmroź je wcześniej w lodówce przez noc albo przez około 30 minut w zimnej wodzie.",
+      "textUk": "Якщо використовуєте заморожені креветки, заздалегідь розморозьте їх на ніч у холодильнику або близько 30 хвилин у холодній воді.",
       "minutesBefore": 30
     }
   ],

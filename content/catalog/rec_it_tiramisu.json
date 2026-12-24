@@ -180,8 +180,8 @@
           "part": 0.5
         }
       ],
-      "textPl": "Zanurzaj po jednym {i:lady_fingers|biszkopcie} w ostudzonej kawie, tylko na moment, i układaj ciasno na dnie naczynia. Zużyj połowę biszkoptów.",
-      "textUk": "Занурюйте по одному {i:lady_fingers|савоярді} в охолоджену каву лише на мить і щільно викладайте на дно форми. Використайте половину печива."
+      "textPl": "Połowę {i:lady_fingers|biszkoptów} zanurzaj po jednym w ostudzonej kawie, tylko na moment, i układaj ciasno na dnie naczynia.",
+      "textUk": "Половину {i:lady_fingers|савоярді} по одному занурюйте в охолоджену каву лише на мить і щільно викладайте на дно форми."
     },
     {
       "id": "s6",

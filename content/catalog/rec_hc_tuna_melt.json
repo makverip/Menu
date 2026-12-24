@@ -98,7 +98,7 @@
         }
       ],
       "textPl": "Rozłóż {i:bread|kromki chleba} na desce, na połowie z nich nałóż pastę z tuńczyka, przykryj plastrami lub startym {i:hard_cheese|serem żółtym} i złóż z pozostałymi kromkami.",
-      "textUk": "Розкладіть {i:bread|скибки хліба} на дошці, на половину з них викладіть начинку, щедро вкрийте тертим {i:hard_cheese|твердим сиром} і накрийте рештою скибок."
+      "textUk": "Розкладіть {i:bread|скибки хліба} на дошці, на половину з них викладіть начинку, накрийте скибками або тертим {i:hard_cheese|твердим сиром} і накрийте рештою скибок."
     },
     {
       "id": "s3",

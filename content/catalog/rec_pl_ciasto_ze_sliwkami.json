@@ -126,8 +126,8 @@
           "key": "plum"
         }
       ],
-      "textPl": "Umyj {i:plum|śliwki}, przekrój je na połówki i usuń pestki.",
-      "textUk": "Помийте {i:plum|сливи}, розріжте навпіл і видаліть кісточки."
+      "textPl": "Rozgrzej piekarnik do 180°C. Umyj {i:plum|śliwki}, przekrój je na połówki i usuń pestki.",
+      "textUk": "Розігрійте духовку до 180°C. Помийте {i:plum|сливи}, розріжте навпіл і видаліть кісточки."
     },
     {
       "id": "s2",

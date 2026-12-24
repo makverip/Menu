@@ -121,8 +121,8 @@
       },
       "cuePl": "makaron jest al dente",
       "cueUk": "спагеті зварені al dente",
-      "textPl": "W osolonej {i:salt|solą} wrzącej wodzie ({q:1500 ml}) ugotuj {i:pasta|makaron} al dente i przed odcedzeniem zachowaj odrobinę wody z gotowania.",
-      "textUk": "У підсоленому {i:salt|сіллю} окропі ({q:1500 ml}) зваріть {i:pasta|спагеті} до стану al dente, а перед зливанням залиште трохи води з варіння."
+      "textPl": "We wrzącej wodzie z {i:salt|solą} ({q:1500 ml}) ugotuj {i:pasta|makaron} al dente i przed odcedzeniem zachowaj odrobinę wody z gotowania.",
+      "textUk": "В окропі з {i:salt|сіллю} ({q:1500 ml}) зваріть {i:pasta|спагеті} до стану al dente, а перед зливанням залиште трохи води з варіння."
     },
     {
       "id": "s2",
@@ -204,8 +204,8 @@
       },
       "cuePl": "sos lekko zgęstnieje i oblepi makaron",
       "cueUk": "соус злегка загусне й огорне пасту",
-      "textPl": "Wlej {i:cream_30|śmietankę}, dodaj sok z {i:lemon|cytryny}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}, po czym wymieszaj z odcedzonym makaronem.",
-      "textUk": "Влийте {i:cream_30|вершки}, додайте сік {i:lemon|лимона}, приправте {i:salt|сіллю} та {i:black_pepper|перцем}, а потім перемішайте зі спагеті."
+      "textPl": "Wlej {i:cream_30|śmietankę}, dodaj sok z {i:lemon|cytryny}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}, po czym wymieszaj z odcedzonym makaronem. W razie potrzeby rozrzedź sos odlaną wodą z gotowania.",
+      "textUk": "Влийте {i:cream_30|вершки}, додайте сік {i:lemon|лимона}, приправте {i:salt|сіллю} та {i:black_pepper|перцем}, а потім перемішайте зі спагеті. За потреби розведіть соус відлитою водою з варіння."
     },
     {
       "id": "s5",

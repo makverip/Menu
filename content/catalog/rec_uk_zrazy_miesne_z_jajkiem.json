@@ -262,8 +262,8 @@
         "labelPl": "Duszenie",
         "labelUk": "Тушкування"
       },
-      "textPl": "Zmniejsz ogień, wlej na patelnię {q:60 ml} wody, przykryj i duś zrazy do pełnej gotowości mięsa.",
-      "textUk": "Зменште вогонь, влийте на сковороду {q:60 ml} води, накрийте кришкою й тушкуйте зрази до повної готовності м'яса.",
+      "textPl": "Zmniejsz ogień, wlej na patelnię {q:60 ml} wody, przykryj i duś zrazy, aż mięso będzie całkiem gotowe w środku.",
+      "textUk": "Зменште вогонь, влийте на сковороду {q:60 ml} води, накрийте кришкою й тушкуйте зрази, доки м'ясо всередині не буде повністю готовим.",
       "cuePl": "mięso jest soczyste i dobrze wypieczone w środku",
       "cueUk": "м'ясо соковите й повністю готове всередині"
     },

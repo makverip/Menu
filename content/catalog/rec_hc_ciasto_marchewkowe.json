@@ -14,7 +14,7 @@
     "make_ahead",
     "american"
   ],
-  "timeMinutes": 95,
+  "timeMinutes": 150,
   "activeMinutes": 25,
   "difficulty": 2,
   "baseServings": 8,
@@ -180,8 +180,8 @@
         "labelPl": "Ciasto marchewkowe",
         "labelUk": "Морквяний пиріг"
       },
-      "textPl": "Przelej ciasto do tortownicy wyłożonej papierem do pieczenia i piecz w nagrzanym piekarniku.",
-      "textUk": "Перелийте тісто у форму, вистелену пергаментом, і випікайте в розігрітій духовці.",
+      "textPl": "Przelej ciasto do tortownicy o średnicy 22–24 cm wyłożonej papierem do pieczenia i piecz w nagrzanym piekarniku.",
+      "textUk": "Перелийте тісто у форму діаметром 22–24 см, вистелену пергаментом, і випікайте в розігрітій духовці.",
       "cuePl": "wykałaczka wbita w środek jest sucha",
       "cueUk": "зубочистка, встромлена в середину, суха"
     },
@@ -190,8 +190,7 @@
       "action": "cool",
       "uses": [],
       "timer": {
-        "minSec": 1800,
-        "maxSec": 2400,
+        "minSec": 5400,
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
@@ -212,8 +211,8 @@
           "key": "powdered_sugar"
         }
       ],
-      "textPl": "Wymieszaj {i:cream_cheese|serek śmietankowy} z {i:powdered_sugar|cukrem pudrem} i równomiernie rozsmaruj na ostudzonym cieście.",
-      "textUk": "Змішайте {i:cream_cheese|вершковий крем-сир} із {i:powdered_sugar|цукровою пудрою} та рівномірно розподіліть на охолодженому пирозі."
+      "textPl": "Wymieszaj {i:cream_cheese|serek śmietankowy} z {i:powdered_sugar|cukrem pudrem} i równomiernie rozsmaruj na ostudzonym cieście. Przechowuj w lodówce do 3 dni.",
+      "textUk": "Змішайте {i:cream_cheese|вершковий крем-сир} із {i:powdered_sugar|цукровою пудрою} та рівномірно розподіліть на охолодженому пирозі. Зберігайте в холодильнику до 3 днів."
     }
   ]
 }

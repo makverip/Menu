@@ -107,8 +107,8 @@
           "key": "salt"
         }
       ],
-      "textPl": "Z {i:flour|mąki}, {i:dry_yeast|drożdży}, ciepłego {i:milk|mleka}, {i:sugar|cukru}, {i:eggs|jajka}, {i:butter|masła} i {i:salt|soli} wyrób gładkie ciasto.",
-      "textUk": "З {i:flour|борошна}, {i:dry_yeast|дріжджів}, теплого {i:milk|молока}, {i:sugar|цукру}, {i:eggs|яйця}, {i:butter|масла} та {i:salt|солі} замісіть гладке тісто."
+      "textPl": "Z większości {i:flour|mąki}, {i:dry_yeast|drożdży}, ciepłego {i:milk|mleka}, większości {i:sugar|cukru}, połowy {i:eggs|jajek}, większości {i:butter|masła} i {i:salt|soli} wyrób gładkie ciasto.",
+      "textUk": "З більшої частини {i:flour|борошна}, {i:dry_yeast|дріжджів}, теплого {i:milk|молока}, більшої частини {i:sugar|цукру}, половини {i:eggs|яєць}, більшої частини {i:butter|масла} та {i:salt|солі} замісіть гладке тісто."
     },
     {
       "id": "s2",
@@ -174,8 +174,8 @@
           "part": 0.3
         }
       ],
-      "textPl": "Posmaruj chałkę rozmąconym {i:eggs|jajkiem}. Rozetrzyj {i:butter|masło}, {i:flour|mąkę} i {i:sugar|cukier} na kruszonkę i posyp wierzch.",
-      "textUk": "Змастіть халу збитим {i:eggs|яйцем}. Розітріть {i:butter|масло}, {i:flour|борошно} та {i:sugar|цукор} в крихту й посипте верх."
+      "textPl": "Posmaruj chałkę resztą rozmąconych {i:eggs|jajek}. Resztę {i:butter|masła}, {i:flour|mąki} i {i:sugar|cukru} rozetrzyj na kruszonkę i posyp wierzch.",
+      "textUk": "Змастіть халу рештою збитих {i:eggs|яєць}. Решту {i:butter|масла}, {i:flour|борошна} та {i:sugar|цукру} розітріть у крихту й посипте верх."
     },
     {
       "id": "s6",

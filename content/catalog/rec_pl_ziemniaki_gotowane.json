@@ -63,8 +63,7 @@
       ],
       "uses": [
         {
-          "key": "potatoes",
-          "part": 0.34
+          "key": "potatoes"
         }
       ],
       "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój większe bulwy na połówki lub ćwiartki, żeby były podobnej wielkości.",
@@ -91,7 +90,7 @@
       "uses": [
         {
           "key": "potatoes",
-          "part": 0.33
+          "part": 0
         },
         {
           "key": "salt"
@@ -112,7 +111,7 @@
       "uses": [
         {
           "key": "potatoes",
-          "part": 0.33
+          "part": 0
         }
       ],
       "textPl": "Odlej wodę znad {i:potatoes|ziemniaków} i na chwilę zostaw je w garnku, żeby odparowały.",

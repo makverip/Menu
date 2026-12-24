@@ -2,7 +2,7 @@
   "id": "rec_uk_banosh",
   "schema": 2,
   "titlePl": "Karpacki banosz na śmietanie z fetą i skwarkami",
-  "titleUk": "Карпатський банош на сметані з бринзою та шкварками",
+  "titleUk": "Карпатський банош на сметані з фетою та шкварками",
   "categoryId": "lunch",
   "courseId": "main",
   "mealTimes": [
@@ -34,7 +34,7 @@
       "ingredientId": "milk",
       "namePl": "Mleko",
       "nameUk": "Молоко",
-      "quantity": 250,
+      "quantity": 450,
       "unitCode": "ml"
     },
     {
@@ -149,7 +149,7 @@
         }
       ],
       "textPl": "Wyłóż gorący banosz na talerze, posyp pokruszonym {i:feta_cheese|serem feta} i chrupiącymi skwarkami.",
-      "textUk": "Викладіть гарячий банош у глибокі тарілки, посипте розкришеною {i:feta_cheese|бринзою} та шкварками."
+      "textUk": "Викладіть гарячий банош у глибокі тарілки, посипте розкришеною {i:feta_cheese|фетою} та шкварками."
     }
   ]
 }

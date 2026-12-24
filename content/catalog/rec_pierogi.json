@@ -2,7 +2,7 @@
   "id": "rec_pierogi",
   "schema": 2,
   "titlePl": "Pierogi z masłem i podsmażoną cebulką",
-  "titleUk": "Вареники з вершковим маслом і сметаною",
+  "titleUk": "Вареники з вершковим маслом і підсмаженою цибулею",
   "categoryId": "lunch",
   "courseId": "main",
   "mealTimes": [
@@ -88,9 +88,6 @@
       "heat": "medium",
       "tools": [
         "pan"
-      ],
-      "after": [
-        "s2"
       ],
       "uses": [
         {

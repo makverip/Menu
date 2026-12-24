@@ -2,7 +2,7 @@
   "id": "rec_ge_chirbuli",
   "schema": 2,
   "titlePl": "Gruzińska jajecznica Czirbuli na pomidorach z orzechami",
-  "titleUk": "Грузинська яєчня Чірбулі на соковитих томатах із горіхами",
+  "titleUk": "Грузинська яєчня Чирбулі на соковитих томатах із горіхами",
   "categoryId": "breakfast",
   "courseId": "breakfast",
   "mealTimes": [
@@ -14,7 +14,7 @@
     "quick",
     "one_pot"
   ],
-  "timeMinutes": 15,
+  "timeMinutes": 20,
   "activeMinutes": 15,
   "difficulty": 1,
   "baseServings": 2,
@@ -54,6 +54,14 @@
       "nameUk": "Масло вершкове",
       "quantity": 20,
       "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
     },
     {
       "ingredientId": "garlic",
@@ -144,6 +152,9 @@
       "uses": [
         {
           "key": "eggs"
+        },
+        {
+          "key": "salt"
         }
       ],
       "timer": {
@@ -151,8 +162,8 @@
         "labelPl": "Jajka",
         "labelUk": "Яйця"
       },
-      "textPl": "Zrób w sosie po jednym zagłębieniu na każde jajko, wbij {i:eggs|jajka}, posól i gotuj pod przykryciem na małym ogniu.",
-      "textUk": "Зробіть ложкою в соусі по одному заглибленню на кожне яйце, вбийте {i:eggs|яйця}, підсоліть і готуйте під кришкою на слабкому вогні.",
+      "textPl": "Zrób w sosie po jednym zagłębieniu na każde jajko, wbij {i:eggs|jajka}, dodaj {i:salt|sól} i gotuj pod przykryciem na małym ogniu.",
+      "textUk": "Зробіть ложкою в соусі по одному заглибленню на кожне яйце, вбийте {i:eggs|яйця}, додайте {i:salt|сіль} і готуйте під кришкою на слабкому вогні.",
       "cuePl": "białko jest ścięte, żółtko wciąż miękkie",
       "cueUk": "білок схопився, жовток ще м'який"
     },

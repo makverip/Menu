@@ -85,8 +85,7 @@
       ],
       "uses": [
         {
-          "key": "lemon",
-          "part": 0.5
+          "key": "lemon"
         }
       ],
       "textPl": "Sparz {i:lemon|cytryny}, zetrzyj z nich skórkę i wyciśnij sok. Włącz piekarnik, formę keksową około 25 cm wyłóż papierem.",
@@ -108,7 +107,7 @@
         },
         {
           "key": "lemon",
-          "part": 0.25
+          "part": 0
         },
         {
           "key": "eggs"
@@ -172,7 +171,7 @@
         },
         {
           "key": "lemon",
-          "part": 0.25
+          "part": 0
         }
       ],
       "textPl": "Utrzyj {i:powdered_sugar|cukier puder} z niewielką ilością soku z {i:lemon|cytryny} na gęsty lukier i polej nim ciasto.",

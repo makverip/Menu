@@ -114,8 +114,8 @@
       },
       "cuePl": "makaron jest al dente",
       "cueUk": "тальятелле зварені al dente",
-      "textPl": "W osolonej {i:salt|solą} wrzącej wodzie ({q:1500 ml}) ugotuj {i:tagliatelle|makaron} al dente i odcedź.",
-      "textUk": "У підсоленому {i:salt|сіллю} окропі ({q:1500 ml}) зваріть {i:tagliatelle|тальятелле} до стану al dente і злийте воду."
+      "textPl": "We wrzącej wodzie z {i:salt|solą} ({q:1500 ml}) ugotuj {i:tagliatelle|makaron} al dente i odcedź.",
+      "textUk": "В окропі з {i:salt|сіллю} ({q:1500 ml}) зваріть {i:tagliatelle|тальятелле} до стану al dente і злийте воду."
     },
     {
       "id": "s2",

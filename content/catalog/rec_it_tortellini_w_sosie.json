@@ -101,8 +101,8 @@
       },
       "cuePl": "tortellini wypłyną na powierzchnię",
       "cueUk": "тортеліні спливуть на поверхню",
-      "textPl": "W osolonej {i:salt|solą} wrzącej wodzie ({q:1500 ml}) ugotuj {i:tortellini|tortellini} zgodnie z czasem na opakowaniu i odcedź.",
-      "textUk": "У підсоленому {i:salt|сіллю} окропі ({q:1500 ml}) зваріть {i:tortellini|тортеліні} за інструкцією на пакуванні і злийте воду."
+      "textPl": "We wrzącej wodzie z {i:salt|solą} ({q:1500 ml}) ugotuj {i:tortellini|tortellini} zgodnie z czasem na opakowaniu i odcedź.",
+      "textUk": "В окропі з {i:salt|сіллю} ({q:1500 ml}) зваріть {i:tortellini|тортеліні} за інструкцією на пакуванні і злийте воду."
     },
     {
       "id": "s2",

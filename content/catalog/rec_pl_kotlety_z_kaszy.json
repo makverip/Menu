@@ -201,8 +201,8 @@
         "labelPl": "Jedna strona",
         "labelUk": "Один бік"
       },
-      "textPl": "Smaż na {i:oil|oleju} z obu stron na złoto, aż będą gorące w środku.",
-      "textUk": "Смажте на {i:oil|олії} з обох боків до золотистості, доки не прогріються всередині.",
+      "textPl": "Smaż na reszcie {i:oil|oleju} z obu stron na złoto, aż będą gorące w środku.",
+      "textUk": "Смажте на решті {i:oil|олії} з обох боків до золотистості, доки не прогріються всередині.",
       "cuePl": "skórka jest chrupiąca",
       "cueUk": "скоринка хрустка"
     }

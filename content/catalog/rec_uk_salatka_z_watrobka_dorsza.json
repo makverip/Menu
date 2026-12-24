@@ -11,11 +11,9 @@
   ],
   "cuisineId": "ukrainian",
   "tags": [
-    "party",
-    "quick",
-    "no_cook"
+    "party"
   ],
-  "timeMinutes": 20,
+  "timeMinutes": 30,
   "activeMinutes": 10,
   "difficulty": 1,
   "baseServings": 4,

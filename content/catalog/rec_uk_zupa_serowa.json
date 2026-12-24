@@ -11,10 +11,9 @@
   "cuisineId": "ukrainian",
   "tags": [
     "one_pot",
-    "quick",
     "kids"
   ],
-  "timeMinutes": 35,
+  "timeMinutes": 50,
   "activeMinutes": 25,
   "difficulty": 1,
   "baseServings": 4,
@@ -129,7 +128,7 @@
         }
       ],
       "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w kostkę, a {i:chicken_fillet|pierś z kurczaka} w kostkę o boku około 1,5 cm. {i:onion|Cebulę} pokrój w drobną kostkę, a {i:carrot|marchew} zetrzyj na tarce o grubych oczkach.",
-      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками, а {i:chicken_fillet|куряче філе} наріжте кубиками зі стороною близько 1,5 см. {i:onion|Цибулю} наріжте дрібними кубиками, а {i:carrot|моркву} натріть на крупній тертці."
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками, а {i:chicken_fillet|куряче філе} наріжте кубиками зі стороною близько 1,5 см. {i:onion|Цибулю} наріжте дрібними кубиками, а {i:carrot|моркву} натріть на грубій тертці."
     },
     {
       "id": "s2",

@@ -147,8 +147,8 @@
           "key": "sour_cherries"
         }
       ],
-      "textPl": "Włącz piekarnik. Połowę ciasta wyłóż do formy, do reszty dodaj {i:cocoa|kakao} i rozsmaruj na jasnym. Ułóż {i:sour_cherries|wiśnie}, lekko je wciskając.",
-      "textUk": "Увімкніть духовку. Половину тіста викладіть у форму, у решту додайте {i:cocoa|какао} та розмажте поверх світлого. Викладіть {i:sour_cherries|вишні}, трохи втискаючи їх."
+      "textPl": "Włącz piekarnik. Połowę ciasta wyłóż do formy (blacha około 25 × 35 cm, wyłożona papierem), do reszty dodaj {i:cocoa|kakao} i rozsmaruj na jasnym. Ułóż {i:sour_cherries|wiśnie}, lekko je wciskając.",
+      "textUk": "Увімкніть духовку. Половину тіста викладіть у форму (деко близько 25 × 35 см, застелене пергаментом), у решту додайте {i:cocoa|какао} та розмажте поверх світлого. Викладіть {i:sour_cherries|вишні}, трохи втискаючи їх."
     },
     {
       "id": "s3",
@@ -207,8 +207,8 @@
         "labelPl": "Budyń",
         "labelUk": "Пудинг"
       },
-      "textPl": "Zagotuj większość {i:milk|mleka} z resztą {i:sugar|cukru} i {i:vanilla_sugar|cukrem wanilinowym}. Resztę mleka rozmieszaj ze {i:cornstarch|skrobią} i {i:flour|mąką}, wlej i gotuj, mieszając, aż zgęstnieje.",
-      "textUk": "Закип'ятіть більшу частину {i:milk|молока} з рештою {i:sugar|цукру} та {i:vanilla_sugar|ванільним цукром}. Решту молока розмішайте із {i:cornstarch|крохмалем} і {i:flour|борошном}, влийте й варіть, помішуючи, до загустіння."
+      "textPl": "Z {i:milk|mleka} odlej {q:100 ml}, a resztę zagotuj z resztą {i:sugar|cukru} i {i:vanilla_sugar|cukrem wanilinowym}. W odlanej części mleka rozmieszaj {i:cornstarch|skrobię} i resztę {i:flour|mąki}, wlej i gotuj, mieszając, aż zgęstnieje.",
+      "textUk": "Із {i:milk|молока} відлийте {q:100 ml}, а решту закип'ятіть із рештою {i:sugar|цукру} та {i:vanilla_sugar|ванільним цукром}. У відлитій частині молока розмішайте {i:cornstarch|крохмаль} і решту {i:flour|борошна}, влийте й варіть, помішуючи, до загустіння."
     },
     {
       "id": "s5",

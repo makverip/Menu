@@ -178,8 +178,8 @@
           "key": "almonds"
         }
       ],
-      "textPl": "Włącz piekarnik. Wylep dwie formy tej samej wielkości ciastem, posmaruj {i:raspberry_jam|dżemem}, rozłóż pianę i posyp {i:almonds|migdałami}.",
-      "textUk": "Увімкніть духовку. Викладіть тісто у дві форми однакового розміру, змастіть {i:raspberry_jam|джемом}, розподіліть піну й посипте {i:almonds|мигдалем}."
+      "textPl": "Włącz piekarnik. Wylep dwie formy tej samej wielkości ciastem, posmaruj {i:raspberry_jam|dżemem}, rozłóż pianę i posyp {i:almonds|migdałami}. Formy o wymiarach około 25 × 35 cm wyłóż wcześniej papierem.",
+      "textUk": "Увімкніть духовку. Викладіть тісто у дві форми однакового розміру, змастіть {i:raspberry_jam|джемом}, розподіліть піну й посипте {i:almonds|мигдалем}. Форми розміром приблизно 25 × 35 см заздалегідь застеліть пергаментом."
     },
     {
       "id": "s5",
@@ -238,8 +238,8 @@
         "labelPl": "Budyń",
         "labelUk": "Пудинг"
       },
-      "textPl": "Zagotuj większość {i:milk|mleka} z resztą {i:sugar|cukru} i {i:vanilla_sugar|cukrem wanilinowym}. Resztę mleka rozmieszaj ze {i:cornstarch|skrobią} i {i:flour|mąką}, wlej i gotuj, mieszając, aż zgęstnieje.",
-      "textUk": "Закип'ятіть більшу частину {i:milk|молока} з рештою {i:sugar|цукру} та {i:vanilla_sugar|ванільним цукром}. Решту молока розмішайте із {i:cornstarch|крохмалем} і {i:flour|борошном}, влийте й варіть, помішуючи, до загустіння."
+      "textPl": "Z {i:milk|mleka} odlej {q:150 ml}, a resztę zagotuj z resztą {i:sugar|cukru} i {i:vanilla_sugar|cukrem wanilinowym}. W odlanej części mleka rozmieszaj {i:cornstarch|skrobię} i resztę {i:flour|mąki}, wlej i gotuj, mieszając, aż zgęstnieje.",
+      "textUk": "Із {i:milk|молока} відлийте {q:150 ml}, а решту закип'ятіть із рештою {i:sugar|цукру} та {i:vanilla_sugar|ванільним цукром}. У відлитій частині молока розмішайте {i:cornstarch|крохмаль} і решту {i:flour|борошна}, влийте й варіть, помішуючи, до загустіння."
     },
     {
       "id": "s7",

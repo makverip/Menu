@@ -72,6 +72,13 @@
       "unitCode": "ml"
     },
     {
+      "ingredientId": "apple_cider_vinegar",
+      "namePl": "Ocet winny lub jabłkowy",
+      "nameUk": "Винний або яблучний оцет",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
       "ingredientId": "salt",
       "namePl": "Sól",
       "nameUk": "Сіль",
@@ -141,10 +148,13 @@
         },
         {
           "key": "salt"
+        },
+        {
+          "key": "apple_cider_vinegar"
         }
       ],
-      "textPl": "Zmiksuj {i:tomatoes|pomidory}, {i:cucumber|ogórek}, {i:bell_pepper|paprykę}, {i:onion|cebulę}, namoczony chleb, {i:garlic|czosnek}, {i:oil|oliwę} i {i:salt|sól} na gładki krem; w razie potrzeby rozrzedź zimną wodą.",
-      "textUk": "Збийте блендером {i:tomatoes|помідори}, {i:cucumber|огірок}, {i:bell_pepper|перець}, {i:onion|цибулю}, замочений хліб, {i:garlic|часник}, {i:oil|олію} та {i:salt|сіль} до гладкого крему; за потреби розведіть холодною водою.",
+      "textPl": "Zmiksuj {i:tomatoes|pomidory}, połowę {i:cucumber|ogórka}, połowę {i:bell_pepper|papryki}, {i:onion|cebulę}, namoczony chleb, {i:garlic|czosnek}, {i:apple_cider_vinegar|ocet}, większość {i:oil|oliwy} i {i:salt|sól} na gładki krem; w razie potrzeby rozrzedź zimną wodą.",
+      "textUk": "Збийте блендером {i:tomatoes|помідори}, половину {i:cucumber|огірка}, половину {i:bell_pepper|перцю}, {i:onion|цибулю}, замочений хліб, {i:garlic|часник}, {i:apple_cider_vinegar|оцет}, більшу частину {i:oil|олії} та {i:salt|сіль} до гладкого крему; за потреби розведіть холодною водою.",
       "cuePl": "krem jest gładki",
       "cueUk": "крем гладкий"
     },
@@ -177,8 +187,8 @@
           "part": 0.2
         }
       ],
-      "textPl": "Podawaj z drobno pokrojonym {i:cucumber|ogórkiem} i {i:bell_pepper|papryką} oraz kroplą {i:oil|oliwy}.",
-      "textUk": "Подавайте з дрібно нарізаними {i:cucumber|огірком} і {i:bell_pepper|перцем} та краплею {i:oil|оливкової олії}."
+      "textPl": "Resztę {i:cucumber|ogórka} i {i:bell_pepper|papryki} drobno pokrój i podawaj z nimi oraz kroplą {i:oil|oliwy}.",
+      "textUk": "Решту {i:cucumber|огірка} й {i:bell_pepper|перцю} дрібно наріжте й подавайте з ними та краплею {i:oil|оливкової олії}."
     }
   ]
 }

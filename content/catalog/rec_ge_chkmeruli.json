@@ -34,7 +34,7 @@
       "ingredientId": "garlic",
       "namePl": "Czosnek",
       "nameUk": "Часник",
-      "quantity": 2,
+      "quantity": 6,
       "unitCode": "clove"
     },
     {
@@ -170,7 +170,7 @@
         }
       ],
       "textPl": "Posyp potrawę resztą {i:herbs|zieleniny}.",
-      "textUk": "Перед подачею посипте решту {i:herbs|зелені}."
+      "textUk": "Перед подачею посипте страву рештою {i:herbs|зелені}."
     }
   ]
 }

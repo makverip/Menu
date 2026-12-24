@@ -10,8 +10,7 @@
   ],
   "cuisineId": "polish",
   "tags": [
-    "budget",
-    "one_pot"
+    "budget"
   ],
   "timeMinutes": 60,
   "activeMinutes": 20,
@@ -180,8 +179,8 @@
         "labelPl": "Okrasa",
         "labelUk": "Засмажка"
       },
-      "textPl": "Wytop pokrojony {i:raw_bacon|boczek}, dodaj {i:onion|cebulę} i plasterki {i:sausage|kiełbasy} i zrumień.",
-      "textUk": "Витопіть нарізаний {i:raw_bacon|бекон}, додайте {i:onion|цибулю} та кружальця {i:sausage|ковбаси} й підрум'яньте."
+      "textPl": "Wytop pokrojony {i:raw_bacon|boczek}, dodaj pokrojoną w kostkę {i:onion|cebulę} i plasterki {i:sausage|kiełbasy} i zrumień.",
+      "textUk": "Витопіть нарізаний {i:raw_bacon|бекон}, додайте нарізану кубиками {i:onion|цибулю} та кружальця {i:sausage|ковбаси} й підрум'яньте."
     },
     {
       "id": "s4",
@@ -213,8 +212,8 @@
         "labelPl": "Żur",
         "labelUk": "Журек"
       },
-      "textPl": "Wlej wstrząśnięty {i:zurek_starter|zakwas}, dodaj okrasę, {i:garlic|czosnek}, {i:marjoram|majeranek} i {i:black_pepper|pieprz} i gotuj, mieszając. Na koniec wlej {i:cream_18|śmietankę}.",
-      "textUk": "Влийте збовтану {i:zurek_starter|закваску}, додайте засмажку, {i:garlic|часник}, {i:marjoram|майоран} та {i:black_pepper|перець} і варіть, помішуючи. Наприкінці влийте {i:cream_18|вершки}."
+      "textPl": "Wlej wstrząśnięty {i:zurek_starter|zakwas}, dodaj okrasę, przeciśnięty przez praskę {i:garlic|czosnek}, {i:marjoram|majeranek} i {i:black_pepper|pieprz} i gotuj, mieszając. Na koniec wlej {i:cream_18|śmietankę}.",
+      "textUk": "Влийте збовтану {i:zurek_starter|закваску}, додайте засмажку, пропущений через прес {i:garlic|часник}, {i:marjoram|майоран} та {i:black_pepper|перець} і варіть, помішуючи. Наприкінці влийте {i:cream_18|вершки}."
     }
   ]
 }

@@ -83,6 +83,14 @@
       "nameUk": "Цукор",
       "quantity": 5,
       "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -114,10 +122,13 @@
         },
         {
           "key": "eggs"
+        },
+        {
+          "key": "salt"
         }
       ],
-      "textPl": "Wymieszaj {i:cabbage|kapustę}, {i:carrot|marchew} i {i:herbs|szczypiorek} z {i:eggs|jajkami} i szczyptą soli.",
-      "textUk": "Змішайте {i:cabbage|капусту}, {i:carrot|моркву} й {i:herbs|зелену цибулю} з {i:eggs|яйцями} та дрібкою солі."
+      "textPl": "Wymieszaj {i:cabbage|kapustę}, {i:carrot|marchew} i {i:herbs|szczypiorek} z {i:eggs|jajkami} i szczyptą {i:salt|soli}.",
+      "textUk": "Змішайте {i:cabbage|капусту}, {i:carrot|моркву} й {i:herbs|зелену цибулю} з {i:eggs|яйцями} та дрібкою {i:salt|солі}."
     },
     {
       "id": "s3",
@@ -138,7 +149,7 @@
         "labelUk": "Омлети"
       },
       "textPl": "Na połowie {i:butter|masła} usmaż z masy dwa płaskie omlety wielkości kromki chleba, odwracając je w połowie czasu.",
-      "textUk": "На половині {i:butter|вершкового масла} засмажте з суміші два пласкі омлети розміром зі скибку хліба, перевернувши їх на півдорозі.",
+      "textUk": "На половині {i:butter|вершкового масла} засмажте з суміші два пласкі омлети розміром зі скибку хліба, перевернувши їх посередині приготування.",
       "cuePl": "omlety są ścięte i złote z obu stron",
       "cueUk": "омлети схопилися й золотисті з обох боків"
     },

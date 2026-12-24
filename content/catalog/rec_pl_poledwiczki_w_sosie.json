@@ -77,8 +77,8 @@
       "nameUk": "Гірчиця",
       "quantity": 15,
       "unitCode": "g",
-      "notePl": "1 łyżeczka",
-      "noteUk": "1 чайна ложка"
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
     },
     {
       "ingredientId": "herbs",

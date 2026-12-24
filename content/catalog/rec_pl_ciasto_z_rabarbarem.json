@@ -123,8 +123,8 @@
           "key": "rhubarb"
         }
       ],
-      "textPl": "Umyj {i:rhubarb|rabarbar}, odetnij końce i pokrój łodygi na małe kawałki.",
-      "textUk": "Помийте {i:rhubarb|ревінь}, відріжте кінці й наріжте стебла невеликими шматочками."
+      "textPl": "Rozgrzej piekarnik do 180°C. Umyj {i:rhubarb|rabarbar}, odetnij końce i pokrój łodygi na małe kawałki.",
+      "textUk": "Розігрійте духовку до 180°C. Помийте {i:rhubarb|ревінь}, відріжте кінці й наріжте стебла невеликими шматочками."
     },
     {
       "id": "s2",

@@ -166,7 +166,7 @@
         }
       ],
       "textPl": "Wsyp większą część {i:flour|mąki} oraz {i:baking_powder|proszek do pieczenia} i wymieszaj gładkie ciasto o konsystencji gęstej śmietany.",
-      "textUk": "Всипте більшу частину {i:flour|борошна} і {i:baking_powder|розпушувач}, та розмішайте гладке тісто консистенції густої сметани."
+      "textUk": "Всипте більшу частину {i:flour|борошна} і {i:baking_powder|розпушувач} та розмішайте гладке тісто консистенції густої сметани."
     },
     {
       "id": "s4",
@@ -193,8 +193,8 @@
         "cake_tin"
       ],
       "uses": [],
-      "textPl": "Wyłóż dno tortownicy papierem do pieczenia. Na sam środek wlewaj na zmianę po dwie łyżki jasnego i ciemnego ciasta, aż zużyjesz obie masy.",
-      "textUk": "Вистеліть дно форми пергаментом. У самий центр вливайте по черзі по дві ложки світлого й темного тіста, доки не закінчаться обидві маси."
+      "textPl": "Wyłóż dno tortownicy o średnicy 22–24 cm papierem do pieczenia. Na sam środek wlewaj na zmianę po dwie łyżki jasnego i ciemnego ciasta, aż zużyjesz obie masy.",
+      "textUk": "Вистеліть пергаментом дно форми діаметром 22–24 см. У самий центр вливайте по черзі по дві ложки світлого й темного тіста, доки не закінчаться обидві маси."
     },
     {
       "id": "s6",
@@ -216,9 +216,9 @@
         "labelUk": "Випікання пирога"
       },
       "textPl": "Piecz ciasto w nagrzanym piekarniku, aż wierzch się zarumieni, a wbita wykałaczka wyjdzie sucha.",
-      "textUk": "Випікайте пиріг у розігрітій духовці, доки верх не підрум'яниться, а суха зубочистка вийде чистою.",
+      "textUk": "Випікайте пиріг у розігрітій духовці, доки верх не підрум'яниться, а встромлена зубочистка вийде сухою.",
       "cuePl": "wykałaczka jest sucha",
-      "cueUk": "суха зубочистка"
+      "cueUk": "зубочистка суха"
     },
     {
       "id": "s7",

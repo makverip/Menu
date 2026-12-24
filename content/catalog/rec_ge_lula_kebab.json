@@ -121,7 +121,7 @@
         "labelUk": "Вимішування"
       },
       "textPl": "Dodaj do {i:minced_meat|mięsa mielonego} odciśniętą {i:onion|cebulę}, {i:salt|sól}, {i:black_pepper|pieprz} i połowę posiekanej {i:herbs|zieleniny} i wyrabiaj masę.",
-      "textUk": "Додайте до {i:minced_meat|фаршу} відіжману {i:onion|цибулю}, {i:salt|сіль}, {i:black_pepper|перець} і половину посіченої {i:herbs|зелені} й вимішуйте масу.",
+      "textUk": "Додайте до {i:minced_meat|фаршу} віджату {i:onion|цибулю}, {i:salt|сіль}, {i:black_pepper|перець} і половину посіченої {i:herbs|зелені} й вимішуйте масу.",
       "cuePl": "masa jest lepka i spójna",
       "cueUk": "маса липка й щільна"
     },

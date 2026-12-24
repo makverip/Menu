@@ -15,7 +15,7 @@
     "quick",
     "no_oven"
   ],
-  "timeMinutes": 20,
+  "timeMinutes": 30,
   "activeMinutes": 12,
   "difficulty": 1,
   "baseServings": 4,
@@ -59,7 +59,7 @@
       "nameUk": "Майонез",
       "quantity": 45,
       "unitCode": "g",
-      "notePl": "ok. 3 łyżki",
+      "notePl": "ok. 3 łyżek",
       "noteUk": "близько 3 ст. ложок"
     },
     {
@@ -117,8 +117,7 @@
           "key": "hard_cheese"
         },
         {
-          "key": "crab_sticks",
-          "part": 0.5
+          "key": "crab_sticks"
         },
         {
           "key": "garlic"
@@ -130,8 +129,8 @@
           "key": "black_pepper"
         }
       ],
-      "textPl": "Zetrzyj na drobnych oczkach tarki jajka, {i:hard_cheese|ser} oraz wszystkie paluszki krabowe — połowę {i:crab_sticks|wiórków krabowych} odłóż na talerz do obtoczenia. Resztę wymieszaj w misce z serem, jajkami, przeciśniętym przez praskę {i:garlic|czosnkiem}, {i:mayo|majonezem} i {i:black_pepper|pieprzem}.",
-      "textUk": "Натріть на дрібній тертці яйця, {i:hard_cheese|сир} та всі крабові палички — половину натертих {i:crab_sticks|крабових паличок} відкладіть на тарілку для обвалювання. Решту змішайте в мисці з сиром, яйцями, видавленим через прес {i:garlic|часником}, {i:mayo|майонезом} і {i:black_pepper|перцем}."
+      "textPl": "Zetrzyj na drobnych oczkach tarki jajka, {i:hard_cheese|ser} oraz wszystkie {i:crab_sticks|paluszki krabowe} — połowę wiórków odłóż na talerz do obtoczenia. Resztę wymieszaj w misce z serem, jajkami, przeciśniętym przez praskę {i:garlic|czosnkiem}, {i:mayo|majonezem} i {i:black_pepper|pieprzem}.",
+      "textUk": "Натріть на дрібній тертці яйця, {i:hard_cheese|сир} та всі {i:crab_sticks|крабові палички} — половину крабової стружки відкладіть на тарілку для обвалювання. Решту змішайте в мисці з сиром, яйцями, видавленим через прес {i:garlic|часником}, {i:mayo|майонезом} і {i:black_pepper|перцем}."
     },
     {
       "id": "s3",
@@ -139,7 +138,7 @@
       "uses": [
         {
           "key": "crab_sticks",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "herbs"

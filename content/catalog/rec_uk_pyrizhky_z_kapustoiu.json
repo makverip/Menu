@@ -199,8 +199,8 @@
         "labelPl": "Wyrabianie ciasta",
         "labelUk": "Замішування тіста"
       },
-      "textPl": "Wlej ciepłe {i:milk|mleko}, {i:oil|olej} i połowę roztrzepanych {i:eggs|jajek}, po czym zagnieć miękkie, elastyczne ciasto.",
-      "textUk": "Влийте тепле {i:milk|молоко}, {i:oil|олію} та половину збитих {i:eggs|яєць}, потім замісіть м'яке еластичне тісто.",
+      "textPl": "Wlej ciepłe {i:milk|mleko}, {i:oil|olej} i pierwsze roztrzepane {i:eggs|jajko}, po czym zagnieć miękkie, elastyczne ciasto.",
+      "textUk": "Влийте тепле {i:milk|молоко}, {i:oil|олію} та перше збите {i:eggs|яйце}, потім замісіть м'яке еластичне тісто.",
       "cuePl": "ciasto jest gładkie i elastyczne",
       "cueUk": "тісто гладке й еластичне"
     },
@@ -216,7 +216,7 @@
         "minSec": 3600,
         "maxSec": 4500,
         "labelPl": "Wyrastanie ciasta",
-        "labelUk": "Підйом тіста"
+        "labelUk": "Підходження тіста"
       },
       "textPl": "Przykryj ciasto ściereczką i zostaw w cieple do wyrośnięcia. W tym czasie przygotuj farsz.",
       "textUk": "Накрийте тісто рушником і залиште в теплі, щоб воно піднялося. Тим часом приготуйте начинку.",
@@ -242,7 +242,7 @@
         }
       ],
       "textPl": "Poszatkuj {i:cabbage|kapustę}, drobno posiekaj {i:onion|cebulę} i zetrzyj {i:carrot|marchewkę} na tarce o grubych oczkach.",
-      "textUk": "Нашаткуйте {i:cabbage|капусту}, дрібно наріжте {i:onion|цибулю} і натріть {i:carrot|моркву} на крупній тертці."
+      "textUk": "Нашаткуйте {i:cabbage|капусту}, дрібно наріжте {i:onion|цибулю} і натріть {i:carrot|моркву} на грубій тертці."
     },
     {
       "id": "s5",
@@ -320,8 +320,8 @@
         "s7"
       ],
       "uses": [],
-      "textPl": "Podziel ciasto na około 14 części, każdą rozpłaszcz, na środek nałóż łyżkę farszu i zlep brzegi. Układaj pirożki szwem do dołu na blasze wyłożonej papierem do pieczenia.",
-      "textUk": "Розділіть тісто на близько 14 частин, кожну розплющіть, у середину покладіть порцію начинки й защипніть краї. Викладайте пиріжки швом донизу на деко, вистелене папером для випікання."
+      "textPl": "Podziel ciasto na około 14 części, każdą rozpłaszcz, na środek nałóż porcję farszu (około 2 łyżki) i zlep brzegi. Układaj pirożki szwem do dołu na blasze wyłożonej papierem do pieczenia.",
+      "textUk": "Розділіть тісто на близько 14 частин, кожну розплющіть, у середину покладіть порцію начинки (близько 2 ложок) й защипніть краї. Викладайте пиріжки швом донизу на деко, вистелене папером для випікання."
     },
     {
       "id": "s9",
@@ -354,8 +354,8 @@
           "part": 0.5
         }
       ],
-      "textPl": "Posmaruj pirożki roztrzepanym {i:eggs|jajkiem}.",
-      "textUk": "Змастіть пиріжки збитим {i:eggs|яйцем}."
+      "textPl": "Posmaruj pirożki drugim roztrzepanym {i:eggs|jajkiem}.",
+      "textUk": "Змастіть пиріжки другим збитим {i:eggs|яйцем}."
     },
     {
       "id": "s11",

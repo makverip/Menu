@@ -10,7 +10,6 @@
   ],
   "cuisineId": "polish",
   "tags": [
-    "one_pot",
     "wielkanoc"
   ],
   "timeMinutes": 60,
@@ -230,8 +229,14 @@
           "key": "black_pepper"
         }
       ],
-      "textPl": "Rozmieszaj {i:sour_cream|śmietanę} z {i:flour|mąką}, zahartuj gorącą zupą i wlej do garnka. Dodaj {i:horseradish|chrzan}, {i:salt|sól} i {i:black_pepper|pieprz}, włóż kiełbasę i podawaj z połówkami jajek.",
-      "textUk": "Розмішайте {i:sour_cream|сметану} з {i:flour|борошном}, загартуйте гарячим супом і влийте в каструлю. Додайте {i:horseradish|хрін}, {i:salt|сіль} і {i:black_pepper|перець}, покладіть ковбасу й подавайте з половинками яєць."
+      "textPl": "Rozmieszaj {i:sour_cream|śmietanę} z {i:flour|mąką}, zahartuj gorącą zupą i wlej do garnka. Gotuj 2–3 minuty, mieszając, aż zupa lekko zgęstnieje. Dodaj {i:horseradish|chrzan}, {i:salt|sól} i {i:black_pepper|pieprz}, włóż kiełbasę i podawaj z połówkami jajek.",
+      "textUk": "Розмішайте {i:sour_cream|сметану} з {i:flour|борошном}, загартуйте гарячим супом і влийте в каструлю. Проваріть 2–3 хвилини, помішуючи, доки суп трохи не загусне. Додайте {i:horseradish|хрін}, {i:salt|сіль} і {i:black_pepper|перець}, покладіть ковбасу й подавайте з половинками яєць.",
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Barszcz",
+        "labelUk": "Борщ"
+      }
     }
   ]
 }

@@ -75,7 +75,7 @@
         }
       ],
       "textPl": "Przepłucz {i:millet_groats|kaszę jaglaną} na sitku gorącą wodą, aż woda będzie zupełnie przejrzysta.",
-      "textUk": "Промийте {i:millet_groats|пшоняну крупу} в друшляку гарячою водою, поки вода не стане зовсім прозорою."
+      "textUk": "Промийте {i:millet_groats|пшоняну крупу} на ситі гарячою водою, поки вода не стане зовсім прозорою."
     },
     {
       "id": "s2",
@@ -108,7 +108,7 @@
       ],
       "uses": [],
       "textPl": "Odcedź kaszę przez sitko i odstaw.",
-      "textUk": "Злийте воду з крупи через друшляк і відставте."
+      "textUk": "Злийте воду з крупи через сито і відставте."
     },
     {
       "id": "s4",
@@ -168,7 +168,7 @@
         "minSec": 300,
         "maxSec": 600,
         "labelPl": "Parowanie",
-        "labelUk": "Дозрівання"
+        "labelUk": "Упрівання"
       },
       "uses": [
         {

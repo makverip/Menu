@@ -76,6 +76,22 @@
       "nameUk": "Олія",
       "quantity": 25,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -150,6 +166,12 @@
         },
         {
           "key": "canned_beans"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
       "timer": {
@@ -158,8 +180,8 @@
         "labelPl": "Makaron",
         "labelUk": "Паста"
       },
-      "textPl": "Wsyp drobny {i:pasta|makaron} i odsączoną {i:canned_beans|fasolę}, posól i gotuj dalej.",
-      "textUk": "Всипте дрібну {i:pasta|пасту} і промиту {i:canned_beans|консервовану квасолю}, посоліть та варіть далі.",
+      "textPl": "Wsyp drobny {i:pasta|makaron} i odsączoną {i:canned_beans|fasolę}, dodaj {i:salt|sól} i {i:black_pepper|pieprz} i gotuj dalej.",
+      "textUk": "Всипте дрібну {i:pasta|пасту} і промиту {i:canned_beans|консервовану квасолю}, додайте {i:salt|сіль} й {i:black_pepper|перець} та варіть далі.",
       "cuePl": "makaron jest al dente",
       "cueUk": "паста al dente"
     },

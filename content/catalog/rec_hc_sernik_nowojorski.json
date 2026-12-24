@@ -112,8 +112,8 @@
           "key": "butter"
         }
       ],
-      "textPl": "Zmiel {i:butter_biscuits|herbatniki}, wymieszaj z rozpuszczonym {i:butter|masłem} i ugnieć na dnie tortownicy owiniętej od zewnątrz folią.",
-      "textUk": "Подрібніть {i:butter_biscuits|печиво}, змішайте з розтопленим {i:butter|маслом} й утрамбуйте на дні роз'ємної форми, обгорнутої зовні фольгою."
+      "textPl": "Zmiel {i:butter_biscuits|herbatniki}, wymieszaj z rozpuszczonym {i:butter|masłem} i ugnieć na dnie tortownicy o średnicy 23–24 cm, owiniętej od zewnątrz folią.",
+      "textUk": "Подрібніть {i:butter_biscuits|печиво}, змішайте з розтопленим {i:butter|маслом} й утрамбуйте на дні роз'ємної форми діаметром 23–24 см, обгорнутої зовні фольгою."
     },
     {
       "id": "s2",
@@ -170,7 +170,7 @@
         }
       ],
       "textPl": "Na wolnych obrotach wymieszaj {i:cream_cheese|serek}, {i:sugar|cukier}, {i:cornstarch|skrobię}, {i:vanilla_sugar|cukier wanilinowy} i {i:salt|sól}. Dodawaj po jednym {i:eggs|jajku}, potem {i:sour_cream|śmietanę} i sok z {i:lemon|cytryny}, bez napowietrzania.",
-      "textUk": "На малих обертах змішайте {i:cream_cheese|крем-сир}, {i:sugar|цукор}, {i:cornstarch|крохмаль}, {i:vanilla_sugar|ванільний цукор} та {i:salt|сіль}. Додавайте по одному {i:eggs|яйцю}, потім {i:sour_cream|сметану} й сік {i:lemon|лимона}, не збиваючи з повітрям."
+      "textUk": "На малих обертах змішайте {i:cream_cheese|крем-сир}, {i:sugar|цукор}, {i:cornstarch|крохмаль}, {i:vanilla_sugar|ванільний цукор} та {i:salt|сіль}. Додавайте по одному {i:eggs|яйцю}, потім {i:sour_cream|сметану} й сік {i:lemon|лимона}, намагаючись не збити в масу повітря."
     },
     {
       "id": "s4",
@@ -192,7 +192,7 @@
         "labelUk": "Чизкейк"
       },
       "textPl": "Wlej masę na spód i piecz w kąpieli wodnej (w większym naczyniu z gorącą wodą), aż brzegi się zetną, a środek będzie lekko drżał jak galaretka.",
-      "textUk": "Вилийте масу на корж і випікайте на водяній бані (у більшій формі з гарячою водою), доки краї не схопляться, а середина не тремтітиме злегка, як желе.",
+      "textUk": "Вилийте масу на корж і випікайте на водяній бані (у більшій формі з гарячою водою), доки краї не схопляться, а середина ще злегка тремтітиме, як желе.",
       "cuePl": "brzegi są ścięte, środek nie jest płynny",
       "cueUk": "краї схоплені, середина не рідка"
     },

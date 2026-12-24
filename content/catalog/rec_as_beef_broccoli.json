@@ -158,8 +158,8 @@
         "labelPl": "Wołowina",
         "labelUk": "Яловичина"
       },
-      "textPl": "Na mocno rozgrzanym {i:oil|oleju} obsmaż paski {i:beef_meat|wołowiny} na dużym ogniu, dodaj {i:garlic|czosnek} oraz {i:ginger|imbir}.",
-      "textUk": "На сильно розігрітій {i:oil|олії} обсмажте смужки {i:beef_meat|яловичини} на великому вогні, додайте {i:garlic|часник} і тертий {i:ginger|імбир}.",
+      "textPl": "Na mocno rozgrzanym {i:oil|oleju} obsmaż paski {i:beef_meat|wołowiny} na dużym ogniu, dodaj posiekany {i:garlic|czosnek} oraz starty {i:ginger|imbir}.",
+      "textUk": "На сильно розігрітій {i:oil|олії} обсмажте смужки {i:beef_meat|яловичини} на великому вогні, додайте посічений {i:garlic|часник} і тертий {i:ginger|імбир}.",
       "cuePl": "paski wołowiny są zarumienione",
       "cueUk": "смужки яловичини зарум'янені"
     },

@@ -10,7 +10,6 @@
   ],
   "cuisineId": "ukrainian",
   "tags": [
-    "one_pot",
     "leftovers",
     "make_ahead"
   ],
@@ -231,7 +230,7 @@
         }
       ],
       "textPl": "Pokrój {i:onion|cebulę} w drobną kostkę, a {i:carrot|marchew} zetrzyj na tarce o grubych oczkach. {i:pickles|Ogórki kiszone}, {i:sausage|kiełbasę} i {i:pork_ham_cooked|szynkę} pokrój w cienkie paski.",
-      "textUk": "Наріжте {i:onion|цибулю} дрібними кубиками, а {i:carrot|моркву} натріть на крупній тертці. {i:pickles|Квашені огірки}, {i:sausage|ковбасу} та {i:pork_ham_cooked|шинку} наріжте тонкими смужками."
+      "textUk": "Наріжте {i:onion|цибулю} дрібними кубиками, а {i:carrot|моркву} натріть на грубій тертці. {i:pickles|Квашені огірки}, {i:sausage|ковбасу} та {i:pork_ham_cooked|шинку} наріжте тонкими смужками."
     },
     {
       "id": "s4",

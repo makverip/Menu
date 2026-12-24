@@ -13,7 +13,7 @@
   "tags": [
     "one_pot"
   ],
-  "timeMinutes": 40,
+  "timeMinutes": 50,
   "activeMinutes": 35,
   "difficulty": 2,
   "baseServings": 4,
@@ -105,7 +105,8 @@
           "part": 0.5
         },
         {
-          "key": "salt"
+          "key": "salt",
+          "part": 0.5
         },
         {
           "key": "black_pepper"
@@ -136,16 +137,20 @@
         {
           "key": "oil",
           "part": 0.5
+        },
+        {
+          "key": "salt",
+          "part": 0.5
         }
       ],
       "timer": {
-        "minSec": 720,
-        "maxSec": 900,
+        "minSec": 1200,
+        "maxSec": 1500,
         "labelPl": "Ziemniaki",
         "labelUk": "Картопля"
       },
-      "textPl": "Na tej samej patelni smaż {i:potatoes|ziemniaki} na reszcie {i:oil|oleju}.",
-      "textUk": "На тій самій сковороді смажте {i:potatoes|картоплю} на решті {i:oil|олії}.",
+      "textPl": "Na tej samej patelni smaż {i:potatoes|ziemniaki} na reszcie {i:oil|oleju}, częściowo pod przykryciem, i dodaj {i:salt|sól}.",
+      "textUk": "На тій самій сковороді смажте {i:potatoes|картоплю} на решті {i:oil|олії}, частину часу під кришкою, і додайте {i:salt|сіль}.",
       "cuePl": "ziemniaki są złote i miękkie w środku",
       "cueUk": "картопля золотиста й м'яка всередині"
     },

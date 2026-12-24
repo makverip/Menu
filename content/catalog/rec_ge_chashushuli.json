@@ -13,7 +13,7 @@
   "tags": [
     "one_pot"
   ],
-  "timeMinutes": 70,
+  "timeMinutes": 120,
   "activeMinutes": 25,
   "difficulty": 2,
   "baseServings": 4,
@@ -143,7 +143,7 @@
         "pot"
       ],
       "timer": {
-        "minSec": 1800,
+        "minSec": 3600,
         "labelPl": "Gulasz",
         "labelUk": "Рагу"
       },
@@ -170,6 +170,7 @@
       ],
       "timer": {
         "minSec": 1500,
+        "maxSec": 1800,
         "labelPl": "Gulasz",
         "labelUk": "Рагу"
       },

@@ -121,20 +121,16 @@
       ],
       "uses": [
         {
-          "key": "tomatoes",
-          "part": 0.5
+          "key": "tomatoes"
         },
         {
-          "key": "onion",
-          "part": 0.5
+          "key": "onion"
         },
         {
-          "key": "pickled_gherkins",
-          "part": 0.5
+          "key": "pickled_gherkins"
         },
         {
-          "key": "lettuce",
-          "part": 0.5
+          "key": "lettuce"
         }
       ],
       "textPl": "Pokrój {i:tomatoes|pomidor} i {i:onion|cebulę} w plastry, {i:pickled_gherkins|korniszony} wzdłuż, a {i:lettuce|sałatę} umyj i osusz.",
@@ -148,8 +144,7 @@
       ],
       "uses": [
         {
-          "key": "minced_meat",
-          "part": 0.3333
+          "key": "minced_meat"
         },
         {
           "key": "salt"
@@ -174,7 +169,7 @@
         },
         {
           "key": "minced_meat",
-          "part": 0.3333
+          "part": 0
         }
       ],
       "after": [
@@ -222,8 +217,7 @@
       ],
       "uses": [
         {
-          "key": "burger_buns",
-          "part": 0.5
+          "key": "burger_buns"
         },
         {
           "key": "butter"
@@ -249,30 +243,30 @@
       "uses": [
         {
           "key": "burger_buns",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "burger_sauce"
         },
         {
           "key": "lettuce",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "tomatoes",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "onion",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "pickled_gherkins",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "minced_meat",
-          "part": 0.3333
+          "part": 0
         }
       ],
       "textPl": "Na dolną połówkę {i:burger_buns|bułki} nałóż {i:burger_sauce|sos}, {i:lettuce|sałatę}, kotlet z serem, {i:tomatoes|pomidor}, {i:onion|cebulę} i {i:pickled_gherkins|korniszony}, a potem przykryj górną połówką.",

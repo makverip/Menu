@@ -11,7 +11,6 @@
   ],
   "cuisineId": "ukrainian",
   "tags": [
-    "one_pot",
     "budget",
     "rizdvo"
   ],
@@ -220,7 +219,7 @@
         }
       ],
       "textPl": "Obierz i umyj {i:beetroot|buraki}, {i:carrot|marchew}, {i:potatoes|ziemniaki} i {i:onion|cebulę}. Buraki i marchew zetrzyj na tarce o grubych oczkach, ziemniaki pokrój w kostkę, a cebulę posiekaj. Poszatkuj {i:cabbage|kapustę}.",
-      "textUk": "Очистіть і помийте {i:beetroot|буряк}, {i:carrot|моркву}, {i:potatoes|картоплю} та {i:onion|цибулю}. Буряк і моркву натріть на крупній тертці, картоплю наріжте кубиками, а цибулю дрібно поріжте. Нашаткуйте {i:cabbage|капусту}."
+      "textUk": "Очистіть і помийте {i:beetroot|буряк}, {i:carrot|моркву}, {i:potatoes|картоплю} та {i:onion|цибулю}. Буряк і моркву натріть на грубій тертці, картоплю наріжте кубиками, а цибулю дрібно поріжте. Нашаткуйте {i:cabbage|капусту}."
     },
     {
       "id": "s4",

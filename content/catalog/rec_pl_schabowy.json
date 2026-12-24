@@ -2,7 +2,7 @@
   "id": "rec_pl_schabowy",
   "schema": 2,
   "titlePl": "Klasyczny kotlet schabowy z ziemniakami z koperkiem",
-  "titleUk": "Класичний польський схабовий із молодою картоплею та кропом",
+  "titleUk": "Класичний польський схабовий із картоплею та кропом",
   "categoryId": "lunch",
   "courseId": "main",
   "mealTimes": [
@@ -71,6 +71,22 @@
       "nameUk": "Олія",
       "quantity": 40,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -85,6 +101,10 @@
       "uses": [
         {
           "key": "potatoes"
+        },
+        {
+          "key": "salt",
+          "part": 0.6
         }
       ],
       "timer": {
@@ -92,8 +112,8 @@
         "labelPl": "Ziemniaki",
         "labelUk": "Картопля"
       },
-      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, włóż do garnka z osoloną wodą i ugotuj do miękkości.",
-      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, покладіть у підсолену воду й варіть до м'якості.",
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, włóż do garnka z wodą i {i:salt|solą} i ugotuj do miękkości.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, покладіть у воду з {i:salt|сіллю} й варіть до м'якості.",
       "cuePl": "widelec wchodzi bez oporu",
       "cueUk": "виделка входить без зусиль"
     },
@@ -103,25 +123,26 @@
       "tools": [
         "cutting_board"
       ],
-      "after": [
-        "s1"
-      ],
       "uses": [
         {
           "key": "pork_loin"
+        },
+        {
+          "key": "salt",
+          "part": 0.4
+        },
+        {
+          "key": "black_pepper"
         }
       ],
-      "textPl": "Pokrój {i:pork_loin|schab} na 3 plastry, cienko rozbij tłuczkiem przez folię i oprósz solą oraz czarnym pieprzem.",
-      "textUk": "Наріжте {i:pork_loin|свинячий биток} на 3 скибки, тонко відбийте через плівку та приправте сіллю й чорним перцем."
+      "textPl": "Pokrój {i:pork_loin|schab} na 3 plastry, cienko rozbij tłuczkiem przez folię i oprósz {i:salt|solą} oraz czarnym {i:black_pepper|pieprzem}.",
+      "textUk": "Наріжте {i:pork_loin|свинячий биток} на 3 скибки, тонко відбийте через плівку та приправте {i:salt|сіллю} й чорним {i:black_pepper|перцем}."
     },
     {
       "id": "s3",
       "action": "coat",
       "tools": [
         "bowl"
-      ],
-      "after": [
-        "s1"
       ],
       "uses": [
         {

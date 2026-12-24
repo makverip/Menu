@@ -14,7 +14,7 @@
     "oven",
     "kids"
   ],
-  "timeMinutes": 40,
+  "timeMinutes": 60,
   "activeMinutes": 30,
   "difficulty": 2,
   "baseServings": 4,
@@ -176,8 +176,8 @@
       "tools": [
         "cutting_board"
       ],
-      "textPl": "Rozdrobnij ugotowanego kurczaka widelcem.",
-      "textUk": "Розберіть відварену курку виделкою на волокна."
+      "textPl": "Rozdrobnij ugotowanego kurczaka widelcem. Rozgrzej piekarnik do 200°C.",
+      "textUk": "Розберіть відварену курку виделкою на волокна. Розігрійте духовку до 200°C."
     },
     {
       "id": "s5",

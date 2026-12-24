@@ -14,7 +14,7 @@
     "blender",
     "freezer_friendly"
   ],
-  "timeMinutes": 30,
+  "timeMinutes": 45,
   "activeMinutes": 20,
   "difficulty": 1,
   "baseServings": 4,
@@ -61,6 +61,22 @@
       "nameUk": "Вершки",
       "quantity": 120,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 7,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     },
     {
       "ingredientId": "butter",
@@ -125,10 +141,16 @@
         },
         {
           "key": "carrot"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
-      "textPl": "Wrzuć {i:pumpkin|dynię}, {i:potatoes|ziemniaki} i {i:carrot|marchewkę} i wlej {q:700 ml} gorącej osolonej wody.",
-      "textUk": "Додайте {i:pumpkin|гарбуз}, {i:potatoes|картоплю} й {i:carrot|моркву} та залийте {q:700 ml} гарячої підсоленої води."
+      "textPl": "Wrzuć {i:pumpkin|dynię}, {i:potatoes|ziemniaki} i {i:carrot|marchewkę} i wlej {q:700 ml} gorącej wody z {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Додайте {i:pumpkin|гарбуз}, {i:potatoes|картоплю} й {i:carrot|моркву} та залийте {q:700 ml} гарячої води з {i:salt|сіллю} й {i:black_pepper|перцем}."
     },
     {
       "id": "s4",
@@ -177,7 +199,7 @@
         "labelUk": "Прогрівання"
       },
       "textPl": "Wlej {i:cream_30|śmietankę} i podgrzej, nie doprowadzając do wrzenia.",
-      "textUk": "Влийте теплі {i:cream_30|вершки} та прогрійте, не доводячи до кипіння."
+      "textUk": "Влийте {i:cream_30|вершки} та прогрійте, не доводячи до кипіння."
     }
   ]
 }

@@ -44,7 +44,7 @@
       "ingredientId": "tortilla",
       "namePl": "Tortilla pszenna",
       "nameUk": "Тортилья / Лаваш",
-      "quantity": 4,
+      "quantity": 6,
       "unitCode": "pcs"
     },
     {
@@ -68,6 +68,22 @@
       "nameUk": "Олія",
       "quantity": 25,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -118,6 +134,12 @@
         },
         {
           "key": "onion"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
       "timer": {
@@ -125,8 +147,8 @@
         "labelPl": "Warzywa",
         "labelUk": "Овочі"
       },
-      "textPl": "Dorzuć paski {i:bell_pepper|papryki} i {i:onion|cebuli}, posól, popieprz i smaż razem.",
-      "textUk": "Додайте {i:bell_pepper|солодкий перець} і {i:onion|цибулю}, посоліть, поперчіть та смажте разом.",
+      "textPl": "Dorzuć paski {i:bell_pepper|papryki} i {i:onion|cebuli}, dodaj {i:salt|sól} i {i:black_pepper|pieprz} i smaż razem.",
+      "textUk": "Додайте {i:bell_pepper|солодкий перець} і {i:onion|цибулю}, додайте {i:salt|сіль} й {i:black_pepper|перець} та смажте разом.",
       "cuePl": "warzywa lekko się przypiekły, ale są chrupiące",
       "cueUk": "овочі підрум'янилися, але зберегли легкий хрускіт"
     },
@@ -144,8 +166,8 @@
           "key": "sour_cream"
         }
       ],
-      "textPl": "Skrop sokiem z {i:lime|limonki} i zawijaj gorący farsz w ciepłe {i:tortilla|tortille} ze {i:sour_cream|śmietaną}.",
-      "textUk": "Збризніть соком {i:lime|лайма} й подавайте гарячу начинку в теплих {i:tortilla|тортильях} зі {i:sour_cream|сметаною}."
+      "textPl": "Podgrzej każdą tortillę na suchej patelni krótko z obu stron, aż zmięknie. Skrop sokiem z {i:lime|limonki} i zawijaj gorący farsz w ciepłe {i:tortilla|tortille} ze {i:sour_cream|śmietaną}.",
+      "textUk": "Прогрійте кожну тортилью на сухій сковороді недовго з обох боків, щоб стала м'якою. Збризніть соком {i:lime|лайма} й подавайте гарячу начинку в теплих {i:tortilla|тортильях} зі {i:sour_cream|сметаною}."
     }
   ]
 }

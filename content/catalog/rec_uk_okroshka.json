@@ -12,10 +12,9 @@
   "cuisineId": "ukrainian",
   "tags": [
     "no_oven",
-    "quick",
     "make_ahead"
   ],
-  "timeMinutes": 55,
+  "timeMinutes": 75,
   "activeMinutes": 15,
   "difficulty": 1,
   "baseServings": 4,

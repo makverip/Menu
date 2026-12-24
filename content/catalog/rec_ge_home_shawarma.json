@@ -74,6 +74,22 @@
       "nameUk": "Олія",
       "quantity": 15,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -83,8 +99,17 @@
       "tools": [
         "cutting_board"
       ],
-      "textPl": "Pokrój kurczaka w cienkie paski, posól i popieprz.",
-      "textUk": "Наріжте куряче філе тонкими смужками, посоліть і поперчіть."
+      "textPl": "Pokrój kurczaka w cienkie paski, dodaj {i:salt|sól} i {i:black_pepper|pieprz}.",
+      "textUk": "Наріжте куряче філе тонкими смужками, додайте {i:salt|сіль} і {i:black_pepper|перець}.",
+      "uses": [
+        {
+          "key": "salt",
+          "part": 0.75
+        },
+        {
+          "key": "black_pepper"
+        }
+      ]
     },
     {
       "id": "s2",
@@ -123,10 +148,14 @@
         },
         {
           "key": "garlic"
+        },
+        {
+          "key": "salt",
+          "part": 0.25
         }
       ],
-      "textPl": "Wymieszaj gęsty {i:yogurt|jogurt} z przeciśniętym {i:garlic|czosnkiem} i szczyptą soli na lekki sos czosnkowy.",
-      "textUk": "Змішайте густий {i:yogurt|йогурт} із подрібненим {i:garlic|часником} і дрібкою солі на ніжний часниковий соус."
+      "textPl": "Wymieszaj gęsty {i:yogurt|jogurt} z przeciśniętym {i:garlic|czosnkiem} i szczyptą {i:salt|soli} na lekki sos czosnkowy.",
+      "textUk": "Змішайте густий {i:yogurt|йогурт} із подрібненим {i:garlic|часником} і дрібкою {i:salt|солі} на ніжний часниковий соус."
     },
     {
       "id": "s4",

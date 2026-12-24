@@ -211,8 +211,7 @@
           "key": "eggs"
         },
         {
-          "key": "egg_glaze",
-          "part": 0.5
+          "key": "egg_glaze"
         },
         {
           "key": "sugar",
@@ -222,8 +221,7 @@
           "key": "vanilla_sugar"
         },
         {
-          "key": "lemon",
-          "part": 0.5
+          "key": "lemon"
         }
       ],
       "timer": {
@@ -281,7 +279,7 @@
         "minSec": 5400,
         "maxSec": 7200,
         "labelPl": "Wyrastanie ciasta",
-        "labelUk": "Підйом тіста"
+        "labelUk": "Підходження тіста"
       },
       "textPl": "Przykryj miskę ściereczką i zostaw ciasto w ciepłym miejscu bez przeciągów do wyrośnięcia.",
       "textUk": "Накрийте миску рушником і залиште тісто в теплому місці без протягів, щоб піднялося.",
@@ -365,18 +363,18 @@
       "uses": [
         {
           "key": "egg_glaze",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "powdered_sugar"
         },
         {
           "key": "lemon",
-          "part": 0.5
+          "part": 0
         }
       ],
-      "textPl": "Ubij białko z {i:egg_glaze|jajka} z {i:powdered_sugar|cukrem pudrem} i odrobiną soku z {i:lemon|cytryny} na gęsty lukier. Rozsmaruj go na wierzchu pasek.",
-      "textUk": "Збийте білок {i:egg_glaze|яйця} з {i:powdered_sugar|цукровою пудрою} й кількома краплями соку {i:lemon|лимона} в густу глазур. Розподіліть її по верху пасок.",
+      "textPl": "Ubij białko z {i:egg_glaze|jajka} z {i:powdered_sugar|cukrem pudrem} oraz 1–2 łyżeczkami soku z {i:lemon|cytryny} na gęsty lukier. Rozsmaruj go na wierzchu pasek.",
+      "textUk": "Збийте білок {i:egg_glaze|яйця} з {i:powdered_sugar|цукровою пудрою} й 1–2 чайними ложками соку {i:lemon|лимона} в густу глазур. Розподіліть її по верху пасок.",
       "cuePl": "lukier jest biały, gęsty i nie spływa z łyżki",
       "cueUk": "глазур біла, густа й не стікає"
     },

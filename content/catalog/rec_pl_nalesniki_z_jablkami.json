@@ -147,7 +147,7 @@
           "key": "flour"
         }
       ],
-      "textPl": "Utrzyj w misce {i:eggs|jajka} z {i:milk|mlekiem}, {i:salt|solą} i {i:oil_batter|olejem}, stopniowo dosypując {i:flour|mąkę}, aż ciasto będzie gładkie i rzadkie.",
+      "textPl": "Roztrzep w misce {i:eggs|jajka} z {i:milk|mlekiem}, {i:salt|solą} i {i:oil_batter|olejem}, stopniowo dosypując {i:flour|mąkę}, aż ciasto będzie gładkie i rzadkie.",
       "textUk": "Збийте в мисці {i:eggs|яйця} з {i:milk|молоком}, {i:salt|сіллю} та {i:oil_batter|олією}, поступово підсипаючи {i:flour|борошно}, поки тісто не стане гладким і рідким."
     },
     {
@@ -182,7 +182,7 @@
         }
       ],
       "textPl": "Obierz {i:apples|jabłka}, usuń gniazda nasienne i zetrzyj na tarce o grubych oczkach.",
-      "textUk": "Очистіть {i:apples|яблука}, видаліть серцевини й натріть на крупній тертці."
+      "textUk": "Очистіть {i:apples|яблука}, видаліть серцевини й натріть на грубій тертці."
     },
     {
       "id": "s4",
@@ -240,7 +240,7 @@
         }
       ],
       "textPl": "Posmaruj patelnię odrobiną {i:oil_fry|oleju}, wlej chochlę ciasta, rozprowadź je cienko i smaż naleśnik z obu stron; resztę ciasta usmaż tak samo.",
-      "textUk": "Змастіть пательню краплею {i:oil_fry|олії}, влийте черпак тіста, розподіліть тонким шаром і смажте млинець з обох боків; решту тіста засмажте так само."
+      "textUk": "Змастіть пательню краплею {i:oil_fry|олії}, влийте черпак тіста, розподіліть тонким шаром і смажте млинець з обох боків; решту тіста посмажте так само."
     },
     {
       "id": "s6",
