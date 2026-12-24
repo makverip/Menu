@@ -1,0 +1,215 @@
+{
+  "id": "rec_borscht",
+  "schema": 2,
+  "titlePl": "Barszcz ukraiński z warzywami i kurczakiem",
+  "titleUk": "Домашній борщ на курці",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "make_ahead"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_borscht.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "beetroot",
+      "namePl": "Buraki",
+      "nameUk": "Буряк",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cabbage",
+      "namePl": "Kapusta",
+      "nameUk": "Капуста",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 80,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        }
+      ],
+      "textPl": "Włóż {i:chicken_fillet|pierś z kurczaka} do garnka, zalej {q:1500 ml} zimnej wody i zagotuj.",
+      "textUk": "Покладіть {i:chicken_fillet|куряче філе} в каструлю, залийте {q:1500 ml} холодної води й доведіть до кипіння."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Wywar",
+        "labelUk": "Бульйон"
+      },
+      "textPl": "Zmniejsz ogień i gotuj wywar pod przykryciem.",
+      "textUk": "Зменште вогонь і варіть бульйон під кришкою.",
+      "cuePl": "mięso jest miękkie i białe w środku",
+      "cueUk": "м'ясо м'яке й біле всередині"
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "after": [
+        "s1"
+      ],
+      "textPl": "W tym czasie obierz, umyj i pokrój ziemniaki w kostkę, poszatkuj kapustę, zetrzyj na tarce buraki i marchew, a cebulę drobno posiekaj.",
+      "textUk": "Тим часом почистіть, помийте й наріжте картоплю кубиками, нашаткуйте капусту, натріть на тертці буряк і моркву, а цибулю дрібно поріжте."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "cabbage"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Wyjmij kurczaka z wywaru i pokrój go w kostkę. Do wywaru wrzuć {i:potatoes|ziemniaki} i {i:cabbage|kapustę} i gotuj.",
+      "textUk": "Вийміть курку з бульйону й наріжте кубиками. У бульйон киньте {i:potatoes|картоплю} і {i:cabbage|капусту} й варіть.",
+      "cuePl": "ziemniaki są prawie miękkie",
+      "cueUk": "картопля майже м'яка"
+    },
+    {
+      "id": "s5",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "beetroot"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "tomato_passata"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Na patelni podsmaż {i:onion|cebulę}, {i:beetroot|starte buraki} i {i:carrot|marchew}, a na koniec wmieszaj {i:tomato_passata|passatę}.",
+      "textUk": "На сковороді обсмажте {i:onion|цибулю}, {i:beetroot|тертий буряк} і {i:carrot|моркву}, а наприкінці вмішайте {i:tomato_passata|томатну пасату}.",
+      "cuePl": "warzywa zmiękły",
+      "cueUk": "овочі стали м'якими"
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Barszcz",
+        "labelUk": "Борщ"
+      },
+      "textPl": "Przełóż warzywa z patelni do garnka, dodaj pokrojonego kurczaka i gotuj razem.",
+      "textUk": "Перекладіть овочі зі сковороди в каструлю, додайте нарізану курку й варіть разом.",
+      "cuePl": "buraki oddały kolor, ziemniaki są miękkie",
+      "cueUk": "буряк віддав колір, картопля м'яка"
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Nalej barszcz do talerzy i podawaj ze {i:sour_cream|śmietaną}.",
+      "textUk": "Розлийте борщ по тарілках і подавайте зі {i:sour_cream|сметаною}."
+    }
+  ]
+}

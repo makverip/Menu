@@ -1,0 +1,229 @@
+{
+  "id": "rec_pl_jajka_w_sosie_musztardowym",
+  "schema": 2,
+  "titlePl": "Jajka w sosie musztardowym z ziemniakami",
+  "titleUk": "Яйця в гірчичному соусі з картоплею",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "budget",
+    "quick",
+    "no_oven"
+  ],
+  "timeMinutes": 30,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 75,
+  "emoji": "🥚",
+  "imageUrl": "asset:///recipes/rec_pl_jajka_w_sosie_musztardowym.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 6,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 700,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно пшеничне",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 300,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 40,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 столові ложки"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek lub koperek",
+      "nameUk": "Зелена цибуля або кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "cuePl": "ziemniaki są miękkie",
+      "cueUk": "картопля м'яка",
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój na kawałki i gotuj w osolonej {i:salt|solą} wodzie do miękkości.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте шматочками та зваріть у підсоленій {i:salt|сіллю} воді до м'якості."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajka na twardo",
+        "labelUk": "Яйця круто"
+      },
+      "textPl": "W osobnym rondelku ugotuj {i:eggs|jajka} na twardo. Zalej zimną wodą, ostudź, obierz i przekrój na połówki.",
+      "textUk": "В окремій малій каструлі зваріть {i:eggs|яйця} круто. Залийте холодною водою, остудіть, очистіть від шкаралупи й розріжте навпіл."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "milk"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Zasmażka i sos",
+        "labelUk": "Заправка і соус"
+      },
+      "cuePl": "sos jest gładki i zgęstniał",
+      "cueUk": "соус гладкий і загус",
+      "textPl": "Opłucz i wytrzyj rondelek, roztop w nim {i:butter|masło}, wsyp {i:flour|mąkę} i mieszaj krótko, aby zrobić jasną zasmażkę. Wlewaj {i:milk|mleko} cienkim strumieniem, ciągle mieszając trzepaczką, aż sos zgęstnieje.",
+      "textUk": "Сполосніть і витріть малу каструлю, розтопіть у ній {i:butter|масло}, всипте {i:flour|борошно} і коротко перемішайте, щоб вийшла світла борошняна заправка. Вливайте {i:milk|молоко} тонкою цівкою, постійно помішуючи вінчиком, доки соус не загусне."
+    },
+    {
+      "id": "s4",
+      "action": "season",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Zdejmij sos z ognia, wmieszaj {i:mustard|musztardę} oraz {i:sour_cream|śmietanę}. Dopraw {i:salt|solą}, {i:black_pepper|pieprzem} i odrobiną {i:sugar|cukru}.",
+      "textUk": "Зніміть соус з вогню, вмішайте {i:mustard|гірчицю} та {i:sour_cream|сметану}. Приправте {i:salt|сіллю}, {i:black_pepper|перцем} і дрібкою {i:sugar|цукру}."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Odcedź ziemniaki i rozłóż na talerze. Ułóż połówki jajek, polej gorącym sosem musztardowym i posyp posiekanym {i:herbs|szczypiorkiem lub koperkiem}.",
+      "textUk": "Злийте воду з картоплі й розкладіть по тарілках. Викладіть половинки яєць, полийте гарячим гірчичним соусом і посипте посіченою {i:herbs|зеленою цибулею або кропом}."
+    }
+  ]
+}

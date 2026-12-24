@@ -1,0 +1,244 @@
+{
+  "id": "rec_pl_kluski_slaskie",
+  "schema": 2,
+  "titlePl": "Kluski śląskie",
+  "titleUk": "Сілезькі кнедлі (клюски шльонські)",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "budget",
+    "kids",
+    "freezer_friendly",
+    "no_oven"
+  ],
+  "timeMinutes": 90,
+  "activeMinutes": 55,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 94,
+  "emoji": "🥔",
+  "imageUrl": "asset:///recipes/rec_pl_kluski_slaskie.webp",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 1000,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potato_starch",
+      "namePl": "Mąka ziemniaczana",
+      "nameUk": "Картопляний крохмаль",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 25,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "raw_bacon",
+      "namePl": "Boczek surowy na skwarki",
+      "nameUk": "Сире сало з прошарками на шкварки",
+      "quantity": 100,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula do skwarek",
+      "nameUk": "Цибуля до шкварок",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "peel",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        }
+      ],
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój na równe kawałki.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте рівними шматками."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "salt",
+          "part": 0.3
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Zalej ziemniaki wodą, tak aby je przykrywała, dodaj {i:salt|sól} i gotuj do miękkości.",
+      "textUk": "Залийте картоплю водою так, щоб вона її вкривала, додайте {i:salt|сіль} і варіть до м'якості.",
+      "cuePl": "widelec wchodzi w ziemniaki bez oporu",
+      "cueUk": "виделка входить у картоплю без опору"
+    },
+    {
+      "id": "s3",
+      "action": "mash",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Odcedź ziemniaki, odparuj je chwilę w garnku i utłucz na gładką masę bez grudek.",
+      "textUk": "Злийте воду з картоплі, дайте їй трохи підсохнути в каструлі й розімніть товкачем до гладкої маси без грудок."
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "tools": [],
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Остигання"
+      },
+      "textPl": "Zostaw puree do przestygnięcia.",
+      "textUk": "Залиште пюре остигнути."
+    },
+    {
+      "id": "s5",
+      "action": "pour",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "potato_starch"
+        }
+      ],
+      "textPl": "Wyrównaj masę, oddziel łopatką jedną czwartą i w jej miejsce wsyp {i:potato_starch|mąkę ziemniaczaną}.",
+      "textUk": "Вирівняйте масу, відокремте лопаткою четверту частину й на її місце всипте {i:potato_starch|картопляний крохмаль}."
+    },
+    {
+      "id": "s6",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "salt",
+          "part": 0.1
+        }
+      ],
+      "textPl": "Dodaj {i:eggs|jajko} i {i:salt|sól}, po czym zagnieć gładkie, miękkie ciasto.",
+      "textUk": "Додайте {i:eggs|яйце} та {i:salt|сіль}, після чого замісіть гладке, м'яке тісто."
+    },
+    {
+      "id": "s7",
+      "action": "shape",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [],
+      "textPl": "Formuj z ciasta kulki wielkości małego jajka, lekko spłaszcz je na owale i zrób palcem wgłębienie pośrodku.",
+      "textUk": "Формуйте з тіста кульки завбільшки з невелике яйце, злегка сплющіть їх в овал і зробіть пальцем заглиблення посередині."
+    },
+    {
+      "id": "s8",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "raw_bacon"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Skwarki",
+        "labelUk": "Шкварки"
+      },
+      "textPl": "Jeśli chcesz skwarki, pokrój {i:raw_bacon|boczek} i {i:onion|cebulę} w kostkę i smaż na patelni, aż boczek wytopi tłuszcz.",
+      "textUk": "Якщо хочете шкварки, наріжте {i:raw_bacon|сало} та {i:onion|цибулю} кубиками й смажте на сковороді, доки сало не витопиться.",
+      "cuePl": "skwarki są rumiane, a cebula złota",
+      "cueUk": "шкварки рум'яні, а цибуля золотиста"
+    },
+    {
+      "id": "s9",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s7"
+      ],
+      "uses": [
+        {
+          "key": "salt",
+          "part": 0.6
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Kluski",
+        "labelUk": "Кнедлі"
+      },
+      "textPl": "Zagotuj {q:3000 ml} wody z {i:salt|solą} i wrzuć jedną próbną kluskę; jeśli się rozpadnie, dodaj do ciasta odrobinę mąki. Pozostałe kluski gotuj porcjami na małym ogniu.",
+      "textUk": "Доведіть до кипіння {q:3000 ml} води з {i:salt|сіллю} й опустіть один пробний кнедель; якщо він розвалиться, додайте до тіста трохи борошна. Решту кнедлів варіть порціями на малому вогні.",
+      "cuePl": "kluski wypłynęły na powierzchnię i są sprężyste",
+      "cueUk": "кнедлі сплили на поверхню й пружні"
+    },
+    {
+      "id": "s10",
+      "action": "serve",
+      "tools": [],
+      "uses": [],
+      "textPl": "Wyjmij kluski łyżką cedzakową i podawaj gorące z sosem pieczeniowym lub ze skwarkami.",
+      "textUk": "Виймайте кнедлі шумівкою й подавайте гарячими з м'ясним соусом або зі шкварками."
+    }
+  ]
+}

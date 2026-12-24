@@ -1,0 +1,156 @@
+{
+  "id": "rec_mx_huevos_rancheros",
+  "schema": 2,
+  "titlePl": "Meksykańskie śniadanie Huevos Rancheros na tortilli z fasolą",
+  "titleUk": "Мексиканський сніданок Уевос Ранчерос на тортильї з квасолею",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "mexican",
+  "tags": [
+    "quick"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_mx_huevos_rancheros.webp",
+  "ingredients": [
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "canned_beans",
+      "namePl": "Fasola konserwowa",
+      "nameUk": "Квасоля консервована",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "avocado",
+      "namePl": "Awokado",
+      "nameUk": "Авокадо",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "tomato_passata"
+        },
+        {
+          "key": "canned_beans"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "labelPl": "Fasola w sosie",
+        "labelUk": "Квасоля в соусі"
+      },
+      "textPl": "Podgrzej na małej patelni {i:tomato_passata|passatę pomidorową} z odsączoną {i:canned_beans|fasolą}, dopraw solą i pieprzem.",
+      "textUk": "Прогрійте на сковороді {i:tomato_passata|томатну пасату} з промитою червоною {i:canned_beans|квасолею}, приправивши сіллю та перцем.",
+      "cuePl": "sos jest gorący i lekko zgęstniał",
+      "cueUk": "соус гарячий і трохи загус"
+    },
+    {
+      "id": "s2",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "tortilla"
+        }
+      ],
+      "textPl": "Opiecz krótko {i:tortilla|tortille} na suchej patelni.",
+      "textUk": "Підрум'яньте {i:tortilla|тортильї} на сухій сковороді.",
+      "cuePl": "tortille są ciepłe i lekko zrumienione",
+      "cueUk": "тортильї теплі й злегка підрум'янені"
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Usmaż na {i:oil|oleju} {i:eggs|jajka} sadzone z płynnym żółtkiem.",
+      "textUk": "Підсмажте на {i:oil|олії} {i:eggs|яйця} з рідким жовтком.",
+      "cuePl": "białko jest ścięte, żółtko płynne",
+      "cueUk": "білок схопився, жовток рідкий"
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "uses": [
+        {
+          "key": "avocado"
+        },
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "textPl": "Ułóż na ciepłych tortillach gorącą fasolę w sosie, jajka sadzone, plasterki {i:avocado|awokado} i starty {i:hard_cheese|ser}.",
+      "textUk": "Викладіть на теплі тортильї гарячу квасолю в томатному соусі, зверху яйця, скибочки {i:avocado|авокадо} та тертий {i:hard_cheese|сир}."
+    }
+  ]
+}

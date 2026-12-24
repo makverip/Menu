@@ -1,0 +1,245 @@
+{
+  "id": "rec_it_lasagne_ze_szpinakiem",
+  "schema": 2,
+  "titlePl": "Lasagne ze szpinakiem",
+  "titleUk": "Лазанья зі шпинатом",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "oven",
+    "make_ahead"
+  ],
+  "timeMinutes": 80,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 64,
+  "emoji": "🍝",
+  "imageUrl": "asset:///recipes/rec_it_lasagne_ze_szpinakiem.webp",
+  "ingredients": [
+    {
+      "ingredientId": "lasagna_sheets",
+      "namePl": "Płaty lasagne",
+      "nameUk": "Листи лазаньї",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "frozen_spinach",
+      "namePl": "Szpinak mrożony",
+      "nameUk": "Заморожений шпинат",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "ricotta_cheese",
+      "namePl": "Ricotta",
+      "nameUk": "Рікота",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 800,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "mozzarella_grated",
+      "namePl": "Mozzarella tarta",
+      "nameUk": "Терта моцарела",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "nutmeg",
+      "namePl": "Gałka muszkatołowa",
+      "nameUk": "Мускатний горіх",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "stew",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.2
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "frozen_spinach"
+        },
+        {
+          "key": "ricotta_cheese"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "labelPl": "Szpinak",
+        "labelUk": "Шпинат"
+      },
+      "textPl": "Na części {i:butter|masła} zeszklij {i:onion|cebulę} i {i:garlic|czosnek}, dodaj {i:frozen_spinach|szpinak} i odparuj. Zdejmij z ognia, wmieszaj {i:ricotta_cheese|ricottę}, {i:salt|sól} i {i:black_pepper|pieprz}.",
+      "textUk": "На частині {i:butter|масла} спасеруйте {i:onion|цибулю} та {i:garlic|часник}, додайте {i:frozen_spinach|шпинат} і випарте вологу. Зніміть з вогню, вмішайте {i:ricotta_cheese|рікоту}, {i:salt|сіль} і {i:black_pepper|перець}."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.8
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "nutmeg"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Beszamel",
+        "labelUk": "Бешамель"
+      },
+      "textPl": "Z reszty {i:butter|masła}, {i:flour|mąki} i {i:milk|mleka} ugotuj rzadki beszamel, dopraw {i:nutmeg|gałką} i {i:salt|solą}.",
+      "textUk": "З решти {i:butter|масла}, {i:flour|борошна} та {i:milk|молока} зваріть рідкуватий бешамель, приправте {i:nutmeg|мускатним горіхом} і {i:salt|сіллю}."
+    },
+    {
+      "id": "s3",
+      "action": "assemble",
+      "tools": [
+        "baking_dish",
+        "oven"
+      ],
+      "uses": [
+        {
+          "key": "lasagna_sheets"
+        },
+        {
+          "key": "mozzarella_grated"
+        }
+      ],
+      "textPl": "W naczyniu układaj na przemian beszamel, {i:lasagna_sheets|płaty lasagne} i farsz. Na wierzchu daj beszamel i {i:mozzarella_grated|mozzarellę}. Włącz piekarnik.",
+      "textUk": "У формі чергуйте бешамель, {i:lasagna_sheets|листи лазаньї} та начинку. Зверху вилийте бешамель і посипте {i:mozzarella_grated|моцарелою}. Увімкніть духовку."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2100,
+        "maxSec": 2400,
+        "labelPl": "Lasagne",
+        "labelUk": "Лазанья"
+      },
+      "textPl": "Piecz, aż wierzch się zrumieni, a płaty będą miękkie.",
+      "textUk": "Запікайте, доки верх не підрум'яниться, а листи не стануть м'якими.",
+      "cuePl": "nóż wchodzi przez wszystkie warstwy bez oporu",
+      "cueUk": "ніж проходить крізь усі шари без опору"
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "textPl": "Odstaw przed krojeniem.",
+      "textUk": "Залиште перед нарізанням."
+    }
+  ]
+}

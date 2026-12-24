@@ -1,0 +1,209 @@
+{
+  "id": "rec_pl_krem_z_cukinii",
+  "schema": 2,
+  "titlePl": "Krem z cukinii",
+  "titleUk": "Крем-суп з кабачків",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "blender",
+    "quick",
+    "budget"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    7,
+    8,
+    9
+  ],
+  "popularity": 74,
+  "emoji": "🥣",
+  "imageUrl": "asset:///recipes/rec_pl_krem_z_cukinii.webp",
+  "ingredients": [
+    {
+      "ingredientId": "zucchini",
+      "namePl": "Cukinia",
+      "nameUk": "Кабачок",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chicken_stock",
+      "namePl": "Bulion warzywny lub drobiowy",
+      "nameUk": "Овочевий або курячий бульйон",
+      "quantity": 700,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "cream_18",
+      "namePl": "Śmietanka 18%",
+      "nameUk": "Вершки 18%",
+      "quantity": 100,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "zucchini"
+        },
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, {i:onion|cebulę} i {i:garlic|czosnek}. Pokrój {i:zucchini|cukinie} i ziemniaki w grubą kostkę, a cebulę i czosnek posiekaj.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, {i:onion|цибулю} та {i:garlic|часник}. Наріжте {i:zucchini|кабачки} і картоплю крупними кубиками, а цибулю з часником дрібно посічіть."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Podsmażanie",
+        "labelUk": "Пасерування"
+      },
+      "textPl": "Roztop {i:butter|masło} w garnku i podsmaż cebulę z czosnkiem do zeszklenia.",
+      "textUk": "Розтопіть {i:butter|вершкове масло} у каструлі й пасеруйте цибулю з часником до прозорості.",
+      "cuePl": "cebula jest szklista i pachnąca",
+      "cueUk": "цибуля прозора й ароматна"
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "chicken_stock"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Gotowanie",
+        "labelUk": "Варіння"
+      },
+      "textPl": "Wrzuć do garnka cukinię i ziemniaki, zalej {i:chicken_stock|bulionem} i gotuj pod przykryciem do miękkości warzyw.",
+      "textUk": "Покладіть у каструлю кабачки й картоплю, залийте {i:chicken_stock|бульйоном} і варіть під кришкою до м'якості овочів.",
+      "cuePl": "ziemniaki i cukinia są miękkie",
+      "cueUk": "картопля й кабачки м'які"
+    },
+    {
+      "id": "s4",
+      "action": "blend",
+      "tools": [
+        "blender",
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "cream_18"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Zdejmij garnek z ognia, zblenduj zupę na gładki krem, a potem wlej {i:cream_18|śmietankę} i dopraw {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
+      "textUk": "Зніміть каструлю з вогню, перебийте суп блендером до гладкості, влийте {i:cream_18|вершки} й приправте {i:salt|сіллю} та {i:black_pepper|перцем}.",
+      "cuePl": "krem jest gładki i jednolity",
+      "cueUk": "крем-суп гладкий і однорідний"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Rozlej krem do misek i przed podaniem posyp posiekanym {i:herbs|koperkiem}.",
+      "textUk": "Розлийте крем-суп по тарілках і перед подачею посипте посіченим {i:herbs|кропом}."
+    }
+  ]
+}

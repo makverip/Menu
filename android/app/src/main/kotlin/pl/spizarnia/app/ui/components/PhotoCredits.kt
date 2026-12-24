@@ -7,18 +7,23 @@ import pl.spizarnia.app.data.ContentPackSync
 /**
  * Author + licence captions for bundled recipe photos (Wikimedia Commons, CC BY / CC BY-SA / CC0).
  * Source of truth: assets/recipes/CREDITS.json. CC BY(-SA) requires visible attribution in the app.
+ * A photo generated for the app (`"source": "generated"`, tools/recipe-photos) is captioned as such instead.
  */
 object PhotoCredits {
   @Volatile private var cache: Map<String, String>? = null
 
   @Volatile private var packCache: Map<String, String>? = null
 
-  /** Returns "© Author · CC BY-SA 4.0 · Wikimedia Commons" for a bundled or content-pack photo, or null. */
-  fun captionFor(context: Context, imageUrl: String?): String? {
+  /**
+   * Returns "© Author · CC BY-SA 4.0 · Wikimedia Commons" for a bundled or content-pack photo,
+   * [generatedLabel] for a bundled photo generated for the app, or null.
+   */
+  fun captionFor(context: Context, imageUrl: String?, generatedLabel: String): String? {
     if (imageUrl == null) return null
     if (imageUrl.startsWith("file://")) return loadPack(context)[imageUrl]
     if (!imageUrl.startsWith(ASSET_PREFIX)) return null
-    return load(context)[imageUrl.removePrefix(ASSET_PREFIX)]
+    val caption = load(context)[imageUrl.removePrefix(ASSET_PREFIX)] ?: return null
+    return if (caption == GENERATED) generatedLabel else caption
   }
 
   /** Called after a new signed content pack was applied. */
@@ -44,6 +49,10 @@ object PhotoCredits {
       buildMap {
         for (i in 0 until arr.length()) {
           val o = arr.getJSONObject(i)
+          if (o.optString("source") == "generated") {
+            put(o.getString("asset"), GENERATED)
+            continue
+          }
           val author = o.optString("author").trim()
           val license = o.optString("license").trim()
           val parts = listOfNotNull(
@@ -60,4 +69,5 @@ object PhotoCredits {
   }
 
   private const val ASSET_PREFIX = "asset:///"
+  private const val GENERATED = "\u0000generated"
 }

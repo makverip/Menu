@@ -1,0 +1,144 @@
+{
+  "id": "rec_as_cucumber_salad",
+  "schema": 2,
+  "titlePl": "Rozgniecione ogórki po azjatycku z czosnkiem i sezamem",
+  "titleUk": "Биті огірки по-азійськи з часником, соєвим соусом і кунжутом",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "no_cook",
+    "quick"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_as_cucumber_salad.webp",
+  "ingredients": [
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórki",
+      "nameUk": "Огірки",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 25,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam",
+      "nameUk": "Кунжут",
+      "quantity": 12,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lime",
+      "namePl": "Limonka",
+      "nameUk": "Лайм",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 10,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "cucumber"
+        }
+      ],
+      "textPl": "Ułóż {i:cucumber|ogórki} na desce, przyciśnij płaską stroną szerokiego noża, aż lekko pękną, i pokrój ukośnie na kawałki — chropowate brzegi dobrze chłoną sos.",
+      "textUk": "Покладіть {i:cucumber|огірки} на дошку, злегка притисніть пласким боком широкого ножа до тріщинок і наріжте навскоси — нерівні краї добре вбирають соус."
+    },
+    {
+      "id": "s2",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "sesame"
+        }
+      ],
+      "textPl": "Podpraż {i:sesame|sezam} na suchej patelni.",
+      "textUk": "Підсушіть {i:sesame|кунжут} на сухій сковороді.",
+      "cuePl": "sezam jest lekko złocisty",
+      "cueUk": "кунжут злегка золотистий"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "soy_sauce"
+        },
+        {
+          "key": "lime",
+          "part": 0.5
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Wymieszaj {i:soy_sauce|sos sojowy}, sok z połowy {i:lime|limonki}, {i:oil|olej} oraz drobno posiekany {i:garlic|czosnek}.",
+      "textUk": "Змішайте {i:soy_sauce|соєвий соус}, сік половини {i:lime|лайма}, {i:oil|олію} та дрібно натертий {i:garlic|часник}."
+    },
+    {
+      "id": "s4",
+      "action": "pour",
+      "tools": [
+        "bowl"
+      ],
+      "textPl": "Polej ogórki marynatą i posyp podprażonym sezamem.",
+      "textUk": "Заправте огірки маринадом і посипте підсушеним кунжутом."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "lime",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Podawaj od razu, żeby ogórki były chrupiące, z cząstkami pozostałej {i:lime|limonki}.",
+      "textUk": "Подавайте одразу, поки огірки хрусткі, з часточками решти {i:lime|лайма}."
+    }
+  ]
+}

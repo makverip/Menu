@@ -1,0 +1,340 @@
+{
+  "schema": 2,
+  "imageUrl": "asset:///recipes/rec_as_sajgonki.webp",
+  "id": "rec_as_sajgonki",
+  "titlePl": "Sajgonki",
+  "titleUk": "Смажені спрінг-роли",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "party",
+    "air_fryer"
+  ],
+  "timeMinutes": 80,
+  "activeMinutes": 55,
+  "difficulty": 2,
+  "baseServings": 4,
+  "yieldMode": "pieces",
+  "yieldCount": 8,
+  "popularity": 68,
+  "emoji": "🥟",
+  "ingredients": [
+    {
+      "ingredientId": "rice_noodles",
+      "namePl": "Makaron ryżowy cienki",
+      "nameUk": "Тонка рисова локшина",
+      "quantity": 40,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "cabbage",
+      "namePl": "Kapusta pekińska lub biała",
+      "nameUk": "Пекінська або біла капуста",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 100,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir świeży",
+      "nameUk": "Свіжий імбир",
+      "quantity": 5,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do podsmażenia",
+      "nameUk": "Олія для обсмажування",
+      "quantity": 2,
+      "unitCode": "tbsp",
+      "key": "oil_saute",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone wieprzowe",
+      "nameUk": "Свинячий фарш",
+      "quantity": 200,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 2,
+      "unitCode": "tbsp",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "filo_dough",
+      "namePl": "Ciasto filo (lub na sajgonki)",
+      "nameUk": "Тісто філо (або для спрінг-ролів)",
+      "quantity": 250,
+      "unitCode": "g",
+      "notePl": "około 8 arkuszy",
+      "noteUk": "близько 8 аркушів"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko do sklejania",
+      "nameUk": "Яйце для склеювання",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 500,
+      "unitCode": "ml",
+      "key": "oil_fry"
+    },
+    {
+      "ingredientId": "sweet_chili_sauce",
+      "namePl": "Sos sweet chili",
+      "nameUk": "Соус світ чилі",
+      "quantity": 100,
+      "unitCode": "ml",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "rice_noodles"
+        }
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 300,
+        "maxSec": 480,
+        "labelPl": "Makaron",
+        "labelUk": "Локшина"
+      },
+      "textPl": "Zalej {i:rice_noodles|makaron ryżowy} gorącą wodą i zostaw do zmięknięcia.",
+      "textUk": "Залийте {i:rice_noodles|рисову локшину} гарячою водою й залиште, щоб розм'якла."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "cabbage"
+        },
+        {
+          "key": "mushrooms"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "ginger"
+        }
+      ],
+      "textPl": "Zetrzyj {i:carrot|marchew} na grubych oczkach, poszatkuj {i:cabbage|kapustę}, a {i:mushrooms|pieczarki}, {i:onion|cebulę}, {i:garlic|czosnek} i {i:ginger|imbir} posiekaj drobno.",
+      "textUk": "Натріть {i:carrot|моркву} на крупній тертці, нашаткуйте {i:cabbage|капусту}, а {i:mushrooms|печериці}, {i:onion|цибулю}, {i:garlic|часник} та {i:ginger|імбир} дрібно посічіть."
+    },
+    {
+      "id": "s3",
+      "action": "drain",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [],
+      "after": [
+        "s1"
+      ],
+      "textPl": "Odcedź makaron i pokrój go nożyczkami na krótkie kawałki.",
+      "textUk": "Відцідіть локшину й наріжте ножицями на короткі шматочки."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil_saute"
+        },
+        {
+          "key": "minced_meat"
+        }
+      ],
+      "heat": "high",
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Mięso",
+        "labelUk": "М'ясо"
+      },
+      "cuePl": "mięso zmieniło kolor i nie ma różowych grudek",
+      "cueUk": "фарш змінив колір і без рожевих грудочок",
+      "textPl": "Rozgrzej {i:oil_saute|olej} na dużej patelni i smaż {i:minced_meat|mięso mielone} z cebulą, czosnkiem i imbirem, rozdrabniając grudki.",
+      "textUk": "Розігрійте {i:oil_saute|олію} на великій сковороді й смажте {i:minced_meat|фарш} з цибулею, часником та імбиром, розбиваючи грудочки."
+    },
+    {
+      "id": "s5",
+      "action": "saute",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "soy_sauce"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "heat": "medium",
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "cuePl": "kapusta jest miękka, a farsz prawie suchy",
+      "cueUk": "капуста м'яка, а начинка майже суха",
+      "textPl": "Dodaj marchew, kapustę i pieczarki i smaż, aż warzywa zmiękną, a płyn odparuje. Dopraw {i:soy_sauce|sosem sojowym} i {i:black_pepper|pieprzem}.",
+      "textUk": "Додайте моркву, капусту та печериці й смажте, доки овочі не стануть м'якими, а рідина не википить. Приправте {i:soy_sauce|соєвим соусом} і {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "after": [
+        "s3",
+        "s5"
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Stygnięcie farszu",
+        "labelUk": "Охолодження начинки"
+      },
+      "textPl": "Wymieszaj farsz z makaronem i odstaw do przestudzenia.",
+      "textUk": "Змішайте начинку з локшиною й залиште охолонути."
+    },
+    {
+      "id": "s7",
+      "action": "roll",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "filo_dough"
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Weź arkusz {i:filo_dough|ciasta} złożony na pół, przy krótszym brzegu połóż 3 łyżki farszu, zawiń boki i zwiń ciasno w rulonik. Koniec posmaruj roztrzepanym {i:eggs|jajkiem}, a nieużywane arkusze przykryj wilgotną ściereczką.",
+      "textUk": "Візьміть аркуш {i:filo_dough|тіста}, складений навпіл, біля коротшого краю покладіть 3 столові ложки начинки, загорніть боки й щільно згорніть у рулетик. Кінець змастіть збитим {i:eggs|яйцем}, а невикористані аркуші накрийте вологою серветкою."
+    },
+    {
+      "id": "s8",
+      "action": "fry",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil_fry"
+        }
+      ],
+      "heat": "medium",
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Smażenie partii",
+        "labelUk": "Смаження порції"
+      },
+      "cuePl": "sajgonki są złote i chrupiące",
+      "cueUk": "спрінг-роли золотисті й хрусткі",
+      "textPl": "Rozgrzej {i:oil_fry|olej} w garnku do głębokości około 2 cm i do temperatury około 170 °C, a potem smaż sajgonki partiami, obracając, aż się zarumienią.",
+      "textUk": "Розігрійте {i:oil_fry|олію} в каструлі до глибини близько 2 см і до температури приблизно 170 °C, а потім смажте спрінг-роли порціями, перевертаючи, доки не зарум'яняться."
+    },
+    {
+      "id": "s9",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sweet_chili_sauce"
+        }
+      ],
+      "textPl": "Odsącz sajgonki na papierowym ręczniku i podaj z {i:sweet_chili_sauce|sosem sweet chili}.",
+      "textUk": "Викладіть спрінг-роли на паперовий рушник, щоб стекла олія, і подавайте з {i:sweet_chili_sauce|соусом світ чилі}."
+    }
+  ]
+}

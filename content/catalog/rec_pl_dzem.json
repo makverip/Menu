@@ -1,0 +1,114 @@
+{
+  "id": "rec_pl_dzem",
+  "schema": 2,
+  "titlePl": "Dżem truskawkowy",
+  "titleUk": "Полуничний джем",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "make_ahead",
+    "few_ingredients",
+    "no_oven",
+    "kids"
+  ],
+  "timeMinutes": 115,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 8,
+  "seasonMonths": [
+    6,
+    7,
+    8
+  ],
+  "popularity": 79,
+  "emoji": "🍓",
+  "imageUrl": "asset:///recipes/rec_pl_dzem.webp",
+  "ingredients": [
+    {
+      "ingredientId": "berries",
+      "namePl": "Truskawki świeże",
+      "nameUk": "Свіжа полуниця",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "notePl": "wyciśnięty sok",
+      "noteUk": "вичавлений сік"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "berries"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Opłucz {i:berries|truskawki}, usuń szypułki, a większe owoce przekrój na połówki lub ćwiartki. Przełóż do szerokiego garnka z grubym dnem, zasyp {i:sugar|cukrem} i skrop wyciśniętym sokiem z {i:lemon|cytryny}.",
+      "textUk": "Промийте {i:berries|полуницю}, видаліть плодоніжки, а більші ягоди розріжте навпіл або четвертинками. Перекладіть у широку каструлю з товстим дном, засипте {i:sugar|цукром} і полийте вичавленим соком із {i:lemon|лимона}."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2100,
+        "maxSec": 2700,
+        "labelPl": "Gotowanie dżemu",
+        "labelUk": "Уварювання джему"
+      },
+      "textPl": "Podgrzewaj owoce powoli, aż puszczą sok i cukier się rozpuści, a następnie gotuj bez przykrycia na małym ogniu, mieszając od czasu do czasu i zbierając pianę, aż dżem wyraźnie zgęstnieje.",
+      "textUk": "Повільно прогрівайте ягоди, доки вони не пустять сік і цукор не розчиниться, а потім уварюйте без кришки на малому вогні, час від часу помішуючи та знімаючи пінку, доки джем помітно не загусне.",
+      "cuePl": "kropla dżemu wylana na zimny talerzyk nie rozlewa się i gęstnieje",
+      "cueUk": "крапля джему на холодній тарілочці тримає форму й не розтікається"
+    },
+    {
+      "id": "s3",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 5400,
+        "labelPl": "Studzenie dżemu",
+        "labelUk": "Охолодження джему"
+      },
+      "textPl": "Przełóż gorący dżem do dwóch wyparzonych słoików, zakręć i zostaw do ostygnięcia. Trzymaj w lodówce i zjedz w ciągu 3 tygodni: z taką ilością cukru nie nadaje się na zapasy.",
+      "textUk": "Перекладіть гарячий джем у два ошпарені слоїки, закрийте й залиште охолонути. Зберігайте в холодильнику та з'їжте протягом 3 тижнів: з такою кількістю цукру він не для зимових запасів.",
+      "cuePl": "ostudzony dżem jest gęsty, błyszczący i rubinowy",
+      "cueUk": "охололий джем густий, блискучий і рубіновий"
+    }
+  ]
+}

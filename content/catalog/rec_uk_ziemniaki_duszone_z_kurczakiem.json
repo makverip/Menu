@@ -1,0 +1,212 @@
+{
+  "id": "rec_uk_ziemniaki_duszone_z_kurczakiem",
+  "schema": 2,
+  "titlePl": "Ziemniaki duszone z kurczakiem",
+  "titleUk": "Тушкована картопля з куркою",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "budget",
+    "kids",
+    "no_oven"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 52,
+  "emoji": "🍲",
+  "imageUrl": "asset:///recipes/rec_uk_ziemniaki_duszone_z_kurczakiem.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_thighs",
+      "namePl": "Udka z kurczaka",
+      "nameUk": "Курячі стегна",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chicken_thighs"
+        },
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "textPl": "Pokrój {i:chicken_thighs|kurczaka} na duże kawałki. Obierz, umyj i pokrój {i:potatoes|ziemniaki} w grubą kostkę, {i:onion|cebulę} w półplasterki, a {i:carrot|marchew} w półplasterki.",
+      "textUk": "Наріжте {i:chicken_thighs|курку} великими шматочками. Очистіть, помийте й наріжте {i:potatoes|картоплю} крупними кубиками, а {i:onion|цибулю} та {i:carrot|моркву} — півкружальцями."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} w garnku z grubym dnem i obsmaż kurczaka na średnim ogniu do lekkiego zrumienienia.",
+      "textUk": "Розігрійте {i:oil|олію} у каструлі з товстим дном і обсмажте курку на середньому вогні до легкої рум'яності.",
+      "cuePl": "skórka jest lekko złota",
+      "cueUk": "шкірка злегка золотиста"
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Dodaj cebulę i marchew do garnka i podsmażaj razem z kurczakiem, mieszając od czasu do czasu.",
+      "textUk": "Додайте цибулю й моркву в каструлю та пасеруйте разом із куркою, час від часу помішуючи.",
+      "cuePl": "cebula jest szklista i miękka",
+      "cueUk": "цибуля прозора й м'яка"
+    },
+    {
+      "id": "s4",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Duszenie",
+        "labelUk": "Тушкування"
+      },
+      "textPl": "Dołóż ziemniaki, wlej {q:400 ml} gorącej wody, dodaj {i:bay_leaf|liść laurowy}, {i:salt|sól} i {i:black_pepper|pieprz}. Przykryj i duś na małym ogniu do miękkości ziemniaków.",
+      "textUk": "Викладіть картоплю, влийте {q:400 ml} гарячої води, додайте {i:bay_leaf|лавровий лист}, {i:salt|сіль} та {i:black_pepper|перець}. Накрийте кришкою й тушкуйте на малому вогні до м'якості картоплі.",
+      "cuePl": "widelec wchodzi w ziemniaki bez oporu",
+      "cueUk": "виделка входить у картоплю без зусиль"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Na koniec dodaj przeciśnięty {i:garlic|czosnek}, przemieszaj i wyłącz ogień. Podawaj w głębokich talerzach, posypując posiekanym {i:herbs|koperkiem}.",
+      "textUk": "Наприкінці додайте видавлений {i:garlic|часник}, перемішайте й вимкніть вогонь. Подавайте в глибоких тарілках, посипавши посіченим {i:herbs|кропом}."
+    }
+  ]
+}

@@ -1,0 +1,276 @@
+{
+  "id": "rec_pl_sernik_na_zimno",
+  "schema": 2,
+  "titlePl": "Sernik na zimno",
+  "titleUk": "Чізкейк без випікання",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "make_ahead",
+    "no_oven",
+    "party"
+  ],
+  "timeMinutes": 290,
+  "activeMinutes": 40,
+  "difficulty": 2,
+  "baseServings": 10,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 76,
+  "emoji": "🍰",
+  "ingredients": [
+    {
+      "ingredientId": "butter_biscuits",
+      "namePl": "Herbatniki maślane",
+      "nameUk": "Вершкове печиво",
+      "quantity": 200,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 80,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "twarog",
+      "namePl": "Twaróg sernikowy",
+      "nameUk": "Сир кисломолочний",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "tłusty, najlepiej mielony",
+      "noteUk": "жирний, найкраще пропущений через м'ясорубку"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30%",
+      "nameUk": "Вершки 30%",
+      "quantity": 250,
+      "unitCode": "ml",
+      "section": "filling",
+      "notePl": "schłodzona",
+      "noteUk": "охолоджені"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 100,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "gelatin",
+      "namePl": "Żelatyna",
+      "nameUk": "Желатин",
+      "quantity": 15,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "około 5 łyżeczek",
+      "noteUk": "близько 5 ч. ложок"
+    },
+    {
+      "ingredientId": "berries",
+      "namePl": "Świeże owoce",
+      "nameUk": "Свіжі ягоди",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "topping",
+      "optional": true,
+      "notePl": "np. truskawki, maliny, borówki",
+      "noteUk": "наприклад полуниця, малина, лохина"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "blender",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter_biscuits"
+        }
+      ],
+      "textPl": "Pokrusz {i:butter_biscuits|herbatniki} na drobne okruchy: zmiel je blenderem albo rozbij wałkiem w woreczku.",
+      "textUk": "Подрібніть {i:butter_biscuits|печиво} на дрібну крихту: перебийте блендером або розбийте качалкою в пакеті."
+    },
+    {
+      "id": "s2",
+      "action": "prep",
+      "tools": [
+        "saucepan",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Roztop {i:butter|masło} w rondelku i wymieszaj z okruchami na wilgotny piasek.",
+      "textUk": "Розтопіть {i:butter|масло} в малій каструлі й змішайте з крихтою до стану вологого піску."
+    },
+    {
+      "id": "s3",
+      "action": "shape",
+      "tools": [
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Wciśnij masę na dno tortownicy o średnicy 24 cm wyłożonej papierem, dociśnij szklanką i wstaw do lodówki.",
+      "textUk": "Втисніть масу на дно роз'ємної форми діаметром 24 см, вистеленої папером, притисніть склянкою й поставте в холодильник."
+    },
+    {
+      "id": "s4",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "gelatin"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 600,
+        "labelPl": "Żelatyna",
+        "labelUk": "Желатин"
+      },
+      "textPl": "Namocz {i:gelatin|żelatynę} w {q:100 ml} zimnej wody.",
+      "textUk": "Замочіть {i:gelatin|желатин} у {q:100 ml} холодної води."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "twarog"
+        },
+        {
+          "key": "powdered_sugar"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Zmiksuj {i:twarog|twaróg} z {i:powdered_sugar|cukrem pudrem}, sokiem i startą skórką z {i:lemon|cytryny} na gładką masę.",
+      "textUk": "Збийте {i:twarog|сир} з {i:powdered_sugar|цукровою пудрою}, соком і цедрою {i:lemon|лимона} до гладкої маси."
+    },
+    {
+      "id": "s6",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cream_30"
+        }
+      ],
+      "textPl": "Ubij schłodzoną {i:cream_30|śmietankę} na sztywno.",
+      "textUk": "Збийте охолоджені {i:cream_30|вершки} до стійких піків."
+    },
+    {
+      "id": "s7",
+      "action": "prep",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "after": [
+        "s6"
+      ],
+      "uses": [],
+      "textPl": "Podgrzej namoczoną żelatynę na małym ogniu, mieszając, aż się rozpuści. Nie dopuść do wrzenia.",
+      "textUk": "Підігрійте замочений желатин на малому вогні, помішуючи, поки він не розчиниться. Не доводьте до кипіння.",
+      "cuePl": "płyn jest klarowny, bez grudek",
+      "cueUk": "рідина прозора, без грудочок"
+    },
+    {
+      "id": "s8",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s7"
+      ],
+      "uses": [],
+      "textPl": "Wymieszaj ciepłą żelatynę z kilkoma łyżkami masy serowej, wlej do reszty masy i dodaj bitą śmietankę. Mieszaj delikatnie do połączenia.",
+      "textUk": "Змішайте теплий желатин з кількома ложками сирної маси, влийте до решти маси й додайте збиті вершки. Перемішуйте обережно до однорідності."
+    },
+    {
+      "id": "s9",
+      "action": "pour",
+      "tools": [
+        "cake_tin"
+      ],
+      "after": [
+        "s8"
+      ],
+      "uses": [],
+      "textPl": "Wylej masę na schłodzony spód i wyrównaj wierzch.",
+      "textUk": "Викладіть масу на охолоджену основу й вирівняйте поверхню."
+    },
+    {
+      "id": "s10",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 14400,
+        "maxSec": 28800,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wstaw sernik do lodówki, aż masa się zetnie. Najlepiej zrobić to dzień wcześniej.",
+      "textUk": "Поставте чізкейк у холодильник, поки маса не застигне. Найкраще зробити це напередодні.",
+      "cuePl": "masa jest ścięta i nie chlupocze po potrząśnięciu formą",
+      "cueUk": "маса застигла й не хлюпає, якщо струсити форму"
+    },
+    {
+      "id": "s11",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "berries"
+        }
+      ],
+      "textPl": "Obwiedź nożem brzeg, zdejmij obręcz tortownicy i udekoruj sernik {i:berries|owocami}.",
+      "textUk": "Обведіть ножем край, зніміть обруч форми й прикрасьте чізкейк {i:berries|ягодами}."
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Sernik musi stężeć w lodówce co najmniej 4 godziny: zrób go dzień wcześniej.",
+      "textUk": "Чізкейк має застигати в холодильнику щонайменше 4 години: приготуйте його напередодні.",
+      "minutesBefore": 480
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_sernik_na_zimno.webp"
+}

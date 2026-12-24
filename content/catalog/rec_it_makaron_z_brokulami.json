@@ -1,0 +1,200 @@
+{
+  "id": "rec_it_makaron_z_brokulami",
+  "schema": 2,
+  "titlePl": "Makaron z brokułami",
+  "titleUk": "Паста з броколі",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "second_breakfast"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "quick",
+    "lunchbox",
+    "no_oven"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 91,
+  "emoji": "🥦",
+  "ingredients": [
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron penne",
+      "nameUk": "Паста пенне",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "broccoli",
+      "namePl": "Brokuł",
+      "nameUk": "Броколі",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "notePl": "duża główka, około 400 g",
+      "noteUk": "велика головка, близько 400 г"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "chili_pepper",
+      "namePl": "Papryczka chili",
+      "nameUk": "Перець чилі",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 40,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "parmesan",
+      "namePl": "Parmezan",
+      "nameUk": "Пармезан",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "broccoli"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "chili_pepper"
+        }
+      ],
+      "textPl": "Podziel {i:broccoli|brokuł} na małe różyczki, obierz łodygę i pokrój ją w kostkę. Obierz {i:garlic|czosnek} i pokrój w cienkie plasterki, a {i:chili_pepper|chili} drobno posiekaj.",
+      "textUk": "Розділіть {i:broccoli|броколі} на невеликі суцвіття, очистіть стебло й наріжте його кубиками. Очистіть {i:garlic|часник} і наріжте тонкими пластинками, а {i:chili_pepper|чилі} дрібно посічіть."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "after": [
+        "s1"
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 660,
+        "labelPl": "Makaron",
+        "labelUk": "Паста"
+      },
+      "cuePl": "makaron jest al dente, a brokuł miękki",
+      "cueUk": "паста al dente, а броколі м'яке",
+      "uses": [
+        {
+          "key": "pasta"
+        }
+      ],
+      "textPl": "Wrzuć {i:pasta|makaron} do {q:3 l} wrzącej osolonej wody, a gdy będzie w połowie ugotowany, dodaj brokuł. Przed odcedzeniem zachowaj szklankę wody z gotowania.",
+      "textUk": "Опустіть {i:pasta|пасту} в {q:3 l} киплячої підсоленої води, а коли вона зварилася наполовину, додайте броколі. Перед тим як зливати, залиште склянку відвару."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 90,
+        "labelPl": "Czosnek",
+        "labelUk": "Часник"
+      },
+      "cuePl": "czosnek pachnie i jest lekko złoty, ale nie brązowy",
+      "cueUk": "часник пахне й злегка золотистий, але не коричневий",
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Rozgrzej {i:oil|olej} na dużej patelni i smaż czosnek z chili na małym ogniu, aż zacznie pachnieć.",
+      "textUk": "Розігрійте {i:oil|олію} на великій сковороді й смажте часник із чилі на малому вогні, доки він не запахне."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "heat": "low",
+      "tools": [
+        "pan",
+        "sieve"
+      ],
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Razem",
+        "labelUk": "Разом"
+      },
+      "uses": [
+        {
+          "key": "parmesan"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Odcedź makaron z brokułem, przełóż na patelnię i wymieszaj z połową startego {i:parmesan|parmezanu}. Wlej część wody z gotowania, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Злийте воду з пасти й броколі, перекладіть на сковороду й перемішайте з половиною натертого {i:parmesan|пармезану}. Влийте частину відвару, приправте {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj od razu, posypany resztą parmezanu.",
+      "textUk": "Подавайте одразу, посипавши рештою пармезану."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_it_makaron_z_brokulami.webp"
+}

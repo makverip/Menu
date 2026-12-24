@@ -1,0 +1,272 @@
+{
+  "id": "rec_pl_rosol",
+  "schema": 2,
+  "titlePl": "Rosół",
+  "titleUk": "Курячий бульйон з локшиною (росул)",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot",
+    "make_ahead",
+    "freezer_friendly",
+    "kids"
+  ],
+  "timeMinutes": 150,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 98,
+  "emoji": "🍲",
+  "ingredients": [
+    {
+      "ingredientId": "whole_chicken",
+      "namePl": "Kurczak cały lub części z kością",
+      "nameUk": "Курка ціла або частини з кісткою",
+      "quantity": 1200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "parsley_root",
+      "namePl": "Korzeń pietruszki",
+      "nameUk": "Корінь петрушки",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "celeriac",
+      "namePl": "Seler korzeniowy",
+      "nameUk": "Селера (корінь)",
+      "quantity": 0.25,
+      "unitCode": "pcs",
+      "notePl": "ok. 150 g",
+      "noteUk": "близько 150 г"
+    },
+    {
+      "ingredientId": "leek_vegetable",
+      "namePl": "Por",
+      "nameUk": "Порей",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець (горошком)",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 12,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "egg_noodles",
+      "namePl": "Makaron nitki",
+      "nameUk": "Яєчна локшина",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Зелена петрушка",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "whole_chicken"
+        }
+      ],
+      "textPl": "Opłucz {i:whole_chicken|kurczaka}, włóż do dużego garnka i zalej {q:3000 ml} zimnej wody.",
+      "textUk": "Ополосніть {i:whole_chicken|курку}, покладіть у велику каструлю й залийте {q:3000 ml} холодної води."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "textPl": "Doprowadź do wrzenia na dużym ogniu i zbierz łyżką szumowiny, które pojawią się na wierzchu.",
+      "textUk": "Доведіть до кипіння на сильному вогні й зніміть ложкою піну, що з'явиться на поверхні.",
+      "cuePl": "na powierzchni nie ma już szarej piany",
+      "cueUk": "на поверхні більше немає сірої піни"
+    },
+    {
+      "id": "s3",
+      "action": "roast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Przekrój {i:onion|cebulę} na pół i opiekaj przekrojem do dołu na suchej patelni, aż mocno się przyrumieni.",
+      "textUk": "Розріжте {i:onion|цибулю} навпіл і підсмажуйте зрізом донизу на сухій сковороді, доки добре не підрум'яниться.",
+      "cuePl": "przekrój jest ciemnobrązowy",
+      "cueUk": "зріз темно-коричневий"
+    },
+    {
+      "id": "s4",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "parsley_root"
+        },
+        {
+          "key": "celeriac"
+        },
+        {
+          "key": "leek_vegetable"
+        }
+      ],
+      "textPl": "Obierz {i:carrot|marchew}, {i:parsley_root|korzeń pietruszki} i {i:celeriac|seler}, dokładnie umyj {i:leek_vegetable|pora}. Pokrój warzywa na grube kawałki.",
+      "textUk": "Очистіть {i:carrot|моркву}, {i:parsley_root|корінь петрушки} та {i:celeriac|селеру}, ретельно промийте {i:leek_vegetable|порей}. Наріжте овочі великими шматками."
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "after": [
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 5400,
+        "maxSec": 7200,
+        "labelPl": "Rosół",
+        "labelUk": "Бульйон"
+      },
+      "textPl": "Włóż do garnka warzywa i opaloną cebulę, dodaj {i:allspice|ziele angielskie}, {i:bay_leaf|liście laurowe} i {i:salt|sól}. Gotuj na małym ogniu pod uchyloną pokrywką.",
+      "textUk": "Додайте в каструлю овочі та підсмажену цибулю, всипте {i:allspice|духмяний перець}, {i:bay_leaf|лавровий лист} і {i:salt|сіль}. Варіть на малому вогні під напіввідкритою кришкою.",
+      "cuePl": "mięso łatwo odchodzi od kości, a rosół jest klarowny",
+      "cueUk": "м'ясо легко відстає від кістки, а бульйон прозорий"
+    },
+    {
+      "id": "s6",
+      "action": "drain",
+      "tools": [
+        "sieve",
+        "pot"
+      ],
+      "after": [
+        "s5"
+      ],
+      "uses": [],
+      "textPl": "Wyjmij kurczaka i warzywa z garnka, a rosół przecedź przez sito. Mięso zdejmij z kości i podziel na kawałki.",
+      "textUk": "Вийміть курку й овочі з каструлі, а бульйон процідіть крізь сито. Зніміть м'ясо з кісток і розділіть на шматочки."
+    },
+    {
+      "id": "s7",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot",
+        "pot"
+      ],
+      "after": [
+        "s5"
+      ],
+      "uses": [
+        {
+          "key": "egg_noodles"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Makaron",
+        "labelUk": "Локшина"
+      },
+      "textPl": "W osobnym garnku ugotuj {i:egg_noodles|makaron} według instrukcji na opakowaniu i odcedź.",
+      "textUk": "В окремій каструлі зваріть {i:egg_noodles|локшину} за інструкцією на упаковці й злийте воду."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Do talerzy nałóż makaron, marchewkę i kawałki mięsa, zalej gorącym rosołem i posyp posiekaną {i:herbs|natką pietruszki}.",
+      "textUk": "У тарілки покладіть локшину, моркву й шматочки м'яса, залийте гарячим бульйоном і посипте посіченою {i:herbs|петрушкою}."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_rosol.webp"
+}

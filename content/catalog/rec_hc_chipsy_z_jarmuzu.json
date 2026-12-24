@@ -1,0 +1,107 @@
+{
+  "id": "rec_hc_chipsy_z_jarmuzu",
+  "schema": 2,
+  "titlePl": "Chipsy z jarmużu",
+  "titleUk": "Чипси з капусти кале",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "few_ingredients"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 35,
+  "emoji": "🥬",
+  "imageUrl": "asset:///recipes/rec_hc_chipsy_z_jarmuzu.webp",
+  "ingredients": [
+    {
+      "ingredientId": "kale",
+      "namePl": "Jarmuż",
+      "nameUk": "Капуста кейл",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "paprika_smoked",
+      "namePl": "Papryka wędzona",
+      "nameUk": "Копчена паприка",
+      "quantity": 2,
+      "unitCode": "g",
+      "optional": true,
+      "scaling": "fixed"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "bowl",
+        "baking_tray",
+        "oven"
+      ],
+      "uses": [
+        {
+          "key": "kale"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "paprika_smoked"
+        }
+      ],
+      "textPl": "Włącz piekarnik. Umyj {i:kale|jarmuż}, bardzo dobrze osusz, oderwij liście od twardych łodyg i porwij na kawałki. Wetrzyj w nie {i:oil|olej}, {i:salt|sól} i {i:paprika_smoked|paprykę}.",
+      "textUk": "Увімкніть духовку. Помийте {i:kale|кейл}, дуже добре обсушіть, відірвіть листя від жорстких стебел і порвіть на шматки. Втріть у них {i:oil|олію}, {i:salt|сіль} та {i:paprika_smoked|паприку}."
+    },
+    {
+      "id": "s2",
+      "action": "bake",
+      "oven": {
+        "celsius": 130,
+        "mode": "fan",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Chipsy",
+        "labelUk": "Чипси"
+      },
+      "textPl": "Rozłóż w jednej warstwie, piecz, w połowie czasu przemieszaj i pilnuj, żeby nie zbrązowiały. Zjedz tego samego dnia.",
+      "textUk": "Розкладіть в один шар, запікайте, посередині перемішайте й стежте, щоб не почорніли. З'їжте того ж дня.",
+      "cuePl": "liście szeleszczą i się kruszą",
+      "cueUk": "листя шелестить і кришиться"
+    }
+  ]
+}

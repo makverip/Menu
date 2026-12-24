@@ -1,0 +1,119 @@
+{
+  "schema": 2,
+  "id": "rec_pl_kanapka_z_serem",
+  "titlePl": "Kanapka z serem",
+  "titleUk": "Бутерброд із сиром",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "second_breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_cook",
+    "quick",
+    "few_ingredients",
+    "lunchbox",
+    "kids",
+    "budget"
+  ],
+  "timeMinutes": 5,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 73,
+  "emoji": "🧀",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty w plastrach",
+      "nameUk": "Твердий сир скибками",
+      "quantity": 80,
+      "unitCode": "g",
+      "notePl": "4 plastry",
+      "noteUk": "4 скибки"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórek świeży",
+      "nameUk": "Свіжий огірок",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidor",
+      "nameUk": "Помідор",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "cucumber",
+          "part": 0.5
+        },
+        {
+          "key": "tomatoes",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Umyj {i:cucumber|ogórek} i {i:tomatoes|pomidor}, a potem pokrój w cienkie plasterki.",
+      "textUk": "Помийте {i:cucumber|огірок} і {i:tomatoes|помідор}, а потім наріжте тонкими кружальцями."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "hard_cheese"
+        },
+        {
+          "key": "cucumber",
+          "part": 0.5
+        },
+        {
+          "key": "tomatoes",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Posmaruj kromki {i:bread|chleba} {i:butter|masłem}, połóż {i:hard_cheese|ser} i warzywa.",
+      "textUk": "Змастіть скибки {i:bread|хліба} {i:butter|маслом}, покладіть {i:hard_cheese|сир} та овочі."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_kanapka_z_serem.webp"
+}

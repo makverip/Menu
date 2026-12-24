@@ -1,0 +1,237 @@
+{
+  "id": "rec_uk_zebra",
+  "schema": 2,
+  "titlePl": "Ciasto Zebra",
+  "titleUk": "Пиріг «Зебра»",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "oven",
+    "kids"
+  ],
+  "timeMinutes": 75,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 8,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 71,
+  "emoji": "🦓",
+  "imageUrl": "asset:///recipes/rec_uk_zebra.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 200,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "section": "dough",
+      "optional": true
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана",
+      "quantity": 200,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło roztopione",
+      "nameUk": "Розтоплене вершкове масло",
+      "quantity": 100,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно пшеничне",
+      "quantity": 280,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач тіста",
+      "quantity": 10,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "fixed",
+      "notePl": "szczypta",
+      "noteUk": "дрібка"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао-порошок",
+      "quantity": 25,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Ubij {i:eggs|jajka} z {i:sugar|cukrem}, {i:vanilla_sugar|cukrem wanilinowym} i szczyptą {i:salt|soli} na jasną, puszystą masę.",
+      "textUk": "Збийте {i:eggs|яйця} з {i:sugar|цукром}, {i:vanilla_sugar|ванільним цукром} і дрібкою {i:salt|солі} до світлої пишної маси.",
+      "cuePl": "masa jest jasna i puszysta",
+      "cueUk": "маса світла й пишна"
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Dodaj {i:sour_cream|śmietanę} i ostudzone, roztopione {i:butter|masło}, a następnie wymieszaj do połączenia.",
+      "textUk": "Додайте {i:sour_cream|сметану} й охолоджене розтоплене {i:butter|масло}, після чого перемішайте до однорідності."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "flour",
+          "part": 0.9
+        },
+        {
+          "key": "baking_powder"
+        }
+      ],
+      "textPl": "Wsyp większą część {i:flour|mąki} oraz {i:baking_powder|proszek do pieczenia} i wymieszaj gładkie ciasto o konsystencji gęstej śmietany.",
+      "textUk": "Всипте більшу частину {i:flour|борошна} і {i:baking_powder|розпушувач}, та розмішайте гладке тісто консистенції густої сметани."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cocoa"
+        },
+        {
+          "key": "flour",
+          "part": 0.1
+        }
+      ],
+      "textPl": "Podziel ciasto na dwie równe części. Do jednej wmieszaj {i:cocoa|kakao}, a do drugiej resztę {i:flour|mąki}, aby obie miały taką samą gęstość.",
+      "textUk": "Розділіть тісто на дві рівні частини. В одну вмішайте {i:cocoa|какао}, а в другу решту {i:flour|борошна}, щоб обидві мали однакову густоту."
+    },
+    {
+      "id": "s5",
+      "action": "assemble",
+      "tools": [
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Wyłóż dno tortownicy papierem do pieczenia. Na sam środek wlewaj na zmianę po dwie łyżki jasnego i ciemnego ciasta, aż zużyjesz obie masy.",
+      "textUk": "Вистеліть дно форми пергаментом. У самий центр вливайте по черзі по дві ложки світлого й темного тіста, доки не закінчаться обидві маси."
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 2700,
+        "labelPl": "Pieczenie ciasta",
+        "labelUk": "Випікання пирога"
+      },
+      "textPl": "Piecz ciasto w nagrzanym piekarniku, aż wierzch się zarumieni, a wbita wykałaczka wyjdzie sucha.",
+      "textUk": "Випікайте пиріг у розігрітій духовці, доки верх не підрум'яниться, а суха зубочистка вийде чистою.",
+      "cuePl": "wykałaczka jest sucha",
+      "cueUk": "суха зубочистка"
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Ostudź ciasto w formie, a następnie pokrój na porcje, aby było widać charakterystyczne paski.",
+      "textUk": "Остудіть пиріг у формі, а потім наріжте на порції, щоб було видно характерні смужки."
+    }
+  ]
+}

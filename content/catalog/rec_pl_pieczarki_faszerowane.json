@@ -1,0 +1,242 @@
+{
+  "schema": 2,
+  "imageUrl": "asset:///recipes/rec_pl_pieczarki_faszerowane.webp",
+  "id": "rec_pl_pieczarki_faszerowane",
+  "titlePl": "Pieczarki faszerowane",
+  "titleUk": "Фаршировані печериці",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "party",
+    "air_fryer"
+  ],
+  "timeMinutes": 55,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "yieldMode": "pieces",
+  "yieldCount": 12,
+  "popularity": 76,
+  "emoji": "🍄",
+  "ingredients": [
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki duże",
+      "nameUk": "Великі печериці",
+      "quantity": 600,
+      "unitCode": "g",
+      "notePl": "około 12 sztuk",
+      "noteUk": "близько 12 штук"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cream_cheese",
+      "namePl": "Serek śmietankowy",
+      "nameUk": "Вершковий крем-сир",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 20,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 столові ложки"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Твердий сир",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "mushrooms",
+          "part": 0.8
+        }
+      ],
+      "textPl": "Przetrzyj {i:mushrooms|pieczarki} wilgotną ściereczką i wykręć nóżki. Kapelusze ułóż otworem do góry na blasze.",
+      "textUk": "Протріть {i:mushrooms|печериці} вологою серветкою та відкрутіть ніжки. Шапочки викладіть отвором угору на деко."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "mushrooms",
+          "part": 0.2
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Drobno posiekaj nóżki {i:mushrooms|pieczarek}, {i:onion|cebulę} i {i:garlic|czosnek}.",
+      "textUk": "Дрібно посічіть ніжки {i:mushrooms|печериць}, {i:onion|цибулю} та {i:garlic|часник}."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "heat": "medium",
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Farsz",
+        "labelUk": "Начинка"
+      },
+      "cuePl": "masa jest sucha i zaczyna się rumienić",
+      "cueUk": "маса суха й починає рум'яніти",
+      "textPl": "Podsmaż posiekane składniki na {i:butter|maśle}, aż odparuje woda z pieczarek, a cebula zmięknie. Dopraw {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Обсмажте посічене на {i:butter|маслі}, доки википить вода з печериць, а цибуля стане м'якою. Приправте {i:salt|сіллю} і {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cream_cheese"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "textPl": "Przełóż masę do miski, lekko przestudź i wymieszaj z {i:cream_cheese|serkiem śmietankowym}, posiekaną {i:herbs|natką pietruszki} i {i:breadcrumbs|bułką tartą}.",
+      "textUk": "Перекладіть масу в миску, трохи охолодіть і змішайте з {i:cream_cheese|вершковим крем-сиром}, посіченою {i:herbs|петрушкою} та {i:breadcrumbs|панірувальними сухарями}."
+    },
+    {
+      "id": "s5",
+      "action": "assemble",
+      "tools": [
+        "baking_tray",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "textPl": "Napełnij kapelusze farszem i posyp je startym {i:hard_cheese|żółtym serem}.",
+      "textUk": "Наповніть шапочки начинкою та посипте натертим {i:hard_cheese|твердим сиром}."
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "oven": {
+        "celsius": 190,
+        "mode": "fan",
+        "preheat": true
+      },
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Pieczarki",
+        "labelUk": "Печериці"
+      },
+      "cuePl": "ser jest złocisty, a kapelusze miękkie",
+      "cueUk": "сир золотистий, а шапочки м'які",
+      "textPl": "Piecz pieczarki w nagrzanym piekarniku.",
+      "textUk": "Запікайте печериці в розігрітій духовці."
+    },
+    {
+      "id": "s7",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Odstaw pieczarki na chwilę, żeby farsz przestygł przed podaniem.",
+      "textUk": "Залиште печериці ненадовго, щоб начинка трохи охолола перед подачею."
+    }
+  ]
+}

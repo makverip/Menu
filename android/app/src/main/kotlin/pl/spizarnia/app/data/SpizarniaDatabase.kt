@@ -2,18 +2,26 @@ package pl.spizarnia.app.data
 
 import android.content.ContentValues
 import android.content.Context
+import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
 import android.database.sqlite.SQLiteOpenHelper
-import kotlinx.serialization.builtins.ListSerializer
-import kotlinx.serialization.builtins.serializer
+import androidx.core.database.getStringOrNull
 import kotlinx.serialization.json.Json
+import pl.spizarnia.app.domain.CookingSessionState
+import pl.spizarnia.app.domain.CookingTimers
+import pl.spizarnia.app.domain.LeafletBoxParser
+import pl.spizarnia.app.domain.LeafletBoxReading
 import pl.spizarnia.app.domain.LearnedReceiptMapping
 import pl.spizarnia.app.model.*
 
 class SpizarniaDatabase(context: Context) :
   SQLiteOpenHelper(context.applicationContext, DB_NAME, null, DB_VERSION) {
 
+  private val appContext: Context = context.applicationContext
   private val json = Json { ignoreUnknownKeys = true }
+
+  /** The bundled built-in recipes (assets/recipes/catalog.json), read once per process. */
+  private val builtins: BuiltinRecipes get() = BuiltinRecipeCatalog.load(appContext)
 
   override fun onConfigure(db: SQLiteDatabase) {
     super.onConfigure(db)
@@ -42,11 +50,15 @@ class SpizarniaDatabase(context: Context) :
         unit_code TEXT NOT NULL,
         aisle_id TEXT NOT NULL,
         updated_at INTEGER NOT NULL,
-        image_url TEXT NOT NULL DEFAULT ''
+        image_url TEXT NOT NULL DEFAULT '',
+        stocked_at INTEGER NOT NULL DEFAULT 0,
+        remind_after INTEGER NOT NULL DEFAULT 0,
+        snooze_count INTEGER NOT NULL DEFAULT 0
       )
       """.trimIndent()
     )
     db.execSQL("CREATE INDEX idx_pantry_ingredient ON pantry_items(ingredient_id)")
+    createUsageTable(db)
 
     db.execSQL(
       """
@@ -63,7 +75,10 @@ class SpizarniaDatabase(context: Context) :
         is_custom INTEGER NOT NULL DEFAULT 0,
         is_favorite INTEGER NOT NULL DEFAULT 0,
         image_url TEXT NOT NULL DEFAULT '',
-        cuisine_id TEXT NOT NULL DEFAULT 'home_classic'
+        cuisine_id TEXT NOT NULL DEFAULT 'home_classic',
+        shared_with_family INTEGER NOT NULL DEFAULT 0,
+        course_id TEXT NOT NULL DEFAULT '',
+        detail_json TEXT NOT NULL DEFAULT ''
       )
       """.trimIndent()
     )
@@ -77,11 +92,18 @@ class SpizarniaDatabase(context: Context) :
         name_pl TEXT NOT NULL,
         name_uk TEXT NOT NULL,
         quantity REAL NOT NULL,
-        unit_code TEXT NOT NULL
+        unit_code TEXT NOT NULL,
+        ing_key TEXT NOT NULL DEFAULT '',
+        section TEXT NOT NULL DEFAULT '',
+        optional INTEGER NOT NULL DEFAULT 0,
+        scaling TEXT NOT NULL DEFAULT 'linear',
+        note_pl TEXT NOT NULL DEFAULT '',
+        note_uk TEXT NOT NULL DEFAULT ''
       )
       """.trimIndent()
     )
     db.execSQL("CREATE INDEX idx_rec_ing_recipe ON recipe_ingredients(recipe_id)")
+    createCookingSessionTable(db)
 
     db.execSQL(
       """
@@ -105,12 +127,16 @@ class SpizarniaDatabase(context: Context) :
         promo_badge_pl TEXT NOT NULL DEFAULT '',
         promo_badge_uk TEXT NOT NULL DEFAULT '',
         loyalty_card TEXT NOT NULL DEFAULT '',
-        limit_label TEXT NOT NULL DEFAULT ''
+        limit_label TEXT NOT NULL DEFAULT '',
+        box_key TEXT NOT NULL DEFAULT '',
+        leaflet_place TEXT NOT NULL DEFAULT '',
+        leaflet_page_url TEXT NOT NULL DEFAULT ''
       )
       """.trimIndent()
     )
     db.execSQL("CREATE INDEX idx_promos_store ON store_promos(store_id)")
     db.execSQL("CREATE INDEX idx_promos_ingredient ON store_promos(ingredient_id)")
+    createLeafletReadingsTable(db)
 
     db.execSQL(
       """
@@ -236,17 +262,11 @@ class SpizarniaDatabase(context: Context) :
       runCatching { db.execSQL("ALTER TABLE cook_history ADD COLUMN image_url TEXT NOT NULL DEFAULT ''") }
       putSettingInternal(db, KEY_ONBOARDING_DONE, "true")
     }
+    // Built-in recipe content (and cook_history photos) is no longer re-seeded per schema version:
+    // [onOpen] re-seeds it whenever the bundled catalog's hash changes, which covers every upgrade.
     if (oldVersion < 3) {
+      // No rows are written here: the columns of later versions do not exist yet.
       createScannerTables(db)
-      // Refresh all built-in recipes & cook_history with verified dish photos
-      for (recipe in SeedCatalog.defaultRecipes) {
-        insertRecipePreservingFavorite(db, recipe)
-        val histCv = ContentValues().apply { put("image_url", recipe.imageUrl) }
-        db.update("cook_history", histCv, "recipe_id = ?", arrayOf(recipe.id))
-      }
-      for (promo in SeedCatalog.defaultPromos) {
-        insertPromoInternal(db, promo)
-      }
     }
     if (oldVersion < 4) {
       createScannerTables(db)
@@ -257,27 +277,66 @@ class SpizarniaDatabase(context: Context) :
       }
       // Remove incomplete legacy MealDB entries so only full bilingual curated recipes remain
       db.delete("recipes", "id LIKE 'mealdb_%' AND is_custom = 0", null)
-      for (recipe in SeedCatalog.defaultRecipes) {
-        insertRecipePreservingFavorite(db, recipe)
-        val histCv = ContentValues().apply { put("image_url", recipe.imageUrl) }
-        db.update("cook_history", histCv, "recipe_id = ?", arrayOf(recipe.id))
-      }
     }
-    if (oldVersion < 6) {
-      // Recipes added to even out the cuisines; other built-in rows are left as they are.
-      for (recipe in WorldRecipesExtra.recipes) {
-        insertRecipePreservingFavorite(db, recipe)
-      }
-    }
+    // Version 6 only added built-in recipes; the catalog re-seed in onOpen now does that.
     if (oldVersion < 7) {
       createCatalogTables(db)
       for (sql in V7_COLUMNS) {
         runCatching { db.execSQL(sql) }
       }
     }
-    // Built-in recipes may have been re-seeded above: re-apply the signed content pack on next sync.
+    if (oldVersion < 8) {
+      // Existing custom recipes stay on this phone until their owner shares them with the family.
+      runCatching { db.execSQL("ALTER TABLE recipes ADD COLUMN shared_with_family INTEGER NOT NULL DEFAULT 0") }
+    }
+    if (oldVersion < 9) {
+      // Recipe v2: course, structured steps and the other new fields; cooking-mode session.
+      for (sql in V9_COLUMNS) {
+        runCatching { db.execSQL(sql) }
+      }
+      createCookingSessionTable(db)
+    }
+    if (oldVersion < 10) {
+      // Which promotions are printed in one leaflet box.
+      runCatching { db.execSQL("ALTER TABLE store_promos ADD COLUMN box_key TEXT NOT NULL DEFAULT ''") }
+    }
+    if (oldVersion < 11) {
+      // Where each offer is printed, and what the phone read in its box.
+      runCatching { db.execSQL("ALTER TABLE store_promos ADD COLUMN leaflet_place TEXT NOT NULL DEFAULT ''") }
+      runCatching { db.execSQL("ALTER TABLE store_promos ADD COLUMN leaflet_page_url TEXT NOT NULL DEFAULT ''") }
+      createLeafletReadingsTable(db)
+    }
+    if (oldVersion < 12) {
+      // Pantry "how long has it been lying here" clock; known items start counting from their last edit.
+      for (sql in V12_COLUMNS) {
+        runCatching { db.execSQL(sql) }
+      }
+      runCatching { db.execSQL("UPDATE pantry_items SET stocked_at = updated_at WHERE stocked_at = 0") }
+      createUsageTable(db)
+    }
+    // The schema changed: re-apply the signed content pack on next sync.
     putSettingInternal(db, KEY_CONTENT_PACK_VERSION, "0")
     putSettingInternal(db, KEY_CONTENT_PACK_CHECKED_AT, "0")
+  }
+
+  /**
+   * The cooking mode's single active session (recipe v2). One row at most (id = 1); [timers_json]
+   * holds the running timers (CookingTimers.encode). Read and written by the cooking mode.
+   */
+  private fun createCookingSessionTable(db: SQLiteDatabase) {
+    db.execSQL(
+      """
+      CREATE TABLE IF NOT EXISTS cooking_session (
+        id INTEGER PRIMARY KEY CHECK (id = 1),
+        recipe_id TEXT NOT NULL,
+        servings INTEGER NOT NULL,
+        step_index INTEGER NOT NULL DEFAULT 0,
+        started_at INTEGER NOT NULL,
+        timers_json TEXT NOT NULL DEFAULT '[]',
+        updated_at INTEGER NOT NULL
+      )
+      """.trimIndent()
+    )
   }
 
   private fun seedInitialData(db: SQLiteDatabase) {
@@ -288,11 +347,58 @@ class SpizarniaDatabase(context: Context) :
     // No family code until the user creates or joins a family (codes are server-issued).
     putSettingInternal(db, KEY_FAMILY_CODE, "")
 
-    for (recipe in SeedCatalog.defaultRecipes) {
+    val catalog = builtins
+    for (recipe in catalog.recipes) {
       insertRecipeInternal(db, recipe)
     }
-    for (promo in SeedCatalog.defaultPromos) {
-      insertPromoInternal(db, promo)
+    putSettingInternal(db, KEY_BUILTIN_CATALOG_HASH, catalog.contentHash)
+    // No promos until the first sync: SeedCatalog.defaultPromos are samples with made-up prices, and
+    // on a first launch without internet they stayed on screen as if they were this week's leaflet.
+  }
+
+  /**
+   * Runs after onCreate/onUpgrade on every open. The first open happens off the main thread
+   * (KitchenViewModel loads its state on Dispatchers.IO), so the re-seed below never blocks the UI.
+   */
+  override fun onOpen(db: SQLiteDatabase) {
+    super.onOpen(db)
+    if (!db.isReadOnly) reseedBuiltinRecipesIfChanged(db)
+  }
+
+  /**
+   * Upserts every built-in recipe when the bundled catalog differs from the one seeded last
+   * (a new app version, or an install that predates the catalog hash), keeping favourites, then
+   * makes the signed content pack apply again on the next sync, since it may override built-ins.
+   *
+   * Recipes missing from the catalog are deliberately NOT deleted here: content-pack recipes are
+   * stored as non-custom rows exactly like built-ins, and deleting them would lose favourites.
+   */
+  private fun reseedBuiltinRecipesIfChanged(db: SQLiteDatabase) {
+    val catalog = builtins
+    val stored = runCatching {
+      db.rawQuery("SELECT value FROM app_settings WHERE key = ?", arrayOf(KEY_BUILTIN_CATALOG_HASH)).use { c ->
+        if (c.moveToFirst()) c.getString(0) else ""
+      }
+    }.getOrDefault("")
+    if (!BuiltinRecipeCatalog.needsReseed(stored, catalog)) return
+    db.beginTransaction()
+    try {
+      val customIds = HashSet<String>()
+      db.rawQuery("SELECT id FROM recipes WHERE is_custom = 1", null).use { c ->
+        while (c.moveToNext()) customIds.add(c.getString(0))
+      }
+      for (recipe in catalog.recipes) {
+        if (recipe.id in customIds) continue // never overwrite a recipe the user made
+        insertRecipePreservingFavorite(db, recipe)
+        val histCv = ContentValues().apply { put("image_url", recipe.imageUrl) }
+        db.update("cook_history", histCv, "recipe_id = ?", arrayOf(recipe.id))
+      }
+      putSettingInternal(db, KEY_BUILTIN_CATALOG_HASH, catalog.contentHash)
+      putSettingInternal(db, KEY_CONTENT_PACK_VERSION, "0")
+      putSettingInternal(db, KEY_CONTENT_PACK_CHECKED_AT, "0")
+      db.setTransactionSuccessful()
+    } finally {
+      db.endTransaction()
     }
   }
 
@@ -320,26 +426,90 @@ class SpizarniaDatabase(context: Context) :
   fun loadPantry(): List<PantryItem> {
     val list = ArrayList<PantryItem>()
     readableDatabase.rawQuery(
-      "SELECT id, ingredient_id, name_pl, name_uk, quantity, unit_code, aisle_id, updated_at, image_url FROM pantry_items ORDER BY name_pl COLLATE NOCASE ASC",
+      """
+      SELECT id, ingredient_id, name_pl, name_uk, quantity, unit_code, aisle_id, updated_at, image_url,
+             stocked_at, remind_after, snooze_count
+      FROM pantry_items ORDER BY name_pl COLLATE NOCASE ASC
+      """.trimIndent(),
       null
     ).use { c ->
       while (c.moveToNext()) {
         list.add(
           PantryItem(
             id = c.getString(0),
-            ingredientId = c.getString(1),
+            ingredientId = c.getStringOrNull(1),
             namePl = c.getString(2),
             nameUk = c.getString(3),
             quantity = c.getDouble(4),
             unitCode = c.getString(5),
             aisleId = c.getString(6),
             updatedAt = c.getLong(7),
-            imageUrl = c.getString(8).orEmpty()
+            imageUrl = c.getString(8).orEmpty(),
+            stockedAt = c.getLong(9),
+            remindAfter = c.getLong(10),
+            snoozeCount = c.getInt(11)
           )
         )
       }
     }
     return list
+  }
+
+  private fun createUsageTable(db: SQLiteDatabase) {
+    db.execSQL(
+      """
+      CREATE TABLE IF NOT EXISTS pantry_usage (
+        id TEXT PRIMARY KEY NOT NULL,
+        ingredient_id TEXT NOT NULL,
+        use_days REAL NOT NULL,
+        at INTEGER NOT NULL
+      )
+      """.trimIndent()
+    )
+  }
+
+  /** What this household learned about how fast it uses products up (see UsageStats). */
+  fun loadUsage(): List<UsageObservation> {
+    val list = ArrayList<UsageObservation>()
+    readableDatabase.rawQuery("SELECT id, ingredient_id, use_days, at FROM pantry_usage ORDER BY at ASC", null).use { c ->
+      while (c.moveToNext()) {
+        list.add(UsageObservation(c.getString(0), c.getString(1), c.getDouble(2), c.getLong(3)))
+      }
+    }
+    return list
+  }
+
+  fun replaceUsage(items: List<UsageObservation>) {
+    val db = writableDatabase
+    db.beginTransaction()
+    try {
+      db.delete("pantry_usage", null, null)
+      for (o in items) {
+        val cv = ContentValues().apply {
+          put("id", o.id)
+          put("ingredient_id", o.ingredientId)
+          put("use_days", o.useDays)
+          put("at", o.at)
+        }
+        db.insertWithOnConflict("pantry_usage", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+      }
+      db.setTransactionSuccessful()
+    } finally {
+      db.endTransaction()
+    }
+  }
+
+  /** Runs [block] in one transaction; the replace/save calls inside join it, so all land or none. */
+  fun <T> inTransaction(block: () -> T): T {
+    val db = writableDatabase
+    db.beginTransaction()
+    try {
+      val result = block()
+      db.setTransactionSuccessful()
+      return result
+    } finally {
+      db.endTransaction()
+    }
   }
 
   fun replacePantry(items: List<PantryItem>) {
@@ -358,6 +528,9 @@ class SpizarniaDatabase(context: Context) :
           put("aisle_id", item.aisleId)
           put("updated_at", item.updatedAt)
           put("image_url", item.imageUrl)
+          put("stocked_at", item.stockedAt)
+          put("remind_after", item.remindAfter)
+          put("snooze_count", item.snoozeCount)
         }
         db.insert("pantry_items", null, cv)
       }
@@ -382,18 +555,18 @@ class SpizarniaDatabase(context: Context) :
         list.add(
           ShoppingItem(
             id = c.getString(0),
-            ingredientId = c.getString(1),
+            ingredientId = c.getStringOrNull(1),
             namePl = c.getString(2),
             nameUk = c.getString(3),
             neededQty = c.getDouble(4),
             unitCode = c.getString(5),
             aisleId = c.getString(6),
-            attachedPromoId = c.getString(7),
+            attachedPromoId = c.getStringOrNull(7),
             buyPackQty = c.getDouble(8),
             buyPackUnitCode = c.getString(9),
             isChecked = c.getInt(10) != 0,
             updatedAt = c.getLong(11),
-            assignedStoreId = c.getString(12),
+            assignedStoreId = c.getStringOrNull(12),
             isStoreLocked = c.getInt(13) != 0,
             imageUrl = c.getString(14).orEmpty()
           )
@@ -439,90 +612,62 @@ class SpizarniaDatabase(context: Context) :
     val ingredientsByRecipe = HashMap<String, MutableList<RecipeIngredient>>()
 
     db.rawQuery(
-      "SELECT recipe_id, ingredient_id, name_pl, name_uk, quantity, unit_code FROM recipe_ingredients ORDER BY id ASC",
+      "SELECT ${RecipeRows.INGREDIENT_SELECT.joinToString()} FROM recipe_ingredients ORDER BY id ASC",
       null
     ).use { c ->
       while (c.moveToNext()) {
-        val recId = c.getString(0)
-        val ing = RecipeIngredient(
-          ingredientId = c.getString(1),
-          namePl = c.getString(2),
-          nameUk = c.getString(3),
-          quantity = c.getDouble(4),
-          unitCode = c.getString(5)
-        )
-        ingredientsByRecipe.getOrPut(recId) { ArrayList() }.add(ing)
+        val row = c.rowMap()
+        val recId = row["recipe_id"] as? String ?: continue
+        ingredientsByRecipe.getOrPut(recId) { ArrayList() }.add(RecipeRows.ingredientFromRow(row))
       }
     }
 
     val list = ArrayList<Recipe>()
     db.rawQuery(
-      """
-      SELECT id, title_pl, title_uk, category_id, time_minutes, base_servings,
-             emoji, steps_pl_json, steps_uk_json, is_custom, is_favorite, image_url, cuisine_id
-      FROM recipes
-      ORDER BY is_custom DESC, title_pl COLLATE NOCASE ASC
-      """.trimIndent(),
+      "SELECT ${RecipeRows.RECIPE_SELECT.joinToString()} FROM recipes ORDER BY is_custom DESC, title_pl COLLATE NOCASE ASC",
       null
     ).use { c ->
-      val strListSer = ListSerializer(String.serializer())
       while (c.moveToNext()) {
-        val id = c.getString(0)
-        val stepsPl = runCatching { json.decodeFromString(strListSer, c.getString(7)) }.getOrDefault(emptyList())
-        val stepsUk = runCatching { json.decodeFromString(strListSer, c.getString(8)) }.getOrDefault(emptyList())
-        list.add(
-          Recipe(
-            id = id,
-            titlePl = c.getString(1),
-            titleUk = c.getString(2),
-            categoryId = c.getString(3),
-            timeMinutes = c.getInt(4),
-            baseServings = c.getInt(5),
-            emoji = c.getString(6),
-            ingredients = ingredientsByRecipe[id] ?: emptyList(),
-            stepsPl = stepsPl,
-            stepsUk = stepsUk,
-            isCustom = c.getInt(9) != 0,
-            isFavorite = c.getInt(10) != 0,
-            imageUrl = c.getString(11).orEmpty(),
-            cuisineId = c.getString(12).orEmpty().ifBlank { RecipeCuisine.HOME_CLASSIC.id }
-          )
-        )
+        val row = c.rowMap()
+        val id = row["id"] as? String ?: continue
+        list.add(RecipeRows.recipeFromRow(row, ingredientsByRecipe[id] ?: emptyList()))
       }
     }
     return list
   }
 
-  private fun insertRecipeInternal(db: SQLiteDatabase, recipe: Recipe) {
-    val strListSer = ListSerializer(String.serializer())
-    val cv = ContentValues().apply {
-      put("id", recipe.id)
-      put("title_pl", recipe.titlePl)
-      put("title_uk", recipe.titleUk)
-      put("category_id", recipe.categoryId)
-      put("time_minutes", recipe.timeMinutes)
-      put("base_servings", recipe.baseServings)
-      put("emoji", recipe.emoji)
-      put("steps_pl_json", json.encodeToString(strListSer, recipe.stepsPl))
-      put("steps_uk_json", json.encodeToString(strListSer, recipe.stepsUk))
-      put("is_custom", if (recipe.isCustom) 1 else 0)
-      put("is_favorite", if (recipe.isFavorite) 1 else 0)
-      put("image_url", recipe.imageUrl)
-      put("cuisine_id", recipe.cuisineId)
-    }
-    db.insertWithOnConflict("recipes", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
-    db.delete("recipe_ingredients", "recipe_id = ?", arrayOf(recipe.id))
-
-    for (ing in recipe.ingredients) {
-      val ingCv = ContentValues().apply {
-        put("recipe_id", recipe.id)
-        put("ingredient_id", ing.ingredientId)
-        put("name_pl", ing.namePl)
-        put("name_uk", ing.nameUk)
-        put("quantity", ing.quantity)
-        put("unit_code", ing.unitCode)
+  /** The current row as column name → String / Long / Double / null. */
+  private fun Cursor.rowMap(): Map<String, Any?> {
+    val out = HashMap<String, Any?>(columnCount * 2)
+    for (i in 0 until columnCount) {
+      out[getColumnName(i)] = when (getType(i)) {
+        Cursor.FIELD_TYPE_NULL -> null
+        Cursor.FIELD_TYPE_INTEGER -> getLong(i)
+        Cursor.FIELD_TYPE_FLOAT -> getDouble(i)
+        else -> getString(i)
       }
-      db.insert("recipe_ingredients", null, ingCv)
+    }
+    return out
+  }
+
+  private fun Map<String, Any?>.toContentValues(): ContentValues = ContentValues(size).also { cv ->
+    for ((k, v) in this) {
+      when (v) {
+        null -> cv.putNull(k)
+        is String -> cv.put(k, v)
+        is Int -> cv.put(k, v)
+        is Long -> cv.put(k, v)
+        is Double -> cv.put(k, v)
+        else -> cv.put(k, v.toString())
+      }
+    }
+  }
+
+  private fun insertRecipeInternal(db: SQLiteDatabase, recipe: Recipe) {
+    db.insertWithOnConflict("recipes", null, RecipeRows.recipeColumns(recipe).toContentValues(), SQLiteDatabase.CONFLICT_REPLACE)
+    db.delete("recipe_ingredients", "recipe_id = ?", arrayOf(recipe.id))
+    for (ing in recipe.ingredients) {
+      db.insert("recipe_ingredients", null, RecipeRows.ingredientColumns(recipe.id, ing).toContentValues())
     }
   }
 
@@ -568,6 +713,59 @@ class SpizarniaDatabase(context: Context) :
     writableDatabase.update("recipes", cv, "id = ?", arrayOf(recipeId))
   }
 
+  /** What the phone read on the leaflets' photos ([LeafletBoxReading] as JSON), so each is read once. */
+  private fun createLeafletReadingsTable(db: SQLiteDatabase) {
+    db.execSQL(
+      """
+      CREATE TABLE IF NOT EXISTS leaflet_readings (
+        box_key TEXT PRIMARY KEY NOT NULL,
+        parser_version INTEGER NOT NULL,
+        reading_json TEXT NOT NULL,
+        read_at INTEGER NOT NULL
+      )
+      """.trimIndent()
+    )
+  }
+
+  fun loadLeafletReadings(): Map<String, LeafletBoxReading> {
+    val map = HashMap<String, LeafletBoxReading>()
+    readableDatabase.rawQuery(
+      "SELECT box_key, reading_json FROM leaflet_readings WHERE parser_version = ?",
+      arrayOf(LeafletBoxParser.VERSION.toString())
+    ).use { c ->
+      while (c.moveToNext()) {
+        runCatching { json.decodeFromString(LeafletBoxReading.serializer(), c.getString(1)) }.getOrNull()?.let { map[c.getString(0)] = it }
+      }
+    }
+    return map
+  }
+
+  fun saveLeafletReadings(readings: Map<String, LeafletBoxReading>) {
+    if (readings.isEmpty()) return
+    val now = System.currentTimeMillis()
+    val db = writableDatabase
+    db.beginTransaction()
+    try {
+      for ((key, reading) in readings) {
+        val cv = ContentValues().apply {
+          put("box_key", key)
+          put("parser_version", LeafletBoxParser.VERSION)
+          put("reading_json", json.encodeToString(LeafletBoxReading.serializer(), reading))
+          put("read_at", now)
+        }
+        db.insertWithOnConflict("leaflet_readings", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+      }
+      db.setTransactionSuccessful()
+    } finally {
+      db.endTransaction()
+    }
+  }
+
+  /** Leaflets last a week or two: readings a month old belong to ones long over. */
+  fun purgeLeafletReadings(olderThanMs: Long = 30L * 24 * 60 * 60 * 1000) {
+    writableDatabase.delete("leaflet_readings", "read_at < ?", arrayOf((System.currentTimeMillis() - olderThanMs).toString()))
+  }
+
   fun loadPromos(): List<StorePromo> {
     val list = ArrayList<StorePromo>()
     readableDatabase.rawQuery(
@@ -575,7 +773,8 @@ class SpizarniaDatabase(context: Context) :
       SELECT id, store_id, ingredient_id, product_title_pl, product_title_uk,
              pack_qty, pack_unit_code, promo_price, regular_price, discount_percent, valid_label, image_url,
              mechanic_type, min_buy_qty, free_qty, second_discount_percent,
-             promo_badge_pl, promo_badge_uk, loyalty_card, limit_label
+             promo_badge_pl, promo_badge_uk, loyalty_card, limit_label, box_key,
+             leaflet_place, leaflet_page_url
       FROM store_promos
       ORDER BY discount_percent DESC
       """.trimIndent(),
@@ -604,7 +803,10 @@ class SpizarniaDatabase(context: Context) :
             promoBadgePl = c.getString(16).orEmpty(),
             promoBadgeUk = c.getString(17).orEmpty(),
             loyaltyCard = c.getString(18).orEmpty(),
-            limitLabel = c.getString(19).orEmpty()
+            limitLabel = c.getString(19).orEmpty(),
+            boxKey = c.getString(20).orEmpty(),
+            leafletPlace = c.getString(21).orEmpty(),
+            leafletPageUrl = c.getString(22).orEmpty()
           )
         )
       }
@@ -634,6 +836,9 @@ class SpizarniaDatabase(context: Context) :
       put("promo_badge_uk", promo.promoBadgeUk)
       put("loyalty_card", promo.loyaltyCard)
       put("limit_label", promo.limitLabel)
+      put("box_key", promo.boxKey)
+      put("leaflet_place", promo.leafletPlace)
+      put("leaflet_page_url", promo.leafletPageUrl)
     }
     db.insertWithOnConflict("store_promos", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
   }
@@ -691,6 +896,51 @@ class SpizarniaDatabase(context: Context) :
     writableDatabase.insertWithOnConflict("cook_history", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
   }
 
+  /** Removes one history entry ("Cofnij" right after finishing a dish). */
+  fun deleteHistory(id: String) {
+    writableDatabase.delete("cook_history", "id = ?", arrayOf(id))
+  }
+
+  /** The cooking mode's active session (the single row, id = 1), or null. */
+  fun loadCookingSession(): CookingSessionState? =
+    readableDatabase.rawQuery(
+      "SELECT recipe_id, servings, step_index, started_at, timers_json, updated_at FROM cooking_session WHERE id = 1",
+      null
+    ).use { c ->
+      if (!c.moveToFirst()) return@use null
+      CookingSessionState(
+        recipeId = c.getString(0),
+        servings = c.getInt(1),
+        stepIndex = c.getInt(2),
+        startedAt = c.getLong(3),
+        timers = CookingTimers.decode(c.getString(4).orEmpty()),
+        updatedAt = c.getLong(5)
+      )
+    }
+
+  fun saveCookingSession(session: CookingSessionState) {
+    val cv = ContentValues().apply {
+      put("id", 1)
+      put("recipe_id", session.recipeId)
+      put("servings", session.servings)
+      put("step_index", session.stepIndex)
+      put("started_at", session.startedAt)
+      put("timers_json", CookingTimers.encode(session.timers))
+      put("updated_at", session.updatedAt)
+    }
+    writableDatabase.insertWithOnConflict("cooking_session", null, cv, SQLiteDatabase.CONFLICT_REPLACE)
+  }
+
+  fun clearCookingSession() {
+    writableDatabase.delete("cooking_session", "id = 1", null)
+  }
+
+  /** A dish's name in both languages (PL, UK) for the timer notifications, or null if it is gone. */
+  fun loadRecipeTitle(recipeId: String): Pair<String, String>? =
+    readableDatabase.rawQuery("SELECT title_pl, title_uk FROM recipes WHERE id = ?", arrayOf(recipeId)).use { c ->
+      if (c.moveToFirst()) c.getString(0).orEmpty() to c.getString(1).orEmpty() else null
+    }
+
   fun loadReceiptUserDictionary(): Map<String, LearnedReceiptMapping> {
     val map = LinkedHashMap<String, LearnedReceiptMapping>()
     readableDatabase.rawQuery(
@@ -701,7 +951,7 @@ class SpizarniaDatabase(context: Context) :
         val key = c.getString(0)
         map[key] = LearnedReceiptMapping(
           rawKey = key,
-          ingredientId = c.getString(1),
+          ingredientId = c.getStringOrNull(1),
           namePl = c.getString(2),
           nameUk = c.getString(3),
           unitCode = c.getString(4),
@@ -737,6 +987,18 @@ class SpizarniaDatabase(context: Context) :
     }
   }
 
+  private fun currentImageUrl(db: SQLiteDatabase, recipeId: String): String? =
+    db.rawQuery("SELECT image_url FROM recipes WHERE id = ?", arrayOf(recipeId)).use { c ->
+      if (c.moveToFirst()) c.getString(0) else null
+    }
+
+  /** Content-pack photo files the recipes point to; after a restore from a backup they are not there. */
+  fun contentPhotoUrls(photoUrlPrefix: String): List<String> =
+    readableDatabase.rawQuery(
+      "SELECT DISTINCT image_url FROM recipes WHERE image_url LIKE ?",
+      arrayOf("$photoUrlPrefix%")
+    ).use { c -> buildList { while (c.moveToNext()) add(c.getString(0)) } }
+
   /**
    * Applies a signature-verified content pack in one transaction.
    * [photoUrls] maps pack photo paths to verified local `file://` URLs.
@@ -753,7 +1015,7 @@ class SpizarniaDatabase(context: Context) :
         while (c.moveToNext()) if (c.getString(1) !in live) stale.add(c.getString(0))
       }
       for (id in stale) {
-        val fallback = SeedCatalog.defaultRecipes.firstOrNull { it.id == id }?.imageUrl.orEmpty()
+        val fallback = builtins.byId(id)?.imageUrl.orEmpty()
         val cv = ContentValues().apply { put("image_url", fallback) }
         db.update("recipes", cv, "id = ?", arrayOf(id))
         db.update("cook_history", cv, "recipe_id = ?", arrayOf(id))
@@ -764,8 +1026,11 @@ class SpizarniaDatabase(context: Context) :
       }
       for (pr in pack.recipes) {
         if (pr.recipe.id in customIds) continue
-        val withPhoto = pr.recipe.copy(isCustom = false, imageUrl = photoUrls[pr.photo].orEmpty())
-        insertRecipePreservingFavorite(db, withPhoto)
+        // A pack entry without a photo changes only the text: the dish keeps the photo it has.
+        val imageUrl = photoUrls[pr.photo]
+          ?: currentImageUrl(db, pr.recipe.id)?.takeIf { it.isNotBlank() }
+          ?: builtins.byId(pr.recipe.id)?.imageUrl.orEmpty()
+        insertRecipePreservingFavorite(db, pr.recipe.copy(isCustom = false, imageUrl = imageUrl))
       }
       for (o in pack.photoOverrides) {
         val url = photoUrls[o.photo] ?: continue
@@ -818,7 +1083,7 @@ class SpizarniaDatabase(context: Context) :
       val name = c.getString(1)
       return EanProductResult(
         ean = c.getString(0),
-        ingredientId = c.getString(4),
+        ingredientId = c.getStringOrNull(4),
         namePl = name,
         nameUk = name,
         brand = "",
@@ -838,7 +1103,7 @@ class SpizarniaDatabase(context: Context) :
       if (c.moveToFirst()) {
         return EanProductResult(
           ean = c.getString(0),
-          ingredientId = c.getString(1),
+          ingredientId = c.getStringOrNull(1),
           namePl = c.getString(2),
           nameUk = c.getString(3),
           brand = "",
@@ -987,7 +1252,19 @@ class SpizarniaDatabase(context: Context) :
 
   companion object {
     private const val DB_NAME = "spizarnia.db"
-    private const val DB_VERSION = 7
+    private const val DB_VERSION = 12
+
+    /** Added in v9 (recipe v2); each runs on its own so a column that already exists cannot stop the rest. */
+    private val V9_COLUMNS = listOf(
+      "ALTER TABLE recipes ADD COLUMN course_id TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE recipes ADD COLUMN detail_json TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE recipe_ingredients ADD COLUMN ing_key TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE recipe_ingredients ADD COLUMN section TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE recipe_ingredients ADD COLUMN optional INTEGER NOT NULL DEFAULT 0",
+      "ALTER TABLE recipe_ingredients ADD COLUMN scaling TEXT NOT NULL DEFAULT 'linear'",
+      "ALTER TABLE recipe_ingredients ADD COLUMN note_pl TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE recipe_ingredients ADD COLUMN note_uk TEXT NOT NULL DEFAULT ''"
+    )
 
     /** Added in v7; each runs on its own so a column that already exists cannot stop the rest. */
     private val V7_COLUMNS = listOf(
@@ -1005,15 +1282,51 @@ class SpizarniaDatabase(context: Context) :
       "ALTER TABLE pantry_items ADD COLUMN image_url TEXT NOT NULL DEFAULT ''"
     )
 
+    /** Added in v12: the pantry reminder clock. */
+    private val V12_COLUMNS = listOf(
+      "ALTER TABLE pantry_items ADD COLUMN stocked_at INTEGER NOT NULL DEFAULT 0",
+      "ALTER TABLE pantry_items ADD COLUMN remind_after INTEGER NOT NULL DEFAULT 0",
+      "ALTER TABLE pantry_items ADD COLUMN snooze_count INTEGER NOT NULL DEFAULT 0"
+    )
+
     const val KEY_SELECTED_STORE = "selected_store"
     const val KEY_LANGUAGE = "language"
     const val KEY_FAMILY_CODE = "family_code"
     const val KEY_API_BASE_URL = "api_base_url"
     const val KEY_KEEP_SCREEN_ON = "keep_screen_on"
+    /** Keep the screen on while the cooking mode is open (default on). */
+    const val KEY_KEEP_SCREEN_ON_COOKING = "keep_screen_on_cooking"
+    /** "true" while the cooking mode is on screen, so a restart after process death reopens it. */
+    const val KEY_COOKING_MODE_OPEN = "cooking_mode_open"
+    /** "true" once the app explained and asked for POST_NOTIFICATIONS (asked once, never again by itself). */
+    const val KEY_NOTIFICATIONS_ASKED = "cooking_notifications_asked"
+    /** "true" once the "allow alarms and reminders" hint was dismissed or followed (once per install). */
+    const val KEY_EXACT_ALARM_HINT_DONE = "cooking_exact_alarm_hint_done"
+
+    @Volatile
+    private var shared: SpizarniaDatabase? = null
+
+    /**
+     * The process-wide instance: the ViewModel, the timer receiver and the foreground service share
+     * one helper, so two of them never open (and upgrade) the file at the same time.
+     */
+    fun shared(context: Context): SpizarniaDatabase =
+      shared ?: synchronized(this) {
+        shared ?: SpizarniaDatabase(context.applicationContext).also { shared = it }
+      }
+    const val KEY_REMINDERS_IN_APP = "reminders_in_app"
+    const val KEY_HOUSEHOLD_SIZE = "household_size"
+    const val KEY_REMINDERS_PUSH = "reminders_push"
+    const val KEY_REMINDERS_HOUR = "reminders_hour"
+    /** When the last pantry push was sent, and how many in a row went unanswered. */
+    const val KEY_PUSH_LAST_AT = "reminders_push_last_at"
+    const val KEY_PUSH_IGNORED = "reminders_push_ignored"
     const val KEY_ONBOARDING_DONE = "onboarding_done"
     const val KEY_LAST_PROMO_SYNC = "last_promo_sync"
     const val KEY_LAST_RECIPE_SYNC = "last_recipe_sync"
     const val KEY_CONTENT_PACK_VERSION = "content_pack_version"
     const val KEY_CONTENT_PACK_CHECKED_AT = "content_pack_checked_at"
+    /** contentHash of the built-in recipe catalog last seeded into this database. */
+    const val KEY_BUILTIN_CATALOG_HASH = "builtin_catalog_hash"
   }
 }

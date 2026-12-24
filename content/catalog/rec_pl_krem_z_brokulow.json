@@ -1,0 +1,247 @@
+{
+  "schema": 2,
+  "imageUrl": "asset:///recipes/rec_pl_krem_z_brokulow.webp",
+  "id": "rec_pl_krem_z_brokulow",
+  "titlePl": "Krem z brokułów",
+  "titleUk": "Крем-суп з броколі",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "blender",
+    "quick",
+    "kids"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 82,
+  "emoji": "🥦",
+  "ingredients": [
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "broccoli",
+      "namePl": "Brokuł",
+      "nameUk": "Броколі",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "notePl": "duży, ok. 500 g",
+      "noteUk": "великий, близько 500 г"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "stock_cubes",
+      "namePl": "Kostka rosołowa",
+      "nameUk": "Бульйонний кубик",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30%",
+      "nameUk": "Вершки",
+      "quantity": 100,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "nutmeg",
+      "namePl": "Gałka muszkatołowa",
+      "nameUk": "Мускатний горіх",
+      "quantity": 0.5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "optional": true
+    },
+    {
+      "ingredientId": "croutons",
+      "namePl": "Grzanki",
+      "nameUk": "Грінки",
+      "quantity": 30,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "broccoli"
+        }
+      ],
+      "textPl": "Obierz i umyj {i:onion|cebulę}, {i:garlic|czosnek} i {i:potatoes|ziemniaki}, pokrój je grubo. {i:broccoli|Brokuł} podziel na różyczki, a łodygę obierz i pokrój w kostkę.",
+      "textUk": "Очистіть і помийте {i:onion|цибулю}, {i:garlic|часник} та {i:potatoes|картоплю}, грубо наріжте. {i:broccoli|Броколі} розділіть на суцвіття, а стебло очистіть і наріжте кубиками."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Rozpuść {i:butter|masło} w garnku i zeszklij na nim cebulę z czosnkiem.",
+      "textUk": "Розтопіть {i:butter|масло} в каструлі й пасеруйте на ньому цибулю з часником.",
+      "cuePl": "cebula jest szklista i miękka",
+      "cueUk": "цибуля прозора й м'яка"
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "stock_cubes"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Dodaj ziemniaki, wlej {q:900 ml} wody, wrzuć {i:stock_cubes|kostkę rosołową} i gotuj pod przykryciem.",
+      "textUk": "Додайте картоплю, влийте {q:900 ml} води, покладіть {i:stock_cubes|бульйонний кубик} і варіть під кришкою.",
+      "cuePl": "ziemniaki są prawie miękkie",
+      "cueUk": "картопля майже м'яка"
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 420,
+        "maxSec": 540,
+        "labelPl": "Brokuł",
+        "labelUk": "Броколі"
+      },
+      "textPl": "Dodaj brokuł i gotuj, aż będzie miękki.",
+      "textUk": "Додайте броколі й варіть, доки не стане м'якою.",
+      "cuePl": "łodyga brokułu łatwo rozgniata się widelcem",
+      "cueUk": "стебло броколі легко розминається виделкою"
+    },
+    {
+      "id": "s5",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [],
+      "textPl": "Zmiksuj zupę blenderem na gładki krem. Blenderem kielichowym miksuj partiami.",
+      "textUk": "Подрібніть суп блендером до однорідного крему. Стаціонарним блендером подрібнюйте порціями."
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "cream_30"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "nutmeg"
+        }
+      ],
+      "textPl": "Wlej {i:cream_30|śmietankę}, dopraw {i:salt|solą}, {i:black_pepper|pieprzem} i {i:nutmeg|gałką muszkatołową} i podgrzej, nie doprowadzając do wrzenia.",
+      "textUk": "Влийте {i:cream_30|вершки}, приправте {i:salt|сіллю}, {i:black_pepper|перцем} і {i:nutmeg|мускатним горіхом} та підігрійте, не доводячи до кипіння."
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "croutons"
+        }
+      ],
+      "textPl": "Nalej krem do talerzy i posyp {i:croutons|grzankami}.",
+      "textUk": "Розлийте крем-суп по тарілках і посипте {i:croutons|грінками}."
+    }
+  ]
+}

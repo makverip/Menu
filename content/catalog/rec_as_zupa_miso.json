@@ -1,0 +1,126 @@
+{
+  "id": "rec_as_zupa_miso",
+  "schema": 2,
+  "titlePl": "Zupa miso",
+  "titleUk": "Місо-суп",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "japanese"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 68,
+  "emoji": "🍜",
+  "imageUrl": "asset:///recipes/rec_as_zupa_miso.webp",
+  "ingredients": [
+    {
+      "ingredientId": "miso_paste",
+      "namePl": "Pasta miso",
+      "nameUk": "Паста місо",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tofu",
+      "namePl": "Tofu naturalne",
+      "nameUk": "Тофу",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "nori",
+      "namePl": "Arkusz nori",
+      "nameUk": "Аркуш норі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "spring_onion",
+      "namePl": "Dymka",
+      "nameUk": "Зелена цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "chicken_stock",
+      "namePl": "Bulion",
+      "nameUk": "Бульйон",
+      "quantity": 200,
+      "unitCode": "ml",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "chicken_stock"
+        },
+        {
+          "key": "tofu"
+        },
+        {
+          "key": "spring_onion"
+        },
+        {
+          "key": "nori"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Wywar",
+        "labelUk": "Основа"
+      },
+      "textPl": "Zagotuj {q:500 ml} wody z {i:chicken_stock|bulionem} (można go pominąć i dać więcej wody). Pokrój {i:tofu|tofu} w kostkę, {i:spring_onion|dymkę} w krążki, a {i:nori|nori} w paski.",
+      "textUk": "Закип'ятіть {q:500 ml} води з {i:chicken_stock|бульйоном} (його можна не додавати, тоді долийте води). Наріжте {i:tofu|тофу} кубиками, {i:spring_onion|зелену цибулю} кільцями, а {i:nori|норі} смужками."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Tofu",
+        "labelUk": "Тофу"
+      },
+      "textPl": "Wrzuć tofu i nori, podgrzewaj na małym ogniu.",
+      "textUk": "Покладіть тофу й норі, прогрійте на малому вогні."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "miso_paste"
+        }
+      ],
+      "textPl": "Zdejmij garnek z ognia. Rozprowadź {i:miso_paste|pastę miso} w kubku z odrobiną gorącego wywaru, wlej do zupy, posyp dymką i od razu podawaj. Nie gotuj już, bo miso straci smak.",
+      "textUk": "Зніміть каструлю з вогню. Розведіть {i:miso_paste|пасту місо} в чашці з невеликою кількістю гарячої основи, влийте в суп, посипте зеленою цибулею й одразу подавайте. Більше не кип'ятіть, інакше місо втратить смак."
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "id": "rec_pl_jajecznica_z_kielbasa",
+  "schema": 2,
+  "titlePl": "Jajecznica z kiełbasą",
+  "titleUk": "Яєчня з ковбасою",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "budget",
+    "no_oven"
+  ],
+  "timeMinutes": 12,
+  "activeMinutes": 12,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 65,
+  "emoji": "🍳",
+  "imageUrl": "asset:///recipes/rec_pl_jajecznica_z_kielbasa.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sausage",
+      "namePl": "Kiełbasa",
+      "nameUk": "Ковбаса",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 2,
+      "unitCode": "slice",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "sausage"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Kiełbasa",
+        "labelUk": "Ковбаса"
+      },
+      "textPl": "Pokrój {i:sausage|kiełbasę} i {i:onion|cebulę} w kostkę i smaż na {i:butter|maśle}, od czasu do czasu mieszając.",
+      "textUk": "Наріжте {i:sausage|ковбасу} та {i:onion|цибулю} кубиками й смажте на {i:butter|вершковому маслі}, час від часу помішуючи.",
+      "cuePl": "cebula jest szklista, a kiełbasa lekko zarumieniona",
+      "cueUk": "цибуля прозора, а ковбаса злегка підрум'янилася"
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Jajecznica",
+        "labelUk": "Яєчня"
+      },
+      "textPl": "Wbij {i:eggs|jajka} na patelnię, lekko dopraw {i:salt|solą} i mieszaj, aż się zetną.",
+      "textUk": "Вбийте {i:eggs|яйця} на пательню, трохи приправте {i:salt|сіллю} й помішуйте, поки не схопляться.",
+      "cuePl": "jajka są ścięte, ale jeszcze wilgotne",
+      "cueUk": "яйця схопилися, але ще вологі"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Posyp jajecznicę {i:black_pepper|pieprzem} i posiekanym {i:herbs|szczypiorkiem} i podawaj od razu z {i:bread|chlebem}.",
+      "textUk": "Посипте яєчню {i:black_pepper|перцем} і посіченою {i:herbs|зеленою цибулею} та подавайте одразу з {i:bread|хлібом}."
+    }
+  ]
+}

@@ -1,0 +1,270 @@
+{
+  "id": "rec_pl_kotlety_mielone",
+  "schema": 2,
+  "titlePl": "Kotlety mielone",
+  "titleUk": "Котлети з фаршу",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "second_breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "kids",
+    "budget",
+    "freezer_friendly",
+    "lunchbox",
+    "no_oven"
+  ],
+  "timeMinutes": 55,
+  "activeMinutes": 40,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 100,
+  "emoji": "🍖",
+  "ingredients": [
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone wieprzowe",
+      "nameUk": "Свинячий фарш",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "rolls",
+      "namePl": "Czerstwa bułka",
+      "nameUk": "Черства булочка",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 100,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do cebuli",
+      "nameUk": "Олія для цибулі",
+      "quantity": 15,
+      "unitCode": "ml",
+      "key": "oil_onion"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 80,
+      "unitCode": "ml",
+      "key": "oil_fry"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "rolls"
+        },
+        {
+          "key": "milk"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 600,
+        "labelPl": "Bułka",
+        "labelUk": "Булочка"
+      },
+      "textPl": "Pokrój {i:rolls|bułkę} na kawałki, zalej {i:milk|mlekiem} i odstaw, aż napęcznieje.",
+      "textUk": "Наріжте {i:rolls|булочку} на шматочки, залийте {i:milk|молоком} і залиште, щоб розмокла."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Drobno posiekaj {i:onion|cebulę}.",
+      "textUk": "Дрібно наріжте {i:onion|цибулю}."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil_onion"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Podsmaż posiekaną cebulę na {i:oil_onion|oleju}, od czasu do czasu mieszając, i odstaw do ostygnięcia.",
+      "textUk": "Підсмажте нарізану цибулю на {i:oil_onion|олії}, час від часу помішуючи, і залиште охолонути.",
+      "cuePl": "cebula jest szklista i miękka",
+      "cueUk": "цибуля прозора й м'яка"
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1",
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "minced_meat"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Odciśnij bułkę z mleka i włóż do miski z {i:minced_meat|mięsem}. Dodaj cebulę, {i:eggs|jajko}, przeciśnięty przez praskę {i:garlic|czosnek}, {i:salt|sól} i {i:black_pepper|pieprz}, po czym wyrabiaj masę rękami, aż będzie gładka.",
+      "textUk": "Відіжміть булочку від молока й покладіть у миску до {i:minced_meat|фаршу}. Додайте цибулю, {i:eggs|яйце}, пропущений через прес {i:garlic|часник}, {i:salt|сіль} та {i:black_pepper|перець}, після чого вимішуйте масу руками до однорідності."
+    },
+    {
+      "id": "s5",
+      "action": "shape",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "textPl": "Zwilżonymi dłońmi formuj z masy 8 owalnych kotletów o grubości około 2 cm i obtaczaj je w {i:breadcrumbs|bułce tartej}.",
+      "textUk": "Змоченими водою руками формуйте з маси 8 овальних котлет завтовшки близько 2 см і обваляйте їх у {i:breadcrumbs|панірувальних сухарях}."
+    },
+    {
+      "id": "s6",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil_fry"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "textPl": "Rozgrzej {i:oil_fry|olej} na patelni i smaż kotlety porcjami na średnim ogniu, aż zrumienią się z obu stron.",
+      "textUk": "Розігрійте {i:oil_fry|олію} на сковороді й смажте котлети порціями на середньому вогні, доки не підрум'яняться з обох боків.",
+      "cuePl": "kotlet jest rumiany i łatwo odchodzi od patelni",
+      "cueUk": "котлета рум'яна й легко відстає від сковороди"
+    },
+    {
+      "id": "s7",
+      "action": "fry",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s6"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Dosmażanie",
+        "labelUk": "Допікання"
+      },
+      "textPl": "Wszystkie kotlety złóż na patelnię, zmniejsz ogień, przykryj i dosmażaj do końca.",
+      "textUk": "Складіть усі котлети на сковороду, зменште вогонь, накрийте кришкою й доведіть до готовності.",
+      "cuePl": "po nakłuciu wypływa przejrzysty sok",
+      "cueUk": "після проколу витікає прозорий сік"
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Odsącz kotlety na ręczniku papierowym i podawaj gorące z ziemniakami lub kaszą oraz surówką.",
+      "textUk": "Викладіть котлети на паперовий рушник, щоб стекла олія, і подавайте гарячими з картоплею або кашею та салатом."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_kotlety_mielone.webp"
+}

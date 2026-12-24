@@ -1,0 +1,154 @@
+{
+  "id": "rec_ge_lazy_khachapuri",
+  "schema": 2,
+  "titlePl": "Szybkie chaczapuri z patelni z ciągnącym się serem",
+  "titleUk": "Лінивий хачапурі на пательні з тягучим сиром",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "georgian",
+  "tags": [
+    "quick"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 2,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_ge_lazy_khachapuri.webp",
+  "ingredients": [
+    {
+      "ingredientId": "mozzarella",
+      "namePl": "Mozzarella",
+      "nameUk": "Моцарела",
+      "quantity": 125,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 150,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 110,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "grate",
+      "tools": [
+        "grater"
+      ],
+      "textPl": "Zetrzyj mozzarellę i ser żółty na tarce o grubych oczkach.",
+      "textUk": "Натріть моцарелу й твердий сир на крупній тертці."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "mozzarella"
+        },
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "textPl": "W misce roztrzep {i:eggs|jajko} z {i:milk|mlekiem} i szczyptą soli, wsyp {i:flour|mąkę}, a następnie wmieszaj starte sery: {i:mozzarella|mozzarellę} i {i:hard_cheese|ser żółty}.",
+      "textUk": "У мисці збийте {i:eggs|яйце} з {i:milk|молоком} і дрібкою солі, додайте {i:flour|борошно}, а потім вмішайте весь натертий сир: {i:mozzarella|моцарелу} й {i:hard_cheese|твердий сир}."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "labelPl": "Pierwsza strona",
+        "labelUk": "Перший бік"
+      },
+      "textPl": "Rozpuść połowę {i:butter|masła} na patelni, rozprowadź masę równym plackiem i piecz pod przykryciem na małym ogniu.",
+      "textUk": "Розтопіть половину {i:butter|вершкового масла} на пательні, розрівняйте сирне тісто коржем і готуйте під кришкою на малому вогні.",
+      "cuePl": "spód jest złoty, wierzch ścięty",
+      "cueUk": "низ золотистий, верх схопився"
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 240,
+        "labelPl": "Druga strona",
+        "labelUk": "Другий бік"
+      },
+      "textPl": "Obróć placek za pomocą talerza i smaż kolejne.",
+      "textUk": "Переверніть хачапурі за допомогою тарілки та підрум'яньте ще.",
+      "cuePl": "placek jest złoty z obu stron",
+      "cueUk": "корж золотистий з обох боків"
+    },
+    {
+      "id": "s5",
+      "action": "spread",
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Posmaruj z wierzchu gorący placek resztą {i:butter|masła}.",
+      "textUk": "Змастіть гарячу скоринку рештою {i:butter|вершкового масла}."
+    }
+  ]
+}

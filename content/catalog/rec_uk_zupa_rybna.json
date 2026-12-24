@@ -1,0 +1,222 @@
+{
+  "id": "rec_uk_zupa_rybna",
+  "schema": 2,
+  "titlePl": "Zupa rybna",
+  "titleUk": "Юшка рибна",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 77,
+  "emoji": "🐟",
+  "imageUrl": "asset:///recipes/rec_uk_zupa_rybna.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pollock_fillet",
+      "namePl": "Filet z mintaja lub dorsza",
+      "nameUk": "Філе мінтая або тріски",
+      "quantity": 500,
+      "unitCode": "g",
+      "notePl": "świeży lub rozmrożony",
+      "noteUk": "свіже або розморожене"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "millet_groats",
+      "namePl": "Kasza jaglana",
+      "nameUk": "Пшоно",
+      "quantity": 40,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець (горошком)",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "3 ziarna",
+      "noteUk": "3 горошини"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "millet_groats"
+        }
+      ],
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w kostkę, {i:carrot|marchew} w plasterki, a {i:onion|cebulę} w drobną kostkę. {i:millet_groats|Kaszę jaglaną} przepłucz gorącą wodą.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками, {i:carrot|моркву} кружальцями, а {i:onion|цибулю} дрібними кубиками. {i:millet_groats|Пшоно} промийте гарячою водою."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1080,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Zagotuj w garnku {q:1500 ml} wody, wrzuć warzywa i kaszę, dodaj {i:bay_leaf|liść laurowy}, {i:allspice|ziele angielskie} i {i:salt|sól}. Gotuj na średnim ogniu.",
+      "textUk": "Доведіть до кипіння {q:1500 ml} води в каструлі, покладіть овочі та пшоно, додайте {i:bay_leaf|лавровий лист}, {i:allspice|духмяний перець} і {i:salt|сіль}. Варіть на середньому вогні.",
+      "cuePl": "ziemniaki są prawie miękkie",
+      "cueUk": "картопля майже м'яка"
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pollock_fillet"
+        }
+      ],
+      "textPl": "Pokrój {i:pollock_fillet|filet} na kawałki wielkości około 4 cm i sprawdź palcami, czy nie ma ości.",
+      "textUk": "Наріжте {i:pollock_fillet|філе} шматками близько 4 см і перевірте пальцями, чи немає кісточок."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 420,
+        "maxSec": 600,
+        "labelPl": "Ryba",
+        "labelUk": "Риба"
+      },
+      "textPl": "Włóż rybę do zupy i gotuj na małym ogniu bez mieszania, żeby kawałki się nie rozpadły.",
+      "textUk": "Покладіть рибу в юшку й варіть на малому вогні, не помішуючи, щоб шматки не розпалися.",
+      "cuePl": "ryba jest biała i łatwo dzieli się na płatki",
+      "cueUk": "риба біла й легко розпадається на пластівці"
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 300,
+        "labelPl": "Juszka",
+        "labelUk": "Юшка"
+      },
+      "textPl": "Dopraw {i:black_pepper|pieprzem}, wsyp posiekany {i:herbs|koperek}, przykryj i odstaw zupę poza ogniem.",
+      "textUk": "Приправте {i:black_pepper|перцем}, всипте посічений {i:herbs|кріп}, накрийте кришкою й залиште юшку настоятися без вогню."
+    }
+  ]
+}

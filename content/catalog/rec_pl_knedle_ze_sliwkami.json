@@ -1,0 +1,254 @@
+{
+  "id": "rec_pl_knedle_ze_sliwkami",
+  "schema": 2,
+  "titlePl": "Knedle ze śliwkami",
+  "titleUk": "Кнедлі зі сливами",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "kids",
+    "freezer_friendly"
+  ],
+  "timeMinutes": 65,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 4,
+  "seasonMonths": [
+    8,
+    9,
+    10
+  ],
+  "popularity": 76,
+  "emoji": "🥟",
+  "imageUrl": "asset:///recipes/rec_pl_knedle_ze_sliwkami.webp",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 800,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно пшеничне",
+      "quantity": 200,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "potato_starch",
+      "namePl": "Mąka ziemniaczana",
+      "nameUk": "Картопляний крохмаль",
+      "quantity": 30,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "plum",
+      "namePl": "Śliwki węgierki",
+      "nameUk": "Сливи угорки",
+      "quantity": 400,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 40,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 50,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 30,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 2,
+      "unitCode": "g",
+      "optional": true,
+      "section": "topping"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "cuePl": "ziemniaki są miękkie, widelec wchodzi bez oporu",
+      "cueUk": "картопля м'яка, виделка входить без зусиль",
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój na równe kawałki i gotuj w osolonej {i:salt|solą} wodzie do miękkości.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте однаковими шматочками та зваріть у підсоленій {i:salt|сіллю} воді до м'якості."
+    },
+    {
+      "id": "s2",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Przestudzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Odcedź ziemniaki, dokładnie je utłucz lub przeciśnij przez praskę i odstaw, aż lekko przestygną.",
+      "textUk": "Злийте воду з картоплі, ретельно розімніть її товкачем або через прес і залиште трохи остигнути."
+    },
+    {
+      "id": "s3",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "potato_starch"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Do przestudzonych ziemniaków dodaj {i:flour|mąkę pszenną}, {i:potato_starch|mąkę ziemniaczaną}, {i:eggs|jajko} i szczyptę {i:salt|soli}. Szybko zagnieć miękkie, jednolite ciasto.",
+      "textUk": "До охолодженої картоплі додайте {i:flour|пшеничне борошно}, {i:potato_starch|картопляний крохмаль}, {i:eggs|яйце} та дрібку {i:salt|солі}. Швидко замісіть м'яке однорідне тісто."
+    },
+    {
+      "id": "s4",
+      "action": "shape",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "plum"
+        }
+      ],
+      "textPl": "Umyj {i:plum|śliwki}, natnij je z boku i usuń pestki. Odrywaj porcje ciasta, spłaszczaj w dłoni, kładź po jednej śliwce i dokładnie zlepiaj w kulki.",
+      "textUk": "Помийте {i:plum|сливи}, надріжте збоку й видаліть кісточки. Відривайте порції тіста, розпластуйте на долоні, кладіть по одній сливі та щільно защипуйте в кульки."
+    },
+    {
+      "id": "s5",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Gotowanie knedli",
+        "labelUk": "Варіння кнедлів"
+      },
+      "cuePl": "knedle wypłynęły na powierzchnię",
+      "cueUk": "кнедлі спливли на поверхню",
+      "textPl": "Wkładaj knedle partiami do osolonego wrzątku ({q:2000 ml}). Gdy wypłyną na powierzchnię, gotuj na małym ogniu jeszcze chwilę i wyjmij łyżką cedzakową.",
+      "textUk": "Опускайте кнедлі порціями в підсолений окріп ({q:2000 ml}). Коли вони спливуть на поверхню, варіть на малому вогні ще кілька хвилин і вийміть шумівкою."
+    },
+    {
+      "id": "s6",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Bułka tarta",
+        "labelUk": "Сухарі"
+      },
+      "cuePl": "bułka jest złocista",
+      "cueUk": "сухарі золотисті",
+      "textPl": "Na patelni roztop {i:butter|masło}, wsyp {i:breadcrumbs|bułkę tartą} i mieszając, podsmaż na złoty kolor.",
+      "textUk": "На сковороді розтопіть {i:butter|масло}, всипте {i:breadcrumbs|панірувальні сухарі} та, помішуючи, підсмажте до золотистого кольору."
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "textPl": "Rozłóż knedle na talerze, polej podsmażoną bułką z masłem i posyp {i:sugar|cukrem} oraz {i:cinnamon|cynamonem}.",
+      "textUk": "Розкладіть кнедлі по тарілках, полийте підсмаженими сухарями з маслом і посипте {i:sugar|цукром} та {i:cinnamon|корицею}."
+    }
+  ]
+}

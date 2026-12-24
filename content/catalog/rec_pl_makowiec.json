@@ -1,0 +1,306 @@
+{
+  "id": "rec_pl_makowiec",
+  "schema": 2,
+  "titlePl": "Makowiec",
+  "titleUk": "Маківник (рулет з маком)",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "wigilia",
+    "rizdvo",
+    "wielkanoc"
+  ],
+  "timeMinutes": 240,
+  "activeMinutes": 60,
+  "difficulty": 3,
+  "baseServings": 12,
+  "yieldMode": "pieces",
+  "yieldCount": 16,
+  "seasonMonths": [
+    12
+  ],
+  "popularity": 77,
+  "emoji": "🥐",
+  "imageUrl": "asset:///recipes/rec_pl_makowiec.webp",
+  "ingredients": [
+    {
+      "ingredientId": "poppy_seeds",
+      "namePl": "Mak",
+      "nameUk": "Мак",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 400,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 4,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 140,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "raisins",
+      "namePl": "Rodzynki",
+      "nameUk": "Родзинки",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dry_yeast",
+      "namePl": "Drożdże suszone",
+      "nameUk": "Сухі дріжджі",
+      "quantity": 7,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Sok z cytryny",
+      "nameUk": "Сік лимона",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "poppy_seeds"
+        },
+        {
+          "key": "milk",
+          "part": 0.6
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2400,
+        "labelPl": "Mak",
+        "labelUk": "Мак"
+      },
+      "textPl": "Zalej {i:poppy_seeds|mak} gorącym {i:milk|mlekiem} i gotuj na bardzo małym ogniu, mieszając, aż zmięknie. Odsącz na gęstym sicie.",
+      "textUk": "Залийте {i:poppy_seeds|мак} гарячим {i:milk|молоком} й варіть на дуже малому вогні, помішуючи, доки не розм'якне. Відцідіть на дрібному ситі.",
+      "cuePl": "mak daje się rozetrzeć w palcach",
+      "cueUk": "мак розтирається в пальцях"
+    },
+    {
+      "id": "s2",
+      "action": "blend",
+      "tools": [
+        "blender",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "honey"
+        },
+        {
+          "key": "sugar",
+          "part": 0.55
+        },
+        {
+          "key": "raisins"
+        },
+        {
+          "key": "walnuts"
+        },
+        {
+          "key": "eggs",
+          "part": 0.34
+        }
+      ],
+      "textPl": "Zmiel mak dwukrotnie lub zblenduj na masę i przestudź. Dodaj {i:honey|miód}, {i:sugar|cukier}, {i:raisins|rodzynki}, posiekane {i:walnuts|orzechy} i {i:eggs|jajko} i wymieszaj.",
+      "textUk": "Двічі перемеліть мак або збийте блендером у масу й остудіть. Додайте {i:honey|мед}, {i:sugar|цукор}, {i:raisins|родзинки}, посічені {i:walnuts|горіхи} та {i:eggs|яйце} й перемішайте."
+    },
+    {
+      "id": "s3",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "dry_yeast"
+        },
+        {
+          "key": "milk",
+          "part": 0.4
+        },
+        {
+          "key": "sugar",
+          "part": 0.45
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "eggs",
+          "part": 0.66
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Z {i:flour|mąki}, {i:dry_yeast|drożdży}, ciepłego {i:milk|mleka}, {i:sugar|cukru}, miękkiego {i:butter|masła}, {i:eggs|jajek} i {i:salt|soli} wyrób gładkie, elastyczne ciasto.",
+      "textUk": "З {i:flour|борошна}, {i:dry_yeast|дріжджів}, теплого {i:milk|молока}, {i:sugar|цукру}, м'якого {i:butter|масла}, {i:eggs|яєць} та {i:salt|солі} замісіть гладке еластичне тісто."
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "after": [
+        "s3"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 4500,
+        "labelPl": "Wyrastanie",
+        "labelUk": "Підходження"
+      },
+      "textPl": "Przykryj i odstaw w ciepłe miejsce, aż podwoi objętość.",
+      "textUk": "Накрийте й залиште в теплі, доки тісто не подвоїться в об'ємі."
+    },
+    {
+      "id": "s5",
+      "action": "roll",
+      "after": [
+        "s2",
+        "s4"
+      ],
+      "uses": [],
+      "textPl": "Podziel ciasto na pół, rozwałkuj na prostokąty, rozsmaruj masę makową i zwiń ciasno. Zlep końce i owiń luźno papierem do pieczenia.",
+      "textUk": "Розділіть тісто навпіл, розкачайте прямокутники, намажте маковою начинкою й щільно скрутіть. Защипніть кінці й вільно обгорніть пергаментом."
+    },
+    {
+      "id": "s6",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Drugie wyrastanie",
+        "labelUk": "Друге підходження"
+      },
+      "textPl": "Ułóż rolady na blasze szwem do dołu i pozwól im podrosnąć. Włącz piekarnik.",
+      "textUk": "Викладіть рулети швом донизу на деко й дайте їм підрости. Увімкніть духовку."
+    },
+    {
+      "id": "s7",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2100,
+        "maxSec": 2700,
+        "labelPl": "Makowiec",
+        "labelUk": "Маківник"
+      },
+      "textPl": "Piecz, aż ciasto będzie złote.",
+      "textUk": "Випікайте, доки тісто не стане золотистим.",
+      "cuePl": "skórka jest złota i sucha",
+      "cueUk": "скоринка золотиста й суха"
+    },
+    {
+      "id": "s8",
+      "action": "cool",
+      "background": true,
+      "uses": [
+        {
+          "key": "powdered_sugar"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Ostudź. Z {i:powdered_sugar|cukru pudru} i soku z {i:lemon|cytryny} zrób lukier i polej rolady.",
+      "textUk": "Остудіть. Із {i:powdered_sugar|цукрової пудри} та соку {i:lemon|лимона} зробіть глазур і полийте рулети."
+    }
+  ]
+}

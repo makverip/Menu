@@ -1,0 +1,113 @@
+{
+  "id": "rec_pl_oscypek_z_grilla",
+  "schema": 2,
+  "titlePl": "Oscypek z grilla z żurawiną",
+  "titleUk": "Осципек на грилі з журавлиною",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "snack",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "grill",
+    "grill_season",
+    "quick",
+    "few_ingredients",
+    "no_oven"
+  ],
+  "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 30,
+  "emoji": "🧀",
+  "imageUrl": "asset:///recipes/rec_pl_oscypek_z_grilla.webp",
+  "ingredients": [
+    {
+      "ingredientId": "smoked_cheese",
+      "namePl": "Oscypek lub ser wędzony typu górskiego",
+      "nameUk": "Осципек або копчений гірський сир",
+      "quantity": 200,
+      "unitCode": "g",
+      "notePl": "1 większy lub 4 małe serki",
+      "noteUk": "1 більший або 4 маленькі сирки"
+    },
+    {
+      "ingredientId": "cranberry_sauce",
+      "namePl": "Żurawina do mięs i serów",
+      "nameUk": "Журавлиний соус",
+      "quantity": 60,
+      "unitCode": "g",
+      "notePl": "ok. 3 łyżki",
+      "noteUk": "близько 3 ст. ложок"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do posmarowania patelni",
+      "nameUk": "Олія для змащування сковороди",
+      "quantity": 5,
+      "unitCode": "ml",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "grill_pan"
+      ],
+      "uses": [
+        {
+          "key": "smoked_cheese"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Pokrój {i:smoked_cheese|oscypek} w grube plastry o grubości około 1,5 cm (małe serki możesz zostawić w całości). Posmaruj patelnię grillową cienką warstwą {i:oil|oleju} i dobrze ją rozgrzej.",
+      "textUk": "Наріжте {i:smoked_cheese|осципек} товстими скибками завтовшки близько 1,5 см (маленькі сирки можна залишити цілими). Змастіть сковороду-гриль тонким шаром {i:oil|олії} й добре її розігрійте."
+    },
+    {
+      "id": "s2",
+      "action": "grill",
+      "heat": "medium",
+      "tools": [
+        "grill_pan"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Grillowanie sera",
+        "labelUk": "Смаження на грилі"
+      },
+      "textPl": "Ułóż plastry sera na rozgrzanej patelni grillowej i opiekaj na średnim ogniu z obu stron, aż zmiękną w środku i nabiorą wyraźnych prążków.",
+      "textUk": "Викладіть скибки сиру на розігріту сковороду-гриль і підсмажте на середньому вогні з обох боків, доки вони не стануть м'якими всередині й не вкриються виразними смужками.",
+      "cuePl": "ser jest miękki, sprężysty i ma złocisto-brązowe paski z grilla",
+      "cueUk": "сир м'який, пружний і має золотисто-рум'яні смужки від гриля"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "cranberry_sauce"
+        }
+      ],
+      "textPl": "Podawaj od razu na gorąco z porcjami {i:cranberry_sauce|żurawiny} obok lub na wierzchu każdego kawałka.",
+      "textUk": "Подавайте одразу гарячим, виклавши поруч або зверху на кожен шматочок {i:cranberry_sauce|журавлиний соус}."
+    }
+  ]
+}

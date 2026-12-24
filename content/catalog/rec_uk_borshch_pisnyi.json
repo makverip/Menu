@@ -1,0 +1,401 @@
+{
+  "schema": 2,
+  "imageUrl": "asset:///recipes/rec_uk_borshch_pisnyi.webp",
+  "id": "rec_uk_borshch_pisnyi",
+  "titlePl": "Postny barszcz z fasolą i grzybami",
+  "titleUk": "Пісний борщ з квасолею та грибами",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "budget",
+    "rizdvo"
+  ],
+  "timeMinutes": 130,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 79,
+  "emoji": "🍲",
+  "ingredients": [
+    {
+      "ingredientId": "dried_forest_mushrooms",
+      "namePl": "Suszone grzyby",
+      "nameUk": "Сушені гриби",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "beetroot",
+      "namePl": "Buraki",
+      "nameUk": "Буряк",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "notePl": "średnie",
+      "noteUk": "середні"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cabbage",
+      "namePl": "Kapusta biała",
+      "nameUk": "Біла капуста",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "tomato_paste",
+      "namePl": "Koncentrat pomidorowy",
+      "nameUk": "Томатна паста",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "1½ łyżki",
+      "noteUk": "1½ ст. ложки"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "dry_beans",
+      "namePl": "Fasola sucha",
+      "nameUk": "Квасоля суха",
+      "quantity": 120,
+      "unitCode": "g",
+      "notePl": "biała lub czerwona, namoczona przez noc",
+      "noteUk": "біла або червона, замочена на ніч"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek i natka pietruszki",
+      "nameUk": "Кріп і петрушка",
+      "quantity": 20,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "textPl": "Odcedź namoczoną {i:dry_beans|fasolę}, zalej {q:1500 ml} świeżej zimnej wody i gotuj pod lekko uchyloną pokrywką, bez solenia.",
+      "textUk": "Відцідіть замочену {i:dry_beans|квасолю}, залийте {q:1500 ml} свіжої холодної води й варіть під злегка відкритою кришкою, не солячи.",
+      "uses": [
+        {
+          "key": "dry_beans"
+        }
+      ],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 5400,
+        "labelPl": "Fasola",
+        "labelUk": "Квасоля"
+      },
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "cuePl": "fasola jest miękka i łatwo się rozgniata",
+      "cueUk": "квасоля м'яка й легко розминається"
+    },
+    {
+      "id": "s2",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "dried_forest_mushrooms"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Grzyby",
+        "labelUk": "Гриби"
+      },
+      "textPl": "Zalej {i:dried_forest_mushrooms|suszone grzyby} {q:300 ml} gorącej wody i odstaw do namoczenia.",
+      "textUk": "Залийте {i:dried_forest_mushrooms|сушені гриби} {q:300 ml} гарячої води й залиште розмокати."
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "beetroot"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "cabbage"
+        }
+      ],
+      "textPl": "Obierz i umyj {i:beetroot|buraki}, {i:carrot|marchew}, {i:potatoes|ziemniaki} i {i:onion|cebulę}. Buraki i marchew zetrzyj na tarce o grubych oczkach, ziemniaki pokrój w kostkę, a cebulę posiekaj. Poszatkuj {i:cabbage|kapustę}.",
+      "textUk": "Очистіть і помийте {i:beetroot|буряк}, {i:carrot|моркву}, {i:potatoes|картоплю} та {i:onion|цибулю}. Буряк і моркву натріть на крупній тертці, картоплю наріжте кубиками, а цибулю дрібно поріжте. Нашаткуйте {i:cabbage|капусту}."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot",
+        "pot",
+        "sieve"
+      ],
+      "background": true,
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Wywar grzybowy",
+        "labelUk": "Грибний відвар"
+      },
+      "textPl": "Pokrój namoczone grzyby i włóż do drugiego garnka, wlej przez sito wodę z namaczania i dolej {q:1500 ml} wody. Zagotuj i gotuj na małym ogniu.",
+      "textUk": "Наріжте розмоклі гриби й покладіть у другу каструлю, влийте крізь сито воду, в якій вони вимокали, і додайте {q:1500 ml} води. Доведіть до кипіння й варіть на малому вогні.",
+      "cuePl": "wywar pachnie grzybami, a grzyby są miękkie",
+      "cueUk": "відвар пахне грибами, а гриби м'які"
+    },
+    {
+      "id": "s5",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Warzywa",
+        "labelUk": "Засмажка"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i zeszklij na nim cebulę z marchewką.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й пасеруйте на ній цибулю з морквою.",
+      "cuePl": "cebula jest szklista, marchew zmiękła",
+      "cueUk": "цибуля прозора, морква м'яка"
+    },
+    {
+      "id": "s6",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "tomato_paste"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Buraki",
+        "labelUk": "Буряк"
+      },
+      "textPl": "Dodaj buraki, {i:tomato_paste|koncentrat pomidorowy}, sok z {i:lemon|cytryny} i {q:100 ml} wody, przykryj i duś, od czasu do czasu mieszając.",
+      "textUk": "Додайте буряк, {i:tomato_paste|томатну пасту}, сік із {i:lemon|лимона} і {q:100 ml} води, накрийте кришкою й тушкуйте, час від часу помішуючи.",
+      "cuePl": "buraki są miękkie i mają intensywny kolor",
+      "cueUk": "буряк м'який і має насичений колір"
+    },
+    {
+      "id": "s7",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s4"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Wsyp ziemniaki do wywaru i gotuj.",
+      "textUk": "Всипте картоплю у відвар і варіть.",
+      "cuePl": "ziemniaki są prawie miękkie",
+      "cueUk": "картопля майже м'яка"
+    },
+    {
+      "id": "s8",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 420,
+        "maxSec": 600,
+        "labelPl": "Kapusta",
+        "labelUk": "Капуста"
+      },
+      "textPl": "Dodaj kapustę i odcedzoną ugotowaną fasolę i gotuj dalej.",
+      "textUk": "Додайте капусту та відціджену зварену квасолю й варіть далі.",
+      "cuePl": "kapusta jest miękka",
+      "cueUk": "капуста м'яка",
+      "after": [
+        "s1"
+      ]
+    },
+    {
+      "id": "s9",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s6",
+        "s8"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Barszcz",
+        "labelUk": "Борщ"
+      },
+      "textPl": "Przełóż do garnka duszone buraki, dodaj przeciśnięty przez praskę {i:garlic|czosnek}, {i:bay_leaf|liście laurowe}, {i:sugar|cukier}, {i:salt|sól} i {i:black_pepper|pieprz}. Gotuj jeszcze chwilę.",
+      "textUk": "Перекладіть у каструлю тушкований буряк, додайте пропущений через прес {i:garlic|часник}, {i:bay_leaf|лавровий лист}, {i:sugar|цукор}, {i:salt|сіль} і {i:black_pepper|перець}. Варіть ще недовго.",
+      "cuePl": "barszcz ma intensywny czerwony kolor i słodko-kwaśny smak",
+      "cueUk": "борщ має насичений червоний колір і кисло-солодкий смак"
+    },
+    {
+      "id": "s10",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Nalej barszcz do talerzy i posyp {i:herbs|koperkiem i natką pietruszki}.",
+      "textUk": "Розлийте борщ по тарілках і посипте {i:herbs|кропом і петрушкою}."
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Wieczorem namocz fasolę w dużej ilości zimnej wody na noc.",
+      "textUk": "Увечері замочіть квасолю у великій кількості холодної води на ніч.",
+      "minutesBefore": 720
+    }
+  ]
+}

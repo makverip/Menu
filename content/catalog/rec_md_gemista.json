@@ -1,0 +1,220 @@
+{
+  "id": "rec_md_gemista",
+  "schema": 2,
+  "titlePl": "Gemista — greckie papryki faszerowane ryżem i pomidorami",
+  "titleUk": "Геміста — грецький фарширований перець із рисом і томатами",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "oven",
+    "greek"
+  ],
+  "timeMinutes": 65,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_md_gemista.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець солодкий",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 50,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "feta_cheese",
+      "namePl": "Ser feta / sałatkowy",
+      "nameUk": "Сир фета",
+      "quantity": 100,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Odetnij paprykom wierzchy i usuń gniazda nasienne; wierzchy zachowaj.",
+      "textUk": "Зріжте з перців верхівки й видаліть насіння; верхівки збережіть."
+    },
+    {
+      "id": "s2",
+      "action": "grate",
+      "tools": [
+        "grater"
+      ],
+      "textPl": "Zetrzyj większość pomidorów na tarce, a jednego pokrój w kółka, po jednym na każdą paprykę.",
+      "textUk": "Більшість помідорів натріть на тертці, а один наріжте кружальцями, по одному на кожен перець."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "oil",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Na połowie {i:oil|oliwy} zeszklij posiekaną {i:onion|cebulę} i {i:garlic|czosnek}.",
+      "textUk": "На половині {i:oil|олії} спасеруйте посічені {i:onion|цибулю} й {i:garlic|часник}.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s4",
+      "action": "stew",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "rice"
+        },
+        {
+          "key": "tomatoes",
+          "part": 0.75
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Farsz",
+        "labelUk": "Начинка"
+      },
+      "textPl": "Dodaj suchy {i:rice|ryż}, starte {i:tomatoes|pomidory}, posiekane {i:herbs|zioła} i {i:salt|sól} i duś.",
+      "textUk": "Додайте сухий {i:rice|рис}, натерті {i:tomatoes|помідори}, посічену {i:herbs|зелень} і {i:salt|сіль} та тушкуйте.",
+      "cuePl": "ryż wchłonął część soku",
+      "cueUk": "рис увібрав частину соку"
+    },
+    {
+      "id": "s5",
+      "action": "assemble",
+      "tools": [
+        "baking_dish"
+      ],
+      "uses": [
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "tomatoes",
+          "part": 0.25
+        },
+        {
+          "key": "oil",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Napełnij {i:bell_pepper|papryki} farszem do 3/4 wysokości, przykryj kółkiem {i:tomatoes|pomidora} i wierzchem papryki, ustaw w naczyniu, podlej {q:150 ml} wody i skrop resztą {i:oil|oliwy}.",
+      "textUk": "Наповніть {i:bell_pepper|перці} начинкою на 3/4, накрийте кружальцем {i:tomatoes|помідора} та верхівкою перцю, поставте у форму, підлийте {q:150 ml} води й збризніть рештою {i:oil|олії}."
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "oven": {
+        "celsius": 190
+      },
+      "tools": [
+        "baking_dish",
+        "oven"
+      ],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 2700,
+        "labelPl": "Gemista",
+        "labelUk": "Геміста"
+      },
+      "textPl": "Piecz w rozgrzanym piekarniku.",
+      "textUk": "Запікайте в розігрітій духовці.",
+      "cuePl": "ryż jest miękki",
+      "cueUk": "рис м'який"
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "feta_cheese"
+        }
+      ],
+      "textPl": "Podawaj z pokruszoną {i:feta_cheese|fetą}.",
+      "textUk": "Подавайте з розкришеною {i:feta_cheese|фетою}."
+    }
+  ]
+}

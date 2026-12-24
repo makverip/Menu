@@ -1,0 +1,102 @@
+{
+  "id": "rec_pl_mleko_z_miodem",
+  "schema": 2,
+  "titlePl": "Mleko z miodem",
+  "titleUk": "Молоко з медом",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "kids",
+    "no_oven"
+  ],
+  "timeMinutes": 7,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 2,
+  "seasonMonths": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+  ],
+  "popularity": 29,
+  "emoji": "🍯",
+  "imageUrl": "asset:///recipes/rec_pl_mleko_z_miodem.webp",
+  "ingredients": [
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 500,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 2,
+      "unitCode": "tbsp",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "mały kawałek",
+      "noteUk": "невеликий шматочок"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "medium",
+      "uses": [
+        {
+          "key": "milk"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Mleko",
+        "labelUk": "Молоко"
+      },
+      "textPl": "Podgrzej w rondelku {i:milk|mleko} na średnim ogniu, aż zacznie parować, ale go nie gotuj.",
+      "textUk": "Підігрійте в малій каструлі {i:milk|молоко} на середньому вогні, поки не піде пара, але не кип'ятіть.",
+      "cuePl": "z mleka unosi się para, przy brzegach są drobne bąbelki",
+      "cueUk": "з молока йде пара, по краях дрібні бульбашки"
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "honey"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Zdejmij z ognia, odczekaj chwilę, wymieszaj z {i:honey|miodem} i {i:butter|masłem} i przelej do kubków.",
+      "textUk": "Зніміть з вогню, зачекайте трохи, розмішайте з {i:honey|медом} і {i:butter|маслом} та розлийте по чашках."
+    }
+  ]
+}

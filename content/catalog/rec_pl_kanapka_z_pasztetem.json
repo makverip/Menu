@@ -1,0 +1,120 @@
+{
+  "id": "rec_pl_kanapka_z_pasztetem",
+  "schema": 2,
+  "titlePl": "Kanapka z pasztetem",
+  "titleUk": "Бутерброд з паштетом",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "second_breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_cook",
+    "quick",
+    "budget",
+    "lunchbox",
+    "few_ingredients"
+  ],
+  "timeMinutes": 5,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 34,
+  "emoji": "🥪",
+  "imageUrl": "asset:///recipes/rec_pl_kanapka_z_pasztetem.webp",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "pate_liver",
+      "namePl": "Pasztet",
+      "nameUk": "Паштет",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pickles",
+      "namePl": "Ogórki kiszone",
+      "nameUk": "Квашені огірки",
+      "quantity": 80,
+      "unitCode": "g",
+      "notePl": "2 sztuki",
+      "noteUk": "2 штуки"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 5,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pickles"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Pokrój {i:pickles|ogórki kiszone} w cienkie ukośne plasterki, a {i:herbs|szczypiorek} drobno posiekaj.",
+      "textUk": "Наріжте {i:pickles|квашені огірки} тонкими навскісними кружальцями, а {i:herbs|зелену цибулю} дрібно посічіть."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "pate_liver"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Posmaruj kromki {i:bread|chleba} cienko {i:butter|masłem}, a następnie grubszą warstwą {i:pate_liver|pasztetu}. Ułóż na wierzchu plasterki ogórka, oprósz {i:black_pepper|pieprzem} i posyp szczypiorkiem.",
+      "textUk": "Змастіть скибки {i:bread|хліба} тонким шаром {i:butter|масла}, а потім щедрим шаром {i:pate_liver|паштету}. Викладіть зверху кружальця огірка, присипте {i:black_pepper|перцем} і посипте зеленою цибулею."
+    }
+  ]
+}

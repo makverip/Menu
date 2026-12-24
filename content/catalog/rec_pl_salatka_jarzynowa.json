@@ -1,0 +1,267 @@
+{
+  "id": "rec_pl_salatka_jarzynowa",
+  "schema": 2,
+  "titlePl": "Sałatka jarzynowa",
+  "titleUk": "Польський овочевий салат з майонезом",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "make_ahead",
+    "party",
+    "wielkanoc",
+    "wigilia"
+  ],
+  "timeMinutes": 145,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 79,
+  "emoji": "🥗",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "parsley_root",
+      "namePl": "Korzeń pietruszki",
+      "nameUk": "Корінь петрушки",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "celeriac",
+      "namePl": "Seler korzeniowy",
+      "nameUk": "Коренева селера",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "pickles",
+      "namePl": "Ogórki kiszone lub konserwowe",
+      "nameUk": "Квашені або мариновані огірки",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłko",
+      "nameUk": "Яблуко",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "canned_green_peas",
+      "namePl": "Groszek konserwowy",
+      "nameUk": "Консервований горошок",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "parsley_root"
+        },
+        {
+          "key": "celeriac"
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2400,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Umyj {i:potatoes|ziemniaki}, {i:carrot|marchew}, {i:parsley_root|pietruszkę} i {i:celeriac|seler}, włóż w skórkach do garnka, zalej {q:2500 ml} zimnej wody i gotuj.",
+      "textUk": "Помийте {i:potatoes|картоплю}, {i:carrot|моркву}, {i:parsley_root|корінь петрушки} та {i:celeriac|селеру}, покладіть у шкірці в каструлю, залийте {q:2500 ml} холодної води й варіть.",
+      "cuePl": "widelec wchodzi w warzywa bez oporu",
+      "cueUk": "виделка входить в овочі без зусиль"
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "W osobnym rondlu ugotuj {i:eggs|jajka} na twardo.",
+      "textUk": "В окремій малій каструлі зваріть {i:eggs|яйця} круто."
+    },
+    {
+      "id": "s3",
+      "action": "cool",
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Ostudź ugotowane warzywa i jajka, a potem obierz je.",
+      "textUk": "Остудіть зварені овочі та яйця, а потім очистіть їх."
+    },
+    {
+      "id": "s4",
+      "action": "dice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Pokrój warzywa i jajka w drobną kostkę i przełóż do dużej miski.",
+      "textUk": "Наріжте овочі та яйця дрібними кубиками й перекладіть у велику миску."
+    },
+    {
+      "id": "s5",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "apples"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "pickles"
+        }
+      ],
+      "textPl": "Obierz {i:apples|jabłko} i {i:onion|cebulę}, pokrój w drobną kostkę razem z {i:pickles|ogórkami} i dodaj do miski.",
+      "textUk": "Очистіть {i:apples|яблуко} та {i:onion|цибулю}, наріжте дрібними кубиками разом із {i:pickles|огірками} й додайте до миски."
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "canned_green_peas"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dodaj odsączony {i:canned_green_peas|groszek}, {i:mayo|majonez} z {i:mustard|musztardą}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i delikatnie wymieszaj.",
+      "textUk": "Додайте {i:canned_green_peas|горошок} без рідини, {i:mayo|майонез} з {i:mustard|гірчицею}, приправте {i:salt|сіллю} та {i:black_pepper|перцем} і обережно перемішайте."
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 7200,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wstaw sałatkę do lodówki, żeby smaki się połączyły.",
+      "textUk": "Поставте салат у холодильник, щоб смаки поєдналися."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_salatka_jarzynowa.webp"
+}

@@ -1,0 +1,293 @@
+{
+  "id": "rec_uk_golabki_leniwe",
+  "schema": 2,
+  "titlePl": "Gołąbki leniwe",
+  "titleUk": "Ліниві голубці",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "budget",
+    "freezer_friendly",
+    "kids",
+    "no_oven"
+  ],
+  "timeMinutes": 95,
+  "activeMinutes": 45,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 90,
+  "emoji": "🥬",
+  "ingredients": [
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone wieprzowe",
+      "nameUk": "Свинячий фарш",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cabbage",
+      "namePl": "Kapusta biała",
+      "nameUk": "Білокачанна капуста",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka do obtoczenia",
+      "nameUk": "Борошно для обвалювання",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 50,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 400,
+      "unitCode": "g",
+      "section": "sauce"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки",
+      "section": "sauce"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana do podania",
+      "nameUk": "Сметана до подачі",
+      "quantity": 100,
+      "unitCode": "g",
+      "optional": true,
+      "section": "serve"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan",
+        "sieve"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "cuePl": "ziarna są miękkie na brzegach, a w środku jeszcze twarde",
+      "cueUk": "зерна м'які по краях, а всередині ще тверді",
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "textPl": "Ugotuj {i:rice|ryż} w osolonej wodzie do połowy miękkości, odcedź i ostudź.",
+      "textUk": "Відваріть {i:rice|рис} у підсоленій воді до напівготовності, злийте воду й охолодіть."
+    },
+    {
+      "id": "s2",
+      "action": "blanch",
+      "tools": [
+        "cutting_board",
+        "bowl",
+        "sieve"
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Kapusta",
+        "labelUk": "Капуста"
+      },
+      "uses": [
+        {
+          "key": "cabbage"
+        }
+      ],
+      "textPl": "Drobno poszatkuj {i:cabbage|kapustę}, zalej wrzątkiem i odstaw, a potem odcedź i dobrze odciśnij.",
+      "textUk": "Дрібно нашаткуйте {i:cabbage|капусту}, залийте окропом і залиште, а потім злийте воду й добре відтисніть."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "minced_meat"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj w dużej misce {i:minced_meat|mięso mielone}, ostudzony ryż, kapustę, drobno posiekaną {i:onion|cebulę}, {i:eggs|jajko}, przeciśnięty przez praskę {i:garlic|czosnek}, {i:salt|sól} i {i:black_pepper|pieprz}.",
+      "textUk": "Змішайте у великій мисці {i:minced_meat|фарш}, охолоджений рис, капусту, дрібно посічену {i:onion|цибулю}, {i:eggs|яйце}, пропущений через прес {i:garlic|часник}, {i:salt|сіль} та {i:black_pepper|перець}."
+    },
+    {
+      "id": "s4",
+      "action": "shape",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Zwilżonymi dłońmi uformuj z masy około 12 owalnych kotlecików i obtocz je w {i:flour|mące}.",
+      "textUk": "Змоченими водою руками сформуйте з маси близько 12 овальних котлеток і обваляйте їх у {i:flour|борошні}."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "cuePl": "kotleciki są rumiane i trzymają kształt",
+      "cueUk": "котлетки рум'яні й тримають форму",
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Rozgrzej {i:oil|olej} na głębokiej patelni i krótko smaż kotleciki na średnim ogniu, aż się zarumienią z obu stron.",
+      "textUk": "Розігрійте {i:oil|олію} на глибокій сковороді й коротко смажте котлетки на середньому вогні, доки вони не підрум'яняться з обох боків."
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "background": true,
+      "after": [
+        "s5"
+      ],
+      "timer": {
+        "minSec": 2100,
+        "maxSec": 2700,
+        "labelPl": "Duszenie",
+        "labelUk": "Тушкування"
+      },
+      "cuePl": "ryż w środku jest miękki, a sos zgęstniał",
+      "cueUk": "рис усередині м'який, а соус загус",
+      "uses": [
+        {
+          "key": "tomato_passata"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "bay_leaf"
+        }
+      ],
+      "textPl": "Wymieszaj {i:tomato_passata|passatę} z {q:200 ml} wody i resztą {i:salt|soli}, wlej na patelnię, dodaj {i:bay_leaf|liść laurowy}. Przykryj i duś na małym ogniu.",
+      "textUk": "Змішайте {i:tomato_passata|пасату} з {q:200 ml} води та рештою {i:salt|солі}, влийте на сковороду, додайте {i:bay_leaf|лавровий лист}. Накрийте кришкою й тушкуйте на малому вогні."
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Podawaj gorące z sosem, z puree ziemniaczanym i łyżką {i:sour_cream|śmietany}.",
+      "textUk": "Подавайте гарячими з соусом, картопляним пюре та ложкою {i:sour_cream|сметани}."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_uk_golabki_leniwe.webp"
+}

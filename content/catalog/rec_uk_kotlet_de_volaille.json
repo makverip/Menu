@@ -1,0 +1,251 @@
+{
+  "id": "rec_uk_kotlet_de_volaille",
+  "schema": 2,
+  "titlePl": "Kotlet de volaille",
+  "titleUk": "Котлета по-київськи",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "kids",
+    "freezer_friendly"
+  ],
+  "timeMinutes": 70,
+  "activeMinutes": 35,
+  "difficulty": 3,
+  "baseServings": 4,
+  "popularity": 66,
+  "emoji": "🍗",
+  "imageUrl": "asset:///recipes/rec_uk_kotlet_de_volaille.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło zimne",
+      "nameUk": "Холодне вершкове масло",
+      "quantity": 80,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 20,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove",
+      "optional": true,
+      "section": "filling"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 50,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 100,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 120,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Drobno posiekaj {i:herbs|koperek} i wymieszaj go z miękkim {i:butter|masłem}, przeciśniętym {i:garlic|czosnkiem} i szczyptą soli. Uformuj cztery małe wałeczki i wstaw do zamrażarki na chwilę, aby stwardniały.",
+      "textUk": "Дрібно посічіть {i:herbs|кріп} і змішайте його з м'яким {i:butter|маслом}, видавленим {i:garlic|часником} та дрібкою солі. Сформуйте чотири невеликі ковбаски й покладіть у морозилку, щоб застигли."
+    },
+    {
+      "id": "s2",
+      "action": "cool",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Masło w zamrażarce",
+        "labelUk": "Масло в морозилці"
+      },
+      "textPl": "Zostaw masło ziołowe w zamrażarce, aż będzie twarde.",
+      "textUk": "Залиште зелене масло в морозилці, доки не затвердіє."
+    },
+    {
+      "id": "s3",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Rozetnij każdą {i:chicken_fillet|pierś z kurczaka} wzdłuż nie do końca i rozłóż jak książkę. Rozbij cienko przez folię spożywczą, uważając, by nie przedziurawić mięsa, i dopraw {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
+      "textUk": "Розріжте кожне {i:chicken_fillet|куряче філе} уздовж не до кінця й розгорніть книжкою. Тонко відбийте через харчову плівку, не пошкодивши м'ясо, та приправте {i:salt|сіллю} і {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s4",
+      "action": "roll",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "uses": [],
+      "textPl": "Na każdym płacie mięsa połóż zamrożony wałeczek masła ziołowego. Zawiń boki do środka i ciasno zwiń kotlet w kształt wrzeciona, dokładnie dociskając brzegi.",
+      "textUk": "На кожен шматок м'яса покладіть застиглу ковбаску зеленого масла. Загорніть краї всередину й щільно згорніть котлету у формі веретена, добре притиснувши шви."
+    },
+    {
+      "id": "s5",
+      "action": "coat",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "textPl": "Roztrzep {i:eggs|jajka} w misce. Obtocz każdego kotleta najpierw w {i:flour|mące}, potem zanurz w jajku i w {i:breadcrumbs|bułce tartej}. Dla szczelnej skórki powtórz zanurzenie w jajku i bułce tartej.",
+      "textUk": "Збийте {i:eggs|яйця} в мисці. Обваляйте кожну котлету спочатку в {i:flour|борошні}, потім занурте в яйце та в {i:breadcrumbs|панірувальні сухарі}. Для щільної скоринки повторіть занурення в яйце й сухарі."
+    },
+    {
+      "id": "s6",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Obsmażanie",
+        "labelUk": "Обсмажування"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na głębokiej patelni na średnim ogniu i obsmaż kotlety ze wszystkich stron na złoto. W środku mięso jest jeszcze surowe, więc w tym czasie nagrzej piekarnik.",
+      "textUk": "Розігрійте {i:oil|олію} на глибокій сковороді на середньому вогні та обсмажте котлети з усіх боків до золотистого кольору. Усередині м'ясо ще сире, тож тим часом розігрійте духовку.",
+      "cuePl": "panierka jest złocista z każdej strony",
+      "cueUk": "панірування золотисте з усіх боків"
+    },
+    {
+      "id": "s7",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "baking_tray",
+        "oven"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1080,
+        "labelPl": "Dopiekanie",
+        "labelUk": "Допікання"
+      },
+      "textPl": "Przełóż obsmażone kotlety na blachę wyłożoną papierem i dopiecz w nagrzanym piekarniku, aż mięso będzie ścięte na wskroś.",
+      "textUk": "Перекладіть обсмажені котлети на деко з пергаментом і допечіть у розігрітій духовці, доки м'ясо не пропечеться наскрізь.",
+      "cuePl": "mięso jest białe także przy nadzieniu, bez różowych miejsc (termometr: 75 °C)",
+      "cueUk": "м'ясо біле й біля начинки, без рожевих місць (термометр: 75 °C)"
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Odsącz kotlety na ręczniku papierowym i podawaj od razu z ziemniakami purée i lekką surówką. Krój ostrożnie, bo gorące masło może trysnąć.",
+      "textUk": "Промокніть котлети паперовим рушником і подавайте одразу з картопляним пюре та легким салатом. Розрізайте обережно: гаряче масло може бризнути."
+    }
+  ]
+}

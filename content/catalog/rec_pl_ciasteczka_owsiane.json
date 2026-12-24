@@ -1,0 +1,199 @@
+{
+  "id": "rec_pl_ciasteczka_owsiane",
+  "schema": 2,
+  "titlePl": "Ciasteczka owsiane",
+  "titleUk": "Вівсяне печиво",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack",
+    "second_breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "quick",
+    "kids",
+    "lunchbox"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 12,
+  "yieldMode": "pieces",
+  "yieldCount": 20,
+  "popularity": 95,
+  "emoji": "🍪",
+  "ingredients": [
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło miękkie",
+      "nameUk": "М'яке вершкове масло",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "brown_sugar",
+      "namePl": "Cukier brązowy",
+      "nameUk": "Коричневий цукор",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oatmeal",
+      "namePl": "Płatki owsiane",
+      "nameUk": "Вівсяні пластівці",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "baking_soda",
+      "namePl": "Soda oczyszczona",
+      "nameUk": "Харчова сода",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "pół łyżeczki",
+      "noteUk": "півчайної ложки"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 3,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "raisins",
+      "namePl": "Rodzynki",
+      "nameUk": "Родзинки",
+      "quantity": 60,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "brown_sugar"
+        }
+      ],
+      "textPl": "Rozetrzyj miękkie {i:butter|masło} z {i:brown_sugar|brązowym cukrem} na gładką masę.",
+      "textUk": "Розітріть м'яке {i:butter|масло} з {i:brown_sugar|коричневим цукром} до однорідної маси."
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Dodaj {i:eggs|jajko} i dokładnie wymieszaj.",
+      "textUk": "Додайте {i:eggs|яйце} та ретельно перемішайте."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "oatmeal"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "baking_soda"
+        },
+        {
+          "key": "cinnamon"
+        },
+        {
+          "key": "raisins"
+        }
+      ],
+      "textPl": "Wsyp {i:oatmeal|płatki owsiane}, {i:flour|mąkę}, {i:baking_soda|sodę}, {i:cinnamon|cynamon} i {i:raisins|rodzynki}, po czym wymieszaj na zwarte ciasto.",
+      "textUk": "Всипте {i:oatmeal|вівсяні пластівці}, {i:flour|борошно}, {i:baking_soda|соду}, {i:cinnamon|корицю} та {i:raisins|родзинки} і вимісіть щільне тісто."
+    },
+    {
+      "id": "s4",
+      "action": "shape",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Formuj z ciasta kulki wielkości orzecha włoskiego i ułóż je na jednej lub dwóch blachach wyłożonych papierem, w sporych odstępach. Lekko je spłaszcz.",
+      "textUk": "Зліпіть з тіста кульки завбільшки з волоський горіх і викладіть їх на одне чи два деко, вистелені папером, з великими відступами. Злегка приплющте."
+    },
+    {
+      "id": "s5",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "uses": [],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Ciasteczka",
+        "labelUk": "Печиво"
+      },
+      "textPl": "Piecz ciasteczka w nagrzanym piekarniku.",
+      "textUk": "Випікайте печиво в розігрітій духовці.",
+      "cuePl": "brzegi są złote, a środek jeszcze lekko miękki",
+      "cueUk": "краї золотисті, а середина ще трохи м'яка"
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zostaw ciasteczka na blasze na kilka minut, potem przełóż na kratkę, żeby stwardniały.",
+      "textUk": "Залиште печиво на деку на кілька хвилин, потім перекладіть на решітку, щоб воно стало хрусткішим."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_ciasteczka_owsiane.webp"
+}

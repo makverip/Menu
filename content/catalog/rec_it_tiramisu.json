@@ -1,0 +1,254 @@
+{
+  "id": "rec_it_tiramisu",
+  "schema": 2,
+  "titlePl": "Tiramisu",
+  "titleUk": "Тірамісу",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "make_ahead",
+    "no_oven",
+    "party"
+  ],
+  "timeMinutes": 280,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 8,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 75,
+  "emoji": "☕",
+  "ingredients": [
+    {
+      "ingredientId": "coffee",
+      "namePl": "Kawa mielona",
+      "nameUk": "Мелена кава",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "mocna",
+      "noteUk": "міцна"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs",
+      "notePl": "potrzebne żółtka, białka zostaw na inny deser",
+      "noteUk": "потрібні жовтки, білки залиште для іншого десерту"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mascarpone",
+      "namePl": "Mascarpone",
+      "nameUk": "Маскарпоне",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30%",
+      "nameUk": "Вершки 30%",
+      "quantity": 150,
+      "unitCode": "ml",
+      "notePl": "schłodzona",
+      "noteUk": "охолоджені"
+    },
+    {
+      "ingredientId": "lady_fingers",
+      "namePl": "Biszkopty savoiardi",
+      "nameUk": "Печиво савоярді",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "do posypania",
+      "noteUk": "для посипання"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl",
+        "sieve"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "coffee"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Kawa",
+        "labelUk": "Кава"
+      },
+      "textPl": "Zalej {i:coffee|kawę} {q:300 ml} wrzątku, odstaw na kilka minut i przecedź. Odstaw, aż całkiem ostygnie.",
+      "textUk": "Залийте {i:coffee|каву} {q:300 ml} окропу, залиште на кілька хвилин і процідіть. Залиште, щоб повністю охолола."
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "heat": "low",
+      "tools": [
+        "bowl",
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Masa żółtkowa",
+        "labelUk": "Жовтковий крем"
+      },
+      "textPl": "Oddziel żółtka od białek. Ubijaj {i:eggs|żółtka} z {i:sugar|cukrem} w misce nad garnkiem z gorącą wodą, aż masa będzie gęsta i jasna.",
+      "textUk": "Відокремте жовтки від білків. Збивайте {i:eggs|жовтки} з {i:sugar|цукром} у мисці над каструлею з гарячою водою, поки маса не стане густою й світлою.",
+      "cuePl": "masa jest gęsta, a trzepaczka zostawia ślad",
+      "cueUk": "маса густа, а вінчик залишає слід"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "mascarpone"
+        }
+      ],
+      "textPl": "Zdejmij miskę znad garnka i mieszaj, aż masa przestygnie. Dodaj {i:mascarpone|mascarpone} i zmiksuj na gładki krem.",
+      "textUk": "Зніміть миску з каструлі й помішуйте, поки маса не охолоне. Додайте {i:mascarpone|маскарпоне} і збийте до гладкого крему."
+    },
+    {
+      "id": "s4",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
+        {
+          "key": "cream_30"
+        }
+      ],
+      "textPl": "Ubij schłodzoną {i:cream_30|śmietankę} na sztywno i delikatnie wmieszaj do kremu.",
+      "textUk": "Збийте охолоджені {i:cream_30|вершки} до стійких піків і обережно вмішайте в крем."
+    },
+    {
+      "id": "s5",
+      "action": "assemble",
+      "tools": [
+        "baking_dish"
+      ],
+      "after": [
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "lady_fingers",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Zanurzaj po jednym {i:lady_fingers|biszkopcie} w ostudzonej kawie, tylko na moment, i układaj ciasno na dnie naczynia. Zużyj połowę biszkoptów.",
+      "textUk": "Занурюйте по одному {i:lady_fingers|савоярді} в охолоджену каву лише на мить і щільно викладайте на дно форми. Використайте половину печива."
+    },
+    {
+      "id": "s6",
+      "action": "spread",
+      "tools": [
+        "baking_dish"
+      ],
+      "after": [
+        "s5"
+      ],
+      "uses": [],
+      "textPl": "Rozsmaruj na biszkoptach połowę kremu.",
+      "textUk": "Рівномірно розподіліть по печиву половину крему."
+    },
+    {
+      "id": "s7",
+      "action": "assemble",
+      "tools": [
+        "baking_dish"
+      ],
+      "after": [
+        "s6"
+      ],
+      "uses": [
+        {
+          "key": "lady_fingers",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Zanurz w kawie resztę {i:lady_fingers|biszkoptów}, ułóż drugą warstwę i przykryj pozostałym kremem. Wyrównaj wierzch.",
+      "textUk": "Занурте в каву решту {i:lady_fingers|савоярді}, викладіть другий шар і покрийте рештою крему. Вирівняйте поверхню."
+    },
+    {
+      "id": "s8",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 14400,
+        "maxSec": 43200,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Przykryj tiramisu folią i wstaw do lodówki, aż krem się zetnie, a biszkopty zmiękną.",
+      "textUk": "Накрийте тірамісу плівкою й поставте в холодильник, поки крем не застигне, а печиво не стане м'яким."
+    },
+    {
+      "id": "s9",
+      "action": "serve",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "cocoa"
+        }
+      ],
+      "textPl": "Tuż przed podaniem posyp wierzch {i:cocoa|kakao} przez sitko i pokrój w kwadraty.",
+      "textUk": "Безпосередньо перед подачею посипте верх {i:cocoa|какао} крізь сито й наріжте квадратами."
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Tiramisu musi się schłodzić w lodówce co najmniej 4 godziny: zrób je dzień wcześniej.",
+      "textUk": "Тірамісу має охолоджуватися в холодильнику щонайменше 4 години: приготуйте його напередодні.",
+      "minutesBefore": 480
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_it_tiramisu.webp"
+}

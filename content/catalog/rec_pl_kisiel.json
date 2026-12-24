@@ -1,0 +1,142 @@
+{
+  "id": "rec_pl_kisiel",
+  "schema": 2,
+  "titlePl": "Kisiel",
+  "titleUk": "Кисіль густий",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack",
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "kids",
+    "budget",
+    "no_oven"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 77,
+  "emoji": "🍒",
+  "ingredients": [
+    {
+      "ingredientId": "frozen_forest_berries",
+      "namePl": "Owoce leśne mrożone",
+      "nameUk": "Заморожені лісові ягоди",
+      "quantity": 300,
+      "unitCode": "g",
+      "notePl": "lub truskawki, wiśnie, maliny",
+      "noteUk": "або полуниця, вишня, малина"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 60,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "potato_starch",
+      "namePl": "Mąka ziemniaczana",
+      "nameUk": "Картопляний крохмаль",
+      "quantity": 40,
+      "unitCode": "g",
+      "notePl": "około 3 łyżki",
+      "noteUk": "близько 3 ложок"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "frozen_forest_berries"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Owoce",
+        "labelUk": "Ягоди"
+      },
+      "textPl": "Zagotuj w rondlu {q:400 ml} wody z {i:frozen_forest_berries|owocami} i {i:sugar|cukrem}, potem gotuj, aż owoce zmiękną.",
+      "textUk": "Доведіть до кипіння в каструлі {q:400 ml} води з {i:frozen_forest_berries|ягодами} та {i:sugar|цукром}, потім варіть, поки ягоди не стануть м'якими.",
+      "cuePl": "owoce są miękkie, a płyn mocno wybarwiony",
+      "cueUk": "ягоди м'які, а рідина насиченого кольору"
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "potato_starch"
+        }
+      ],
+      "textPl": "Rozmieszaj w szklance {i:potato_starch|mąkę ziemniaczaną} z {q:100 ml} zimnej wody na gładką zawiesinę.",
+      "textUk": "Розмішайте в склянці {i:potato_starch|крохмаль} зі {q:100 ml} холодної води до гладкої суспензії."
+    },
+    {
+      "id": "s3",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Kisiel",
+        "labelUk": "Кисіль"
+      },
+      "textPl": "Zmniejsz ogień i wlewaj zawiesinę cienkim strumieniem, cały czas mieszając. Zagotuj i gotuj krótko, aż kisiel zgęstnieje.",
+      "textUk": "Зменште вогонь і вливайте суспензію тонкою цівкою, постійно помішуючи. Доведіть до кипіння й варіть недовго, поки кисіль не загусне.",
+      "cuePl": "kisiel jest gęsty i błyszczący",
+      "cueUk": "кисіль густий і блискучий"
+    },
+    {
+      "id": "s4",
+      "action": "pour",
+      "uses": [],
+      "textPl": "Rozlej kisiel do miseczek lub szklanek.",
+      "textUk": "Розлийте кисіль у піали чи склянки."
+    },
+    {
+      "id": "s5",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 3600,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Odstaw kisiel do wystygnięcia, jeszcze zgęstnieje. Podawaj ciepły lub schłodzony.",
+      "textUk": "Залиште кисіль остигати, він ще загусне. Подавайте теплим або охолодженим."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_kisiel.webp"
+}

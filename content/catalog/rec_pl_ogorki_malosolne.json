@@ -1,0 +1,177 @@
+{
+  "schema": 2,
+  "id": "rec_pl_ogorki_malosolne",
+  "titlePl": "Ogórki małosolne",
+  "titleUk": "Малосольні огірки",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "make_ahead",
+    "few_ingredients"
+  ],
+  "timeMinutes": 1110,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 6,
+  "popularity": 89,
+  "emoji": "🥒",
+  "seasonMonths": [
+    6,
+    7,
+    8
+  ],
+  "ingredients": [
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórki gruntowe małe",
+      "nameUk": "Невеликі грунтові огірки",
+      "quantity": 8,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 4,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek z baldachami",
+      "nameUk": "Кріп з парасольками",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "około 5 ziaren",
+      "noteUk": "близько 5 горошин"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól niejodowana",
+      "nameUk": "Сіль некопана",
+      "quantity": 30,
+      "unitCode": "g"
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Ogórki muszą stać w zalewie w temperaturze pokojowej około doby, zacznij więc dzień wcześniej.",
+      "textUk": "Огірки мають простояти в розсолі за кімнатної температури приблизно добу, тож починайте за день до подачі.",
+      "minutesBefore": 1440
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "cucumber"
+        }
+      ],
+      "textPl": "Umyj {i:cucumber|ogórki} i odetnij z obu stron końcówki.",
+      "textUk": "Вимийте {i:cucumber|огірки} й обріжте кінчики з обох боків."
+    },
+    {
+      "id": "s2",
+      "action": "peel",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Obierz {i:garlic|czosnek} i przekrój ząbki na połówki.",
+      "textUk": "Очистіть {i:garlic|часник} і розріжте зубчики навпіл."
+    },
+    {
+      "id": "s3",
+      "action": "assemble",
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        }
+      ],
+      "textPl": "Do dużego słoika włóż połowę {i:herbs|kopru}, czosnek, {i:bay_leaf|liście laurowe} i {i:allspice|ziele angielskie}. Ułóż pionowo ogórki i przykryj resztą kopru.",
+      "textUk": "У великий слоїк покладіть половину {i:herbs|кропу}, часник, {i:bay_leaf|лавровий лист} та {i:allspice|духмяний перець}. Щільно поставте огірки сторч і накрийте рештою кропу."
+    },
+    {
+      "id": "s4",
+      "action": "pour",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Rozpuść {i:salt|sól} w {q:750 ml} ciepłej wody i zalej ogórki tak, aby były przykryte. Słoik przykryj luźno.",
+      "textUk": "Розчиніть {i:salt|сіль} у {q:750 ml} теплої води й залийте огірки так, щоб вони були повністю покриті. Слоїк накрийте нещільно."
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 64800,
+        "maxSec": 86400,
+        "labelPl": "Kiszenie",
+        "labelUk": "Засолювання"
+      },
+      "textPl": "Zostaw słoik w temperaturze pokojowej, aż ogórki zmienią kolor na oliwkowy, a zalewa lekko zmętnieje.",
+      "textUk": "Залиште слоїк за кімнатної температури, доки огірки не стануть оливкового кольору, а розсіл трохи не помутніє.",
+      "cuePl": "ogórki są oliwkowe w środku i lekko kwaskowe",
+      "cueUk": "огірки всередині оливкові й злегка кисленькі"
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Odstaw słoik do lodówki i jedz ogórki schłodzone, najlepiej w ciągu kilku dni.",
+      "textUk": "Поставте слоїк у холодильник і їжте огірки охолодженими, найкраще протягом кількох днів."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_ogorki_malosolne.webp"
+}

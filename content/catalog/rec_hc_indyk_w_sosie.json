@@ -1,0 +1,194 @@
+{
+  "id": "rec_hc_indyk_w_sosie",
+  "schema": 2,
+  "titlePl": "Filet z indyka w sosie śmietanowym",
+  "titleUk": "Філе індички у вершковому соусі",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "no_oven"
+  ],
+  "timeMinutes": 30,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 67,
+  "emoji": "🍗",
+  "imageUrl": "asset:///recipes/rec_hc_indyk_w_sosie.webp",
+  "ingredients": [
+    {
+      "ingredientId": "turkey_breast_fillet",
+      "namePl": "Filet z indyka",
+      "nameUk": "Філе індички",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "cream_18",
+      "namePl": "Śmietanka 18%",
+      "nameUk": "Вершки 18%",
+      "quantity": 200,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki lub koperek",
+      "nameUk": "Петрушка або кріп",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "turkey_breast_fillet"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Pokrój {i:turkey_breast_fillet|filet z indyka} w równą kostkę. {i:onion|Cebulę} posiekaj w drobną kostkę, a {i:garlic|czosnek} drobno posiekaj lub przeciśnij przez praskę.",
+      "textUk": "Наріжте {i:turkey_breast_fillet|філе індички} рівними кубиками. {i:onion|Цибулю} наріжте дрібними кубиками, а {i:garlic|часник} дрібно посічіть або видавіть через прес."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Indyk",
+        "labelUk": "Індичка"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} z {i:butter|masłem} na patelni. Wrzuć indyka, dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i obsmaż do lekkiego zrumienienia.",
+      "textUk": "Розігрійте {i:oil|олію} з {i:butter|вершковим маслом} на сковороді. Викладіть індичку, приправте {i:salt|сіллю} та {i:black_pepper|перцем} і обсмажте до легкої рум'яності."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Dodaj cebulę i czosnek na patelnię i podsmażaj przez chwilę, aż cebula zmięknie i stanie się szklista.",
+      "textUk": "Додайте цибулю й часник на сковороду та пасеруйте короткий час, доки цибуля не стане м'якою й прозорою."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "cream_18"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Sos śmietanowy",
+        "labelUk": "Вершковий соус"
+      },
+      "textPl": "Wlej {i:cream_18|śmietankę}, zmniejsz ogień i gotuj na małym ogniu bez przykrycia, od czasu do czasu mieszając, aż sos lekko zgęstnieje.",
+      "textUk": "Влийте {i:cream_18|вершки}, зменште вогонь і варіть на малому вогні без кришки, час від часу помішуючи, доки соус злегка не загусне.",
+      "cuePl": "sos jest gładki i otula kawałki mięsa",
+      "cueUk": "соус гладкий і огортає шматочки м'яса"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Posyp posiekaną {i:herbs|zieleniną} i podawaj na ciepło z makaronem, ryżem lub ziemniakami purée.",
+      "textUk": "Посипте посіченою {i:herbs|зеленню} й подавайте теплим із макаронами, рисом або картопляним пюре."
+    }
+  ]
+}

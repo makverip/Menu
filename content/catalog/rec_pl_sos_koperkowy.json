@@ -1,0 +1,189 @@
+{
+  "schema": 2,
+  "id": "rec_pl_sos_koperkowy",
+  "titlePl": "Sos koperkowy",
+  "titleUk": "Вершковий соус з кропом",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "budget"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 96,
+  "emoji": "🌿",
+  "ingredients": [
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 250,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "cream_18",
+      "namePl": "Śmietanka 18%",
+      "nameUk": "Вершки 18%",
+      "quantity": 100,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Drobno posiekaj {i:herbs|koperek}.",
+      "textUk": "Дрібно наріжте {i:herbs|кріп}."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "low",
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Zasmażka",
+        "labelUk": "Заправка"
+      },
+      "textPl": "W rondelku roztop {i:butter|masło}, dodaj {i:flour|mąkę} i mieszaj, nie dopuszczając do zbrązowienia.",
+      "textUk": "У малій каструлі розтопіть {i:butter|масло}, додайте {i:flour|борошно} й помішуйте, не даючи підрум'янитися.",
+      "cuePl": "masa jest gładka i jasna",
+      "cueUk": "маса однорідна й світла"
+    },
+    {
+      "id": "s3",
+      "action": "whisk",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "heat": "medium",
+      "uses": [
+        {
+          "key": "milk"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Mleko",
+        "labelUk": "Молоко"
+      },
+      "textPl": "Wlewaj powoli {i:milk|mleko}, ciągle mieszając trzepaczką, żeby nie powstały grudki.",
+      "textUk": "Повільно вливайте {i:milk|молоко}, постійно розмішуючи вінчиком, щоб не утворилися грудочки.",
+      "cuePl": "sos jest gładki i lekko gęstnieje",
+      "cueUk": "соус однорідний і трохи густішає"
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "low",
+      "uses": [
+        {
+          "key": "cream_18"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Dolej {i:cream_18|śmietankę} i gotuj na małym ogniu, mieszając.",
+      "textUk": "Влийте {i:cream_18|вершки} й варіть на малому вогні, помішуючи.",
+      "cuePl": "sos oblepia łyżkę",
+      "cueUk": "соус покриває ложку"
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Zdejmij sos z ognia, dodaj koperek, {i:salt|sól} i {i:black_pepper|pieprz} oraz wymieszaj.",
+      "textUk": "Зніміть соус з вогню, додайте кріп, {i:salt|сіль} та {i:black_pepper|перець} і перемішайте."
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj ciepły do ryby, jajek na twardo lub młodych ziemniaków.",
+      "textUk": "Подавайте теплим до риби, круто звареного яйця чи молодої картоплі."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_sos_koperkowy.webp"
+}

@@ -1,0 +1,309 @@
+{
+  "id": "rec_pl_pierogi_z_miesem",
+  "schema": 2,
+  "titlePl": "Pierogi z mięsem",
+  "titleUk": "Вареники з м'ясом",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "freezer_friendly",
+    "leftovers"
+  ],
+  "timeMinutes": 150,
+  "activeMinutes": 90,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 82,
+  "emoji": "🥟",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "to_taste",
+      "key": "salt_dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do ciasta",
+      "nameUk": "Олія для тіста",
+      "quantity": 15,
+      "unitCode": "ml",
+      "section": "dough",
+      "key": "oil_dough"
+    },
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone wieprzowe lub wołowo-wieprzowe",
+      "nameUk": "Фарш свинячий або яловичо-свинячий",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 30,
+      "unitCode": "ml",
+      "section": "filling",
+      "key": "oil_fry"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do farszu",
+      "nameUk": "Сіль для начинки",
+      "quantity": 6,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "to_taste",
+      "key": "salt_filling"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 1,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "około 1 łyżeczka",
+      "noteUk": "близько 1 чайної ложки"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 40,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour",
+          "part": 0.9
+        },
+        {
+          "key": "salt_dough"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "oil_dough"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Wyrabianie",
+        "labelUk": "Замішування"
+      },
+      "textPl": "Wsyp {i:flour|mąkę} (trochę zostaw do podsypania) do miski z {i:salt_dough|solą}, dodaj {i:eggs|jajko} i {i:oil_dough|olej}, wlej {q:250 ml} ciepłej wody. Zagnieć gładkie, elastyczne ciasto.",
+      "textUk": "Всипте {i:flour|борошно} (трохи залиште для підсипання) в миску із {i:salt_dough|сіллю}, додайте {i:eggs|яйце} та {i:oil_dough|олію}, влийте {q:250 ml} теплої води. Замісіть гладке еластичне тісто."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2700,
+        "labelPl": "Ciasto",
+        "labelUk": "Тісто"
+      },
+      "textPl": "Przykryj ciasto miską i odstaw.",
+      "textUk": "Накрийте тісто мискою й залиште відпочити."
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę} i pokrój w drobną kostkę.",
+      "textUk": "Очистіть {i:onion|цибулю} й наріжте дрібними кубиками."
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil_fry"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Podsmaż cebulę na {i:oil_fry|oleju}, aż się zeszkli.",
+      "textUk": "Пасеруйте цибулю на {i:oil_fry|олії} до прозорості.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "minced_meat"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Farsz",
+        "labelUk": "Начинка"
+      },
+      "textPl": "Dodaj {i:minced_meat|mięso} i smaż, rozdrabniając je łyżką. Wlej {q:100 ml} wody i duś, aż płyn odparuje.",
+      "textUk": "Додайте {i:minced_meat|фарш} і смажте, розбиваючи його лопаткою. Влийте {q:100 ml} води й тушкуйте, доки рідина не википить.",
+      "cuePl": "mięso nie jest już różowe, a płyn odparował",
+      "cueUk": "м'ясо більше не рожеве, а рідина википіла"
+    },
+    {
+      "id": "s6",
+      "action": "season",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "salt_filling"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "marjoram"
+        }
+      ],
+      "textPl": "Dopraw farsz {i:salt_filling|solą}, {i:black_pepper|pieprzem} i {i:marjoram|majerankiem}, po czym zostaw do wystygnięcia.",
+      "textUk": "Приправте начинку {i:salt_filling|сіллю}, {i:black_pepper|перцем} та {i:marjoram|майораном} і залиште охолонути."
+    },
+    {
+      "id": "s7",
+      "action": "roll",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "flour",
+          "part": 0.1
+        }
+      ],
+      "textPl": "Rozwałkuj ciasto partiami na cienki placek (około 2 mm) na oprószonej {i:flour|mąką} stolnicy i wytnij szklanką kółka.",
+      "textUk": "Розкачайте тісто частинами в тонкий пласт (близько 2 мм) на присипаному {i:flour|борошном} столі й виріжте склянкою кружальця."
+    },
+    {
+      "id": "s8",
+      "action": "shape",
+      "after": [
+        "s6",
+        "s7"
+      ],
+      "uses": [],
+      "textPl": "Na środek każdego kółka nałóż porcję farszu, złóż na pół i dokładnie zlep brzegi.",
+      "textUk": "На середину кожного кружальця покладіть порцію начинки, складіть навпіл і ретельно защипніть краї."
+    },
+    {
+      "id": "s9",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Po wypłynięciu",
+        "labelUk": "Після спливання"
+      },
+      "textPl": "Wrzucaj pierogi partiami do osolonego wrzątku ({q:3000 ml}) i gotuj, aż wypłyną na powierzchnię, a potem jeszcze przez chwilę.",
+      "textUk": "Опускайте вареники порціями в підсолений окріп ({q:3000 ml}) і варіть, доки не спливуть, а потім ще трохи.",
+      "cuePl": "pierogi wypłynęły, a ciasto przy brzegu jest miękkie",
+      "cueUk": "вареники спливли, а тісто біля краю м'яке"
+    },
+    {
+      "id": "s10",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Odcedź pierogi, polej roztopionym {i:butter|masłem} i podawaj od razu.",
+      "textUk": "Відкиньте вареники на друшляк, полийте розтопленим {i:butter|маслом} і подавайте одразу."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_pierogi_z_miesem.webp"
+}

@@ -1,0 +1,245 @@
+{
+  "id": "rec_hc_kurczak_pieczony_w_calosci",
+  "schema": 2,
+  "titlePl": "Kurczak pieczony w całości",
+  "titleUk": "Курка запечена ціла",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven"
+  ],
+  "timeMinutes": 140,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 5,
+  "popularity": 78,
+  "emoji": "🐔",
+  "ingredients": [
+    {
+      "ingredientId": "whole_chicken",
+      "namePl": "Kurczak cały",
+      "nameUk": "Курка ціла",
+      "quantity": 1500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło miękkie",
+      "nameUk": "М'яке вершкове масло",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 4,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 5,
+      "unitCode": "g",
+      "notePl": "około 2 łyżeczki",
+      "noteUk": "близько 2 чайних ложок"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 1,
+      "unitCode": "g",
+      "notePl": "około 1 łyżeczka",
+      "noteUk": "близько 1 чайної ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do kurczaka",
+      "nameUk": "Сіль для курки",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "key": "salt_chicken"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 1000,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do ziemniaków",
+      "nameUk": "Сіль для картоплі",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "key": "salt_potatoes"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "uses": [
+        {
+          "key": "whole_chicken"
+        }
+      ],
+      "textPl": "Wyjmij z jamy {i:whole_chicken|kurczaka} podroby, opłucz go i dokładnie osusz ręcznikiem papierowym.",
+      "textUk": "Вийміть із порожнини {i:whole_chicken|курки} потрухи, промийте її й ретельно обсушіть паперовим рушником."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "paprika_sweet"
+        },
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "salt_chicken"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj miękkie {i:butter|masło} z przeciśniętym przez praskę {i:garlic|czosnkiem}, {i:paprika_sweet|papryką}, {i:marjoram|majerankiem}, {i:salt_chicken|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Змішайте м'яке {i:butter|масло} з пропущеним через прес {i:garlic|часником}, {i:paprika_sweet|паприкою}, {i:marjoram|майораном}, {i:salt_chicken|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s3",
+      "action": "coat",
+      "uses": [
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Rozsmaruj masę na skórze kurczaka i pod skórą piersi. Do środka włóż {i:lemon|cytrynę} przekrojoną na pół.",
+      "textUk": "Розподіліть масу по шкірі курки та під шкірою грудки. Усередину покладіть {i:lemon|лимон}, розрізаний навпіл."
+    },
+    {
+      "id": "s4",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "salt_potatoes"
+        }
+      ],
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w ćwiartki i wymieszaj z {i:oil|olejem} i {i:salt_potatoes|solą}.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте четвертинками й змішайте з {i:oil|олією} та {i:salt_potatoes|сіллю}."
+    },
+    {
+      "id": "s5",
+      "action": "assemble",
+      "tools": [
+        "baking_dish"
+      ],
+      "uses": [],
+      "textPl": "Ułóż kurczaka piersią do góry w naczyniu żaroodpornym, a ziemniaki rozłóż wokół.",
+      "textUk": "Покладіть курку грудкою догори у жаростійку форму, а картоплю розкладіть навколо."
+    },
+    {
+      "id": "s6",
+      "action": "roast",
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 4200,
+        "maxSec": 5400,
+        "labelPl": "Pieczenie kurczaka",
+        "labelUk": "Запікання курки"
+      },
+      "textPl": "Piecz w nagrzanym piekarniku, w połowie czasu polej kurczaka sokiem z naczynia. Jeśli skóra za szybko brązowieje, przykryj ją folią.",
+      "textUk": "Запікайте в розігрітій духовці, посередині часу полийте курку соком із форми. Якщо шкірка надто швидко темніє, накрийте її фольгою.",
+      "cuePl": "skórka jest złocista, a z udka wypływa przejrzysty sok",
+      "cueUk": "шкірка золотиста, а зі стегна витікає прозорий сік"
+    },
+    {
+      "id": "s7",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "textPl": "Przykryj kurczaka folią i odstaw, aby sok się rozłożył.",
+      "textUk": "Накрийте курку фольгою й залиште, щоб сік розподілився."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Pokrój kurczaka na porcje i podawaj z pieczonymi ziemniakami oraz surówką.",
+      "textUk": "Наріжте курку порціями й подавайте з печеною картоплею та салатом."
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Wyjmij kurczaka z lodówki godzinę przed pieczeniem, aby ogrzał się do temperatury pokojowej.",
+      "textUk": "Вийміть курку з холодильника за годину до запікання, щоб вона прогрілася до кімнатної температури.",
+      "minutesBefore": 60
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_hc_kurczak_pieczony_w_calosci.webp"
+}

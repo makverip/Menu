@@ -1,0 +1,136 @@
+{
+  "id": "rec_it_panini",
+  "schema": 2,
+  "titlePl": "Panini",
+  "titleUk": "Паніні",
+  "categoryId": "lunch",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "quick",
+    "no_oven"
+  ],
+  "timeMinutes": 12,
+  "activeMinutes": 12,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 56,
+  "emoji": "🥪",
+  "imageUrl": "asset:///recipes/rec_it_panini.webp",
+  "ingredients": [
+    {
+      "ingredientId": "ciabatta",
+      "namePl": "Bułki ciabatta",
+      "nameUk": "Булочки чабата",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mozzarella",
+      "namePl": "Mozzarella",
+      "nameUk": "Моцарела",
+      "quantity": 125,
+      "unitCode": "g",
+      "notePl": "1 kulka",
+      "noteUk": "1 кулька"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidor",
+      "nameUk": "Помідор",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "pesto",
+      "namePl": "Sos pesto",
+      "nameUk": "Соус песто",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "prosciutto_ham",
+      "namePl": "Szynka parmeńska lub gotowana",
+      "nameUk": "Прошутто або шинка",
+      "quantity": 60,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa z oliwek",
+      "nameUk": "Оливкова олія",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "ciabatta"
+        },
+        {
+          "key": "mozzarella"
+        },
+        {
+          "key": "tomatoes"
+        }
+      ],
+      "textPl": "Przekrój {i:ciabatta|ciabatty} wzdłuż na pół, a odsączoną {i:mozzarella|mozzarellę} oraz {i:tomatoes|pomidora} pokrój w plastry.",
+      "textUk": "Розріжте {i:ciabatta|чабати} уздовж навпіл, а обсушену {i:mozzarella|моцарелу} та {i:tomatoes|помідор} наріжте скибочками."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pesto"
+        },
+        {
+          "key": "prosciutto_ham"
+        }
+      ],
+      "textPl": "Posmaruj wewnętrzne strony pieczywa {i:pesto|sosem pesto}, ułóż na dolnych połówkach {i:prosciutto_ham|szynkę}, plastry mozzarelli oraz pomidora i złóż kanapki.",
+      "textUk": "Змастіть внутрішні боки булочок {i:pesto|соусом песто}, викладіть на нижні половинки {i:prosciutto_ham|прошутто}, скибочки моцарели й помідора та складіть сендвічі."
+    },
+    {
+      "id": "s3",
+      "action": "grill",
+      "heat": "medium",
+      "tools": [
+        "grill_pan",
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Opiekanie",
+        "labelUk": "Підсмажування"
+      },
+      "textPl": "Posmaruj wierzch bułek {i:oil|oliwą} i opiekaj na rozgrzanej patelni grillowej lub zwykłej patelni z obu stron, lekko dociskając łopatką.",
+      "textUk": "Змастіть верх булочок {i:oil|оливковою олією} і підсмажуйте на розігрітій сковороді-гриль або звичайній сковороді з обох боків, злегка притискаючи лопаткою.",
+      "cuePl": "pieczywo jest chrupiące i rumiane, a mozzarella w środku się ciągnie",
+      "cueUk": "булочка хрустка й рум’яна, а моцарела всередині тягнеться"
+    }
+  ]
+}

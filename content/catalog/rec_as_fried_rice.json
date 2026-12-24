@@ -1,0 +1,193 @@
+{
+  "id": "rec_as_fried_rice",
+  "schema": 2,
+  "titlePl": "Smażony ryż po azjatycku z jajkiem, warzywami i sosem sojowym",
+  "titleUk": "Смажений рис по-азійськи з яйцем, овочами та соєвим соусом",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "leftovers",
+    "budget"
+  ],
+  "timeMinutes": 18,
+  "activeMinutes": 18,
+  "difficulty": 1,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_as_fried_rice.webp",
+  "ingredients": [
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "corn",
+      "namePl": "Kukurydza",
+      "nameUk": "Кукурудза",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 35,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 25,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "textPl": "Ugotuj {i:rice|ryż} na sypko albo wykorzystaj chłodny ryż ugotowany dzień wcześniej, bo daje najlepszą teksturę.",
+      "textUk": "Відваріть {i:rice|рис} розсипчастим або використайте охолоджений учорашній рис, він найкращий для смаження.",
+      "cuePl": "ziarna są sypkie",
+      "cueUk": "зерна розсипчасті"
+    },
+    {
+      "id": "s2",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój marchewkę w drobną kostkę.",
+      "textUk": "Наріжте моркву дрібними кубиками."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "wok"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "corn"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Na mocnym ogniu podsmaż {i:carrot|marchewkę}, {i:corn|kukurydzę} i {i:garlic|czosnek} na {i:oil|oleju}, po czym przesuń warzywa na bok patelni.",
+      "textUk": "На сильному вогні обсмажте {i:carrot|моркву}, {i:corn|кукурудзу} й {i:garlic|часник} на {i:oil|олії}, потім зсуньте овочі на край пательні.",
+      "cuePl": "warzywa są lekko zrumienione",
+      "cueUk": "овочі злегка підрум'янилися"
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "wok"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Wbij w wolne miejsce roztrzepane {i:eggs|jajka}, usmaż na miękką jajecznicę i wymieszaj z warzywami.",
+      "textUk": "Влийте у вільне місце збиті {i:eggs|яйця}, приготуйте м'який скрембл і з'єднайте з овочами.",
+      "cuePl": "jajka są ścięte, ale miękkie",
+      "cueUk": "яйця схопилися, але м'які"
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "wok"
+      ],
+      "uses": [
+        {
+          "key": "soy_sauce"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "textPl": "Wsyp ryż, wlej {i:soy_sauce|sos sojowy} i smaż dynamicznie na dużym ogniu.",
+      "textUk": "Додайте рис і {i:soy_sauce|соєвий соус} та прогрійте на сильному вогні, постійно помішуючи."
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Posyp posiekaną {i:herbs|dymką}.",
+      "textUk": "Щедро посипте нарізаною {i:herbs|зеленою цибулею}."
+    }
+  ]
+}

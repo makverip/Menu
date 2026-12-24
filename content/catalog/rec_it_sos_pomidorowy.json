@@ -1,0 +1,206 @@
+{
+  "schema": 2,
+  "id": "rec_it_sos_pomidorowy",
+  "titlePl": "Sos pomidorowy podstawowy",
+  "titleUk": "Томатний соус",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "quick",
+    "budget",
+    "freezer_friendly",
+    "make_ahead"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 98,
+  "emoji": "🍅",
+  "ingredients": [
+    {
+      "ingredientId": "canned_tomatoes",
+      "namePl": "Pomidory krojone w puszce",
+      "nameUk": "Томати у власному соку",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa lub olej",
+      "nameUk": "Оливкова або звичайна олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "dried_basil",
+      "namePl": "Bazylia suszona",
+      "nameUk": "Сушений базилік",
+      "quantity": 1,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Drobno posiekaj {i:onion|cebulę} i {i:garlic|czosnek}.",
+      "textUk": "Дрібно наріжте {i:onion|цибулю} й {i:garlic|часник}."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "medium",
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Na średnim ogniu zeszklij cebulę na {i:oil|oliwie}.",
+      "textUk": "На середньому вогні пасеруйте цибулю на {i:oil|оливковій олії}.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "medium",
+      "uses": [],
+      "timer": {
+        "minSec": 45,
+        "maxSec": 60,
+        "labelPl": "Czosnek",
+        "labelUk": "Часник"
+      },
+      "textPl": "Dodaj czosnek i podsmażaj, ciągle mieszając.",
+      "textUk": "Додайте часник і смажте, постійно помішуючи.",
+      "cuePl": "czosnek pachnie, ale nie jest przypalony",
+      "cueUk": "часник пахне, але не підгорів"
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "low",
+      "uses": [
+        {
+          "key": "canned_tomatoes"
+        },
+        {
+          "key": "dried_basil"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wlej {i:canned_tomatoes|pomidory} z puszki, dodaj {i:dried_basil|bazylię}, {i:sugar|cukier}, {i:salt|sól} i {i:black_pepper|pieprz}. Gotuj na małym ogniu, od czasu do czasu mieszając.",
+      "textUk": "Влийте {i:canned_tomatoes|томати} з банки, додайте {i:dried_basil|базилік}, {i:sugar|цукор}, {i:salt|сіль} та {i:black_pepper|перець}. Варіть на малому вогні, час від часу помішуючи.",
+      "cuePl": "sos jest gęsty i nie ma już wodnistego płynu",
+      "cueUk": "соус густий, без водянистої рідини"
+    },
+    {
+      "id": "s5",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [],
+      "textPl": "Jeśli wolisz gładki sos, zmiksuj go blenderem ręcznym.",
+      "textUk": "Якщо любите однорідний соус, подрібніть його зануреним блендером."
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj z makaronem, na pizzę lub jako dodatek do mięsa i warzyw.",
+      "textUk": "Подавайте з макаронами, на піцу або як додаток до м'яса й овочів."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_it_sos_pomidorowy.webp"
+}

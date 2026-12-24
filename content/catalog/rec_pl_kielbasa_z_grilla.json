@@ -1,0 +1,96 @@
+{
+  "id": "rec_pl_kielbasa_z_grilla",
+  "schema": 2,
+  "titlePl": "Kiełbasa z grilla",
+  "titleUk": "Ковбаски на грилі",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "grill",
+    "grill_season",
+    "quick",
+    "few_ingredients",
+    "party"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "popularity": 58,
+  "emoji": "🌭",
+  "imageUrl": "asset:///recipes/rec_pl_kielbasa_z_grilla.webp",
+  "ingredients": [
+    {
+      "ingredientId": "sausage",
+      "namePl": "Kiełbasa śląska lub zwyczajna",
+      "nameUk": "Ковбаса (сілезька або інша)",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rye_bread",
+      "namePl": "Chleb żytni",
+      "nameUk": "Житній хліб",
+      "quantity": 4,
+      "unitCode": "slice"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "grill",
+      "heat": "medium",
+      "tools": [
+        "grill_pan"
+      ],
+      "uses": [
+        {
+          "key": "sausage"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Kiełbasa",
+        "labelUk": "Ковбаса"
+      },
+      "textPl": "Natnij {i:sausage|kiełbasę} w kratkę i piecz na ruszcie lub patelni grillowej nad średnim żarem, obracając, aż skórka będzie chrupiąca, a środek gorący. Surową białą kiełbasę najpierw sparz w gorącej, niewrzącej wodzie, aż będzie ścięta w środku.",
+      "textUk": "Надріжте {i:sausage|ковбасу} сіточкою й смажте на решітці чи сковороді-гриль на середньому жару, перевертаючи, доки шкірка не стане хрусткою, а середина гарячою. Сиру білу ковбасу спершу проваріть у гарячій, але не киплячій воді, доки вона не стане щільною всередині.",
+      "cuePl": "skórka jest rumiana i pęka w nacięciach",
+      "cueUk": "шкірка рум'яна й розкривається в надрізах"
+    },
+    {
+      "id": "s2",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "rye_bread"
+        }
+      ],
+      "textPl": "Podawaj z {i:mustard|musztardą} i {i:rye_bread|chlebem}.",
+      "textUk": "Подавайте з {i:mustard|гірчицею} та {i:rye_bread|хлібом}."
+    }
+  ]
+}

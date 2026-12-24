@@ -1,0 +1,155 @@
+{
+  "id": "rec_hc_warzywa_na_parze",
+  "schema": 2,
+  "titlePl": "Warzywa na parze",
+  "titleUk": "Овочі на пару",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "kids",
+    "multicooker",
+    "few_ingredients",
+    "light"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 8,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 65,
+  "emoji": "🥦",
+  "imageUrl": "asset:///recipes/rec_hc_warzywa_na_parze.webp",
+  "ingredients": [
+    {
+      "ingredientId": "broccoli",
+      "namePl": "Brokuł",
+      "nameUk": "Броколі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cauliflower",
+      "namePl": "Kalafior",
+      "nameUk": "Цвітна капуста",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 5,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "broccoli",
+          "part": 0.5
+        },
+        {
+          "key": "carrot",
+          "part": 0.5
+        },
+        {
+          "key": "cauliflower",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Obierz {i:carrot|marchew} i pokrój w plasterki. Umyj {i:broccoli|brokuł} i {i:cauliflower|kalafior}, podziel na małe różyczki.",
+      "textUk": "Очистіть {i:carrot|моркву} й наріжте кружальцями. Помийте {i:broccoli|броколі} та {i:cauliflower|цвітну капусту}, розберіть на невеликі суцвіття."
+    },
+    {
+      "id": "s2",
+      "action": "steam",
+      "after": [
+        "s1"
+      ],
+      "tools": [
+        "pot",
+        "sieve"
+      ],
+      "heat": "medium",
+      "timer": {
+        "minSec": 480,
+        "maxSec": 720,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "cuePl": "warzywa są miękkie, ale nie rozpadają się, a brokuł jest jaskrawozielony",
+      "cueUk": "овочі м'які, але не розпадаються, а броколі яскраво-зелена",
+      "uses": [
+        {
+          "key": "broccoli",
+          "part": 0.5
+        },
+        {
+          "key": "carrot",
+          "part": 0.5
+        },
+        {
+          "key": "cauliflower",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Zagotuj w garnku wodę ({q:500 ml}), ustaw na nim sitko lub wkład do gotowania na parze, ułóż {i:carrot|marchew} na spodzie, a na niej {i:cauliflower|kalafior} i {i:broccoli|brokuł}. Przykryj i gotuj na parze (możesz też użyć multicookera w trybie gotowania na parze).",
+      "textUk": "Закип'ятіть у каструлі воду ({q:500 ml}), поставте зверху сито або вставку для пароварки, викладіть знизу {i:carrot|моркву}, а на неї {i:cauliflower|цвітну капусту} й {i:broccoli|броколі}. Накрийте кришкою й готуйте на пару (можна також у мультиварці в режимі «на пару»)."
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Przełóż warzywa do miski, dodaj {i:butter|masło}, posyp {i:salt|solą} i posiekanym {i:herbs|koperkiem}, delikatnie wymieszaj.",
+      "textUk": "Перекладіть овочі в миску, додайте {i:butter|масло}, посипте {i:salt|сіллю} й посіченим {i:herbs|кропом}, обережно перемішайте."
+    }
+  ]
+}

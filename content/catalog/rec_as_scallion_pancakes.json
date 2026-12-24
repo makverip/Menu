@@ -1,0 +1,194 @@
+{
+  "id": "rec_as_scallion_pancakes",
+  "schema": 2,
+  "titlePl": "Chińskie placki z dymką",
+  "titleUk": "Китайські коржики із зеленою цибулею",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "snack",
+    "dinner"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "budget"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "yieldMode": "pieces",
+  "yieldCount": 4,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_as_scallion_pancakes.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 60,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam",
+      "nameUk": "Кунжут",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Wymieszaj {i:flour|mąkę} z {q:180 ml} gorącej wody i szczyptą {i:salt|soli}, a potem zagnieć gładkie ciasto.",
+      "textUk": "Змішайте {i:flour|борошно} зі {q:180 ml} гарячої води та дрібкою {i:salt|солі}, а потім замісіть гладке тісто.",
+      "cuePl": "ciasto jest gładkie i nie klei się do rąk",
+      "cueUk": "тісто гладке й не липне до рук"
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Ciasto",
+        "labelUk": "Тісто"
+      },
+      "textPl": "Przykryj ciasto ściereczką i odstaw.",
+      "textUk": "Накрийте тісто рушником і залиште відпочивати."
+    },
+    {
+      "id": "s3",
+      "action": "roll",
+      "after": [
+        "s1"
+      ],
+      "textPl": "Podziel ciasto na 4 części i każdą rozwałkuj cienko na okrągły placek.",
+      "textUk": "Поділіть тісто на 4 частини й кожну тонко розкачайте в круглий корж."
+    },
+    {
+      "id": "s4",
+      "action": "spread",
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.3
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Posmaruj każdy placek {i:oil|olejem}, posyp {i:salt|solą} i posiekaną {i:herbs|dymką}.",
+      "textUk": "Змастіть кожен корж {i:oil|олією}, приправте {i:salt|сіллю} і посипте посіченою {i:herbs|зеленою цибулею}."
+    },
+    {
+      "id": "s5",
+      "action": "shape",
+      "textPl": "Zwiń każdy placek w rulon, rulon zwiń w ślimaka i ponownie rozwałkuj na placek grubości ok. 5 mm.",
+      "textUk": "Скрутіть кожен корж у рулет, рулет — у равлика, і знову розкачайте в корж завтовшки близько 5 мм."
+    },
+    {
+      "id": "s6",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.7
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Pierwsza strona",
+        "labelUk": "Перший бік"
+      },
+      "textPl": "Smaż placki na rozgrzanym {i:oil|oleju} z jednej strony.",
+      "textUk": "Смажте коржі на розігрітій {i:oil|олії} з одного боку."
+    },
+    {
+      "id": "s7",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Druga strona",
+        "labelUk": "Другий бік"
+      },
+      "textPl": "Odwróć placki i smaż z drugiej strony na złoto.",
+      "textUk": "Переверніть коржі й смажте з другого боку до золотистого кольору.",
+      "cuePl": "placki są złote i chrupiące",
+      "cueUk": "коржики золотисті й хрусткі"
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sesame"
+        },
+        {
+          "key": "soy_sauce"
+        }
+      ],
+      "textPl": "Pokrój w trójkąty, posyp {i:sesame|sezamem} i podawaj z {i:soy_sauce|sosem sojowym} do maczania.",
+      "textUk": "Наріжте трикутниками, посипте {i:sesame|кунжутом} і подавайте з {i:soy_sauce|соєвим соусом} для вмочування."
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "id": "rec_it_pizza_domowa",
+  "schema": 2,
+  "titlePl": "Pizza domowa",
+  "titleUk": "Домашня піца",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "oven",
+    "kids",
+    "party"
+  ],
+  "timeMinutes": 125,
+  "activeMinutes": 45,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 100,
+  "emoji": "🍕",
+  "imageUrl": "asset:///recipes/rec_it_pizza_domowa.webp",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "dry_yeast",
+      "namePl": "Drożdże suszone",
+      "nameUk": "Сухі дріжджі",
+      "quantity": 7,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "1 saszetka",
+      "noteUk": "1 пакетик"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do ciasta",
+      "nameUk": "Сіль для тіста",
+      "quantity": 10,
+      "unitCode": "g",
+      "section": "dough",
+      "key": "salt_dough",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 3,
+      "unitCode": "tbsp",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 250,
+      "unitCode": "g",
+      "section": "sauce"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove",
+      "section": "sauce"
+    },
+    {
+      "ingredientId": "dried_oregano",
+      "namePl": "Oregano suszone",
+      "nameUk": "Сушений орегано",
+      "quantity": 1,
+      "unitCode": "g",
+      "section": "sauce",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do sosu",
+      "nameUk": "Сіль для соусу",
+      "quantity": 2,
+      "unitCode": "g",
+      "section": "sauce",
+      "key": "salt_sauce",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "mozzarella",
+      "namePl": "Mozzarella",
+      "nameUk": "Моцарела",
+      "quantity": 250,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "topping",
+      "optional": true
+    },
+    {
+      "ingredientId": "pork_ham_cooked",
+      "namePl": "Szynka",
+      "nameUk": "Шинка",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "topping",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "dry_yeast"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt_dough"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Wymieszaj w misce {i:flour|mąkę}, {i:dry_yeast|drożdże}, {i:sugar|cukier} i {i:salt_dough|sól}, wlej {q:300 ml} letniej wody i {i:oil|olej}, po czym połącz wszystko w klejące ciasto.",
+      "textUk": "Змішайте в мисці {i:flour|борошно}, {i:dry_yeast|дріжджі}, {i:sugar|цукор} і {i:salt_dough|сіль}, влийте {q:300 ml} теплої води та {i:oil|олію}, після чого з'єднайте все в липке тісто."
+    },
+    {
+      "id": "s2",
+      "action": "knead",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Wyrabianie",
+        "labelUk": "Замішування"
+      },
+      "textPl": "Wyrabiaj ciasto na stolnicy, aż będzie gładkie i elastyczne.",
+      "textUk": "Місіть тісто на столі, доки воно не стане гладким і еластичним.",
+      "cuePl": "ciasto jest gładkie i nie klei się do rąk",
+      "cueUk": "тісто гладке й не липне до рук"
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 5400,
+        "labelPl": "Wyrastanie",
+        "labelUk": "Підйом тіста"
+      },
+      "textPl": "Włóż ciasto do miski, przykryj ściereczką i odstaw w ciepłe miejsce do wyrośnięcia.",
+      "textUk": "Покладіть тісто в миску, накрийте рушником і залиште в теплому місці, щоб підійшло.",
+      "cuePl": "ciasto podwoiło objętość",
+      "cueUk": "тісто збільшилося вдвічі"
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "tomato_passata"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "dried_oregano"
+        },
+        {
+          "key": "salt_sauce"
+        }
+      ],
+      "textPl": "Wymieszaj {i:tomato_passata|passatę} z przeciśniętym przez praskę {i:garlic|czosnkiem}, {i:dried_oregano|oregano} i {i:salt_sauce|solą}.",
+      "textUk": "Змішайте {i:tomato_passata|пасату} з пропущеним через прес {i:garlic|часником}, {i:dried_oregano|орегано} та {i:salt_sauce|сіллю}."
+    },
+    {
+      "id": "s5",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "mushrooms"
+        },
+        {
+          "key": "pork_ham_cooked"
+        },
+        {
+          "key": "mozzarella"
+        }
+      ],
+      "textPl": "Pokrój {i:mushrooms|pieczarki} w cienkie plasterki, {i:pork_ham_cooked|szynkę} w paski, a {i:mozzarella|mozzarellę} w kostkę lub podrzyj na kawałki.",
+      "textUk": "Наріжте {i:mushrooms|печериці} тонкими пластинками, {i:pork_ham_cooked|шинку} смужками, а {i:mozzarella|моцарелу} кубиками або розірвіть на шматочки."
+    },
+    {
+      "id": "s6",
+      "action": "prep",
+      "oven": {
+        "celsius": 230,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Nagrzej piekarnik do 230°C razem z pustą blachą w środku.",
+      "textUk": "Розігрійте духовку до 230°C разом із порожнім деком усередині."
+    },
+    {
+      "id": "s7",
+      "action": "roll",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [],
+      "textPl": "Podziel ciasto na dwie części i rozwałkuj każdą na cienki placek o średnicy około 30 cm na papierze do pieczenia.",
+      "textUk": "Розділіть тісто на дві частини й розкачайте кожну в тонкий корж діаметром близько 30 см на пергаменті для випікання."
+    },
+    {
+      "id": "s8",
+      "action": "spread",
+      "tools": [],
+      "after": [
+        "s4"
+      ],
+      "uses": [],
+      "textPl": "Rozsmaruj sos na plackach, zostawiając około 1 cm wolnego brzegu.",
+      "textUk": "Розмажте соус по коржах, залишивши вільним край завширшки близько 1 см."
+    },
+    {
+      "id": "s9",
+      "action": "assemble",
+      "tools": [],
+      "after": [
+        "s5"
+      ],
+      "uses": [],
+      "textPl": "Rozłóż na sosie mozzarellę, szynkę i pieczarki.",
+      "textUk": "Викладіть на соус моцарелу, шинку та печериці."
+    },
+    {
+      "id": "s10",
+      "action": "bake",
+      "oven": {
+        "celsius": 230,
+        "mode": "top_bottom",
+        "preheat": false
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "after": [
+        "s6"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Pizza",
+        "labelUk": "Піца"
+      },
+      "textPl": "Zsuń pierwszą pizzę razem z papierem na gorącą blachę i piecz na środkowej półce. Drugą upiecz tak samo.",
+      "textUk": "Зсуньте першу піцу разом із папером на гаряче деко й випікайте на середньому рівні. Другу випечіть так само.",
+      "cuePl": "brzegi są złote, a ser rozpuszczony i lekko zarumieniony",
+      "cueUk": "краї золотисті, а сир розплавлений і трохи підрум'янений"
+    },
+    {
+      "id": "s11",
+      "action": "serve",
+      "tools": [],
+      "uses": [],
+      "textPl": "Pokrój pizzę na kawałki i podawaj od razu.",
+      "textUk": "Наріжте піцу на шматки й подавайте одразу."
+    }
+  ]
+}

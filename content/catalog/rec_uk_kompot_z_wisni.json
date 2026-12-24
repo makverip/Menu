@@ -1,0 +1,131 @@
+{
+  "id": "rec_uk_kompot_z_wisni",
+  "schema": 2,
+  "titlePl": "Kompot z wiśni",
+  "titleUk": "Компот з вишні",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "lunch",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "one_pot",
+    "budget",
+    "kids"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 8,
+  "seasonMonths": [
+    6,
+    7
+  ],
+  "popularity": 65,
+  "emoji": "🍒",
+  "imageUrl": "asset:///recipes/rec_uk_kompot_z_wisni.webp",
+  "ingredients": [
+    {
+      "ingredientId": "sour_cherries",
+      "namePl": "Wiśnie",
+      "nameUk": "Вишня",
+      "quantity": 500,
+      "unitCode": "g",
+      "notePl": "świeże lub mrożone",
+      "noteUk": "свіжа або заморожена"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 100,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "fresh_mint",
+      "namePl": "Mięta świeża",
+      "nameUk": "Свіжа м'ята",
+      "quantity": 5,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "kilka listków",
+      "noteUk": "кілька листочків"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "bowl",
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "sour_cherries"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "textPl": "Opłucz {i:sour_cherries|wiśnie} i oderwij ogonki (mrożonych nie trzeba rozmrażać). Zagotuj w garnku {q:2000 ml} wody z {i:sugar|cukrem}, mieszając do rozpuszczenia.",
+      "textUk": "Промийте {i:sour_cherries|вишню} й відірвіть плодоніжки (заморожену розморожувати не потрібно). Доведіть до кипіння в каструлі {q:2000 ml} води з {i:sugar|цукром}, помішуючи до розчинення."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Kompot",
+        "labelUk": "Компот"
+      },
+      "textPl": "Wsyp wiśnie do wrzątku, znów doprowadź do wrzenia i gotuj krótko na małym ogniu.",
+      "textUk": "Всипте вишню в окріп, знову доведіть до кипіння й недовго варіть на малому вогні.",
+      "cuePl": "skórki wiśni lekko pękają, a napój ma rubinowy kolor",
+      "cueUk": "шкірка вишень злегка тріскається, а напій має рубіновий колір"
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "fresh_mint"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Naciąganie",
+        "labelUk": "Настоювання"
+      },
+      "textPl": "Zdejmij garnek z ognia, wyciśnij sok z {i:lemon|cytryny}, dodaj {i:fresh_mint|miętę} i odstaw pod przykryciem, żeby kompot naciągnął. Podawaj ciepły, z kostkami lodu lub po schłodzeniu.",
+      "textUk": "Зніміть каструлю з вогню, вичавіть сік з {i:lemon|лимона}, додайте {i:fresh_mint|м'яту} й залиште під кришкою настоятися. Подавайте теплим, із кубиками льоду або після охолодження."
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "id": "rec_hc_komosa_ryzowa",
+  "schema": 2,
+  "titlePl": "Komosa ryżowa",
+  "titleUk": "Кіноа на гарнір",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 48,
+  "emoji": "🌾",
+  "imageUrl": "asset:///recipes/rec_hc_komosa_ryzowa.webp",
+  "ingredients": [
+    {
+      "ingredientId": "quinoa",
+      "namePl": "Komosa ryżowa",
+      "nameUk": "Кіноа",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "quinoa"
+        }
+      ],
+      "textPl": "Dokładnie przepłucz {i:quinoa|komosę} na sicie pod bieżącą wodą, żeby nie była gorzka.",
+      "textUk": "Ретельно промийте {i:quinoa|кіноа} на ситі під проточною водою, щоб не гірчила."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Komosa",
+        "labelUk": "Кіноа"
+      },
+      "textPl": "Zalej {q:400 ml} wody, dodaj {i:salt|sól}, zagotuj i gotuj pod przykryciem na małym ogniu, aż woda się wchłonie.",
+      "textUk": "Залийте {q:400 ml} води, додайте {i:salt|сіль}, закип'ятіть і варіть під кришкою на малому вогні, доки вода не вбереться.",
+      "cuePl": "przy ziarnach widać białe ogonki",
+      "cueUk": "біля зерен видно білі хвостики"
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "textPl": "Zdejmij z ognia, odstaw pod przykryciem, potem rozdziel widelcem i dodaj {i:butter|masło}.",
+      "textUk": "Зніміть з вогню, залиште під кришкою, потім розпушіть виделкою й додайте {i:butter|масло}."
+    }
+  ]
+}

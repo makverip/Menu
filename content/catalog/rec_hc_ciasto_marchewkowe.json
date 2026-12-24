@@ -1,0 +1,219 @@
+{
+  "id": "rec_hc_ciasto_marchewkowe",
+  "schema": 2,
+  "titlePl": "Ciasto marchewkowe",
+  "titleUk": "Морквяний пиріг",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "make_ahead",
+    "american"
+  ],
+  "timeMinutes": 95,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 8,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 71,
+  "emoji": "🥕",
+  "imageUrl": "asset:///recipes/rec_hc_ciasto_marchewkowe.webp",
+  "ingredients": [
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 3,
+      "unitCode": "pcs",
+      "section": "dough",
+      "notePl": "około 250 g",
+      "noteUk": "близько 250 г"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej roślinny",
+      "nameUk": "Рослинна олія",
+      "quantity": 150,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 220,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач тіста",
+      "quantity": 8,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "1,5 łyżeczki",
+      "noteUk": "1,5 ч. ложки"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 5,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 60,
+      "unitCode": "g",
+      "section": "dough",
+      "optional": true
+    },
+    {
+      "ingredientId": "cream_cheese",
+      "namePl": "Serek śmietankowy",
+      "nameUk": "Вершковий крем-сир",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 40,
+      "unitCode": "g",
+      "section": "topping"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "walnuts"
+        }
+      ],
+      "textPl": "Obierz {i:carrot|marchew} i zetrzyj na drobnych oczkach tarki. Grubo posiekaj {i:walnuts|orzechy włoskie}.",
+      "textUk": "Очистіть {i:carrot|моркву} й натріть на дрібній тертці. Крупно посічіть {i:walnuts|волоські горіхи}."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "baking_powder"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "textPl": "W misce roztrzep {i:eggs|jajka} z {i:sugar|cukrem} i {i:oil|olejem}. Wsyp {i:flour|mąkę} z {i:baking_powder|proszkiem do pieczenia} i {i:cinnamon|cynamonem}, wymieszaj, a na koniec dodaj startą marchew i orzechy.",
+      "textUk": "У мисці збийте {i:eggs|яйця} з {i:sugar|цукром} і {i:oil|олією}. Всипте {i:flour|борошно} з {i:baking_powder|розпушувачем} та {i:cinnamon|корицею}, перемішайте й додайте терту моркву з горіхами."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 2700,
+        "labelPl": "Ciasto marchewkowe",
+        "labelUk": "Морквяний пиріг"
+      },
+      "textPl": "Przelej ciasto do tortownicy wyłożonej papierem do pieczenia i piecz w nagrzanym piekarniku.",
+      "textUk": "Перелийте тісто у форму, вистелену пергаментом, і випікайте в розігрітій духовці.",
+      "cuePl": "wykałaczka wbita w środek jest sucha",
+      "cueUk": "зубочистка, встромлена в середину, суха"
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2400,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wystudź całkowicie ciasto w formie.",
+      "textUk": "Повністю остудіть пиріг у формі."
+    },
+    {
+      "id": "s5",
+      "action": "spread",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cream_cheese"
+        },
+        {
+          "key": "powdered_sugar"
+        }
+      ],
+      "textPl": "Wymieszaj {i:cream_cheese|serek śmietankowy} z {i:powdered_sugar|cukrem pudrem} i równomiernie rozsmaruj na ostudzonym cieście.",
+      "textUk": "Змішайте {i:cream_cheese|вершковий крем-сир} із {i:powdered_sugar|цукровою пудрою} та рівномірно розподіліть на охолодженому пирозі."
+    }
+  ]
+}

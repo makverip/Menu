@@ -1,0 +1,367 @@
+{
+  "id": "rec_uk_pyrizhky_z_kartopleiu",
+  "schema": 2,
+  "titlePl": "Pirożki z ziemniakami",
+  "titleUk": "Пиріжки з картоплею",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "lunch",
+    "snack",
+    "second_breakfast"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "budget",
+    "freezer_friendly",
+    "lunchbox",
+    "no_oven"
+  ],
+  "timeMinutes": 150,
+  "activeMinutes": 70,
+  "difficulty": 2,
+  "baseServings": 6,
+  "yieldMode": "pieces",
+  "yieldCount": 14,
+  "popularity": 74,
+  "emoji": "🥟",
+  "imageUrl": "asset:///recipes/rec_uk_pyrizhky_z_kartopleiu.webp",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "dry_yeast",
+      "namePl": "Drożdże suszone",
+      "nameUk": "Сухі дріжджі",
+      "quantity": 7,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 15,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko ciepłe",
+      "nameUk": "Тепле молоко",
+      "quantity": 250,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 3,
+      "unitCode": "tbsp",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 800,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "oil",
+      "key": "oil_filling",
+      "namePl": "Olej do farszu",
+      "nameUk": "Олія для начинки",
+      "quantity": 3,
+      "unitCode": "tbsp",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "salt",
+      "key": "salt_filling",
+      "namePl": "Sól do farszu",
+      "nameUk": "Сіль для начинки",
+      "quantity": 6,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 15,
+      "unitCode": "g",
+      "section": "filling",
+      "optional": true
+    },
+    {
+      "ingredientId": "oil",
+      "key": "oil_frying",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 300,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "dry_yeast"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wymieszaj w misce {i:flour|mąkę}, {i:dry_yeast|drożdże suszone}, {i:sugar|cukier} i {i:salt|sól}.",
+      "textUk": "Змішайте в мисці {i:flour|борошно}, {i:dry_yeast|сухі дріжджі}, {i:sugar|цукор} і {i:salt|сіль}."
+    },
+    {
+      "id": "s2",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Wyrabianie ciasta",
+        "labelUk": "Замішування тіста"
+      },
+      "textPl": "Dodaj ciepłe {i:milk|mleko}, {i:oil|olej} i {i:eggs|jajko}, po czym zagnieć miękkie ciasto, które nie klei się do rąk.",
+      "textUk": "Додайте тепле {i:milk|молоко}, {i:oil|олію} та {i:eggs|яйце}, потім замісіть м'яке тісто, що не липне до рук.",
+      "cuePl": "ciasto jest gładkie i elastyczne",
+      "cueUk": "тісто гладке й еластичне"
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 4500,
+        "labelPl": "Wyrastanie ciasta",
+        "labelUk": "Підйом тіста"
+      },
+      "textPl": "Przykryj ciasto ściereczką i zostaw w cieple do wyrośnięcia. W tym czasie przygotuj farsz.",
+      "textUk": "Накрийте тісто рушником і залиште в теплі, щоб воно піднялося. Тим часом приготуйте начинку.",
+      "cuePl": "ciasto podwoiło objętość",
+      "cueUk": "тісто збільшилося вдвічі"
+    },
+    {
+      "id": "s4",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "potatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój na kawałki, zalej {q:1500 ml} wody i gotuj do miękkości.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте шматками, залийте {q:1500 ml} води й варіть до м'якості.",
+      "cuePl": "nóż łatwo wchodzi w ziemniaki",
+      "cueUk": "ніж легко входить у картоплю"
+    },
+    {
+      "id": "s5",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "cutting_board",
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "oil_filling"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Drobno posiekaj {i:onion|cebulę} i zeszklij ją na {i:oil_filling|oleju}, aż lekko się zrumieni.",
+      "textUk": "Дрібно наріжте {i:onion|цибулю} й обсмажте на {i:oil_filling|олії} до легкої золотинки.",
+      "cuePl": "cebula jest miękka i złotawa",
+      "cueUk": "цибуля м'яка й золотиста"
+    },
+    {
+      "id": "s6",
+      "action": "mash",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "salt_filling"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Odcedź ziemniaki i utłucz na gładkie purée. Wmieszaj cebulę, dopraw {i:salt_filling|solą} i {i:black_pepper|pieprzem}, dodaj posiekany {i:herbs|koperek}.",
+      "textUk": "Злийте воду з картоплі й розтовчіть її на гладке пюре. Вмішайте цибулю, приправте {i:salt_filling|сіллю} і {i:black_pepper|перцем}, додайте посічений {i:herbs|кріп}."
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Stygnięcie farszu",
+        "labelUk": "Охолодження начинки"
+      },
+      "textPl": "Odstaw farsz do wystudzenia, żeby nie rozmiękczył ciasta.",
+      "textUk": "Залиште начинку охолонути, щоб вона не розм'якшила тісто."
+    },
+    {
+      "id": "s8",
+      "action": "shape",
+      "after": [
+        "s3",
+        "s7"
+      ],
+      "uses": [],
+      "textPl": "Podziel ciasto na 14 kulek. Każdą rozpłaszcz dłonią, nałóż porcję farszu, mocno zlep brzegi i lekko spłaszcz pirożek szwem do dołu.",
+      "textUk": "Розділіть тісто на 14 кульок. Кожну розплющіть долонею, покладіть порцію начинки, міцно защипніть краї й злегка сплющте пиріжок швом донизу."
+    },
+    {
+      "id": "s9",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Odpoczynek pirożków",
+        "labelUk": "Пиріжки відпочивають"
+      },
+      "textPl": "Ułóż pirożki na oprószonej mąką stolnicy, przykryj ściereczką i zostaw, aż lekko napuchną.",
+      "textUk": "Викладіть пиріжки на присипану борошном дошку, накрийте рушником і залиште, доки трохи не підіймуться.",
+      "cuePl": "pirożki są lekko puszyste",
+      "cueUk": "пиріжки трохи пухкі"
+    },
+    {
+      "id": "s10",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil_frying"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Smażenie pirożków",
+        "labelUk": "Смаження пиріжків"
+      },
+      "textPl": "Rozgrzej {i:oil_frying|olej} na głębokiej patelni i smaż pirożki partiami szwem do dołu, a potem z drugiej strony, aż będą rumiane.",
+      "textUk": "Розігрійте {i:oil_frying|олію} в глибокій пательні й смажте пиріжки партіями спершу швом донизу, потім з іншого боку, до рум'яної скоринки.",
+      "cuePl": "obie strony są złotobrązowe",
+      "cueUk": "обидва боки золотисто-коричневі"
+    },
+    {
+      "id": "s11",
+      "action": "drain",
+      "uses": [],
+      "textPl": "Wyjmuj pirożki na ręcznik papierowy, żeby odsączyć tłuszcz. Podawaj ciepłe.",
+      "textUk": "Викладайте пиріжки на паперовий рушник, щоб стекла олія. Подавайте теплими."
+    }
+  ]
+}

@@ -1,0 +1,306 @@
+{
+  "id": "rec_uk_plov",
+  "schema": 2,
+  "titlePl": "Plov z wieprzowiną",
+  "titleUk": "Плов",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "make_ahead",
+    "no_oven"
+  ],
+  "timeMinutes": 125,
+  "activeMinutes": 50,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 99,
+  "emoji": "🍚",
+  "imageUrl": "asset:///recipes/rec_uk_plov.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pork_shoulder",
+      "namePl": "Łopatka wieprzowa",
+      "nameUk": "Свиняча лопатка",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż długoziarnisty",
+      "nameUk": "Рис довгозернистий",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 100,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek w łupinie",
+      "nameUk": "Часник у лушпинні",
+      "quantity": 6,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "cumin",
+      "namePl": "Kmin rzymski",
+      "nameUk": "Кумін (зіра)",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka z czubkiem",
+      "noteUk": "1 ч. ложка з гіркою"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 12,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2700,
+        "labelPl": "Namaczanie ryżu",
+        "labelUk": "Замочування рису"
+      },
+      "textPl": "Przepłucz {i:rice|ryż} do klarownej wody, zalej gorącą wodą {q:1000 ml} i odstaw.",
+      "textUk": "Промийте {i:rice|рис} до прозорої води, залийте гарячою водою {q:1000 ml} і залиште."
+    },
+    {
+      "id": "s2",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pork_shoulder"
+        }
+      ],
+      "textPl": "Pokrój {i:pork_shoulder|mięso} w kostkę o boku około 3 cm i osusz ręcznikiem papierowym.",
+      "textUk": "Наріжте {i:pork_shoulder|м'ясо} кубиками зі стороною близько 3 см і обсушіть паперовим рушником."
+    },
+    {
+      "id": "s3",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "textPl": "Pokrój {i:onion|cebulę} w półplasterki, a {i:carrot|marchew} w grube słupki.",
+      "textUk": "Наріжте {i:onion|цибулю} півкільцями, а {i:carrot|моркву} товстими брусочками."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Mięso",
+        "labelUk": "М'ясо"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} w grubościennym garnku i obsmażaj mięso na dużym ogniu, od czasu do czasu mieszając.",
+      "textUk": "Розігрійте {i:oil|олію} в товстостінній каструлі й обсмажуйте м'ясо на сильному вогні, час від часу помішуючи.",
+      "cuePl": "mięso jest rumiane ze wszystkich stron",
+      "cueUk": "м'ясо рум'яне з усіх боків"
+    },
+    {
+      "id": "s5",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Dodaj cebulę i smaż, mieszając, aż zmięknie i zacznie się rumienić.",
+      "textUk": "Додайте цибулю й смажте, помішуючи, доки вона не стане м'якою та не почне рум'яніти.",
+      "cuePl": "cebula jest miękka i złotawa",
+      "cueUk": "цибуля м'яка й золотиста"
+    },
+    {
+      "id": "s6",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Marchew",
+        "labelUk": "Морква"
+      },
+      "textPl": "Dodaj marchew i smaż, od czasu do czasu mieszając.",
+      "textUk": "Додайте моркву й смажте, час від часу помішуючи.",
+      "cuePl": "marchew jest lekko zmiękła",
+      "cueUk": "морква трохи пом'якшала"
+    },
+    {
+      "id": "s7",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "cumin"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Mięso z warzywami",
+        "labelUk": "М'ясо з овочами"
+      },
+      "textPl": "Dodaj {i:salt|sól}, {i:black_pepper|pieprz} i {i:cumin|kmin}, wlej {q:150 ml} gorącej wody, przykryj i duś na małym ogniu.",
+      "textUk": "Додайте {i:salt|сіль}, {i:black_pepper|перець} і {i:cumin|кумін}, влийте {q:150 ml} гарячої води, накрийте кришкою й тушкуйте на малому вогні.",
+      "cuePl": "mięso jest prawie miękkie",
+      "cueUk": "м'ясо майже м'яке"
+    },
+    {
+      "id": "s8",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1",
+        "s7"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Odparowanie wody",
+        "labelUk": "Википання води"
+      },
+      "textPl": "Odcedź ryż i rozłóż go równo na mięsie, nie mieszając. Wciśnij w ryż {i:garlic|ząbki czosnku}, a następnie ostrożnie wlej wrzątek {q:600 ml}, tak aby sięgał około 1 cm ponad ryż.",
+      "textUk": "Відкиньте рис на друшляк і рівномірно викладіть на м'ясо, не перемішуючи. Втисніть у рис {i:garlic|зубчики часнику}, а потім обережно влийте окріп {q:600 ml} так, щоб він сягав приблизно на 1 см вище рису.",
+      "cuePl": "woda odparowała, a na powierzchni ryżu widać dziurki",
+      "cueUk": "вода википіла, а на поверхні рису видно дірочки"
+    },
+    {
+      "id": "s9",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Parowanie pod przykryciem",
+        "labelUk": "Томління під кришкою"
+      },
+      "textPl": "Zgarnij ryż w kopczyk, zrób w nim kilka dziur drewnianą łyżką, zmniejsz ogień do minimum i dochodź pod przykryciem.",
+      "textUk": "Зберіть рис купкою, зробіть у ній кілька дірок дерев'яною ложкою, зменште вогонь до мінімуму й доводьте до готовності під кришкою.",
+      "cuePl": "ryż jest miękki i sypki",
+      "cueUk": "рис м'який і розсипчастий"
+    },
+    {
+      "id": "s10",
+      "action": "rest",
+      "tools": [],
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "textPl": "Zdejmij garnek z ognia i zostaw pod przykryciem.",
+      "textUk": "Зніміть каструлю з вогню й залиште під кришкою."
+    },
+    {
+      "id": "s11",
+      "action": "serve",
+      "tools": [],
+      "uses": [],
+      "textPl": "Delikatnie przemieszaj plov od dołu do góry, przełóż na półmisek i podawaj od razu, na przykład z surówką z pomidorów i cebuli.",
+      "textUk": "Обережно перемішайте плов знизу вгору, викладіть на блюдо й подавайте одразу, наприклад із салатом із помідорів та цибулі."
+    }
+  ]
+}

@@ -1,0 +1,206 @@
+{
+  "id": "rec_pl_szaszlyki_drobiowe",
+  "schema": 2,
+  "titlePl": "Szaszłyki z kurczaka",
+  "titleUk": "Шашлички з курки",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "grill",
+    "grill_season",
+    "party",
+    "kids"
+  ],
+  "timeMinutes": 60,
+  "activeMinutes": 30,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "popularity": 66,
+  "emoji": "🍢",
+  "imageUrl": "asset:///recipes/rec_pl_szaszlyki_drobiowe.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 40,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "grill_seasoning",
+      "namePl": "Przyprawa do grilla",
+      "nameUk": "Приправа для гриля",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ложка"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Солодкий перець",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula czerwona",
+      "nameUk": "Червона цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "zucchini",
+      "namePl": "Cukinia",
+      "nameUk": "Цукіні",
+      "quantity": 1,
+      "unitCode": "pcs"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        }
+      ],
+      "textPl": "Pokrój {i:chicken_fillet|filet} w kostkę o boku około 3 cm.",
+      "textUk": "Наріжте {i:chicken_fillet|філе} кубиками зі стороною близько 3 см."
+    },
+    {
+      "id": "s2",
+      "action": "marinate",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 3600,
+        "labelPl": "Marynata",
+        "labelUk": "Маринад"
+      },
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "grill_seasoning"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "W misce wymieszaj {i:oil|olej}, {i:grill_seasoning|przyprawę do grilla}, przeciśnięty {i:garlic|czosnek}, sok z {i:lemon|cytryny} i {i:salt|sól}. Obtocz mięso, przykryj i wstaw do lodówki.",
+      "textUk": "У мисці змішайте {i:oil|олію}, {i:grill_seasoning|приправу для гриля}, пропущений через прес {i:garlic|часник}, сік {i:lemon|лимона} та {i:salt|сіль}. Обваляйте м'ясо, накрийте й поставте в холодильник."
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "zucchini"
+        }
+      ],
+      "textPl": "Pokrój {i:bell_pepper|paprykę}, {i:onion|cebulę} i {i:zucchini|cukinię} na kawałki wielkości mięsa. Drewniane patyczki namocz w wodzie, żeby się nie przypaliły.",
+      "textUk": "Наріжте {i:bell_pepper|перець}, {i:onion|цибулю} та {i:zucchini|цукіні} шматочками такого ж розміру, як м'ясо. Дерев'яні шпажки замочіть у воді, щоб не пригоріли."
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Nadziewaj na patyczki na przemian mięso i warzywa, nie ściskając ich zbyt mocno.",
+      "textUk": "Нанизуйте на шпажки по черзі м'ясо й овочі, не притискаючи їх надто щільно."
+    },
+    {
+      "id": "s5",
+      "action": "grill",
+      "heat": "medium",
+      "tools": [
+        "grill_pan"
+      ],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Szaszłyki",
+        "labelUk": "Шашлички"
+      },
+      "cuePl": "mięso jest białe w środku, a warzywa przypieczone",
+      "cueUk": "м'ясо всередині біле, а овочі підпечені",
+      "uses": [],
+      "textPl": "Grilluj szaszłyki na rozgrzanym grillu lub patelni grillowej, obracając co kilka minut.",
+      "textUk": "Смажте шашлички на розпеченому грилі або сковороді-гриль, перевертаючи кожні кілька хвилин."
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj gorące z pieczywem, sałatką lub sosem czosnkowym.",
+      "textUk": "Подавайте гарячими з хлібом, салатом або часниковим соусом."
+    }
+  ]
+}

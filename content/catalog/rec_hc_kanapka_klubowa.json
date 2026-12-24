@@ -1,0 +1,205 @@
+{
+  "id": "rec_hc_kanapka_klubowa",
+  "schema": 2,
+  "titlePl": "Kanapka klubowa",
+  "titleUk": "Клаб-сендвіч",
+  "categoryId": "lunch",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "american",
+    "lunchbox",
+    "no_oven"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 39,
+  "emoji": "🥪",
+  "imageUrl": "asset:///recipes/rec_hc_kanapka_klubowa.webp",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb tostowy",
+      "nameUk": "Тостовий хліб",
+      "quantity": 6,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "smoked_bacon_slices",
+      "namePl": "Boczek wędzony w plastrach",
+      "nameUk": "Копчений бекон у скибках",
+      "quantity": 80,
+      "unitCode": "g",
+      "notePl": "4 plastry",
+      "noteUk": "4 скибки"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 10,
+      "unitCode": "ml",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 45,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty w plastrach",
+      "nameUk": "Твердий сир скибками",
+      "quantity": 40,
+      "unitCode": "g",
+      "notePl": "2 plastry",
+      "noteUk": "2 скибки",
+      "optional": true
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidor",
+      "nameUk": "Помідор",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "lettuce",
+      "namePl": "Sałata",
+      "nameUk": "Листовий салат",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "cutting_board",
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Przekrój {i:chicken_fillet|pierś z kurczaka} wzdłuż na dwa cienkie płaty, oprósz {i:salt|solą} oraz {i:black_pepper|pieprzem} i usmaż na rozgrzanym {i:oil|oleju} z obu stron.",
+      "textUk": "Розріжте {i:chicken_fillet|куряче філе} уздовж на два тонкі пласти, присипте {i:salt|сіллю} та {i:black_pepper|перцем} і посмажте на розігрітій {i:oil|олії} з обох боків.",
+      "cuePl": "mięso jest złociste i białe w środku",
+      "cueUk": "м'ясо золотисте й біле всередині"
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan",
+        "toaster"
+      ],
+      "uses": [
+        {
+          "key": "smoked_bacon_slices"
+        },
+        {
+          "key": "bread"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Boczek",
+        "labelUk": "Бекон"
+      },
+      "textPl": "Wyjmij kurczaka, a na tej samej patelni wytop {i:smoked_bacon_slices|plastry boczku} na chrupko. W tym samym czasie opiecz kromki {i:bread|chleba tostowego} w tosterze lub na suchej patelni.",
+      "textUk": "Вийміть курку, а на тій самій сковороді підсмажте {i:smoked_bacon_slices|скибки бекону} до хрусткості. Водночас підсмажте скибки {i:bread|тостового хліба} в тостері або на сухій сковороді.",
+      "cuePl": "boczek jest chrupiący, a tosty rumiane",
+      "cueUk": "бекон хрусткий, а тости рум'яні"
+    },
+    {
+      "id": "s3",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "lettuce"
+        }
+      ],
+      "textPl": "Pokrój {i:tomatoes|pomidora} w cienkie plastry, umyj i osusz {i:lettuce|sałatę}, a usmażonego kurczaka pokrój ukośnie na mniejsze kawałki.",
+      "textUk": "Наріжте {i:tomatoes|помідор} тонкими скибочками, помийте й обсушіть {i:lettuce|салат}, а смажену курку наріжте навскоси меншими шматочками."
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "textPl": "Posmaruj tosty {i:mayo|majonezem} i ułóż dwie piętrowe kanapki z trzech kromek: na dolnej połóż sałatę, kurczaka i {i:hard_cheese|ser}, przykryj środkową kromką, dodaj boczek z pomidorem, zamknij trzecią kromką i przekrój po przekątnej.",
+      "textUk": "Змастіть тости {i:mayo|майонезом} і складіть два тришарові сендвічі: на нижню скибку викладіть салат, курку й {i:hard_cheese|сир}, накрийте середньою скибкою, додайте бекон із помідором, закрийте третьою скибкою та розріжте по діагоналі."
+    }
+  ]
+}

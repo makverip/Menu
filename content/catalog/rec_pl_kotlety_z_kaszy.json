@@ -1,0 +1,210 @@
+{
+  "id": "rec_pl_kotlety_z_kaszy",
+  "schema": 2,
+  "titlePl": "Kotlety z kaszy gryczanej",
+  "titleUk": "Гречані котлети",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "budget",
+    "leftovers",
+    "no_oven"
+  ],
+  "timeMinutes": 60,
+  "activeMinutes": 35,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 63,
+  "emoji": "🧆",
+  "imageUrl": "asset:///recipes/rec_pl_kotlety_z_kaszy.webp",
+  "ingredients": [
+    {
+      "ingredientId": "buckwheat",
+      "namePl": "Kasza gryczana",
+      "nameUk": "Гречка",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 5,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "buckwheat"
+        }
+      ],
+      "timer": {
+        "minSec": 1080,
+        "maxSec": 1200,
+        "labelPl": "Kasza",
+        "labelUk": "Гречка"
+      },
+      "textPl": "Ugotuj {i:buckwheat|kaszę} w {q:450 ml} osolonej wody na sypko i przestudź.",
+      "textUk": "Зваріть {i:buckwheat|гречку} у {q:450 ml} підсоленої води до розсипчастості й остудіть."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.3
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "mushrooms"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Pieczarki",
+        "labelUk": "Печериці"
+      },
+      "textPl": "Na części {i:oil|oleju} usmaż drobno posiekane {i:onion|cebulę} i {i:mushrooms|pieczarki}, aż woda odparuje.",
+      "textUk": "На частині {i:oil|олії} посмажте дрібно посічені {i:onion|цибулю} та {i:mushrooms|печериці}, доки не випарується вода."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "breadcrumbs",
+          "part": 0.5
+        },
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj kaszę z pieczarkami, {i:eggs|jajkami}, połową {i:breadcrumbs|bułki tartej}, {i:marjoram|majerankiem}, {i:salt|solą} i {i:black_pepper|pieprzem}. Lekko rozgnieć, żeby masa się kleiła.",
+      "textUk": "Змішайте гречку з печерицями, {i:eggs|яйцями}, половиною {i:breadcrumbs|сухарів}, {i:marjoram|майораном}, {i:salt|сіллю} та {i:black_pepper|перцем}. Трохи розімніть, щоб маса злипалася."
+    },
+    {
+      "id": "s4",
+      "action": "shape",
+      "uses": [
+        {
+          "key": "breadcrumbs",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Formuj kotlety i obtaczaj w reszcie {i:breadcrumbs|bułki tartej}.",
+      "textUk": "Формуйте котлети й обваляйте в решті {i:breadcrumbs|сухарів}."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.7
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "textPl": "Smaż na {i:oil|oleju} z obu stron na złoto, aż będą gorące w środku.",
+      "textUk": "Смажте на {i:oil|олії} з обох боків до золотистості, доки не прогріються всередині.",
+      "cuePl": "skórka jest chrupiąca",
+      "cueUk": "скоринка хрустка"
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "schema": 2,
+  "imageUrl": "asset:///recipes/rec_hc_krem_z_marchewki.webp",
+  "id": "rec_hc_krem_z_marchewki",
+  "titlePl": "Krem z marchewki",
+  "titleUk": "Морквяний крем-суп",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "blender",
+    "kids",
+    "budget"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 79,
+  "emoji": "🥕",
+  "ingredients": [
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 6,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir świeży",
+      "nameUk": "Свіжий імбир",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "stock_cubes",
+      "namePl": "Kostka rosołowa",
+      "nameUk": "Бульйонний кубик",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30%",
+      "nameUk": "Вершки",
+      "quantity": 100,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "pumpkin_seeds",
+      "namePl": "Pestki dyni",
+      "nameUk": "Насіння гарбуза",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "ginger"
+        }
+      ],
+      "textPl": "Obierz i umyj {i:carrot|marchew}, {i:potatoes|ziemniaki}, {i:onion|cebulę}, {i:garlic|czosnek} i {i:ginger|imbir}. Marchew pokrój w plasterki, ziemniaki w kostkę, a resztę drobno posiekaj.",
+      "textUk": "Очистіть і помийте {i:carrot|моркву}, {i:potatoes|картоплю}, {i:onion|цибулю}, {i:garlic|часник} та {i:ginger|імбир}. Моркву наріжте кружальцями, картоплю кубиками, а решту дрібно поріжте."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} w garnku i zeszklij na nim cebulę z czosnkiem i imbirem.",
+      "textUk": "Розігрійте {i:oil|олію} в каструлі й пасеруйте на ній цибулю з часником та імбиром.",
+      "cuePl": "cebula jest szklista i miękka",
+      "cueUk": "цибуля прозора й м'яка"
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "stock_cubes"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Marchew",
+        "labelUk": "Морква"
+      },
+      "textPl": "Dodaj marchew i ziemniaki, wlej {q:900 ml} wody, wrzuć {i:stock_cubes|kostkę rosołową} i gotuj pod przykryciem.",
+      "textUk": "Додайте моркву й картоплю, влийте {q:900 ml} води, покладіть {i:stock_cubes|бульйонний кубик} і варіть під кришкою.",
+      "cuePl": "marchew jest bardzo miękka",
+      "cueUk": "морква дуже м'яка"
+    },
+    {
+      "id": "s4",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [],
+      "textPl": "Zmiksuj zupę blenderem na gładki krem. Blenderem kielichowym miksuj partiami.",
+      "textUk": "Подрібніть суп блендером до однорідного крему. Стаціонарним блендером подрібнюйте порціями."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "cream_30"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wlej {i:cream_30|śmietankę}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i podgrzej, nie doprowadzając do wrzenia.",
+      "textUk": "Влийте {i:cream_30|вершки}, приправте {i:salt|сіллю} та {i:black_pepper|перцем} і підігрійте, не доводячи до кипіння."
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "pumpkin_seeds"
+        }
+      ],
+      "textPl": "Nalej krem do talerzy i posyp {i:pumpkin_seeds|pestkami dyni}.",
+      "textUk": "Розлийте крем-суп по тарілках і посипте {i:pumpkin_seeds|насінням гарбуза}."
+    }
+  ]
+}

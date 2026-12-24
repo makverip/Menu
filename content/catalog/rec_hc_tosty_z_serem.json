@@ -1,0 +1,104 @@
+{
+  "schema": 2,
+  "id": "rec_hc_tosty_z_serem",
+  "titlePl": "Tosty z serem",
+  "titleUk": "Тости з сиром",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "kids",
+    "no_oven"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 66,
+  "emoji": "🧀",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb tostowy",
+      "nameUk": "Тостовий хліб",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty w plastrach",
+      "nameUk": "Твердий сир скибками",
+      "quantity": 80,
+      "unitCode": "g",
+      "notePl": "4 plastry",
+      "noteUk": "4 скибки"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidor",
+      "nameUk": "Помідор",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "assemble",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "hard_cheese"
+        },
+        {
+          "key": "tomatoes"
+        }
+      ],
+      "textPl": "Posmaruj z jednej strony kromki {i:bread|chleba} {i:butter|masłem}, a na dwóch kromkach ułóż {i:hard_cheese|ser} i plasterki {i:tomatoes|pomidora}. Przykryj pozostałymi kromkami, masłem na zewnątrz.",
+      "textUk": "Змастіть з одного боку скибки {i:bread|хліба} {i:butter|маслом}, а на двох скибках викладіть {i:hard_cheese|сир} і кружальця {i:tomatoes|помідора}. Накрийте рештою скибок, маслом назовні."
+    },
+    {
+      "id": "s2",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Tosty",
+        "labelUk": "Тости"
+      },
+      "textPl": "Smaż tosty na suchej patelni, delikatnie je dociskając i raz odwracając.",
+      "textUk": "Смажте тости на сухій сковороді, злегка притискаючи й один раз перевернувши.",
+      "cuePl": "chleb jest złocisty, a ser się rozpuścił",
+      "cueUk": "хліб золотистий, а сир розтопився"
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_hc_tosty_z_serem.webp"
+}

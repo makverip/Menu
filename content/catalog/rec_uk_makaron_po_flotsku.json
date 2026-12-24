@@ -1,0 +1,252 @@
+{
+  "id": "rec_uk_makaron_po_flotsku",
+  "schema": 2,
+  "titlePl": "Makaron po flotsku",
+  "titleUk": "Макарони по-флотськи",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "second_breakfast"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "quick",
+    "budget",
+    "kids",
+    "lunchbox",
+    "no_oven"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 30,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 92,
+  "emoji": "🍝",
+  "ingredients": [
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron rurki lub penne",
+      "nameUk": "Макарони трубочки або пенне",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone wieprzowo-wołowe",
+      "nameUk": "Свинячо-яловичий фарш",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę} i pokrój w drobną kostkę, a {i:carrot|marchewkę} zetrzyj na tarce o grubych oczkach.",
+      "textUk": "Очистіть {i:onion|цибулю} й наріжте дрібними кубиками, а {i:carrot|моркву} натріть на крупній тертці."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора",
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Rozgrzej {i:oil|olej} na dużej patelni i smaż cebulę z marchewką na średnim ogniu, mieszając.",
+      "textUk": "Розігрійте {i:oil|олію} на великій сковороді й смажте цибулю з морквою на середньому вогні, помішуючи."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Mięso",
+        "labelUk": "М'ясо"
+      },
+      "cuePl": "mięso jest rozsypane i lekko zrumienione",
+      "cueUk": "фарш розсипчастий і злегка підрум'янений",
+      "uses": [
+        {
+          "key": "minced_meat"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dodaj {i:minced_meat|mięso mielone}, rozgniataj grudki łyżką i smaż, aż straci różowy kolor. Dopraw {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Додайте {i:minced_meat|фарш}, розминайте грудки ложкою й смажте, доки він не втратить рожевого кольору. Приправте {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 420,
+        "maxSec": 600,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "uses": [
+        {
+          "key": "tomato_passata"
+        }
+      ],
+      "textPl": "Wlej {i:tomato_passata|passatę}, wymieszaj i duś pod przykryciem na małym ogniu.",
+      "textUk": "Влийте {i:tomato_passata|пасату}, перемішайте й тушкуйте під кришкою на малому вогні."
+    },
+    {
+      "id": "s5",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot",
+        "sieve"
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 660,
+        "labelPl": "Makaron",
+        "labelUk": "Макарони"
+      },
+      "cuePl": "makaron jest al dente",
+      "cueUk": "макарони al dente",
+      "uses": [
+        {
+          "key": "pasta"
+        }
+      ],
+      "textPl": "W tym czasie ugotuj {i:pasta|makaron} w {q:2 l} osolonej wody zgodnie z instrukcją na opakowaniu, a następnie odcedź.",
+      "textUk": "Тим часом відваріть {i:pasta|макарони} у {q:2 l} підсоленої води за інструкцією на упаковці, а потім злийте воду."
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s4",
+        "s5"
+      ],
+      "timer": {
+        "minSec": 90,
+        "maxSec": 120,
+        "labelPl": "Razem",
+        "labelUk": "Разом"
+      },
+      "uses": [
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Wsyp makaron do patelni z mięsem, wymieszaj i podgrzewaj chwilę, żeby smaki się połączyły. Dopraw {i:salt|solą} do smaku.",
+      "textUk": "Висипте макарони на сковороду до фаршу, перемішайте й прогрійте, щоб смаки поєдналися. Досоліть за смаком {i:salt|сіллю}."
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Podawaj gorący, posypany posiekaną {i:herbs|natką pietruszki}.",
+      "textUk": "Подавайте гарячими, посипавши посіченою {i:herbs|петрушкою}."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_uk_makaron_po_flotsku.webp"
+}

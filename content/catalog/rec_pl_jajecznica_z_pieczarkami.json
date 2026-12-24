@@ -1,0 +1,166 @@
+{
+  "id": "rec_pl_jajecznica_z_pieczarkami",
+  "schema": 2,
+  "titlePl": "Jajecznica z pieczarkami",
+  "titleUk": "Яєчня з грибами",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "no_oven"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 51,
+  "emoji": "🍳",
+  "imageUrl": "asset:///recipes/rec_pl_jajecznica_z_pieczarkami.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 2,
+      "unitCode": "slice",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "mushrooms"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 420,
+        "maxSec": 540,
+        "labelPl": "Pieczarki",
+        "labelUk": "Печериці"
+      },
+      "textPl": "Pokrój {i:mushrooms|pieczarki} w plasterki, a {i:onion|cebulę} w piórka i smaż na {i:butter|maśle}, aż płyn odparuje.",
+      "textUk": "Наріжте {i:mushrooms|печериці} пластинками, а {i:onion|цибулю} соломкою й смажте на {i:butter|вершковому маслі}, поки не википить рідина.",
+      "cuePl": "pieczarki są zarumienione, a na patelni nie ma płynu",
+      "cueUk": "печериці підрум'янилися, а на пательні немає рідини"
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Jajecznica",
+        "labelUk": "Яєчня"
+      },
+      "textPl": "Wbij {i:eggs|jajka} na pieczarki, dopraw {i:salt|solą} i mieszaj, aż się zetną.",
+      "textUk": "Вбийте {i:eggs|яйця} до печериць, приправте {i:salt|сіллю} й помішуйте, поки не схопляться.",
+      "cuePl": "jajka są ścięte, ale jeszcze wilgotne",
+      "cueUk": "яйця схопилися, але ще вологі"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Posyp jajecznicę {i:black_pepper|pieprzem} i posiekanym {i:herbs|szczypiorkiem} i podawaj od razu z {i:bread|chlebem}.",
+      "textUk": "Посипте яєчню {i:black_pepper|перцем} і посіченою {i:herbs|зеленою цибулею} та подавайте одразу з {i:bread|хлібом}."
+    }
+  ]
+}

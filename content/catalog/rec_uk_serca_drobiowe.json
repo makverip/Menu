@@ -1,0 +1,234 @@
+{
+  "id": "rec_uk_serca_drobiowe",
+  "schema": 2,
+  "titlePl": "Serca drobiowe w sosie śmietanowym",
+  "titleUk": "Курячі сердечка в сметані",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "budget",
+    "no_oven"
+  ],
+  "timeMinutes": 60,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 40,
+  "emoji": "🍲",
+  "imageUrl": "asset:///recipes/rec_uk_serca_drobiowe.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_hearts",
+      "namePl": "Serca drobiowe",
+      "nameUk": "Курячі сердечка",
+      "quantity": 700,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 7,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chicken_hearts"
+        }
+      ],
+      "textPl": "Opłucz {i:chicken_hearts|serca}, odetnij tłuszcz i naczynia, a większe przekrój wzdłuż na pół.",
+      "textUk": "Промийте {i:chicken_hearts|сердечка}, зріжте жир і судини, а більші розріжте вздовж навпіл."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Pokrój {i:onion|cebulę} w kostkę, a {i:carrot|marchew} zetrzyj na tarce o grubych oczkach.",
+      "textUk": "Наріжте {i:onion|цибулю} кубиками, а {i:carrot|моркву} натріть на великій тертці."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 420,
+        "maxSec": 480,
+        "labelPl": "Serca",
+        "labelUk": "Сердечка"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} w głębokiej patelni i smaż serca na dużym ogniu, aż odparuje sok.",
+      "textUk": "Розігрійте {i:oil|олію} в глибокій сковороді й смажте сердечка на сильному вогні, доки не випарується сік.",
+      "cuePl": "serca są zrumienione, na patelni nie ma płynu",
+      "cueUk": "сердечка підрум'янені, рідини на сковороді немає"
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Dodaj cebulę i marchew i smaż, mieszając.",
+      "textUk": "Додайте цибулю й моркву та смажте, помішуючи.",
+      "cuePl": "cebula jest miękka",
+      "cueUk": "цибуля м'яка"
+    },
+    {
+      "id": "s5",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2100,
+        "labelPl": "Duszenie",
+        "labelUk": "Тушкування"
+      },
+      "textPl": "Wlej {q:250 ml} gorącej wody, dodaj {i:bay_leaf|liść laurowy}, {i:salt|sól} i {i:black_pepper|pieprz}, przykryj i duś na małym ogniu.",
+      "textUk": "Влийте {q:250 ml} гарячої води, додайте {i:bay_leaf|лавровий лист}, {i:salt|сіль} і {i:black_pepper|перець}, накрийте й тушкуйте на малому вогні.",
+      "cuePl": "serca są miękkie",
+      "cueUk": "сердечка м'які"
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wymieszaj {i:sour_cream|śmietanę} z kilkoma łyżkami gorącego sosu, wlej na patelnię i podgrzewaj, mieszając, aż sos zgęstnieje.",
+      "textUk": "Змішайте {i:sour_cream|сметану} з кількома ложками гарячого соусу, влийте на сковороду й прогрівайте, помішуючи, доки соус не загусне.",
+      "cuePl": "sos jest kremowy i lekko gęsty",
+      "cueUk": "соус кремовий і трохи густий"
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Wyjmij liść laurowy, posyp {i:herbs|koperkiem} i podawaj z kaszą gryczaną lub puree.",
+      "textUk": "Вийміть лавровий лист, посипте {i:herbs|кропом} і подавайте з гречкою або пюре."
+    }
+  ]
+}

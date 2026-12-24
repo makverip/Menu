@@ -1,0 +1,198 @@
+{
+  "id": "rec_as_dal_z_soczewicy",
+  "schema": 2,
+  "titlePl": "Dal z czerwonej soczewicy",
+  "titleUk": "Дал із червоної сочевиці",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "one_pot",
+    "budget",
+    "make_ahead",
+    "indian",
+    "no_oven"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 50,
+  "emoji": "🍛",
+  "imageUrl": "asset:///recipes/rec_as_dal_z_soczewicy.webp",
+  "ingredients": [
+    {
+      "ingredientId": "lentils_red",
+      "namePl": "Czerwona soczewica",
+      "nameUk": "Червона сочевиця",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir świeży",
+      "nameUk": "Свіжий імбир",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "turmeric",
+      "namePl": "Kurkuma",
+      "nameUk": "Куркума",
+      "quantity": 3,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "curry_paste_spice",
+      "namePl": "Przyprawa curry",
+      "nameUk": "Приправа карі",
+      "quantity": 8,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "canned_tomatoes",
+      "namePl": "Pomidory krojone z puszki",
+      "nameUk": "Різані томати з банки",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "coconut_milk",
+      "namePl": "Mleczko kokosowe",
+      "nameUk": "Кокосове молоко",
+      "quantity": 200,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "fresh_cilantro",
+      "namePl": "Kolendra świeża",
+      "nameUk": "Свіжа кінза",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "ginger"
+        },
+        {
+          "key": "turmeric"
+        },
+        {
+          "key": "curry_paste_spice"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Przyprawy",
+        "labelUk": "Приправи"
+      },
+      "textPl": "Na {i:oil|oleju} zeszklij {i:onion|cebulę}, dodaj {i:garlic|czosnek}, starty {i:ginger|imbir}, {i:turmeric|kurkumę} i {i:curry_paste_spice|curry}.",
+      "textUk": "На {i:oil|олії} спасеруйте {i:onion|цибулю}, додайте {i:garlic|часник}, тертий {i:ginger|імбир}, {i:turmeric|куркуму} та {i:curry_paste_spice|карі}."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "lentils_red"
+        },
+        {
+          "key": "canned_tomatoes"
+        },
+        {
+          "key": "coconut_milk"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Dal",
+        "labelUk": "Дал"
+      },
+      "textPl": "Dodaj wypłukaną {i:lentils_red|soczewicę}, {i:canned_tomatoes|pomidory}, {i:coconut_milk|mleczko} i {q:500 ml} wody. Gotuj, mieszając, aż soczewica się rozpadnie.",
+      "textUk": "Додайте промиту {i:lentils_red|сочевицю}, {i:canned_tomatoes|томати}, {i:coconut_milk|кокосове молоко} та {q:500 ml} води. Варіть, помішуючи, доки сочевиця не розвариться.",
+      "cuePl": "soczewica jest miękka i gęsta",
+      "cueUk": "сочевиця м'яка й густа"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "fresh_cilantro"
+        }
+      ],
+      "textPl": "Dopraw {i:salt|solą} i sokiem z {i:lemon|cytryny} i posyp {i:fresh_cilantro|kolendrą}.",
+      "textUk": "Приправте {i:salt|сіллю} та соком {i:lemon|лимона} й посипте {i:fresh_cilantro|кінзою}."
+    }
+  ]
+}

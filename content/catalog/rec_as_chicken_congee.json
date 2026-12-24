@@ -1,0 +1,140 @@
+{
+  "id": "rec_as_chicken_congee",
+  "schema": 2,
+  "titlePl": "Congee — kleik ryżowy z kurczakiem i imbirem",
+  "titleUk": "Конджі — рисова каша з куркою та імбиром",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "one_pot",
+    "budget"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_as_chicken_congee.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir",
+      "nameUk": "Імбир",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "rice"
+        },
+        {
+          "key": "ginger"
+        }
+      ],
+      "textPl": "Przepłucz {i:rice|ryż}, zalej go {q:1500 ml} wody, dodaj plasterki {i:ginger|imbiru} i doprowadź do wrzenia.",
+      "textUk": "Промийте {i:rice|рис}, залийте {q:1500 ml} води, додайте пластинки {i:ginger|імбиру} й доведіть до кипіння.",
+      "cuePl": "woda się gotuje",
+      "cueUk": "вода кипить"
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Congee",
+        "labelUk": "Конджі"
+      },
+      "textPl": "Włóż w całości {i:chicken_fillet|pierś z kurczaka}, zmniejsz ogień i gotuj pod uchyloną pokrywką, co kilka minut mieszając.",
+      "textUk": "Покладіть ціле {i:chicken_fillet|куряче філе}, зменште вогонь і варіть під прочиненою кришкою, час від часу помішуючи.",
+      "cuePl": "ryż rozpadł się w gęsty kleik",
+      "cueUk": "рис розварився в густу кашу"
+    },
+    {
+      "id": "s3",
+      "action": "mash",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wyjmij kurczaka, rozdrobnij go widelcem, wmieszaj z powrotem i dopraw {i:salt|solą}.",
+      "textUk": "Вийміть курку, розберіть виделкою на волокна, поверніть у каструлю й приправте {i:salt|сіллю}."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "soy_sauce"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Nakładaj do misek, skrop {i:soy_sauce|sosem sojowym} i posyp posiekaną {i:herbs|dymką lub szczypiorkiem}.",
+      "textUk": "Розкладіть по мисках, полийте {i:soy_sauce|соєвим соусом} і посипте {i:herbs|зеленою цибулею}."
+    }
+  ]
+}

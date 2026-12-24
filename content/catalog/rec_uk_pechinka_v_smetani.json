@@ -1,0 +1,197 @@
+{
+  "id": "rec_uk_pechinka_v_smetani",
+  "schema": 2,
+  "titlePl": "Wątróbka duszona w śmietanie",
+  "titleUk": "Печінка тушкована в сметані",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "budget",
+    "no_oven"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 3,
+  "popularity": 74,
+  "emoji": "🥘",
+  "imageUrl": "asset:///recipes/rec_uk_pechinka_v_smetani.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_liver",
+      "namePl": "Wątróbka drobiowa",
+      "nameUk": "Куряча печінка",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ложка"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 15–20%",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 5,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chicken_liver"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Opłucz {i:chicken_liver|wątróbkę}, odetnij błony i przekrój większe kawałki na pół. {i:onion|Cebulę} pokrój w półplasterki.",
+      "textUk": "Промийте {i:chicken_liver|печінку}, зріжте плівки й розріжте більші шматки навпіл. {i:onion|Цибулю} наріжте півкільцями."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "cuePl": "cebula jest szklista i miękka",
+      "cueUk": "цибуля прозора й м'яка",
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Na połowie {i:oil|oleju} podsmaż cebulę.",
+      "textUk": "На половині {i:oil|олії} підсмажте цибулю."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Wątróbka",
+        "labelUk": "Печінка"
+      },
+      "cuePl": "wątróbka jest zrumieniona z zewnątrz",
+      "cueUk": "печінка підрум'янилася зовні",
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "oil",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Obtocz wątróbkę w {i:flour|mące}, dolej resztę {i:oil|oleju} i włóż wątróbkę do cebuli. Smaż na dużym ogniu, mieszając.",
+      "textUk": "Обваляйте печінку в {i:flour|борошні}, долийте решту {i:oil|олії} й викладіть печінку до цибулі. Смажте на сильному вогні, помішуючи."
+    },
+    {
+      "id": "s4",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Duszenie",
+        "labelUk": "Тушкування"
+      },
+      "cuePl": "po przekrojeniu wątróbka nie jest już różowa w środku, sos zgęstniał",
+      "cueUk": "на розрізі печінка всередині вже не рожева, соус загуснув",
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Wmieszaj {i:sour_cream|śmietanę} i {q:50 ml} wody, przykryj i duś na małym ogniu.",
+      "textUk": "Вмішайте {i:sour_cream|сметану} та {q:50 ml} води, накрийте кришкою й тушкуйте на слабкому вогні."
+    },
+    {
+      "id": "s5",
+      "action": "season",
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Dopiero teraz dodaj {i:salt|sól} i {i:black_pepper|pieprz}, posyp {i:herbs|koperkiem} i podawaj z ziemniakami lub kaszą.",
+      "textUk": "Лише тепер додайте {i:salt|сіль} і {i:black_pepper|перець}, посипте {i:herbs|кропом} і подавайте з картоплею або гречкою."
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "id": "rec_hc_befstroganov",
+  "schema": 2,
+  "titlePl": "Strogonow wołowy",
+  "titleUk": "Бефстроганов",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "one_pot",
+    "no_oven"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 67,
+  "emoji": "🥘",
+  "imageUrl": "asset:///recipes/rec_hc_befstroganov.webp",
+  "ingredients": [
+    {
+      "ingredientId": "beef_meat",
+      "namePl": "Wołowina (polędwica lub rostbef)",
+      "nameUk": "Яловичина (вирізка або ростбіф)",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 200,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана",
+      "quantity": 180,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomato_paste",
+      "namePl": "Koncentrat pomidorowy",
+      "nameUk": "Томатна паста",
+      "quantity": 20,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ложка"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ложка",
+      "optional": true
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 20,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ложка"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "beef_meat"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "mushrooms"
+        }
+      ],
+      "textPl": "Pokrój {i:beef_meat|wołowinę} w poprzek włókien w cienkie paski. {i:onion|Cebulę} pokrój w piórka, a {i:mushrooms|pieczarki} w cienkie plastry.",
+      "textUk": "Наріжте {i:beef_meat|яловичину} впоперек волокон тонкими смужками. {i:onion|Цибулю} наріжте тонкими півкільцями, а {i:mushrooms|печериці} — тонкими пластинками."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Wołowina",
+        "labelUk": "Яловичина"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na dużej patelni i szybko obsmaż wołowinę na dużym ogniu, aby się zrumieniła. Dopraw {i:salt|solą} i {i:black_pepper|pieprzem}, po czym przełóż mięso na talerz.",
+      "textUk": "Розігрійте {i:oil|олію} на великій сковороді й швидко обсмажте яловичину на сильному вогні до рум'яності. Приправте {i:salt|сіллю} та {i:black_pepper|перцем}, після чого перекладіть м'ясо на тарілку."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Cebula i pieczarki",
+        "labelUk": "Цибуля й печериці"
+      },
+      "textPl": "Na tej samej patelni roztop {i:butter|masło} i podsmaż cebulę z pieczarkami do miękkości i lekkiego zrumienienia.",
+      "textUk": "На тій самій сковороді розтопіть {i:butter|вершкове масло} й підсмажте цибулю з печерицями до м'якості та легкої рум'яності.",
+      "cuePl": "cebula jest złota, a pieczarki odparowały wodę",
+      "cueUk": "цибуля золотиста, а рідина з печериць випарувалася"
+    },
+    {
+      "id": "s4",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "tomato_paste"
+        },
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wsyp {i:flour|mąkę} i wymieszaj, po czym wlej {q:200 ml} ciepłej wody. Dodaj {i:tomato_paste|koncentrat pomidorowy}, {i:mustard|musztardę}, {i:sour_cream|śmietanę} i mięso. Duś na małym ogniu bez doprowadzania do wrzenia, aż sos zgęstnieje.",
+      "textUk": "Всипте {i:flour|борошно} й перемішайте, потім влийте {q:200 ml} теплої води. Додайте {i:tomato_paste|томатну пасту}, {i:mustard|гірчицю}, {i:sour_cream|сметану} та м'ясо. Тушкуйте на малому вогні без кипіння, доки соус не загусне.",
+      "cuePl": "sos jest kremowy i lekko gęsty",
+      "cueUk": "соус кремовий і помірно густий"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj strogonowa na gorąco z ziemniakami purée, ryżem lub kaszą gryczaną.",
+      "textUk": "Подавайте бефстроганов гарячим із картопляним пюре, рисом або гречкою."
+    }
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "id": "rec_pl_zurek",
+  "schema": 2,
+  "titlePl": "Tradycyjny żurek z białą kiełbasą i jajkiem",
+  "titleUk": "Традиційний польський журек із ковбасою та яйцем",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "wielkanoc"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_pl_zurek.webp",
+  "ingredients": [
+    {
+      "ingredientId": "zurek_starter",
+      "namePl": "Zakwas na żurek",
+      "nameUk": "Закваска на журек",
+      "quantity": 500,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sausage",
+      "namePl": "Kiełbasa",
+      "nameUk": "Ковбаса",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bacon_ham",
+      "namePl": "Boczek lub szynka",
+      "nameUk": "Бекон або шинка",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 80,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Wrzuć {i:eggs|jajka} do wrzątku i ugotuj na twardo.",
+      "textUk": "Опустіть {i:eggs|яйця} в окріп і зваріть круто.",
+      "cuePl": "żółtko jest ścięte",
+      "cueUk": "жовток зварився"
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "bacon_ham"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Boczek",
+        "labelUk": "Бекон"
+      },
+      "textPl": "W garnku podsmaż pokrojony w kostkę {i:bacon_ham|boczek} z posiekaną {i:onion|cebulą}.",
+      "textUk": "У каструлі обсмажте нарізаний кубиками {i:bacon_ham|бекон} з дрібно нарізаною {i:onion|цибулею}.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "sausage"
+        },
+        {
+          "key": "potatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Dodaj plasterki {i:sausage|kiełbasy} i obrane, umyte i pokrojone w kostkę {i:potatoes|ziemniaki}, wlej {q:1200 ml} gorącej wody i gotuj.",
+      "textUk": "Додайте кружальця {i:sausage|ковбаси} та почищену, помиту й нарізану кубиками {i:potatoes|картоплю}, влийте {q:1200 ml} гарячої води та варіть.",
+      "cuePl": "ziemniaki są miękkie",
+      "cueUk": "картопля м'яка"
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "textPl": "Ostudź jajka w zimnej wodzie, obierz je i przekrój na połówki.",
+      "textUk": "Охолодіть яйця в холодній воді, очистіть і розріжте навпіл.",
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "after": [
+        "s3"
+      ]
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "zurek_starter"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "labelPl": "Żurek",
+        "labelUk": "Журек"
+      },
+      "textPl": "Wstrząśnij {i:zurek_starter|zakwas na żurek} i wlej do garnka wraz z rozgniecionym {i:garlic|czosnkiem}, po czym gotuj na małym ogniu.",
+      "textUk": "Збовтайте {i:zurek_starter|закваску на журек} і влийте в каструлю разом із подрібненим {i:garlic|часником}, після чого варіть на малому вогні."
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Rozrób {i:sour_cream|śmietanę} kilkoma łyżkami gorącej zupy, wlej do garnka i dopraw pieprzem.",
+      "textUk": "Розведіть {i:sour_cream|сметану} кількома ложками гарячого супу, влийте в каструлю й приправте чорним перцем."
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "textPl": "Podawaj gorący żurek z połówkami jajka.",
+      "textUk": "Подавайте гарячий журек із половинками вареного яйця."
+    }
+  ]
+}

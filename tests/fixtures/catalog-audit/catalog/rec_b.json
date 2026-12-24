@@ -1,0 +1,17 @@
+{
+  "id": "rec_b",
+  "titlePl": "Zupa pomidorowa",
+  "titleUk": "Томатний суп",
+  "categoryId": "soup",
+  "cuisineId": "polish",
+  "timeMinutes": 50,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_b_missing.webp",
+  "ingredients": [
+    { "ingredientId": "tomato_passata", "namePl": "Passata pomidorowa", "nameUk": "Пасата", "quantity": 500, "unitCode": "ml" },
+    { "ingredientId": "carrot", "namePl": "Marchew", "nameUk": "Морква", "quantity": 2, "unitCode": "pcs" },
+    { "ingredientId": "mystery_spice", "namePl": "Przyprawa tajemnicza", "nameUk": "Спеція", "quantity": 1, "unitCode": "tsp" }
+  ],
+  "stepsPl": ["Gotuj passatę 15 minut."],
+  "stepsUk": ["Варіть пасату 15 хвилин.", "Подавайте гарячим."]
+}

@@ -1,0 +1,249 @@
+{
+  "id": "rec_pl_ryba_pieczona",
+  "schema": 2,
+  "titlePl": "Ryba pieczona z warzywami",
+  "titleUk": "Риба запечена з овочами",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "sheet_pan",
+    "light",
+    "high_protein"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 89,
+  "emoji": "🐟",
+  "prepAhead": [
+    {
+      "textPl": "Jeśli filety są mrożone, rozmroź je w lodówce.",
+      "textUk": "Якщо філе заморожене, розморозьте його в холодильнику.",
+      "minutesBefore": 480
+    }
+  ],
+  "ingredients": [
+    {
+      "ingredientId": "pollock_fillet",
+      "namePl": "Filet z mintaja",
+      "nameUk": "Філе минтаю",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "zucchini",
+      "namePl": "Cukinia",
+      "nameUk": "Кабачок",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka czerwona",
+      "nameUk": "Червоний солодкий перець",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cherry_tomatoes",
+      "namePl": "Pomidorki koktajlowe",
+      "nameUk": "Помідори черрі",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 40,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "fish_seasoning",
+      "namePl": "Przyprawa do ryb",
+      "nameUk": "Приправа до риби",
+      "quantity": 4,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek lub natka pietruszki",
+      "nameUk": "Кріп або петрушка",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "zucchini"
+        },
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "cherry_tomatoes"
+        }
+      ],
+      "textPl": "Pokrój {i:onion|cebulę} w piórka, {i:zucchini|cukinię} w półplasterki o grubości 1 cm, {i:bell_pepper|paprykę} w paski, a {i:cherry_tomatoes|pomidorki} przekrój na pół.",
+      "textUk": "Наріжте {i:onion|цибулю} пір'ям, {i:zucchini|кабачок} — півкружечками завтовшки 1 см, {i:bell_pepper|перець} — смужками, а {i:cherry_tomatoes|помідори черрі} розріжте навпіл."
+    },
+    {
+      "id": "s2",
+      "action": "roast",
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "timer": {
+        "minSec": 840,
+        "maxSec": 960,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.5
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Wymieszaj warzywa na blasze z połową {i:oil|oleju} i połową {i:salt|soli} i piecz w nagrzanym piekarniku.",
+      "textUk": "Змішайте овочі на деку з половиною {i:oil|олії} та половиною {i:salt|солі} й запікайте в розігрітій духовці."
+    },
+    {
+      "id": "s3",
+      "action": "season",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "pollock_fillet"
+        },
+        {
+          "key": "lemon",
+          "part": 0.5
+        },
+        {
+          "key": "fish_seasoning"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "W tym czasie osusz {i:pollock_fillet|filety} ręcznikiem papierowym, skrop sokiem z połowy {i:lemon|cytryny} i natrzyj {i:fish_seasoning|przyprawą do ryb}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Тим часом обсушіть {i:pollock_fillet|філе} паперовим рушником, збризніть соком з половини {i:lemon|лимона} та натріть {i:fish_seasoning|приправою до риби}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": false
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "timer": {
+        "minSec": 840,
+        "maxSec": 1080,
+        "labelPl": "Ryba",
+        "labelUk": "Риба"
+      },
+      "cuePl": "ryba jest nieprzezroczysta i rozdziela się na płatki",
+      "cueUk": "риба непрозора й розпадається на пластівці",
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.5
+        },
+        {
+          "key": "lemon",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Ułóż filety na warzywach, polej resztą {i:oil|oleju}, dołóż plasterki pozostałej {i:lemon|cytryny} i piecz dalej.",
+      "textUk": "Покладіть філе на овочі, полийте решту {i:oil|олії}, додайте часточки решти {i:lemon|лимона} й запікайте далі."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Posyp rybę posiekanym {i:herbs|koperkiem} i podawaj prosto z blachy z ziemniakami lub ryżem.",
+      "textUk": "Посипте рибу посіченим {i:herbs|кропом} і подавайте просто з деко з картоплею чи рисом."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_ryba_pieczona.webp"
+}

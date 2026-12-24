@@ -1,0 +1,256 @@
+{
+  "id": "rec_pl_klops",
+  "schema": 2,
+  "titlePl": "Pieczeń rzymska",
+  "titleUk": "М'ясний рулет з фаршу",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "make_ahead",
+    "budget"
+  ],
+  "timeMinutes": 110,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 69,
+  "emoji": "🥩",
+  "imageUrl": "asset:///recipes/rec_pl_klops.webp",
+  "ingredients": [
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone",
+      "nameUk": "Фарш",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rolls",
+      "namePl": "Czerstwa bułka",
+      "nameUk": "Черства булочка",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 120,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "eggs",
+          "part": 0.75
+        },
+        {
+          "key": "rolls"
+        },
+        {
+          "key": "milk"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Ugotuj na twardo 3 {i:eggs|jajka}, ostudź w zimnej wodzie i obierz. {i:rolls|Bułkę} namocz w {i:milk|mleku}.",
+      "textUk": "Зваріть круто 3 {i:eggs|яйця}, охолодіть у холодній воді й очистьте. {i:rolls|Булочку} замочіть у {i:milk|молоці}."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 360,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Posiekaj {i:onion|cebulę} i zeszklij ją na {i:oil|oleju}, potem ostudź.",
+      "textUk": "Наріжте {i:onion|цибулю} й спасеруйте на {i:oil|олії}, потім охолодіть."
+    },
+    {
+      "id": "s3",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "minced_meat"
+        },
+        {
+          "key": "eggs",
+          "part": 0.25
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Do {i:minced_meat|mięsa} dodaj odciśniętą bułkę, cebulę, ostatnie surowe {i:eggs|jajko}, przeciśnięty {i:garlic|czosnek}, {i:mustard|musztardę}, {i:marjoram|majeranek}, {i:salt|sól} i {i:black_pepper|pieprz}. Wyrabiaj, aż masa będzie gładka i kleista.",
+      "textUk": "До {i:minced_meat|фаршу} додайте відтиснуту булочку, цибулю, останнє сире {i:eggs|яйце}, пропущений через прес {i:garlic|часник}, {i:mustard|гірчицю}, {i:marjoram|майоран}, {i:salt|сіль} та {i:black_pepper|перець}. Вимішуйте, доки маса не стане однорідною й клейкою."
+    },
+    {
+      "id": "s4",
+      "action": "shape",
+      "tools": [
+        "baking_dish",
+        "oven"
+      ],
+      "uses": [
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "textPl": "Rozpłaszcz mięso, ułóż wzdłuż obrane jajka, zawiń w bochenek i obtocz w {i:breadcrumbs|bułce tartej}. Włącz piekarnik.",
+      "textUk": "Розплющте фарш, викладіть уздовж очищені яйця, сформуйте буханець і обваляйте в {i:breadcrumbs|сухарях}. Увімкніть духовку."
+    },
+    {
+      "id": "s5",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 4200,
+        "labelPl": "Pieczeń",
+        "labelUk": "Рулет"
+      },
+      "textPl": "Piecz, co pewien czas polewając wytopionym sokiem.",
+      "textUk": "Запікайте, час від часу поливаючи соком, що виділився.",
+      "cuePl": "wbity w środek nóż wychodzi gorący, a sok jest przejrzysty",
+      "cueUk": "ніж із середини гарячий, а сік прозорий"
+    },
+    {
+      "id": "s6",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "textPl": "Odstaw pieczeń na chwilę i dopiero potem krój w plastry.",
+      "textUk": "Дайте рулету відпочити й лише потім нарізайте скибками."
+    }
+  ]
+}

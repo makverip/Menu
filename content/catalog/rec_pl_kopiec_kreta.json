@@ -1,0 +1,258 @@
+{
+  "id": "rec_pl_kopiec_kreta",
+  "schema": 2,
+  "titlePl": "Kopiec kreta",
+  "titleUk": "Торт «Норка крота»",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "party",
+    "kids"
+  ],
+  "timeMinutes": 210,
+  "activeMinutes": 40,
+  "difficulty": 2,
+  "baseServings": 12,
+  "yieldMode": "pieces",
+  "yieldCount": 12,
+  "popularity": 55,
+  "emoji": "🍌",
+  "imageUrl": "asset:///recipes/rec_pl_kopiec_kreta.webp",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 130,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 80,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 80,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач",
+      "quantity": 8,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30% zimna",
+      "nameUk": "Холодні вершки 30%",
+      "quantity": 400,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "mascarpone",
+      "namePl": "Mascarpone",
+      "nameUk": "Маскарпоне",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dark_chocolate",
+      "namePl": "Czekolada gorzka",
+      "nameUk": "Чорний шоколад",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "banana",
+      "namePl": "Banany",
+      "nameUk": "Банани",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Sok z cytryny",
+      "nameUk": "Сік лимона",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl",
+        "oven"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "cocoa"
+        },
+        {
+          "key": "baking_powder"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Włącz piekarnik. Ubij {i:eggs|jajka} z {i:sugar|cukrem}, wlej {i:oil|olej} i {i:milk|mleko}, wmieszaj {i:flour|mąkę}, {i:cocoa|kakao}, {i:baking_powder|proszek} i {i:salt|sól}.",
+      "textUk": "Увімкніть духовку. Збийте {i:eggs|яйця} з {i:sugar|цукром}, влийте {i:oil|олію} та {i:milk|молоко}, вмішайте {i:flour|борошно}, {i:cocoa|какао}, {i:baking_powder|розпушувач} і {i:salt|сіль}."
+    },
+    {
+      "id": "s2",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Biszkopt",
+        "labelUk": "Корж"
+      },
+      "textPl": "Wylej do tortownicy 24 cm i piecz, aż patyczek będzie suchy. Ostudź.",
+      "textUk": "Вилийте в роз'ємну форму 24 см і випікайте, доки паличка не буде сухою. Остудіть.",
+      "cuePl": "patyczek jest suchy",
+      "cueUk": "паличка суха"
+    },
+    {
+      "id": "s3",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Ostudź zupełnie.",
+      "textUk": "Остудіть повністю."
+    },
+    {
+      "id": "s4",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "banana"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Wydrąż łyżką środek, zostawiając 1 cm brzegu i spodu. Wyjęte ciasto rozkrusz. {i:banana|Banany} przekrój wzdłuż, skrop sokiem z {i:lemon|cytryny} i ułóż w zagłębieniu.",
+      "textUk": "Виберіть ложкою серединку, залишивши 1 см бортика й дна. Вийнятий корж покришіть. {i:banana|Банани} розріжте вздовж, скропіть соком {i:lemon|лимона} й викладіть у заглиблення."
+    },
+    {
+      "id": "s5",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "cream_30"
+        },
+        {
+          "key": "mascarpone"
+        },
+        {
+          "key": "powdered_sugar"
+        },
+        {
+          "key": "dark_chocolate"
+        }
+      ],
+      "textPl": "Ubij {i:cream_30|śmietankę} z {i:mascarpone|mascarpone} i {i:powdered_sugar|cukrem pudrem}, wmieszaj startą {i:dark_chocolate|czekoladę}. Usyp krem na bananach w kopczyk i oblep okruchami.",
+      "textUk": "Збийте {i:cream_30|вершки} з {i:mascarpone|маскарпоне} та {i:powdered_sugar|цукровою пудрою}, вмішайте тертий {i:dark_chocolate|шоколад}. Викладіть крем на банани гіркою та обліпіть крихтами."
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 7200,
+        "labelPl": "W lodówce",
+        "labelUk": "У холодильнику"
+      },
+      "textPl": "Schłodź przed krojeniem i przechowuj w lodówce do 2 dni.",
+      "textUk": "Охолодіть перед нарізанням і зберігайте в холодильнику до 2 днів."
+    }
+  ]
+}

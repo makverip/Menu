@@ -1,0 +1,198 @@
+{
+  "id": "rec_ge_home_shawarma",
+  "schema": 2,
+  "titlePl": "Domowa soczysta szawarma z kurczakiem i sosem czosnkowym",
+  "titleUk": "Домашня соковита шаурма з куркою та часниковим соусом",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "georgian",
+  "tags": [
+    "kids"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_ge_home_shawarma.webp",
+  "ingredients": [
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cabbage",
+      "namePl": "Kapusta",
+      "nameUk": "Капуста",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "pickles",
+      "namePl": "Ogórki kiszone",
+      "nameUk": "Квашені огірки",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Йогурт",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój kurczaka w cienkie paski, posól i popieprz.",
+      "textUk": "Наріжте куряче філе тонкими смужками, посоліть і поперчіть."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Usmaż {i:chicken_fillet|kurczaka} na rozgrzanym {i:oil|oleju} na mocnym ogniu.",
+      "textUk": "Обсмажте {i:chicken_fillet|куряче філе} на розігрітій {i:oil|олії} на сильному вогні.",
+      "cuePl": "mięso jest rumiane",
+      "cueUk": "м'ясо золотисте"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Wymieszaj gęsty {i:yogurt|jogurt} z przeciśniętym {i:garlic|czosnkiem} i szczyptą soli na lekki sos czosnkowy.",
+      "textUk": "Змішайте густий {i:yogurt|йогурт} із подрібненим {i:garlic|часником} і дрібкою солі на ніжний часниковий соус."
+    },
+    {
+      "id": "s4",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Cienko poszatkuj kapustę, pokrój pomidora i ogórki kiszone w plasterki.",
+      "textUk": "Тонко нашаткуйте капусту, наріжте помідор і квашені огірки скибочками."
+    },
+    {
+      "id": "s5",
+      "action": "assemble",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "tortilla"
+        },
+        {
+          "key": "cabbage"
+        },
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "pickles"
+        }
+      ],
+      "textPl": "Posmaruj {i:tortilla|tortille} sosem, ułóż gorące mięso, {i:cabbage|kapustę}, {i:tomatoes|pomidora} i {i:pickles|ogórki kiszone} i ciasno zwiń.",
+      "textUk": "Змастіть {i:tortilla|лаваш або тортилью} соусом, викладіть гарячу курку, {i:cabbage|капусту}, {i:tomatoes|помідор} і {i:pickles|квашені огірки} та щільно загорніть."
+    },
+    {
+      "id": "s6",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 90,
+        "labelPl": "Szawarma",
+        "labelUk": "Шаурма"
+      },
+      "textPl": "Opiecz zrolowane szawarmy z jednej strony na suchej patelni.",
+      "textUk": "Підсмажте згорнуту шаурму з одного боку на сухій сковороді.",
+      "cuePl": "spód jest rumiany",
+      "cueUk": "низ золотистий"
+    },
+    {
+      "id": "s7",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 90,
+        "labelPl": "Szawarma",
+        "labelUk": "Шаурма"
+      },
+      "textPl": "Obróć szawarmy i opiecz z drugiej strony.",
+      "textUk": "Переверніть шаурму й підсмажте з іншого боку.",
+      "cuePl": "obie strony są rumiane",
+      "cueUk": "обидва боки золотисті"
+    }
+  ]
+}

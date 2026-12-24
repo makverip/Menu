@@ -1,0 +1,171 @@
+{
+  "id": "rec_as_tom_kha",
+  "schema": 2,
+  "titlePl": "Aromatyczna tajska zupa Tom Kha z kurczakiem i mleczkiem kokosowym",
+  "titleUk": "Ароматний тайський суп Том Кха з куркою, печерицями та лаймом",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "one_pot"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_as_tom_kha.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "coconut_milk",
+      "namePl": "Mleczko kokosowe",
+      "nameUk": "Кокосове молоко",
+      "quantity": 400,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir",
+      "nameUk": "Імбир",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lime",
+      "namePl": "Limonka",
+      "nameUk": "Лайм",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 25,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "chili_pepper",
+      "namePl": "Papryczka chili",
+      "nameUk": "Перець чилі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "ginger"
+        },
+        {
+          "key": "chili_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Wywar",
+        "labelUk": "Бульйон"
+      },
+      "textPl": "W garnku zagotuj {q:500 ml} wody z cienkimi plasterkami świeżego {i:ginger|imbiru} i krążkami {i:chili_pepper|chili}.",
+      "textUk": "Закип'ятіть у каструлі {q:500 ml} води з тонкими пластинками свіжого {i:ginger|імбиру} та кружальцями {i:chili_pepper|чилі}."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "mushrooms"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Dodaj cienko pokrojonego {i:chicken_fillet|kurczaka} i ćwiartki {i:mushrooms|pieczarek} i gotuj na małym ogniu.",
+      "textUk": "Додайте тонкі скибочки {i:chicken_fillet|курячого філе} й четвертинки {i:mushrooms|печериць} та варіть на помірному вогні.",
+      "cuePl": "kurczak jest biały i miękki",
+      "cueUk": "курка біла й м'яка"
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "coconut_milk"
+        },
+        {
+          "key": "soy_sauce"
+        },
+        {
+          "key": "tomatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Wlej {i:coconut_milk|mleczko kokosowe} i {i:soy_sauce|sos sojowy}, dodaj cząstki {i:tomatoes|pomidorów} i podgrzewaj bez gwałtownego wrzenia.",
+      "textUk": "Влийте {i:coconut_milk|кокосове молоко} та {i:soy_sauce|соєвий соус}, додайте часточки {i:tomatoes|помідорів} і прогрійте без бурхливого кипіння.",
+      "cuePl": "zupa ledwo paruje",
+      "cueUk": "суп ледь парує"
+    },
+    {
+      "id": "s4",
+      "action": "season",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "lime"
+        }
+      ],
+      "textPl": "Zdejmij z ognia i wyciśnij sok z całej {i:lime|limonki} — to on nadaje zupie charakterystyczną świeżość.",
+      "textUk": "Зніміть каструлю з плити й влийте свіжовичавлений сік цілого {i:lime|лайма}, щоб суп набув фірмової свіжості."
+    }
+  ]
+}

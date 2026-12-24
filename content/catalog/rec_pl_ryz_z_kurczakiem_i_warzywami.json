@@ -1,0 +1,296 @@
+{
+  "id": "rec_pl_ryz_z_kurczakiem_i_warzywami",
+  "schema": 2,
+  "titlePl": "Ryż z kurczakiem i warzywami",
+  "titleUk": "Рис з куркою та овочами",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "second_breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot",
+    "kids",
+    "lunchbox",
+    "quick",
+    "no_oven"
+  ],
+  "timeMinutes": 45,
+  "activeMinutes": 30,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 93,
+  "emoji": "🍚",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż biały",
+      "nameUk": "Білий рис",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka czerwona",
+      "nameUk": "Червоний солодкий перець",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "frozen_green_peas",
+      "namePl": "Groszek mrożony",
+      "nameUk": "Горошок заморожений",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "stock_cubes",
+      "namePl": "Kostka rosołowa",
+      "nameUk": "Бульйонний кубик",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 3,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "textPl": "Przepłucz {i:rice|ryż} na sitku pod zimną wodą, aż woda będzie prawie przejrzysta.",
+      "textUk": "Промийте {i:rice|рис} на друшляку під холодною водою, доки вода не стане майже прозорою."
+    },
+    {
+      "id": "s2",
+      "action": "season",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "paprika_sweet"
+        }
+      ],
+      "textPl": "Pokrój {i:chicken_fillet|filet} w kostkę o boku około 2 cm i oprósz {i:salt|solą}, {i:black_pepper|pieprzem} i {i:paprika_sweet|papryką słodką}.",
+      "textUk": "Наріжте {i:chicken_fillet|філе} кубиками зі стороною близько 2 см і приправте {i:salt|сіллю}, {i:black_pepper|перцем} та {i:paprika_sweet|солодкою паприкою}."
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Obierz i drobno pokrój {i:onion|cebulę}, {i:carrot|marchewkę} pokrój w półplasterki, {i:bell_pepper|paprykę} w paski, a {i:garlic|czosnek} posiekaj.",
+      "textUk": "Очистіть і дрібно наріжте {i:onion|цибулю}, {i:carrot|моркву} наріжте півкружечками, {i:bell_pepper|перець} — смужками, а {i:garlic|часник} посічіть."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "cuePl": "kawałki są białe i lekko zarumienione",
+      "cueUk": "шматки білі й злегка підрум'янені",
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Rozgrzej {i:oil|olej} na głębokiej patelni i smaż kurczaka na średnim ogniu, od czasu do czasu mieszając.",
+      "textUk": "Розігрійте {i:oil|олію} на глибокій сковороді й смажте курку на середньому вогні, час від часу помішуючи."
+    },
+    {
+      "id": "s5",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "cuePl": "cebula jest miękka i szklista",
+      "cueUk": "цибуля м'яка й прозора",
+      "uses": [],
+      "textPl": "Dodaj cebulę, marchewkę i czosnek i smaż, mieszając, aż cebula zmięknie.",
+      "textUk": "Додайте цибулю, моркву та часник і смажте, помішуючи, доки цибуля не стане м'якою."
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "uses": [
+        {
+          "key": "stock_cubes"
+        }
+      ],
+      "textPl": "Dodaj ryż i paprykę, wlej {i:stock_cubes|kostkę rosołową} rozpuszczoną w {q:500 ml} wrzątku i wymieszaj. Zagotuj, przykryj i gotuj na małym ogniu, nie mieszając.",
+      "textUk": "Додайте рис і перець, влийте {i:stock_cubes|бульйонний кубик}, розчинений у {q:500 ml} окропу, і перемішайте. Доведіть до кипіння, накрийте кришкою й варіть на малому вогні, не помішуючи."
+    },
+    {
+      "id": "s7",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s6"
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Groszek",
+        "labelUk": "Горошок"
+      },
+      "cuePl": "ryż jest miękki, a na dnie nie ma płynu",
+      "cueUk": "рис м'який, а на дні немає рідини",
+      "uses": [
+        {
+          "key": "frozen_green_peas"
+        }
+      ],
+      "textPl": "Wsyp {i:frozen_green_peas|mrożony groszek}, delikatnie wymieszaj, przykryj i gotuj dalej.",
+      "textUk": "Висипте {i:frozen_green_peas|заморожений горошок}, обережно перемішайте, накрийте й варіть далі."
+    },
+    {
+      "id": "s8",
+      "action": "rest",
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "uses": [
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Zdejmij patelnię z ognia, dopraw {i:salt|solą} do smaku i odstaw pod przykryciem. Posyp {i:herbs|natką pietruszki}.",
+      "textUk": "Зніміть сковороду з вогню, досоліть {i:salt|сіллю} за смаком і залиште під кришкою. Посипте {i:herbs|петрушкою}."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_ryz_z_kurczakiem_i_warzywami.webp"
+}

@@ -1,0 +1,272 @@
+{
+  "schema": 2,
+  "imageUrl": "asset:///recipes/rec_pl_botwinka.webp",
+  "id": "rec_pl_botwinka",
+  "titlePl": "Botwinka",
+  "titleUk": "Ботвинка (суп з бурякового бадилля)",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot"
+  ],
+  "seasonMonths": [
+    5,
+    6,
+    7
+  ],
+  "timeMinutes": 55,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 91,
+  "emoji": "🥬",
+  "ingredients": [
+    {
+      "ingredientId": "beetroot",
+      "namePl": "Młode buraki",
+      "nameUk": "Молодий буряк",
+      "quantity": 4,
+      "unitCode": "pcs",
+      "notePl": "małe, z botwiną",
+      "noteUk": "невеликі, з бадиллям"
+    },
+    {
+      "ingredientId": "beet_greens",
+      "namePl": "Botwina (liście i łodygi)",
+      "nameUk": "Бадилля молодого буряка",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "stock_cubes",
+      "namePl": "Kostka rosołowa",
+      "nameUk": "Бульйонний кубик",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 20,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "beetroot"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "textPl": "Obierz {i:beetroot|buraki} i {i:carrot|marchew}, pokrój w cienkie słupki lub drobną kostkę.",
+      "textUk": "Очистіть {i:beetroot|буряк} і {i:carrot|моркву}, наріжте тонкою соломкою або дрібними кубиками."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "beet_greens"
+        }
+      ],
+      "textPl": "Umyj {i:beet_greens|botwinę}, oddziel łodygi od liści. Łodygi pokrój na kawałki długości 1 cm, a liście poszatkuj.",
+      "textUk": "Вимийте {i:beet_greens|бадилля}, відділіть стебла від листя. Стебла наріжте шматочками завдовжки 1 см, а листя нашаткуйте."
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "stock_cubes"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Buraki",
+        "labelUk": "Буряк"
+      },
+      "textPl": "Wlej do garnka {q:1500 ml} wody, dodaj buraki, marchew i {i:stock_cubes|kostkę rosołową}. Zagotuj i gotuj pod przykryciem.",
+      "textUk": "Влийте в каструлю {q:1500 ml} води, додайте буряк, моркву та {i:stock_cubes|бульйонний кубик}. Доведіть до кипіння й варіть під кришкою.",
+      "cuePl": "buraki są prawie miękkie",
+      "cueUk": "буряк майже м'який"
+    },
+    {
+      "id": "s4",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "W osobnym rondelku ugotuj {i:eggs|jajka} na twardo, a po ugotowaniu zalej je zimną wodą.",
+      "textUk": "В окремій малій каструлі зваріть {i:eggs|яйця} круто, а потім залийте холодною водою.",
+      "cuePl": "żółtko jest ścięte",
+      "cueUk": "жовток щільний"
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Dodaj {i:potatoes|ziemniaki} obrane, umyte i pokrojone w kostkę oraz łodygi botwiny i gotuj dalej.",
+      "textUk": "Додайте {i:potatoes|картоплю}, очищену, помиту й нарізану кубиками, та стебла бадилля і варіть далі.",
+      "cuePl": "ziemniaki są miękkie",
+      "cueUk": "картопля м'яка"
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Liście",
+        "labelUk": "Листя"
+      },
+      "textPl": "Wsyp liście botwiny i gotuj jeszcze krótko, aż zwiotczeją.",
+      "textUk": "Всипте листя бадилля й варіть ще недовго, доки не стане м'яким.",
+      "cuePl": "liście są miękkie, ale nie rozgotowane",
+      "cueUk": "листя м'яке, але не розварене"
+    },
+    {
+      "id": "s7",
+      "action": "season",
+      "uses": [
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Dodaj sok z {i:lemon|cytryny}, {i:sugar|cukier} i {i:salt|sól}, a potem spróbuj i popraw smak. Zupa ma być lekko kwaskowa.",
+      "textUk": "Додайте сік із {i:lemon|лимона}, {i:sugar|цукор} і {i:salt|сіль}, а потім скуштуйте й відкоригуйте смак. Суп має бути злегка кислуватим."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "after": [
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Obierz jajka i przekrój na połówki. Do talerzy nalej zupę, dodaj jajko i łyżkę {i:sour_cream|śmietany} i posyp {i:herbs|koperkiem}.",
+      "textUk": "Очистіть яйця й розріжте навпіл. Розлийте суп по тарілках, додайте яйце та ложку {i:sour_cream|сметани} й посипте {i:herbs|кропом}."
+    }
+  ]
+}

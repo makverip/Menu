@@ -1,0 +1,307 @@
+{
+  "id": "rec_as_kurczak_slodko_kwasny",
+  "schema": 2,
+  "titlePl": "Kurczak w sosie słodko-kwaśnym",
+  "titleUk": "Курка в кисло-солодкому соусі",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "kids",
+    "no_oven"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 71,
+  "emoji": "🍍",
+  "imageUrl": "asset:///recipes/rec_as_kurczak_slodko_kwasny.webp",
+  "ingredients": [
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "potato_starch",
+      "namePl": "Mąka ziemniaczana do panierki",
+      "nameUk": "Картопляний крохмаль для паніровки",
+      "quantity": 40,
+      "unitCode": "g",
+      "key": "starch_coat"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka czerwona",
+      "nameUk": "Червоний солодкий перець",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "pineapple",
+      "namePl": "Ananas",
+      "nameUk": "Ананас",
+      "quantity": 0.25,
+      "unitCode": "pcs",
+      "notePl": "albo 4 plastry z puszki",
+      "noteUk": "або 4 кружальця з банки"
+    },
+    {
+      "ingredientId": "ketchup",
+      "namePl": "Ketchup",
+      "nameUk": "Кетчуп",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "apple_cider_vinegar",
+      "namePl": "Ocet jabłkowy",
+      "nameUk": "Яблучний оцет",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 25,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ложка"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "potato_starch",
+      "namePl": "Mąka ziemniaczana do sosu",
+      "nameUk": "Картопляний крохмаль для соусу",
+      "quantity": 10,
+      "unitCode": "g",
+      "key": "starch_sauce",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ложка"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 60,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "sieve"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1080,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "cuePl": "ryż wchłonął całą wodę",
+      "cueUk": "рис увібрав усю воду",
+      "uses": [
+        {
+          "key": "rice"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Opłucz {i:rice|ryż}, zalej {q:500 ml} wody, dodaj szczyptę {i:salt|soli} i gotuj pod przykryciem na małym ogniu.",
+      "textUk": "Промийте {i:rice|рис}, залийте {q:500 ml} води, додайте дрібку {i:salt|солі} й варіть під кришкою на слабкому вогні."
+    },
+    {
+      "id": "s2",
+      "action": "coat",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "starch_coat"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Pokrój {i:chicken_fillet|filet} w kostkę i wymieszaj w misce z {i:eggs|jajkiem}, {i:starch_coat|mąką ziemniaczaną} i resztą {i:salt|soli}.",
+      "textUk": "Наріжте {i:chicken_fillet|філе} кубиками й перемішайте в мисці з {i:eggs|яйцем}, {i:starch_coat|крохмалем} і рештою {i:salt|солі}."
+    },
+    {
+      "id": "s3",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "pineapple"
+        }
+      ],
+      "textPl": "Pokrój {i:bell_pepper|paprykę}, {i:onion|cebulę} i {i:pineapple|ananasa} w dużą kostkę.",
+      "textUk": "Наріжте {i:bell_pepper|перець}, {i:onion|цибулю} та {i:pineapple|ананас} великими кубиками."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "ketchup"
+        },
+        {
+          "key": "apple_cider_vinegar"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "soy_sauce"
+        },
+        {
+          "key": "starch_sauce"
+        }
+      ],
+      "textPl": "W kubku wymieszaj {i:ketchup|ketchup}, {i:apple_cider_vinegar|ocet}, {i:sugar|cukier}, {i:soy_sauce|sos sojowy}, {i:starch_sauce|mąkę ziemniaczaną} i {q:150 ml} wody.",
+      "textUk": "У чашці змішайте {i:ketchup|кетчуп}, {i:apple_cider_vinegar|оцет}, {i:sugar|цукор}, {i:soy_sauce|соєвий соус}, {i:starch_sauce|крохмаль} і {q:150 ml} води."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "cuePl": "kawałki są złote i chrupiące",
+      "cueUk": "шматочки золотисті й хрусткі",
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Rozgrzej {i:oil|olej} na dużej patelni i smaż kurczaka porcjami, aż się zrumieni. Przełóż na talerz.",
+      "textUk": "Розігрійте {i:oil|олію} на великій пательні й смажте курку порціями до рум'яності. Перекладіть на тарілку."
+    },
+    {
+      "id": "s6",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "cuePl": "warzywa zmiękły, ale są jeszcze chrupkie",
+      "cueUk": "овочі зм'якли, але ще хрусткі",
+      "uses": [],
+      "textPl": "Na tej samej patelni podsmaż cebulę i paprykę.",
+      "textUk": "На тій самій пательні підсмажте цибулю й перець."
+    },
+    {
+      "id": "s7",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "cuePl": "sos jest gęsty i błyszczący",
+      "cueUk": "соус густий і блискучий",
+      "uses": [],
+      "textPl": "Dodaj ananasa, zamieszaj sos w kubku i wlej na patelnię. Gotuj, ciągle mieszając.",
+      "textUk": "Додайте ананас, перемішайте соус у чашці й влийте на пательню. Варіть, постійно помішуючи."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "after": [
+        "s1"
+      ],
+      "uses": [],
+      "textPl": "Włóż kurczaka z powrotem, przemieszaj z sosem i od razu podawaj z ryżem.",
+      "textUk": "Покладіть курку назад, перемішайте із соусом і одразу подавайте з рисом."
+    }
+  ]
+}

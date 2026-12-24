@@ -1,0 +1,161 @@
+{
+  "id": "rec_pl_omlet_na_slodko",
+  "schema": 2,
+  "titlePl": "Omlet na słodko",
+  "titleUk": "Солодкий омлет",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "kids",
+    "no_oven"
+  ],
+  "timeMinutes": 12,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 52,
+  "emoji": "🥞",
+  "imageUrl": "asset:///recipes/rec_pl_omlet_na_slodko.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 60,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ложки"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 20,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "strawberry_jam",
+      "namePl": "Dżem truskawkowy",
+      "nameUk": "Джем з суниці",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Roztrzep w misce {i:eggs|jajka} z {i:sugar|cukrem}, {i:milk|mlekiem}, {i:flour|mąką} i szczyptą {i:salt|soli}, aż masa będzie gładka.",
+      "textUk": "Збийте в мисці {i:eggs|яйця} з {i:sugar|цукром}, {i:milk|молоком}, {i:flour|борошном} і дрібкою {i:salt|солі}, поки маса не стане гладенькою."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Omlet",
+        "labelUk": "Омлет"
+      },
+      "textPl": "Rozgrzej na patelni {i:butter|masło}, wlej masę, przykryj i smaż na małym ogniu.",
+      "textUk": "Розігрійте на пательні {i:butter|вершкове масло}, влийте масу, накрийте кришкою й смажте на малому вогні.",
+      "cuePl": "wierzch jest ścięty i matowy, a spód złocisty",
+      "cueUk": "верх схопився й став матовим, а низ золотистий"
+    },
+    {
+      "id": "s3",
+      "action": "assemble",
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "strawberry_jam"
+        },
+        {
+          "key": "powdered_sugar"
+        }
+      ],
+      "textPl": "Posmaruj połowę omletu {i:strawberry_jam|dżemem}, złóż na pół i oprósz {i:powdered_sugar|cukrem pudrem}.",
+      "textUk": "Змастіть половину омлету {i:strawberry_jam|джемом}, складіть навпіл і припудріть {i:powdered_sugar|цукровою пудрою}."
+    }
+  ]
+}

@@ -1,0 +1,150 @@
+{
+  "id": "rec_md_ciecierzyca_prazona",
+  "schema": 2,
+  "titlePl": "Prażona ciecierzyca",
+  "titleUk": "Хрусткий запечений нут",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "oven",
+    "air_fryer",
+    "budget",
+    "lunchbox",
+    "sheet_pan",
+    "high_protein"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 3,
+  "popularity": 41,
+  "emoji": "🫘",
+  "imageUrl": "asset:///recipes/rec_md_ciecierzyca_prazona.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chickpeas",
+      "namePl": "Ciecierzyca konserwowa",
+      "nameUk": "Консервований нут",
+      "quantity": 240,
+      "unitCode": "g",
+      "notePl": "1 puszka, masa po odsączeniu",
+      "noteUk": "1 банка, маса без рідини"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa z oliwek lub olej",
+      "nameUk": "Оливкова або рослинна олія",
+      "quantity": 15,
+      "unitCode": "ml",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    },
+    {
+      "ingredientId": "paprika_smoked",
+      "namePl": "Papryka wędzona lub słodka",
+      "nameUk": "Копчена або солодка паприка",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "cumin",
+      "namePl": "Kmin rzymski mielony",
+      "nameUk": "Мелений кумін (зіра)",
+      "quantity": 2,
+      "unitCode": "g",
+      "notePl": "0,5 łyżeczki",
+      "noteUk": "0,5 ч. ложки",
+      "optional": true
+    },
+    {
+      "ingredientId": "granulated_garlic",
+      "namePl": "Czosnek granulowany",
+      "nameUk": "Гранульований часник",
+      "quantity": 2,
+      "unitCode": "g",
+      "notePl": "0,5 łyżeczki",
+      "noteUk": "0,5 ч. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "drain",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "chickpeas"
+        }
+      ],
+      "textPl": "Rozgrzej piekarnik do 200°C (góra-dół). Przełóż {i:chickpeas|ciecierzycę} na sitko, opłucz pod zimną wodą, dobrze odsącz i bardzo dokładnie osusz ręcznikiem papierowym.",
+      "textUk": "Розігрійте духовку до 200°C (верх-низ). Відкиньте {i:chickpeas|нут} на сито, промийте під холодною водою, добре відцідіть і дуже ретельно обсушіть паперовим рушником."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "paprika_smoked"
+        },
+        {
+          "key": "cumin"
+        },
+        {
+          "key": "granulated_garlic"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wymieszaj osuszoną ciecierzycę w misce z {i:oil|oliwą}, {i:paprika_smoked|wędzoną papryką}, {i:cumin|kminem rzymskim}, {i:granulated_garlic|czosnkiem granulowanym} oraz {i:salt|solą}, po czym rozsyp w jednej warstwie na blasze z papierem do pieczenia.",
+      "textUk": "Змішайте обсушений нут у мисці з {i:oil|олією}, {i:paprika_smoked|копченою паприкою}, {i:cumin|куміном}, {i:granulated_garlic|гранульованим часником} та {i:salt|сіллю}, після чого розсипте в один шар на деці з пергаментом."
+    },
+    {
+      "id": "s3",
+      "action": "roast",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "uses": [],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Pieczenie ciecierzycy",
+        "labelUk": "Запікання нуту"
+      },
+      "textPl": "Piecz w nagrzanym piekarniku, w połowie czasu potrząsając blachą, aby ziarna zrumieniły się równomiernie. Zostaw do krótkiego przestygnięcia, dzięki czemu staną się jeszcze bardziej chrupiące.",
+      "textUk": "Запікайте в розігрітій духовці, посередині часу струсивши деко, щоб горошини підрум'янилися рівномірно. Залиште трохи охолонути — завдяки цьому нут стане ще хрусткішим.",
+      "cuePl": "ziarna są złocisto-brązowe, suche i chrupiące przy rozgryzieniu",
+      "cueUk": "горошини золотисто-рум'яні, сухі та хрусткі на смак"
+    }
+  ]
+}

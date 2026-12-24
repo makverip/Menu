@@ -1,0 +1,145 @@
+{
+  "id": "rec_hc_grillowane_owoce",
+  "schema": 2,
+  "titlePl": "Owoce z grilla",
+  "titleUk": "Фрукти на грилі",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "grill",
+    "grill_season",
+    "quick",
+    "few_ingredients"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    6,
+    7,
+    8
+  ],
+  "popularity": 36,
+  "emoji": "🍑",
+  "imageUrl": "asset:///recipes/rec_hc_grillowane_owoce.webp",
+  "ingredients": [
+    {
+      "ingredientId": "peach",
+      "namePl": "Brzoskwinie lub nektarynki",
+      "nameUk": "Персики або нектарини",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "pineapple",
+      "namePl": "Ananas świeży",
+      "nameUk": "Свіжий ананас",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło roztopione",
+      "nameUk": "Розтоплене вершкове масло",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 2,
+      "unitCode": "g",
+      "notePl": "0,5 łyżeczki",
+      "noteUk": "0,5 ч. ложки",
+      "optional": true
+    },
+    {
+      "ingredientId": "vanilla_ice_cream",
+      "namePl": "Lody waniliowe",
+      "nameUk": "Ванільне морозиво",
+      "quantity": 160,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "peach"
+        },
+        {
+          "key": "pineapple"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "honey",
+          "part": 0.5
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "textPl": "Umyj {i:peach|brzoskwinie}, przekrój na pół i wypestkuj; obierz {i:pineapple|ananasa}, pokrój w grubsze plastry i wytnij twardy środek. Wymieszaj roztopione {i:butter|masło} z połową {i:honey|miodu} oraz {i:cinnamon|cynamonem} i posmaruj owoce.",
+      "textUk": "Помийте {i:peach|персики}, розріжте навпіл і видаліть кісточки; очистіть {i:pineapple|ананас}, наріжте товстими скибочками й виріжте тверду серцевину. Змішайте розтоплене {i:butter|масло} з половиною {i:honey|меду} та {i:cinnamon|корицею} і змастіть фрукти."
+    },
+    {
+      "id": "s2",
+      "action": "grill",
+      "heat": "medium",
+      "tools": [
+        "grill_pan"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Grillowanie owoców",
+        "labelUk": "Фрукти на грилі"
+      },
+      "textPl": "Ułóż owoce na dobrze rozgrzanym ruszcie grilla lub patelni grillowej i opiekaj z obu stron, obracając w połowie czasu.",
+      "textUk": "Викладіть фрукти на добре розігріту решітку гриля або сковороду-гриль і підсмажте з обох боків, перевернувши посередині часу.",
+      "cuePl": "owoce są miękkie, soczyste i mają karmelowe paski z grilla",
+      "cueUk": "фрукти м'які, соковиті й мають карамельні смужки від гриля"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "honey",
+          "part": 0.5
+        },
+        {
+          "key": "vanilla_ice_cream"
+        }
+      ],
+      "textPl": "Podawaj gorące owoce od razu, polane resztą {i:honey|miodu} i opcjonalnie z porcjami {i:vanilla_ice_cream|lodów waniliowych}.",
+      "textUk": "Подавайте гарячі фрукти одразу, поливши рештою {i:honey|меду} і за бажанням доповнивши кульками {i:vanilla_ice_cream|ванільного морозива}."
+    }
+  ]
+}

@@ -1,0 +1,134 @@
+{
+  "id": "rec_bigos",
+  "schema": 2,
+  "titlePl": "Bigos domowy z kiełbasą i pieczarkami",
+  "titleUk": "Бігос домашній із ковбасками та грибами",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot",
+    "make_ahead",
+    "freezer_friendly"
+  ],
+  "timeMinutes": 60,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_bigos.webp",
+  "ingredients": [
+    {
+      "ingredientId": "cabbage",
+      "namePl": "Kapusta",
+      "nameUk": "Капуста",
+      "quantity": 700,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sausage",
+      "namePl": "Kiełbasa",
+      "nameUk": "Ковбаса",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 150,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój kiełbasę, poszatkuj kapustę, a pieczarki i cebulę pokrój w plasterki i drobną kostkę.",
+      "textUk": "Наріжте ковбасу, нашаткуйте капусту, а печериці й цибулю наріжте пластинками та дрібними кубиками."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "sausage"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "mushrooms"
+        }
+      ],
+      "textPl": "Podsmaż {i:sausage|kiełbasę} z {i:onion|cebulą} i {i:mushrooms|pieczarkami}.",
+      "textUk": "Обсмажте {i:sausage|ковбасу} з {i:onion|цибулею} та {i:mushrooms|печерицями}.",
+      "cuePl": "kiełbasa jest lekko zrumieniona, cebula miękka",
+      "cueUk": "ковбаса злегка підрум'янена, цибуля м'яка"
+    },
+    {
+      "id": "s3",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "cabbage"
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Kapusta",
+        "labelUk": "Капуста"
+      },
+      "textPl": "Dodaj {i:cabbage|poszatkowaną kapustę}, podlej odrobiną wody i duś pod przykryciem.",
+      "textUk": "Додайте {i:cabbage|нашатковану капусту}, підлийте трохи води й тушкуйте під кришкою."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "tomato_passata"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Bigos",
+        "labelUk": "Бігос"
+      },
+      "textPl": "Dodaj {i:tomato_passata|passatę pomidorową} i gotuj jeszcze.",
+      "textUk": "Додайте {i:tomato_passata|томатну пасату} і прогрійте ще."
+    }
+  ]
+}

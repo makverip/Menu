@@ -1,0 +1,253 @@
+{
+  "id": "rec_pl_babka_drozdzowa_wielkanocna",
+  "schema": 2,
+  "titlePl": "Babka drożdżowa wielkanocna",
+  "titleUk": "Великодня дріжджова бабка",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "wielkanoc",
+    "velykden"
+  ],
+  "timeMinutes": 210,
+  "activeMinutes": 40,
+  "difficulty": 3,
+  "baseServings": 12,
+  "yieldMode": "pieces",
+  "yieldCount": 12,
+  "seasonMonths": [
+    3,
+    4
+  ],
+  "popularity": 70,
+  "emoji": "🍞",
+  "imageUrl": "asset:///recipes/rec_pl_babka_drozdzowa_wielkanocna.webp",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dry_yeast",
+      "namePl": "Drożdże suszone",
+      "nameUk": "Сухі дріжджі",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 180,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka (żółtka i 1 całe)",
+      "nameUk": "Яйця (жовтки та 1 ціле)",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 130,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "raisins",
+      "namePl": "Rodzynki",
+      "nameUk": "Родзинки",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 100,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "dry_yeast"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "lemon",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Z {i:flour|mąki}, {i:dry_yeast|drożdży}, ciepłego {i:milk|mleka}, {i:sugar|cukru}, {i:eggs|jajek} (1 całe i 3 żółtka), {i:vanilla_sugar|cukru wanilinowego}, {i:salt|soli} i otartej skórki z {i:lemon|cytryny} wyrabiaj ciasto, aż będzie gładkie.",
+      "textUk": "З {i:flour|борошна}, {i:dry_yeast|дріжджів}, теплого {i:milk|молока}, {i:sugar|цукру}, {i:eggs|яєць} (1 ціле та 3 жовтки), {i:vanilla_sugar|ванільного цукру}, {i:salt|солі} й тертої цедри {i:lemon|лимона} вимішуйте тісто до гладкості."
+    },
+    {
+      "id": "s2",
+      "action": "knead",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "raisins"
+        }
+      ],
+      "textPl": "Stopniowo wgnieć miękkie {i:butter|masło}, a na koniec {i:raisins|rodzynki}. Ciasto ma być lśniące i luźne.",
+      "textUk": "Поступово вмісіть м'яке {i:butter|масло}, а наприкінці {i:raisins|родзинки}. Тісто має бути блискучим і м'яким."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 5400,
+        "maxSec": 7200,
+        "labelPl": "Wyrastanie",
+        "labelUk": "Підходження"
+      },
+      "textPl": "Przykryj i odstaw w ciepłe miejsce do podwojenia.",
+      "textUk": "Накрийте й залиште в теплі, доки не подвоїться."
+    },
+    {
+      "id": "s4",
+      "action": "pour",
+      "tools": [
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Przełóż ciasto do wysmarowanej formy z kominem, do połowy wysokości.",
+      "textUk": "Перекладіть тісто в змащену форму з отвором посередині, заповнивши наполовину."
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2700,
+        "labelPl": "Drugie wyrastanie",
+        "labelUk": "Друге підходження"
+      },
+      "textPl": "Odstaw, aż ciasto dojdzie prawie do brzegu. Włącz piekarnik.",
+      "textUk": "Залиште, доки тісто не підніметься майже до краю. Увімкніть духовку."
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "oven": {
+        "celsius": 170,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 2700,
+        "labelPl": "Babka",
+        "labelUk": "Бабка"
+      },
+      "textPl": "Piecz, a gdy wierzch za szybko ciemnieje, przykryj folią.",
+      "textUk": "Випікайте, а якщо верх швидко темніє, накрийте фольгою.",
+      "cuePl": "patyczek wychodzi suchy",
+      "cueUk": "паличка виходить сухою"
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "background": true,
+      "uses": [
+        {
+          "key": "powdered_sugar"
+        },
+        {
+          "key": "lemon",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Ostudź babkę, wyjmij z formy. Z {i:powdered_sugar|cukru pudru} i soku z {i:lemon|cytryny} zrób lukier i polej nim babkę.",
+      "textUk": "Остудіть бабку й вийміть із форми. Із {i:powdered_sugar|цукрової пудри} та соку {i:lemon|лимона} зробіть глазур і полийте нею бабку."
+    }
+  ]
+}

@@ -1,0 +1,132 @@
+{
+  "schema": 2,
+  "id": "rec_pl_sos_czosnkowy",
+  "titlePl": "Sos czosnkowy",
+  "titleUk": "Часниковий соус",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "no_cook",
+    "few_ingredients"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 97,
+  "emoji": "🧄",
+  "ingredients": [
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Йогурт натуральний",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek lub natka pietruszki",
+      "nameUk": "Кріп або петрушка",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Przeciśnij {i:garlic|czosnek} przez praskę.",
+      "textUk": "Пропустіть {i:garlic|часник} через прес."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "W misce wymieszaj {i:yogurt|jogurt}, {i:mayo|majonez}, czosnek, drobno posiekane {i:herbs|zioła}, {i:salt|sól} i {i:black_pepper|pieprz}.",
+      "textUk": "У мисці змішайте {i:yogurt|йогурт}, {i:mayo|майонез}, часник, дрібно нарізану {i:herbs|зелень}, {i:salt|сіль} та {i:black_pepper|перець}."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1800,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Schłodź sos w lodówce, żeby czosnek oddał smak.",
+      "textUk": "Охолодіть соус у холодильнику, щоб часник віддав смак."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_sos_czosnkowy.webp"
+}

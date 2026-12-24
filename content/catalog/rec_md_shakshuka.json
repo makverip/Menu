@@ -1,0 +1,185 @@
+{
+  "id": "rec_md_shakshuka",
+  "schema": 2,
+  "titlePl": "Aromatyczna szakszuka — jajka w sosie z pomidorów i papryki",
+  "titleUk": "Ароматна шакшука (яйця в соусі зі стиглих томатів і перцю)",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "one_pot"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_md_shakshuka.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "canned_tomatoes",
+      "namePl": "Pomidory krojone w puszce",
+      "nameUk": "Томати у власному соку",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець солодкий",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "feta_cheese",
+      "namePl": "Ser feta / sałatkowy",
+      "nameUk": "Сир фета",
+      "quantity": 60,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Na średniej patelni zeszklij na {i:oil|oliwie} pokrojone w kostkę {i:onion|cebulę} i {i:bell_pepper|paprykę}, pod koniec dodaj posiekany {i:garlic|czosnek}.",
+      "textUk": "На середній сковороді обсмажте на {i:oil|олії} дрібно нарізані {i:onion|цибулю} й {i:bell_pepper|солодкий перець}, наприкінці додайте подрібнений {i:garlic|часник}.",
+      "cuePl": "cebula jest szklista, a papryka miękka",
+      "cueUk": "цибуля прозора, перець м'який"
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "canned_tomatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wlej {i:canned_tomatoes|krojone pomidory z puszki}, posól i gotuj bez przykrycia.",
+      "textUk": "Влийте {i:canned_tomatoes|консервовані томати у власному соку}, підсоліть і уварюйте без кришки.",
+      "cuePl": "sos jest gęsty",
+      "cueUk": "соус загустів"
+    },
+    {
+      "id": "s3",
+      "action": "pour",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Zrób łyżką w sosie wgłębienia, po jednym na każde jajko, i wbij do nich {i:eggs|jajka}.",
+      "textUk": "Зробіть ложкою в соусі заглиблення, по одному на кожне яйце, й акуратно вбийте в них {i:eggs|яйця}."
+    },
+    {
+      "id": "s4",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "feta_cheese"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Posyp pokruszoną {i:feta_cheese|fetą}, przykryj patelnię i duś jajka.",
+      "textUk": "Посипте розкришеною {i:feta_cheese|фетою}, накрийте сковороду кришкою й тушкуйте яйця.",
+      "cuePl": "białka są ścięte, a żółtka nadal kremowe",
+      "cueUk": "білок схопився, а жовток лишився ніжним"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Posyp świeżą {i:herbs|natką pietruszki} i podawaj z pieczywem.",
+      "textUk": "Посипте свіжою {i:herbs|зеленню} та подавайте гарячою."
+    }
+  ]
+}

@@ -1,0 +1,178 @@
+{
+  "id": "rec_md_tabule",
+  "schema": 2,
+  "titlePl": "Tabule",
+  "titleUk": "Табуле",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "second_breakfast"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "quick",
+    "lunchbox",
+    "make_ahead"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 12,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 62,
+  "emoji": "🥗",
+  "ingredients": [
+    {
+      "ingredientId": "bulgur",
+      "namePl": "Kasza bulgur drobna",
+      "nameUk": "Булгур дрібний",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "fresh_mint",
+      "namePl": "Świeża mięta",
+      "nameUk": "Свіжа м'ята",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórek",
+      "nameUk": "Огірок",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "spring_onion",
+      "namePl": "Dymka",
+      "nameUk": "Зелена цибуля",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa z oliwek",
+      "nameUk": "Оливкова олія",
+      "quantity": 4,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "bulgur"
+        }
+      ],
+      "textPl": "Zalej {i:bulgur|kaszę bulgur} w misce gorącą wodą ({q:240 ml}), przykryj talerzem i zostaw do napęcznienia.",
+      "textUk": "Залийте {i:bulgur|булгур} у мисці гарячою водою ({q:240 ml}), накрийте тарілкою й залиште набухати.",
+      "background": true,
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Bulgur",
+        "labelUk": "Булгур"
+      },
+      "cuePl": "ziarna są miękkie i wchłonęły wodę",
+      "cueUk": "зернята м'які й увібрали воду"
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "fresh_mint"
+        },
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "spring_onion"
+        }
+      ],
+      "textPl": "Drobno posiekaj {i:herbs|natkę pietruszki} i {i:fresh_mint|miętę}, {i:tomatoes|pomidory} i {i:cucumber|ogórka} pokrój w małą kostkę, a {i:spring_onion|dymkę} w cienkie plasterki.",
+      "textUk": "Дрібно посічіть {i:herbs|петрушку} та {i:fresh_mint|м'яту}, {i:tomatoes|помідори} й {i:cucumber|огірок} наріжте дрібними кубиками, а {i:spring_onion|зелену цибулю} тонкими кружальцями."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Jeśli została woda, odcedź kaszę i rozluźnij ją widelcem. Wymieszaj z warzywami i ziołami, sokiem z {i:lemon|cytryny}, {i:oil|oliwą}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Якщо лишилася вода, відцідіть крупу й розпушіть виделкою. Змішайте з овочами та зеленню, соком {i:lemon|лимона}, {i:oil|оливковою олією}, {i:salt|сіллю} і {i:black_pepper|перцем}.",
+      "after": [
+        "s1"
+      ]
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_md_tabule.webp"
+}

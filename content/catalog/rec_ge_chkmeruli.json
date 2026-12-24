@@ -1,0 +1,176 @@
+{
+  "id": "rec_ge_chkmeruli",
+  "schema": 2,
+  "titlePl": "Kurczak Czkmeruli w kremowym sosie czosnkowym",
+  "titleUk": "Чкмерулі (курка у вершково-часниковому соусі)",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "georgian",
+  "timeMinutes": 30,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_ge_chkmeruli.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30%",
+      "nameUk": "Вершки",
+      "quantity": 250,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "season",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Pokrój {i:chicken_fillet|kurczaka} na większe kawałki, oprósz {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Наріжте {i:chicken_fillet|куряче філе} великими шматочками, приправте {i:salt|сіллю} та {i:black_pepper|чорним перцем}."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "textPl": "Rozgrzej {i:butter|masło} na patelni i obsmaż mięso na średnio-wysokim ogniu, każdą stronę do mocnego zrumienienia.",
+      "textUk": "Розтопіть {i:butter|вершкове масло} на пательні й обсмажте курку на середньо-сильному вогні, кожен бік до апетитної скоринки.",
+      "cuePl": "mięso jest mocno zrumienione",
+      "cueUk": "м'ясо добре підрум'янене"
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        }
+      ],
+      "timer": {
+        "minSec": 45,
+        "labelPl": "Czosnek",
+        "labelUk": "Часник"
+      },
+      "textPl": "Zmniejsz ogień, dodaj drobno posiekany {i:garlic|czosnek} i smaż, aż uwolni aromat.",
+      "textUk": "Зменшіть вогонь, додайте дрібно посічений {i:garlic|часник} і прогрійте до яскравого аромату.",
+      "cuePl": "czosnek pachnie, ale nie jest przypalony",
+      "cueUk": "часник пахне, але не підгорів"
+    },
+    {
+      "id": "s4",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "cream_30"
+        },
+        {
+          "key": "herbs",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wlej {i:cream_30|śmietankę} oraz {q:50 ml} gorącej wody, wsyp połowę posiekanej {i:herbs|kolendry lub pietruszki} i duś.",
+      "textUk": "Влийте {i:cream_30|вершки} та {q:50 ml} гарячої води, додайте половину {i:herbs|зелені} й тушкуйте.",
+      "cuePl": "sos zgęstniał",
+      "cueUk": "соус загустів"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Posyp potrawę resztą {i:herbs|zieleniny}.",
+      "textUk": "Перед подачею посипте решту {i:herbs|зелені}."
+    }
+  ]
+}

@@ -1,0 +1,184 @@
+{
+  "id": "rec_as_gilgeori_toast",
+  "schema": 2,
+  "titlePl": "Koreański tost uliczny z omletem warzywnym",
+  "titleUk": "Корейський вуличний тост з овочевим омлетом",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "second_breakfast"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "quick",
+    "korean",
+    "kids"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_as_gilgeori_toast.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb / Tosty",
+      "nameUk": "Хліб / Тости",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cabbage",
+      "namePl": "Kapusta",
+      "nameUk": "Капуста",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "ketchup",
+      "namePl": "Ketchup",
+      "nameUk": "Кетчуп",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "textPl": "Drobno poszatkuj kapustę, zetrzyj marchew i posiekaj szczypiorek.",
+      "textUk": "Дрібно нашаткуйте капусту, натріть моркву й посічіть зелену цибулю."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cabbage"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Wymieszaj {i:cabbage|kapustę}, {i:carrot|marchew} i {i:herbs|szczypiorek} z {i:eggs|jajkami} i szczyptą soli.",
+      "textUk": "Змішайте {i:cabbage|капусту}, {i:carrot|моркву} й {i:herbs|зелену цибулю} з {i:eggs|яйцями} та дрібкою солі."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "labelPl": "Omlety",
+        "labelUk": "Омлети"
+      },
+      "textPl": "Na połowie {i:butter|masła} usmaż z masy dwa płaskie omlety wielkości kromki chleba, odwracając je w połowie czasu.",
+      "textUk": "На половині {i:butter|вершкового масла} засмажте з суміші два пласкі омлети розміром зі скибку хліба, перевернувши їх на півдорозі.",
+      "cuePl": "omlety są ścięte i złote z obu stron",
+      "cueUk": "омлети схопилися й золотисті з обох боків"
+    },
+    {
+      "id": "s4",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.5
+        },
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Na reszcie {i:butter|masła} zrumień z obu stron kromki {i:bread|chleba}.",
+      "textUk": "На решті {i:butter|масла} підрум'яньте з обох боків скибки {i:bread|хліба}.",
+      "cuePl": "kromki są złote",
+      "cueUk": "скибки золотисті"
+    },
+    {
+      "id": "s5",
+      "action": "assemble",
+      "uses": [
+        {
+          "key": "hard_cheese"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "ketchup"
+        }
+      ],
+      "textPl": "Na kromkę połóż omlet i plaster {i:hard_cheese|sera}, oprósz {i:sugar|cukrem}, polej {i:ketchup|ketchupem} i przykryj drugą kromką.",
+      "textUk": "Покладіть на скибку омлет і скибочку {i:hard_cheese|сиру}, присипте {i:sugar|цукром}, полийте {i:ketchup|кетчупом} і накрийте другою скибкою."
+    }
+  ]
+}

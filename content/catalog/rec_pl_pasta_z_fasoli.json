@@ -1,0 +1,152 @@
+{
+  "id": "rec_pl_pasta_z_fasoli",
+  "schema": 2,
+  "titlePl": "Pasta z fasoli",
+  "titleUk": "Паста з квасолі",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_cook",
+    "quick",
+    "budget",
+    "blender"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 3,
+  "popularity": 56,
+  "emoji": "🫘",
+  "imageUrl": "asset:///recipes/rec_pl_pasta_z_fasoli.webp",
+  "ingredients": [
+    {
+      "ingredientId": "canned_beans",
+      "namePl": "Biała fasola konserwowa",
+      "nameUk": "Біла консервована квасоля",
+      "quantity": 240,
+      "unitCode": "g",
+      "notePl": "1 puszka po odsączeniu",
+      "noteUk": "1 банка без рідини"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa lub olej",
+      "nameUk": "Оливкова олія або олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek suszony",
+      "nameUk": "Сушений майоран",
+      "quantity": 2,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 6,
+      "unitCode": "slice",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "drain",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "canned_beans"
+        }
+      ],
+      "textPl": "Odsącz {i:canned_beans|białą fasolę} z zalewy na sicie i krótko opłucz zimną wodą.",
+      "textUk": "Відцідіть {i:canned_beans|білу квасолю} від заливки на ситі й коротко промийте холодною водою."
+    },
+    {
+      "id": "s2",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Przełóż fasolę do naczynia blendera, dodaj {i:oil|oliwę}, wyciśnięty sok z {i:lemon|cytryny}, obrany {i:garlic|czosnek}, {i:marjoram|majeranek}, {i:salt|sól}, {i:black_pepper|pieprz} oraz {q:2 tbsp} zimnej wody i zblenduj na gładko.",
+      "textUk": "Перекладіть квасолю в чашу блендера, додайте {i:oil|олію}, вичавлений сік {i:lemon|лимона}, очищений {i:garlic|часник}, {i:marjoram|майоран}, {i:salt|сіль}, {i:black_pepper|перець} і {q:2 tbsp} холодної води та перебийте до гладкості.",
+      "cuePl": "pasta jest kremowa i jednolita",
+      "cueUk": "паста кремова й однорідна"
+    },
+    {
+      "id": "s3",
+      "action": "spread",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Rozsmaruj pastę fasolową na kromkach {i:bread|chleba} lub przełóż do miseczki.",
+      "textUk": "Намастіть квасолеву пасту на скибки {i:bread|хліба} або перекладіть у мисочку."
+    }
+  ]
+}

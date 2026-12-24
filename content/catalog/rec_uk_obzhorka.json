@@ -1,0 +1,231 @@
+{
+  "id": "rec_uk_obzhorka",
+  "schema": 2,
+  "titlePl": "Sałatka Obżorka",
+  "titleUk": "Салат Обжорка",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "party"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 20,
+  "emoji": "🥗",
+  "imageUrl": "asset:///recipes/rec_uk_obzhorka.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "pickles",
+      "namePl": "Ogórki kiszone",
+      "nameUk": "Квашені огірки",
+      "quantity": 180,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "croutons",
+      "namePl": "Grzanki (sucharki)",
+      "nameUk": "Сухарики",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 80,
+      "unitCode": "g",
+      "notePl": "ok. 4 łyżki",
+      "noteUk": "близько 4 ст. ложок"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1080,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Zalej {i:chicken_fillet|pierś z kurczaka} w rondlu {q:1000 ml} wody z {i:salt|solą} i ugotuj na średnim ogniu.",
+      "textUk": "Залийте {i:chicken_fillet|куряче філе} у малій каструлі {q:1000 ml} води з {i:salt|сіллю} та зваріть на середньому вогні.",
+      "cuePl": "mięso jest miękkie i białe w środku",
+      "cueUk": "м'ясо м'яке та біле всередині"
+    },
+    {
+      "id": "s2",
+      "action": "grate",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę} i pokrój w cienkie piórka, a obraną {i:carrot|marchew} zetrzyj na tarce o grubych oczkach.",
+      "textUk": "Очистіть {i:onion|цибулю} та наріжте тонкими півкільцями, а очищену {i:carrot|моркву} натріть на крупній тертці."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Podsmażanie",
+        "labelUk": "Пасерування"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i podsmaż cebulę razem z marchewką, mieszając od czasu do czasu, po czym przełóż warzywa na talerz.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді та пасеруйте цибулю разом із морквою, час від часу помішуючи, після чого перекладіть овочі на тарілку.",
+      "cuePl": "marchewka i cebula są miękkie i złociste",
+      "cueUk": "морква й цибуля м'які та золотисті"
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "pickles"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Ostudź ugotowanego kurczaka oraz podsmażone warzywa. Pokrój mięso w cienkie paski lub podziel na włókna, a {i:pickles|ogórki kiszone} pokrój w słupki i lekko odciśnij z nadmiaru soku.",
+      "textUk": "Остудіть зварену курку та пасеровані овочі. Наріжте м'ясо тонкими смужками або розберіть на волокна, а {i:pickles|квашені огірки} наріжте соломкою та злегка відіжміть зайвий розсіл."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "croutons"
+        }
+      ],
+      "textPl": "Połącz w misce kurczaka, marchewkę z cebulą i ogórki, dodaj {i:mayo|majonez}, przeciśnięty przez praskę {i:garlic|czosnek}, posiekaną {i:herbs|natkę pietruszki}, {i:salt|sól} oraz {i:black_pepper|pieprz}. Wymieszaj, a tuż przed podaniem wsyp {i:croutons|grzanki}.",
+      "textUk": "З'єднайте в мисці курку, моркву з цибулею та огірки, додайте {i:mayo|майонез}, видавлений через прес {i:garlic|часник}, посічену {i:herbs|петрушку}, {i:salt|сіль} і {i:black_pepper|перець}. Перемішайте, а безпосередньо перед подачею всипте {i:croutons|сухарики}."
+    }
+  ]
+}

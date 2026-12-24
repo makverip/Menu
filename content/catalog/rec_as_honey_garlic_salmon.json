@@ -1,0 +1,215 @@
+{
+  "id": "rec_as_honey_garlic_salmon",
+  "schema": 2,
+  "titlePl": "Łosoś w glazurze miodowo-sojowej z ryżem i brokułem",
+  "titleUk": "Лосось у медово-соєвій глазурі з рисом і броколі",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "asian",
+  "tags": [],
+  "timeMinutes": 22,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_as_honey_garlic_salmon.webp",
+  "ingredients": [
+    {
+      "ingredientId": "salmon_fish",
+      "namePl": "Łosoś / Ryba",
+      "nameUk": "Лосось / Риба",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 160,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "broccoli",
+      "namePl": "Brokuł",
+      "nameUk": "Броколі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 40,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 1.5,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam",
+      "nameUk": "Кунжут",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "timer": {
+        "minSec": 660,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "textPl": "Ugotuj {i:rice|ryż} na sypko.",
+      "textUk": "Відваріть {i:rice|рис} розсипчастим."
+    },
+    {
+      "id": "s2",
+      "action": "steam",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "broccoli"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "labelPl": "Brokuł",
+        "labelUk": "Броколі"
+      },
+      "textPl": "Na ostatnie minuty gotowania ułóż na wierzchu ryżu różyczki {i:broccoli|brokułu} i przykryj, by ugotowały się na parze.",
+      "textUk": "На останні хвилини варіння викладіть зверху рису суцвіття {i:broccoli|броколі} під кришку, щоб вони приготувалися на парі та лишилися яскраво-зеленими.",
+      "cuePl": "brokuł jest jasnozielony i miękki",
+      "cueUk": "броколі яскраво-зелені й м'які"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "soy_sauce"
+        },
+        {
+          "key": "honey"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Wymieszaj {i:soy_sauce|sos sojowy} z {i:honey|miodem} i przeciśniętym {i:garlic|czosnkiem}.",
+      "textUk": "Змішайте {i:soy_sauce|соєвий соус} із {i:honey|медом} і подрібненим {i:garlic|часником}."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "salmon_fish"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "labelPl": "Pierwsza strona",
+        "labelUk": "Перший бік"
+      },
+      "textPl": "Obsmaż filety z {i:salmon_fish|łososia} na rozgrzanym {i:oil|oleju} z jednej strony.",
+      "textUk": "Обсмажте порційні шматочки {i:salmon_fish|лосося} на розігрітій {i:oil|олії} з одного боку.",
+      "cuePl": "spód jest złocisty",
+      "cueUk": "низ золотистий"
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 180,
+        "labelPl": "Druga strona",
+        "labelUk": "Другий бік"
+      },
+      "textPl": "Obróć filety i smaż z drugiej strony.",
+      "textUk": "Переверніть шматочки й смажте з іншого боку."
+    },
+    {
+      "id": "s6",
+      "action": "pour",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 90,
+        "labelPl": "Glazura",
+        "labelUk": "Глазур"
+      },
+      "textPl": "Wlej glazurę miodowo-sojową na patelnię i polewaj rybę łyżką.",
+      "textUk": "Влийте медово-соєву глазур на пательню та поливайте рибу ложкою.",
+      "cuePl": "glazura lśni i lekko się karmelizuje",
+      "cueUk": "глазур блищить і злегка карамелізується"
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sesame"
+        }
+      ],
+      "textPl": "Podawaj z ryżem, brokułem i {i:sesame|sezamem}.",
+      "textUk": "Подавайте з рисом, броколі та {i:sesame|кунжутом}."
+    }
+  ]
+}

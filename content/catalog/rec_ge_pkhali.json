@@ -1,0 +1,177 @@
+{
+  "id": "rec_ge_pkhali",
+  "schema": 2,
+  "titlePl": "Pchali — przystawka ze szpinaku i orzechów włoskich",
+  "titleUk": "Пхалі — закуска зі шпинату та волоських горіхів",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "snack",
+    "lunch"
+  ],
+  "cuisineId": "georgian",
+  "tags": [
+    "party",
+    "blender",
+    "make_ahead"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_ge_pkhali.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "spinach",
+      "namePl": "Szpinak",
+      "nameUk": "Шпинат",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "blanch",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "spinach"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "labelPl": "Szpinak",
+        "labelUk": "Шпинат"
+      },
+      "textPl": "Wrzuć {i:spinach|szpinak} do wrzącej wody.",
+      "textUk": "Опустіть {i:spinach|шпинат} в окріп."
+    },
+    {
+      "id": "s2",
+      "action": "drain",
+      "tools": [
+        "sieve"
+      ],
+      "textPl": "Przelej szpinak zimną wodą i bardzo mocno odciśnij.",
+      "textUk": "Облийте шпинат холодною водою та дуже добре відіжміть."
+    },
+    {
+      "id": "s3",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "walnuts"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Zmiel lub drobno posiekaj {i:walnuts|orzechy} razem z {i:garlic|czosnkiem}, {i:onion|cebulą} i {i:herbs|zieleniną}.",
+      "textUk": "Подрібніть {i:walnuts|горіхи} разом із {i:garlic|часником}, {i:onion|цибулею} та {i:herbs|зеленню} (блендером або ножем)."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "lemon",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Posiekaj szpinak, połącz z masą orzechową i dopraw {i:salt|solą} oraz sokiem z połowy {i:lemon|cytryny}.",
+      "textUk": "Посічіть шпинат, з'єднайте з горіховою масою, приправте {i:salt|сіллю} й додайте сік половини {i:lemon|лимона}."
+    },
+    {
+      "id": "s5",
+      "action": "shape",
+      "textPl": "Uformuj małe kulki i lekko je spłaszcz.",
+      "textUk": "Сформуйте невеликі кульки та злегка сплющте їх."
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Schładzanie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Schłódź pchali w lodówce.",
+      "textUk": "Охолодіть пхалі в холодильнику."
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "lemon",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Podawaj z chlebem lub lawaszem i cząstkami z drugiej połowy {i:lemon|cytryny}.",
+      "textUk": "Подавайте з хлібом або лавашем та часточками другої половини {i:lemon|лимона}."
+    }
+  ]
+}

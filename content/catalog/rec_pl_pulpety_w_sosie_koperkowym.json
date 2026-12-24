@@ -1,0 +1,345 @@
+{
+  "id": "rec_pl_pulpety_w_sosie_koperkowym",
+  "schema": 2,
+  "titlePl": "Pulpety w sosie koperkowym",
+  "titleUk": "Тефтелі в кроповому соусі",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "kids",
+    "freezer_friendly",
+    "no_oven"
+  ],
+  "timeMinutes": 75,
+  "activeMinutes": 45,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 84,
+  "emoji": "🧆",
+  "ingredients": [
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone wieprzowe lub wieprzowo-wołowe",
+      "nameUk": "Фарш свинячий або свинячо-яловичий",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 40,
+      "unitCode": "g",
+      "notePl": "około 3 łyżki",
+      "noteUk": "близько 3 столових ложок"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 12,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "kilka ziaren",
+      "noteUk": "кілька горошин"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "około 2 łyżki",
+      "noteUk": "близько 2 столових ложок"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 30,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "grate",
+      "tools": [
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę} i zetrzyj na drobnych oczkach tarki.",
+      "textUk": "Очистіть {i:onion|цибулю} й натріть на дрібній тертці."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "minced_meat"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "breadcrumbs"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "salt",
+          "part": 0.4
+        },
+        {
+          "key": "black_pepper",
+          "part": 0.5
+        }
+      ],
+      "textPl": "W misce wymieszaj {i:minced_meat|mięso} ze startą cebulą, {i:eggs|jajkiem}, {i:breadcrumbs|bułką tartą}, przeciśniętym przez praskę {i:garlic|czosnkiem}, {i:salt|solą} i {i:black_pepper|pieprzem}. Wyrabiaj rękami, aż masa będzie jednolita.",
+      "textUk": "У мисці змішайте {i:minced_meat|фарш} із натертою цибулею, {i:eggs|яйцем}, {i:breadcrumbs|панірувальними сухарями}, пропущеним через прес {i:garlic|часником}, {i:salt|сіллю} та {i:black_pepper|перцем}. Вимішуйте руками до однорідності."
+    },
+    {
+      "id": "s3",
+      "action": "shape",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [],
+      "textPl": "Zwilżonymi dłońmi formuj z masy kulki wielkości orzecha włoskiego, w sumie około 20 sztuk.",
+      "textUk": "Змоченими водою руками формуйте з маси кульки завбільшки з волоський горіх, разом близько 20 штук."
+    },
+    {
+      "id": "s4",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "salt",
+          "part": 0.3
+        }
+      ],
+      "textPl": "W garnku zagotuj {q:1200 ml} wody z {i:bay_leaf|liściem laurowym}, {i:allspice|zielem angielskim} i {i:salt|solą}.",
+      "textUk": "У каструлі закип'ятіть {q:1200 ml} води з {i:bay_leaf|лавровим листом}, {i:allspice|духмяним перцем} і {i:salt|сіллю}."
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s3",
+        "s4"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Pulpety",
+        "labelUk": "Тефтелі"
+      },
+      "textPl": "Wkładaj pulpety do wrzątku, zmniejsz ogień i gotuj bez przykrycia.",
+      "textUk": "Опускайте тефтелі в окріп, зменште вогонь і варіть без кришки.",
+      "cuePl": "pulpety wypłynęły na wierzch i są jędrne",
+      "cueUk": "тефтелі сплили на поверхню й тверді на дотик"
+    },
+    {
+      "id": "s6",
+      "action": "drain",
+      "tools": [
+        "sieve",
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Wyjmij pulpety łyżką cedzakową na talerz, a wywar przecedź przez sito i odmierz {q:500 ml}.",
+      "textUk": "Вийміть тефтелі шумівкою на тарілку, а відвар процідіть крізь сито й відміряйте {q:500 ml}."
+    },
+    {
+      "id": "s7",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Zasmażka",
+        "labelUk": "Борошняна заправка"
+      },
+      "textPl": "W czystym rondlu roztop {i:butter|masło}, dodaj {i:flour|mąkę} i smaż, ciągle mieszając, bez przyrumieniania.",
+      "textUk": "У чистій малій каструлі розтопіть {i:butter|масло}, додайте {i:flour|борошно} й смажте, постійно помішуючи, не давши підрум'янитися.",
+      "cuePl": "masa jest jasnożółta i lekko się pieni",
+      "cueUk": "маса світло-жовта й злегка пориста"
+    },
+    {
+      "id": "s8",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "after": [
+        "s6",
+        "s7"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wlewaj partiami zachowany wywar, energicznie mieszając, aby nie powstały grudki. Gotuj na małym ogniu, aż sos zgęstnieje.",
+      "textUk": "Вливайте частинами відвар, що залишився, енергійно розмішуючи, щоб не утворилися грудки. Варіть на малому вогні, доки соус не загусне.",
+      "cuePl": "sos oblepia łyżkę",
+      "cueUk": "соус обліплює ложку"
+    },
+    {
+      "id": "s9",
+      "action": "mix",
+      "tools": [
+        "saucepan",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "salt",
+          "part": 0.3
+        },
+        {
+          "key": "black_pepper",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Zdejmij sos z ognia. Wymieszaj {i:sour_cream|śmietanę} z kilkoma łyżkami gorącego sosu, wlej do rondla i dodaj posiekany {i:herbs|koperek}. Dopraw {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Зніміть соус з вогню. Змішайте {i:sour_cream|сметану} з кількома ложками гарячого соусу, влийте у каструлю і додайте посічений {i:herbs|кріп}. Приправте {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s10",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "after": [
+        "s9"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Podgrzewanie",
+        "labelUk": "Прогрівання"
+      },
+      "textPl": "Włóż pulpety do sosu i delikatnie podgrzej, nie doprowadzając do wrzenia.",
+      "textUk": "Покладіть тефтелі в соус і обережно прогрійте, не доводячи до кипіння."
+    },
+    {
+      "id": "s11",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj gorące z ziemniakami, kaszą lub ryżem.",
+      "textUk": "Подавайте гарячими з картоплею, кашею або рисом."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_pulpety_w_sosie_koperkowym.webp"
+}

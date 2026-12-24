@@ -1,0 +1,204 @@
+{
+  "id": "rec_mx_chilaquiles",
+  "schema": 2,
+  "titlePl": "Chilaquiles — tortille w sosie pomidorowym z jajkiem sadzonym",
+  "titleUk": "Чилакілес — тортильї в томатному соусі з яйцем",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "lunch"
+  ],
+  "cuisineId": "mexican",
+  "tags": [
+    "blender"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_mx_chilaquiles.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "canned_tomatoes",
+      "namePl": "Pomidory krojone w puszce",
+      "nameUk": "Томати у власному соку",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "chili_pepper",
+      "namePl": "Papryczka chili",
+      "nameUk": "Перець чилі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 40,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "tortilla"
+        },
+        {
+          "key": "oil",
+          "part": 0.75
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Tortille",
+        "labelUk": "Тортильї"
+      },
+      "textPl": "Pokrój {i:tortilla|tortille} w trójkąty i podsmażaj partiami na {i:oil|oleju}, a potem odsącz na ręczniku papierowym.",
+      "textUk": "Наріжте {i:tortilla|тортильї} трикутниками й підсмажуйте порціями на {i:oil|олії}, а потім викладіть на паперовий рушник.",
+      "cuePl": "trójkąty są złote i chrupiące",
+      "cueUk": "трикутники золотисті й хрусткі"
+    },
+    {
+      "id": "s2",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "canned_tomatoes"
+        },
+        {
+          "key": "onion",
+          "part": 0.5
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "chili_pepper"
+        }
+      ],
+      "textPl": "Zmiksuj {i:canned_tomatoes|pomidory} z połową {i:onion|cebuli}, {i:garlic|czosnkiem} i {i:chili_pepper|papryczką chili}.",
+      "textUk": "Збийте блендером {i:canned_tomatoes|томати} з половиною {i:onion|цибулі}, {i:garlic|часником} і {i:chili_pepper|перцем чилі}."
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wlej sos na patelnię, posól i gotuj.",
+      "textUk": "Вилийте соус на сковороду, підсоліть і варіть.",
+      "cuePl": "sos zgęstniał",
+      "cueUk": "соус загус"
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "pan"
+      ],
+      "textPl": "Wrzuć chipsy z tortilli do sosu i wymieszaj, by się nim pokryły, ale nie rozmiękły całkiem.",
+      "textUk": "Вкиньте чипси з тортильї в соус і перемішайте, щоб вони вкрилися ним, але не розм'якли повністю."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan",
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "oil",
+          "part": 0.25
+        }
+      ],
+      "textPl": "Na drugiej patelni usmaż {i:eggs|jajka} jako jajka sadzone na reszcie {i:oil|oleju}.",
+      "textUk": "На другій сковороді посмажте {i:eggs|яйця} у вигляді глазуньї на решті {i:oil|олії}."
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "hard_cheese"
+        },
+        {
+          "key": "onion",
+          "part": 0.5
+        },
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Nałóż chilaquiles na talerze, połóż jajka, posyp startym {i:hard_cheese|serem} i resztą {i:onion|cebuli}, dodaj łyżkę {i:sour_cream|śmietany}.",
+      "textUk": "Розкладіть чилакілес по тарілках, зверху — яйця, посипте тертим {i:hard_cheese|сиром} і рештою {i:onion|цибулі}, додайте ложку {i:sour_cream|сметани}."
+    }
+  ]
+}

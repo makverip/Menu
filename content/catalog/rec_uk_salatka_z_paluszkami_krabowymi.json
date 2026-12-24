@@ -1,0 +1,148 @@
+{
+  "id": "rec_uk_salatka_z_paluszkami_krabowymi",
+  "schema": 2,
+  "titlePl": "Sałatka z paluszków krabowych",
+  "titleUk": "Крабовий салат",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "quick",
+    "no_cook",
+    "party"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 70,
+  "emoji": "🦀",
+  "imageUrl": "asset:///recipes/rec_uk_salatka_z_paluszkami_krabowymi.webp",
+  "ingredients": [
+    {
+      "ingredientId": "crab_sticks",
+      "namePl": "Paluszki krabowe (surimi)",
+      "nameUk": "Крабові палички",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "corn",
+      "namePl": "Kukurydza konserwowa",
+      "nameUk": "Кукурудза консервована",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórek świeży",
+      "nameUk": "Свіжий огірок",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "chinese_cabbage",
+      "namePl": "Kapusta pekińska",
+      "nameUk": "Пекінська капуста",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek lub szczypiorek",
+      "nameUk": "Кріп або зелена цибуля",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 80,
+      "unitCode": "g",
+      "notePl": "ok. 4 łyżki",
+      "noteUk": "близько 4 ст. ложок"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "crab_sticks"
+        },
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "chinese_cabbage"
+        }
+      ],
+      "textPl": "Pokrój {i:crab_sticks|paluszki krabowe} oraz {i:cucumber|ogórek} w kostkę, cienko poszatkuj {i:chinese_cabbage|kapustę pekińską} i przełóż wszystko do dużej miski.",
+      "textUk": "Наріжте {i:crab_sticks|крабові палички} та {i:cucumber|огірок} кубиками, тонко нашаткуйте {i:chinese_cabbage|пекінську капусту} й перекладіть усе у велику миску."
+    },
+    {
+      "id": "s2",
+      "action": "drain",
+      "tools": [
+        "sieve",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "corn"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Odsącz {i:corn|kukurydzę} z zalewy, drobno posiekaj {i:herbs|zieleninę} i dodaj do miski.",
+      "textUk": "Відцідіть {i:corn|кукурудзу} від рідини, дрібно посічіть {i:herbs|зелень} і додайте до миски."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dodaj {i:mayo|majonez}, dopraw {i:salt|solą} oraz {i:black_pepper|pieprzem} i dokładnie wymieszaj sałatkę przed podaniem.",
+      "textUk": "Додайте {i:mayo|майонез}, приправте {i:salt|сіллю} та {i:black_pepper|перцем} і ретельно перемішайте салат перед подачею."
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "id": "rec_as_lagman",
+  "schema": 2,
+  "titlePl": "Lagman",
+  "titleUk": "Лагман",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "one_pot"
+  ],
+  "timeMinutes": 150,
+  "activeMinutes": 50,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 64,
+  "emoji": "🍜",
+  "imageUrl": "asset:///recipes/rec_as_lagman.webp",
+  "ingredients": [
+    {
+      "ingredientId": "beef_meat",
+      "namePl": "Wołowina lub jagnięcina",
+      "nameUk": "Яловичина або баранина",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron długi (lub na lagman)",
+      "nameUk": "Довга локшина (для лагману)",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Солодкий перець",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 4,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "tomato_paste",
+      "namePl": "Koncentrat pomidorowy",
+      "nameUk": "Томатна паста",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cumin",
+      "namePl": "Kmin rzymski",
+      "nameUk": "Зіра",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "coriander_seed",
+      "namePl": "Kolendra mielona",
+      "nameUk": "Мелений коріандр",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka",
+      "nameUk": "Солодка паприка",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "fresh_cilantro",
+      "namePl": "Kolendra świeża",
+      "nameUk": "Свіжа кінза",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pot",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "beef_meat"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Mięso",
+        "labelUk": "М'ясо"
+      },
+      "textPl": "Pokrój {i:beef_meat|mięso} w kostkę i obsmaż w garnku na {i:oil|oleju} na rumiano.",
+      "textUk": "Наріжте {i:beef_meat|м'ясо} кубиками й обсмажте в каструлі на {i:oil|олії} до рум'яності."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "tomato_paste"
+        },
+        {
+          "key": "cumin"
+        },
+        {
+          "key": "coriander_seed"
+        },
+        {
+          "key": "paprika_sweet"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Dodaj pokrojoną {i:onion|cebulę} i {i:carrot|marchew}, potem {i:garlic|czosnek}, {i:tomato_paste|koncentrat}, {i:cumin|kmin}, {i:coriander_seed|kolendrę} i {i:paprika_sweet|paprykę}.",
+      "textUk": "Додайте нарізані {i:onion|цибулю} та {i:carrot|моркву}, потім {i:garlic|часник}, {i:tomato_paste|томатну пасту}, {i:cumin|зіру}, {i:coriander_seed|коріандр} та {i:paprika_sweet|паприку}."
+    },
+    {
+      "id": "s3",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 3600,
+        "labelPl": "Mięso w sosie",
+        "labelUk": "М'ясо в соусі"
+      },
+      "textPl": "Dodaj pokrojone {i:tomatoes|pomidory} i {i:salt|sól}, zalej {q:1200 ml} gorącej wody i duś pod przykryciem, aż mięso zmięknie.",
+      "textUk": "Додайте нарізані {i:tomatoes|помідори} та {i:salt|сіль}, залийте {q:1200 ml} гарячої води й тушкуйте під кришкою, доки м'ясо не стане м'яким.",
+      "cuePl": "mięso rozpada się pod widelcem",
+      "cueUk": "м'ясо розпадається від виделки"
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Dorzuć obrane, umyte i pokrojone w kostkę {i:potatoes|ziemniaki} i paski {i:bell_pepper|papryki}, gotuj, aż ziemniaki będą miękkie, i dopraw {i:black_pepper|pieprzem}.",
+      "textUk": "Додайте почищену, помиту й нарізану кубиками {i:potatoes|картоплю} та смужки {i:bell_pepper|перцю}, варіть, доки картопля не стане м'якою, і приправте {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s5",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot",
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "pasta"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Makaron",
+        "labelUk": "Локшина"
+      },
+      "textPl": "Ugotuj {i:pasta|makaron} w osobnym garnku, w osolonej wodzie, odcedź i nałóż do misek.",
+      "textUk": "В окремій каструлі зваріть {i:pasta|локшину} в підсоленій воді, відцідіть і розкладіть у миски."
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s4",
+        "s5"
+      ],
+      "uses": [
+        {
+          "key": "fresh_cilantro"
+        }
+      ],
+      "textPl": "Zalej makaron gorącą zupą z mięsem i posyp {i:fresh_cilantro|kolendrą}.",
+      "textUk": "Залийте локшину гарячою підливою з м'ясом і посипте {i:fresh_cilantro|кінзою}."
+    }
+  ]
+}

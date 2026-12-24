@@ -1,0 +1,180 @@
+{
+  "id": "rec_pl_surowka_z_bialej_kapusty",
+  "schema": 2,
+  "titlePl": "Surówka z białej kapusty",
+  "titleUk": "Салат зі свіжої капусти",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_cook",
+    "quick",
+    "budget"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 99,
+  "emoji": "🥬",
+  "imageUrl": "asset:///recipes/rec_pl_surowka_z_bialej_kapusty.webp",
+  "ingredients": [
+    {
+      "ingredientId": "cabbage",
+      "namePl": "Biała kapusta",
+      "nameUk": "Біла капуста",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cabbage"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "textPl": "Poszatkuj cienko {i:cabbage|kapustę}, a {i:carrot|marchew} zetrzyj na tarce o grubych oczkach.",
+      "textUk": "Тонко нашаткуйте {i:cabbage|капусту}, а {i:carrot|моркву} натріть на крупній тертці."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "after": [
+        "s1"
+      ],
+      "tools": [
+        "bowl"
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Gniecenie",
+        "labelUk": "Розминання"
+      },
+      "cuePl": "kapusta jest miękka i wilgotna",
+      "cueUk": "капуста м'яка й волога",
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Dodaj {i:salt|sól} i gnieć całość w dłoniach, aż kapusta zmięknie i puści sok.",
+      "textUk": "Додайте {i:salt|сіль} та розминайте все руками, доки капуста не стане м'якою й не пустить сік."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "after": [
+        "s2"
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Odstawienie",
+        "labelUk": "Настоювання"
+      },
+      "uses": [],
+      "textPl": "Odstaw surówkę na chwilę, żeby kapusta jeszcze zmiękła.",
+      "textUk": "Залиште салат на деякий час, щоб капуста ще трохи пом'якшала."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "after": [
+        "s3"
+      ],
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Odlej nadmiar soku, wyciśnij sok z {i:lemon|cytryny}, dodaj {i:sugar|cukier}, {i:oil|olej}, {i:black_pepper|pieprz} i posiekany {i:herbs|koperek}, a potem wymieszaj.",
+      "textUk": "Злийте зайвий сік, вичавіть сік з {i:lemon|лимона}, додайте {i:sugar|цукор}, {i:oil|олію}, {i:black_pepper|перець} і посічений {i:herbs|кріп}, а потім перемішайте."
+    }
+  ]
+}

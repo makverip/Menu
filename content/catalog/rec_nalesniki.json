@@ -1,0 +1,105 @@
+{
+  "id": "rec_nalesniki",
+  "schema": 2,
+  "titlePl": "Domowe naleśniki klasyczne",
+  "titleUk": "Домашні тонкі млинці",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "kids"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_nalesniki.webp",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 220,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 350,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 25,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Zmiksuj {i:eggs|jajka}, {i:milk|mleko}, {i:flour|mąkę}, {i:sugar|cukier} i {i:oil|olej} na gładkie ciasto bez grudek.",
+      "textUk": "Збийте {i:eggs|яйця}, {i:milk|молоко}, {i:flour|борошно}, {i:sugar|цукор} та {i:oil|олію} до однорідного тіста без грудочок.",
+      "cuePl": "ciasto jest gładkie i rzadkie",
+      "cueUk": "тісто однорідне й рідке"
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 60,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "textPl": "Smaż cienkie naleśniki na dobrze rozgrzanej patelni, każdą stronę do lekkiego zrumienienia.",
+      "textUk": "Випікайте тонкі млинці на добре розігрітій сковороді, кожен бік до легкого рум'янцю.",
+      "cuePl": "brzegi odstają, spód jest złoty",
+      "cueUk": "краї відстають, низ золотистий"
+    }
+  ]
+}

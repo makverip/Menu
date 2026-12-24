@@ -1,0 +1,190 @@
+{
+  "id": "rec_mx_chili_con_carne",
+  "schema": 2,
+  "titlePl": "Gęste Chili con carne z czerwoną fasolą i kukurydzą",
+  "titleUk": "Насичене Чілі кон карне з червоною квасолею та кукурудзою",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "mexican",
+  "tags": [
+    "one_pot",
+    "make_ahead",
+    "freezer_friendly"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_mx_chili_con_carne.webp",
+  "ingredients": [
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone",
+      "nameUk": "Фарш",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "canned_beans",
+      "namePl": "Fasola konserwowa",
+      "nameUk": "Квасоля консервована",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "canned_tomatoes",
+      "namePl": "Pomidory krojone w puszce",
+      "nameUk": "Томати у власному соку",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "corn",
+      "namePl": "Kukurydza",
+      "nameUk": "Кукурудза",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець солодкий",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "chili_pepper",
+      "namePl": "Papryczka chili",
+      "nameUk": "Перець чилі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Posiekaj cebulę, pokrój paprykę w kostkę, a czosnek i chili posiekaj drobno.",
+      "textUk": "Наріжте цибулю, перець кубиками, а часник і чилі дрібно посічіть."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "minced_meat"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 420,
+        "labelPl": "Mięso",
+        "labelUk": "Фарш"
+      },
+      "textPl": "W garnku z grubym dnem obsmaż {i:minced_meat|mięso mielone} z {i:onion|cebulą} na {i:oil|oleju}.",
+      "textUk": "У каструлі з товстим дном обсмажте {i:minced_meat|фарш} із {i:onion|цибулею} на {i:oil|олії}.",
+      "cuePl": "mięso jest rumiane",
+      "cueUk": "фарш зарум'янений"
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "chili_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Dodaj {i:bell_pepper|paprykę}, {i:garlic|czosnek} i {i:chili_pepper|papryczkę chili} i smaż dalej.",
+      "textUk": "Додайте {i:bell_pepper|солодкий перець}, {i:garlic|часник} та {i:chili_pepper|чилі} й обсмажте далі."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "canned_tomatoes"
+        },
+        {
+          "key": "canned_beans"
+        },
+        {
+          "key": "corn"
+        }
+      ],
+      "textPl": "Wlej {i:canned_tomatoes|pomidory z puszki} oraz {q:100 ml} wody, wsyp odsączoną {i:canned_beans|fasolę} i {i:corn|kukurydzę}.",
+      "textUk": "Влийте {i:canned_tomatoes|консервовані томати} й {q:100 ml} води, додайте промиту {i:canned_beans|квасолю} та {i:corn|кукурудзу}."
+    },
+    {
+      "id": "s5",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Chili",
+        "labelUk": "Чілі"
+      },
+      "textPl": "Duś pod przykryciem na małym ogniu.",
+      "textUk": "Тушкуйте під кришкою на малому вогні.",
+      "cuePl": "chili jest gęste i aromatyczne",
+      "cueUk": "чілі густе й ароматне"
+    }
+  ]
+}

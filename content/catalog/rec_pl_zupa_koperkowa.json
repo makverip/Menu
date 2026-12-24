@@ -1,0 +1,265 @@
+{
+  "id": "rec_pl_zupa_koperkowa",
+  "schema": 2,
+  "titlePl": "Zupa koperkowa",
+  "titleUk": "Кроповий суп",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot",
+    "few_ingredients",
+    "budget",
+    "kids"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 97,
+  "emoji": "🌿",
+  "ingredients": [
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "parsley_root",
+      "namePl": "Korzeń pietruszki",
+      "nameUk": "Корінь петрушки",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "celeriac",
+      "namePl": "Seler korzeniowy",
+      "nameUk": "Коренева селера",
+      "quantity": 0.25,
+      "unitCode": "pcs",
+      "notePl": "około 100 g",
+      "noteUk": "близько 100 г"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "1 liść",
+      "noteUk": "1 листок"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "3-4 ziarna",
+      "noteUk": "3-4 горошини"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "parsley_root"
+        },
+        {
+          "key": "celeriac"
+        }
+      ],
+      "textPl": "Obierz {i:carrot|marchew}, {i:parsley_root|korzeń pietruszki} i {i:celeriac|seler}, po czym pokrój w drobną kostkę.",
+      "textUk": "Очистіть {i:carrot|моркву}, {i:parsley_root|корінь петрушки} та {i:celeriac|селеру}, а потім наріжте дрібними кубиками."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Wywar",
+        "labelUk": "Бульйон"
+      },
+      "textPl": "Włóż warzywa do garnka, zalej {q:1500 ml} wody, dodaj {i:bay_leaf|liść laurowy}, {i:allspice|ziele angielskie} i {i:salt|sól}. Zagotuj i gotuj pod przykryciem.",
+      "textUk": "Покладіть овочі в каструлю, залийте {q:1500 ml} води, додайте {i:bay_leaf|лавровий лист}, {i:allspice|духмяний перець} і {i:salt|сіль}. Доведіть до кипіння й варіть під кришкою.",
+      "cuePl": "marchewka zaczyna mięknąć",
+      "cueUk": "морква починає м'якнути"
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w kostkę i dodaj do garnka. Gotuj dalej pod przykryciem.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками й додайте в каструлю. Варіть далі під кришкою.",
+      "cuePl": "ziemniaki są miękkie",
+      "cueUk": "картопля м'яка"
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "W misce rozmieszaj {i:sour_cream|śmietanę} z {i:flour|mąką}, a potem dodaj kilka chochli gorącej zupy, ciągle mieszając.",
+      "textUk": "У мисці розмішайте {i:sour_cream|сметану} з {i:flour|борошном}, а потім додайте кілька черпаків гарячого супу, постійно помішуючи.",
+      "cuePl": "zaprawa jest gładka, bez grudek",
+      "cueUk": "суміш гладка, без грудочок"
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s4"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Zagotowanie",
+        "labelUk": "Закипання"
+      },
+      "textPl": "Wlej zaprawę do garnka, ciągle mieszając, i doprowadź zupę do lekkiego wrzenia.",
+      "textUk": "Влийте суміш у каструлю, постійно помішуючи, і доведіть суп до легкого кипіння.",
+      "cuePl": "zupa lekko zgęstniała i jest gładka",
+      "cueUk": "суп трохи загус і став однорідним"
+    },
+    {
+      "id": "s6",
+      "action": "season",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dodaj posiekany {i:herbs|koperek} i {i:black_pepper|pieprz}, wymieszaj i zdejmij garnek z ognia.",
+      "textUk": "Додайте посічений {i:herbs|кріп} і {i:black_pepper|перець}, перемішайте й зніміть каструлю з вогню."
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj gorącą zupę od razu, żeby koperek został zielony.",
+      "textUk": "Подавайте гарячий суп одразу, щоб кріп лишався зеленим."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_zupa_koperkowa.webp"
+}

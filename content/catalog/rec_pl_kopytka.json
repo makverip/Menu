@@ -1,0 +1,133 @@
+{
+  "id": "rec_pl_kopytka",
+  "schema": 2,
+  "titlePl": "Domowe kopytka z masłem i chrupiącą bułką tartą",
+  "titleUk": "Польські копитка з вершковим маслом і хрусткими сухарями",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "kids"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_pl_kopytka.webp",
+  "ingredients": [
+    {
+      "ingredientId": "gnocchi",
+      "namePl": "Gnocchi / Kopytka",
+      "nameUk": "Ньокі / Копитка",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 45,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "gnocchi"
+        }
+      ],
+      "textPl": "Zagotuj garnek wody z {i:salt|solą} i wrzuć {i:gnocchi|kopytka} partiami, delikatnie mieszając od dna.",
+      "textUk": "Закип'ятіть каструлю води з {i:salt|сіллю}, опустіть {i:gnocchi|копитка} (або ньокі) порціями та акуратно перемішайте знизу."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Kopytka",
+        "labelUk": "Копитка"
+      },
+      "textPl": "Gotuj od momentu wypłynięcia na powierzchnię, po czym wyjmij kopytka łyżką cedzakową.",
+      "textUk": "Варіть після спливання на поверхню, потім дістаньте копитка шумівкою."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Bułka tarta",
+        "labelUk": "Сухарі"
+      },
+      "textPl": "Na patelni rozpuść {i:butter|masło}, wsyp {i:breadcrumbs|bułkę tartą} i podsmażaj na średnim ogniu.",
+      "textUk": "На сковороді розтопіть {i:butter|вершкове масло}, всипте {i:breadcrumbs|панірувальні сухарі} й обсмажуйте на середньому вогні.",
+      "cuePl": "bułka jest złota i pachnie orzechowo",
+      "cueUk": "сухарі золотисті й пахнуть горіхами"
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Polej gorące kopytka zrumienioną bułką z masłem i podawaj z kleksem {i:sour_cream|śmietany}.",
+      "textUk": "Полийте гарячі копитка золотистими сухарями на маслі й подавайте зі {i:sour_cream|сметаною}."
+    }
+  ]
+}

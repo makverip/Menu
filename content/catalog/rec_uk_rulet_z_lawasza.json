@@ -1,0 +1,144 @@
+{
+  "id": "rec_uk_rulet_z_lawasza",
+  "schema": 2,
+  "titlePl": "Rolada z lawasza",
+  "titleUk": "Рулет з лаваша",
+  "categoryId": "snack",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "snack",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "no_cook",
+    "make_ahead",
+    "party"
+  ],
+  "timeMinutes": 45,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 6,
+  "popularity": 58,
+  "emoji": "🌯",
+  "imageUrl": "asset:///recipes/rec_uk_rulet_z_lawasza.webp",
+  "ingredients": [
+    {
+      "ingredientId": "lavash",
+      "namePl": "Cienki lawasz",
+      "nameUk": "Тонкий лаваш",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cream_cheese",
+      "namePl": "Serek śmietankowy",
+      "nameUk": "Крем-сир вершковий",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 45,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "crab_sticks",
+      "namePl": "Paluszki krabowe",
+      "nameUk": "Крабові палички",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Твердий сир",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "crab_sticks"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "hard_cheese"
+        },
+        {
+          "key": "cream_cheese"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Drobno pokrój {i:crab_sticks|paluszki krabowe}, posiekaj {i:herbs|koperek} i zetrzyj {i:hard_cheese|żółty ser} na tarce, a {i:cream_cheese|serek śmietankowy} wymieszaj z {i:mayo|majonezem} oraz przeciśniętym przez praskę {i:garlic|czosnkiem}.",
+      "textUk": "Дрібно наріжте {i:crab_sticks|крабові палички}, посічіть {i:herbs|кріп} і натріть {i:hard_cheese|твердий сир} на тертці, а {i:cream_cheese|крем-сир} змішайте з {i:mayo|майонезом} і видавленим через прес {i:garlic|часником}."
+    },
+    {
+      "id": "s2",
+      "action": "roll",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "lavash"
+        }
+      ],
+      "textPl": "Posmaruj pierwszy arkusz {i:lavash|lawasza} połową masy serkowej, posyp startym serem i koperkiem, przykryj drugim arkuszem, rozsmaruj resztę masy, rozłóż paluszki krabowe i ciasno zwiń w rulon.",
+      "textUk": "Змастіть перший лист {i:lavash|лаваша} половиною сирної маси, посипте тертим сиром і кропом, накрийте другим листом, намастіть решту маси, розкладіть крабові палички та щільно згорніть у рулет."
+    },
+    {
+      "id": "s3",
+      "action": "cool",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2400,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zawiń roladę w folię spożywczą, schłódź w lodówce, a przed podaniem pokrój ostrym nożem w grube plastry.",
+      "textUk": "Загорніть рулет у харчову плівку, охолодіть у холодильнику, а перед подачею наріжте гострим ножем товстими скибочками.",
+      "cuePl": "rolada jest zwarta i nie rozwija się przy krojeniu",
+      "cueUk": "рулет щільний і не розгортається під час нарізання"
+    }
+  ]
+}

@@ -1,0 +1,100 @@
+{
+  "id": "rec_hc_kukurydza_gotowana",
+  "schema": 2,
+  "titlePl": "Kukurydza gotowana",
+  "titleUk": "Варена кукурудза",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "kids",
+    "grill_season",
+    "no_oven"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    7,
+    8,
+    9
+  ],
+  "popularity": 48,
+  "emoji": "🌽",
+  "imageUrl": "asset:///recipes/rec_hc_kukurydza_gotowana.webp",
+  "ingredients": [
+    {
+      "ingredientId": "corn",
+      "namePl": "Kolby kukurydzy cukrowej",
+      "nameUk": "Качани цукрової кукурудзи",
+      "quantity": 1000,
+      "unitCode": "g",
+      "notePl": "4 kolby",
+      "noteUk": "4 качани"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "tools": [
+        "pot"
+      ],
+      "heat": "medium",
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Kukurydza",
+        "labelUk": "Кукурудза"
+      },
+      "cuePl": "ziarna są soczyste i łatwo się przebijają",
+      "cueUk": "зерна соковиті й легко проколюються",
+      "uses": [
+        {
+          "key": "corn"
+        }
+      ],
+      "textPl": "Zdejmij z {i:corn|kolb} liście i włoski, włóż je do dużego garnka i zalej wrzątkiem z czajnika ({q:3000 ml}). Gotuj pod przykryciem, nie solząc wody.",
+      "textUk": "Зніміть із {i:corn|качанів} листя й волоски, покладіть їх у велику каструлю й залийте окропом із чайника ({q:3000 ml}). Варіть під кришкою, не солячи воду."
+    },
+    {
+      "id": "s2",
+      "action": "serve",
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wyjmij kolby szczypcami, posmaruj gorące {i:butter|masłem} i posyp {i:salt|solą}.",
+      "textUk": "Вийміть качани щипцями, змастіть гарячими {i:butter|маслом} і посипте {i:salt|сіллю}."
+    }
+  ]
+}

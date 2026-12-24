@@ -1,0 +1,237 @@
+{
+  "id": "rec_uk_mannik",
+  "schema": 2,
+  "titlePl": "Mannik",
+  "titleUk": "Манник",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "oven",
+    "budget",
+    "few_ingredients"
+  ],
+  "timeMinutes": 100,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 8,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 89,
+  "emoji": "🍰",
+  "ingredients": [
+    {
+      "ingredientId": "kefir",
+      "namePl": "Kefir",
+      "nameUk": "Кефір",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "semolina",
+      "namePl": "Kasza manna",
+      "nameUk": "Манна крупа",
+      "quantity": 180,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło roztopione",
+      "nameUk": "Розтоплене вершкове масло",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач тіста",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "raisins",
+      "namePl": "Rodzynki",
+      "nameUk": "Родзинки",
+      "quantity": 50,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "kefir"
+        },
+        {
+          "key": "semolina"
+        }
+      ],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Pęcznienie kaszy",
+        "labelUk": "Набухання манки"
+      },
+      "textPl": "Wymieszaj {i:kefir|kefir} z {i:semolina|kaszą manną} i odstaw, żeby kasza napęczniała.",
+      "textUk": "Змішайте {i:kefir|кефір} із {i:semolina|манною крупою} і залиште, щоб крупа набухла.",
+      "cuePl": "kasza jest miękka, a masa gęsta",
+      "cueUk": "манка м'яка, а маса густа"
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Ubijanie jajek",
+        "labelUk": "Збивання яєць"
+      },
+      "textPl": "W międzyczasie ubij {i:eggs|jajka} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym}, aż masa będzie jasna i puszysta.",
+      "textUk": "Тим часом збийте {i:eggs|яйця} з {i:sugar|цукром} та {i:vanilla_sugar|ванільним цукром} до світлої пишної маси.",
+      "cuePl": "masa jest jasna i puszysta",
+      "cueUk": "маса світла й пишна"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "baking_powder"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "raisins"
+        }
+      ],
+      "textPl": "Dodaj roztopione i przestudzone {i:butter|masło}, kaszę z kefirem, {i:flour|mąkę} wymieszaną z {i:baking_powder|proszkiem do pieczenia} i {i:salt|solą}, a na końcu {i:raisins|rodzynki}. Wymieszaj do jednolitej masy.",
+      "textUk": "Додайте розтоплене й охолоджене {i:butter|масло}, манку з кефіром, {i:flour|борошно}, змішане з {i:baking_powder|розпушувачем} та {i:salt|сіллю}, а наприкінці {i:raisins|родзинки}. Перемішайте до однорідної маси."
+    },
+    {
+      "id": "s4",
+      "action": "pour",
+      "tools": [
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Wlej ciasto do formy o średnicy 22 cm wyłożonej papierem do pieczenia i wyrównaj wierzch.",
+      "textUk": "Вилийте тісто у форму діаметром 22 см, вистелену папером для випікання, і вирівняйте поверхню."
+    },
+    {
+      "id": "s5",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "uses": [],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 3000,
+        "labelPl": "Mannik",
+        "labelUk": "Манник"
+      },
+      "textPl": "Piecz mannik w nagrzanym piekarniku.",
+      "textUk": "Випікайте манник у розігрітій духовці.",
+      "cuePl": "wierzch jest złocisty, a patyczek wbity w ciasto wychodzi suchy",
+      "cueUk": "верх золотистий, а шпажка, встромлена в тісто, виходить сухою"
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zostaw mannik w formie do przestudzenia, potem wyjmij go i pokrój.",
+      "textUk": "Залиште манник у формі до охолодження, потім виймайте й нарізайте."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_uk_mannik.webp"
+}

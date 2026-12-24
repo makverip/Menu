@@ -33,7 +33,7 @@ import kotlinx.coroutines.withContext
 import pl.spizarnia.app.ui.theme.BgPhotoSlot
 import pl.spizarnia.app.ui.theme.TextTertiary
 
-private object ImageCacheManager {
+internal object ImageCacheManager {
   // 20 MB in-memory bitmap cache
   private val memoryCache = object : LruCache<String, Bitmap>(20 * 1024) {
     override fun sizeOf(key: String, value: Bitmap): Int = value.byteCount / 1024
@@ -104,46 +104,48 @@ private object ImageCacheManager {
 
     return withContext(Dispatchers.IO) {
       getFromMemory(url)?.let { return@withContext it }
-      val diskFile = cacheFile(context, url)
-      if (diskFile.exists() && diskFile.length() > 200) {
-        val cachedBytes = runCatching { diskFile.readBytes() }.getOrNull()
-        val cachedBmp = cachedBytes?.let { decodeDownsampled(it) }
-        if (cachedBmp != null) {
-          putInMemory(url, cachedBmp)
-          return@withContext cachedBmp
-        }
-      }
-
-      val conn = runCatching {
-        (URL(url).openConnection() as HttpURLConnection).apply {
-          requestMethod = "GET"
-          connectTimeout = 6000
-          readTimeout = 6000
-          instanceFollowRedirects = true
-          setRequestProperty("User-Agent", "Mozilla/5.0 (Android 15; Spizarnia/2.0)")
-          setRequestProperty("Accept", "image/webp,image/png,image/jpeg,*/*")
-        }
-      }.getOrNull() ?: return@withContext null
-
-      try {
-        if (conn.responseCode in 200..299) {
-          val bytes = conn.inputStream.use { it.readBytes() }
-          if (bytes.size > 200) {
-            runCatching { diskFile.writeBytes(bytes) }
-            val bmp = decodeDownsampled(bytes)
-            if (bmp != null) {
-              putInMemory(url, bmp)
-              return@withContext bmp
-            }
-          }
-        }
-        null
-      } catch (_: Exception) {
-        null
-      } finally {
-        conn.disconnect()
-      }
+      val bmp = photoBytes(context, url)?.let { decodeDownsampled(it) } ?: return@withContext null
+      putInMemory(url, bmp)
+      bmp
     }
+  }
+
+  /**
+   * The photo's file as the server has it, from the disk cache or the network. [keep] stores a fresh
+   * one for next time; reading through every leaflet photo once must not fill the phone.
+   */
+  suspend fun photoBytes(context: Context, url: String, keep: Boolean = true): ByteArray? = withContext(Dispatchers.IO) {
+    val diskFile = cacheFile(context, url)
+    if (diskFile.exists() && diskFile.length() > 200) {
+      runCatching { diskFile.readBytes() }.getOrNull()?.takeIf { isPicture(it) }?.let { return@withContext it }
+    }
+    val conn = runCatching {
+      (URL(url).openConnection() as HttpURLConnection).apply {
+        requestMethod = "GET"
+        connectTimeout = 6000
+        readTimeout = 6000
+        instanceFollowRedirects = true
+        setRequestProperty("User-Agent", "Mozilla/5.0 (Android 15; Spizarnia/2.0)")
+        setRequestProperty("Accept", "image/webp,image/png,image/jpeg,*/*")
+      }
+    }.getOrNull() ?: return@withContext null
+    try {
+      if (conn.responseCode !in 200..299) return@withContext null
+      val bytes = conn.inputStream.use { it.readBytes() }
+      if (bytes.size <= 200) return@withContext null
+      if (keep) runCatching { diskFile.writeBytes(bytes) }
+      bytes
+    } catch (_: Exception) {
+      null
+    } finally {
+      conn.disconnect()
+    }
+  }
+
+  private fun isPicture(bytes: ByteArray): Boolean {
+    val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeByteArray(bytes, 0, bytes.size, bounds)
+    return bounds.outWidth > 0 && bounds.outHeight > 0
   }
 }
 

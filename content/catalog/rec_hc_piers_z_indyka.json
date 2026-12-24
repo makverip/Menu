@@ -1,0 +1,212 @@
+{
+  "id": "rec_hc_piers_z_indyka",
+  "schema": 2,
+  "titlePl": "Pierś z indyka z patelni",
+  "titleUk": "Філе індички на сковороді",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "second_breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "no_oven",
+    "kids",
+    "lunchbox"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 81,
+  "emoji": "🍗",
+  "ingredients": [
+    {
+      "ingredientId": "turkey_breast_fillet",
+      "namePl": "Filet z indyka",
+      "nameUk": "Філе індички",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "około 1 łyżeczka",
+      "noteUk": "близько 1 чайної ложки"
+    },
+    {
+      "ingredientId": "granulated_garlic",
+      "namePl": "Czosnek granulowany",
+      "nameUk": "Гранульований часник",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "około 1 łyżeczka",
+      "noteUk": "близько 1 чайної ложки"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "turkey_breast_fillet"
+        }
+      ],
+      "textPl": "Pokrój {i:turkey_breast_fillet|filet} w poprzek włókien na 4 steki grubości około 1,5 cm i lekko rozbij tłuczkiem.",
+      "textUk": "Наріжте {i:turkey_breast_fillet|філе} впоперек волокон на 4 стейки завтовшки близько 1,5 см і легенько відбийте молоточком."
+    },
+    {
+      "id": "s2",
+      "action": "season",
+      "background": true,
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "paprika_sweet"
+        },
+        {
+          "key": "granulated_garlic"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Przyprawy",
+        "labelUk": "Спеції"
+      },
+      "textPl": "Natrzyj mięso {i:salt|solą}, {i:black_pepper|pieprzem}, {i:paprika_sweet|papryką} i {i:granulated_garlic|czosnkiem granulowanym}, po czym odstaw, aby przyprawy się wchłonęły.",
+      "textUk": "Натріть м'ясо {i:salt|сіллю}, {i:black_pepper|перцем}, {i:paprika_sweet|паприкою} та {i:granulated_garlic|гранульованим часником} і залиште, щоб спеції вбралися."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Pierwsza strona",
+        "labelUk": "Перший бік"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i smaż steki na średnim ogniu z jednej strony.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й смажте стейки на середньому вогні з одного боку.",
+      "cuePl": "spód jest złocisty",
+      "cueUk": "низ золотистий"
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Druga strona",
+        "labelUk": "Другий бік"
+      },
+      "textPl": "Odwróć mięso, dodaj {i:butter|masło} i smaż drugą stronę, polewając steki rozpuszczonym masłem.",
+      "textUk": "Переверніть м'ясо, додайте {i:butter|масло} й смажте з другого боку, поливаючи стейки розтопленим маслом.",
+      "cuePl": "po nakłuciu wypływa przejrzysty sok",
+      "cueUk": "після проколу витікає прозорий сік"
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "textPl": "Zdejmij patelnię z ognia i zostaw steki na talerzu, aby sok się rozłożył.",
+      "textUk": "Зніміть сковороду з вогню й залиште стейки на тарілці, щоб сік розподілився."
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Skrop steki {i:lemon|sokiem z cytryny} i podawaj z ryżem, ziemniakami lub surówką.",
+      "textUk": "Збризніть стейки {i:lemon|соком лимона} й подавайте з рисом, картоплею або салатом."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_hc_piers_z_indyka.webp"
+}

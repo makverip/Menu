@@ -1,0 +1,154 @@
+{
+  "id": "rec_mx_breakfast_burrito",
+  "schema": 2,
+  "titlePl": "Śniadaniowe burrito z jajecznicą, boczkiem, serem i awokado",
+  "titleUk": "Ситне сніданкове буріто з яєчнею, беконом, сиром і авокадо",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "second_breakfast"
+  ],
+  "cuisineId": "mexican",
+  "tags": [
+    "quick"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_mx_breakfast_burrito.webp",
+  "ingredients": [
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bacon_ham",
+      "namePl": "Boczek lub szynka",
+      "nameUk": "Бекон або шинка",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "avocado",
+      "namePl": "Awokado",
+      "nameUk": "Авокадо",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 1,
+      "unitCode": "pcs"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "textPl": "Zetrzyj ser, pokrój awokado w cienkie plasterki, a pomidora w kostkę.",
+      "textUk": "Натріть сир, наріжте авокадо тонкими скибочками, а помідор — кубиками."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "bacon_ham"
+        }
+      ],
+      "textPl": "Pokrój {i:bacon_ham|boczek} w drobną kostkę i podsmaż na patelni na chrupko.",
+      "textUk": "Наріжте {i:bacon_ham|бекон} дрібними кубиками й підсмажте на сковороді до хрускоту.",
+      "cuePl": "boczek jest chrupiący",
+      "cueUk": "бекон хрусткий"
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Zmniejsz ogień, wlej roztrzepane {i:eggs|jajka} i mieszaj, aż powstanie kremowa jajecznica.",
+      "textUk": "Зменште вогонь, влийте збиті {i:eggs|яйця} й помішуйте, доки не вийде ніжний скрембл.",
+      "cuePl": "jajka są ścięte, ale wciąż kremowe",
+      "cueUk": "яйця схопилися, але лишилися ніжними"
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "uses": [
+        {
+          "key": "tortilla"
+        },
+        {
+          "key": "hard_cheese"
+        },
+        {
+          "key": "avocado"
+        },
+        {
+          "key": "tomatoes"
+        }
+      ],
+      "textPl": "Na środku każdej {i:tortilla|tortilli} ułóż jajecznicę z boczkiem, {i:hard_cheese|starty ser}, plasterki {i:avocado|awokado} i kostkę {i:tomatoes|pomidora}.",
+      "textUk": "По центру кожної {i:tortilla|тортильї} викладіть яєчню з беконом, {i:hard_cheese|тертий сир}, скибочки {i:avocado|авокадо} й кубики {i:tomatoes|помідора}."
+    },
+    {
+      "id": "s5",
+      "action": "shape",
+      "textPl": "Zegnij boki do środka i zwiń tortillę ciasno w burrito.",
+      "textUk": "Підігніть краї всередину й щільно згорніть тортилью в буріто."
+    },
+    {
+      "id": "s6",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Burrito",
+        "labelUk": "Буріто"
+      },
+      "textPl": "Opiecz burrito na suchej patelni złączeniem do dołu.",
+      "textUk": "Підсмажте буріто на сухій сковороді швом донизу.",
+      "cuePl": "tortilla jest lekko zrumieniona i zamknięta",
+      "cueUk": "тортилья злегка підрум'янилась і склеїлась"
+    }
+  ]
+}

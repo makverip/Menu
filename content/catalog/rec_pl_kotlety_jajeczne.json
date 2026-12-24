@@ -1,0 +1,210 @@
+{
+  "id": "rec_pl_kotlety_jajeczne",
+  "schema": 2,
+  "titlePl": "Kotlety jajeczne",
+  "titleUk": "Яєчні котлети",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "budget",
+    "few_ingredients",
+    "no_oven"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 30,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 61,
+  "emoji": "🥚",
+  "imageUrl": "asset:///recipes/rec_pl_kotlety_jajeczne.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 9,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 4,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "eggs",
+          "part": 0.89
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Ugotuj {i:eggs|jajka} na twardo, zostawiając jedno surowe. Ostudź w zimnej wodzie, obierz i drobno posiekaj.",
+      "textUk": "Зваріть круто {i:eggs|яйця}, залишивши одне сирим. Остудіть у холодній воді, очистьте й дрібно посічіть."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Zeszklij drobno posiekaną {i:onion|cebulę} na {i:butter|maśle}.",
+      "textUk": "Спасеруйте дрібно посічену {i:onion|цибулю} на {i:butter|маслі}."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "eggs",
+          "part": 0.11
+        },
+        {
+          "key": "breadcrumbs",
+          "part": 0.3
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Połącz posiekane jajka z cebulą, {i:herbs|szczypiorkiem}, {i:mustard|musztardą}, surowym {i:eggs|jajkiem}, częścią {i:breadcrumbs|bułki tartej}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "З'єднайте посічені яйця з цибулею, {i:herbs|зеленою цибулею}, {i:mustard|гірчицею}, сирим {i:eggs|яйцем}, частиною {i:breadcrumbs|сухарів}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s4",
+      "action": "shape",
+      "uses": [
+        {
+          "key": "breadcrumbs",
+          "part": 0.7
+        }
+      ],
+      "textPl": "Zwilżonymi dłońmi formuj kotlety i obtaczaj w reszcie {i:breadcrumbs|bułki tartej}.",
+      "textUk": "Вологими руками формуйте котлети й обваляйте в решті {i:breadcrumbs|сухарів}."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Smażenie",
+        "labelUk": "Смаження"
+      },
+      "textPl": "Smaż na {i:oil|oleju} z obu stron na złoto, aż środek będzie gorący i ścięty.",
+      "textUk": "Смажте на {i:oil|олії} з обох боків до золотистості, доки середина не стане гарячою й схопленою.",
+      "cuePl": "kotlety są złote i zwarte",
+      "cueUk": "котлети золотисті й щільні"
+    }
+  ]
+}

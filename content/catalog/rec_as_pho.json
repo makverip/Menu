@@ -1,0 +1,256 @@
+{
+  "id": "rec_as_pho",
+  "schema": 2,
+  "titlePl": "Zupa pho",
+  "titleUk": "Фо бо (в'єтнамський суп)",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "make_ahead"
+  ],
+  "timeMinutes": 150,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 58,
+  "emoji": "🍜",
+  "imageUrl": "asset:///recipes/rec_as_pho.webp",
+  "ingredients": [
+    {
+      "ingredientId": "beef_meat",
+      "namePl": "Wołowina (mostek lub pręga)",
+      "nameUk": "Яловичина (грудинка або гомілка)",
+      "quantity": 700,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice_noodles",
+      "namePl": "Makaron ryżowy (wstążki)",
+      "nameUk": "Рисова локшина",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir świeży",
+      "nameUk": "Свіжий імбир",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon (najlepiej w korze)",
+      "nameUk": "Кориця (краще паличкою)",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "cloves_spice",
+      "namePl": "Goździki",
+      "nameUk": "Гвоздика",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "coriander_seed",
+      "namePl": "Kolendra",
+      "nameUk": "Коріандр",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy lub rybny",
+      "nameUk": "Соєвий або рибний соус",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "spring_onion",
+      "namePl": "Dymka",
+      "nameUk": "Зелена цибуля",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "fresh_cilantro",
+      "namePl": "Kolendra świeża",
+      "nameUk": "Свіжа кінза",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lime",
+      "namePl": "Limonka",
+      "nameUk": "Лайм",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "chili_pepper",
+      "namePl": "Papryczka chili",
+      "nameUk": "Перець чилі",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "roast",
+      "oven": {
+        "celsius": 230,
+        "mode": "grill",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "ginger"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Cebula i imbir",
+        "labelUk": "Цибуля та імбир"
+      },
+      "textPl": "Przekrój {i:onion|cebule} i {i:ginger|imbir} i opiecz mocno pod grillem, aż się przyrumienią.",
+      "textUk": "Розріжте {i:onion|цибулини} та {i:ginger|імбир} і добре підпечіть під грилем до коричневих плям."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "beef_meat"
+        },
+        {
+          "key": "cinnamon"
+        },
+        {
+          "key": "cloves_spice"
+        },
+        {
+          "key": "coriander_seed"
+        }
+      ],
+      "timer": {
+        "minSec": 7200,
+        "labelPl": "Bulion",
+        "labelUk": "Бульйон"
+      },
+      "textPl": "Zalej {i:beef_meat|mięso} {q:2500 ml} zimnej wody, zagotuj i zbierz szumowiny. Dodaj cebulę, imbir, {i:cinnamon|cynamon}, {i:cloves_spice|goździki} i {i:coriander_seed|kolendrę} i gotuj na małym ogniu.",
+      "textUk": "Залийте {i:beef_meat|м'ясо} {q:2500 ml} холодної води, закип'ятіть і зніміть піну. Додайте цибулю, імбир, {i:cinnamon|корицю}, {i:cloves_spice|гвоздику} та {i:coriander_seed|коріандр} і варіть на малому вогні.",
+      "cuePl": "mięso jest miękkie",
+      "cueUk": "м'ясо стало м'яким"
+    },
+    {
+      "id": "s3",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "soy_sauce"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wyjmij mięso i pokrój je w cienkie plastry. Bulion przecedź i dopraw {i:soy_sauce|sosem}, {i:sugar|cukrem} i {i:salt|solą}.",
+      "textUk": "Вийміть м'ясо й наріжте тонкими скибками. Бульйон процідіть і приправте {i:soy_sauce|соусом}, {i:sugar|цукром} та {i:salt|сіллю}."
+    },
+    {
+      "id": "s4",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "rice_noodles"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Makaron",
+        "labelUk": "Локшина"
+      },
+      "textPl": "Zalej {i:rice_noodles|makaron} wrzątkiem, aż zmięknie, i odcedź.",
+      "textUk": "Залийте {i:rice_noodles|локшину} окропом, доки не стане м'якою, і відцідіть."
+    },
+    {
+      "id": "s5",
+      "action": "assemble",
+      "tools": [
+        "bowl",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "spring_onion"
+        },
+        {
+          "key": "fresh_cilantro"
+        },
+        {
+          "key": "lime"
+        },
+        {
+          "key": "chili_pepper"
+        }
+      ],
+      "textPl": "Do misek włóż makaron i mięso, zalej wrzącym bulionem. Posyp posiekaną {i:spring_onion|dymką} i {i:fresh_cilantro|kolendrą}, podaj z {i:lime|limonką} i plasterkami {i:chili_pepper|chili}.",
+      "textUk": "У миски покладіть локшину й м'ясо, залийте киплячим бульйоном. Посипте посіченою {i:spring_onion|зеленою цибулею} та {i:fresh_cilantro|кінзою}, подайте з {i:lime|лаймом} і кільцями {i:chili_pepper|чилі}."
+    }
+  ]
+}

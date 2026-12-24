@@ -1,0 +1,177 @@
+{
+  "id": "rec_pl_faworki",
+  "schema": 2,
+  "titlePl": "Faworki (chrust)",
+  "titleUk": "Вергуни (хмиз)",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "tlusty_czwartek",
+    "few_ingredients"
+  ],
+  "timeMinutes": 80,
+  "activeMinutes": 60,
+  "difficulty": 2,
+  "baseServings": 10,
+  "yieldMode": "pieces",
+  "yieldCount": 40,
+  "seasonMonths": [
+    2
+  ],
+  "popularity": 73,
+  "emoji": "🥨",
+  "imageUrl": "asset:///recipes/rec_pl_faworki.webp",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka (same żółtka)",
+      "nameUk": "Яйця (лише жовтки)",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "spirit_vinegar",
+      "namePl": "Ocet",
+      "nameUk": "Оцет",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lard",
+      "namePl": "Smalec do smażenia (lub olej)",
+      "nameUk": "Смалець для смаження (або олія)",
+      "quantity": 750,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 60,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "spirit_vinegar"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Z {i:flour|mąki}, żółtek z {i:eggs|jajek}, {i:sour_cream|śmietany}, {i:spirit_vinegar|octu} i {i:salt|soli} zagnieć ciasto.",
+      "textUk": "З {i:flour|борошна}, жовтків {i:eggs|яєць}, {i:sour_cream|сметани}, {i:spirit_vinegar|оцту} та {i:salt|солі} замісіть тісто."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "textPl": "Przykryj i odstaw.",
+      "textUk": "Накрийте й залиште."
+    },
+    {
+      "id": "s3",
+      "action": "roll",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [],
+      "textPl": "Zbij ciasto wałkiem, składając je kilka razy, aż pojawią się pęcherzyki. Rozwałkuj bardzo cienko.",
+      "textUk": "Відбийте тісто качалкою, кілька разів складаючи його, доки не з'являться бульбашки. Розкачайте дуже тонко."
+    },
+    {
+      "id": "s4",
+      "action": "shape",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [],
+      "textPl": "Pokrój w paski, w środku każdego zrób nacięcie i przewlecz przez nie jeden koniec.",
+      "textUk": "Наріжте смужками, посередині кожної зробіть надріз і протягніть крізь нього один кінець."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "lard"
+        }
+      ],
+      "timer": {
+        "minSec": 30,
+        "maxSec": 60,
+        "labelPl": "Smażenie",
+        "labelUk": "Смаження"
+      },
+      "textPl": "Rozgrzej {i:lard|tłuszcz} w szerokim garnku i smaż po kilka faworków, obracając raz. Nie zostawiaj gorącego tłuszczu bez opieki.",
+      "textUk": "Розігрійте {i:lard|жир} у широкій каструлі й смажте по кілька вергунів, перевертаючи один раз. Не залишайте гарячий жир без нагляду.",
+      "cuePl": "są jasnozłote i pełne pęcherzyków",
+      "cueUk": "світло-золотисті й у бульбашках"
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "powdered_sugar"
+        }
+      ],
+      "textPl": "Odsącz na papierze i posyp {i:powdered_sugar|cukrem pudrem}.",
+      "textUk": "Викладіть на паперовий рушник і посипте {i:powdered_sugar|цукровою пудрою}."
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "id": "rec_uk_cukinia_smazona_z_czosnkiem",
+  "schema": 2,
+  "titlePl": "Cukinia smażona z czosnkiem",
+  "titleUk": "Кабачки смажені з часником",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "quick",
+    "budget",
+    "few_ingredients",
+    "no_oven"
+  ],
+  "seasonMonths": [
+    7,
+    8,
+    9
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 52,
+  "emoji": "🥒",
+  "imageUrl": "asset:///recipes/rec_uk_cukinia_smazona_z_czosnkiem.webp",
+  "ingredients": [
+    {
+      "ingredientId": "zucchini",
+      "namePl": "Młoda cukinia",
+      "nameUk": "Молодий кабачок",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 40,
+      "unitCode": "g",
+      "notePl": "ok. 2,5 łyżki, do obtoczenia",
+      "noteUk": "близько 2,5 ст. ложки, для панірування"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 45,
+      "unitCode": "ml",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 60,
+      "unitCode": "g",
+      "notePl": "ok. 4 łyżki",
+      "noteUk": "близько 4 ст. ложок"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek świeży",
+      "nameUk": "Свіжий кріп",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "zucchini"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Umyj {i:zucchini|cukinię}, osusz, pokrój w krążki o grubości około 8 mm i oprósz {i:salt|solą} bezpośrednio przed smażeniem.",
+      "textUk": "Помийте {i:zucchini|кабачки}, обсушіть, наріжте кружальцями завтовшки близько 8 мм і присипте {i:salt|сіллю} безпосередньо перед смаженням."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbs",
+          "part": 0.7
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "W miseczce wymieszaj {i:mayo|majonez} z przeciśniętym przez praskę {i:garlic|czosnkiem}, większością posiekanego {i:herbs|koperku} oraz {i:black_pepper|pieprzem}.",
+      "textUk": "У мисочці змішайте {i:mayo|майонез} із видавленим через прес {i:garlic|часником}, більшою частиною посіченого {i:herbs|кропу} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Smażenie cukinii",
+        "labelUk": "Смаження кабачків"
+      },
+      "textPl": "Obtocz krążki cukinii w cienkiej warstwie {i:flour|mąki} i smaż partiami na rozgrzanym {i:oil|oleju} z obu stron, aż się zrumienią, po czym wyjmij je na ręcznik papierowy.",
+      "textUk": "Обваляйте кружальця кабачків у тонкому шарі {i:flour|борошна} й смажте партіями на розігрітій {i:oil|олії} з обох боків до рум'яності, після чого викладіть на паперовий рушник.",
+      "cuePl": "krążki są złociste z zewnątrz i miękkie w środku",
+      "cueUk": "кружальця золотисті зовні та м'які всередині"
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs",
+          "part": 0.3
+        }
+      ],
+      "textPl": "Ułóż ciepłe plastry na półmisku, posmaruj każdy sosem czosnkowym i posyp pozostałym {i:herbs|koperkiem}.",
+      "textUk": "Викладіть теплі кружальця на таріль, змастіть кожне часниковим соусом і посипте рештою {i:herbs|кропу}."
+    }
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "id": "rec_hc_pizzerki",
+  "schema": 2,
+  "titlePl": "Pizzerki z bułki",
+  "titleUk": "Міні-піци з батона",
+  "categoryId": "snack",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "quick",
+    "kids",
+    "leftovers"
+  ],
+  "timeMinutes": 18,
+  "activeMinutes": 8,
+  "difficulty": 1,
+  "baseServings": 3,
+  "popularity": 53,
+  "emoji": "🍕",
+  "imageUrl": "asset:///recipes/rec_hc_pizzerki.webp",
+  "ingredients": [
+    {
+      "ingredientId": "rolls",
+      "namePl": "Bułki kajzerki",
+      "nameUk": "Булочки кайзерки або батон",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa lub ketchup",
+      "nameUk": "Томатна пасата або кетчуп",
+      "quantity": 80,
+      "unitCode": "g",
+      "notePl": "5 łyżek",
+      "noteUk": "5 ст. ложок"
+    },
+    {
+      "ingredientId": "dried_oregano",
+      "namePl": "Oregano suszone",
+      "nameUk": "Сушений орегано",
+      "quantity": 2,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "bacon_ham",
+      "namePl": "Szynka lub salami",
+      "nameUk": "Шинка або салямі",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty lub mozzarella",
+      "nameUk": "Твердий сир або моцарела",
+      "quantity": 120,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "rolls"
+        },
+        {
+          "key": "bacon_ham"
+        },
+        {
+          "key": "mushrooms"
+        },
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "textPl": "Przekrój {i:rolls|bułki} wzdłuż na połówki, pokrój {i:bacon_ham|szynkę} w kostkę, {i:mushrooms|pieczarki} w bardzo cienkie plasterki, a {i:hard_cheese|ser} zetrzyj na tarce o grubych oczkach.",
+      "textUk": "Розріжте {i:rolls|булочки} уздовж навпіл, наріжте {i:bacon_ham|шинку} кубиками, {i:mushrooms|печериці} дуже тонкими пластинками, а {i:hard_cheese|сир} натріть на крупній тертці."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "tomato_passata"
+        },
+        {
+          "key": "dried_oregano"
+        }
+      ],
+      "textPl": "Ułóż połówki bułek na blasze, posmaruj je {i:tomato_passata|passatą}, posyp połową {i:dried_oregano|oregano}, rozłóż szynkę z pieczarkami, przykryj startym serem i oprósz resztą oregano.",
+      "textUk": "Викладіть половинки булочок на деко, змастіть їх {i:tomato_passata|пасатою}, посипте половиною {i:dried_oregano|орегано}, розкладіть шинку з печерицями, вкрийте тертим сиром і присипте рештою орегано."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 660,
+        "labelPl": "Pieczenie",
+        "labelUk": "Запікання"
+      },
+      "textPl": "Wstaw blachę do nagrzanego piekarnika i zapiekaj, aż brzegi bułek staną się chrupiące, a ser całkowicie się roztopi i lekko zrumieni.",
+      "textUk": "Поставте деко в розігріту духовку й запікайте, поки краї булочок стануть хрусткими, а сир повністю розтане та злегка підрум’яниться.",
+      "cuePl": "ser bulgocze i ma złociste plamki, a bułka chrupie",
+      "cueUk": "сир пузириться й має золотисті цятки, а булочка хрустка"
+    }
+  ]
+}

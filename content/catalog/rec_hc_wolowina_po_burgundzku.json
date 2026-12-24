@@ -1,0 +1,316 @@
+{
+  "id": "rec_hc_wolowina_po_burgundzku",
+  "schema": 2,
+  "titlePl": "Wołowina po burgundzku",
+  "titleUk": "Яловичина по-бургундськи",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "make_ahead",
+    "one_pot",
+    "french"
+  ],
+  "timeMinutes": 220,
+  "activeMinutes": 40,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 66,
+  "emoji": "🍲",
+  "imageUrl": "asset:///recipes/rec_hc_wolowina_po_burgundzku.webp",
+  "ingredients": [
+    {
+      "ingredientId": "beef_meat",
+      "namePl": "Wołowina na gulasz",
+      "nameUk": "Яловичина для тушкування",
+      "quantity": 1000,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "raw_bacon",
+      "namePl": "Boczek surowy",
+      "nameUk": "Сирий бекон",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "shallots",
+      "namePl": "Szalotki",
+      "nameUk": "Шалот",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "tomato_paste",
+      "namePl": "Koncentrat pomidorowy",
+      "nameUk": "Томатна паста",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "juice",
+      "namePl": "Sok z czerwonych winogron",
+      "nameUk": "Сік із червоного винограду",
+      "quantity": 300,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "balsamic_vinegar",
+      "namePl": "Ocet balsamiczny",
+      "nameUk": "Бальзамічний оцет",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "chicken_stock",
+      "namePl": "Bulion",
+      "nameUk": "Бульйон",
+      "quantity": 500,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "thyme_dried",
+      "namePl": "Tymianek",
+      "nameUk": "Чебрець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "beef_meat"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "raw_bacon"
+        }
+      ],
+      "textPl": "Pokrój {i:beef_meat|wołowinę} w dużą kostkę, osusz i oprósz {i:flour|mąką}, {i:salt|solą} i {i:black_pepper|pieprzem}. {i:raw_bacon|Boczek} pokrój w paski.",
+      "textUk": "Наріжте {i:beef_meat|яловичину} великими кубиками, обсушіть і присипте {i:flour|борошном}, {i:salt|сіллю} та {i:black_pepper|перцем}. {i:raw_bacon|Бекон} наріжте смужками."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Obsmażanie",
+        "labelUk": "Обсмажування"
+      },
+      "textPl": "W garnku wytop boczek, wyjmij go i na {i:oil|oleju} obsmaż partiami mięso na ciemnobrązowo.",
+      "textUk": "У каструлі витопіть бекон, вийміть його й на {i:oil|олії} порціями обсмажте м'ясо до темно-коричневого кольору."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "tomato_paste"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Dodaj posiekaną {i:onion|cebulę}, plasterki {i:carrot|marchwi}, {i:garlic|czosnek} i {i:tomato_paste|koncentrat} i chwilę smaż.",
+      "textUk": "Додайте нарізану {i:onion|цибулю}, кружальця {i:carrot|моркви}, {i:garlic|часник} і {i:tomato_paste|томатну пасту} й трохи обсмажте."
+    },
+    {
+      "id": "s4",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "juice"
+        },
+        {
+          "key": "balsamic_vinegar"
+        },
+        {
+          "key": "chicken_stock"
+        },
+        {
+          "key": "thyme_dried"
+        },
+        {
+          "key": "bay_leaf"
+        }
+      ],
+      "timer": {
+        "minSec": 8100,
+        "maxSec": 9900,
+        "labelPl": "Gulasz",
+        "labelUk": "Тушкування"
+      },
+      "textPl": "Włóż mięso i boczek, wlej {i:juice|sok} (zamiast niego można dać czerwone wytrawne wino), {i:balsamic_vinegar|ocet} i {i:chicken_stock|bulion}, dodaj {i:thyme_dried|tymianek} i {i:bay_leaf|liść laurowy}. Duś pod przykryciem na małym ogniu, co jakiś czas mieszając.",
+      "textUk": "Покладіть м'ясо й бекон, влийте {i:juice|сік} (замість нього можна взяти червоне сухе вино), {i:balsamic_vinegar|оцет} і {i:chicken_stock|бульйон}, додайте {i:thyme_dried|чебрець} і {i:bay_leaf|лавровий лист}. Тушкуйте під кришкою на малому вогні, час від часу помішуючи.",
+      "cuePl": "mięso rozpada się pod widelcem",
+      "cueUk": "м'ясо розпадається від виделки"
+    },
+    {
+      "id": "s5",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "shallots"
+        },
+        {
+          "key": "mushrooms"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Pieczarki",
+        "labelUk": "Печериці"
+      },
+      "textPl": "Na {i:butter|maśle} zrumień obrane {i:shallots|szalotki} i pokrojone {i:mushrooms|pieczarki}.",
+      "textUk": "На {i:butter|маслі} підрум'яньте очищений {i:shallots|шалот} і нарізані {i:mushrooms|печериці}."
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Razem",
+        "labelUk": "Разом"
+      },
+      "textPl": "Dodaj szalotki i pieczarki do garnka, gotuj jeszcze bez przykrycia i dopraw do smaku.",
+      "textUk": "Додайте шалот і печериці в каструлю, поваріть ще без кришки й досмакуйте.",
+      "cuePl": "sos oblepia mięso",
+      "cueUk": "соус обволікає м'ясо"
+    }
+  ]
+}

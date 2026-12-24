@@ -1,0 +1,316 @@
+{
+  "id": "rec_uk_granatovyi_braslet",
+  "schema": 2,
+  "titlePl": "Sałatka Granatowa bransoletka",
+  "titleUk": "Салат Гранатовий браслет",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "party",
+    "make_ahead"
+  ],
+  "timeMinutes": 240,
+  "activeMinutes": 40,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 46,
+  "emoji": "💎",
+  "imageUrl": "asset:///recipes/rec_uk_granatovyi_braslet.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "beetroot",
+      "namePl": "Buraki",
+      "nameUk": "Буряк",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "pomegranate_fruit",
+      "namePl": "Granat",
+      "nameUk": "Гранат",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "beetroot"
+        }
+      ],
+      "timer": {
+        "minSec": 3000,
+        "maxSec": 4200,
+        "labelPl": "Buraki",
+        "labelUk": "Буряк"
+      },
+      "textPl": "Umyj {i:beetroot|buraki}, zalej w garnku {q:2000 ml} wody i gotuj w skórce.",
+      "textUk": "Помийте {i:beetroot|буряк}, залийте в каструлі {q:2000 ml} води та варіть у шкірці.",
+      "cuePl": "nóż wchodzi w burak bez oporu",
+      "cueUk": "ніж входить у буряк без зусиль"
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "salt",
+          "part": 0.4
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1080,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "W rondlu zalej {i:chicken_fillet|pierś z kurczaka} {q:1000 ml} wody z {i:salt|solą} i gotuj na średnim ogniu.",
+      "textUk": "У малій каструлі залийте {i:chicken_fillet|куряче філе} {q:1000 ml} води з {i:salt|сіллю} та варіть на середньому вогні.",
+      "cuePl": "mięso jest miękkie i białe w środku",
+      "cueUk": "м'ясо м'яке та біле всередині"
+    },
+    {
+      "id": "s3",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot",
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "potatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Umyj {i:potatoes|ziemniaki}, zalej w drugim garnku {q:1200 ml} wody i ugotuj w skórkach.",
+      "textUk": "Помийте {i:potatoes|картоплю}, залийте в другій каструлі {q:1200 ml} води та зваріть у шкірці.",
+      "cuePl": "widelec wchodzi w ziemniaka bez oporu",
+      "cueUk": "виделка входить у картоплину без зусиль"
+    },
+    {
+      "id": "s4",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Gdy rondel będzie wolny, ugotuj w nim {i:eggs|jajka} na twardo w {q:800 ml} wody.",
+      "textUk": "Коли мала каструля звільниться, зваріть у ній {i:eggs|яйця} круто у {q:800 ml} води."
+    },
+    {
+      "id": "s5",
+      "action": "cool",
+      "after": [
+        "s1",
+        "s2",
+        "s3",
+        "s4"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 2100,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Odcedź i ostudź buraki, ziemniaki, kurczaka oraz jajka, a następnie obierz warzywa i jajka.",
+      "textUk": "Злийте воду й остудіть буряк, картоплю, курку та яйця, після чого очистіть овочі та яйця."
+    },
+    {
+      "id": "s6",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "cutting_board",
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "walnuts"
+        },
+        {
+          "key": "pomegranate_fruit"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Pokrój {i:onion|cebulę} w drobną kostkę i zeszklij na {i:oil|oleju}, a potem ostudź. Drobno pokrój kurczaka, posiekaj {i:walnuts|orzechy włoskie} i wyłuskaj ziarna z {i:pomegranate_fruit|granatów}.",
+      "textUk": "Наріжте {i:onion|цибулю} дрібними кубиками й пасеруйте на {i:oil|олії}, а потім остудіть. Дрібно наріжте курку, посічіть {i:walnuts|волоські горіхи} та вилущіть зерна з {i:pomegranate_fruit|гранатів}.",
+      "cuePl": "cebula jest miękka i lekko złocista",
+      "cueUk": "цибуля м'яка та злегка золотиста"
+    },
+    {
+      "id": "s7",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "salt",
+          "part": 0.3
+        }
+      ],
+      "textPl": "Zetrzyj osobno na grubych oczkach tarki ziemniaki, jajka i buraki. Buraki wymieszaj z przeciśniętym przez praskę {i:garlic|czosnkiem} i szczyptą {i:salt|soli}.",
+      "textUk": "Натріть окремо на крупній тертці картоплю, яйця та буряк. Буряк змішайте з видавленим через прес {i:garlic|часником} і дрібкою {i:salt|солі}."
+    },
+    {
+      "id": "s8",
+      "action": "assemble",
+      "uses": [
+        {
+          "key": "salt",
+          "part": 0.3
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "mayo"
+        }
+      ],
+      "textPl": "Na środku dużego płaskiego talerza postaw czystą szklankę do góry dnem i układaj wokół niej pierścieniem warstwy: ziemniaki doprawione {i:salt|solą} i {i:black_pepper|pieprzem}, kurczaka z cebulą, jajka z orzechami oraz buraki, smarując każdą warstwę {i:mayo|majonezem}. Całą powierzchnię gęsto obłóż ziarnami granatu.",
+      "textUk": "Посередині великої пласкої тарілки поставте чисту склянку догори дном і викладайте навколо неї кільцем шари: картоплю, приправлену {i:salt|сіллю} та {i:black_pepper|перцем}, курку з цибулею, яйця з горіхами та буряк, змащуючи кожен шар {i:mayo|майонезом}. Усю поверхню щільно вкрийте зернами граната."
+    },
+    {
+      "id": "s9",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 7200,
+        "maxSec": 10800,
+        "labelPl": "Lodówka",
+        "labelUk": "Холодильник"
+      },
+      "textPl": "Wstaw sałatkę do lodówki, aby warstwy się związały, a przed podaniem ostrożnie przekręć i wyjmij szklankę ze środka.",
+      "textUk": "Поставте салат у холодильник, щоб шари просочилися, а перед подачею обережно прокрутіть і вийміть склянку зсередини."
+    }
+  ]
+}

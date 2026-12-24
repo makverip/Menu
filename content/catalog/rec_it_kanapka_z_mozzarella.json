@@ -1,0 +1,142 @@
+{
+  "id": "rec_it_kanapka_z_mozzarella",
+  "schema": 2,
+  "titlePl": "Kanapka z mozzarellą i pomidorem",
+  "titleUk": "Сендвіч з моцарелою і томатами",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "second_breakfast",
+    "dinner"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "no_cook",
+    "quick",
+    "few_ingredients",
+    "lunchbox"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 32,
+  "emoji": "🥪",
+  "imageUrl": "asset:///recipes/rec_it_kanapka_z_mozzarella.webp",
+  "ingredients": [
+    {
+      "ingredientId": "ciabatta",
+      "namePl": "Bułka ciabatta",
+      "nameUk": "Булочка чабата",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mozzarella",
+      "namePl": "Mozzarella",
+      "nameUk": "Моцарела",
+      "quantity": 125,
+      "unitCode": "g",
+      "notePl": "1 kulka",
+      "noteUk": "1 кулька"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidor",
+      "nameUk": "Помідор",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "fresh_basil_plant",
+      "namePl": "Świeża bazylia",
+      "nameUk": "Свіжий базилік",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pesto",
+      "namePl": "Zielone pesto",
+      "nameUk": "Зелене песто",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки",
+      "optional": true
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa z oliwek",
+      "nameUk": "Оливкова олія",
+      "quantity": 10,
+      "unitCode": "ml",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "mozzarella"
+        },
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "ciabatta"
+        }
+      ],
+      "textPl": "Odsącz {i:mozzarella|mozzarellę} z zalewy i pokrój w plastry razem z {i:tomatoes|pomidorem}, a {i:ciabatta|ciabatty} przekrój wzdłuż na pół.",
+      "textUk": "Відцідіть {i:mozzarella|моцарелу} від розсолу й наріжте скибочками разом із {i:tomatoes|помідором}, а {i:ciabatta|чабати} розріжте уздовж навпіл."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pesto"
+        },
+        {
+          "key": "fresh_basil_plant"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Posmaruj dolne połówki bułek {i:pesto|pesto}, ułóż na przemian plastry mozzarelli i pomidora, dodaj listki {i:fresh_basil_plant|bazylii}, skrop {i:oil|oliwą}, oprósz {i:salt|solą} oraz {i:black_pepper|pieprzem} i przykryj górą bułki.",
+      "textUk": "Змастіть нижні половинки булочок {i:pesto|песто}, викладіть по черзі скибочки моцарели й помідора, додайте листочки {i:fresh_basil_plant|базиліку}, збризніть {i:oil|оливковою олією}, присипте {i:salt|сіллю} та {i:black_pepper|перцем} і накрийте верхівкою булочки."
+    }
+  ]
+}

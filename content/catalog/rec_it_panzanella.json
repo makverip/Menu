@@ -1,0 +1,171 @@
+{
+  "id": "rec_it_panzanella",
+  "schema": 2,
+  "titlePl": "Panzanella — toskańska sałatka z chlebem i pomidorami",
+  "titleUk": "Панцанела — тосканський салат із хлібом і томатами",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "budget",
+    "leftovers"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_it_panzanella.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb / Tosty",
+      "nameUk": "Хліб / Тости",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórki",
+      "nameUk": "Огірки",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "olives",
+      "namePl": "Oliwki",
+      "nameUk": "Оливки",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 45,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Grzanki",
+        "labelUk": "Грінки"
+      },
+      "textPl": "Pokrój {i:bread|chleb} w kostkę i podpiecz na suchej patelni lub w piekarniku.",
+      "textUk": "Наріжте {i:bread|хліб} кубиками й підсушіть на сухій сковороді або в духовці.",
+      "cuePl": "kostki są złote i chrupiące",
+      "cueUk": "кубики золотисті й хрусткі"
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój pomidory w kostkę, ogórek w półplasterki, a czerwoną cebulę w cienkie piórka.",
+      "textUk": "Наріжте помідори кубиками, огірок — півкружальцями, а червону цибулю — тонкими півкільцями."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "olives"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wymieszaj {i:tomatoes|pomidory}, {i:cucumber|ogórka} i {i:onion|cebulę} z {i:oil|oliwą}, {i:olives|oliwkami}, porwaną {i:herbs|bazylią} i {i:salt|solą}.",
+      "textUk": "Змішайте {i:tomatoes|помідори}, {i:cucumber|огірок} і {i:onion|цибулю} з {i:oil|оливковою олією}, {i:olives|оливками}, порваним {i:herbs|базиліком} та {i:salt|сіллю}."
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Настоювання"
+      },
+      "textPl": "Odstaw sałatkę, by warzywa puściły sok.",
+      "textUk": "Залиште салат, щоб овочі пустили сік."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "textPl": "Tuż przed podaniem dodaj grzanki i wymieszaj, by nasiąkły sokiem z pomidorów.",
+      "textUk": "Безпосередньо перед подачею додайте грінки й перемішайте, щоб вони просочилися томатним соком."
+    }
+  ]
+}

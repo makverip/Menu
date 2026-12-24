@@ -1,0 +1,220 @@
+{
+  "id": "rec_pl_zalewajka",
+  "schema": 2,
+  "titlePl": "Zalewajka",
+  "titleUk": "Залевайка (журек з картоплею)",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "budget",
+    "one_pot"
+  ],
+  "timeMinutes": 60,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 6,
+  "popularity": 59,
+  "emoji": "🍲",
+  "imageUrl": "asset:///recipes/rec_pl_zalewajka.webp",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "zurek_starter",
+      "namePl": "Zakwas na żurek",
+      "nameUk": "Закваска для журека",
+      "quantity": 400,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sausage",
+      "namePl": "Kiełbasa",
+      "nameUk": "Ковбаса",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "raw_bacon",
+      "namePl": "Boczek",
+      "nameUk": "Бекон",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "dried_forest_mushrooms",
+      "namePl": "Grzyby suszone",
+      "nameUk": "Сушені гриби",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 2,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "cream_18",
+      "namePl": "Śmietanka 18%",
+      "nameUk": "Вершки 18%",
+      "quantity": 100,
+      "unitCode": "ml",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 7,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "dried_forest_mushrooms"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Grzyby",
+        "labelUk": "Гриби"
+      },
+      "textPl": "Zalej {i:dried_forest_mushrooms|grzyby} letnią wodą i odstaw.",
+      "textUk": "Залийте {i:dried_forest_mushrooms|гриби} теплуватою водою й залиште."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w kostkę, zalej {q:1500 ml} wody, dodaj grzyby z wodą z moczenia, {i:bay_leaf|liść laurowy} i {i:salt|sól} i gotuj do miękkości.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками, залийте {q:1500 ml} води, додайте гриби з водою, в якій вони мокли, {i:bay_leaf|лавровий лист} і {i:salt|сіль} та варіть до м'якості."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "raw_bacon"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "sausage"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "labelPl": "Okrasa",
+        "labelUk": "Засмажка"
+      },
+      "textPl": "Wytop pokrojony {i:raw_bacon|boczek}, dodaj {i:onion|cebulę} i plasterki {i:sausage|kiełbasy} i zrumień.",
+      "textUk": "Витопіть нарізаний {i:raw_bacon|бекон}, додайте {i:onion|цибулю} та кружальця {i:sausage|ковбаси} й підрум'яньте."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "zurek_starter"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "cream_18"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Żur",
+        "labelUk": "Журек"
+      },
+      "textPl": "Wlej wstrząśnięty {i:zurek_starter|zakwas}, dodaj okrasę, {i:garlic|czosnek}, {i:marjoram|majeranek} i {i:black_pepper|pieprz} i gotuj, mieszając. Na koniec wlej {i:cream_18|śmietankę}.",
+      "textUk": "Влийте збовтану {i:zurek_starter|закваску}, додайте засмажку, {i:garlic|часник}, {i:marjoram|майоран} та {i:black_pepper|перець} і варіть, помішуючи. Наприкінці влийте {i:cream_18|вершки}."
+    }
+  ]
+}

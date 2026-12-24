@@ -1,0 +1,248 @@
+{
+  "id": "rec_uk_czebureki",
+  "schema": 2,
+  "titlePl": "Czebureki",
+  "titleUk": "Чебуреки",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "party"
+  ],
+  "timeMinutes": 100,
+  "activeMinutes": 65,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 78,
+  "emoji": "🥟",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do ciasta",
+      "nameUk": "Сіль для тіста",
+      "quantity": 6,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "to_taste",
+      "key": "salt_dough"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do ciasta",
+      "nameUk": "Олія для тіста",
+      "quantity": 15,
+      "unitCode": "ml",
+      "section": "dough",
+      "key": "oil_dough"
+    },
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone wołowo-wieprzowe",
+      "nameUk": "Фарш яловичо-свинячий",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki lub kolendra",
+      "nameUk": "Петрушка або кінза",
+      "quantity": 20,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do farszu",
+      "nameUk": "Сіль для начинки",
+      "quantity": 8,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "to_taste",
+      "key": "salt_filling"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 200,
+      "unitCode": "ml",
+      "key": "oil_fry"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "salt_dough"
+        },
+        {
+          "key": "oil_dough"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Wyrabianie",
+        "labelUk": "Замішування"
+      },
+      "textPl": "Wsyp {i:flour|mąkę} do miski z {i:salt_dough|solą}, dodaj {i:oil_dough|olej} i wlej {q:240 ml} zimnej wody. Zagnieć gładkie, jędrne ciasto.",
+      "textUk": "Всипте {i:flour|борошно} в миску із {i:salt_dough|сіллю}, додайте {i:oil_dough|олію} та влийте {q:240 ml} холодної води. Замісіть гладке щільне тісто."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 3600,
+        "labelPl": "Ciasto",
+        "labelUk": "Тісто"
+      },
+      "textPl": "Zawiń ciasto w folię i odstaw.",
+      "textUk": "Загорніть тісто в плівку й залиште відпочити."
+    },
+    {
+      "id": "s3",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę} i zetrzyj na drobnych oczkach tarki, a {i:herbs|zieleninę} posiekaj.",
+      "textUk": "Очистіть {i:onion|цибулю} й натріть на дрібній тертці, а {i:herbs|зелень} посічіть."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "minced_meat"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "salt_filling"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj {i:minced_meat|mięso} z cebulą, zieleniną, przeciśniętym {i:garlic|czosnkiem}, {i:salt_filling|solą} i {i:black_pepper|pieprzem}. Wlej {q:80 ml} zimnej wody i wyrabiaj, aż farsz wchłonie płyn.",
+      "textUk": "Змішайте {i:minced_meat|фарш} із цибулею, зеленню, видавленим через прес {i:garlic|часником}, {i:salt_filling|сіллю} та {i:black_pepper|перцем}. Влийте {q:80 ml} холодної води й вимішуйте, доки начинка не вбере рідину."
+    },
+    {
+      "id": "s5",
+      "action": "roll",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Podziel ciasto na 8 części. Każdą rozwałkuj na cienki placek o średnicy około 18 cm.",
+      "textUk": "Розділіть тісто на 8 частин. Кожну розкачайте в тонкий корж діаметром близько 18 см."
+    },
+    {
+      "id": "s6",
+      "action": "shape",
+      "after": [
+        "s4",
+        "s5"
+      ],
+      "uses": [],
+      "textPl": "Na połowie każdego placka rozłóż farsz, zostawiając brzeg. Przykryj drugą połową, mocno dociśnij brzegi i zlep je widelcem.",
+      "textUk": "На половині кожного коржа викладіть начинку, залишивши край. Накрийте другою половиною, міцно притисніть краї й защипніть їх виделкою."
+    },
+    {
+      "id": "s7",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil_fry"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Jeden czeburek",
+        "labelUk": "Один чебурек"
+      },
+      "textPl": "Rozgrzej {i:oil_fry|olej} na głębokiej patelni i smaż czebureki po 1–2 sztuki z obu stron na średnim ogniu.",
+      "textUk": "Розігрійте {i:oil_fry|олію} на глибокій сковороді й смажте чебуреки по 1–2 штуки з обох боків на середньому вогні.",
+      "cuePl": "ciasto jest pęcherzykowate i złotobrązowe",
+      "cueUk": "тісто бульбашкувате й золотисто-коричневе"
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Odsącz czebureki na ręczniku papierowym i podawaj gorące ze świeżymi warzywami.",
+      "textUk": "Викладіть чебуреки на паперовий рушник і подавайте гарячими зі свіжими овочами."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_uk_czebureki.webp"
+}

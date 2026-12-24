@@ -1,0 +1,313 @@
+{
+  "id": "rec_pl_grochowka",
+  "schema": 2,
+  "titlePl": "Grochówka",
+  "titleUk": "Гороховий суп",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot",
+    "budget",
+    "make_ahead",
+    "freezer_friendly"
+  ],
+  "timeMinutes": 120,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 96,
+  "emoji": "🍲",
+  "ingredients": [
+    {
+      "ingredientId": "dry_peas",
+      "namePl": "Groch łuskany",
+      "nameUk": "Горох лущений",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pork_ribs",
+      "namePl": "Żeberka wędzone",
+      "nameUk": "Копчені реберця",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "3-4 ziarna",
+      "noteUk": "3-4 горошини"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sausage",
+      "namePl": "Kiełbasa",
+      "nameUk": "Ковбаса",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "croutons",
+      "namePl": "Grzanki",
+      "nameUk": "Грінки",
+      "quantity": 50,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "dry_peas"
+        }
+      ],
+      "textPl": "Przepłucz {i:dry_peas|groch} na sicie pod bieżącą wodą.",
+      "textUk": "Промийте {i:dry_peas|горох} на ситі під проточною водою."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "pork_ribs"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        }
+      ],
+      "textPl": "Włóż do garnka {i:pork_ribs|żeberka} i groch, zalej {q:2500 ml} zimnej wody, dodaj {i:bay_leaf|liście laurowe} i {i:allspice|ziele angielskie}. Zagotuj i zbierz szumowiny.",
+      "textUk": "Покладіть у каструлю {i:pork_ribs|реберця} та горох, залийте {q:2500 ml} холодної води, додайте {i:bay_leaf|лавровий лист} і {i:allspice|духмяний перець}. Доведіть до кипіння й зніміть піну.",
+      "cuePl": "na powierzchni nie ma już piany",
+      "cueUk": "на поверхні більше немає піни"
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2700,
+        "maxSec": 3600,
+        "labelPl": "Groch z żeberkami",
+        "labelUk": "Горох з реберцями"
+      },
+      "textPl": "Zmniejsz ogień i gotuj pod przykryciem, od czasu do czasu mieszając, żeby groch nie przywarł do dna.",
+      "textUk": "Зменште вогонь і варіть під кришкою, час від часу помішуючи, щоб горох не пригорів до дна.",
+      "cuePl": "groch zaczyna się rozpadać, a mięso mięknie",
+      "cueUk": "горох починає розвалюватися, а м'ясо м'якшає"
+    },
+    {
+      "id": "s4",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "sausage"
+        }
+      ],
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w kostkę, {i:carrot|marchew} pokrój w półplasterki, a {i:onion|cebulę} w drobną kostkę. {i:sausage|Kiełbasę} pokrój w kostkę.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками, {i:carrot|моркву} наріжте півкружальцями, а {i:onion|цибулю} дрібними кубиками. {i:sausage|Ковбасу} наріжте кубиками."
+    },
+    {
+      "id": "s5",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Cebula i kiełbasa",
+        "labelUk": "Цибуля й ковбаса"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i podsmaż cebulę z kiełbasą, a na końcu dodaj przeciśnięty przez praskę {i:garlic|czosnek}.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й підсмажте цибулю з ковбасою, наприкінці додайте {i:garlic|часник}, пропущений через прес.",
+      "cuePl": "cebula jest szklista, a kiełbasa zarumieniona",
+      "cueUk": "цибуля прозора, а ковбаса підрум'янена"
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s3",
+        "s5"
+      ],
+      "uses": [
+        {
+          "key": "marjoram"
+        }
+      ],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Dodaj do garnka ziemniaki, marchew, podsmażoną cebulę z kiełbasą i {i:marjoram|majeranek}. Gotuj pod przykryciem.",
+      "textUk": "Додайте в каструлю картоплю, моркву, підсмажену цибулю з ковбасою та {i:marjoram|майоран}. Варіть під кришкою.",
+      "cuePl": "ziemniaki są miękkie, a groch rozgotowany",
+      "cueUk": "картопля м'яка, а горох розварений"
+    },
+    {
+      "id": "s7",
+      "action": "season",
+      "tools": [
+        "pot",
+        "cutting_board"
+      ],
+      "after": [
+        "s6"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wyjmij żeberka, zdejmij mięso z kości, pokrój i wrzuć z powrotem do zupy. Dopraw {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Вийміть реберця, зніміть м'ясо з кісток, наріжте й поверніть у суп. Приправте {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "croutons"
+        }
+      ],
+      "textPl": "Rozlej zupę do talerzy i posyp {i:croutons|grzankami}.",
+      "textUk": "Розлийте суп по тарілках і посипте {i:croutons|грінками}."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_grochowka.webp"
+}

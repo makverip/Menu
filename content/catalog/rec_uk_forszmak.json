@@ -1,0 +1,167 @@
+{
+  "id": "rec_uk_forszmak",
+  "schema": 2,
+  "titlePl": "Forszmak (pasta ze śledzia)",
+  "titleUk": "Форшмак",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "breakfast",
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "quick",
+    "jewish",
+    "no_oven",
+    "blender",
+    "party",
+    "make_ahead"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 58,
+  "emoji": "🐟",
+  "imageUrl": "asset:///recipes/rec_uk_forszmak.webp",
+  "ingredients": [
+    {
+      "ingredientId": "herring_fish",
+      "namePl": "Filety śledziowe w oleju",
+      "nameUk": "Філе оселедця в олії",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłko kwaśne",
+      "nameUk": "Кисле яблуко",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "notePl": "małe lub średnie",
+      "noteUk": "невелике або середнє"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "notePl": "mała",
+      "noteUk": "невелика"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło miękkie",
+      "nameUk": "М'яке вершкове масло",
+      "quantity": 50,
+      "unitCode": "g",
+      "notePl": "w temperaturze pokojowej",
+      "noteUk": "кімнатної температури"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "notePl": "sok do smaku",
+      "noteUk": "сік за смаком",
+      "optional": true
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Wrzuć {i:eggs|jajka} do wrzącej wody, ugotuj na twardo, a następnie schłódź pod zimną wodą i obierz.",
+      "textUk": "Опустіть {i:eggs|яйця} в окріп, зваріть круто, а потім охолодіть під холодною водою й очистіть від шкаралупи.",
+      "cuePl": "żółtko jest całkowicie ścięte",
+      "cueUk": "жовток повністю крутий"
+    },
+    {
+      "id": "s2",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "herring_fish"
+        },
+        {
+          "key": "apples"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Odsącz {i:herring_fish|filety śledziowe} z nadmiaru oleju i pokrój na kawałki. Obierz {i:apples|jabłko}, usuń gniazdo nasienne i pokrój razem z {i:onion|cebulą} na mniejsze części.",
+      "textUk": "Відцідіть {i:herring_fish|філе оселедця} від зайвої олії й наріжте шматочками. Очистіть {i:apples|яблуко}, видаліть серцевину й наріжте разом із {i:onion|цибулею} меншими шматочками."
+    },
+    {
+      "id": "s3",
+      "action": "blend",
+      "tools": [
+        "blender",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Przełóż śledzia, jajka, jabłko i cebulę do malaksera, dodaj miękkie {i:butter|masło}, wyciśnięty sok z {i:lemon|cytryny} oraz {i:black_pepper|pieprz} i zmiksuj pulsacyjnie na pastę z drobną strukturą. Posyp posiekanym {i:herbs|szczypiorkiem} i podawaj z ciemnym pieczywem.",
+      "textUk": "Перекладіть оселедець, яйця, яблуко й цибулю в чашу блендера, додайте м'яке {i:butter|масло}, вичавлений сік {i:lemon|лимона} та {i:black_pepper|перець} і перебийте імпульсами на пасту з ніжною текстурою. Посипте посіченою {i:herbs|зеленою цибулею} й подавайте з темним хлібом."
+    }
+  ]
+}

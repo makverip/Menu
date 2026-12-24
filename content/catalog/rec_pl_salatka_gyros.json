@@ -1,0 +1,247 @@
+{
+  "id": "rec_pl_salatka_gyros",
+  "schema": 2,
+  "titlePl": "Sałatka gyros",
+  "titleUk": "Салат гірос (шарами)",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "make_ahead",
+    "party"
+  ],
+  "timeMinutes": 60,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 6,
+  "popularity": 73,
+  "emoji": "🥗",
+  "imageUrl": "asset:///recipes/rec_pl_salatka_gyros.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "gyros_seasoning",
+      "namePl": "Przyprawa do gyrosa",
+      "nameUk": "Приправа для гіроса",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "ok. 1,5 łyżki",
+      "noteUk": "близько 1,5 ст. ложки"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "chinese_cabbage",
+      "namePl": "Kapusta pekińska",
+      "nameUk": "Пекінська капуста",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "corn",
+      "namePl": "Kukurydza konserwowa",
+      "nameUk": "Кукурудза консервована",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pickled_gherkins",
+      "namePl": "Ogórki konserwowe (korniszony)",
+      "nameUk": "Мариновані огірки (корнішони)",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka czerwona",
+      "nameUk": "Червоний солодкий перець",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula czerwona",
+      "nameUk": "Червона цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "ketchup",
+      "namePl": "Ketchup",
+      "nameUk": "Кетчуп",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Йогурт натуральний",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "cutting_board",
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "gyros_seasoning"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Smażenie kurczaka",
+        "labelUk": "Смаження курки"
+      },
+      "textPl": "Pokrój {i:chicken_fillet|pierś z kurczaka} w drobną kostkę, wymieszaj z {i:gyros_seasoning|przyprawą do gyrosa} i usmaż na rozgrzanym {i:oil|oleju}, często mieszając.",
+      "textUk": "Наріжте {i:chicken_fillet|куряче філе} дрібними кубиками, змішайте з {i:gyros_seasoning|приправою для гіроса} та посмажте на розігрітій {i:oil|олії}, часто помішуючи.",
+      "cuePl": "kawałki mięsa są złociste i soczyste w środku",
+      "cueUk": "шматочки м'яса золотисті й соковиті всередині"
+    },
+    {
+      "id": "s2",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Studzenie mięsa",
+        "labelUk": "Охолодження м'яса"
+      },
+      "textPl": "Przełóż usmażonego kurczaka na talerz i zostaw do wystygnięcia.",
+      "textUk": "Перекладіть посмажену курку на тарілку й залиште остигнути."
+    },
+    {
+      "id": "s3",
+      "action": "dice",
+      "tools": [
+        "cutting_board",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "pickled_gherkins"
+        },
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "corn"
+        },
+        {
+          "key": "chinese_cabbage"
+        }
+      ],
+      "textPl": "Pokrój w drobną kostkę {i:onion|cebulę}, {i:pickled_gherkins|ogórki konserwowe} i oczyszczoną z gniazda nasiennego {i:bell_pepper|czerwoną paprykę}. Odsącz {i:corn|kukurydzę}, a {i:chinese_cabbage|kapustę pekińską} cienko poszatkuj.",
+      "textUk": "Наріжте дрібними кубиками {i:onion|цибулю}, {i:pickled_gherkins|мариновані огірки} та очищений від насіння {i:bell_pepper|червоний перець}. Відцідіть {i:corn|кукурудзу}, а {i:chinese_cabbage|пекінську капусту} тонко нашаткуйте."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "W miseczce wymieszaj {i:mayo|majonez} z {i:yogurt|jogurtem naturalnym}, przeciśniętym przez praskę {i:garlic|czosnkiem} oraz {i:black_pepper|pieprzem}.",
+      "textUk": "У мисочці змішайте {i:mayo|майонез} із {i:yogurt|натуральним йогуртом}, видавленим через прес {i:garlic|часником} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s5",
+      "action": "assemble",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "ketchup"
+        }
+      ],
+      "textPl": "W przezroczystej salaterce układaj kolejne warstwy: ostudzonego kurczaka, {i:ketchup|ketchup}, cebulę z ogórkami, kukurydzę z papryką, sos czosnkowy, a na samym wierzchu poszatkowaną kapustę pekińską.",
+      "textUk": "У прозорому салатнику викладайте послідовно шари: остиглу курку, {i:ketchup|кетчуп}, цибулю з огірками, кукурудзу з перцем, часниковий соус, а зверху нашатковану пекінську капусту."
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 3600,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wstaw sałatkę do lodówki przed podaniem, aby warstwy się schłodziły, a kapusta pozostała chrupiąca.",
+      "textUk": "Поставте салат у холодильник перед подачею, щоб шари охололи, а капуста залишилася хрусткою."
+    }
+  ]
+}

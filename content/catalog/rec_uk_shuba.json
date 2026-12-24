@@ -1,0 +1,240 @@
+{
+  "id": "rec_uk_shuba",
+  "schema": 2,
+  "titlePl": "Śledź pod pierzynką",
+  "titleUk": "Оселедець під шубою",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "make_ahead",
+    "party",
+    "rizdvo"
+  ],
+  "timeMinutes": 300,
+  "activeMinutes": 45,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 76,
+  "emoji": "🐟",
+  "ingredients": [
+    {
+      "ingredientId": "herring_fish",
+      "namePl": "Filety śledziowe (w oleju lub matjas)",
+      "nameUk": "Філе оселедця (в олії або мариноване)",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "beetroot",
+      "namePl": "Buraki",
+      "nameUk": "Буряк",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "beetroot"
+        }
+      ],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 5400,
+        "labelPl": "Buraki",
+        "labelUk": "Буряк"
+      },
+      "textPl": "Umyj {i:beetroot|buraki}, zalej w garnku {q:2500 ml} wody i gotuj w skórce.",
+      "textUk": "Помийте {i:beetroot|буряк}, залийте в каструлі {q:2500 ml} води й варіть у шкірці.",
+      "cuePl": "nóż wchodzi w burak bez oporu",
+      "cueUk": "ніж входить у буряк без зусиль"
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot",
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Ziemniaki i marchew",
+        "labelUk": "Картопля й морква"
+      },
+      "textPl": "Umyj {i:potatoes|ziemniaki} i {i:carrot|marchew} i ugotuj w drugim garnku, w skórkach, zalane {q:2000 ml} wody.",
+      "textUk": "Помийте {i:potatoes|картоплю} та {i:carrot|моркву} й зваріть у другій каструлі, в шкірці, залиті {q:2000 ml} води.",
+      "cuePl": "widelec wchodzi w ziemniaka bez oporu",
+      "cueUk": "виделка входить у картоплину без зусиль"
+    },
+    {
+      "id": "s3",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "W rondelku ugotuj {i:eggs|jajka} na twardo.",
+      "textUk": "У малій каструлі зваріть {i:eggs|яйця} круто."
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "after": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2700,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Ostudź warzywa i jajka, a potem obierz je.",
+      "textUk": "Остудіть овочі та яйця, а потім очистіть їх."
+    },
+    {
+      "id": "s5",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "herring_fish"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Odsącz {i:herring_fish|filety śledziowe} z zalewy, usuń ości i pokrój w drobną kostkę razem z {i:onion|cebulą}.",
+      "textUk": "Відцідіть {i:herring_fish|філе оселедця} від рідини, приберіть кісточки й наріжте дрібними кубиками разом із {i:onion|цибулею}."
+    },
+    {
+      "id": "s6",
+      "action": "grate",
+      "tools": [
+        "grater"
+      ],
+      "uses": [],
+      "textPl": "Zetrzyj osobno na tarce o grubych oczkach ziemniaki, marchew, jajka i buraki, każdy składnik na osobny talerz.",
+      "textUk": "Натріть окремо на крупній тертці картоплю, моркву, яйця й буряк, кожен інгредієнт на окрему тарілку."
+    },
+    {
+      "id": "s7",
+      "action": "assemble",
+      "uses": [
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Na płaskim półmisku ułóż warstwy: śledź z cebulą, ziemniaki, marchew, jajka i buraki, każdą oprócz pierwszej posmaruj {i:mayo|majonezem}, a ziemniaki lekko posól {i:salt|solą}.",
+      "textUk": "На пласкому блюді викладіть шари: оселедець із цибулею, картопля, морква, яйця й буряк; кожен, окрім першого, змастіть {i:mayo|майонезом}, а картоплю злегка присоліть {i:salt|сіллю}."
+    },
+    {
+      "id": "s8",
+      "action": "cool",
+      "uses": [],
+      "textPl": "Przykryj sałatkę folią i wstaw do lodówki, żeby warstwy dobrze nasiąkły.",
+      "textUk": "Накрийте салат плівкою й поставте в холодильник, щоб шари добре просочилися.",
+      "timer": {
+        "minSec": 7200,
+        "maxSec": 21600,
+        "labelPl": "Lodówka",
+        "labelUk": "Холодильник"
+      },
+      "background": true
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Sałatka potrzebuje kilku godzin w lodówce przed podaniem: zrób ją rano lub dzień wcześniej, a warzywa i jajka możesz ugotować z wyprzedzeniem.",
+      "textUk": "Салату потрібно кілька годин у холодильнику перед подачею: приготуйте його зранку або за день, а овочі й яйця можна зварити заздалегідь.",
+      "minutesBefore": 360
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_uk_shuba.webp"
+}

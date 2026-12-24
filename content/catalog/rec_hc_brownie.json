@@ -1,0 +1,234 @@
+{
+  "id": "rec_hc_brownie",
+  "schema": 2,
+  "titlePl": "Brownie",
+  "titleUk": "Брауні",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "party",
+    "american"
+  ],
+  "timeMinutes": 90,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 12,
+  "yieldMode": "pieces",
+  "yieldCount": 12,
+  "popularity": 77,
+  "emoji": "🍫",
+  "imageUrl": "asset:///recipes/rec_hc_brownie.webp",
+  "ingredients": [
+    {
+      "ingredientId": "dark_chocolate",
+      "namePl": "Czekolada gorzka",
+      "nameUk": "Чорний шоколад",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 180,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 20,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 80,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "dark_chocolate"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 420,
+        "labelPl": "Rozpuszczanie czekolady",
+        "labelUk": "Розтоплення шоколаду"
+      },
+      "textPl": "Rozpuść w rondelku na małym ogniu pokruszoną {i:dark_chocolate|czekoladę} z {i:butter|masłem}, od czasu do czasu mieszając. Zdejmij z ognia i odstaw do lekkiego przestudzenia.",
+      "textUk": "Розтопіть у ківші на малому вогні поламаний {i:dark_chocolate|шоколад} з {i:butter|маслом}, час від часу помішуючи. Зніміть з вогню й залиште трохи охолонути.",
+      "cuePl": "masa jest gładka i błyszcząca",
+      "cueUk": "маса гладка й блискуча"
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Ubijanie jajek",
+        "labelUk": "Збивання яєць"
+      },
+      "textPl": "Ubij mikserem {i:eggs|jajka} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym} na jasną, gęstą masę.",
+      "textUk": "Збийте міксером {i:eggs|яйця} з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром} до світлої густої маси.",
+      "cuePl": "masa jest jasna i gęsta",
+      "cueUk": "маса світла й густа"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Wlej do jajek letnią masę czekoladową i wymieszaj do połączenia.",
+      "textUk": "Влийте до яєць теплу шоколадну масу та перемішайте до однорідності."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "cocoa"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "walnuts"
+        }
+      ],
+      "textPl": "Przesiej do masy {i:flour|mąkę} z {i:cocoa|kakao} i {i:salt|solą} i delikatnie wymieszaj, tylko do połączenia. Dodaj posiekane {i:walnuts|orzechy}.",
+      "textUk": "Просійте до маси {i:flour|борошно} з {i:cocoa|какао} та {i:salt|сіллю} й обережно вимішайте, лише до однорідності. Додайте подрібнені {i:walnuts|волоські горіхи}."
+    },
+    {
+      "id": "s5",
+      "action": "shape",
+      "tools": [
+        "baking_dish"
+      ],
+      "uses": [],
+      "textPl": "Przelej ciasto do kwadratowej formy 20×20 cm wyłożonej papierem do pieczenia i wyrównaj wierzch.",
+      "textUk": "Вилийте тісто у квадратну форму 20×20 см, вистелену папером для випікання, і вирівняйте поверхню."
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "oven": {
+        "celsius": 175,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Brownie",
+        "labelUk": "Брауні"
+      },
+      "textPl": "Piecz brownie w nagrzanym piekarniku.",
+      "textUk": "Випікайте брауні в розігрітій духовці.",
+      "cuePl": "wierzch jest suchy i popękany, a patyczek wychodzi z wilgotnymi okruchami",
+      "cueUk": "верх сухий і потрісканий, а шпажка виходить із вологими крихтами"
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 3600,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wystudź brownie w formie, a potem pokrój na 12 kawałków.",
+      "textUk": "Охолодіть брауні у формі, а потім наріжте на 12 шматочків."
+    }
+  ]
+}

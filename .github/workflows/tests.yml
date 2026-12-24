@@ -1,0 +1,66 @@
+name: Tests
+
+# Safety net for every change: the Node tests of the Vercel backend (api/, lib/) and the Android
+# app's unit tests, lint and debug build run on each pull request and each push to main.
+# No secrets are used, so this runs the same for pull requests from forks.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tests-${{ github.ref }}
+  # A newer push to a pull request supersedes the older run; runs on main always finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  node:
+    name: Node tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm test
+
+  android:
+    name: Android unit tests, lint, debug build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: android
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: android-actions/setup-android@v3
+        with:
+          # The action's default also asks for "tools", which Google no longer publishes.
+          packages: platform-tools
+      # Caches Gradle's dependencies and build cache (written from main, read by pull requests)
+      # and validates the checksum of gradle-wrapper.jar.
+      - uses: gradle/actions/setup-gradle@v4
+      # gradlew is stored without the executable bit.
+      - run: chmod +x gradlew
+      - run: ./gradlew testDebugUnitTest lintDebug assembleDebug --stacktrace
+      - name: Upload test and lint reports
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: android-reports
+          path: |
+            android/app/build/reports/
+            android/app/build/test-results/
+          retention-days: 7
+          if-no-files-found: ignore

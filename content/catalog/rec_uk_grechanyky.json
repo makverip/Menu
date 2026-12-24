@@ -1,0 +1,207 @@
+{
+  "id": "rec_uk_grechanyky",
+  "schema": 2,
+  "titlePl": "Hreczanyki w sosie śmietanowo-pomidorowym",
+  "titleUk": "Гречаники у сметанно-томатному соусі",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "kids"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_uk_grechanyky.webp",
+  "ingredients": [
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone",
+      "nameUk": "Фарш",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "buckwheat",
+      "namePl": "Kasza gryczana",
+      "nameUk": "Гречка",
+      "quantity": 160,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "buckwheat"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Kasza",
+        "labelUk": "Гречка"
+      },
+      "textPl": "Ugotuj {i:buckwheat|kaszę gryczaną} w osolonej wodzie do miękkości.",
+      "textUk": "Відваріть {i:buckwheat|гречку} у підсоленій воді до м'якості.",
+      "cuePl": "ziarna są miękkie",
+      "cueUk": "крупа м'яка"
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "oil",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Drobno posiekaj {i:onion|cebulę} i zeszklij na łyżce {i:oil|oleju}.",
+      "textUk": "Дрібно наріжте {i:onion|цибулю} та підсмажте до прозорості на ложці {i:oil|олії}.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "minced_meat"
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Wymieszaj {i:minced_meat|mięso mielone} z lekko przestudzoną kaszą, cebulą, {i:eggs|jajkiem}, solą i pieprzem.",
+      "textUk": "З'єднайте {i:minced_meat|фарш} із трохи охолодженою гречкою, цибулею, {i:eggs|яйцем}, сіллю й перцем."
+    },
+    {
+      "id": "s4",
+      "action": "shape",
+      "uses": [
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Uformuj podłużne kotleciki i obtocz je w {i:flour|mące}.",
+      "textUk": "Сформуйте довгасті котлетки та обваляйте їх у {i:flour|борошні}."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "textPl": "Obsmaż hreczanyki na średnim ogniu na {i:oil|oleju}, każdą stronę na złoty kolor.",
+      "textUk": "Обсмажте гречаники на середньому вогні на {i:oil|олії}, кожен бік до рум'яної скоринки."
+    },
+    {
+      "id": "s6",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "tomato_passata"
+        },
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wymieszaj {i:tomato_passata|passatę} ze {i:sour_cream|śmietaną} i {q:80 ml} wody, zalej hreczanyki i duś pod przykryciem na małym ogniu.",
+      "textUk": "Змішайте {i:tomato_passata|томатну пасату} зі {i:sour_cream|сметаною} та {q:80 ml} води, залийте гречаники й тушкуйте під кришкою на малому вогні.",
+      "cuePl": "sos jest gęsty i gładki",
+      "cueUk": "соус густий і однорідний"
+    }
+  ]
+}

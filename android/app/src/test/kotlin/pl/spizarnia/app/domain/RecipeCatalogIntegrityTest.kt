@@ -11,6 +11,7 @@ import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import pl.spizarnia.app.data.SeedCatalog
+import pl.spizarnia.app.data.TestBuiltinCatalog
 import pl.spizarnia.app.model.*
 
 class RecipeCatalogIntegrityTest {
@@ -27,7 +28,7 @@ class RecipeCatalogIntegrityTest {
 
   @Test
   fun `all built-in recipes have valid canonical ingredients, compatible units, bilingual steps, and cuisines`() {
-    val recipes = SeedCatalog.defaultRecipes
+    val recipes = TestBuiltinCatalog.recipes
     assertTrue("Expected at least 85 curated recipes, got ${recipes.size}", recipes.size >= 85)
 
     val ids = HashSet<String>()
@@ -37,7 +38,11 @@ class RecipeCatalogIntegrityTest {
       assertTrue("Duplicate recipe id: ${recipe.id}", ids.add(recipe.id))
       assertTrue("Blank PL title in ${recipe.id}", recipe.titlePl.isNotBlank())
       assertTrue("Blank UK title in ${recipe.id}", recipe.titleUk.isNotBlank())
-      assertTrue("Invalid timeMinutes in ${recipe.id}", recipe.timeMinutes in 5..180)
+      val (shortest, longest) = timeRange(recipe)
+      assertTrue(
+        "timeMinutes ${recipe.timeMinutes} of ${recipe.id} is outside $shortest..$longest",
+        recipe.timeMinutes in shortest..longest
+      )
       assertTrue("Invalid baseServings in ${recipe.id}", recipe.baseServings in 1..12)
       assertTrue("Empty PL steps in ${recipe.id}", recipe.stepsPl.size >= 2)
       assertTrue("Empty UK steps in ${recipe.id}", recipe.stepsUk.size >= 2)
@@ -59,7 +64,9 @@ class RecipeCatalogIntegrityTest {
       }
     }
 
-    // Every cuisine is equally deep and offers breakfast, soup, lunch and a salad/snack
+    // Every cuisine is deep enough to filter by and offers breakfast, soup, lunch and a salad/snack. Beyond that the
+    // catalog follows what families really cook (content/research/dish-list.csv), so Polish and Ukrainian home dishes
+    // outnumber the others on purpose: no cap on the spread between cuisines.
     val perCuisine = RecipeCuisine.selectableCuisines.associateWith { c -> recipes.count { it.cuisine == c } }
     for ((cuisine, cnt) in perCuisine) {
       assertTrue("Cuisine ${cuisine.id} has too few recipes ($cnt)", cnt >= 14)
@@ -68,8 +75,6 @@ class RecipeCatalogIntegrityTest {
         assertTrue("Cuisine ${cuisine.id} has no ${cat.id} recipe", inCat >= 1)
       }
     }
-    val spread = perCuisine.values.max() - perCuisine.values.min()
-    assertTrue("Cuisines are unbalanced: $perCuisine", spread <= 2)
     for (cat in listOf(RecipeCategory.BREAKFAST, RecipeCategory.SOUP, RecipeCategory.LUNCH_DINNER, RecipeCategory.SNACK)) {
       val cnt = recipes.count { it.category == cat }
       assertTrue("Category ${cat.id} has too few recipes ($cnt)", cnt >= 8)
@@ -81,7 +86,7 @@ class RecipeCatalogIntegrityTest {
   }
 
   @Test
-  fun `every built-in recipe has an offline photo asset and legal attribution in CREDITS json`() {
+  fun `every built-in recipe has an offline photo asset with legal attribution, or an emoji until it gets one`() {
     val assetsDir = resolveAssetsDir()
     val creditsFile = File(assetsDir, "recipes/CREDITS.json")
     assertTrue("Missing CREDITS.json at ${creditsFile.absolutePath}", creditsFile.isFile)
@@ -93,7 +98,12 @@ class RecipeCatalogIntegrityTest {
       obj["asset"]!!.jsonPrimitive.content to (obj["license"]?.jsonPrimitive?.content.orEmpty())
     }
 
-    for (recipe in SeedCatalog.defaultRecipes) {
+    for (recipe in TestBuiltinCatalog.recipes) {
+      // New recipes may ship with only an emoji (shown in the photo slot) and get a licensed photo later.
+      if (recipe.imageUrl.isBlank()) {
+        assertTrue("Recipe ${recipe.id} has neither a photo nor an emoji", recipe.emoji.isNotBlank())
+        continue
+      }
       assertTrue("Recipe ${recipe.id} must use offline asset:/// URL", recipe.imageUrl.startsWith("asset:///"))
       val rel = recipe.imageUrl.removePrefix("asset:///")
       val photoFile = File(assetsDir, rel)
@@ -114,7 +124,7 @@ class RecipeCatalogIntegrityTest {
       PantryItem("p4", "bread", "Chleb", "Хліб", 8.0, "pcs", AisleCategory.GRAINS_BAKERY.id)
     )
     val promos = SeedCatalog.defaultPromos.filter { it.storeId == "biedronka" }
-    val rawEvals = SeedCatalog.defaultRecipes.map {
+    val rawEvals = TestBuiltinCatalog.recipes.map {
       KitchenEngine.evaluateRecipe(it, fullStockPantry, promos, it.baseServings)
     }
 
@@ -133,5 +143,25 @@ class RecipeCatalogIntegrityTest {
         bySavings[i].estimatedPromoSavings >= bySavings[i + 1].estimatedPromoSavings - 0.001
       )
     }
+  }
+
+  /**
+   * Allowed total time of a recipe. `timeMinutes` is the whole time to the plate, chilling, rising and
+   * steeping included (`activeMinutes` is the hands-on part). It is never shorter than the step timers
+   * (steps in order at their shortest, background steps running alongside) and never over 3 h, unless the
+   * steps themselves, done one after another at their longest timer and 10 min for each untimed step, take
+   * longer: a jelly that sets for 4 h or cucumbers that stand a day.
+   */
+  private fun timeRange(recipe: Recipe): Pair<Int, Int> {
+    if (recipe.steps.isEmpty()) return 5 to 180
+    var cursor = 0.0
+    var finish = 0.0
+    for (step in recipe.steps) {
+      val end = cursor + (step.timer?.minSec ?: 0) / 60.0
+      if (!step.background) cursor = end
+      finish = maxOf(finish, end)
+    }
+    val oneByOne = recipe.steps.sumOf { step -> step.timer?.let { it.maxSec / 60.0 } ?: 10.0 }
+    return maxOf(5, kotlin.math.ceil(finish).toInt()) to maxOf(180, kotlin.math.ceil(oneByOne).toInt())
   }
 }

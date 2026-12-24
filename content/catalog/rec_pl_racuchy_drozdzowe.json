@@ -1,0 +1,260 @@
+{
+  "id": "rec_pl_racuchy_drozdzowe",
+  "schema": 2,
+  "titlePl": "Racuchy drożdżowe",
+  "titleUk": "Дріжджові оладки",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "kids",
+    "no_oven"
+  ],
+  "timeMinutes": 110,
+  "activeMinutes": 40,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 77,
+  "emoji": "🥞",
+  "imageUrl": "asset:///recipes/rec_pl_racuchy_drozdzowe.webp",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 250,
+      "unitCode": "ml",
+      "notePl": "ciepłe",
+      "noteUk": "тепле"
+    },
+    {
+      "ingredientId": "fresh_yeast",
+      "namePl": "Drożdże świeże",
+      "nameUk": "Свіжі дріжджі",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 25,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłka",
+      "nameUk": "Яблука",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 80,
+      "unitCode": "ml",
+      "notePl": "do smażenia",
+      "noteUk": "для смаження"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "fresh_yeast"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "textPl": "Rozkrusz {i:fresh_yeast|drożdże} do ciepłego {i:milk|mleka}, dodaj {i:sugar|cukier} i mieszaj, aż drożdże się rozpuszczą.",
+      "textUk": "Накришіть {i:fresh_yeast|дріжджі} в тепле {i:milk|молоко}, додайте {i:sugar|цукор} і розмішайте, поки дріжджі розчиняться."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "after": [
+        "s1"
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Zaczyn",
+        "labelUk": "Розчин"
+      },
+      "cuePl": "na mleku jest pianka",
+      "cueUk": "на молоці утворилася піна",
+      "uses": [],
+      "textPl": "Odstaw na chwilę w ciepłe miejsce, aż na powierzchni pojawi się piana.",
+      "textUk": "Поставте ненадовго в тепле місце, поки на поверхні з’явиться піна."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s2"
+      ],
+      "cuePl": "ciasto jest gładkie i powoli spływa z łyżki",
+      "cueUk": "тісто гладке й повільно стікає з ложки",
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Dodaj {i:eggs|jajko}, {i:salt|sól} i {i:flour|mąkę}, po czym wymieszaj łyżką na gęste, lepkie ciasto.",
+      "textUk": "Додайте {i:eggs|яйце}, {i:salt|сіль} та {i:flour|борошно}, після чого вимішайте ложкою на густе, липке тісто."
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "after": [
+        "s3"
+      ],
+      "timer": {
+        "minSec": 2700,
+        "maxSec": 3600,
+        "labelPl": "Wyrastanie",
+        "labelUk": "Підйом тіста"
+      },
+      "cuePl": "ciasto podwoiło objętość i ma bąble",
+      "cueUk": "тісто збільшилося вдвічі й має бульбашки",
+      "uses": [],
+      "textPl": "Przykryj miskę ściereczką i odstaw ciasto w ciepłe miejsce do wyrośnięcia.",
+      "textUk": "Накрийте миску рушником і залиште тісто в теплому місці підійматися."
+    },
+    {
+      "id": "s5",
+      "action": "peel",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "apples"
+        }
+      ],
+      "textPl": "Obierz {i:apples|jabłka}, usuń gniazda nasienne i pokrój w drobną kostkę.",
+      "textUk": "Очистіть {i:apples|яблука}, видаліть серцевини й наріжте дрібними кубиками."
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s4",
+        "s5"
+      ],
+      "uses": [],
+      "textPl": "Delikatnie wmieszaj jabłka do wyrośniętego ciasta.",
+      "textUk": "Обережно вмішайте яблука у тісто, що підійшло."
+    },
+    {
+      "id": "s7",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s6"
+      ],
+      "timer": {
+        "minSec": 150,
+        "maxSec": 210,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "cuePl": "racuchy są złote, puszyste i upieczone w środku",
+      "cueUk": "оладки золотисті, пухкі й пропеклися всередині",
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Rozgrzej {i:oil|olej} na patelni, nakładaj ciasto łyżką i smaż racuchy na średnim ogniu z obu stron.",
+      "textUk": "Розігрійте {i:oil|олію} на пательні, викладайте тісто ложкою й смажте оладки на середньому вогні з обох боків."
+    },
+    {
+      "id": "s8",
+      "action": "drain",
+      "after": [
+        "s7"
+      ],
+      "uses": [
+        {
+          "key": "powdered_sugar"
+        }
+      ],
+      "textPl": "Odsącz racuchy na ręczniku papierowym i oprósz {i:powdered_sugar|cukrem pudrem}.",
+      "textUk": "Покладіть оладки на паперовий рушник, щоб стекла олія, і притрусіть {i:powdered_sugar|цукровою пудрою}."
+    }
+  ]
+}

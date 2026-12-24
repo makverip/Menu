@@ -215,7 +215,8 @@ object PolishReceiptParser {
     "cauliflower" to listOf("kalafior szt", "kalafior bial", "kalafior swiez"),
     // Before "lettuce": a bag of baby leaves is its own product, not a head of lettuce.
     "salad_mix" to listOf("salata baby", "mix salat"),
-    "lettuce" to listOf("salata maslow", "salata lodow", "salata rzymsk", "rukola", "roszponka"),
+    "arugula" to listOf("rukola", "rokietta"),
+    "lettuce" to listOf("salata maslow", "salata lodow", "salata rzymsk", "roszponka"),
     "spinach" to listOf("szpinak baby", "szpinak swiez", "szpinak lisci"),
     "radish" to listOf("rzodkiewka pecz", "rzodkiewka czerw"),
     "corn" to listOf("kukurydza konserw", "kukurydza zlocist", "kolba kukurydz"),
@@ -285,8 +286,9 @@ object PolishReceiptParser {
     ),
     "pierogi_frozen" to listOf("pierogi rusk", "pierogi z mies", "pierogi z kapust", "nasze smaki pierogi", "pierogi", "pierozk"),
     "oil" to listOf("olej rzepak", "olej kujawsk", "olej slonecz", "oliwa z oliw", "olej wyhorny"),
+    "tomato_paste" to listOf("koncentrat pomid", "pudliszki koncentr"),
     "tomato_passata" to listOf(
-      "passata pomid", "przecier pomid", "koncentrat pomid", "przecier lowicz", "pudliszki koncentr",
+      "passata pomid", "przecier pomid", "przecier lowicz",
       "sos basil", "sos pomidor", "sos barilla", "sos bologn"
     ),
     "ketchup" to listOf("ketchup lagod", "ketchup pikant", "ketchup pudlisz", "ketchup kotlin", "ketchup roleski"),
@@ -304,6 +306,25 @@ object PolishReceiptParser {
     "hummus" to listOf("hummus klas", "hummus", "humus natural"),
     "peanut_butter" to listOf("maslo orzech", "krem arachid", "maslo arachid", "masl orzech"),
     "canned_tomatoes" to listOf("pomidory krojon", "pomidory pelati", "pomidory w puszc", "pomidory cale"),
+    "dry_beans" to listOf("fasola jas", "fasola sucha"),
+    "salo" to listOf("slonina"),
+    "lard" to listOf("smalec"),
+    "lavash" to listOf("lawasz"),
+    "rhubarb" to listOf("rabarbar"),
+    "kohlrabi" to listOf("kalarep"),
+    "tortellini" to listOf("tortellini"),
+    "sprats_in_oil" to listOf("szproty w ol", "szprotki w ol", "szprot w ol"),
+    "red_caviar" to listOf("kawior losos", "kawior z losos", "ikra losos"),
+    "cranberry_sauce" to listOf("zurawina do", "konfitura zurawin"),
+    "cranberries" to listOf("zurawina swiez", "zurawina mroz"),
+    "jelly_powder" to listOf("galaretka"),
+    "wheat_grain" to listOf("pszenica"),
+    "tofu" to listOf("tofu natural"),
+    "miso_paste" to listOf("pasta miso"),
+    "beef_tripe" to listOf("flaki wolow"),
+    "cod_liver" to listOf("watrobka z dorsz", "watrobki z dorsz", "watroba z dorsz"),
+    "squid" to listOf("kalmar"),
+    "kale" to listOf("jarmuz"),
     "canned_beans" to listOf("fasola czerw", "fasola bial", "fasola konser", "fasolka w sos"),
     "canned_green_peas" to listOf("groszek konser", "groszek zielon", "groszek w puszc"),
     "chickpeas" to listOf("ciecierzyc", "cieciorka"),
@@ -535,6 +556,7 @@ object PolishReceiptParser {
 
   private fun isReadyToEatKey(normKey: String): Boolean {
     if (normKey.isBlank()) return false
+    if (Lookalikes.isBabyFood(normKey)) return true
     if (toGoRx.containsMatchIn(normKey)) return true
     val product = normKey.split(purposeSplitRx, limit = 2).first()
     return sweetBakeryRx.containsMatchIn(product) ||
@@ -853,6 +875,17 @@ object PolishReceiptParser {
       else -> null
     }
   }
+
+  /** What the whole receipt came to, when its total is in [rawText]. */
+  internal fun totalOf(rawText: String): Double? =
+    rawText.lineSequence().firstNotNullOfOrNull { sumaAmountRx.find(normalizeOcrLine(it.trim())) }
+      ?.let { it.groupValues[1].replace(',', '.').toDoubleOrNull() }
+
+  /** Whether a receipt begins in [rawText]. */
+  internal fun hasHeading(rawText: String): Boolean = rawText.lineSequence().any { headerMarkerRx.containsMatchIn(normalizeOcrLine(it.trim())) }
+
+  /** Whether [rawText] reaches the end of the products. */
+  internal fun hasTotal(rawText: String): Boolean = rawText.lineSequence().any { footerMarkerRx.containsMatchIn(normalizeOcrLine(it.trim())) }
 
   private data class RawExtractedItem(
     val rawSource: String,
@@ -1293,6 +1326,11 @@ object PolishReceiptParser {
     }
   }
 
+  private val mergedRowsRx = Regex("^(\\d{1,3})× ")
+
+  /** How many rows of the receipt [line] stands for: it may have been put together before. */
+  private fun rowsIn(line: RecognizedReceiptLine): Int = mergedRowsRx.find(line.rawLine)?.groupValues?.get(1)?.toInt() ?: 1
+
   /**
    * Collapses rows of the same product into one. Self-checkout tills and the Moja Biedronka app
    * print two identical packs as two "1.0 x" rows, which must reach the pantry as one row of two.
@@ -1338,7 +1376,7 @@ object PolishReceiptParser {
         lineTotalPln = if (hasTotal) KitchenEngine.roundQty(group.sumOf { it.lineTotalPln ?: 0.0 }) else null,
         confidence = group.maxOf { it.confidence },
         isSelected = group.any { it.isSelected },
-        rawLine = "${group.size}× ${first.rawLine}"
+        rawLine = "${group.sumOf(::rowsIn)}× ${mergedRowsRx.replace(first.rawLine, "")}"
       )
     }
   }

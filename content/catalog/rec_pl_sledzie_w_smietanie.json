@@ -1,0 +1,200 @@
+{
+  "schema": 2,
+  "imageUrl": "asset:///recipes/rec_pl_sledzie_w_smietanie.webp",
+  "id": "rec_pl_sledzie_w_smietanie",
+  "titlePl": "Śledzie w śmietanie",
+  "titleUk": "Оселедець у сметані",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "no_cook",
+    "wigilia"
+  ],
+  "timeMinutes": 165,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 6,
+  "popularity": 68,
+  "emoji": "🐟",
+  "ingredients": [
+    {
+      "ingredientId": "herring_fish",
+      "namePl": "Filety śledziowe",
+      "nameUk": "Філе оселедця",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 45,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 столові ложки"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 чайна ложка"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłko kwaskowate",
+      "nameUk": "Кисле яблуко",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "herring_fish"
+        }
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 3600,
+        "labelPl": "Moczenie śledzi",
+        "labelUk": "Замочування оселедця"
+      },
+      "textPl": "Zalej {i:herring_fish|filety śledziowe} zimną wodą i odstaw, żeby były mniej słone.",
+      "textUk": "Залийте {i:herring_fish|філе оселедця} холодною водою й залиште, щоб воно стало менш солоним."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj w misce {i:sour_cream|śmietanę} z {i:mayo|majonezem}, sokiem z {i:lemon|połowy cytryny}, {i:sugar|cukrem} i {i:black_pepper|pieprzem}.",
+      "textUk": "Змішайте в мисці {i:sour_cream|сметану} з {i:mayo|майонезом}, соком {i:lemon|половини лимона}, {i:sugar|цукром} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s3",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "apples"
+        }
+      ],
+      "textPl": "Pokrój {i:onion|cebulę} w cienkie piórka, a obrane {i:apples|jabłko} w drobną kostkę i od razu wymieszaj z sosem.",
+      "textUk": "Наріжте {i:onion|цибулю} тонкими півкільцями, а очищене {i:apples|яблуко} дрібними кубиками й одразу змішайте з соусом."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "after": [
+        "s1",
+        "s3"
+      ],
+      "textPl": "Osącz śledzie, osusz je papierowym ręcznikiem, pokrój na kawałki o szerokości około 3 cm i delikatnie wymieszaj z sosem.",
+      "textUk": "Відцідіть оселедець, обсушіть паперовим рушником, наріжте шматками завширшки близько 3 см і обережно змішайте з соусом."
+    },
+    {
+      "id": "s5",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 7200,
+        "maxSec": 14400,
+        "labelPl": "Schładzanie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Przykryj miskę i schłodź śledzie w lodówce, żeby smaki się połączyły.",
+      "textUk": "Накрийте миску й охолодіть оселедець у холодильнику, щоб смаки поєдналися."
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Przed podaniem posyp śledzie posiekanym {i:herbs|koperkiem}.",
+      "textUk": "Перед подачею посипте оселедець посіченим {i:herbs|кропом}."
+    }
+  ]
+}

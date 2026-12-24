@@ -1,0 +1,146 @@
+{
+  "id": "rec_pl_kanapka_z_jajkiem",
+  "schema": 2,
+  "titlePl": "Kanapka z jajkiem",
+  "titleUk": "Бутерброд з яйцем",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "second_breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "budget",
+    "lunchbox"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 73,
+  "emoji": "🥪",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Wrzuć {i:eggs|jajka} do wrzącej wody i ugotuj na twardo, a potem ostudź pod zimną wodą.",
+      "textUk": "Опустіть {i:eggs|яйця} в окріп і зваріть круто, а потім охолодіть під холодною водою.",
+      "cuePl": "żółtko jest całkiem ścięte",
+      "cueUk": "жовток повністю зсівся"
+    },
+    {
+      "id": "s2",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Obierz jajka i rozgnieć widelcem w misce z {i:mayo|majonezem}, posiekanym {i:herbs|szczypiorkiem}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Очистіть яйця й розімніть виделкою в мисці з {i:mayo|майонезом}, посіченою {i:herbs|зеленою цибулею}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s3",
+      "action": "assemble",
+      "uses": [
+        {
+          "key": "bread"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Posmaruj kromki {i:bread|chleba} {i:butter|masłem}, nałóż pastę jajeczną i złóż kanapki.",
+      "textUk": "Змастіть скибки {i:bread|хліба} {i:butter|маслом}, викладіть яєчну пасту й складіть бутерброди."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_kanapka_z_jajkiem.webp"
+}

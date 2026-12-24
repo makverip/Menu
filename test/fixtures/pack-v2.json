@@ -1,0 +1,1551 @@
+{
+  "about": "Shared recipe v2 fixture: npm test (tests/recipe-v2.test.js) and the app (RecipeV2FixtureTest). \"source\" is what authors write, \"pack\" is what tools/content/pack-lib.mjs builds from it (regenerate with UPDATE_FIXTURES=1 npm test), \"cases\" are pack recipes with what each validator must do with them.",
+  "source": {
+    "recipes": [
+      {
+        "id": "fx_rosol",
+        "schema": 2,
+        "titlePl": "Rosół z kurczaka",
+        "titleUk": "Курячий бульйон",
+        "courseId": "soup",
+        "mealTimes": [
+          "lunch"
+        ],
+        "cuisineId": "polish",
+        "tags": [
+          "one_pot",
+          "make_ahead",
+          "kids"
+        ],
+        "timeMinutes": 150,
+        "activeMinutes": 20,
+        "difficulty": 1,
+        "baseServings": 6,
+        "popularity": 97,
+        "seasonMonths": [
+          11,
+          1,
+          12
+        ],
+        "emoji": "🍲",
+        "prepAhead": [
+          {
+            "textPl": "Rozmroź kurczaka w lodówce.",
+            "textUk": "Розморозьте курку в холодильнику.",
+            "minutesBefore": 720
+          }
+        ],
+        "ingredients": [
+          {
+            "ingredientId": "chicken",
+            "namePl": "Kurczak",
+            "nameUk": "Курка",
+            "quantity": 1,
+            "unitCode": "kg"
+          },
+          {
+            "ingredientId": "carrot",
+            "namePl": "Marchew",
+            "nameUk": "Морква",
+            "quantity": 3,
+            "unitCode": "pcs"
+          },
+          {
+            "ingredientId": "onion",
+            "namePl": "Cebula",
+            "nameUk": "Цибуля",
+            "quantity": 1,
+            "unitCode": "pcs",
+            "notePl": "opalona",
+            "noteUk": "обпалена"
+          },
+          {
+            "ingredientId": "salt",
+            "namePl": "Sól",
+            "nameUk": "Сіль",
+            "quantity": 10,
+            "unitCode": "g",
+            "scaling": "to_taste"
+          },
+          {
+            "ingredientId": "parsley",
+            "namePl": "Natka pietruszki",
+            "nameUk": "Петрушка",
+            "quantity": 1,
+            "unitCode": "pack",
+            "optional": true,
+            "section": "serve"
+          },
+          {
+            "ingredientId": "butter",
+            "key": "butter_fry",
+            "namePl": "Masło",
+            "nameUk": "Масло",
+            "quantity": 20,
+            "unitCode": "g"
+          },
+          {
+            "ingredientId": "butter",
+            "key": "butter_serve",
+            "namePl": "Masło",
+            "nameUk": "Масло",
+            "quantity": 10,
+            "unitCode": "g",
+            "section": "serve",
+            "scaling": "fixed"
+          }
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "prep",
+            "heat": "medium",
+            "tools": [
+              "cutting_board",
+              "pan"
+            ],
+            "textPl": "Obierz {i:carrot|marchew} i opal {i:onion|cebulę} na {i:butter_fry|maśle}.",
+            "textUk": "Почистьте {i:carrot|моркву} й обпаліть {i:onion|цибулю} на {i:butter_fry|маслі}.",
+            "uses": [
+              {
+                "key": "carrot"
+              },
+              {
+                "key": "onion"
+              },
+              {
+                "key": "butter_fry"
+              }
+            ]
+          },
+          {
+            "id": "s2",
+            "action": "boil",
+            "heat": "high",
+            "tools": [
+              "pot"
+            ],
+            "textPl": "Zalej {i:chicken|kurczaka} {q:3000 ml} zimnej wody i zagotuj.",
+            "textUk": "Залийте {i:chicken|курку} {q:3000 ml} холодної води й доведіть до кипіння.",
+            "uses": [
+              {
+                "key": "chicken"
+              }
+            ]
+          },
+          {
+            "id": "s3",
+            "action": "simmer",
+            "heat": "low",
+            "background": true,
+            "after": [
+              "s1",
+              "s2"
+            ],
+            "timer": {
+              "minSec": 5400,
+              "maxSec": 7200,
+              "labelPl": "Rosół",
+              "labelUk": "Бульйон"
+            },
+            "textPl": "Dodaj warzywa i gotuj na małym ogniu.",
+            "textUk": "Додайте овочі й варіть на малому вогні.",
+            "cuePl": "wywar ma ledwo mrugać",
+            "cueUk": "бульйон має ледь кипіти"
+          },
+          {
+            "id": "s4",
+            "action": "season",
+            "textPl": "Dopraw {i:salt|solą}.",
+            "textUk": "Приправте {i:salt|сіллю}.",
+            "uses": [
+              {
+                "key": "salt"
+              }
+            ]
+          },
+          {
+            "id": "s5",
+            "action": "serve",
+            "sectionPl": "Podanie",
+            "sectionUk": "Подача",
+            "textPl": "Podawaj z {i:butter_serve|masłem} i {i:parsley}.",
+            "textUk": "Подавайте з {i:butter_serve|маслом} і {i:parsley}.",
+            "uses": [
+              {
+                "key": "butter_serve"
+              },
+              {
+                "key": "parsley"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fx_drozdzowki",
+        "schema": 2,
+        "titlePl": "Drożdżówki",
+        "titleUk": "Здобні булочки",
+        "courseId": "baking",
+        "mealTimes": [
+          "breakfast",
+          "snack"
+        ],
+        "cuisineId": "polish",
+        "tags": [
+          "oven",
+          "kids"
+        ],
+        "timeMinutes": 120,
+        "activeMinutes": 30,
+        "difficulty": 2,
+        "baseServings": 4,
+        "yieldMode": "pieces",
+        "yieldCount": 12,
+        "ingredients": [
+          {
+            "ingredientId": "flour",
+            "namePl": "Mąka",
+            "nameUk": "Борошно",
+            "quantity": 500,
+            "unitCode": "g",
+            "section": "dough"
+          },
+          {
+            "ingredientId": "milk",
+            "namePl": "Mleko",
+            "nameUk": "Молоко",
+            "quantity": 250,
+            "unitCode": "ml",
+            "section": "dough"
+          },
+          {
+            "ingredientId": "sugar",
+            "namePl": "Cukier",
+            "nameUk": "Цукор",
+            "quantity": 60,
+            "unitCode": "g"
+          }
+        ],
+        "steps": [
+          {
+            "id": "mix",
+            "action": "knead",
+            "tools": [
+              "bowl"
+            ],
+            "sectionPl": "Ciasto",
+            "sectionUk": "Тісто",
+            "textPl": "Zagnieć {i:flour|mąkę} z {i:milk|mlekiem} i połową {i:sugar|cukru}.",
+            "textUk": "Замісіть {i:flour|борошно} з {i:milk|молоком} і половиною {i:sugar|цукру}.",
+            "uses": [
+              {
+                "key": "flour"
+              },
+              {
+                "key": "milk"
+              },
+              {
+                "key": "sugar",
+                "part": 0.5
+              }
+            ]
+          },
+          {
+            "id": "rise",
+            "action": "rest",
+            "background": true,
+            "after": [
+              "mix"
+            ],
+            "timer": {
+              "minSec": 3600
+            },
+            "textPl": "Odstaw ciasto w ciepłe miejsce.",
+            "textUk": "Залиште тісто в теплому місці.",
+            "cuePl": "ciasto podwoi objętość",
+            "cueUk": "тісто подвоїться"
+          },
+          {
+            "id": "bake",
+            "action": "bake",
+            "tools": [
+              "baking_tray",
+              "oven"
+            ],
+            "oven": {
+              "celsius": 180,
+              "mode": "fan"
+            },
+            "timer": {
+              "minSec": 900,
+              "maxSec": 1200
+            },
+            "textPl": "Uformuj bułeczki, posyp resztą {i:sugar|cukru} i piecz.",
+            "textUk": "Сформуйте булочки, посипте рештою {i:sugar|цукру} й випікайте.",
+            "uses": [
+              {
+                "key": "sugar",
+                "part": 0.5
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fx_mizeria",
+        "titlePl": "Mizeria",
+        "titleUk": "Мізерія",
+        "courseId": "salad",
+        "cuisineId": "polish",
+        "timeMinutes": 10,
+        "baseServings": 2,
+        "ingredients": [
+          {
+            "ingredientId": "cucumber",
+            "namePl": "Ogórek",
+            "nameUk": "Огірок",
+            "quantity": 2,
+            "unitCode": "pcs"
+          },
+          {
+            "ingredientId": "sour_cream",
+            "namePl": "Śmietana",
+            "nameUk": "Сметана",
+            "quantity": 100,
+            "unitCode": "g"
+          }
+        ],
+        "stepsPl": [
+          "Pokrój ogórki w plasterki i wymieszaj ze śmietaną."
+        ],
+        "stepsUk": [
+          "Наріжте огірки кружальцями й змішайте зі сметаною."
+        ]
+      }
+    ],
+    "photoOverrides": [],
+    "removedRecipeIds": []
+  },
+  "pack": {
+    "format": 1,
+    "version": 1764331200,
+    "generatedAt": "2025-11-28T12:00:00.000Z",
+    "recipes": [
+      {
+        "id": "fx_rosol",
+        "titlePl": "Rosół z kurczaka",
+        "titleUk": "Курячий бульйон",
+        "categoryId": "soup",
+        "cuisineId": "polish",
+        "timeMinutes": 150,
+        "baseServings": 6,
+        "emoji": "🍲",
+        "ingredients": [
+          {
+            "ingredientId": "chicken",
+            "namePl": "Kurczak",
+            "nameUk": "Курка",
+            "quantity": 1,
+            "unitCode": "kg"
+          },
+          {
+            "ingredientId": "carrot",
+            "namePl": "Marchew",
+            "nameUk": "Морква",
+            "quantity": 3,
+            "unitCode": "pcs"
+          },
+          {
+            "ingredientId": "onion",
+            "namePl": "Cebula",
+            "nameUk": "Цибуля",
+            "quantity": 1,
+            "unitCode": "pcs",
+            "notePl": "opalona",
+            "noteUk": "обпалена"
+          },
+          {
+            "ingredientId": "salt",
+            "namePl": "Sól",
+            "nameUk": "Сіль",
+            "quantity": 10,
+            "unitCode": "g",
+            "scaling": "to_taste"
+          },
+          {
+            "ingredientId": "parsley",
+            "namePl": "Natka pietruszki",
+            "nameUk": "Петрушка",
+            "quantity": 1,
+            "unitCode": "pack",
+            "section": "serve",
+            "optional": true
+          },
+          {
+            "ingredientId": "butter",
+            "namePl": "Masło",
+            "nameUk": "Масло",
+            "quantity": 20,
+            "unitCode": "g",
+            "key": "butter_fry"
+          },
+          {
+            "ingredientId": "butter",
+            "namePl": "Masło",
+            "nameUk": "Масло",
+            "quantity": 10,
+            "unitCode": "g",
+            "key": "butter_serve",
+            "section": "serve",
+            "scaling": "fixed"
+          }
+        ],
+        "stepsPl": [
+          "Obierz marchew (3 szt.) i opal cebulę (1 szt.) na maśle (20 g).",
+          "Zalej kurczaka (1 kg) 3 l zimnej wody i zagotuj.",
+          "Dodaj warzywa i gotuj na małym ogniu (90–120 min). Wywar ma ledwo mrugać.",
+          "Dopraw solą (do smaku).",
+          "Podawaj z masłem (10 g) i natka pietruszki (1 opak.)."
+        ],
+        "stepsUk": [
+          "Почистьте моркву (3 шт) й обпаліть цибулю (1 шт) на маслі (20 г).",
+          "Залийте курку (1 кг) 3 л холодної води й доведіть до кипіння.",
+          "Додайте овочі й варіть на малому вогні (90–120 хв). Бульйон має ледь кипіти.",
+          "Приправте сіллю (за смаком).",
+          "Подавайте з маслом (10 г) і петрушка (1 уп)."
+        ],
+        "photo": "",
+        "photoCredit": "",
+        "schema": 2,
+        "courseId": "soup",
+        "mealTimes": [
+          "lunch"
+        ],
+        "tags": [
+          "one_pot",
+          "make_ahead",
+          "kids"
+        ],
+        "difficulty": 1,
+        "activeMinutes": 20,
+        "prepAhead": [
+          {
+            "textPl": "Rozmroź kurczaka w lodówce.",
+            "textUk": "Розморозьте курку в холодильнику.",
+            "minutesBefore": 720
+          }
+        ],
+        "seasonMonths": [
+          1,
+          11,
+          12
+        ],
+        "popularity": 97,
+        "steps": [
+          {
+            "id": "s1",
+            "action": "prep",
+            "textPl": "Obierz {i:carrot|marchew} i opal {i:onion|cebulę} na {i:butter_fry|maśle}.",
+            "textUk": "Почистьте {i:carrot|моркву} й обпаліть {i:onion|цибулю} на {i:butter_fry|маслі}.",
+            "uses": [
+              {
+                "key": "carrot"
+              },
+              {
+                "key": "onion"
+              },
+              {
+                "key": "butter_fry"
+              }
+            ],
+            "heat": "medium",
+            "tools": [
+              "cutting_board",
+              "pan"
+            ]
+          },
+          {
+            "id": "s2",
+            "action": "boil",
+            "textPl": "Zalej {i:chicken|kurczaka} {q:3000 ml} zimnej wody i zagotuj.",
+            "textUk": "Залийте {i:chicken|курку} {q:3000 ml} холодної води й доведіть до кипіння.",
+            "uses": [
+              {
+                "key": "chicken"
+              }
+            ],
+            "heat": "high",
+            "tools": [
+              "pot"
+            ]
+          },
+          {
+            "id": "s3",
+            "action": "simmer",
+            "textPl": "Dodaj warzywa i gotuj na małym ogniu.",
+            "textUk": "Додайте овочі й варіть на малому вогні.",
+            "timer": {
+              "minSec": 5400,
+              "maxSec": 7200,
+              "labelPl": "Rosół",
+              "labelUk": "Бульйон"
+            },
+            "heat": "low",
+            "background": true,
+            "after": [
+              "s1",
+              "s2"
+            ],
+            "cuePl": "wywar ma ledwo mrugać",
+            "cueUk": "бульйон має ледь кипіти"
+          },
+          {
+            "id": "s4",
+            "action": "season",
+            "textPl": "Dopraw {i:salt|solą}.",
+            "textUk": "Приправте {i:salt|сіллю}.",
+            "uses": [
+              {
+                "key": "salt"
+              }
+            ]
+          },
+          {
+            "id": "s5",
+            "action": "serve",
+            "textPl": "Podawaj z {i:butter_serve|masłem} i {i:parsley}.",
+            "textUk": "Подавайте з {i:butter_serve|маслом} і {i:parsley}.",
+            "uses": [
+              {
+                "key": "butter_serve"
+              },
+              {
+                "key": "parsley"
+              }
+            ],
+            "sectionPl": "Podanie",
+            "sectionUk": "Подача"
+          }
+        ]
+      },
+      {
+        "id": "fx_drozdzowki",
+        "titlePl": "Drożdżówki",
+        "titleUk": "Здобні булочки",
+        "categoryId": "snack",
+        "cuisineId": "polish",
+        "timeMinutes": 120,
+        "baseServings": 4,
+        "emoji": "",
+        "ingredients": [
+          {
+            "ingredientId": "flour",
+            "namePl": "Mąka",
+            "nameUk": "Борошно",
+            "quantity": 500,
+            "unitCode": "g",
+            "section": "dough"
+          },
+          {
+            "ingredientId": "milk",
+            "namePl": "Mleko",
+            "nameUk": "Молоко",
+            "quantity": 250,
+            "unitCode": "ml",
+            "section": "dough"
+          },
+          {
+            "ingredientId": "sugar",
+            "namePl": "Cukier",
+            "nameUk": "Цукор",
+            "quantity": 60,
+            "unitCode": "g"
+          }
+        ],
+        "stepsPl": [
+          "Zagnieć mąkę (500 g) z mlekiem (250 ml) i połową cukru (30 g).",
+          "Odstaw ciasto w ciepłe miejsce (1 godz.). Ciasto podwoi objętość.",
+          "Uformuj bułeczki, posyp resztą cukru (30 g) i piecz (180°C, 15–20 min)."
+        ],
+        "stepsUk": [
+          "Замісіть борошно (500 г) з молоком (250 мл) і половиною цукру (30 г).",
+          "Залиште тісто в теплому місці (1 год). Тісто подвоїться.",
+          "Сформуйте булочки, посипте рештою цукру (30 г) й випікайте (180°C, 15–20 хв)."
+        ],
+        "photo": "",
+        "photoCredit": "",
+        "schema": 2,
+        "courseId": "baking",
+        "mealTimes": [
+          "breakfast",
+          "snack"
+        ],
+        "tags": [
+          "oven",
+          "kids"
+        ],
+        "difficulty": 2,
+        "activeMinutes": 30,
+        "yieldMode": "pieces",
+        "yieldCount": 12,
+        "steps": [
+          {
+            "id": "mix",
+            "action": "knead",
+            "textPl": "Zagnieć {i:flour|mąkę} z {i:milk|mlekiem} i połową {i:sugar|cukru}.",
+            "textUk": "Замісіть {i:flour|борошно} з {i:milk|молоком} і половиною {i:sugar|цукру}.",
+            "uses": [
+              {
+                "key": "flour"
+              },
+              {
+                "key": "milk"
+              },
+              {
+                "key": "sugar",
+                "part": 0.5
+              }
+            ],
+            "tools": [
+              "bowl"
+            ],
+            "sectionPl": "Ciasto",
+            "sectionUk": "Тісто"
+          },
+          {
+            "id": "rise",
+            "action": "rest",
+            "textPl": "Odstaw ciasto w ciepłe miejsce.",
+            "textUk": "Залиште тісто в теплому місці.",
+            "timer": {
+              "minSec": 3600
+            },
+            "background": true,
+            "after": [
+              "mix"
+            ],
+            "cuePl": "ciasto podwoi objętość",
+            "cueUk": "тісто подвоїться"
+          },
+          {
+            "id": "bake",
+            "action": "bake",
+            "textPl": "Uformuj bułeczki, posyp resztą {i:sugar|cukru} i piecz.",
+            "textUk": "Сформуйте булочки, посипте рештою {i:sugar|цукру} й випікайте.",
+            "uses": [
+              {
+                "key": "sugar",
+                "part": 0.5
+              }
+            ],
+            "timer": {
+              "minSec": 900,
+              "maxSec": 1200
+            },
+            "oven": {
+              "celsius": 180,
+              "mode": "fan"
+            },
+            "tools": [
+              "baking_tray",
+              "oven"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "fx_mizeria",
+        "titlePl": "Mizeria",
+        "titleUk": "Мізерія",
+        "categoryId": "snack",
+        "cuisineId": "polish",
+        "timeMinutes": 10,
+        "baseServings": 2,
+        "emoji": "",
+        "ingredients": [
+          {
+            "ingredientId": "cucumber",
+            "namePl": "Ogórek",
+            "nameUk": "Огірок",
+            "quantity": 2,
+            "unitCode": "pcs"
+          },
+          {
+            "ingredientId": "sour_cream",
+            "namePl": "Śmietana",
+            "nameUk": "Сметана",
+            "quantity": 100,
+            "unitCode": "g"
+          }
+        ],
+        "stepsPl": [
+          "Pokrój ogórki w plasterki i wymieszaj ze śmietaną."
+        ],
+        "stepsUk": [
+          "Наріжте огірки кружальцями й змішайте зі сметаною."
+        ],
+        "photo": "",
+        "photoCredit": "",
+        "courseId": "salad"
+      }
+    ],
+    "photoOverrides": [],
+    "removedRecipeIds": [],
+    "barcodes": [],
+    "photos": {}
+  },
+  "cases": [
+    {
+      "name": "valid v2 recipe",
+      "recipe": {
+        "id": "case_valid",
+        "titlePl": "Cebula smażona",
+        "titleUk": "Смажена цибуля",
+        "categoryId": "lunch",
+        "timeMinutes": 20,
+        "baseServings": 2,
+        "ingredients": [
+          {
+            "ingredientId": "onion",
+            "namePl": "Cebula",
+            "nameUk": "Цибуля",
+            "quantity": 2,
+            "unitCode": "pcs"
+          },
+          {
+            "ingredientId": "butter",
+            "namePl": "Masło",
+            "nameUk": "Масло",
+            "quantity": 20,
+            "unitCode": "g"
+          }
+        ],
+        "stepsPl": [
+          "Pokrój cebulę.",
+          "Smaż na maśle."
+        ],
+        "stepsUk": [
+          "Наріжте цибулю.",
+          "Смажте на маслі."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "chop",
+            "textPl": "Pokrój {i:onion|cebulę}.",
+            "textUk": "Наріжте {i:onion|цибулю}.",
+            "uses": [
+              {
+                "key": "onion"
+              }
+            ]
+          },
+          {
+            "id": "s2",
+            "action": "fry",
+            "heat": "medium",
+            "textPl": "Smaż na {i:butter|maśle}.",
+            "textUk": "Смажте на {i:butter|маслі}.",
+            "uses": [
+              {
+                "key": "butter"
+              }
+            ],
+            "timer": {
+              "minSec": 300,
+              "maxSec": 480
+            }
+          }
+        ]
+      },
+      "jsErrors": [],
+      "kotlin": {
+        "stepCount": 2
+      }
+    },
+    {
+      "name": "unknown vocabulary values are dropped, recipe and steps kept",
+      "recipe": {
+        "id": "case_unknown_vocab",
+        "titlePl": "Cebula smażona",
+        "titleUk": "Смажена цибуля",
+        "categoryId": "lunch",
+        "timeMinutes": 20,
+        "baseServings": 2,
+        "ingredients": [
+          {
+            "ingredientId": "onion",
+            "namePl": "Cebula",
+            "nameUk": "Цибуля",
+            "quantity": 2,
+            "unitCode": "pcs",
+            "section": "garnish",
+            "scaling": "log"
+          },
+          {
+            "ingredientId": "butter",
+            "namePl": "Masło",
+            "nameUk": "Масло",
+            "quantity": 20,
+            "unitCode": "g"
+          }
+        ],
+        "stepsPl": [
+          "Pokrój cebulę.",
+          "Smaż na maśle."
+        ],
+        "stepsUk": [
+          "Наріжте цибулю.",
+          "Смажте на маслі."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "levitate",
+            "textPl": "Pokrój {i:onion|cebulę}.",
+            "textUk": "Наріжте {i:onion|цибулю}.",
+            "uses": [
+              {
+                "key": "onion"
+              }
+            ],
+            "tools": [
+              "bowl",
+              "laser"
+            ]
+          },
+          {
+            "id": "s2",
+            "action": "fry",
+            "heat": "nuclear",
+            "textPl": "Smaż na {i:butter|maśle}.",
+            "textUk": "Смажте на {i:butter|маслі}.",
+            "uses": [
+              {
+                "key": "butter"
+              }
+            ],
+            "timer": {
+              "minSec": 300,
+              "maxSec": 480
+            },
+            "oven": {
+              "celsius": 180,
+              "mode": "plasma"
+            }
+          }
+        ],
+        "courseId": "brunch",
+        "tags": [
+          "kids",
+          "space_food"
+        ],
+        "mealTimes": [
+          "lunch",
+          "midnight"
+        ],
+        "yieldMode": "buckets"
+      },
+      "jsErrors": [],
+      "jsWarnings": [
+        "courseId",
+        "space_food",
+        "midnight",
+        "buckets",
+        "garnish",
+        "log",
+        "levitate",
+        "laser",
+        "nuclear",
+        "plasma"
+      ],
+      "kotlin": {
+        "stepCount": 2,
+        "courseId": "",
+        "tags": [
+          "kids"
+        ],
+        "mealTimes": [
+          "lunch"
+        ],
+        "yieldMode": "portions",
+        "ingredient0": {
+          "section": "",
+          "scaling": "linear"
+        },
+        "step0": {
+          "action": "",
+          "tools": [
+            "bowl"
+          ]
+        },
+        "step1": {
+          "heat": "",
+          "oven": {
+            "celsius": 180,
+            "mode": "top_bottom",
+            "preheat": true
+          }
+        }
+      }
+    },
+    {
+      "name": "token with an unknown key drops the structured steps, keeps the recipe",
+      "recipe": {
+        "id": "case_bad_key",
+        "titlePl": "Cebula smażona",
+        "titleUk": "Смажена цибуля",
+        "categoryId": "lunch",
+        "timeMinutes": 20,
+        "baseServings": 2,
+        "ingredients": [
+          {
+            "ingredientId": "onion",
+            "namePl": "Cebula",
+            "nameUk": "Цибуля",
+            "quantity": 2,
+            "unitCode": "pcs"
+          },
+          {
+            "ingredientId": "butter",
+            "namePl": "Masło",
+            "nameUk": "Масло",
+            "quantity": 20,
+            "unitCode": "g"
+          }
+        ],
+        "stepsPl": [
+          "Pokrój cebulę.",
+          "Smaż na maśle."
+        ],
+        "stepsUk": [
+          "Наріжте цибулю.",
+          "Смажте на маслі."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "chop",
+            "textPl": "Pokrój {i:garlic|czosnek}.",
+            "textUk": "Наріжте {i:garlic|часник}.",
+            "uses": [
+              {
+                "key": "onion"
+              }
+            ]
+          },
+          {
+            "id": "s2",
+            "action": "fry",
+            "heat": "medium",
+            "textPl": "Smaż na {i:butter|maśle}.",
+            "textUk": "Смажте на {i:butter|маслі}.",
+            "uses": [
+              {
+                "key": "butter"
+              }
+            ],
+            "timer": {
+              "minSec": 300,
+              "maxSec": 480
+            }
+          }
+        ]
+      },
+      "jsErrors": [
+        "garlic"
+      ],
+      "kotlin": {
+        "stepCount": 0
+      }
+    },
+    {
+      "name": "PL and UK tokens differ: structured steps dropped",
+      "recipe": {
+        "id": "case_token_mismatch",
+        "titlePl": "Cebula smażona",
+        "titleUk": "Смажена цибуля",
+        "categoryId": "lunch",
+        "timeMinutes": 20,
+        "baseServings": 2,
+        "ingredients": [
+          {
+            "ingredientId": "onion",
+            "namePl": "Cebula",
+            "nameUk": "Цибуля",
+            "quantity": 2,
+            "unitCode": "pcs"
+          },
+          {
+            "ingredientId": "butter",
+            "namePl": "Masło",
+            "nameUk": "Масло",
+            "quantity": 20,
+            "unitCode": "g"
+          }
+        ],
+        "stepsPl": [
+          "Pokrój cebulę.",
+          "Smaż na maśle."
+        ],
+        "stepsUk": [
+          "Наріжте цибулю.",
+          "Смажте на маслі."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "chop",
+            "textPl": "Pokrój {i:onion|cebulę}.",
+            "textUk": "Наріжте цибулю.",
+            "uses": [
+              {
+                "key": "onion"
+              }
+            ]
+          },
+          {
+            "id": "s2",
+            "action": "fry",
+            "heat": "medium",
+            "textPl": "Smaż na {i:butter|maśle}.",
+            "textUk": "Смажте на {i:butter|маслі}.",
+            "uses": [
+              {
+                "key": "butter"
+              }
+            ],
+            "timer": {
+              "minSec": 300,
+              "maxSec": 480
+            }
+          }
+        ]
+      },
+      "jsErrors": [
+        "same"
+      ],
+      "kotlin": {
+        "stepCount": 0
+      }
+    },
+    {
+      "name": "malformed token: structured steps dropped",
+      "recipe": {
+        "id": "case_malformed",
+        "titlePl": "Cebula smażona",
+        "titleUk": "Смажена цибуля",
+        "categoryId": "lunch",
+        "timeMinutes": 20,
+        "baseServings": 2,
+        "ingredients": [
+          {
+            "ingredientId": "onion",
+            "namePl": "Cebula",
+            "nameUk": "Цибуля",
+            "quantity": 2,
+            "unitCode": "pcs"
+          },
+          {
+            "ingredientId": "butter",
+            "namePl": "Masło",
+            "nameUk": "Масло",
+            "quantity": 20,
+            "unitCode": "g"
+          }
+        ],
+        "stepsPl": [
+          "Pokrój cebulę.",
+          "Smaż na maśle."
+        ],
+        "stepsUk": [
+          "Наріжте цибулю.",
+          "Смажте на маслі."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "chop",
+            "textPl": "Pokrój {i:onion|}.",
+            "textUk": "Наріжте {i:onion|}.",
+            "uses": [
+              {
+                "key": "onion"
+              }
+            ]
+          },
+          {
+            "id": "s2",
+            "action": "fry",
+            "heat": "medium",
+            "textPl": "Smaż na {i:butter|maśle}.",
+            "textUk": "Смажте на {i:butter|маслі}.",
+            "uses": [
+              {
+                "key": "butter"
+              }
+            ],
+            "timer": {
+              "minSec": 300,
+              "maxSec": 480
+            }
+          }
+        ]
+      },
+      "jsErrors": [
+        "malformed"
+      ],
+      "kotlin": {
+        "stepCount": 0
+      }
+    },
+    {
+      "name": "timer out of range is dropped, step kept",
+      "recipe": {
+        "id": "case_timer",
+        "titlePl": "Cebula smażona",
+        "titleUk": "Смажена цибуля",
+        "categoryId": "lunch",
+        "timeMinutes": 20,
+        "baseServings": 2,
+        "ingredients": [
+          {
+            "ingredientId": "onion",
+            "namePl": "Cebula",
+            "nameUk": "Цибуля",
+            "quantity": 2,
+            "unitCode": "pcs"
+          },
+          {
+            "ingredientId": "butter",
+            "namePl": "Masło",
+            "nameUk": "Масло",
+            "quantity": 20,
+            "unitCode": "g"
+          }
+        ],
+        "stepsPl": [
+          "Pokrój cebulę.",
+          "Smaż na maśle."
+        ],
+        "stepsUk": [
+          "Наріжте цибулю.",
+          "Смажте на маслі."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "chop",
+            "textPl": "Pokrój {i:onion|cebulę}.",
+            "textUk": "Наріжте {i:onion|цибулю}.",
+            "uses": [
+              {
+                "key": "onion"
+              }
+            ]
+          },
+          {
+            "id": "s2",
+            "action": "fry",
+            "heat": "medium",
+            "textPl": "Smaż na {i:butter|maśle}.",
+            "textUk": "Смажте на {i:butter|маслі}.",
+            "uses": [
+              {
+                "key": "butter"
+              }
+            ],
+            "timer": {
+              "minSec": 2
+            }
+          }
+        ]
+      },
+      "jsErrors": [
+        "minSec"
+      ],
+      "kotlin": {
+        "stepCount": 2,
+        "step1": {
+          "timer": null
+        }
+      }
+    },
+    {
+      "name": "timer max below min is dropped",
+      "recipe": {
+        "id": "case_timer_order",
+        "titlePl": "Cebula smażona",
+        "titleUk": "Смажена цибуля",
+        "categoryId": "lunch",
+        "timeMinutes": 20,
+        "baseServings": 2,
+        "ingredients": [
+          {
+            "ingredientId": "onion",
+            "namePl": "Cebula",
+            "nameUk": "Цибуля",
+            "quantity": 2,
+            "unitCode": "pcs"
+          },
+          {
+            "ingredientId": "butter",
+            "namePl": "Masło",
+            "nameUk": "Масло",
+            "quantity": 20,
+            "unitCode": "g"
+          }
+        ],
+        "stepsPl": [
+          "Pokrój cebulę.",
+          "Smaż na maśle."
+        ],
+        "stepsUk": [
+          "Наріжте цибулю.",
+          "Смажте на маслі."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "chop",
+            "textPl": "Pokrój {i:onion|cebulę}.",
+            "textUk": "Наріжте {i:onion|цибулю}.",
+            "uses": [
+              {
+                "key": "onion"
+              }
+            ]
+          },
+          {
+            "id": "s2",
+            "action": "fry",
+            "heat": "medium",
+            "textPl": "Smaż na {i:butter|maśle}.",
+            "textUk": "Смажте на {i:butter|маслі}.",
+            "uses": [
+              {
+                "key": "butter"
+              }
+            ],
+            "timer": {
+              "minSec": 600,
+              "maxSec": 300
+            }
+          }
+        ]
+      },
+      "jsErrors": [
+        "maxSec"
+      ],
+      "kotlin": {
+        "stepCount": 2,
+        "step1": {
+          "timer": null
+        }
+      }
+    },
+    {
+      "name": "oven outside 50-300 °C is dropped",
+      "recipe": {
+        "id": "case_oven",
+        "titlePl": "Cebula smażona",
+        "titleUk": "Смажена цибуля",
+        "categoryId": "lunch",
+        "timeMinutes": 20,
+        "baseServings": 2,
+        "ingredients": [
+          {
+            "ingredientId": "onion",
+            "namePl": "Cebula",
+            "nameUk": "Цибуля",
+            "quantity": 2,
+            "unitCode": "pcs"
+          },
+          {
+            "ingredientId": "butter",
+            "namePl": "Masło",
+            "nameUk": "Масло",
+            "quantity": 20,
+            "unitCode": "g"
+          }
+        ],
+        "stepsPl": [
+          "Pokrój cebulę.",
+          "Smaż na maśle."
+        ],
+        "stepsUk": [
+          "Наріжте цибулю.",
+          "Смажте на маслі."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "chop",
+            "textPl": "Pokrój {i:onion|cebulę}.",
+            "textUk": "Наріжте {i:onion|цибулю}.",
+            "uses": [
+              {
+                "key": "onion"
+              }
+            ]
+          },
+          {
+            "id": "s2",
+            "action": "fry",
+            "heat": "medium",
+            "textPl": "Smaż na {i:butter|maśle}.",
+            "textUk": "Смажте на {i:butter|маслі}.",
+            "uses": [
+              {
+                "key": "butter"
+              }
+            ],
+            "timer": {
+              "minSec": 300,
+              "maxSec": 480
+            },
+            "oven": {
+              "celsius": 400
+            }
+          }
+        ]
+      },
+      "jsErrors": [
+        "celsius"
+      ],
+      "kotlin": {
+        "stepCount": 2,
+        "step1": {
+          "oven": null
+        }
+      }
+    },
+    {
+      "name": "after may only name earlier steps",
+      "recipe": {
+        "id": "case_after",
+        "titlePl": "Cebula smażona",
+        "titleUk": "Смажена цибуля",
+        "categoryId": "lunch",
+        "timeMinutes": 20,
+        "baseServings": 2,
+        "ingredients": [
+          {
+            "ingredientId": "onion",
+            "namePl": "Cebula",
+            "nameUk": "Цибуля",
+            "quantity": 2,
+            "unitCode": "pcs"
+          },
+          {
+            "ingredientId": "butter",
+            "namePl": "Masło",
+            "nameUk": "Масло",
+            "quantity": 20,
+            "unitCode": "g"
+          }
+        ],
+        "stepsPl": [
+          "Pokrój cebulę.",
+          "Smaż na maśle."
+        ],
+        "stepsUk": [
+          "Наріжте цибулю.",
+          "Смажте на маслі."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "chop",
+            "textPl": "Pokrój {i:onion|cebulę}.",
+            "textUk": "Наріжте {i:onion|цибулю}.",
+            "uses": [
+              {
+                "key": "onion"
+              }
+            ],
+            "after": [
+              "s2"
+            ]
+          },
+          {
+            "id": "s2",
+            "action": "fry",
+            "heat": "medium",
+            "textPl": "Smaż na {i:butter|maśle}.",
+            "textUk": "Смажте на {i:butter|маслі}.",
+            "uses": [
+              {
+                "key": "butter"
+              }
+            ],
+            "timer": {
+              "minSec": 300,
+              "maxSec": 480
+            },
+            "after": [
+              "s1",
+              "nope"
+            ]
+          }
+        ]
+      },
+      "jsErrors": [
+        "s2",
+        "nope"
+      ],
+      "kotlin": {
+        "stepCount": 2,
+        "step0": {
+          "after": []
+        },
+        "step1": {
+          "after": [
+            "s1"
+          ]
+        }
+      }
+    },
+    {
+      "name": "unused ingredient and parts not adding up are only warnings",
+      "recipe": {
+        "id": "case_parts",
+        "titlePl": "Cebula smażona",
+        "titleUk": "Смажена цибуля",
+        "categoryId": "lunch",
+        "timeMinutes": 20,
+        "baseServings": 2,
+        "ingredients": [
+          {
+            "ingredientId": "onion",
+            "namePl": "Cebula",
+            "nameUk": "Цибуля",
+            "quantity": 2,
+            "unitCode": "pcs"
+          },
+          {
+            "ingredientId": "butter",
+            "namePl": "Masło",
+            "nameUk": "Масло",
+            "quantity": 20,
+            "unitCode": "g"
+          }
+        ],
+        "stepsPl": [
+          "Pokrój cebulę.",
+          "Smaż na maśle."
+        ],
+        "stepsUk": [
+          "Наріжте цибулю.",
+          "Смажте на маслі."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "chop",
+            "textPl": "Pokrój {i:onion|cebulę}.",
+            "textUk": "Наріжте {i:onion|цибулю}.",
+            "uses": [
+              {
+                "key": "onion"
+              }
+            ]
+          },
+          {
+            "id": "s2",
+            "action": "fry",
+            "heat": "medium",
+            "textPl": "Smaż na {i:butter|maśle}.",
+            "textUk": "Смажте на {i:butter|маслі}.",
+            "uses": [
+              {
+                "key": "butter",
+                "part": 0.5
+              }
+            ],
+            "timer": {
+              "minSec": 300,
+              "maxSec": 480
+            }
+          }
+        ]
+      },
+      "jsErrors": [],
+      "jsWarnings": [
+        "add up"
+      ],
+      "kotlin": {
+        "stepCount": 2
+      }
+    },
+    {
+      "name": "duration in text without a timer is a warning",
+      "recipe": {
+        "id": "case_duration",
+        "titlePl": "Cebula smażona",
+        "titleUk": "Смажена цибуля",
+        "categoryId": "lunch",
+        "timeMinutes": 20,
+        "baseServings": 2,
+        "ingredients": [
+          {
+            "ingredientId": "onion",
+            "namePl": "Cebula",
+            "nameUk": "Цибуля",
+            "quantity": 2,
+            "unitCode": "pcs"
+          },
+          {
+            "ingredientId": "butter",
+            "namePl": "Masło",
+            "nameUk": "Масло",
+            "quantity": 20,
+            "unitCode": "g"
+          }
+        ],
+        "stepsPl": [
+          "Pokrój cebulę.",
+          "Smaż na maśle."
+        ],
+        "stepsUk": [
+          "Наріжте цибулю.",
+          "Смажте на маслі."
+        ],
+        "steps": [
+          {
+            "id": "s1",
+            "action": "chop",
+            "textPl": "Pokrój {i:onion|cebulę}.",
+            "textUk": "Наріжте {i:onion|цибулю}.",
+            "uses": [
+              {
+                "key": "onion"
+              }
+            ]
+          },
+          {
+            "id": "s2",
+            "action": "fry",
+            "heat": "medium",
+            "textPl": "Smaż na {i:butter|maśle} 5 minut.",
+            "textUk": "Смажте на {i:butter|маслі} 5 хвилин.",
+            "uses": [
+              {
+                "key": "butter"
+              }
+            ]
+          }
+        ]
+      },
+      "jsErrors": [],
+      "jsWarnings": [
+        "duration"
+      ],
+      "kotlin": {
+        "stepCount": 2
+      }
+    }
+  ]
+}

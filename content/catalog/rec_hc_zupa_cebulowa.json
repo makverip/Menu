@@ -1,0 +1,215 @@
+{
+  "id": "rec_hc_zupa_cebulowa",
+  "schema": 2,
+  "titlePl": "Zupa cebulowa",
+  "titleUk": "Цибулевий суп",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "few_ingredients",
+    "budget",
+    "french"
+  ],
+  "timeMinutes": 75,
+  "activeMinutes": 30,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 73,
+  "emoji": "🧅",
+  "imageUrl": "asset:///recipes/rec_hc_zupa_cebulowa.webp",
+  "ingredients": [
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 6,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chicken_stock",
+      "namePl": "Bulion",
+      "nameUk": "Бульйон",
+      "quantity": 1200,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "thyme_dried",
+      "namePl": "Tymianek",
+      "nameUk": "Чебрець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb lub bagietka",
+      "nameUk": "Хліб або багет",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Твердий сир",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę} i pokrój ją w cienkie piórka.",
+      "textUk": "Очистьте {i:onion|цибулю} й наріжте тонким пір'ячком."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2100,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Na {i:butter|maśle} z {i:oil|olejem} duś cebulę z {i:sugar|cukrem} i szczyptą {i:salt|soli}, często mieszając, aż mocno zbrązowieje.",
+      "textUk": "На {i:butter|маслі} з {i:oil|олією} тушкуйте цибулю з {i:sugar|цукром} і дрібкою {i:salt|солі}, часто помішуючи, доки добре не підрум'яниться.",
+      "cuePl": "cebula jest brązowa i słodka, nie przypalona",
+      "cueUk": "цибуля коричнева й солодка, не пригоріла"
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "chicken_stock"
+        },
+        {
+          "key": "thyme_dried"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Wsyp {i:flour|mąkę}, mieszaj minutę, wlej {i:chicken_stock|bulion}, dodaj {i:thyme_dried|tymianek} i gotuj, a na koniec dopraw {i:black_pepper|pieprzem}.",
+      "textUk": "Всипте {i:flour|борошно}, мішайте хвилину, влийте {i:chicken_stock|бульйон}, додайте {i:thyme_dried|чебрець} і варіть, а наприкінці приправте {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s4",
+      "action": "toast",
+      "oven": {
+        "celsius": 220,
+        "mode": "grill",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        },
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Grzanki",
+        "labelUk": "Грінки"
+      },
+      "textPl": "Posyp kromki {i:bread|chleba} startym {i:hard_cheese|serem} i zapiecz, aż ser się rozpuści i zrumieni. Podawaj na zupie.",
+      "textUk": "Посипте скибки {i:bread|хліба} тертим {i:hard_cheese|сиром} й запечіть, доки сир не розтане й не підрум'яниться. Подавайте в супі."
+    }
+  ]
+}

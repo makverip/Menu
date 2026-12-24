@@ -1,0 +1,148 @@
+{
+  "id": "rec_md_greek_salad",
+  "schema": 2,
+  "titlePl": "Klasyczna sałatka grecka Horiatiki z fetą i oliwkami",
+  "titleUk": "Класичний грецький салат Хоріатікі з фетою та оливками",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "quick",
+    "no_cook",
+    "greek"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_md_greek_salad.webp",
+  "ingredients": [
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórki",
+      "nameUk": "Огірки",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець солодкий",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "feta_cheese",
+      "namePl": "Ser feta / sałatkowy",
+      "nameUk": "Сир фета",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "olives",
+      "namePl": "Oliwki",
+      "nameUk": "Оливки",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 25,
+      "unitCode": "ml",
+      "section": "dressing"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "section": "dressing"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój pomidory, ogórki i paprykę w większą kostkę, a cebulę w bardzo cienkie półplasterki.",
+      "textUk": "Наріжте помідори, огірки й солодкий перець крупними шматочками, а цибулю — тонкими півкільцями."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "olives"
+        }
+      ],
+      "textPl": "Przełóż do miski {i:tomatoes|pomidory}, {i:cucumber|ogórki}, {i:bell_pepper|paprykę} i {i:onion|cebulę}, dorzuć całe {i:olives|oliwki}.",
+      "textUk": "Складіть у салатник {i:tomatoes|помідори}, {i:cucumber|огірки}, {i:bell_pepper|перець} і {i:onion|цибулю}, додайте цілі {i:olives|оливки}."
+    },
+    {
+      "id": "s3",
+      "action": "pour",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Skrop sałatkę {i:oil|oliwą} wymieszaną z sokiem z {i:lemon|cytryny}.",
+      "textUk": "Полийте салат {i:oil|олією}, змішаною з соком {i:lemon|лимона}."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "feta_cheese"
+        }
+      ],
+      "textPl": "Na wierzchu ułóż gruby plaster lub większe kostki {i:feta_cheese|sera feta} i oprósz czarnym pieprzem.",
+      "textUk": "Зверху викладіть велику скибку або великі кубики {i:feta_cheese|сиру фета} та приправте чорним перцем."
+    }
+  ]
+}

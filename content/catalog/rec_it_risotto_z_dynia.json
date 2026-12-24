@@ -1,0 +1,219 @@
+{
+  "id": "rec_it_risotto_z_dynia",
+  "schema": 2,
+  "titlePl": "Risotto z dynią",
+  "titleUk": "Різотто з гарбузом",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "one_pot",
+    "no_oven"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 45,
+  "difficulty": 2,
+  "baseServings": 4,
+  "seasonMonths": [
+    9,
+    10,
+    11
+  ],
+  "popularity": 52,
+  "emoji": "🎃",
+  "imageUrl": "asset:///recipes/rec_it_risotto_z_dynia.webp",
+  "ingredients": [
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż do risotto (arborio)",
+      "nameUk": "Рис для різотто (арборіо)",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pumpkin",
+      "namePl": "Dynia",
+      "nameUk": "Гарбуз",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "chicken_stock",
+      "namePl": "Bulion gorący",
+      "nameUk": "Гарячий бульйон",
+      "quantity": 1200,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "parmesan",
+      "namePl": "Parmezan",
+      "nameUk": "Пармезан",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa",
+      "nameUk": "Олія",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "thyme_dried",
+      "namePl": "Tymianek",
+      "nameUk": "Тим'ян",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pumpkin"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Obierz {i:pumpkin|dynię} i pokrój w małą kostkę, posiekaj {i:onion|cebulę} i {i:garlic|czosnek}.",
+      "textUk": "Очистьте {i:pumpkin|гарбуз} і наріжте дрібними кубиками, посічіть {i:onion|цибулю} та {i:garlic|часник}."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "butter",
+          "part": 0.5
+        },
+        {
+          "key": "thyme_dried"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "labelPl": "Dynia",
+        "labelUk": "Гарбуз"
+      },
+      "textPl": "Na {i:oil|oliwie} i części {i:butter|masła} zeszklij cebulę z czosnkiem, dodaj dynię i {i:thyme_dried|tymianek}.",
+      "textUk": "На {i:oil|олії} та частині {i:butter|масла} спасеруйте цибулю з часником, додайте гарбуз і {i:thyme_dried|тим'ян}."
+    },
+    {
+      "id": "s3",
+      "action": "stew",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "rice"
+        },
+        {
+          "key": "chicken_stock"
+        }
+      ],
+      "timer": {
+        "minSec": 1080,
+        "maxSec": 1200,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "textPl": "Wsyp {i:rice|ryż}, przesmaż minutę i dolewaj {i:chicken_stock|bulion} po chochli, mieszając, aż ryż wchłonie płyn i będzie miękki, z lekko twardym środkiem.",
+      "textUk": "Всипте {i:rice|рис}, обсмажте хвилину й доливайте {i:chicken_stock|бульйон} по ополонику, помішуючи, доки рис не вбере рідину й не стане м'яким, з ледь пружною серединкою.",
+      "cuePl": "risotto jest kremowe i płynie po łyżce",
+      "cueUk": "різотто кремове й ледь тече з ложки"
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.5
+        },
+        {
+          "key": "parmesan"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Zdejmij z ognia, dodaj resztę {i:butter|masła} i starty {i:parmesan|parmezan}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Зніміть з вогню, додайте решту {i:butter|масла} й тертий {i:parmesan|пармезан}, приправте {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "textPl": "Odstaw pod przykryciem i od razu podawaj.",
+      "textUk": "Залиште під кришкою й одразу подавайте."
+    }
+  ]
+}

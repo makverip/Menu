@@ -1,0 +1,167 @@
+{
+  "id": "rec_hc_banana_bread",
+  "schema": 2,
+  "titlePl": "Chlebek bananowy",
+  "titleUk": "Банановий хліб",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack",
+    "breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "leftovers",
+    "kids",
+    "american"
+  ],
+  "timeMinutes": 95,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 8,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 68,
+  "emoji": "🍌",
+  "imageUrl": "asset:///recipes/rec_hc_banana_bread.webp",
+  "ingredients": [
+    {
+      "ingredientId": "banana",
+      "namePl": "Banany bardzo dojrzałe",
+      "nameUk": "Дуже стиглі банани",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło roztopione",
+      "nameUk": "Розтоплене вершкове масло",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "baking_soda",
+      "namePl": "Soda oczyszczona",
+      "nameUk": "Харчова сода",
+      "quantity": 5,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "banana"
+        }
+      ],
+      "textPl": "Obierz {i:banana|banany} i dokładnie rozgnieć je widelcem w misce na gładką masę.",
+      "textUk": "Очистіть {i:banana|банани} й ретельно розімніть їх виделкою в мисці до однорідної маси."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "baking_soda"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "textPl": "Dodaj do bananów roztopione {i:butter|masło}, {i:sugar|cukier} i {i:eggs|jajka}, wymieszaj. Wsyp {i:flour|mąkę} z {i:baking_soda|sodą} i {i:cinnamon|cynamonem}, krótko połącz.",
+      "textUk": "Додайте до бананів розтоплене {i:butter|масло}, {i:sugar|цукор} і {i:eggs|яйця}, перемішайте. Всипте {i:flour|борошно} з {i:baking_soda|содою} та {i:cinnamon|корицею}, коротко з'єднайте."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 3000,
+        "maxSec": 3600,
+        "labelPl": "Chlebek bananowy",
+        "labelUk": "Банановий хліб"
+      },
+      "textPl": "Przelej ciasto do keksówki wyłożonej papierem do pieczenia i piecz w nagrzanym piekarniku.",
+      "textUk": "Перелийте тісто у прямокутну форму, вистелену пергаментом, і випікайте в розігрітій духовці.",
+      "cuePl": "wykałaczka wbita w środek jest sucha",
+      "cueUk": "зубочистка, встромлена в середину, суха"
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2400,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wystudź chlebek przed wyjęciem z formy i pokrojeniem.",
+      "textUk": "Залиште хліб охолонути перед тим, як виймати з форми й нарізати."
+    }
+  ]
+}

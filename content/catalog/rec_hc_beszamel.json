@@ -1,0 +1,150 @@
+{
+  "id": "rec_hc_beszamel",
+  "schema": 2,
+  "titlePl": "Sos beszamelowy",
+  "titleUk": "Соус бешамель",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "french",
+    "one_pot"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 73,
+  "emoji": "🥛",
+  "imageUrl": "asset:///recipes/rec_hc_beszamel.webp",
+  "ingredients": [
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 40,
+      "unitCode": "g",
+      "notePl": "około 2,5 łyżki",
+      "noteUk": "близько 2,5 ст. ложки"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 500,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "nutmeg",
+      "namePl": "Gałka muszkatołowa mielona",
+      "nameUk": "Мелений мускатний горіх",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "szczypta",
+      "noteUk": "дрібка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "saute",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Zasmażka",
+        "labelUk": "Заправка"
+      },
+      "textPl": "Roztop {i:butter|masło} w rondlu na małym ogniu, wsyp {i:flour|mąkę} i mieszaj ciągle trzepaczką, nie dopuszczając do zrumienienia.",
+      "textUk": "Розтопіть {i:butter|масло} в малій каструлі на малому вогні, всипте {i:flour|борошно} й постійно помішуйте вінчиком, не даючи борошняній заправці підрум'янитися.",
+      "cuePl": "zasmażka jest jasna, gładka i lekko się pieni",
+      "cueUk": "борошняна заправка світла, гладка й злегка піниться"
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Gęstnienie",
+        "labelUk": "Загустіння"
+      },
+      "textPl": "Wlewaj stopniowo {i:milk|mleko}, cały czas energicznie mieszając trzepaczką, żeby nie powstały grudki, a potem gotuj na małym ogniu do zgęstnienia.",
+      "textUk": "Поступово вливайте {i:milk|молоко}, весь час енергійно розмішуючи вінчиком, щоб не утворилися грудочки, а потім варіть на малому вогні до загустіння.",
+      "cuePl": "sos jest gładki, aksamitny i oblepia łyżkę",
+      "cueUk": "соус гладкий, оксамитовий і помітно загуснув"
+    },
+    {
+      "id": "s3",
+      "action": "season",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "nutmeg"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Zdejmij rondel z ognia i dopraw gorący beszamel {i:nutmeg|gałką muszkatołową}, {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
+      "textUk": "Зніміть каструлю з вогню та приправте гарячий бешамель {i:nutmeg|мускатним горіхом}, {i:salt|сіллю} й {i:black_pepper|перцем}."
+    }
+  ]
+}

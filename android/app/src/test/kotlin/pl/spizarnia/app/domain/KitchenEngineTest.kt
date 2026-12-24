@@ -2,10 +2,12 @@ package pl.spizarnia.app.domain
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotNull
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import pl.spizarnia.app.data.LiveCatalogSync
 import pl.spizarnia.app.data.SeedCatalog
+import pl.spizarnia.app.data.TestBuiltinCatalog
 import pl.spizarnia.app.model.*
 
 class KitchenEngineTest {
@@ -26,7 +28,7 @@ class KitchenEngineTest {
 
   @Test
   fun `evaluateRecipe computes readiness, kg-to-g conversion, and store promo savings`() {
-    val recipe = SeedCatalog.defaultRecipes.first { it.id == "rec_buckwheat_chicken" }
+    val recipe = TestBuiltinCatalog.recipes.first { it.id == "rec_buckwheat_chicken" }
     // Pantry has buckwheat (0.5 kg = 500 g), onion, carrot, oil, salt — missing ONLY chicken_fillet (450 g)
     val pantry = listOf(
       PantryItem("1", "buckwheat", "Kasza gryczana", "Гречка", 0.5, "kg", AisleCategory.GRAINS_BAKERY.id),
@@ -47,7 +49,7 @@ class KitchenEngineTest {
 
   @Test
   fun `cook transaction deducts pantry, binds store promo pack, and restocks real pack weight`() {
-    val recipe = SeedCatalog.defaultRecipes.first { it.id == "rec_french_toast" }
+    val recipe = TestBuiltinCatalog.recipes.first { it.id == "rec_french_toast" }
     // Recipe needs: bread (4 kromki = 0.25 loaf), eggs (2 pcs), milk (60 ml), butter (15 g)
     // Pantry has a quarter loaf (-> will hit 0!), eggs (6 pcs -> 4 remain), milk (500 ml -> 440 remain), NO butter!
     val initialPantry = listOf(
@@ -90,6 +92,43 @@ class KitchenEngineTest {
     assertEquals(200.0, butterInPantry?.quantity ?: 0.0, 0.01)
   }
 
+  private val milkToBuy = ShoppingItem(
+    "s1", "milk", "Mleko", "Молоко", 200.0, "ml", AisleCategory.DAIRY_EGGS.id, buyPackQty = 1.0, buyPackUnitCode = "l"
+  )
+
+  @Test
+  fun `a product swiped to the pantry arrives as the pack it is sold in, and undo takes it away`() {
+    val moved = KitchenEngine.moveItemToPantry(emptyList(), milkToBuy)
+    assertEquals(1, moved.nextPantry.size)
+    assertEquals("milk", moved.after.ingredientId)
+    assertEquals(1.0, moved.after.quantity, 0.001)
+    assertEquals("l", moved.after.unitCode)
+    assertNull(moved.before)
+    assertTrue(KitchenEngine.undoMoveToPantry(moved.nextPantry, moved).isEmpty())
+  }
+
+  @Test
+  fun `undo gives the pantry row back as it was, with its own lying-time clock`() {
+    val old = PantryItem("p1", "milk", "Mleko", "Молоко", 300.0, "ml", AisleCategory.DAIRY_EGGS.id, stockedAt = 1_000L)
+    val eggs = PantryItem("p2", "eggs", "Jajka", "Яйця", 6.0, "pcs", AisleCategory.DAIRY_EGGS.id)
+    val moved = KitchenEngine.moveItemToPantry(listOf(old, eggs), milkToBuy)
+    assertEquals(1300.0, moved.nextPantry.first { it.id == "p1" }.quantity, 0.001)
+    val back = KitchenEngine.undoMoveToPantry(moved.nextPantry, moved, now = 5_000L)
+    assertEquals(listOf(old.copy(updatedAt = 5_000L), eggs), back)
+  }
+
+  @Test
+  fun `undo after some of it was used only takes back what had been added`() {
+    val old = PantryItem("p1", "milk", "Mleko", "Молоко", 300.0, "ml", AisleCategory.DAIRY_EGGS.id)
+    val moved = KitchenEngine.moveItemToPantry(listOf(old), milkToBuy)
+    fun leftAfterUsing(used: Double): Double? {
+      val pantry = moved.nextPantry.map { it.copy(quantity = it.quantity - used) }
+      return KitchenEngine.undoMoveToPantry(pantry, moved).firstOrNull()?.quantity
+    }
+    assertEquals(200.0, leftAfterUsing(100.0) ?: 0.0, 0.001)
+    assertNull("more was used than there had been", leftAfterUsing(500.0))
+  }
+
   @Test
   fun `compareStoresForShoppingList ranks Polish stores by total promo savings`() {
     val shopping = listOf(
@@ -125,7 +164,7 @@ class KitchenEngineTest {
     assertEquals(11.98, est.estimatedTotalPln, 0.02)
     assertEquals(6.00, est.estimatedSavingsPln, 0.02)
 
-    val mushroomRecipeCount = KitchenEngine.countRecipesUsingIngredient("mushrooms", SeedCatalog.defaultRecipes)
+    val mushroomRecipeCount = KitchenEngine.countRecipesUsingIngredient("mushrooms", TestBuiltinCatalog.recipes)
     assertTrue(mushroomRecipeCount >= 2)
   }
 
@@ -311,6 +350,25 @@ class KitchenEngineTest {
   }
 
   @Test
+  fun `one slice takes a sixteenth of a loaf, never the whole loaf`() {
+    val recipe = recipeNeeding(SeedCatalog.ri("bread", 1.0, UnitCode.SLICE))
+    val loaf = PantryItem("p1", "bread", "Chleb", "Хліб", 1.0, "pcs", AisleCategory.GRAINS_BAKERY.id)
+    val left = KitchenEngine.executeCookTransaction(
+      recipe, recipe.baseServings, listOf(loaf), emptyList(), emptyList(), SeedCatalog.ingredients
+    ).nextPantry.single()
+    assertEquals(0.94, left.quantity, 1e-9)
+  }
+
+  @Test
+  fun `rye bread kept in grams is taken by the slice too`() {
+    val recipe = recipeNeeding(SeedCatalog.ri("rye_bread", 4.0, UnitCode.SLICE))
+    val rye = PantryItem("p1", "rye_bread", "Chleb żytni", "Хліб житній", 500.0, "g", AisleCategory.GRAINS_BAKERY.id)
+    val detail = KitchenEngine.evaluateRecipe(recipe, listOf(rye), emptyList(), 2).details.first()
+    assertEquals(IngredientStatus.ENOUGH, detail.status)
+    assertEquals(375.0, detail.willRemainQty, 0.001)
+  }
+
+  @Test
   fun `an unbridgeable unit pair is still waved through as approximately enough`() {
     val recipe = recipeNeeding(SeedCatalog.ri("milk", 200.0, UnitCode.MILLILITER))
     val eval = KitchenEngine.evaluateRecipe(
@@ -369,5 +427,60 @@ class KitchenEngineTest {
     val crust = loaf.copy(quantity = 0.2)
     assertTrue(!KitchenEngine.isLowStock(loaf, SeedCatalog.ingredients))
     assertTrue(KitchenEngine.isLowStock(crust, SeedCatalog.ingredients))
+  }
+
+  private fun stockItem(qty: Double, unit: UnitCode = UnitCode.MILLILITER, stocked: Long = 1_000L) = PantryItem(
+    id = "p1",
+    ingredientId = "milk",
+    namePl = "Mleko",
+    nameUk = "Молоко",
+    quantity = qty,
+    unitCode = unit.id,
+    aisleId = AisleCategory.DAIRY_EGGS.id,
+    updatedAt = 1_000L,
+    stockedAt = stocked,
+    remindAfter = 9_000L,
+    snoozeCount = 2
+  )
+
+  @Test
+  fun `buying more of a pantry product restarts its lying-time clock`() {
+    val merged = KitchenEngine.mergeIntoPantry(
+      listOf(stockItem(500.0)),
+      stockItem(1000.0).copy(id = "p2", stockedAt = 0L)
+    ).single()
+    assertEquals(1500.0, merged.quantity, 1e-9)
+    assertTrue(merged.stockedAt > 1_000L)
+    assertEquals(0L, merged.remindAfter)
+    assertEquals(0, merged.snoozeCount)
+  }
+
+  @Test
+  fun `a brand new pantry product gets a stock time`() {
+    val added = KitchenEngine.mergeIntoPantry(emptyList(), stockItem(500.0).copy(stockedAt = 0L)).single()
+    assertTrue(added.stockedAt > 0L)
+  }
+
+  @Test
+  fun `using up part of a product keeps its clock and answers`() {
+    val used = KitchenEngine.withQuantity(stockItem(1000.0), 400.0, UnitCode.MILLILITER, now = 5_000L)
+    assertEquals(1_000L, used.stockedAt)
+    assertEquals(9_000L, used.remindAfter)
+    assertEquals(2, used.snoozeCount)
+    assertEquals(5_000L, used.updatedAt)
+  }
+
+  @Test
+  fun `raising the amount counts as restocking`() {
+    val more = KitchenEngine.withQuantity(stockItem(400.0), 1000.0, UnitCode.MILLILITER, now = 5_000L)
+    assertEquals(5_000L, more.stockedAt)
+    assertEquals(0L, more.remindAfter)
+    assertEquals(0, more.snoozeCount)
+  }
+
+  @Test
+  fun `changing the unit to an equal amount does not restock`() {
+    val same = KitchenEngine.withQuantity(stockItem(1000.0), 1.0, UnitCode.LITER, now = 5_000L)
+    assertEquals(1_000L, same.stockedAt)
   }
 }

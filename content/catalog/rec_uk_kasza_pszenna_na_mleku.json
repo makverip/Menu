@@ -1,0 +1,112 @@
+{
+  "id": "rec_uk_kasza_pszenna_na_mleku",
+  "schema": 2,
+  "titlePl": "Kasza pszenna na mleku",
+  "titleUk": "Пшенична каша на молоці",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "budget",
+    "kids"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 58,
+  "emoji": "🥣",
+  "imageUrl": "asset:///recipes/rec_uk_kasza_pszenna_na_mleku.webp",
+  "ingredients": [
+    {
+      "ingredientId": "bulgur",
+      "namePl": "Kasza pszenna drobna (bulgur)",
+      "nameUk": "Дрібна пшенична крупа (булгур)",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 500,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 15,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "bulgur"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "textPl": "Opłucz {i:bulgur|kaszę}. {i:milk|Mleko} zagotuj z {i:salt|solą} i {i:sugar|cukrem}.",
+      "textUk": "Промийте {i:bulgur|крупу}. {i:milk|Молоко} закип'ятіть із {i:salt|сіллю} та {i:sugar|цукром}."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Kasza",
+        "labelUk": "Каша"
+      },
+      "textPl": "Wsyp kaszę i gotuj na małym ogniu, często mieszając, aż zmięknie i zgęstnieje. Na koniec dodaj {i:butter|masło}.",
+      "textUk": "Всипте крупу й варіть на малому вогні, часто помішуючи, доки не стане м'якою й густою. Наприкінці додайте {i:butter|масло}.",
+      "cuePl": "ziarna są miękkie, a kasza kremowa",
+      "cueUk": "зерна м'які, а каша кремова"
+    }
+  ]
+}

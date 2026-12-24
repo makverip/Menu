@@ -1,0 +1,273 @@
+{
+  "id": "rec_pl_karkowka_w_sosie",
+  "schema": 2,
+  "titlePl": "Karkówka duszona w sosie",
+  "titleUk": "Тушкована свиняча шия в соусі",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot",
+    "no_oven"
+  ],
+  "timeMinutes": 120,
+  "activeMinutes": 40,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 84,
+  "emoji": "🥩",
+  "ingredients": [
+    {
+      "ingredientId": "pork_neck",
+      "namePl": "Karkówka wieprzowa",
+      "nameUk": "Свиняча шия",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 40,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Перець душистий",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "4 ziarna",
+      "noteUk": "4 горошини"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 2,
+      "unitCode": "g",
+      "notePl": "około 1 łyżeczki",
+      "noteUk": "близько 1 ч. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pork_neck"
+        }
+      ],
+      "textPl": "Pokrój {i:pork_neck|karkówkę} w plastry grubości około 1,5 cm i lekko rozbij tłuczkiem.",
+      "textUk": "Наріжте {i:pork_neck|свинячу шию} шматками завтовшки близько 1,5 см і злегка відбийте молоточком."
+    },
+    {
+      "id": "s2",
+      "action": "coat",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "salt",
+          "part": 0.6
+        },
+        {
+          "key": "black_pepper",
+          "part": 0.6
+        },
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Natrzyj mięso {i:salt|solą}, {i:black_pepper|pieprzem} i {i:marjoram|majerankiem}, a potem obtocz w {i:flour|mące}.",
+      "textUk": "Натріть м'ясо {i:salt|сіллю}, {i:black_pepper|перцем} та {i:marjoram|майораном}, а потім обваляйте в {i:flour|борошні}."
+    },
+    {
+      "id": "s3",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę} i pokrój w piórka, a {i:garlic|czosnek} drobno posiekaj.",
+      "textUk": "Очистіть {i:onion|цибулю} й наріжте тонкими півкільцями, а {i:garlic|часник} дрібно посічіть."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Obsmażanie",
+        "labelUk": "Обсмажування"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} w szerokim garnku z grubym dnem i obsmaż mięso partiami z obu stron, a potem przełóż je na talerz.",
+      "textUk": "Розігрійте {i:oil|олію} в широкій каструлі з товстим дном і обсмажте м'ясо порціями з обох боків, а потім перекладіть на тарілку.",
+      "cuePl": "mięso jest rumiane z obu stron",
+      "cueUk": "м'ясо рум'яне з обох боків"
+    },
+    {
+      "id": "s5",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s3",
+        "s4"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "W tym samym garnku zeszklij cebulę z czosnkiem.",
+      "textUk": "У тій самій каструлі пасеруйте цибулю з часником до прозорості.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s6",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        }
+      ],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 4800,
+        "labelPl": "Duszenie",
+        "labelUk": "Тушкування"
+      },
+      "textPl": "Włóż mięso z powrotem do garnka, dodaj {i:bay_leaf|liść laurowy} i {i:allspice|ziele angielskie}, zalej {q:400 ml} gorącej wody, przykryj i duś na małym ogniu.",
+      "textUk": "Поверніть м'ясо в каструлю, додайте {i:bay_leaf|лавровий лист} та {i:allspice|перець душистий}, залийте {q:400 ml} гарячої води, накрийте кришкою й тушкуйте на малому вогні.",
+      "cuePl": "mięso jest miękkie i łatwo rozdziela się widelcem",
+      "cueUk": "м'ясо м'яке й легко розділяється виделкою"
+    },
+    {
+      "id": "s7",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "salt",
+          "part": 0.4
+        },
+        {
+          "key": "black_pepper",
+          "part": 0.4
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 600,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Zdejmij pokrywkę, wyjmij liść laurowy, dopraw sos {i:salt|solą} i {i:black_pepper|pieprzem} i gotuj, aż zgęstnieje.",
+      "textUk": "Зніміть кришку, дістаньте лавровий лист, приправте соус {i:salt|сіллю} та {i:black_pepper|перцем} і варіть, доки не загусне.",
+      "cuePl": "sos jest gęsty i oblepia mięso",
+      "cueUk": "соус густий і обволікає м'ясо"
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj gorące z ziemniakami lub kaszą oraz surówką.",
+      "textUk": "Подавайте гарячим з картоплею чи кашею та салатом."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_karkowka_w_sosie.webp"
+}

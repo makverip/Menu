@@ -1,0 +1,99 @@
+{
+  "id": "rec_french_toast",
+  "schema": 2,
+  "titlePl": "Tosty francuskie na maśle",
+  "titleUk": "Грінки в яйці на маслі",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "kids"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_french_toast.webp",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb / Tosty",
+      "nameUk": "Хліб / Тости",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 60,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "milk"
+        }
+      ],
+      "textPl": "Roztrzep {i:eggs|jajka} z {i:milk|mlekiem} w głębokim talerzu.",
+      "textUk": "Збийте {i:eggs|яйця} з {i:milk|молоком} у глибокій тарілці."
+    },
+    {
+      "id": "s2",
+      "action": "coat",
+      "uses": [
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Namocz {i:bread|kromki chleba} z obu stron w masie jajecznej.",
+      "textUk": "Занурте {i:bread|скибки хліба} з обох боків у яєчну суміш."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Usmaż kromki na {i:butter|maśle} na złoty kolor.",
+      "textUk": "Підсмажте скибки на {i:butter|вершковому маслі} до рум'яності.",
+      "cuePl": "obie strony są złote",
+      "cueUk": "обидва боки золотисті"
+    }
+  ]
+}

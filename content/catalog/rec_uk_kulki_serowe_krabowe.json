@@ -1,0 +1,152 @@
+{
+  "id": "rec_uk_kulki_serowe_krabowe",
+  "schema": 2,
+  "titlePl": "Kulki serowe z paluszkami krabowymi",
+  "titleUk": "Сирні кульки з крабовими паличками",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "party",
+    "quick",
+    "no_oven"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 12,
+  "difficulty": 1,
+  "baseServings": 4,
+  "yieldMode": "pieces",
+  "yieldCount": 12,
+  "popularity": 15,
+  "emoji": "🦀",
+  "imageUrl": "asset:///recipes/rec_uk_kulki_serowe_krabowe.webp",
+  "ingredients": [
+    {
+      "ingredientId": "crab_sticks",
+      "namePl": "Paluszki krabowe (surimi)",
+      "nameUk": "Крабові палички (сурімі)",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Твердий сир",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 45,
+      "unitCode": "g",
+      "notePl": "ok. 3 łyżki",
+      "noteUk": "близько 3 ст. ложок"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek świeży",
+      "nameUk": "Свіжий кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "do dekoracji",
+      "noteUk": "для подачі",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Wrzuć {i:eggs|jajka} do wrzącej wody, ugotuj na twardo, a następnie schłódź w zimnej wodzie i obierz.",
+      "textUk": "Опустіть {i:eggs|яйця} в окріп, зваріть круто, а потім охолодіть у холодній воді й очистіть від шкаралупи.",
+      "cuePl": "żółtko jest całkowicie ścięte",
+      "cueUk": "жовток повністю крутий"
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "hard_cheese"
+        },
+        {
+          "key": "crab_sticks",
+          "part": 0.5
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Zetrzyj na drobnych oczkach tarki jajka, {i:hard_cheese|ser} oraz wszystkie paluszki krabowe — połowę {i:crab_sticks|wiórków krabowych} odłóż na talerz do obtoczenia. Resztę wymieszaj w misce z serem, jajkami, przeciśniętym przez praskę {i:garlic|czosnkiem}, {i:mayo|majonezem} i {i:black_pepper|pieprzem}.",
+      "textUk": "Натріть на дрібній тертці яйця, {i:hard_cheese|сир} та всі крабові палички — половину натертих {i:crab_sticks|крабових паличок} відкладіть на тарілку для обвалювання. Решту змішайте в мисці з сиром, яйцями, видавленим через прес {i:garlic|часником}, {i:mayo|майонезом} і {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s3",
+      "action": "shape",
+      "uses": [
+        {
+          "key": "crab_sticks",
+          "part": 0.5
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Uformuj w dłoniach 12 niewielkich kulek wielkości orzecha włoskiego, obtocz każdą w odłożonych {i:crab_sticks|wiórkach krabowych} i ułóż na półmisku, dekorując gałązkami {i:herbs|koperku}.",
+      "textUk": "Сформуйте долонями 12 невеликих кульок завбільшки з волоський горіх, обваляйте кожну у відкладених {i:crab_sticks|крабових стружках} і викладіть на таріль, прикрасивши гілочками {i:herbs|кропу}."
+    }
+  ]
+}

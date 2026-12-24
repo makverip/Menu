@@ -1,0 +1,111 @@
+{
+  "id": "rec_md_kuskus",
+  "schema": 2,
+  "titlePl": "Kuskus",
+  "titleUk": "Кускус",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "quick",
+    "no_oven",
+    "few_ingredients"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 91,
+  "emoji": "🍚",
+  "imageUrl": "asset:///recipes/rec_md_kuskus.webp",
+  "ingredients": [
+    {
+      "ingredientId": "couscous",
+      "namePl": "Kasza kuskus",
+      "nameUk": "Кус-кус",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "high",
+      "cuePl": "woda wrze",
+      "cueUk": "вода кипить",
+      "uses": [],
+      "textPl": "Zagotuj {q:250 ml} wody w czajniku lub małym garnku.",
+      "textUk": "Закип'ятіть {q:250 ml} води в чайнику або невеликій каструлі."
+    },
+    {
+      "id": "s2",
+      "action": "soak",
+      "after": [
+        "s1"
+      ],
+      "tools": [
+        "bowl"
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Kuskus",
+        "labelUk": "Кус-кус"
+      },
+      "cuePl": "woda jest całkowicie wchłonięta",
+      "cueUk": "вода повністю вбралася",
+      "uses": [
+        {
+          "key": "couscous",
+          "part": 0.5
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wsyp {i:couscous|kuskus} do miski, dodaj {i:salt|sól}, zalej wrzątkiem, przykryj talerzem i odstaw.",
+      "textUk": "Висипте {i:couscous|кус-кус} у миску, додайте {i:salt|сіль}, залийте окропом, накрийте тарілкою й залиште."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "couscous",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Dodaj {i:butter|masło} i rozluźnij {i:couscous|kuskus} widelcem, aż będzie sypki.",
+      "textUk": "Додайте {i:butter|масло} й розпушіть {i:couscous|кус-кус} виделкою, доки не стане розсипчастим."
+    }
+  ]
+}

@@ -1,0 +1,366 @@
+{
+  "schema": 2,
+  "imageUrl": "asset:///recipes/rec_pl_pasztet_pieczony.webp",
+  "id": "rec_pl_pasztet_pieczony",
+  "titlePl": "Pasztet pieczony",
+  "titleUk": "Запечений м'ясний паштет",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "dinner",
+    "breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "make_ahead",
+    "wielkanoc"
+  ],
+  "timeMinutes": 195,
+  "activeMinutes": 45,
+  "difficulty": 2,
+  "baseServings": 12,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 74,
+  "emoji": "🍖",
+  "ingredients": [
+    {
+      "ingredientId": "pork_shoulder",
+      "namePl": "Łopatka wieprzowa",
+      "nameUk": "Свиняча лопатка",
+      "quantity": 700,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "parsley_root",
+      "namePl": "Korzeń pietruszki",
+      "nameUk": "Корінь петрушки",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula do wywaru",
+      "nameUk": "Цибуля до відвару",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "key": "onion_stock"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець (горошком)",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 12,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "rolls",
+      "namePl": "Bułki pszenne",
+      "nameUk": "Пшеничні булочки",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 150,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło do smażenia",
+      "nameUk": "Масло для смаження",
+      "quantity": 30,
+      "unitCode": "g",
+      "key": "butter_fry"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula do wątróbki",
+      "nameUk": "Цибуля до печінки",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "key": "onion_liver"
+    },
+    {
+      "ingredientId": "chicken_liver",
+      "namePl": "Wątróbka drobiowa",
+      "nameUk": "Куряча печінка",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 2,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 чайна ложка"
+    },
+    {
+      "ingredientId": "nutmeg",
+      "namePl": "Gałka muszkatołowa",
+      "nameUk": "Мускатний горіх",
+      "quantity": 1,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło do formy",
+      "nameUk": "Масло для форми",
+      "quantity": 10,
+      "unitCode": "g",
+      "key": "butter_tin"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 20,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 столові ложки"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "simmer",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "pork_shoulder"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "parsley_root"
+        },
+        {
+          "key": "onion_stock"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "heat": "low",
+      "background": true,
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 4500,
+        "labelPl": "Mięso",
+        "labelUk": "М'ясо"
+      },
+      "cuePl": "mięso jest miękkie i rozpada się pod widelcem",
+      "cueUk": "м'ясо м'яке й розпадається від виделки",
+      "textPl": "Włóż {i:pork_shoulder|łopatkę} pokrojoną w duże kawałki do garnka z {i:carrot|marchwią}, {i:parsley_root|korzeniem pietruszki}, {i:onion_stock|cebulą}, {i:bay_leaf|liściem laurowym}, {i:allspice|zielem angielskim} i połową {i:salt|soli}. Zalej {q:1500 ml} wody, zagotuj i gotuj na małym ogniu.",
+      "textUk": "Покладіть {i:pork_shoulder|лопатку}, нарізану великими шматками, в каструлю з {i:carrot|морквою}, {i:parsley_root|коренем петрушки}, {i:onion_stock|цибулею}, {i:bay_leaf|лавровим листом}, {i:allspice|духмяним перцем} і половиною {i:salt|солі}. Залийте {q:1500 ml} води, доведіть до кипіння й варіть на малому вогні."
+    },
+    {
+      "id": "s2",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "rolls"
+        },
+        {
+          "key": "milk"
+        }
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Bułki",
+        "labelUk": "Булочки"
+      },
+      "textPl": "Podziel {i:rolls|bułki} na kawałki i zalej {i:milk|mlekiem}.",
+      "textUk": "Поділіть {i:rolls|булочки} на шматки й залийте {i:milk|молоком}."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter_fry"
+        },
+        {
+          "key": "onion_liver"
+        },
+        {
+          "key": "chicken_liver"
+        }
+      ],
+      "heat": "medium",
+      "timer": {
+        "minSec": 420,
+        "maxSec": 600,
+        "labelPl": "Wątróbka",
+        "labelUk": "Печінка"
+      },
+      "cuePl": "wątróbka jest szara w środku",
+      "cueUk": "печінка сіра всередині",
+      "textPl": "Rozgrzej na patelni {i:butter_fry|masło}, zeszklij na nim drobno posiekaną {i:onion_liver|cebulę}, a potem dodaj pokrojoną {i:chicken_liver|wątróbkę} i smaż, aż przestanie być różowa.",
+      "textUk": "Розтопіть на сковороді {i:butter_fry|масло}, обсмажте на ньому дрібно посічену {i:onion_liver|цибулю}, потім додайте нарізану {i:chicken_liver|печінку} й смажте, доки вона не перестане бути рожевою."
+    },
+    {
+      "id": "s4",
+      "action": "blend",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "after": [
+        "s1",
+        "s2",
+        "s3"
+      ],
+      "textPl": "Wyjmij mięso i warzywa z wywaru, usuń liść laurowy i ziele, a {q:150 ml} wywaru odlej. Mięso, warzywa, wątróbkę z cebulą i odciśnięte bułki zmiel dwa razy w maszynce do mięsa.",
+      "textUk": "Вийміть м'ясо й овочі з відвару, приберіть лавровий лист і духмяний перець, а {q:150 ml} відвару відлийте. М'ясо, овочі, печінку з цибулею та віджаті булочки двічі пропустіть через м'ясорубку."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "nutmeg"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "cuePl": "masa jest jednolita i dość luźna, jak gęste ciasto",
+      "cueUk": "маса однорідна й досить рідка, як густе тісто",
+      "textPl": "Dodaj do masy {i:eggs|jajka}, {i:marjoram|majeranek}, {i:nutmeg|gałkę muszkatołową}, {i:black_pepper|pieprz}, resztę {i:salt|soli} i odlany wywar, po czym dokładnie wymieszaj.",
+      "textUk": "Додайте до маси {i:eggs|яйця}, {i:marjoram|майоран}, {i:nutmeg|мускатний горіх}, {i:black_pepper|перець}, решту {i:salt|солі} та відлитий відвар і ретельно вимішайте."
+    },
+    {
+      "id": "s6",
+      "action": "shape",
+      "tools": [
+        "cake_tin"
+      ],
+      "uses": [
+        {
+          "key": "butter_tin"
+        },
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "textPl": "Wysmaruj formę keksową {i:butter_tin|masłem} i wysyp {i:breadcrumbs|bułką tartą}, przełóż masę i wyrównij wierzch.",
+      "textUk": "Змастіть форму для кексу {i:butter_tin|маслом} і посипте {i:breadcrumbs|панірувальними сухарями}, викладіть масу й вирівняйте поверхню."
+    },
+    {
+      "id": "s7",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 4200,
+        "labelPl": "Pasztet",
+        "labelUk": "Паштет"
+      },
+      "cuePl": "wierzch jest rumiany, a patyczek wbity w środek wychodzi suchy",
+      "cueUk": "верх зарум'янений, а паличка, встромлена в середину, виходить сухою",
+      "textPl": "Piecz pasztet w nagrzanym piekarniku.",
+      "textUk": "Випікайте паштет у розігрітій духовці."
+    },
+    {
+      "id": "s8",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 3600,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wystudź pasztet w formie, potem wstaw do lodówki, aż całkiem się schłodzi.",
+      "textUk": "Залиште паштет охолонути у формі, потім поставте в холодильник, доки він повністю не охолоне."
+    }
+  ]
+}

@@ -1,0 +1,190 @@
+{
+  "id": "rec_uk_kapusta_marynowana_szybka",
+  "schema": 2,
+  "titlePl": "Kapusta marynowana na szybko",
+  "titleUk": "Маринована капуста швидкого приготування",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "make_ahead",
+    "budget",
+    "no_oven"
+  ],
+  "timeMinutes": 260,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 6,
+  "popularity": 70,
+  "emoji": "🥬",
+  "imageUrl": "asset:///recipes/rec_uk_kapusta_marynowana_szybka.webp",
+  "ingredients": [
+    {
+      "ingredientId": "cabbage",
+      "namePl": "Biała kapusta",
+      "nameUk": "Білокачанна капуста",
+      "quantity": 1000,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Duża marchew",
+      "nameUk": "Велика морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 20,
+      "unitCode": "g",
+      "notePl": "1 płaska łyżka",
+      "noteUk": "1 ст. ложка без гірки"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 50,
+      "unitCode": "g",
+      "notePl": "2 czubate łyżki",
+      "noteUk": "2 ст. ложки з гіркою"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej słonecznikowy lub rzepakowy",
+      "nameUk": "Соняшникова олія",
+      "quantity": 60,
+      "unitCode": "ml",
+      "notePl": "4 łyżki",
+      "noteUk": "4 ст. ложки"
+    },
+    {
+      "ingredientId": "apple_cider_vinegar",
+      "namePl": "Ocet jabłkowy",
+      "nameUk": "Яблучний оцет",
+      "quantity": 60,
+      "unitCode": "ml",
+      "notePl": "4 łyżki",
+      "noteUk": "4 ст. ложки"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny ziarnisty",
+      "nameUk": "Чорний перець горошком",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "około 10 ziaren",
+      "noteUk": "близько 10 горошин"
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Kapusta musi postać w marynacie w lodówce co najmniej 4 godziny — przygotuj ją wcześniej.",
+      "textUk": "Капуста має промаринуватися в холодильнику щонайменше 4 години — приготуйте її заздалегідь.",
+      "minutesBefore": 260
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cabbage"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Poszatkuj cienko {i:cabbage|kapustę}, obierz {i:carrot|marchew} i zetrzyj na tarce o grubych oczkach, a {i:garlic|czosnek} pokrój w cienkie plasterki. Wymieszaj warzywa lekko w dużej misce, nie ugniatając ich, aby pozostały chrupiące.",
+      "textUk": "Тонко нашаткуйте {i:cabbage|капусту}, очистіть {i:carrot|моркву} й натріть на крупній тертці, а {i:garlic|часник} наріжте тонкими кружальцями. Легко перемішайте овочі у великій мисці, не мнучи їх, щоб капуста залишилася хрусткою."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "apple_cider_vinegar"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Gotowanie marynaty",
+        "labelUk": "Варіння маринаду"
+      },
+      "textPl": "Zagotuj w rondlu {q:500 ml} wody z {i:salt|solą}, {i:sugar|cukrem}, {i:oil|olejem}, {i:bay_leaf|liśćmi laurowymi} i {i:black_pepper|ziarnami pieprzu}, aż kryształki się rozpuszczą. Zdejmij z ognia, wlej {i:apple_cider_vinegar|ocet jabłkowy} i zalej kapustę gorącą marynatą.",
+      "textUk": "Доведіть до кипіння в малій каструлі {q:500 ml} води із {i:salt|сіллю}, {i:sugar|цукром}, {i:oil|олією}, {i:bay_leaf|лавровим листом} і {i:black_pepper|перцем горошком} до розчинення кристалів. Зніміть з вогню, влийте {i:apple_cider_vinegar|яблучний оцет} і залийте капусту гарячим маринадом."
+    },
+    {
+      "id": "s3",
+      "action": "marinate",
+      "background": true,
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 14400,
+        "maxSec": 28800,
+        "labelPl": "Marynowanie w lodówce",
+        "labelUk": "Маринування в холодильнику"
+      },
+      "textPl": "Dociśnij warzywa talerzykiem, aby były zanurzone w zalewie, ostudź, a następnie wstaw do lodówki, aż kapusta przejdzie marynatą. Podawaj schłodzoną.",
+      "textUk": "Притисніть овочі тарілкою, щоб вони були покриті маринадом, остудіть і поставте в холодильник, доки капуста добре не промаринується. Подавайте охолодженою.",
+      "cuePl": "kapusta jest chrupiąca, soczysta i wyraźnie słodko-kwaśna",
+      "cueUk": "капуста хрустка, соковита й приємно кисло-солодка"
+    }
+  ]
+}

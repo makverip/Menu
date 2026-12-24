@@ -1,0 +1,154 @@
+{
+  "id": "rec_pl_jajecznica_boczek",
+  "schema": 2,
+  "titlePl": "Jajecznica na boczku ze szczypiorkiem",
+  "titleUk": "Яєчня на беконі із зеленою цибулею",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "kids"
+  ],
+  "timeMinutes": 12,
+  "activeMinutes": 12,
+  "difficulty": 1,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_pl_jajecznica_boczek.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bacon_ham",
+      "namePl": "Boczek lub szynka",
+      "nameUk": "Бекон або шинка",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb / Tosty",
+      "nameUk": "Хліб / Тости",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "bacon_ham"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Boczek",
+        "labelUk": "Бекон"
+      },
+      "textPl": "Pokrój {i:bacon_ham|boczek} w drobną kostkę i wytop na patelni.",
+      "textUk": "Наріжте {i:bacon_ham|бекон} дрібними кубиками й витопіть на пательні.",
+      "cuePl": "boczek jest chrupiący",
+      "cueUk": "бекон хрусткий"
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Jajecznica",
+        "labelUk": "Яєчня"
+      },
+      "textPl": "Dodaj {i:butter|masło}, wbij {i:eggs|jajka}, lekko dopraw {i:salt|solą} i delikatnie mieszaj szpatułką.",
+      "textUk": "Додайте {i:butter|вершкове масло}, вбийте {i:eggs|яйця}, трохи приправте {i:salt|сіллю} й обережно помішуйте лопаткою.",
+      "cuePl": "jajecznica jest kremowa, ledwo ścięta",
+      "cueUk": "яєчня кремова, ледь схопилася"
+    },
+    {
+      "id": "s3",
+      "action": "season",
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Zdejmij z ognia, dopraw {i:black_pepper|pieprzem} i posyp posiekanym {i:herbs|szczypiorkiem}.",
+      "textUk": "Зніміть з вогню, приправте {i:black_pepper|перцем} і посипте посіченою {i:herbs|зеленою цибулею}."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Podawaj od razu z {i:bread|pieczywem}.",
+      "textUk": "Подавайте одразу з {i:bread|хлібом}."
+    }
+  ]
+}

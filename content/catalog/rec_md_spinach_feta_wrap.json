@@ -1,0 +1,169 @@
+{
+  "id": "rec_md_spinach_feta_wrap",
+  "schema": 2,
+  "titlePl": "Chrupiący placek z patelni ze szpinakiem, fetą i jajkiem",
+  "titleUk": "Хрусткий конвертик на пательні зі шпинатом, фетою та яйцем",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "second_breakfast"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "quick"
+  ],
+  "timeMinutes": 12,
+  "activeMinutes": 12,
+  "difficulty": 1,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_md_spinach_feta_wrap.webp",
+  "ingredients": [
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "spinach",
+      "namePl": "Szpinak",
+      "nameUk": "Шпинат",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "feta_cheese",
+      "namePl": "Ser feta / sałatkowy",
+      "nameUk": "Сир фета",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "spinach"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "timer": {
+        "minSec": 90,
+        "labelPl": "Szpinak",
+        "labelUk": "Шпинат"
+      },
+      "textPl": "Na {i:butter|maśle} podduś {i:spinach|liście szpinaku} z posiekanym {i:garlic|czosnkiem}.",
+      "textUk": "На {i:butter|вершковому маслі} припустіть {i:spinach|листя шпинату} з подрібненим {i:garlic|часником}.",
+      "cuePl": "szpinak zwiądł",
+      "cueUk": "шпинат зав'яв"
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Wbij {i:eggs|jajka}, wymieszaj i zdejmij patelnię z ognia, gdy jajka lekko się zetną.",
+      "textUk": "Вбийте {i:eggs|яйця}, перемішайте й зніміть із вогню, щойно вони ніжно схопляться.",
+      "cuePl": "jajka są ścięte, ale jeszcze wilgotne",
+      "cueUk": "яйця схопились, але ще вологі"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "feta_cheese"
+        }
+      ],
+      "textPl": "Wymieszaj ciepły szpinak z pokruszoną {i:feta_cheese|fetą}.",
+      "textUk": "Додайте до теплого шпинату розкришений сир {i:feta_cheese|фета}."
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "uses": [
+        {
+          "key": "tortilla"
+        }
+      ],
+      "textPl": "Nałóż nadzienie na środek {i:tortilla|tortilli} i złóż w kwadratowe koperty.",
+      "textUk": "Викладіть начинку на центр {i:tortilla|тортильї або лаваша} й складіть конвертиками."
+    },
+    {
+      "id": "s5",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Pierwsza strona",
+        "labelUk": "Перший бік"
+      },
+      "textPl": "Opiecz koperty na suchej patelni z jednej strony.",
+      "textUk": "Обсмажте конвертики на сухій сковороді з одного боку."
+    },
+    {
+      "id": "s6",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Druga strona",
+        "labelUk": "Другий бік"
+      },
+      "textPl": "Odwróć koperty i opiekaj z drugiej strony.",
+      "textUk": "Переверніть конвертики й обсмажте з другого боку.",
+      "cuePl": "placek jest złocisty i chrupiący",
+      "cueUk": "конвертик золотистий і хрусткий"
+    }
+  ]
+}

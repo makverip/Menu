@@ -1,0 +1,212 @@
+{
+  "id": "rec_as_quick_ramen",
+  "schema": 2,
+  "titlePl": "Domowy szybki ramen z kurczakiem, jajkiem i pieczarkami",
+  "titleUk": "Домашній швидкий рамен із куркою, яйцем і грибами",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "japanese"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_as_quick_ramen.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice_noodles",
+      "namePl": "Makaron ryżowy / azjatycki",
+      "nameUk": "Рисова локшина / Удон",
+      "quantity": 180,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 45,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir",
+      "nameUk": "Імбир",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam",
+      "nameUk": "Кунжут",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 390,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Ugotuj {i:eggs|jajka} na półmiękko, licząc od wrzenia, schłodź w zimnej wodzie i obierz.",
+      "textUk": "Відваріть {i:eggs|яйця} у киплячій воді для ніжного кремового жовтка, охолодіть у холодній воді й очистіть.",
+      "cuePl": "żółtko jest kremowe",
+      "cueUk": "жовток кремовий"
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s1"
+      ],
+      "textPl": "Pokrój kurczaka i pieczarki w cienkie plasterki.",
+      "textUk": "Наріжте курку та печериці тонкими скибочками."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "mushrooms"
+        },
+        {
+          "key": "ginger"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Kurczak i pieczarki",
+        "labelUk": "Курка й печериці"
+      },
+      "textPl": "W garnku podsmaż na {i:oil|oleju} {i:chicken_fillet|kurczaka} i {i:mushrooms|pieczarki}, dodaj starty {i:ginger|imbir} i {i:garlic|czosnek}.",
+      "textUk": "У каструлі обсмажте на {i:oil|олії} {i:chicken_fillet|курку} та {i:mushrooms|печериці}, додайте тертий {i:ginger|імбир} і {i:garlic|часник}.",
+      "cuePl": "mięso zbielało, pieczarki są złote",
+      "cueUk": "м'ясо побіліло, печериці золотисті"
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "soy_sauce"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "labelPl": "Bulion",
+        "labelUk": "Бульйон"
+      },
+      "textPl": "Wlej {q:900 ml} gorącej wody oraz {i:soy_sauce|sos sojowy} i gotuj pod przykryciem.",
+      "textUk": "Влийте {q:900 ml} гарячої води та {i:soy_sauce|соєвий соус} і варіть бульйон під кришкою."
+    },
+    {
+      "id": "s5",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "rice_noodles"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Makaron",
+        "labelUk": "Локшина"
+      },
+      "textPl": "Ugotuj {i:rice_noodles|makaron} w wywarze.",
+      "textUk": "Зваріть {i:rice_noodles|локшину} прямо в бульйоні.",
+      "cuePl": "makaron jest miękki",
+      "cueUk": "локшина м'яка"
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sesame"
+        }
+      ],
+      "textPl": "Rozlej do misek, ułóż przekrojone jajka i posyp {i:sesame|sezamem}.",
+      "textUk": "Розлийте в глибокі піали, викладіть половинки яєць і посипте {i:sesame|кунжутом}."
+    }
+  ]
+}

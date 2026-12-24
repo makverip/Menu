@@ -1,0 +1,175 @@
+{
+  "id": "rec_pl_leczo",
+  "schema": 2,
+  "titlePl": "Domowe leczo z papryką, cukinią i kiełbasą",
+  "titleUk": "Домашнє польське лечо з перцем, цукіні та ковбасою",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot",
+    "budget"
+  ],
+  "timeMinutes": 30,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_pl_leczo.webp",
+  "ingredients": [
+    {
+      "ingredientId": "sausage",
+      "namePl": "Kiełbasa",
+      "nameUk": "Ковбаса",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець солодкий",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "zucchini",
+      "namePl": "Cukinia",
+      "nameUk": "Кабачок / Цукіні",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój kiełbasę i cukinię w półplasterki, cebulę w piórka, paprykę w paski i posiekaj czosnek.",
+      "textUk": "Наріжте ковбасу й кабачок півкружальцями, цибулю пір'ям, перець смужками та посічіть часник."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "sausage"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Kiełbasa",
+        "labelUk": "Ковбаса"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} w głębokiej patelni i wytop na nim {i:sausage|kiełbasę}.",
+      "textUk": "Розігрійте {i:oil|олію} у глибокій пательні й витопіть на ній {i:sausage|ковбасу}."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Dodaj {i:onion|cebulę} oraz {i:garlic|czosnek} i smaż.",
+      "textUk": "Додайте {i:onion|цибулю} та {i:garlic|часник} й готуйте."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "zucchini"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Wrzuć {i:bell_pepper|paprykę} i {i:zucchini|cukinię} i smaż razem.",
+      "textUk": "Всипте {i:bell_pepper|солодкий перець} та {i:zucchini|кабачок} і обсмажуйте разом."
+    },
+    {
+      "id": "s5",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "tomato_passata"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "labelPl": "Leczo",
+        "labelUk": "Лечо"
+      },
+      "textPl": "Wlej {i:tomato_passata|passatę pomidorową}, dopraw solą i pieprzem, przykryj i duś na małym ogniu, aby warzywa pozostały jędrne.",
+      "textUk": "Влийте {i:tomato_passata|томатну пасату}, посоліть і поперчіть та тушкуйте під кришкою на слабкому вогні.",
+      "cuePl": "warzywa są miękkie, ale wciąż jędrne",
+      "cueUk": "овочі м'які, але ще пружні"
+    }
+  ]
+}

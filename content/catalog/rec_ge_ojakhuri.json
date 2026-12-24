@@ -1,0 +1,196 @@
+{
+  "id": "rec_ge_ojakhuri",
+  "schema": 2,
+  "titlePl": "Odżachuri — wieprzowina smażona z ziemniakami po gruzińsku",
+  "titleUk": "Оджахурі — смажена свинина з картоплею по-грузинськи",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "georgian",
+  "tags": [
+    "one_pot"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_ge_ojakhuri.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "pork_loin",
+      "namePl": "Schab wieprzowy",
+      "nameUk": "Свинячий биток",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 700,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 40,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Obierz i umyj ziemniaki, pokrój je w ćwiartki lub grube słupki, wieprzowinę w kostkę 3 cm, a cebulę w półplasterki.",
+      "textUk": "Почистіть і помийте картоплю, наріжте її четвертинками або товстими брусочками, свинину — кубиками по 3 см, а цибулю — півкільцями."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "pork_loin"
+        },
+        {
+          "key": "oil",
+          "part": 0.5
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 420,
+        "labelPl": "Mięso",
+        "labelUk": "М'ясо"
+      },
+      "textPl": "Obsmaż {i:pork_loin|wieprzowinę} na połowie {i:oil|oleju}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}, a potem przełóż na talerz.",
+      "textUk": "Обсмажте {i:pork_loin|свинину} на половині {i:oil|олії}, приправте {i:salt|сіллю} й {i:black_pepper|перцем} і перекладіть на тарілку.",
+      "cuePl": "mięso jest zrumienione",
+      "cueUk": "м'ясо підрум'янене"
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "oil",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Na tej samej patelni smaż {i:potatoes|ziemniaki} na reszcie {i:oil|oleju}.",
+      "textUk": "На тій самій сковороді смажте {i:potatoes|картоплю} на решті {i:oil|олії}.",
+      "cuePl": "ziemniaki są złote i miękkie w środku",
+      "cueUk": "картопля золотиста й м'яка всередині"
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Razem",
+        "labelUk": "Разом"
+      },
+      "textPl": "Dodaj {i:onion|cebulę} i przełożone na bok mięso i smaż razem.",
+      "textUk": "Додайте {i:onion|цибулю} та відкладене м'ясо й смажте разом."
+    },
+    {
+      "id": "s5",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "labelPl": "Czosnek",
+        "labelUk": "Часник"
+      },
+      "textPl": "Na koniec wmieszaj przeciśnięty {i:garlic|czosnek} i posiekaną {i:herbs|kolendrę lub pietruszkę} i podgrzewaj.",
+      "textUk": "Наприкінці вмішайте видавлений {i:garlic|часник} і посічену {i:herbs|кінзу чи петрушку} й прогрійте."
+    }
+  ]
+}

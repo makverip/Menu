@@ -1,0 +1,247 @@
+{
+  "id": "rec_mx_enchiladas",
+  "schema": 2,
+  "titlePl": "Enchiladas z kurczakiem zapiekane w sosie pomidorowym",
+  "titleUk": "Енчилади з куркою, запечені в томатному соусі",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "mexican",
+  "tags": [
+    "oven",
+    "kids"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_mx_enchiladas.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 6,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "chili_pepper",
+      "namePl": "Papryczka chili",
+      "nameUk": "Перець чилі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 100,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Ugotuj {i:chicken_fillet|kurczaka} w osolonej wodzie (albo wykorzystaj pieczonego).",
+      "textUk": "Відваріть {i:chicken_fillet|курку} в підсоленій воді (або візьміть запечену)."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "chili_pepper"
+        }
+      ],
+      "textPl": "Na {i:oil|oleju} zeszklij {i:onion|cebulę} z {i:garlic|czosnkiem} i {i:chili_pepper|chili}.",
+      "textUk": "На {i:oil|олії} спасеруйте {i:onion|цибулю} з {i:garlic|часником} і {i:chili_pepper|чилі}.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "tomato_passata"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wlej {i:tomato_passata|passatę}, dopraw {i:salt|solą} i gotuj.",
+      "textUk": "Влийте {i:tomato_passata|пасату}, приправте {i:salt|сіллю} й варіть."
+    },
+    {
+      "id": "s4",
+      "action": "mash",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Rozdrobnij ugotowanego kurczaka widelcem.",
+      "textUk": "Розберіть відварену курку виделкою на волокна."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "hard_cheese",
+          "part": 0.33333
+        }
+      ],
+      "textPl": "Połowę sosu wymieszaj z kurczakiem i 1/3 {i:hard_cheese|sera}.",
+      "textUk": "Половину соусу змішайте з куркою та 1/3 {i:hard_cheese|сиру}."
+    },
+    {
+      "id": "s6",
+      "action": "assemble",
+      "tools": [
+        "baking_dish"
+      ],
+      "uses": [
+        {
+          "key": "tortilla"
+        },
+        {
+          "key": "hard_cheese",
+          "part": 0.66667
+        }
+      ],
+      "textPl": "Nałóż farsz na {i:tortilla|tortille}, zwiń ciasno i ułóż w naczyniu łączeniem do dołu; zalej resztą sosu i posyp pozostałym {i:hard_cheese|serem}.",
+      "textUk": "Викладіть начинку на {i:tortilla|тортильї}, щільно згорніть і покладіть у форму швом донизу; залийте рештою соусу й посипте рештою {i:hard_cheese|сиру}."
+    },
+    {
+      "id": "s7",
+      "action": "bake",
+      "oven": {
+        "celsius": 200
+      },
+      "tools": [
+        "baking_dish",
+        "oven"
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Enchiladas",
+        "labelUk": "Енчилади"
+      },
+      "textPl": "Zapiekaj w rozgrzanym piekarniku.",
+      "textUk": "Запікайте в розігрітій духовці.",
+      "cuePl": "ser się roztopił",
+      "cueUk": "сир розплавився"
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Podawaj ze {i:sour_cream|śmietaną}.",
+      "textUk": "Подавайте зі {i:sour_cream|сметаною}."
+    }
+  ]
+}

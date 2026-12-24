@@ -1,0 +1,148 @@
+{
+  "id": "rec_uk_salatka_z_fasola_i_grzankami",
+  "schema": 2,
+  "titlePl": "Sałatka z fasolą i grzankami",
+  "titleUk": "Салат з квасолею та сухариками",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "quick",
+    "no_cook",
+    "budget"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 3,
+  "popularity": 18,
+  "emoji": "🫘",
+  "ingredients": [
+    {
+      "ingredientId": "canned_beans",
+      "namePl": "Fasola czerwona z puszki",
+      "nameUk": "Червона квасоля з банки",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "corn",
+      "namePl": "Kukurydza z puszki",
+      "nameUk": "Кукурудза з банки",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "croutons",
+      "namePl": "Grzanki",
+      "nameUk": "Сухарики",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 60,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ложки"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "drain",
+      "tools": [
+        "sieve",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "canned_beans"
+        },
+        {
+          "key": "corn"
+        }
+      ],
+      "textPl": "Odcedź {i:canned_beans|fasolę} i {i:corn|kukurydzę} z zalewy, fasolę krótko przepłucz i przełóż do miski.",
+      "textUk": "Відцідіть {i:canned_beans|квасолю} та {i:corn|кукурудзу} від заливки, квасолю коротко сполосніть і перекладіть у миску."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dodaj {i:mayo|majonez}, przeciśnięty przez praskę {i:garlic|czosnek}, posiekany {i:herbs|koperek}, {i:salt|sól} i {i:black_pepper|pieprz}, po czym wymieszaj.",
+      "textUk": "Додайте {i:mayo|майонез}, пропущений через прес {i:garlic|часник}, подрібнений {i:herbs|кріп}, {i:salt|сіль} і {i:black_pepper|перець}, потім перемішайте."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "croutons"
+        }
+      ],
+      "textPl": "Tuż przed podaniem wsyp {i:croutons|grzanki} i lekko wymieszaj, żeby nie zdążyły zmięknąć.",
+      "textUk": "Перед самою подачею висипте {i:croutons|сухарики} й легенько перемішайте, щоб вони не встигли розмокнути."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_uk_salatka_z_fasola_i_grzankami.webp"
+}

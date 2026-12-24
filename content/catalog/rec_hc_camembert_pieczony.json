@@ -1,0 +1,148 @@
+{
+  "id": "rec_hc_camembert_pieczony",
+  "schema": 2,
+  "titlePl": "Pieczony camembert",
+  "titleUk": "Запечений камамбер",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "quick",
+    "few_ingredients",
+    "party",
+    "french"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 42,
+  "emoji": "🧀",
+  "imageUrl": "asset:///recipes/rec_hc_camembert_pieczony.webp",
+  "ingredients": [
+    {
+      "ingredientId": "camembert_cheese",
+      "namePl": "Ser camembert",
+      "nameUk": "Сир камамбер",
+      "quantity": 240,
+      "unitCode": "g",
+      "notePl": "2 krążki po 120 g",
+      "noteUk": "2 головки по 120 г"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa z oliwek",
+      "nameUk": "Оливкова олія",
+      "quantity": 10,
+      "unitCode": "ml",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "rosemary_dried",
+      "namePl": "Rozmaryn suszony lub tymianek",
+      "nameUk": "Сушений розмарин або тим'ян",
+      "quantity": 1,
+      "unitCode": "g",
+      "notePl": "0,5 łyżeczki",
+      "noteUk": "0,5 ч. ложки"
+    },
+    {
+      "ingredientId": "cranberry_sauce",
+      "namePl": "Żurawina do mięs i serów",
+      "nameUk": "Журавлиний соус",
+      "quantity": 40,
+      "unitCode": "g",
+      "notePl": "2 łyżki, do podania",
+      "noteUk": "2 ст. ложки, для подачі",
+      "optional": true
+    },
+    {
+      "ingredientId": "baguette",
+      "namePl": "Bagietka",
+      "nameUk": "Багет",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "notePl": "do podania",
+      "noteUk": "для подачі",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "cutting_board",
+        "baking_dish"
+      ],
+      "uses": [
+        {
+          "key": "camembert_cheese"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "rosemary_dried"
+        }
+      ],
+      "textPl": "Rozgrzej piekarnik do 190°C (góra-dół). Wyjmij {i:camembert_cheese|camembert} z opakowania, ułóż w małym naczyniu żaroodpornym i natnij górną skórkę na krzyż. Wsuń w nacięcia cienkie plasterki {i:garlic|czosnku}, skrop {i:oil|oliwą} i posyp {i:rosemary_dried|rozmarynem}.",
+      "textUk": "Розігрійте духовку до 190°C (верх-низ). Вийміть {i:camembert_cheese|камамбер} з пакування, покладіть у невелику жаростійку форму й надріжте верхню скоринку навхрест. Вставте в надрізи тонкі пластинки {i:garlic|часнику}, збризніть {i:oil|оливковою олією} й посипте {i:rosemary_dried|розмарином}."
+    },
+    {
+      "id": "s2",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "oven": {
+        "celsius": 190,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "uses": [
+        {
+          "key": "baguette"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Pieczenie sera",
+        "labelUk": "Запікання сиру"
+      },
+      "textPl": "Wstaw ser do nagrzanego piekarnika i piecz, aż środek stanie się płynny; pod koniec możesz podpiec obok pokrojoną {i:baguette|bagietkę}.",
+      "textUk": "Поставте сир у розігріту духовку й запікайте, доки серединка не стане рідкою; наприкінці можете підсушити поруч нарізаний {i:baguette|багет}.",
+      "cuePl": "ser miękko ugina się pod naciskiem, a skórka jest lekko złocista",
+      "cueUk": "сир м'яко прогинається під натиском, а скоринка злегка золотиста"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "cranberry_sauce"
+        }
+      ],
+      "textPl": "Podawaj od razu na gorąco z {i:cranberry_sauce|żurawiną} i chrupiącą bagietką do maczania w roztopionym serze.",
+      "textUk": "Подавайте одразу гарячим із {i:cranberry_sauce|журавлиним соусом} та хрустким багетом для вмочування в розтоплений сир."
+    }
+  ]
+}

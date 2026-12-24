@@ -1,0 +1,205 @@
+{
+  "id": "rec_pl_salatka_sledziowa",
+  "schema": 2,
+  "titlePl": "Sałatka śledziowa",
+  "titleUk": "Салат з оселедцем",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "make_ahead",
+    "wigilia",
+    "party"
+  ],
+  "timeMinutes": 90,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 75,
+  "emoji": "🐟",
+  "ingredients": [
+    {
+      "ingredientId": "herring_fish",
+      "namePl": "Filety śledziowe (w oleju lub matjas)",
+      "nameUk": "Філе оселедця (в олії або мариноване)",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłko",
+      "nameUk": "Яблуко",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "pickles",
+      "namePl": "Ogórki kiszone",
+      "nameUk": "Квашені огірки",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Ugotuj {i:eggs|jajka} na twardo.",
+      "textUk": "Зваріть {i:eggs|яйця} круто."
+    },
+    {
+      "id": "s2",
+      "action": "dice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "herring_fish"
+        }
+      ],
+      "textPl": "Odsącz {i:herring_fish|filety śledziowe} z zalewy, pokrój w kostkę i przełóż do miski.",
+      "textUk": "Відцідіть {i:herring_fish|філе оселедця} від рідини, наріжте кубиками й перекладіть у миску."
+    },
+    {
+      "id": "s3",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "apples"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "pickles"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Obierz {i:apples|jabłko} i {i:onion|cebulę}, pokrój w kostkę razem z {i:pickles|ogórkami kiszonymi}, posiekaj {i:herbs|koperek} i dodaj do śledzi.",
+      "textUk": "Очистіть {i:apples|яблуко} та {i:onion|цибулю}, наріжте кубиками разом із {i:pickles|квашеними огірками}, посічіть {i:herbs|кріп} і додайте до оселедця."
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "uses": [],
+      "textPl": "Ostudź jajka pod zimną wodą, obierz, pokrój w kostkę i dodaj do miski.",
+      "textUk": "Остудіть яйця під холодною водою, очистіть, наріжте кубиками й додайте до миски.",
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "after": [
+        "s1"
+      ]
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj {i:sour_cream|śmietanę} z {i:mayo|majonezem} i {i:black_pepper|pieprzem}, dodaj do sałatki i delikatnie wymieszaj.",
+      "textUk": "Змішайте {i:sour_cream|сметану} з {i:mayo|майонезом} та {i:black_pepper|перцем}, додайте до салату й обережно перемішайте."
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 7200,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wstaw sałatkę do lodówki, żeby smaki się połączyły.",
+      "textUk": "Поставте салат у холодильник, щоб смаки поєдналися."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_salatka_sledziowa.webp"
+}

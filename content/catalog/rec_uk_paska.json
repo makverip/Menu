@@ -1,0 +1,399 @@
+{
+  "id": "rec_uk_paska",
+  "schema": 2,
+  "titlePl": "Paska ukraińska",
+  "titleUk": "Паска",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "oven",
+    "velykden",
+    "wielkanoc"
+  ],
+  "seasonMonths": [
+    3,
+    4
+  ],
+  "timeMinutes": 360,
+  "activeMinutes": 60,
+  "difficulty": 3,
+  "baseServings": 12,
+  "yieldMode": "pieces",
+  "yieldCount": 2,
+  "popularity": 75,
+  "emoji": "🍞",
+  "imageUrl": "asset:///recipes/rec_uk_paska.webp",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 700,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "fresh_yeast",
+      "namePl": "Drożdże świeże",
+      "nameUk": "Свіжі дріжджі",
+      "quantity": 40,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko ciepłe",
+      "nameUk": "Тепле молоко",
+      "quantity": 250,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 200,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "key": "egg_glaze",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "notePl": "żółtko do ciasta, białko na lukier",
+      "noteUk": "жовток у тісто, білок на глазур"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 16,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "optional": true,
+      "notePl": "skórka do ciasta, sok do lukru",
+      "noteUk": "цедра в тісто, сік у глазур"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "fixed",
+      "notePl": "szczypta",
+      "noteUk": "дрібка"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło roztopione",
+      "nameUk": "Розтоплене вершкове масло",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "raisins",
+      "namePl": "Rodzynki",
+      "nameUk": "Родзинки",
+      "quantity": 120,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "topping"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "fresh_yeast"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar",
+          "part": 0.1
+        },
+        {
+          "key": "flour",
+          "part": 0.1
+        }
+      ],
+      "textPl": "Rozkrusz {i:fresh_yeast|drożdże} do ciepłego {i:milk|mleka}, dodaj łyżkę {i:sugar|cukru} i kilka łyżek {i:flour|mąki}, wymieszaj na rzadki zaczyn.",
+      "textUk": "Розкришіть {i:fresh_yeast|дріжджі} в тепле {i:milk|молоко}, додайте трохи {i:sugar|цукру} й кілька ложок {i:flour|борошна}, перемішайте на рідку опару."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Zaczyn",
+        "labelUk": "Опара"
+      },
+      "textPl": "Przykryj zaczyn i zostaw w cieple. W tym czasie przygotuj masę jajeczną i rodzynki.",
+      "textUk": "Накрийте опару й залиште в теплі. Тим часом приготуйте яєчну масу й родзинки.",
+      "cuePl": "zaczyn jest pienisty i wyraźnie urósł",
+      "cueUk": "опара спінилася й помітно піднялася"
+    },
+    {
+      "id": "s3",
+      "action": "soak",
+      "tools": [
+        "bowl",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "raisins"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Rodzynki",
+        "labelUk": "Родзинки"
+      },
+      "textPl": "Zalej {i:raisins|rodzynki} {q:200 ml} wrzątku, a potem odcedź i osusz na ręczniku papierowym.",
+      "textUk": "Залийте {i:raisins|родзинки} {q:200 ml} окропу, потім відцідіть і обсушіть на паперовому рушнику."
+    },
+    {
+      "id": "s4",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "egg_glaze",
+          "part": 0.5
+        },
+        {
+          "key": "sugar",
+          "part": 0.9
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "lemon",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Ubijanie",
+        "labelUk": "Збивання"
+      },
+      "textPl": "Umyj i sparz wrzątkiem {i:egg_glaze|ostatnie jajko}, oddziel białko i schowaj je do lodówki na lukier. Żółtko i {i:eggs|jajka} ubij z resztą {i:sugar|cukru}, {i:vanilla_sugar|cukrem wanilinowym} i startą skórką z {i:lemon|cytryny}.",
+      "textUk": "Вимийте й ошпарте окропом {i:egg_glaze|останнє яйце}, відділіть білок і поставте його в холодильник для глазурі. Жовток і {i:eggs|яйця} збийте з рештою {i:sugar|цукру}, {i:vanilla_sugar|ванільним цукром} і натертою цедрою {i:lemon|лимона}.",
+      "cuePl": "masa jest jasna i puszysta",
+      "cueUk": "маса світла й пухка"
+    },
+    {
+      "id": "s5",
+      "action": "knead",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "flour",
+          "part": 0.9
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Wyrabianie ciasta",
+        "labelUk": "Замішування тіста"
+      },
+      "textPl": "Połącz zaczyn z masą jajeczną, dodaj resztę {i:flour|mąki} i {i:salt|sól}. Wyrabiaj, stopniowo wlewając ciepłe {i:butter|masło}, aż ciasto zacznie odchodzić od rąk.",
+      "textUk": "З'єднайте опару з яєчною масою, додайте решту {i:flour|борошна} й {i:salt|сіль}. Вимішуйте, поступово вливаючи тепле {i:butter|масло}, доки тісто не почне відставати від рук.",
+      "cuePl": "ciasto jest miękkie, lśniące i nie klei się do miski",
+      "cueUk": "тісто м'яке, блискуче й не липне до миски"
+    },
+    {
+      "id": "s6",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 5400,
+        "maxSec": 7200,
+        "labelPl": "Wyrastanie ciasta",
+        "labelUk": "Підйом тіста"
+      },
+      "textPl": "Przykryj miskę ściereczką i zostaw ciasto w ciepłym miejscu bez przeciągów do wyrośnięcia.",
+      "textUk": "Накрийте миску рушником і залиште тісто в теплому місці без протягів, щоб піднялося.",
+      "cuePl": "ciasto podwoiło objętość",
+      "cueUk": "тісто збільшилося вдвічі"
+    },
+    {
+      "id": "s7",
+      "action": "shape",
+      "tools": [
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Wmieszaj rodzynki w ciasto. Podziel je na dwie części i włóż do dwóch wysokich form wyłożonych papierem do pieczenia, wypełniając je do jednej trzeciej wysokości.",
+      "textUk": "Вмішайте родзинки в тісто. Розділіть його на дві частини й покладіть у дві високі форми, вистелені папером для випікання, заповнивши їх на третину висоти."
+    },
+    {
+      "id": "s8",
+      "action": "rest",
+      "tools": [
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2700,
+        "maxSec": 3600,
+        "labelPl": "Wyrastanie w formach",
+        "labelUk": "Підйом у формах"
+      },
+      "textPl": "Przykryj formy i zostaw ciasto do ponownego wyrośnięcia. Pod koniec nagrzej piekarnik.",
+      "textUk": "Накрийте форми й залиште тісто, щоб знову піднялося. Наприкінці розігрійте духовку.",
+      "cuePl": "ciasto sięga dwóch trzecich wysokości formy",
+      "cueUk": "тісто піднялося на дві третини форми"
+    },
+    {
+      "id": "s9",
+      "action": "bake",
+      "oven": {
+        "celsius": 170,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 3000,
+        "labelPl": "Paska",
+        "labelUk": "Паска"
+      },
+      "textPl": "Piecz paski w nagrzanym piekarniku. Jeśli wierzch za szybko się rumieni, przykryj go folią aluminiową.",
+      "textUk": "Випікайте паски в розігрітій духовці. Якщо верх надто швидко рум'яниться, накрийте його фольгою.",
+      "cuePl": "drewniany patyczek wbity w środek wychodzi suchy",
+      "cueUk": "дерев'яна шпажка, встромлена в середину, виходить сухою"
+    },
+    {
+      "id": "s10",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 5400,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wyjmij paski z form, połóż je ostrożnie na boku na kratce i wystudź całkowicie.",
+      "textUk": "Вийміть паски з форм, обережно покладіть на бік на решітку й повністю охолодіть.",
+      "cuePl": "paska jest zimna w dotyku",
+      "cueUk": "паска холодна на дотик"
+    },
+    {
+      "id": "s11",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
+        {
+          "key": "egg_glaze",
+          "part": 0.5
+        },
+        {
+          "key": "powdered_sugar"
+        },
+        {
+          "key": "lemon",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Ubij białko z {i:egg_glaze|jajka} z {i:powdered_sugar|cukrem pudrem} i odrobiną soku z {i:lemon|cytryny} na gęsty lukier. Rozsmaruj go na wierzchu pasek.",
+      "textUk": "Збийте білок {i:egg_glaze|яйця} з {i:powdered_sugar|цукровою пудрою} й кількома краплями соку {i:lemon|лимона} в густу глазур. Розподіліть її по верху пасок.",
+      "cuePl": "lukier jest biały, gęsty i nie spływa z łyżki",
+      "cueUk": "глазур біла, густа й не стікає"
+    },
+    {
+      "id": "s12",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1800,
+        "labelPl": "Lukier",
+        "labelUk": "Глазур"
+      },
+      "textPl": "Zostaw paski, aż lukier stwardnieje.",
+      "textUk": "Залиште паски, доки глазур не застигне.",
+      "cuePl": "lukier nie lepi się do palca",
+      "cueUk": "глазур не липне до пальця"
+    }
+  ]
+}

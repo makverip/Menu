@@ -1,0 +1,147 @@
+{
+  "id": "rec_pl_kasza_manna",
+  "schema": 2,
+  "titlePl": "Kasza manna na mleku",
+  "titleUk": "Манна каша",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "budget",
+    "one_pot",
+    "kids"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 78,
+  "emoji": "🥣",
+  "imageUrl": "asset:///recipes/rec_pl_kasza_manna.webp",
+  "ingredients": [
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 500,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "semolina",
+      "namePl": "Kasza manna",
+      "nameUk": "Манна крупа",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 12,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Zagotuj w garnku {i:milk|mleko} z {i:sugar|cukrem} i {i:salt|solą}, mieszając, żeby nie wykipiało.",
+      "textUk": "Доведіть до кипіння в каструлі {i:milk|молоко} з {i:sugar|цукром} та {i:salt|сіллю}, помішуючи, щоб не втекло."
+    },
+    {
+      "id": "s2",
+      "action": "pour",
+      "heat": "low",
+      "tools": [
+        "pot",
+        "whisk"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "semolina"
+        }
+      ],
+      "textPl": "Zmniejsz ogień i wsypuj {i:semolina|kaszę mannę} cienkim strumieniem, cały czas mieszając trzepaczką, żeby nie powstały grudki.",
+      "textUk": "Зменште вогонь і висипайте {i:semolina|манну крупу} тонкою цівкою, весь час помішуючи вінчиком, щоб не утворилися грудки."
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s2"
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 240,
+        "labelPl": "Kasza manna",
+        "labelUk": "Манна каша"
+      },
+      "cuePl": "kasza jest gęsta i spływa z łyżki powoli",
+      "cueUk": "каша густа й повільно стікає з ложки",
+      "uses": [],
+      "textPl": "Gotuj na małym ogniu, mieszając, aż kasza zgęstnieje.",
+      "textUk": "Варіть на малому вогні, помішуючи, поки каша не загусне."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Przełóż kaszę do miseczek i dodaj kawałek {i:butter|masła}.",
+      "textUk": "Викладіть кашу в миски й додайте шматочок {i:butter|масла}."
+    }
+  ]
+}

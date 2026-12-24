@@ -1,0 +1,214 @@
+{
+  "id": "rec_pl_karkowka_pieczona",
+  "schema": 2,
+  "titlePl": "Karkówka pieczona",
+  "titleUk": "Свиняча шийка запечена",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "make_ahead"
+  ],
+  "timeMinutes": 220,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 6,
+  "popularity": 65,
+  "emoji": "🥩",
+  "imageUrl": "asset:///recipes/rec_pl_karkowka_pieczona.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pork_neck",
+      "namePl": "Karkówka w całości",
+      "nameUk": "Свиняча шийка шматком",
+      "quantity": 1200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 4,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka",
+      "nameUk": "Солодка паприка",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 14,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "season",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "pork_neck"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "paprika_sweet"
+        },
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Natrzyj {i:pork_neck|mięso} {i:salt|solą}, {i:black_pepper|pieprzem}, {i:paprika_sweet|papryką}, {i:marjoram|majerankiem}, {i:mustard|musztardą}, {i:oil|olejem} i przeciśniętym {i:garlic|czosnkiem}.",
+      "textUk": "Натріть {i:pork_neck|м'ясо} {i:salt|сіллю}, {i:black_pepper|перцем}, {i:paprika_sweet|паприкою}, {i:marjoram|майораном}, {i:mustard|гірчицею}, {i:oil|олією} та пропущеним через прес {i:garlic|часником}."
+    },
+    {
+      "id": "s2",
+      "action": "marinate",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "labelPl": "Marynata",
+        "labelUk": "Маринад"
+      },
+      "textPl": "Przykryj i wstaw do lodówki (można zostawić na noc).",
+      "textUk": "Накрийте й поставте в холодильник (можна залишити на ніч)."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "oven": {
+        "celsius": 170,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "bay_leaf"
+        }
+      ],
+      "timer": {
+        "minSec": 6300,
+        "maxSec": 7200,
+        "labelPl": "Karkówka",
+        "labelUk": "Шийка"
+      },
+      "textPl": "Ułóż mięso w naczyniu na plastrach {i:onion|cebuli} z {i:bay_leaf|liściem laurowym}, podlej {q:150 ml} wody, przykryj i piecz.",
+      "textUk": "Викладіть м'ясо у форму на кружальця {i:onion|цибулі} з {i:bay_leaf|лавровим листом}, підлийте {q:150 ml} води, накрийте й запікайте.",
+      "cuePl": "widelec wchodzi bez oporu, a sok jest przejrzysty",
+      "cueUk": "виделка входить без опору, а сік прозорий"
+    },
+    {
+      "id": "s4",
+      "action": "roast",
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": false
+      },
+      "tools": [
+        "oven"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Rumienienie",
+        "labelUk": "Підрум'янювання"
+      },
+      "textPl": "Odkryj i dopiecz, polewając sosem, aż wierzch się zrumieni.",
+      "textUk": "Відкрийте й допечіть, поливаючи соком, доки верх не підрум'яниться."
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "textPl": "Odstaw przed krojeniem w plastry.",
+      "textUk": "Дайте постояти перед нарізанням на скибки."
+    }
+  ]
+}

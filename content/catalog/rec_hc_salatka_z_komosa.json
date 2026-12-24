@@ -1,0 +1,166 @@
+{
+  "id": "rec_hc_salatka_z_komosa",
+  "schema": 2,
+  "titlePl": "Sałatka z komosą ryżową",
+  "titleUk": "Салат з кіноа",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "second_breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "lunchbox",
+    "make_ahead"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 38,
+  "emoji": "🥗",
+  "imageUrl": "asset:///recipes/rec_hc_salatka_z_komosa.webp",
+  "ingredients": [
+    {
+      "ingredientId": "quinoa",
+      "namePl": "Komosa ryżowa",
+      "nameUk": "Кіноа",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórek",
+      "nameUk": "Огірок",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cherry_tomatoes",
+      "namePl": "Pomidorki koktajlowe",
+      "nameUk": "Помідори чері",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "feta_cheese",
+      "namePl": "Ser feta",
+      "nameUk": "Сир фета",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "fresh_mint",
+      "namePl": "Mięta świeża",
+      "nameUk": "Свіжа м'ята",
+      "quantity": 5,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa",
+      "nameUk": "Олія",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "quinoa"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Komosa",
+        "labelUk": "Кіноа"
+      },
+      "textPl": "Przepłucz {i:quinoa|komosę} i ugotuj w {q:300 ml} wody z {i:salt|solą} pod przykryciem, aż wchłonie wodę.",
+      "textUk": "Промийте {i:quinoa|кіноа} й зваріть у {q:300 ml} води з {i:salt|сіллю} під кришкою, доки вона не вбере воду."
+    },
+    {
+      "id": "s2",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Rozłóż komosę na talerzu, żeby szybciej ostygła.",
+      "textUk": "Розкладіть кіноа на тарілці, щоб швидше охолола."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "cherry_tomatoes"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "feta_cheese"
+        },
+        {
+          "key": "fresh_mint"
+        }
+      ],
+      "textPl": "Dodaj pokrojonego {i:cucumber|ogórka} i przekrojone {i:cherry_tomatoes|pomidorki}, skrop sokiem z {i:lemon|cytryny} i {i:oil|oliwą}, dopraw {i:black_pepper|pieprzem}. Na wierzchu pokrusz {i:feta_cheese|fetę} i dodaj {i:fresh_mint|miętę}.",
+      "textUk": "Додайте нарізаний {i:cucumber|огірок} і розрізані {i:cherry_tomatoes|чері}, збризніть соком {i:lemon|лимона} та {i:oil|олією}, приправте {i:black_pepper|перцем}. Зверху покришіть {i:feta_cheese|фету} й додайте {i:fresh_mint|м'яту}."
+    }
+  ]
+}

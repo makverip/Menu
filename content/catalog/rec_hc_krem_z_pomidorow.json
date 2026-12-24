@@ -1,0 +1,205 @@
+{
+  "id": "rec_hc_krem_z_pomidorow",
+  "schema": 2,
+  "titlePl": "Krem z pomidorów",
+  "titleUk": "Томатний крем-суп",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "blender",
+    "quick"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 67,
+  "emoji": "🍅",
+  "imageUrl": "asset:///recipes/rec_hc_krem_z_pomidorow.webp",
+  "ingredients": [
+    {
+      "ingredientId": "canned_tomatoes",
+      "namePl": "Pomidory krojone w puszce",
+      "nameUk": "Томати у власному соку",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej lub oliwa",
+      "nameUk": "Олія",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "chicken_stock",
+      "namePl": "Bulion warzywny lub drobiowy",
+      "nameUk": "Овочевий або курячий бульйон",
+      "quantity": 400,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "cream_18",
+      "namePl": "Śmietanka 18%",
+      "nameUk": "Вершки 18%",
+      "quantity": 80,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "fresh_basil_plant",
+      "namePl": "Świeża bazylia",
+      "nameUk": "Свіжий базилік",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Posiekaj {i:onion|cebulę} i {i:garlic|czosnek}. Rozgrzej {i:oil|olej} w garnku i podsmaż je do zeszklenia.",
+      "textUk": "Посічіть {i:onion|цибулю} та {i:garlic|часник}. Розігрійте {i:oil|олію} в каструлі й пасеруйте їх до прозорості.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "canned_tomatoes"
+        },
+        {
+          "key": "tomato_passata"
+        },
+        {
+          "key": "chicken_stock"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Gotowanie",
+        "labelUk": "Варіння"
+      },
+      "textPl": "Dodaj {i:canned_tomatoes|pomidory z puszki}, {i:tomato_passata|passatę}, {i:chicken_stock|bulion} i {i:sugar|cukier}. Gotuj na małym ogniu bez przykrycia, aż zupa lekko zgęstnieje.",
+      "textUk": "Додайте {i:canned_tomatoes|томати у власному соку}, {i:tomato_passata|пасату}, {i:chicken_stock|бульйон} і {i:sugar|цукор}. Варіть на малому вогні без кришки, доки суп злегка не загусне.",
+      "cuePl": "zupa jest aromatyczna i lekko gęstsza",
+      "cueUk": "суп ароматний і трохи густіший"
+    },
+    {
+      "id": "s3",
+      "action": "blend",
+      "tools": [
+        "blender",
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "cream_18"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Zblenduj zupę na gładki krem, wlej {i:cream_18|śmietankę} i dopraw {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
+      "textUk": "Перебийте суп блендером до гладкості, влийте {i:cream_18|вершки} й приправте {i:salt|сіллю} та {i:black_pepper|перцем}.",
+      "cuePl": "krem jest gładki i jednolity",
+      "cueUk": "крем-суп гладкий і однорідний"
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "fresh_basil_plant"
+        }
+      ],
+      "textPl": "Rozlej do misek i udekoruj listkami {i:fresh_basil_plant|bazylii}.",
+      "textUk": "Розлийте по тарілках і прикрасьте листочками {i:fresh_basil_plant|базиліку}."
+    }
+  ]
+}

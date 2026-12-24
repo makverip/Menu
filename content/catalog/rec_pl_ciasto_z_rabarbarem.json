@@ -1,0 +1,217 @@
+{
+  "id": "rec_pl_ciasto_z_rabarbarem",
+  "schema": 2,
+  "titlePl": "Ciasto z rabarbarem",
+  "titleUk": "Пиріг з ревенем",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven"
+  ],
+  "seasonMonths": [
+    5,
+    6
+  ],
+  "timeMinutes": 85,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 8,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 74,
+  "emoji": "🥧",
+  "imageUrl": "asset:///recipes/rec_pl_ciasto_z_rabarbarem.webp",
+  "ingredients": [
+    {
+      "ingredientId": "rhubarb",
+      "namePl": "Rabarbar",
+      "nameUk": "Ревінь",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 250,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач тіста",
+      "quantity": 8,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "1,5 łyżeczki",
+      "noteUk": "1,5 ч. ложки"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 160,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej roślinny",
+      "nameUk": "Рослинна олія",
+      "quantity": 100,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Натуральний йогурт",
+      "quantity": 100,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło zimne",
+      "nameUk": "Холодне вершкове масло",
+      "quantity": 50,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "key": "flour_topping",
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 80,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "key": "sugar_topping",
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 50,
+      "unitCode": "g",
+      "section": "topping"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "rhubarb"
+        }
+      ],
+      "textPl": "Umyj {i:rhubarb|rabarbar}, odetnij końce i pokrój łodygi na małe kawałki.",
+      "textUk": "Помийте {i:rhubarb|ревінь}, відріжте кінці й наріжте стебла невеликими шматочками."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "flour_topping"
+        },
+        {
+          "key": "sugar_topping"
+        }
+      ],
+      "textPl": "Rozetrzyj palcami zimne {i:butter|masło} z {i:flour_topping|mąką} i {i:sugar_topping|cukrem}, aż powstanie kruszonka.",
+      "textUk": "Розітріть пальцями холодне {i:butter|масло} з {i:flour_topping|борошном} і {i:sugar_topping|цукром}, доки не утвориться крихта."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "baking_powder"
+        }
+      ],
+      "textPl": "W drugiej misce roztrzep {i:eggs|jajka} z {i:sugar|cukrem}, dodaj {i:oil|olej} i {i:yogurt|jogurt}. Wsyp {i:flour|mąkę} z {i:baking_powder|proszkiem do pieczenia} i wymieszaj do gładkości.",
+      "textUk": "В іншій мисці збийте {i:eggs|яйця} з {i:sugar|цукром}, додайте {i:oil|олію} та {i:yogurt|йогурт}. Всипте {i:flour|борошно} з {i:baking_powder|розпушувачем} і перемішайте до однорідності."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 2700,
+        "labelPl": "Ciasto z rabarbarem",
+        "labelUk": "Пиріг з ревенем"
+      },
+      "textPl": "Przelej ciasto do formy wyłożonej papierem do pieczenia, ułóż na wierzchu rabarbar i posyp kruszonką. Piecz w nagrzanym piekarniku.",
+      "textUk": "Перелийте тісто у форму, вистелену пергаментом, викладіть зверху ревінь і посипте крихтою. Випікайте в розігрітій духовці.",
+      "cuePl": "kruszonka jest złocista, a wykałaczka sucha",
+      "cueUk": "крихта золотиста, а зубочистка суха"
+    },
+    {
+      "id": "s5",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wystudź ciasto w formie przed pokrojeniem.",
+      "textUk": "Залиште пиріг охолонути у формі перед нарізанням."
+    }
+  ]
+}

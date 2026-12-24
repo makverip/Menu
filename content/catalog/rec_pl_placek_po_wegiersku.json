@@ -1,0 +1,264 @@
+{
+  "id": "rec_pl_placek_po_wegiersku",
+  "schema": 2,
+  "titlePl": "Placek po węgiersku",
+  "titleUk": "Дерун з гуляшем по-угорськи",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_oven"
+  ],
+  "timeMinutes": 150,
+  "activeMinutes": 60,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 65,
+  "emoji": "🥘",
+  "imageUrl": "asset:///recipes/rec_pl_placek_po_wegiersku.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pork_shoulder",
+      "namePl": "Łopatka wieprzowa",
+      "nameUk": "Свиняча лопатка",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Солодкий перець",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_paste",
+      "namePl": "Koncentrat pomidorowy",
+      "nameUk": "Томатна паста",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka",
+      "nameUk": "Солодка паприка",
+      "quantity": 8,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "paprika_hot",
+      "namePl": "Papryka ostra",
+      "nameUk": "Гострий перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 1000,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 100,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 100,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pot",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pork_shoulder"
+        },
+        {
+          "key": "oil",
+          "part": 0.3
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Mięso",
+        "labelUk": "М'ясо"
+      },
+      "textPl": "Pokrój {i:pork_shoulder|łopatkę} w kostkę i obsmaż na części {i:oil|oleju}, potem dodaj {i:onion|cebulę} i {i:garlic|czosnek}.",
+      "textUk": "Наріжте {i:pork_shoulder|лопатку} кубиками й обсмажте на частині {i:oil|олії}, потім додайте {i:onion|цибулю} та {i:garlic|часник}."
+    },
+    {
+      "id": "s2",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "paprika_sweet"
+        },
+        {
+          "key": "paprika_hot"
+        },
+        {
+          "key": "tomato_paste"
+        },
+        {
+          "key": "salt",
+          "part": 0.6
+        },
+        {
+          "key": "bell_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 4500,
+        "maxSec": 5400,
+        "labelPl": "Gulasz",
+        "labelUk": "Гуляш"
+      },
+      "textPl": "Dodaj {i:paprika_sweet|paprykę słodką}, {i:paprika_hot|ostrą}, {i:tomato_paste|koncentrat}, {i:salt|sól} i {q:300 ml} wody i duś pod przykryciem. W połowie dorzuć pokrojoną {i:bell_pepper|paprykę}.",
+      "textUk": "Додайте {i:paprika_sweet|солодку паприку}, {i:paprika_hot|гострий перець}, {i:tomato_paste|томатну пасту}, {i:salt|сіль} і {q:300 ml} води й тушкуйте під кришкою. На середині додайте нарізаний {i:bell_pepper|солодкий перець}.",
+      "cuePl": "mięso jest miękkie, sos gęsty",
+      "cueUk": "м'ясо м'яке, соус густий"
+    },
+    {
+      "id": "s3",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "salt",
+          "part": 0.4
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, zetrzyj na drobnych oczkach, odlej nadmiar soku i wymieszaj z {i:eggs|jajkiem}, {i:flour|mąką}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, натріть на дрібній тертці, злийте зайвий сік і змішайте з {i:eggs|яйцем}, {i:flour|борошном}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.7
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Placek",
+        "labelUk": "Дерун"
+      },
+      "textPl": "Na dobrze rozgrzanym {i:oil|oleju} rozsmaruj cienko duży placek i smaż z obu stron na chrupiąco. Usmaż tak 4 placki.",
+      "textUk": "На добре розігрітій {i:oil|олії} розподіліть тонким шаром великий дерун і смажте з обох боків до хрусткої скоринки. Так посмажте 4 деруни.",
+      "cuePl": "brzegi są ciemnozłote i chrupiące",
+      "cueUk": "краї темно-золотисті й хрусткі"
+    },
+    {
+      "id": "s5",
+      "action": "assemble",
+      "after": [
+        "s2",
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Na połówkę placka nałóż gulasz, przykryj drugą i polej {i:sour_cream|śmietaną}.",
+      "textUk": "На половину деруна викладіть гуляш, накрийте другою половиною й полийте {i:sour_cream|сметаною}."
+    }
+  ]
+}

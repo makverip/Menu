@@ -1,0 +1,238 @@
+{
+  "id": "rec_pl_watrobka_z_cebula",
+  "schema": 2,
+  "titlePl": "Wątróbka drobiowa z cebulą",
+  "titleUk": "Куряча печінка з цибулею",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "budget",
+    "few_ingredients",
+    "no_oven"
+  ],
+  "timeMinutes": 55,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 93,
+  "emoji": "🧅",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_liver",
+      "namePl": "Wątróbka drobiowa",
+      "nameUk": "Куряча печінка",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko do moczenia",
+      "nameUk": "Молоко для замочування",
+      "quantity": 200,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 40,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 2,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1800,
+        "labelPl": "Moczenie",
+        "labelUk": "Замочування"
+      },
+      "uses": [
+        {
+          "key": "chicken_liver",
+          "part": 0.5
+        },
+        {
+          "key": "milk"
+        }
+      ],
+      "textPl": "Oczyść {i:chicken_liver|wątróbkę} z błonek i żyłek, zalej {i:milk|mlekiem} i odstaw, żeby straciła gorycz.",
+      "textUk": "Очистіть {i:chicken_liver|печінку} від плівок і жилок, залийте {i:milk|молоком} і залиште, щоб зникла гіркота."
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę} i pokrój w cienkie piórka.",
+      "textUk": "Очистіть {i:onion|цибулю} й наріжте тонкими півкільцями."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "cuePl": "cebula jest złota i miękka",
+      "cueUk": "цибуля золотиста й м'яка",
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Roztop {i:butter|masło} na patelni i smaż cebulę na średnim ogniu, często mieszając. Przełóż ją na talerz.",
+      "textUk": "Розтопіть {i:butter|вершкове масло} на сковороді й смажте цибулю на середньому вогні, часто помішуючи. Перекладіть її на тарілку."
+    },
+    {
+      "id": "s4",
+      "action": "coat",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "chicken_liver",
+          "part": 0.5
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Odlej mleko, osusz {i:chicken_liver|wątróbkę} ręcznikiem papierowym i obtocz w {i:flour|mące}, strząsając nadmiar.",
+      "textUk": "Злийте молоко, обсушіть {i:chicken_liver|печінку} паперовим рушником і обваляйте в {i:flour|борошні}, струсивши зайве."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s4"
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Jedna partia",
+        "labelUk": "Одна порція"
+      },
+      "cuePl": "w środku nie ma już różowego soku, a kawałek jest nadal miękki",
+      "cueUk": "всередині вже немає рожевого соку, а шматок ще м'який",
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Rozgrzej {i:oil|olej} na patelni na mocnym ogniu i smaż wątróbkę partiami, obracając, aż się zarumieni. Nie smaż jej zbyt długo, bo stanie się twarda.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді на сильному вогні й смажте печінку порціями, перевертаючи, доки не підрум'яниться. Не пересмажуйте, бо вона стане твердою."
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 90,
+        "maxSec": 120,
+        "labelPl": "Razem",
+        "labelUk": "Разом"
+      },
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "marjoram"
+        }
+      ],
+      "textPl": "Wróć cebulę na patelnię, dopraw {i:salt|solą}, {i:black_pepper|pieprzem} i {i:marjoram|majerankiem} i chwilę razem podgrzej.",
+      "textUk": "Поверніть цибулю на сковороду, приправте {i:salt|сіллю}, {i:black_pepper|перцем} і {i:marjoram|майораном} та разом прогрійте."
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj od razu z puree ziemniaczanym lub kaszą i z ogórkiem kiszonym.",
+      "textUk": "Подавайте одразу з картопляним пюре чи кашею та квашеним огірком."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_watrobka_z_cebula.webp"
+}

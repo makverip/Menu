@@ -1,0 +1,215 @@
+{
+  "id": "rec_hc_salatka_makaronowa",
+  "schema": 2,
+  "titlePl": "Sałatka makaronowa",
+  "titleUk": "Салат з макаронами",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "second_breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "make_ahead",
+    "lunchbox",
+    "party"
+  ],
+  "timeMinutes": 55,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 97,
+  "emoji": "🥗",
+  "ingredients": [
+    {
+      "ingredientId": "fusilli",
+      "namePl": "Makaron świderki",
+      "nameUk": "Макарони фузіллі",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pork_ham_cooked",
+      "namePl": "Szynka gotowana",
+      "nameUk": "Варена шинка",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "corn",
+      "namePl": "Kukurydza z puszki",
+      "nameUk": "Кукурудза консервована",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cherry_tomatoes",
+      "namePl": "Pomidorki koktajlowe",
+      "nameUk": "Помідори чері",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórek",
+      "nameUk": "Огірок",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 45,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Йогурт натуральний",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "fusilli"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 660,
+        "labelPl": "Makaron",
+        "labelUk": "Макарони"
+      },
+      "textPl": "Ugotuj {i:fusilli|makaron} al dente w {q:2000 ml} osolonej wody.",
+      "textUk": "Зваріть {i:fusilli|макарони} до стану al dente в {q:2000 ml} підсоленої води.",
+      "cuePl": "makaron jest sprężysty, ale nie twardy w środku",
+      "cueUk": "макарони пружні, але не тверді всередині"
+    },
+    {
+      "id": "s2",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pork_ham_cooked"
+        },
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "cherry_tomatoes"
+        }
+      ],
+      "textPl": "Pokrój w kostkę {i:pork_ham_cooked|szynkę} i {i:cucumber|ogórek}, a {i:cherry_tomatoes|pomidorki} przekrój na połówki.",
+      "textUk": "Наріжте кубиками {i:pork_ham_cooked|шинку} та {i:cucumber|огірок}, а {i:cherry_tomatoes|помідори чері} розріжте навпіл."
+    },
+    {
+      "id": "s3",
+      "action": "drain",
+      "tools": [
+        "sieve"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [],
+      "textPl": "Odcedź makaron, przepłucz zimną wodą i dobrze osącz.",
+      "textUk": "Злийте воду з макаронів, промийте холодною водою й дайте добре стекти."
+    },
+    {
+      "id": "s4",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "W dużej misce wymieszaj {i:mayo|majonez} z {i:yogurt|jogurtem}, przeciśniętym przez praskę {i:garlic|czosnkiem}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "У великій мисці змішайте {i:mayo|майонез} з {i:yogurt|йогуртом}, видавленим через прес {i:garlic|часником}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "corn"
+        }
+      ],
+      "textPl": "Dodaj makaron, szynkę i warzywa oraz odsączoną {i:corn|kukurydzę} i delikatnie wymieszaj.",
+      "textUk": "Додайте макарони, шинку й овочі та {i:corn|кукурудзу} без рідини й обережно перемішайте."
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 3600,
+        "labelPl": "Schładzanie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Przed podaniem schłódź sałatkę w lodówce.",
+      "textUk": "Перед подачею охолодіть салат у холодильнику."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_hc_salatka_makaronowa.webp"
+}

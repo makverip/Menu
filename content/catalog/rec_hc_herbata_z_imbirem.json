@@ -1,0 +1,124 @@
+{
+  "id": "rec_hc_herbata_z_imbirem",
+  "schema": 2,
+  "titlePl": "Herbata z imbirem",
+  "titleUk": "Імбирний чай",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "seasonMonths": [
+    10,
+    11,
+    12,
+    1,
+    2,
+    3
+  ],
+  "popularity": 79,
+  "emoji": "🫚",
+  "imageUrl": "asset:///recipes/rec_hc_herbata_z_imbirem.webp",
+  "ingredients": [
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir",
+      "nameUk": "Імбир",
+      "quantity": 20,
+      "unitCode": "g",
+      "notePl": "kawałek około 4 cm",
+      "noteUk": "шматочок близько 4 см"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 2,
+      "unitCode": "tbsp",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "ginger"
+        }
+      ],
+      "textPl": "Obierz {i:ginger|imbir} łyżeczką i pokrój w cienkie plasterki.",
+      "textUk": "Очистьте {i:ginger|імбир} ложечкою й наріжте тонкими скибочками."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Napar",
+        "labelUk": "Відвар"
+      },
+      "textPl": "Zagotuj w rondelku {q:500 ml} wody, wrzuć imbir i gotuj pod przykryciem na małym ogniu.",
+      "textUk": "Доведіть до кипіння в малій каструлі {q:500 ml} води, покладіть імбир і варіть під кришкою на малому вогні.",
+      "cuePl": "napar jest żółtawy i mocno pachnie imbirem",
+      "cueUk": "відвар жовтуватий і сильно пахне імбиром"
+    },
+    {
+      "id": "s3",
+      "action": "cool",
+      "tools": [
+        "sieve"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 600,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Przecedź napar do kubków i odstaw na kilka minut, żeby był gorący, ale nie parzył.",
+      "textUk": "Процідіть відвар у чашки й залиште на кілька хвилин, щоб він був гарячим, але не обпікав."
+    },
+    {
+      "id": "s4",
+      "action": "season",
+      "uses": [
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "honey"
+        }
+      ],
+      "textPl": "Wyciśnij do kubków sok z {i:lemon|cytryny}, dodaj {i:honey|miód} i zamieszaj.",
+      "textUk": "Вичавіть у чашки сік з {i:lemon|лимона}, додайте {i:honey|мед} і розмішайте."
+    }
+  ]
+}

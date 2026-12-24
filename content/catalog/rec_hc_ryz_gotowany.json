@@ -1,0 +1,121 @@
+{
+  "schema": 2,
+  "id": "rec_hc_ryz_gotowany",
+  "titlePl": "Ryż gotowany",
+  "titleUk": "Відварний рис",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "few_ingredients",
+    "budget",
+    "kids"
+  ],
+  "timeMinutes": 30,
+  "activeMinutes": 8,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 78,
+  "emoji": "🍚",
+  "ingredients": [
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż biały długoziarnisty",
+      "nameUk": "Білий довгозернистий рис",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "textPl": "Przepłucz {i:rice|ryż} na sitku pod zimną wodą, aż woda będzie prawie przejrzysta.",
+      "textUk": "Промийте {i:rice|рис} на друшляку під холодною водою, доки вода не стане майже прозорою."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "low",
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 780,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "textPl": "Zagotuj {q:400 ml} wody z {i:salt|solą}, wsyp ryż i raz zamieszaj. Przykryj pokrywką i gotuj na najmniejszym ogniu.",
+      "textUk": "Закип'ятіть {q:400 ml} води із {i:salt|сіллю}, висипте рис і один раз перемішайте. Накрийте кришкою й варіть на найменшому вогні.",
+      "cuePl": "woda jest wchłonięta",
+      "cueUk": "вода вся увібралася"
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Dochodzenie",
+        "labelUk": "Дозрівання"
+      },
+      "textPl": "Zdejmij garnek z ognia i zostaw ryż pod przykryciem.",
+      "textUk": "Зніміть каструлю з вогню й залиште рис під кришкою."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Rozluźnij ryż widelcem, w razie ochoty dodaj {i:butter|masło} i podawaj.",
+      "textUk": "Розпушіть рис виделкою, за бажання додайте {i:butter|масло} й подавайте.",
+      "cuePl": "ziarna są sypkie i nie kleją się",
+      "cueUk": "зернинки розсипчасті й не злипаються"
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_hc_ryz_gotowany.webp"
+}

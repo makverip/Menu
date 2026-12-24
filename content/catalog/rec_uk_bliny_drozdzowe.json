@@ -1,0 +1,207 @@
+{
+  "id": "rec_uk_bliny_drozdzowe",
+  "schema": 2,
+  "titlePl": "Bliny drożdżowe",
+  "titleUk": "Дріжджові млинці",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "no_oven",
+    "party",
+    "kids"
+  ],
+  "seasonMonths": [
+    2,
+    3
+  ],
+  "timeMinutes": 95,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 4,
+  "yieldMode": "pieces",
+  "yieldCount": 14,
+  "popularity": 63,
+  "emoji": "🥞",
+  "imageUrl": "asset:///recipes/rec_uk_bliny_drozdzowe.webp",
+  "ingredients": [
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko ciepłe",
+      "nameUk": "Тепле молоко",
+      "quantity": 500,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "dry_yeast",
+      "namePl": "Drożdże suszone",
+      "nameUk": "Сухі дріжджі",
+      "quantity": 7,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "1 opakowanie",
+      "noteUk": "1 пакетик"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 30,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "fixed",
+      "notePl": "0,5 łyżeczki",
+      "noteUk": "0,5 ч. ложки"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно пшеничне",
+      "quantity": 320,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej roślinny",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło do smarowania",
+      "nameUk": "Вершкове масло для змащування",
+      "quantity": 30,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "dry_yeast"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Wlej ciepłe {i:milk|mleko} do miski, rozpuść w nim {i:dry_yeast|drożdże} i {i:sugar|cukier}. Dodaj {i:eggs|jajka}, {i:salt|sól} i stopniowo wsypuj {i:flour|mąkę}, mieszając trzepaczką na gładkie ciasto.",
+      "textUk": "Влийте тепле {i:milk|молоко} в миску, розчиніть у ньому {i:dry_yeast|дріжджі} й {i:sugar|цукор}. Додайте {i:eggs|яйця}, {i:salt|сіль} і поступово всипайте {i:flour|борошно}, розмішуючи вінчиком до гладкого тіста."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 2700,
+        "maxSec": 3600,
+        "labelPl": "Wyrastanie ciasta",
+        "labelUk": "Підходження тіста"
+      },
+      "textPl": "Przykryj miskę ściereczką i odstaw w ciepłe miejsce do wyrośnięcia, aż na powierzchni pojawią się liczne bąbelki.",
+      "textUk": "Накрийте миску рушником і поставте в тепле місце, щоб тісто підійшло, а на поверхні з'явилися численні бульбашки.",
+      "cuePl": "ciasto podwoiło objętość",
+      "cueUk": "тісто збільшилося вдвічі"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Wlej połowę {i:oil|oleju} do wyrośniętego ciasta i delikatnie wymieszaj chochelką, bez długiego ubijania.",
+      "textUk": "Влийте половину {i:oil|олії} в тісто, що підійшло, й обережно перемішайте ополоником."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Smażenie blinów",
+        "labelUk": "Смаження млинців"
+      },
+      "textPl": "Rozgrzej patelnię i cienko posmaruj ją pozostałym {i:oil|olejem}. Wlewaj porcje ciasta i smaż bliny z obu stron na złoty kolor.",
+      "textUk": "Розігрійте сковороду й тонко змастіть її рештою {i:oil|олії}. Вливайте порції тіста й смажте млинці з обох боків до золотистого кольору.",
+      "cuePl": "powierzchnia jest dziurkowana i złocista",
+      "cueUk": "поверхня пориста й золотиста"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Gorące bliny układaj na talerzu i cienko smaruj {i:butter|masłem}. Podawaj na ciepło.",
+      "textUk": "Гарячі млинці складайте на тарілку й тонко змащуйте {i:butter|маслом}. Подавайте теплими."
+    }
+  ]
+}

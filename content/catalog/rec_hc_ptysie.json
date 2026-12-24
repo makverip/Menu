@@ -1,0 +1,192 @@
+{
+  "id": "rec_hc_ptysie",
+  "schema": 2,
+  "titlePl": "Ptysie",
+  "titleUk": "Заварні тістечка з вершками",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "party",
+    "french"
+  ],
+  "timeMinutes": 80,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 12,
+  "yieldMode": "pieces",
+  "yieldCount": 12,
+  "popularity": 76,
+  "emoji": "🧁",
+  "imageUrl": "asset:///recipes/rec_hc_ptysie.webp",
+  "ingredients": [
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30% (dobrze schłodzona)",
+      "nameUk": "Вершки 30% (добре охолоджені)",
+      "quantity": 400,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Zagotuj {q:250 ml} wody z {i:butter|masłem} i {i:salt|solą}.",
+      "textUk": "Закип'ятіть {q:250 ml} води з {i:butter|маслом} та {i:salt|сіллю}."
+    },
+    {
+      "id": "s2",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Zaparzanie",
+        "labelUk": "Заварювання"
+      },
+      "textPl": "Wsyp od razu całą {i:flour|mąkę} i mieszaj na małym ogniu, aż ciasto będzie gładkie i odejdzie od ścianek. Przestudź kilka minut.",
+      "textUk": "Всипте одразу все {i:flour|борошно} й мішайте на малому вогні, доки тісто не стане гладким і не відставатиме від стінок. Трохи остудіть."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "mixer",
+        "oven"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Włącz piekarnik. Wbijaj {i:eggs|jajka} po jednym, za każdym razem dobrze mieszając, aż ciasto będzie lśniące i gęste.",
+      "textUk": "Увімкніть духовку. Вбивайте {i:eggs|яйця} по одному, щоразу добре вимішуючи, доки тісто не стане блискучим і густим."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2100,
+        "labelPl": "Ptysie",
+        "labelUk": "Тістечка"
+      },
+      "textPl": "Na blachę z papierem nakładaj kulki w dużych odstępach i piecz, nie otwierając piekarnika.",
+      "textUk": "На деко з пергаментом викладайте кульки на великій відстані й випікайте, не відчиняючи духовку.",
+      "cuePl": "ptysie są mocno złote i lekkie",
+      "cueUk": "тістечка добре зарум'янені й легкі"
+    },
+    {
+      "id": "s5",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Przekrój i ostudź, żeby para uciekła.",
+      "textUk": "Розріжте й остудіть, щоб вийшла пара."
+    },
+    {
+      "id": "s6",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cream_30"
+        },
+        {
+          "key": "powdered_sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "textPl": "Ubij {i:cream_30|śmietankę} z {i:powdered_sugar|cukrem pudrem} i {i:vanilla_sugar|cukrem wanilinowym}, napełnij ptysie i trzymaj w lodówce do 1 dnia.",
+      "textUk": "Збийте {i:cream_30|вершки} з {i:powdered_sugar|цукровою пудрою} та {i:vanilla_sugar|ванільним цукром}, наповніть тістечка й зберігайте в холодильнику до доби."
+    }
+  ]
+}

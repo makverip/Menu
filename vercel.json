@@ -1,1 +1,13 @@
-{}
+{
+  "rewrites": [
+    { "source": "/content/(.*)", "destination": "/api/content?path=$1" }
+  ],
+  "functions": {
+    "api/promos.js": { "maxDuration": 60 }
+  },
+  "git": {
+    "deploymentEnabled": {
+      "content-pack": false
+    }
+  }
+}

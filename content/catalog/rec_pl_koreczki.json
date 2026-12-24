@@ -1,0 +1,119 @@
+{
+  "schema": 2,
+  "imageUrl": "asset:///recipes/rec_pl_koreczki.webp",
+  "id": "rec_pl_koreczki",
+  "titlePl": "Koreczki",
+  "titleUk": "Канапе на шпажках",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "snack",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "no_cook",
+    "party",
+    "kids"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 6,
+  "yieldMode": "pieces",
+  "yieldCount": 16,
+  "popularity": 72,
+  "emoji": "🍢",
+  "ingredients": [
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Твердий сир",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "green_grapes",
+      "namePl": "Winogrona jasne",
+      "nameUk": "Світлий виноград",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pork_ham_cooked",
+      "namePl": "Szynka gotowana",
+      "nameUk": "Варена шинка",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pickled_gherkins",
+      "namePl": "Korniszony",
+      "nameUk": "Корнішони",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cherry_tomatoes",
+      "namePl": "Pomidorki koktajlowe",
+      "nameUk": "Помідори чері",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "olives",
+      "namePl": "Oliwki",
+      "nameUk": "Оливки",
+      "quantity": 60,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "uses": [
+        {
+          "key": "green_grapes"
+        },
+        {
+          "key": "cherry_tomatoes"
+        },
+        {
+          "key": "pickled_gherkins"
+        },
+        {
+          "key": "olives"
+        }
+      ],
+      "textPl": "Umyj {i:green_grapes|winogrona} i {i:cherry_tomatoes|pomidorki koktajlowe} i dobrze osusz. Odsącz {i:pickled_gherkins|korniszony} i {i:olives|oliwki}.",
+      "textUk": "Помийте {i:green_grapes|виноград} і {i:cherry_tomatoes|помідори чері} та добре обсушіть. Відцідіть {i:pickled_gherkins|корнішони} й {i:olives|оливки}."
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "hard_cheese"
+        },
+        {
+          "key": "pork_ham_cooked"
+        }
+      ],
+      "textPl": "Pokrój {i:hard_cheese|ser} w kostkę o boku około 2 cm, a {i:pork_ham_cooked|szynkę} na paski i zwiń w rulony.",
+      "textUk": "Наріжте {i:hard_cheese|сир} кубиками зі стороною близько 2 см, а {i:pork_ham_cooked|шинку} смужками й згорніть у рулетики."
+    },
+    {
+      "id": "s3",
+      "action": "assemble",
+      "uses": [],
+      "textPl": "Nabijaj składniki na wykałaczki lub krótkie patyczki, np. ser z winogronem albo rulonik z szynki z serem, korniszonem i pomidorkiem. Ułóż koreczki na półmisku.",
+      "textUk": "Нанизуйте інгредієнти на зубочистки або короткі шпажки, наприклад сир з виноградом чи рулетик із шинки з сиром, корнішоном і помідором чері. Викладіть канапе на блюдо."
+    }
+  ]
+}

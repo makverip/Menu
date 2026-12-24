@@ -1,0 +1,161 @@
+{
+  "id": "rec_pl_placki_dyniowe",
+  "schema": 2,
+  "titlePl": "Placki dyniowe",
+  "titleUk": "Гарбузові оладки",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "kids",
+    "no_oven"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 3,
+  "seasonMonths": [
+    9,
+    10,
+    11
+  ],
+  "popularity": 55,
+  "emoji": "🎃",
+  "imageUrl": "asset:///recipes/rec_pl_placki_dyniowe.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pumpkin",
+      "namePl": "Dynia",
+      "nameUk": "Гарбуз",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 20,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 2,
+      "unitCode": "g",
+      "optional": true,
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana do podania",
+      "nameUk": "Сметана для подачі",
+      "quantity": 100,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "pumpkin"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "baking_powder"
+        },
+        {
+          "key": "cinnamon"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Zetrzyj obraną {i:pumpkin|dynię} na drobnych oczkach i wymieszaj z {i:eggs|jajkami}, {i:flour|mąką}, {i:sugar|cukrem}, {i:baking_powder|proszkiem}, {i:cinnamon|cynamonem} i {i:salt|solą}.",
+      "textUk": "Натріть очищений {i:pumpkin|гарбуз} на дрібній тертці й змішайте з {i:eggs|яйцями}, {i:flour|борошном}, {i:sugar|цукром}, {i:baking_powder|розпушувачем}, {i:cinnamon|корицею} та {i:salt|сіллю}."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "textPl": "Na rozgrzanym {i:oil|oleju} nakładaj łyżką małe placki i smaż z obu stron na złoto. Podawaj ze {i:sour_cream|śmietaną}.",
+      "textUk": "На розігріту {i:oil|олію} викладайте ложкою невеликі оладки й смажте з обох боків до золотистості. Подавайте зі {i:sour_cream|сметаною}.",
+      "cuePl": "brzegi są rumiane, a środek ścięty",
+      "cueUk": "краї рум'яні, а середина пропеклася"
+    }
+  ]
+}

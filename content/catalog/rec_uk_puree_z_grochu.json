@@ -1,0 +1,157 @@
+{
+  "id": "rec_uk_puree_z_grochu",
+  "schema": 2,
+  "titlePl": "Puree z grochu",
+  "titleUk": "Горохове пюре",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "budget",
+    "few_ingredients"
+  ],
+  "timeMinutes": 60,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 61,
+  "emoji": "🥣",
+  "imageUrl": "asset:///recipes/rec_uk_puree_z_grochu.webp",
+  "prepAhead": [
+    {
+      "textPl": "Wieczorem namocz groch w dużej ilości zimnej wody na noc.",
+      "textUk": "Увечері замочіть горох у великій кількості холодної води на ніч.",
+      "minutesBefore": 720
+    }
+  ],
+  "ingredients": [
+    {
+      "ingredientId": "dry_peas",
+      "namePl": "Groch łuskany",
+      "nameUk": "Горох сушений",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "dry_peas"
+        }
+      ],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 3000,
+        "labelPl": "Groch",
+        "labelUk": "Горох"
+      },
+      "cuePl": "groch jest bardzo miękki i zaczyna się rozpadać",
+      "cueUk": "горох дуже м'який і починає розварюватися",
+      "textPl": "Odcedź namoczony {i:dry_peas|groch}, opłucz, zalej {q:900 ml} świeżej wody i gotuj na małym ogniu bez solenia, od czasu do czasu mieszając.",
+      "textUk": "Відцідіть замочений {i:dry_peas|горох}, промийте, залийте {q:900 ml} свіжої води й варіть на малому вогні без солі, час від часу помішуючи."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "cuePl": "cebula jest złocista",
+      "cueUk": "цибуля золотиста",
+      "textPl": "Pokrój {i:onion|cebulę} w drobną kostkę i podsmaż na {i:oil|oleju} do zrumienienia.",
+      "textUk": "Наріжте {i:onion|цибулю} дрібними кубиками й обсмажте на {i:oil|олії} до рум'яності."
+    },
+    {
+      "id": "s3",
+      "action": "mash",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "cuePl": "gładkie, kremowe puree",
+      "cueUk": "гладке, кремове пюре",
+      "textPl": "Odlej nadmiar wody z grochu, dodaj {i:butter|masło}, {i:salt|sól} i {i:black_pepper|pieprz} i dokładnie utłucz lub zblenduj.",
+      "textUk": "Злийте зайву воду з гороху, додайте {i:butter|масло}, {i:salt|сіль} і {i:black_pepper|перець} та ретельно розімніть товкачем або перебийте блендером."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Przełóż puree na talerz, wyłóż na wierzch podsmażoną cebulę i podawaj na ciepło.",
+      "textUk": "Викладіть пюре на тарілку, зверху додайте підсмажену цибулю й подавайте теплим."
+    }
+  ]
+}

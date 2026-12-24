@@ -1,0 +1,210 @@
+{
+  "id": "rec_as_marchewka_po_koreansku",
+  "schema": 2,
+  "titlePl": "Marchewka po koreańsku",
+  "titleUk": "Морква по-корейськи",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "no_cook",
+    "make_ahead",
+    "korean"
+  ],
+  "timeMinutes": 120,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 77,
+  "emoji": "🥕",
+  "ingredients": [
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 12,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "apple_cider_vinegar",
+      "namePl": "Ocet jabłkowy",
+      "nameUk": "Яблучний оцет",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "coriander_seed",
+      "namePl": "Kolendra mielona",
+      "nameUk": "Мелений коріандр",
+      "quantity": 2,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "paprika_hot",
+      "namePl": "Papryka ostra mielona",
+      "nameUk": "Гостра мелена паприка",
+      "quantity": 1,
+      "unitCode": "g",
+      "notePl": "0,5 łyżeczki",
+      "noteUk": "0,5 ч. ложки"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 4,
+      "unitCode": "tbsp"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        }
+      ],
+      "textPl": "Obierz {i:carrot|marchew} i zetrzyj na tarce do marchewki po koreańsku lub pokrój w cienkie słupki.",
+      "textUk": "Очистіть {i:carrot|моркву} й натріть на тертці для моркви по-корейськи або наріжте тонкою соломкою."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "apple_cider_vinegar"
+        }
+      ],
+      "textPl": "Dodaj {i:sugar|cukier}, {i:salt|sól} i {i:apple_cider_vinegar|ocet}, a potem ugniataj marchew rękami.",
+      "textUk": "Додайте {i:sugar|цукор}, {i:salt|сіль} та {i:apple_cider_vinegar|оцет}, а потім розімніть моркву руками.",
+      "cuePl": "marchewka puściła sok i zmiękła",
+      "cueUk": "морква пустила сік і стала м'якшою"
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Marynowanie",
+        "labelUk": "Маринування"
+      },
+      "textPl": "Odstaw marchewkę, żeby wchłonęła zalewę.",
+      "textUk": "Залиште моркву, щоб вона увібрала маринад."
+    },
+    {
+      "id": "s4",
+      "action": "season",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "coriander_seed"
+        },
+        {
+          "key": "paprika_hot"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dodaj przeciśnięty przez praskę {i:garlic|czosnek}, {i:coriander_seed|kolendrę}, {i:paprika_hot|ostrą paprykę} i {i:black_pepper|pieprz}.",
+      "textUk": "Додайте видавлений через прес {i:garlic|часник}, {i:coriander_seed|коріандр}, {i:paprika_hot|гостру паприку} та {i:black_pepper|перець}."
+    },
+    {
+      "id": "s5",
+      "action": "pour",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Olej",
+        "labelUk": "Олія"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} w małym rondelku i od razu wylej na marchewkę z przyprawami.",
+      "textUk": "Розігрійте {i:oil|олію} в маленькій каструлі й одразу вилийте на моркву зі спеціями.",
+      "cuePl": "olej jest bardzo gorący i lekko dymi",
+      "cueUk": "олія дуже гаряча й ледь димить"
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 7200,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wymieszaj, przykryj i wstaw do lodówki, żeby smaki się przegryzły.",
+      "textUk": "Перемішайте, накрийте й поставте в холодильник, щоб смаки поєдналися."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_as_marchewka_po_koreansku.webp"
+}

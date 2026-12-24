@@ -1,0 +1,135 @@
+{
+  "id": "rec_rice_apples",
+  "schema": 2,
+  "titlePl": "Ryż zapiekany z jabłkami i śmietaną",
+  "titleUk": "Солодкий рис із яблуками та сметаною",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "kids",
+    "budget"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_rice_apples.webp",
+  "ingredients": [
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 400,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłka",
+      "nameUk": "Яблука",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "rice"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Ryż na mleku",
+        "labelUk": "Рис на молоці"
+      },
+      "textPl": "Ugotuj {i:rice|ryż} na {i:milk|mleku} z odrobiną {i:butter|masła} i {i:sugar|cukru}, od czasu do czasu mieszając.",
+      "textUk": "Зваріть {i:rice|рис} на {i:milk|молоці} з вершковим {i:butter|маслом} і {i:sugar|цукром}, час від часу помішуючи.",
+      "cuePl": "ryż jest miękki, a mleko prawie wchłonięte",
+      "cueUk": "рис м'який, а молоко майже увібралося"
+    },
+    {
+      "id": "s2",
+      "action": "grate",
+      "tools": [
+        "grater"
+      ],
+      "after": [
+        "s1"
+      ],
+      "textPl": "Zetrzyj jabłka na tarce o grubych oczkach.",
+      "textUk": "Натріть яблука на крупній тертці."
+    },
+    {
+      "id": "s3",
+      "action": "stew",
+      "uses": [
+        {
+          "key": "apples"
+        }
+      ],
+      "textPl": "Podduś {i:apples|jabłka} na patelni.",
+      "textUk": "Притушкуйте {i:apples|яблука} на сковороді.",
+      "timer": {
+        "minSec": 300,
+        "maxSec": 480,
+        "labelPl": "Jabłka",
+        "labelUk": "Яблука"
+      },
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "cuePl": "jabłka są miękkie i puściły sok",
+      "cueUk": "яблука м'які й пустили сік"
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "textPl": "Przełóż ciepły ryż do miseczek i ułóż na nim jabłka.",
+      "textUk": "Розкладіть теплий рис по мисочках і викладіть зверху яблука."
+    }
+  ]
+}

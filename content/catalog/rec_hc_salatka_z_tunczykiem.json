@@ -1,0 +1,167 @@
+{
+  "id": "rec_hc_salatka_z_tunczykiem",
+  "schema": 2,
+  "titlePl": "Sałatka z tuńczykiem",
+  "titleUk": "Салат з тунцем",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "second_breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "no_cook",
+    "lunchbox"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 98,
+  "emoji": "🥗",
+  "ingredients": [
+    {
+      "ingredientId": "tuna_canned",
+      "namePl": "Tuńczyk w puszce",
+      "nameUk": "Тунець консервований",
+      "quantity": 160,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lettuce",
+      "namePl": "Sałata",
+      "nameUk": "Салат листовий",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cherry_tomatoes",
+      "namePl": "Pomidorki koktajlowe",
+      "nameUk": "Помідори чері",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórek",
+      "nameUk": "Огірок",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "corn",
+      "namePl": "Kukurydza z puszki",
+      "nameUk": "Кукурудза консервована",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula czerwona",
+      "nameUk": "Червона цибуля",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "lettuce"
+        },
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "cherry_tomatoes"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Porwij {i:lettuce|sałatę} na kawałki, pokrój {i:cucumber|ogórek} w półplasterki, {i:cherry_tomatoes|pomidorki} na połówki, a {i:onion|cebulę} w cienkie piórka i przełóż wszystko do miski.",
+      "textUk": "Порвіть {i:lettuce|салат} руками на шматочки, наріжте {i:cucumber|огірок} півкружальцями, розріжте {i:cherry_tomatoes|помідори чері} навпіл, наріжте {i:onion|цибулю} тонкими півкільцями й перекладіть усе в миску."
+    },
+    {
+      "id": "s2",
+      "action": "drain",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "tuna_canned"
+        },
+        {
+          "key": "corn"
+        }
+      ],
+      "textPl": "Odsącz {i:tuna_canned|tuńczyka} i {i:corn|kukurydzę} z zalewy, dodaj do miski, a tuńczyka rozdrobnij widelcem.",
+      "textUk": "Відцідіть {i:tuna_canned|тунця} та {i:corn|кукурудзу} від рідини, додайте до миски й розімніть тунця виделкою."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Skrop sałatkę {i:oil|olejem} i sokiem z {i:lemon|cytryny}, dopraw {i:salt|solą} oraz {i:black_pepper|pieprzem} i delikatnie wymieszaj.",
+      "textUk": "Збризніть салат {i:oil|олією} та соком {i:lemon|лимона}, приправте {i:salt|сіллю} й {i:black_pepper|перцем} і обережно перемішайте."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_hc_salatka_z_tunczykiem.webp"
+}

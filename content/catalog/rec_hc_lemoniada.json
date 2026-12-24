@@ -1,0 +1,134 @@
+{
+  "id": "rec_hc_lemoniada",
+  "schema": 2,
+  "titlePl": "Lemoniada cytrynowa",
+  "titleUk": "Домашній лимонад",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "snack",
+    "lunch"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "no_cook",
+    "few_ingredients",
+    "party",
+    "grill_season"
+  ],
+  "timeMinutes": 70,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 6,
+  "seasonMonths": [
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "popularity": 95,
+  "emoji": "🍋",
+  "imageUrl": "asset:///recipes/rec_hc_lemoniada.webp",
+  "ingredients": [
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryny",
+      "nameUk": "Лимони",
+      "quantity": 4,
+      "unitCode": "pcs",
+      "notePl": "około 200 ml soku",
+      "noteUk": "близько 200 мл соку"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 120,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "fresh_mint",
+      "namePl": "Mięta świeża",
+      "nameUk": "Свіжа м'ята",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "kilka gałązek",
+      "noteUk": "кілька гілочок"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "cutting_board",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Sparz {i:lemon|cytryny} gorącą wodą, przekrój na połówki, wyciśnij sok i przecedź go przez sitko.",
+      "textUk": "Обдайте {i:lemon|лимони} гарячою водою, розріжте навпіл, вичавіть сік і процідіть його крізь сито."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "sugar"
+        }
+      ],
+      "textPl": "W dzbanku zalej {i:sugar|cukier} {q:300 ml} gorącej wody i mieszaj, aż się całkiem rozpuści.",
+      "textUk": "У глечику залийте {i:sugar|цукор} {q:300 ml} гарячої води й розмішуйте, доки він повністю не розчиниться.",
+      "cuePl": "syrop jest przejrzysty, bez ziarenek cukru",
+      "cueUk": "сироп прозорий, без цукрових крупинок"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "fresh_mint"
+        }
+      ],
+      "textPl": "Dolej sok z cytryn i {q:1200 ml} zimnej wody, dodaj lekko pogniecione liście {i:fresh_mint|mięty} i zamieszaj.",
+      "textUk": "Влийте лимонний сік і {q:1200 ml} холодної води, додайте злегка розім'яте листя {i:fresh_mint|м'яти} й перемішайте."
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 2700,
+        "maxSec": 3600,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Schłodź lemoniadę w lodówce.",
+      "textUk": "Охолодіть лимонад у холодильнику."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Rozlej do szklanek, w razie ochoty dodaj kostki lodu i plasterek cytryny.",
+      "textUk": "Розлийте по склянках, за бажання додайте кубики льоду та часточку лимона."
+    }
+  ]
+}

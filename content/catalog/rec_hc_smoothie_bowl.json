@@ -1,0 +1,136 @@
+{
+  "id": "rec_hc_smoothie_bowl",
+  "schema": 2,
+  "titlePl": "Smoothie bowl",
+  "titleUk": "Смузі-боул",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "no_cook",
+    "blender",
+    "quick"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 40,
+  "emoji": "🫐",
+  "imageUrl": "asset:///recipes/rec_hc_smoothie_bowl.webp",
+  "ingredients": [
+    {
+      "ingredientId": "frozen_forest_berries",
+      "namePl": "Owoce leśne mrożone",
+      "nameUk": "Заморожені лісові ягоди",
+      "quantity": 250,
+      "unitCode": "g",
+      "notePl": "lub mrożone truskawki",
+      "noteUk": "або заморожена полуниця"
+    },
+    {
+      "ingredientId": "banana",
+      "namePl": "Banany",
+      "nameUk": "Банани",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny gęsty",
+      "nameUk": "Густий натуральний йогурт",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 1,
+      "unitCode": "tbsp",
+      "scaling": "to_taste",
+      "optional": true
+    },
+    {
+      "ingredientId": "granola",
+      "namePl": "Granola",
+      "nameUk": "Гранола",
+      "quantity": 60,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "chia_seeds",
+      "namePl": "Nasiona chia",
+      "nameUk": "Насіння чіа",
+      "quantity": 10,
+      "unitCode": "g",
+      "section": "topping",
+      "optional": true,
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "frozen_forest_berries"
+        },
+        {
+          "key": "banana",
+          "part": 0.5
+        },
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "honey"
+        }
+      ],
+      "timer": {
+        "minSec": 45,
+        "maxSec": 90,
+        "labelPl": "Miksowanie",
+        "labelUk": "Збивання"
+      },
+      "cuePl": "masa jest gładka, zimna i gęsta jak miękkie lody",
+      "cueUk": "маса однорідна, холодна й густа, як м'яке морозиво",
+      "textPl": "Włóż do blendera nierozmrożone {i:frozen_forest_berries|owoce leśne}, obranego {i:banana|banana}, {i:yogurt|gęsty jogurt} i {i:honey|miód}, po czym zmiksuj na bardzo gęsty krem.",
+      "textUk": "Покладіть у блендер нерозморожені {i:frozen_forest_berries|лісові ягоди}, очищений {i:banana|банан}, {i:yogurt|густий йогурт} та {i:honey|мед} і збийте до дуже густого крему."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "banana",
+          "part": 0.5
+        },
+        {
+          "key": "granola"
+        },
+        {
+          "key": "chia_seeds"
+        }
+      ],
+      "textPl": "Przełóż gęste smoothie do dwóch miseczek, pokrój pozostałego {i:banana|banana} w plasterki i ułóż na wierzchu równymi rzędami razem z {i:granola|granolą} oraz {i:chia_seeds|nasionami chia}.",
+      "textUk": "Викладіть густе смузі у дві миски, наріжте решту {i:banana|банана} кружальцями й розкладіть зверху рівними рядами разом із {i:granola|гранолою} та {i:chia_seeds|насінням чіа}."
+    }
+  ]
+}

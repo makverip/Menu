@@ -1,0 +1,180 @@
+{
+  "id": "rec_hc_omlet_z_serem_i_szynka",
+  "schema": 2,
+  "titlePl": "Omlet z serem i szynką",
+  "titleUk": "Омлет з сиром і шинкою",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "no_oven",
+    "kids"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 85,
+  "emoji": "🍳",
+  "imageUrl": "asset:///recipes/rec_hc_omlet_z_serem_i_szynka.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 4,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bacon_ham",
+      "namePl": "Szynka",
+      "nameUk": "Шинка",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "bacon_ham"
+        },
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "textPl": "Pokrój {i:bacon_ham|szynkę} w kostkę, a {i:hard_cheese|ser} zetrzyj na tarce.",
+      "textUk": "Наріжте {i:bacon_ham|шинку} кубиками, а {i:hard_cheese|сир} натріть на тертці."
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Roztrzep w misce {i:eggs|jajka} z {i:milk|mlekiem}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Збийте в мисці {i:eggs|яйця} з {i:milk|молоком}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s2"
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Omlet",
+        "labelUk": "Омлет"
+      },
+      "cuePl": "brzegi są ścięte, środek lekko błyszczy",
+      "cueUk": "краї зсілися, середина ледь блищить",
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Rozpuść {i:butter|masło} na patelni na średnim ogniu, wlej jajka i smaż, aż brzegi się zetną, a środek będzie jeszcze lekko płynny.",
+      "textUk": "Розтопіть {i:butter|масло} на пательні на середньому вогні, влийте яйця й смажте, поки краї не зсідуться, а середина буде ще трохи рідкою."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s3"
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Ser",
+        "labelUk": "Сир"
+      },
+      "cuePl": "ser jest miękki i się roztopił",
+      "cueUk": "сир м’який і розтанув",
+      "uses": [],
+      "textPl": "Posyp połowę omletu szynką i serem, zmniejsz ogień, przykryj patelnię i odczekaj, aż ser się roztopi.",
+      "textUk": "Посипте половину омлету шинкою та сиром, зменште вогонь, накрийте пательню й зачекайте, поки сир розтане."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "after": [
+        "s4"
+      ],
+      "uses": [],
+      "textPl": "Złóż omlet na pół, przekrój na dwie porcje i podawaj od razu.",
+      "textUk": "Складіть омлет навпіл, розріжте на дві порції й подавайте одразу."
+    }
+  ]
+}

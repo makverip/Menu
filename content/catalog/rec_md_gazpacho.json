@@ -1,0 +1,184 @@
+{
+  "id": "rec_md_gazpacho",
+  "schema": 2,
+  "titlePl": "Gazpacho — hiszpański chłodnik pomidorowy",
+  "titleUk": "Гаспачо — іспанський холодний томатний суп",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "quick",
+    "no_cook",
+    "blender",
+    "spanish"
+  ],
+  "timeMinutes": 45,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_md_gazpacho.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 6,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórki",
+      "nameUk": "Огірки",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець солодкий",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb / Tosty",
+      "nameUk": "Хліб / Тости",
+      "quantity": 1,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 50,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój pomidory, ogórek, paprykę i cebulę na kawałki, odkładając po połowie ogórka i papryki do podania.",
+      "textUk": "Наріжте помідори, огірок, перець і цибулю шматочками, відклавши по половині огірка й перцю для подачі."
+    },
+    {
+      "id": "s2",
+      "action": "soak",
+      "uses": [
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Namocz {i:bread|kromkę chleba} w odrobinie wody.",
+      "textUk": "Замочіть {i:bread|скибку хліба} у невеликій кількості води.",
+      "timer": {
+        "minSec": 300,
+        "maxSec": 600,
+        "labelPl": "Chleb",
+        "labelUk": "Хліб"
+      },
+      "tools": [
+        "bowl"
+      ],
+      "background": true
+    },
+    {
+      "id": "s3",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "cucumber",
+          "part": 0.5
+        },
+        {
+          "key": "bell_pepper",
+          "part": 0.5
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "oil",
+          "part": 0.8
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Zmiksuj {i:tomatoes|pomidory}, {i:cucumber|ogórek}, {i:bell_pepper|paprykę}, {i:onion|cebulę}, namoczony chleb, {i:garlic|czosnek}, {i:oil|oliwę} i {i:salt|sól} na gładki krem; w razie potrzeby rozrzedź zimną wodą.",
+      "textUk": "Збийте блендером {i:tomatoes|помідори}, {i:cucumber|огірок}, {i:bell_pepper|перець}, {i:onion|цибулю}, замочений хліб, {i:garlic|часник}, {i:oil|олію} та {i:salt|сіль} до гладкого крему; за потреби розведіть холодною водою.",
+      "cuePl": "krem jest gładki",
+      "cueUk": "крем гладкий"
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "background": true,
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Schładzanie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Schłódź zupę w lodówce albo, gdy się spieszysz, podawaj od razu z kostkami lodu.",
+      "textUk": "Охолодіть суп у холодильнику або, коли поспішаєте, подавайте одразу з кубиками льоду."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "cucumber",
+          "part": 0.5
+        },
+        {
+          "key": "bell_pepper",
+          "part": 0.5
+        },
+        {
+          "key": "oil",
+          "part": 0.2
+        }
+      ],
+      "textPl": "Podawaj z drobno pokrojonym {i:cucumber|ogórkiem} i {i:bell_pepper|papryką} oraz kroplą {i:oil|oliwy}.",
+      "textUk": "Подавайте з дрібно нарізаними {i:cucumber|огірком} і {i:bell_pepper|перцем} та краплею {i:oil|оливкової олії}."
+    }
+  ]
+}

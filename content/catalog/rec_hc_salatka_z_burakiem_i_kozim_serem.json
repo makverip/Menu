@@ -1,0 +1,149 @@
+{
+  "id": "rec_hc_salatka_z_burakiem_i_kozim_serem",
+  "schema": 2,
+  "titlePl": "Sałatka z burakiem i kozim serem",
+  "titleUk": "Салат з буряком і козячим сиром",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 28,
+  "emoji": "🥗",
+  "imageUrl": "asset:///recipes/rec_hc_salatka_z_burakiem_i_kozim_serem.webp",
+  "ingredients": [
+    {
+      "ingredientId": "beetroot",
+      "namePl": "Buraki ugotowane (z opakowania)",
+      "nameUk": "Варені буряки (з упаковки)",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "goat_cheese",
+      "namePl": "Ser kozi",
+      "nameUk": "Козячий сир",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "arugula",
+      "namePl": "Rukola",
+      "nameUk": "Рукола",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "balsamic_vinegar",
+      "namePl": "Ocet balsamiczny",
+      "nameUk": "Бальзамічний оцет",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "toast",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "walnuts"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Orzechy",
+        "labelUk": "Горіхи"
+      },
+      "textPl": "Upraż {i:walnuts|orzechy} na suchej patelni, aż zaczną pachnieć.",
+      "textUk": "Підсмажте {i:walnuts|горіхи} на сухій сковороді, доки не запахнуть."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "beetroot"
+        },
+        {
+          "key": "arugula"
+        },
+        {
+          "key": "goat_cheese"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "balsamic_vinegar"
+        },
+        {
+          "key": "honey"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Pokrój {i:beetroot|buraki} w ćwiartki i ułóż na {i:arugula|rukoli} z pokruszonym {i:goat_cheese|serem} i orzechami. Polej sosem z {i:oil|oliwy}, {i:balsamic_vinegar|octu}, {i:honey|miodu}, {i:salt|soli} i {i:black_pepper|pieprzu}.",
+      "textUk": "Наріжте {i:beetroot|буряки} часточками й викладіть на {i:arugula|руколу} з покришеним {i:goat_cheese|сиром} та горіхами. Полийте заправкою з {i:oil|олії}, {i:balsamic_vinegar|оцту}, {i:honey|меду}, {i:salt|солі} та {i:black_pepper|перцю}."
+    }
+  ]
+}

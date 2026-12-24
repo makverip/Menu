@@ -1,0 +1,182 @@
+{
+  "id": "rec_ge_lobio",
+  "schema": 2,
+  "titlePl": "Gruzińskie lobio z czerwonej fasoli z orzechami włoskimi",
+  "titleUk": "Пряне грузинське лобіо з червоної квасолі та горіхів",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "georgian",
+  "tags": [
+    "one_pot",
+    "budget"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_ge_lobio.webp",
+  "ingredients": [
+    {
+      "ingredientId": "canned_beans",
+      "namePl": "Fasola konserwowa",
+      "nameUk": "Квасоля консервована",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Drobno posiekaj cebulę.",
+      "textUk": "Дрібно наріжте цибулю."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Zeszklij {i:onion|cebulę} na rozgrzanym {i:oil|oleju}.",
+      "textUk": "Обсмажте {i:onion|цибулю} на розігрітій {i:oil|олії}.",
+      "cuePl": "cebula jest miękka i złocista",
+      "cueUk": "цибуля м'яка й золотиста"
+    },
+    {
+      "id": "s3",
+      "action": "stew",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "tomato_passata"
+        },
+        {
+          "key": "canned_beans"
+        }
+      ],
+      "timer": {
+        "minSec": 420,
+        "labelPl": "Fasola w sosie",
+        "labelUk": "Квасоля в соусі"
+      },
+      "textPl": "Dodaj {i:tomato_passata|passatę pomidorową}, odsączoną {i:canned_beans|fasolę} i {q:60 ml} wody i duś.",
+      "textUk": "Додайте {i:tomato_passata|томатну пасату}, промиту {i:canned_beans|квасолю} та {q:60 ml} води й тушкуйте."
+    },
+    {
+      "id": "s4",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s3"
+      ],
+      "textPl": "W tym czasie posiekaj bardzo drobno orzechy włoskie, czosnek i zieleninę.",
+      "textUk": "Тим часом дуже дрібно посічіть волоські горіхи, часник і зелень."
+    },
+    {
+      "id": "s5",
+      "action": "mash",
+      "tools": [
+        "pan"
+      ],
+      "textPl": "Lekko rozgnieć tłuczkiem około jednej czwartej ziaren fasoli prosto na patelni, aby sos stał się naturalnie gęsty i kremowy.",
+      "textUk": "Злегка розімніть лопаткою приблизно чверть квасолин просто на сковороді, щоб соус став густим і оксамитовим.",
+      "cuePl": "sos jest gęsty i kremowy",
+      "cueUk": "соус густий і оксамитовий"
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "walnuts"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Lobio",
+        "labelUk": "Лобіо"
+      },
+      "textPl": "Wmieszaj {i:walnuts|orzechy włoskie}, {i:garlic|czosnek} i {i:herbs|zieleninę} do gorącego lobio i podgrzewaj.",
+      "textUk": "Вмішайте {i:walnuts|волоські горіхи}, {i:garlic|часник} і {i:herbs|зелень} у гаряче лобіо й прогрійте."
+    }
+  ]
+}

@@ -1,0 +1,176 @@
+{
+  "id": "rec_pl_sos_tatarski",
+  "schema": 2,
+  "titlePl": "Sos tatarski",
+  "titleUk": "Соус тартар",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "wielkanoc",
+    "party"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 68,
+  "emoji": "🥒",
+  "imageUrl": "asset:///recipes/rec_pl_sos_tatarski.webp",
+  "ingredients": [
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 120,
+      "unitCode": "g",
+      "notePl": "około 6 łyżek",
+      "noteUk": "близько 6 ст. ложок"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18% lub jogurt naturalny",
+      "nameUk": "Сметана 18% або натуральний йогурт",
+      "quantity": 40,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "pickles",
+      "namePl": "Ogórki kiszone lub konserwowe",
+      "nameUk": "Квашені або мариновані огірки",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "marinated_mushrooms",
+      "namePl": "Pieczarki marynowane",
+      "nameUk": "Мариновані печериці",
+      "quantity": 60,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajko",
+        "labelUk": "Яйце"
+      },
+      "textPl": "Zalej {i:eggs|jajko} w rondelku zimną wodą, zagotuj i gotuj na twardo. Ostudź w zimnej wodzie i obierz.",
+      "textUk": "Залийте {i:eggs|яйце} в малій каструлі холодною водою, доведіть до кипіння й зваріть круто. Остудіть у холодній воді й очистіть.",
+      "cuePl": "żółtko jest całkowicie ścięte",
+      "cueUk": "жовток повністю зсівся"
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "pickles"
+        },
+        {
+          "key": "marinated_mushrooms"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "{i:pickles|Ogórki} i {i:marinated_mushrooms|marynowane pieczarki} odsącz i pokrój z jajkiem w drobną kostkę, posiekaj {i:herbs|szczypiorek}. Wymieszaj to z {i:mayo|majonezem}, {i:sour_cream|śmietaną}, {i:mustard|musztardą}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "{i:pickles|Огірки} та {i:marinated_mushrooms|мариновані печериці} відцідіть і дрібно наріжте разом з яйцем, посічіть {i:herbs|зелену цибулю}. Змішайте все з {i:mayo|майонезом}, {i:sour_cream|сметаною}, {i:mustard|гірчицею}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s3",
+      "action": "cool",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 600,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Schłodź sos krótko w lodówce i podawaj do smażonej ryby, jajek lub zimnych mięs.",
+      "textUk": "Недовго охолодіть соус у холодильнику й подавайте до смаженої риби, яєць або холодного м'яса."
+    }
+  ]
+}

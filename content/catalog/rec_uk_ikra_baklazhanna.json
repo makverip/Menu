@@ -1,0 +1,255 @@
+{
+  "id": "rec_uk_ikra_baklazhanna",
+  "schema": 2,
+  "titlePl": "Kawior z bakłażana",
+  "titleUk": "Баклажанна ікра",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "make_ahead",
+    "budget",
+    "no_oven"
+  ],
+  "timeMinutes": 120,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 6,
+  "seasonMonths": [
+    8,
+    9
+  ],
+  "popularity": 48,
+  "emoji": "🍆",
+  "imageUrl": "asset:///recipes/rec_uk_ikra_baklazhanna.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggplant_vegetable",
+      "namePl": "Bakłażan",
+      "nameUk": "Баклажан",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "notePl": "około 600 g",
+      "noteUk": "близько 600 г"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Czerwona papryka",
+      "nameUk": "Червоний солодкий перець",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Dojrzałe pomidory",
+      "nameUk": "Стиглі помідори",
+      "quantity": 3,
+      "unitCode": "pcs",
+      "notePl": "około 450 g",
+      "noteUk": "близько 450 г"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Duża cebula",
+      "nameUk": "Велика цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej słonecznikowy lub rzepakowy",
+      "nameUk": "Соняшникова олія",
+      "quantity": 4,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "apple_cider_vinegar",
+      "namePl": "Ocet jabłkowy",
+      "nameUk": "Яблучний оцет",
+      "quantity": 1,
+      "unitCode": "tsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "około 1 łyżeczki",
+      "noteUk": "близько 1 ч. ложки"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Свіжа петрушка",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "eggplant_vegetable"
+        },
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Umyj {i:eggplant_vegetable|bakłażany}, odetnij końcówki i pokrój w drobną kostkę o boku około 7 mm. Usuń gniazda nasienne z {i:bell_pepper|czerwonej papryki}, obierz {i:onion|cebulę} i również pokrój je w drobną kostkę.",
+      "textUk": "Помийте {i:eggplant_vegetable|баклажани}, відріжте кінчики й наріжте дрібними кубиками завбільшки близько 7 мм. Видаліть насіння з {i:bell_pepper|червоного перцю}, очистіть {i:onion|цибулю} й також наріжте їх дрібними кубиками."
+    },
+    {
+      "id": "s2",
+      "action": "grate",
+      "tools": [
+        "cutting_board",
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes"
+        }
+      ],
+      "textPl": "Przekrój {i:tomatoes|pomidory} na pół i zetrzyj miąższ na tarce o grubych oczkach do miski, odrzucając skórki.",
+      "textUk": "Розріжте {i:tomatoes|помідори} навпіл і натріть м'якоть на крупній тертці в миску, відкидаючи шкірку."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Podsmażanie cebuli i papryki",
+        "labelUk": "Пасерування цибулі й перцю"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na głębokiej patelni i podsmaż na średnim ogniu cebulę z papryką, mieszając od czasu do czasu, aż zmiękną.",
+      "textUk": "Розігрійте {i:oil|олію} на глибокій сковороді й пасеруйте на середньому вогні цибулю з перцем, час від часу помішуючи, до м'якості.",
+      "cuePl": "cebula jest szklista, a papryka lekko miękka",
+      "cueUk": "цибуля прозора, а перець злегка м'який"
+    },
+    {
+      "id": "s4",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Duszenie bakłażana",
+        "labelUk": "Тушкування баклажанів"
+      },
+      "textPl": "Dodaj na patelnię pokrojone bakłażany oraz starte pomidory, wymieszaj, przykryj i duś na małym ogniu, aż bakłażan zupełnie zmięknie.",
+      "textUk": "Додайте на сковороду нарізані баклажани й натерті помідори, перемішайте, накрийте кришкою й тушкуйте на малому вогні до повної м'якості баклажанів.",
+      "cuePl": "kostki bakłażana są zupełnie miękkie pod naciskiem łopatki",
+      "cueUk": "кубики баклажана зовсім м'які під натиском лопатки"
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "apple_cider_vinegar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 480,
+        "labelPl": "Odparowanie ikry",
+        "labelUk": "Уварювання ікри"
+      },
+      "textPl": "Dodaj przeciśnięty przez praskę {i:garlic|czosnek}, {i:sugar|cukier}, {i:apple_cider_vinegar|ocet jabłkowy}, {i:salt|sól} i {i:black_pepper|pieprz}. Gotuj bez przykrycia na małym ogniu, rozgniatając warzywa łopatką, aż masa zgęstnieje.",
+      "textUk": "Додайте видавлений через прес {i:garlic|часник}, {i:sugar|цукор}, {i:apple_cider_vinegar|яблучний оцет}, {i:salt|сіль} і {i:black_pepper|перець}. Уварюйте без кришки на малому вогні, злегка розминаючи овочі лопаткою, доки ікра не загусне.",
+      "cuePl": "nadmiar soku odparował, a ikra jest gęsta i lśniąca",
+      "cueUk": "зайвий сік випарувався, а ікра стала густою й блискучою"
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "background": true,
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 7200,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zdejmij z ognia, wmieszaj drobno posiekaną {i:herbs|natkę pietruszki}, przełóż do miski lub słoika i schłódź w lodówce. Podawaj na zimno do pieczywa. Zjedz w ciągu 4 dni: to nie jest przetwór na zimę.",
+      "textUk": "Зніміть з вогню, вмішайте дрібно посічену {i:herbs|петрушку}, перекладіть у миску або слоїк і охолодіть у холодильнику. Подавайте холодною до хліба. З'їжте протягом 4 днів: це не заготовка на зиму."
+    }
+  ]
+}

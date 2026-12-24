@@ -1,0 +1,107 @@
+{
+  "id": "rec_uk_salatka_z_marchewki_z_serem",
+  "schema": 2,
+  "titlePl": "Sałatka z marchewki z serem i czosnkiem",
+  "titleUk": "Салат з моркви з сиром і часником",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "quick",
+    "no_cook",
+    "budget",
+    "few_ingredients"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 3,
+  "popularity": 13,
+  "emoji": "🥕",
+  "ingredients": [
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Твердий сир",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 60,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "textPl": "Obierz {i:carrot|marchew} i zetrzyj ją razem z {i:hard_cheese|serem} na tarce o drobnych oczkach prosto do miski.",
+      "textUk": "Очистіть {i:carrot|моркву} і натріть її разом з {i:hard_cheese|сиром} на дрібній тертці просто в миску."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Dodaj przeciśnięty przez praskę {i:garlic|czosnek}, {i:mayo|majonez} i szczyptę {i:salt|soli}, a potem dokładnie wymieszaj.",
+      "textUk": "Додайте пропущений через прес {i:garlic|часник}, {i:mayo|майонез} і дрібку {i:salt|солі}, а потім ретельно перемішайте."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_uk_salatka_z_marchewki_z_serem.webp"
+}

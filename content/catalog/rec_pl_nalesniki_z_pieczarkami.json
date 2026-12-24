@@ -1,0 +1,270 @@
+{
+  "id": "rec_pl_nalesniki_z_pieczarkami",
+  "schema": 2,
+  "titlePl": "Naleśniki z pieczarkami",
+  "titleUk": "Налисники з грибами",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "make_ahead"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 69,
+  "emoji": "🥞",
+  "imageUrl": "asset:///recipes/rec_pl_nalesniki_z_pieczarkami.webp",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно пшеничне",
+      "quantity": 200,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 300,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "oil",
+      "key": "oil_dough",
+      "namePl": "Olej do ciasta",
+      "nameUk": "Олія в тісто",
+      "quantity": 15,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "salt",
+      "key": "salt_dough",
+      "namePl": "Sól do ciasta",
+      "nameUk": "Сіль у тісто",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 400,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Сир твердий",
+      "quantity": 100,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 25,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "salt",
+      "key": "salt_fill",
+      "namePl": "Sól do farszu",
+      "nameUk": "Сіль у начинку",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "oil",
+      "key": "oil_fry",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 30,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "oil_dough"
+        },
+        {
+          "key": "salt_dough"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Odpoczynek ciasta",
+        "labelUk": "Відпочинок тіста"
+      },
+      "textPl": "Wymieszaj {i:flour|mąkę}, {i:milk|mleko}, wodę ({q:150 ml}), {i:eggs|jajka}, {i:oil_dough|olej} i {i:salt_dough|sól} na gładkie ciasto bez grudek. Odstaw, aby odpoczęło.",
+      "textUk": "Змішайте {i:flour|борошно}, {i:milk|молоко}, воду ({q:150 ml}), {i:eggs|яйця}, {i:oil_dough|олію} і {i:salt_dough|сіль} до однорідного тіста без грудочок. Залиште відпочити."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "mushrooms"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "salt_fill"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Farsz z pieczarek",
+        "labelUk": "Грибна начинка"
+      },
+      "cuePl": "woda z pieczarek odparowała",
+      "cueUk": "рідина з печериць википіла",
+      "textPl": "Pokrój {i:mushrooms|pieczarki} i {i:onion|cebulę} w drobną kostkę. Podsmaż na {i:butter|maśle}, aż płyn odparuje, a potem dopraw {i:salt_fill|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Наріжте {i:mushrooms|печериці} та {i:onion|цибулю} дрібними кубиками. Підсмажте на {i:butter|маслі}, доки не википить рідина, потім приправте {i:salt_fill|сіллю} і {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s3",
+      "action": "grate",
+      "tools": [
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "textPl": "Zetrzyj {i:hard_cheese|ser żółty} na grubych oczkach tarki.",
+      "textUk": "Натріть {i:hard_cheese|твердий сир} на крупній тертці."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil_fry",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Smażenie naleśników",
+        "labelUk": "Смаження налисників"
+      },
+      "cuePl": "brzegi lekko się rumienią",
+      "cueUk": "краї злегка підрум'янюються",
+      "textPl": "Na lekko natłuszczonej {i:oil_fry|olejem} patelni usmaż cienkie naleśniki z obu stron na złoty kolor.",
+      "textUk": "На злегка змащеній {i:oil_fry|олією} сковороді посмажте тонкі налисники з обох боків до золотистого кольору."
+    },
+    {
+      "id": "s5",
+      "action": "roll",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [],
+      "textPl": "Na każdym naleśniku ułóż porcję farszu z pieczarek i tartego sera, załóż boki i zwiń w zgrabny rulonik.",
+      "textUk": "На кожен налисник викладіть порцію грибної начинки та тертого сиру, підігніть краї й згорніть рулетиком."
+    },
+    {
+      "id": "s6",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil_fry",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Podrumienienie",
+        "labelUk": "Підрум'янення"
+      },
+      "cuePl": "naleśniki są chrupiące, a ser roztopiony",
+      "cueUk": "налисники хрусткі, а сир розплавлений",
+      "textPl": "Podsmaż zwinięte naleśniki na reszcie {i:oil_fry|oleju} z obu stron, aż się zrumienią, a ser w środku roztopi. Podawaj od razu.",
+      "textUk": "Підсмажте згорнуті налисники на решті {i:oil_fry|олії} з обох боків до рум'яності, щоб сир усередині розплавився. Подавайте одразу."
+    }
+  ]
+}

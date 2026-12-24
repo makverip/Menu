@@ -1,0 +1,276 @@
+{
+  "id": "rec_uk_mintaj_tushkovanyi",
+  "schema": 2,
+  "titlePl": "Mintaj duszony z warzywami",
+  "titleUk": "Минтай тушкований з овочами",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "budget",
+    "no_oven"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 52,
+  "emoji": "🐟",
+  "imageUrl": "asset:///recipes/rec_uk_mintaj_tushkovanyi.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pollock_fillet",
+      "namePl": "Filet z mintaja",
+      "nameUk": "Філе мінтая",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_paste",
+      "namePl": "Koncentrat pomidorowy",
+      "nameUk": "Томатна паста",
+      "quantity": 40,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 столові ложки"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do ryby",
+      "nameUk": "Олія для риби",
+      "quantity": 30,
+      "unitCode": "ml",
+      "key": "oil_fish"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do warzyw",
+      "nameUk": "Олія для овочів",
+      "quantity": 20,
+      "unitCode": "ml",
+      "key": "oil_veg"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Перець душистий",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "3 ziarna",
+      "noteUk": "3 горошини"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Pokrój {i:onion|cebulę} w półplasterki, a {i:carrot|marchew} zetrzyj na tarce o grubych oczkach.",
+      "textUk": "Наріжте {i:onion|цибулю} півкільцями, а {i:carrot|моркву} натріть на великій тертці."
+    },
+    {
+      "id": "s2",
+      "action": "coat",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "pollock_fillet"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Osusz {i:pollock_fillet|filety}, pokrój na kawałki około 5 cm, posyp częścią {i:salt|soli} i {i:black_pepper|pieprzem} i obtocz w {i:flour|mące}.",
+      "textUk": "Обсушіть {i:pollock_fillet|філе}, наріжте шматками близько 5 см, посипте частиною {i:salt|солі} та {i:black_pepper|перцем} і обваляйте в {i:flour|борошні}."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil_fish"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Ryba",
+        "labelUk": "Риба"
+      },
+      "textPl": "Rozgrzej {i:oil_fish|olej} na głębokiej patelni i krótko obsmaż rybę z obu stron. Przełóż ją na talerz.",
+      "textUk": "Розігрійте {i:oil_fish|олію} в глибокій сковороді й коротко обсмажте рибу з обох боків. Перекладіть її на тарілку.",
+      "cuePl": "ryba ma lekko złotą skórkę",
+      "cueUk": "риба має легку золотисту скоринку"
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil_veg"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Na tej samej patelni rozgrzej {i:oil_veg|olej} i podsmaż cebulę z marchwią, mieszając.",
+      "textUk": "На тій самій сковороді розігрійте {i:oil_veg|олію} й підсмажте цибулю з морквою, помішуючи.",
+      "cuePl": "warzywa są miękkie",
+      "cueUk": "овочі м'які"
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "tomato_paste"
+        }
+      ],
+      "textPl": "Dodaj {i:tomato_paste|koncentrat}, wlej {q:300 ml} gorącej wody, dodaj {i:bay_leaf|liść laurowy}, {i:allspice|ziele angielskie} i resztę {i:salt|soli} i zagotuj.",
+      "textUk": "Додайте {i:tomato_paste|томатну пасту}, влийте {q:300 ml} гарячої води, додайте {i:bay_leaf|лавровий лист}, {i:allspice|душистий перець} і решту {i:salt|солі} та доведіть до кипіння."
+    },
+    {
+      "id": "s6",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Ryba",
+        "labelUk": "Риба"
+      },
+      "textPl": "Włóż rybę do sosu, przykryj i duś na małym ogniu.",
+      "textUk": "Покладіть рибу в соус, накрийте кришкою й тушкуйте на малому вогні.",
+      "cuePl": "ryba łatwo rozdziela się widelcem",
+      "cueUk": "риба легко розділяється виделкою"
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Podawaj z puree ziemniaczanym lub ryżem, posypane posiekanym {i:herbs|koperkiem}.",
+      "textUk": "Подавайте з картопляним пюре або рисом, посипавши нарізаним {i:herbs|кропом}."
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Jeśli filety są mrożone, rozmroź je wcześniej w lodówce.",
+      "textUk": "Якщо філе заморожене, розморозьте його заздалегідь у холодильнику.",
+      "minutesBefore": 480
+    }
+  ]
+}

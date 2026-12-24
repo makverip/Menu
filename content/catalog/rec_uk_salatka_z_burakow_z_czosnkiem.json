@@ -1,0 +1,197 @@
+{
+  "id": "rec_uk_salatka_z_burakow_z_czosnkiem",
+  "schema": 2,
+  "titlePl": "Sałatka z buraków z czosnkiem",
+  "titleUk": "Салат з буряка з часником",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "budget",
+    "few_ingredients",
+    "make_ahead"
+  ],
+  "timeMinutes": 85,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 97,
+  "emoji": "🥗",
+  "ingredients": [
+    {
+      "ingredientId": "beetroot",
+      "namePl": "Buraki",
+      "nameUk": "Буряк",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 50,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 40,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "prunes",
+      "namePl": "Suszone śliwki",
+      "nameUk": "Чорнослив",
+      "quantity": 50,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "beetroot"
+        }
+      ],
+      "timer": {
+        "minSec": 3000,
+        "maxSec": 4200,
+        "labelPl": "Buraki",
+        "labelUk": "Буряк"
+      },
+      "textPl": "Umyj {i:beetroot|buraki}, zalej w garnku {q:2000 ml} wody i gotuj w skórce na średnim ogniu.",
+      "textUk": "Помийте {i:beetroot|буряк}, залийте в каструлі {q:2000 ml} води й варіть у шкірці на середньому вогні.",
+      "cuePl": "widelec wchodzi w burak bez oporu",
+      "cueUk": "виделка входить у буряк без зусиль"
+    },
+    {
+      "id": "s2",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "prunes"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Śliwki",
+        "labelUk": "Чорнослив"
+      },
+      "textPl": "Zalej {i:prunes|suszone śliwki} wrzątkiem i odstaw, aż zmiękną.",
+      "textUk": "Залийте {i:prunes|чорнослив} окропом і залиште, доки не розм'якне."
+    },
+    {
+      "id": "s3",
+      "action": "cool",
+      "after": [
+        "s1"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Ostudź ugotowane buraki pod zimną wodą i obierz je ze skórki.",
+      "textUk": "Остудіть зварений буряк під холодною водою та очистіть від шкірки."
+    },
+    {
+      "id": "s4",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Zetrzyj buraki na tarce o grubych oczkach do miski.",
+      "textUk": "Натріть буряк на крупній тертці в миску."
+    },
+    {
+      "id": "s5",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "walnuts"
+        },
+        {
+          "key": "prunes"
+        }
+      ],
+      "textPl": "Przeciśnij {i:garlic|czosnek} przez praskę, posiekaj {i:walnuts|orzechy} i wymoczone {i:prunes|śliwki} i dodaj do buraków.",
+      "textUk": "Видавіть {i:garlic|часник} через прес, посічіть {i:walnuts|горіхи} та вимочений {i:prunes|чорнослив} і додайте до буряка."
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Dodaj {i:mayo|majonez}, dopraw {i:salt|solą} i dokładnie wymieszaj.",
+      "textUk": "Додайте {i:mayo|майонез}, приправте {i:salt|сіллю} й ретельно перемішайте."
+    },
+    {
+      "id": "s7",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1800,
+        "labelPl": "Przegryzienie",
+        "labelUk": "Настоювання"
+      },
+      "textPl": "Odstaw sałatkę do lodówki, żeby smaki się połączyły.",
+      "textUk": "Поставте салат у холодильник, щоб смаки поєдналися."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_uk_salatka_z_burakow_z_czosnkiem.webp"
+}

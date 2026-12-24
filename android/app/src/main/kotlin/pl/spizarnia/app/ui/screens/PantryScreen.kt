@@ -1,48 +1,30 @@
 package pl.spizarnia.app.ui.screens
 
-import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.Spring
-import androidx.compose.animation.core.spring
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.gestures.detectHorizontalDragGestures
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.material3.*
+import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
-import androidx.compose.ui.graphics.lerp
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.input.pointer.util.VelocityTracker
-import androidx.compose.ui.layout.onSizeChanged
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import kotlin.math.roundToInt
-import kotlinx.coroutines.launch
-import pl.spizarnia.app.data.ProductVisuals
-import pl.spizarnia.app.data.SeedCatalog
+import pl.spizarnia.app.domain.CheckupItem
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.AppLanguage
 import pl.spizarnia.app.model.CatalogTarget
 import pl.spizarnia.app.model.PantryItem
-import pl.spizarnia.app.model.UnitCode
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.ScannerMode
@@ -50,7 +32,6 @@ import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
 
-@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun PantryScreen(
   state: KitchenUiState,
@@ -69,6 +50,9 @@ fun PantryScreen(
     }
   }
 
+  // Days lying for the products the check-up wants to ask about; their row says so.
+  val dueDays = remember(state.checkupItems) { state.checkupItems.associate { it.item.id to it.daysLying } }
+
   val groupedByAisle = remember(visibleItems) {
     AisleCategory.entries
       .sortedBy { it.orderIndex }
@@ -83,33 +67,41 @@ fun PantryScreen(
       .fillMaxSize()
       .background(BgPrimary),
     contentPadding = PaddingValues(
-      start = 20.dp,
-      end = 20.dp,
+      start = Dims.Screen,
+      end = Dims.Screen,
       top = 16.dp,
-      bottom = 108.dp
-    ),
-    verticalArrangement = Arrangement.spacedBy(20.dp)
+      bottom = Dims.TabBottom
+    )
   ) {
-    // Header
     item(key = "pantry_header") {
-      Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+      Column(
+        modifier = Modifier.padding(bottom = 16.dp),
+        verticalArrangement = Arrangement.spacedBy(4.dp)
+      ) {
         Text(
           text = str.pantryTitle,
           style = MaterialTheme.typography.headlineLarge,
           color = TextPrimary
         )
         Text(
-          text = str.pantryCountSubtitle(state.pantry.size),
+          text = if (q.isEmpty()) str.pantryCountSubtitle(state.pantry.size) else str.foundCount(visibleItems.size),
           style = MaterialTheme.typography.bodyMedium,
           color = TextSecondary
         )
       }
     }
 
-    // Search field (filters the pantry) + 52x52 #3FD37A Plus button -> full-screen catalog
+    // "Is anything finished?": only when something has lain long enough to ask about.
+    if (state.checkupItems.isNotEmpty() && q.isEmpty()) {
+      item(key = "pantry_checkup_banner") {
+        PantryCheckupBanner(items = state.checkupItems, lang = lang, onClick = vm::openCheckup)
+      }
+    }
+
+    // The field filters the pantry; "+" opens the catalog with the same word already typed.
     item(key = "pantry_input_row") {
       Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().padding(bottom = 8.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalAlignment = Alignment.CenterVertically
       ) {
@@ -123,10 +115,10 @@ fun PantryScreen(
         )
         Box(
           modifier = Modifier
-            .size(52.dp)
-            .clip(RoundedCornerShape(14.dp))
+            .size(Dims.Button)
+            .clip(AppShapes.Control)
             .background(AccentGreen)
-            .clickable { vm.openCatalog(CatalogTarget.PANTRY, state.pantryQuery) },
+            .clickable(role = Role.Button) { vm.openCatalog(CatalogTarget.PANTRY, state.pantryQuery) },
           contentAlignment = Alignment.Center
         ) {
           Icon(
@@ -139,10 +131,9 @@ fun PantryScreen(
       }
     }
 
-    // Offline scanner quick actions: receipt OCR, EAN barcode, produce photo
     item(key = "pantry_scan_row") {
       Row(
-        modifier = Modifier.fillMaxWidth(),
+        modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
       ) {
         ScanShortcutTile(
@@ -166,68 +157,38 @@ fun PantryScreen(
       }
     }
 
-    if (groupedByAisle.isEmpty() && q.isNotEmpty()) {
-      // Searched for something the pantry does not have: offer it from the catalog, already typed.
-      item(key = "pantry_search_empty") {
-        Column(
-          modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(BgCard)
-            .padding(20.dp),
-          verticalArrangement = Arrangement.spacedBy(14.dp)
-        ) {
-          Text(
-            text = str.pantryNothingFound,
-            style = MaterialTheme.typography.bodyMedium,
-            color = TextSecondary
+    if (groupedByAisle.isEmpty()) {
+      item(key = "pantry_empty") {
+        if (q.isNotEmpty()) {
+          // Searched for something the pantry does not have: offer it from the catalog, already typed.
+          EmptyStateCard(
+            title = str.pantryNothingFound,
+            actionText = str.pantryAddFromCatalogBtn(state.pantryQuery.trim()),
+            actionIcon = SpizarniaIcons.Plus,
+            onAction = { vm.openCatalog(CatalogTarget.PANTRY, state.pantryQuery) }
           )
-          PrimaryGreenButton(
-            text = str.pantryAddFromCatalogBtn(state.pantryQuery.trim()),
-            onClick = { vm.openCatalog(CatalogTarget.PANTRY, state.pantryQuery) },
-            modifier = Modifier.fillMaxWidth()
-          )
+        } else {
+          EmptyStateCard(title = str.emptyPantryTitle, body = str.emptyPantryHint)
         }
       }
-    } else if (groupedByAisle.isEmpty()) {
-      item(key = "empty_pantry_hint") {
-        Column(
-          modifier = Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(18.dp))
-            .background(BgCard)
-            .padding(20.dp),
-          verticalArrangement = Arrangement.spacedBy(12.dp)
-        ) {
-          Text(
-            text = str.emptyPantryHint,
-            style = MaterialTheme.typography.bodyMedium,
-            color = TextSecondary
-          )
-        }
-      }
-    } else {
-      groupedByAisle.forEach { (aisle, itemsInAisle) ->
-        item(key = "aisle_${aisle.id}") {
-          Column(modifier = Modifier.fillMaxWidth()) {
-            SectionEyebrow(
-              text = aisle.title(lang),
-              modifier = Modifier.padding(bottom = 4.dp)
-            )
-            itemsInAisle.forEachIndexed { idx, item ->
-              key(item.id) {
-                SwipeablePantryRow(
-                  item = item,
-                  lang = lang,
-                  onEdit = { editingItem = item },
-                  onIncrement = { vm.incrementPantryItem(item.id) },
-                  onDecrement = { vm.decrementPantryItem(item.id) },
-                  onSwipeDelete = { vm.deletePantryItemWithUndo(item) }
-                )
-              }
-              if (idx < itemsInAisle.lastIndex) {
-                HorizontalDivider(thickness = 1.dp, color = LineSubtle)
-              }
+    }
+
+    groupedByAisle.forEach { (aisle, itemsInAisle) ->
+      item(key = "aisle_${aisle.id}") {
+        Column(modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp)) {
+          SectionEyebrow(text = aisle.title(lang), modifier = Modifier.padding(bottom = 4.dp))
+          itemsInAisle.forEachIndexed { idx, item ->
+            key(item.id) {
+              PantryRow(
+                item = item,
+                lang = lang,
+                daysLying = dueDays[item.id],
+                onOpen = { editingItem = item },
+                onDelete = { vm.deletePantryItemWithUndo(item) }
+              )
+            }
+            if (idx < itemsInAisle.lastIndex) {
+              HorizontalDivider(thickness = 1.dp, color = LineSubtle)
             }
           }
         }
@@ -235,425 +196,107 @@ fun PantryScreen(
     }
   }
 
-  // Second-level sheet: Редагувати продукт (adding now happens in the full-screen catalog)
-  val editTarget = editingItem
-  if (editTarget != null) {
-    PantryProductSheet(
-      initialName = editTarget.displayName(lang),
-      initialQty = editTarget.quantity,
-      initialUnit = editTarget.unit,
-      editingItem = editTarget,
-      isEditing = true,
+  if (state.isCheckupOpen) PantryCheckupSheet(state = state, vm = vm)
+
+  editingItem?.let { item ->
+    QuantitySheet(
+      title = item.displayName(lang),
+      initialQty = item.quantity,
+      initialUnit = item.unit,
       lang = lang,
+      thumb = { ProductThumb(item = item, size = 56.dp) },
       onDismiss = { editingItem = null },
-      onSave = { _, qty, unit ->
-        vm.updatePantryItemExact(editTarget.id, qty, unit)
+      onSave = { qty, unit ->
+        vm.updatePantryItemExact(item.id, qty, unit)
         editingItem = null
       },
       onDelete = {
-        vm.deletePantryItemWithUndo(editTarget)
+        vm.deletePantryItemWithUndo(item)
         editingItem = null
       }
     )
   }
 }
 
+/** "Check the pantry: maybe milk and eggs are finished". Opens the questions. */
 @Composable
-private fun SwipeablePantryRow(
-  item: PantryItem,
-  lang: AppLanguage,
-  onEdit: () -> Unit,
-  onIncrement: () -> Unit,
-  onDecrement: () -> Unit,
-  onSwipeDelete: () -> Unit
-) {
+private fun PantryCheckupBanner(items: List<CheckupItem>, lang: AppLanguage, onClick: () -> Unit) {
   val str = stringsFor(lang)
-  val density = LocalDensity.current
-  val haptics = LocalHapticFeedback.current
-  val scope = rememberCoroutineScope()
-
-  val dismissThresholdPx = with(density) { 104.dp.toPx() }
-  val offsetX = remember { Animatable(0f) }
-  var rowWidthPx by remember { mutableFloatStateOf(0f) }
-  var crossedThreshold by remember { mutableStateOf(false) }
-
-  val progress = (offsetX.value / dismissThresholdPx).coerceIn(0f, 1f)
-  val deleteBg = lerp(Color(0xFF2B1216), Color(0xFFD63B4B), progress)
-  val deleteFg = lerp(Color(0xFFFF7A88), PureWhite, progress)
-
-  Box(
-    modifier = Modifier
-      .fillMaxWidth()
-      .height(58.dp)
-      .onSizeChanged { rowWidthPx = it.width.toFloat() }
-      .clip(RoundedCornerShape(12.dp))
-  ) {
-    // Swipe right (Start -> End) delete background
-    if (offsetX.value > 1f) {
-      Row(
-        modifier = Modifier
-          .matchParentSize()
-          .background(deleteBg)
-          .padding(start = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp)
-      ) {
-        Icon(
-          imageVector = SpizarniaIcons.Trash,
-          contentDescription = str.deleteBtn,
-          tint = deleteFg,
-          modifier = Modifier
-            .size(18.dp)
-            .graphicsLayer {
-              val s = 0.86f + 0.18f * progress
-              scaleX = s
-              scaleY = s
-            }
-        )
-        Text(
-          text = str.deleteBtn,
-          fontFamily = InterFamily,
-          fontSize = 13.sp,
-          fontWeight = FontWeight.SemiBold,
-          color = deleteFg
-        )
-      }
-    }
-
-    // Foreground row: tap the name to edit, `−` / `+` on the right step the quantity
-    Row(
-      modifier = Modifier
-        .matchParentSize()
-        .offset { IntOffset(offsetX.value.roundToInt(), 0) }
-        .background(BgPrimary)
-        .pointerInput(item.id) {
-          val velocityTracker = VelocityTracker()
-          detectHorizontalDragGestures(
-            onDragStart = {
-              crossedThreshold = false
-              velocityTracker.resetTracking()
-            },
-            onHorizontalDrag = { change, dragAmount ->
-              change.consume()
-              velocityTracker.addPosition(change.uptimeMillis, change.position)
-              val next = (offsetX.value + dragAmount).coerceAtLeast(0f)
-              val nowCrossed = next >= dismissThresholdPx
-              if (nowCrossed != crossedThreshold) {
-                crossedThreshold = nowCrossed
-                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-              }
-              scope.launch { offsetX.snapTo(next) }
-            },
-            onDragCancel = {
-              crossedThreshold = false
-              scope.launch {
-                offsetX.animateTo(0f, spring(stiffness = Spring.StiffnessMediumLow))
-              }
-            },
-            onDragEnd = {
-              val velocityX = velocityTracker.calculateVelocity().x
-              val minFlingOffsetPx = dismissThresholdPx * 0.42f
-              val shouldDelete = offsetX.value >= dismissThresholdPx ||
-                (velocityX > 1100f && offsetX.value >= minFlingOffsetPx)
-              if (shouldDelete) {
-                val targetOut = if (rowWidthPx > 0f) rowWidthPx else dismissThresholdPx * 3f
-                scope.launch {
-                  offsetX.animateTo(targetOut, tween(durationMillis = 165))
-                  onSwipeDelete()
-                }
-              } else {
-                crossedThreshold = false
-                scope.launch {
-                  offsetX.animateTo(0f, spring(stiffness = Spring.StiffnessMediumLow))
-                }
-              }
-            }
-          )
-        },
-      verticalAlignment = Alignment.CenterVertically
-    ) {
-      Row(
-        modifier = Modifier
-          .weight(1f)
-          .fillMaxHeight()
-          .clickable(onClick = onEdit)
-          .padding(end = 8.dp),
-        verticalAlignment = Alignment.CenterVertically
-      ) {
-        ProductThumb(item = item, size = 40.dp)
-        Spacer(Modifier.width(12.dp))
-        Text(
-          text = item.displayName(lang),
-          style = MaterialTheme.typography.bodyLarge,
-          color = TextPrimary,
-          maxLines = 1,
-          overflow = TextOverflow.Ellipsis,
-          modifier = Modifier.weight(1f)
-        )
-      }
-
-      PantryQtyStepper(
-        label = KitchenEngine.formatQty(item.quantity, item.unit, lang),
-        decrementDesc = str.decrementQtyContentDesc(item.displayName(lang)),
-        incrementDesc = str.incrementQtyContentDesc(item.displayName(lang)),
-        onDecrement = {
-          haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-          onDecrement()
-        },
-        onIncrement = {
-          haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-          onIncrement()
-        },
-        onLabelTap = onEdit
-      )
-    }
-  }
-}
-
-/** `−  qty  +` pill, the same shape as the shopping list's stepper. */
-@Composable
-private fun PantryQtyStepper(
-  label: String,
-  decrementDesc: String,
-  incrementDesc: String,
-  onDecrement: () -> Unit,
-  onIncrement: () -> Unit,
-  onLabelTap: () -> Unit
-) {
+  val shown = items.take(3).map { it.item.displayName(lang).substringBefore(" · ").trim() }
   Row(
     modifier = Modifier
-      .height(36.dp)
-      .clip(RoundedCornerShape(11.dp))
-      .background(BgInput)
-      .border(1.dp, LineRegular, RoundedCornerShape(11.dp)),
-    verticalAlignment = Alignment.CenterVertically
+      .padding(bottom = 16.dp)
+      .fillMaxWidth()
+      .clip(AppShapes.Card)
+      .background(BgCard)
+      .clickable(role = Role.Button, onClick = onClick)
+      .padding(16.dp),
+    verticalAlignment = Alignment.CenterVertically,
+    horizontalArrangement = Arrangement.spacedBy(12.dp)
   ) {
     Box(
-      modifier = Modifier
-        .fillMaxHeight()
-        .width(32.dp)
-        .clickable(onClick = onDecrement),
+      modifier = Modifier.size(44.dp).clip(AppShapes.Control).background(BgOnCard),
       contentAlignment = Alignment.Center
     ) {
-      Icon(
-        imageVector = SpizarniaIcons.Minus,
-        contentDescription = decrementDesc,
-        tint = TextSecondary,
-        modifier = Modifier.size(15.dp)
-      )
+      Icon(SpizarniaIcons.Clock, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(22.dp))
     }
-    Box(
-      modifier = Modifier
-        .fillMaxHeight()
-        .widthIn(min = 40.dp, max = 96.dp)
-        .clickable(onClick = onLabelTap)
-        .padding(horizontal = 2.dp),
-      contentAlignment = Alignment.Center
-    ) {
+    Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
+      Text(text = str.checkupBannerTitle, style = MaterialTheme.typography.titleMedium, color = TextPrimary)
       Text(
-        text = label,
-        fontFamily = ManropeFamily,
-        fontSize = 13.5.sp,
-        fontWeight = FontWeight.Bold,
-        color = TextPrimary,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis
+        text = str.checkupBannerSubtitle(shown, items.size - shown.size),
+        style = MaterialTheme.typography.bodyMedium,
+        color = TextSecondary
       )
     }
-    Box(
-      modifier = Modifier
-        .fillMaxHeight()
-        .width(32.dp)
-        .clickable(onClick = onIncrement),
-      contentAlignment = Alignment.Center
-    ) {
-      Icon(
-        imageVector = SpizarniaIcons.Plus,
-        contentDescription = incrementDesc,
-        tint = AccentGreen,
-        modifier = Modifier.size(15.dp)
-      )
-    }
+    Icon(SpizarniaIcons.ChevronRight, contentDescription = null, tint = TextSecondary, modifier = Modifier.size(20.dp))
   }
 }
 
-@OptIn(ExperimentalMaterial3Api::class)
+/** Picture · name · how much. Tapping it opens the sheet where the amount is changed. */
 @Composable
-private fun PantryProductSheet(
-  initialName: String,
-  initialQty: Double?,
-  initialUnit: UnitCode?,
-  editingItem: PantryItem?,
-  isEditing: Boolean,
+private fun PantryRow(
+  item: PantryItem,
   lang: AppLanguage,
-  onDismiss: () -> Unit,
-  onSave: (String, Double, UnitCode) -> Unit,
-  onDelete: (() -> Unit)?
+  daysLying: Int?,
+  onOpen: () -> Unit,
+  onDelete: () -> Unit
 ) {
-  val str = stringsFor(lang)
-  var name by remember { mutableStateOf(initialName) }
-
-  val matchedCanonical = remember(name) {
-    KitchenEngine.resolveCanonical(name, SeedCatalog.ingredients)
-  }
-  // Live preview of the tile the product will get in the pantry list
-  val previewAisle = editingItem?.aisle ?: matchedCanonical?.aisle ?: AisleCategory.PANTRY_SPICES
-  val previewKey = remember(name, matchedCanonical?.id, editingItem?.id) {
-    if (editingItem != null) {
-      ProductVisuals.resolveKey(editingItem.ingredientId, editingItem.namePl, editingItem.nameUk, editingItem.aisle)
-    } else {
-      ProductVisuals.resolveKey(matchedCanonical?.id, name, null, previewAisle)
-    }
-  }
-  var unit by remember {
-    mutableStateOf(initialUnit ?: matchedCanonical?.defaultUnit ?: UnitCode.GRAM)
-  }
-  var qtyText by remember {
-    val startQty = initialQty ?: matchedCanonical?.typicalPackQty ?: 200.0
-    val formatted = if (startQty % 1.0 == 0.0) startQty.toInt().toString() else startQty.toString()
-    mutableStateOf(formatted)
-  }
-
-  // Update default unit/qty automatically when user types a known product on Add
-  LaunchedEffect(matchedCanonical?.id) {
-    if (!isEditing && matchedCanonical != null) {
-      unit = matchedCanonical.defaultUnit
-      val def = matchedCanonical.typicalPackQty
-      qtyText = if (def % 1.0 == 0.0) def.toInt().toString() else def.toString()
-    }
-  }
-
-  ModalBottomSheet(
-    onDismissRequest = onDismiss,
-    containerColor = BgCard,
-    contentColor = TextPrimary
-  ) {
-    Column(
+  val fullName = item.displayName(lang)
+  val shortName = remember(fullName) { fullName.substringBefore(" · ").trim().ifBlank { fullName } }
+  SwipeableRow(itemKey = item.id, toRight = deleteSwipe(stringsFor(lang).deleteBtn, onDelete)) {
+    Row(
       modifier = Modifier
         .fillMaxWidth()
-        .navigationBarsPadding()
-        .padding(horizontal = 20.dp, vertical = 12.dp),
-      verticalArrangement = Arrangement.spacedBy(16.dp)
+        .heightIn(min = 64.dp)
+        .clickable(role = Role.Button, onClick = onOpen)
+        .padding(vertical = 10.dp),
+      horizontalArrangement = Arrangement.spacedBy(12.dp),
+      verticalAlignment = Alignment.CenterVertically
     ) {
-      Row(
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalAlignment = Alignment.CenterVertically
-      ) {
-        ProductThumb(visualKey = previewKey, aisle = previewAisle, size = 48.dp)
+      ProductThumb(item = item, size = Dims.ProductPhoto)
+      Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
-          text = if (isEditing) name else str.addProductTitle,
-          style = MaterialTheme.typography.titleLarge,
+          text = shortName,
+          style = MaterialTheme.typography.bodyLarge,
+          fontWeight = FontWeight.Medium,
           color = TextPrimary,
           maxLines = 2,
           overflow = TextOverflow.Ellipsis
         )
-      }
-
-      if (!isEditing) {
-        SpizarniaInputField(
-          value = name,
-          onValueChange = { name = it },
-          placeholder = str.productNameLabel,
-          modifier = Modifier.fillMaxWidth()
-        )
-      }
-
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically
-      ) {
-        Box(
-          modifier = Modifier
-            .size(52.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(BgInput)
-            .clickable {
-              val cur = qtyText.replace(',', '.').toDoubleOrNull() ?: 0.0
-              val next = (cur - unit.smartStep).coerceAtLeast(0.0)
-              qtyText = if (next % 1.0 == 0.0) next.toInt().toString() else next.toString()
-            },
-          contentAlignment = Alignment.Center
-        ) {
-          Icon(SpizarniaIcons.Minus, contentDescription = null, tint = TextPrimary)
-        }
-
-        SpizarniaInputField(
-          value = qtyText,
-          onValueChange = { qtyText = it },
-          placeholder = str.qtyLabel,
-          keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-          trailingClear = false,
-          modifier = Modifier.weight(1f)
-        )
-
-        Box(
-          modifier = Modifier
-            .size(52.dp)
-            .clip(RoundedCornerShape(14.dp))
-            .background(BgInput)
-            .clickable {
-              val cur = qtyText.replace(',', '.').toDoubleOrNull() ?: 0.0
-              val next = cur + unit.smartStep
-              qtyText = if (next % 1.0 == 0.0) next.toInt().toString() else next.toString()
-            },
-          contentAlignment = Alignment.Center
-        ) {
-          Icon(SpizarniaIcons.Plus, contentDescription = null, tint = TextPrimary)
-        }
-      }
-
-      // Unit Selector pills
-      Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(6.dp)
-      ) {
-        for (u in listOf(UnitCode.GRAM, UnitCode.KILOGRAM, UnitCode.MILLILITER, UnitCode.LITER, UnitCode.PCS)) {
-          val active = u == unit
-          Box(
-            modifier = Modifier
-              .weight(1f)
-              .height(40.dp)
-              .clip(RoundedCornerShape(10.dp))
-              .background(if (active) TextPrimary else BgInput)
-              .clickable { unit = u },
-            contentAlignment = Alignment.Center
-          ) {
-            Text(
-              text = u.label(lang),
-              fontFamily = InterFamily,
-              fontSize = 13.sp,
-              fontWeight = FontWeight.SemiBold,
-              color = if (active) OnAccentDark else TextSecondary
-            )
-          }
-        }
-      }
-
-      Row(
-        modifier = Modifier
-          .fillMaxWidth()
-          .padding(bottom = 12.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
-      ) {
-        if (onDelete != null) {
-          SecondaryGrayButton(
-            text = str.deleteBtn,
-            leadingIcon = SpizarniaIcons.Trash,
-            onClick = onDelete,
-            modifier = Modifier.weight(1f)
+        if (daysLying != null) {
+          Text(
+            text = stringsFor(lang).checkupLyingShort(daysLying),
+            style = MaterialTheme.typography.bodyMedium,
+            color = TextSecondary
           )
         }
-        PrimaryGreenButton(
-          text = str.saveProductBtn,
-          enabled = name.trim().isNotEmpty(),
-          onClick = {
-            val parsed = qtyText.replace(',', '.').toDoubleOrNull() ?: 1.0
-            onSave(name, parsed, unit)
-          },
-          modifier = Modifier.weight(1.4f)
-        )
       }
+      Text(
+        text = KitchenEngine.formatQty(item.quantity, item.unit, lang),
+        style = MaterialTheme.typography.bodyLarge,
+        color = TextSecondary,
+        maxLines = 1
+      )
     }
   }
 }
@@ -661,27 +304,27 @@ private fun PantryProductSheet(
 @Composable
 private fun ScanShortcutTile(
   label: String,
-  icon: androidx.compose.ui.graphics.vector.ImageVector,
+  icon: ImageVector,
   onClick: () -> Unit,
   modifier: Modifier = Modifier
 ) {
   Column(
     modifier = modifier
-      .height(64.dp)
-      .clip(RoundedCornerShape(14.dp))
+      .height(68.dp)
+      .clip(AppShapes.Control)
       .background(BgInput)
-      .clickable(onClick = onClick)
-      .padding(horizontal = 6.dp, vertical = 8.dp),
+      .clickable(role = Role.Button, onClick = onClick)
+      .padding(horizontal = 4.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
-    verticalArrangement = Arrangement.spacedBy(4.dp, Alignment.CenterVertically)
+    verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)
   ) {
-    Icon(imageVector = icon, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(20.dp))
+    Icon(imageVector = icon, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(22.dp))
     Text(
       text = label,
-      style = MaterialTheme.typography.labelMedium,
+      style = MaterialTheme.typography.labelSmall,
       color = TextPrimary,
       maxLines = 1,
-      overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis
+      overflow = TextOverflow.Ellipsis
     )
   }
 }

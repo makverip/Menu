@@ -1,0 +1,159 @@
+{
+  "id": "rec_pl_kompot_z_suszu",
+  "schema": 2,
+  "titlePl": "Kompot z suszu",
+  "titleUk": "Компот із сухофруктів на Святвечір",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "wigilia",
+    "make_ahead",
+    "one_pot"
+  ],
+  "timeMinutes": 80,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 8,
+  "seasonMonths": [
+    12
+  ],
+  "popularity": 61,
+  "emoji": "🍐",
+  "imageUrl": "asset:///recipes/rec_pl_kompot_z_suszu.webp",
+  "ingredients": [
+    {
+      "ingredientId": "prunes",
+      "namePl": "Śliwki wędzone lub suszone",
+      "nameUk": "Копчений або сушений чорнослив",
+      "quantity": 150,
+      "unitCode": "g",
+      "notePl": "najlepiej wędzone na Wigilię",
+      "noteUk": "найкраще копчений"
+    },
+    {
+      "ingredientId": "dried_apples",
+      "namePl": "Jabłka suszone",
+      "nameUk": "Сушені яблука",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dried_pears",
+      "namePl": "Gruszki suszone",
+      "nameUk": "Сушені груші",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "orange",
+      "namePl": "Pomarańcza",
+      "nameUk": "Апельсин",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cloves_spice",
+      "namePl": "Goździki",
+      "nameUk": "Гвоздика",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "4–5 sztuk",
+      "noteUk": "4–5 бутонів"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 2,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "pół łyżeczki lub kawałek kory",
+      "noteUk": "пів ч. ложки або паличка"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 2,
+      "unitCode": "tbsp",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "bowl",
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "dried_apples"
+        },
+        {
+          "key": "dried_pears"
+        },
+        {
+          "key": "prunes"
+        },
+        {
+          "key": "cloves_spice"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "textPl": "Opłucz w ciepłej wodzie {i:dried_apples|suszone jabłka}, {i:dried_pears|gruszki} oraz {i:prunes|wędzone śliwki}, przełóż do garnka z {i:cloves_spice|goździkami} i {i:cinnamon|cynamonem} i zalej {q:2500 ml} zimnej wody.",
+      "textUk": "Промийте в теплій воді {i:dried_apples|сушені яблука}, {i:dried_pears|груші} та {i:prunes|копчений чорнослив}, перекладіть у каструлю з {i:cloves_spice|гвоздикою} та {i:cinnamon|корицею} й залийте {q:2500 ml} холодної води."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Gotowanie suszu",
+        "labelUk": "Варіння сухофруктів"
+      },
+      "textPl": "Doprowadź wodę do wrzenia, zmniejsz ogień i gotuj pod przykryciem, aż owoce zmiękną i oddadzą dymny aromat.",
+      "textUk": "Доведіть воду до кипіння, зменште вогонь і варіть під кришкою, доки сухофрукти не стануть м'якими й не віддадуть димний аромат.",
+      "cuePl": "owoce są miękkie, a napój ma ciemny, bursztynowy kolor",
+      "cueUk": "фрукти м'які, а напій має темний бурштиновий колір"
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "cutting_board",
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "orange"
+        },
+        {
+          "key": "honey"
+        }
+      ],
+      "timer": {
+        "minSec": 2700,
+        "maxSec": 3600,
+        "labelPl": "Naciąganie",
+        "labelUk": "Настоювання"
+      },
+      "textPl": "Zdejmij garnek z ognia, dołóż sparzoną i pokrojoną w plastry {i:orange|pomarańczę} i odstaw pod przykryciem do naciągnięcia, a gdy kompot przestygnie, dosłódź {i:honey|miodem}.",
+      "textUk": "Зніміть каструлю з вогню, додайте ошпарений і нарізаний скибочками {i:orange|апельсин} та залиште під кришкою настоятися, а коли компот трохи охолоне, підсолодіть {i:honey|медом}."
+    }
+  ]
+}

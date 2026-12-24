@@ -1,0 +1,111 @@
+{
+  "id": "rec_uk_ziemniaki_w_mundurkach",
+  "schema": 2,
+  "titlePl": "Ziemniaki w mundurkach",
+  "titleUk": "Картопля в мундирі",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "budget",
+    "few_ingredients"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 61,
+  "emoji": "🥔",
+  "imageUrl": "asset:///recipes/rec_uk_ziemniaki_w_mundurkach.webp",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 800,
+      "unitCode": "g",
+      "notePl": "podobnej wielkości",
+      "noteUk": "однакового розміру"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 30,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "cuePl": "nóż wchodzi w ziemniaki bez oporu",
+      "cueUk": "ніж входить у картоплю без зусиль",
+      "textPl": "Wyszoruj {i:potatoes|ziemniaki} w skórce, włóż do garnka, zalej {q:1500 ml} wody, dodaj {i:salt|sól} i gotuj pod przykryciem do miękkości.",
+      "textUk": "Ретельно вимийте {i:potatoes|картоплю} в шкірці, покладіть у каструлю, залийте {q:1500 ml} води, додайте {i:salt|сіль} і варіть під кришкою до м'якості."
+    },
+    {
+      "id": "s2",
+      "action": "drain",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [],
+      "textPl": "Odcedź wodę i zostaw ziemniaki na chwilę pod pokrywką, żeby odparowały.",
+      "textUk": "Злийте воду й залиште картоплю на хвилинку під кришкою, щоб підсохла."
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Podawaj na ciepło z {i:butter|masłem} i posiekanym {i:herbs|koperkiem}, w skórce lub po obraniu.",
+      "textUk": "Подавайте теплою з {i:butter|вершковим маслом} і посіченим {i:herbs|кропом}, у шкірці або очищеною."
+    }
+  ]
+}

@@ -1,0 +1,156 @@
+{
+  "id": "rec_pl_smalec",
+  "schema": 2,
+  "titlePl": "Smalec domowy",
+  "titleUk": "Смалець зі шкварками",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "make_ahead",
+    "budget",
+    "no_oven"
+  ],
+  "timeMinutes": 170,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 8,
+  "popularity": 69,
+  "emoji": "🫙",
+  "imageUrl": "asset:///recipes/rec_pl_smalec.webp",
+  "ingredients": [
+    {
+      "ingredientId": "salo",
+      "namePl": "Słonina świeża",
+      "nameUk": "Свіже сало",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłko kwaskowate",
+      "nameUk": "Кислувате яблуко",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek suszony",
+      "nameUk": "Сушений майоран",
+      "quantity": 4,
+      "unitCode": "g",
+      "notePl": "1 czubata łyżka",
+      "noteUk": "1 ст. ложка з гіркою"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "około 1 łyżeczki",
+      "noteUk": "близько 1 ч. ложки"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny świeżo mielony",
+      "nameUk": "Чорний мелений перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "fry",
+      "heat": "low",
+      "tools": [
+        "cutting_board",
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "salo"
+        }
+      ],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 2100,
+        "labelPl": "Wytapianie słoniny",
+        "labelUk": "Витоплювання сала"
+      },
+      "textPl": "Pokrój {i:salo|słoninę} w drobną kostkę o boku około 5 mm, przełóż do garnka z grubym dnem i wytapiaj powoli na małym ogniu, mieszając od czasu do czasu, aż skwarki lekko się zezłocą.",
+      "textUk": "Наріжте {i:salo|сало} дрібними кубиками завбільшки близько 5 мм, перекладіть у каструлю з товстим дном і повільно витоплюйте на малому вогні, час від часу помішуючи, доки шкварки злегка не підрум'яняться.",
+      "cuePl": "skwarki są jasnozłote i pływają w klarownym tłuszczu",
+      "cueUk": "шкварки світло-золотисті й плавають у прозорому жирі"
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "low",
+      "tools": [
+        "cutting_board",
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "apples"
+        },
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Smażenie z cebulą i jabłkiem",
+        "labelUk": "Томління з цибулею і яблуком"
+      },
+      "textPl": "Obierz {i:onion|cebulę} oraz {i:apples|jabłko}, pokrój w drobną kostkę i dorzuć do tłuszczu. Smaż na małym ogniu do lekkiego zezłocenia cebuli, po czym wyłącz ogień i wsyp roztarty w dłoniach {i:marjoram|majeranek}, {i:salt|sól} oraz {i:black_pepper|pieprz}.",
+      "textUk": "Очистіть {i:onion|цибулю} та {i:apples|яблуко}, наріжте дрібними кубиками й додайте у витоплений жир. Готуйте на малому вогні до легкого золотистого кольору цибулі, потім вимкніть вогонь і всипте розтертий у долонях {i:marjoram|майоран}, {i:salt|сіль} та {i:black_pepper|перець}.",
+      "cuePl": "cebula jest miękka i jasnozłota, ale nie przypalona",
+      "cueUk": "цибуля м'яка й світло-золотиста, без пригорання"
+    },
+    {
+      "id": "s3",
+      "action": "cool",
+      "background": true,
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 7200,
+        "maxSec": 14400,
+        "labelPl": "Tężenie smalcu",
+        "labelUk": "Застигання смальцю"
+      },
+      "textPl": "Przelej smalec do kamionkowego naczynia lub słoika i zostaw do ostygnięcia oraz stężenia w lodówce, mieszając raz, gdy zacznie gęstnieć, aby skwarki nie opadły na dno. Przechowuj w lodówce i zużyj w ciągu 2 tygodni.",
+      "textUk": "Перелийте смалець у керамічну посудину або слоїк і залиште до охолодження та застигання в холодильнику, перемішавши один раз, коли він почне гуснути, щоб шкварки рівномірно розподілилися. Зберігайте в холодильнику та з'їжте протягом 2 тижнів.",
+      "cuePl": "smalec jest biały, kremowy i całkowicie stężały",
+      "cueUk": "смалець білий, кремовий і повністю застиглий"
+    }
+  ]
+}

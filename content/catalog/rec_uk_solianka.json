@@ -1,0 +1,353 @@
+{
+  "id": "rec_uk_solianka",
+  "schema": 2,
+  "titlePl": "Solianka",
+  "titleUk": "Солянка",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "leftovers",
+    "make_ahead"
+  ],
+  "timeMinutes": 150,
+  "activeMinutes": 40,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 96,
+  "emoji": "🍲",
+  "ingredients": [
+    {
+      "ingredientId": "beef_meat",
+      "namePl": "Wołowina na kości",
+      "nameUk": "Яловичина на кістці",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "3-4 ziarna",
+      "noteUk": "3-4 горошини"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "pickles",
+      "namePl": "Ogórki kiszone",
+      "nameUk": "Квашені огірки",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sausage",
+      "namePl": "Kiełbasa wędzona",
+      "nameUk": "Копчена ковбаса",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pork_ham_cooked",
+      "namePl": "Szynka gotowana",
+      "nameUk": "Варена шинка",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "tomato_paste",
+      "namePl": "Koncentrat pomidorowy",
+      "nameUk": "Томатна паста",
+      "quantity": 40,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "olives",
+      "namePl": "Oliwki",
+      "nameUk": "Оливки",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "capers",
+      "namePl": "Kapary",
+      "nameUk": "Капери",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 100,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek lub natka pietruszki",
+      "nameUk": "Кріп або петрушка",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "beef_meat"
+        }
+      ],
+      "textPl": "Włóż {i:beef_meat|wołowinę} do dużego garnka, zalej {q:2500 ml} zimnej wody i zagotuj. Zbierz szumowiny z powierzchni.",
+      "textUk": "Покладіть {i:beef_meat|яловичину} у велику каструлю, залийте {q:2500 ml} холодної води й доведіть до кипіння. Зніміть піну з поверхні.",
+      "cuePl": "na powierzchni nie ma już szarej piany",
+      "cueUk": "на поверхні більше немає сірої піни"
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 5400,
+        "maxSec": 7200,
+        "labelPl": "Wywar",
+        "labelUk": "Бульйон"
+      },
+      "textPl": "Dodaj {i:bay_leaf|liście laurowe}, {i:allspice|ziele angielskie} i {i:salt|sól}, przykryj i gotuj na małym ogniu.",
+      "textUk": "Додайте {i:bay_leaf|лавровий лист}, {i:allspice|духмяний перець} і {i:salt|сіль}, накрийте кришкою й варіть на малому вогні.",
+      "cuePl": "wołowina jest miękka i łatwo odchodzi od kości",
+      "cueUk": "яловичина м'яка й легко відстає від кістки"
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "pickles"
+        },
+        {
+          "key": "sausage"
+        },
+        {
+          "key": "pork_ham_cooked"
+        }
+      ],
+      "textPl": "Pokrój {i:onion|cebulę} w drobną kostkę, a {i:carrot|marchew} zetrzyj na tarce o grubych oczkach. {i:pickles|Ogórki kiszone}, {i:sausage|kiełbasę} i {i:pork_ham_cooked|szynkę} pokrój w cienkie paski.",
+      "textUk": "Наріжте {i:onion|цибулю} дрібними кубиками, а {i:carrot|моркву} натріть на крупній тертці. {i:pickles|Квашені огірки}, {i:sausage|ковбасу} та {i:pork_ham_cooked|шинку} наріжте тонкими смужками."
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 420,
+        "maxSec": 600,
+        "labelPl": "Podsmażka",
+        "labelUk": "Засмажка"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i podsmaż cebulę z marchewką do miękkości.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й пасеруйте цибулю з морквою до м'якості.",
+      "cuePl": "cebula jest szklista, a marchew miękka",
+      "cueUk": "цибуля прозора, а морква м'яка"
+    },
+    {
+      "id": "s5",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "tomato_paste"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Duszenie",
+        "labelUk": "Тушкування"
+      },
+      "textPl": "Dodaj do patelni ogórki i {i:tomato_paste|koncentrat pomidorowy}, wlej {q:100 ml} zalewy z ogórków i {q:100 ml} wody, wymieszaj i duś pod przykryciem.",
+      "textUk": "Додайте на сковороду огірки та {i:tomato_paste|томатну пасту}, влийте {q:100 ml} розсолу з огірків і {q:100 ml} води, перемішайте й тушкуйте під кришкою.",
+      "cuePl": "sos jest gęsty, a ogórki miękkie",
+      "cueUk": "соус густий, а огірки м'які"
+    },
+    {
+      "id": "s6",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Wyjmij wołowinę z wywaru, zdejmij mięso z kości i pokrój w kostkę.",
+      "textUk": "Вийміть яловичину з бульйону, зніміть м'ясо з кісток і наріжте кубиками."
+    },
+    {
+      "id": "s7",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s5",
+        "s6"
+      ],
+      "uses": [
+        {
+          "key": "olives"
+        },
+        {
+          "key": "capers"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Solianka",
+        "labelUk": "Солянка"
+      },
+      "textPl": "Wróć mięso do garnka, dodaj duszone warzywa z patelni, kiełbasę, szynkę, {i:olives|oliwki} i {i:capers|kapary}. Gotuj na małym ogniu.",
+      "textUk": "Поверніть м'ясо в каструлю, додайте тушковані овочі зі сковороди, ковбасу, шинку, {i:olives|оливки} та {i:capers|капери}. Варіть на малому вогні.",
+      "cuePl": "kiełbasa jest ciepła, a smaki się połączyły",
+      "cueUk": "ковбаса прогріта, а смаки поєдналися"
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Dopraw {i:black_pepper|pieprzem} i w razie potrzeby dosól. Do talerzy włóż cząstkę {i:lemon|cytryny}, łyżkę {i:sour_cream|śmietany} i posyp {i:herbs|zieleniną}.",
+      "textUk": "Приправте {i:black_pepper|перцем} і за потреби підсоліть. У тарілки додайте часточку {i:lemon|лимона}, {i:sour_cream|сметану} й посипте {i:herbs|зеленню}."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_uk_solianka.webp"
+}

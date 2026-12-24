@@ -1,15 +1,20 @@
 name: Promo enrichment
 
-# Multi-buy leaflet banners (2+2 GRATIS, DRUGI 70% TANIEJ, KAŻDA Z 2 SZTUK, ...) for Biedronka,
-# Lidl, Kaufland, Auchan and Dino are OCR'd here and pushed straight to the live `/api/promos`
-# feed (Vercel + Upstash Redis). Auchan's weekly gazetka is not on Blix at all: its image-only PDF
-# is OCR'd page by page with RapidOCR (free, CPU only) by tools/promos/pdf-leaflets.mjs and merged
-# in. This never touches GitHub Pages — that's content-pack.yml's job,
-# and this workflow only writes its own artifact + dist/promos/promos-v3.json.
+# Reads the price box of every Biedronka, Lidl, Kaufland, Auchan and Dino leaflet offer ("28% TANIEJ",
+# "cena przed obniżką 1,39", "DRUGI 42% TANIEJ", "-47% przy zakupie 6", "Aktywuj kupon Lidl Plus") and
+# PUTs the readings to the live `/api/promos` feed (Vercel + Upstash Redis), which lays them over the
+# offers it scrapes from Blix itself. Blix publishes only the promo price: the box is the one place
+# the discount is printed. Auchan's weekly gazetka is not on Blix at all: its image-only PDF is also
+# OCR'd page by page with RapidOCR (free, CPU only) by tools/promos/pdf-leaflets.mjs into the
+# promos-v3.json artifact. This never touches GitHub Pages — that's content-pack.yml's job.
 on:
   push:
     branches: [main]
-    paths: ['tools/promos/**', '.github/workflows/promos-enrich.yml']
+    paths:
+      - 'tools/promos/**'
+      - 'lib/leaflet-box.js'
+      - 'lib/promo-mechanics.js'
+      - '.github/workflows/promos-enrich.yml'
   schedule:
     - cron: '23 */6 * * *'
   workflow_dispatch:
@@ -17,30 +22,40 @@ on:
 permissions:
   contents: read
 
+# Queued, never cancelled: a cancelled run loses the cutouts it read.
 concurrency:
   group: promos-enrich
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 jobs:
   enrich:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
+    timeout-minutes: 120
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+          cache: npm
+          cache-dependency-path: tools/promos/package-lock.json
 
+      # The cutouts are read with tesseract.js (installed below); the binary reads Auchan's PDF pages
+      # on the weeks Blix lists no Auchan offers.
       - name: Install Tesseract OCR (Polish + English)
         run: sudo apt-get update && sudo apt-get install -y tesseract-ocr tesseract-ocr-pol
 
-      # Persisted across runs so only newly published banners get OCR'd (actions/cache never
-      # overwrites an exact key hit, so the key includes the run id and restores from the latest
-      # prefix match instead — the standard pattern for a cache that must keep being updated).
-      - name: Cache OCR results
-        uses: actions/cache@v4
+      - name: Install OCR dependencies
+        run: npm ci --prefix tools/promos --no-audit --no-fund
+
+      # Readings per cutout and the Polish model, kept across runs so only new leaflets are read.
+      # actions/cache never overwrites an exact key hit, so the key includes the run id and restores
+      # from the latest prefix match; it is saved even when the push fails.
+      - name: Restore OCR cache
+        uses: actions/cache/restore@v4
         with:
-          path: .cache/promo-ocr-cache.json
+          path: |
+            .cache/promo-ocr-cache.json
+            .cache/tessdata
           key: promo-ocr-cache-${{ github.run_id }}
           restore-keys: |
             promo-ocr-cache-
@@ -70,17 +85,29 @@ jobs:
         env:
           PDF_OCR_PYTHON: python
 
-      - name: Scrape leaflets, OCR banners, write enriched v3 feed
+      - name: Scrape leaflets, read price boxes, push readings
         run: node tools/promos/enrich-promos.mjs --out dist/promos/promos-v3.json --pdf-offers dist/promos/pdf-offers.json
         env:
           PROMO_PUSH_URL: ${{ vars.PROMO_PUSH_URL || 'https://menu-spizarnia.vercel.app/api/promos' }}
-          PROMO_ADMIN_TOKEN: ${{ secrets.PROMO_ADMIN_TOKEN }}
+          # The moderation token, which the API also accepts, unless a promo-only one is set.
+          PROMO_ADMIN_TOKEN: ${{ secrets.PROMO_ADMIN_TOKEN || secrets.ADMIN_TOKEN }}
+
+      - name: Save OCR cache
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            .cache/promo-ocr-cache.json
+            .cache/tessdata
+          key: promo-ocr-cache-${{ github.run_id }}
 
       - uses: actions/upload-artifact@v4
+        if: always()
         with:
           name: promos-v3
           path: |
             dist/promos/promos-v3.json
             dist/promos/pdf-offers.json
+            dist/promos/leaflet-readings.json
           retention-days: 7
-          if-no-files-found: error
+          if-no-files-found: warn

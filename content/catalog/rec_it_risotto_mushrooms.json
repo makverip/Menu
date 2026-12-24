@@ -1,0 +1,192 @@
+{
+  "id": "rec_it_risotto_mushrooms",
+  "schema": 2,
+  "titlePl": "Kremowe włoskie risotto z pieczarkami i parmezanem",
+  "titleUk": "Вершкове італійське різотто з печерицями та пармезаном",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "one_pot"
+  ],
+  "timeMinutes": 30,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_it_risotto_mushrooms.webp",
+  "ingredients": [
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 1,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "parmesan",
+      "namePl": "Parmezan / Grana Padano",
+      "nameUk": "Пармезан",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój pieczarki w plasterki.",
+      "textUk": "Наріжте печериці пластинками."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "mushrooms"
+        },
+        {
+          "key": "butter",
+          "part": 0.4
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "labelPl": "Pieczarki",
+        "labelUk": "Печериці"
+      },
+      "textPl": "Podsmaż {i:mushrooms|pieczarki} na {i:butter|maśle} i przełóż na talerz.",
+      "textUk": "Обсмажте {i:mushrooms|печериці} на {i:butter|вершковому маслі} й відкладіть на тарілку.",
+      "cuePl": "pieczarki są złote",
+      "cueUk": "печериці золотисті"
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "rice"
+        }
+      ],
+      "timer": {
+        "minSec": 90,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "textPl": "W szerokim garnku zeszklij drobno posiekaną {i:onion|cebulę} i {i:garlic|czosnek} na {i:oil|oleju}, wsyp suchy {i:rice|ryż} i praż.",
+      "textUk": "У широкій каструлі пасеруйте дрібно нарізану {i:onion|цибулю} і {i:garlic|часник} на {i:oil|олії}, всипте сухий {i:rice|рис} і прогрівайте.",
+      "cuePl": "ziarna są szkliste",
+      "cueUk": "зерна напівпрозорі"
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "timer": {
+        "minSec": 1020,
+        "maxSec": 1080,
+        "labelPl": "Risotto",
+        "labelUk": "Різотто"
+      },
+      "textPl": "Wlewaj partiami {q:750 ml} gorącej osolonej wody, po jednej chochli, gdy poprzednia się wchłonie, i ciągle mieszaj.",
+      "textUk": "Підливайте {q:750 ml} гарячої підсоленої води невеликими порціями, по одному черпаку, коли попередня вбереться, і постійно помішуйте.",
+      "cuePl": "ryż jest miękki, ale lekko twardy w środku",
+      "cueUk": "рис м'який, але ще трохи твердий усередині"
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.6
+        },
+        {
+          "key": "parmesan"
+        }
+      ],
+      "textPl": "Zdejmij z ognia, wmieszaj zimne {i:butter|masło}, starty {i:parmesan|parmezan} oraz usmażone pieczarki.",
+      "textUk": "Зніміть із вогню, енергійно вмішайте холодне {i:butter|вершкове масло}, {i:parmesan|пармезан} і підсмажені гриби."
+    },
+    {
+      "id": "s6",
+      "action": "rest",
+      "tools": [
+        "pot"
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Risotto",
+        "labelUk": "Різотто"
+      },
+      "textPl": "Przykryj risotto i odstaw, a potem podawaj kremowe.",
+      "textUk": "Накрийте різотто кришкою й дайте відпочити, потім подавайте кремовим.",
+      "cuePl": "risotto jest kremowe",
+      "cueUk": "різотто кремове"
+    }
+  ]
+}

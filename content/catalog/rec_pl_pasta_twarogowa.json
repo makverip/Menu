@@ -1,0 +1,150 @@
+{
+  "schema": 2,
+  "id": "rec_pl_pasta_twarogowa",
+  "titlePl": "Twarożek ze szczypiorkiem i rzodkiewką",
+  "titleUk": "Сирна намазка з редискою і зеленою цибулею",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_cook",
+    "quick",
+    "few_ingredients",
+    "budget"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 71,
+  "emoji": "🥬",
+  "ingredients": [
+    {
+      "ingredientId": "twarog",
+      "namePl": "Twaróg półtłusty",
+      "nameUk": "Кисломолочний сир",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 60,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "radish",
+      "namePl": "Rzodkiewka",
+      "nameUk": "Редиска",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb",
+      "nameUk": "Хліб",
+      "quantity": 8,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "radish"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Umyj {i:radish|rzodkiewki}, pokrój w drobną kostkę, a {i:herbs|szczypiorek} posiekaj.",
+      "textUk": "Помийте {i:radish|редиску}, наріжте дрібними кубиками, а {i:herbs|зелену цибулю} посічіть."
+    },
+    {
+      "id": "s2",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "twarog"
+        },
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Rozgnieć {i:twarog|twaróg} widelcem ze {i:sour_cream|śmietaną}, dodaj rzodkiewkę, szczypiorek, {i:salt|sól} i {i:black_pepper|pieprz}, a potem wymieszaj.",
+      "textUk": "Розімніть {i:twarog|сир} виделкою зі {i:sour_cream|сметаною}, додайте редиску, зелену цибулю, {i:salt|сіль} та {i:black_pepper|перець}, а потім перемішайте.",
+      "cuePl": "masa jest kremowa, z widocznymi kawałkami warzyw",
+      "cueUk": "маса кремова, з помітними шматочками овочів"
+    },
+    {
+      "id": "s3",
+      "action": "spread",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Posmaruj kromki {i:bread|chleba} {i:butter|masłem} i rozsmaruj na nich twarożek.",
+      "textUk": "Змастіть скибки {i:bread|хліба} {i:butter|маслом} і намастіть на них сирну масу."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_pasta_twarogowa.webp"
+}

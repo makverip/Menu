@@ -1,0 +1,166 @@
+{
+  "id": "rec_hc_warzywa_z_grilla",
+  "schema": 2,
+  "titlePl": "Warzywa z grilla",
+  "titleUk": "Овочі на грилі",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "grill",
+    "grill_season"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "popularity": 71,
+  "emoji": "🫑",
+  "imageUrl": "asset:///recipes/rec_hc_warzywa_z_grilla.webp",
+  "ingredients": [
+    {
+      "ingredientId": "zucchini",
+      "namePl": "Cukinia",
+      "nameUk": "Кабачок",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець солодкий",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggplant_vegetable",
+      "namePl": "Bakłażan",
+      "nameUk": "Баклажан",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej lub oliwa",
+      "nameUk": "Олія",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "dried_oregano",
+      "namePl": "Oregano suszone",
+      "nameUk": "Сушений орегано",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "zucchini"
+        },
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "eggplant_vegetable"
+        }
+      ],
+      "textPl": "Umyj warzywa. Pokrój {i:zucchini|cukinię} i {i:eggplant_vegetable|bakłażana} w plasterki, a {i:bell_pepper|paprykę} oczyść z gniazd nasiennych i pokrój w paski.",
+      "textUk": "Помийте овочі. Наріжте {i:zucchini|кабачок} і {i:eggplant_vegetable|баклажан} кружальцями, а {i:bell_pepper|солодкий перець} очистіть від насіння й наріжте смужками."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "dried_oregano"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj warzywa w misce z {i:oil|olejem}, przeciśniętym {i:garlic|czosnkiem}, {i:dried_oregano|oregano}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Змішайте овочі в мисці з {i:oil|олією}, видавленим {i:garlic|часником}, {i:dried_oregano|орегано}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s3",
+      "action": "grill",
+      "heat": "high",
+      "tools": [
+        "grill_pan"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Grillowanie",
+        "labelUk": "Смаження на грилі"
+      },
+      "cuePl": "warzywa są miękkie z ciemnymi paskami z grilla",
+      "cueUk": "овочі м'які з темними смужками від гриля",
+      "textPl": "Rozgrzej patelnię grillową lub grill i piecz warzywa z obu stron, aż się zrumienią.",
+      "textUk": "Розігрійте сковороду-гриль або гриль і смажте овочі з обох боків до рум'яності."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Przełóż warzywa na talerz i podawaj na ciepło jako dodatek do mięsa lub ryby.",
+      "textUk": "Перекладіть овочі на тарілку й подавайте теплими як гарнір до м'яса або риби."
+    }
+  ]
+}

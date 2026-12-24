@@ -1,0 +1,167 @@
+{
+  "id": "rec_as_tom_yum",
+  "schema": 2,
+  "titlePl": "Tom yum",
+  "titleUk": "Том ям",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "quick"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 67,
+  "emoji": "🦐",
+  "imageUrl": "asset:///recipes/rec_as_tom_yum.webp",
+  "ingredients": [
+    {
+      "ingredientId": "shrimp_seafood",
+      "namePl": "Krewetki obrane",
+      "nameUk": "Очищені креветки",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "curry_paste_spice",
+      "namePl": "Pasta tom yum",
+      "nameUk": "Паста том ям",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidor",
+      "nameUk": "Помідор",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir świeży",
+      "nameUk": "Свіжий імбир",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chicken_stock",
+      "namePl": "Bulion",
+      "nameUk": "Бульйон",
+      "quantity": 600,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "lime",
+      "namePl": "Limonka",
+      "nameUk": "Лайм",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy lub rybny",
+      "nameUk": "Соєвий або рибний соус",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "fresh_cilantro",
+      "namePl": "Kolendra świeża",
+      "nameUk": "Свіжа кінза",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "mushrooms"
+        },
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "ginger"
+        }
+      ],
+      "textPl": "Pokrój {i:mushrooms|pieczarki} w plasterki, {i:tomatoes|pomidora} w ósemki, a {i:ginger|imbir} w cienkie plastry.",
+      "textUk": "Наріжте {i:mushrooms|печериці} скибками, {i:tomatoes|помідор} часточками, а {i:ginger|імбир} тонкими пластинками."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "chicken_stock"
+        },
+        {
+          "key": "curry_paste_spice"
+        }
+      ],
+      "timer": {
+        "minSec": 420,
+        "maxSec": 480,
+        "labelPl": "Wywar",
+        "labelUk": "Основа"
+      },
+      "textPl": "Zagotuj {i:chicken_stock|bulion} z imbirem i {i:curry_paste_spice|pastą tom yum}, dodaj pieczarki i gotuj.",
+      "textUk": "Закип'ятіть {i:chicken_stock|бульйон} з імбиром і {i:curry_paste_spice|пастою том ям}, додайте печериці та варіть."
+    },
+    {
+      "id": "s3",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "shrimp_seafood"
+        },
+        {
+          "key": "lime"
+        },
+        {
+          "key": "soy_sauce"
+        },
+        {
+          "key": "fresh_cilantro"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Krewetki",
+        "labelUk": "Креветки"
+      },
+      "textPl": "Dodaj rozmrożone {i:shrimp_seafood|krewetki} i pomidora, gotuj, aż krewetki zrobią się całe różowe. Dopraw sokiem z {i:lime|limonki} i {i:soy_sauce|sosem}, posyp {i:fresh_cilantro|kolendrą}.",
+      "textUk": "Додайте розморожені {i:shrimp_seafood|креветки} й помідор, варіть, доки креветки не стануть повністю рожевими. Приправте соком {i:lime|лайма} та {i:soy_sauce|соусом}, посипте {i:fresh_cilantro|кінзою}.",
+      "cuePl": "krewetki są różowe i zwinięte",
+      "cueUk": "креветки рожеві й скручені"
+    }
+  ]
+}

@@ -1,0 +1,103 @@
+{
+  "id": "rec_it_caprese",
+  "schema": 2,
+  "titlePl": "Sałatka Caprese z mozzarellą, pomidorami i sosem pesto",
+  "titleUk": "Салат Капрезе з моцарелою, стиглими томатами та песто",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "no_cook",
+    "quick",
+    "few_ingredients"
+  ],
+  "timeMinutes": 8,
+  "activeMinutes": 8,
+  "difficulty": 1,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_it_caprese.webp",
+  "ingredients": [
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mozzarella",
+      "namePl": "Mozzarella",
+      "nameUk": "Моцарела",
+      "quantity": 125,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pesto",
+      "namePl": "Sos pesto",
+      "nameUk": "Соус песто",
+      "quantity": 35,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 10,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój pomidory oraz odsączoną kulkę mozzarelli w równe plastry grubości około 7 mm.",
+      "textUk": "Наріжте помідори та кульку моцарели рівними кружальцями завтовшки близько 7 мм."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "uses": [
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "mozzarella"
+        }
+      ],
+      "textPl": "Ułóż plastry {i:tomatoes|pomidorów} i {i:mozzarella|mozzarelli} naprzemiennie na talerzu.",
+      "textUk": "Викладіть скибочки {i:tomatoes|помідорів} і {i:mozzarella|моцарели} по черзі на широку тарілку."
+    },
+    {
+      "id": "s3",
+      "action": "pour",
+      "uses": [
+        {
+          "key": "pesto"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Tuż przed podaniem skrop {i:pesto|sosem pesto} i {i:oil|oliwą}, oprósz świeżo mielonym {i:black_pepper|pieprzem} i szczyptą soli.",
+      "textUk": "Перед подачею полийте {i:pesto|соусом песто} й {i:oil|олією} та приправте свіжомеленим {i:black_pepper|чорним перцем} і дрібкою солі."
+    }
+  ]
+}

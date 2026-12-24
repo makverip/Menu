@@ -1,0 +1,361 @@
+{
+  "id": "rec_pl_drozdzowki_z_serem",
+  "schema": 2,
+  "titlePl": "Drożdżówki z serem",
+  "titleUk": "Ватрушки з сиром",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack",
+    "breakfast",
+    "second_breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "lunchbox",
+    "kids"
+  ],
+  "timeMinutes": 175,
+  "activeMinutes": 45,
+  "difficulty": 2,
+  "baseServings": 12,
+  "yieldMode": "pieces",
+  "yieldCount": 12,
+  "popularity": 97,
+  "emoji": "🥐",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko letnie",
+      "nameUk": "Тепле молоко",
+      "quantity": 250,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "fresh_yeast",
+      "namePl": "Drożdże świeże",
+      "nameUk": "Свіжі дріжджі",
+      "quantity": 25,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 60,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło roztopione",
+      "nameUk": "Розтоплене вершкове масло",
+      "quantity": 80,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "twarog",
+      "namePl": "Twaróg tłusty lub półtłusty",
+      "nameUk": "Сир кисломолочний (жирний або напівжирний)",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "eggs",
+      "key": "egg_filling",
+      "namePl": "Jajko do farszu",
+      "nameUk": "Яйце для начинки",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "sugar",
+      "key": "sugar_filling",
+      "namePl": "Cukier do farszu",
+      "nameUk": "Цукор для начинки",
+      "quantity": 60,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "potato_starch",
+      "namePl": "Mąka ziemniaczana",
+      "nameUk": "Картопляний крохмаль",
+      "quantity": 10,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка"
+    },
+    {
+      "ingredientId": "raisins",
+      "namePl": "Rodzynki",
+      "nameUk": "Родзинки",
+      "quantity": 50,
+      "unitCode": "g",
+      "section": "filling",
+      "optional": true
+    },
+    {
+      "ingredientId": "eggs",
+      "key": "egg_wash",
+      "namePl": "Jajko do smarowania",
+      "nameUk": "Яйце для змащування",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 20,
+      "unitCode": "g",
+      "section": "topping",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "fresh_yeast"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar",
+          "part": 0.25
+        }
+      ],
+      "textPl": "Rozpuść w misce {i:fresh_yeast|drożdże} w letnim {i:milk|mleku} z odrobiną {i:sugar|cukru}.",
+      "textUk": "Розведіть у мисці {i:fresh_yeast|дріжджі} у теплому {i:milk|молоці} з дрібкою {i:sugar|цукру}."
+    },
+    {
+      "id": "s2",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "sugar",
+          "part": 0.75
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Wyrabianie ciasta",
+        "labelUk": "Замішування тіста"
+      },
+      "textPl": "Dodaj {i:flour|mąkę}, resztę {i:sugar|cukru}, {i:salt|sól}, {i:eggs|jajko} i letnie, roztopione {i:butter|masło}, po czym wyrabiaj ciasto, aż będzie gładkie.",
+      "textUk": "Додайте {i:flour|борошно}, решту {i:sugar|цукру}, {i:salt|сіль}, {i:eggs|яйце} та тепле розтоплене {i:butter|масло} й замішуйте тісто, доки воно не стане гладким.",
+      "cuePl": "ciasto jest gładkie i odchodzi od ścianek miski",
+      "cueUk": "тісто гладке й відстає від стінок миски"
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 5400,
+        "labelPl": "Wyrastanie ciasta",
+        "labelUk": "Підйом тіста"
+      },
+      "textPl": "Przykryj miskę ściereczką i odstaw ciasto do wyrośnięcia w ciepłym miejscu.",
+      "textUk": "Накрийте миску рушником і залиште тісто підійматися в теплому місці.",
+      "cuePl": "ciasto podwoiło objętość",
+      "cueUk": "тісто збільшилося вдвічі"
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "twarog"
+        },
+        {
+          "key": "egg_filling"
+        },
+        {
+          "key": "sugar_filling"
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "potato_starch"
+        },
+        {
+          "key": "raisins"
+        }
+      ],
+      "textPl": "W międzyczasie rozgnieć widelcem {i:twarog|twaróg} i wymieszaj go z {i:egg_filling|jajkiem}, {i:sugar_filling|cukrem}, {i:vanilla_sugar|cukrem wanilinowym}, {i:potato_starch|mąką ziemniaczaną} i {i:raisins|rodzynkami}.",
+      "textUk": "Тим часом розімніть виделкою {i:twarog|сир} і змішайте його з {i:egg_filling|яйцем}, {i:sugar_filling|цукром}, {i:vanilla_sugar|ванільним цукром}, {i:potato_starch|картопляним крохмалем} та {i:raisins|родзинками}."
+    },
+    {
+      "id": "s5",
+      "action": "shape",
+      "tools": [
+        "baking_tray"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [],
+      "textPl": "Wyrośnięte ciasto podziel na 12 równych części i uformuj kulki. Ułóż je na blasze wyłożonej papierem w odstępach.",
+      "textUk": "Підняте тісто розділіть на 12 рівних частин і зліпіть кульки. Викладіть їх на деко, вистелене папером, з відступами."
+    },
+    {
+      "id": "s6",
+      "action": "shape",
+      "tools": [
+        "baking_tray"
+      ],
+      "after": [
+        "s5"
+      ],
+      "uses": [],
+      "textPl": "Dnem szklanki zrób w każdej kulce szerokie wgłębienie i napełnij je serowym farszem.",
+      "textUk": "Дном склянки зробіть у кожній кульці широке заглиблення й заповніть його сирною начинкою."
+    },
+    {
+      "id": "s7",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Drugie wyrastanie",
+        "labelUk": "Другий підйом"
+      },
+      "textPl": "Przykryj drożdżówki ściereczką i odstaw, aż lekko urosną.",
+      "textUk": "Накрийте ватрушки рушником і залиште, доки трохи підійдуть.",
+      "cuePl": "kulki są wyraźnie większe i puszyste",
+      "cueUk": "кульки помітно збільшилися й стали пухкими"
+    },
+    {
+      "id": "s8",
+      "action": "coat",
+      "after": [
+        "s7"
+      ],
+      "uses": [
+        {
+          "key": "egg_wash"
+        }
+      ],
+      "textPl": "Roztrzep {i:egg_wash|jajko} i posmaruj nim brzegi ciasta.",
+      "textUk": "Збийте {i:egg_wash|яйце} і змастіть ним краї тіста."
+    },
+    {
+      "id": "s9",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Drożdżówki",
+        "labelUk": "Ватрушки"
+      },
+      "textPl": "Piecz drożdżówki w nagrzanym piekarniku.",
+      "textUk": "Випікайте ватрушки в розігрітій духовці.",
+      "cuePl": "brzegi są złote, a ser lekko ścięty",
+      "cueUk": "краї золотисті, а сир злегка схопився"
+    },
+    {
+      "id": "s10",
+      "action": "cool",
+      "uses": [
+        {
+          "key": "powdered_sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Przełóż drożdżówki na kratkę, wystudź i oprósz {i:powdered_sugar|cukrem pudrem}.",
+      "textUk": "Перекладіть ватрушки на решітку, дайте охолонути й присипте {i:powdered_sugar|цукровою пудрою}."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_drozdzowki_z_serem.webp"
+}

@@ -1,0 +1,227 @@
+{
+  "id": "rec_hc_sernik_nowojorski",
+  "schema": 2,
+  "titlePl": "Sernik nowojorski",
+  "titleUk": "Чизкейк «Нью-Йорк»",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "make_ahead",
+    "party",
+    "american"
+  ],
+  "timeMinutes": 480,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 12,
+  "yieldMode": "pieces",
+  "yieldCount": 12,
+  "popularity": 62,
+  "emoji": "🍰",
+  "imageUrl": "asset:///recipes/rec_hc_sernik_nowojorski.webp",
+  "ingredients": [
+    {
+      "ingredientId": "butter_biscuits",
+      "namePl": "Herbatniki maślane",
+      "nameUk": "Вершкове печиво",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cream_cheese",
+      "namePl": "Serek śmietankowy (w temperaturze pokojowej)",
+      "nameUk": "Крем-сир (кімнатної температури)",
+      "quantity": 900,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cornstarch",
+      "namePl": "Skrobia kukurydziana",
+      "nameUk": "Кукурудзяний крохмаль",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 16,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "blend",
+      "tools": [
+        "blender",
+        "cake_tin"
+      ],
+      "uses": [
+        {
+          "key": "butter_biscuits"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Zmiel {i:butter_biscuits|herbatniki}, wymieszaj z rozpuszczonym {i:butter|masłem} i ugnieć na dnie tortownicy owiniętej od zewnątrz folią.",
+      "textUk": "Подрібніть {i:butter_biscuits|печиво}, змішайте з розтопленим {i:butter|маслом} й утрамбуйте на дні роз'ємної форми, обгорнутої зовні фольгою."
+    },
+    {
+      "id": "s2",
+      "action": "bake",
+      "oven": {
+        "celsius": 170,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Spód",
+        "labelUk": "Корж"
+      },
+      "textPl": "Podpiecz spód i ostudź.",
+      "textUk": "Підпечіть корж і остудіть."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
+        {
+          "key": "cream_cheese"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "cornstarch"
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Na wolnych obrotach wymieszaj {i:cream_cheese|serek}, {i:sugar|cukier}, {i:cornstarch|skrobię}, {i:vanilla_sugar|cukier wanilinowy} i {i:salt|sól}. Dodawaj po jednym {i:eggs|jajku}, potem {i:sour_cream|śmietanę} i sok z {i:lemon|cytryny}, bez napowietrzania.",
+      "textUk": "На малих обертах змішайте {i:cream_cheese|крем-сир}, {i:sugar|цукор}, {i:cornstarch|крохмаль}, {i:vanilla_sugar|ванільний цукор} та {i:salt|сіль}. Додавайте по одному {i:eggs|яйцю}, потім {i:sour_cream|сметану} й сік {i:lemon|лимона}, не збиваючи з повітрям."
+    },
+    {
+      "id": "s4",
+      "action": "bake",
+      "oven": {
+        "celsius": 150,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 4200,
+        "maxSec": 4800,
+        "labelPl": "Sernik",
+        "labelUk": "Чизкейк"
+      },
+      "textPl": "Wlej masę na spód i piecz w kąpieli wodnej (w większym naczyniu z gorącą wodą), aż brzegi się zetną, a środek będzie lekko drżał jak galaretka.",
+      "textUk": "Вилийте масу на корж і випікайте на водяній бані (у більшій формі з гарячою водою), доки краї не схопляться, а середина не тремтітиме злегка, як желе.",
+      "cuePl": "brzegi są ścięte, środek nie jest płynny",
+      "cueUk": "краї схоплені, середина не рідка"
+    },
+    {
+      "id": "s5",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "labelPl": "W piekarniku",
+        "labelUk": "У духовці"
+      },
+      "textPl": "Wyłącz piekarnik, uchyl drzwiczki i zostaw sernik do ostygnięcia.",
+      "textUk": "Вимкніть духовку, прочиніть дверцята й залиште чизкейк остигати."
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 14400,
+        "maxSec": 21600,
+        "labelPl": "W lodówce",
+        "labelUk": "У холодильнику"
+      },
+      "textPl": "Schłodź w lodówce kilka godzin, najlepiej przez noc. Przechowuj tam do 3 dni.",
+      "textUk": "Охолодіть у холодильнику кілька годин, найкраще протягом ночі. Зберігайте там до 3 днів."
+    }
+  ]
+}

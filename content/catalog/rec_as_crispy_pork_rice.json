@@ -1,0 +1,205 @@
+{
+  "id": "rec_as_crispy_pork_rice",
+  "schema": 2,
+  "titlePl": "Wieprzowina po koreańsku w słodko-pikantnej glazurze z ryżem",
+  "titleUk": "Свинина по-корейськи в пряно-солодкій глазурі з рисом",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "korean"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_as_crispy_pork_rice.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pork_loin",
+      "namePl": "Schab wieprzowy",
+      "nameUk": "Свинячий биток",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 240,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 50,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 1.5,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "ginger",
+      "namePl": "Imbir",
+      "nameUk": "Імбир",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chili_pepper",
+      "namePl": "Papryczka chili",
+      "nameUk": "Перець чилі",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam",
+      "nameUk": "Кунжут",
+      "quantity": 12,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "textPl": "Ugotuj {i:rice|ryż} na sypko.",
+      "textUk": "Зваріть розсипчастий {i:rice|рис}."
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s1"
+      ],
+      "textPl": "Pokrój wieprzowinę w bardzo cienkie plasterki.",
+      "textUk": "Наріжте свинину тонкими пластинками."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "soy_sauce"
+        },
+        {
+          "key": "honey"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "ginger"
+        },
+        {
+          "key": "chili_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj {i:soy_sauce|sos sojowy}, {i:honey|miód}, przeciśnięty {i:garlic|czosnek}, starty {i:ginger|imbir} i drobno posiekaną {i:chili_pepper|papryczkę chili}.",
+      "textUk": "Змішайте {i:soy_sauce|соєвий соус}, {i:honey|мед}, подрібнений {i:garlic|часник}, тертий {i:ginger|імбир} і дрібно посічений {i:chili_pepper|чилі}."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "pork_loin"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 360,
+        "labelPl": "Wieprzowina",
+        "labelUk": "Свинина"
+      },
+      "textPl": "Obsmaż {i:pork_loin|mięso} na mocno rozgrzanym {i:oil|oleju}.",
+      "textUk": "Обсмажте {i:pork_loin|свинину} на добре розжареній {i:oil|олії}.",
+      "cuePl": "mięso jest zarumienione",
+      "cueUk": "м'ясо зарум'янилося"
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Glazura",
+        "labelUk": "Глазур"
+      },
+      "textPl": "Wlej marynatę i karmelizuj mięso.",
+      "textUk": "Влийте соус і карамелізуйте м'ясо.",
+      "cuePl": "sos oblepia mięso i lśni",
+      "cueUk": "соус обволікає м'ясо й блищить"
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sesame"
+        }
+      ],
+      "textPl": "Podawaj na ciepłym ryżu, posypane {i:sesame|sezamem}.",
+      "textUk": "Подавайте на теплому рисі, посипавши {i:sesame|кунжутом}."
+    }
+  ]
+}

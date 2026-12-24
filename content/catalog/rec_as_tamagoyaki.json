@@ -1,0 +1,124 @@
+{
+  "id": "rec_as_tamagoyaki",
+  "schema": 2,
+  "titlePl": "Japoński rolowany omlet Tamagoyaki z sosem sojowym",
+  "titleUk": "Японський ніжний омлет-рулет Тамагоякі",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "second_breakfast"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "quick",
+    "japanese",
+    "few_ingredients"
+  ],
+  "timeMinutes": 12,
+  "activeMinutes": 12,
+  "difficulty": 2,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_as_tamagoyaki.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 15,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 8,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 10,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "soy_sauce"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Delikatnie roztrzep {i:eggs|jajka} z {i:soy_sauce|sosem sojowym}, {i:sugar|cukrem}, łyżką wody i drobno posiekanym {i:herbs|szczypiorkiem}, nie spieniając.",
+      "textUk": "Плавно розмішайте {i:eggs|яйця} з {i:soy_sauce|соєвим соусом}, {i:sugar|цукром}, ложкою води та дрібно нарізаною {i:herbs|зеленою цибулею} без зайвої піни.",
+      "cuePl": "masa jest gładka i bez piany",
+      "cueUk": "суміш гладка, без піни"
+    },
+    {
+      "id": "s2",
+      "action": "roll",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Posmaruj nieprzywierającą patelnię cienką warstwą {i:oil|oleju}, wlej jedną trzecią część masy na mały ogień i gdy spód się zetnie, zwiń w rulonik na brzeg patelni.",
+      "textUk": "Змастіть антипригарну сковороду краплею {i:oil|олії}, на малому вогні влийте третину суміші й, коли низ схопиться, згорніть рулетиком до краю.",
+      "cuePl": "spód jest ścięty, wierzch jeszcze lekko wilgotny",
+      "cueUk": "низ схопився, верх ще злегка вологий"
+    },
+    {
+      "id": "s3",
+      "action": "roll",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "textPl": "Dolej kolejną trzecią część masy tak, by wpłynęła pod rulonik, zwiń ponownie i powtórz z resztą jajek.",
+      "textUk": "Підлийте наступну третину суміші, злегка піднявши рулет, знову накрутіть шар на шар і повторіть з рештою."
+    },
+    {
+      "id": "s4",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój omlet w grube plastry.",
+      "textUk": "Наріжте омлет порційними шматочками."
+    }
+  ]
+}

@@ -1,0 +1,214 @@
+{
+  "id": "rec_uk_smazena_kartoplia_z_hrybamy",
+  "schema": 2,
+  "titlePl": "Ziemniaki smażone z pieczarkami",
+  "titleUk": "Смажена картопля з грибами",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "budget",
+    "one_pot",
+    "no_oven"
+  ],
+  "timeMinutes": 45,
+  "activeMinutes": 35,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 87,
+  "emoji": "🥔",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do ziemniaków",
+      "nameUk": "Олія для картоплі",
+      "quantity": 50,
+      "unitCode": "ml",
+      "key": "oil_potato"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do pieczarek",
+      "nameUk": "Олія для печериць",
+      "quantity": 20,
+      "unitCode": "ml",
+      "key": "oil_mush"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        }
+      ],
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój w plasterki grubości około 4 mm i osusz ręcznikiem papierowym.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте кружальцями завтовшки близько 4 мм і обсушіть паперовим рушником."
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "mushrooms"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Pokrój {i:mushrooms|pieczarki} w plasterki, a {i:onion|cebulę} w piórka.",
+      "textUk": "Наріжте {i:mushrooms|печериці} пластинками, а {i:onion|цибулю} тонкими півкільцями."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "background": true,
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "oil_potato"
+        }
+      ],
+      "timer": {
+        "minSec": 1080,
+        "maxSec": 1500,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Rozgrzej na dużej patelni {i:oil_potato|olej}, wsyp ziemniaki i smaż bez przykrycia, co kilka minut je przewracając.",
+      "textUk": "Розігрійте на великій сковороді {i:oil_potato|олію}, всипте картоплю й смажте без кришки, кілька разів перевертаючи.",
+      "cuePl": "ziemniaki są złote z wierzchu i miękkie w środku",
+      "cueUk": "картопля золотиста зверху й м'яка всередині"
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan",
+        "pan"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "oil_mush"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Pieczarki z cebulą",
+        "labelUk": "Печериці з цибулею"
+      },
+      "textPl": "Na drugiej patelni rozgrzej {i:oil_mush|olej} i podsmażaj cebulę z pieczarkami, aż odparuje woda.",
+      "textUk": "На другій сковороді розігрійте {i:oil_mush|олію} й смажте цибулю з печерицями, доки не википить рідина.",
+      "cuePl": "woda z pieczarek odparowała, a cebula jest złota",
+      "cueUk": "рідина з печериць википіла, а цибуля золотиста"
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s3",
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Dosmażanie",
+        "labelUk": "Допікання"
+      },
+      "textPl": "Przełóż pieczarki z cebulą do ziemniaków, dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i smaż jeszcze chwilę, mieszając.",
+      "textUk": "Перекладіть печериці з цибулею до картоплі, приправте {i:salt|сіллю} та {i:black_pepper|перцем} і смажте ще трохи, помішуючи."
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Posyp {i:herbs|koperkiem} i podawaj od razu, na przykład z kiszonymi ogórkami lub śmietaną.",
+      "textUk": "Посипте {i:herbs|кропом} і подавайте одразу, наприклад з квашеними огірками або сметаною."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_uk_smazena_kartoplia_z_hrybamy.webp"
+}

@@ -1,0 +1,179 @@
+{
+  "id": "rec_it_focaccia",
+  "schema": 2,
+  "titlePl": "Focaccia",
+  "titleUk": "Фокача",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "oven",
+    "party"
+  ],
+  "timeMinutes": 130,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 6,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 71,
+  "emoji": "🫓",
+  "imageUrl": "asset:///recipes/rec_it_focaccia.webp",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dry_yeast",
+      "namePl": "Drożdże suszone",
+      "nameUk": "Сухі дріжджі",
+      "quantity": 7,
+      "unitCode": "g",
+      "notePl": "1 opakowanie",
+      "noteUk": "1 пакетик"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "notePl": "1,5 łyżeczki",
+      "noteUk": "1,5 ч. ложки"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa z oliwek",
+      "nameUk": "Оливкова олія",
+      "quantity": 45,
+      "unitCode": "ml",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "rosemary_dried",
+      "namePl": "Rozmaryn suszony",
+      "nameUk": "Сушений розмарин",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "dry_yeast"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "oil",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Wymieszaj {i:flour|mąkę}, {i:dry_yeast|drożdże}, {i:sugar|cukier} i {i:salt|sól}. Dolej {q:280 ml} ciepłej wody i połowę {i:oil|oliwy}, następnie wymieszaj na miękkie, lekko klejące ciasto.",
+      "textUk": "Змішайте {i:flour|борошно}, {i:dry_yeast|дріжджі}, {i:sugar|цукор} і {i:salt|сіль}. Влийте {q:280 ml} теплої води й половину {i:oil|олії}, перемішайте до м'якого, трохи липкого тіста."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 4500,
+        "labelPl": "Wyrastanie",
+        "labelUk": "Підйом тіста"
+      },
+      "textPl": "Przykryj miskę i odstaw ciasto w ciepłe miejsce do wyrośnięcia.",
+      "textUk": "Накрийте миску й поставте тісто в тепле місце, щоб підійшло.",
+      "cuePl": "ciasto podwoiło objętość",
+      "cueUk": "тісто збільшилося вдвічі"
+    },
+    {
+      "id": "s3",
+      "action": "shape",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.5
+        },
+        {
+          "key": "rosemary_dried"
+        }
+      ],
+      "textPl": "Przełóż ciasto na blachę wyłożoną papierem do pieczenia i rozciągnij dłońmi. Polej resztą {i:oil|oliwy}, zrób palcami charakterystyczne wgłębienia i posyp {i:rosemary_dried|rozmarynem}.",
+      "textUk": "Перекладіть тісто на деко, вистелене пергаментом, і розтягніть руками. Полийте рештою {i:oil|олії}, зробіть пальцями характерні заглиблення й посипте {i:rosemary_dried|розмарином}."
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Drugie wyrastanie",
+        "labelUk": "Другий підйом"
+      },
+      "textPl": "Odstaw focaccię na blasze do lekkiego napuszenia.",
+      "textUk": "Залиште фокачу на деці, щоб трохи підійшла."
+    },
+    {
+      "id": "s5",
+      "action": "bake",
+      "oven": {
+        "celsius": 210,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Focaccia",
+        "labelUk": "Фокача"
+      },
+      "textPl": "Piecz focaccię w nagrzanym piekarniku na złoty kolor.",
+      "textUk": "Випікайте фокачу в розігрітій духовці до золотистого кольору.",
+      "cuePl": "brzegi są chrupiące i rumiane",
+      "cueUk": "краї хрусткі й рум'яні"
+    }
+  ]
+}

@@ -1,0 +1,218 @@
+{
+  "id": "rec_hc_muffinki",
+  "schema": 2,
+  "titlePl": "Muffinki z czekoladą",
+  "titleUk": "Мафіни з шоколадом (кекси)",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack",
+    "second_breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "kids",
+    "lunchbox"
+  ],
+  "timeMinutes": 55,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 12,
+  "yieldMode": "pieces",
+  "yieldCount": 12,
+  "popularity": 100,
+  "emoji": "🧁",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач тіста",
+      "quantity": 10,
+      "unitCode": "g",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 200,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej roślinny",
+      "nameUk": "Олія",
+      "quantity": 100,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "dark_chocolate",
+      "namePl": "Czekolada gorzka lub mleczna",
+      "nameUk": "Чорний або молочний шоколад",
+      "quantity": 100,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "baking_powder"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "textPl": "Wymieszaj w dużej misce {i:flour|mąkę}, {i:sugar|cukier}, {i:baking_powder|proszek do pieczenia}, {i:salt|sól} i {i:vanilla_sugar|cukier wanilinowy}.",
+      "textUk": "Змішайте у великій мисці {i:flour|борошно}, {i:sugar|цукор}, {i:baking_powder|розпушувач}, {i:salt|сіль} та {i:vanilla_sugar|ванільний цукор}."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "dark_chocolate"
+        }
+      ],
+      "textPl": "Posiekaj {i:dark_chocolate|czekoladę} nożem na drobne kawałki.",
+      "textUk": "Дрібно посічіть {i:dark_chocolate|шоколад} ножем."
+    },
+    {
+      "id": "s3",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "W drugiej misce roztrzep widelcem {i:eggs|jajka} z {i:milk|mlekiem} i {i:oil|olejem}.",
+      "textUk": "В іншій мисці збийте виделкою {i:eggs|яйця} з {i:milk|молоком} та {i:oil|олією}."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Wlej mokre składniki do suchych i wymieszaj krótko, tylko do połączenia. Wmieszaj posiekaną czekoladę.",
+      "textUk": "Влийте рідкі інгредієнти до сухих і перемішайте коротко, лише щоб з'єднати. Вмішайте посічений шоколад.",
+      "cuePl": "ciasto jest gęste i lekko grudkowate, nie mieszaj dłużej",
+      "cueUk": "тісто густе й злегка грудкувате, більше не перемішуйте"
+    },
+    {
+      "id": "s5",
+      "action": "pour",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Wyłóż formę na muffiny papierowymi papilotkami i napełnij je ciastem mniej więcej do dwóch trzecich wysokości.",
+      "textUk": "Вистеліть форму для мафінів паперовими формочками й заповніть їх тістом приблизно на дві третини."
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Muffinki",
+        "labelUk": "Мафіни"
+      },
+      "textPl": "Piecz muffinki w nagrzanym piekarniku.",
+      "textUk": "Випікайте мафіни в розігрітій духовці.",
+      "cuePl": "wierzch jest złocisty, a patyczek wbity w środek wychodzi suchy",
+      "cueUk": "верх золотистий, а шпажка з середини виходить сухою"
+    },
+    {
+      "id": "s7",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zostaw muffinki w formie na kilka minut, potem przełóż na kratkę do całkowitego wystygnięcia.",
+      "textUk": "Залиште мафіни у формі на кілька хвилин, потім перекладіть на решітку, щоб повністю охололи."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_hc_muffinki.webp"
+}

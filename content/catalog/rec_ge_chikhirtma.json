@@ -1,0 +1,220 @@
+{
+  "id": "rec_ge_chikhirtma",
+  "schema": 2,
+  "titlePl": "Czichirtma — gruzińska zupa z kurczaka zagęszczana jajkiem",
+  "titleUk": "Чихиртма — грузинський курячий суп з яйцем",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "georgian",
+  "tags": [
+    "budget"
+  ],
+  "timeMinutes": 45,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_ge_chikhirtma.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Zalej {i:chicken_fillet|kurczaka} {q:1500 ml} zimnej wody, dopraw {i:salt|solą} i zagotuj.",
+      "textUk": "Залийте {i:chicken_fillet|курку} {q:1500 ml} холодної води, приправте {i:salt|сіллю} і доведіть до кипіння."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 1500,
+        "labelPl": "Bulion",
+        "labelUk": "Бульйон"
+      },
+      "textPl": "Gotuj na małym ogniu, zbierając szumowiny.",
+      "textUk": "Варіть на малому вогні, знімаючи піну.",
+      "cuePl": "mięso jest miękkie, a bulion klarowny",
+      "cueUk": "м'ясо м'яке, а бульйон прозорий"
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Na {i:butter|maśle} zeszklij drobno posiekaną {i:onion|cebulę}.",
+      "textUk": "На {i:butter|вершковому маслі} спасеруйте дрібно посічену {i:onion|цибулю}.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "labelPl": "Zasmażka",
+        "labelUk": "Засмажка"
+      },
+      "textPl": "Oprósz cebulę {i:flour|mąką} i smaż, mieszając.",
+      "textUk": "Присипте цибулю {i:flour|борошном} і смажте, помішуючи."
+    },
+    {
+      "id": "s5",
+      "action": "mash",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Wyjmij mięso z bulionu i rozdrobnij na włókna.",
+      "textUk": "Вийміть м'ясо з бульйону й розберіть на волокна."
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Dodaj cebulę z mąką do wrzącego bulionu, wymieszaj i gotuj, a na koniec włóż z powrotem mięso.",
+      "textUk": "Додайте цибулю з борошном до киплячого бульйону, перемішайте й варіть, а наприкінці поверніть м'ясо."
+    },
+    {
+      "id": "s7",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Roztrzep {i:eggs|jajka} z sokiem z {i:lemon|cytryny}, a potem cienkim strumieniem wlej do nich chochlę gorącego bulionu, cały czas mieszając.",
+      "textUk": "Збийте {i:eggs|яйця} з соком {i:lemon|лимона}, а потім тонкою цівкою влийте до них ополоник гарячого бульйону, постійно помішуючи."
+    },
+    {
+      "id": "s8",
+      "action": "mix",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Zdejmij zupę z ognia, wlej masę jajeczną, mieszając, i nie dopuść już do wrzenia; posyp posiekaną {i:herbs|zieleniną}.",
+      "textUk": "Зніміть суп з вогню, влийте яєчну суміш, помішуючи, і більше не доводьте до кипіння; посипте посіченою {i:herbs|зеленню}."
+    }
+  ]
+}

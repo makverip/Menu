@@ -1,0 +1,182 @@
+{
+  "id": "rec_uk_kulish",
+  "schema": 2,
+  "titlePl": "Kulisz (zupa jaglana)",
+  "titleUk": "Куліш",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "budget"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 38,
+  "emoji": "🥣",
+  "imageUrl": "asset:///recipes/rec_uk_kulish.webp",
+  "ingredients": [
+    {
+      "ingredientId": "millet_groats",
+      "namePl": "Kasza jaglana",
+      "nameUk": "Пшоно",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salo",
+      "namePl": "Słonina (salo) lub boczek",
+      "nameUk": "Сало або бекон",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "1 liść",
+      "noteUk": "1 листок"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek lub szczypiorek",
+      "nameUk": "Кріп або зелена цибуля",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "cutting_board",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "millet_groats"
+        },
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "salo"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Dokładnie opłucz {i:millet_groats|kaszę jaglaną} i przelej wrzątkiem, żeby pozbyć się goryczki. Obierz i umyj {i:potatoes|ziemniaki}, pokrój w kostkę. Posiekaj {i:onion|cebulę} i {i:garlic|czosnek}, a {i:salo|słoninę} pokrój w drobną kostkę.",
+      "textUk": "Ретельно промийте {i:millet_groats|пшоно} й обдайте окропом, щоб прибрати гіркоту. Очистіть і помийте {i:potatoes|картоплю}, наріжте кубиками. Посічіть {i:onion|цибулю} та {i:garlic|часник}, а {i:salo|сало} наріжте дрібними кубиками."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Słonina",
+        "labelUk": "Сало"
+      },
+      "textPl": "Wytop słoninę w garnku na średnim ogniu do lekkiego zrumienienia, a potem dodaj cebulę i podsmaż na złoty kolor.",
+      "textUk": "Витопіть сало в каструлі на середньому вогні до легкої рум'яності, потім додайте цибулю й підсмажте до золотистого кольору.",
+      "cuePl": "cebula jest złocista, a skwarki chrupiące",
+      "cueUk": "цибуля золотиста, а шкварки хрусткі"
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Kulisz",
+        "labelUk": "Куліш"
+      },
+      "textPl": "Wlej {q:1500 ml} gorącej wody, dodaj ziemniaki, kaszę jaglaną, {i:bay_leaf|liść laurowy}, {i:salt|sól} i {i:black_pepper|pieprz}. Gotuj pod przykryciem na małym ogniu, aż kasza i ziemniaki będą miękkie i zupa zgęstnieje.",
+      "textUk": "Влийте {q:1500 ml} гарячої води, додайте картоплю, пшоно, {i:bay_leaf|лавровий лист}, {i:salt|сіль} і {i:black_pepper|перець}. Варіть під кришкою на малому вогні, доки пшоно й картопля не стануть м'якими, а куліш не загусне.",
+      "cuePl": "kulisz jest gęsty i kremowy",
+      "cueUk": "куліш густий і кремовий"
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Dodaj posiekany czosnek, wymieszaj, rozlej kulisz do misek i posyp {i:herbs|koperkiem}.",
+      "textUk": "Додайте посічений часник, перемішайте, розлийте куліш по тарілках і посипте {i:herbs|кропом}."
+    }
+  ]
+}

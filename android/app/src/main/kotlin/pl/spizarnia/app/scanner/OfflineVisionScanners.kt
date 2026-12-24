@@ -48,7 +48,13 @@ data class ProduceClassificationResult(
   val top3: List<ProducePrediction>,
   val inferenceTimeMs: Long,
   val embedding: FloatArray? = null,
-  val allCandidates: List<CanonicalIngredient> = emptyList()
+  val allCandidates: List<CanonicalIngredient> = emptyList(),
+  /**
+   * False when the photo is not a loose fruit or vegetable at all (a book, a desk, a packaged box).
+   * The head is a closed set of 34 produce classes, so it always *has* a favourite — this flag is
+   * what stops the UI from presenting that favourite as an answer.
+   */
+  val isRecognizedProduce: Boolean = true
 )
 
 object BitmapLoader {
@@ -58,10 +64,16 @@ object BitmapLoader {
     uri: Uri,
     maxDimPx: Int = 1920
   ): Bitmap? = withContext(Dispatchers.IO) {
-    val rawBytes = runCatching {
-      context.contentResolver.openInputStream(uri)?.use { it.readBytes() }
-    }.getOrNull() ?: return@withContext null
-    if (rawBytes.size < 128) return@withContext null
+    runCatching { context.contentResolver.openInputStream(uri)?.use { it.readBytes() } }.getOrNull()
+      ?.let { decodeOriented(it, maxDimPx) }
+  }
+
+  /**
+   * The picture the right way up, its longer side at most [maxDimPx]. One more than [tallRatio] times
+   * as high as it is wide keeps its width instead: made to fit, a long receipt could not be read.
+   */
+  internal fun decodeOriented(rawBytes: ByteArray, maxDimPx: Int, tallRatio: Double = Double.MAX_VALUE): Bitmap? {
+    if (rawBytes.size < 128) return null
 
     val exifOrientation = runCatching {
       ExifInterface(rawBytes.inputStream()).getAttributeInt(
@@ -72,10 +84,14 @@ object BitmapLoader {
 
     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     BitmapFactory.decodeByteArray(rawBytes, 0, rawBytes.size, bounds)
-    if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return@withContext null
+    if (bounds.outWidth <= 0 || bounds.outHeight <= 0) return null
 
+    val isTall = bounds.outHeight > bounds.outWidth * tallRatio
     var sample = 1
-    while (bounds.outWidth / sample > maxDimPx || bounds.outHeight / sample > maxDimPx) {
+    while (
+      if (isTall) bounds.outWidth.toLong() / sample * (bounds.outHeight / sample) > MAX_TALL_PIXELS
+      else bounds.outWidth / sample > maxDimPx || bounds.outHeight / sample > maxDimPx
+    ) {
       sample *= 2
     }
 
@@ -87,10 +103,12 @@ object BitmapLoader {
         inSampleSize = sample
         inPreferredConfig = Bitmap.Config.ARGB_8888
       }
-    ) ?: return@withContext null
+    ) ?: return null
 
-    applyExifOrientation(decoded, exifOrientation)
+    return applyExifOrientation(decoded, exifOrientation)
   }
+
+  private const val MAX_TALL_PIXELS = 16_000_000L
 
   fun rotateBitmapIfNeeded(bitmap: Bitmap, rotationDegrees: Int): Bitmap {
     if (rotationDegrees % 360 == 0) return bitmap
@@ -191,10 +209,13 @@ class OfflineReceiptOcrEngine {
    * 2. if the result still looks weak, brute-force the other 90° orientations and a
    *    contrast-stretched grayscale copy (faded or crumpled thermal paper),
    * 3. keep whichever pass reads most like a receipt (price columns, PARAGON/SUMA markers).
+   *
+   * [isPrintout]: a page of a PDF or a picture an app drew, which has nothing to straighten or brighten.
    */
-  suspend fun recognizeReceiptText(bitmap: Bitmap): String = withContext(Dispatchers.Default) {
+  suspend fun recognizeReceiptText(bitmap: Bitmap, isPrintout: Boolean = false): String = withContext(Dispatchers.Default) {
     val base = downscale(bitmap, MAX_OCR_SIDE)
-    var best = runPass(base)
+    var best = runPass(base, if (isPrintout) PRINTOUT_TIMEOUT_MS else FIRST_PASS_TIMEOUT_MS)
+    if (isPrintout) return@withContext best.text
 
     val angle = best.medianAngle
     if (angle != null && abs(angle) >= 1.5f) {
@@ -219,10 +240,27 @@ class OfflineReceiptOcrEngine {
     best.text
   }
 
-  private suspend fun runPass(bmp: Bitmap): OcrPass {
+  /**
+   * Text of a package photo (front, ingredients, nutrition table). The longest reading wins:
+   * a photo taken sideways yields almost nothing until it is turned the right way.
+   */
+  suspend fun recognizeLabelText(bitmap: Bitmap): String = withContext(Dispatchers.Default) {
+    val base = downscale(bitmap, MAX_OCR_SIDE)
+    var best = runPass(base)
+    if (best.text.length < LABEL_ENOUGH_CHARS) {
+      for (deg in intArrayOf(90, 180, 270)) {
+        val pass = runPass(rotate(base, deg.toFloat()))
+        if (pass.text.length > best.text.length) best = pass
+        if (best.text.length >= LABEL_ENOUGH_CHARS) break
+      }
+    }
+    best.text
+  }
+
+  private suspend fun runPass(bmp: Bitmap, timeoutMs: Long = OCR_PASS_TIMEOUT_MS): OcrPass {
     // ML Kit occasionally never settles its Task (low memory, huge bitmap): cap every pass.
     val visionText = runCatching {
-      withTimeoutOrNull(OCR_PASS_TIMEOUT_MS) { recognizer.process(InputImage.fromBitmap(bmp, 0)).await() }
+      withTimeoutOrNull(timeoutMs) { recognizer.process(InputImage.fromBitmap(bmp, 0)).await() }
     }.getOrNull() ?: return OcrPass("", 0.0, null, bmp)
     val text = reconstructSpatialRows(visionText)
     return OcrPass(text, receiptLikeness(text), medianLineAngle(visionText), bmp)
@@ -384,8 +422,13 @@ class OfflineReceiptOcrEngine {
 
   companion object {
     private const val MAX_OCR_SIDE = 2600
+    private const val LABEL_ENOUGH_CHARS = 60
     private const val GOOD_RECEIPT_SCORE = 14.0
     private const val OCR_PASS_TIMEOUT_MS = 4500L
+
+    /** The first one also waits for the recogniser to load, and the app may have been opened by this very receipt. */
+    private const val FIRST_PASS_TIMEOUT_MS = 10_000L
+    private const val PRINTOUT_TIMEOUT_MS = 20_000L
     private val priceRx = Regex("""\d+\s?[.,]\s?\d{2}\b""")
     // Digital app receipts (Moja Biedronka) carry no PARAGON/PTU header, only "NON-FISCAL RECEIPT"
     // and Discount/Rabat rows — without them Pass 1 scores low and we burn 5 pointless passes.
@@ -418,6 +461,9 @@ class LiteRtProduceClassifier(private val context: Context) {
   private var headW: Array<FloatArray> = emptyArray()
   private var headB: FloatArray = FloatArray(0)
   private var userExamples: MutableList<Pair<String, FloatArray>>? = null
+  private val textRecognizer by lazy {
+    TextRecognition.getClient(TextRecognizerOptions.DEFAULT_OPTIONS)
+  }
 
   private fun ensureLoaded(): Interpreter? = synchronized(lock) {
     interpreter?.let { return it }
@@ -478,17 +524,27 @@ class LiteRtProduceClassifier(private val context: Context) {
     val t0 = SystemClock.elapsedRealtime()
 
     val numClasses = classIds.size
-    val probs = FloatArray(numClasses)
+    // Raw pre-softmax logits averaged over the TTA crops. They, not the probabilities, carry the
+    // open-set evidence: genuine produce peaks at 10..35, anything else sits below ~4.
+    val meanLogits = FloatArray(numClasses)
     val meanEmb = FloatArray(EMBED_DIM)
     for (frac in TTA_CROPS) {
       val e = synchronized(lock) { embed(interp, centerCrop(bitmap, frac)) }
       for (i in e.indices) meanEmb[i] += e[i]
-      val p = softmax(logits(e))
-      for (c in 0 until numClasses) probs[c] += p[c] / TTA_CROPS.size
+      val z = logits(e)
+      for (c in 0 until numClasses) meanLogits[c] += z[c] / TTA_CROPS.size
     }
     l2Normalize(meanEmb)
 
+    // A book, a white table or a beige wall has no green in it, so the leafy classes — the ones
+    // carrying the head's highest bias — must not be allowed to win by default.
+    val chroma = chromaStats(centerCrop(bitmap, CHROMA_CHECK_CROP))
+    val greenFraction = if (chroma.colorfulness < MIN_COLORFULNESS) 0f else chroma.greenFraction
+
+    val probs = openSetProbabilities(meanLogits, classIds, greenFraction)
+
     // Household examples: nearest neighbour similarity per class
+    var bestKnnSim = -1f
     val examples = loadExamples()
     if (examples.isNotEmpty()) {
       val bestSim = HashMap<String, Float>()
@@ -496,12 +552,17 @@ class LiteRtProduceClassifier(private val context: Context) {
         val s = dot(v, meanEmb)
         if (s > (bestSim[label] ?: -1f)) bestSim[label] = s
       }
+      bestKnnSim = bestSim.values.maxOrNull() ?: -1f
       for (c in 0 until numClasses) {
         val s = bestSim[classIds[c]] ?: continue
         if (s > KNN_MIN_SIM) probs[c] += KNN_WEIGHT * (s - KNN_MIN_SIM) / (1f - KNN_MIN_SIM)
       }
-      val sum = probs.sum()
-      if (sum > 0f) for (c in 0 until numClasses) probs[c] /= sum
+      // Only a confident match against this household's own photos may spend the OOD mass; a weak
+      // one must leave `1 - probs.sum()` where it is, or every book becomes a 98 % answer again.
+      if (bestKnnSim >= KNN_TRUST_SIM) {
+        val sum = probs.sum()
+        if (sum > 0f) for (c in 0 until numClasses) probs[c] /= sum
+      }
     }
 
     val catalogById = SeedCatalog.ingredients.associateBy { it.id }
@@ -511,11 +572,84 @@ class LiteRtProduceClassifier(private val context: Context) {
       .take(3)
       .map { ProducePrediction(ingredient = catalogById.getValue(classIds[it]), confidence = probs[it].coerceIn(0f, 1f)) }
 
+    val maxRawLogit = meanLogits.maxOrNull() ?: 0f
+    val topConf = top.firstOrNull()?.confidence ?: 0f
+    val text = detectPrintedText(bitmap)
+
     ProduceClassificationResult(
       top3 = top,
       inferenceTimeMs = max(1L, SystemClock.elapsedRealtime() - t0),
       embedding = meanEmb,
-      allCandidates = knownIngredients()
+      allCandidates = knownIngredients(),
+      isRecognizedProduce = isProduceLikely(
+        maxRawLogit = maxRawLogit,
+        topConfidence = topConf,
+        letterCount = text.letterCount,
+        textLineCount = text.lineCount,
+        bestKnnSim = bestKnnSim
+      )
+    )
+  }
+
+  private class PrintedText(val letterCount: Int, val lineCount: Int)
+
+  /**
+   * Fast printed-text probe: books, notebooks, screens, receipts and packaged grocery boxes all
+   * carry several lines of print, and none of them is a loose fruit or vegetable. Capped in time
+   * and resolution because this runs on every photo, before the user sees anything.
+   */
+  private suspend fun detectPrintedText(bitmap: Bitmap): PrintedText {
+    val small = run {
+      val longest = max(bitmap.width, bitmap.height)
+      if (longest <= TEXT_PROBE_MAX_SIDE) bitmap else {
+        val f = TEXT_PROBE_MAX_SIDE.toFloat() / longest
+        runCatching {
+          Bitmap.createScaledBitmap(
+            bitmap,
+            (bitmap.width * f).toInt().coerceAtLeast(1),
+            (bitmap.height * f).toInt().coerceAtLeast(1),
+            true
+          )
+        }.getOrDefault(bitmap)
+      }
+    }
+    val visionText = runCatching {
+      withTimeoutOrNull(TEXT_PROBE_TIMEOUT_MS) {
+        textRecognizer.process(InputImage.fromBitmap(small, 0)).await()
+      }
+    }.getOrNull() ?: return PrintedText(0, 0)
+
+    var letters = 0
+    var lines = 0
+    for (block in visionText.textBlocks) for (line in block.lines) {
+      val n = line.text.count { it.isLetter() }
+      letters += n
+      if (n >= MIN_LETTERS_PER_LINE) lines++
+    }
+    return PrintedText(letters, lines)
+  }
+
+  private class ChromaStats(val greenFraction: Float, val colorfulness: Float)
+
+  /** Green-ness and saturation of a coarse 48×48 sample of [square] — a few hundred µs, no allocation churn. */
+  private fun chromaStats(square: Bitmap): ChromaStats {
+    val grid = CHROMA_GRID
+    val scaled = runCatching { Bitmap.createScaledBitmap(square, grid, grid, true) }.getOrNull()
+      ?: return ChromaStats(0f, 0f)
+    val px = IntArray(grid * grid)
+    scaled.getPixels(px, 0, grid, 0, 0, grid, grid)
+    var green = 0
+    var chromaSum = 0L
+    for (c in px) {
+      val r = (c shr 16) and 0xFF
+      val g = (c shr 8) and 0xFF
+      val b = c and 0xFF
+      if (g > r + 10 && g > b + 8 && g > 35) green++
+      chromaSum += (max(r, max(g, b)) - min(r, min(g, b))).toLong()
+    }
+    return ChromaStats(
+      greenFraction = green.toFloat() / px.size,
+      colorfulness = chromaSum.toFloat() / px.size
     )
   }
 
@@ -607,18 +741,11 @@ class LiteRtProduceClassifier(private val context: Context) {
     return v
   }
 
-  private fun softmax(z: FloatArray): FloatArray {
-    val m = z.maxOrNull() ?: 0f
-    var sum = 0f
-    val out = FloatArray(z.size) { kotlin.math.exp(z[it] - m).also { e -> sum += e } }
-    for (i in out.indices) out[i] /= sum
-    return out
-  }
-
   fun close() {
     synchronized(lock) {
       runCatching { interpreter?.close() }
       interpreter = null
+      runCatching { textRecognizer.close() }
     }
   }
 
@@ -635,5 +762,94 @@ class LiteRtProduceClassifier(private val context: Context) {
     const val HEAD_ASSET_PATH = "ml/produce_head.bin"
     const val LABELS_ASSET_PATH = "ml/produce_labels.json"
     const val MODEL_LICENSE = "MobileNetV3-Large embedder (LiteRT · Apache 2.0)"
+
+    // ---- Open-set calibration ----
+
+    /**
+     * Virtual 35th class standing for "none of the 34". Closed-set softmax normalises over the
+     * produce classes alone, which turns a 4-logit book into 98 % certainty; this sink absorbs the
+     * probability mass whenever no class clears it.
+     */
+    const val OOD_SINK_LOGIT = 6.8f
+
+    /** Softens the head's over-confident margins so the sink can actually compete. */
+    const val OPEN_SET_TEMPERATURE = 1.8f
+
+    /** Below this the picture contains no greenery at all, whatever the head believes. */
+    const val MIN_GREEN_FRACTION = 0.03f
+
+    /** A near-greyscale photo (paper, print, bare table) has no usable hue to read green from. */
+    const val MIN_COLORFULNESS = 12f
+
+    /** Logit handicap for leafy classes on a green-less photo: enough to clear the +0.13 `herbs` bias. */
+    const val GREEN_LEAFY_PENALTY = 6.5f
+
+    /** Classes that simply cannot be the answer without green pixels in frame. */
+    val GREEN_LEAFY_CLASS_IDS: Set<String> =
+      setOf("herbs", "spinach", "lettuce", "broccoli", "cucumber", "zucchini")
+
+    /** Real produce peaks well above this; non-produce embeddings top out around 4. */
+    const val MIN_PRODUCE_LOGIT = 7.2f
+    const val MIN_PRODUCE_CONFIDENCE = 0.36f
+
+    /** A nearest-neighbour hit this close to one of the household's own photos outranks every guard. */
+    const val KNN_TRUST_SIM = 0.84f
+
+    private const val MIN_LETTERS_PER_LINE = 3
+    private const val MIN_TEXT_LETTERS = 18
+    private const val MIN_TEXT_LINES = 2
+    private const val TEXT_PROBE_MAX_SIDE = 900
+    private const val TEXT_PROBE_TIMEOUT_MS = 1200L
+    private const val CHROMA_CHECK_CROP = 0.65f
+    private const val CHROMA_GRID = 48
+
+    /**
+     * Open-set probabilities: a plain softmax over the 34 produce logits *plus* a fixed
+     * [OOD_SINK_LOGIT], at temperature [temperature]. Produce that the head really recognises
+     * (z ≥ 13) still comes out at 0.75..0.98; a book (z ≤ 4.5) lands under 0.20, and what is
+     * missing from `sum()` is exactly the "none of these" mass.
+     *
+     * With [greenFraction] under [MIN_GREEN_FRACTION], [GREEN_LEAFY_CLASS_IDS] are handicapped
+     * first, so a white page can never come back as `Zielenina`.
+     */
+    fun openSetProbabilities(
+      rawLogits: FloatArray,
+      classIds: List<String>,
+      greenFraction: Float,
+      zOod: Float = OOD_SINK_LOGIT,
+      temperature: Float = OPEN_SET_TEMPERATURE
+    ): FloatArray {
+      val z = rawLogits.copyOf()
+      if (greenFraction < MIN_GREEN_FRACTION) {
+        for (c in z.indices) {
+          if (classIds.getOrNull(c) in GREEN_LEAFY_CLASS_IDS) z[c] -= GREEN_LEAFY_PENALTY
+        }
+      }
+      val t = temperature.coerceAtLeast(1e-3f)
+      val m = max(zOod, z.maxOrNull() ?: 0f)
+      var sum = kotlin.math.exp((zOod - m) / t)
+      val out = FloatArray(z.size) { kotlin.math.exp((z[it] - m) / t).also { e -> sum += e } }
+      if (sum > 0f) for (i in out.indices) out[i] /= sum
+      return out
+    }
+
+    /**
+     * Whether this photo is a loose fruit or vegetable at all. A close nearest-neighbour match
+     * against the household's own confirmed photos wins outright; otherwise the photo must carry
+     * no printed text and the head must be genuinely confident, not merely least-unsure.
+     */
+    fun isProduceLikely(
+      maxRawLogit: Float,
+      topConfidence: Float,
+      letterCount: Int,
+      textLineCount: Int,
+      bestKnnSim: Float = -1f
+    ): Boolean {
+      if (bestKnnSim >= KNN_TRUST_SIM) return true
+      val looksLikeTextOrBook = letterCount >= MIN_TEXT_LETTERS && textLineCount >= MIN_TEXT_LINES
+      return !looksLikeTextOrBook &&
+        maxRawLogit >= MIN_PRODUCE_LOGIT &&
+        topConfidence >= MIN_PRODUCE_CONFIDENCE
+    }
   }
 }

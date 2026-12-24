@@ -1,0 +1,140 @@
+{
+  "id": "rec_pl_sos_chrzanowy",
+  "schema": 2,
+  "titlePl": "Sos chrzanowy",
+  "titleUk": "Хріновий соус",
+  "categoryId": "snack",
+  "courseId": "sauce",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "no_cook",
+    "wielkanoc",
+    "few_ingredients"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 75,
+  "emoji": "🥣",
+  "imageUrl": "asset:///recipes/rec_pl_sos_chrzanowy.webp",
+  "ingredients": [
+    {
+      "ingredientId": "horseradish",
+      "namePl": "Chrzan tarty",
+      "nameUk": "Тертий хрін",
+      "quantity": 80,
+      "unitCode": "g",
+      "notePl": "około 4 łyżek ze słoiczka",
+      "noteUk": "близько 4 ст. ложок зі слоїка"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 45,
+      "unitCode": "g",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.25,
+      "unitCode": "pcs",
+      "optional": true,
+      "notePl": "1 łyżeczka soku",
+      "noteUk": "1 ч. ложка соку"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 3,
+      "unitCode": "g",
+      "optional": true,
+      "scaling": "to_taste",
+      "notePl": "pół łyżeczki",
+      "noteUk": "пів ч. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "horseradish"
+        },
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "W miseczce wymieszaj na gładko {i:horseradish|tarty chrzan}, {i:sour_cream|śmietanę} i {i:mayo|majonez}, a następnie dopraw sokiem z {i:lemon|cytryny}, {i:sugar|cukrem}, {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
+      "textUk": "У мисочці змішайте до однорідності {i:horseradish|тертий хрін}, {i:sour_cream|сметану} та {i:mayo|майонез}, а потім приправте соком з {i:lemon|лимона}, {i:sugar|цукром}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s2",
+      "action": "cool",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wstaw sos na chwilę do lodówki, żeby smaki się przegryzły, i podawaj na zimno do jajek na twardo, białej kiełbasy lub wędlin.",
+      "textUk": "Поставте соус ненадовго в холодильник, щоб смаки поєдналися, і подавайте холодним до круто зварених яєць, білої ковбаси або м'ясної нарізки."
+    }
+  ]
+}

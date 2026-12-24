@@ -39,8 +39,12 @@ class ContentPackSync(
   suspend fun sync(force: Boolean = false): Result = withContext(Dispatchers.IO) {
     val now = System.currentTimeMillis()
     val lastCheck = db.getSetting(SpizarniaDatabase.KEY_CONTENT_PACK_CHECKED_AT, "0").toLongOrNull() ?: 0L
-    if (!force && now - lastCheck < CHECK_INTERVAL_MS) return@withContext Result.Skipped
-    val current = db.getSetting(SpizarniaDatabase.KEY_CONTENT_PACK_VERSION, "0").toLongOrNull() ?: 0L
+    // Restored from a backup, which leaves the photos out: fetch and apply the pack again.
+    val photosMissing = db.contentPhotoUrls("file://${photoDir.absolutePath}")
+      .any { !File(it.removePrefix("file://")).exists() }
+    if (!force && !photosMissing && now - lastCheck < CHECK_INTERVAL_MS) return@withContext Result.Skipped
+    val current =
+      if (photosMissing) 0L else db.getSetting(SpizarniaDatabase.KEY_CONTENT_PACK_VERSION, "0").toLongOrNull() ?: 0L
 
     for (base in packBaseUrls) {
       if (!base.startsWith("https://")) continue
@@ -132,10 +136,13 @@ class ContentPackSync(
     const val PUBLIC_KEY_B64 =
       "MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAEuuIv6QHZ4WINxYqfn6+cGlrswaFneefeBjBR+jCOqDt5omcaLxkc9jsdgK4XP/hXwJZiIeVL56tWXKFIy4vOyQ=="
 
-    /** Mirrors of the same signed pack; any of them may be down or even compromised. */
+    /**
+     * Mirrors of the same signed pack; any of them may be down or even compromised. Vercel first:
+     * GitHub Pages stops once the repository is private.
+     */
     val DEFAULT_PACK_URLS = listOf(
-      "https://makverip.github.io/Menu",
-      "${LiveCatalogSync.BAKED_SERVER_URL}/content"
+      "${LiveCatalogSync.BAKED_SERVER_URL}/content",
+      "https://makverip.github.io/Menu"
     )
 
     const val CREDITS_FILE = "content_credits.json"

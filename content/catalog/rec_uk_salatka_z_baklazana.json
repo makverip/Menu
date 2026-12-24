@@ -1,0 +1,240 @@
+{
+  "id": "rec_uk_salatka_z_baklazana",
+  "schema": 2,
+  "titlePl": "Sałatka z bakłażana",
+  "titleUk": "Салат з баклажанів",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "make_ahead"
+  ],
+  "seasonMonths": [
+    7,
+    8,
+    9
+  ],
+  "timeMinutes": 45,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 63,
+  "emoji": "🍆",
+  "imageUrl": "asset:///recipes/rec_uk_salatka_z_baklazana.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggplant_vegetable",
+      "namePl": "Bakłażan",
+      "nameUk": "Баклажан",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka czerwona",
+      "nameUk": "Червоний солодкий перець",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula czerwona",
+      "nameUk": "Червона цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki lub kolendra",
+      "nameUk": "Петрушка або кінза",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "key": "oil_fry",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "oil",
+      "key": "oil_dressing",
+      "namePl": "Olej do sałatki",
+      "nameUk": "Олія для заправки",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "apple_cider_vinegar",
+      "namePl": "Ocet jabłkowy",
+      "nameUk": "Яблучний оцет",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "rest",
+      "tools": [
+        "cutting_board",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "eggplant_vegetable"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Bakłażan",
+        "labelUk": "Баклажани"
+      },
+      "textPl": "Pokrój {i:eggplant_vegetable|bakłażany} w grubą kostkę, przełóż na sito, posyp {i:salt|solą} i odstaw, aby puściły sok, a następnie osusz ręcznikiem papierowym.",
+      "textUk": "Наріжте {i:eggplant_vegetable|баклажани} великими кубиками, перекладіть на сито, посипте {i:salt|сіллю} та залиште, щоб вони пустили сік, після чого обсушіть паперовим рушником."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil_fry"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Smażenie",
+        "labelUk": "Смаження"
+      },
+      "textPl": "Rozgrzej {i:oil_fry|olej} na szerokiej patelni i smaż bakłażana, mieszając od czasu do czasu, po czym zdejmij z patelni i lekko ostudź.",
+      "textUk": "Розігрійте {i:oil_fry|олію} на широкій сковороді та смажте баклажани, час від часу помішуючи, після чого зніміть зі сковороди й злегка остудіть.",
+      "cuePl": "kostki bakłażana są złociste i miękkie",
+      "cueUk": "кубики баклажанів золотисті та м'які"
+    },
+    {
+      "id": "s3",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Pokrój {i:tomatoes|pomidory} w cząstki, oczyszczoną {i:bell_pepper|paprykę} w cienkie paski, {i:onion|czerwoną cebulę} w piórka, a {i:herbs|zieleninę} drobno posiekaj i przełóż wszystko do miski.",
+      "textUk": "Наріжте {i:tomatoes|помідори} часточками, очищений {i:bell_pepper|перець} тонкими смужками, {i:onion|червону цибулю} тонкими півкільцями, а {i:herbs|зелень} дрібно посічіть і перекладіть усе в миску."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "oil_dressing"
+        },
+        {
+          "key": "apple_cider_vinegar"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Dodaj do warzyw podsmażonego bakłażana, przeciśnięty przez praskę {i:garlic|czosnek}, {i:oil_dressing|olej}, {i:apple_cider_vinegar|ocet jabłkowy}, {i:sugar|cukier}, {i:salt|sól} oraz {i:black_pepper|pieprz} i delikatnie wymieszaj.",
+      "textUk": "Додайте до овочів обсмажені баклажани, видавлений через прес {i:garlic|часник}, {i:oil_dressing|олію}, {i:apple_cider_vinegar|яблучний оцет}, {i:sugar|цукор}, {i:salt|сіль} та {i:black_pepper|перець} і обережно перемішайте."
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Przegryzienie",
+        "labelUk": "Настоювання"
+      },
+      "textPl": "Odstaw sałatkę do przegryzienia, aby bakłażan przeszedł czosnkiem i sokiem z pomidorów.",
+      "textUk": "Дайте салату настоятися, щоб баклажани просочилися часником і томатним соком."
+    }
+  ]
+}

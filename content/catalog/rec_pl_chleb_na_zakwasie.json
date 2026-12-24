@@ -1,0 +1,221 @@
+{
+  "id": "rec_pl_chleb_na_zakwasie",
+  "schema": 2,
+  "titlePl": "Chleb na zakwasie",
+  "titleUk": "Хліб на заквасці",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "make_ahead"
+  ],
+  "timeMinutes": 420,
+  "activeMinutes": 40,
+  "difficulty": 3,
+  "baseServings": 12,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 67,
+  "emoji": "🍞",
+  "imageUrl": "asset:///recipes/rec_pl_chleb_na_zakwasie.webp",
+  "ingredients": [
+    {
+      "ingredientId": "rye_flour",
+      "namePl": "Mąka żytnia",
+      "nameUk": "Житнє борошно",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 11,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 1,
+      "unitCode": "tbsp",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "rye_flour"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "honey"
+        }
+      ],
+      "textPl": "Wymieszaj {i:rye_flour|mąkę żytnią}, {i:flour|mąkę pszenną}, 150 g aktywnego zakwasu i {q:380 ml} letniej wody z {i:honey|miodem}. Pozostały zakwas dokarm i schowaj do lodówki.",
+      "textUk": "Змішайте {i:rye_flour|житнє} та {i:flour|пшеничне борошно}, 150 г активної закваски й {q:380 ml} теплуватої води з {i:honey|медом}. Решту закваски підгодуйте й сховайте в холодильник."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Autoliza",
+        "labelUk": "Автоліз"
+      },
+      "textPl": "Przykryj i odstaw.",
+      "textUk": "Накрийте й залиште."
+    },
+    {
+      "id": "s3",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Dodaj {i:salt|sól} i wyrabiaj mokrymi rękami, aż ciasto będzie sprężyste.",
+      "textUk": "Додайте {i:salt|сіль} і вимішуйте мокрими руками, доки тісто не стане пружним."
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 10800,
+        "maxSec": 14400,
+        "labelPl": "Wyrastanie",
+        "labelUk": "Підйом"
+      },
+      "textPl": "Zostaw pod przykryciem w cieple, w pierwszej godzinie dwa razy złóż ciasto od brzegów do środka.",
+      "textUk": "Залиште під кришкою в теплі, за першу годину двічі складіть тісто від країв до середини.",
+      "cuePl": "ciasto wyraźnie urosło i ma pęcherzyki",
+      "cueUk": "тісто помітно піднялося й має бульбашки"
+    },
+    {
+      "id": "s5",
+      "action": "shape",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Uformuj bochenek na posypanym mąką blacie i przełóż do wyłożonego ściereczką koszyka lub miski.",
+      "textUk": "Сформуйте буханець на присипаній борошном поверхні й перекладіть у кошик або миску, вистелену рушником."
+    },
+    {
+      "id": "s6",
+      "action": "rest",
+      "tools": [
+        "bowl",
+        "oven"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 7200,
+        "labelPl": "Drugie wyrastanie",
+        "labelUk": "Другий підйом"
+      },
+      "textPl": "Odstaw do podrośnięcia. Pod koniec rozgrzej piekarnik z naczyniem żeliwnym lub blachą.",
+      "textUk": "Залиште підростати. Наприкінці розігрійте духовку разом із чавунною посудиною або деком."
+    },
+    {
+      "id": "s7",
+      "action": "bake",
+      "oven": {
+        "celsius": 240,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Para",
+        "labelUk": "З парою"
+      },
+      "textPl": "Przełóż bochenek na gorącą blachę, natnij wierzch i piecz z naczyniem z wrzątkiem na dnie piekarnika.",
+      "textUk": "Перекладіть буханець на гаряче деко, надріжте верх і випікайте з посудиною окропу на дні духовки."
+    },
+    {
+      "id": "s8",
+      "action": "bake",
+      "oven": {
+        "celsius": 210,
+        "mode": "top_bottom",
+        "preheat": false
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Dopiekanie",
+        "labelUk": "Допікання"
+      },
+      "textPl": "Wyjmij wodę, zmniejsz temperaturę i dopiecz na ciemny brąz.",
+      "textUk": "Приберіть воду, зменште температуру й допечіть до темно-коричневого кольору.",
+      "cuePl": "spód stukany palcem brzmi głucho",
+      "cueUk": "дно буханця при постукуванні звучить глухо"
+    },
+    {
+      "id": "s9",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wystudź na kratce przed krojeniem, inaczej miąższ będzie gliniasty.",
+      "textUk": "Остудіть на решітці перед нарізанням, інакше м'якуш буде глевким."
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Zakwas: 5 dni, co 24 h dodawaj do słoika 30 g mąki żytniej i 30 ml letniej wody (mąka poza listą), trzymaj w cieple. Gotowy rośnie i pachnie kwaśno. Z pleśnią lub różowym nalotem wyrzuć.",
+      "textUk": "Закваска: 5 днів щодоби додавайте в банку 30 г житнього борошна й 30 мл теплої води (борошно понад список), тримайте в теплі. Готова піднімається й пахне кисло. Пліснява чи рожевий наліт — викинути.",
+      "minutesBefore": 7200
+    }
+  ]
+}

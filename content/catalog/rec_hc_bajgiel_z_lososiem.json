@@ -1,0 +1,139 @@
+{
+  "id": "rec_hc_bajgiel_z_lososiem",
+  "schema": 2,
+  "titlePl": "Bajgiel z łososiem i serkiem",
+  "titleUk": "Бейгл з лососем і вершковим сиром",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "no_cook",
+    "quick",
+    "american",
+    "jewish"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 12,
+  "emoji": "🥯",
+  "imageUrl": "asset:///recipes/rec_hc_bajgiel_z_lososiem.webp",
+  "ingredients": [
+    {
+      "ingredientId": "bagel_roll",
+      "namePl": "Bajgle",
+      "nameUk": "Бейгли",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cream_cheese",
+      "namePl": "Serek śmietankowy",
+      "nameUk": "Вершковий крем-сир",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "smoked_salmon",
+      "namePl": "Łosoś wędzony w plastrach",
+      "nameUk": "Копчений лосось скибочками",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórek świeży",
+      "nameUk": "Свіжий огірок",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula czerwona",
+      "nameUk": "Червона цибуля",
+      "quantity": 0.25,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "capers",
+      "namePl": "Kapary",
+      "nameUk": "Капери",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка",
+      "optional": true
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 5,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bagel_roll"
+        },
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Przekrój {i:bagel_roll|bajgle} poziomo na pół, {i:cucumber|ogórka} pokrój w cienkie plasterki, a {i:onion|czerwoną cebulę} w cienkie krążki.",
+      "textUk": "Розріжте {i:bagel_roll|бейгли} горизонтально навпіл, {i:cucumber|огірок} наріжте тонкими кружальцями, а {i:onion|червону цибулю} — тонкими кільцями."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "cream_cheese"
+        },
+        {
+          "key": "smoked_salmon"
+        },
+        {
+          "key": "capers"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Posmaruj połówki bajgli grubą warstwą {i:cream_cheese|serka śmietankowego}. Na dolnych częściach ułóż plastry {i:smoked_salmon|wędzonego łososia}, ogórka, cebulę, odsączone {i:capers|kapary} i {i:herbs|koperek}, oprósz {i:black_pepper|pieprzem} i przykryj górną połówką.",
+      "textUk": "Намастіть половинки бейглів щедрим шаром {i:cream_cheese|вершкового крем-сиру}. На нижні частини викладіть скибочки {i:smoked_salmon|копченого лосося}, огірок, цибулю, відціджені {i:capers|капери} та {i:herbs|кріп}, присипте {i:black_pepper|перцем} і накрийте верхньою половинкою."
+    }
+  ]
+}

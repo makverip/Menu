@@ -1,0 +1,121 @@
+{
+  "id": "rec_uk_mamalyga",
+  "schema": 2,
+  "titlePl": "Mamałyga (polenta)",
+  "titleUk": "Мамалига",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "budget",
+    "few_ingredients"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 57,
+  "emoji": "🌽",
+  "imageUrl": "asset:///recipes/rec_uk_mamalyga.webp",
+  "ingredients": [
+    {
+      "ingredientId": "cornmeal",
+      "namePl": "Kasza kukurydziana drobna",
+      "nameUk": "Кукурудзяна крупа дрібна",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "feta_cheese",
+      "namePl": "Bryndza lub feta",
+      "nameUk": "Бринза або фета",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 80,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "cornmeal"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Zagotuj {q:750 ml} wody z {i:salt|solą}. Ciągle mieszając trzepaczką, wsyp cienkim strumieniem {i:cornmeal|kaszę kukurydzianą}, żeby nie powstały grudki.",
+      "textUk": "Закип'ятіть {q:750 ml} води з {i:salt|сіллю}. Постійно помішуючи вінчиком, всипте тонкою цівкою {i:cornmeal|кукурудзяну крупу}, щоб не утворилися грудочки."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1080,
+        "labelPl": "Mamałyga",
+        "labelUk": "Мамалига"
+      },
+      "cuePl": "gęsta, gładka masa, która odchodzi od ścianek garnka",
+      "cueUk": "густа, гладка маса, яка відстає від стінок каструлі",
+      "textPl": "Zmniejsz ogień i gotuj, często mieszając. Pod koniec wmieszaj {i:butter|masło}.",
+      "textUk": "Зменште вогонь і варіть, часто помішуючи. Наприкінці вмішайте {i:butter|вершкове масло}."
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "feta_cheese"
+        },
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Przełóż mamałygę na talerze, posyp pokruszoną {i:feta_cheese|bryndzą} i podawaj ze {i:sour_cream|śmietaną}.",
+      "textUk": "Викладіть мамалигу на тарілки, посипте розкришеною {i:feta_cheese|бринзою} й подавайте зі {i:sour_cream|сметаною}."
+    }
+  ]
+}

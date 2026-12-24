@@ -171,8 +171,8 @@ fetch('/api/family', { headers: { 'X-Family-Code': code } })
 ```
 ADMIN_TOKEN=<випадковий рядок, щонайменше 24 символи>   # /admin.html та експорт штрихкодів
 NETWORK_SALT=<випадковий рядок>                          # необов'язково
-GITHUB_ISSUES_TOKEN=<fine-grained token: Issues write>   # необов'язково
-GITHUB_ISSUES_REPO=makverip/Menu                         # необов'язково
+GITHUB_CONTENT_TOKEN=<fine-grained token лише на цей репозиторій: Contents + Pull requests, read and write>
+GITHUB_CONTENT_REPO=makverip/Menu                        # для кнопки «Створити PR» у /admin.html
 ```
 
 Підписаний пакет зі стравами, фото й штрихкодами та налаштування GitHub описані в [content/README.md](content/README.md).

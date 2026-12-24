@@ -1,0 +1,237 @@
+{
+  "id": "rec_pl_barszcz_bialy",
+  "schema": 2,
+  "titlePl": "Barszcz biały",
+  "titleUk": "Білий борщ",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot",
+    "wielkanoc"
+  ],
+  "timeMinutes": 60,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 6,
+  "popularity": 61,
+  "emoji": "🍲",
+  "imageUrl": "asset:///recipes/rec_pl_barszcz_bialy.webp",
+  "ingredients": [
+    {
+      "ingredientId": "white_sausage",
+      "namePl": "Biała kiełbasa surowa",
+      "nameUk": "Сира біла ковбаса",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "zurek_starter",
+      "namePl": "Zakwas na barszcz biały (pszenny lub żurek)",
+      "nameUk": "Закваска для білого борщу",
+      "quantity": 300,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Запашний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 3,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "horseradish",
+      "namePl": "Chrzan",
+      "nameUk": "Хрін",
+      "quantity": 20,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "white_sausage"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "labelPl": "Kiełbasa",
+        "labelUk": "Ковбаса"
+      },
+      "textPl": "Zalej {i:white_sausage|kiełbasę} {q:1500 ml} zimnej wody, dodaj przekrojoną {i:onion|cebulę}, {i:bay_leaf|liść laurowy} i {i:allspice|ziele angielskie} i gotuj na małym ogniu.",
+      "textUk": "Залийте {i:white_sausage|ковбасу} {q:1500 ml} холодної води, додайте розрізану {i:onion|цибулю}, {i:bay_leaf|лавровий лист} та {i:allspice|запашний перець} і варіть на малому вогні."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "W osobnym rondelku ugotuj {i:eggs|jajka} na twardo, ostudź i obierz.",
+      "textUk": "В окремій малій каструлі зваріть круто {i:eggs|яйця}, охолодіть і очистьте."
+    },
+    {
+      "id": "s3",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [],
+      "textPl": "Wyjmij kiełbasę i pokrój w plasterki, a z wywaru wyrzuć cebulę i przyprawy.",
+      "textUk": "Вийміть ковбасу й наріжте кружальцями, а з відвару приберіть цибулю та прянощі."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "zurek_starter"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "marjoram"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Barszcz",
+        "labelUk": "Борщ"
+      },
+      "textPl": "Wlej wstrząśnięty {i:zurek_starter|zakwas}, dodaj rozgnieciony {i:garlic|czosnek} i {i:marjoram|majeranek}, gotuj, mieszając.",
+      "textUk": "Влийте збовтану {i:zurek_starter|закваску}, додайте розчавлений {i:garlic|часник} і {i:marjoram|майоран} та варіть, помішуючи."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "horseradish"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Rozmieszaj {i:sour_cream|śmietanę} z {i:flour|mąką}, zahartuj gorącą zupą i wlej do garnka. Dodaj {i:horseradish|chrzan}, {i:salt|sól} i {i:black_pepper|pieprz}, włóż kiełbasę i podawaj z połówkami jajek.",
+      "textUk": "Розмішайте {i:sour_cream|сметану} з {i:flour|борошном}, загартуйте гарячим супом і влийте в каструлю. Додайте {i:horseradish|хрін}, {i:salt|сіль} і {i:black_pepper|перець}, покладіть ковбасу й подавайте з половинками яєць."
+    }
+  ]
+}

@@ -74,7 +74,7 @@ object SeedCatalog {
     CanonicalIngredient("bell_pepper", "Papryka", "Перець солодкий", listOf("papryka czerwona", "papryka żółta", "болгарський перець", "перець"), AisleCategory.VEG_FRUIT, UnitCode.PCS, 2.0, lowStockBaseQty = 1.0, referencePackPricePln = 6.99),
     CanonicalIngredient("mushrooms", "Pieczarki", "Печериці", listOf("grzyby", "гриби", "шампіньйони", "гриби печериці"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 500.0, lowStockBaseQty = 150.0, referencePackPricePln = 7.49),
     CanonicalIngredient("beetroot", "Buraki", "Буряк", listOf("burak", "buraki czerwone"), AisleCategory.VEG_FRUIT, UnitCode.PCS, 3.0, lowStockBaseQty = 1.0, referencePackPricePln = 3.99),
-    CanonicalIngredient("cabbage", "Kapusta", "Капуста", listOf("kapusta biała", "kapusta młoda", "kapusta pekińska"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 800.0, lowStockBaseQty = 250.0, referencePackPricePln = 5.49),
+    CanonicalIngredient("cabbage", "Kapusta", "Капуста", listOf("kapusta biała", "kapusta młoda"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 800.0, lowStockBaseQty = 250.0, referencePackPricePln = 5.49),
     CanonicalIngredient("sauerkraut", "Kapusta kiszona", "Квашена капуста", listOf("kiszona kapusta", "квашена капуста"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 500.0, lowStockBaseQty = 150.0, referencePackPricePln = 4.99),
     CanonicalIngredient("pickles", "Ogórki kiszone", "Квашені огірки", listOf("ogórek kiszony", "солоні огірки", "квашені огірки"), AisleCategory.VEG_FRUIT, UnitCode.GRAM, 400.0, lowStockBaseQty = 120.0, referencePackPricePln = 6.49),
     CanonicalIngredient("garlic", "Czosnek", "Часник", listOf("ząbek czosnku", "główka czosnku"), AisleCategory.VEG_FRUIT, UnitCode.PCS, 2.0, lowStockBaseQty = 1.0, referencePackPricePln = 3.49),
@@ -126,7 +126,7 @@ object SeedCatalog {
     CanonicalIngredient("black_pepper", "Pieprz czarny", "Перець чорний", listOf("pieprz mielony", "pieprz ziarnisty", "чорний перець"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 50.0, lowStockBaseQty = 15.0, referencePackPricePln = 3.49),
     CanonicalIngredient("sugar", "Cukier", "Цукор", listOf("cukier biały", "cukier kryształ"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 1000.0, lowStockBaseQty = 200.0, referencePackPricePln = 4.49),
     CanonicalIngredient("honey", "Miód", "Мед", listOf("miód wielokwiatowy", "miód lipowy"), AisleCategory.PANTRY_SPICES, UnitCode.TBSP, 15.0, lowStockBaseQty = 3.0, referencePackPricePln = 16.99),
-    CanonicalIngredient("tomato_passata", "Passata pomidorowa", "Томатна пасата", listOf("passata", "przecier pomidorowy", "koncentrat pomidorowy", "томатна паста"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 500.0, lowStockBaseQty = 150.0, referencePackPricePln = 5.99),
+    CanonicalIngredient("tomato_passata", "Passata pomidorowa", "Томатна пасата", listOf("passata", "przecier pomidorowy", "томатне пюре"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 500.0, lowStockBaseQty = 150.0, referencePackPricePln = 5.99),
     CanonicalIngredient("canned_tomatoes", "Pomidory krojone w puszce", "Томати у власному соку", listOf("pomidory pelati", "pomidory w puszce", "томати консервовані", "пелаті"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 400.0, lowStockBaseQty = 200.0, referencePackPricePln = 4.49),
     CanonicalIngredient("canned_beans", "Fasola konserwowa", "Квасоля консервована", listOf("fasola czerwona", "fasola biała", "червона квасоля", "квасоля"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 400.0, lowStockBaseQty = 150.0, referencePackPricePln = 3.99),
     CanonicalIngredient("chickpeas", "Ciecierzyca", "Нут консервований", listOf("ciecierzyca w puszce", "нут"), AisleCategory.PANTRY_SPICES, UnitCode.GRAM, 400.0, lowStockBaseQty = 150.0, referencePackPricePln = 4.29),
@@ -153,13 +153,19 @@ object SeedCatalog {
   /** The one catalog the whole app reads: recipe staples plus the wider shop assortment. */
   val ingredients: List<CanonicalIngredient> = coreIngredients + ExtendedCatalog.ingredients
 
+  private val byId: Map<String, CanonicalIngredient> =
+    HashMap<String, CanonicalIngredient>(ingredients.size * 2).apply { ingredients.forEach { putIfAbsent(it.id, it) } }
+
+  /** The product with this id, without reading through all of [ingredients]. */
+  fun ingredient(id: String?): CanonicalIngredient? = id?.let { byId[it] }
+
   val starterPacks: List<StarterPack> = listOf(
     StarterPack(
       id = "pack_basics",
       titlePl = "Podstawa w domu",
       titleUk = "База вдома",
-      subtitlePl = "Jajka, mleko, masło, chleb, olej, mąka, sól, cukier",
-      subtitleUk = "Яйця, молоко, масло, хліб, олія, борошно, сіль, цукор",
+      subtitlePl = "Jajka, mleko, masło, chleb, olej, mąka, sól, pieprz, cukier",
+      subtitleUk = "Яйця, молоко, масло, хліб, олія, борошно, сіль, перець, цукор",
       items = listOf(
         StarterPackEntry("eggs", 10.0, UnitCode.PCS),
         StarterPackEntry("milk", 1000.0, UnitCode.MILLILITER),
@@ -168,6 +174,7 @@ object SeedCatalog {
         StarterPackEntry("oil", 500.0, UnitCode.MILLILITER),
         StarterPackEntry("flour", 1000.0, UnitCode.GRAM),
         StarterPackEntry("salt", 500.0, UnitCode.GRAM),
+        StarterPackEntry("black_pepper", 50.0, UnitCode.GRAM),
         StarterPackEntry("sugar", 500.0, UnitCode.GRAM)
       )
     ),
@@ -205,6 +212,10 @@ object SeedCatalog {
     )
   )
 
+  /**
+   * A recipe ingredient named after its catalog product. Built-in recipes live in
+   * `content/catalog/` (loaded by [BuiltinRecipeCatalog]); this helper builds ad-hoc ones in tests.
+   */
   internal fun ri(id: String, qty: Double, unit: UnitCode): RecipeIngredient {
     val c = ingredients.first { it.id == id }
     return RecipeIngredient(
@@ -216,542 +227,47 @@ object SeedCatalog {
     )
   }
 
-  private val coreRecipes: List<Recipe> = listOf(
-    Recipe(
-      id = "rec_chicken_mushroom_rice",
-      titlePl = "Kurczak z pieczarkami w sosie śmietanowym",
-      titleUk = "Курка з грибами у сметанному соусі",
-      categoryId = RecipeCategory.LUNCH_DINNER.id,
-      cuisineId = RecipeCuisine.HOME_CLASSIC.id,
-      timeMinutes = 30,
-      baseServings = 2,
-      imageUrl = "asset:///recipes/rec_chicken_mushroom_rice.webp",
-      ingredients = listOf(
-        ri("chicken_fillet", 400.0, UnitCode.GRAM),
-        ri("mushrooms", 300.0, UnitCode.GRAM),
-        ri("sour_cream", 200.0, UnitCode.GRAM),
-        ri("rice", 200.0, UnitCode.GRAM),
-        ri("onion", 1.0, UnitCode.PCS),
-        ri("oil", 30.0, UnitCode.MILLILITER)
-      ),
-      stepsPl = listOf(
-        "Ugotuj ryż w osolonej wodzie na sypko (ok. 15 minut).",
-        "Pokrój pierś z kurczaka i cebulę w kostkę, podsmaż na rozgrzanym oleju przez 6 minut.",
-        "Dodaj pokrojone w plasterki pieczarki i smaż, aż odparuje woda.",
-        "Wlej śmietanę, zmniejsz ogień i duś pod przykryciem przez 5 minut. Podawaj z ciepłym ryżem."
-      ),
-      stepsUk = listOf(
-        "Відваріть рис у підсоленій воді до готовності (близько 15 хвилин).",
-        "Наріжте куряче філе й цибулю кубиками, обсмажте на розігрітій олії 6 хвилин.",
-        "Додайте нарізані пластинками печериці та готуйте до випаровування вологи.",
-        "Додайте сметану, зменшіть вогонь і тушкуйте під кришкою 5 хвилин. Подавайте з рисом."
-      ),
-      isFavorite = true
-    ),
-    Recipe(
-      id = "rec_buckwheat_chicken",
-      titlePl = "Kasza gryczana z kurczakiem i warzywami",
-      titleUk = "Гречка з курячим філе та овочами",
-      categoryId = RecipeCategory.LUNCH_DINNER.id,
-      cuisineId = RecipeCuisine.UKRAINIAN.id,
-      timeMinutes = 35,
-      baseServings = 3,
-      imageUrl = "asset:///recipes/rec_buckwheat_chicken.webp",
-      ingredients = listOf(
-        ri("buckwheat", 250.0, UnitCode.GRAM),
-        ri("chicken_fillet", 450.0, UnitCode.GRAM),
-        ri("onion", 1.0, UnitCode.PCS),
-        ri("carrot", 1.0, UnitCode.PCS),
-        ri("oil", 20.0, UnitCode.MILLILITER),
-        ri("salt", 5.0, UnitCode.GRAM)
-      ),
-      stepsPl = listOf(
-        "Ugotuj kaszę gryczaną w osolonej wodzie (proporcja 1:2, ok. 15 minut).",
-        "Pokrój pierś z kurczaka w kostkę i podsmaż z posiekaną cebulą oraz startą marchewką.",
-        "Połącz mięso z kaszą i duś pod przykryciem przez 3 minuty."
-      ),
-      stepsUk = listOf(
-        "Відваріть гречку в підсоленій воді 15 хвилин.",
-        "Наріжте філе кубиками, обсмажте з цибулею та тертою морквою.",
-        "Змішайте з гречкою та прогрійте під кришкою 3 хвилини."
-      ),
-      isFavorite = true
-    ),
-    Recipe(
-      id = "rec_syrnyky",
-      titlePl = "Placuszki twarogowe (Serniczki)",
-      titleUk = "Домашні сирники",
-      categoryId = RecipeCategory.BREAKFAST.id,
-      cuisineId = RecipeCuisine.UKRAINIAN.id,
-      timeMinutes = 25,
-      baseServings = 2,
-      imageUrl = "asset:///recipes/rec_syrnyky.webp",
-      ingredients = listOf(
-        ri("twarog", 300.0, UnitCode.GRAM),
-        ri("eggs", 1.0, UnitCode.PCS),
-        ri("flour", 50.0, UnitCode.GRAM),
-        ri("sugar", 25.0, UnitCode.GRAM),
-        ri("oil", 20.0, UnitCode.MILLILITER),
-        ri("sour_cream", 80.0, UnitCode.GRAM)
-      ),
-      stepsPl = listOf(
-        "Wymieszaj twaróg z jajkiem, cukrem i mąką na jednolitą masę.",
-        "Uformuj zgrabne placuszki i obtocz lekko w mące.",
-        "Smaż na złoty kolor po 3–4 minuty z każdej strony. Podawaj ze śmietaną."
-      ),
-      stepsUk = listOf(
-        "Змішайте кисломолочний сир із яйцем, цукром та борошном.",
-        "Сформуйте акуратні сирники й обваляйте в борошні.",
-        "Смажте до золотистої скоринки по 3–4 хвилини з кожного боку. Подавайте зі сметаною."
-      ),
-      isFavorite = true
-    ),
-    Recipe(
-      id = "rec_scrambled_tomatoes",
-      titlePl = "Jajecznica z pomidorami i serem",
-      titleUk = "Яєчня з помідорами та сиром",
-      categoryId = RecipeCategory.BREAKFAST.id,
-      timeMinutes = 10,
-      baseServings = 2,
-      imageUrl = "asset:///recipes/rec_scrambled_tomatoes.webp",
-      ingredients = listOf(
-        ri("eggs", 4.0, UnitCode.PCS),
-        ri("tomatoes", 2.0, UnitCode.PCS),
-        ri("hard_cheese", 50.0, UnitCode.GRAM),
-        ri("butter", 15.0, UnitCode.GRAM),
-        ri("salt", 2.0, UnitCode.GRAM)
-      ),
-      stepsPl = listOf(
-        "Pokrój pomidory w kostkę i podsmaż na maśle przez 2 minuty.",
-        "Wbij jajka, posól i mieszaj delikatnie na średnim ogniu.",
-        "Pod koniec posyp startym serem żółtym."
-      ),
-      stepsUk = listOf(
-        "Наріжте помідори кубиками й підсмажте на вершковому маслі 2 хвилини.",
-        "Додайте яйця, посоліть і готуйте на середньому вогні.",
-        "Наприкінці посипте тертим твердим сиром."
-      )
-    ),
-    Recipe(
-      id = "rec_oatmeal_banana",
-      titlePl = "Owsianka na mleku z bananem i miodem",
-      titleUk = "Вівсянка на молоці з бананом і медом",
-      categoryId = RecipeCategory.BREAKFAST.id,
-      timeMinutes = 10,
-      baseServings = 2,
-      imageUrl = "asset:///recipes/rec_oatmeal_banana.webp",
-      ingredients = listOf(
-        ri("oatmeal", 120.0, UnitCode.GRAM),
-        ri("milk", 350.0, UnitCode.MILLILITER),
-        ri("banana", 1.0, UnitCode.PCS),
-        ri("honey", 1.0, UnitCode.TBSP),
-        ri("butter", 10.0, UnitCode.GRAM)
-      ),
-      stepsPl = listOf(
-        "Zagotuj mleko, wsyp płatki owsiane i gotuj 5–7 minut na małym ogniu.",
-        "Dodaj odrobinę masła, pokrojonego banana i polej miodem."
-      ),
-      stepsUk = listOf(
-        "Доведіть молоко до кипіння, всипте вівсянку та варіть 5–7 хвилин.",
-        "Додайте масло, нарізаний банан і полийте медом."
-      )
-    ),
-    Recipe(
-      id = "rec_nalesniki",
-      titlePl = "Domowe naleśniki klasyczne",
-      titleUk = "Домашні тонкі млинці",
-      categoryId = RecipeCategory.BREAKFAST.id,
-      cuisineId = RecipeCuisine.POLISH.id,
-      timeMinutes = 20,
-      baseServings = 3,
-      imageUrl = "asset:///recipes/rec_nalesniki.webp",
-      ingredients = listOf(
-        ri("flour", 220.0, UnitCode.GRAM),
-        ri("milk", 350.0, UnitCode.MILLILITER),
-        ri("eggs", 2.0, UnitCode.PCS),
-        ri("oil", 25.0, UnitCode.MILLILITER),
-        ri("sugar", 15.0, UnitCode.GRAM)
-      ),
-      stepsPl = listOf(
-        "Zmiksuj jajka, mleko, mąkę, cukier i olej na gładkie ciasto bez grudek.",
-        "Smaż cienkie naleśniki na dobrze rozgrzanej patelni po minucie z każdej strony."
-      ),
-      stepsUk = listOf(
-        "Збийте яйця, молоко, борошно, цукор і олію до однорідного тіста.",
-        "Випікайте тонкі млинці на добре розігрітій сковороді."
-      )
-    ),
-    Recipe(
-      id = "rec_french_toast",
-      titlePl = "Tosty francuskie na maśle",
-      titleUk = "Грінки в яйці на маслі",
-      categoryId = RecipeCategory.BREAKFAST.id,
-      timeMinutes = 10,
-      baseServings = 2,
-      imageUrl = "asset:///recipes/rec_french_toast.webp",
-      ingredients = listOf(
-        ri("bread", 4.0, UnitCode.SLICE),
-        ri("eggs", 2.0, UnitCode.PCS),
-        ri("milk", 60.0, UnitCode.MILLILITER),
-        ri("butter", 15.0, UnitCode.GRAM)
-      ),
-      stepsPl = listOf(
-        "Roztrzep jajka z mlekiem w głębokim talerzu.",
-        "Namocz kromki chleba z obu stron i usmaż na maśle na złoty kolor."
-      ),
-      stepsUk = listOf(
-        "Збийте яйця з молоком у глибокій тарілці.",
-        "Занурте скибки хліба та підсмажте на вершковому маслі до рум'яності."
-      )
-    ),
-    Recipe(
-      id = "rec_avocado_toast",
-      titlePl = "Grzanki z awokado i jajkiem",
-      titleUk = "Тост з авокадо та яйцем",
-      categoryId = RecipeCategory.BREAKFAST.id,
-      timeMinutes = 10,
-      baseServings = 2,
-      imageUrl = "asset:///recipes/rec_avocado_toast.webp",
-      ingredients = listOf(
-        ri("bread", 4.0, UnitCode.SLICE),
-        ri("avocado", 1.0, UnitCode.PCS),
-        ri("eggs", 2.0, UnitCode.PCS),
-        ri("salt", 2.0, UnitCode.GRAM)
-      ),
-      stepsPl = listOf(
-        "Podpiecz pieczywo w tosterze lub na suchej patelni.",
-        "Rozgnieć awokado ze szczyptą soli, posmaruj grzanki i ułóż usmażone jajko."
-      ),
-      stepsUk = listOf(
-        "Підсушіть хліб у тостері або на сухій сковороді.",
-        "Розімніть авокадо з сіллю, намастіть на тости та викладіть підсмажене яйце."
-      )
-    ),
-    Recipe(
-      id = "rec_kotlet_ziemniaki",
-      titlePl = "Kotlet z kurczaka z ziemniakami i mizerią",
-      titleUk = "Курячі відбивні з картоплею та мізерією",
-      categoryId = RecipeCategory.LUNCH_DINNER.id,
-      cuisineId = RecipeCuisine.POLISH.id,
-      timeMinutes = 35,
-      baseServings = 3,
-      imageUrl = "asset:///recipes/rec_kotlet_ziemniaki.webp",
-      ingredients = listOf(
-        ri("chicken_fillet", 500.0, UnitCode.GRAM),
-        ri("potatoes", 800.0, UnitCode.GRAM),
-        ri("eggs", 1.0, UnitCode.PCS),
-        ri("breadcrumbs", 80.0, UnitCode.GRAM),
-        ri("cucumber", 2.0, UnitCode.PCS),
-        ri("sour_cream", 80.0, UnitCode.GRAM),
-        ri("oil", 30.0, UnitCode.MILLILITER)
-      ),
-      stepsPl = listOf(
-        "Obierz i ugotuj ziemniaki w osolonej wodzie.",
-        "Rozbij filety, obtocz w jajku oraz bułce tartej i usmaż na złoto.",
-        "Pokrój ogórki w cienkie plasterki i wymieszaj ze śmietaną na mizerię."
-      ),
-      stepsUk = listOf(
-        "Очистіть і відваріть картоплю в підсоленій воді.",
-        "Відбийте куряче філе, обмокніть у яйці й сухарях та підсмажте.",
-        "Наріжте огірки тонкими кружальцями й заправте сметаною."
-      )
-    ),
-    Recipe(
-      id = "rec_spaghetti_bolognese",
-      titlePl = "Spaghetti Bolognese domowe",
-      titleUk = "Спагеті Болоньєзе по-домашньому",
-      categoryId = RecipeCategory.LUNCH_DINNER.id,
-      cuisineId = RecipeCuisine.ITALIAN.id,
-      timeMinutes = 30,
-      baseServings = 4,
-      imageUrl = "asset:///recipes/rec_spaghetti_bolognese.webp",
-      ingredients = listOf(
-        ri("pasta", 400.0, UnitCode.GRAM),
-        ri("minced_meat", 500.0, UnitCode.GRAM),
-        ri("tomato_passata", 400.0, UnitCode.GRAM),
-        ri("onion", 1.0, UnitCode.PCS),
-        ri("garlic", 1.0, UnitCode.CLOVE),
-        ri("hard_cheese", 80.0, UnitCode.GRAM),
-        ri("oil", 15.0, UnitCode.MILLILITER)
-      ),
-      stepsPl = listOf(
-        "Podsmaż posiekaną cebulę i czosnek, dodaj mięso mielone i smaż 8 minut.",
-        "Wlej passatę pomidorową, dopraw solą i duś na małym ogniu 12 minut.",
-        "Wymieszaj z ugotowanym makaronem i posyp startym serem."
-      ),
-      stepsUk = listOf(
-        "Обсмажте цибулю й часник, додайте фарш і готуйте 8 хвилин.",
-        "Влийте томатну пасату, посоліть і тушкуйте 12 хвилин.",
-        "Подавайте з відвареними спагеті та тертим сиром."
-      )
-    ),
-    Recipe(
-      id = "rec_carbonara",
-      titlePl = "Szybki makaron Carbonara z boczkiem i serem",
-      titleUk = "Швидка паста Карбонара з беконом та сиром",
-      categoryId = RecipeCategory.LUNCH_DINNER.id,
-      cuisineId = RecipeCuisine.ITALIAN.id,
-      timeMinutes = 20,
-      baseServings = 2,
-      imageUrl = "asset:///recipes/rec_carbonara.webp",
-      ingredients = listOf(
-        ri("pasta", 250.0, UnitCode.GRAM),
-        ri("bacon_ham", 150.0, UnitCode.GRAM),
-        ri("eggs", 2.0, UnitCode.PCS),
-        ri("hard_cheese", 70.0, UnitCode.GRAM),
-        ri("salt", 3.0, UnitCode.GRAM)
-      ),
-      stepsPl = listOf(
-        "Ugotuj makaron al dente w osolonej wodzie.",
-        "Podsmaż pokrojony boczek na chrupko.",
-        "Zdejmij patelnię z ognia, dodaj gorący makaron i wymieszaj z roztrzepanymi jajkami oraz serem."
-      ),
-      stepsUk = listOf(
-        "Відваріть пасту до стану al dente.",
-        "Підсмажте нарізаний бекон або шинку.",
-        "Зніміть сковороду з вогню, додайте гарячі макарони та швидко змішайте зі збитими яйцями й сиром."
-      )
-    ),
-    Recipe(
-      id = "rec_zupa_pomidorowa",
-      titlePl = "Domowa zupa pomidorowa z makaronem",
-      titleUk = "Домашній томатний суп з локшиною",
-      categoryId = RecipeCategory.SOUP.id,
-      cuisineId = RecipeCuisine.POLISH.id,
-      timeMinutes = 35,
-      baseServings = 4,
-      imageUrl = "asset:///recipes/rec_zupa_pomidorowa.webp",
-      ingredients = listOf(
-        ri("chicken_fillet", 350.0, UnitCode.GRAM),
-        ri("carrot", 2.0, UnitCode.PCS),
-        ri("tomato_passata", 450.0, UnitCode.GRAM),
-        ri("pasta", 150.0, UnitCode.GRAM),
-        ri("sour_cream", 80.0, UnitCode.GRAM),
-        ri("salt", 5.0, UnitCode.GRAM)
-      ),
-      stepsPl = listOf(
-        "Ugotuj szybki wywar z kurczaka i pokrojonej marchewki (ok. 20 minut).",
-        "Wlej passatę pomidorową, zagotuj i zabiel zahartowaną śmietaną.",
-        "Podawaj z ugotowanym osobno makaronem."
-      ),
-      stepsUk = listOf(
-        "Зваріть легкий бульйон із курки та моркви (близько 20 хвилин).",
-        "Додайте томатну пасату, доведіть до кипіння й заправте сметаною.",
-        "Подавайте з відвареними макаронами."
-      )
-    ),
-    Recipe(
-      id = "rec_borscht",
-      titlePl = "Barszcz ukraiński z warzywami i kurczakiem",
-      titleUk = "Домашній борщ на курці",
-      categoryId = RecipeCategory.SOUP.id,
-      cuisineId = RecipeCuisine.UKRAINIAN.id,
-      timeMinutes = 50,
-      baseServings = 4,
-      imageUrl = "asset:///recipes/rec_borscht.webp",
-      ingredients = listOf(
-        ri("chicken_fillet", 400.0, UnitCode.GRAM),
-        ri("potatoes", 450.0, UnitCode.GRAM),
-        ri("beetroot", 2.0, UnitCode.PCS),
-        ri("cabbage", 300.0, UnitCode.GRAM),
-        ri("carrot", 1.0, UnitCode.PCS),
-        ri("onion", 1.0, UnitCode.PCS),
-        ri("tomato_passata", 120.0, UnitCode.GRAM),
-        ri("sour_cream", 80.0, UnitCode.GRAM)
-      ),
-      stepsPl = listOf(
-        "Ugotuj wywar z kurczaka, dodaj pokrojone ziemniaki i poszatkowaną kapustę.",
-        "Podsmaż starte buraki, marchew i cebulę z passatą pomidorową.",
-        "Połącz wszystko w garnku, gotuj jeszcze 10 minut i podawaj z kleksem śmietany."
-      ),
-      stepsUk = listOf(
-        "Зваріть бульйон із курки, додайте картоплю та нашатковану капусту.",
-        "Обсмажте тертий буряк, моркву й цибулю з томатною пасатою.",
-        "Поєднайте у каструлі, проваріть 10 хвилин і подавайте зі сметаною."
-      )
-    ),
-    Recipe(
-      id = "rec_pierogi",
-      titlePl = "Pierogi z masłem i podsmażoną cebulką",
-      titleUk = "Вареники з вершковим маслом і сметаною",
-      categoryId = RecipeCategory.LUNCH_DINNER.id,
-      cuisineId = RecipeCuisine.UKRAINIAN.id,
-      timeMinutes = 15,
-      baseServings = 2,
-      imageUrl = "asset:///recipes/rec_pierogi.webp",
-      ingredients = listOf(
-        ri("pierogi_frozen", 400.0, UnitCode.GRAM),
-        ri("butter", 25.0, UnitCode.GRAM),
-        ri("onion", 1.0, UnitCode.PCS),
-        ri("sour_cream", 80.0, UnitCode.GRAM)
-      ),
-      stepsPl = listOf(
-        "Wrzuć pierogi na osolony wrzątek i gotuj 4 minuty od wypłynięcia.",
-        "Podsmaż drobną cebulkę na maśle i okrasz pierogi. Podawaj ze śmietaną."
-      ),
-      stepsUk = listOf(
-        "Зваріть вареники у підсоленому окропі 4 хвилини після спливання.",
-        "Підсмажте дрібно нарізану цибулю на вершковому маслі та подавайте зі сметаною."
-      )
-    ),
-    Recipe(
-      id = "rec_placki_ziemniaczane",
-      titlePl = "Chrupiące placki ziemniaczane ze śmietaną",
-      titleUk = "Хрусткі деруни зі сметаною",
-      categoryId = RecipeCategory.LUNCH_DINNER.id,
-      cuisineId = RecipeCuisine.UKRAINIAN.id,
-      timeMinutes = 25,
-      baseServings = 3,
-      imageUrl = "asset:///recipes/rec_placki_ziemniaczane.webp",
-      ingredients = listOf(
-        ri("potatoes", 800.0, UnitCode.GRAM),
-        ri("onion", 1.0, UnitCode.PCS),
-        ri("eggs", 1.0, UnitCode.PCS),
-        ri("flour", 45.0, UnitCode.GRAM),
-        ri("oil", 40.0, UnitCode.MILLILITER),
-        ri("sour_cream", 100.0, UnitCode.GRAM)
-      ),
-      stepsPl = listOf(
-        "Zetrzyj ziemniaki i cebulę na drobnej tarce, odciśnij nadmiar soku.",
-        "Wymieszaj z jajkiem, mąką oraz szczyptą soli.",
-        "Smaż cienkie placki na rozgrzanym oleju na złoty, chrupiący kolor."
-      ),
-      stepsUk = listOf(
-        "Натріть картоплю та цибулю на дрібній тертці, злийте зайву рідину.",
-        "Додайте яйце, борошно і дрібку солі.",
-        "Смажте деруни на розігрітій олії до золотистої хрусткої скоринки."
-      )
-    ),
-    Recipe(
-      id = "rec_golabki",
-      titlePl = "Gołąbki domowe w sosie pomidorowym",
-      titleUk = "Голубці домашні у томатному соусі",
-      categoryId = RecipeCategory.LUNCH_DINNER.id,
-      cuisineId = RecipeCuisine.UKRAINIAN.id,
-      timeMinutes = 55,
-      baseServings = 4,
-      imageUrl = "asset:///recipes/rec_golabki.webp",
-      ingredients = listOf(
-        ri("cabbage", 600.0, UnitCode.GRAM),
-        ri("minced_meat", 500.0, UnitCode.GRAM),
-        ri("rice", 150.0, UnitCode.GRAM),
-        ri("onion", 1.0, UnitCode.PCS),
-        ri("tomato_passata", 400.0, UnitCode.GRAM)
-      ),
-      stepsPl = listOf(
-        "Sparz liście kapusty we wrzątku, ugotuj ryż do półmiękkości.",
-        "Wymieszaj mięso mielone z ryżem i podsmażoną cebulą, zawiń w liście kapusty.",
-        "Zalej passatą pomidorową i duś na małym ogniu pod przykryciem przez 35 minut."
-      ),
-      stepsUk = listOf(
-        "Пропарте листя капусти в окропі, відваріть рис до напівготовності.",
-        "Змішайте фарш із рисом і цибулею, загорніть голубці.",
-        "Залийте томатною пасатою та тушкуйте під кришкою 35 хвилин."
-      )
-    ),
-    Recipe(
-      id = "rec_bigos",
-      titlePl = "Bigos domowy z kiełbasą i pieczarkami",
-      titleUk = "Бігос домашній із ковбасками та грибами",
-      categoryId = RecipeCategory.LUNCH_DINNER.id,
-      cuisineId = RecipeCuisine.POLISH.id,
-      timeMinutes = 60,
-      baseServings = 4,
-      imageUrl = "asset:///recipes/rec_bigos.webp",
-      ingredients = listOf(
-        ri("cabbage", 700.0, UnitCode.GRAM),
-        ri("sausage", 350.0, UnitCode.GRAM),
-        ri("mushrooms", 250.0, UnitCode.GRAM),
-        ri("onion", 1.0, UnitCode.PCS),
-        ri("tomato_passata", 150.0, UnitCode.GRAM)
-      ),
-      stepsPl = listOf(
-        "Podsmaż pokrojoną kiełbasę z cebulą i pieczarkami.",
-        "Dodaj poszatkowaną kapustę, podlej odrobiną wody i duś 30 minut.",
-        "Dodaj passatę pomidorową i gotuj jeszcze 10 minut."
-      ),
-      stepsUk = listOf(
-        "Обсмажте нарізану ковбасу з цибулею та печерицями.",
-        "Додайте нашатковану капусту й тушкуйте під кришкою 30 хвилин.",
-        "Додайте томатну пасату і прогрійте ще 10 хвилин."
-      )
-    ),
-    Recipe(
-      id = "rec_rice_apples",
-      titlePl = "Ryż zapiekany z jabłkami i śmietaną",
-      titleUk = "Солодкий рис із яблуками та сметаною",
-      categoryId = RecipeCategory.SNACK.id,
-      cuisineId = RecipeCuisine.POLISH.id,
-      timeMinutes = 25,
-      baseServings = 3,
-      imageUrl = "asset:///recipes/rec_rice_apples.webp",
-      ingredients = listOf(
-        ri("rice", 200.0, UnitCode.GRAM),
-        ri("milk", 400.0, UnitCode.MILLILITER),
-        ri("apples", 3.0, UnitCode.PCS),
-        ri("sugar", 25.0, UnitCode.GRAM),
-        ri("butter", 15.0, UnitCode.GRAM)
-      ),
-      stepsPl = listOf(
-        "Ugotuj ryż na mleku z odrobiną masła i cukru.",
-        "Podduś starte jabłka na patelni i przełóż z ciepłym ryżem."
-      ),
-      stepsUk = listOf(
-        "Зваріть рис на молоці з вершковим маслом і цукром.",
-        "Притушкуйте нарізані яблука й викладіть зверху на теплий рис."
-      )
-    ),
-    Recipe(
-      id = "rec_fresh_salad",
-      titlePl = "Wiosenna sałatka z pomidorów i ogórka",
-      titleUk = "Свіжий овочевий салат зі сметаною",
-      categoryId = RecipeCategory.SNACK.id,
-      timeMinutes = 8,
-      baseServings = 2,
-      imageUrl = "asset:///recipes/rec_fresh_salad.webp",
-      ingredients = listOf(
-        ri("tomatoes", 2.0, UnitCode.PCS),
-        ri("cucumber", 2.0, UnitCode.PCS),
-        ri("herbs", 20.0, UnitCode.GRAM),
-        ri("sour_cream", 60.0, UnitCode.GRAM),
-        ri("salt", 2.0, UnitCode.GRAM)
-      ),
-      stepsPl = listOf(
-        "Pokrój pomidory i ogórki, posiekaj świeży koperek lub szczypiorek.",
-        "Wymieszaj ze śmietaną tuż przed podaniem."
-      ),
-      stepsUk = listOf(
-        "Наріжте помідори й огірки, дрібно посічіть зелень.",
-        "Заправте сметаною та посоліть перед подачею."
-      )
-    ),
-    Recipe(
-      id = "rec_berry_smoothie",
-      titlePl = "Koktajl bananowo-truskawkowy na jogurcie",
-      titleUk = "Бананово-ягідний смузі на йогурті",
-      categoryId = RecipeCategory.SNACK.id,
-      timeMinutes = 5,
-      baseServings = 2,
-      imageUrl = "asset:///recipes/rec_berry_smoothie.webp",
-      ingredients = listOf(
-        ri("banana", 2.0, UnitCode.PCS),
-        ri("berries", 150.0, UnitCode.GRAM),
-        ri("yogurt", 250.0, UnitCode.GRAM)
-      ),
-      stepsPl = listOf(
-        "Wrzuć obrane banany, owoce jagodowe i jogurt do blendera.",
-        "Miksuj przez 30 sekund na gładki koktajl."
-      ),
-      stepsUk = listOf(
-        "Покладіть банани, ягоди та йогурт у блендер.",
-        "Збийте протягом 30 секунд до кремової текстури."
-      )
-    )
+  /**
+   * One row of Auchan's weekly leaflet. Every Auchan deal shares the same store, the same "Do dd.MM"
+   * label and the same canonical studio photo lookup, so only the parts that differ are spelled out.
+   */
+  private fun auchanPromo(
+    idSuffix: String,
+    ingredientId: String,
+    titlePl: String,
+    titleUk: String,
+    packQty: Double,
+    packUnitCode: String,
+    promoPrice: Double,
+    regularPrice: Double,
+    discountPercent: Int,
+    mechanicType: PromoMechanicType = PromoMechanicType.SINGLE_DISCOUNT,
+    minBuyQty: Int = 1,
+    secondDiscountPercent: Int = 0,
+    badgePl: String = "",
+    badgeUk: String = "",
+    validLabel: String = "Do 09.12",
+    loyaltyCard: String = ""
+  ) = StorePromo(
+    id = "pr_auch_$idSuffix",
+    storeId = "auchan",
+    ingredientId = ingredientId,
+    productTitlePl = titlePl,
+    productTitleUk = titleUk,
+    packQty = packQty,
+    packUnitCode = packUnitCode,
+    promoPrice = promoPrice,
+    regularPrice = regularPrice,
+    discountPercent = discountPercent,
+    validLabel = validLabel,
+    imageUrl = CanonicalPhotoCatalog.photoUrlFor(ingredientId),
+    mechanicType = mechanicType,
+    minBuyQty = minBuyQty,
+    secondDiscountPercent = secondDiscountPercent,
+    promoBadgePl = badgePl,
+    promoBadgeUk = badgeUk,
+    loyaltyCard = loyaltyCard
   )
-
-  val defaultRecipes: List<Recipe> by lazy {
-    coreRecipes + WorldRecipesEastEurope.recipes + WorldRecipesInternational.recipes + WorldRecipesExtra.recipes
-  }
 
   val defaultPromos: List<StorePromo> = listOf(
     // Biedronka
@@ -783,13 +299,31 @@ object SeedCatalog {
     StorePromo("pr_kauf_sourcream", "kaufland", "sour_cream", "Śmietana Piątnica 18% 330 g", "Сметана Piątnica 18%, 330 г", 330.0, "g", 4.69, 6.19, 24, "Hit tygodnia", "https://www.themealdb.com/images/ingredients/Sour%20Cream.png"),
     StorePromo("pr_kauf_coffee", "kaufland", "coffee", "Kawa mielona Jacobs 250 g", "Кава мелена Jacobs, 250 г", 250.0, "g", 13.99, 19.99, 30, "Supercena", "https://www.themealdb.com/images/ingredients/Coffee.png"),
 
-    // Auchan
-    StorePromo("pr_auch_buckwheat", "auchan", "buckwheat", "Kasza gryczana prażona Kupiec 400 g", "Гречка Kupiec, 400 г", 400.0, "g", 4.29, 5.99, 28, "Skarbonka", "https://www.themealdb.com/images/ingredients/Buckwheat.png"),
-    StorePromo("pr_auch_rice", "auchan", "rice", "Ryż Basmati Sonko 400 g", "Рис Басматі Sonko, 400 г", 400.0, "g", 5.19, 7.29, 29, "Skarbonka", "https://www.themealdb.com/images/ingredients/Rice.png"),
-    StorePromo("pr_auch_oil", "auchan", "oil", "Olej Kujawski rzepakowy 1 l", "Олія Kujawski, 1 л", 1000.0, "ml", 6.99, 9.89, 29, "Hit cenowy", "https://www.themealdb.com/images/ingredients/Olive%20Oil.png"),
-    StorePromo("pr_auch_yogurt", "auchan", "yogurt", "Jogurt Grecki Bakoma 400 g", "Грецький йогурт Bakoma, 400 г", 400.0, "g", 4.19, 5.69, 26, "Gazetka", "https://www.themealdb.com/images/ingredients/Greek%20Yogurt.png"),
-    StorePromo("pr_auch_apples", "auchan", "apples", "Jabłka polskie Gala (~5 szt.)", "Яблука Гала (~5 шт)", 5.0, "pcs", 3.49, 4.99, 30, "Targ świeżości", "https://www.themealdb.com/images/ingredients/Apples.png"),
-    StorePromo("pr_auch_chicken", "auchan", "chicken_fillet", "Filet z piersi kurczaka Pewni Dobrego 500 g", "Куряче філе Pewni Dobrego, 500 г", 500.0, "g", 9.95, 13.49, 26, "Skarbonka", "https://imgproxy.blix.pl/product_occurrence//173c5164-3081-4810-b48a-d2e3c316ca68.jpg"),
+    // Auchan — the 22 deals of the December 2026 national leaflet (2617_INTERNET.pdf, "Do 09.12").
+    // Blix serves `window.offers = []` for every Auchan leaflet, so until the server-side PDF OCR
+    // lands a feed these are what the store shows, and four stale pantry items was not enough.
+    auchanPromo("cream", "cream_30", "Śmietana 30% Mlekovita lub 36% Piątnica 200 g", "Вершки 30% Mlekovita / 36% Piątnica, 200 г", 200.0, "g", 3.13, 4.48, 30, PromoMechanicType.SECOND_PERCENT_OFF, minBuyQty = 2, secondDiscountPercent = 60, badgePl = "Drugi -60%", badgeUk = "Другий -60%"),
+    auchanPromo("ribs", "pork_ribs", "Żeberka wieprzowe paski 1 kg", "Свинячі реберця смужки, 1 кг", 1000.0, "g", 17.89, 23.98, 25),
+    auchanPromo("avocado", "avocado", "Awokado w siatce 700 g", "Авокадо в сітці, 700 г", 700.0, "g", 9.79, 12.99, 24),
+    auchanPromo("apples", "apples", "Jabłka Red Prince polskie 1 kg", "Яблука Red Prince польські, 1 кг", 1000.0, "g", 2.95, 5.75, 48),
+    auchanPromo("tomatoes", "tomatoes", "Pomidory podłużne Roma 500 g", "Помідори Roma, 500 г", 500.0, "g", 4.99, 7.98, 37, PromoMechanicType.MULTI_BUY_PRICE, minBuyQty = 2, badgePl = "Przy zakupie 2 opak.", badgeUk = "При купівлі 2 упак."),
+    auchanPromo("pomelo", "pomelo_fruit", "Pomelo białe 1 kg", "Помело біле, 1 кг", 1000.0, "g", 5.49, 7.99, 31),
+    auchanPromo("lettuce", "lettuce", "Sałata rzymska mini 2 szt.", "Салат романо міні, 2 шт", 2.0, "pcs", 3.95, 5.98, 33),
+    auchanPromo("saladmix", "salad_mix", "Mix sałat z rukolą lub roszponką Auchan 140 g", "Мікс салатів з рукколою Auchan, 140 г", 140.0, "g", 3.99, 5.29, 25),
+    auchanPromo("beetroot", "beetroot", "Buraki gotowane Auchan 500 g", "Буряк варений Auchan, 500 г", 500.0, "g", 3.49, 4.19, 16),
+    auchanPromo("sauerkraut", "sauerkraut", "Bio kapusta kiszona Sątyrz 450 g", "Біо капуста квашена Sątyrz, 450 г", 450.0, "g", 7.99, 9.99, 20, validLabel = "Skarbonka", loyaltyCard = "Skarbonka"),
+    auchanPromo("pickles", "pickles", "Ogórki kiszone Stefanek 600 g", "Огірки квашені Stefanek, 600 г", 600.0, "g", 3.74, 4.99, 25, PromoMechanicType.SECOND_PERCENT_OFF, minBuyQty = 2, secondDiscountPercent = 50, badgePl = "Drugi -50%", badgeUk = "Другий -50%"),
+    auchanPromo("juice", "juice", "Wszystkie soki tłoczone Cymes 1 l", "Усі соки прямого віджиму Cymes, 1 л", 1000.0, "ml", 4.49, 5.99, 25, PromoMechanicType.SECOND_PERCENT_OFF, minBuyQty = 2, secondDiscountPercent = 50, badgePl = "Drugi -50%", badgeUk = "Другий -50%"),
+    auchanPromo("salmonfresh", "fresh_salmon", "Polędwica z łososia świeża 100 g", "Філе лосося свіже, 100 г", 100.0, "g", 9.99, 11.99, 16),
+    auchanPromo("salmonsmoked", "smoked_salmon", "Łosoś porcja wędzona na gorąco Auchan 100 g", "Лосось гарячого копчення Auchan, 100 г", 100.0, "g", 13.99, 16.49, 15),
+    auchanPromo("herring", "herring_fish", "Filety śledziowe litewskie Dese 700 g", "Філе оселедця литовське Dese, 700 г", 700.0, "g", 19.99, 24.99, 20),
+    auchanPromo("shrimp", "shrimp_seafood", "Krewetki parzone średnie 100 g", "Креветки варені середні, 100 г", 100.0, "g", 4.99, 6.59, 24),
+    auchanPromo("poppy", "poppy_seeds", "Mak niebieski mielony Auchan 500 g", "Мак синій мелений Auchan, 500 г", 500.0, "g", 11.99, 13.49, 11),
+    auchanPromo("almonds", "almonds", "Migdały w płatkach lub mąka migdałowa Auchan 125 g", "Мигдаль пластівцями Auchan, 125 г", 125.0, "g", 7.99, 8.99, 11),
+    auchanPromo("apricots", "dried_apricots", "Morele suszone bez pestek Auchan 250 g", "Абрикоси сушені без кісточок Auchan, 250 г", 250.0, "g", 15.99, 17.99, 11),
+    auchanPromo("toiletpaper", "toilet_paper", "Papier toaletowy rumiankowy 3-warstwowy Auchan 10 rolek", "Туалетний папір 3-шаровий Auchan, 10 рулонів", 10.0, "pcs", 11.99, 13.98, 14),
+    auchanPromo("papertowels", "paper_towels", "Ręcznik kuchenny Regina 2 rolki", "Рушник кухонний Regina, 2 рулони", 2.0, "pcs", 4.89, 6.49, 25),
+    auchanPromo("laundry", "laundry_capsules", "Kapsułki lub płyn do prania Ariel 50 szt.", "Капсули або гель для прання Ariel, 50 шт", 50.0, "pcs", 59.98, 99.98, 40, validLabel = "Skarbonka", loyaltyCard = "Skarbonka"),
 
     // Dino
     StorePromo("pr_dino_chicken", "dino", "chicken_fillet", "Pierś z kurczaka świeża Agro-Rydzyna 500 g", "Куряче філе свіже, 500 г", 500.0, "g", 9.89, 12.99, 24, "Lada mięsna Dino", "https://imgproxy.blix.pl/product_occurrence//173c5164-3081-4810-b48a-d2e3c316ca68.jpg"),

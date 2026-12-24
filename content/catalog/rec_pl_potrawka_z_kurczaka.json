@@ -1,0 +1,323 @@
+{
+  "id": "rec_pl_potrawka_z_kurczaka",
+  "schema": 2,
+  "titlePl": "Potrawka z kurczaka",
+  "titleUk": "Потравка з курки (курка в білому соусі)",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot",
+    "kids",
+    "no_oven"
+  ],
+  "timeMinutes": 65,
+  "activeMinutes": 35,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 86,
+  "emoji": "🍛",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "parsley_root",
+      "namePl": "Korzeń pietruszki",
+      "nameUk": "Корінь петрушки",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Перець душистий",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "4 ziarna",
+      "noteUk": "4 горошини"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "frozen_green_peas",
+      "namePl": "Groszek zielony mrożony",
+      "nameUk": "Заморожений зелений горошок",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        }
+      ],
+      "textPl": "Pokrój {i:chicken_fillet|pierś} w kostkę o boku około 3 cm.",
+      "textUk": "Наріжте {i:chicken_fillet|філе} кубиками зі стороною близько 3 см."
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "parsley_root"
+        }
+      ],
+      "textPl": "Obierz {i:carrot|marchew} i {i:parsley_root|korzeń pietruszki} i pokrój w plasterki.",
+      "textUk": "Очистіть {i:carrot|моркву} та {i:parsley_root|корінь петрушки} й наріжте кружальцями."
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Potrawka",
+        "labelUk": "Курка"
+      },
+      "textPl": "Włóż mięso i warzywa do garnka, zalej {q:700 ml} wody, dodaj {i:bay_leaf|liście laurowe}, {i:allspice|ziele angielskie} i połowę {i:salt|soli}, zagotuj i gotuj pod przykryciem.",
+      "textUk": "Покладіть м'ясо й овочі в каструлю, залийте {q:700 ml} води, додайте {i:bay_leaf|лавровий лист}, {i:allspice|перець душистий} та половину {i:salt|солі}, доведіть до кипіння й варіть під кришкою.",
+      "cuePl": "mięso jest miękkie, a marchew miękka",
+      "cueUk": "м'ясо м'яке, а морква м'яка"
+    },
+    {
+      "id": "s4",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "pot",
+        "pot"
+      ],
+      "background": true,
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "textPl": "W drugim garnku ugotuj {i:rice|ryż} w osolonej wodzie ({q:400 ml}), pod przykryciem.",
+      "textUk": "У другій каструлі зваріть {i:rice|рис} у підсоленій воді ({q:400 ml}) під кришкою.",
+      "cuePl": "ryż wchłonął wodę i jest sypki",
+      "cueUk": "рис увібрав воду й розсипчастий"
+    },
+    {
+      "id": "s5",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Zasmażka",
+        "labelUk": "Борошняна заправка"
+      },
+      "textPl": "W rondelku roztop {i:butter|masło}, wsyp {i:flour|mąkę} i smaż, mieszając, aż zasmażka lekko się zezłoci.",
+      "textUk": "У малій каструлі розтопіть {i:butter|масло}, всипте {i:flour|борошно} й підсмажуйте, помішуючи, доки борошняна заправка не стане ледь золотистою.",
+      "cuePl": "zasmażka jest jasnozłota i pachnie orzechowo",
+      "cueUk": "заправка світло-золотиста й пахне горіхами"
+    },
+    {
+      "id": "s6",
+      "action": "whisk",
+      "tools": [
+        "whisk",
+        "saucepan"
+      ],
+      "after": [
+        "s5"
+      ],
+      "uses": [],
+      "textPl": "Wlej do zasmażki chochlę gorącego wywaru z garnka i rozmieszaj trzepaczką na gładko, a potem przelej sos do garnka z mięsem.",
+      "textUk": "Влийте до заправки черпак гарячого бульйону з каструлі, розмішайте вінчиком до гладкості, а потім перелийте соус до каструлі з м'ясом."
+    },
+    {
+      "id": "s7",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "frozen_green_peas"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 480,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Dodaj {i:frozen_green_peas|groszek} i gotuj na małym ogniu, aż sos zgęstnieje.",
+      "textUk": "Додайте {i:frozen_green_peas|горошок} і варіть на малому вогні, доки соус не загусне.",
+      "cuePl": "sos jest gęsty i oblepia mięso",
+      "cueUk": "соус густий і обволікає м'ясо"
+    },
+    {
+      "id": "s8",
+      "action": "mix",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj {i:sour_cream|śmietanę} z kilkoma łyżkami gorącego sosu, wlej do garnka, dopraw resztą {i:salt|soli} i {i:black_pepper|pieprzem}, wymieszaj i już nie gotuj.",
+      "textUk": "Змішайте {i:sour_cream|сметану} з кількома ложками гарячого соусу, влийте до каструлі, приправте рештою {i:salt|солі} та {i:black_pepper|перцем}, перемішайте й більше не кип'ятіть."
+    },
+    {
+      "id": "s9",
+      "action": "serve",
+      "after": [
+        "s4",
+        "s8"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Podawaj potrawkę z ryżem, posypaną {i:herbs|natką pietruszki}.",
+      "textUk": "Подавайте курку з рисом, посипавши {i:herbs|петрушкою}."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_potrawka_z_kurczaka.webp"
+}

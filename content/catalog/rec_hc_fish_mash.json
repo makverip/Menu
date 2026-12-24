@@ -1,0 +1,197 @@
+{
+  "id": "rec_hc_fish_mash",
+  "schema": 2,
+  "titlePl": "Ryba w panierce z puree ziemniaczanym",
+  "titleUk": "Риба в паніровці з картопляним пюре",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "kids"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_hc_fish_mash.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "salmon_fish",
+      "namePl": "Łosoś / Ryba",
+      "nameUk": "Лосось / Риба",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 120,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 50,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "potatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, ugotuj w osolonej wodzie do miękkości.",
+      "textUk": "Почистіть і помийте {i:potatoes|картоплю}, відваріть у підсоленій воді до м'якості.",
+      "cuePl": "ziemniaki są miękkie po nakłuciu widelcem",
+      "cueUk": "картопля м'яка, коли проколоти виделкою"
+    },
+    {
+      "id": "s2",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "salmon_fish"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Pokrój {i:salmon_fish|filet rybny}, np. dorsz lub mintaj, na porcje, osusz i dopraw {i:salt|solą}.",
+      "textUk": "Наріжте {i:salmon_fish|рибне філе}, наприклад тріску чи минтай, порціями, обсушіть і приправте {i:salt|сіллю}."
+    },
+    {
+      "id": "s3",
+      "action": "coat",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "textPl": "Obtocz kawałki ryby kolejno w {i:flour|mące}, roztrzepanym {i:eggs|jajku} i {i:breadcrumbs|bułce tartej}.",
+      "textUk": "Обваляйте шматочки риби послідовно в {i:flour|борошні}, збитому {i:eggs|яйці} та {i:breadcrumbs|сухарях}."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Ryba",
+        "labelUk": "Риба"
+      },
+      "textPl": "Smaż rybę na rozgrzanym {i:oil|oleju}, odwracając w połowie czasu.",
+      "textUk": "Смажте рибу на розігрітій {i:oil|олії}, перевернувши на півдорозі.",
+      "cuePl": "panierka jest złota",
+      "cueUk": "паніровка золотиста"
+    },
+    {
+      "id": "s5",
+      "action": "mash",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "milk"
+        }
+      ],
+      "textPl": "Odcedź ziemniaki, utłucz z {i:butter|masłem} i ciepłym {i:milk|mlekiem} na gładkie puree i podawaj z rybą.",
+      "textUk": "Злийте воду з картоплі, розімніть із {i:butter|вершковим маслом} і теплим {i:milk|молоком} у ніжне пюре й подавайте з рибою.",
+      "cuePl": "puree jest gładkie, bez grudek",
+      "cueUk": "пюре гладке, без грудочок"
+    }
+  ]
+}

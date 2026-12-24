@@ -1,0 +1,192 @@
+{
+  "id": "rec_md_lemon_herb_chicken",
+  "schema": 2,
+  "titlePl": "Soczysty kurczak cytrynowo-czosnkowy z pieczonymi ziemniakami",
+  "titleUk": "Соковита лимонно-часникова курка із запеченою картоплею",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "oven",
+    "sheet_pan"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_md_lemon_herb_chicken.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 750,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 35,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 20,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Obierz i umyj ziemniaki, pokrój je w łódeczki.",
+      "textUk": "Почистіть і помийте картоплю, наріжте її часточками."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "oil",
+          "part": 0.5
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Wymieszaj na blasze {i:potatoes|ziemniaki} z połową {i:oil|oliwy} i {i:salt|solą}.",
+      "textUk": "Змішайте на деку {i:potatoes|картоплю} з половиною {i:oil|олії} та {i:salt|сіллю}."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "oven": {
+        "celsius": 200
+      },
+      "tools": [
+        "baking_tray",
+        "oven"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Piecz same ziemniaki w rozgrzanym piekarniku.",
+      "textUk": "Запікайте саму картоплю в розігрітій духовці.",
+      "cuePl": "ziemniaki są lekko podpieczone",
+      "cueUk": "картопля злегка підрум'яніла"
+    },
+    {
+      "id": "s4",
+      "action": "coat",
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.5
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "chicken_fillet"
+        }
+      ],
+      "textPl": "Wymieszaj resztę {i:oil|oliwy} z sokiem z {i:lemon|cytryny}, przeciśniętym {i:garlic|czosnkiem}, {i:salt|solą} i pieprzem, a potem obtocz w marynacie {i:chicken_fillet|filety z kurczaka}.",
+      "textUk": "Змішайте решту {i:oil|олії} з соком {i:lemon|лимона}, видавленим {i:garlic|часником}, {i:salt|сіллю} й перцем, а потім обваляйте в маринаді {i:chicken_fillet|куряче філе}.",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s2"
+      ]
+    },
+    {
+      "id": "s5",
+      "action": "bake",
+      "oven": {
+        "celsius": 200,
+        "preheat": false
+      },
+      "tools": [
+        "baking_tray",
+        "oven"
+      ],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Ułóż kurczaka obok podpieczonych ziemniaków i piecz razem na złoty kolor.",
+      "textUk": "Викладіть курку на деко поруч із картоплею й запікайте разом до золотистої скоринки.",
+      "cuePl": "kurczak jest złocisty i upieczony w środku",
+      "cueUk": "курка золотиста й пропеклась всередині"
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Przed podaniem posyp {i:herbs|zieleniną}.",
+      "textUk": "Перед подачею посипте {i:herbs|зеленню}."
+    }
+  ]
+}

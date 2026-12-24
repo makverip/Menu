@@ -1,0 +1,256 @@
+{
+  "id": "rec_pl_pyzy",
+  "schema": 2,
+  "titlePl": "Pyzy z mięsem",
+  "titleUk": "Пизи з м'ясом",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "freezer_friendly"
+  ],
+  "timeMinutes": 90,
+  "activeMinutes": 60,
+  "difficulty": 3,
+  "baseServings": 4,
+  "popularity": 80,
+  "emoji": "🥟",
+  "imageUrl": "asset:///recipes/rec_pl_pyzy.webp",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 1200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potato_starch",
+      "namePl": "Mąka ziemniaczana",
+      "nameUk": "Картопляний крохмаль",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone",
+      "nameUk": "Фарш",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "raw_bacon",
+      "namePl": "Boczek",
+      "nameUk": "Бекон",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "potatoes",
+          "part": 0.34
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Obierz i umyj wszystkie ziemniaki. Ugotuj jedną trzecią {i:potatoes|ziemniaków} w osolonej wodzie, odcedź i przeciśnij przez praskę. Wystudź.",
+      "textUk": "Очистіть і помийте всю картоплю. Зваріть третину {i:potatoes|картоплі} в підсоленій воді, відцідіть і пропустіть через прес. Остудіть."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "onion",
+          "part": 0.5
+        },
+        {
+          "key": "minced_meat"
+        },
+        {
+          "key": "salt",
+          "part": 0.3
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "marjoram"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Farsz",
+        "labelUk": "Начинка"
+      },
+      "textPl": "Na {i:oil|oleju} zeszklij połowę {i:onion|cebuli}, dodaj {i:minced_meat|mięso} i smaż, aż nie będzie różowe. Dopraw {i:salt|solą}, {i:black_pepper|pieprzem} i {i:marjoram|majerankiem}, ostudź.",
+      "textUk": "На {i:oil|олії} спасеруйте половину {i:onion|цибулі}, додайте {i:minced_meat|фарш} і смажте, доки не зникне рожевий колір. Приправте {i:salt|сіллю}, {i:black_pepper|перцем} та {i:marjoram|майораном}, остудіть."
+    },
+    {
+      "id": "s3",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "sieve",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "potatoes",
+          "part": 0.66
+        }
+      ],
+      "textPl": "Resztę surowych {i:potatoes|ziemniaków} zetrzyj drobno, mocno odciśnij w ściereczce. Odlaną wodę odstaw, a skrobię z dna dodaj do masy.",
+      "textUk": "Решту сирої {i:potatoes|картоплі} натріть на дрібній тертці й сильно відтисніть у тканині. Віджатій рідині дайте відстоятися, а крохмаль із дна додайте в масу."
+    },
+    {
+      "id": "s4",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1",
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "potato_starch"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "salt",
+          "part": 0.7
+        }
+      ],
+      "textPl": "Połącz ziemniaki surowe i gotowane z {i:potato_starch|mąką ziemniaczaną}, {i:eggs|jajkiem} i {i:salt|solą} i szybko wyrób ciasto.",
+      "textUk": "З'єднайте сиру й варену картоплю з {i:potato_starch|крохмалем}, {i:eggs|яйцем} та {i:salt|сіллю} й швидко замісіть тісто."
+    },
+    {
+      "id": "s5",
+      "action": "shape",
+      "after": [
+        "s2",
+        "s4"
+      ],
+      "uses": [],
+      "textPl": "Z porcji ciasta rób placuszki, nakładaj farsz, zlep i uformuj szczelne kule.",
+      "textUk": "З порцій тіста робіть коржики, кладіть начинку, защипуйте й формуйте щільні кулі."
+    },
+    {
+      "id": "s6",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 720,
+        "maxSec": 900,
+        "labelPl": "Pyzy",
+        "labelUk": "Пизи"
+      },
+      "textPl": "Wrzucaj pyzy partiami na osolony wrzątek, zamieszaj, żeby nie przywarły, i gotuj na małym ogniu, licząc czas od wypłynięcia.",
+      "textUk": "Кладіть пизи порціями в підсолений окріп, помішайте, щоб не прилипли, і варіть на малому вогні, відлічуючи час від спливання.",
+      "cuePl": "pyzy pływają i są sprężyste",
+      "cueUk": "пизи плавають і пружні"
+    },
+    {
+      "id": "s7",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "raw_bacon"
+        },
+        {
+          "key": "onion",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Okrasa",
+        "labelUk": "Шкварки"
+      },
+      "textPl": "Wytop pokrojony {i:raw_bacon|boczek}, zrumień na nim resztę {i:onion|cebuli} i polej tym pyzy.",
+      "textUk": "Витопіть нарізаний {i:raw_bacon|бекон}, підрум'яньте на ньому решту {i:onion|цибулі} й полийте цим пизи."
+    }
+  ]
+}

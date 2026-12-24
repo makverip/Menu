@@ -1,0 +1,314 @@
+{
+  "schema": 2,
+  "imageUrl": "asset:///recipes/rec_pl_zupa_szczawiowa.webp",
+  "id": "rec_pl_zupa_szczawiowa",
+  "titlePl": "Zupa szczawiowa",
+  "titleUk": "Щавлевий суп (польський)",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot",
+    "budget"
+  ],
+  "seasonMonths": [
+    4,
+    5,
+    6
+  ],
+  "timeMinutes": 55,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 90,
+  "emoji": "🌿",
+  "ingredients": [
+    {
+      "ingredientId": "sorrel",
+      "namePl": "Szczaw",
+      "nameUk": "Щавель",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "parsley_root",
+      "namePl": "Korzeń pietruszki",
+      "nameUk": "Корінь петрушки",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "1 liść",
+      "noteUk": "1 листок"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець (горошком)",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "stock_cubes",
+      "namePl": "Kostka rosołowa",
+      "nameUk": "Бульйонний кубик",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "parsley_root"
+        },
+        {
+          "key": "potatoes"
+        }
+      ],
+      "textPl": "Obierz i umyj {i:carrot|marchew}, {i:parsley_root|korzeń pietruszki} i {i:potatoes|ziemniaki}. Marchew i pietruszkę pokrój w plasterki, a ziemniaki w kostkę.",
+      "textUk": "Очистіть і помийте {i:carrot|моркву}, {i:parsley_root|корінь петрушки} та {i:potatoes|картоплю}. Моркву й петрушку наріжте кружальцями, а картоплю кубиками."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "stock_cubes"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Wlej do garnka {q:1200 ml} wody, dodaj warzywa, {i:bay_leaf|liść laurowy}, {i:allspice|ziele angielskie} i {i:stock_cubes|kostkę rosołową}. Zagotuj i gotuj pod przykryciem.",
+      "textUk": "Влийте в каструлю {q:1200 ml} води, додайте овочі, {i:bay_leaf|лавровий лист}, {i:allspice|духмяний перець} і {i:stock_cubes|бульйонний кубик}. Доведіть до кипіння й варіть під кришкою.",
+      "cuePl": "ziemniaki są miękkie",
+      "cueUk": "картопля м'яка"
+    },
+    {
+      "id": "s3",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "W osobnym rondelku ugotuj {i:eggs|jajka} na twardo, a po ugotowaniu zalej je zimną wodą.",
+      "textUk": "В окремій малій каструлі зваріть {i:eggs|яйця} круто, а потім залийте холодною водою.",
+      "cuePl": "żółtko jest ścięte",
+      "cueUk": "жовток щільний"
+    },
+    {
+      "id": "s4",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "sorrel"
+        }
+      ],
+      "textPl": "Opłucz {i:sorrel|szczaw}, odetnij twarde łodyżki i pokrój liście w wąskie paski.",
+      "textUk": "Промийте {i:sorrel|щавель}, відріжте тверді черешки й наріжте листя вузькими смужками."
+    },
+    {
+      "id": "s5",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Szczaw",
+        "labelUk": "Щавель"
+      },
+      "textPl": "Rozpuść {i:butter|masło} na patelni i duś na nim szczaw, aż zmieni kolor na oliwkowy i się rozpadnie.",
+      "textUk": "Розтопіть {i:butter|масло} на сковороді й тушкуйте на ньому щавель, доки він не стане оливкового кольору й не розпадеться.",
+      "cuePl": "szczaw jest oliwkowy i miękki",
+      "cueUk": "щавель оливковий і м'який"
+    },
+    {
+      "id": "s6",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s2",
+        "s5"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Szczaw w zupie",
+        "labelUk": "Щавель у супі"
+      },
+      "textPl": "Dodaj szczaw do zupy, dopraw {i:salt|solą}, {i:black_pepper|pieprzem} i {i:sugar|cukrem} i gotuj jeszcze chwilę.",
+      "textUk": "Додайте щавель у суп, приправте {i:salt|сіллю}, {i:black_pepper|перцем} і {i:sugar|цукром} та варіть ще трохи.",
+      "cuePl": "zupa ma wyraźny, kwaskowy smak",
+      "cueUk": "суп має виразний кислуватий смак"
+    },
+    {
+      "id": "s7",
+      "action": "mix",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Rozmieszaj {i:sour_cream|śmietanę} z chochlą gorącej zupy, wlej do garnka i podgrzej, nie doprowadzając do wrzenia.",
+      "textUk": "Розведіть {i:sour_cream|сметану} черпаком гарячого супу, влийте в каструлю й підігрійте, не доводячи до кипіння."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Obierz jajka i przekrój na połówki. Do talerzy nalej zupę, dodaj jajko i posyp posiekanym {i:herbs|koperkiem}.",
+      "textUk": "Очистіть яйця й розріжте навпіл. Розлийте суп по тарілках, додайте яйце й посипте посіченим {i:herbs|кропом}."
+    }
+  ]
+}

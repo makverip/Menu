@@ -1,0 +1,115 @@
+{
+  "id": "rec_pl_serek_waniliowy_domowy",
+  "schema": 2,
+  "titlePl": "Domowy serek waniliowy",
+  "titleUk": "Солодка сирна маса",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack",
+    "second_breakfast",
+    "breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "no_cook",
+    "kids",
+    "lunchbox",
+    "blender"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 3,
+  "popularity": 46,
+  "emoji": "🥣",
+  "imageUrl": "asset:///recipes/rec_pl_serek_waniliowy_domowy.webp",
+  "ingredients": [
+    {
+      "ingredientId": "twarog",
+      "namePl": "Twaróg półtłusty lub tłusty",
+      "nameUk": "Сир кисломолочний",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 90,
+      "unitCode": "g",
+      "notePl": "około 3–4 łyżki",
+      "noteUk": "близько 3–4 ст. ложок"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 30,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "notePl": "1 opakowanie",
+      "noteUk": "1 пакетик"
+    },
+    {
+      "ingredientId": "raisins",
+      "namePl": "Rodzynki",
+      "nameUk": "Родзинки",
+      "quantity": 40,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "blend",
+      "tools": [
+        "bowl",
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "twarog"
+        },
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "powdered_sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "textPl": "Włóż do miski lub wysokiego naczynia {i:twarog|twaróg}, {i:sour_cream|śmietanę}, {i:powdered_sugar|cukier puder} oraz {i:vanilla_sugar|cukier wanilinowy} i zblenduj na gładki krem.",
+      "textUk": "Покладіть у миску або високу склянку блендера {i:twarog|кисломолочний сир}, {i:sour_cream|сметану}, {i:powdered_sugar|цукрову пудру} та {i:vanilla_sugar|ванільний цукор} і перебийте блендером до гладкості.",
+      "cuePl": "serek jest aksamitny, puszysty i pozbawiony grudek",
+      "cueUk": "сирна маса шовковиста, пухка й зовсім без грудочок"
+    },
+    {
+      "id": "s2",
+      "action": "serve",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "raisins"
+        }
+      ],
+      "textPl": "W razie użycia opłucz {i:raisins|rodzynki} ciepłą wodą, osusz i wmieszaj do serka, a następnie rozłóż masę do miseczek lub pojemników.",
+      "textUk": "За бажанням промийте {i:raisins|родзинки} теплою водою, обсушіть і вмішайте в сирну масу, після чого розкладіть десерт по мисках або контейнерах."
+    }
+  ]
+}

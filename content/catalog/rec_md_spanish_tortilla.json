@@ -1,0 +1,168 @@
+{
+  "id": "rec_md_spanish_tortilla",
+  "schema": 2,
+  "titlePl": "Hiszpańska Tortilla de patatas (omlet z ziemniakami i cebulą)",
+  "titleUk": "Іспанська тортилья де пататас (омлет із картоплею та цибулею)",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "spanish",
+    "budget",
+    "few_ingredients"
+  ],
+  "timeMinutes": 30,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 3,
+  "imageUrl": "asset:///recipes/rec_md_spanish_tortilla.webp",
+  "ingredients": [
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 50,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Obierz i umyj ziemniaki, pokrój w cienkie plasterki (3 mm), a cebulę w piórka.",
+      "textUk": "Очистіть і помийте картоплю, наріжте тонкими скибочками (близько 3 мм), а цибулю — півкільцями."
+    },
+    {
+      "id": "s2",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Duś {i:potatoes|ziemniaki} z {i:onion|cebulą} w {i:oil|oleju} pod przykryciem, od czasu do czasu mieszając.",
+      "textUk": "Томіть {i:potatoes|картоплю} з {i:onion|цибулею} в {i:oil|олії} під кришкою, час від часу помішуючи.",
+      "cuePl": "ziemniaki są miękkie, ale nie zbrązowiały",
+      "cueUk": "картопля м'яка, але без засмажки"
+    },
+    {
+      "id": "s3",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "W misce roztrzep {i:eggs|jajka} z {i:salt|solą}.",
+      "textUk": "У мисці збийте {i:eggs|яйця} із {i:salt|сіллю}."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s2"
+      ],
+      "textPl": "Przełóż ciepłe warzywa łyżką cedzakową do miski z jajkami i wymieszaj.",
+      "textUk": "Перекладіть теплі овочі шумівкою до миски зі збитими яйцями й перемішайте."
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Pierwsza strona",
+        "labelUk": "Перший бік"
+      },
+      "textPl": "Wylej masę z powrotem na małą patelnię i smaż.",
+      "textUk": "Вилийте суміш назад на невелику сковороду й смажте.",
+      "cuePl": "brzegi są ścięte, a środek lekko wilgotny",
+      "cueUk": "краї схопились, а середина ледь волога"
+    },
+    {
+      "id": "s6",
+      "action": "fry",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 180,
+        "labelPl": "Druga strona",
+        "labelUk": "Другий бік"
+      },
+      "textPl": "Odwróć tortillę za pomocą talerza i dopiecz drugą stronę.",
+      "textUk": "Переверніть тортилью за допомогою пласкої тарілки й підрум'яньте другий бік.",
+      "cuePl": "tortilla jest złocista z obu stron",
+      "cueUk": "тортилья золотиста з обох боків"
+    }
+  ]
+}

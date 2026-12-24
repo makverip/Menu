@@ -1,0 +1,249 @@
+{
+  "id": "rec_pl_nalesniki_ze_szpinakiem",
+  "schema": 2,
+  "titlePl": "Naleśniki ze szpinakiem",
+  "titleUk": "Налисники зі шпинатом",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "make_ahead"
+  ],
+  "timeMinutes": 60,
+  "activeMinutes": 45,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 65,
+  "emoji": "🥞",
+  "imageUrl": "asset:///recipes/rec_pl_nalesniki_ze_szpinakiem.webp",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 400,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "frozen_spinach",
+      "namePl": "Szpinak mrożony",
+      "nameUk": "Заморожений шпинат",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "feta_cheese",
+      "namePl": "Ser feta",
+      "nameUk": "Сир фета",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "nutmeg",
+      "namePl": "Gałka muszkatołowa",
+      "nameUk": "Мускатний горіх",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Zmiksuj {i:flour|mąkę}, {i:milk|mleko}, {i:eggs|jajka}, {q:100 ml} wody, {i:oil|olej} i {i:salt|sól} na gładkie ciasto.",
+      "textUk": "Збийте {i:flour|борошно}, {i:milk|молоко}, {i:eggs|яйця}, {q:100 ml} води, {i:oil|олію} та {i:salt|сіль} в гладке тісто."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Odpoczynek ciasta",
+        "labelUk": "Відпочинок тіста"
+      },
+      "textPl": "Odstaw ciasto, żeby mąka napęczniała.",
+      "textUk": "Дайте тісту постояти, щоб борошно набухло."
+    },
+    {
+      "id": "s3",
+      "action": "stew",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.5
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "frozen_spinach"
+        },
+        {
+          "key": "feta_cheese"
+        },
+        {
+          "key": "nutmeg"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Farsz",
+        "labelUk": "Начинка"
+      },
+      "textPl": "Na części {i:butter|masła} zeszklij {i:onion|cebulę} z {i:garlic|czosnkiem}, dodaj {i:frozen_spinach|szpinak} i duś, aż woda odparuje. Wystudź trochę, wymieszaj z {i:feta_cheese|fetą}, {i:nutmeg|gałką} i {i:black_pepper|pieprzem}.",
+      "textUk": "На частині {i:butter|масла} спасеруйте {i:onion|цибулю} з {i:garlic|часником}, додайте {i:frozen_spinach|шпинат} і тушкуйте, доки вода не випарується. Трохи остудіть, змішайте з {i:feta_cheese|фетою}, {i:nutmeg|мускатним горіхом} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Naleśnik",
+        "labelUk": "Млинець"
+      },
+      "textPl": "Smaż cienkie naleśniki na lekko natłuszczonej patelni z obu stron.",
+      "textUk": "Смажте тонкі млинці на злегка змащеній сковороді з обох боків.",
+      "cuePl": "brzegi się rumienią i odchodzą od patelni",
+      "cueUk": "краї рум'яняться й відходять від сковороди"
+    },
+    {
+      "id": "s5",
+      "action": "assemble",
+      "after": [
+        "s3",
+        "s4"
+      ],
+      "uses": [],
+      "textPl": "Nałóż farsz na naleśniki i zwiń w koperty.",
+      "textUk": "Викладіть начинку на млинці й згорніть конвертиками."
+    },
+    {
+      "id": "s6",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Podsmażanie",
+        "labelUk": "Обсмажування"
+      },
+      "textPl": "Zrumień naleśniki na reszcie {i:butter|masła} z obu stron, aż farsz będzie gorący.",
+      "textUk": "Підрум'яньте налисники на решті {i:butter|масла} з обох боків, доки начинка не прогріється."
+    }
+  ]
+}

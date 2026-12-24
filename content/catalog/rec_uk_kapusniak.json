@@ -1,0 +1,208 @@
+{
+  "id": "rec_uk_kapusniak",
+  "schema": 2,
+  "titlePl": "Domowy kapuśniak z kiszonej kapusty",
+  "titleUk": "Домашній капусняк із квашеною капустою",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "make_ahead",
+    "budget"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_uk_kapusniak.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pork_loin",
+      "namePl": "Schab wieprzowy",
+      "nameUk": "Свинячий биток",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sauerkraut",
+      "namePl": "Kapusta kiszona",
+      "nameUk": "Квашена капуста",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 25,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 20,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój wieprzowinę w niewielką kostkę.",
+      "textUk": "Наріжте свинину невеликими кубиками."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "pork_loin"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Mięso",
+        "labelUk": "М'ясо"
+      },
+      "textPl": "Zalej {i:pork_loin|wieprzowinę} {q:1800 ml} wody i gotuj na małym ogniu, zbierając szumowiny.",
+      "textUk": "Залийте {i:pork_loin|свинину} {q:1800 ml} води й варіть на малому вогні, знімаючи піну.",
+      "cuePl": "wywar jest klarowny, a mięso prawie miękkie",
+      "cueUk": "бульйон прозорий, а м'ясо майже м'яке"
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "potatoes"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "labelPl": "Ziemniaki",
+        "labelUk": "Картопля"
+      },
+      "textPl": "Obierz, umyj i pokrój w kostkę {i:potatoes|ziemniaki}, dodaj do garnka i gotuj.",
+      "textUk": "Очистіть, помийте й наріжте кубиками {i:potatoes|картоплю}, додайте в каструлю й варіть."
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan",
+        "grater"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "tomato_passata"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Na patelni rozgrzej {i:oil|olej}, podsmaż posiekaną {i:onion|cebulę} i startą {i:carrot|marchewkę}, a potem wmieszaj {i:tomato_passata|passatę}.",
+      "textUk": "На сковороді розігрійте {i:oil|олію}, підсмажте дрібно нарізану {i:onion|цибулю} й терту {i:carrot|моркву}, а потім вмішайте {i:tomato_passata|томатну пасату}.",
+      "cuePl": "warzywa są miękkie",
+      "cueUk": "овочі м'які"
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "sauerkraut"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "labelPl": "Kapuśniak",
+        "labelUk": "Капусняк"
+      },
+      "textPl": "Do garnka włóż odciśniętą i pokrojoną {i:sauerkraut|kapustę kiszoną} oraz podsmażone warzywa i gotuj razem.",
+      "textUk": "Покладіть у каструлю відтиснуту й нарізану {i:sauerkraut|квашену капусту} та засмажку й варіть разом."
+    },
+    {
+      "id": "s6",
+      "action": "rest",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Настоювання"
+      },
+      "textPl": "Dopraw solą i czarnym pieprzem, posyp {i:herbs|koperkiem} i odstaw pod przykryciem.",
+      "textUk": "Приправте сіллю й чорним перцем, посипте {i:herbs|зеленню} та залиште під кришкою."
+    }
+  ]
+}

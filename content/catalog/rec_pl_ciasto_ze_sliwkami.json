@@ -1,0 +1,262 @@
+{
+  "id": "rec_pl_ciasto_ze_sliwkami",
+  "schema": 2,
+  "titlePl": "Ciasto ze śliwkami",
+  "titleUk": "Пиріг зі сливами",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven"
+  ],
+  "seasonMonths": [
+    8,
+    9,
+    10
+  ],
+  "timeMinutes": 110,
+  "activeMinutes": 30,
+  "difficulty": 1,
+  "baseServings": 8,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 96,
+  "emoji": "🥧",
+  "ingredients": [
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło miękkie",
+      "nameUk": "М'яке вершкове масло",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "section": "dough",
+      "optional": true
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 3,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 250,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач тіста",
+      "quantity": 10,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "2 łyżeczki",
+      "noteUk": "2 ч. ложки"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 100,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "plum",
+      "namePl": "Śliwki węgierki",
+      "nameUk": "Сливи (угорка)",
+      "quantity": 700,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "sugar",
+      "key": "sugar_topping",
+      "namePl": "Cukier do posypania",
+      "nameUk": "Цукор для посипання",
+      "quantity": 30,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 3,
+      "unitCode": "g",
+      "section": "topping",
+      "optional": true,
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "plum"
+        }
+      ],
+      "textPl": "Umyj {i:plum|śliwki}, przekrój je na połówki i usuń pestki.",
+      "textUk": "Помийте {i:plum|сливи}, розріжте навпіл і видаліть кісточки."
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Ucieranie",
+        "labelUk": "Збивання"
+      },
+      "textPl": "Utrzyj mikserem miękkie {i:butter|masło} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym} na jasną, puszystą masę.",
+      "textUk": "Збийте міксером м'яке {i:butter|масло} з {i:sugar|цукром} та {i:vanilla_sugar|ванільним цукром} до світлої пишної маси.",
+      "cuePl": "masa jest jasna i puszysta",
+      "cueUk": "маса світла й пишна"
+    },
+    {
+      "id": "s3",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Dodawaj {i:eggs|jajka} po jednym, miksując po każdym.",
+      "textUk": "Додавайте {i:eggs|яйця} по одному, щоразу збиваючи міксером."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "baking_powder"
+        },
+        {
+          "key": "milk"
+        }
+      ],
+      "textPl": "Dodaj {i:flour|mąkę} wymieszaną z {i:baking_powder|proszkiem do pieczenia} na przemian z {i:milk|mlekiem} i krótko wymieszaj do jednolitego ciasta.",
+      "textUk": "По черзі додайте {i:flour|борошно}, змішане з {i:baking_powder|розпушувачем}, і {i:milk|молоко} та коротко вимішайте до однорідного тіста."
+    },
+    {
+      "id": "s5",
+      "action": "spread",
+      "tools": [
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Przełóż ciasto do formy o średnicy 24 cm wyłożonej papierem do pieczenia i wyrównaj wierzch.",
+      "textUk": "Перекладіть тісто у форму діаметром 24 см, вистелену папером для випікання, і вирівняйте поверхню."
+    },
+    {
+      "id": "s6",
+      "action": "assemble",
+      "tools": [
+        "cake_tin"
+      ],
+      "uses": [
+        {
+          "key": "sugar_topping"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "textPl": "Ułóż na cieście połówki śliwek przekrojem do góry, lekko dociskając, i posyp {i:sugar_topping|cukrem} oraz {i:cinnamon|cynamonem}.",
+      "textUk": "Викладіть на тісто половинки слив розрізом догори, злегка притискаючи, і посипте {i:sugar_topping|цукром} та {i:cinnamon|корицею}."
+    },
+    {
+      "id": "s7",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "uses": [],
+      "timer": {
+        "minSec": 2700,
+        "maxSec": 3300,
+        "labelPl": "Ciasto",
+        "labelUk": "Пиріг"
+      },
+      "textPl": "Piecz ciasto w nagrzanym piekarniku.",
+      "textUk": "Випікайте пиріг у розігрітій духовці.",
+      "cuePl": "wierzch jest złocisty, a patyczek wbity w ciasto wychodzi suchy",
+      "cueUk": "верх золотистий, а шпажка, встромлена в тісто, виходить сухою"
+    },
+    {
+      "id": "s8",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2700,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wystudź ciasto w formie, zanim je wyjmiesz i pokroisz.",
+      "textUk": "Дайте пирогу охолонути у формі, перш ніж виймати й нарізати."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_ciasto_ze_sliwkami.webp"
+}

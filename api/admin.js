@@ -1,16 +1,32 @@
 import { blockDevice, defaultRedis, getAccepted, loadVotes, recomputeEan, sanitizeEan, sanitizeProduct } from './_lib/catalog-store.js';
 import { isAdmin, parseStored, setCors } from './_lib/security.js';
+import { STATUS_KEY, SUGGESTION_ID_RX, packRecipeIdFor, setSubmissionStatus } from './suggestions.js';
+import { ID_RX, validateRecipeFields } from '../lib/recipe-validate.js';
+import { githubContentClient } from '../lib/github-content.js';
 
 /**
  * Moderation API, protected by ADMIN_TOKEN (Authorization: Bearer ...; at least 24 characters).
  *
  * POST /api/admin { action, ... }
- *   listSuggestions { limit }        resolveSuggestion { id }
+ *   listSuggestions { limit }        resolveSuggestion { id }      rejectSuggestion { id }
+ *   createRecipePr { id, recipe? }   opens a pull request adding the offered recipe (as edited by
+ *                                    the moderator) to content/recipes.json; nothing reaches phones
+ *                                    until that pull request is merged
  *   eanDetails { ean }               lockEan { ean, product }   banEan { ean }   clearEan { ean }
  *   blockDevice { deviceId }
  */
 
-export function createAdminHandler(getRedis = defaultRedis) {
+/** No @mentions and no markup in what we write to GitHub. */
+function ghSafe(s) {
+  return String(s || '').replace(/@/g, '@​').replace(/[<>`]/g, "'");
+}
+
+async function removeFromQueue(redis, id) {
+  await redis.hdel('suggestions', id);
+  await redis.lrem('suggestions:ids', 0, id);
+}
+
+export function createAdminHandler(getRedis = defaultRedis, getGithub = () => githubContentClient(), now = () => Date.now()) {
   return async function handler(req, res) {
     setCors(res, 'POST, OPTIONS');
     if (req.method === 'OPTIONS') return res.status(200).end();
@@ -28,16 +44,60 @@ export function createAdminHandler(getRedis = defaultRedis) {
           const items = [];
           for (const id of ids) {
             const s = parseStored(await redis.hget('suggestions', String(id)));
-            if (s) items.push(s);
+            if (!s) continue;
+            if (s.kind === 'recipe_submission') s.status = parseStored(await redis.hget(STATUS_KEY, String(id)))?.status || 'pending';
+            items.push(s);
           }
-          return res.status(200).json({ items });
+          return res.status(200).json({ items, publishing: Boolean(getGithub()) });
         }
-        case 'resolveSuggestion': {
+        case 'resolveSuggestion':
+        case 'rejectSuggestion': {
           const id = String(body.id || '');
-          if (!/^s_[a-z0-9_]+$/.test(id)) return res.status(400).json({ error: 'Invalid id' });
-          await redis.hdel('suggestions', id);
-          await redis.lrem('suggestions:ids', 0, id);
+          if (!SUGGESTION_ID_RX.test(id)) return res.status(400).json({ error: 'Invalid id' });
+          // An offered recipe the moderator closes without a pull request is declined, so the
+          // author does not wait forever.
+          const status = parseStored(await redis.hget(STATUS_KEY, id));
+          if (status?.status === 'pending') await setSubmissionStatus(redis, id, { status: 'rejected', ts: now() });
+          await removeFromQueue(redis, id);
           return res.status(200).json({ ok: true });
+        }
+        case 'createRecipePr': {
+          const id = String(body.id || '');
+          if (!SUGGESTION_ID_RX.test(id)) return res.status(400).json({ error: 'Invalid id' });
+          const stored = parseStored(await redis.hget('suggestions', id));
+          if (!stored || stored.kind !== 'recipe_submission' || !stored.recipe) {
+            return res.status(404).json({ error: 'No offered recipe with this id' });
+          }
+          const source = body.recipe && typeof body.recipe === 'object' ? { ...body.recipe } : { ...stored.recipe };
+          if (!ID_RX.test(String(source.id || ''))) source.id = packRecipeIdFor(id);
+          const errors = [];
+          const recipe = validateRecipeFields(source, 'recipe', errors);
+          if (errors.length) return res.status(400).json({ error: 'Invalid recipe', details: errors.slice(0, 20) });
+          delete recipe.photo;
+          delete recipe.photoCredit;
+
+          const github = getGithub();
+          if (!github) return res.status(503).json({ error: 'Publishing is not configured: set GITHUB_CONTENT_TOKEN and GITHUB_CONTENT_REPO' });
+          let pr;
+          try {
+            pr = await github.addRecipePullRequest(recipe, {
+              title: ghSafe(`Рецепт від користувача: ${recipe.titleUk}`).slice(0, 120),
+              body: [
+                'Рецепт запропонував користувач застосунку (з його згоди, без імені та контактів).',
+                '',
+                `- Пропозиція: \`${id}\``,
+                `- Рецепт: \`${recipe.id}\``,
+                '',
+                'Перед злиттям: перевірте переклад назви й кроків, за бажання додайте фото з ліцензією',
+                '(`photo` + `photoCredit`). Після злиття workflow **Content pack** підпише й опублікує пакет.',
+              ].join('\n'),
+            });
+          } catch (e) {
+            return res.status(e.status === 409 ? 409 : 502).json({ error: String(e.message || 'GitHub error').slice(0, 300) });
+          }
+          await setSubmissionStatus(redis, id, { status: 'accepted', ts: now(), packRecipeId: recipe.id, prUrl: pr.url });
+          await removeFromQueue(redis, id);
+          return res.status(200).json({ ok: true, prUrl: pr.url, packRecipeId: recipe.id });
         }
         case 'eanDetails': {
           const ean = sanitizeEan(body.ean);

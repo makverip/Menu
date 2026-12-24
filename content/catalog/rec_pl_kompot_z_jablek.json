@@ -1,0 +1,149 @@
+{
+  "id": "rec_pl_kompot_z_jablek",
+  "schema": 2,
+  "titlePl": "Kompot z jabłek",
+  "titleUk": "Компот з яблук",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "lunch",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "budget",
+    "few_ingredients",
+    "one_pot",
+    "make_ahead",
+    "kids"
+  ],
+  "timeMinutes": 85,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 8,
+  "popularity": 82,
+  "emoji": "🍎",
+  "ingredients": [
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłka",
+      "nameUk": "Яблука",
+      "quantity": 6,
+      "unitCode": "pcs",
+      "notePl": "około 1 kg",
+      "noteUk": "близько 1 кг"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 100,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon mielony",
+      "nameUk": "Мелена кориця",
+      "quantity": 3,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "apples"
+        }
+      ],
+      "textPl": "Umyj {i:apples|jabłka}, usuń gniazda nasienne i pokrój na ósemki razem ze skórką.",
+      "textUk": "Вимийте {i:apples|яблука}, видаліть серцевини й наріжте на часточки разом зі шкіркою."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "textPl": "Zagotuj w garnku {q:2500 ml} wody z {i:sugar|cukrem} i {i:cinnamon|cynamonem}.",
+      "textUk": "Доведіть до кипіння в каструлі {q:2500 ml} води з {i:sugar|цукром} та {i:cinnamon|корицею}."
+    },
+    {
+      "id": "s3",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Kompot",
+        "labelUk": "Компот"
+      },
+      "textPl": "Wsyp pokrojone jabłka, znów zagotuj i gotuj na małym ogniu, aż zmiękną.",
+      "textUk": "Всипте нарізані яблука, знову доведіть до кипіння й варіть на малому вогні, поки не стануть м'якими.",
+      "cuePl": "jabłka są miękkie, ale się nie rozpadają",
+      "cueUk": "яблука м'які, але не розварилися"
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "lemon"
+        }
+      ],
+      "timer": {
+        "minSec": 3600,
+        "maxSec": 7200,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zdejmij garnek z ognia, wyciśnij sok z {i:lemon|cytryny} i odstaw pod przykryciem do ostygnięcia.",
+      "textUk": "Зніміть каструлю з вогню, вичавіть сік з {i:lemon|лимона} і залиште під кришкою охолонути."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Podawaj kompot schłodzony lub ciepły, razem z kawałkami jabłek.",
+      "textUk": "Подавайте компот охолодженим або теплим, разом зі шматочками яблук."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_kompot_z_jablek.webp"
+}

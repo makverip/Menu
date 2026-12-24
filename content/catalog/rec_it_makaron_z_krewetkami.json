@@ -1,0 +1,221 @@
+{
+  "id": "rec_it_makaron_z_krewetkami",
+  "schema": 2,
+  "titlePl": "Makaron z krewetkami",
+  "titleUk": "Паста з креветками",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "dinner"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "quick",
+    "no_oven"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 72,
+  "emoji": "🍤",
+  "imageUrl": "asset:///recipes/rec_it_makaron_z_krewetkami.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron spaghetti",
+      "nameUk": "Спагеті",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "shrimp_seafood",
+      "namePl": "Krewetki oczyszczone",
+      "nameUk": "Очищені креветки",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa z oliwek",
+      "nameUk": "Оливкова олія",
+      "quantity": 15,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "cream_30",
+      "namePl": "Śmietanka 30%",
+      "nameUk": "Вершки 30%",
+      "quantity": 100,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "pasta"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Makaron",
+        "labelUk": "Спагеті"
+      },
+      "cuePl": "makaron jest al dente",
+      "cueUk": "спагеті зварені al dente",
+      "textPl": "W osolonej {i:salt|solą} wrzącej wodzie ({q:1500 ml}) ugotuj {i:pasta|makaron} al dente i przed odcedzeniem zachowaj odrobinę wody z gotowania.",
+      "textUk": "У підсоленому {i:salt|сіллю} окропі ({q:1500 ml}) зваріть {i:pasta|спагеті} до стану al dente, а перед зливанням залиште трохи води з варіння."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Drobno posiekaj {i:garlic|czosnek} i {i:herbs|natkę pietruszki}.",
+      "textUk": "Дрібно посічіть {i:garlic|часник} і {i:herbs|петрушку}."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "shrimp_seafood"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Krewetki",
+        "labelUk": "Креветки"
+      },
+      "cuePl": "krewetki są różowe i sprężyste",
+      "cueUk": "креветки рожеві й пружні",
+      "textPl": "Rozgrzej na patelni {i:oil|oliwę} z {i:butter|masłem}, dorzuć czosnek, a po chwili {i:shrimp_seafood|krewetki} i krótko smaż.",
+      "textUk": "Розігрійте на сковороді {i:oil|олію} з {i:butter|маслом}, додайте часник, а за хвилину {i:shrimp_seafood|креветки} і швидко обсмажте."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s1",
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "cream_30"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "cuePl": "sos lekko zgęstnieje i oblepi makaron",
+      "cueUk": "соус злегка загусне й огорне пасту",
+      "textPl": "Wlej {i:cream_30|śmietankę}, dodaj sok z {i:lemon|cytryny}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}, po czym wymieszaj z odcedzonym makaronem.",
+      "textUk": "Влийте {i:cream_30|вершки}, додайте сік {i:lemon|лимона}, приправте {i:salt|сіллю} та {i:black_pepper|перцем}, а потім перемішайте зі спагеті."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "after": [
+        "s4"
+      ],
+      "uses": [],
+      "textPl": "Przełóż na talerze, posyp posiekaną pietruszką i podawaj od razu.",
+      "textUk": "Розкладіть по тарілках, посипте посіченою петрушкою й подавайте одразу."
+    }
+  ]
+}

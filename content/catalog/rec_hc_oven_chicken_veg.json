@@ -1,0 +1,219 @@
+{
+  "id": "rec_hc_oven_chicken_veg",
+  "schema": 2,
+  "titlePl": "Kurczak pieczony z warzywami na jednej blasze",
+  "titleUk": "Курка, запечена з овочами на одному деку",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "sheet_pan"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_hc_oven_chicken_veg.jpg",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "zucchini",
+      "namePl": "Cukinia",
+      "nameUk": "Кабачок / Цукіні",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 45,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 7,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Obierz i umyj ziemniaki i marchew. Pokrój ziemniaki w ćwiartki, marchew w grube plastry, a cebulę w ósemki.",
+      "textUk": "Почистіть і помийте картоплю й моркву. Наріжте картоплю четвертинками, моркву — товстими кружальцями, а цибулю — на 8 частин."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "oil",
+          "part": 0.66667
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Wymieszaj {i:potatoes|ziemniaki}, {i:carrot|marchew} i {i:onion|cebulę} z większą częścią {i:oil|oleju}, {i:salt|solą} i {i:black_pepper|pieprzem} i rozłóż na blasze.",
+      "textUk": "Змішайте {i:potatoes|картоплю}, {i:carrot|моркву} й {i:onion|цибулю} з більшою частиною {i:oil|олії}, {i:salt|сіллю} та {i:black_pepper|перцем} і викладіть на деко."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "oven": {
+        "celsius": 210
+      },
+      "tools": [
+        "baking_tray",
+        "oven"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Piecz warzywa w rozgrzanym piekarniku.",
+      "textUk": "Запікайте овочі в розігрітій духовці."
+    },
+    {
+      "id": "s4",
+      "action": "coat",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "oil",
+          "part": 0.33333
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Pokrój {i:chicken_fillet|kurczaka} na duże kawałki i natrzyj resztą {i:oil|oleju}, przeciśniętym {i:garlic|czosnkiem}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Наріжте {i:chicken_fillet|курку} великими шматками й натріть рештою {i:oil|олії}, видавленим {i:garlic|часником}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s5",
+      "action": "assemble",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "zucchini"
+        }
+      ],
+      "textPl": "Dołóż kurczaka na blachę razem z {i:zucchini|cukinią} pokrojoną w półplastry.",
+      "textUk": "Викладіть курку на деко разом із {i:zucchini|цукіні}, нарізаним півкружальцями."
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "oven": {
+        "celsius": 210,
+        "preheat": false
+      },
+      "tools": [
+        "baking_tray",
+        "oven"
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Piecz dalej, w połowie czasu przemieszaj zawartość blachy.",
+      "textUk": "Запікайте далі, посередині часу перемішайте вміст деки.",
+      "cuePl": "kurczak jest upieczony, a ziemniaki rumiane",
+      "cueUk": "курка пропеклась, а картопля підрум'янилась"
+    }
+  ]
+}

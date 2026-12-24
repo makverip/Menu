@@ -1,0 +1,168 @@
+{
+  "id": "rec_hc_choco_banana_pancakes",
+  "schema": 2,
+  "titlePl": "Puszyste pankejki czekoladowo-bananowe",
+  "titleUk": "Пухкі шоколадно-бананові панкейки з какао",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "kids"
+  ],
+  "timeMinutes": 18,
+  "activeMinutes": 18,
+  "difficulty": 1,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_hc_choco_banana_pancakes.webp",
+  "ingredients": [
+    {
+      "ingredientId": "banana",
+      "namePl": "Banany",
+      "nameUk": "Банани",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 120,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 130,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "banana",
+          "part": 0.5
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "textPl": "Rozgnieć widelcem połowę {i:banana|bananów} i wymieszaj z {i:eggs|jajkami}, {i:milk|mlekiem} i {i:sugar|cukrem}.",
+      "textUk": "Розімніть виделкою половину {i:banana|бананів} у пюре та збийте з {i:eggs|яйцями}, {i:milk|молоком} і {i:sugar|цукром}."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "cocoa"
+        }
+      ],
+      "textPl": "Wsyp {i:flour|mąkę} i {i:cocoa|kakao} i wymieszaj na gładkie, gęste ciasto.",
+      "textUk": "Просійте {i:flour|борошно} з {i:cocoa|какао} і замісіть гладке густе тісто.",
+      "cuePl": "ciasto jest gładkie i gęste",
+      "cueUk": "тісто гладке й густе"
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Pierwsza strona",
+        "labelUk": "Перший бік"
+      },
+      "textPl": "Smaż porcjami małe pankejki z jednej strony na patelni lekko natłuszczonej {i:butter|masłem}.",
+      "textUk": "Випікайте порціями невеликі панкейки з одного боку на сковороді, злегка змащеній {i:butter|вершковим маслом}.",
+      "cuePl": "na wierzchu pojawiają się bąbelki",
+      "cueUk": "на поверхні з'являються бульбашки"
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 120,
+        "labelPl": "Druga strona",
+        "labelUk": "Другий бік"
+      },
+      "textPl": "Obróć pankejki i smaż z drugiej strony.",
+      "textUk": "Переверніть панкейки й випікайте з іншого боку.",
+      "cuePl": "pankejki są złote i puszyste",
+      "cueUk": "панкейки золотисті й пухкі"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "banana",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Podawaj ułożone w stosik z plasterkami pozostałych {i:banana|bananów}.",
+      "textUk": "Подавайте теплою гіркою зі скибочками решти {i:banana|бананів}."
+    }
+  ]
+}

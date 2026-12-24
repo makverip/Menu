@@ -1,0 +1,121 @@
+{
+  "id": "rec_hc_truskawki_w_czekoladzie",
+  "schema": 2,
+  "titlePl": "Truskawki w czekoladzie",
+  "titleUk": "Полуниця в шоколаді",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "no_oven",
+    "few_ingredients",
+    "party"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    5,
+    6
+  ],
+  "popularity": 69,
+  "emoji": "🍓",
+  "imageUrl": "asset:///recipes/rec_hc_truskawki_w_czekoladzie.webp",
+  "ingredients": [
+    {
+      "ingredientId": "berries",
+      "namePl": "Truskawki świeże z szypułkami",
+      "nameUk": "Свіжа полуниця з хвостиками",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dark_chocolate",
+      "namePl": "Czekolada gorzka lub deserowa",
+      "nameUk": "Чорний шоколад",
+      "quantity": 100,
+      "unitCode": "g",
+      "notePl": "1 tabliczka",
+      "noteUk": "1 плитка"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej o neutralnym smaku",
+      "nameUk": "Рафінована олія",
+      "quantity": 1,
+      "unitCode": "tsp"
+    },
+    {
+      "ingredientId": "coconut_flakes",
+      "namePl": "Wiórki kokosowe",
+      "nameUk": "Кокосова стружка",
+      "quantity": 15,
+      "unitCode": "g",
+      "section": "topping",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "sieve",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "berries"
+        }
+      ],
+      "textPl": "Opłucz delikatnie {i:berries|truskawki} razem z zielonymi szypułkami i bardzo dokładnie osusz każdy owoc ręcznikiem papierowym.",
+      "textUk": "Обережно промийте {i:berries|полуницю} разом із зеленими хвостиками та ретельно обсушіть кожну ягоду паперовим рушником.",
+      "cuePl": "skórka truskawek jest całkowicie sucha, bez kropli wody",
+      "cueUk": "поверхня полуниці повністю суха, без жодної краплі води"
+    },
+    {
+      "id": "s2",
+      "action": "coat",
+      "heat": "low",
+      "tools": [
+        "pot",
+        "bowl",
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "dark_chocolate"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "coconut_flakes"
+        }
+      ],
+      "textPl": "Połam {i:dark_chocolate|czekoladę} do miski, dodaj {i:oil|olej} i roztop w kąpieli wodnej nad lekko parującą wodą, mieszając na gładką polewę. Trzymając owoce za szypułki, zanurzaj je w czekoladzie, układaj na tacy z papierem do pieczenia i opcjonalnie posyp {i:coconut_flakes|wiórkami kokosowymi}.",
+      "textUk": "Поламайте {i:dark_chocolate|шоколад} у миску, додайте {i:oil|олію} й розтопіть на водяній бані над слабкою парою, помішуючи до гладкої глазурі. Тримаючи ягоди за хвостики, занурюйте їх у шоколад, викладайте на тацю з пергаментом і за бажанням посипте {i:coconut_flakes|кокосовою стружкою}.",
+      "cuePl": "czekolada jest płynna, lśniąca i równomiernie oblepia owoce",
+      "cueUk": "шоколад рідкий, блискучий і рівномірно вкриває ягоди"
+    },
+    {
+      "id": "s3",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Tężenie czekolady",
+        "labelUk": "Застигання шоколаду"
+      },
+      "textPl": "Wstaw tacę z truskawkami do lodówki, aż polewa czekoladowa całkowicie stężeje.",
+      "textUk": "Поставте тацю з полуницею в холодильник, доки шоколадна глазур повністю не застигне.",
+      "cuePl": "czekolada jest twarda, chrupiąca i nie brudzi palców",
+      "cueUk": "шоколад твердий, хрусткий і не залишає слідів на пальцях"
+    }
+  ]
+}

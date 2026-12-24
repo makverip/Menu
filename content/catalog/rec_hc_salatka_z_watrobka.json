@@ -1,0 +1,177 @@
+{
+  "id": "rec_hc_salatka_z_watrobka",
+  "schema": 2,
+  "titlePl": "Sałatka z wątróbką drobiową",
+  "titleUk": "Теплий салат з курячою печінкою",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 61,
+  "emoji": "🥗",
+  "imageUrl": "asset:///recipes/rec_hc_salatka_z_watrobka.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_liver",
+      "namePl": "Wątróbka drobiowa",
+      "nameUk": "Куряча печінка",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salad_mix",
+      "namePl": "Mix sałat",
+      "nameUk": "Суміш салатного листя",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłko",
+      "nameUk": "Яблуко",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula czerwona",
+      "nameUk": "Червона цибуля",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "balsamic_vinegar",
+      "namePl": "Ocet balsamiczny",
+      "nameUk": "Бальзамічний оцет",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "chicken_liver"
+        },
+        {
+          "key": "apples"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "salad_mix"
+        }
+      ],
+      "textPl": "Oczyść {i:chicken_liver|wątróbkę} z błon, osusz i pokrój na kawałki. {i:apples|Jabłko} i {i:onion|cebulę} pokrój w cienkie plasterki, a {i:salad_mix|sałatę} ułóż na talerzach.",
+      "textUk": "Очистьте {i:chicken_liver|печінку} від плівок, обсушіть і наріжте шматками. {i:apples|Яблуко} та {i:onion|цибулю} наріжте тонкими скибками, а {i:salad_mix|салат} розкладіть на тарілки."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "oil",
+          "part": 0.5
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Wątróbka",
+        "labelUk": "Печінка"
+      },
+      "textPl": "Na {i:butter|maśle} z połową {i:oil|oleju} smaż wątróbkę, obracając, aż w środku przestanie być różowa. {i:salt|Sól} i {i:black_pepper|pieprz} dodaj dopiero pod koniec.",
+      "textUk": "На {i:butter|маслі} з половиною {i:oil|олії} смажте печінку, перевертаючи, доки всередині не зникне рожевий колір. {i:salt|Сіль} і {i:black_pepper|перець} додайте лише наприкінці.",
+      "cuePl": "po przekrojeniu nie jest różowa",
+      "cueUk": "на розрізі не рожева"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.5
+        },
+        {
+          "key": "balsamic_vinegar"
+        },
+        {
+          "key": "honey"
+        }
+      ],
+      "textPl": "Wymieszaj resztę {i:oil|oleju} z {i:balsamic_vinegar|octem} i {i:honey|miodem}. Na sałacie ułóż jabłko, cebulę i gorącą wątróbkę i polej sosem.",
+      "textUk": "Змішайте решту {i:oil|олії} з {i:balsamic_vinegar|оцтом} і {i:honey|медом}. На салат викладіть яблуко, цибулю та гарячу печінку й полийте заправкою."
+    }
+  ]
+}

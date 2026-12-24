@@ -1,0 +1,166 @@
+{
+  "id": "rec_pl_zupa_owocowa",
+  "schema": 2,
+  "titlePl": "Zupa owocowa",
+  "titleUk": "Фруктовий холодний суп",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "kids"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 12,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    6,
+    7,
+    8
+  ],
+  "popularity": 71,
+  "emoji": "🍓",
+  "imageUrl": "asset:///recipes/rec_pl_zupa_owocowa.webp",
+  "ingredients": [
+    {
+      "ingredientId": "frozen_strawberries",
+      "namePl": "Truskawki mrożone",
+      "nameUk": "Заморожена полуниця",
+      "quantity": 500,
+      "unitCode": "g",
+      "notePl": "lub owoce leśne",
+      "noteUk": "або лісові ягоди"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 60,
+      "unitCode": "g",
+      "notePl": "ok. 4 łyżki",
+      "noteUk": "близько 4 ложок"
+    },
+    {
+      "ingredientId": "potato_starch",
+      "namePl": "Mąka ziemniaczana",
+      "nameUk": "Картопляний крохмаль",
+      "quantity": 20,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ложки"
+    },
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron muszelki lub kokardki",
+      "nameUk": "Макарони черепашки або метелики",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cream_12",
+      "namePl": "Śmietanka 12%",
+      "nameUk": "Вершки 12%",
+      "quantity": 100,
+      "unitCode": "ml",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot",
+        "sieve"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "pasta"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 660,
+        "labelPl": "Makaron",
+        "labelUk": "Макарони"
+      },
+      "textPl": "Ugotuj {i:pasta|makaron} w osolonej wodzie według opakowania i odcedź.",
+      "textUk": "Зваріть {i:pasta|макарони} в підсоленій воді за інструкцією на упаковці й злийте воду."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot",
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "frozen_strawberries"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Owoce",
+        "labelUk": "Ягоди"
+      },
+      "textPl": "W drugim garnku zagotuj {q:1000 ml} wody, wrzuć zamrożone {i:frozen_strawberries|truskawki} i {i:sugar|cukier}. Gotuj, aż owoce zmiękną.",
+      "textUk": "В іншій каструлі доведіть до кипіння {q:1000 ml} води, покладіть заморожену {i:frozen_strawberries|полуницю} та {i:sugar|цукор}. Варіть, доки ягоди не стануть м'якими.",
+      "cuePl": "owoce są miękkie i puściły sok",
+      "cueUk": "ягоди м'які й пустили сік"
+    },
+    {
+      "id": "s3",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "uses": [],
+      "textPl": "Zmiksuj zupę blenderem ręcznym na gładko.",
+      "textUk": "Перебийте суп заглибним блендером до гладкості."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "heat": "medium",
+      "tools": [
+        "pot",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "potato_starch"
+        }
+      ],
+      "textPl": "Rozmieszaj {i:potato_starch|mąkę ziemniaczaną} w {q:150 ml} zimnej wody i wlej do zupy cienkim strumieniem, ciągle mieszając. Zagotuj, aż zupa zgęstnieje.",
+      "textUk": "Розмішайте {i:potato_starch|крохмаль} у {q:150 ml} холодної води й влийте в суп тонкою цівкою, постійно помішуючи. Доведіть до кипіння, доки суп не загусне.",
+      "cuePl": "zupa jest gęstsza i błyszcząca",
+      "cueUk": "суп загус і блищить"
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "cream_12"
+        }
+      ],
+      "textPl": "Nałóż makaron do talerzy, zalej zupą i dodaj odrobinę {i:cream_12|śmietanki}. Podawaj ciepłą albo schłodzoną.",
+      "textUk": "Покладіть макарони в тарілки, залийте супом і додайте трохи {i:cream_12|вершків}. Подавайте теплим або охолодженим."
+    }
+  ]
+}

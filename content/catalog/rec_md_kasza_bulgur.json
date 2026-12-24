@@ -1,0 +1,139 @@
+{
+  "id": "rec_md_kasza_bulgur",
+  "schema": 2,
+  "titlePl": "Kasza bulgur",
+  "titleUk": "Булгур",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "no_oven"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 61,
+  "emoji": "🌾",
+  "imageUrl": "asset:///recipes/rec_md_kasza_bulgur.webp",
+  "ingredients": [
+    {
+      "ingredientId": "bulgur",
+      "namePl": "Kasza bulgur",
+      "nameUk": "Булгур",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa lub olej",
+      "nameUk": "Оливкова олія або олія",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 5,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "saute",
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "medium",
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Bulgur",
+        "labelUk": "Булгур"
+      },
+      "cuePl": "ziarna pachną orzechowo i są lekko złote",
+      "cueUk": "зерна пахнуть горіхами й ледь золотисті",
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "bulgur",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Rozgrzej {i:oil|oliwę} w rondlu, wsyp {i:bulgur|kaszę} i podsmaż, mieszając. W tym czasie zagotuj wodę ({q:400 ml}) w czajniku.",
+      "textUk": "Розігрійте {i:oil|олію} в каструлі, всипте {i:bulgur|булгур} і підсмажте, помішуючи. Тим часом закип'ятіть воду ({q:400 ml}) в чайнику."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "after": [
+        "s1"
+      ],
+      "tools": [
+        "saucepan"
+      ],
+      "heat": "low",
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Bulgur",
+        "labelUk": "Булгур"
+      },
+      "cuePl": "kasza wchłonęła całą wodę",
+      "cueUk": "крупа ввібрала всю воду",
+      "uses": [
+        {
+          "key": "bulgur",
+          "part": 0.5
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Zalej {i:bulgur|kaszę} wrzątkiem, dodaj {i:salt|sól}, przykryj i gotuj na małym ogniu bez mieszania.",
+      "textUk": "Залийте {i:bulgur|булгур} окропом, додайте {i:salt|сіль}, накрийте кришкою й варіть на малому вогні, не помішуючи."
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "after": [
+        "s2"
+      ],
+      "tools": [
+        "saucepan"
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 300,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Настоювання"
+      },
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Zdejmij garnek z ognia i zostaw pod przykryciem. Spulchnij kaszę widelcem i posyp posiekaną {i:herbs|natką}.",
+      "textUk": "Зніміть каструлю з вогню й залиште під кришкою. Розпушіть крупу виделкою й посипте посіченою {i:herbs|петрушкою}."
+    }
+  ]
+}

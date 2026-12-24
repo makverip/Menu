@@ -1,0 +1,175 @@
+{
+  "id": "rec_mx_tortilla_soup",
+  "schema": 2,
+  "titlePl": "Rozgrzewająca meksykańska zupa pomidorowa z kurczakiem i paskami tortilli",
+  "titleUk": "Пряний мексиканський томатний суп із куркою та хрусткою тортильєю",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "mexican",
+  "tags": [],
+  "timeMinutes": 30,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_mx_tortilla_soup.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "canned_beans",
+      "namePl": "Fasola konserwowa",
+      "nameUk": "Квасоля консервована",
+      "quantity": 240,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "corn",
+      "namePl": "Kukurydza",
+      "nameUk": "Кукурудза",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tortilla",
+      "namePl": "Tortilla pszenna",
+      "nameUk": "Тортилья / Лаваш",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "avocado",
+      "namePl": "Awokado",
+      "nameUk": "Авокадо",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 20,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój tortille w cienkie paski.",
+      "textUk": "Наріжте тортильї тонкими смужками."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "tortilla"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "labelPl": "Chipsy",
+        "labelUk": "Чипси"
+      },
+      "textPl": "Opiecz paski {i:tortilla|tortilli} na {i:oil|oleju} na chrupiące chipsy i odłóż na talerz.",
+      "textUk": "Підсмажте смужки {i:tortilla|тортильї} на {i:oil|олії} до золотистого хрускоту й відкладіть на тарілку.",
+      "cuePl": "paski są złote i chrupiące",
+      "cueUk": "смужки золотисті й хрусткі"
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "W garnku podsmaż pokrojonego w kostkę {i:chicken_fillet|kurczaka} z {i:onion|cebulą}.",
+      "textUk": "У каструлі обсмажте кубики {i:chicken_fillet|курячого філе} з {i:onion|цибулею}.",
+      "cuePl": "kurczak jest biały i zarumieniony",
+      "cueUk": "курка біла й зарум'янена"
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "tomato_passata"
+        },
+        {
+          "key": "canned_beans"
+        },
+        {
+          "key": "corn"
+        }
+      ],
+      "timer": {
+        "minSec": 720,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Wlej {i:tomato_passata|passatę pomidorową} oraz {q:800 ml} gorącej wody, dodaj {i:canned_beans|fasolę} i {i:corn|kukurydzę} i gotuj.",
+      "textUk": "Влийте {i:tomato_passata|томатну пасату} та {q:800 ml} гарячої води, додайте {i:canned_beans|квасолю} й {i:corn|кукурудзу} та варіть."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "avocado"
+        }
+      ],
+      "textPl": "Podawaj zupę z kostką świeżego {i:avocado|awokado} i chrupiącymi paskami tortilli na wierzchu.",
+      "textUk": "Розлийте суп по тарілках і прикрасьте кубиками {i:avocado|авокадо} та хрусткими смужками тортильї."
+    }
+  ]
+}

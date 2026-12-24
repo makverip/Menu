@@ -1,0 +1,138 @@
+{
+  "id": "rec_pl_makaron_z_twarogiem",
+  "schema": 2,
+  "titlePl": "Makaron z twarogiem",
+  "titleUk": "Макарони з кисломолочним сиром",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "budget",
+    "kids",
+    "no_oven"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 87,
+  "emoji": "🍝",
+  "ingredients": [
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron (nitki lub świderki)",
+      "nameUk": "Макарони (вермішель або спіральки)",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "twarog",
+      "namePl": "Twaróg półtłusty",
+      "nameUk": "Кисломолочний сир напівжирний",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 40,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "około 3 łyżek",
+      "noteUk": "близько 3 ст. ложок"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана",
+      "quantity": 80,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 30,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "pasta"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Makaron",
+        "labelUk": "Макарони"
+      },
+      "textPl": "Ugotuj {i:pasta|makaron} al dente w {q:2000 ml} osolonej wody.",
+      "textUk": "Зваріть {i:pasta|макарони} до стану al dente у {q:2000 ml} підсоленої води.",
+      "cuePl": "makaron jest al dente",
+      "cueUk": "макарони al dente"
+    },
+    {
+      "id": "s2",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "twarog"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Rozgnieć widelcem {i:twarog|twaróg} z {i:sugar|cukrem} i {i:sour_cream|śmietaną} na kremową masę.",
+      "textUk": "Розімніть виделкою {i:twarog|сир} з {i:sugar|цукром} і {i:sour_cream|сметаною} до кремової консистенції."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Odcedź makaron i od razu wymieszaj go z {i:butter|masłem}, aż masło się rozpuści.",
+      "textUk": "Відцідіть макарони й одразу змішайте їх з {i:butter|маслом}, доки масло не розтане."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Rozłóż makaron na talerze i połóż na wierzchu twarogową masę. Podawaj od razu.",
+      "textUk": "Розкладіть макарони по тарілках і викладіть зверху сирну масу. Подавайте одразу."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_makaron_z_twarogiem.webp"
+}

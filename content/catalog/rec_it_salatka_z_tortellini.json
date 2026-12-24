@@ -1,0 +1,140 @@
+{
+  "id": "rec_it_salatka_z_tortellini",
+  "schema": 2,
+  "titlePl": "Sałatka z tortellini",
+  "titleUk": "Салат з тортеліні",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "italian",
+  "tags": [
+    "party",
+    "make_ahead"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 63,
+  "emoji": "🥗",
+  "imageUrl": "asset:///recipes/rec_it_salatka_z_tortellini.webp",
+  "ingredients": [
+    {
+      "ingredientId": "tortellini",
+      "namePl": "Tortellini",
+      "nameUk": "Тортеліні",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cherry_tomatoes",
+      "namePl": "Pomidorki koktajlowe",
+      "nameUk": "Помідори чері",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórek",
+      "nameUk": "Огірок",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "mozzarella_mini",
+      "namePl": "Kulki mozzarelli",
+      "nameUk": "Кульки моцарели",
+      "quantity": 125,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pesto",
+      "namePl": "Pesto",
+      "nameUk": "Песто",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa",
+      "nameUk": "Олія",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "arugula",
+      "namePl": "Rukola",
+      "nameUk": "Рукола",
+      "quantity": 40,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "tortellini"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Tortellini",
+        "labelUk": "Тортеліні"
+      },
+      "textPl": "Ugotuj {i:tortellini|tortellini} w osolonej wodzie według opakowania, odcedź i przelej zimną wodą.",
+      "textUk": "Зваріть {i:tortellini|тортеліні} в підсоленій воді за інструкцією на упаковці, відцідіть і промийте холодною водою."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cherry_tomatoes"
+        },
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "mozzarella_mini"
+        },
+        {
+          "key": "pesto"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "arugula"
+        }
+      ],
+      "textPl": "Pokrój {i:cherry_tomatoes|pomidorki} na połówki, a {i:cucumber|ogórka} w kostkę. Wymieszaj z tortellini, {i:mozzarella_mini|mozzarellą}, {i:pesto|pesto}, {i:oil|oliwą} i {i:salt|solą}, na końcu dodaj {i:arugula|rukolę}.",
+      "textUk": "Розріжте {i:cherry_tomatoes|чері} навпіл, а {i:cucumber|огірок} кубиками. Перемішайте з тортеліні, {i:mozzarella_mini|моцарелою}, {i:pesto|песто}, {i:oil|олією} та {i:salt|сіллю}, наприкінці додайте {i:arugula|руколу}."
+    }
+  ]
+}

@@ -1,0 +1,118 @@
+{
+  "id": "rec_md_salatka_z_arbuzem_i_feta",
+  "schema": 2,
+  "titlePl": "Sałatka z arbuzem i fetą",
+  "titleUk": "Салат з кавуном і фетою",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "no_cook",
+    "quick",
+    "few_ingredients"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 3,
+  "seasonMonths": [
+    7,
+    8
+  ],
+  "popularity": 60,
+  "emoji": "🍉",
+  "ingredients": [
+    {
+      "ingredientId": "watermelon",
+      "namePl": "Arbuz",
+      "nameUk": "Кавун",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "feta_cheese",
+      "namePl": "Ser feta",
+      "nameUk": "Сир фета",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "fresh_mint",
+      "namePl": "Świeża mięta",
+      "nameUk": "Свіжа м'ята",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lime",
+      "namePl": "Limonka",
+      "nameUk": "Лайм",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa z oliwek",
+      "nameUk": "Оливкова олія",
+      "quantity": 1,
+      "unitCode": "tbsp",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "watermelon"
+        },
+        {
+          "key": "feta_cheese"
+        }
+      ],
+      "textPl": "Odkrój skórkę z {i:watermelon|arbuza}, pokrój miąższ w kostkę około 2 cm i wyjmij pestki. {i:feta_cheese|Fetę} pokrój w kostkę podobnej wielkości.",
+      "textUk": "Зріжте шкірку з {i:watermelon|кавуна}, наріжте м'якоть кубиками близько 2 см і вийміть кісточки. {i:feta_cheese|Фету} наріжте кубиками такого ж розміру."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "fresh_mint"
+        },
+        {
+          "key": "lime"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Przełóż wszystko do miski, dodaj porwane listki {i:fresh_mint|mięty}, skrop sokiem z {i:lime|limonki} i {i:oil|oliwą}, oprósz {i:black_pepper|pieprzem} i delikatnie wymieszaj.",
+      "textUk": "Перекладіть усе в миску, додайте порвані листочки {i:fresh_mint|м'яти}, збризніть соком {i:lime|лайма} та {i:oil|олією}, приправте {i:black_pepper|перцем} і обережно перемішайте."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_md_salatka_z_arbuzem_i_feta.webp"
+}

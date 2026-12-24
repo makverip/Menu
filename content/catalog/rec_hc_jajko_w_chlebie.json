@@ -1,0 +1,131 @@
+{
+  "id": "rec_hc_jajko_w_chlebie",
+  "schema": 2,
+  "titlePl": "Jajko w chlebie",
+  "titleUk": "Яйце в хлібі",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "kids",
+    "no_oven"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 56,
+  "emoji": "🍳",
+  "imageUrl": "asset:///recipes/rec_hc_jajko_w_chlebie.webp",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb tostowy lub pszenny",
+      "nameUk": "Тостовий або пшеничний хліб",
+      "quantity": 2,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 5,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Wytnij szklanką lub nożem okrągły otwór w środku każdej kromki {i:bread|chleba}, zachowując wycięte krążki.",
+      "textUk": "Виріжте склянкою або ножем круглий отвір посередині кожної скибки {i:bread|хліба}, зберігши вирізані кружальця."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Smażenie",
+        "labelUk": "Смаження"
+      },
+      "textPl": "Roztop {i:butter|masło} na patelni, podsmaż kromki oraz wycięte krążki z jednej strony na złoto, odwróć je, wbij w każdy otwór {i:eggs|jajko} i smaż na małym ogniu do ścięcia białka.",
+      "textUk": "Розтопіть {i:butter|масло} на сковороді, підсмажте скибки й вирізані кружальця з одного боку до золотистості, переверніть їх, вбийте в кожен отвір {i:eggs|яйце} та смажте на малому вогні, поки білок схопиться.",
+      "cuePl": "chleb jest chrupiący, białko ścięte, a żółtko wciąż płynne",
+      "cueUk": "хліб хрусткий, білок схопився, а жовток залишається рідким"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Przełóż grzanki z jajkiem i chrupiące krążki na talerze, oprósz {i:salt|solą}, {i:black_pepper|pieprzem} oraz posiekanym {i:herbs|szczypiorkiem} i podawaj od razu.",
+      "textUk": "Перекладіть тости з яйцем і хрусткі кружальця на тарілки, посипте {i:salt|сіллю}, {i:black_pepper|перцем} і посіченою {i:herbs|зеленою цибулею} та подавайте одразу."
+    }
+  ]
+}

@@ -1,0 +1,182 @@
+{
+  "id": "rec_hc_piers_z_kurczaka_pieczona",
+  "schema": 2,
+  "titlePl": "Pierś z kurczaka pieczona",
+  "titleUk": "Куряче філе запечене в духовці",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "second_breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "few_ingredients",
+    "lunchbox",
+    "high_protein"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 90,
+  "emoji": "🍗",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "granulated_garlic",
+      "namePl": "Czosnek granulowany",
+      "nameUk": "Гранульований часник",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "dried_oregano",
+      "namePl": "Oregano suszone",
+      "nameUk": "Сушений орегано",
+      "quantity": 2,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        }
+      ],
+      "textPl": "Osusz {i:chicken_fillet|filety} ręcznikiem papierowym i rozbij najgrubsze miejsca tłuczkiem, żeby mięso miało równą grubość.",
+      "textUk": "Обсушіть {i:chicken_fillet|філе} паперовим рушником і відбийте найтовстіші місця, щоб м'ясо мало однакову товщину."
+    },
+    {
+      "id": "s2",
+      "action": "marinate",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1800,
+        "labelPl": "Marynata",
+        "labelUk": "Маринад"
+      },
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "paprika_sweet"
+        },
+        {
+          "key": "granulated_garlic"
+        },
+        {
+          "key": "dried_oregano"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj {i:oil|olej} z {i:paprika_sweet|papryką}, {i:granulated_garlic|czosnkiem granulowanym}, {i:dried_oregano|oregano}, {i:salt|solą} i {i:black_pepper|pieprzem} i natrzyj mięso ze wszystkich stron.",
+      "textUk": "Змішайте {i:oil|олію} з {i:paprika_sweet|паприкою}, {i:granulated_garlic|гранульованим часником}, {i:dried_oregano|орегано}, {i:salt|сіллю} та {i:black_pepper|перцем} і натріть м'ясо з усіх боків."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "after": [
+        "s2"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 1320,
+        "maxSec": 1500,
+        "labelPl": "Pieczenie",
+        "labelUk": "Запікання"
+      },
+      "cuePl": "mięso jest białe, a sok z nakłucia przejrzysty",
+      "cueUk": "м'ясо біле, а сік після проколу прозорий",
+      "uses": [],
+      "textPl": "Ułóż filety w naczyniu żaroodpornym i piecz w nagrzanym piekarniku.",
+      "textUk": "Викладіть філе у форму для запікання й запікайте в розігрітій духовці."
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "after": [
+        "s3"
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "uses": [],
+      "textPl": "Wyjmij filety z piekarnika i odstaw pod folią, żeby sok się rozprowadził. Potem pokrój w plastry w poprzek włókien.",
+      "textUk": "Дістаньте філе з духовки й залиште під фольгою, щоб сік розподілився. Потім наріжте скибочками впоперек волокон."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_hc_piers_z_kurczaka_pieczona.webp"
+}

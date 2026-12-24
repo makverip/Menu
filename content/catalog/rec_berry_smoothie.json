@@ -1,0 +1,86 @@
+{
+  "id": "rec_berry_smoothie",
+  "schema": 2,
+  "titlePl": "Koktajl bananowo-truskawkowy na jogurcie",
+  "titleUk": "Бананово-ягідний смузі на йогурті",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "no_cook",
+    "blender",
+    "few_ingredients",
+    "kids"
+  ],
+  "timeMinutes": 5,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_berry_smoothie.webp",
+  "ingredients": [
+    {
+      "ingredientId": "banana",
+      "namePl": "Banany",
+      "nameUk": "Банани",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "berries",
+      "namePl": "Borówki / Truskawki",
+      "nameUk": "Лохина або полуниця",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Йогурт",
+      "quantity": 250,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "assemble",
+      "tools": [
+        "blender"
+      ],
+      "uses": [
+        {
+          "key": "banana"
+        },
+        {
+          "key": "berries"
+        },
+        {
+          "key": "yogurt"
+        }
+      ],
+      "textPl": "Obierz {i:banana|banany} i włóż je z {i:berries|owocami jagodowymi} oraz {i:yogurt|jogurtem} do blendera.",
+      "textUk": "Очистіть {i:banana|банани} та покладіть їх разом із {i:berries|ягодами} й {i:yogurt|йогуртом} у блендер."
+    },
+    {
+      "id": "s2",
+      "action": "blend",
+      "tools": [
+        "blender"
+      ],
+      "timer": {
+        "minSec": 30,
+        "labelPl": "Miksowanie",
+        "labelUk": "Збивання"
+      },
+      "textPl": "Miksuj na gładki koktajl.",
+      "textUk": "Збийте до кремової текстури.",
+      "cuePl": "koktajl jest gładki i kremowy",
+      "cueUk": "смузі однорідний і кремовий"
+    }
+  ]
+}

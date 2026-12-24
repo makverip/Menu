@@ -1,0 +1,171 @@
+{
+  "id": "rec_chicken_mushroom_rice",
+  "schema": 2,
+  "titlePl": "Kurczak z pieczarkami w sosie śmietanowym",
+  "titleUk": "Курка з грибами у сметанному соусі",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "timeMinutes": 30,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 2,
+  "imageUrl": "asset:///recipes/rec_chicken_mushroom_rice.webp",
+  "isFavorite": true,
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Ryż",
+        "labelUk": "Рис"
+      },
+      "textPl": "Wsyp {i:rice|ryż} do osolonego wrzątku i ugotuj na sypko.",
+      "textUk": "Всипте {i:rice|рис} у киплячу підсолену воду й зваріть до розсипчастості.",
+      "cuePl": "ziarna są miękkie, ale sypkie",
+      "cueUk": "зерна м'які, але розсипчасті"
+    },
+    {
+      "id": "s2",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s1"
+      ],
+      "textPl": "Pokrój pierś z kurczaka i cebulę w kostkę.",
+      "textUk": "Наріжте куряче філе й цибулю кубиками."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i podsmaż na nim {i:chicken_fillet|kurczaka} z {i:onion|cebulą}.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й обсмажте на ній {i:chicken_fillet|курку} з {i:onion|цибулею}.",
+      "cuePl": "mięso jest białe i lekko zrumienione",
+      "cueUk": "м'ясо біле й злегка підрум'янене"
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "mushrooms"
+        }
+      ],
+      "textPl": "Dodaj {i:mushrooms|pieczarki} pokrojone w plasterki i smaż, aż odparuje woda.",
+      "textUk": "Додайте {i:mushrooms|печериці}, нарізані пластинками, і смажте до випаровування вологи."
+    },
+    {
+      "id": "s5",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wlej {i:sour_cream|śmietanę}, zmniejsz ogień i duś pod przykryciem.",
+      "textUk": "Влийте {i:sour_cream|сметану}, зменшіть вогонь і тушкуйте під кришкою.",
+      "cuePl": "sos jest gładki i lekko zgęstniał",
+      "cueUk": "соус однорідний і трохи загустів"
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "textPl": "Podawaj z ciepłym ryżem.",
+      "textUk": "Подавайте з теплим рисом."
+    }
+  ]
+}

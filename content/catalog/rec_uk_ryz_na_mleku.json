@@ -1,0 +1,182 @@
+{
+  "id": "rec_uk_ryz_na_mleku",
+  "schema": 2,
+  "titlePl": "Ryż na mleku",
+  "titleUk": "Рисова каша на молоці",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "budget",
+    "kids",
+    "multicooker"
+  ],
+  "timeMinutes": 45,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 3,
+  "popularity": 76,
+  "emoji": "🍚",
+  "imageUrl": "asset:///recipes/rec_uk_ryz_na_mleku.webp",
+  "ingredients": [
+    {
+      "ingredientId": "rice",
+      "namePl": "Ryż",
+      "nameUk": "Рис",
+      "quantity": 100,
+      "unitCode": "g",
+      "notePl": "okrągły lub biały",
+      "noteUk": "круглий або білий"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 500,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 18,
+      "unitCode": "g",
+      "notePl": "1,5 łyżki",
+      "noteUk": "1,5 ст. ложки",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon mielony",
+      "nameUk": "Мелена кориця",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "rice"
+        }
+      ],
+      "textPl": "Opłucz {i:rice|ryż} na sitku zimną wodą, aż woda będzie prawie przejrzysta.",
+      "textUk": "Промийте {i:rice|рис} в друшляку холодною водою, поки вода стане майже прозорою."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1"
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Ryż w wodzie",
+        "labelUk": "Рис у воді"
+      },
+      "cuePl": "ziarna napęczniały, a w garnku zostało niewiele wody",
+      "cueUk": "зерна набухли, а в каструлі лишилося мало води",
+      "uses": [],
+      "textPl": "Ugotuj ryż w garnku w {q:250 ml} wody, aż woda prawie całkiem się wchłonie.",
+      "textUk": "Зваріть рис у каструлі в {q:250 ml} води, поки вода майже повністю увбереться."
+    },
+    {
+      "id": "s3",
+      "action": "pour",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wlej {i:milk|mleko}, dodaj {i:sugar|cukier} i {i:salt|sól}, wymieszaj i zagotuj.",
+      "textUk": "Влийте {i:milk|молоко}, додайте {i:sugar|цукор} та {i:salt|сіль}, перемішайте й доведіть до кипіння."
+    },
+    {
+      "id": "s4",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s3"
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Ryż na mleku",
+        "labelUk": "Рисова каша"
+      },
+      "cuePl": "ryż jest miękki, a kasza gęsta i kremowa",
+      "cueUk": "рис м’який, а каша густа й кремова",
+      "uses": [],
+      "textPl": "Gotuj na małym ogniu, często mieszając, żeby ryż nie przywarł do dna.",
+      "textUk": "Варіть на малому вогні, часто помішуючи, щоб рис не пригорів."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "textPl": "Dodaj {i:butter|masło}, odstaw na chwilę pod przykryciem, a przed podaniem posyp {i:cinnamon|cynamonem}.",
+      "textUk": "Додайте {i:butter|масло}, залиште ненадовго під кришкою, а перед подачею посипте {i:cinnamon|корицею}."
+    }
+  ]
+}

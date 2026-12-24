@@ -1,0 +1,121 @@
+{
+  "id": "rec_pl_kanapka_ze_smalcem",
+  "schema": 2,
+  "titlePl": "Chleb ze smalcem i ogórkiem kiszonym",
+  "titleUk": "Хліб зі смальцем і солоним огірком",
+  "categoryId": "snack",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "no_cook",
+    "quick",
+    "few_ingredients",
+    "budget"
+  ],
+  "timeMinutes": 5,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 13,
+  "emoji": "🥪",
+  "imageUrl": "asset:///recipes/rec_pl_kanapka_ze_smalcem.webp",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb wiejski lub żytni",
+      "nameUk": "Сільський або житній хліб",
+      "quantity": 4,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "lard",
+      "namePl": "Smalec",
+      "nameUk": "Смалець",
+      "quantity": 80,
+      "unitCode": "g",
+      "notePl": "najlepiej ze skwarkami i cebulką",
+      "noteUk": "найкраще зі шкварками й цибулею"
+    },
+    {
+      "ingredientId": "pickles",
+      "namePl": "Ogórki kiszone",
+      "nameUk": "Квашені огірки",
+      "quantity": 120,
+      "unitCode": "g",
+      "notePl": "2–3 sztuki",
+      "noteUk": "2–3 штуки"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula czerwona lub biała",
+      "nameUk": "Червона або біла цибуля",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "pickles"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Pokrój {i:pickles|ogórki kiszone} wzdłuż w cienkie plastry lub ukośne plasterki, a {i:onion|cebulę} w cienkie piórka.",
+      "textUk": "Наріжте {i:pickles|квашені огірки} уздовж тонкими пластинками або навскоси кружальцями, а {i:onion|цибулю} — тонкими півкільцями."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        },
+        {
+          "key": "lard"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Posmaruj kromki {i:bread|chleba} grubą warstwą {i:lard|smalcu}, ułóż na wierzchu ogórki z cebulą i oprósz {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
+      "textUk": "Намастіть скибки {i:bread|хліба} щедрим шаром {i:lard|смальцю}, викладіть зверху огірки з цибулею та присипте {i:salt|сіллю} і {i:black_pepper|перцем}."
+    }
+  ]
+}

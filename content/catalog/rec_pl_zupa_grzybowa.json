@@ -1,0 +1,311 @@
+{
+  "id": "rec_pl_zupa_grzybowa",
+  "schema": 2,
+  "titlePl": "Zupa grzybowa z suszonych grzybów",
+  "titleUk": "Грибний суп із сушених грибів",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot",
+    "wigilia"
+  ],
+  "timeMinutes": 80,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 78,
+  "emoji": "🍄",
+  "imageUrl": "asset:///recipes/rec_pl_zupa_grzybowa.webp",
+  "ingredients": [
+    {
+      "ingredientId": "dried_forest_mushrooms",
+      "namePl": "Grzyby suszone leśne",
+      "nameUk": "Сушені лісові гриби",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "parsley_root",
+      "namePl": "Korzeń pietruszki",
+      "nameUk": "Корінь петрушки",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "celeriac",
+      "namePl": "Seler korzeniowy",
+      "nameUk": "Селера (корінь)",
+      "quantity": 0.25,
+      "unitCode": "pcs",
+      "notePl": "ok. 150 g",
+      "noteUk": "близько 150 г"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець (горошком)",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "3 ziarna",
+      "noteUk": "3 горошини"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron łazanki",
+      "nameUk": "Макарони лазанки (квадратики)",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Зелена петрушка",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "dried_forest_mushrooms"
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 2400,
+        "labelPl": "Grzyby",
+        "labelUk": "Гриби"
+      },
+      "textPl": "Przełóż namoczone {i:dried_forest_mushrooms|grzyby} do garnka razem z wodą, w której się moczyły, dolej {q:1500 ml} wody i gotuj na małym ogniu pod przykryciem.",
+      "textUk": "Перекладіть замочені {i:dried_forest_mushrooms|гриби} в каструлю разом із водою, у якій вони мокли, долийте {q:1500 ml} води й варіть на малому вогні під кришкою.",
+      "cuePl": "grzyby są miękkie",
+      "cueUk": "гриби м'які"
+    },
+    {
+      "id": "s2",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "parsley_root"
+        },
+        {
+          "key": "celeriac"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Obierz {i:carrot|marchew}, {i:parsley_root|pietruszkę} i {i:celeriac|seler}, pokrój je w drobną kostkę. Tak samo pokrój {i:onion|cebulę}.",
+      "textUk": "Очистіть {i:carrot|моркву}, {i:parsley_root|корінь петрушки} та {i:celeriac|селеру} й наріжте дрібними кубиками. Так само наріжте {i:onion|цибулю}."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Na patelni roztop {i:butter|masło} i zeszklij na nim cebulę.",
+      "textUk": "На сковороді розтопіть {i:butter|вершкове масло} й пасеруйте на ньому цибулю до прозорості.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s4",
+      "action": "drain",
+      "tools": [
+        "sieve",
+        "pot",
+        "cutting_board",
+        "pot"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [],
+      "textPl": "Wyjmij grzyby łyżką cedzakową i pokrój w paski. Wywar przecedź przez gęste sito do czystego garnka, żeby pozbyć się piasku.",
+      "textUk": "Вийміть гриби шумівкою й наріжте смужками. Відвар процідіть крізь густе сито в чисту каструлю, щоб позбутися піску."
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "after": [
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "textPl": "Dodaj do wywaru warzywa, cebulę, grzyby, {i:bay_leaf|liść laurowy}, {i:allspice|ziele angielskie} i {i:salt|sól}. Gotuj, aż warzywa zmiękną.",
+      "textUk": "Додайте до відвару овочі, цибулю, гриби, {i:bay_leaf|лавровий лист}, {i:allspice|духмяний перець} і {i:salt|сіль}. Варіть, доки овочі не стануть м'якими.",
+      "cuePl": "marchew jest miękka",
+      "cueUk": "морква м'яка"
+    },
+    {
+      "id": "s6",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot",
+        "sieve",
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "pasta"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Łazanki",
+        "labelUk": "Лазанки"
+      },
+      "textPl": "W osobnym garnku ugotuj {i:pasta|łazanki} w osolonej wodzie według opakowania i odcedź.",
+      "textUk": "В окремій каструлі зваріть {i:pasta|лазанки} в підсоленій воді за інструкцією на упаковці й злийте воду."
+    },
+    {
+      "id": "s7",
+      "action": "mix",
+      "heat": "low",
+      "tools": [
+        "pot",
+        "bowl"
+      ],
+      "after": [
+        "s5"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj {i:sour_cream|śmietanę} z kilkoma łyżkami gorącej zupy, wlej do garnka i podgrzej, nie doprowadzając do wrzenia. Dopraw {i:black_pepper|pieprzem}.",
+      "textUk": "Змішайте {i:sour_cream|сметану} з кількома ложками гарячого супу, влийте в каструлю й прогрійте, не доводячи до кипіння. Приправте {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Nałóż łazanki do talerzy, zalej zupą i posyp posiekaną {i:herbs|natką pietruszki}.",
+      "textUk": "Покладіть лазанки в тарілки, залийте супом і посипте посіченою {i:herbs|зеленню петрушки}."
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Opłucz suszone grzyby i namocz je w 500 ml zimnej wody na co najmniej 2 godziny, najlepiej na noc.",
+      "textUk": "Промийте сушені гриби й замочіть їх у 500 мл холодної води щонайменше на 2 години, а краще на ніч.",
+      "minutesBefore": 120
+    }
+  ]
+}

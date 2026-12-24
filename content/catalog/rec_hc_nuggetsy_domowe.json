@@ -1,0 +1,189 @@
+{
+  "id": "rec_hc_nuggetsy_domowe",
+  "schema": 2,
+  "titlePl": "Nuggetsy z kurczaka domowe",
+  "titleUk": "Курячі нагетси домашні",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner",
+    "second_breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "kids",
+    "lunchbox",
+    "freezer_friendly",
+    "american",
+    "no_oven"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 30,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 91,
+  "emoji": "🍗",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 50,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "breadcrumbs",
+      "namePl": "Bułka tarta",
+      "nameUk": "Панірувальні сухарі",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "granulated_garlic",
+      "namePl": "Czosnek granulowany",
+      "nameUk": "Гранульований часник",
+      "quantity": 3,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 120,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "season",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "paprika_sweet"
+        },
+        {
+          "key": "granulated_garlic"
+        }
+      ],
+      "textPl": "Osusz {i:chicken_fillet|filet} i pokrój w kawałki o długości około 4 cm. Oprósz {i:salt|solą}, {i:black_pepper|pieprzem}, {i:paprika_sweet|papryką} i {i:granulated_garlic|czosnkiem granulowanym}.",
+      "textUk": "Обсушіть {i:chicken_fillet|філе} й наріжте шматочками завдовжки близько 4 см. Приправте {i:salt|сіллю}, {i:black_pepper|перцем}, {i:paprika_sweet|паприкою} та {i:granulated_garlic|гранульованим часником}."
+    },
+    {
+      "id": "s2",
+      "action": "prep",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "textPl": "Przygotuj trzy talerze: na pierwszy wsyp {i:flour|mąkę}, na drugi wbij i roztrzep {i:eggs|jajka}, na trzeci wsyp {i:breadcrumbs|bułkę tartą}.",
+      "textUk": "Підготуйте три тарілки: на першу висипте {i:flour|борошно}, на другу вбийте й збийте {i:eggs|яйця}, на третю висипте {i:breadcrumbs|панірувальні сухарі}."
+    },
+    {
+      "id": "s3",
+      "action": "coat",
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Każdy kawałek obtocz kolejno w mące, jajku i bułce tartej, dociskając panierkę.",
+      "textUk": "Кожен шматочок обваляйте по черзі в борошні, яйці та сухарях, притискаючи паніровку."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "cuePl": "panierka jest złota i chrupiąca, a w środku mięso jest białe",
+      "cueUk": "паніровка золотиста й хрустка, а всередині м'ясо біле",
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Rozgrzej {i:oil|olej} na dużej patelni i smaż nuggetsy partiami na średnim ogniu, obracając.",
+      "textUk": "Розігрійте {i:oil|олію} на великій сковороді й смажте нагетси порціями на середньому вогні, перевертаючи."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Odsącz nuggetsy na ręczniku papierowym i podawaj ciepłe z ketchupem lub sosem czosnkowym. Ostudzone można zamrozić.",
+      "textUk": "Викладіть нагетси на паперовий рушник і подавайте теплими з кетчупом чи часниковим соусом. Охолоджені можна заморозити."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_hc_nuggetsy_domowe.webp"
+}

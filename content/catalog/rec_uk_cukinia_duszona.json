@@ -1,0 +1,186 @@
+{
+  "id": "rec_uk_cukinia_duszona",
+  "schema": 2,
+  "titlePl": "Cukinia duszona",
+  "titleUk": "Тушковані кабачки",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "quick",
+    "budget"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    7,
+    8,
+    9
+  ],
+  "popularity": 77,
+  "emoji": "🥒",
+  "imageUrl": "asset:///recipes/rec_uk_cukinia_duszona.webp",
+  "ingredients": [
+    {
+      "ingredientId": "zucchini",
+      "namePl": "Cukinia",
+      "nameUk": "Кабачки",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "zucchini"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Pokrój {i:zucchini|cukinię} w półplasterki, {i:onion|cebulę} w drobną kostkę, a {i:carrot|marchew} zetrzyj na grubych oczkach. Posiekaj {i:garlic|czosnek}.",
+      "textUk": "Наріжте {i:zucchini|кабачки} півкружальцями, {i:onion|цибулю} дрібними кубиками, а {i:carrot|моркву} натріть на крупній тертці. Посічіть {i:garlic|часник}."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Cebula i marchew",
+        "labelUk": "Цибуля й морква"
+      },
+      "cuePl": "cebula jest szklista, a marchew zmiękła",
+      "cueUk": "цибуля прозора, а морква м'яка",
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i podsmaż cebulę z marchewką.",
+      "textUk": "Розігрійте {i:oil|олію} на сковороді й пасеруйте цибулю з морквою."
+    },
+    {
+      "id": "s3",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Cukinia",
+        "labelUk": "Кабачки"
+      },
+      "cuePl": "cukinia jest miękka, ale zachowuje kształt",
+      "cueUk": "кабачки м'які, але тримають форму",
+      "textPl": "Dodaj cukinię, {i:salt|sól} i {i:black_pepper|pieprz}, przykryj i duś na małym ogniu. Pod koniec wmieszaj {i:sour_cream|śmietanę} i czosnek.",
+      "textUk": "Додайте кабачки, {i:salt|сіль} і {i:black_pepper|перець}, накрийте кришкою й тушкуйте на малому вогні. Наприкінці вмішайте {i:sour_cream|сметану} й часник."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Posyp posiekanym {i:herbs|koperkiem} i podawaj na ciepło jako dodatek do obiadu.",
+      "textUk": "Посипте посіченим {i:herbs|кропом} і подавайте теплими як гарнір до обіду."
+    }
+  ]
+}

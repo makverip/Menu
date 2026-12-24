@@ -1,0 +1,180 @@
+{
+  "id": "rec_uk_vinaigrette",
+  "schema": 2,
+  "titlePl": "Klasyczny winegret z burakami, fasolą i kiszonym ogórkiem",
+  "titleUk": "Класичний вінегрет із квасолею та квашеним огірком",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "make_ahead",
+    "budget",
+    "rizdvo"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_uk_vinaigrette.webp",
+  "ingredients": [
+    {
+      "ingredientId": "beetroot",
+      "namePl": "Buraki",
+      "nameUk": "Буряк",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "potatoes",
+      "namePl": "Ziemniaki",
+      "nameUk": "Картопля",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "pickles",
+      "namePl": "Ogórki kiszone",
+      "nameUk": "Квашені огірки",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "canned_beans",
+      "namePl": "Fasola konserwowa",
+      "nameUk": "Квасоля консервована",
+      "quantity": 240,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 35,
+      "unitCode": "ml"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Obierz i umyj buraki, ziemniaki i marchew, pokrój w równą kostkę 1 cm.",
+      "textUk": "Очистіть і помийте буряк, картоплю й моркву, наріжте рівними кубиками по 1 см."
+    },
+    {
+      "id": "s2",
+      "action": "steam",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "beetroot"
+        },
+        {
+          "key": "potatoes"
+        },
+        {
+          "key": "carrot"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Ugotuj pokrojone {i:beetroot|buraki}, {i:potatoes|ziemniaki} i {i:carrot|marchew} na parze lub w małej ilości wody.",
+      "textUk": "Зваріть нарізані {i:beetroot|буряк}, {i:potatoes|картоплю} та {i:carrot|моркву} на парі або в невеликій кількості води.",
+      "cuePl": "kostki są miękkie, ale się nie rozpadają",
+      "cueUk": "кубики м'які, але не розварилися"
+    },
+    {
+      "id": "s3",
+      "action": "dice",
+      "tools": [
+        "cutting_board",
+        "sieve"
+      ],
+      "after": [
+        "s2"
+      ],
+      "textPl": "Pokrój ogórki kiszone i cebulę w drobną kostkę, opłucz i odsącz fasolę z puszki.",
+      "textUk": "Дрібно наріжте квашені огірки й цибулю, промийте та відцідіть консервовану квасолю."
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "textPl": "Ostudź ugotowane warzywa.",
+      "textUk": "Охолодіть зварені овочі.",
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1500,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "cuePl": "warzywa są zimne",
+      "cueUk": "овочі холодні"
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Wymieszaj kostki buraków w osobnej misce z połową {i:oil|oleju}, żeby nie zabarwiły reszty warzyw.",
+      "textUk": "Спочатку змішайте кубики буряка з половиною {i:oil|олії} в окремій мисці, щоб інші овочі зберегли свій колір."
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "pickles"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "canned_beans"
+        },
+        {
+          "key": "oil",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Połącz wszystkie warzywa w salaterce z {i:pickles|ogórkami kiszonymi}, {i:onion|cebulą} i {i:canned_beans|fasolą}, dodaj resztę {i:oil|oleju}, dopraw solą i pieprzem i delikatnie wymieszaj.",
+      "textUk": "Об'єднайте всі овочі в салатнику з {i:pickles|квашеними огірками}, {i:onion|цибулею} та {i:canned_beans|квасолею}, заправте рештою {i:oil|олії}, посоліть, поперчіть і лагідно перемішайте."
+    }
+  ]
+}

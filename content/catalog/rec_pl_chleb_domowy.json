@@ -1,0 +1,226 @@
+{
+  "id": "rec_pl_chleb_domowy",
+  "schema": 2,
+  "titlePl": "Chleb domowy",
+  "titleUk": "Домашній хліб",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "make_ahead",
+    "budget"
+  ],
+  "timeMinutes": 195,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 10,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "popularity": 80,
+  "emoji": "🍞",
+  "imageUrl": "asset:///recipes/rec_pl_chleb_domowy.webp",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna chlebowa",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dry_yeast",
+      "namePl": "Drożdże suszone",
+      "nameUk": "Сухі дріжджі",
+      "quantity": 7,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "dry_yeast"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "textPl": "Wymieszaj w dużej misce {i:flour|mąkę}, {i:dry_yeast|drożdże suszone}, {i:salt|sól} i {i:sugar|cukier}.",
+      "textUk": "Змішайте у великій мисці {i:flour|борошно}, {i:dry_yeast|сухі дріжджі}, {i:salt|сіль} і {i:sugar|цукор}."
+    },
+    {
+      "id": "s2",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 720,
+        "labelPl": "Wyrabianie ciasta",
+        "labelUk": "Замішування тіста"
+      },
+      "textPl": "Wlej {q:330 ml} letniej wody i {i:oil|olej}, po czym zagniataj ciasto, aż będzie gładkie i elastyczne.",
+      "textUk": "Влийте {q:330 ml} теплої води та {i:oil|олію}, потім місіть тісто, доки воно не стане гладким і еластичним.",
+      "cuePl": "ciasto jest gładkie i elastyczne",
+      "cueUk": "тісто гладке й еластичне"
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 2700,
+        "maxSec": 3600,
+        "labelPl": "Wyrastanie ciasta",
+        "labelUk": "Підйом тіста"
+      },
+      "textPl": "Przykryj miskę ściereczką i zostaw ciasto w cieple, aby urosło.",
+      "textUk": "Накрийте миску рушником і залиште тісто в теплі, щоб воно піднялося.",
+      "cuePl": "ciasto podwoiło objętość",
+      "cueUk": "тісто збільшилося вдвічі"
+    },
+    {
+      "id": "s4",
+      "action": "shape",
+      "tools": [
+        "cake_tin"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [],
+      "textPl": "Wyjmij ciasto na lekko oprószony mąką blat, krótko zagnieć i uformuj podłużny bochenek. Włóż go do keksówki wyłożonej papierem do pieczenia.",
+      "textUk": "Викладіть тісто на злегка присипану борошном стільницю, коротко вимісіть і сформуйте видовжений буханець. Покладіть його у форму для кексу, вистелену папером для випікання."
+    },
+    {
+      "id": "s5",
+      "action": "rest",
+      "tools": [
+        "cake_tin"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 2100,
+        "labelPl": "Drugie wyrastanie",
+        "labelUk": "Другий підйом"
+      },
+      "textPl": "Przykryj formę ściereczką i zostaw chleb do ponownego wyrośnięcia. W tym czasie nagrzej piekarnik.",
+      "textUk": "Накрийте форму рушником і залиште хліб підійти вдруге. Тим часом розігрійте духовку.",
+      "cuePl": "ciasto sięga krawędzi formy",
+      "cueUk": "тісто сягає країв форми"
+    },
+    {
+      "id": "s6",
+      "action": "bake",
+      "oven": {
+        "celsius": 220,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 840,
+        "maxSec": 960,
+        "labelPl": "Chleb, wysoka temperatura",
+        "labelUk": "Хліб, висока температура"
+      },
+      "textPl": "Wstaw chleb do nagrzanego piekarnika i piecz w wysokiej temperaturze.",
+      "textUk": "Поставте хліб у розігріту духовку та випікайте за високої температури."
+    },
+    {
+      "id": "s7",
+      "action": "bake",
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": false
+      },
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "after": [
+        "s6"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1380,
+        "maxSec": 1800,
+        "labelPl": "Chleb, dopiekanie",
+        "labelUk": "Хліб, допікання"
+      },
+      "textPl": "Zmniejsz temperaturę i piecz chleb dalej.",
+      "textUk": "Зменште температуру й випікайте хліб далі.",
+      "cuePl": "skórka jest rumiana, a chleb brzmi głucho po postukaniu w spód",
+      "cueUk": "скоринка рум'яна, а хліб лунко звучить, якщо постукати по низу"
+    },
+    {
+      "id": "s8",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 2400,
+        "maxSec": 3600,
+        "labelPl": "Stygnięcie chleba",
+        "labelUk": "Охолодження хліба"
+      },
+      "textPl": "Wyjmij chleb z formy i wystudź na kratce przed krojeniem.",
+      "textUk": "Вийміть хліб із форми та охолодіть на решітці перед нарізанням."
+    }
+  ]
+}

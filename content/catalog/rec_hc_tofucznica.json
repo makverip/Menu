@@ -1,0 +1,150 @@
+{
+  "id": "rec_hc_tofucznica",
+  "schema": 2,
+  "titlePl": "Tofucznica",
+  "titleUk": "Скрембл з тофу",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "no_oven"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 35,
+  "emoji": "🍳",
+  "imageUrl": "asset:///recipes/rec_hc_tofucznica.webp",
+  "ingredients": [
+    {
+      "ingredientId": "tofu",
+      "namePl": "Tofu naturalne",
+      "nameUk": "Тофу",
+      "quantity": 360,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "turmeric",
+      "namePl": "Kurkuma",
+      "nameUk": "Куркума",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy",
+      "nameUk": "Соєвий соус",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "spring_onion",
+      "namePl": "Dymka lub szczypiorek",
+      "nameUk": "Зелена цибуля",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Pokrój {i:onion|cebulę} w kostkę i zeszklij na {i:oil|oleju}.",
+      "textUk": "Наріжте {i:onion|цибулю} кубиками й спасеруйте на {i:oil|олії}."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "tofu"
+        },
+        {
+          "key": "turmeric"
+        },
+        {
+          "key": "soy_sauce"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "spring_onion"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 420,
+        "labelPl": "Tofu",
+        "labelUk": "Тофу"
+      },
+      "textPl": "Odciśnij {i:tofu|tofu}, rozkrusz palcami na patelnię, dodaj {i:turmeric|kurkumę} i smaż, aż woda odparuje. Dopraw {i:soy_sauce|sosem sojowym}, {i:salt|solą} i {i:black_pepper|pieprzem} i posyp {i:spring_onion|dymką}.",
+      "textUk": "Відтисніть {i:tofu|тофу}, розкришіть пальцями на сковороду, додайте {i:turmeric|куркуму} й смажте, доки не випарується вода. Приправте {i:soy_sauce|соєвим соусом}, {i:salt|сіллю} та {i:black_pepper|перцем} і посипте {i:spring_onion|зеленою цибулею}.",
+      "cuePl": "okruchy są lekko zrumienione i nie ma wody",
+      "cueUk": "крихти трохи підрум'янені, без води"
+    }
+  ]
+}

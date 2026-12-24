@@ -1,0 +1,130 @@
+{
+  "id": "rec_hc_bagietka_czosnkowa",
+  "schema": 2,
+  "titlePl": "Bagietka czosnkowa",
+  "titleUk": "Часниковий багет",
+  "categoryId": "snack",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "quick",
+    "party",
+    "grill_season",
+    "few_ingredients"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 5,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 63,
+  "emoji": "🥖",
+  "imageUrl": "asset:///recipes/rec_hc_bagietka_czosnkowa.webp",
+  "ingredients": [
+    {
+      "ingredientId": "baguette",
+      "namePl": "Bagietka",
+      "nameUk": "Багет",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło miękkie",
+      "nameUk": "М’яке вершкове масло",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Drobno posiekaj {i:herbs|natkę pietruszki}, przeciśnij {i:garlic|czosnek} przez praskę i rozetrzyj w miseczce z miękkim {i:butter|masłem} oraz {i:salt|solą}.",
+      "textUk": "Дрібно посічіть {i:herbs|петрушку}, видавіть {i:garlic|часник} через прес і розітріть у мисочці з м’яким {i:butter|маслом} та {i:salt|сіллю}."
+    },
+    {
+      "id": "s2",
+      "action": "spread",
+      "tools": [
+        "cutting_board",
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "baguette"
+        }
+      ],
+      "textPl": "Ponacinaj {i:baguette|bagietkę} ukośnie co dwa centymetry, nie przecinając spodu, posmaruj nacięcia masłem czosnkowym i ułóż pieczywo na blasze.",
+      "textUk": "Зробіть на {i:baguette|багеті} косі надрізи через кожні два сантиметри, не прорізаючи низ до кінця, змастіть їх часниковим маслом і викладіть на деко."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Pieczenie",
+        "labelUk": "Запікання"
+      },
+      "textPl": "Wstaw blachę do nagrzanego piekarnika i piecz, aż skórka będzie chrupiąca, a masło w środku całkowicie się roztopi.",
+      "textUk": "Поставте деко в розігріту духовку й запікайте, поки скоринка стане хрусткою, а масло всередині повністю розтане.",
+      "cuePl": "skórka jest złocista i chrupiąca",
+      "cueUk": "скоринка золотиста й хрустка"
+    }
+  ]
+}

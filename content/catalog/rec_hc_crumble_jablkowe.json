@@ -1,0 +1,176 @@
+{
+  "id": "rec_hc_crumble_jablkowe",
+  "schema": 2,
+  "titlePl": "Crumble z jabłkami",
+  "titleUk": "Крамбл з яблуками",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "few_ingredients",
+    "budget"
+  ],
+  "timeMinutes": 75,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 6,
+  "yieldMode": "pan",
+  "yieldCount": 1,
+  "seasonMonths": [
+    9,
+    10,
+    11
+  ],
+  "popularity": 59,
+  "emoji": "🥧",
+  "imageUrl": "asset:///recipes/rec_hc_crumble_jablkowe.webp",
+  "ingredients": [
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłka kwaskowe",
+      "nameUk": "Кислуваті яблука",
+      "quantity": 6,
+      "unitCode": "pcs",
+      "section": "filling",
+      "notePl": "około 1 kg",
+      "noteUk": "близько 1 кг"
+    },
+    {
+      "ingredientId": "sugar",
+      "key": "sugar_apples",
+      "namePl": "Cukier do jabłek",
+      "nameUk": "Цукор для яблук",
+      "quantity": 30,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ложки"
+    },
+    {
+      "ingredientId": "cinnamon",
+      "namePl": "Cynamon",
+      "nameUk": "Кориця",
+      "quantity": 3,
+      "unitCode": "g",
+      "section": "filling",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 чайна ложка"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Пшеничне борошно",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "sugar",
+      "key": "sugar_crumble",
+      "namePl": "Cukier do kruszonki",
+      "nameUk": "Цукор для крихти",
+      "quantity": 80,
+      "unitCode": "g",
+      "section": "topping"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło zimne",
+      "nameUk": "Холодне вершкове масло",
+      "quantity": 100,
+      "unitCode": "g",
+      "section": "topping"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "baking_dish"
+      ],
+      "uses": [
+        {
+          "key": "apples"
+        },
+        {
+          "key": "sugar_apples"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "textPl": "Nagrzej piekarnik do 180°C. Obierz {i:apples|jabłka}, usuń gniazda nasienne, pokrój w cząstki i wymieszaj w naczyniu żaroodpornym z {i:sugar_apples|cukrem} i {i:cinnamon|cynamonem}.",
+      "textUk": "Розігрійте духовку до 180°C. Очистьте {i:apples|яблука}, виріжте серцевину, наріжте часточками й перемішайте в жаростійкій формі з {i:sugar_apples|цукром} і {i:cinnamon|корицею}."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "sugar_crumble"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Pokrój zimne {i:butter|masło} w kostkę i rozcieraj palcami z {i:flour|mąką} i {i:sugar_crumble|cukrem}, aż powstanie kruszonka. Rozsyp ją równo na jabłkach.",
+      "textUk": "Наріжте холодне {i:butter|масло} кубиками й розтирайте пальцями з {i:flour|борошном} і {i:sugar_crumble|цукром}, поки не вийде крихта. Рівномірно розсипте її на яблука.",
+      "cuePl": "masa wygląda jak wilgotny piasek z grudkami",
+      "cueUk": "маса схожа на вологий пісок із грудочками"
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "uses": [],
+      "timer": {
+        "minSec": 2100,
+        "maxSec": 2700,
+        "labelPl": "Crumble",
+        "labelUk": "Крамбл"
+      },
+      "textPl": "Piecz crumble na środkowej półce, aż kruszonka się zrumieni, a sok z jabłek zacznie bulgotać na brzegach.",
+      "textUk": "Випікайте крамбл на середньому рівні, поки крихта не зарум'яниться, а яблучний сік не почне булькати по краях.",
+      "cuePl": "kruszonka jest złota, jabłka miękkie",
+      "cueUk": "крихта золотиста, яблука м'які"
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "after": [
+        "s3"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Studzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wyjmij naczynie z piekarnika i odstaw, żeby sok z jabłek trochę zgęstniał. Podawaj na ciepło.",
+      "textUk": "Вийміть форму з духовки й залиште, щоб яблучний сік трохи загус. Подавайте теплим.",
+      "cuePl": "crumble jest ciepłe, ale nie parzy",
+      "cueUk": "крамбл теплий, але не пече"
+    }
+  ]
+}

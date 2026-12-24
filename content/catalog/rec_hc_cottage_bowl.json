@@ -1,0 +1,126 @@
+{
+  "id": "rec_hc_cottage_bowl",
+  "schema": 2,
+  "titlePl": "Miska śniadaniowa z serkiem wiejskim, rzodkiewką i ogórkiem",
+  "titleUk": "Білковий сніданок із зернистим сиром, редискою та огірком",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "second_breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "no_cook"
+  ],
+  "timeMinutes": 7,
+  "activeMinutes": 7,
+  "difficulty": 1,
+  "baseServings": 1,
+  "imageUrl": "asset:///recipes/rec_hc_cottage_bowl.webp",
+  "ingredients": [
+    {
+      "ingredientId": "cottage_cheese",
+      "namePl": "Serek wiejski",
+      "nameUk": "Зернистий сир",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "radish",
+      "namePl": "Rzodkiewka",
+      "nameUk": "Редиска",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórki",
+      "nameUk": "Огірки",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Zielenina",
+      "nameUk": "Зелень",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb / Tosty",
+      "nameUk": "Хліб / Тости",
+      "quantity": 2,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Перець чорний",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "assemble",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cottage_cheese"
+        }
+      ],
+      "textPl": "Przełóż {i:cottage_cheese|serek wiejski} do miseczki.",
+      "textUk": "Викладіть {i:cottage_cheese|зернистий сир} у піалу."
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Pokrój rzodkiewki w cienkie plasterki, ogórka w kostkę, a szczypiorek lub koperek posiekaj.",
+      "textUk": "Наріжте редиску тонкими кружальцями, огірок кубиками, а зелень дрібно посічіть."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "radish"
+        },
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj {i:radish|rzodkiewki}, {i:cucumber|ogórka} i {i:herbs|zieleninę} z serkiem i oprósz świeżo mielonym {i:black_pepper|pieprzem}.",
+      "textUk": "З'єднайте {i:radish|редиску}, {i:cucumber|огірок} і {i:herbs|зелень} із сиром та приправте {i:black_pepper|чорним перцем}."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "bread"
+        }
+      ],
+      "textPl": "Podawaj z chrupiącym {i:bread|pieczywem}.",
+      "textUk": "Подавайте з підсушеним {i:bread|хлібом}."
+    }
+  ]
+}

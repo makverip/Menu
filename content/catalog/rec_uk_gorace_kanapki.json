@@ -1,0 +1,147 @@
+{
+  "schema": 2,
+  "id": "rec_uk_gorace_kanapki",
+  "titlePl": "Gorące kanapki z szynką i serem",
+  "titleUk": "Гарячі бутерброди з ковбасою і сиром",
+  "categoryId": "breakfast",
+  "courseId": "sandwich",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "oven",
+    "quick",
+    "kids",
+    "budget",
+    "leftovers"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 79,
+  "emoji": "🥪",
+  "ingredients": [
+    {
+      "ingredientId": "bread",
+      "namePl": "Bułka lub chleb",
+      "nameUk": "Батон або хліб",
+      "quantity": 8,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "pork_ham_cooked",
+      "namePl": "Szynka lub kiełbasa gotowana",
+      "nameUk": "Варена ковбаса або шинка",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "hard_cheese",
+      "namePl": "Ser żółty",
+      "nameUk": "Твердий сир",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ст. ложки"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidor",
+      "nameUk": "Помідор",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Koperek",
+      "nameUk": "Кріп",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "hard_cheese",
+          "part": 0.5
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Zetrzyj {i:hard_cheese|ser} na tarce, wymieszaj z {i:mayo|majonezem} i posiekanym {i:herbs|koperkiem}.",
+      "textUk": "Натріть {i:hard_cheese|сир} на тертці, змішайте з {i:mayo|майонезом} і посіченим {i:herbs|кропом}."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        },
+        {
+          "key": "pork_ham_cooked"
+        },
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "hard_cheese",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Ułóż kromki {i:bread|chleba} na blasze, na każdą połóż {i:pork_ham_cooked|szynkę} i plasterek {i:tomatoes|pomidora}, a na wierzch masę serową.",
+      "textUk": "Викладіть скибки {i:bread|хліба} на деко, на кожну покладіть {i:pork_ham_cooked|ковбасу} та кружальце {i:tomatoes|помідора}, а зверху сирну масу."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Kanapki",
+        "labelUk": "Бутерброди"
+      },
+      "textPl": "Wstaw blachę do piekarnika i zapiekaj, aż ser się rozpuści i lekko zarumieni.",
+      "textUk": "Поставте деко в духовку й запікайте, поки сир розтане й злегка зарум’яниться.",
+      "cuePl": "ser jest roztopiony i złocisty",
+      "cueUk": "сир розтопився й золотистий"
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_uk_gorace_kanapki.webp"
+}

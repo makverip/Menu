@@ -1,0 +1,169 @@
+{
+  "id": "rec_uk_syrniki_z_piekarnika",
+  "schema": 2,
+  "titlePl": "Syrniki z piekarnika",
+  "titleUk": "Сирники в духовці",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "oven",
+    "kids"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 3,
+  "yieldMode": "pieces",
+  "yieldCount": 9,
+  "popularity": 50,
+  "emoji": "🥞",
+  "imageUrl": "asset:///recipes/rec_uk_syrniki_z_piekarnika.webp",
+  "ingredients": [
+    {
+      "ingredientId": "twarog",
+      "namePl": "Twaróg półtłusty",
+      "nameUk": "Сир кисломолочний",
+      "quantity": 400,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajko",
+      "nameUk": "Яйце",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 40,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "2–3 łyżki",
+      "noteUk": "2–3 ст. ложки"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "section": "dough",
+      "optional": true
+    },
+    {
+      "ingredientId": "semolina",
+      "namePl": "Kasza manna",
+      "nameUk": "Манна крупа",
+      "quantity": 45,
+      "unitCode": "g",
+      "section": "dough",
+      "notePl": "3 łyżki",
+      "noteUk": "3 ст. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "fixed",
+      "notePl": "szczypta",
+      "noteUk": "дрібка"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана",
+      "quantity": 100,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "twarog"
+        },
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        },
+        {
+          "key": "semolina"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Rozgnieć {i:twarog|twaróg} widelcem i wymieszaj z {i:eggs|jajkiem}, {i:sugar|cukrem}, {i:vanilla_sugar|cukrem wanilinowym}, {i:semolina|kaszą manną} i szczyptą {i:salt|soli} do uzyskania jednolitej masy.",
+      "textUk": "Розімніть {i:twarog|сир} виделкою й перемішайте з {i:eggs|яйцем}, {i:sugar|цукром}, {i:vanilla_sugar|ванільним цукром}, {i:semolina|манною крупою} та дрібкою {i:salt|солі} до однорідної маси."
+    },
+    {
+      "id": "s2",
+      "action": "shape",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Zwilżonymi dłońmi uformuj niewielkie, płaskie placuszki i ułóż je na blasze wyłożonej papierem do pieczenia.",
+      "textUk": "Зволоженими долонями сформуйте невеликі плоскі сирники й викладіть їх на деко, вистелене пергаментом."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "oven": {
+        "celsius": 190,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Pieczenie syrników",
+        "labelUk": "Випікання сирників"
+      },
+      "textPl": "Piecz syrniki w nagrzanym piekarniku, aż się lekko zarumienią i staną sprężyste.",
+      "textUk": "Випікайте сирники в розігрітій духовці, доки вони злегка не підрум'яняться й не стануть пружними.",
+      "cuePl": "brzegi i wierzch są lekko złociste",
+      "cueUk": "краї та верх злегка золотисті"
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Podawaj ciepłe syrniki z kleksem {i:sour_cream|śmietany}.",
+      "textUk": "Подавайте теплі сирники з ложкою {i:sour_cream|сметани}."
+    }
+  ]
+}

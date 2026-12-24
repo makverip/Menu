@@ -1,0 +1,164 @@
+{
+  "id": "rec_hc_jajka_w_koszulce",
+  "schema": 2,
+  "titlePl": "Jajka w koszulce",
+  "titleUk": "Яйце пашот",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "no_oven",
+    "french"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 2,
+  "baseServings": 2,
+  "popularity": 66,
+  "emoji": "🍳",
+  "imageUrl": "asset:///recipes/rec_hc_jajka_w_koszulce.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs",
+      "notePl": "bardzo świeże",
+      "noteUk": "дуже свіжі"
+    },
+    {
+      "ingredientId": "apple_cider_vinegar",
+      "namePl": "Ocet jabłkowy",
+      "nameUk": "Яблучний оцет",
+      "quantity": 1,
+      "unitCode": "tbsp",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "bread",
+      "namePl": "Chleb tostowy",
+      "nameUk": "Тостовий хліб",
+      "quantity": 2,
+      "unitCode": "slice"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "toast",
+      "tools": [
+        "toaster"
+      ],
+      "uses": [
+        {
+          "key": "bread"
+        },
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Przypiecz kromki {i:bread|chleba} i posmaruj je {i:butter|masłem}.",
+      "textUk": "Підсмажте скибки {i:bread|хліба} й змастіть їх {i:butter|маслом}."
+    },
+    {
+      "id": "s2",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "apple_cider_vinegar"
+        }
+      ],
+      "textPl": "Zagotuj w szerokim garnku {q:1000 ml} wody z {i:apple_cider_vinegar|octem jabłkowym}, a następnie zmniejsz ogień, żeby woda tylko lekko drżała.",
+      "textUk": "Доведіть до кипіння в широкій каструлі {q:1000 ml} води з {i:apple_cider_vinegar|яблучним оцтом}, а потім зменште вогонь, щоб вода лише ледь тремтіла."
+    },
+    {
+      "id": "s3",
+      "action": "boil",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s2"
+      ],
+      "timer": {
+        "minSec": 150,
+        "maxSec": 210,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "cuePl": "białko jest ścięte, a żółtko miękkie i płynne",
+      "cueUk": "білок зсівся, а жовток м’який і рідкий",
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Rozbij {i:eggs|jajka} do dwóch małych miseczek, zamieszaj wodę łyżką, żeby powstał wir, i wsuń po dwa jajka; resztę ugotuj tak samo.",
+      "textUk": "Розбийте {i:eggs|яйця} у дві маленькі мисочки, розмішайте воду ложкою, щоб утворилася воронка, і вилийте по два яйця; решту зваріть так само."
+    },
+    {
+      "id": "s4",
+      "action": "drain",
+      "after": [
+        "s3"
+      ],
+      "uses": [],
+      "textPl": "Wyjmij jajka łyżką cedzakową i osusz je na ręczniku papierowym.",
+      "textUk": "Дістаньте яйця шумівкою й обсушіть на паперовому рушнику."
+    },
+    {
+      "id": "s5",
+      "action": "serve",
+      "after": [
+        "s1",
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Połóż jajka na grzankach i oprósz {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
+      "textUk": "Покладіть яйця на грінки й посоліть {i:salt|сіллю}, поперчіть {i:black_pepper|перцем}."
+    }
+  ]
+}

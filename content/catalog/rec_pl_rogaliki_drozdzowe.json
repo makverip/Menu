@@ -1,0 +1,204 @@
+{
+  "id": "rec_pl_rogaliki_drozdzowe",
+  "schema": 2,
+  "titlePl": "Rogaliki drożdżowe",
+  "titleUk": "Дріжджові рогалики",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": [
+    "snack",
+    "breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "kids",
+    "lunchbox"
+  ],
+  "timeMinutes": 150,
+  "activeMinutes": 45,
+  "difficulty": 2,
+  "baseServings": 8,
+  "yieldMode": "pieces",
+  "yieldCount": 16,
+  "popularity": 65,
+  "emoji": "🥐",
+  "imageUrl": "asset:///recipes/rec_pl_rogaliki_drozdzowe.webp",
+  "ingredients": [
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "dry_yeast",
+      "namePl": "Drożdże suszone",
+      "nameUk": "Сухі дріжджі",
+      "quantity": 7,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 200,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "plum_butter",
+      "namePl": "Powidła śliwkowe lub gęsty dżem",
+      "nameUk": "Сливове повидло або густий джем",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 30,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "dry_yeast"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "eggs",
+          "part": 0.5
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Z {i:flour|mąki}, {i:dry_yeast|drożdży}, ciepłego {i:milk|mleka}, {i:sugar|cukru}, {i:butter|masła}, {i:eggs|jajka} i {i:salt|soli} wyrób miękkie ciasto.",
+      "textUk": "З {i:flour|борошна}, {i:dry_yeast|дріжджів}, теплого {i:milk|молока}, {i:sugar|цукру}, {i:butter|масла}, {i:eggs|яйця} та {i:salt|солі} замісіть м'яке тісто."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 3600,
+        "labelPl": "Wyrastanie",
+        "labelUk": "Підходження"
+      },
+      "textPl": "Przykryj i odstaw.",
+      "textUk": "Накрийте й залиште."
+    },
+    {
+      "id": "s3",
+      "action": "roll",
+      "tools": [
+        "cutting_board",
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "plum_butter"
+        }
+      ],
+      "textPl": "Podziel na 2 części, rozwałkuj na koła i pokrój każde na 8 trójkątów. Na szerszy brzeg nałóż {i:plum_butter|powidła} i zwiń rogaliki, zlepiając boki.",
+      "textUk": "Розділіть на 2 частини, розкачайте кола й наріжте кожне на 8 трикутників. На широкий край покладіть {i:plum_butter|повидло} й скрутіть рогалики, защипуючи боки."
+    },
+    {
+      "id": "s4",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Drugie wyrastanie",
+        "labelUk": "Друге підходження"
+      },
+      "textPl": "Odstaw na blasze. Włącz piekarnik.",
+      "textUk": "Залиште на деку. Увімкніть духовку."
+    },
+    {
+      "id": "s5",
+      "action": "bake",
+      "oven": {
+        "celsius": 190,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "eggs",
+          "part": 0.5
+        },
+        {
+          "key": "powdered_sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Rogaliki",
+        "labelUk": "Рогалики"
+      },
+      "textPl": "Posmaruj rozmąconym {i:eggs|jajkiem} i piecz na złoto. Po ostygnięciu posyp {i:powdered_sugar|cukrem pudrem}.",
+      "textUk": "Змастіть збитим {i:eggs|яйцем} і випікайте до золотистості. Остиглі посипте {i:powdered_sugar|цукровою пудрою}.",
+      "cuePl": "rogaliki są złote",
+      "cueUk": "рогалики золотисті"
+    }
+  ]
+}

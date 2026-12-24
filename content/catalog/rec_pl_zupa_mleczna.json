@@ -1,0 +1,127 @@
+{
+  "id": "rec_pl_zupa_mleczna",
+  "schema": 2,
+  "titlePl": "Zupa mleczna z makaronem",
+  "titleUk": "Молочний суп з вермішеллю",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "kids",
+    "few_ingredients",
+    "budget"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 73,
+  "emoji": "🥛",
+  "imageUrl": "asset:///recipes/rec_pl_zupa_mleczna.webp",
+  "ingredients": [
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 1200,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "pasta",
+      "namePl": "Drobny makaron (nitki lub muszelki)",
+      "nameUk": "Дрібна вермішель або черепашки",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 25,
+      "unitCode": "g",
+      "notePl": "ok. 2 łyżki",
+      "noteUk": "близько 2 ложок"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "szczypta",
+      "noteUk": "дрібка"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 20,
+      "unitCode": "g"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wlej {i:milk|mleko} do garnka z grubym dnem, dodaj {i:sugar|cukier} i {i:salt|sól}. Zagotuj na średnim ogniu, mieszając, żeby mleko nie przywarło.",
+      "textUk": "Влийте {i:milk|молоко} в каструлю з товстим дном, додайте {i:sugar|цукор} і {i:salt|сіль}. Доведіть до кипіння на середньому вогні, помішуючи, щоб молоко не пригоріло.",
+      "cuePl": "mleko podnosi się przy brzegach",
+      "cueUk": "молоко піднімається біля країв"
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "pasta"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 540,
+        "labelPl": "Makaron",
+        "labelUk": "Вермішель"
+      },
+      "textPl": "Wsyp {i:pasta|makaron} do mleka, zmniejsz ogień i gotuj, często mieszając.",
+      "textUk": "Всипте {i:pasta|вермішель} у молоко, зменште вогонь і варіть, часто помішуючи.",
+      "cuePl": "makaron jest miękki",
+      "cueUk": "вермішель м'яка"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Zdejmij garnek z ognia, dodaj {i:butter|masło} i rozlej zupę do talerzy.",
+      "textUk": "Зніміть каструлю з вогню, додайте {i:butter|вершкове масло} й розлийте суп по тарілках."
+    }
+  ]
+}

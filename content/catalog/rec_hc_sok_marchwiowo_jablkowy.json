@@ -1,0 +1,97 @@
+{
+  "id": "rec_hc_sok_marchwiowo_jablkowy",
+  "schema": 2,
+  "titlePl": "Sok z marchwi i jabłek",
+  "titleUk": "Морквяно-яблучний фреш",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "light",
+    "no_cook"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 47,
+  "emoji": "🥕",
+  "imageUrl": "asset:///recipes/rec_hc_sok_marchwiowo_jablkowy.webp",
+  "ingredients": [
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 4,
+      "unitCode": "pcs",
+      "notePl": "około 400 g",
+      "noteUk": "близько 400 г"
+    },
+    {
+      "ingredientId": "apples",
+      "namePl": "Jabłka",
+      "nameUk": "Яблука",
+      "quantity": 3,
+      "unitCode": "pcs",
+      "notePl": "słodkie",
+      "noteUk": "солодкі"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "apples"
+        }
+      ],
+      "textPl": "Umyj i obierz {i:carrot|marchew}, a {i:apples|jabłka} pokrój w ćwiartki bez gniazd nasiennych; pokrój wszystko na kawałki mieszczące się w sokowirówce.",
+      "textUk": "Помийте й очистіть {i:carrot|моркву}, а {i:apples|яблука} наріжте четвертинками без серцевини; наріжте все шматками, що влізуть у соковижималку."
+    },
+    {
+      "id": "s2",
+      "action": "blend",
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Przepuść kawałki przez sokowirówkę i dodaj do soku wyciśnięty sok z {i:lemon|cytryny}.",
+      "textUk": "Пропустіть шматки через соковижималку й додайте до соку вичавлений сік {i:lemon|лимона}."
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Wymieszaj sok, zbierz łyżką pianę i podawaj od razu.",
+      "textUk": "Перемішайте сік, зберіть ложкою піну й подавайте одразу."
+    }
+  ]
+}

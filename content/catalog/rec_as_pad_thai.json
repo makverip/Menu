@@ -1,0 +1,183 @@
+{
+  "id": "rec_as_pad_thai",
+  "schema": 2,
+  "titlePl": "Pad thai",
+  "titleUk": "Пад тай",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "asian",
+  "tags": [
+    "quick",
+    "no_oven"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 2,
+  "popularity": 56,
+  "emoji": "🍜",
+  "imageUrl": "asset:///recipes/rec_as_pad_thai.webp",
+  "ingredients": [
+    {
+      "ingredientId": "rice_noodles",
+      "namePl": "Makaron ryżowy (wstążki)",
+      "nameUk": "Рисова локшина",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 250,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "soy_sauce",
+      "namePl": "Sos sojowy lub rybny",
+      "nameUk": "Соєвий або рибний соус",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "brown_sugar",
+      "namePl": "Cukier brązowy",
+      "nameUk": "Коричневий цукор",
+      "quantity": 20,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "lime",
+      "namePl": "Limonka",
+      "nameUk": "Лайм",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "spring_onion",
+      "namePl": "Dymka",
+      "nameUk": "Зелена цибуля",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "peanuts_raw",
+      "namePl": "Orzeszki ziemne",
+      "nameUk": "Арахіс",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "rice_noodles"
+        },
+        {
+          "key": "soy_sauce"
+        },
+        {
+          "key": "brown_sugar"
+        },
+        {
+          "key": "lime"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Makaron",
+        "labelUk": "Локшина"
+      },
+      "textPl": "Zalej {i:rice_noodles|makaron} bardzo ciepłą wodą, aż zmięknie, ale zostanie sprężysty. Wymieszaj {i:soy_sauce|sos sojowy}, {i:brown_sugar|cukier} i sok z {i:lime|limonki}.",
+      "textUk": "Залийте {i:rice_noodles|локшину} дуже теплою водою, доки не стане м'якою, але пружною. Змішайте {i:soy_sauce|соєвий соус}, {i:brown_sugar|цукор} і сік {i:lime|лайма}."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "wok",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 360,
+        "labelPl": "Kurczak",
+        "labelUk": "Курка"
+      },
+      "textPl": "Pokrój {i:chicken_fillet|kurczaka} w cienkie paski i smaż na {i:oil|oleju} z posiekanym {i:garlic|czosnkiem}, aż w środku nie będzie różowy. Odsuń na bok, wbij {i:eggs|jajka} i mieszaj, aż się zetną.",
+      "textUk": "Наріжте {i:chicken_fillet|курку} тонкими смужками й смажте на {i:oil|олії} з посіченим {i:garlic|часником}, доки всередині не зникне рожевий колір. Відсуньте набік, вбийте {i:eggs|яйця} й мішайте, доки не схопляться."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "wok"
+      ],
+      "uses": [
+        {
+          "key": "spring_onion"
+        },
+        {
+          "key": "peanuts_raw"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Makaron z sosem",
+        "labelUk": "Локшина з соусом"
+      },
+      "textPl": "Dodaj odsączony makaron, sos i pokrojoną {i:spring_onion|dymkę}, mieszaj, aż wszystko będzie gorące. Posyp posiekanymi {i:peanuts_raw|orzeszkami}.",
+      "textUk": "Додайте відціджену локшину, соус і нарізану {i:spring_onion|зелену цибулю}, перемішуйте, доки все не прогріється. Посипте подрібненим {i:peanuts_raw|арахісом}."
+    }
+  ]
+}

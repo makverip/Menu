@@ -1,0 +1,130 @@
+{
+  "id": "rec_pl_makaron_z_truskawkami",
+  "schema": 2,
+  "titlePl": "Makaron z truskawkami",
+  "titleUk": "Макарони з полуницею",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "kids",
+    "no_oven"
+  ],
+  "seasonMonths": [
+    5,
+    6,
+    7
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 77,
+  "emoji": "🍓",
+  "imageUrl": "asset:///recipes/rec_pl_makaron_z_truskawkami.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron świderki lub wstążki",
+      "nameUk": "Макарони спіральки",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "berries",
+      "namePl": "Świeże truskawki",
+      "nameUk": "Свіжа полуниця",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana lub jogurt naturalny",
+      "nameUk": "Сметана або йогурт",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 25,
+      "unitCode": "g",
+      "notePl": "2 łyżki",
+      "noteUk": "2 ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "pasta"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Makaron",
+        "labelUk": "Макарони"
+      },
+      "cuePl": "makaron jest miękki",
+      "cueUk": "макарони м'які",
+      "textPl": "W lekko osolonej {i:salt|solą} wrzącej wodzie ({q:1500 ml}) ugotuj {i:pasta|makaron} do miękkości i odcedź.",
+      "textUk": "У злегка підсоленому {i:salt|сіллю} окропі ({q:1500 ml}) зваріть {i:pasta|макарони} до м'якості і злийте воду."
+    },
+    {
+      "id": "s2",
+      "action": "mash",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "berries"
+        },
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "textPl": "Umyj {i:berries|truskawki}, usuń szypułki i rozgnieć większość widelcem z {i:sugar|cukrem} oraz {i:sour_cream|śmietaną}; kilka zostaw do podania.",
+      "textUk": "Помийте {i:berries|полуницю}, видаліть хвостики й розімніть більшу частину виделкою з {i:sugar|цукром} та {i:sour_cream|сметаною}; кілька ягід залиште для подачі."
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Rozłóż ciepły makaron na talerze, polej sosem truskawkowym, ułóż resztę owoców i podawaj od razu.",
+      "textUk": "Розкладіть теплі макарони по тарілках, полийте полуничним соусом, викладіть решту ягід і подавайте одразу."
+    }
+  ]
+}

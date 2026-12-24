@@ -1,0 +1,252 @@
+{
+  "id": "rec_uk_grechka_po_kupecku",
+  "schema": 2,
+  "titlePl": "Kasza gryczana po kupiecku",
+  "titleUk": "Гречка по-купецьки",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "budget",
+    "multicooker",
+    "no_oven"
+  ],
+  "timeMinutes": 60,
+  "activeMinutes": 25,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 64,
+  "emoji": "🥘",
+  "imageUrl": "asset:///recipes/rec_uk_grechka_po_kupecku.webp",
+  "ingredients": [
+    {
+      "ingredientId": "buckwheat",
+      "namePl": "Kasza gryczana prażona",
+      "nameUk": "Гречана крупа",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone wieprzowe",
+      "nameUk": "Свинячий фарш",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "tomato_paste",
+      "namePl": "Koncentrat pomidorowy",
+      "nameUk": "Томатна паста",
+      "quantity": 30,
+      "unitCode": "g",
+      "notePl": "1 czubata łyżka",
+      "noteUk": "1 столова ложка з гіркою"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 30,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Posiekaj {i:onion|cebulę}, zetrzyj {i:carrot|marchew} na tarce o grubych oczkach i drobno pokrój {i:garlic|czosnek}.",
+      "textUk": "Наріжте {i:onion|цибулю}, натріть {i:carrot|моркву} на великій тертці й дрібно наріжте {i:garlic|часник}."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "minced_meat"
+        },
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Mięso",
+        "labelUk": "М'ясо"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} w szerokim garnku lub głębokiej patelni i smaż {i:minced_meat|mięso}, rozbijając grudki.",
+      "textUk": "Розігрійте {i:oil|олію} в широкій каструлі або глибокій сковороді й смажте {i:minced_meat|фарш}, розбиваючи грудочки.",
+      "cuePl": "mięso jest szare i lekko zrumienione",
+      "cueUk": "фарш сірий і трохи підрум'янений"
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "tomato_paste"
+        }
+      ],
+      "timer": {
+        "minSec": 420,
+        "maxSec": 540,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Dodaj cebulę i marchew i smaż, mieszając, aż zmiękną. Na koniec dodaj czosnek i {i:tomato_paste|koncentrat} i smaż jeszcze chwilę.",
+      "textUk": "Додайте цибулю й моркву та смажте, помішуючи, доки не зм'якнуть. Наприкінці додайте часник і {i:tomato_paste|томатну пасту} й смажте ще хвилину.",
+      "cuePl": "koncentrat pociemniał i pachnie",
+      "cueUk": "паста потемніла й пахне"
+    },
+    {
+      "id": "s4",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "buckwheat"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Przepłucz {i:buckwheat|kaszę}, wsyp do garnka, wlej {q:800 ml} gorącej wody, dodaj {i:bay_leaf|liść laurowy}, {i:salt|sól} i {i:black_pepper|pieprz}, wymieszaj i zagotuj.",
+      "textUk": "Промийте {i:buckwheat|гречку}, всипте в каструлю, влийте {q:800 ml} гарячої води, додайте {i:bay_leaf|лавровий лист}, {i:salt|сіль} і {i:black_pepper|перець}, перемішайте й доведіть до кипіння."
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1080,
+        "maxSec": 1200,
+        "labelPl": "Kasza",
+        "labelUk": "Гречка"
+      },
+      "textPl": "Przykryj i gotuj na małym ogniu, nie mieszając, aż kasza wchłonie wodę.",
+      "textUk": "Накрийте кришкою й варіть на малому вогні, не перемішуючи, доки крупа не вбере воду.",
+      "cuePl": "na dnie nie ma już wody, kasza jest miękka",
+      "cueUk": "на дні вже немає води, гречка м'яка"
+    },
+    {
+      "id": "s6",
+      "action": "rest",
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 600,
+        "labelPl": "Odpoczynek",
+        "labelUk": "Відпочинок"
+      },
+      "textPl": "Zdejmij z ognia i zostaw pod przykryciem.",
+      "textUk": "Зніміть з вогню й залиште під кришкою."
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Wyjmij liść laurowy, wymieszaj i podawaj posypane posiekaną {i:herbs|natką}.",
+      "textUk": "Вийміть лавровий лист, перемішайте й подавайте, посипавши нарізаною {i:herbs|петрушкою}."
+    }
+  ]
+}

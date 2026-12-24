@@ -1,0 +1,159 @@
+{
+  "id": "rec_uk_salami_czekoladowe",
+  "schema": 2,
+  "titlePl": "Salami czekoladowe",
+  "titleUk": "Шоколадна ковбаса",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "no_oven",
+    "make_ahead",
+    "kids",
+    "budget"
+  ],
+  "timeMinutes": 150,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 8,
+  "popularity": 53,
+  "emoji": "🍫",
+  "imageUrl": "asset:///recipes/rec_uk_salami_czekoladowe.webp",
+  "ingredients": [
+    {
+      "ingredientId": "butter_biscuits",
+      "namePl": "Herbatniki maślane",
+      "nameUk": "Вершкове печиво",
+      "quantity": 300,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 80,
+      "unitCode": "g",
+      "notePl": "około 1/3 szklanki",
+      "noteUk": "близько 1/3 склянки"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 60,
+      "unitCode": "ml",
+      "notePl": "4 łyżki",
+      "noteUk": "4 ст. ложки"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 35,
+      "unitCode": "g",
+      "notePl": "3,5 łyżki",
+      "noteUk": "3,5 ст. ложки"
+    },
+    {
+      "ingredientId": "powdered_sugar",
+      "namePl": "Cukier puder",
+      "nameUk": "Цукрова пудра",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "bowl",
+        "cutting_board",
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "butter_biscuits"
+        },
+        {
+          "key": "walnuts"
+        },
+        {
+          "key": "butter"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "cocoa"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Polewa kakaowa",
+        "labelUk": "Шоколадна основа"
+      },
+      "textPl": "Połam w dłoniach {i:butter_biscuits|herbatniki} na małe kawałki do miski i dorzuć posiekane {i:walnuts|orzechy włoskie}. W rondlu podgrzej na małym ogniu {i:butter|masło}, {i:milk|mleko}, {i:sugar|cukier} oraz {i:cocoa|kakao}, mieszając do rozpuszczenia cukru bez gotowania.",
+      "textUk": "Поламайте руками {i:butter_biscuits|печиво} на дрібні шматочки в миску й додайте посічені {i:walnuts|волоські горіхи}. У малій каструлі підігрійте на малому вогні {i:butter|вершкове масло}, {i:milk|молоко}, {i:sugar|цукор} та {i:cocoa|какао}, помішуючи до розчинення цукру без кипіння.",
+      "cuePl": "polewa kakaowa jest jednolita, gęsta i lśniąca",
+      "cueUk": "шоколадна маса однорідна, густа й блискуча"
+    },
+    {
+      "id": "s2",
+      "action": "roll",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Wlej ciepłą masę kakaową do herbatników z orzechami, dokładnie wymieszaj, wyłóż na arkusz papieru do pieczenia lub folii spożywczej i ciasno zwiń w kształt kiełbaski, skręcając końce.",
+      "textUk": "Влийте теплу шоколадну масу до печива з горіхами, ретельно перемішайте, викладіть на аркуш пергаменту або харчової плівки та щільно згорніть у вигляді ковбаски, закрутивши краї.",
+      "cuePl": "wałek jest zwarty i równomiernie uformowany",
+      "cueUk": "ковбаска щільна й рівномірно сформована"
+    },
+    {
+      "id": "s3",
+      "action": "cool",
+      "uses": [
+        {
+          "key": "powdered_sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 7200,
+        "maxSec": 10800,
+        "labelPl": "Tężenie w lodówce",
+        "labelUk": "Застигання в холодильнику"
+      },
+      "textPl": "Schłódź wałek w lodówce do pełnego stężenia; przed podaniem odwiń, opcjonalnie oprósz z zewnątrz {i:powdered_sugar|cukrem pudrem} i pokrój w plastry.",
+      "textUk": "Охолодіть ковбаску в холодильнику до повного застигання; перед подачею розгорніть, за бажанням присипте зовні {i:powdered_sugar|цукровою пудрою} та наріжте кружальцями.",
+      "cuePl": "salami jest twarde i kroi się na równe plastry z mozaiką herbatników",
+      "cueUk": "ковбаса тверда й нарізається рівними скибочками з мозаїкою печива"
+    }
+  ]
+}

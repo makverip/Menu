@@ -1,0 +1,159 @@
+{
+  "id": "rec_pl_biala_kielbasa_pieczona",
+  "schema": 2,
+  "titlePl": "Biała kiełbasa pieczona z cebulą",
+  "titleUk": "Біла ковбаса, запечена з цибулею",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "oven",
+    "few_ingredients"
+  ],
+  "timeMinutes": 65,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 58,
+  "emoji": "🌭",
+  "imageUrl": "asset:///recipes/rec_pl_biala_kielbasa_pieczona.webp",
+  "ingredients": [
+    {
+      "ingredientId": "white_sausage",
+      "namePl": "Biała kiełbasa (surowa lub parzona)",
+      "nameUk": "Біла ковбаса (сира або відварена)",
+      "quantity": 800,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "marjoram",
+      "namePl": "Majeranek",
+      "nameUk": "Майоран",
+      "quantity": 2,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "chicken_stock",
+      "namePl": "Bulion lub woda",
+      "nameUk": "Бульйон або вода",
+      "quantity": 150,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "mustard",
+      "namePl": "Musztarda",
+      "nameUk": "Гірчиця",
+      "quantity": 30,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "horseradish",
+      "namePl": "Chrzan",
+      "nameUk": "Хрін",
+      "quantity": 30,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board",
+        "baking_dish",
+        "oven"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "marjoram"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Włącz piekarnik. Pokrój {i:onion|cebulę} w krążki, wymieszaj w naczyniu z {i:oil|olejem}, {i:marjoram|majerankiem} i {i:black_pepper|pieprzem}.",
+      "textUk": "Увімкніть духовку. Наріжте {i:onion|цибулю} кільцями, змішайте у формі з {i:oil|олією}, {i:marjoram|майораном} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s2",
+      "action": "assemble",
+      "tools": [
+        "baking_dish"
+      ],
+      "uses": [
+        {
+          "key": "white_sausage"
+        },
+        {
+          "key": "chicken_stock"
+        }
+      ],
+      "textPl": "Ułóż na cebuli {i:white_sausage|kiełbasę}, lekko ją nakłuj i podlej {i:chicken_stock|bulionem}.",
+      "textUk": "Викладіть на цибулю {i:white_sausage|ковбасу}, злегка наколіть її й підлийте {i:chicken_stock|бульйоном}."
+    },
+    {
+      "id": "s3",
+      "action": "bake",
+      "oven": {
+        "celsius": 180,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "uses": [
+        {
+          "key": "mustard"
+        },
+        {
+          "key": "horseradish"
+        }
+      ],
+      "timer": {
+        "minSec": 2700,
+        "maxSec": 3300,
+        "labelPl": "Kiełbasa",
+        "labelUk": "Ковбаса"
+      },
+      "textPl": "Piecz, obracając w połowie, aż kiełbasa będzie rumiana i ścięta w środku. Podawaj z {i:mustard|musztardą} i {i:horseradish|chrzanem}.",
+      "textUk": "Запікайте, перевернувши на середині, доки ковбаса не підрум'яниться й не пропечеться всередині. Подавайте з {i:mustard|гірчицею} та {i:horseradish|хроном}.",
+      "cuePl": "sok jest przejrzysty, środek bez różu",
+      "cueUk": "сік прозорий, всередині немає рожевого"
+    }
+  ]
+}

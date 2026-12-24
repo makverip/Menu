@@ -1,0 +1,149 @@
+{
+  "id": "rec_md_salatka_szopska",
+  "schema": 2,
+  "titlePl": "Sałatka szopska",
+  "titleUk": "Шопський салат",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "mediterranean",
+  "tags": [
+    "quick",
+    "no_cook"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 3,
+  "seasonMonths": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "popularity": 53,
+  "emoji": "🍅",
+  "ingredients": [
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidory",
+      "nameUk": "Помідори",
+      "quantity": 3,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórki",
+      "nameUk": "Огірки",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "bell_pepper",
+      "namePl": "Papryka",
+      "nameUk": "Перець болгарський",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej słonecznikowy",
+      "nameUk": "Соняшникова олія",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "feta_cheese",
+      "namePl": "Ser feta lub biały ser solankowy",
+      "nameUk": "Сир фета або бринза",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "dice",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "bell_pepper"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Pokrój w kostkę {i:tomatoes|pomidory}, {i:cucumber|ogórki} i {i:bell_pepper|paprykę}, a {i:onion|cebulę} w cienkie piórka. Przełóż wszystko do miski.",
+      "textUk": "Наріжте кубиками {i:tomatoes|помідори}, {i:cucumber|огірки} та {i:bell_pepper|перець}, а {i:onion|цибулю} тонкими півкільцями. Складіть усе в миску."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Dodaj posiekaną {i:herbs|natkę pietruszki}, {i:oil|olej} i {i:salt|sól}, a następnie wymieszaj. Sól dodawaj ostrożnie, bo ser jest słony.",
+      "textUk": "Додайте посічену {i:herbs|петрушку}, {i:oil|олію} та {i:salt|сіль}, а потім перемішайте. Солі кладіть небагато, бо сир солоний."
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "tools": [
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "feta_cheese"
+        }
+      ],
+      "textPl": "Przełóż sałatkę na talerze i zetrzyj na wierzch grubo {i:feta_cheese|ser}. Podaj od razu.",
+      "textUk": "Розкладіть салат по тарілках і натріть зверху щедро {i:feta_cheese|сир} на крупній тертці. Подайте одразу."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_md_salatka_szopska.webp"
+}

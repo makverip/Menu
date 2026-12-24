@@ -1,0 +1,116 @@
+name: iPhone app
+
+# Builds the iPhone app on GitHub's Macs, in two parts at the same time:
+#   checks  a walk through the screens in the simulator with pictures, and the unit tests
+#   ipa     an unsigned .ipa to sign and install from any computer (ios/README.md)
+# A free Mac is often hard to get, so each part waits in two queues and its first Mac does the work.
+# Uses no secrets.
+on:
+  push:
+    branches: ['claude/ios-*']
+    paths: ['ios/**', 'android/app/src/**', '.github/workflows/ios.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  iphone:
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [checks, ipa]
+        os: [macos-26, macos-15]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 120
+    steps:
+      - name: Is this the first Mac
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          sleep 10
+          first=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" \
+            --jq '[.jobs[] | select(.name | contains("(${{ matrix.part }},")) | select(.status == "in_progress" or (.steps | length) > 0)] | sort_by(.started_at, .id) | .[0].labels[0]')
+          echo "first: $first"
+          [ "$first" = "${{ matrix.os }}" ] || { echo "$first does the work, nothing to do here"; exit 1; }
+          if [ "${{ matrix.os }}" = macos-15 ]; then sudo xcode-select -s /Applications/Xcode_26.3.app; fi
+          xcodebuild -version
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: actions/cache/restore@v4
+        id: cache
+        with:
+          path: |
+            ~/.konan
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+            ios/vendor
+          key: ios-${{ matrix.os }}-${{ hashFiles('ios/gradle/libs.versions.toml', 'ios/gradle/wrapper/gradle-wrapper.properties', 'ios/tools/get-tflite.sh') }}
+      - name: Tools
+        run: |
+          brew install xcodegen
+          bash ios/tools/get-tflite.sh
+          cd ios/app && xcodegen generate
+
+      - name: Build for the simulator
+        id: sim
+        if: matrix.part == 'checks'
+        working-directory: ios/app
+        run: |
+          set -o pipefail
+          xcodebuild -project Spizarnia.xcodeproj -scheme Spizarnia -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
+            ARCHS=arm64 build-for-testing | tee sim.log | grep -E '^(e: |error|\*\* )|error:|FAILED|BUILD' || { tail -80 sim.log; exit 1; }
+      - if: always() && steps.sim.outcome != 'skipped' && steps.cache.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@v4
+        with:
+          path: |
+            ~/.konan
+            ~/.gradle/caches/modules-2
+            ~/.gradle/wrapper
+            ios/vendor
+          key: ios-${{ matrix.os }}-${{ hashFiles('ios/gradle/libs.versions.toml', 'ios/gradle/wrapper/gradle-wrapper.properties', 'ios/tools/get-tflite.sh') }}
+      - name: Walk through the screens
+        id: tour
+        if: matrix.part == 'checks'
+        continue-on-error: true
+        working-directory: ios/app
+        run: bash ../tools/simulator-run.sh shots
+      - if: always() && steps.sim.outcome == 'success'
+        uses: actions/upload-artifact@v4
+        with: { name: simulator, path: ios/app/shots, retention-days: 7 }
+      - name: Unit tests on the simulator
+        id: unit
+        if: matrix.part == 'checks'
+        continue-on-error: true
+        working-directory: ios
+        run: ./gradlew :shared:iosSimulatorArm64Test --console=plain
+      - if: always() && steps.unit.outcome != 'skipped'
+        uses: actions/upload-artifact@v4
+        with: { name: unit-tests, path: ios/shared/build/test-results, retention-days: 7 }
+
+      - name: Build for the iPhone
+        if: matrix.part == 'ipa'
+        working-directory: ios/app
+        run: |
+          set -o pipefail
+          xcodebuild -project Spizarnia.xcodeproj -scheme Spizarnia -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
+            CODE_SIGNING_ALLOWED=NO build | tee device.log | grep -E '^(e: |error|\*\* )|error:|FAILED|BUILD' || { tail -80 device.log; exit 1; }
+          mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/Spizarnia.app Payload/
+          zip -qry Spizarnia-unsigned.ipa Payload && ls -la Spizarnia-unsigned.ipa && du -sh Payload
+      - if: matrix.part == 'ipa'
+        uses: actions/upload-artifact@v4
+        with: { name: Spizarnia-ipa, path: ios/app/Spizarnia-unsigned.ipa, retention-days: 14 }
+
+      - name: Result of the checks
+        if: matrix.part == 'checks'
+        run: |
+          echo "walk through the screens: ${{ steps.tour.outcome }}, unit tests: ${{ steps.unit.outcome }}"
+          [ "${{ steps.tour.outcome }}${{ steps.unit.outcome }}" = successsuccess ]

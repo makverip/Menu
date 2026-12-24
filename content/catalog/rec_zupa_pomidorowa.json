@@ -1,0 +1,184 @@
+{
+  "id": "rec_zupa_pomidorowa",
+  "schema": 2,
+  "titlePl": "Domowa zupa pomidorowa z makaronem",
+  "titleUk": "Домашній томатний суп з локшиною",
+  "categoryId": "soup",
+  "courseId": "soup",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "kids"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 25,
+  "difficulty": 2,
+  "baseServings": 4,
+  "imageUrl": "asset:///recipes/rec_zupa_pomidorowa.webp",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_fillet",
+      "namePl": "Pierś z kurczaka",
+      "nameUk": "Куряче філе",
+      "quantity": 350,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_passata",
+      "namePl": "Passata pomidorowa",
+      "nameUk": "Томатна пасата",
+      "quantity": 450,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "pasta",
+      "namePl": "Makaron",
+      "nameUk": "Макарони",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "chicken_fillet"
+        }
+      ],
+      "textPl": "Włóż {i:chicken_fillet|pierś z kurczaka} do garnka, zalej {q:1500 ml} zimnej wody i zagotuj.",
+      "textUk": "Покладіть {i:chicken_fillet|куряче філе} в каструлю, залийте {q:1500 ml} холодної води й доведіть до кипіння."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "carrot"
+        }
+      ],
+      "timer": {
+        "minSec": 1200,
+        "labelPl": "Wywar",
+        "labelUk": "Бульйон"
+      },
+      "textPl": "Dodaj pokrojoną {i:carrot|marchewkę} i gotuj wywar pod przykryciem.",
+      "textUk": "Додайте нарізану {i:carrot|моркву} й варіть бульйон під кришкою.",
+      "cuePl": "mięso jest miękkie i białe w środku",
+      "cueUk": "м'ясо м'яке й біле всередині"
+    },
+    {
+      "id": "s3",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "pot",
+        "pot"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "pasta"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 600,
+        "labelPl": "Makaron",
+        "labelUk": "Макарони"
+      },
+      "textPl": "W osobnym garnku ugotuj {i:pasta|makaron} zgodnie z instrukcją na opakowaniu.",
+      "textUk": "В окремій каструлі зваріть {i:pasta|макарони} за інструкцією на упаковці."
+    },
+    {
+      "id": "s4",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "textPl": "Wyjmij kurczaka z wywaru, pokrój w kostkę i włóż z powrotem.",
+      "textUk": "Вийміть курку з бульйону, наріжте кубиками й поверніть назад."
+    },
+    {
+      "id": "s5",
+      "action": "simmer",
+      "uses": [
+        {
+          "key": "tomato_passata"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wlej {i:tomato_passata|passatę pomidorową}, dopraw {i:salt|solą} i zagotuj.",
+      "textUk": "Влийте {i:tomato_passata|томатну пасату}, приправте {i:salt|сіллю} й доведіть до кипіння.",
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Zupa",
+        "labelUk": "Суп"
+      },
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ]
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Rozrób {i:sour_cream|śmietanę} kilkoma łyżkami gorącej zupy i wlej do garnka, mieszając.",
+      "textUk": "Розведіть {i:sour_cream|сметану} кількома ложками гарячого супу й влийте в каструлю, помішуючи."
+    },
+    {
+      "id": "s7",
+      "action": "serve",
+      "textPl": "Podawaj zupę z ugotowanym osobno makaronem.",
+      "textUk": "Подавайте суп із відвареними окремо макаронами."
+    }
+  ]
+}

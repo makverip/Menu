@@ -1,0 +1,321 @@
+{
+  "id": "rec_uk_nalesniki_z_miesem",
+  "schema": 2,
+  "titlePl": "Naleśniki z mięsem",
+  "titleUk": "Налисники з м'ясом",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "freezer_friendly",
+    "make_ahead",
+    "leftovers"
+  ],
+  "timeMinutes": 80,
+  "activeMinutes": 60,
+  "difficulty": 2,
+  "baseServings": 4,
+  "popularity": 77,
+  "emoji": "🥞",
+  "imageUrl": "asset:///recipes/rec_uk_nalesniki_z_miesem.webp",
+  "ingredients": [
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 500,
+      "unitCode": "ml",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 2,
+      "unitCode": "pcs",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 200,
+      "unitCode": "g",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 5,
+      "unitCode": "g",
+      "section": "dough",
+      "scaling": "fixed",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 чайна ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do ciasta",
+      "nameUk": "Сіль для тіста",
+      "quantity": 2,
+      "unitCode": "g",
+      "key": "salt_dough",
+      "section": "dough",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do ciasta",
+      "nameUk": "Олія для тіста",
+      "quantity": 30,
+      "unitCode": "ml",
+      "key": "oil_batter",
+      "section": "dough"
+    },
+    {
+      "ingredientId": "minced_meat",
+      "namePl": "Mięso mielone wieprzowo-wołowe",
+      "nameUk": "Фарш свинячо-яловичий",
+      "quantity": 500,
+      "unitCode": "g",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do nadzienia",
+      "nameUk": "Олія для начинки",
+      "quantity": 20,
+      "unitCode": "ml",
+      "key": "oil_filling",
+      "section": "filling"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól do nadzienia",
+      "nameUk": "Сіль для начинки",
+      "quantity": 6,
+      "unitCode": "g",
+      "key": "salt_filling",
+      "section": "filling",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "section": "filling",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło do smażenia",
+      "nameUk": "Вершкове масло для обсмажування",
+      "quantity": 30,
+      "unitCode": "g",
+      "section": "serve"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 150,
+      "unitCode": "g",
+      "section": "serve",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "flour"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "oil_batter"
+        },
+        {
+          "key": "salt_dough"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "textPl": "Roztrzep {i:eggs|jajka} z {i:sugar|cukrem} i {i:salt_dough|solą}, wlej {i:milk|mleko} i stopniowo wsypuj {i:flour|mąkę}, ubijając, aż znikną grudki. Na koniec wmieszaj {i:oil_batter|olej}.",
+      "textUk": "Збийте {i:eggs|яйця} з {i:sugar|цукром} і {i:salt_dough|сіллю}, влийте {i:milk|молоко} й поступово всипайте {i:flour|борошно}, збиваючи, доки не зникнуть грудочки. Наостанок вмішайте {i:oil_batter|олію}."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1200,
+        "labelPl": "Ciasto",
+        "labelUk": "Тісто"
+      },
+      "textPl": "Odstaw ciasto, żeby mąka napęczniała.",
+      "textUk": "Залиште тісто, щоб борошно набухло."
+    },
+    {
+      "id": "s3",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę} i drobno ją posiekaj.",
+      "textUk": "Очистіть {i:onion|цибулю} й дрібно наріжте."
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil_filling"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Rozgrzej {i:oil_filling|olej} na patelni i podsmaż cebulę, mieszając.",
+      "textUk": "Розігрійте {i:oil_filling|олію} на сковороді й підсмажте цибулю, помішуючи.",
+      "cuePl": "cebula jest szklista",
+      "cueUk": "цибуля прозора"
+    },
+    {
+      "id": "s5",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "minced_meat"
+        },
+        {
+          "key": "salt_filling"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Mięso",
+        "labelUk": "М'ясо"
+      },
+      "textPl": "Dodaj {i:minced_meat|mięso}, {i:salt_filling|sól} i {i:black_pepper|pieprz} i smaż, rozbijając grudki łopatką, aż mięso straci różowy kolor. Przełóż nadzienie do miski.",
+      "textUk": "Додайте {i:minced_meat|фарш}, {i:salt_filling|сіль} і {i:black_pepper|перець} і смажте, розбиваючи грудочки лопаткою, доки м'ясо не втратить рожевого кольору. Перекладіть начинку в миску.",
+      "cuePl": "mięso jest szare, bez różowych kawałków",
+      "cueUk": "фарш сірий, без рожевих шматочків"
+    },
+    {
+      "id": "s6",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "textPl": "Rozgrzej czystą patelnię, wlej chochlę ciasta, rozprowadź je ruchem patelni i smaż naleśnik z obu stron. Usmaż tak całe ciasto, około 12 naleśników.",
+      "textUk": "Розігрійте чисту сковороду, влийте ополоник тіста, розподіліть його, нахиляючи сковороду, і смажте налисник з обох боків. Так спечіть усе тісто, приблизно 12 налисників.",
+      "cuePl": "brzegi są złociste i odchodzą od patelni",
+      "cueUk": "краї золотисті й відстають від сковороди"
+    },
+    {
+      "id": "s7",
+      "action": "assemble",
+      "after": [
+        "s5",
+        "s6"
+      ],
+      "uses": [],
+      "textPl": "Na każdy naleśnik nałóż porcję nadzienia, zawiń boki do środka i zwiń w kopertę.",
+      "textUk": "На кожен налисник викладіть порцію начинки, загорніть боки всередину й згорніть конвертиком."
+    },
+    {
+      "id": "s8",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "textPl": "Roztop {i:butter|masło} na patelni i smaż koperty z obu stron, aż się zarumienią.",
+      "textUk": "Розтопіть {i:butter|масло} на сковороді й обсмажте конвертики з обох боків до рум'янцю.",
+      "cuePl": "koperty są rumiane i chrupiące",
+      "cueUk": "конвертики рум'яні й хрусткі"
+    },
+    {
+      "id": "s9",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "sour_cream"
+        }
+      ],
+      "textPl": "Podawaj gorące ze {i:sour_cream|śmietaną}.",
+      "textUk": "Подавайте гарячими зі {i:sour_cream|сметаною}."
+    }
+  ]
+}

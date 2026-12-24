@@ -1,0 +1,157 @@
+{
+  "id": "rec_hc_salatka_z_awokado",
+  "schema": 2,
+  "titlePl": "Sałatka z awokado",
+  "titleUk": "Салат з авокадо",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "no_cook",
+    "quick"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 76,
+  "emoji": "🥑",
+  "ingredients": [
+    {
+      "ingredientId": "avocado",
+      "namePl": "Awokado",
+      "nameUk": "Авокадо",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cherry_tomatoes",
+      "namePl": "Pomidorki koktajlowe",
+      "nameUk": "Помідори чері",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "cucumber",
+      "namePl": "Ogórek",
+      "nameUk": "Огірок",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula czerwona",
+      "nameUk": "Червона цибуля",
+      "quantity": 0.5,
+      "unitCode": "pcs",
+      "optional": true
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Зелена петрушка",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "lime",
+      "namePl": "Limonka",
+      "nameUk": "Лайм",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "lime"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wyciśnij sok z {i:lime|limonki} do dużej miski, dodaj {i:oil|olej}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i wymieszaj.",
+      "textUk": "Вичавіть сік з {i:lime|лайма} у велику миску, додайте {i:oil|олію}, приправте {i:salt|сіллю} та {i:black_pepper|перцем} і перемішайте."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "cherry_tomatoes"
+        },
+        {
+          "key": "cucumber"
+        },
+        {
+          "key": "onion"
+        },
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Pokrój {i:cherry_tomatoes|pomidorki} na połówki, {i:cucumber|ogórek} w półplasterki, {i:onion|cebulę} w cienkie piórka, posiekaj {i:herbs|natkę} i dodaj do miski.",
+      "textUk": "Розріжте {i:cherry_tomatoes|помідори чері} навпіл, наріжте {i:cucumber|огірок} півкружальцями, {i:onion|цибулю} тонкими півкільцями, посічіть {i:herbs|петрушку} й додайте до миски."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "avocado"
+        }
+      ],
+      "textPl": "Obierz {i:avocado|awokado}, wyjmij pestkę, pokrój w kostkę i delikatnie wymieszaj z resztą; podawaj od razu.",
+      "textUk": "Очистіть {i:avocado|авокадо}, вийміть кісточку, наріжте кубиками й обережно перемішайте з рештою; подавайте одразу."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_hc_salatka_z_awokado.webp"
+}

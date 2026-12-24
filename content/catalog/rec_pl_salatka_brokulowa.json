@@ -1,0 +1,209 @@
+{
+  "id": "rec_pl_salatka_brokulowa",
+  "schema": 2,
+  "titlePl": "Sałatka z brokułem",
+  "titleUk": "Салат з броколі",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "party",
+    "make_ahead",
+    "quick"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 15,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 73,
+  "emoji": "🥦",
+  "imageUrl": "asset:///recipes/rec_pl_salatka_brokulowa.webp",
+  "ingredients": [
+    {
+      "ingredientId": "broccoli",
+      "namePl": "Brokuł",
+      "nameUk": "Броколі",
+      "quantity": 1,
+      "unitCode": "pcs",
+      "notePl": "ok. 500 g",
+      "noteUk": "близько 500 г"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "corn",
+      "namePl": "Kukurydza konserwowa",
+      "nameUk": "Кукурудза консервована",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "feta_cheese",
+      "namePl": "Ser feta (sałatkowy)",
+      "nameUk": "Сир фета",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Йогурт натуральний",
+      "quantity": 100,
+      "unitCode": "g",
+      "notePl": "ok. 4 łyżki",
+      "noteUk": "близько 4 ст. ложок"
+    },
+    {
+      "ingredientId": "mayo",
+      "namePl": "Majonez",
+      "nameUk": "Майонез",
+      "quantity": 45,
+      "unitCode": "g",
+      "notePl": "ok. 3 łyżki",
+      "noteUk": "близько 3 ст. ложок"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "sunflower_seeds",
+      "namePl": "Pestki słonecznika",
+      "nameUk": "Насіння соняшнику",
+      "quantity": 25,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "medium",
+      "tools": [
+        "saucepan"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "timer": {
+        "minSec": 540,
+        "maxSec": 600,
+        "labelPl": "Jajka",
+        "labelUk": "Яйця"
+      },
+      "textPl": "Włóż {i:eggs|jajka} do rondelka, zalej {q:800 ml} wody i ugotuj na twardo.",
+      "textUk": "Покладіть {i:eggs|яйця} у малу каструлю, залийте {q:800 ml} води та зваріть круто."
+    },
+    {
+      "id": "s2",
+      "action": "blanch",
+      "heat": "high",
+      "tools": [
+        "pot",
+        "sieve"
+      ],
+      "uses": [
+        {
+          "key": "broccoli"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 300,
+        "labelPl": "Brokuł",
+        "labelUk": "Броколі"
+      },
+      "textPl": "Podziel {i:broccoli|brokuł} na małe różyczki, wrzuć do {q:1500 ml} wrzącej wody z {i:salt|solą} i gotuj krótko, a następnie odcedź na sicie i przelej zimną wodą.",
+      "textUk": "Розділіть {i:broccoli|броколі} на невеликі суцвіття, опустіть у {q:1500 ml} киплячої води з {i:salt|сіллю} та варіть недовго, після чого відкиньте на сито й облийте холодною водою.",
+      "cuePl": "różyczki są żywozielone i lekko chrupiące",
+      "cueUk": "суцвіття яскраво-зелені та злегка хрусткі"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "mayo"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Wymieszaj w miseczce {i:yogurt|jogurt naturalny} z {i:mayo|majonezem}, przeciśniętym przez praskę {i:garlic|czosnkiem}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Змішайте в мисочці {i:yogurt|натуральний йогурт} із {i:mayo|майонезом}, видавленим через прес {i:garlic|часником}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+    },
+    {
+      "id": "s4",
+      "action": "assemble",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "corn"
+        },
+        {
+          "key": "feta_cheese"
+        },
+        {
+          "key": "sunflower_seeds"
+        }
+      ],
+      "textPl": "Ostudź jajka w zimnej wodzie, obierz i pokrój w ćwiartki. W salaterce ułóż brokuł, odsączoną {i:corn|kukurydzę}, pokrojony w kostkę {i:feta_cheese|ser feta} oraz jajka, polej sosem czosnkowym i posyp {i:sunflower_seeds|pestkami słonecznika}.",
+      "textUk": "Остудіть яйця в холодній воді, очистіть і наріжте четвертинками. У салатник викладіть броколі, відціджену {i:corn|кукурудзу}, нарізаний кубиками {i:feta_cheese|сир фета} та яйця, полийте часниковим соусом і посипте {i:sunflower_seeds|насінням соняшнику}."
+    }
+  ]
+}

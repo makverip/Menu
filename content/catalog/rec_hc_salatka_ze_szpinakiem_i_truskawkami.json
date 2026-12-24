@@ -1,0 +1,161 @@
+{
+  "id": "rec_hc_salatka_ze_szpinakiem_i_truskawkami",
+  "schema": 2,
+  "titlePl": "Sałatka ze szpinakiem i truskawkami",
+  "titleUk": "Салат зі шпинатом і полуницею",
+  "categoryId": "snack",
+  "courseId": "salad",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "no_cook",
+    "quick",
+    "light"
+  ],
+  "timeMinutes": 10,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "seasonMonths": [
+    5,
+    6
+  ],
+  "popularity": 62,
+  "emoji": "🍓",
+  "ingredients": [
+    {
+      "ingredientId": "spinach",
+      "namePl": "Młody szpinak",
+      "nameUk": "Молодий шпинат",
+      "quantity": 100,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "berries",
+      "namePl": "Truskawki",
+      "nameUk": "Полуниця",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "feta_cheese",
+      "namePl": "Ser feta",
+      "nameUk": "Сир фета",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 30,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Oliwa z oliwek",
+      "nameUk": "Оливкова олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "balsamic_vinegar",
+      "namePl": "Ocet balsamiczny",
+      "nameUk": "Бальзамічний оцет",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "bowl",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "spinach"
+        },
+        {
+          "key": "berries"
+        }
+      ],
+      "textPl": "Opłucz i osusz {i:spinach|szpinak}. {i:berries|Truskawki} umyj, usuń szypułki, pokrój w ćwiartki i razem ze szpinakiem włóż do miski.",
+      "textUk": "Помийте й обсушіть {i:spinach|шпинат}. {i:berries|Полуницю} помийте, видаліть чашолистки, наріжте четвертинками й разом зі шпинатом складіть у миску."
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        },
+        {
+          "key": "balsamic_vinegar"
+        },
+        {
+          "key": "honey"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "W małej miseczce wymieszaj {i:oil|oliwę}, {i:balsamic_vinegar|ocet balsamiczny}, {i:honey|miód}, {i:salt|sól} i {i:black_pepper|pieprz}.",
+      "textUk": "У маленькій мисці змішайте {i:oil|оливкову олію}, {i:balsamic_vinegar|бальзамічний оцет}, {i:honey|мед}, {i:salt|сіль} і {i:black_pepper|перець}."
+    },
+    {
+      "id": "s3",
+      "action": "assemble",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "feta_cheese"
+        },
+        {
+          "key": "walnuts"
+        }
+      ],
+      "textPl": "Polej sałatkę sosem i delikatnie wymieszaj. Na wierzchu rozkrusz {i:feta_cheese|fetę} i posyp grubo posiekanymi {i:walnuts|orzechami włoskimi}.",
+      "textUk": "Полийте салат соусом і обережно перемішайте. Зверху розкришіть {i:feta_cheese|фету} й посипте грубо посіченими {i:walnuts|волоськими горіхами}."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_hc_salatka_ze_szpinakiem_i_truskawkami.webp"
+}

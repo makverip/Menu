@@ -1,0 +1,152 @@
+{
+  "id": "rec_pl_omlet_owsiany",
+  "schema": 2,
+  "titlePl": "Omlet owsiany",
+  "titleUk": "Вівсяний омлет",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "no_oven"
+  ],
+  "timeMinutes": 15,
+  "activeMinutes": 8,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 40,
+  "emoji": "🥞",
+  "imageUrl": "asset:///recipes/rec_pl_omlet_owsiany.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "oatmeal",
+      "namePl": "Płatki owsiane",
+      "nameUk": "Вівсяні пластівці",
+      "quantity": 60,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 80,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "yogurt",
+      "namePl": "Jogurt naturalny",
+      "nameUk": "Натуральний йогурт",
+      "quantity": 80,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "berries",
+      "namePl": "Borówki lub truskawki",
+      "nameUk": "Лохина або полуниця",
+      "quantity": 80,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "oatmeal"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 300,
+        "labelPl": "Płatki owsiane",
+        "labelUk": "Вівсяні пластівці"
+      },
+      "textPl": "Roztrzep w misce {i:eggs|jajka} z {i:milk|mlekiem} i szczyptą {i:salt|soli}, wsyp {i:oatmeal|płatki owsiane}, wymieszaj i odstaw, aż lekko zmiękną.",
+      "textUk": "Збийте в мисці {i:eggs|яйця} з {i:milk|молоком} і дрібкою {i:salt|солі}, всипте {i:oatmeal|вівсяні пластівці}, перемішайте й залиште, доки вони трохи не пом'якшають."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Omlet owsiany",
+        "labelUk": "Вівсяний омлет"
+      },
+      "textPl": "Roztop na patelni {i:butter|masło}, wlej masę owsianą i smaż pod przykryciem na małym ogniu, a pod koniec odwróć omlet na drugą stronę, żeby się zrumienił.",
+      "textUk": "Розтопіть на сковороді {i:butter|вершкове масло}, влийте вівсяну масу й смажте під кришкою на малому вогні, а наприкінці переверніть омлет на інший бік, щоб він підрум'янився.",
+      "cuePl": "omlet jest sprężysty, ścięty w środku i złocisty z obu stron",
+      "cueUk": "омлет пружний, схопився всередині й золотистий з обох боків"
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "yogurt"
+        },
+        {
+          "key": "berries"
+        }
+      ],
+      "textPl": "Przełóż omlet na talerze i podawaj na ciepło z kleksem {i:yogurt|jogurtu} oraz {i:berries|owocami}.",
+      "textUk": "Перекладіть омлет на тарілки й подавайте теплим із {i:yogurt|йогуртом} та {i:berries|ягодами}."
+    }
+  ]
+}

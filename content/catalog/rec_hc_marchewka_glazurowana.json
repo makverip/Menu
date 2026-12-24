@@ -1,0 +1,128 @@
+{
+  "id": "rec_hc_marchewka_glazurowana",
+  "schema": 2,
+  "titlePl": "Marchewka glazurowana",
+  "titleUk": "Глазурована морква",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "quick",
+    "few_ingredients",
+    "kids"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 42,
+  "emoji": "🥕",
+  "imageUrl": "asset:///recipes/rec_hc_marchewka_glazurowana.webp",
+  "ingredients": [
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 6,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Вершкове масло",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "honey",
+      "namePl": "Miód",
+      "nameUk": "Мед",
+      "quantity": 1,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Петрушка",
+      "quantity": 5,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        }
+      ],
+      "textPl": "Obierz {i:carrot|marchew} i pokrój w krążki grubości pół centymetra.",
+      "textUk": "Очистьте {i:carrot|моркву} й наріжте кружальцями завтовшки пів сантиметра."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "honey"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 720,
+        "labelPl": "Marchewka",
+        "labelUk": "Морква"
+      },
+      "textPl": "Włóż marchew na patelnię z {i:butter|masłem}, {i:honey|miodem}, {i:salt|solą} i {q:100 ml} wody, gotuj pod przykryciem, aż zmięknie.",
+      "textUk": "Покладіть моркву на сковороду з {i:butter|маслом}, {i:honey|медом}, {i:salt|сіллю} та {q:100 ml} води й варіть під кришкою, доки не пом'якшає."
+    },
+    {
+      "id": "s3",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Glazura",
+        "labelUk": "Глазур"
+      },
+      "textPl": "Zdejmij pokrywkę i odparuj płyn, aż marchew będzie błyszcząca. Posyp {i:herbs|natką}.",
+      "textUk": "Зніміть кришку й випарте рідину, доки морква не стане блискучою. Посипте {i:herbs|петрушкою}."
+    }
+  ]
+}

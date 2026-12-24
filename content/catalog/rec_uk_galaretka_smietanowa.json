@@ -1,0 +1,183 @@
+{
+  "id": "rec_uk_galaretka_smietanowa",
+  "schema": 2,
+  "titlePl": "Galaretka śmietanowa",
+  "titleUk": "Сметанне желе",
+  "categoryId": "snack",
+  "courseId": "dessert",
+  "mealTimes": [
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "no_oven",
+    "make_ahead",
+    "few_ingredients",
+    "kids"
+  ],
+  "timeMinutes": 240,
+  "activeMinutes": 20,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 51,
+  "emoji": "🍮",
+  "imageUrl": "asset:///recipes/rec_uk_galaretka_smietanowa.webp",
+  "ingredients": [
+    {
+      "ingredientId": "gelatin",
+      "namePl": "Żelatyna",
+      "nameUk": "Желатин",
+      "quantity": 25,
+      "unitCode": "g",
+      "notePl": "około 2,5 łyżki",
+      "noteUk": "близько 2,5 ложки"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 600,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "vanilla_sugar",
+      "namePl": "Cukier wanilinowy",
+      "nameUk": "Ванільний цукор",
+      "quantity": 8,
+      "unitCode": "g",
+      "notePl": "1 opakowanie",
+      "noteUk": "1 пакетик"
+    },
+    {
+      "ingredientId": "cocoa",
+      "namePl": "Kakao",
+      "nameUk": "Какао",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "1,5 łyżki",
+      "noteUk": "1,5 ложки"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "uses": [
+        {
+          "key": "gelatin"
+        }
+      ],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Żelatyna",
+        "labelUk": "Желатин"
+      },
+      "textPl": "Zalej {i:gelatin|żelatynę} {q:100 ml} zimnej wody i odstaw do napęcznienia.",
+      "textUk": "Залийте {i:gelatin|желатин} {q:100 ml} холодної води й залиште набрякати.",
+      "cuePl": "żelatyna wchłonęła wodę i jest galaretowata",
+      "cueUk": "желатин увібрав воду і став драглистим"
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
+      "textPl": "Ubij trzepaczką {i:sour_cream|śmietanę} w temperaturze pokojowej z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym}.",
+      "textUk": "Збийте вінчиком {i:sour_cream|сметану} кімнатної температури з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром}.",
+      "cuePl": "cukier całkiem się rozpuścił",
+      "cueUk": "цукор повністю розчинився"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "after": [
+        "s1",
+        "s2"
+      ],
+      "uses": [],
+      "textPl": "Podgrzewaj napęczniałą żelatynę w rondelku na małym ogniu, mieszając, aż się rozpuści, ale nie gotuj. Wlewaj ją cienkim strumieniem do śmietany, cały czas mieszając.",
+      "textUk": "Підігрівайте набряклий желатин у малій каструлі на малому вогні, помішуючи, поки він не розчиниться, але не кип'ятіть. Вливайте його тонким струменем у сметану, весь час помішуючи.",
+      "cuePl": "masa jest gładka, bez grudek żelatyny",
+      "cueUk": "маса гладка, без грудочок желатину"
+    },
+    {
+      "id": "s4",
+      "action": "cool",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1800,
+        "labelPl": "Biała warstwa",
+        "labelUk": "Білий шар"
+      },
+      "textPl": "Rozlej połowę masy do pucharków i wstaw do lodówki, aż lekko stężeje. Resztę zostaw w kuchni.",
+      "textUk": "Розлийте половину маси в креманки й поставте в холодильник, поки вона трохи не застигне. Решту залиште на кухні.",
+      "cuePl": "warstwa jest ścięta, ale lekko się klei",
+      "cueUk": "шар схопився, але трохи липкий"
+    },
+    {
+      "id": "s5",
+      "action": "pour",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "cocoa"
+        }
+      ],
+      "textPl": "Wmieszaj {i:cocoa|kakao} w pozostałą masę i ostrożnie wylej ją na białą warstwę.",
+      "textUk": "Вмішайте {i:cocoa|какао} в решту маси й обережно вилийте її на білий шар."
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 10800,
+        "maxSec": 14400,
+        "labelPl": "Tężenie galaretki",
+        "labelUk": "Застигання желе"
+      },
+      "textPl": "Wstaw galaretkę do lodówki, aż całkiem stężeje.",
+      "textUk": "Поставте желе в холодильник, поки воно повністю не застигне.",
+      "cuePl": "galaretka nie płynie po przechyleniu pucharka",
+      "cueUk": "желе не розтікається, якщо нахилити креманку"
+    }
+  ]
+}

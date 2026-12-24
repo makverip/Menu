@@ -1,0 +1,160 @@
+{
+  "id": "rec_pl_pieczarki_duszone",
+  "schema": 2,
+  "titlePl": "Pieczarki duszone w śmietanie",
+  "titleUk": "Печериці тушковані в сметані",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "budget"
+  ],
+  "timeMinutes": 20,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 54,
+  "emoji": "🍄",
+  "imageUrl": "asset:///recipes/rec_pl_pieczarki_duszone.webp",
+  "ingredients": [
+    {
+      "ingredientId": "mushrooms",
+      "namePl": "Pieczarki",
+      "nameUk": "Печериці",
+      "quantity": 500,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 25,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana",
+      "nameUk": "Сметана",
+      "quantity": 120,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki lub koperek",
+      "nameUk": "Петрушка або кріп",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "mushrooms"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Oczyść {i:mushrooms|pieczarki} i pokrój w plasterki. Obierz {i:onion|cebulę} i pokrój w drobną kostkę.",
+      "textUk": "Почистіть {i:mushrooms|печериці} й наріжте скибочками. Очистіть {i:onion|цибулю} й наріжте дрібними кубиками."
+    },
+    {
+      "id": "s2",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "timer": {
+        "minSec": 420,
+        "maxSec": 540,
+        "labelPl": "Pieczarki",
+        "labelUk": "Печериці"
+      },
+      "cuePl": "woda z pieczarek odparowała, a grzyby lekko się zrumieniły",
+      "cueUk": "рідина з печериць випарувалася, а гриби злегка підрум'янилися",
+      "textPl": "Roztop {i:butter|masło} na patelni, wrzuć cebulę i pieczarki. Smaż bez przykrycia, aż odparuje sok.",
+      "textUk": "Розтопіть {i:butter|масло} на сковороді, додайте цибулю та печериці. Смажте без кришки, доки не википить рідина."
+    },
+    {
+      "id": "s3",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Sos śmietanowy",
+        "labelUk": "Сметанний соус"
+      },
+      "cuePl": "sos zgęstniał i równomiernie otula pieczarki",
+      "cueUk": "соус загуснув і рівномірно вкриває печериці",
+      "textPl": "Zmniejsz ogień, dodaj {i:sour_cream|śmietanę}, {i:salt|sól} i {i:black_pepper|pieprz}. Duś chwilę pod przykryciem, aż sos zgęstnieje.",
+      "textUk": "Зменште вогонь, додайте {i:sour_cream|сметану}, {i:salt|сіль} і {i:black_pepper|перець}. Тушкуйте трохи під кришкою, доки соус не загусне."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Posyp posiekaną {i:herbs|zieleniną} i podawaj na ciepło jako dodatek do ziemniaków lub kaszy.",
+      "textUk": "Посипте посіченою {i:herbs|зеленню} й подавайте теплими як гарнір до картоплі або каші."
+    }
+  ]
+}

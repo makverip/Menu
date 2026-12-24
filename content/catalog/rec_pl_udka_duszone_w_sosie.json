@@ -1,0 +1,302 @@
+{
+  "id": "rec_pl_udka_duszone_w_sosie",
+  "schema": 2,
+  "titlePl": "Udka z kurczaka duszone w sosie",
+  "titleUk": "Курячі стегна тушковані в соусі",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "one_pot",
+    "budget",
+    "no_oven"
+  ],
+  "timeMinutes": 85,
+  "activeMinutes": 35,
+  "difficulty": 1,
+  "baseServings": 4,
+  "popularity": 82,
+  "emoji": "🍗",
+  "ingredients": [
+    {
+      "ingredientId": "chicken_thighs",
+      "namePl": "Udka z kurczaka",
+      "nameUk": "Курячі стегна",
+      "quantity": 1000,
+      "unitCode": "g",
+      "notePl": "około 4 udka",
+      "noteUk": "близько 4 стегон"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 5,
+      "unitCode": "g",
+      "notePl": "około 2 łyżeczki",
+      "noteUk": "близько 2 чайних ложок"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 40,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 3,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "2 liście",
+      "noteUk": "2 листки"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Духмяний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "kilka ziaren",
+      "noteUk": "кілька горошин"
+    },
+    {
+      "ingredientId": "sour_cream",
+      "namePl": "Śmietana 18%",
+      "nameUk": "Сметана 18%",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 15,
+      "unitCode": "g",
+      "notePl": "około 1 łyżka",
+      "noteUk": "близько 1 столової ложки"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Natka pietruszki",
+      "nameUk": "Зелена петрушка",
+      "quantity": 15,
+      "unitCode": "g",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "season",
+      "uses": [
+        {
+          "key": "chicken_thighs"
+        },
+        {
+          "key": "salt",
+          "part": 0.6
+        },
+        {
+          "key": "black_pepper",
+          "part": 0.5
+        },
+        {
+          "key": "paprika_sweet"
+        }
+      ],
+      "textPl": "Osusz {i:chicken_thighs|udka} ręcznikiem papierowym i natrzyj {i:salt|solą}, {i:black_pepper|pieprzem} i {i:paprika_sweet|papryką słodką}.",
+      "textUk": "Обсушіть {i:chicken_thighs|стегна} паперовим рушником і натріть {i:salt|сіллю}, {i:black_pepper|перцем} та {i:paprika_sweet|солодкою паприкою}."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "onion"
+        },
+        {
+          "key": "garlic"
+        }
+      ],
+      "textPl": "Obierz {i:onion|cebulę} i pokrój w piórka, {i:garlic|czosnek} posiekaj.",
+      "textUk": "Очистіть {i:onion|цибулю} й наріжте тонкими півкільцями, {i:garlic|часник} посічіть."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 480,
+        "maxSec": 720,
+        "labelPl": "Udka",
+        "labelUk": "Стегна"
+      },
+      "textPl": "Rozgrzej {i:oil|olej} na dużej patelni z pokrywką i obsmaż udka z obu stron, zaczynając od strony skóry. Przełóż je na talerz.",
+      "textUk": "Розігрійте {i:oil|олію} на великій сковороді з кришкою й обсмажте стегна з обох боків, починаючи зі шкіри. Перекладіть їх на тарілку.",
+      "cuePl": "skóra jest złocista",
+      "cueUk": "шкіра золотиста"
+    },
+    {
+      "id": "s4",
+      "action": "saute",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Cebula",
+        "labelUk": "Цибуля"
+      },
+      "textPl": "Na tym samym tłuszczu podsmaż cebulę, a pod koniec dodaj czosnek.",
+      "textUk": "На тому самому жирі підсмажте цибулю, а наприкінці додайте часник.",
+      "cuePl": "cebula jest szklista i miękka",
+      "cueUk": "цибуля прозора й м'яка"
+    },
+    {
+      "id": "s5",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "background": true,
+      "after": [
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        }
+      ],
+      "timer": {
+        "minSec": 2100,
+        "maxSec": 2700,
+        "labelPl": "Duszenie",
+        "labelUk": "Тушкування"
+      },
+      "textPl": "Włóż udka z powrotem na patelnię, dodaj {i:bay_leaf|liście laurowe} i {i:allspice|ziele angielskie}, wlej {q:300 ml} wody. Przykryj i duś na małym ogniu.",
+      "textUk": "Поверніть стегна на сковороду, додайте {i:bay_leaf|лавровий лист} і {i:allspice|духмяний перець}, влийте {q:300 ml} води. Накрийте кришкою й тушкуйте на малому вогні.",
+      "cuePl": "mięso łatwo odchodzi od kości",
+      "cueUk": "м'ясо легко відстає від кістки"
+    },
+    {
+      "id": "s6",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "after": [
+        "s5"
+      ],
+      "uses": [
+        {
+          "key": "sour_cream"
+        },
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "W miseczce wymieszaj {i:sour_cream|śmietanę} z {i:flour|mąką} i kilkoma łyżkami gorącego sosu z patelni.",
+      "textUk": "У мисочці змішайте {i:sour_cream|сметану} з {i:flour|борошном} і кількома ложками гарячого соусу зі сковороди."
+    },
+    {
+      "id": "s7",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "salt",
+          "part": 0.4
+        },
+        {
+          "key": "black_pepper",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 300,
+        "maxSec": 420,
+        "labelPl": "Sos",
+        "labelUk": "Соус"
+      },
+      "textPl": "Wlej śmietanową zawiesinę do sosu, wymieszaj i gotuj na małym ogniu. Dopraw {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Влийте сметанну суміш у соус, перемішайте й варіть на малому вогні. Приправте {i:salt|сіллю} та {i:black_pepper|перцем}.",
+      "cuePl": "sos zgęstniał i jest kremowy",
+      "cueUk": "соус загусів і став кремовим"
+    },
+    {
+      "id": "s8",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "herbs"
+        }
+      ],
+      "textPl": "Posyp {i:herbs|natką pietruszki} i podawaj z kaszą, ryżem lub ziemniakami.",
+      "textUk": "Посипте {i:herbs|петрушкою} й подавайте з кашею, рисом або картоплею."
+    }
+  ],
+  "imageUrl": "asset:///recipes/rec_pl_udka_duszone_w_sosie.webp"
+}

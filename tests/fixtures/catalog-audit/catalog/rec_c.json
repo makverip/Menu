@@ -1,0 +1,28 @@
+{
+  "id": "rec_c",
+  "schema": 2,
+  "titlePl": "Sernik krakowski",
+  "titleUk": "Краківський сирник",
+  "categoryId": "snack",
+  "courseId": "baking",
+  "mealTimes": ["snack"],
+  "cuisineId": "polish",
+  "difficulty": 2,
+  "timeMinutes": 90,
+  "activeMinutes": 25,
+  "baseServings": 8,
+  "imageUrl": "asset:///recipes/rec_c.webp",
+  "ingredients": [
+    { "ingredientId": "twarog", "key": "cheese", "namePl": "Twaróg", "nameUk": "Сир", "quantity": 1000, "unitCode": "g" },
+    { "ingredientId": "eggs", "namePl": "Jajka", "nameUk": "Яйця", "quantity": 5, "unitCode": "pcs" },
+    { "ingredientId": "sugar", "namePl": "Cukier", "nameUk": "Цукор", "quantity": 200, "unitCode": "g" }
+  ],
+  "stepsPl": ["Utrzyj ser z jajkami i cukrem.", "Przełóż do formy.", "Piecz 60 minut w 180°C."],
+  "stepsUk": ["Змішайте сир з яйцями й цукром.", "Викладіть у форму.", "Випікайте 60 хвилин при 180°C."],
+  "steps": [
+    { "id": "s1", "action": "mix", "textPl": "Utrzyj {i:cheese|ser} z jajkami i cukrem.", "textUk": "Змішайте {i:cheese|сир} з яйцями й цукром.", "uses": [{ "key": "cheese" }, { "key": "eggs" }, { "key": "sugar" }] },
+    { "id": "s2", "action": "mix", "textPl": "Przełóż do formy.", "textUk": "Викладіть у форму." },
+    { "id": "s3", "action": "bake", "textPl": "Piecz 60 minut w 180°C.", "textUk": "Випікайте 60 хвилин при 180°C.", "timer": { "minSec": 3600 }, "oven": { "celsius": 180 } },
+    { "id": "s4", "action": "cool", "textPl": "Wystudź sernik i schłódź przez noc.", "textUk": "Остудіть сирник і охолодіть через ніч." }
+  ]
+}

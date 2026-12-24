@@ -1,0 +1,272 @@
+{
+  "id": "rec_pl_ryba_po_grecku",
+  "schema": 2,
+  "titlePl": "Ryba po grecku",
+  "titleUk": "Риба під морквяним маринадом",
+  "categoryId": "lunch",
+  "courseId": "main",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "make_ahead",
+    "wigilia",
+    "rizdvo"
+  ],
+  "timeMinutes": 170,
+  "activeMinutes": 40,
+  "difficulty": 2,
+  "baseServings": 6,
+  "popularity": 67,
+  "emoji": "🐟",
+  "imageUrl": "asset:///recipes/rec_pl_ryba_po_grecku.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pollock_fillet",
+      "namePl": "Filet z mintaja",
+      "nameUk": "Філе минтая",
+      "quantity": 700,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "carrot",
+      "namePl": "Marchew",
+      "nameUk": "Морква",
+      "quantity": 4,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "parsnip_root",
+      "namePl": "Pietruszka lub pasternak",
+      "nameUk": "Корінь петрушки або пастернаку",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "celeriac",
+      "namePl": "Seler korzeniowy",
+      "nameUk": "Корінь селери",
+      "quantity": 0.25,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "onion",
+      "namePl": "Cebula",
+      "nameUk": "Цибуля",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "tomato_paste",
+      "namePl": "Koncentrat pomidorowy",
+      "nameUk": "Томатна паста",
+      "quantity": 80,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "flour",
+      "namePl": "Mąka pszenna",
+      "nameUk": "Борошно",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 6,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "bay_leaf",
+      "namePl": "Liść laurowy",
+      "nameUk": "Лавровий лист",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "allspice",
+      "namePl": "Ziele angielskie",
+      "nameUk": "Запашний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.5,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz",
+      "nameUk": "Перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "season",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "pollock_fillet"
+        },
+        {
+          "key": "lemon"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Rozmrożonego {i:pollock_fillet|mintaja} dobrze osusz, pokrój na kawałki, skrop sokiem z {i:lemon|cytryny} i posól częścią {i:salt|soli}.",
+      "textUk": "Розморожене {i:pollock_fillet|філе минтая} добре обсушіть, наріжте шматками, збризніть соком {i:lemon|лимона} й посоліть частиною {i:salt|солі}."
+    },
+    {
+      "id": "s2",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "oil",
+          "part": 0.5
+        }
+      ],
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Ryba",
+        "labelUk": "Риба"
+      },
+      "textPl": "Obtocz kawałki w {i:flour|mące} i smaż na {i:oil|oleju} z obu stron, aż ryba będzie biała w środku.",
+      "textUk": "Обваляйте шматки в {i:flour|борошні} й смажте на {i:oil|олії} з обох боків, доки риба всередині не стане білою.",
+      "cuePl": "mięso łatwo dzieli się na płatki",
+      "cueUk": "м'ясо легко ділиться на пластівці"
+    },
+    {
+      "id": "s3",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "carrot"
+        },
+        {
+          "key": "parsnip_root"
+        },
+        {
+          "key": "celeriac"
+        },
+        {
+          "key": "onion"
+        }
+      ],
+      "textPl": "Zetrzyj {i:carrot|marchew}, {i:parsnip_root|pietruszkę} i {i:celeriac|seler} na grubych oczkach, a {i:onion|cebulę} pokrój w kostkę.",
+      "textUk": "Натріть {i:carrot|моркву}, {i:parsnip_root|петрушку} та {i:celeriac|селеру} на крупній тертці, а {i:onion|цибулю} наріжте кубиками."
+    },
+    {
+      "id": "s4",
+      "action": "stew",
+      "heat": "low",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil",
+          "part": 0.5
+        },
+        {
+          "key": "bay_leaf"
+        },
+        {
+          "key": "allspice"
+        },
+        {
+          "key": "tomato_paste"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Warzywa",
+        "labelUk": "Овочі"
+      },
+      "textPl": "Zeszklij cebulę na {i:oil|oleju}, dodaj warzywa, {i:bay_leaf|liść laurowy}, {i:allspice|ziele angielskie} i trochę wody. Duś pod przykryciem do miękkości, potem dodaj {i:tomato_paste|koncentrat}, {i:sugar|cukier}, {i:black_pepper|pieprz} i resztę soli.",
+      "textUk": "Спасеруйте цибулю на {i:oil|олії}, додайте овочі, {i:bay_leaf|лавровий лист}, {i:allspice|запашний перець} і трохи води. Тушкуйте під кришкою до м'якості, потім додайте {i:tomato_paste|томатну пасту}, {i:sugar|цукор}, {i:black_pepper|перець} і решту солі.",
+      "cuePl": "marchew jest miękka, sos gęsty",
+      "cueUk": "морква м'яка, соус густий"
+    },
+    {
+      "id": "s5",
+      "action": "assemble",
+      "tools": [
+        "baking_dish"
+      ],
+      "uses": [],
+      "textPl": "W naczyniu układaj warstwami warzywa i rybę, kończąc warzywami.",
+      "textUk": "Викладайте у посуд шарами овочі й рибу, останніми мають бути овочі."
+    },
+    {
+      "id": "s6",
+      "action": "cool",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 5400,
+        "labelPl": "Chłodzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Wystudź, a potem wstaw do lodówki, żeby się przegryzło. Przechowuj w lodówce do 2 dni.",
+      "textUk": "Остудіть, а потім поставте в холодильник, щоб смаки поєдналися. Зберігайте в холодильнику до 2 днів."
+    }
+  ],
+  "prepAhead": [
+    {
+      "textPl": "Rozmroź rybę w lodówce, na talerzu lub w misce.",
+      "textUk": "Розморозьте рибу в холодильнику, на тарілці або в мисці.",
+      "minutesBefore": 480
+    }
+  ]
+}

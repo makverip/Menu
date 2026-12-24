@@ -1,0 +1,139 @@
+{
+  "id": "rec_uk_kasza_gryczana_z_mlekiem",
+  "schema": 2,
+  "titlePl": "Kasza gryczana z mlekiem",
+  "titleUk": "Гречка з молоком",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "dinner"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "one_pot",
+    "budget",
+    "kids",
+    "few_ingredients"
+  ],
+  "timeMinutes": 25,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 49,
+  "emoji": "🥣",
+  "imageUrl": "asset:///recipes/rec_uk_kasza_gryczana_z_mlekiem.webp",
+  "ingredients": [
+    {
+      "ingredientId": "buckwheat",
+      "namePl": "Kasza gryczana prażona",
+      "nameUk": "Гречана крупа",
+      "quantity": 150,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "milk",
+      "namePl": "Mleko",
+      "nameUk": "Молоко",
+      "quantity": 400,
+      "unitCode": "ml"
+    },
+    {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 15,
+      "unitCode": "g",
+      "scaling": "to_taste",
+      "notePl": "około 1 łyżka",
+      "noteUk": "близько 1 ст. ложки"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "wash",
+      "tools": [
+        "sieve",
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "buckwheat"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Opłucz {i:buckwheat|kaszę gryczaną} na sitku pod bieżącą wodą, przesyp do garnka, zalej {q:300 ml} wody i dodaj {i:salt|sól}.",
+      "textUk": "Промийте {i:buckwheat|гречану крупу} в ситі під проточною водою, пересипте в каструлю, залийте {q:300 ml} води й додайте {i:salt|сіль}."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s1"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 900,
+        "maxSec": 1080,
+        "labelPl": "Gotowanie kaszy",
+        "labelUk": "Варіння гречки"
+      },
+      "cuePl": "kasza wchłonęła całą wodę, jest miękka i sypka",
+      "cueUk": "гречка ввібрала всю воду, стала м'якою та розсипчастою",
+      "textPl": "Doprowadź do wrzenia, po czym przykryj garnek i gotuj na małym ogniu bez mieszania, aż kasza wchłonie wodę.",
+      "textUk": "Доведіть до кипіння, після чого накрийте каструлю кришкою й варіть на малому вогні не перемішуючи, доки крупа не вбере воду."
+    },
+    {
+      "id": "s3",
+      "action": "serve",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "after": [
+        "s2"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        },
+        {
+          "key": "milk"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Podgrzanie z mlekiem",
+        "labelUk": "Прогрівання з молоком"
+      },
+      "textPl": "Dodaj do kaszy {i:butter|masło}, wlej {i:milk|mleko} i krótko podgrzej razem bez gotowania, a następnie rozłóż do miseczek i osłódź {i:sugar|cukrem}.",
+      "textUk": "Додайте до гречки {i:butter|масло}, влийте {i:milk|молоко} й коротко прогрійте разом не доводячи до кипіння, а потім розкладіть по мисках і підсолодіть {i:sugar|цукром}."
+    }
+  ]
+}

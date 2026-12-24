@@ -1,0 +1,214 @@
+{
+  "id": "rec_uk_roladki_z_baklazana",
+  "schema": 2,
+  "titlePl": "Roladki z bakłażana",
+  "titleUk": "Баклажанні рулетики",
+  "categoryId": "snack",
+  "courseId": "snack",
+  "mealTimes": [
+    "dinner",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "party",
+    "no_oven",
+    "make_ahead"
+  ],
+  "timeMinutes": 40,
+  "activeMinutes": 30,
+  "difficulty": 2,
+  "baseServings": 4,
+  "seasonMonths": [
+    7,
+    8,
+    9
+  ],
+  "popularity": 55,
+  "emoji": "🍆",
+  "imageUrl": "asset:///recipes/rec_uk_roladki_z_baklazana.webp",
+  "ingredients": [
+    {
+      "ingredientId": "eggplant_vegetable",
+      "namePl": "Bakłażan",
+      "nameUk": "Баклажан",
+      "quantity": 2,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "cream_cheese",
+      "namePl": "Serek śmietankowy",
+      "nameUk": "Крем-сир вершковий",
+      "quantity": 200,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "walnuts",
+      "namePl": "Orzechy włoskie",
+      "nameUk": "Волоські горіхи",
+      "quantity": 40,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "tomatoes",
+      "namePl": "Pomidor",
+      "nameUk": "Помідор",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbs",
+      "namePl": "Świeży koperek lub natka pietruszki",
+      "nameUk": "Свіжий кріп або петрушка",
+      "quantity": 15,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do smażenia",
+      "nameUk": "Олія для смаження",
+      "quantity": 3,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "eggplant_vegetable"
+        },
+        {
+          "key": "salt",
+          "part": 0.7
+        }
+      ],
+      "textPl": "Umyj {i:eggplant_vegetable|bakłażany}, odetnij końcówki i pokrój wzdłuż na plastry o grubości około 5 mm. Oprósz je {i:salt|solą}.",
+      "textUk": "Помийте {i:eggplant_vegetable|баклажани}, відріжте кінчики й наріжте уздовж тонкими пластинками завтовшки близько 5 мм. Присипте їх {i:salt|сіллю}."
+    },
+    {
+      "id": "s2",
+      "action": "rest",
+      "background": true,
+      "uses": [],
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Zmiękczanie bakłażana",
+        "labelUk": "Розм'якшення баклажанів"
+      },
+      "textPl": "Odstaw posolone plastry, aż puszczą sok, po czym osusz je dokładnie ręcznikiem papierowym.",
+      "textUk": "Залиште підсолені пластинки, доки не пустять сік, а потім ретельно обсушіть їх паперовим рушником.",
+      "cuePl": "na powierzchni plastrów pojawiły się krople soku",
+      "cueUk": "на поверхні баклажанів з'явилися краплі соку"
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "walnuts"
+        },
+        {
+          "key": "herbs"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "cream_cheese"
+        },
+        {
+          "key": "salt",
+          "part": 0.3
+        },
+        {
+          "key": "black_pepper"
+        },
+        {
+          "key": "tomatoes"
+        }
+      ],
+      "textPl": "Drobno posiekaj {i:walnuts|orzechy włoskie} oraz {i:herbs|zieleninę}. Wymieszaj je w miseczce z {i:cream_cheese|serkiem śmietankowym}, przeciśniętym przez praskę {i:garlic|czosnkiem}, resztą {i:salt|soli} i {i:black_pepper|pieprzem}. Pokrój {i:tomatoes|pomidora} w niewielkie słupki.",
+      "textUk": "Дрібно посічіть {i:walnuts|волоські горіхи} та {i:herbs|зелень}. Змішайте їх у мисочці з {i:cream_cheese|вершковим крем-сиром}, видавленим через прес {i:garlic|часником}, рештою {i:salt|солі} та {i:black_pepper|перцем}. Наріжте {i:tomatoes|помідор} невеликими брусочками."
+    },
+    {
+      "id": "s4",
+      "action": "fry",
+      "after": [
+        "s2"
+      ],
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "timer": {
+        "minSec": 240,
+        "maxSec": 360,
+        "labelPl": "Jedna partia",
+        "labelUk": "Одна партія"
+      },
+      "textPl": "Rozgrzej na patelni {i:oil|olej} i smaż osuszone plastry bakłażana partiami na średnim ogniu z obu stron do lekkiego zrumienienia. Odkładaj na ręcznik papierowy do przestudzenia.",
+      "textUk": "Розігрійте на сковороді {i:oil|олію} та смажте обсушені пластинки баклажана партіями на середньому вогні з обох боків до легкої рум'яності. Викладайте на паперовий рушник і остудіть.",
+      "cuePl": "plastry są złociste, miękkie i elastyczne przy zginaniu",
+      "cueUk": "пластинки золотисті, м'які й легко згинаються"
+    },
+    {
+      "id": "s5",
+      "action": "roll",
+      "after": [
+        "s3",
+        "s4"
+      ],
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [],
+      "textPl": "Posmaruj każdy przestudzony plaster bakłażana nadzieniem serowym, ułóż na jednym końcu słupek pomidora i zwiń w ciasną roladkę.",
+      "textUk": "Намастіть кожну остиглу пластинку баклажана сирною начинкою, покладіть з одного краю брусочок помідора й щільно згорніть рулетиком."
+    },
+    {
+      "id": "s6",
+      "action": "serve",
+      "uses": [],
+      "textPl": "Ułóż roladki łączeniem do dołu na półmisku i podawaj w temperaturze pokojowej lub lekko schłodzone.",
+      "textUk": "Викладіть рулетики швом донизу на тарілку й подавайте кімнатної температури або злегка охолодженими."
+    }
+  ]
+}

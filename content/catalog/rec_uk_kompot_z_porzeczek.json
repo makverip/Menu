@@ -1,0 +1,127 @@
+{
+  "id": "rec_uk_kompot_z_porzeczek",
+  "schema": 2,
+  "titlePl": "Kompot z porzeczek",
+  "titleUk": "Компот зі смородини",
+  "categoryId": "snack",
+  "courseId": "drink",
+  "mealTimes": [
+    "lunch",
+    "snack"
+  ],
+  "cuisineId": "ukrainian",
+  "tags": [
+    "few_ingredients",
+    "one_pot",
+    "budget",
+    "kids"
+  ],
+  "timeMinutes": 50,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 8,
+  "seasonMonths": [
+    7
+  ],
+  "popularity": 49,
+  "emoji": "🫐",
+  "imageUrl": "asset:///recipes/rec_uk_kompot_z_porzeczek.webp",
+  "ingredients": [
+    {
+      "ingredientId": "currants_fruit",
+      "namePl": "Porzeczki czarne lub czerwone",
+      "nameUk": "Чорна або червона смородина",
+      "quantity": 400,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 120,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "fresh_mint",
+      "namePl": "Mięta świeża",
+      "nameUk": "Свіжа м'ята",
+      "quantity": 10,
+      "unitCode": "g",
+      "optional": true,
+      "notePl": "kilka gałązek",
+      "noteUk": "кілька гілочок"
+    },
+    {
+      "ingredientId": "lemon",
+      "namePl": "Cytryna",
+      "nameUk": "Лимон",
+      "quantity": 0.25,
+      "unitCode": "pcs",
+      "optional": true
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "boil",
+      "heat": "high",
+      "tools": [
+        "bowl",
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "currants_fruit"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "textPl": "Opłucz {i:currants_fruit|porzeczki} i zdejmij owoce z gałązek. Zagotuj w garnku {q:2000 ml} wody z {i:sugar|cukrem}, mieszając do rozpuszczenia.",
+      "textUk": "Промийте {i:currants_fruit|смородину} й зніміть ягоди з гілочок. Доведіть до кипіння в каструлі {q:2000 ml} води з {i:sugar|цукром}, помішуючи до розчинення."
+    },
+    {
+      "id": "s2",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Kompot",
+        "labelUk": "Компот"
+      },
+      "textPl": "Wsyp porzeczki do wrzątku, ponownie zagotuj i gotuj krótko na małym ogniu.",
+      "textUk": "Всипте смородину в окріп, знову доведіть до кипіння й недовго варіть на малому вогні.",
+      "cuePl": "owoce lekko pękają, a woda nabiera głębokiego koloru",
+      "cueUk": "ягоди злегка тріскаються, а вода набуває насиченого кольору"
+    },
+    {
+      "id": "s3",
+      "action": "rest",
+      "tools": [
+        "pot"
+      ],
+      "uses": [
+        {
+          "key": "fresh_mint"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "timer": {
+        "minSec": 1800,
+        "maxSec": 3600,
+        "labelPl": "Stygnięcie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Zdejmij garnek z ognia, dodaj {i:fresh_mint|miętę} oraz plasterki {i:lemon|cytryny} i odstaw pod przykryciem do ostygnięcia, po czym podawaj schłodzony.",
+      "textUk": "Зніміть каструлю з вогню, додайте {i:fresh_mint|м'яту} та скибочки {i:lemon|лимона} й залиште під кришкою охолонути, після чого подавайте прохолодним."
+    }
+  ]
+}

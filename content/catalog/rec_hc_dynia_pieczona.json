@@ -1,0 +1,135 @@
+{
+  "id": "rec_hc_dynia_pieczona",
+  "schema": 2,
+  "titlePl": "Dynia pieczona",
+  "titleUk": "Запечений гарбуз",
+  "categoryId": "lunch",
+  "courseId": "side",
+  "mealTimes": [
+    "lunch",
+    "dinner"
+  ],
+  "cuisineId": "home_classic",
+  "tags": [
+    "oven",
+    "sheet_pan",
+    "few_ingredients"
+  ],
+  "timeMinutes": 35,
+  "activeMinutes": 10,
+  "difficulty": 1,
+  "baseServings": 4,
+  "seasonMonths": [
+    9,
+    10,
+    11
+  ],
+  "popularity": 76,
+  "emoji": "🎃",
+  "imageUrl": "asset:///recipes/rec_hc_dynia_pieczona.webp",
+  "ingredients": [
+    {
+      "ingredientId": "pumpkin",
+      "namePl": "Dynia",
+      "nameUk": "Гарбуз",
+      "quantity": 700,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej lub oliwa",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "garlic",
+      "namePl": "Czosnek",
+      "nameUk": "Часник",
+      "quantity": 2,
+      "unitCode": "clove"
+    },
+    {
+      "ingredientId": "herbes_de_provence",
+      "namePl": "Zioła prowansalskie",
+      "nameUk": "Прованські трави",
+      "quantity": 4,
+      "unitCode": "g",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "prep",
+      "tools": [
+        "cutting_board",
+        "bowl",
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "pumpkin"
+        },
+        {
+          "key": "oil"
+        },
+        {
+          "key": "garlic"
+        },
+        {
+          "key": "herbes_de_provence"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ],
+      "textPl": "Usuń pestki z {i:pumpkin|dyni}, pokrój ją w grubą kostkę i wymieszaj w misce z {i:oil|olejem}, przeciśniętym {i:garlic|czosnkiem}, {i:herbes_de_provence|ziołami prowansalskimi}, {i:salt|solą} i {i:black_pepper|pieprzem}. Rozłóż na blasze wyłożonej papierem do pieczenia.",
+      "textUk": "Видаліть насіння з {i:pumpkin|гарбуза}, наріжте його крупними кубиками й змішайте в мисці з {i:oil|олією}, видавленим {i:garlic|часником}, {i:herbes_de_provence|прованськими травами}, {i:salt|сіллю} та {i:black_pepper|перцем}. Викладіть на деко, застелене пергаментом."
+    },
+    {
+      "id": "s2",
+      "action": "roast",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "oven": {
+        "celsius": 200,
+        "mode": "top_bottom",
+        "preheat": true
+      },
+      "timer": {
+        "minSec": 1500,
+        "maxSec": 1800,
+        "labelPl": "Dynia",
+        "labelUk": "Гарбуз"
+      },
+      "cuePl": "dynia jest miękka w środku i zrumieniona na brzegach",
+      "cueUk": "гарбуз м'який усередині й рум'яний по краях",
+      "uses": [],
+      "textPl": "Wstaw blachę do piekarnika i piecz, w połowie czasu przemieszaj.",
+      "textUk": "Поставте деко в духовку й запікайте, посередині часу перемішайте."
+    }
+  ]
+}

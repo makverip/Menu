@@ -1,0 +1,177 @@
+{
+  "id": "rec_pl_placuszki_owsiane",
+  "schema": 2,
+  "titlePl": "Placuszki owsiane",
+  "titleUk": "Вівсяні оладки",
+  "categoryId": "breakfast",
+  "courseId": "breakfast",
+  "mealTimes": [
+    "breakfast",
+    "snack"
+  ],
+  "cuisineId": "polish",
+  "tags": [
+    "quick",
+    "kids",
+    "no_oven"
+  ],
+  "timeMinutes": 30,
+  "activeMinutes": 20,
+  "difficulty": 1,
+  "baseServings": 2,
+  "popularity": 68,
+  "emoji": "🥞",
+  "imageUrl": "asset:///recipes/rec_pl_placuszki_owsiane.webp",
+  "ingredients": [
+    {
+      "ingredientId": "oatmeal",
+      "namePl": "Płatki owsiane",
+      "nameUk": "Вівсянка",
+      "quantity": 100,
+      "unitCode": "g",
+      "notePl": "błyskawiczne",
+      "noteUk": "швидкого приготування"
+    },
+    {
+      "ingredientId": "kefir",
+      "namePl": "Kefir",
+      "nameUk": "Кефір",
+      "quantity": 180,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "eggs",
+      "namePl": "Jajka",
+      "nameUk": "Яйця",
+      "quantity": 1,
+      "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sugar",
+      "namePl": "Cukier",
+      "nameUk": "Цукор",
+      "quantity": 12,
+      "unitCode": "g",
+      "notePl": "1 łyżka",
+      "noteUk": "1 ст. ложка",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач тіста",
+      "quantity": 4,
+      "unitCode": "g",
+      "scaling": "fixed",
+      "notePl": "1 łyżeczka",
+      "noteUk": "1 ч. ложка"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "fixed"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 1,
+      "unitCode": "tbsp",
+      "notePl": "do smażenia",
+      "noteUk": "для смаження"
+    }
+  ],
+  "steps": [
+    {
+      "id": "s1",
+      "action": "soak",
+      "tools": [
+        "bowl"
+      ],
+      "background": true,
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Namaczanie",
+        "labelUk": "Замочування"
+      },
+      "uses": [
+        {
+          "key": "oatmeal"
+        },
+        {
+          "key": "kefir"
+        }
+      ],
+      "textPl": "Zalej {i:oatmeal|płatki owsiane} {i:kefir|kefirem}, wymieszaj i odstaw, żeby płatki zmiękły.",
+      "textUk": "Залийте {i:oatmeal|вівсянку} {i:kefir|кефіром}, перемішайте й залиште, щоб пластівці розм’якли."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s1"
+      ],
+      "cuePl": "masa jest gęsta i trzyma się na łyżce",
+      "cueUk": "маса густа й тримається на ложці",
+      "uses": [
+        {
+          "key": "eggs"
+        },
+        {
+          "key": "sugar"
+        },
+        {
+          "key": "baking_powder"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Dodaj {i:eggs|jajko}, {i:sugar|cukier}, {i:baking_powder|proszek do pieczenia} i {i:salt|sól}, po czym dokładnie wymieszaj.",
+      "textUk": "Додайте {i:eggs|яйце}, {i:sugar|цукор}, {i:baking_powder|розпушувач} та {i:salt|сіль}, після чого ретельно перемішайте."
+    },
+    {
+      "id": "s3",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "after": [
+        "s2"
+      ],
+      "timer": {
+        "minSec": 120,
+        "maxSec": 180,
+        "labelPl": "Jedna strona",
+        "labelUk": "Один бік"
+      },
+      "cuePl": "spód jest złocisty, na wierzchu pojawiają się bąbelki",
+      "cueUk": "спідній бік золотистий, на поверхні з’являються бульбашки",
+      "uses": [
+        {
+          "key": "oil"
+        }
+      ],
+      "textPl": "Rozgrzej {i:oil|olej} na patelni i smaż małe placuszki na średnim ogniu, każdy z obu stron.",
+      "textUk": "Розігрійте {i:oil|олію} на пательні й смажте невеликі оладки на середньому вогні з обох боків."
+    },
+    {
+      "id": "s4",
+      "action": "serve",
+      "after": [
+        "s3"
+      ],
+      "uses": [],
+      "textPl": "Podawaj placuszki ciepłe, na przykład z jogurtem lub owocami.",
+      "textUk": "Подавайте оладки теплими, наприклад з йогуртом або фруктами."
+    }
+  ]
+}

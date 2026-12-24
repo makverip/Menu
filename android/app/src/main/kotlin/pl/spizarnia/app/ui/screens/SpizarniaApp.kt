@@ -3,6 +3,10 @@ package pl.spizarnia.app.ui.screens
 import android.app.Activity
 import android.view.WindowManager
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.EnterTransition
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -20,23 +24,34 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import pl.spizarnia.app.domain.TimerAlarms
 import pl.spizarnia.app.ui.AppTab
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.SnackbarMessage
 import pl.spizarnia.app.ui.components.UndoToastOverlay
+import pl.spizarnia.app.ui.components.Dims
+import pl.spizarnia.app.ui.components.LoadingScreen
 import pl.spizarnia.app.ui.components.SpizarniaIcons
-import pl.spizarnia.app.ui.components.SpizarniaJarLogoTile
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
 
 @Composable
 fun SpizarniaApp(
-  vm: KitchenViewModel = viewModel()
+  vm: KitchenViewModel = viewModel(),
+  /** False while the iPhone's keyboard is open: the bottom bars would stand on top of it (on Android it covers them). */
+  showBottomBars: Boolean = true
 ) {
   val state by vm.uiState.collectAsStateWithLifecycle()
+
+  // While the app is on screen, fetch the family's changes now and once a minute.
+  LifecycleStartEffect(vm) {
+    vm.onAppForeground()
+    onStopOrDispose { vm.onAppBackground() }
+  }
 
   // One toast at a time: a newer message replaces the one on screen and restarts its countdown.
   var activeToast by remember { mutableStateOf<SnackbarMessage?>(null) }
@@ -44,9 +59,11 @@ fun SpizarniaApp(
     vm.snackbarEvents.collect { evt -> activeToast = evt }
   }
 
-  // Keep screen awake ONLY when user enters "Я в магазині" and setting is enabled
+  // Keep the screen awake in "Я в магазині" and in the cooking mode, each behind its own setting;
+  // the flag is cleared as soon as the user leaves.
   val view = LocalView.current
-  val keepAwakeActive = state.isInStoreModeOpen && state.keepScreenOn
+  val keepAwakeActive = (state.isInStoreModeOpen && state.keepScreenOn) ||
+    (state.isCookingStepsOpen && state.keepScreenOnCooking)
   DisposableEffect(keepAwakeActive) {
     val window = (view.context as? Activity)?.window
     if (keepAwakeActive) {
@@ -72,18 +89,41 @@ fun SpizarniaApp(
     vm.handleSystemBack()
   }
 
-  if (!state.isLoaded) {
-    Box(
-      modifier = Modifier
-        .fillMaxSize()
-        .background(BgPrimary),
-      contentAlignment = Alignment.Center
-    ) {
-      SpizarniaJarLogoTile(tileSize = 76.dp, cornerRadius = 22.dp)
-    }
-    return
+  // The first screen takes long enough to draw for a fade started with it to be over before it is
+  // seen, so the loading screen stays until that first frame is out.
+  var isFirstScreenDrawn by remember { mutableStateOf(state.isLoaded) }
+  LaunchedEffect(state.isLoaded) {
+    if (!state.isLoaded) return@LaunchedEffect
+    withFrameNanos { }
+    isFirstScreenDrawn = true
   }
 
+  Box(modifier = Modifier.fillMaxSize()) {
+    if (state.isLoaded) {
+      LoadedApp(
+        state = state,
+        vm = vm,
+        showBottomBars = showBottomBars,
+        activeToast = activeToast,
+        onToastDismiss = { activeToast = null }
+      )
+    }
+    // Over the first screen, so that it fades into it instead of blinking out.
+    AnimatedVisibility(visible = !isFirstScreenDrawn, enter = EnterTransition.None, exit = fadeOut(tween(250))) {
+      LoadingScreen()
+    }
+  }
+}
+
+/** Everything there is once the kitchen is read from the database. */
+@Composable
+private fun LoadedApp(
+  state: KitchenUiState,
+  vm: KitchenViewModel,
+  showBottomBars: Boolean,
+  activeToast: SnackbarMessage?,
+  onToastDismiss: () -> Unit
+) {
   if (state.showOnboarding) {
     OnboardingScreen(
       initialLanguage = state.language,
@@ -107,10 +147,10 @@ fun SpizarniaApp(
         ScannerScreen(state = state, vm = vm)
       }
       state.activeCatalogTarget != null -> {
-        ProductCatalogScreen(state = state, vm = vm)
+        ProductCatalogScreen(state = state, vm = vm, showFooter = showBottomBars)
       }
       state.isCookingStepsOpen && activeRecipe != null -> {
-        CookingStepsScreen(recipe = activeRecipe, state = state, vm = vm)
+        CookingModeScreen(recipe = activeRecipe, state = state, vm = vm)
       }
       activeRecipe != null -> {
         RecipeDetailScreen(recipe = activeRecipe, state = state, vm = vm)
@@ -135,7 +175,7 @@ fun SpizarniaApp(
             AppTab.PROMOS -> PromosScreen(state = state, vm = vm)
           }
 
-          SpizarniaBottomNavBar(
+          if (showBottomBars) SpizarniaBottomNavBar(
             activeTab = state.activeTab,
             shoppingBadgeCount = state.uncheckedShoppingCount,
             cookLabel = str.tabCook,
@@ -149,17 +189,43 @@ fun SpizarniaApp(
       }
     }
 
+    // A finished cooking timer rings over whatever screen is open; the earliest first, the rest wait.
+    // After 5 minutes without a reaction it goes quiet and stays "finished" in the dock.
+    val cookingNow = rememberCookingClock(active = state.cookingSession?.timers?.isNotEmpty() == true)
+    val ringing = TimerAlarms.ringing(state.cookingSession, cookingNow)
+    // One sound at a time: on screen the alert rings; away, the notification does (unless
+    // notifications are off: then the alert keeps ringing as the only way to be heard).
+    val notificationsOn = rememberNotificationsEnabled()
+    ringing.firstOrNull()?.let { timer ->
+      CookingTimerAlert(
+        timer = timer,
+        dish = state.cookingRecipe?.title(state.language).orEmpty(),
+        ringStart = TimerAlarms.ringStartedAt(timer, cookingNow) ?: timer.endsAtEpochMs,
+        isReminder = TimerAlarms.isReminderRing(timer, cookingNow),
+        ringInBackground = !notificationsOn,
+        waiting = ringing.size - 1,
+        lang = state.language,
+        onStop = { vm.dismissCookingTimer(timer.id) },
+        onPlusMinute = { vm.addCookingTimerMinute(timer.id) },
+        onOpenStep = {
+          vm.dismissCookingTimer(timer.id)
+          vm.resumeCookingSession()
+          vm.setCookingPage(timer.stepIndex + 1)
+        }
+      )
+    }
+
     // Telegram-style undo toast at the bottom, right above the navigation bar or the screen's
     // sticky button, so it never covers what the user is about to tap.
     UndoToastOverlay(
       event = activeToast,
-      onDismiss = { activeToast = null },
+      onDismiss = onToastDismiss,
       closeContentDescription = str.closeBtn,
       modifier = Modifier
         .align(Alignment.BottomCenter)
         .navigationBarsPadding()
         .imePadding()
-        .padding(start = 12.dp, end = 12.dp, bottom = toastBottomOffset(state))
+        .padding(start = Dims.Screen, end = Dims.Screen, bottom = toastBottomOffset(state))
     )
   }
 }
@@ -172,11 +238,14 @@ private fun toastBottomOffset(state: KitchenUiState): Dp {
     !state.isProfileOpen &&
     !state.isInStoreModeOpen
   return when {
-    onMainTabs && state.activeTab == AppTab.SHOPPING && state.shoppingList.isNotEmpty() -> 148.dp
-    onMainTabs -> 82.dp
-    state.activeScannerMode != null || state.activeCatalogTarget != null -> 80.dp
+    onMainTabs && state.activeTab == AppTab.SHOPPING && state.shoppingList.isNotEmpty() -> Dims.BottomNav + Dims.ActionBar + 12.dp
+    onMainTabs -> Dims.BottomNav + 12.dp
+    state.activeScannerMode != null || state.activeCatalogTarget != null -> Dims.ActionBar + 12.dp
     // Recipe card: its sticky "start cooking" bar is ~108 dp tall.
     state.openedRecipe != null && !state.isCookingStepsOpen -> 116.dp
+    // Cooking mode: above its 64 dp step buttons and the timers dock.
+    state.isCookingStepsOpen -> if (state.cookingSession?.timers?.isNotEmpty() == true) 150.dp else 96.dp
+    state.isInStoreModeOpen -> Dims.ActionBar + 12.dp
     else -> 20.dp
   }
 }
@@ -202,7 +271,7 @@ private fun SpizarniaBottomNavBar(
     Row(
       modifier = Modifier
         .fillMaxWidth()
-        .height(70.dp)
+        .height(Dims.BottomNav - 1.dp)
         .padding(horizontal = 8.dp),
       verticalAlignment = Alignment.CenterVertically
     ) {
@@ -268,14 +337,14 @@ private fun BottomNavItem(
         imageVector = icon,
         contentDescription = label,
         tint = if (selected) AccentGreen else TextTertiary,
-        modifier = Modifier.size(23.dp)
+        modifier = Modifier.size(24.dp)
       )
       if (badgeCount > 0) {
         Box(
           modifier = Modifier
             .align(Alignment.TopEnd)
-            .offset(x = 7.dp, y = (-4).dp)
-            .defaultMinSize(minWidth = 16.dp, minHeight = 16.dp)
+            .offset(x = 9.dp, y = (-5).dp)
+            .defaultMinSize(minWidth = 18.dp, minHeight = 18.dp)
             .clip(CircleShape)
             .background(TextPrimary)
             .padding(horizontal = 4.dp),
@@ -284,7 +353,7 @@ private fun BottomNavItem(
           Text(
             text = if (badgeCount > 99) "99+" else badgeCount.toString(),
             fontFamily = ManropeFamily,
-            fontSize = 10.sp,
+            fontSize = 12.sp,
             fontWeight = FontWeight.ExtraBold,
             color = OnAccentDark
           )
