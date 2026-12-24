@@ -69,6 +69,7 @@ import pl.spizarnia.app.domain.LoyaltyCards
 import pl.spizarnia.app.domain.LearnedReceiptMapping
 import pl.spizarnia.app.domain.MealSlot
 import pl.spizarnia.app.domain.PantryCheckup
+import pl.spizarnia.app.domain.DishNeeds
 import pl.spizarnia.app.domain.PantryIndex
 import pl.spizarnia.app.domain.ParsedPolishReceipt
 import pl.spizarnia.app.domain.PolishReceiptParser
@@ -96,6 +97,7 @@ private const val PROMO_REFRESH_INTERVAL_MS = 3L * 60 * 60 * 1000
 private const val KEY_SWITCHES_MARK = "promo_switches_mark"
 /** How often an app left open asks whether a chain was switched off; opening it always asks. */
 private const val SWITCHES_CHECK_INTERVAL_MS = 10L * 60 * 1000
+private const val KEY_DISH_NEEDS = "shopping_dish_needs"
 private const val KEY_MULTI_STORE_SPLIT = "multi_store_split_enabled"
 private const val KEY_SPLIT_ALLOWED_STORES = "split_allowed_stores"
 private const val KEY_STORES_WITHOUT_CARD = "stores_without_loyalty_card"
@@ -199,6 +201,8 @@ data class KitchenUiState(
   val recipes: List<Recipe> = emptyList(),
   val promos: List<StorePromo> = emptyList(),
   val shoppingList: List<ShoppingItem> = emptyList(),
+  /** Which dish asked for how much of the list's rows. */
+  val dishNeeds: DishNeeds = DishNeeds(),
   val history: List<CookHistoryEntry> = emptyList(),
 
   // Derived fast-access UI lists
@@ -501,6 +505,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         val usageLog = db.loadUsage()
         val recipes = db.loadRecipes()
         val shopping = KitchenEngine.withoutLookalikeOffers(db.loadShopping(), promos, SeedCatalog.ingredients)
+        val dishNeeds = DishNeeds.decode(db.getSetting(KEY_DISH_NEEDS, ""))
         val history = db.loadHistory()
         val customProducts = db.loadUserCustomProducts()
         val submissions = submissionStore.load().associateBy { it.recipeId }
@@ -556,6 +561,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
             recipes = recipes,
             promos = promos,
             shoppingList = shopping,
+            dishNeeds = dishNeeds,
             history = history,
             keepScreenOn = keepAwake,
             remindersInApp = remindersInApp,
@@ -2565,102 +2571,44 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     }
   }
 
-  fun toggleRecipeIngredientInShopping(detail: IngredientEval) {
+  /** Puts what [eval]'s dish is short of [detail]'s product on the list, or takes that back. */
+  fun toggleRecipeIngredientInShopping(eval: RecipeEvaluation, detail: IngredientEval) {
     if (detail.missingQty <= 0.0) return
-    val snap = _uiState.value
-    val existing = KitchenEngine.findActiveShoppingMatch(
-      shopping = snap.shoppingList,
-      ingredientId = detail.recipeIngredient.ingredientId,
-      namePl = detail.recipeIngredient.namePl,
-      nameUk = detail.recipeIngredient.nameUk
-    )
-    if (existing != null) {
-      deleteShoppingItem(existing.id)
-      return
-    }
-
-    val canonical = SeedCatalog.ingredient(detail.recipeIngredient.ingredientId)
-    val incoming = ShoppingItem(
-      id = "shop-${UUID.randomUUID()}",
-      ingredientId = detail.recipeIngredient.ingredientId,
-      namePl = detail.recipeIngredient.namePl,
-      nameUk = detail.recipeIngredient.nameUk,
-      neededQty = detail.missingQty,
-      unitCode = detail.recipeIngredient.unitCode,
-      aisleId = canonical?.aisle?.id ?: AisleCategory.PANTRY_SPICES.id
-    )
-
+    var gone: ShoppingItem? = null
     updateState(
       syncCloud = true,
-      persistBlock = { s -> db.replaceShopping(s.shoppingList) }
+      persistBlock = ::persistListWithNeeds
     ) { s ->
-      val (nextShop, _) = KitchenEngine.ensureIngredientInShopping(
-        s.shoppingList,
-        incoming,
-        s.selectedStorePromos,
-        SeedCatalog.ingredients
-      )
-      s.copy(shoppingList = nextShop)
+      if (s.dishNeeds.isOnList(eval, detail, s.shoppingList)) {
+        val r = s.dishNeeds.remove(eval, detail, s.shoppingList, s.selectedStorePromos, SeedCatalog.ingredients)
+        gone = r.gone
+        s.copy(shoppingList = r.shopping, dishNeeds = r.needs)
+      } else {
+        gone = null
+        val a = s.dishNeeds.add(eval, DishNeeds.linesLike(eval, detail), s.shoppingList, s.selectedStorePromos, SeedCatalog.ingredients)
+        s.copy(shoppingList = a.shopping, dishNeeds = a.needs)
+      }
     }
+    gone?.let { showShoppingDeleted(it) }
+  }
+
+  private suspend fun persistListWithNeeds(s: KitchenUiState) {
+    db.replaceShopping(s.shoppingList)
+    db.setSetting(KEY_DISH_NEEDS, DishNeeds.encode(s.dishNeeds))
   }
 
   fun addMissingFromRecipeToShopping(recipe: Recipe, servings: Int = recipe.baseServings) {
-    val snap = _uiState.value
-    val eval = KitchenEngine.evaluateRecipe(recipe, snap.pantry, snap.selectedStorePromos, servings)
-    val missingDetails = eval.details.filter { it.blocksReady }
-    if (missingDetails.isEmpty()) return
-
-    var checkShop = snap.shoppingList
-    var addedCount = 0
-    for (d in missingDetails) {
-      val canonical = SeedCatalog.ingredient(d.recipeIngredient.ingredientId)
-      val incoming = ShoppingItem(
-        id = "shop-${UUID.randomUUID()}",
-        ingredientId = d.recipeIngredient.ingredientId,
-        namePl = d.recipeIngredient.namePl,
-        nameUk = d.recipeIngredient.nameUk,
-        neededQty = d.missingQty,
-        unitCode = d.recipeIngredient.unitCode,
-        aisleId = canonical?.aisle?.id ?: AisleCategory.PANTRY_SPICES.id
-      )
-      val (updated, wasAdded) = KitchenEngine.ensureIngredientInShopping(
-        checkShop,
-        incoming,
-        snap.selectedStorePromos,
-        SeedCatalog.ingredients
-      )
-      checkShop = updated
-      if (wasAdded) addedCount++
-    }
-    if (addedCount == 0) return
-
+    var added = 0
     updateState(
       syncCloud = true,
-      persistBlock = { s -> db.replaceShopping(s.shoppingList) }
+      persistBlock = ::persistListWithNeeds
     ) { s ->
-      var nextShop = s.shoppingList
-      for (d in missingDetails) {
-        val canonical = SeedCatalog.ingredient(d.recipeIngredient.ingredientId)
-        val incoming = ShoppingItem(
-          id = "shop-${UUID.randomUUID()}",
-          ingredientId = d.recipeIngredient.ingredientId,
-          namePl = d.recipeIngredient.namePl,
-          nameUk = d.recipeIngredient.nameUk,
-          neededQty = d.missingQty,
-          unitCode = d.recipeIngredient.unitCode,
-          aisleId = canonical?.aisle?.id ?: AisleCategory.PANTRY_SPICES.id
-        )
-        val (updated, _) = KitchenEngine.ensureIngredientInShopping(
-          nextShop,
-          incoming,
-          s.selectedStorePromos,
-          SeedCatalog.ingredients
-        )
-        nextShop = updated
-      }
-      s.copy(shoppingList = nextShop)
+      val eval = KitchenEngine.evaluateRecipe(recipe, s.pantry, s.selectedStorePromos, servings)
+      val r = s.dishNeeds.addMissing(eval, s.shoppingList, s.selectedStorePromos, SeedCatalog.ingredients)
+      added = r.addedCount
+      s.copy(shoppingList = r.shopping, dishNeeds = r.needs)
     }
-    emitToast(stringsFor(snap.language).toastAddedToShopping(addedCount))
+    if (added > 0) emitToast(stringsFor(_uiState.value.language).toastAddedToShopping(added))
   }
 
   /**
@@ -2685,7 +2633,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       catalog = SeedCatalog.ingredients,
       addMissingToShopping = addMissingToShopping,
       addDepletedToShopping = addDepletedToShopping,
-      overrides = overrides
+      overrides = overrides,
+      dishNeeds = snap.dishNeeds
     )
     val previousPantry = snap.pantry
     val previousShopping = snap.shoppingList
@@ -2696,7 +2645,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       syncCloud = true,
       persistBlock = { s ->
         db.replacePantry(s.pantry)
-        db.replaceShopping(s.shoppingList)
+        persistListWithNeeds(s)
         db.insertHistory(tx.historyEntry)
       }
     ) { s ->
@@ -2706,6 +2655,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         cookingSession = cookingStore.current(),
         pantry = tx.nextPantry,
         shoppingList = tx.nextShopping,
+        dishNeeds = tx.nextNeeds,
         history = listOf(tx.historyEntry) + s.history.take(29)
       )
     }
@@ -3177,9 +3127,13 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   }
 
   fun deleteShoppingItemWithUndo(item: ShoppingItem) {
+    deleteShoppingItem(item.id)
+    showShoppingDeleted(item)
+  }
+
+  private fun showShoppingDeleted(item: ShoppingItem) {
     val lang = _uiState.value.language
     val str = stringsFor(lang)
-    deleteShoppingItem(item.id)
     _snackbarEvents.tryEmit(
       SnackbarMessage(
         text = str.toastShoppingDeleted(item.displayName(lang)),

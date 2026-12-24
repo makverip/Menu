@@ -473,7 +473,7 @@ private fun PrepPage(
     SectionEyebrow(str.cookPrepIngredientsHeader)
     AppCard(padding = PaddingValues(horizontal = 16.dp, vertical = 4.dp), spacing = 0.dp) {
       eval.details.forEachIndexed { idx, detail ->
-        PrepIngredientRow(detail = detail, k = k, state = state, vm = vm, str = str, lang = lang)
+        PrepIngredientRow(eval = eval, detail = detail, k = k, state = state, vm = vm, str = str, lang = lang)
         if (idx < eval.details.lastIndex) HorizontalDivider(thickness = 1.dp, color = LineSubtle)
       }
     }
@@ -493,6 +493,7 @@ private fun PrepPage(
 
 @Composable
 private fun PrepIngredientRow(
+  eval: RecipeEvaluation,
   detail: IngredientEval,
   k: Double,
   state: KitchenUiState,
@@ -511,12 +512,7 @@ private fun PrepIngredientRow(
     IngredientStatus.PARTIAL -> str.cookStatusPartly(CookingScaler.formatQty(detail.haveQty, detail.haveUnit, lang))
   }
   val needsBuying = detail.status == IngredientStatus.PARTIAL || detail.status == IngredientStatus.MISSING
-  val inShopping = needsBuying && KitchenEngine.findActiveShoppingMatch(
-    shopping = state.shoppingList,
-    ingredientId = ing.ingredientId,
-    namePl = ing.namePl,
-    nameUk = ing.nameUk
-  ) != null
+  val inShopping = needsBuying && state.dishNeeds.isOnList(eval, detail, state.shoppingList)
   Row(
     modifier = Modifier
       .fillMaxWidth()
@@ -557,7 +553,7 @@ private fun PrepIngredientRow(
       SecondaryGrayButton(
         text = if (inShopping) str.cookInList else str.cookAddToList,
         leadingIcon = if (inShopping) SpizarniaIcons.Check else SpizarniaIcons.Plus,
-        onClick = { vm.toggleRecipeIngredientInShopping(detail) },
+        onClick = { vm.toggleRecipeIngredientInShopping(eval, detail) },
         height = Dims.ButtonSmall,
         modifier = Modifier.semantics {
           contentDescription = if (inShopping) str.removeIngredientFromListContentDesc(name)
@@ -869,7 +865,7 @@ private fun DeductionRow(
         Text(
           text = when {
             untouchedApprox || value <= 0.0 -> "0"
-            else -> "−${CookingScaler.formatQty(value, line.unit, lang)}"
+            else -> (if (line.isEstimate && value == line.defaultTake) "≈ " else "") + "−${CookingScaler.formatQty(value, line.unit, lang)}"
           },
           fontFamily = ManropeFamily,
           fontSize = 18.sp,

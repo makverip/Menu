@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.sp
 import pl.spizarnia.app.domain.CookingSessionState
 import pl.spizarnia.app.domain.CookingTimers
+import pl.spizarnia.app.domain.DishNeeds
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.domain.PrepAheadPlan
 import pl.spizarnia.app.model.*
@@ -768,12 +769,7 @@ fun RecipeDetailScreen(
           )
           eval.details.forEachIndexed { idx, detail ->
             val isAvailable = detail.missingQty <= 0.0
-            val inShopping = !isAvailable && KitchenEngine.findActiveShoppingMatch(
-              shopping = state.shoppingList,
-              ingredientId = detail.recipeIngredient.ingredientId,
-              namePl = detail.recipeIngredient.namePl,
-              nameUk = detail.recipeIngredient.nameUk
-            ) != null
+            val inShopping = !isAvailable && state.dishNeeds.isOnList(eval, detail, state.shoppingList)
             val ingName = detail.recipeIngredient.displayName(lang)
 
             val promo = detail.bestPromo
@@ -796,7 +792,7 @@ fun RecipeDetailScreen(
                   if (!isAvailable) {
                     Modifier.clickable(role = Role.Button) {
                       haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                      vm.toggleRecipeIngredientInShopping(detail)
+                      vm.toggleRecipeIngredientInShopping(eval, detail)
                     }
                   } else {
                     Modifier
@@ -848,14 +844,10 @@ fun RecipeDetailScreen(
 
         // Secondary action if missing ingredients exist
         if (eval.missingCount > 0) {
-          val remainingMissingCount = eval.details.count { d ->
-            d.blocksReady && KitchenEngine.findActiveShoppingMatch(
-              shopping = state.shoppingList,
-              ingredientId = d.recipeIngredient.ingredientId,
-              namePl = d.recipeIngredient.namePl,
-              nameUk = d.recipeIngredient.nameUk
-            ) == null
-          }
+          val remainingMissingCount = eval.details
+            .filter { it.blocksReady && !state.dishNeeds.isOnList(eval, it, state.shoppingList) }
+            .distinctBy { DishNeeds.productOf(it) }
+            .size
           if (remainingMissingCount > 0) {
             SecondaryGrayButton(
               text = str.addMissingToListBtn(remainingMissingCount),

@@ -55,11 +55,15 @@ class WeekOffers private constructor(private val all: List<StorePromo>) {
 /** The pantry, found by ingredient and by name. The first item wins, as when reading it from the top. */
 class PantryIndex(val items: List<PantryItem>) {
   private val byIngredient = HashMap<String, PantryItem>()
+  private val allByIngredient = HashMap<String, MutableList<PantryItem>>()
   private val placeByName = HashMap<String, Int>()
 
   init {
     items.forEachIndexed { place, item ->
-      item.ingredientId?.let { byIngredient.putIfAbsent(it, item) }
+      item.ingredientId?.let {
+        byIngredient.putIfAbsent(it, item)
+        allByIngredient.getOrPut(it) { ArrayList(2) }.add(item)
+      }
       for (name in arrayOf(item.namePl, item.nameUk)) {
         val clean = KitchenEngine.cleanToken(name)
         if (clean.isNotEmpty()) placeByName.putIfAbsent(clean, place)
@@ -73,5 +77,13 @@ class PantryIndex(val items: List<PantryItem>) {
     val pl = placeByName[KitchenEngine.cleanToken(namePl)]
     val uk = placeByName[KitchenEngine.cleanToken(nameUk)]
     return listOfNotNull(pl, uk).minOrNull()?.let { items[it] }
+  }
+
+  /** Every row of the product: "3 onions" and "1 kg of onions" are two rows of one. */
+  fun matchAll(ingredientId: String?, namePl: String, nameUk: String): List<PantryItem> {
+    if (!ingredientId.isNullOrBlank()) allByIngredient[ingredientId]?.let { return it }
+    val first = match(null, namePl, nameUk) ?: return emptyList()
+    val names = setOf(KitchenEngine.cleanToken(namePl), KitchenEngine.cleanToken(nameUk)) - ""
+    return items.filter { it === first || KitchenEngine.cleanToken(it.namePl) in names || KitchenEngine.cleanToken(it.nameUk) in names }
   }
 }
