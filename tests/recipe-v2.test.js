@@ -86,6 +86,42 @@ test('step text renders with base quantities, parts, forms and to-taste ingredie
   assert.equal(renderStepText('Wlej {q:1800 ml} wody.', recipe, {}, 'pl'), 'Wlej 1,8 l wody.');
 });
 
+test('a mention (part 0) names a product without an amount', () => {
+  const recipe = {
+    ingredients: [
+      { ingredientId: 'couscous', namePl: 'Kuskus', nameUk: 'Кускус', quantity: 200, unitCode: 'g' },
+      { ingredientId: 'salt', namePl: 'Sól', nameUk: 'Сіль', quantity: 3, unitCode: 'g', scaling: 'to_taste' },
+    ],
+  };
+  const step = { uses: [{ key: 'couscous', part: 0 }, { key: 'salt', part: 0 }] };
+  assert.equal(renderStepText('Rozluźnij {i:couscous|kuskus} z {i:salt|solą}.', recipe, step, 'pl'), 'Rozluźnij kuskus z solą.');
+  assert.equal(renderStepText('{i:couscous} розпушіть.', recipe, step, 'uk'), 'Кускус розпушіть.');
+});
+
+test('a part is a portion the text names; a re-mention is part 0', () => {
+  const recipe = (first, second, textPl, textUk) => ({
+    id: 'mention_test', courseId: 'side', titlePl: 'Kuskus', titleUk: 'Кускус', timeMinutes: 10, baseServings: 4,
+    ingredients: [{ ingredientId: 'couscous', namePl: 'Kuskus', nameUk: 'Кускус', quantity: 200, unitCode: 'g' }],
+    steps: [
+      { id: 's1', action: 'soak', uses: [{ key: 'couscous', part: first }], textPl: 'Wsyp {i:couscous|kuskus} do miski.', textUk: 'Висипте {i:couscous|кускус} у миску.' },
+      { id: 's2', action: 'mix', uses: [{ key: 'couscous', part: second }], textPl, textUk },
+    ],
+  });
+  const check = (r) => {
+    const errors = [];
+    const warnings = [];
+    validateRecipeV2Full(r, 'r', errors, warnings, vocab);
+    return { errors, warnings: warnings.join('\n') };
+  };
+  const fluff = ['Rozluźnij {i:couscous|kuskus} widelcem.', 'Розпушіть {i:couscous|кускус} виделкою.'];
+  assert.deepEqual(check(recipe(1, 0, ...fluff)), { errors: [], warnings: '' });
+  assert.match(check(recipe(0.5, 0.5, ...fluff)).warnings, /shows only part of "couscous"/);
+  const rest = check(recipe(0.5, 0.5, 'Dosyp resztę {i:couscous|kuskusu}.', 'Досипте решту {i:couscous|кускусу}.'));
+  assert.doesNotMatch(rest.warnings, /s2.*shows only part/);
+  assert.match(check(recipe(0, 0, ...fluff)).warnings, /is not used in any step with an amount/);
+  assert.match(check(recipe(1, -0.5, ...fluff)).errors.join(), /part must be 0 \(a mention\) to 1/);
+});
+
 test('old text adds the timer and oven when the text does not say them, then the cue', () => {
   const recipe = { ingredients: [] };
   const step = { textPl: 'Piecz', textUk: 'Випікайте', timer: { minSec: 900, maxSec: 1200 }, oven: { celsius: 180 }, cuePl: 'aż się zarumieni', cueUk: 'до рум’яності' };
