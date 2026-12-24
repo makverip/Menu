@@ -495,7 +495,8 @@ class SpizarniaDatabase(context: Context) :
           put("remind_after", item.remindAfter)
           put("snooze_count", item.snoozeCount)
         }
-        db.insert("pantry_items", null, cv)
+        // Not insert(): that one hides a failed write, and the list would be saved with holes.
+        db.insertWithOnConflict("pantry_items", null, cv, SQLiteDatabase.CONFLICT_NONE)
       }
       db.setTransactionSuccessful()
     } finally {
@@ -562,7 +563,7 @@ class SpizarniaDatabase(context: Context) :
           put("is_store_locked", if (item.isStoreLocked) 1 else 0)
           put("image_url", item.imageUrl)
         }
-        db.insert("shopping_items", null, cv)
+        db.insertWithOnConflict("shopping_items", null, cv, SQLiteDatabase.CONFLICT_NONE)
       }
       db.setTransactionSuccessful()
     } finally {

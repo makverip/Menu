@@ -1133,7 +1133,8 @@ object KitchenEngine {
     val idx = mutable.indexOfFirst { existing ->
       val sameId = !incoming.ingredientId.isNullOrBlank() && existing.ingredientId == incoming.ingredientId
       val sameName = cleanToken(existing.namePl) == cleanToken(incoming.namePl)
-      (sameId || sameName) && areUnitsCompatible(existing.unit, incoming.unit)
+      // A ticked row is already in the cart: what is added now is one more purchase.
+      !existing.isChecked && (sameId || sameName) && areUnitsCompatible(existing.unit, incoming.unit)
     }
 
     if (idx >= 0) {

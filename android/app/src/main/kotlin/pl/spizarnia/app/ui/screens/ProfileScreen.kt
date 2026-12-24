@@ -66,6 +66,7 @@ fun ProfileScreen(
 
   var subView by remember { mutableStateOf(ProfileSubView.MAIN) }
   var showJoinDialog by remember { mutableStateOf(false) }
+  var showLeaveDialog by remember { mutableStateOf(false) }
   var showSuggestDialog by remember { mutableStateOf(false) }
   var showStoreSheet by remember { mutableStateOf(false) }
   var showLangSheet by remember { mutableStateOf(false) }
@@ -180,11 +181,21 @@ fun ProfileScreen(
             CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = TextPrimary)
           }
         }
+        if (hasFamily && state.isFamilyOutOfSync) {
+          Text(text = str.familyOutOfSync, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+        }
         TextLinkButton(
           text = str.haveCodeJoinBtn,
           onClick = { showJoinDialog = true },
           modifier = Modifier.align(Alignment.CenterHorizontally)
         )
+        if (hasFamily) {
+          TextLinkButton(
+            text = str.leaveFamilyBtn,
+            onClick = { showLeaveDialog = true },
+            modifier = Modifier.align(Alignment.CenterHorizontally)
+          )
+        }
       }
 
       // 2. Settings
@@ -391,6 +402,17 @@ fun ProfileScreen(
       onJoin = { code ->
         vm.joinFamilyByCode(code)
         showJoinDialog = false
+      }
+    )
+  }
+
+  if (showLeaveDialog) {
+    LeaveFamilyDialog(
+      lang = lang,
+      onDismiss = { showLeaveDialog = false },
+      onLeave = { deleteForAll ->
+        vm.leaveFamily(deleteForAll)
+        showLeaveDialog = false
       }
     )
   }
@@ -645,6 +667,7 @@ private fun JoinFamilyDialog(
   var code by remember { mutableStateOf("") }
   AppDialog(
     title = str.enterFamilyCodeTitle,
+    text = str.joinFamilyExplain,
     confirmText = str.joinBtn,
     confirmEnabled = FamilyCode.isValid(code),
     onConfirm = { onJoin(code) },
@@ -657,5 +680,41 @@ private fun JoinFamilyDialog(
       placeholder = "ABCD-EFGH-JKMN",
       modifier = Modifier.fillMaxWidth()
     )
+  }
+}
+
+@Composable
+private fun LeaveFamilyDialog(
+  lang: AppLanguage,
+  onDismiss: () -> Unit,
+  onLeave: (deleteForAll: Boolean) -> Unit
+) {
+  val str = stringsFor(lang)
+  var deleteForAll by remember { mutableStateOf(false) }
+  AppDialog(
+    title = str.leaveFamilyTitle,
+    text = str.leaveFamilyText,
+    confirmText = str.leaveFamilyBtn,
+    confirmDanger = true,
+    onConfirm = { onLeave(deleteForAll) },
+    dismissText = str.cancelBtn,
+    onDismiss = onDismiss
+  ) {
+    Row(
+      modifier = Modifier
+        .fillMaxWidth()
+        .heightIn(min = 48.dp)
+        .clickable(role = Role.Checkbox) { deleteForAll = !deleteForAll },
+      horizontalArrangement = Arrangement.spacedBy(12.dp),
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      SpizarniaCheckbox(checked = deleteForAll, onToggle = { deleteForAll = !deleteForAll })
+      Text(
+        text = str.deleteFamilyToggle,
+        style = MaterialTheme.typography.bodyMedium,
+        color = TextPrimary,
+        modifier = Modifier.weight(1f)
+      )
+    }
   }
 }

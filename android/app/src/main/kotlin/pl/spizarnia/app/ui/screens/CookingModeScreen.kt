@@ -1208,12 +1208,13 @@ fun rememberCookingClock(active: Boolean): Long {
 @Composable
 fun rememberNotificationsEnabled(): Boolean {
   val context = LocalContext.current
-  var enabled by remember { mutableStateOf(TimerNotifications.enabled(context)) }
+  var resumes by remember { mutableIntStateOf(0) }
   LifecycleResumeEffect(context) {
-    enabled = TimerNotifications.enabled(context)
+    resumes++
     onPauseOrDispose { }
   }
-  return enabled
+  // On the iPhone the answer comes a moment after the return, and is watched here.
+  return remember(context, resumes) { derivedStateOf { TimerNotifications.enabled(context) } }.value
 }
 
 /** Whether exact alarms are allowed ("Alarms & reminders"); checked again on every resume. */

@@ -247,6 +247,12 @@ interface AppStrings {
   val createFamilyBtn: String
   val haveCodeJoinBtn: String
   val enterFamilyCodeTitle: String
+  val joinFamilyExplain: String
+  val leaveFamilyBtn: String
+  val leaveFamilyTitle: String
+  val leaveFamilyText: String
+  val deleteFamilyToggle: String
+  val familyOutOfSync: String
   val joinBtn: String
   val myStoreRow: String
   val languageRow: String
@@ -350,6 +356,10 @@ interface AppStrings {
   val toastSyncSuccess: String
   val toastFamilyCreated: String
   val toastFamilyNotFound: String
+  val toastFamilyLeft: String
+  val toastFamilyDeleted: String
+  val toastFamilyGone: String
+  val toastNotSaved: String
   val toastSyncFailed: String
   val toastMappingLearned: String
   val toastBarcodeNotFound: String
@@ -757,6 +767,12 @@ object UkStrings : AppStrings {
   override val createFamilyBtn = "Створити код"
   override val haveCodeJoinBtn = "У мене є код — приєднатися"
   override val enterFamilyCodeTitle = "Введіть код сім'ї"
+  override val joinFamilyExplain = "Ваша комора, список покупок і рецепти «Моя сім'я» додадуться до сімейних, і їх побачать усі в сім'ї. Нічого не зникне, а однакові продукти не подвояться."
+  override val leaveFamilyBtn = "Вийти із сім'ї"
+  override val leaveFamilyTitle = "Вийти із сім'ї?"
+  override val leaveFamilyText = "Комора, список і рецепти лишаться на цьому телефоні, але більше не оновлюватимуться разом з іншими."
+  override val deleteFamilyToggle = "Видалити сім'ю для всіх: код перестане діяти, у кожного лишиться своя копія. Потім можна створити новий код"
+  override val familyOutOfSync = "Останні зміни ще не дійшли до сім'ї. Перевірте інтернет; якщо він є, приберіть зайве з комори чи списку."
   override val joinBtn = "Приєднатися"
   override val myStoreRow = "Мій магазин"
   override val languageRow = "Мова"
@@ -863,6 +879,10 @@ object UkStrings : AppStrings {
   override val toastSyncSuccess = "Сімейну комору синхронізовано"
   override val toastFamilyCreated = "Код сім'ї створено — поділіться ним з рідними"
   override val toastFamilyNotFound = "Такого коду сім'ї не існує"
+  override val toastFamilyLeft = "Ви вийшли із сім'ї. Ваші списки лишилися"
+  override val toastFamilyDeleted = "Сім'ю видалено. Ваші списки лишилися"
+  override val toastFamilyGone = "Цю сім'ю видалили. Ваші списки лишилися на телефоні"
+  override val toastNotSaved = "Не вдалося зберегти: на телефоні бракує місця"
   override val toastSyncFailed = "Немає зв'язку з сервером. Спробуйте пізніше"
   override val toastMappingLearned = "Виправлення збережено в локальному словнику"
   override val toastBarcodeNotFound = "Штрихкод EAN на фото не розпізнано"
@@ -1348,6 +1368,12 @@ object PlStrings : AppStrings {
   override val createFamilyBtn = "Utwórz kod"
   override val haveCodeJoinBtn = "Mam kod — dołącz"
   override val enterFamilyCodeTitle = "Wpisz kod rodziny"
+  override val joinFamilyExplain = "Twoja spiżarnia, lista zakupów i przepisy „Moja rodzina” zostaną dodane do rodzinnych i zobaczą je wszyscy w rodzinie. Nic nie zniknie, a te same produkty się nie podwoją."
+  override val leaveFamilyBtn = "Opuść rodzinę"
+  override val leaveFamilyTitle = "Opuścić rodzinę?"
+  override val leaveFamilyText = "Spiżarnia, lista i przepisy zostaną na tym telefonie, ale nie będą się już aktualizować razem z innymi."
+  override val deleteFamilyToggle = "Usuń rodzinę dla wszystkich: kod przestanie działać, każdy zachowa swoją kopię. Potem można utworzyć nowy kod"
+  override val familyOutOfSync = "Ostatnie zmiany nie dotarły jeszcze do rodziny. Sprawdź internet; jeśli działa, usuń coś ze spiżarni lub listy."
   override val joinBtn = "Dołącz"
   override val myStoreRow = "Mój sklep"
   override val languageRow = "Język"
@@ -1454,6 +1480,10 @@ object PlStrings : AppStrings {
   override val toastSyncSuccess = "Wspólna spiżarnia zsynchronizowana"
   override val toastFamilyCreated = "Kod rodziny utworzony — udostępnij go bliskim"
   override val toastFamilyNotFound = "Taki kod rodziny nie istnieje"
+  override val toastFamilyLeft = "Opuszczono rodzinę. Twoje listy zostały"
+  override val toastFamilyDeleted = "Rodzina usunięta. Twoje listy zostały"
+  override val toastFamilyGone = "Ta rodzina została usunięta. Twoje listy zostały na telefonie"
+  override val toastNotSaved = "Nie udało się zapisać: na telefonie brakuje miejsca"
   override val toastSyncFailed = "Brak połączenia z serwerem. Spróbuj później"
   override val toastMappingLearned = "Poprawka zapisana w lokalnym słowniku"
   override val toastBarcodeNotFound = "Nie wykryto kodu EAN na zdjęciu"

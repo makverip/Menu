@@ -28,8 +28,8 @@ object DeviceIdentity {
 
   private fun keyStore() = KeyStore.getInstance("AndroidKeyStore").apply { load(null) }
 
-  @Synchronized
-  private fun ensureKey(): Pair<PrivateKey, ByteArray> {
+  // A block, not @Synchronized: on the iPhone only the block locks.
+  private fun ensureKey(): Pair<PrivateKey, ByteArray> = synchronized(this) {
     val ks = keyStore()
     if (!ks.containsAlias(ALIAS)) {
       KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_EC, "AndroidKeyStore").apply {
@@ -43,7 +43,7 @@ object DeviceIdentity {
       }
     }
     val entry = ks.getEntry(ALIAS, null) as KeyStore.PrivateKeyEntry
-    return entry.privateKey to entry.certificate.publicKey.encoded
+    entry.privateKey to entry.certificate.publicKey.encoded
   }
 
   /** Signed envelope { payload, publicKey, signature } understood by api/_lib/security.js. */
