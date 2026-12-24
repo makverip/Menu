@@ -116,3 +116,9 @@ test('moveCheckedToPantry merges purchased items back into pantry', () => {
   assert.equal(milk.qty, 1.5);
   assert.equal(milk.unit, 'л');
 });
+
+test('formatQty never passes markup on: its result goes into the page as HTML', async () => {
+  const { formatQty } = await import('../public/engine.js');
+  assert.equal(formatQty(2, 'кг'), '2 кг');
+  assert.doesNotMatch(formatQty(1, '<img src=x onerror="x">'), /[<>"]/);
+});
