@@ -116,7 +116,7 @@ object SeedCatalog {
     CanonicalIngredient("pierogi_frozen", "Pierogi", "Вареники", listOf("pierogi ruskie", "вареники заморожені", "pierogi z mięsem"), AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 400.0, lowStockBaseQty = 150.0, referencePackPricePln = 8.99),
     CanonicalIngredient("breadcrumbs", "Bułka tarta", "Панірувальні сухарі", listOf("сухарі"), AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 400.0, lowStockBaseQty = 100.0, referencePackPricePln = 3.99),
     CanonicalIngredient("tortilla", "Tortilla pszenna", "Тортилья / Лаваш", listOf("tortille", "wrap", "лаваш", "тортилья"), AisleCategory.GRAINS_BAKERY, UnitCode.PCS, 6.0, lowStockBaseQty = 2.0, referencePackPricePln = 5.99),
-    CanonicalIngredient("rice_noodles", "Makaron ryżowy / azjatycki", "Рисова локшина / Удон", listOf("makaron ryżowy", "udon", "chow mein", "рисова локшина", "локшина удон"), AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 200.0, lowStockBaseQty = 100.0, referencePackPricePln = 5.99),
+    CanonicalIngredient("rice_noodles", "Makaron ryżowy / azjatycki", "Рисова локшина", listOf("makaron ryżowy", "рисова локшина"), AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 200.0, lowStockBaseQty = 100.0, referencePackPricePln = 5.99),
     CanonicalIngredient("gnocchi", "Gnocchi / Kopytka", "Ньокі / Копитка", listOf("gnocchi", "kopytka", "ньокі", "копитка"), AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 500.0, lowStockBaseQty = 150.0, referencePackPricePln = 5.49),
     CanonicalIngredient("cornmeal", "Kasza kukurydziana", "Кукурудзяна крупа", listOf("polenta", "кукурудзяна крупа", "полента"), AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 400.0, lowStockBaseQty = 120.0, referencePackPricePln = 4.29),
 

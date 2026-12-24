@@ -64,12 +64,33 @@ class RecipeDietTest {
     assertEquals(setOf(DietFlag.UNSURE), flags("curry_paste_spice"))
     assertEquals(setOf(DietFlag.FISH), flags("tuna_canned"))
     assertEquals(setOf(DietFlag.FISH), flags("salmon_fish"))
-    for (id in listOf("butter", "cream_30", "sour_cream", "kefir", "yogurt", "twarog", "cottage_cheese", "cream_cheese", "feta_cheese", "mozzarella", "parmesan", "hard_cheese", "milk")) {
+    for (id in listOf("butter", "cream_30", "sour_cream", "kefir", "yogurt", "twarog", "cottage_cheese", "cream_cheese", "feta_cheese", "mozzarella", "hard_cheese", "milk")) {
       assertEquals("$id is dairy", setOf(DietFlag.DAIRY), flags(id))
     }
     assertEquals(setOf(DietFlag.EGG), flags("eggs"))
     for (id in listOf("coconut_milk", "cocoa", "sugar", "salt", "black_pepper", "oil", "ketchup", "pickles", "sauerkraut", "olives", "sesame", "walnuts", "canned_beans", "canned_tomatoes", "tomato_passata", "chickpeas", "rice", "buckwheat", "rice_noodles", "cornmeal")) {
       assertEquals("$id has no flags", emptySet<DietFlag>(), flags(id))
+    }
+  }
+
+  @Test
+  fun `calf rennet cheese is not vegetarian, and hidden dairy, gluten and stock block their claims`() {
+    for (id in listOf("parmesan", "pesto")) {
+      assertFalse(id, "vegetarian" in RecipeDiet.derivedTags(recipe(ing("pasta"), ing(id))))
+    }
+    assertFalse("lactose_free" in RecipeDiet.derivedTags(recipe(ing("herring_fish"), ing("onion"))))
+    val horseradish = RecipeDiet.derivedTags(recipe(ing("beetroot"), ing("horseradish")))
+    assertTrue("vegetarian" in horseradish)
+    assertFalse("vegan" in horseradish)
+    assertFalse("lactose_free" in horseradish)
+    val stock = RecipeDiet.derivedTags(recipe(ing("chicken_stock"), ing("rice")))
+    assertFalse("gluten_free" in stock)
+    assertFalse("lactose_free" in stock)
+    // Udon and chow mein are wheat noodles: no product that answers to those names is gluten free.
+    for (name in listOf("udon", "удон", "локшина удон", "chow mein")) {
+      val matches = SeedCatalog.ingredients.filter { c -> name in c.aliases }
+      assertTrue("nothing answers to $name", matches.isNotEmpty())
+      for (c in matches) assertTrue("${c.id} for $name", DietFlag.GLUTEN in flags(c.id))
     }
   }
 

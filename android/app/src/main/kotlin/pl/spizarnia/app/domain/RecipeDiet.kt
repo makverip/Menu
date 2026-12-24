@@ -6,7 +6,8 @@ import pl.spizarnia.app.model.CanonicalIngredient
 import pl.spizarnia.app.model.Recipe
 
 /** What a product contains that matters for a diet. [UNSURE] = the composition varies; never claim anything for it. */
-enum class DietFlag { MEAT, FISH, DAIRY, EGG, GLUTEN, ANIMAL_OTHER, UNSURE }
+/** [RENNET] = a cheese curdled with calf rennet: dairy, but not vegetarian. */
+enum class DietFlag { MEAT, FISH, DAIRY, EGG, GLUTEN, ANIMAL_OTHER, RENNET, UNSURE }
 
 /**
  * Diet tags are derived from the ingredients, never trusted from the content: a wrong "vegetarian"
@@ -69,7 +70,7 @@ object RecipeDiet {
       paprika_sweet paprika_smoked paprika_hot turmeric cumin coriander_seed granulated_garlic dried_onion
       dried_oregano dried_basil thyme_dried rosemary_dried marjoram herbes_de_provence bay_leaf allspice
       cinnamon cloves_spice nutmeg ground_ginger cardamom
-      sweet_chili_sauce sriracha_sauce adjika horseradish
+      sweet_chili_sauce sriracha_sauce adjika
       soy_milk coconut_barista_drink rice_drink almond_milk tofu_smoked
       frozen_spinach frozen_broccoli frozen_cauliflower frozen_green_beans frozen_green_peas
       frozen_soup_vegetables frozen_strawberries frozen_raspberries frozen_cherries frozen_forest_berries
@@ -82,7 +83,7 @@ object RecipeDiet {
       DAIRY,
       """
       butter cream_30 sour_cream kefir yogurt twarog cottage_cheese cream_cheese feta_cheese mozzarella
-      parmesan hard_cheese milk pesto
+      hard_cheese milk
       maasdam_cheese radamer_cheese smoked_cheese mozzarella_grated mozzarella_mini burrata_cheese
       mascarpone ricotta_cheese brie_cheese camembert_cheese blue_cheese halloumi_cheese processed_cheese
       goat_cheese lactose_free_milk condensed_milk kajmak_spread cream_12 cream_18 spray_whipped_cream
@@ -91,14 +92,17 @@ object RecipeDiet {
       white_chocolate chocolate_with_nuts pralines_boxed
       """.trimIndent()
     )
+    // Parmesan and grana padano (the cheese of a shop pesto) are made with calf rennet by law.
+    put(flags(DietFlag.DAIRY, DietFlag.RENNET), "parmesan pesto")
     put(flags(DietFlag.EGG), "eggs quail_eggs mayo")
     put(flags(DietFlag.ANIMAL_OTHER), "honey")
     put(flags(DietFlag.ANIMAL_OTHER, DietFlag.GLUTEN), "gingerbread_cookies")
     put(flags(DietFlag.ANIMAL_OTHER), "honey_mustard")
     // Plant drinks: oats are never claimed gluten-free (cross-contamination).
     put(GLUTEN, "oat_milk")
-    // Margarine may contain whey or milk fat, but it is vegetarian: block only the dairy-free claim.
-    put(DAIRY, "margarine")
+    // Margarine may contain whey or milk fat, and jarred horseradish milk powder or cream; both are
+    // vegetarian: block only the dairy-free and vegan claims.
+    put(DAIRY, "margarine horseradish")
 
     // --- Meat (gelatin counts as meat) ---
     put(
@@ -108,7 +112,7 @@ object RecipeDiet {
       chicken_drumsticks chicken_thighs chicken_wings whole_chicken chicken_hearts chicken_liver
       turkey_breast_fillet minced_turkey duck_breast pork_neck pork_shoulder pork_ribs pork_tenderloin
       pork_knuckle veal_meat lamb_meat raw_bacon prosciutto_ham
-      gelatin gummy_bears marshmallows_sweet chicken_stock
+      gelatin gummy_bears marshmallows_sweet
       """.trimIndent()
     )
     // Cold cuts: Polish wędliny often carry milk protein, lactose or wheat fibre, so no
@@ -126,16 +130,19 @@ object RecipeDiet {
     )
     put(flags(DietFlag.MEAT, DietFlag.GLUTEN, DietFlag.DAIRY, DietFlag.EGG), "cordon_bleu_frozen")
     // Stock cubes: meat-based, with fillers; never vegetarian.
-    put(flags(DietFlag.MEAT, DietFlag.UNSURE), "stock_cubes")
+    // Ready stock is often made from such a cube.
+    put(flags(DietFlag.MEAT, DietFlag.UNSURE), "stock_cubes chicken_stock")
 
     // --- Fish and seafood ---
     put(
       FISH,
       """
-      salmon_fish tuna_canned herring_fish smoked_mackerel smoked_salmon fresh_salmon pollock_fillet trout_fish
+      salmon_fish tuna_canned smoked_mackerel smoked_salmon fresh_salmon pollock_fillet trout_fish
       carp_fish halibut_fish canned_sardines canned_sprats_tomato canned_mackerel shrimp_seafood seafood_mix
       """.trimIndent()
     )
+    // The catalog's herring is sold in oil or in cream.
+    put(flags(DietFlag.FISH, DietFlag.DAIRY), "herring_fish")
     put(flags(DietFlag.FISH, DietFlag.GLUTEN, DietFlag.EGG), "crab_sticks")
     put(flags(DietFlag.FISH, DietFlag.GLUTEN), "fish_fingers worcestershire_sauce oyster_sauce")
 
@@ -253,7 +260,7 @@ object RecipeDiet {
       val all = HashSet<DietFlag>()
       for (ing in recipe.ingredients) all += flagsOf(ing.ingredientId)
       val unsure = DietFlag.UNSURE in all
-      val vegetarian = !unsure && DietFlag.MEAT !in all && DietFlag.FISH !in all
+      val vegetarian = !unsure && DietFlag.MEAT !in all && DietFlag.FISH !in all && DietFlag.RENNET !in all
       if (vegetarian) out += VEGETARIAN
       if (vegetarian && DietFlag.DAIRY !in all && DietFlag.EGG !in all && DietFlag.ANIMAL_OTHER !in all) out += VEGAN
       if (!unsure && DietFlag.GLUTEN !in all) out += GLUTEN_FREE
