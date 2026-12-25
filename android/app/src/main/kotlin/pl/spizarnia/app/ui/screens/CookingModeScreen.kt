@@ -543,7 +543,8 @@ private fun PrepIngredientRow(
   // "At home" and "missing" need no words: a green tick, or a button that puts it on the list.
   val statusText = when (detail.status) {
     IngredientStatus.ENOUGH, IngredientStatus.MISSING -> null
-    IngredientStatus.ENOUGH_APPROX -> str.cookStatusOtherUnits
+    // Salt that is not in the pantry is taken for granted: there are no other units to speak of.
+    IngredientStatus.ENOUGH_APPROX -> if (detail.takes.isEmpty()) null else str.cookStatusOtherUnits
     IngredientStatus.PARTIAL -> str.cookStatusPartly(CookingScaler.formatQty(detail.haveQty, detail.haveUnit, lang))
   }
   val needsBuying = detail.status == IngredientStatus.PARTIAL || detail.status == IngredientStatus.MISSING
