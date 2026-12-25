@@ -12,7 +12,6 @@
   ],
   "cuisineId": "ukrainian",
   "tags": [
-    "quick",
     "budget",
     "few_ingredients",
     "no_oven"
@@ -22,8 +21,8 @@
     8,
     9
   ],
-  "timeMinutes": 20,
-  "activeMinutes": 20,
+  "timeMinutes": 35,
+  "activeMinutes": 35,
   "difficulty": 1,
   "baseServings": 4,
   "popularity": 52,
@@ -68,7 +67,7 @@
       "nameUk": "Майонез",
       "quantity": 60,
       "unitCode": "g",
-      "notePl": "ok. 4 łyżki",
+      "notePl": "ok. 4 łyżek",
       "noteUk": "близько 4 ст. ложок"
     },
     {

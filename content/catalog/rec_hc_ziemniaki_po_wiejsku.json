@@ -82,8 +82,7 @@
       ],
       "uses": [
         {
-          "key": "potatoes",
-          "part": 0.5
+          "key": "potatoes"
         }
       ],
       "textPl": "Dokładnie wyszoruj {i:potatoes|ziemniaki} i pokrój każdy wzdłuż na 6–8 łódeczek, ze skórką.",
@@ -116,7 +115,7 @@
         },
         {
           "key": "potatoes",
-          "part": 0.5
+          "part": 0
         }
       ],
       "textPl": "W misce wymieszaj {i:oil|olej}, {i:paprika_sweet|paprykę}, {i:granulated_garlic|czosnek granulowany}, {i:salt|sól} i {i:black_pepper|pieprz}, a potem obtocz w tym {i:potatoes|ziemniaki}.",

@@ -69,6 +69,22 @@
       "nameUk": "Олія",
       "quantity": 35,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -105,8 +121,8 @@
         "labelPl": "Warzywa",
         "labelUk": "Овочі"
       },
-      "textPl": "Ugotuj pokrojone {i:beetroot|buraki}, {i:potatoes|ziemniaki} i {i:carrot|marchew} na parze lub w małej ilości wody.",
-      "textUk": "Зваріть нарізані {i:beetroot|буряк}, {i:potatoes|картоплю} та {i:carrot|моркву} на парі або в невеликій кількості води.",
+      "textPl": "Ugotuj pokrojone {i:beetroot|buraki}, {i:potatoes|ziemniaki} i {i:carrot|marchew} na parze lub w małej ilości wody; buraki w osobnym garnku lub koszyku, dłużej niż resztę, aż zmiękną.",
+      "textUk": "Зваріть нарізані {i:beetroot|буряк}, {i:potatoes|картоплю} та {i:carrot|моркву} на парі або в невеликій кількості води; буряк — в окремій каструлі чи кошику, довше за інші овочі, доки не стане м'яким.",
       "cuePl": "kostki są miękkie, ale się nie rozpadają",
       "cueUk": "кубики м'які, але не розварилися"
     },
@@ -171,10 +187,16 @@
         {
           "key": "oil",
           "part": 0.5
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
-      "textPl": "Połącz wszystkie warzywa w salaterce z {i:pickles|ogórkami kiszonymi}, {i:onion|cebulą} i {i:canned_beans|fasolą}, dodaj resztę {i:oil|oleju}, dopraw solą i pieprzem i delikatnie wymieszaj.",
-      "textUk": "Об'єднайте всі овочі в салатнику з {i:pickles|квашеними огірками}, {i:onion|цибулею} та {i:canned_beans|квасолею}, заправте рештою {i:oil|олії}, посоліть, поперчіть і лагідно перемішайте."
+      "textPl": "Połącz wszystkie warzywa w salaterce z {i:pickles|ogórkami kiszonymi}, {i:onion|cebulą} i {i:canned_beans|fasolą}, dodaj resztę {i:oil|oleju}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i delikatnie wymieszaj.",
+      "textUk": "Об'єднайте всі овочі в салатнику з {i:pickles|квашеними огірками}, {i:onion|цибулею} та {i:canned_beans|квасолею}, заправте рештою {i:oil|олії}, додайте {i:salt|сіль} і {i:black_pepper|перець} і лагідно перемішайте."
     }
   ]
 }

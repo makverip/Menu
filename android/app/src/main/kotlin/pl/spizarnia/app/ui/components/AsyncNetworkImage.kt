@@ -18,8 +18,10 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.toPixelMap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.Dp
@@ -32,6 +34,8 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import pl.spizarnia.app.ui.theme.BgPhotoSlot
 import pl.spizarnia.app.ui.theme.TextTertiary
+import pl.spizarnia.app.data.MAX_PHOTO_BYTES
+import pl.spizarnia.app.data.readAtMost
 
 internal object ImageCacheManager {
   // 20 MB in-memory bitmap cache
@@ -68,7 +72,11 @@ internal object ImageCacheManager {
       inSampleSize = sample
       inPreferredConfig = Bitmap.Config.ARGB_8888
     }
-    return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOpts)
+    return try {
+      BitmapFactory.decodeByteArray(bytes, 0, bytes.size, decodeOpts)
+    } catch (_: OutOfMemoryError) {
+      null
+    }
   }
 
   suspend fun loadBitmap(context: Context, url: String): Bitmap? {
@@ -110,13 +118,10 @@ internal object ImageCacheManager {
     }
   }
 
-  /**
-   * The photo's file as the server has it, from the disk cache or the network. [keep] stores a fresh
-   * one for next time; reading through every leaflet photo once must not fill the phone.
-   */
-  suspend fun photoBytes(context: Context, url: String, keep: Boolean = true): ByteArray? = withContext(Dispatchers.IO) {
+  /** The photo's file as the server has it, from the disk cache or else the network. */
+  private suspend fun photoBytes(context: Context, url: String): ByteArray? = withContext(Dispatchers.IO) {
     val diskFile = cacheFile(context, url)
-    if (diskFile.exists() && diskFile.length() > 200) {
+    if (diskFile.exists() && diskFile.length() in 201..MAX_PHOTO_BYTES.toLong()) {
       runCatching { diskFile.readBytes() }.getOrNull()?.takeIf { isPicture(it) }?.let { return@withContext it }
     }
     val conn = runCatching {
@@ -131,9 +136,9 @@ internal object ImageCacheManager {
     }.getOrNull() ?: return@withContext null
     try {
       if (conn.responseCode !in 200..299) return@withContext null
-      val bytes = conn.inputStream.use { it.readBytes() }
+      val bytes = conn.inputStream.use { it.readAtMost(MAX_PHOTO_BYTES) }
       if (bytes.size <= 200) return@withContext null
-      if (keep) runCatching { diskFile.writeBytes(bytes) }
+      runCatching { diskFile.writeBytes(bytes) }
       bytes
     } catch (_: Exception) {
       null
@@ -149,15 +154,29 @@ internal object ImageCacheManager {
   }
 }
 
+/** The middle colour of the picture's left and right edges, channel by channel. */
+private fun ImageBitmap.sideColor(): Color {
+  val sides = listOf(0, width - 1).flatMap { x ->
+    val column = toPixelMap(startX = x, startY = 0, width = 1, height = height)
+    (0 until height).map { column[0, it] }
+  }
+  fun middle(channel: (Color) -> Float): Float = sides.map(channel).sorted()[sides.size / 2]
+  return Color(middle { it.red }, middle { it.green }, middle { it.blue })
+}
+
 @Composable
 fun AsyncNetworkImage(
   url: String,
   contentDescription: String?,
   modifier: Modifier = Modifier,
   contentScale: ContentScale = ContentScale.Crop,
+  alignment: Alignment = Alignment.Center,
   placeholderIconSize: Dp = 28.dp,
-  backgroundColor: androidx.compose.ui.graphics.Color = BgPhotoSlot,
-  fallbackPlaceholder: (@Composable () -> Unit)? = null
+  backgroundColor: Color = BgPhotoSlot,
+  /** Whether what the picture leaves free takes the colour of its sides, as for a piece cut from a page. */
+  isGroundMatched: Boolean = false,
+  fallbackPlaceholder: (@Composable () -> Unit)? = null,
+  onFailed: (() -> Unit)? = null
 ) {
   val context = LocalContext.current
   var bitmap by remember(url) {
@@ -169,12 +188,15 @@ fun AsyncNetworkImage(
       val loaded = ImageCacheManager.loadBitmap(context, url)
       if (loaded != null) {
         bitmap = loaded.asImageBitmap()
+      } else {
+        onFailed?.invoke()
       }
     }
   }
 
+  val ground = remember(bitmap, isGroundMatched) { bitmap?.takeIf { isGroundMatched }?.sideColor() }
   Box(
-    modifier = modifier.background(backgroundColor),
+    modifier = modifier.background(ground ?: backgroundColor),
     contentAlignment = Alignment.Center
   ) {
     val currentBmp = bitmap
@@ -183,6 +205,7 @@ fun AsyncNetworkImage(
         bitmap = currentBmp,
         contentDescription = contentDescription,
         contentScale = contentScale,
+        alignment = alignment,
         modifier = Modifier.fillMaxSize()
       )
     } else if (fallbackPlaceholder != null) {

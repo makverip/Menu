@@ -110,8 +110,8 @@
           "key": "salt_dough"
         }
       ],
-      "textPl": "Wymieszaj {i:flour|mąkę} z {i:salt_dough|solą}, wbij {i:eggs|jajka}, wlej {q:180 ml} wody i zagnieć miękkie, gładkie ciasto.",
-      "textUk": "Змішайте {i:flour|борошно} з {i:salt_dough|сіллю}, вбийте {i:eggs|яйця}, влийте {q:180 ml} води й замісіть м'яке гладке тісто."
+      "textPl": "Wymieszaj {i:flour|mąkę} z {i:salt_dough|solą}, wbij {i:eggs|jajka}, wlej {q:100 ml} wody i zagnieć dość twarde, gładkie ciasto; w razie potrzeby dodaj odrobinę wody.",
+      "textUk": "Змішайте {i:flour|борошно} з {i:salt_dough|сіллю}, вбийте {i:eggs|яйця}, влийте {q:100 ml} води й замісіть досить круте гладке тісто; за потреби додайте ще трохи води."
     },
     {
       "id": "s2",

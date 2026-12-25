@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kitchen-menu-v3';
+const CACHE_NAME = 'kitchen-menu-v4';
 const ASSETS = [
   '/',
   '/index.html',

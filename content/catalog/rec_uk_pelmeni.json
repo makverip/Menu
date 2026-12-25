@@ -275,7 +275,7 @@
         "labelUk": "Варіння"
       },
       "textPl": "Zagotuj w garnku {q:3000 ml} wody z {i:salt_water|solą} i {i:bay_leaf|liściem laurowym}, wrzuć porcję pielmieni, zamieszaj i gotuj od wypłynięcia.",
-      "textUk": "Доведіть до кипіння в каструлі {q:3000 ml} води з {i:salt_water|сіллю} та {i:bay_leaf|лавровим листом}, опустіть порцію пельменів, перемішайте й варіть, коли вони сплинуть.",
+      "textUk": "Доведіть до кипіння в каструлі {q:3000 ml} води з {i:salt_water|сіллю} та {i:bay_leaf|лавровим листом}, опустіть порцію пельменів, перемішайте й варіть, відлічуючи час від моменту, коли вони спливуть.",
       "cuePl": "pielmienie wypłynęły, a ciasto jest miękkie",
       "cueUk": "пельмені сплили, а тісто м'яке"
     },

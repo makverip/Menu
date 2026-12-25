@@ -121,7 +121,7 @@
         "labelUk": "Яєчня"
       },
       "textPl": "Wbij na wytopiony tłuszcz ze skwarkami {i:eggs|jajka} tak, by nie uszkodzić żółtek, posól białka {i:salt|solą} i smaż na małym ogniu.",
-      "textUk": "Вбийте у витоплений жир зі шкварками {i:eggs|яйця} так, щоб не пошкодити жовтки, посоліть білки {i:salt|сіллю} й смажте на малому вогні.",
+      "textUk": "Вбийте у витоплений жир зі шкварками {i:eggs|яйця} так, щоб не пошкодити жовтки, приправте білки {i:salt|сіллю} й смажте на малому вогні.",
       "cuePl": "białka są całkowicie ścięte, a żółtka pozostają płynne",
       "cueUk": "білки повністю схопилися, а жовтки залишаються рідкими"
     },

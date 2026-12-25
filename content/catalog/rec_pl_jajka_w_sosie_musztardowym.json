@@ -132,8 +132,8 @@
       },
       "cuePl": "ziemniaki są miękkie",
       "cueUk": "картопля м'яка",
-      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój na kawałki i gotuj w osolonej {i:salt|solą} wodzie do miękkości.",
-      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте шматочками та зваріть у підсоленій {i:salt|сіллю} воді до м'якості."
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój na kawałki i gotuj w wodzie z {i:salt|solą} do miękkości.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте шматочками та зваріть у воді з {i:salt|сіллю} до м'якості."
     },
     {
       "id": "s2",

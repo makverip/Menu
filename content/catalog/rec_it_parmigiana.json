@@ -2,7 +2,7 @@
   "id": "rec_it_parmigiana",
   "schema": 2,
   "titlePl": "Bakłażan zapiekany z pomidorami i serem (parmigiana)",
-  "titleUk": "Пармиджана з баклажанів",
+  "titleUk": "Парміджана з баклажанів",
   "categoryId": "lunch",
   "courseId": "main",
   "mealTimes": [
@@ -143,8 +143,8 @@
         "labelPl": "Bakłażany",
         "labelUk": "Баклажани"
       },
-      "textPl": "Osusz plastry, posmaruj {i:oil|oliwą} i upiecz na miękko i rumiano.",
-      "textUk": "Обсушіть скибки, змастіть {i:oil|олією} й запечіть до м'якості та рум'янцю."
+      "textPl": "Osusz plastry, posmaruj większością {i:oil|oliwy} i upiecz na miękko i rumiano.",
+      "textUk": "Обсушіть скибки, змастіть більшою частиною {i:oil|олії} й запечіть до м'якості та рум'янцю."
     },
     {
       "id": "s3",

@@ -15,6 +15,9 @@ import android.provider.Settings
 import androidx.activity.compose.BackHandler
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LifecycleResumeEffect
@@ -125,14 +128,15 @@ fun CookingModeScreen(
   val now = rememberCookingClock(active = session.timers.isNotEmpty())
 
   // Finish-page choices are hoisted here because the confirm button sits in the bottom bar.
-  val takes = remember(recipe.id, servings) { mutableStateMapOf<String, Double>() }
-  var addDepleted by remember { mutableStateOf(true) }
-  var addMissing by remember { mutableStateOf(true) }
-  var markFavourite by remember(recipe.id) { mutableStateOf(false) }
+  val takes = rememberSaveable(recipe.id, servings, saver = TakesSaver) { mutableStateMapOf<String, Double>() }
+  var addDepleted by rememberSaveable { mutableStateOf(true) }
+  var addMissing by rememberSaveable { mutableStateOf(true) }
+  var markFavourite by rememberSaveable(recipe.id) { mutableStateOf(false) }
 
   var showOverview by remember { mutableStateOf(false) }
   var showServings by remember { mutableStateOf(false) }
   var showExit by remember { mutableStateOf(false) }
+  var showFinishAsk by remember { mutableStateOf(false) }
   // Closed once, the "notifications are off" line stays closed for this cooking.
   var notifOffClosed by rememberSaveable(recipe.id) { mutableStateOf(false) }
 
@@ -166,6 +170,18 @@ fun CookingModeScreen(
 
   fun requestExit() {
     if (session.timers.isEmpty() && pagerState.currentPage == 0) vm.closeCookingSteps() else showExit = true
+  }
+
+  fun finish() {
+    val overrides = CookingDeduction.overrides(CookingDeduction.lines(eval), takes)
+    if (markFavourite && !recipe.isFavorite) vm.toggleFavorite(recipe.id)
+    vm.finishCookingAndDeduct(
+      recipe = recipe,
+      servings = servings,
+      addMissingToShopping = addMissing,
+      addDepletedToShopping = addDepleted,
+      overrides = overrides
+    )
   }
 
   BackHandler(enabled = true) { requestExit() }
@@ -335,15 +351,8 @@ fun CookingModeScreen(
         trailingIcon = if (currentPage == finishPage) null else SpizarniaIcons.ChevronRight,
         onClick = {
           if (currentPage == finishPage) {
-            val overrides = CookingDeduction.overrides(CookingDeduction.lines(eval), takes)
-            if (markFavourite && !recipe.isFavorite) vm.toggleFavorite(recipe.id)
-            vm.finishCookingAndDeduct(
-              recipe = recipe,
-              servings = servings,
-              addMissingToShopping = addMissing,
-              addDepletedToShopping = addDepleted,
-              overrides = overrides
-            )
+            // The cake may still be in the oven: its timer ends with the cooking.
+            if (CookingTimers.running(session, System.currentTimeMillis()).isEmpty()) finish() else showFinishAsk = true
           } else {
             goTo(currentPage + 1)
           }
@@ -401,6 +410,24 @@ fun CookingModeScreen(
     )
   }
 
+  if (showFinishAsk) {
+    AppDialog(
+      title = str.finishTimersTitle,
+      text = str.finishTimersBody(
+        CookingTimers.running(session, now).joinToString { "${TimerTexts.label(it, lang)} ${CookingTimers.formatClock(CookingTimers.remainingMs(it, now))}" }
+      ),
+      confirmText = str.exitCookingStayBtn,
+      onConfirm = { showFinishAsk = false },
+      extraText = str.exitCookingEndBtn,
+      onExtra = {
+        showFinishAsk = false
+        finish()
+      },
+      buttonHeight = Dims.ButtonLarge,
+      onDismiss = { showFinishAsk = false }
+    )
+  }
+
   // Green keeps you cooking; leaving is grey, and what also stops the timers is marked as such.
   if (showExit) {
     AppDialog(
@@ -424,6 +451,14 @@ fun CookingModeScreen(
     )
   }
 }
+
+/** The corrected amounts of the summary, so that a turned phone does not forget them. */
+private val TakesSaver = listSaver<SnapshotStateMap<String, Double>, Any>(
+  save = { map -> map.toMap().flatMap { (key, take) -> listOf(key, take) } },
+  restore = { saved ->
+    mutableStateMapOf<String, Double>().apply { saved.chunked(2).forEach { (key, take) -> put(key as String, take as Double) } }
+  }
+)
 
 // ---------------------------------------------------------------------------------------------
 // Pages
@@ -473,7 +508,7 @@ private fun PrepPage(
     SectionEyebrow(str.cookPrepIngredientsHeader)
     AppCard(padding = PaddingValues(horizontal = 16.dp, vertical = 4.dp), spacing = 0.dp) {
       eval.details.forEachIndexed { idx, detail ->
-        PrepIngredientRow(detail = detail, k = k, state = state, vm = vm, str = str, lang = lang)
+        PrepIngredientRow(eval = eval, detail = detail, k = k, state = state, vm = vm, str = str, lang = lang)
         if (idx < eval.details.lastIndex) HorizontalDivider(thickness = 1.dp, color = LineSubtle)
       }
     }
@@ -493,6 +528,7 @@ private fun PrepPage(
 
 @Composable
 private fun PrepIngredientRow(
+  eval: RecipeEvaluation,
   detail: IngredientEval,
   k: Double,
   state: KitchenUiState,
@@ -507,16 +543,12 @@ private fun PrepIngredientRow(
   // "At home" and "missing" need no words: a green tick, or a button that puts it on the list.
   val statusText = when (detail.status) {
     IngredientStatus.ENOUGH, IngredientStatus.MISSING -> null
-    IngredientStatus.ENOUGH_APPROX -> str.cookStatusOtherUnits
+    // Salt that is not in the pantry is taken for granted: there are no other units to speak of.
+    IngredientStatus.ENOUGH_APPROX -> if (detail.takes.isEmpty()) null else str.cookStatusOtherUnits
     IngredientStatus.PARTIAL -> str.cookStatusPartly(CookingScaler.formatQty(detail.haveQty, detail.haveUnit, lang))
   }
   val needsBuying = detail.status == IngredientStatus.PARTIAL || detail.status == IngredientStatus.MISSING
-  val inShopping = needsBuying && KitchenEngine.findActiveShoppingMatch(
-    shopping = state.shoppingList,
-    ingredientId = ing.ingredientId,
-    namePl = ing.namePl,
-    nameUk = ing.nameUk
-  ) != null
+  val inShopping = needsBuying && state.dishNeeds.isOnList(eval, detail, state.shoppingList)
   Row(
     modifier = Modifier
       .fillMaxWidth()
@@ -557,7 +589,7 @@ private fun PrepIngredientRow(
       SecondaryGrayButton(
         text = if (inShopping) str.cookInList else str.cookAddToList,
         leadingIcon = if (inShopping) SpizarniaIcons.Check else SpizarniaIcons.Plus,
-        onClick = { vm.toggleRecipeIngredientInShopping(detail) },
+        onClick = { vm.toggleRecipeIngredientInShopping(eval, detail) },
         height = Dims.ButtonSmall,
         modifier = Modifier.semantics {
           contentDescription = if (inShopping) str.removeIngredientFromListContentDesc(name)
@@ -621,7 +653,8 @@ private fun StepPage(
     if (ovenReminder != null && ovenReminder.stepIndex == step.index) {
       NoticeCard(
         icon = CookingIcons.Oven,
-        text = str.ovenTurnOnBanner(ovenReminder.oven.celsius, ovenReminder.oven.mode),
+        text = if (ovenReminder.minutesLater == 0) str.ovenTurnOnBanner(ovenReminder.oven.celsius, ovenReminder.oven.mode)
+        else str.ovenTurnOnLaterBanner(ovenReminder.oven.celsius, ovenReminder.oven.mode, ovenReminder.minutesLater),
         warning = true
       )
     }
@@ -869,7 +902,7 @@ private fun DeductionRow(
         Text(
           text = when {
             untouchedApprox || value <= 0.0 -> "0"
-            else -> "−${CookingScaler.formatQty(value, line.unit, lang)}"
+            else -> (if (line.isEstimate && value == line.defaultTake) "≈ " else "") + "−${CookingScaler.formatQty(value, line.unit, lang)}"
           },
           fontFamily = ManropeFamily,
           fontSize = 18.sp,
@@ -1064,9 +1097,30 @@ fun CookingTimerAlert(
   onPlusMinute: () -> Unit,
   onOpenStep: () -> Unit
 ) {
+  // A window of its own: an open sheet or dialog is one too, and would cover the alert.
+  Dialog(
+    onDismissRequest = onStop,
+    properties = DialogProperties(dismissOnClickOutside = false, usePlatformDefaultWidth = false)
+  ) {
+    TimerAlertContent(timer, dish, ringStart, isReminder, ringInBackground, waiting, lang, onStop, onPlusMinute, onOpenStep)
+  }
+}
+
+@Composable
+private fun TimerAlertContent(
+  timer: CookingTimer,
+  dish: String,
+  ringStart: Long,
+  isReminder: Boolean,
+  ringInBackground: Boolean,
+  waiting: Int,
+  lang: AppLanguage,
+  onStop: () -> Unit,
+  onPlusMinute: () -> Unit,
+  onOpenStep: () -> Unit
+) {
   val str = stringsFor(lang)
   AlarmEffect(key = "${timer.id}:$ringStart", ringInBackground = ringInBackground)
-  BackHandler(enabled = true) { onStop() }
   val label = TimerTexts.ringTitle(dish, timer, lang)
   Box(
     modifier = Modifier
@@ -1208,12 +1262,13 @@ fun rememberCookingClock(active: Boolean): Long {
 @Composable
 fun rememberNotificationsEnabled(): Boolean {
   val context = LocalContext.current
-  var enabled by remember { mutableStateOf(TimerNotifications.enabled(context)) }
+  var resumes by remember { mutableIntStateOf(0) }
   LifecycleResumeEffect(context) {
-    enabled = TimerNotifications.enabled(context)
+    resumes++
     onPauseOrDispose { }
   }
-  return enabled
+  // On the iPhone the answer comes a moment after the return, and is watched here.
+  return remember(context, resumes) { derivedStateOf { TimerNotifications.enabled(context) } }.value
 }
 
 /** Whether exact alarms are allowed ("Alarms & reminders"); checked again on every resume. */

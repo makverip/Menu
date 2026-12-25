@@ -39,7 +39,7 @@
       "ingredientId": "milk",
       "namePl": "Mleko",
       "nameUk": "Молоко",
-      "quantity": 400,
+      "quantity": 660,
       "unitCode": "ml"
     },
     {
@@ -135,7 +135,7 @@
         },
         {
           "key": "milk",
-          "part": 0.6
+          "part": 0.758
         }
       ],
       "timer": {
@@ -144,8 +144,8 @@
         "labelPl": "Mak",
         "labelUk": "Мак"
       },
-      "textPl": "Zalej {i:poppy_seeds|mak} gorącym {i:milk|mlekiem} i gotuj na bardzo małym ogniu, mieszając, aż zmięknie. Odsącz na gęstym sicie.",
-      "textUk": "Залийте {i:poppy_seeds|мак} гарячим {i:milk|молоком} й варіть на дуже малому вогні, помішуючи, доки не розм'якне. Відцідіть на дрібному ситі.",
+      "textPl": "Zalej {i:poppy_seeds|mak} większością gorącego {i:milk|mleka} i gotuj na bardzo małym ogniu, mieszając, aż zmięknie. Odsącz na gęstym sicie.",
+      "textUk": "Залийте {i:poppy_seeds|мак} більшою частиною гарячого {i:milk|молока} й варіть на дуже малому вогні, помішуючи, доки не розм'якне. Відцідіть на дрібному ситі.",
       "cuePl": "mak daje się rozetrzeć w palcach",
       "cueUk": "мак розтирається в пальцях"
     },
@@ -175,8 +175,8 @@
           "part": 0.34
         }
       ],
-      "textPl": "Zmiel mak dwukrotnie lub zblenduj na masę i przestudź. Dodaj {i:honey|miód}, {i:sugar|cukier}, {i:raisins|rodzynki}, posiekane {i:walnuts|orzechy} i {i:eggs|jajko} i wymieszaj.",
-      "textUk": "Двічі перемеліть мак або збийте блендером у масу й остудіть. Додайте {i:honey|мед}, {i:sugar|цукор}, {i:raisins|родзинки}, посічені {i:walnuts|горіхи} та {i:eggs|яйце} й перемішайте."
+      "textPl": "Zmiel mak dwukrotnie lub zblenduj na masę i przestudź. Dodaj {i:honey|miód}, większość {i:sugar|cukru}, {i:raisins|rodzynki}, posiekane {i:walnuts|orzechy} i część {i:eggs|jajek} i wymieszaj.",
+      "textUk": "Двічі перемеліть мак або збийте блендером у масу й остудіть. Додайте {i:honey|мед}, більшу частину {i:sugar|цукру}, {i:raisins|родзинки}, посічені {i:walnuts|горіхи} та частину {i:eggs|яєць} й перемішайте."
     },
     {
       "id": "s3",
@@ -193,7 +193,7 @@
         },
         {
           "key": "milk",
-          "part": 0.4
+          "part": 0.242
         },
         {
           "key": "sugar",
@@ -210,8 +210,8 @@
           "key": "salt"
         }
       ],
-      "textPl": "Z {i:flour|mąki}, {i:dry_yeast|drożdży}, ciepłego {i:milk|mleka}, {i:sugar|cukru}, miękkiego {i:butter|masła}, {i:eggs|jajek} i {i:salt|soli} wyrób gładkie, elastyczne ciasto.",
-      "textUk": "З {i:flour|борошна}, {i:dry_yeast|дріжджів}, теплого {i:milk|молока}, {i:sugar|цукру}, м'якого {i:butter|масла}, {i:eggs|яєць} та {i:salt|солі} замісіть гладке еластичне тісто."
+      "textPl": "Z {i:flour|mąki}, {i:dry_yeast|drożdży}, reszty ciepłego {i:milk|mleka}, reszty {i:sugar|cukru}, miękkiego {i:butter|masła}, reszty {i:eggs|jajek} i {i:salt|soli} wyrób gładkie, elastyczne ciasto.",
+      "textUk": "З {i:flour|борошна}, {i:dry_yeast|дріжджів}, решти теплого {i:milk|молока}, решти {i:sugar|цукру}, м'якого {i:butter|масла}, решти {i:eggs|яєць} та {i:salt|солі} замісіть гладке еластичне тісто."
     },
     {
       "id": "s4",

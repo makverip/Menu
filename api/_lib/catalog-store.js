@@ -1,21 +1,27 @@
 import { Redis } from '@upstash/redis';
 import { computeConsensus } from './consensus.js';
-import { parseStored } from './security.js';
+import { parseStored, withinLimit } from './security.js';
 import { redisCredentials } from '../../lib/redis-env.js';
 
 /**
  * Redis layout (Upstash):
- *   dev:{deviceId}              hash  { firstSeen, blocked }
+ *   dev:{deviceId}              hash  { firstSeen, blocked }   (forgotten after a year, unless blocked)
  *   dev:{deviceId}:eans         set   barcodes this device voted on (to undo votes of a blocked device)
  *   ean:{ean}:v                 hash  deviceId -> vote JSON { name, quantity, unit, ingredientId, aisleId, net, ts }
  *   ean:{ean}:admin             str   { status: 'locked', product } | { status: 'banned' }
- *   community:accepted          hash  ean -> product JSON (what every phone sees, exported to the signed pack)
- *   suggestions                 list  newest first, capped
+ *   community:accepted          hash  ean -> product JSON several phones agreed on. Phones see it, and the signed
+ *                                     pack takes it, only once a moderator approved it (`locked: true`); until
+ *                                     then it waits in the list on /admin.html
+ *
+ * Votes and the device records behind them are kept for a year after the last one.
  */
 
 export const UNITS = new Set(['g', 'kg', 'ml', 'l', 'pcs', 'pack']);
 export const AISLES = new Set(['veg_fruit', 'meat_fish', 'dairy_eggs', 'grains_bakery', 'pantry_spices', 'drinks']);
 export const MAX_VOTERS_PER_EAN = 60;
+export const KEEP_SECONDS = 365 * 24 * 60 * 60;
+const DAY = 24 * 60 * 60;
+const NEW_DEVICES_PER_NETWORK = 5;
 
 export function defaultRedis() {
   const url = redisCredentials()?.url;
@@ -104,24 +110,44 @@ export async function recomputeEan(redis, ean) {
   return consensus;
 }
 
-export async function getAccepted(redis, ean) {
-  return parseStored(await redis.hget('community:accepted', ean));
+/** The name a moderator approved for everybody, or null. */
+export async function getApproved(redis, ean) {
+  const product = parseStored(await redis.hget('community:accepted', ean));
+  return product?.locked === true ? product : null;
 }
 
-/** Registers a device on first sight. Returns { ok, blocked, isNew }. */
-export async function touchDevice(redis, deviceId) {
-  const dev = (await redis.hgetall(`dev:${deviceId}`)) || {};
-  if (String(dev.blocked) === '1' || dev.blocked === 1) return { ok: false, blocked: true };
-  if (!dev.firstSeen) {
-    await redis.hset(`dev:${deviceId}`, { firstSeen: Date.now(), blocked: 0 });
-    return { ok: true, isNew: true };
-  }
-  return { ok: true, isNew: false };
+/** Every name of the shared catalogue: `approved` for all phones, `waiting` for the moderator. */
+export async function listAccepted(redis) {
+  const all = Object.entries((await redis.hgetall('community:accepted')) || {})
+    .map(([ean, v]) => ({ ...(parseStored(v) || {}), ean }))
+    .filter((p) => p.name);
+  return { approved: all.filter((p) => p.locked === true), waiting: all.filter((p) => p.locked !== true) };
+}
+
+export async function isDeviceBlocked(redis, deviceId) {
+  return String(await redis.hget(`dev:${deviceId}`, 'blocked')) === '1';
+}
+
+/**
+ * Whether this device may vote: 'ok', 'blocked', or 'limited' when too many new devices came from its
+ * network today. A device is written down only after it passed, so a refused one stays new.
+ */
+export async function admitDevice(redis, deviceId, net, now = Date.now()) {
+  const key = `dev:${deviceId}`;
+  const dev = (await redis.hgetall(key)) || {};
+  if (String(dev.blocked) === '1') return 'blocked';
+  if (dev.firstSeen) return 'ok';
+  const day = new Date(now).toISOString().slice(0, 10);
+  if (!(await withinLimit(redis, `rl:newdev:${net}:${day}`, NEW_DEVICES_PER_NETWORK, DAY))) return 'limited';
+  await redis.hset(key, { firstSeen: now, blocked: 0 });
+  await redis.expire(key, KEEP_SECONDS);
+  return 'ok';
 }
 
 /** Blocks a device and withdraws all of its barcode votes. */
 export async function blockDevice(redis, deviceId) {
   await redis.hset(`dev:${deviceId}`, { blocked: 1 });
+  await redis.persist(`dev:${deviceId}`);
   const eans = (await redis.smembers(`dev:${deviceId}:eans`)) || [];
   for (const ean of eans) {
     await redis.hdel(`ean:${ean}:v`, deviceId);

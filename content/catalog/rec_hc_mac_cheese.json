@@ -2,7 +2,7 @@
   "id": "rec_hc_mac_cheese",
   "schema": 2,
   "titlePl": "Makaron z serem zapiekany (mac and cheese)",
-  "titleUk": "Макарони із сирним соусом (мак-н-чіз)",
+  "titleUk": "Макарони, запечені з сиром (мак-н-чіз)",
   "categoryId": "lunch",
   "courseId": "main",
   "mealTimes": [
@@ -14,7 +14,7 @@
     "kids",
     "oven"
   ],
-  "timeMinutes": 30,
+  "timeMinutes": 40,
   "activeMinutes": 25,
   "difficulty": 2,
   "baseServings": 4,

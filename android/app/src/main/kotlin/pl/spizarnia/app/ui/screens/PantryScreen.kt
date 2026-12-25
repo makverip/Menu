@@ -17,6 +17,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import pl.spizarnia.app.domain.CheckupItem
@@ -133,7 +134,7 @@ fun PantryScreen(
 
     item(key = "pantry_scan_row") {
       Row(
-        modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp),
+        modifier = Modifier.fillMaxWidth().padding(bottom = 20.dp).height(IntrinsicSize.Min),
         horizontalArrangement = Arrangement.spacedBy(8.dp)
       ) {
         ScanShortcutTile(
@@ -310,11 +311,12 @@ private fun ScanShortcutTile(
 ) {
   Column(
     modifier = modifier
-      .height(68.dp)
+      .fillMaxHeight()
+      .heightIn(min = 68.dp)
       .clip(AppShapes.Control)
       .background(BgInput)
       .clickable(role = Role.Button, onClick = onClick)
-      .padding(horizontal = 4.dp),
+      .padding(horizontal = 4.dp, vertical = 6.dp),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterVertically)
   ) {
@@ -323,7 +325,8 @@ private fun ScanShortcutTile(
       text = label,
       style = MaterialTheme.typography.labelSmall,
       color = TextPrimary,
-      maxLines = 1,
+      textAlign = TextAlign.Center,
+      maxLines = 2,
       overflow = TextOverflow.Ellipsis
     )
   }

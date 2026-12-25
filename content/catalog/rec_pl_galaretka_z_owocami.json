@@ -73,8 +73,8 @@
         "labelPl": "Żelatyna",
         "labelUk": "Желатин"
       },
-      "textPl": "Wsyp {i:gelatin|żelatynę} do {q:100 ml} zimnego {i:juice|soku} i odstaw, żeby napęczniała.",
-      "textUk": "Всипте {i:gelatin|желатин} у {q:100 ml} холодного {i:juice|соку} й залиште, щоб набух."
+      "textPl": "Wsyp {i:gelatin|żelatynę} do części zimnego {i:juice|soku} i odstaw, żeby napęczniała.",
+      "textUk": "Всипте {i:gelatin|желатин} у частину холодного {i:juice|соку} й залиште, щоб набух."
     },
     {
       "id": "s2",

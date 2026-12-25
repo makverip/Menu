@@ -89,8 +89,7 @@
       ],
       "uses": [
         {
-          "key": "cauliflower",
-          "part": 0.5
+          "key": "cauliflower"
         },
         {
           "key": "garlic"
@@ -120,7 +119,7 @@
       "uses": [
         {
           "key": "cauliflower",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "salt",

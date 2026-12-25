@@ -12,8 +12,7 @@
   "cuisineId": "polish",
   "tags": [
     "oven",
-    "party",
-    "air_fryer"
+    "party"
   ],
   "timeMinutes": 55,
   "activeMinutes": 25,
@@ -110,8 +109,7 @@
       ],
       "uses": [
         {
-          "key": "mushrooms",
-          "part": 0.8
+          "key": "mushrooms"
         }
       ],
       "textPl": "Przetrzyj {i:mushrooms|pieczarki} wilgotną ściereczką i wykręć nóżki. Kapelusze ułóż otworem do góry na blasze.",
@@ -126,7 +124,7 @@
       "uses": [
         {
           "key": "mushrooms",
-          "part": 0.2
+          "part": 0
         },
         {
           "key": "onion"

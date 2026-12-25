@@ -97,7 +97,29 @@ object ProductSearchEngine {
     if (a == b) return true
     if (a.length < 3 || b.length < 3) return false
     val p = commonPrefixLength(a, b)
-    return p >= 3 && a.length - p <= 2 && b.length - p <= 2
+    if (p < 3) return false
+    val endA = a.substring(p)
+    val endB = b.substring(p)
+    return endA in caseEndings && endB in caseEndings ||
+      (endA to endB) in vowelEndings || (endB to endA) in vowelEndings
+  }
+
+  /** What is left of a noun or an adjective after its stem. "ек", "ad" or "оп" make another word: ser and serek. */
+  private val caseEndings: Set<String> = setOf(
+    "", "a", "e", "i", "o", "u", "y", "ow", "om", "ie", "ia", "iu", "io", "ii", "ej", "ym", "im", "ych", "ich", "ami", "ach",
+    "а", "е", "и", "і", "о", "у", "ю", "я", "є", "ї", "й", "ь", "ів", "ив", "ей", "ам", "ям", "ою", "ею", "ій", "ий", "их", "ої", "ои", "ьо"
+  )
+
+  /** Pairs of endings with a vowel that comes and goes: ogórek/ogórki, банка/банок, marchew/marchwi. */
+  private val vowelEndings: Set<Pair<String, String>> = buildSet {
+    for (end in listOf("", "a", "i", "o", "u", "ow")) add("ek" to "k$end")
+    for (end in listOf("а", "и", "і", "о", "у", "ів", "ив")) {
+      add("ок" to "к$end")
+      add("ек" to "к$end")
+    }
+    add("ew" to "wi")
+    add("ec" to "ce")
+    add("ець" to "ці")
   }
 
   /**
@@ -496,9 +518,15 @@ object ProductSearchEngine {
   // ---------------------------------------------------------------- natural input
 
   private val trailingQtyRx = Regex(
-    """[\s,]+(\d+(?:[.,]\d+)?)\s*(kg|g|gr|ml|l|szt\.?|sztuk[ai]?|pcs|opak\.?|шт\.?|г|кг|мл|л|уп\.?)?\s*$""",
+    """(?:\s+|(?<!\d),\s*|,\s+)(?:(\d{1,2})\s*[xх×*]\s*)?(\d+(?:[.,]\d+)?)\s*(kg|gr|g|ml|l|szt\.?|sztuk[ai]?|pcs|opak\.?|шт\.?|гр|г|кг|мл|л|уп\.?)?\s*$""",
     RegexOption.IGNORE_CASE
   )
+
+  /** What makes a bare number after it part of the name: "typ 500", "nr 1", "3 w 1". */
+  private val numberInNameRx = Regex("""(?:^|\s)(?:typ|тип|nr|№|номер|\d+\s*[wвz])\.?$""", RegexOption.IGNORE_CASE)
+
+  /** Without a unit only so many pieces are believed; "Mąka 500" is a kind of flour. */
+  private const val MAX_BARE_PIECES = 99.0
 
   /**
    * Splits "Булочки для бургерів 4 шт" into the product name and `(4.0, PCS)`.
@@ -510,9 +538,11 @@ object ProductSearchEngine {
     val m = trailingQtyRx.find(trimmed) ?: return trimmed to null
     val name = trimmed.substring(0, m.range.first).trim()
     if (name.isEmpty()) return trimmed to null
-    val qty = m.groupValues[1].replace(',', '.').toDoubleOrNull()?.takeIf { it > 0.0 }
+    val each = m.groupValues[2].replace(',', '.').toDoubleOrNull()?.takeIf { it > 0.0 }
       ?: return trimmed to null
-    val unitRaw = m.groupValues[2].trim().trimEnd('.')
+    val qty = each * (m.groupValues[1].toIntOrNull()?.coerceAtLeast(1) ?: 1)
+    val unitRaw = m.groupValues[3].trim().trimEnd('.')
+    if (unitRaw.isEmpty() && (qty > MAX_BARE_PIECES || qty % 1.0 != 0.0 || numberInNameRx.containsMatchIn(name))) return trimmed to null
     val unit = if (unitRaw.isEmpty()) UnitCode.PCS else UnitCode.fromAny(unitRaw)
     return name to (qty to unit)
   }

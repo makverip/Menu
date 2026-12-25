@@ -13,6 +13,7 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -40,6 +41,7 @@ import kotlin.math.roundToInt
 import kotlinx.coroutines.launch
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.AppLanguage
+import pl.spizarnia.app.model.OfferPictures
 import pl.spizarnia.app.model.UnitCode
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
@@ -338,13 +340,17 @@ fun ProductTile(
         .border(1.5.dp, if (inBasket) TextPrimary else Color.Transparent, AppShapes.Card)
         .clickable(role = Role.Button, onClick = onClick)
     ) {
-      Box(modifier = Modifier.fillMaxWidth().height(128.dp)) {
+      // A piece of a leaflet is higher than wide and has the package on its right: it gets more height,
+      // and leaves the left side to the badge.
+      val isLeafletPhoto = OfferPictures.isLeafletPhoto(imageUrl)
+      Box(modifier = Modifier.fillMaxWidth().height(if (isLeafletPhoto) 168.dp else 128.dp)) {
         ProductThumb(
           imageUrl = imageUrl,
           visualKey = visualKey,
           aisle = aisle,
           size = 112.dp,
           fillContainer = true,
+          photoAlignment = if (isLeafletPhoto && badge.isNotBlank()) BiasAlignment(0.8f, 0f) else Alignment.Center,
           modifier = Modifier.fillMaxSize().padding(8.dp)
         )
         if (badge.isNotBlank()) {

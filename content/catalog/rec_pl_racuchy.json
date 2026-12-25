@@ -13,7 +13,7 @@
   "tags": [
     "kids"
   ],
-  "timeMinutes": 20,
+  "timeMinutes": 25,
   "activeMinutes": 20,
   "difficulty": 1,
   "baseServings": 3,
@@ -22,7 +22,7 @@
     {
       "ingredientId": "kefir",
       "namePl": "Kefir / Maślanka",
-      "nameUk": "Кефір",
+      "nameUk": "Кефір або маслянка",
       "quantity": 300,
       "unitCode": "g"
     },
@@ -31,6 +31,13 @@
       "namePl": "Mąka pszenna",
       "nameUk": "Борошно",
       "quantity": 220,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "baking_soda",
+      "namePl": "Soda oczyszczona",
+      "nameUk": "Харчова сода",
+      "quantity": 5,
       "unitCode": "g"
     },
     {
@@ -82,10 +89,13 @@
         },
         {
           "key": "flour"
+        },
+        {
+          "key": "baking_soda"
         }
       ],
-      "textPl": "Wymieszaj trzepaczką {i:kefir|kefir} o temperaturze pokojowej z {i:eggs|jajkami} i {i:sugar|cukrem}, po czym wsyp {i:flour|mąkę} i wymieszaj na gęste ciasto.",
-      "textUk": "Змішайте вінчиком {i:kefir|кефір} кімнатної температури з {i:eggs|яйцями} й {i:sugar|цукром}, потім всипте {i:flour|борошно} та замісіть густе тісто.",
+      "textPl": "Wymieszaj trzepaczką {i:kefir|kefir} o temperaturze pokojowej z {i:eggs|jajkami} i {i:sugar|cukrem}, po czym wsyp {i:flour|mąkę} z {i:baking_soda|sodą}, wymieszaj na gęste ciasto i odstaw na kilka minut.",
+      "textUk": "Змішайте вінчиком {i:kefir|кефір} кімнатної температури з {i:eggs|яйцями} й {i:sugar|цукром}, потім всипте {i:flour|борошно} з {i:baking_soda|содою}, замісіть густе тісто й залиште на кілька хвилин.",
       "cuePl": "ciasto jest gęste i bez grudek",
       "cueUk": "тісто густе й без грудочок"
     },

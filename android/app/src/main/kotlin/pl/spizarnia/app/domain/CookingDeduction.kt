@@ -12,7 +12,7 @@ import pl.spizarnia.app.model.UnitGroup
  * Amounts are in the pantry item's unit ([unit]), because that is what gets deducted.
  */
 data class DeductionLine(
-  /** CookingScaler.ingredientKey: the key of the override map. */
+  /** The key of the override map: CookingScaler.ingredientKey, with the pantry row's id for its second and later rows. */
   val key: String,
   val ingredient: RecipeIngredient,
   val pantryItem: PantryItem?,
@@ -26,7 +26,9 @@ data class DeductionLine(
   val maxTake: Double,
   val unit: UnitCode,
   /** ENOUGH_APPROX: the pantry holds it in another kind of unit, so nothing is taken unless the cook says so. */
-  val approx: Boolean
+  val approx: Boolean,
+  /** [defaultTake] comes from the typical weight of a piece ("2 onions" out of a kilo): shown as "about". */
+  val isEstimate: Boolean = false
 ) {
   /** Nothing to deduct from: the product is not in the pantry. */
   val adjustable: Boolean get() = pantryItem != null && maxTake > 0.0
@@ -34,30 +36,42 @@ data class DeductionLine(
 
 object CookingDeduction {
 
-  /** The summary lines for [eval] (built by [KitchenEngine.evaluateRecipe] for the cooked servings). */
-  fun lines(eval: RecipeEvaluation): List<DeductionLine> =
-    eval.details.mapIndexed { idx, d ->
-      val pantry = d.pantryItem
-      val unit = pantry?.unit ?: d.recipeIngredient.unit
-      val have = pantry?.quantity ?: 0.0
-      val default = when {
-        pantry == null || d.status == IngredientStatus.MISSING -> 0.0
-        d.status == IngredientStatus.ENOUGH_APPROX -> 0.0
-        else -> KitchenEngine.roundQty((have - d.willRemainQty).coerceIn(0.0, have))
-      }
-      DeductionLine(
-        key = CookingScaler.ingredientKey(d.recipeIngredient, idx),
+  /**
+   * The summary lines for [eval] (built by [KitchenEngine.evaluateRecipe] for the cooked servings):
+   * one for every pantry row an ingredient is taken from, or one that takes nothing.
+   */
+  fun lines(eval: RecipeEvaluation): List<DeductionLine> {
+    val keys = HashSet<String>()
+    return eval.details.flatMapIndexed { idx, d ->
+      var key = CookingScaler.ingredientKey(d.recipeIngredient, idx)
+      // A person's own recipe may name one product twice without telling the lines apart.
+      if (!keys.add(key)) key = "$key#$idx"
+      val nothing = DeductionLine(
+        key = key,
         ingredient = d.recipeIngredient,
-        pantryItem = pantry,
+        pantryItem = null,
         status = d.status,
         neededQty = d.neededQty,
         neededUnit = d.recipeIngredient.unit,
-        defaultTake = default,
-        maxTake = if (pantry == null) 0.0 else have,
-        unit = unit,
+        defaultTake = 0.0,
+        maxTake = 0.0,
+        unit = d.recipeIngredient.unit,
         approx = d.status == IngredientStatus.ENOUGH_APPROX
       )
+      if (d.takes.isEmpty()) return@flatMapIndexed listOf(nothing)
+      d.takes.mapIndexed { n, t ->
+        nothing.copy(
+          key = if (n == 0) key else "$key@${t.item.id}",
+          pantryItem = t.item,
+          defaultTake = t.take,
+          maxTake = t.available,
+          unit = t.item.unit,
+          approx = d.status == IngredientStatus.ENOUGH_APPROX && t.take <= 0.0,
+          isEstimate = t.isEstimate
+        )
+      }
     }
+  }
 
   /** The −/+ step for a line: small amounts move in small steps. */
   fun step(line: DeductionLine): Double = when (line.unit.group) {

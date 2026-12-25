@@ -4,10 +4,11 @@ import java.text.Normalizer
 import java.util.Locale
 
 /**
- * Decides whether a Blix leaflet offer is a grocery item (food or drink) or something else the
- * stores also advertise: appliances, cosmetics, cleaning products, pet food, toys, clothes, plants.
+ * Decides whether a product name from a leaflet or a receipt is a grocery item (food or drink) or
+ * something else the stores also sell: appliances, cosmetics, cleaning products, pet food, toys,
+ * clothes, plants.
  *
- * Blix offers carry no category, so this works on the product name. Polish leaflet names start with
+ * There is no category to go by, so this works on the product name. Polish leaflet names start with
  * the product-type noun ("Dezodorant w sprayu…", "Pierniki choinki…", "Mikser z misą…"), so the first
  * word is the strongest signal; the rest of the name is a fallback.
  *
@@ -186,11 +187,6 @@ object GroceryClassifier {
       "sucha|sucho|mokra)$WORD_END"
   )
 
-  private val nonFoodLeafletRx = Regex(
-    "zabaw|non.?food|drogeri|dekoracj|modow|(?:^|[^a-z])moda(?![a-z])|do domu|karta win|(?:^|[^a-z])win[ao]?(?![a-z])|" +
-      "alkohol|whisk|barek|plakat|marzen|^katalog$"
-  )
-
   fun normalize(text: String): String {
     val lower = text.lowercase(Locale.ROOT).replace('ł', 'l')
     return Normalizer.normalize(lower, Normalizer.Form.NFD)
@@ -227,25 +223,6 @@ object GroceryClassifier {
   /** Cosmetics, cleaning products and pet food, whatever food their name mentions ("Żel pod prysznic Kozie mleko"). */
   fun isNeverGrocery(productName: String): Boolean = nonFoodStrongRx.containsMatchIn(normalize(productName))
 
-  /** Leaflets that are clearly not groceries (toys, drugstore, non-food, alcohol catalogues). */
-  fun isNonFoodLeaflet(leafletName: String): Boolean =
-    nonFoodLeafletRx.containsMatchIn(normalize(leafletName).trim())
-
-  /**
-   * Which offers of one leaflet to show. Food is always shown; names the classifier can't place are
-   * shown only when the leaflet is mostly groceries (the weekly food gazetka), and hidden in
-   * catalogues that are mostly toys, home goods or cosmetics.
-   */
-  fun selectGroceries(names: List<String>): List<Boolean> {
-    val kinds = names.map { classify(it) }
-    val known = kinds.count { it != Kind.UNKNOWN }
-    val food = kinds.count { it == Kind.FOOD }
-    val mostlyFood = known > 0 && food.toDouble() / known >= MOSTLY_FOOD_RATIO
-    return kinds.map { it == Kind.FOOD || (it == Kind.UNKNOWN && mostlyFood) }
-  }
-
-  private const val MOSTLY_FOOD_RATIO = 0.5
-
   data class PackSize(val qty: Double, val unitCode: String)
 
   private val sizeRx = Regex("(\\d+(?:[.,]\\d+)?) ?(kg|g|ml|l)$WORD_END")
@@ -253,11 +230,15 @@ object GroceryClassifier {
   // "4 x 150 g", "4x150g", "6x", "4-pak".
   private val multipackRx = Regex("(\\d+) ?(?:[x×*] ?(?=\\d)|(?:x|-pak|pak)$WORD_END)")
 
+  /** On a bag the litres are how much it holds, not how much is sold. */
+  private val bagRx = Regex("\\bwor(?:ki|ek|eczki|k[óo]w)\\b")
+
   /** Pack size written in the name ("… 500 g", "… 4-pak 500 ml", "… 10 szt."), or null. */
   fun parsePackSize(productName: String): PackSize? {
     val n = normalize(productName)
     val multiplier = multipackRx.find(n)?.groupValues?.get(1)?.toIntOrNull()?.takeIf { it in 2..48 } ?: 1
-    sizeRx.find(n)?.let { m ->
+    val bag = bagRx.containsMatchIn(n)
+    sizeRx.findAll(n).firstOrNull { !bag || it.groupValues[2] == "kg" || it.groupValues[2] == "g" }?.let { m ->
       val value = m.groupValues[1].replace(',', '.').toDoubleOrNull() ?: return@let
       if (value <= 0) return@let
       val (qty, unit) = when (m.groupValues[2]) {

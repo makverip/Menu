@@ -14,7 +14,7 @@
     "one_pot",
     "budget"
   ],
-  "timeMinutes": 40,
+  "timeMinutes": 60,
   "activeMinutes": 15,
   "difficulty": 1,
   "baseServings": 3,
@@ -99,9 +99,10 @@
         }
       ],
       "timer": {
-        "minSec": 1800,
+        "minSec": 2400,
         "labelPl": "Congee",
-        "labelUk": "Конджі"
+        "labelUk": "Конджі",
+        "maxSec": 2700
       },
       "textPl": "Włóż w całości {i:chicken_fillet|pierś z kurczaka}, zmniejsz ogień i gotuj pod uchyloną pokrywką, co kilka minut mieszając.",
       "textUk": "Покладіть ціле {i:chicken_fillet|куряче філе}, зменште вогонь і варіть під прочиненою кришкою, час від часу помішуючи.",

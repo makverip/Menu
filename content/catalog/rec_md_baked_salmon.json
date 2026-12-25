@@ -2,7 +2,7 @@
   "id": "rec_md_baked_salmon",
   "schema": 2,
   "titlePl": "Pieczony łosoś śródziemnomorski z cytryną, cukinią i pomidorami",
-  "titleUk": "Запечений лосось по-середземноморськи з лимоном і цукіні",
+  "titleUk": "Запечений лосось по-середземноморськи з лимоном, цукіні та помідорами",
   "categoryId": "lunch",
   "courseId": "main",
   "mealTimes": [
@@ -103,8 +103,8 @@
           "key": "salt"
         }
       ],
-      "textPl": "Wymieszaj w naczyniu żaroodpornym {i:zucchini|cukinię} i {i:tomatoes|pomidory} z {i:oil|oliwą}, {i:garlic|czosnkiem} i {i:salt|solą}.",
-      "textUk": "Перемішайте у формі {i:zucchini|цукіні} та {i:tomatoes|помідори} з {i:oil|олією}, {i:garlic|часником} і {i:salt|сіллю}."
+      "textPl": "Wymieszaj w naczyniu żaroodpornym {i:zucchini|cukinię} i {i:tomatoes|pomidory} z {i:oil|oliwą}, drobno posiekanym {i:garlic|czosnkiem} i {i:salt|solą}.",
+      "textUk": "Перемішайте у формі {i:zucchini|цукіні} та {i:tomatoes|помідори} з {i:oil|олією}, дрібно посіченим {i:garlic|часником} і {i:salt|сіллю}."
     },
     {
       "id": "s3",

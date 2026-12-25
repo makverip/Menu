@@ -48,6 +48,13 @@
       "unitCode": "g"
     },
     {
+      "ingredientId": "baking_powder",
+      "namePl": "Proszek do pieczenia",
+      "nameUk": "Розпушувач",
+      "quantity": 8,
+      "unitCode": "g"
+    },
+    {
       "ingredientId": "cocoa",
       "namePl": "Kakao",
       "nameUk": "Какао",
@@ -106,10 +113,13 @@
         },
         {
           "key": "cocoa"
+        },
+        {
+          "key": "baking_powder"
         }
       ],
-      "textPl": "Wsyp {i:flour|mąkę} i {i:cocoa|kakao} i wymieszaj na gładkie, gęste ciasto.",
-      "textUk": "Просійте {i:flour|борошно} з {i:cocoa|какао} і замісіть гладке густе тісто.",
+      "textPl": "Wsyp {i:flour|mąkę}, {i:cocoa|kakao} i {i:baking_powder|proszek do pieczenia} i wymieszaj na gładkie, gęste ciasto.",
+      "textUk": "Просійте {i:flour|борошно} з {i:cocoa|какао} та {i:baking_powder|розпушувачем} і замісіть гладке густе тісто.",
       "cuePl": "ciasto jest gładkie i gęste",
       "cueUk": "тісто гладке й густе"
     },

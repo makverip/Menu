@@ -2,7 +2,7 @@
   "id": "rec_as_crispy_pork_rice",
   "schema": 2,
   "titlePl": "Wieprzowina po koreańsku w słodko-pikantnej glazurze z ryżem",
-  "titleUk": "Свинина по-корейськи в пряно-солодкій глазурі з рисом",
+  "titleUk": "Свинина по-корейськи в гостро-солодкій глазурі з рисом",
   "categoryId": "lunch",
   "courseId": "main",
   "mealTimes": [
@@ -185,7 +185,7 @@
         "labelPl": "Glazura",
         "labelUk": "Глазур"
       },
-      "textPl": "Wlej marynatę i karmelizuj mięso.",
+      "textPl": "Wlej sos i karmelizuj mięso.",
       "textUk": "Влийте соус і карамелізуйте м'ясо.",
       "cuePl": "sos oblepia mięso i lśni",
       "cueUk": "соус обволікає м'ясо й блищить"

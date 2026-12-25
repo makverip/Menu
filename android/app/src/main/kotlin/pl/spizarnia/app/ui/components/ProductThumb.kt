@@ -14,8 +14,10 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -34,6 +36,7 @@ import kotlinx.coroutines.withContext
 import pl.spizarnia.app.data.CanonicalPhotoCatalog
 import pl.spizarnia.app.data.ProductVisuals
 import pl.spizarnia.app.model.AisleCategory
+import pl.spizarnia.app.model.OfferPictures
 import pl.spizarnia.app.model.PantryItem
 import pl.spizarnia.app.model.ShoppingItem
 import pl.spizarnia.app.ui.theme.BgInput
@@ -209,8 +212,12 @@ private fun NetworkPhotoStage(
   aisle: AisleCategory,
   modifier: Modifier,
   size: Dp,
-  fillContainer: Boolean
+  fillContainer: Boolean,
+  photoAlignment: Alignment = Alignment.Center,
+  onFailed: (() -> Unit)? = null
 ) {
+  // A fragment of a leaflet fills the tile and brings its own ground.
+  val isLeafletPhoto = OfferPictures.isLeafletPhoto(url)
   // Catalog photos are shot on white or shipped with a transparent background, so the tile keeps a
   // clean light surface instead of the dark card colour.
   val corner = RoundedCornerShape(if (fillContainer) 14.dp else size * 0.28f)
@@ -227,8 +234,11 @@ private fun NetworkPhotoStage(
       url = url,
       contentDescription = null,
       contentScale = ContentScale.Fit,
+      alignment = photoAlignment,
       backgroundColor = PureWhite,
+      isGroundMatched = isLeafletPhoto,
       placeholderIconSize = 0.dp,
+      onFailed = onFailed,
       fallbackPlaceholder = {
         Icon(
           imageVector = SpizarniaIcons.forAisle(aisle),
@@ -239,15 +249,16 @@ private fun NetworkPhotoStage(
       },
       modifier = Modifier
         .fillMaxSize()
-        .padding(size * 0.08f)
+        .padding(if (isLeafletPhoto) 0.dp else size * 0.08f)
     )
   }
 }
 
 /**
  * Tile that prefers the real product photo stored with the item (bundled Open Food Facts extract,
- * a leaflet cut-out or a picture fetched online and cached in SQLite) and only falls back to the
- * bundled pack / canonical photo / aisle icon when there is no picture at all.
+ * the server's picture of an offer's package or a picture fetched online and cached in SQLite) and
+ * falls back to the canonical photo / bundled pack / aisle icon when there is no picture or it does
+ * not load.
  */
 @Composable
 fun ProductThumb(
@@ -256,9 +267,12 @@ fun ProductThumb(
   aisle: AisleCategory,
   modifier: Modifier = Modifier,
   size: Dp = 40.dp,
-  fillContainer: Boolean = false
+  fillContainer: Boolean = false,
+  /** Where in a wider tile the photo stands. */
+  photoAlignment: Alignment = Alignment.Center
 ) {
-  if (imageUrl.isBlank()) {
+  var isBroken by remember(imageUrl) { mutableStateOf(false) }
+  if (imageUrl.isBlank() || isBroken) {
     ProductThumb(
       visualKey = visualKey,
       aisle = aisle,
@@ -273,7 +287,9 @@ fun ProductThumb(
     aisle = aisle,
     modifier = modifier,
     size = size,
-    fillContainer = fillContainer
+    fillContainer = fillContainer,
+    photoAlignment = photoAlignment,
+    onFailed = { isBroken = true }
   )
 }
 

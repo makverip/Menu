@@ -68,6 +68,22 @@
       "nameUk": "Олія",
       "quantity": 20,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -159,6 +175,12 @@
       "uses": [
         {
           "key": "tomato_passata"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
       "timer": {
@@ -166,8 +188,8 @@
         "labelPl": "Leczo",
         "labelUk": "Лечо"
       },
-      "textPl": "Wlej {i:tomato_passata|passatę pomidorową}, dopraw solą i pieprzem, przykryj i duś na małym ogniu, aby warzywa pozostały jędrne.",
-      "textUk": "Влийте {i:tomato_passata|томатну пасату}, посоліть і поперчіть та тушкуйте під кришкою на слабкому вогні.",
+      "textPl": "Wlej {i:tomato_passata|passatę pomidorową}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}, przykryj i duś na małym ogniu, aby warzywa pozostały jędrne.",
+      "textUk": "Влийте {i:tomato_passata|томатну пасату}, додайте {i:salt|сіль} й {i:black_pepper|перець} та тушкуйте під кришкою на слабкому вогні.",
       "cuePl": "warzywa są miękkie, ale wciąż jędrne",
       "cueUk": "овочі м'які, але ще пружні"
     }

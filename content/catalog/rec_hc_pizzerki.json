@@ -2,7 +2,7 @@
   "id": "rec_hc_pizzerki",
   "schema": 2,
   "titlePl": "Pizzerki z bułki",
-  "titleUk": "Міні-піци з батона",
+  "titleUk": "Міні-піци з булочок",
   "categoryId": "snack",
   "courseId": "sandwich",
   "mealTimes": [
@@ -94,7 +94,7 @@
         }
       ],
       "textPl": "Przekrój {i:rolls|bułki} wzdłuż na połówki, pokrój {i:bacon_ham|szynkę} w kostkę, {i:mushrooms|pieczarki} w bardzo cienkie plasterki, a {i:hard_cheese|ser} zetrzyj na tarce o grubych oczkach.",
-      "textUk": "Розріжте {i:rolls|булочки} уздовж навпіл, наріжте {i:bacon_ham|шинку} кубиками, {i:mushrooms|печериці} дуже тонкими пластинками, а {i:hard_cheese|сир} натріть на крупній тертці."
+      "textUk": "Розріжте {i:rolls|булочки} уздовж навпіл, наріжте {i:bacon_ham|шинку} кубиками, {i:mushrooms|печериці} дуже тонкими пластинками, а {i:hard_cheese|сир} натріть на грубій тертці."
     },
     {
       "id": "s2",
@@ -110,8 +110,8 @@
           "key": "dried_oregano"
         }
       ],
-      "textPl": "Ułóż połówki bułek na blasze, posmaruj je {i:tomato_passata|passatą}, posyp połową {i:dried_oregano|oregano}, rozłóż szynkę z pieczarkami, przykryj startym serem i oprósz resztą oregano.",
-      "textUk": "Викладіть половинки булочок на деко, змастіть їх {i:tomato_passata|пасатою}, посипте половиною {i:dried_oregano|орегано}, розкладіть шинку з печерицями, вкрийте тертим сиром і присипте рештою орегано."
+      "textPl": "Ułóż połówki bułek na blasze, posmaruj je {i:tomato_passata|passatą}, rozłóż szynkę z pieczarkami i przykryj startym serem. {i:dried_oregano|Oregano} podziel na pół: jedną częścią posyp passatę, a drugą wierzch.",
+      "textUk": "Викладіть половинки булочок на деко, змастіть їх {i:tomato_passata|пасатою}, розкладіть шинку з печерицями й накрийте тертим сиром. {i:dried_oregano|Орегано} розділіть навпіл: однією частиною присипте пасату, другою — верх."
     },
     {
       "id": "s3",

@@ -218,8 +218,8 @@
         "labelPl": "Kapusta",
         "labelUk": "Капуста"
       },
-      "textPl": "Jeśli {i:sauerkraut|kapusta kiszona} jest bardzo kwaśna, opłucz ją, odciśnij i posiekaj. Włóż do garnka z {i:bay_leaf|liściem laurowym}, wlej {q:200 ml} wody i duś pod przykryciem.",
-      "textUk": "Якщо {i:sauerkraut|квашена капуста} дуже кисла, промийте її, відіжміть і посічіть. Покладіть у каструлю з {i:bay_leaf|лавровим листом}, влийте {q:200 ml} води й тушкуйте під кришкою.",
+      "textPl": "Jeśli {i:sauerkraut|kapusta kiszona} jest bardzo kwaśna, opłucz ją. Odciśnij kapustę i drobno posiekaj. Włóż do garnka z {i:bay_leaf|liściem laurowym}, wlej {q:200 ml} wody i duś pod przykryciem.",
+      "textUk": "Якщо {i:sauerkraut|квашена капуста} дуже кисла, промийте її. Відіжміть капусту й дрібно посічіть. Покладіть у каструлю з {i:bay_leaf|лавровим листом}, влийте {q:200 ml} води й тушкуйте під кришкою.",
       "cuePl": "kapusta jest miękka",
       "cueUk": "капуста м'яка"
     },

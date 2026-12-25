@@ -16,10 +16,10 @@
     "few_ingredients",
     "no_oven"
   ],
-  "timeMinutes": 30,
+  "timeMinutes": 40,
   "activeMinutes": 10,
   "difficulty": 1,
-  "baseServings": 4,
+  "baseServings": 3,
   "popularity": 51,
   "emoji": "🥔",
   "imageUrl": "asset:///recipes/rec_pl_pyry_z_gzikiem.webp",
@@ -112,8 +112,8 @@
       },
       "cuePl": "widelec wchodzi bez oporu",
       "cueUk": "виделка входить без зусиль",
-      "textPl": "Wyszoruj dokładnie {i:potatoes|ziemniaki} i gotuj je w mundurkach w osolonej {i:salt|solą} wodzie do miękkości.",
-      "textUk": "Ретельно вимийте щіткою {i:potatoes|картоплю} та зваріть її в мундирі в підсоленій {i:salt|сіллю} воді до м'якості."
+      "textPl": "Wyszoruj dokładnie {i:potatoes|ziemniaki} i gotuj je w mundurkach w wodzie z {i:salt|solą} do miękkości.",
+      "textUk": "Ретельно вимийте щіткою {i:potatoes|картоплю} та зваріть її в мундирі у воді з {i:salt|сіллю} до м'якості."
     },
     {
       "id": "s2",

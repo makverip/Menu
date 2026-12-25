@@ -101,8 +101,8 @@
           "key": "vanilla_sugar"
         }
       ],
-      "textPl": "Zmiel w blenderze {i:butter_biscuits|herbatniki} oraz opcjonalnie {i:walnuts|orzechy włoskie} na drobną kruszonkę, przesyp do miski i wymieszaj z {i:cocoa|kakao} oraz {i:vanilla_sugar|cukrem wanilinowym}.",
-      "textUk": "Подрібніть у блендері {i:butter_biscuits|печиво} та за бажанням {i:walnuts|волоські горіхи} на дрібну крихту, пересипте в миску й змішайте з {i:cocoa|какао} та {i:vanilla_sugar|ванільним цукром}."
+      "textPl": "Zmiel w blenderze {i:butter_biscuits|herbatniki} oraz opcjonalnie {i:walnuts|orzechy włoskie} na drobną kruszonkę, przesyp do miski i wymieszaj z większością {i:cocoa|kakao} oraz {i:vanilla_sugar|cukrem wanilinowym}.",
+      "textUk": "Подрібніть у блендері {i:butter_biscuits|печиво} та за бажанням {i:walnuts|волоські горіхи} на дрібну крихту, пересипте в миску й змішайте з більшою частиною {i:cocoa|какао} та {i:vanilla_sugar|ванільним цукром}."
     },
     {
       "id": "s2",

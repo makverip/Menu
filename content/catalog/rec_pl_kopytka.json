@@ -1,8 +1,8 @@
 {
   "id": "rec_pl_kopytka",
   "schema": 2,
-  "titlePl": "Domowe kopytka z masłem i chrupiącą bułką tartą",
-  "titleUk": "Польські копитка з вершковим маслом і хрусткими сухарями",
+  "titlePl": "Kopytka z masłem i chrupiącą bułką tartą",
+  "titleUk": "Копитка з вершковим маслом і хрусткими сухарями",
   "categoryId": "lunch",
   "courseId": "main",
   "mealTimes": [

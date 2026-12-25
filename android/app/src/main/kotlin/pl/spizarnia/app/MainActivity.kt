@@ -54,7 +54,7 @@ class MainActivity : ComponentActivity() {
   override fun onStart() {
     super.onStart()
     // The in-app alert takes over the ringing from the notifications (one sound at a time).
-    TimerRuntime.setAppVisible(this, true)
+    TimerRuntime.activityStarted(this)
     // Back in the afternoon: the morning's "for breakfast" lead-in must not linger.
     vm.refreshMealSlot()
     // Back the next morning: yesterday's finished session must not be what greets the cook.
@@ -63,12 +63,14 @@ class MainActivity : ComponentActivity() {
 
   override fun onStop() {
     // A rotation is not leaving: no notification blip while the activity is recreated.
-    if (!isChangingConfigurations) TimerRuntime.setAppVisible(this, false)
+    TimerRuntime.activityStopped(this, isRecreated = isChangingConfigurations)
     super.onStop()
   }
 
   private fun handleLaunchIntent(intent: Intent?) {
     val receipts = intent?.let { IntentCompat.getParcelableArrayListExtra(it, ReceiptShareActivity.EXTRA_RECEIPTS, Uri::class.java) }
+      // Any app can start this screen, so the addresses are checked here too.
+      ?.filter { ReceiptShareActivity.isFromAnotherApp(it, packageName) }
     if (!receipts.isNullOrEmpty()) {
       vm.handleLaunchRequest(KitchenViewModel.LaunchRequest.Receipts(receipts))
       return

@@ -113,6 +113,9 @@ class OpenFoodFactsRepository(
       appDb.findUserEanProduct(code)?.let { return it }
     }
 
+    // The shop's own scales printed this one: in the databases it stands for something else.
+    if (isShopScaleCode(clean)) return null
+
     // 2. Community barcodes from the signed content pack (names several phones agreed on)
     for (code in candidateCodes) {
       appDb.findCommunityEanProduct(code)?.let { return withCanonical(it).copy(ean = clean) }
@@ -245,13 +248,36 @@ class OpenFoodFactsRepository(
     label: pl.spizarnia.app.domain.ProductLabel? = null
   ): CommunityClient.SendResult {
     val clean = normalizeBarcode(ean)
-    if (clean.length < 8 || name.isBlank()) return CommunityClient.SendResult.Rejected
-    return CommunityClient(communityBaseUrl).voteBarcode(
+    if (clean.length < 8 || name.isBlank() || isShopScaleCode(clean)) return CommunityClient.SendResult.Rejected
+    val vote = BarcodeVote(
       clean, name, quantity, unitCode, ingredientId, aisleId,
       ingredients = label?.ingredients.orEmpty(),
       nutrition = label?.nutrition?.takeIf { it.isUseful }?.toJson()
     )
+    val result = send(vote)
+    // The label is asked for only once, so what was read off it waits for the network.
+    if (vote.hasLabel && result.isWorthRetrying) saveUnsentVotes(BarcodeVotes.with(unsentVotes(), vote))
+    return result
   }
+
+  /** Sends the labels that could not be sent when they were photographed. */
+  fun sendWaitingVotes() {
+    for (vote in unsentVotes()) {
+      if (send(vote).isWorthRetrying) return
+      saveUnsentVotes(unsentVotes().filter { it.ean != vote.ean })
+    }
+  }
+
+  private val CommunityClient.SendResult.isWorthRetrying
+    get() = this == CommunityClient.SendResult.Failed || this == CommunityClient.SendResult.RateLimited
+
+  private fun send(vote: BarcodeVote) = CommunityClient(communityBaseUrl).voteBarcode(
+    vote.ean, vote.name, vote.quantity, vote.unitCode, vote.ingredientId, vote.aisleId, vote.ingredients, vote.nutrition
+  )
+
+  private fun unsentVotes(): List<BarcodeVote> = BarcodeVotes.decode(appDb.getSetting(BarcodeVotes.KEY))
+
+  private fun saveUnsentVotes(votes: List<BarcodeVote>) = appDb.setSetting(BarcodeVotes.KEY, BarcodeVotes.encode(votes))
 
   private fun withCanonical(p: EanProductResult): EanProductResult {
     val canonical = p.ingredientId?.let { id -> SeedCatalog.ingredient(id) } ?: return p
@@ -266,7 +292,7 @@ class OpenFoodFactsRepository(
     }
     try {
       if (conn.responseCode != 200) return@runCatching null
-      val root = json.parseToJsonElement(conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }).jsonObject
+      val root = json.parseToJsonElement(conn.inputStream.readTextAtMost()).jsonObject
       if (root["found"]?.jsonPrimitive?.contentOrNull != "true") return@runCatching null
       val p = root["product"]?.jsonObject ?: return@runCatching null
       fun str(k: String) = p[k]?.jsonPrimitive?.contentOrNull.orEmpty()
@@ -305,7 +331,7 @@ class OpenFoodFactsRepository(
     }
     try {
       if (conn.responseCode != 200) return@runCatching null
-      val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+      val body = conn.inputStream.readTextAtMost()
       val root = json.parseToJsonElement(body).jsonObject
       val product = root["product"]?.jsonObject ?: return@runCatching null
       productFromOff(code, product)
@@ -548,7 +574,7 @@ class OpenFoodFactsRepository(
       }
       try {
         if (conn.responseCode != 200) return@runCatching emptyMap()
-        val body = conn.inputStream.bufferedReader(Charsets.UTF_8).use { it.readText() }
+        val body = conn.inputStream.readTextAtMost()
         val products = json.parseToJsonElement(body).jsonObject["products"]?.jsonArray.orEmpty()
         products.mapNotNull { el ->
           val o = el.jsonObject
@@ -734,6 +760,7 @@ class OpenFoodFactsRepository(
       unitCode: String?,
       canonical: CanonicalIngredient?
     ): Pair<Double, String> {
+      if (isMisprintedSize(qty, unitCode)) return resolvePackSize(0.0, UnitCode.PCS.id, canonical)
       if (qty > 0.0) {
         return qty to unitCode?.takeIf { it.isNotBlank() }.orEmpty()
           .ifBlank { canonical?.defaultUnit?.id ?: UnitCode.PCS.id }
@@ -741,6 +768,10 @@ class OpenFoodFactsRepository(
       if (canonical != null) return canonical.typicalPackQty to canonical.defaultUnit.id
       return 1.0 to (unitCode?.takeIf { it.isNotBlank() } ?: UnitCode.PCS.id)
     }
+
+    /** A tea bag's 1.4 g given for the box, or tonnes: not the size of anything sold in a shop. */
+    private fun isMisprintedSize(qty: Double, unitCode: String?): Boolean =
+      (unitCode == UnitCode.GRAM.id || unitCode == UnitCode.MILLILITER.id) && qty > 0.0 && (qty < 5.0 || qty >= 20_000.0)
 
     /** Whether a bundled row is a search hit at all for [query] (every typed word must land). */
     fun matchesQuery(namePl: String, brand: String, query: String): Boolean {
@@ -789,6 +820,10 @@ class OpenFoodFactsRepository(
 
     const val ODBL_SOURCE_URL = "https://pl.openfoodfacts.org"
     const val ODBL_LICENSE_NAME = "Open Database License (ODbL 1.0)"
+
+    /** GS1 leaves the prefixes 20-29 to the shops: cheese weighed at the counter, a code that holds its price. */
+    fun isShopScaleCode(code: String): Boolean =
+      code.length == 13 && (code.startsWith("2") || code.startsWith("02")) || code.length == 12 && code.startsWith("2")
 
     fun normalizeBarcode(raw: String): String =
       raw.filter { it.isDigit() }.take(14)

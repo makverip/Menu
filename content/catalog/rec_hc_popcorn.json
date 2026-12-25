@@ -71,7 +71,7 @@
       "textPl": "Rozgrzej {i:oil|olej} w dużym garnku, wsyp {i:popcorn_snack|kukurydzę} w jednej warstwie i przykryj. Potrząsaj garnkiem, aż strzały zaczną cichnąć.",
       "textUk": "Розігрійте {i:oil|олію} у великій каструлі, всипте {i:popcorn_snack|кукурудзу} в один шар і накрийте кришкою. Струшуйте каструлю, доки тріск зерен не почне стихати.",
       "cuePl": "między strzałami mija kilka sekund",
-      "cueUk": "зерна клацають раз на кілька секунд"
+      "cueUk": "зерна лускають раз на кілька секунд"
     },
     {
       "id": "s2",
@@ -85,7 +85,7 @@
         }
       ],
       "textPl": "Od razu przesyp do miski i posyp {i:salt|solą}. Niepękniętych ziaren nie jedz i nie dawaj dzieciom.",
-      "textUk": "Одразу пересипте в миску й посоліть {i:salt|сіллю}. Зерна, що не луснули, не їжте й не давайте дітям."
+      "textUk": "Одразу пересипте в миску й приправте {i:salt|сіллю}. Зерна, що не луснули, не їжте й не давайте дітям."
     }
   ]
 }

@@ -42,6 +42,13 @@
       "unitCode": "pcs"
     },
     {
+      "ingredientId": "butter",
+      "namePl": "Masło",
+      "nameUk": "Масло вершкове",
+      "quantity": 10,
+      "unitCode": "g"
+    },
+    {
       "ingredientId": "salt",
       "namePl": "Sól",
       "nameUk": "Сіль",
@@ -78,10 +85,13 @@
       "uses": [
         {
           "key": "eggs"
+        },
+        {
+          "key": "butter"
         }
       ],
-      "textPl": "Usmaż {i:eggs|jajka} na patelni.",
-      "textUk": "Підсмажте {i:eggs|яйця} на сковороді.",
+      "textPl": "Usmaż {i:eggs|jajka} na {i:butter|maśle}.",
+      "textUk": "Підсмажте {i:eggs|яйця} на {i:butter|вершковому маслі}.",
       "cuePl": "białko jest ścięte",
       "cueUk": "білок застиг"
     },

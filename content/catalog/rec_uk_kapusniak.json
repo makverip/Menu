@@ -13,7 +13,7 @@
     "make_ahead",
     "budget"
   ],
-  "timeMinutes": 50,
+  "timeMinutes": 75,
   "activeMinutes": 30,
   "difficulty": 2,
   "baseServings": 4,
@@ -74,6 +74,22 @@
       "nameUk": "Зелень",
       "quantity": 20,
       "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -178,12 +194,15 @@
         }
       ],
       "timer": {
-        "minSec": 720,
+        "minSec": 1500,
         "labelPl": "Kapuśniak",
-        "labelUk": "Капусняк"
+        "labelUk": "Капусняк",
+        "maxSec": 1800
       },
       "textPl": "Do garnka włóż odciśniętą i pokrojoną {i:sauerkraut|kapustę kiszoną} oraz podsmażone warzywa i gotuj razem.",
-      "textUk": "Покладіть у каструлю відтиснуту й нарізану {i:sauerkraut|квашену капусту} та засмажку й варіть разом."
+      "textUk": "Покладіть у каструлю відтиснуту й нарізану {i:sauerkraut|квашену капусту} та засмажку й варіть разом.",
+      "cuePl": "kapusta jest miękka",
+      "cueUk": "капуста м'яка"
     },
     {
       "id": "s6",
@@ -194,6 +213,12 @@
       "uses": [
         {
           "key": "herbs"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
       "timer": {
@@ -201,8 +226,8 @@
         "labelPl": "Odpoczynek",
         "labelUk": "Настоювання"
       },
-      "textPl": "Dopraw solą i czarnym pieprzem, posyp {i:herbs|koperkiem} i odstaw pod przykryciem.",
-      "textUk": "Приправте сіллю й чорним перцем, посипте {i:herbs|зеленню} та залиште під кришкою."
+      "textPl": "Dopraw {i:salt|solą} i czarnym {i:black_pepper|pieprzem}, posyp {i:herbs|zieleniną} i odstaw pod przykryciem.",
+      "textUk": "Приправте {i:salt|сіллю} й чорним {i:black_pepper|перцем}, посипте {i:herbs|зеленню} та залиште під кришкою."
     }
   ]
 }

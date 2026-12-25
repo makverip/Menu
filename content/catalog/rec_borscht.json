@@ -73,6 +73,29 @@
       "nameUk": "Сметана",
       "quantity": 80,
       "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej",
+      "nameUk": "Олія",
+      "quantity": 2,
+      "unitCode": "tbsp"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -170,6 +193,9 @@
         },
         {
           "key": "tomato_passata"
+        },
+        {
+          "key": "oil"
         }
       ],
       "timer": {
@@ -178,8 +204,8 @@
         "labelPl": "Warzywa",
         "labelUk": "Овочі"
       },
-      "textPl": "Na patelni podsmaż {i:onion|cebulę}, {i:beetroot|starte buraki} i {i:carrot|marchew}, a na koniec wmieszaj {i:tomato_passata|passatę}.",
-      "textUk": "На сковороді обсмажте {i:onion|цибулю}, {i:beetroot|тертий буряк} і {i:carrot|моркву}, а наприкінці вмішайте {i:tomato_passata|томатну пасату}.",
+      "textPl": "Na patelni na {i:oil|oleju} podsmaż {i:onion|cebulę}, {i:beetroot|starte buraki} i {i:carrot|marchew}, a na koniec wmieszaj {i:tomato_passata|passatę}.",
+      "textUk": "На сковороді на {i:oil|олії} обсмажте {i:onion|цибулю}, {i:beetroot|тертий буряк} і {i:carrot|моркву}, а наприкінці вмішайте {i:tomato_passata|томатну пасату}.",
       "cuePl": "warzywa zmiękły",
       "cueUk": "овочі стали м'якими"
     },
@@ -195,10 +221,18 @@
         "labelPl": "Barszcz",
         "labelUk": "Борщ"
       },
-      "textPl": "Przełóż warzywa z patelni do garnka, dodaj pokrojonego kurczaka i gotuj razem.",
-      "textUk": "Перекладіть овочі зі сковороди в каструлю, додайте нарізану курку й варіть разом.",
+      "textPl": "Przełóż warzywa z patelni do garnka, dodaj pokrojonego kurczaka dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i gotuj razem.",
+      "textUk": "Перекладіть овочі зі сковороди в каструлю, додайте нарізану курку приправте {i:salt|сіллю} та {i:black_pepper|перцем} й варіть разом.",
       "cuePl": "buraki oddały kolor, ziemniaki są miękkie",
-      "cueUk": "буряк віддав колір, картопля м'яка"
+      "cueUk": "буряк віддав колір, картопля м'яка",
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ]
     },
     {
       "id": "s7",

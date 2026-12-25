@@ -10,9 +10,7 @@
     "dinner"
   ],
   "cuisineId": "italian",
-  "tags": [
-    "one_pot"
-  ],
+  "tags": [],
   "timeMinutes": 30,
   "activeMinutes": 30,
   "difficulty": 2,
@@ -21,8 +19,8 @@
   "ingredients": [
     {
       "ingredientId": "rice",
-      "namePl": "Ryż",
-      "nameUk": "Рис",
+      "namePl": "Ryż do risotto (arborio)",
+      "nameUk": "Рис для різотто (арборіо)",
       "quantity": 250,
       "unitCode": "g"
     },
@@ -67,6 +65,22 @@
       "nameUk": "Олія",
       "quantity": 15,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -100,8 +114,8 @@
         "labelPl": "Pieczarki",
         "labelUk": "Печериці"
       },
-      "textPl": "Podsmaż {i:mushrooms|pieczarki} na {i:butter|maśle} i przełóż na talerz.",
-      "textUk": "Обсмажте {i:mushrooms|печериці} на {i:butter|вершковому маслі} й відкладіть на тарілку.",
+      "textPl": "Podsmaż {i:mushrooms|pieczarki} na części {i:butter|masła} i przełóż na talerz.",
+      "textUk": "Обсмажте {i:mushrooms|печериці} на частині {i:butter|вершкового масла} й відкладіть на тарілку.",
       "cuePl": "pieczarki są złote",
       "cueUk": "печериці золотисті"
     },
@@ -149,10 +163,15 @@
         "labelPl": "Risotto",
         "labelUk": "Різотто"
       },
-      "textPl": "Wlewaj partiami {q:750 ml} gorącej osolonej wody, po jednej chochli, gdy poprzednia się wchłonie, i ciągle mieszaj.",
-      "textUk": "Підливайте {q:750 ml} гарячої підсоленої води невеликими порціями, по одному черпаку, коли попередня вбереться, і постійно помішуйте.",
+      "textPl": "Wlewaj partiami {q:750 ml} gorącej wody z {i:salt|solą}, po jednej chochli, gdy poprzednia się wchłonie, i ciągle mieszaj.",
+      "textUk": "Підливайте {q:750 ml} гарячої води з {i:salt|сіллю} невеликими порціями, по одному черпаку, коли попередня вбереться, і постійно помішуйте.",
       "cuePl": "ryż jest miękki, ale lekko twardy w środku",
-      "cueUk": "рис м'який, але ще трохи твердий усередині"
+      "cueUk": "рис м'який, але ще трохи твердий усередині",
+      "uses": [
+        {
+          "key": "salt"
+        }
+      ]
     },
     {
       "id": "s5",
@@ -167,10 +186,13 @@
         },
         {
           "key": "parmesan"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
-      "textPl": "Zdejmij z ognia, wmieszaj zimne {i:butter|masło}, starty {i:parmesan|parmezan} oraz usmażone pieczarki.",
-      "textUk": "Зніміть із вогню, енергійно вмішайте холодне {i:butter|вершкове масло}, {i:parmesan|пармезан} і підсмажені гриби."
+      "textPl": "Zdejmij z ognia, wmieszaj resztę zimnego {i:butter|masła}, starty {i:parmesan|parmezan} oraz usmażone pieczarki. Dopraw {i:black_pepper|pieprzem} i w razie potrzeby dosól.",
+      "textUk": "Зніміть із вогню, енергійно вмішайте решту холодного {i:butter|вершкового масла}, {i:parmesan|пармезан} і підсмажені гриби. Приправте {i:black_pepper|перцем} й за потреби досоліть."
     },
     {
       "id": "s6",

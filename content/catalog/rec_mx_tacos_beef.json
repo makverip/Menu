@@ -2,7 +2,7 @@
   "id": "rec_mx_tacos_beef",
   "schema": 2,
   "titlePl": "Meksykańskie tacos z mięsem mielonym, pomidorem i śmietaną",
-  "titleUk": "Мексиканські тако з пряним фаршем, томатами й сметаною",
+  "titleUk": "Мексиканські тако з м'ясним фаршем, томатами і сметаною",
   "categoryId": "lunch",
   "courseId": "main",
   "mealTimes": [
@@ -23,7 +23,7 @@
       "ingredientId": "tortilla",
       "namePl": "Tortilla pszenna",
       "nameUk": "Тортилья / Лаваш",
-      "quantity": 4,
+      "quantity": 6,
       "unitCode": "pcs"
     },
     {
@@ -82,6 +82,22 @@
       "nameUk": "Лайм",
       "quantity": 1,
       "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -121,6 +137,12 @@
       "uses": [
         {
           "key": "tomato_passata"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
       "timer": {
@@ -128,8 +150,8 @@
         "labelPl": "Sos",
         "labelUk": "Соус"
       },
-      "textPl": "Wlej {i:tomato_passata|passatę pomidorową}, posól, popieprz i duś.",
-      "textUk": "Додайте {i:tomato_passata|томатну пасату}, сіль і перець та тушкуйте.",
+      "textPl": "Wlej {i:tomato_passata|passatę pomidorową}, dodaj {i:salt|sól} i {i:black_pepper|pieprz} i duś.",
+      "textUk": "Додайте {i:tomato_passata|томатну пасату}, {i:salt|сіль} і {i:black_pepper|перець} та тушкуйте.",
       "cuePl": "nadmiar płynu odparował",
       "cueUk": "надлишок рідини випарувався"
     },

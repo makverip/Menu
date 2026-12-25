@@ -101,7 +101,7 @@
         }
       ],
       "textPl": "Rozwiń arkusze {i:puff_pastry|ciasta francuskiego} i przekrój każdy na dwa równe prostokąty. Ułóż je na blachach wyłożonych papierem do pieczenia i gęsto nakłuj widelcem na całej powierzchni.",
-      "textUk": "Розгорніть листи {i:puff_pastry|листкового тіста} й розріжте кожен на два рівні прямокутники. Викладіть їх на дека, вистелені пергаментом для випікання, і густо наколіть виделкою по всій поверхні."
+      "textUk": "Розгорніть пласти {i:puff_pastry|листкового тіста} й розріжте кожен на два рівні прямокутники. Викладіть їх на дека, вистелені пергаментом для випікання, і густо наколіть виделкою по всій поверхні."
     },
     {
       "id": "s2",
@@ -117,8 +117,8 @@
       ],
       "uses": [],
       "timer": {
-        "minSec": 1200,
-        "maxSec": 1800,
+        "minSec": 720,
+        "maxSec": 1080,
         "labelPl": "Pieczenie blatów",
         "labelUk": "Випікання коржів"
       },
@@ -187,8 +187,8 @@
         "labelPl": "Studzenie budyniu",
         "labelUk": "Охолодження основи"
       },
-      "textPl": "Przykryj powierzchnię gorącego budyniu folią spożywczą w kontakcie, żeby nie powstał kożuch, i ostudź do temperatury pokojowej.",
-      "textUk": "Накрийте поверхню гарячого заварного крему харчовою плівкою в контакт, щоб не утворилася скоринка, та остудіть до кімнатної температури.",
+      "textPl": "Przykryj powierzchnię gorącego budyniu folią spożywczą tak, by jej dotykała, żeby nie powstał kożuch, i ostudź do temperatury pokojowej.",
+      "textUk": "Накрийте поверхню гарячого заварного крему харчовою плівкою впритул, щоб не утворилася скоринка, та остудіть до кімнатної температури.",
       "cuePl": "budyń ma temperaturę pokojową",
       "cueUk": "заварна основа кімнатної температури"
     },
@@ -216,8 +216,8 @@
         "bowl"
       ],
       "uses": [],
-      "textPl": "Rozdziel ostrożnie wyrośnięte blaty poziomo na cieńsze warstwy, a jeden blat oraz okrawki pokrusz dłońmi w misce. Przekładaj warstwy obficie kremem, lekko dociskając, po czym posmaruj wierzch oraz boki tortu resztą kremu i obsyp okruchami.",
-      "textUk": "Обережно розділіть спечені коржі горизонтально на тонші шари, а один корж та обрізки розкришіть руками в мисці. Перекладайте коржі щедрим шаром крему, злегка притискаючи, після чого змастіть верх і боки торта рештою крему та обсипте крихтою."
+      "textPl": "Wyrównaj brzegi upieczonych blatów nożem. Rozdziel ostrożnie wyrośnięte blaty poziomo na cieńsze warstwy, a jeden blat oraz okrawki pokrusz dłońmi w misce. Przekładaj warstwy obficie kremem, lekko dociskając, po czym posmaruj wierzch oraz boki tortu resztą kremu i obsyp okruchami.",
+      "textUk": "Підрівняйте краї спечених коржів ножем. Обережно розділіть спечені коржі горизонтально на тонші шари, а один корж та обрізки розкришіть руками в мисці. Перекладайте коржі щедрим шаром крему, злегка притискаючи, після чого змастіть верх і боки торта рештою крему та обсипте крихтою."
     },
     {
       "id": "s8",

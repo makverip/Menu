@@ -12,7 +12,7 @@
   "tags": [
     "freezer_friendly"
   ],
-  "timeMinutes": 90,
+  "timeMinutes": 110,
   "activeMinutes": 60,
   "difficulty": 3,
   "baseServings": 4,
@@ -152,8 +152,8 @@
         "labelPl": "Farsz",
         "labelUk": "Начинка"
       },
-      "textPl": "Na {i:oil|oleju} zeszklij połowę {i:onion|cebuli}, dodaj {i:minced_meat|mięso} i smaż, aż nie będzie różowe. Dopraw {i:salt|solą}, {i:black_pepper|pieprzem} i {i:marjoram|majerankiem}, ostudź.",
-      "textUk": "На {i:oil|олії} спасеруйте половину {i:onion|цибулі}, додайте {i:minced_meat|фарш} і смажте, доки не зникне рожевий колір. Приправте {i:salt|сіллю}, {i:black_pepper|перцем} та {i:marjoram|майораном}, остудіть."
+      "textPl": "Na {i:oil|oleju} zeszklij drobno posiekaną połowę {i:onion|cebuli}, dodaj {i:minced_meat|mięso} i smaż, aż nie będzie różowe. Dopraw {i:salt|solą}, {i:black_pepper|pieprzem} i {i:marjoram|majerankiem}, ostudź.",
+      "textUk": "На {i:oil|олії} спасеруйте дрібно нарізану половину {i:onion|цибулі}, додайте {i:minced_meat|фарш} і смажте, доки не зникне рожевий колір. Приправте {i:salt|сіллю}, {i:black_pepper|перцем} та {i:marjoram|майораном}, остудіть."
     },
     {
       "id": "s3",
@@ -249,8 +249,8 @@
         "labelPl": "Okrasa",
         "labelUk": "Шкварки"
       },
-      "textPl": "Wytop pokrojony {i:raw_bacon|boczek}, zrumień na nim resztę {i:onion|cebuli} i polej tym pyzy.",
-      "textUk": "Витопіть нарізаний {i:raw_bacon|бекон}, підрум'яньте на ньому решту {i:onion|цибулі} й полийте цим пизи."
+      "textPl": "Wytop pokrojony {i:raw_bacon|boczek}, zrumień na nim posiekaną resztę {i:onion|cebuli} i polej tym pyzy.",
+      "textUk": "Витопіть нарізаний {i:raw_bacon|бекон}, підрум'яньте на ньому нарізану решту {i:onion|цибулі} й полийте цим пизи."
     }
   ]
 }

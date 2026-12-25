@@ -102,8 +102,7 @@
       ],
       "uses": [
         {
-          "key": "chicken_fillet",
-          "part": 0.25
+          "key": "chicken_fillet"
         },
         {
           "key": "chicken_seasoning"
@@ -131,7 +130,7 @@
         },
         {
           "key": "chicken_fillet",
-          "part": 0.25
+          "part": 0
         }
       ],
       "after": [
@@ -157,15 +156,13 @@
       "uses": [
         {
           "key": "chicken_fillet",
-          "part": 0.25
+          "part": 0
         },
         {
-          "key": "tomatoes",
-          "part": 0.5
+          "key": "tomatoes"
         },
         {
-          "key": "lettuce",
-          "part": 0.5
+          "key": "lettuce"
         }
       ],
       "textPl": "Pokrój kurczaka w cienkie plastry, a {i:tomatoes|pomidor} w plasterki. Umyj i osusz {i:lettuce|sałatę}.",
@@ -186,15 +183,15 @@
         },
         {
           "key": "lettuce",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "tomatoes",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "chicken_fillet",
-          "part": 0.25
+          "part": 0
         }
       ],
       "textPl": "Posmaruj kromki {i:bread|chleba} {i:mayo|majonezem}, połóż {i:lettuce|sałatę}, {i:tomatoes|pomidora} i kurczaka, a potem złóż kanapki.",

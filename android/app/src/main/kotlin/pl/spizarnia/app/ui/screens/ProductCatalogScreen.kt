@@ -75,6 +75,7 @@ fun ProductCatalogScreen(
       .fillMaxSize()
       .background(BgPrimary)
       .statusBarsPadding()
+      .imePadding()
   ) {
     SubScreenHeader(
       title = if (target == CatalogTarget.SHOPPING) str.catalogAddToListTitle else str.catalogAddToPantryTitle,
@@ -113,7 +114,7 @@ fun ProductCatalogScreen(
           onClick = vm::toggleCatalogOnlyPromos
         )
       }
-      items(state.stores, key = { "filter_${it.id}" }) { store ->
+      items(state.promoShops, key = { "filter_${it.id}" }) { store ->
         val active = state.catalogStoreFilter == store.id
         AppChip(
           label = store.name,
@@ -244,7 +245,7 @@ fun ProductCatalogScreen(
       },
       onDelete = current?.let {
         {
-          vm.setCatalogVariantExactQty(variant, 0.0, it.second)
+          vm.deleteCatalogVariantWithUndo(variant)
           openedVariant = null
         }
       },

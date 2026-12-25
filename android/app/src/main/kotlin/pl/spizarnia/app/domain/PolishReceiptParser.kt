@@ -33,7 +33,11 @@ data class RecognizedReceiptLine(
   val confidence: Double = 0.0,
   val isSelected: Boolean = true,
   /** Set when the line was hidden from the review list as something nobody cooks with. */
-  val skipReason: ReceiptSkipReason? = null
+  val skipReason: ReceiptSkipReason? = null,
+  /** Sold by weight: the amount is what the scales said, not the size of a pack. */
+  val isWeighed: Boolean = false,
+  /** The user typed this row's name, amount or unit: nothing may guess over it. */
+  val isEdited: Boolean = false
 ) {
   val unit: UnitCode get() = UnitCode.fromAny(unitCode)
   val aisle: AisleCategory get() = AisleCategory.fromId(aisleId)
@@ -488,7 +492,7 @@ object PolishReceiptParser {
   private val purposeSplitRx = Regex("""\s(?:do|na)\s""")
 
   /** Non-food the leaflet classifier does not cover: tobacco, lottery, press, tickets. */
-  private val extraNonFoodRx = Regex("""\b(?:papieros|tyton|heets|terea|iqos|marlboro|lotto|zdrapk|gazeta|czasopism|bilet)""")
+  private val extraNonFoodRx = Regex("""\b(?:papieros|tyton|heets|terea|iqos|marlboro|lotto|zdrapk|gazeta|czasopism|bilet|karma\b|dla (?:kot|psa\b|psow)|whiskas|pedigree|friskies|szampon|odzywka do|mydl[oa]\b|dezodorant|balsam do|krem do (?:rak|twarzy|stop|ciala)|zel (?:pod|do)\b|past[ay] do zeb|plyn do)""")
 
   // ---- Look-alike products that must not stand for a cooking ingredient ----
 
@@ -574,6 +578,7 @@ object PolishReceiptParser {
     val normKey = normalizeReceiptKey(titleRaw)
     if (normKey.isBlank()) return null
     if (isReadyToEatKey(normKey)) return ReceiptSkipReason.READY_TO_EAT
+    // Before the abbreviations: "KARMA DLA KOTA FILET" is not a chicken fillet.
     if (extraNonFoodRx.containsMatchIn(normKey)) return ReceiptSkipReason.NON_FOOD
     if (abbreviationRuleMatch(titleRaw, normKey, catalog) != null) return null
     return when (GroceryClassifier.classify(titleRaw)) {
@@ -1040,7 +1045,7 @@ object PolishReceiptParser {
           val uPrice = inlineMatch.groupValues[3].replace(',', '.').toDoubleOrNull()
           val tot = inlineMatch.groupValues[4].replace(',', '.').toDoubleOrNull()
             ?: (if (uPrice != null) KitchenEngine.roundQty(mult * uPrice) else null)
-          val isWeighted = isFractionalKg(multStr, line, rawTitle)
+          val isWeighted = isFractionalKg(multStr, line.trim().removePrefix(rawTitle), rawTitle)
           extracted.add(
             RawExtractedItem(
               rawSource = line,
@@ -1120,6 +1125,22 @@ object PolishReceiptParser {
   private val splitDecimalRx = Regex("""(?<=\d)\s*([.,])\s+(?=\d{2}(?!\d))|(?<=\d)\s+([.,])\s*(?=\d{2}(?!\d))""")
   private val noisyNumberRx = Regex("""(?<![A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż])[0-9OoIlS]{1,4}[.,][0-9OoIlS]{2,3}(?![A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż])""")
 
+  private val litresRx = Regex("""\d{1,2}[.,]\d{1,2}l""")
+  private val timesAheadRx = Regex("""\d\s*(?:szt\.?|op\.?)?\s*[xX×*]\s*\d""")
+  private val timesJustBeforeRx = Regex("""\d\s+[xX×*]\s*$|[xX×*]\s+$""")
+  private val amountBeforeRx = Regex("""\d[.,]\d{2}(?!\d)""")
+  private val bottleSizes = setOf("0,2", "0,25", "0,3", "0,33", "0,4", "0,5", "0,7", "0,75", "0,9", "1,5", "1,75", "2,5")
+
+  /** The "l" of a bottle in a product's name ("Woda 1,5l"), not a misread 1 at the end of a price. */
+  private fun isLitres(token: String, before: String, after: String): Boolean {
+    if (!litresRx.matches(token) || before.count { it.isLetter() } < 3) return false
+    if (after.trimStart().firstOrNull()?.let { it in "xX×*" } == true) return false
+    // The quantity and the price are still to come, so this is the name.
+    if (timesAheadRx.containsMatchIn(after)) return true
+    return token.dropLast(1).replace('.', ',') in bottleSizes &&
+      !timesJustBeforeRx.containsMatchIn(before) && !amountBeforeRx.containsMatchIn(before)
+  }
+
   /**
    * Repairs typical OCR damage in price/quantity columns of crumpled or low-contrast receipts:
    * "3 ,49" / "3, 49" -> "3,49" and look-alike letters inside numbers ("O,99" -> "0,99", "l,49" -> "1,49").
@@ -1129,7 +1150,7 @@ object PolishReceiptParser {
     var out = splitDecimalRx.replace(line) { m -> m.groupValues[1].ifEmpty { m.groupValues[2] } }
     out = noisyNumberRx.replace(out) { m ->
       val token = m.value
-      if (token.none { it.isDigit() }) token
+      if (token.none { it.isDigit() } || isLitres(token, out.substring(0, m.range.first), out.substring(m.range.last + 1))) token
       else token.map {
         when (it) {
           'O', 'o' -> '0'
@@ -1169,9 +1190,10 @@ object PolishReceiptParser {
     return if (glued) head + tail else "$head $tail"
   }
 
-  private fun isFractionalKg(multRaw: String, fullLine: String, titleRaw: String): Boolean {
+  /** [amounts]: the line without the name, for "2,5kg" in a name is the size of a counted pack. */
+  private fun isFractionalKg(multRaw: String, amounts: String, titleRaw: String): Boolean {
     val foldedTitle = foldPolishDiacritics(titleRaw)
-    val foldedLine = foldPolishDiacritics(fullLine)
+    val foldedLine = foldPolishDiacritics(amounts)
     if (fractionalKgWordRx.containsMatchIn(foldedTitle)) return true
     if (kgInLineRx.containsMatchIn(foldedLine)) return true
     // On Polish fiscal printers, 3 decimal places like "0,645" or "1,240" without 'szt' means kg weight
@@ -1298,6 +1320,14 @@ object PolishReceiptParser {
     return kotlin.math.abs(a - b) / max(a, b) <= SIBLING_PRICE_TOLERANCE
   }
 
+  /** How many packs the amount of a row covers, by what one costs and what was paid. */
+  private fun packsIn(line: RecognizedReceiptLine): Int {
+    val one = line.unitPricePln?.takeIf { it > 0.0 } ?: return 1
+    val packs = (line.lineTotalPln ?: return 1) / one
+    val whole = kotlin.math.round(packs)
+    return if (whole >= 2.0 && kotlin.math.abs(packs - whole) < 0.02) whole.toInt() else 1
+  }
+
   /**
    * Gives a row its pack size back from its own twin. Screen and paper OCR often reads the wrapped
    * tail of one row ("MąkaT450PlonNat1" + "kg" -> 1 000 g) and loses it on the identical row below
@@ -1306,21 +1336,21 @@ object PolishReceiptParser {
   private fun inferSiblingPackSizes(lines: List<RecognizedReceiptLine>): List<RecognizedReceiptLine> {
     if (lines.size < 2) return lines
     if (lines.none { it.unit == UnitCode.PCS && it.ingredientId != null }) return lines
+    // A weighed row says nothing about a pack, and neither does an amount typed by hand.
+    val packs = lines.filter { it.unit != UnitCode.PCS && !it.isWeighed && !it.isEdited }
     return lines.map { line ->
-      if (line.ingredientId == null || line.unit != UnitCode.PCS) return@map line
-      val sibling = lines.firstOrNull { other ->
+      if (line.ingredientId == null || line.unit != UnitCode.PCS || line.isEdited) return@map line
+      val sibling = packs.firstOrNull { other ->
         other.id != line.id &&
           other.ingredientId == line.ingredientId &&
-          other.unit != UnitCode.PCS &&
-          (pricesWithinTolerance(line.unitPricePln, other.unitPricePln) ||
-            sameProductName(line.normalizedKey, other.normalizedKey) ||
+          (sameProductName(line.normalizedKey, other.normalizedKey) ||
             max(
               trigramSimilarity(line.normalizedKey, other.normalizedKey),
               normalizedLevenshteinSimilarity(line.normalizedKey, other.normalizedKey)
-            ) >= 0.75)
+            ) >= if (pricesWithinTolerance(line.unitPricePln, other.unitPricePln)) 0.6 else 0.75)
       } ?: return@map line
       line.copy(
-        quantity = KitchenEngine.roundQty(line.quantity * sibling.quantity),
+        quantity = KitchenEngine.roundQty(line.quantity * sibling.quantity / packsIn(sibling)),
         unitCode = sibling.unitCode
       )
     }
@@ -1376,6 +1406,8 @@ object PolishReceiptParser {
         lineTotalPln = if (hasTotal) KitchenEngine.roundQty(group.sumOf { it.lineTotalPln ?: 0.0 }) else null,
         confidence = group.maxOf { it.confidence },
         isSelected = group.any { it.isSelected },
+        isWeighed = group.any { it.isWeighed },
+        isEdited = group.any { it.isEdited },
         rawLine = "${group.sumOf(::rowsIn)}× ${mergedRowsRx.replace(first.rawLine, "")}"
       )
     }
@@ -1386,6 +1418,13 @@ object PolishReceiptParser {
     val learned: LearnedReceiptMapping?,
     val confidence: Double
   )
+
+  /** "cukier puder" is not "cukier", so a word may be missing only when it is a brand or the size ("400"). */
+  private fun sameProductWords(a: String, b: String): Boolean {
+    fun words(key: String) = key.split(' ').filter { w -> w.any { it.isLetter() } && knownReceiptBrands.none { w.startsWith(it) } }.sorted()
+    if (a.replace(" ", "") == b.replace(" ", "")) return true
+    return words(a).let { it.isNotEmpty() && it == words(b) }
+  }
 
   fun matchProductToCatalog(
     titleRaw: String,
@@ -1406,10 +1445,10 @@ object PolishReceiptParser {
     // Pastries, sweets, snacks and food to go never stand for a cooking ingredient ("croissant maślany" is not kefir)
     if (isReadyToEatKey(normKey)) return MatchCandidate(null, null, 0.0)
 
-    // 2. Corrections saved for a shorter or longer version of the name
+    // 2. Corrections saved for the same words: in another order, cut apart by the OCR, or with a brand
     if (normKey.isNotEmpty()) {
       for ((savedKey, mapping) in userDictionary) {
-        if (savedKey.length >= 5 && (normKey.contains(savedKey) || savedKey.contains(normKey))) {
+        if (savedKey.length >= 5 && sameProductWords(savedKey, normKey)) {
           val c = catalog.firstOrNull { it.id == mapping.ingredientId }
           if (isExcludedLookAlike(mapping.ingredientId, c?.aisle, normKey)) continue
           return MatchCandidate(canonical = c, learned = mapping, confidence = 0.97)
@@ -1538,7 +1577,8 @@ object PolishReceiptParser {
       lineTotalPln = raw.lineTotalPln,
       confidence = match.confidence,
       // Tick only real matches; weak look-alikes ("LODY ZIELONA" ~ "mielone") are suggested but left unticked
-      isSelected = learned != null || (canonical != null && match.confidence >= AUTO_SELECT_CONFIDENCE)
+      isSelected = learned != null || (canonical != null && match.confidence >= AUTO_SELECT_CONFIDENCE),
+      isWeighed = raw.isWeightedKg
     )
   }
 

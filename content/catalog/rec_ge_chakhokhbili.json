@@ -59,6 +59,14 @@
       "unitCode": "g"
     },
     {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 7,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
       "ingredientId": "herbs",
       "namePl": "Zielenina",
       "nameUk": "Зелень",
@@ -96,8 +104,8 @@
         "labelPl": "Kurczak",
         "labelUk": "Курка"
       },
-      "textPl": "Obsmaż kawałki {i:chicken_fillet|kurczaka} w głębokiej patelni na złoty kolor i dodaj {i:butter|masło}.",
-      "textUk": "Обсмажте шматочки {i:chicken_fillet|курки} у глибокій пательні до рум'яності й додайте {i:butter|вершкове масло}.",
+      "textPl": "Rozpuść {i:butter|masło} w głębokiej patelni i obsmaż na nim kawałki {i:chicken_fillet|kurczaka} na złoty kolor.",
+      "textUk": "Розтопіть {i:butter|вершкове масло} в глибокій пательні й обсмажте на ньому шматочки {i:chicken_fillet|курки} до рум'яності.",
       "cuePl": "kurczak jest złoty",
       "cueUk": "курка золотиста"
     },
@@ -134,6 +142,9 @@
       "uses": [
         {
           "key": "canned_tomatoes"
+        },
+        {
+          "key": "salt"
         }
       ],
       "timer": {
@@ -141,8 +152,8 @@
         "labelPl": "Czachochbili",
         "labelUk": "Чахохбілі"
       },
-      "textPl": "Wlej {i:canned_tomatoes|pomidory} z puszki, posól i duś pod przykryciem na małym ogniu.",
-      "textUk": "Додайте {i:canned_tomatoes|томати} у власному соку, посоліть і тушкуйте під кришкою на малому вогні.",
+      "textPl": "Wlej {i:canned_tomatoes|pomidory} z puszki, dodaj {i:salt|sól} i duś pod przykryciem na małym ogniu.",
+      "textUk": "Додайте {i:canned_tomatoes|томати} у власному соку, додайте {i:salt|сіль} і тушкуйте під кришкою на малому вогні.",
       "cuePl": "kurczak jest miękki, a sos zgęstniał",
       "cueUk": "курка м'яка, а соус загустів"
     },

@@ -25,7 +25,7 @@ import pl.spizarnia.app.ui.i18n.stringsFor
  * - the silent ongoing one of the foreground service, channel "Готування / Gotowanie";
  * - one ringing notification per finished timer, channel "Minutnik" (alarm sound, vibration,
  *   repeating until acted on), with "Stop" and "+1 min";
- * - the one-off "you can cook now" reminder of a dish prepared ahead, same channel, rung once.
+ * - the one-off "you can cook now" reminder of a dish prepared ahead, on a quiet channel of its own.
  *
  * The in-app alert and the notification never sound together: while the app is on screen no ring
  * notification is posted (the in-app alert rings), once it goes away the notification rings.
@@ -33,6 +33,7 @@ import pl.spizarnia.app.ui.i18n.stringsFor
 object TimerNotifications {
   const val CHANNEL_ONGOING = "cooking_ongoing"
   const val CHANNEL_ALARM = "cooking_timer_alarm"
+  const val CHANNEL_PREP = "cooking_prep"
   const val ONGOING_ID = 4101
 
   /** Extras of the intents that open the app from a notification (read by MainActivity). */
@@ -43,6 +44,7 @@ object TimerNotifications {
   const val EXTRA_RECIPE_ID = "pl.spizarnia.app.extra.RECIPE_ID"
 
   private const val RING_TAG = "cooking_ring"
+  private const val MISSED_TAG = "cooking_missed"
   private const val PREP_TAG = "cooking_prep"
   private const val REQUEST_OPEN_ONGOING = 10
   private val VIBRATION = longArrayOf(0, 700, 500, 700, 500, 700, 500)
@@ -50,11 +52,20 @@ object TimerNotifications {
   /** Rings the cook swiped away: not posted again for the same ring. */
   private val silenced: MutableSet<String> = ConcurrentHashMap.newKeySet()
 
-  fun ringKey(timer: CookingTimer, ringStart: Long): String = "${timer.id}@$ringStart"
+  /** The rings on show after the last sync: when one goes, the sound of the others stopped with it. */
+  @Volatile
+  private var ringingIds: Set<Int> = emptySet()
 
-  fun enabled(context: Context): Boolean = NotificationManagerCompat.from(context).areNotificationsEnabled()
+  /** Whether a timer can be heard while the app is away: notifications on, and the timers' channel not switched off. */
+  fun enabled(context: Context): Boolean {
+    val nm = NotificationManagerCompat.from(context)
+    if (!nm.areNotificationsEnabled()) return false
+    // Not created yet: it will be, and switched on.
+    val importance = nm.getNotificationChannel(CHANNEL_ALARM)?.importance ?: return true
+    return importance >= NotificationManager.IMPORTANCE_DEFAULT
+  }
 
-  /** Creates (or renames, after a language change) both channels. */
+  /** Creates (or renames, after a language change) the channels. */
   fun ensureChannels(context: Context, lang: AppLanguage) {
     val nm = context.getSystemService(NotificationManager::class.java) ?: return
     val str = stringsFor(lang)
@@ -77,7 +88,8 @@ object TimerNotifications {
       vibrationPattern = VIBRATION
       lockscreenVisibility = Notification.VISIBILITY_PUBLIC
     }
-    nm.createNotificationChannels(listOf(ongoing, alarm))
+    val prep = NotificationChannel(CHANNEL_PREP, str.notifChannelPrep, NotificationManager.IMPORTANCE_DEFAULT)
+    nm.createNotificationChannels(listOf(ongoing, alarm, prep))
   }
 
   /**
@@ -93,19 +105,54 @@ object TimerNotifications {
     appVisible: Boolean
   ) {
     val nm = context.getSystemService(NotificationManager::class.java) ?: return
-    val ringing = TimerAlarms.ringing(session, now).associateBy { ringKey(it, TimerAlarms.ringStartedAt(it, now)!!) }
+    val ringing = TimerAlarms.ringing(session, now).associateBy { TimerAlarms.ringKey(it, TimerAlarms.ringStartedAt(it, now)!!) }
     silenced.retainAll(ringing.keys)
     val wanted = if (appVisible || !enabled(context)) emptyMap() else ringing.filterKeys { it !in silenced }
     val wantedIds = wanted.keys.associateBy { it.hashCode() }
 
-    val active = runCatching { nm.activeNotifications.filter { it.tag == RING_TAG } }.getOrDefault(emptyList())
+    val all = runCatching { nm.activeNotifications.toList() }.getOrDefault(emptyList())
+    if (appVisible) all.filter { it.tag == MISSED_TAG }.forEach { nm.cancel(MISSED_TAG, it.id) }
+    val active = all.filter { it.tag == RING_TAG }
     for (n in active) {
       if (n.id !in wantedIds) nm.cancel(RING_TAG, n.id)
     }
-    val shown = active.map { it.id }.toSet()
+    val shown = active.map { it.id }.toMutableSet()
+    // The phone plays one sound at a time, and it went with the ring that was stopped: start the next one's again.
+    if (ringingIds.any { it !in wantedIds }) {
+      wanted.keys.firstOrNull { it.hashCode() in shown }?.hashCode()?.let {
+        nm.cancel(RING_TAG, it)
+        shown -= it
+      }
+    }
+    ringingIds = wantedIds.keys
     for ((key, timer) in wanted) {
       if (key.hashCode() in shown) continue
       nm.notify(RING_TAG, key.hashCode(), buildRing(context, timer, key, now, lang, dish))
+    }
+  }
+
+  /** "Ended 12 min ago", once and briefly, for timers the phone could not ring in time. */
+  fun postMissed(context: Context, missed: Map<String, CookingTimer>, now: Long, lang: AppLanguage, dish: String) {
+    val nm = context.getSystemService(NotificationManager::class.java) ?: return
+    for ((key, timer) in missed) {
+      val id = key.hashCode()
+      val start = TimerAlarms.ringStartedAt(timer, now) ?: continue
+      nm.notify(
+        MISSED_TAG,
+        id,
+        NotificationCompat.Builder(context, CHANNEL_ALARM)
+          .setSmallIcon(R.drawable.ic_stat_timer)
+          .setContentTitle(TimerTexts.ringTitle(dish, timer, lang))
+          .setContentText(TimerTexts.missedText(start, now, lang))
+          .setCategory(NotificationCompat.CATEGORY_ALARM)
+          .setPriority(NotificationCompat.PRIORITY_MAX)
+          .setVisibility(NotificationCompat.VISIBILITY_PUBLIC)
+          .setWhen(start)
+          .setShowWhen(true)
+          .setAutoCancel(true)
+          .setContentIntent(openApp(context, id, OPEN_COOKING, stepIndex = timer.stepIndex))
+          .build()
+      )
     }
   }
 
@@ -188,17 +235,17 @@ object TimerNotifications {
 
   /** "Можна готувати: <dish>": rung once (no FLAG_INSISTENT), tap opens the recipe. */
   fun postPrepReady(context: Context, recipeId: String, dish: String, lang: AppLanguage) {
-    if (!enabled(context)) return
+    if (!NotificationManagerCompat.from(context).areNotificationsEnabled()) return
     val nm = context.getSystemService(NotificationManager::class.java) ?: return
     ensureChannels(context, lang)
     val str = stringsFor(lang)
     val id = recipeId.hashCode()
-    val notification = NotificationCompat.Builder(context, CHANNEL_ALARM)
+    val notification = NotificationCompat.Builder(context, CHANNEL_PREP)
       .setSmallIcon(R.drawable.ic_stat_timer)
       .setContentTitle(TimerTexts.prepReadyTitle(dish, lang))
       .setContentText(str.prepReadyNotifText)
       .setCategory(NotificationCompat.CATEGORY_REMINDER)
-      .setPriority(NotificationCompat.PRIORITY_HIGH)
+      .setPriority(NotificationCompat.PRIORITY_DEFAULT)
       .setAutoCancel(true)
       .setContentIntent(openApp(context, id, OPEN_RECIPE, recipeId = recipeId))
       .build()

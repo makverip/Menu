@@ -69,8 +69,7 @@
       ],
       "uses": [
         {
-          "key": "asparagus_vegetable",
-          "part": 0.5
+          "key": "asparagus_vegetable"
         }
       ],
       "textPl": "Umyj {i:asparagus_vegetable|szparagi} i odłam zdrewniałe końce: same pękną tam, gdzie zaczyna się miękka część.",
@@ -97,7 +96,7 @@
       "uses": [
         {
           "key": "asparagus_vegetable",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "salt"

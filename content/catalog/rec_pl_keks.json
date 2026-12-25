@@ -13,7 +13,7 @@
     "oven",
     "make_ahead"
   ],
-  "timeMinutes": 110,
+  "timeMinutes": 150,
   "activeMinutes": 25,
   "difficulty": 1,
   "baseServings": 12,
@@ -220,12 +220,12 @@
         }
       ],
       "timer": {
-        "minSec": 1200,
+        "minSec": 3600,
         "labelPl": "Studzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Wystudź i posyp {i:powdered_sugar|cukrem pudrem}.",
-      "textUk": "Остудіть і посипте {i:powdered_sugar|цукровою пудрою}."
+      "textPl": "Zostaw w formie na 10–15 minut, potem wyjmij na kratkę, wystudź całkowicie i posyp {i:powdered_sugar|cukrem pudrem}.",
+      "textUk": "Залиште у формі на 10–15 хвилин, потім вийміть на решітку, повністю остудіть і посипте {i:powdered_sugar|цукровою пудрою}."
     }
   ]
 }

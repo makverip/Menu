@@ -11,7 +11,6 @@
   ],
   "cuisineId": "ukrainian",
   "tags": [
-    "one_pot",
     "budget"
   ],
   "timeMinutes": 90,
@@ -182,7 +181,7 @@
         }
       ],
       "textPl": "Obierz i umyj {i:onion|cebulę}, {i:carrot|marchew} i {i:potatoes|ziemniaki}. Cebulę posiekaj, marchew zetrzyj na tarce o grubych oczkach, a ziemniaki pokrój w kostkę.",
-      "textUk": "Очистіть і помийте {i:onion|цибулю}, {i:carrot|моркву} та {i:potatoes|картоплю}. Цибулю дрібно поріжте, моркву натріть на крупній тертці, а картоплю наріжте кубиками."
+      "textUk": "Очистіть і помийте {i:onion|цибулю}, {i:carrot|моркву} та {i:potatoes|картоплю}. Цибулю дрібно поріжте, моркву натріть на грубій тертці, а картоплю наріжте кубиками."
     },
     {
       "id": "s4",

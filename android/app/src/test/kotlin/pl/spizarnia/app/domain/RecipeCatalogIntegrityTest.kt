@@ -10,6 +10,7 @@ import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import pl.spizarnia.app.data.SamplePromos
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.data.TestBuiltinCatalog
 import pl.spizarnia.app.model.*
@@ -123,7 +124,7 @@ class RecipeCatalogIntegrityTest {
       PantryItem("p3", "butter", "Masło", "Масло", 200.0, "g", AisleCategory.DAIRY_EGGS.id),
       PantryItem("p4", "bread", "Chleb", "Хліб", 8.0, "pcs", AisleCategory.GRAINS_BAKERY.id)
     )
-    val promos = SeedCatalog.defaultPromos.filter { it.storeId == "biedronka" }
+    val promos = SamplePromos.all.filter { it.storeId == "biedronka" }
     val rawEvals = TestBuiltinCatalog.recipes.map {
       KitchenEngine.evaluateRecipe(it, fullStockPantry, promos, it.baseServings)
     }

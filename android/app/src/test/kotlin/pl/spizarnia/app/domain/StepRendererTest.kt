@@ -60,6 +60,21 @@ class StepRendererTest {
   }
 
   @Test
+  fun `a mention names a product without an amount, on the chip and on the card`() {
+    val recipe = structured.copy(
+      steps = listOf(
+        RecipeStep(id = "s1", textPl = "Roztop {i:butter|masło}.", textUk = "Розтопіть {i:butter|масло}.", uses = listOf(StepUse("butter"))),
+        RecipeStep(id = "s2", textPl = "Zdejmij {i:butter|masło}.", textUk = "Зніміть {i:butter|масло}.", uses = listOf(StepUse("butter", 0.0)))
+      )
+    )
+    val views = StepRenderer.render(recipe, servings = 6, lang = AppLanguage.PL)
+    assertEquals("Roztop masło (150 g).", views[0].plainText)
+    assertEquals("Zdejmij masło.", views[1].plainText)
+    assertEquals("", views[1].segments.filterIsInstance<RenderedSegment.IngredientChip>().single().amountText)
+    assertEquals("", views[1].ingredients.single().amountText)
+  }
+
+  @Test
   fun `servings change rescales chips but not timers`() {
     val four = StepRenderer.render(structured, 4, AppLanguage.PL)[0]
     val eight = StepRenderer.render(structured, 8, AppLanguage.PL)[0]
@@ -76,13 +91,13 @@ class StepRendererTest {
   }
 
   @Test
-  fun `oven hint counts foreground work before the first oven step`() {
+  fun `oven hint counts the work and the waiting before the first oven step`() {
     val views = StepRenderer.render(structured, 4, AppLanguage.PL)
     val hint = CookingFlow.ovenHint(views)!!
     assertEquals(3, hint.stepIndex)
     assertEquals(180, hint.oven.celsius)
-    // s1 timer 5 min + s2 background (0) + s3 untimed (3 min)
-    assertEquals(8, hint.minutesUntil)
+    // s1 timer 5 min + s2 simmering 20 min; s3 is done meanwhile.
+    assertEquals(25, hint.minutesUntil)
   }
 
   @Test

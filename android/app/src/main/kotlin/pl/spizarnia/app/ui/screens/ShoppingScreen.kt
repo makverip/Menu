@@ -39,6 +39,7 @@ import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.promoTerms
 import pl.spizarnia.app.ui.i18n.stringsFor
+import pl.spizarnia.app.ui.shoppingShareText
 import pl.spizarnia.app.ui.theme.*
 
 /**
@@ -158,14 +159,6 @@ fun ShoppingScreen(
               label = str.estimatedTotalLabel,
               total = state.shoppingTotalPln,
               savings = if (savings > 0.0) str.savingsLabel(KitchenEngine.formatPln(savings)) else ""
-            )
-          }
-          // Until the leaflet boxes are read, a "buy three" price still passes for the price of one.
-          if (state.unreadListDeals > 0) {
-            Text(
-              text = str.readingDealTerms(state.unreadListDeals),
-              style = MaterialTheme.typography.bodyMedium,
-              color = TextSecondary
             )
           }
           val cheapest = state.storeBasketSummaries.firstOrNull()
@@ -311,12 +304,7 @@ fun ShoppingScreen(
             TextLinkButton(
               text = str.shareListBtn,
               onClick = {
-                val shareBody = buildString {
-                  appendLine("Spiżarnia · ${state.selectedStore.name}")
-                  unchecked.forEach { i ->
-                    appendLine("• ${i.displayName(lang)} — ${KitchenEngine.formatQty(i.neededQty, i.unit, lang)}")
-                  }
-                }
+                val shareBody = state.shoppingShareText(unchecked)
                 val intent = Intent(Intent.ACTION_SEND).apply {
                   type = "text/plain"
                   putExtra(Intent.EXTRA_TEXT, shareBody)
@@ -357,7 +345,6 @@ fun ShoppingScreen(
       selectedStoreId = state.selectedStoreId,
       summaries = state.storeBasketSummaries,
       activeItemCount = state.uncheckedShoppingCount,
-      unreadDeals = state.unreadListDeals,
       lang = lang,
       onSelect = { id ->
         vm.selectStore(id)
@@ -506,7 +493,7 @@ private fun ShoppingRow(
       KitchenEngine.calculatePromoCost(
         packs,
         it,
-        KitchenEngine.referencePackPrice(item.ingredientId, SeedCatalog.ingredients)
+        KitchenEngine.referencePriceForPromoPack(it, SeedCatalog.ingredients)
       ).nudge
     }
   }
@@ -553,7 +540,7 @@ private fun ShoppingRow(
       // The tick zone is the whole left end of the row, not just the little square.
       Box(
         modifier = Modifier
-          .size(width = if (large) 44.dp else 36.dp, height = if (large) 72.dp else 56.dp)
+          .size(width = 48.dp, height = if (large) 72.dp else 56.dp)
           .clickable(role = Role.Checkbox, onClick = onToggleChecked),
         contentAlignment = Alignment.CenterStart
       ) {
@@ -615,8 +602,8 @@ private fun ShoppingRow(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(6.dp),
             modifier = Modifier
-              .padding(top = 4.dp)
-              .height(Dims.Pill)
+              .minimumInteractiveComponentSize()
+              .heightIn(min = Dims.Pill)
               .clip(AppShapes.Pill)
               .background(BgInput)
               .clickable(role = Role.Button) { onNudge(nudge.requiredPacks) }
@@ -792,7 +779,7 @@ private fun LazyListScope.inStoreRows(
   }
 }
 
-/** Quantity, unit and shop of one row, plus the leaflet picture to recognise the product by. */
+/** Quantity, unit and shop of one row, plus the product's picture to recognise it by. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun ShoppingItemSheet(
@@ -861,11 +848,7 @@ private fun ShoppingItemSheet(
     }
     if (promo != null) {
       PromoOfferSummary(promo, lang)
-      if (promo.leafletPageUrl.isNotBlank()) {
-        var isLeafletOpen by remember { mutableStateOf(false) }
-        ShowInLeafletButton(lang, onClick = { isLeafletOpen = true })
-        if (isLeafletOpen) LeafletPageDialog(promo, lang, onDismiss = { isLeafletOpen = false })
-      }
+      if (promo.leafletUrl.isNotBlank()) ShowInLeafletButton(promo, lang)
     }
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
       SectionEyebrow(text = str.pinToStoreLabel)
@@ -918,7 +901,6 @@ fun StoreSelectorBottomSheet(
   selectedStoreId: String,
   summaries: List<StoreBasketSummary>,
   activeItemCount: Int,
-  unreadDeals: Int,
   lang: AppLanguage,
   onSelect: (String) -> Unit,
   onDismiss: () -> Unit
@@ -942,11 +924,9 @@ fun StoreSelectorBottomSheet(
   var openedStoreId by rememberSaveable { mutableStateOf<String?>(null) }
   AppSheet(onDismiss = onDismiss, title = str.compareStoresTitle, subtitle = str.compareStoresHint, spacing = 8.dp) {
     val unpriced = activeItemCount - summaries.first().lines.size
-    val caveats = listOfNotNull(
-      if (unreadDeals > 0) str.readingDealTerms(unreadDeals) else null,
-      if (unpriced > 0) str.itemsWithoutPrice(unpriced) else null
-    )
-    caveats.forEach { Text(text = it, style = MaterialTheme.typography.bodyMedium, color = TextSecondary) }
+    if (unpriced > 0) {
+      Text(text = str.itemsWithoutPrice(unpriced), style = MaterialTheme.typography.bodyMedium, color = TextSecondary)
+    }
     summaries.forEachIndexed { index, summary ->
       val store = summary.store
       val opened = openedStoreId == store.id
@@ -980,7 +960,7 @@ fun StoreSelectorBottomSheet(
           }
           Box(
             modifier = Modifier
-              .size(width = 32.dp, height = Dims.ButtonSmall)
+              .size(48.dp)
               .clip(AppShapes.Badge)
               .clickable(role = Role.Button) { openedStoreId = if (opened) null else store.id },
             contentAlignment = Alignment.Center
@@ -1028,7 +1008,7 @@ private fun StoreBasketLineRow(line: StoreBasketLine, lang: AppLanguage) {
       Text(
         // Butter for one pack is not "1,99 zł przy zakupie 3": the price beside it is the usual one.
         text = line.promo?.let { p ->
-          if (line.isDealPrice) p.productTitlePl else "${str.dealFromPacks(p.minBuyQty)} · ${p.productTitlePl}"
+          if (line.isShopPrice) p.productTitlePl else "${str.dealFromPacks(p.minBuyQty)} · ${p.productTitlePl}"
         } ?: str.usualPriceLabel,
         style = MaterialTheme.typography.labelMedium,
         color = if (line.isDealPrice) SoftGreenText else TextTertiary,

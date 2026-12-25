@@ -26,7 +26,7 @@
     {
       "ingredientId": "pollock_fillet",
       "namePl": "Filet z mintaja",
-      "nameUk": "Філе мінтая",
+      "nameUk": "Філе минтая",
       "quantity": 600,
       "unitCode": "g"
     },
@@ -89,7 +89,7 @@
     {
       "ingredientId": "allspice",
       "namePl": "Ziele angielskie",
-      "nameUk": "Перець душистий",
+      "nameUk": "Духмяний перець",
       "quantity": 1,
       "unitCode": "g",
       "scaling": "fixed",
@@ -233,7 +233,7 @@
         }
       ],
       "textPl": "Dodaj {i:tomato_paste|koncentrat}, wlej {q:300 ml} gorącej wody, dodaj {i:bay_leaf|liść laurowy}, {i:allspice|ziele angielskie} i resztę {i:salt|soli} i zagotuj.",
-      "textUk": "Додайте {i:tomato_paste|томатну пасту}, влийте {q:300 ml} гарячої води, додайте {i:bay_leaf|лавровий лист}, {i:allspice|душистий перець} і решту {i:salt|солі} та доведіть до кипіння."
+      "textUk": "Додайте {i:tomato_paste|томатну пасту}, влийте {q:300 ml} гарячої води, додайте {i:bay_leaf|лавровий лист}, {i:allspice|духмяний перець} і решту {i:salt|солі} та доведіть до кипіння."
     },
     {
       "id": "s6",

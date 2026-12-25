@@ -180,8 +180,8 @@
         "labelPl": "Biszkopt",
         "labelUk": "Корж"
       },
-      "textPl": "Wylej do tortownicy 24 cm i piecz, aż patyczek będzie suchy. Ostudź.",
-      "textUk": "Вилийте в роз'ємну форму 24 см і випікайте, доки паличка не буде сухою. Остудіть.",
+      "textPl": "Wylej do tortownicy 24 cm i piecz, aż patyczek będzie suchy.",
+      "textUk": "Вилийте в роз'ємну форму 24 см і випікайте, доки паличка не буде сухою.",
       "cuePl": "patyczek jest suchy",
       "cueUk": "паличка суха"
     },
@@ -238,7 +238,7 @@
           "key": "dark_chocolate"
         }
       ],
-      "textPl": "Ubij {i:cream_30|śmietankę} z {i:mascarpone|mascarpone} i {i:powdered_sugar|cukrem pudrem}, wmieszaj startą {i:dark_chocolate|czekoladę}. Usyp krem na bananach w kopczyk i oblep okruchami.",
+      "textPl": "Ubij {i:cream_30|śmietankę} z {i:mascarpone|mascarpone} i {i:powdered_sugar|cukrem pudrem}, wmieszaj startą {i:dark_chocolate|czekoladę}. Ułóż krem na bananach w kopczyk i oblep okruchami.",
       "textUk": "Збийте {i:cream_30|вершки} з {i:mascarpone|маскарпоне} та {i:powdered_sugar|цукровою пудрою}, вмішайте тертий {i:dark_chocolate|шоколад}. Викладіть крем на банани гіркою та обліпіть крихтами."
     },
     {

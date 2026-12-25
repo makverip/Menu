@@ -13,8 +13,7 @@
   "cuisineId": "mediterranean",
   "tags": [
     "lunchbox",
-    "freezer_friendly",
-    "air_fryer"
+    "freezer_friendly"
   ],
   "timeMinutes": 50,
   "activeMinutes": 40,
@@ -214,7 +213,7 @@
         "labelUk": "Фалафель"
       },
       "textPl": "Smaż partiami w głębokim {i:oil|oleju} na średnim ogniu, obracając, aż będą ciemnozłote i ścięte w środku. Zbyt gorący olej przypali wierzch, zanim środek się upiecze.",
-      "textUk": "Смажте порціями в глибокій {i:oil|олії} на середньому вогні, перевертаючи, доки не стануть темно-золотистими й пропеченими всередині. Надто гаряча олія спалить скоринку раніше, ніж пропечеться середина.",
+      "textUk": "Смажте порціями у великій кількості {i:oil|олії} на середньому вогні, перевертаючи, доки не стануть темно-золотистими й пропеченими всередині. Надто гаряча олія спалить скоринку раніше, ніж пропечеться середина.",
       "cuePl": "po przełamaniu środek nie jest surowy ani twardy",
       "cueUk": "на зламі середина не сира й не тверда"
     },

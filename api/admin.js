@@ -1,6 +1,6 @@
-import { blockDevice, defaultRedis, getAccepted, loadVotes, recomputeEan, sanitizeEan, sanitizeProduct } from './_lib/catalog-store.js';
+import { blockDevice, defaultRedis, getApproved, listAccepted, loadVotes, recomputeEan, sanitizeEan, sanitizeProduct } from './_lib/catalog-store.js';
 import { isAdmin, parseStored, setCors } from './_lib/security.js';
-import { STATUS_KEY, SUGGESTION_ID_RX, packRecipeIdFor, setSubmissionStatus } from './suggestions.js';
+import { QUEUES, STATUS_KEY, SUGGESTION_ID_RX, packRecipeIdFor, setSubmissionStatus } from './suggestions.js';
 import { ID_RX, validateRecipeFields } from '../lib/recipe-validate.js';
 import { githubContentClient } from '../lib/github-content.js';
 
@@ -12,6 +12,7 @@ import { githubContentClient } from '../lib/github-content.js';
  *   createRecipePr { id, recipe? }   opens a pull request adding the offered recipe (as edited by
  *                                    the moderator) to content/recipes.json; nothing reaches phones
  *                                    until that pull request is merged
+ *   listNames { }                    barcode names several phones agreed on and nobody approved yet
  *   eanDetails { ean }               lockEan { ean, product }   banEan { ean }   clearEan { ean }
  *   blockDevice { deviceId }
  */
@@ -23,7 +24,7 @@ function ghSafe(s) {
 
 async function removeFromQueue(redis, id) {
   await redis.hdel('suggestions', id);
-  await redis.lrem('suggestions:ids', 0, id);
+  for (const queue of Object.values(QUEUES)) await redis.lrem(queue, 0, id);
 }
 
 export function createAdminHandler(getRedis = defaultRedis, getGithub = () => githubContentClient(), now = () => Date.now()) {
@@ -40,7 +41,8 @@ export function createAdminHandler(getRedis = defaultRedis, getGithub = () => gi
       switch (body.action) {
         case 'listSuggestions': {
           const limit = Math.min(Math.max(Number(body.limit) || 50, 1), 200);
-          const ids = (await redis.lrange('suggestions:ids', 0, limit - 1)) || [];
+          const ids = [];
+          for (const queue of Object.values(QUEUES)) ids.push(...((await redis.lrange(queue, 0, limit - 1)) || []));
           const items = [];
           for (const id of ids) {
             const s = parseStored(await redis.hget('suggestions', String(id)));
@@ -48,6 +50,7 @@ export function createAdminHandler(getRedis = defaultRedis, getGithub = () => gi
             if (s.kind === 'recipe_submission') s.status = parseStored(await redis.hget(STATUS_KEY, String(id)))?.status || 'pending';
             items.push(s);
           }
+          items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
           return res.status(200).json({ items, publishing: Boolean(getGithub()) });
         }
         case 'resolveSuggestion':
@@ -99,6 +102,11 @@ export function createAdminHandler(getRedis = defaultRedis, getGithub = () => gi
           await removeFromQueue(redis, id);
           return res.status(200).json({ ok: true, prUrl: pr.url, packRecipeId: recipe.id });
         }
+        case 'listNames': {
+          const { waiting } = await listAccepted(redis);
+          waiting.sort((a, b) => (b.votes || 0) - (a.votes || 0));
+          return res.status(200).json({ total: waiting.length, items: waiting.slice(0, 200) });
+        }
         case 'eanDetails': {
           const ean = sanitizeEan(body.ean);
           if (!ean) return res.status(400).json({ error: 'Invalid EAN' });
@@ -112,7 +120,7 @@ export function createAdminHandler(getRedis = defaultRedis, getGithub = () => gi
           }));
           return res.status(200).json({
             ean,
-            accepted: await getAccepted(redis, ean),
+            accepted: await getApproved(redis, ean),
             admin: parseStored(await redis.get(`ean:${ean}:admin`)),
             votes,
           });

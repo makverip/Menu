@@ -72,6 +72,36 @@
       "nameUk": "Олія",
       "quantity": 20,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "cumin",
+      "namePl": "Kmin rzymski",
+      "nameUk": "Зіра",
+      "quantity": 4,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "paprika_hot",
+      "namePl": "Papryka ostra mielona",
+      "nameUk": "Гостра мелена паприка",
+      "quantity": 2,
+      "unitCode": "g"
     }
   ],
   "steps": [
@@ -96,7 +126,8 @@
           "key": "tortilla"
         },
         {
-          "key": "oil"
+          "key": "oil",
+          "part": 0.5
         }
       ],
       "timer": {
@@ -104,8 +135,8 @@
         "labelPl": "Chipsy",
         "labelUk": "Чипси"
       },
-      "textPl": "Opiecz paski {i:tortilla|tortilli} na {i:oil|oleju} na chrupiące chipsy i odłóż na talerz.",
-      "textUk": "Підсмажте смужки {i:tortilla|тортильї} на {i:oil|олії} до золотистого хрускоту й відкладіть на тарілку.",
+      "textPl": "Opiecz paski {i:tortilla|tortilli} na części {i:oil|oleju} na chrupiące chipsy i odłóż na talerz.",
+      "textUk": "Підсмажте смужки {i:tortilla|тортильї} на частині {i:oil|олії} до золотистого хрускоту й відкладіть на тарілку.",
       "cuePl": "paski są złote i chrupiące",
       "cueUk": "смужки золотисті й хрусткі"
     },
@@ -122,6 +153,16 @@
         },
         {
           "key": "onion"
+        },
+        {
+          "key": "cumin"
+        },
+        {
+          "key": "paprika_hot"
+        },
+        {
+          "key": "oil",
+          "part": 0.5
         }
       ],
       "timer": {
@@ -129,8 +170,8 @@
         "labelPl": "Kurczak",
         "labelUk": "Курка"
       },
-      "textPl": "W garnku podsmaż pokrojonego w kostkę {i:chicken_fillet|kurczaka} z {i:onion|cebulą}.",
-      "textUk": "У каструлі обсмажте кубики {i:chicken_fillet|курячого філе} з {i:onion|цибулею}.",
+      "textPl": "W garnku na reszcie {i:oil|oleju} podsmaż pokrojonego w kostkę {i:chicken_fillet|kurczaka} z {i:onion|cebulą}, z {i:cumin|kminem rzymskim} i {i:paprika_hot|ostrą papryką}.",
+      "textUk": "У каструлі на решті {i:oil|олії} обсмажте кубики {i:chicken_fillet|курячого філе} з {i:onion|цибулею}, {i:cumin|зірою} та {i:paprika_hot|гострою паприкою}.",
       "cuePl": "kurczak jest biały i zarumieniony",
       "cueUk": "курка біла й зарум'янена"
     },
@@ -150,6 +191,12 @@
         },
         {
           "key": "corn"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
       "timer": {
@@ -157,8 +204,8 @@
         "labelPl": "Zupa",
         "labelUk": "Суп"
       },
-      "textPl": "Wlej {i:tomato_passata|passatę pomidorową} oraz {q:800 ml} gorącej wody, dodaj {i:canned_beans|fasolę} i {i:corn|kukurydzę} i gotuj.",
-      "textUk": "Влийте {i:tomato_passata|томатну пасату} та {q:800 ml} гарячої води, додайте {i:canned_beans|квасолю} й {i:corn|кукурудзу} та варіть."
+      "textPl": "Wlej {i:tomato_passata|passatę pomidorową} oraz {q:800 ml} gorącej wody, dodaj {i:canned_beans|fasolę} i {i:corn|kukurydzę} dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i gotuj.",
+      "textUk": "Влийте {i:tomato_passata|томатну пасату} та {q:800 ml} гарячої води, додайте {i:canned_beans|квасолю} й {i:corn|кукурудзу} приправте {i:salt|сіллю} та {i:black_pepper|перцем} і варіть."
     },
     {
       "id": "s5",

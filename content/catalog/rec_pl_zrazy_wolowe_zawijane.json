@@ -141,8 +141,8 @@
           "part": 0.5
         }
       ],
-      "textPl": "Rozbij {i:beef_meat|mięso} cienko, posyp {i:salt|solą} i {i:black_pepper|pieprzem} i posmaruj {i:mustard|musztardą}. Na każdy plaster połóż słupki {i:pickles|ogórka}, {i:raw_bacon|boczek} i piórka {i:onion|cebuli}, zwiń i spnij wykałaczką.",
-      "textUk": "Тонко відбийте {i:beef_meat|м'ясо}, присипте {i:salt|сіллю} й {i:black_pepper|перцем} та змастіть {i:mustard|гірчицею}. На кожну скибку покладіть брусочки {i:pickles|огірка}, {i:raw_bacon|бекон} і пір'я {i:onion|цибулі}, скрутіть і закріпіть зубочисткою."
+      "textPl": "Rozbij {i:beef_meat|mięso} cienko, posyp {i:salt|solą} i {i:black_pepper|pieprzem} i posmaruj {i:mustard|musztardą}. Na każdy plaster połóż słupki {i:pickles|ogórka}, {i:raw_bacon|boczek} i połowę piórek {i:onion|cebuli}, zwiń i spnij wykałaczką.",
+      "textUk": "Тонко відбийте {i:beef_meat|м'ясо}, присипте {i:salt|сіллю} й {i:black_pepper|перцем} та змастіть {i:mustard|гірчицею}. На кожну скибку покладіть брусочки {i:pickles|огірка}, {i:raw_bacon|бекон} і половину пір'я {i:onion|цибулі}, скрутіть і закріпіть зубочисткою."
     },
     {
       "id": "s2",

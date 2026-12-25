@@ -1,5 +1,8 @@
 package pl.spizarnia.app.ui.screens
 
+import android.graphics.Bitmap
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.graphics.Color
 import android.Manifest
@@ -72,29 +75,70 @@ fun CustomRecipeEditorSheet(
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
 
-  var title by remember { mutableStateOf(initial?.title(lang).orEmpty()) }
-  var timeText by remember { mutableStateOf((initial?.timeMinutes ?: 25).toString()) }
-  var servingsText by remember { mutableStateOf((initial?.baseServings ?: 2).toString()) }
-  var category by remember {
-    mutableStateOf(initial?.category?.takeIf { it in EDITOR_CATEGORIES } ?: RecipeCategory.LUNCH_DINNER)
-  }
-  var rows by remember {
-    mutableStateOf(
-      initial?.let { CustomRecipeBuilder.rowsOf(it, lang) }?.ifEmpty { null }
-        ?: listOf(DraftIngredient("", "", UnitCode.GRAM), DraftIngredient("", "", UnitCode.GRAM))
+  // What the editor opened with: anything else is worth a question before it is thrown away.
+  val opened = remember {
+    CustomRecipeDraft(
+      recipeId = initial?.id,
+      title = initial?.title(lang).orEmpty(),
+      category = initial?.category?.takeIf { it in EDITOR_CATEGORIES } ?: RecipeCategory.LUNCH_DINNER,
+      timeMinutes = initial?.timeMinutes ?: 25,
+      servings = initial?.baseServings ?: 2,
+      ingredients = initial?.let { CustomRecipeBuilder.rowsOf(it, lang) }?.ifEmpty { null }
+        ?: listOf(DraftIngredient("", "", UnitCode.GRAM), DraftIngredient("", "", UnitCode.GRAM)),
+      stepsText = initial?.steps(lang)?.joinToString("\n").orEmpty(),
+      // A new recipe in a family is shared by default; one written before joining stays private.
+      sharedWithFamily = initial?.sharedWithFamily ?: hasFamily
     )
   }
-  var stepsText by remember { mutableStateOf(initial?.steps(lang)?.joinToString("\n").orEmpty()) }
-  // A new recipe in a family is shared by default; one written before joining stays private.
-  var shared by remember { mutableStateOf(initial?.sharedWithFamily ?: hasFamily) }
-  var photoChange by remember { mutableStateOf<RecipePhotoChange>(RecipePhotoChange.Keep) }
+  // Saveable: the phone is turned, or the system closes the app while the camera is open.
+  var title by rememberSaveable { mutableStateOf(opened.title) }
+  var timeText by rememberSaveable { mutableStateOf(opened.timeMinutes.toString()) }
+  var servingsText by rememberSaveable { mutableStateOf(opened.servings.toString()) }
+  var category by rememberSaveable { mutableStateOf(opened.category) }
+  var rows by rememberSaveable(stateSaver = DraftRowsSaver) { mutableStateOf(opened.ingredients) }
+  var stepsText by rememberSaveable { mutableStateOf(opened.stepsText) }
+  var shared by rememberSaveable { mutableStateOf(opened.sharedWithFamily) }
+  // Where the new photo comes from: null keeps the old one, blank removes it.
+  var photoSource by rememberSaveable { mutableStateOf<String?>(null) }
+  var photo by remember { mutableStateOf<Bitmap?>(null) }
   var focusedRow by remember { mutableStateOf<Int?>(null) }
+  var showDiscardAsk by rememberSaveable { mutableStateOf(false) }
 
   fun acceptPhoto(uri: Uri) {
     scope.launch {
       val bmp = BitmapLoader.decodeOrientedBitmap(context, uri, maxDimPx = RECIPE_PHOTO_MAX_PX)
-      if (bmp != null) photoChange = RecipePhotoChange.Replace(bmp) else onNotice(str.cameraUnavailable)
+      if (bmp != null) {
+        photo = bmp
+        photoSource = uri.toString()
+      } else {
+        onNotice(str.cameraUnavailable)
+      }
     }
+  }
+  LaunchedEffect(Unit) {
+    val source = photoSource
+    if (!source.isNullOrEmpty() && photo == null) {
+      // A picture picked from another app may be out of reach after a restart: the old photo stays then.
+      photo = BitmapLoader.decodeOrientedBitmap(context, Uri.parse(source), maxDimPx = RECIPE_PHOTO_MAX_PX)
+      if (photo == null) photoSource = null
+    }
+  }
+
+  val draft = CustomRecipeDraft(
+    recipeId = initial?.id,
+    title = title,
+    category = category,
+    timeMinutes = timeText.toIntOrNull() ?: 25,
+    servings = servingsText.toIntOrNull() ?: 2,
+    ingredients = rows,
+    stepsText = stepsText,
+    sharedWithFamily = shared
+  )
+  val isChanged = draft != opened || photoSource != null
+  // A swipe, a tap outside, "back": none of them throws the writing away unasked.
+  fun tryDismiss(): Boolean {
+    if (isChanged) showDiscardAsk = true
+    return !isChanged
   }
 
   val cameraUri = remember {
@@ -128,7 +172,8 @@ fun CustomRecipeEditorSheet(
   }
 
   AppSheet(
-    onDismiss = onDismiss,
+    onDismiss = { if (tryDismiss()) onDismiss() },
+    canDismiss = ::tryDismiss,
     title = if (initial == null) str.newRecipeTitle else str.editRecipeTitle,
     spacing = 20.dp,
     footer = {
@@ -144,20 +189,17 @@ fun CustomRecipeEditorSheet(
         }
         PrimaryGreenButton(
           text = str.saveRecipeBtn,
-          enabled = missing == null,
+          // A photo read again after a restart is there in a moment.
+          enabled = missing == null && (photoSource.isNullOrEmpty() || photo != null),
           onClick = {
+            val bitmap = photo
             onSave(
-              CustomRecipeDraft(
-                recipeId = initial?.id,
-                title = title,
-                category = category,
-                timeMinutes = timeText.toIntOrNull() ?: 25,
-                servings = servingsText.toIntOrNull() ?: 2,
-                ingredients = rows,
-                stepsText = stepsText,
-                sharedWithFamily = shared
-              ),
-              photoChange
+              draft,
+              when {
+                photoSource == null -> RecipePhotoChange.Keep
+                bitmap != null -> RecipePhotoChange.Replace(bitmap)
+                else -> RecipePhotoChange.Remove
+              }
             )
           },
           modifier = Modifier.fillMaxWidth()
@@ -253,9 +295,9 @@ fun CustomRecipeEditorSheet(
 
     // Photo: kept on this phone only.
     FormField(str.recipePhotoLabel) {
-      val change = photoChange
-      val shownUrl = initial?.imageUrl.orEmpty().takeIf { change is RecipePhotoChange.Keep }.orEmpty()
-      if (change is RecipePhotoChange.Replace || shownUrl.isNotBlank()) {
+      val newPhoto = photo
+      val shownUrl = initial?.imageUrl.orEmpty().takeIf { photoSource == null }.orEmpty()
+      if (newPhoto != null || shownUrl.isNotBlank()) {
         Row(
           horizontalArrangement = Arrangement.spacedBy(12.dp),
           verticalAlignment = Alignment.CenterVertically
@@ -263,9 +305,9 @@ fun CustomRecipeEditorSheet(
           val thumb = Modifier
             .size(width = 120.dp, height = Dims.DishPhoto)
             .clip(AppShapes.Control)
-          if (change is RecipePhotoChange.Replace) {
+          if (newPhoto != null) {
             Image(
-              bitmap = remember(change.bitmap) { change.bitmap.asImageBitmap() },
+              bitmap = remember(newPhoto) { newPhoto.asImageBitmap() },
               contentDescription = null,
               contentScale = ContentScale.Crop,
               modifier = thumb
@@ -277,7 +319,10 @@ fun CustomRecipeEditorSheet(
             text = str.removePhotoBtn,
             leadingIcon = SpizarniaIcons.Trash,
             danger = true,
-            onClick = { photoChange = RecipePhotoChange.Remove },
+            onClick = {
+              photo = null
+              photoSource = ""
+            },
             modifier = Modifier.weight(1f)
           )
         }
@@ -320,7 +365,31 @@ fun CustomRecipeEditorSheet(
       }
     }
   }
+
+  if (showDiscardAsk) {
+    AppDialog(
+      title = str.discardRecipeTitle,
+      text = str.discardRecipeBody,
+      confirmText = str.keepWritingBtn,
+      onConfirm = { showDiscardAsk = false },
+      dismissText = str.discardBtn,
+      dismissDanger = true,
+      onDismissButton = {
+        showDiscardAsk = false
+        onDismiss()
+      },
+      onDismiss = { showDiscardAsk = false }
+    )
+  }
 }
+
+/** The ingredient rows as plain text, four values each. */
+private val DraftRowsSaver = listSaver<List<DraftIngredient>, String>(
+  save = { rows -> rows.flatMap { listOf(it.name, it.qtyText, it.unit.name, it.ingredientId.orEmpty()) } },
+  restore = { saved ->
+    saved.chunked(4).map { (name, qty, unit, id) -> DraftIngredient(name, qty, UnitCode.valueOf(unit), id.ifEmpty { null }) }
+  }
+)
 
 /** A label over what it names, so a field never stands there as a bare "25". */
 @Composable

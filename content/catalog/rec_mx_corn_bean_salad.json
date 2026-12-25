@@ -78,6 +78,14 @@
       "nameUk": "Зелень",
       "quantity": 15,
       "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 3,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -88,7 +96,7 @@
         "sieve"
       ],
       "textPl": "Opłucz na sitku czerwoną fasolę i kukurydzę z puszki i dokładnie odsącz.",
-      "textUk": "Промийте на ситі консервовану квасолю й кукурудзу та дайте рідині стекти."
+      "textUk": "Промийте на ситі консервовану червону квасолю й кукурудзу та дайте рідині стекти."
     },
     {
       "id": "s2",
@@ -140,10 +148,13 @@
         },
         {
           "key": "herbs"
+        },
+        {
+          "key": "salt"
         }
       ],
-      "textPl": "Dodaj sok z {i:lime|limonki}, {i:oil|oliwę} i posiekaną {i:herbs|zieleninę}, posól i delikatnie wymieszaj.",
-      "textUk": "Додайте сік {i:lime|лайма}, {i:oil|олію} та дрібно посічену {i:herbs|зелень}, посоліть і обережно перемішайте."
+      "textPl": "Dodaj sok z {i:lime|limonki}, {i:oil|oliwę} i posiekaną {i:herbs|zieleninę}, dodaj {i:salt|sól} i delikatnie wymieszaj.",
+      "textUk": "Додайте сік {i:lime|лайма}, {i:oil|олію} та дрібно посічену {i:herbs|зелень}, додайте {i:salt|сіль} і обережно перемішайте."
     }
   ]
 }

@@ -288,8 +288,8 @@
           "key": "herbs"
         }
       ],
-      "textPl": "Zdejmij patelnię z ognia, dopraw {i:salt|solą} do smaku i odstaw pod przykryciem. Posyp {i:herbs|natką pietruszki}.",
-      "textUk": "Зніміть сковороду з вогню, досоліть {i:salt|сіллю} за смаком і залиште під кришкою. Посипте {i:herbs|петрушкою}."
+      "textPl": "Zdejmij patelnię z ognia, dopraw {i:salt|solą} i odstaw pod przykryciem. Posyp {i:herbs|natką pietruszki}.",
+      "textUk": "Зніміть сковороду з вогню, приправте {i:salt|сіллю} і залиште під кришкою. Посипте {i:herbs|петрушкою}."
     }
   ],
   "imageUrl": "asset:///recipes/rec_pl_ryz_z_kurczakiem_i_warzywami.webp"

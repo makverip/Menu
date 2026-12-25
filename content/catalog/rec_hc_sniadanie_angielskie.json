@@ -184,7 +184,7 @@
         "labelUk": "Яйця"
       },
       "textPl": "Usmaż {i:eggs|jajka} sadzone, oprósz wszystko {i:salt|solą} i {i:black_pepper|pieprzem} i od razu podawaj na jednym talerzu.",
-      "textUk": "Посмажте {i:eggs|яйця}-глазунью, присипте все {i:salt|сіллю} та {i:black_pepper|перцем} й одразу подавайте на одній тарілці.",
+      "textUk": "Посмажте з {i:eggs|яєць} яєчню-глазунью, присипте все {i:salt|сіллю} та {i:black_pepper|перцем} й одразу подавайте на одній тарілці.",
       "cuePl": "białko jest ścięte",
       "cueUk": "білок повністю схопився"
     }

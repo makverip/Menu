@@ -16,7 +16,7 @@ object ConnectivityManager {
   /** Mobile data; also when iOS does not say, so that nothing large is fetched by mistake. */
   val isActiveNetworkMetered: Boolean
     get() = memScoped {
-      val network = SCNetworkReachabilityCreateWithName(null, "blix.pl") ?: return true
+      val network = SCNetworkReachabilityCreateWithName(null, "menu-spizarnia.vercel.app") ?: return true
       val flags = alloc<SCNetworkReachabilityFlagsVar>()
       val known = SCNetworkReachabilityGetFlags(network, flags.ptr)
       CFRelease(network)

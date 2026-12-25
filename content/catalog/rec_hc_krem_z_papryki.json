@@ -184,8 +184,8 @@
         "labelPl": "Cebula",
         "labelUk": "Цибуля"
       },
-      "textPl": "Zeszklij {i:onion|cebulę} i {i:garlic|czosnek} na {i:oil|oliwie}, dodaj {i:paprika_smoked|paprykę wędzoną}.",
-      "textUk": "Спасеруйте {i:onion|цибулю} та {i:garlic|часник} на {i:oil|олії}, додайте {i:paprika_smoked|копчену паприку}."
+      "textPl": "Posiekaj cebulę i czosnek. Zeszklij {i:onion|cebulę} i {i:garlic|czosnek} na {i:oil|oliwie}, dodaj {i:paprika_smoked|paprykę wędzoną}.",
+      "textUk": "Посічіть цибулю й часник. Спасеруйте {i:onion|цибулю} та {i:garlic|часник} на {i:oil|олії}, додайте {i:paprika_smoked|копчену паприку}."
     },
     {
       "id": "s4",

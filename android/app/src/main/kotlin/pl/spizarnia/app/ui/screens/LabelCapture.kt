@@ -16,6 +16,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.listSaver
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
@@ -53,7 +55,7 @@ internal fun LabelCaptureCard(
   val context = LocalContext.current
   val scope = rememberCoroutineScope()
   val latestLabel by rememberUpdatedState(label)
-  var pending by remember { mutableStateOf<LabelPhoto?>(null) }
+  var pending by rememberSaveable { mutableStateOf<LabelPhoto?>(null) }
   var busy by remember(ean) { mutableStateOf<LabelPhoto?>(null) }
   var failed by remember(ean) { mutableStateOf<LabelPhoto?>(null) }
   var done by remember(ean) { mutableStateOf(setOf<LabelPhoto>()) }
@@ -106,15 +108,15 @@ internal fun LabelCaptureCard(
       failed = kind
     }
   }
-  val cameraPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+  val requestCamera = rememberCameraRequest { granted ->
     val kind = pending
-    if (granted && kind != null) launchCamera(kind) else if (kind != null) failed = kind
+    if (granted && kind != null) launchCamera(kind)
   }
   fun onPhotoClick(kind: LabelPhoto) {
     if (busy != null) return
     pending = kind
     val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED
-    if (granted) launchCamera(kind) else cameraPermission.launch(Manifest.permission.CAMERA)
+    if (granted) launchCamera(kind) else requestCamera(true)
   }
 
   AppCard {
@@ -154,6 +156,17 @@ internal fun LabelCaptureCard(
     label.nutrition?.let { NutritionRows(lang, it) }
   }
 }
+
+internal val ProductLabelSaver = listSaver<ProductLabel, Any?>(
+  save = { label ->
+    val n = label.nutrition
+    listOf(label.ingredients, n != null, n?.kcal, n?.fat, n?.saturated, n?.carbs, n?.sugars, n?.fiber, n?.protein, n?.salt)
+  },
+  restore = { saved ->
+    val n = saved.drop(2).map { it as Double? }
+    ProductLabel(saved[0] as String, if (saved[1] == true) NutritionFacts(n[0], n[1], n[2], n[3], n[4], n[5], n[6], n[7]) else null)
+  }
+)
 
 /** What other people have already shared about a product: ingredients and nutrition, read-only. */
 @Composable

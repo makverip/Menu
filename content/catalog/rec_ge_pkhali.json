@@ -15,7 +15,7 @@
     "blender",
     "make_ahead"
   ],
-  "timeMinutes": 20,
+  "timeMinutes": 30,
   "activeMinutes": 20,
   "difficulty": 2,
   "baseServings": 4,

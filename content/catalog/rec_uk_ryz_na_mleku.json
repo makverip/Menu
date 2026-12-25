@@ -88,7 +88,7 @@
         }
       ],
       "textPl": "Opłucz {i:rice|ryż} na sitku zimną wodą, aż woda będzie prawie przejrzysta.",
-      "textUk": "Промийте {i:rice|рис} в друшляку холодною водою, поки вода стане майже прозорою."
+      "textUk": "Промийте {i:rice|рис} на ситі холодною водою, поки вода стане майже прозорою."
     },
     {
       "id": "s2",
@@ -152,8 +152,8 @@
         "labelPl": "Ryż na mleku",
         "labelUk": "Рисова каша"
       },
-      "cuePl": "ryż jest miękki, a kasza gęsta i kremowa",
-      "cueUk": "рис м’який, а каша густа й кремова",
+      "cuePl": "ryż jest miękki, a całość gęsta i kremowa",
+      "cueUk": "рис м’який, а страва густа й кремова",
       "uses": [],
       "textPl": "Gotuj na małym ogniu, często mieszając, żeby ryż nie przywarł do dna.",
       "textUk": "Варіть на малому вогні, часто помішуючи, щоб рис не пригорів."

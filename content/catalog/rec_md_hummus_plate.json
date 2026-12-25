@@ -15,7 +15,7 @@
     "no_cook",
     "blender"
   ],
-  "timeMinutes": 10,
+  "timeMinutes": 15,
   "activeMinutes": 10,
   "difficulty": 1,
   "baseServings": 3,
@@ -34,6 +34,13 @@
       "nameUk": "Лимон",
       "quantity": 1,
       "unitCode": "pcs"
+    },
+    {
+      "ingredientId": "sesame",
+      "namePl": "Sezam (lub pasta tahini)",
+      "nameUk": "Кунжут (або паста тахіні)",
+      "quantity": 60,
+      "unitCode": "g"
     },
     {
       "ingredientId": "garlic",
@@ -104,15 +111,18 @@
         },
         {
           "key": "salt"
+        },
+        {
+          "key": "sesame"
         }
       ],
       "timer": {
-        "minSec": 120,
+        "minSec": 240,
         "labelPl": "Blendowanie",
         "labelUk": "Блендування"
       },
-      "textPl": "Zblenduj {i:chickpeas|ciecierzycę} z sokiem z {i:lemon|cytryny}, {i:garlic|czosnkiem}, większą częścią {i:oil|oliwy}, {i:salt|solą} i zachowaną zalewą.",
-      "textUk": "Збийте блендером {i:chickpeas|нут} із соком {i:lemon|лимона}, {i:garlic|часником}, більшою частиною {i:oil|олії}, {i:salt|сіллю} та збереженою рідиною.",
+      "textPl": "Najpierw zblenduj {i:sesame|sezam} z sokiem z {i:lemon|cytryny} i większą częścią {i:oil|oliwy} na gładką pastę, a potem dodaj {i:chickpeas|ciecierzycę}, {i:garlic|czosnek}, {i:salt|sól} i zachowaną zalewę i blenduj dalej.",
+      "textUk": "Спершу збийте блендером {i:sesame|кунжут} із соком {i:lemon|лимона} та більшою частиною {i:oil|олії} в гладку пасту, потім додайте {i:chickpeas|нут}, {i:garlic|часник}, {i:salt|сіль} і збережену рідину й збивайте далі.",
       "cuePl": "hummus jest gładki i puszysty",
       "cueUk": "хумус гладкий і повітряний"
     },

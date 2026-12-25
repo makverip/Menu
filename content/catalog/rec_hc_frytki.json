@@ -68,8 +68,7 @@
       ],
       "uses": [
         {
-          "key": "potatoes",
-          "part": 0.34
+          "key": "potatoes"
         }
       ],
       "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój je w słupki o grubości około 1 cm.",
@@ -109,7 +108,7 @@
       "uses": [
         {
           "key": "potatoes",
-          "part": 0.33
+          "part": 0
         }
       ],
       "textPl": "Odcedź {i:potatoes|ziemniaki} i dokładnie osusz je ręcznikiem papierowym.",
@@ -128,7 +127,7 @@
       "uses": [
         {
           "key": "potatoes",
-          "part": 0.33
+          "part": 0
         },
         {
           "key": "oil"

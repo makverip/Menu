@@ -2,7 +2,7 @@
   "id": "rec_pl_schab_duszony_w_sosie",
   "schema": 2,
   "titlePl": "Schab duszony w sosie pieczarkowym",
-  "titleUk": "Свинина тушкована в грибному соусі",
+  "titleUk": "Свинина, тушкована в грибному соусі",
   "categoryId": "lunch",
   "courseId": "main",
   "mealTimes": [
@@ -167,8 +167,8 @@
           "part": 0.6
         }
       ],
-      "textPl": "Oprósz mięso {i:salt|solą} i {i:black_pepper|pieprzem}, a następnie obtocz w {i:flour|mące}.",
-      "textUk": "Присипте м'ясо {i:salt|сіллю} та {i:black_pepper|перцем}, а потім обваляйте в {i:flour|борошні}."
+      "textPl": "Oprósz mięso {i:salt|solą} i {i:black_pepper|pieprzem}, a następnie obtocz w części {i:flour|mąki}.",
+      "textUk": "Присипте м'ясо {i:salt|сіллю} та {i:black_pepper|перцем}, а потім обваляйте в частині {i:flour|борошна}."
     },
     {
       "id": "s3",

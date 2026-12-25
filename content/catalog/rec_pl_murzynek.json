@@ -104,8 +104,8 @@
       "timer": {
         "minSec": 180,
         "maxSec": 300,
-        "labelPl": "Polewa",
-        "labelUk": "Глазур"
+        "labelPl": "Masa kakaowa",
+        "labelUk": "Какао-маса"
       },
       "textPl": "W rondlu rozpuść {i:butter|masło} z {i:sugar|cukrem}, {i:cocoa|kakao} i {i:milk|mlekiem}, cały czas mieszając. Odstaw masę do lekkiego przestudzenia.",
       "textUk": "У малій каструлі розтопіть {i:butter|масло} з {i:sugar|цукром}, {i:cocoa|какао} та {i:milk|молоком}, постійно помішуючи. Залиште масу трохи охолонути.",

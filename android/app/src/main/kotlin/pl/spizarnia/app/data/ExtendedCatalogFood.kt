@@ -277,12 +277,12 @@ object ExtendedCatalogFood {
     ),
     CanonicalIngredient(
       "egg_noodles", "Kluski jajeczne", "Яєчна локшина",
-      listOf("makaron jajeczny domowy", "яєчна локшина"),
+      listOf("makaron jajeczny domowy", "яєчна локшина", "chow mein"),
       AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 250.0, referencePackPricePln = 5.49
     ),
     CanonicalIngredient(
       "ramen_noodles", "Makaron ramen", "Локшина рамен",
-      listOf("makaron instant ramen", "рамен локшина"),
+      listOf("makaron instant ramen", "рамен локшина", "udon", "удон", "локшина удон"),
       AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 85.0, referencePackPricePln = 3.49
     ),
     CanonicalIngredient(

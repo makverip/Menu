@@ -16,7 +16,7 @@ import pl.spizarnia.app.model.UnitCode
  */
 internal object EverydayHomeRecipes {
   /** Bump when a recipe here changes, so installed databases pick it up. */
-  const val REVISION = 2
+  const val REVISION = 3
 
 
   private fun r(
@@ -62,13 +62,13 @@ internal object EverydayHomeRecipes {
       listOf(
         "Przekrój piersi wzdłuż na dwa cieńsze płaty, osusz je i obficie dopraw solą i pieprzem.",
         "Rozgrzej masło na średnio-wysokim ogniu i smaż mięso 4–5 minut z jednej strony, bez ruszania, aż zrobi się złote.",
-        "Przewróć, zmniejsz ogień do średniego i smaż kolejne 4–5 minut, polewając mięso masłem z patelni.",
+        "Przewróć, przełącz na średni ogień i smaż kolejne 4–5 minut, polewając mięso masłem z patelni.",
         "Zdejmij z ognia i odstaw na 3 minuty pod przykryciem — sok zostanie w środku."
       ),
       listOf(
         "Розріжте філе вдовж на два тонших пласти, обсушіть і щедро посоліть та поперчіть.",
         "Розігрійте масло на середньо-сильному вогні й смажте м'ясо 4–5 хвилин з одного боку, не рухаючи, до золотої кірочки.",
-        "Переверніть, зменшіть вогонь до середнього і смажте ще 4–5 хвилин, поливаючи м'ясо маслом із пательні.",
+        "Переверніть, перемкніть на середній вогонь і смажте ще 4–5 хвилин, поливаючи м'ясо маслом із пательні.",
         "Знявши з вогню, дайте полежати 3 хвилини під кришкою — сік залишиться всередині."
       )
     ),
@@ -156,10 +156,11 @@ internal object EverydayHomeRecipes {
         ri("pasta", 250.0, UnitCode.GRAM),
         ri("milk", 200.0, UnitCode.MILLILITER),
         ri("butter", 30.0, UnitCode.GRAM),
-        ri("flour", 15.0, UnitCode.GRAM)
+        ri("flour", 15.0, UnitCode.GRAM),
+        ri("salt", 5.0, UnitCode.GRAM)
       ),
       listOf(
-        "Wstaw makaron do osolonego wrzątku i gotuj zgodnie z opakowaniem, zwykle 9 minut.",
+        "Wrzuć makaron do osolonego wrzątku i gotuj zgodnie z opakowaniem, zwykle 9 minut.",
         "Kurczaka pokrój w kostkę, posól i smaż na maśle 7 minut na średnio-wysokim ogniu.",
         "Oprósz mięso mąką, wymieszaj i po pół minuty wlej mleko; gotuj 3 minuty na małym ogniu, aż sos zgęstnieje.",
         "Przełóż odcedzony makaron na patelnię i wymieszaj z sosem przez minutę."
@@ -211,7 +212,7 @@ internal object EverydayHomeRecipes {
       listOf(
         "Ugotuj ryż w osolonej wodzie 12 minut i odcedź, żeby przestał parować.",
         "Na połowie masła usmaż na dużym ogniu pokrojonego w kostkę kurczaka — 6 minut, aż się zrumieni.",
-        "Odsuń mięso na brzeg patelni, wbij roztrzepane jajka i mieszaj 1 minutę, aż się zetną.",
+        "Odsuń mięso na brzeg patelni, wlej roztrzepane jajka i mieszaj 1 minutę, aż się zetną.",
         "Dodaj ryż i resztę masła, posól i smaż razem 4 minuty na dużym ogniu, cały czas mieszając."
       ),
       listOf(
@@ -225,14 +226,14 @@ internal object EverydayHomeRecipes {
       "rec_eh_chicken_noodle_potato_soup",
       "Prosty domowy rosół z kurczakiem, ziemniakami i makaronem",
       "Простий домашній суп з куркою, картоплею та макаронами",
-      RecipeCategory.SOUP, 30, 4, "rec_eh_chicken_noodle_potato_soup.webp",
+      RecipeCategory.SOUP, 42, 4, "rec_eh_chicken_noodle_potato_soup.webp",
       listOf(
         ri("chicken_fillet", 350.0, UnitCode.GRAM),
         ri("potatoes", 400.0, UnitCode.GRAM),
         ri("pasta", 100.0, UnitCode.GRAM),
         ri("butter", 15.0, UnitCode.GRAM),
         ri("salt", 8.0, UnitCode.GRAM),
-        ri("water", 1800.0, UnitCode.MILLILITER)
+        ri("water", 1800.0, UnitCode.MILLILITER).copy(namePl = "Woda", nameUk = "Вода")
       ),
       listOf(
         "Obierz i umyj ziemniaki, pokrój je w kostkę.",
@@ -244,7 +245,7 @@ internal object EverydayHomeRecipes {
       listOf(
         "Почистіть і помийте картоплю, наріжте її кубиком.",
         "Залийте нарізану кубиком курку 1,8 л холодної води, доведіть до кипіння і зніміть шумовиння.",
-        "Додайте картоплю, посоліть і варіть 12 хвилин на малому вогні під прикритою кришкою.",
+        "Додайте картоплю, посоліть і варіть 12 хвилин на малому вогні під нещільно накритою кришкою.",
         "Засипте макарони і варіть ще 8 хвилин до м'якості.",
         "Знявши з вогню, покладіть масло і дайте настоятися 5 хвилин під кришкою."
       )
@@ -253,14 +254,14 @@ internal object EverydayHomeRecipes {
       "rec_eh_chicken_rice_soup",
       "Domowa zupa ryżowa z kurczakiem",
       "Домашній курячий суп з рисом і картоплею",
-      RecipeCategory.SOUP, 30, 4, "rec_eh_chicken_rice_soup.webp",
+      RecipeCategory.SOUP, 48, 4, "rec_eh_chicken_rice_soup.webp",
       listOf(
         ri("chicken_fillet", 350.0, UnitCode.GRAM),
         ri("potatoes", 400.0, UnitCode.GRAM),
         ri("rice", 80.0, UnitCode.GRAM),
         ri("butter", 15.0, UnitCode.GRAM),
         ri("salt", 8.0, UnitCode.GRAM),
-        ri("water", 1800.0, UnitCode.MILLILITER)
+        ri("water", 1800.0, UnitCode.MILLILITER).copy(namePl = "Woda", nameUk = "Вода")
       ),
       listOf(
         "Obierz i umyj ziemniaki, pokrój je w kostkę.",
@@ -281,7 +282,7 @@ internal object EverydayHomeRecipes {
       "rec_eh_chicken_chopped_patties_mayo",
       "Siekane placuszki z kurczaka z majonezem",
       "Рубані курячі котлетки-оладки з майонезом",
-      RecipeCategory.LUNCH_DINNER, 20, 3, "rec_eh_chicken_chopped_patties_mayo.webp",
+      RecipeCategory.LUNCH_DINNER, 35, 3, "rec_eh_chicken_chopped_patties_mayo.webp",
       listOf(
         ri("chicken_fillet", 450.0, UnitCode.GRAM),
         ri("eggs", 2.0, UnitCode.PCS),
@@ -293,21 +294,19 @@ internal object EverydayHomeRecipes {
       listOf(
         "Pokrój filet ostrym nożem w drobną kostkę 5 mm — nie miel go, od tego zależy soczystość.",
         "Wymieszaj mięso z jajkami, mąką, majonezem i solą; odstaw na 10 minut, żeby masa się związała.",
-        "Nakładaj łyżką placuszki na rozgrzany olej i smaż po 3–4 minuty z każdej strony na średnim ogniu.",
-        "Dociśnij łopatką przy przewracaniu, by placki były równe i dopiekły się w środku."
+        "Nakładaj łyżką placuszki na rozgrzany olej i smaż po 3–4 minuty z każdej strony na średnim ogniu; przy przewracaniu dociśnij łopatką, by placki były równe i dopiekły się w środku."
       ),
       listOf(
         "Наріжте філе гострим ножем дрібним кубиком 5 мм — не перекручуйте, від цього залежить сочність.",
         "Змішайте м'ясо з яйцями, борошном, майонезом і сіллю; залиште на 10 хвилин, щоб маса зв'язалася.",
-        "Викладайте ложкою оладки на розігріту олію і смажте по 3–4 хвилини з кожного боку на середньому вогні.",
-        "Притискайте лопаткою при перевертанні, щоб котлетки були рівні й пропеклися всередині."
+        "Викладайте ложкою оладки на розігріту олію і смажте по 3–4 хвилини з кожного боку на середньому вогні; перевертаючи, притискайте лопаткою, щоб котлетки були рівні й пропеклися всередині."
       )
     ),
     r(
       "rec_eh_chicken_warm_salad",
       "Ciepła sałatka z kurczakiem, jajkiem i pomidorem",
       "Теплий салат із курячим філе, яйцем і помідорами",
-      RecipeCategory.SNACK, 18, 2, "rec_eh_chicken_warm_salad.webp",
+      RecipeCategory.LUNCH_DINNER, 18, 2, "rec_eh_chicken_warm_salad.webp",
       listOf(
         ri("chicken_fillet", 300.0, UnitCode.GRAM),
         ri("salad_mix", 120.0, UnitCode.GRAM),
@@ -325,7 +324,7 @@ internal object EverydayHomeRecipes {
       listOf(
         "Залийте яйця водою і варіть 9 хвилин від закипання, потім остудіть під холодною водою і почистіть.",
         "Курку наріжте смужками, посоліть і смажте 8 хвилин на сухій добре розігрітій пательні на середньо-сильному вогні.",
-        "На тарілках розкладіть салатний мікс, помідори скибками та четвертинки яєць.",
+        "На тарілках розкладіть салатний мікс, помідори часточками та четвертинки яєць.",
         "Викладіть згори теплу курку і полийте майонезом, розведеним ложкою води."
       )
     ),
@@ -396,13 +395,13 @@ internal object EverydayHomeRecipes {
       listOf(
         "Pokrój kurczaka w kostkę, a cebulę w piórka.",
         "Rozpuść masło i smaż mięso 6 minut na dużym ogniu, aż złapie złoty kolor.",
-        "Dodaj cebulę, zmniejsz ogień do średniego i smaż 5 minut, aż zmięknie i zeszkli się.",
+        "Dodaj cebulę, przełącz na średni ogień i smaż 5 minut, aż zmięknie i zeszkli się.",
         "Wmieszaj śmietanę, posól i duś 8 minut na małym ogniu pod przykryciem, aż sos zgęstnieje."
       ),
       listOf(
         "Наріжте курку кубиком, а цибулю — пір'ячками.",
         "Розтопіть масло і смажте м'ясо 6 хвилин на сильному вогні до золотого кольору.",
-        "Додайте цибулю, зменшіть вогонь до середнього і смажте 5 хвилин, доки вона не стане прозорою.",
+        "Додайте цибулю, перемкніть на середній вогонь і смажте 5 хвилин, доки вона не стане прозорою.",
         "Вмішайте сметану, посоліть і тушкуйте 8 хвилин на малому вогні під кришкою до загустіння соусу."
       )
     ),
@@ -410,7 +409,7 @@ internal object EverydayHomeRecipes {
       "rec_eh_chicken_thighs_potatoes_oven",
       "Pieczone udka z kurczaka z ziemniakami",
       "Запечені курячі стегна з картоплею",
-      RecipeCategory.LUNCH_DINNER, 45, 4, "rec_eh_chicken_thighs_potatoes_oven.webp",
+      RecipeCategory.LUNCH_DINNER, 60, 4, "rec_eh_chicken_thighs_potatoes_oven.webp",
       listOf(
         ri("chicken_thighs", 600.0, UnitCode.GRAM),
         ri("potatoes", 700.0, UnitCode.GRAM),
@@ -420,15 +419,15 @@ internal object EverydayHomeRecipes {
       ),
       listOf(
         "Rozgrzej piekarnik do 200 °C. Obierz i umyj ziemniaki, pokrój je w grube ćwiartki.",
-        "Wymieszaj ziemniaki z olejem, solą i pieprzem, rozłóż na blasze i ułóż na nich udka skórą do góry.",
-        "Piecz 35 minut, po czym podnieś temperaturę do 220 °C.",
-        "Dopiekaj 10 minut, aż skórka będzie chrupiąca, a wbity w udko sok wypłynie przezroczysty."
+        "Wymieszaj ziemniaki z olejem i połową soli i pieprzu, rozłóż na blasze. Udka natrzyj resztą soli i pieprzu i ułóż na ziemniakach skórą do góry.",
+        "Piecz 35 minut w 200 °C.",
+        "Podnieś temperaturę do 220 °C i dopiekaj 10 minut, aż skórka będzie chrupiąca, a wbity w udko sok wypłynie przezroczysty."
       ),
       listOf(
         "Розігрійте духовку до 200 °C. Почистіть і помийте картоплю, наріжте її великими четвертинками.",
-        "Перемішайте картоплю з олією, сіллю і перцем, розкладіть на деко і покладіть згори стегна шкірою догори.",
-        "Запікайте 35 хвилин, потім підніміть температуру до 220 °C.",
-        "Допікайте 10 хвилин, доки шкірка не стане хрусткою, а сік із проколу не піде прозорий."
+        "Перемішайте картоплю з олією та половиною солі й перцю, розкладіть на деко. Стегна натріть рештою солі й перцю та покладіть на картоплю шкірою догори.",
+        "Запікайте 35 хвилин при 200 °C.",
+        "Підніміть температуру до 220 °C і допікайте 10 хвилин, доки шкірка не стане хрусткою, а сік із проколу не піде прозорий."
       )
     ),
     r(
@@ -458,24 +457,25 @@ internal object EverydayHomeRecipes {
     r(
       "rec_eh_chicken_wings_soy_glaze",
       "Chrupiące skrzydełka w glazurze sojowo-ketchupowej",
-      "Хрусткі курячі крильця в соєвій глазурі",
-      RecipeCategory.SNACK, 30, 3, "rec_eh_chicken_wings_soy_glaze.webp",
+      "Хрусткі курячі крильця в соєво-кетчуповій глазурі",
+      RecipeCategory.SNACK, 42, 3, "rec_eh_chicken_wings_soy_glaze.webp",
       listOf(
         ri("chicken_wings", 600.0, UnitCode.GRAM),
         ri("soy_sauce", 30.0, UnitCode.MILLILITER),
+        ri("ketchup", 30.0, UnitCode.GRAM),
         ri("oil", 15.0, UnitCode.MILLILITER),
         ri("black_pepper", 2.0, UnitCode.GRAM)
       ),
       listOf(
-        "Rozgrzej piekarnik do 210 °C i wymieszaj skrzydełka z olejem, sosem sojowym i pieprzem.",
+        "Rozgrzej piekarnik do 210 °C i wymieszaj skrzydełka z olejem, sosem sojowym, ketchupem i pieprzem.",
         "Rozłóż je w jednej warstwie na blasze — stłoczone będą się dusić, a nie piec.",
         "Piecz 20 minut, potem przewróć i polej sosem, który zebrał się na blasze.",
         "Dopiekaj 10 minut, aż glazura skarmelizuje się i zacznie lepko błyszczeć."
       ),
       listOf(
-        "Розігрійте духовку до 210 °C і перемішайте крильця з олією, соєвим соусом і перцем.",
+        "Розігрійте духовку до 210 °C і перемішайте крильця з олією, соєвим соусом, кетчупом і перцем.",
         "Розкладіть їх одним шаром на деко — скупчені вони тушкуватимуться, а не запікатимуться.",
-        "Запікайте 20 хвилин, потім переверніть і полийте соусом, що зібрався на деко.",
+        "Запікайте 20 хвилин, потім переверніть і полийте соусом, що зібрався на деку.",
         "Допікайте 10 хвилин, доки глазур не скарамелізується і не почне липко блищати."
       )
     ),
@@ -495,7 +495,7 @@ internal object EverydayHomeRecipes {
         "Opłucz wątróbkę, osusz i obtocz w mące — to ona utrzyma sok w środku.",
         "Smaż ją na rozgrzanym oleju 3 minuty z każdej strony na dużym ogniu i przełóż na talerz.",
         "Na tej samej patelni podsmaż cebulę w piórkach 6 minut na średnim ogniu, aż zmięknie i zrobi się słodka.",
-        "Dodaj wątróbkę z powrotem, posól i smaż razem 2 minuty — soloną wcześniej, stwardnieje. W środku nie może być różowa."
+        "Dodaj wątróbkę z powrotem, posól i smaż razem 2 minuty — solona wcześniej stwardnieje. W środku nie może być różowa."
       ),
       listOf(
         "Промийте печінку, обсушіть і обкачайте в борошні — саме воно втримає сік усередині.",
@@ -512,8 +512,8 @@ internal object EverydayHomeRecipes {
     r(
       "rec_eh_schabowy_classic",
       "Klasyczny kotlet schabowy z patelni",
-      "Класична свинна відбивна (шніцель) на пательні",
-      RecipeCategory.LUNCH_DINNER, 20, 4, "rec_eh_schabowy_classic.webp",
+      "Класична свиняча відбивна (шніцель) на пательні",
+      RecipeCategory.LUNCH_DINNER, 30, 4, "rec_eh_schabowy_classic.webp",
       listOf(
         ri("pork_loin", 500.0, UnitCode.GRAM),
         ri("eggs", 2.0, UnitCode.PCS),
@@ -539,7 +539,7 @@ internal object EverydayHomeRecipes {
       "rec_eh_pork_fried_potatoes",
       "Smażona wieprzowina z ziemniakami po domowemu",
       "Смажена свинина з картоплею по-домашньому",
-      RecipeCategory.LUNCH_DINNER, 28, 4, "rec_eh_pork_fried_potatoes.webp",
+      RecipeCategory.LUNCH_DINNER, 38, 4, "rec_eh_pork_fried_potatoes.webp",
       listOf(
         ri("pork_loin", 450.0, UnitCode.GRAM),
         ri("potatoes", 700.0, UnitCode.GRAM),
@@ -559,7 +559,7 @@ internal object EverydayHomeRecipes {
         "Наріжте м'ясо кубиком 2 см і смажте на олії 8 хвилин на сильному вогні, не перемішуючи надто часто.",
         "Додайте цибулю пір'ячками і смажте 4 хвилини, доки не стане прозорою.",
         "Висипте картоплю, накрийте і смажте 12 хвилин на середньому вогні, двічі перемішавши.",
-        "Посоліть, зніміть кришку і смажте 4 хвилини на сильному вогні до рум'яної картоплі."
+        "Посоліть, зніміть кришку і смажте 4 хвилини на сильному вогні доки картопля не зарум'яниться."
       )
     ),
     r(
@@ -608,7 +608,7 @@ internal object EverydayHomeRecipes {
       ),
       listOf(
         "Наріжте шию стейками по 1,5 см, обсушіть і приправте сіллю та перцем.",
-        "Розігрійте олію до легкого дима і смажте м'ясо 4 хвилини з одного боку, не рухаючи.",
+        "Розігрійте олію до легкого диму і смажте м'ясо 4 хвилини з одного боку, не рухаючи.",
         "Переверніть, додайте цибулю пір'ячками і смажте разом 6 хвилин на середньому вогні.",
         "Накрийте і тримайте 5 хвилин на найменшому вогні — м'ясо дійде і залишиться соковитим."
       )
@@ -616,8 +616,8 @@ internal object EverydayHomeRecipes {
     r(
       "rec_eh_pork_ribs_glazed",
       "Pieczone żeberka wieprzowe w glazurze",
-      "Запечені свинячі реберця в часниковій глазурі",
-      RecipeCategory.LUNCH_DINNER, 55, 4, "rec_eh_pork_ribs_glazed.webp",
+      "Запечені свинячі реберця в глазурі",
+      RecipeCategory.LUNCH_DINNER, 115, 3, "rec_eh_pork_ribs_glazed.webp",
       listOf(
         ri("pork_ribs", 700.0, UnitCode.GRAM),
         ri("ketchup", 60.0, UnitCode.GRAM),
@@ -626,13 +626,13 @@ internal object EverydayHomeRecipes {
       ),
       listOf(
         "Natrzyj żeberka solą i rozgniecionym czosnkiem, włóż do naczynia i przykryj folią.",
-        "Piecz 40 minut w 190 °C — pod folią mięso odejdzie od kości.",
+        "Piecz 90 minut w 175 °C — pod folią mięso odejdzie od kości.",
         "Zdejmij folię, posmaruj żeberka ketchupem i podnieś temperaturę do 220 °C.",
         "Dopiekaj 15 minut, smarując raz w połowie, aż glazura zrobi się ciemna i lepka."
       ),
       listOf(
         "Натріть реберця сіллю та роздавленим часником, складіть у форму і накрийте фольгою.",
-        "Запікайте 40 хвилин при 190 °C — під фольгою м'ясо відійде від кістки.",
+        "Запікайте 90 хвилин при 175 °C — під фольгою м'ясо відійде від кістки.",
         "Зніміть фольгу, намажте реберця кетчупом і підніміть температуру до 220 °C.",
         "Допікайте 15 хвилин, змастивши ще раз посередині, доки глазур не стане темною і липкою."
       )
@@ -640,7 +640,7 @@ internal object EverydayHomeRecipes {
     r(
       "rec_eh_minced_cutlets_bread_milk",
       "Domowe kotlety mielone z patelni",
-      "Домашні котлети з фаршу в молоці",
+      "Домашні котлети з фаршу на пательні",
       RecipeCategory.LUNCH_DINNER, 25, 4, "rec_eh_minced_cutlets_bread_milk.webp",
       listOf(
         ri("minced_meat", 500.0, UnitCode.GRAM),
@@ -665,7 +665,7 @@ internal object EverydayHomeRecipes {
     ),
     r(
       "rec_eh_pasta_minced_navy",
-      "Makaron z podsmażonym mięsem mielonym (po flotsku)",
+      "Makaron z podsmażonym mięsem mielonym (po marynarsku)",
       "Макарони по-флотськи зі смаженим фаршем",
       RecipeCategory.LUNCH_DINNER, 22, 4, "rec_eh_pasta_minced_navy.webp",
       listOf(
@@ -700,7 +700,7 @@ internal object EverydayHomeRecipes {
         ri("salt", 6.0, UnitCode.GRAM)
       ),
       listOf(
-        "Wstaw makaron do osolonego wrzątku i gotuj al dente, zwykle 9 minut.",
+        "Wrzuć makaron do osolonego wrzątku i gotuj al dente, zwykle 9 minut.",
         "Smaż mięso na oleju 8 minut na dużym ogniu, rozbijając je na drobne grudki.",
         "Wlej passatę, posól i duś 8 minut na małym ogniu, aż sos przestanie być wodnisty.",
         "Wmieszaj odcedzone spaghetti do sosu i podgrzewaj razem minutę."
@@ -716,7 +716,7 @@ internal object EverydayHomeRecipes {
       "rec_eh_buckwheat_minced",
       "Kasza gryczana z mięsem mielonym na jednej patelni",
       "Гречка по-купецьки з фаршем на пательні",
-      RecipeCategory.LUNCH_DINNER, 25, 4, "rec_eh_buckwheat_minced.webp",
+      RecipeCategory.LUNCH_DINNER, 35, 4, "rec_eh_buckwheat_minced.webp",
       listOf(
         ri("minced_meat", 400.0, UnitCode.GRAM),
         ri("buckwheat", 250.0, UnitCode.GRAM),
@@ -725,23 +725,23 @@ internal object EverydayHomeRecipes {
         ri("salt", 7.0, UnitCode.GRAM)
       ),
       listOf(
-        "Smaż mięso na oleju 8 minut na dużym ogniu, aż odparuje i zacznie się rumienić.",
+        "Smaż mięso na oleju 8 minut na dużym ogniu, aż odparuje sok z mięsa i zacznie się ono rumienić.",
         "Dodaj cebulę w kostce i smaż 4 minuty na średnim ogniu.",
         "Wsyp przebraną kaszę, wlej 500 ml wrzątku, posól i zagotuj.",
-        "Przykryj i gotuj 12 minut na najmniejszym ogniu, nie mieszając, aż kasza wchłonie całą wodę."
+        "Przykryj i gotuj 18 minut na najmniejszym ogniu, nie mieszając, aż kasza wchłonie całą wodę."
       ),
       listOf(
         "Смажте фарш на олії 8 хвилин на сильному вогні, доки не випарується сік і він не почне рум'янитися.",
         "Додайте цибулю кубиком і смажте 4 хвилини на середньому вогні.",
         "Засипте перебрану гречку, влийте 500 мл окропу, посоліть і дайте закипіти.",
-        "Накрийте і варіть 12 хвилин на найменшому вогні, не перемішуючи, доки крупа не вбере всю воду."
+        "Накрийте і варіть 18 хвилин на найменшому вогні, не перемішуючи, доки крупа не вбере всю воду."
       )
     ),
     r(
       "rec_eh_meatballs_rice_tomato",
       "Pulpeciki w sosie pomidorowym z ryżem",
-      "Тефтельки з фаршем у томатному соусі з рисом",
-      RecipeCategory.LUNCH_DINNER, 30, 4, "rec_eh_meatballs_rice_tomato.webp",
+      "Тефтельки з фаршу в томатному соусі з рисом",
+      RecipeCategory.LUNCH_DINNER, 50, 4, "rec_eh_meatballs_rice_tomato.webp",
       listOf(
         ri("minced_meat", 450.0, UnitCode.GRAM),
         ri("rice", 200.0, UnitCode.GRAM),
@@ -752,13 +752,13 @@ internal object EverydayHomeRecipes {
       listOf(
         "Ugotuj 120 g ryżu na sypko w osolonej wodzie; resztę surowego wmieszaj do mięsa z jajkiem i solą.",
         "Formuj pulpeciki wielkości orzecha włoskiego i obsmaż je na suchej patelni 5 minut, obracając.",
-        "Zalej passatą rozcieńczoną 150 ml wody, zagotuj i duś 18 minut na małym ogniu pod przykryciem.",
+        "Zalej passatą rozcieńczoną 300 ml wody, zagotuj i duś 30 minut na małym ogniu pod przykryciem.",
         "Podawaj pulpeciki z sosem na ugotowanym ryżu."
       ),
       listOf(
         "Відваріть 120 г рису в підсоленій воді; решту сирого вмішайте у фарш із яйцем і сіллю.",
         "Скачайте тефтельки розміром з волоський горіх і обсмажте на сухій пательні 5 хвилин, перевертаючи.",
-        "Залийте пасатою, розведеною 150 мл води, закипіть і тушкуйте 18 хвилин на малому вогні під кришкою.",
+        "Залийте пасатою, розведеною 300 мл води, доведіть до кипіння і тушкуйте 30 хвилин на малому вогні під кришкою.",
         "Подавайте тефтельки з соусом на відвареному рисі."
       )
     ),
@@ -766,14 +766,14 @@ internal object EverydayHomeRecipes {
       "rec_eh_meatball_potato_soup",
       "Szybka zupa z klopsikami i ziemniakami",
       "Швидкий суп з фрикадельками та картоплею",
-      RecipeCategory.SOUP, 28, 4, "rec_eh_meatball_potato_soup.webp",
+      RecipeCategory.SOUP, 43, 4, "rec_eh_meatball_potato_soup.webp",
       listOf(
         ri("minced_meat", 350.0, UnitCode.GRAM),
         ri("potatoes", 500.0, UnitCode.GRAM),
         ri("rice", 60.0, UnitCode.GRAM),
         ri("carrot", 1.0, UnitCode.PCS),
         ri("salt", 8.0, UnitCode.GRAM),
-        ri("water", 1800.0, UnitCode.MILLILITER)
+        ri("water", 1800.0, UnitCode.MILLILITER).copy(namePl = "Woda", nameUk = "Вода")
       ),
       listOf(
         "Obierz i umyj ziemniaki i marchewkę. Ziemniaki pokrój w kostkę, a marchewkę zetrzyj.",
@@ -822,7 +822,7 @@ internal object EverydayHomeRecipes {
       "rec_eh_beef_goulash_potatoes",
       "Prosty gulasz wołowy z ziemniakami",
       "Простий гуляш з яловичини з картоплею",
-      RecipeCategory.LUNCH_DINNER, 55, 4, "rec_eh_beef_goulash_potatoes.webp",
+      RecipeCategory.LUNCH_DINNER, 130, 4, "rec_eh_beef_goulash_potatoes.webp",
       listOf(
         ri("beef_meat", 500.0, UnitCode.GRAM),
         ri("potatoes", 600.0, UnitCode.GRAM),
@@ -834,13 +834,13 @@ internal object EverydayHomeRecipes {
       listOf(
         "Pokrój wołowinę w kostkę 3 cm, osusz i obsmaż partiami na oleju po 3 minuty na dużym ogniu.",
         "Dodaj cebulę w kostce, smaż 5 minut, wlej passatę i 400 ml wrzątku.",
-        "Przykryj i duś 35 minut na małym ogniu, aż mięso zacznie się rozpadać pod widelcem. W tym czasie obierz i umyj ziemniaki, pokrój je w kostkę.",
+        "Przykryj i duś 90 minut na małym ogniu, w razie potrzeby dolewając wody, aż mięso zacznie się rozpadać pod widelcem. W tym czasie obierz i umyj ziemniaki, pokrój je w kostkę.",
         "Dołóż ziemniaki, posól i gotuj jeszcze 15 minut, aż zmiękną."
       ),
       listOf(
         "Наріжте яловичину кубиком 3 см, обсушіть і обсмажте партіями на олії по 3 хвилини на сильному вогні.",
         "Додайте цибулю кубиком, смажте 5 хвилин, влийте пасату і 400 мл окропу.",
-        "Накрийте і тушкуйте 35 хвилин на малому вогні, доки м'ясо не почне розпадатися під виделкою. Тим часом почистіть і помийте картоплю, наріжте її кубиком.",
+        "Накрийте і тушкуйте 90 хвилин на малому вогні, за потреби доливаючи води, доки м'ясо не почне розпадатися під виделкою. Тим часом почистіть і помийте картоплю, наріжте її кубиком.",
         "Додайте картоплю, посоліть і варіть ще 15 хвилин до м'якості."
       )
     ),
@@ -865,7 +865,7 @@ internal object EverydayHomeRecipes {
         "Почистіть і помийте картоплю, наріжте її півкружальцями, а ковбасу — товстими кільцями.",
         "Смажте картоплю на олії під кришкою 14 хвилин на середньому вогні, двічі перемішавши.",
         "Додайте ковбасу і смажте 6 хвилин без кришки, доки кільця не вигнуться і не зарум'яняться.",
-        "Солити обережно — ковбаса вже солона — і подавайте відразу з пательні."
+        "Посоліть обережно — ковбаса вже солона — і подавайте відразу з пательні."
       )
     ),
     r(
@@ -882,7 +882,7 @@ internal object EverydayHomeRecipes {
       ),
       listOf(
         "Natnij kiełbaski po skosie i smaż na maśle 5 minut na średnim ogniu, obracając.",
-        "Odsuń je na brzeg patelni i wbij roztrzepane jajka na wolne miejsce.",
+        "Odsuń je na brzeg patelni i wlej roztrzepane jajka na wolne miejsce.",
         "Mieszaj jajka 2 minuty na małym ogniu, zdejmij z ognia, gdy są jeszcze lekko wilgotne, i posól.",
         "Podsmaż kromki chleba na tej samej patelni i podaj wszystko razem."
       ),
@@ -903,7 +903,8 @@ internal object EverydayHomeRecipes {
         ri("pasta", 250.0, UnitCode.GRAM),
         ri("eggs", 2.0, UnitCode.PCS),
         ri("butter", 15.0, UnitCode.GRAM),
-        ri("black_pepper", 3.0, UnitCode.GRAM)
+        ri("black_pepper", 3.0, UnitCode.GRAM),
+        ri("salt", 5.0, UnitCode.GRAM)
       ),
       listOf(
         "Ugotuj makaron w osolonej wodzie, zachowując pół szklanki wody z gotowania.",
@@ -946,7 +947,7 @@ internal object EverydayHomeRecipes {
       "rec_eh_bacon_fried_rice",
       "Smażony ryż z boczkiem i jajkiem",
       "Смажений рис з беконом та яйцем",
-      RecipeCategory.LUNCH_DINNER, 18, 3, "rec_eh_bacon_fried_rice.webp",
+      RecipeCategory.LUNCH_DINNER, 28, 3, "rec_eh_bacon_fried_rice.webp",
       listOf(
         ri("bacon_ham", 150.0, UnitCode.GRAM),
         ri("rice", 200.0, UnitCode.GRAM),
@@ -957,7 +958,7 @@ internal object EverydayHomeRecipes {
       listOf(
         "Ugotuj ryż w osolonej wodzie 12 minut, odcedź i rozłóż, żeby wystygł i nie był kleisty.",
         "Wytop boczek w kostce na maśle 5 minut na średnio-wysokim ogniu.",
-        "Odsuń go na brzeg, wbij roztrzepane jajka i mieszaj minutę, aż się zetną.",
+        "Odsuń go na brzeg, wlej roztrzepane jajka i mieszaj minutę, aż się zetną.",
         "Dodaj ryż, posól i smaż 4 minuty na dużym ogniu, cały czas przewracając."
       ),
       listOf(
@@ -976,7 +977,7 @@ internal object EverydayHomeRecipes {
       "rec_eh_butter_fried_potatoes",
       "Złociste ziemniaki smażone na maśle",
       "Золотиста картопля по-селянськи на маслі",
-      RecipeCategory.LUNCH_DINNER, 22, 3, "rec_eh_butter_fried_potatoes.webp",
+      RecipeCategory.LUNCH_DINNER, 32, 3, "rec_eh_butter_fried_potatoes.webp",
       listOf(
         ri("potatoes", 700.0, UnitCode.GRAM),
         ri("butter", 35.0, UnitCode.GRAM),
@@ -985,13 +986,13 @@ internal object EverydayHomeRecipes {
       ),
       listOf(
         "Obierz i umyj ziemniaki, pokrój je w półplasterki 5 mm, opłucz z nadmiaru skrobi i dobrze osusz.",
-        "Rozpuść masło na dużej patelni i rozłóż ziemniaki w jednej warstwie; smaż 6 minut, nie mieszając.",
+        "Rozpuść masło na dużej patelni i rozłóż ziemniaki (jeśli się nie mieszczą w cienkiej warstwie, użyj dwóch patelni); smaż 6 minut, nie mieszając.",
         "Przewróć, przykryj i smaż 10 minut na średnim ogniu, mieszając raz w połowie.",
         "Zdejmij pokrywkę, posól i pieprz i smaż 5 minut na dużym ogniu, aż brzegi staną się chrupiące."
       ),
       listOf(
         "Почистіть і помийте картоплю, наріжте її півкружальцями по 5 мм, промийте від зайвого крохмалю і добре обсушіть.",
-        "Розтопіть масло на великій пательні і розкладіть картоплю одним шаром; смажте 6 хвилин, не перемішуючи.",
+        "Розтопіть масло на великій пательні і розкладіть картоплю (якщо вона не вміщується тонким шаром, візьміть дві пательні); смажте 6 хвилин, не перемішуючи.",
         "Переверніть, накрийте і смажте 10 хвилин на середньому вогні, перемішавши раз посередині.",
         "Зніміть кришку, посоліть і поперчіть, смажте 5 хвилин на сильному вогні до хрустких країв."
       )
@@ -1000,7 +1001,7 @@ internal object EverydayHomeRecipes {
       "rec_eh_potatoes_fried_egg",
       "Smażone ziemniaki z jajkiem sadzonym",
       "Смажена картопля з яйцем на пательні",
-      RecipeCategory.LUNCH_DINNER, 22, 2, "rec_eh_potatoes_fried_egg.webp",
+      RecipeCategory.LUNCH_DINNER, 32, 2, "rec_eh_potatoes_fried_egg.webp",
       listOf(
         ri("potatoes", 600.0, UnitCode.GRAM),
         ri("eggs", 3.0, UnitCode.PCS),
@@ -1017,8 +1018,8 @@ internal object EverydayHomeRecipes {
       listOf(
         "Почистіть і помийте картоплю, наріжте її кубиком 1,5 см.",
         "Смажте картоплю на маслі під кришкою 14 хвилин на середньому вогні.",
-        "Зніміть кришку, посоліть і смажте 4 хвилини на сильному вогні до рум'яних кубиків.",
-        "Зробіть у картоплі три заглибини і влийте в кожну по яйцю.",
+        "Зніміть кришку, посоліть і смажте 4 хвилини на сильному вогні доки кубики не зарум'яняться.",
+        "Зробіть у картоплі три заглибини і вбийте в кожну по яйцю.",
         "Накрийте і тримайте 3 хвилини на малому вогні — білок схопиться, а жовток залишиться рідким."
       )
     ),
@@ -1026,7 +1027,7 @@ internal object EverydayHomeRecipes {
       "rec_eh_classic_mash",
       "Domowe purée ziemniaczane na mleku i maśle",
       "Домашнє картопляне пюре на молоці з маслом",
-      RecipeCategory.LUNCH_DINNER, 25, 4, "rec_eh_classic_mash.webp",
+      RecipeCategory.LUNCH_DINNER, 35, 4, "rec_eh_classic_mash.webp",
       listOf(
         ri("potatoes", 800.0, UnitCode.GRAM),
         ri("milk", 150.0, UnitCode.MILLILITER),
@@ -1050,7 +1051,7 @@ internal object EverydayHomeRecipes {
       "rec_eh_potato_pancakes",
       "Chrupiące placki ziemniaczane (deruny)",
       "Хрусткі картопляні деруни",
-      RecipeCategory.LUNCH_DINNER, 25, 3, "rec_eh_potato_pancakes.webp",
+      RecipeCategory.LUNCH_DINNER, 40, 3, "rec_eh_potato_pancakes.webp",
       listOf(
         ri("potatoes", 700.0, UnitCode.GRAM),
         ri("eggs", 1.0, UnitCode.PCS),
@@ -1150,7 +1151,7 @@ internal object EverydayHomeRecipes {
       "rec_eh_thin_pancakes",
       "Cienkie naleśniki domowe na mleku",
       "Тонкі домашні млинці на молоці",
-      RecipeCategory.BREAKFAST, 20, 4, "rec_nalesniki.webp",
+      RecipeCategory.BREAKFAST, 32, 4, "rec_nalesniki.webp",
       listOf(
         ri("milk", 400.0, UnitCode.MILLILITER),
         ri("eggs", 2.0, UnitCode.PCS),
@@ -1181,19 +1182,20 @@ internal object EverydayHomeRecipes {
         ri("banana", 2.0, UnitCode.PCS),
         ri("eggs", 2.0, UnitCode.PCS),
         ri("flour", 120.0, UnitCode.GRAM),
+        ri("baking_powder", 4.0, UnitCode.GRAM),
         ri("milk", 100.0, UnitCode.MILLILITER),
         ri("butter", 15.0, UnitCode.GRAM),
         ri("salt", 2.0, UnitCode.GRAM)
       ),
       listOf(
         "Rozgnieć widelcem bardzo dojrzałe banany — one zastępują w tym ciaście cukier.",
-        "Wmieszaj jajka, mleko, mąkę i sól; mieszaj krótko, grudki są tu w porządku.",
+        "Wmieszaj jajka, mleko, mąkę z proszkiem do pieczenia i sól; mieszaj krótko, grudki są tu w porządku.",
         "Nakładaj łyżką małe placuszki na rozgrzane masło i smaż 2–3 minuty na średnim ogniu.",
         "Przewróć, gdy na wierzchu pojawią się pęcherzyki, i dosmaż jeszcze 2 minuty."
       ),
       listOf(
         "Розімніть виделкою дуже стиглі банани — саме вони замінюють у цьому тісті цукор.",
-        "Вмішайте яйця, молоко, борошно і сіль; мішайте недовго, грудочки тут не завадять.",
+        "Вмішайте яйця, молоко, борошно з розпушувачем і сіль; мішайте недовго, грудочки тут не завадять.",
         "Викладайте ложкою маленькі оладки на розігріте масло і смажте 2–3 хвилини на середньому вогні.",
         "Перевертайте, коли на поверхні з'являться бульбашки, і досмажте ще 2 хвилини."
       )
@@ -1202,7 +1204,7 @@ internal object EverydayHomeRecipes {
       "rec_eh_cocoa_pancakes",
       "Naleśniki kakaowe (czekoladowe)",
       "Шоколадні млинці з какао на молоці",
-      RecipeCategory.BREAKFAST, 20, 4, "rec_hc_choco_banana_pancakes.webp",
+      RecipeCategory.BREAKFAST, 32, 4, "rec_hc_choco_banana_pancakes.webp",
       listOf(
         ri("milk", 350.0, UnitCode.MILLILITER),
         ri("eggs", 2.0, UnitCode.PCS),
@@ -1228,7 +1230,7 @@ internal object EverydayHomeRecipes {
       "rec_eh_sweet_milk_rice",
       "Słodki ryż na mleku z masłem",
       "Солодка рисова каша на молоці з маслом",
-      RecipeCategory.BREAKFAST, 22, 3, "rec_rice_apples.webp",
+      RecipeCategory.BREAKFAST, 32, 3, "rec_rice_apples.webp",
       listOf(
         ri("rice", 150.0, UnitCode.GRAM),
         ri("milk", 500.0, UnitCode.MILLILITER),
@@ -1240,11 +1242,11 @@ internal object EverydayHomeRecipes {
         "Zalej opłukany ryż 200 ml wody i gotuj 7 minut na małym ogniu, aż woda wsiąknie.",
         "Wlej mleko, dodaj cukier i szczyptę soli, zagotuj i zmniejsz ogień do najmniejszego.",
         "Gotuj 12 minut, mieszając co 2–3 minuty, żeby mleko nie przypaliło się na dnie.",
-        "Zdejmij z ognia, wmieszaj masło i odstaw na 5 minut pod przykryciem, aż kasza zgęstnieje."
+        "Zdejmij z ognia, wmieszaj masło i odstaw na 5 minut pod przykryciem, aż ryż zgęstnieje."
       ),
       listOf(
         "Залийте промитий рис 200 мл води і варіть 7 хвилин на малому вогні, доки вода не вбереться.",
-        "Влийте молоко, додайте цукор і дрібку солі, закипіть і зменшіть вогонь до найменшого.",
+        "Влийте молоко, додайте цукор і дрібку солі, доведіть до кипіння і зменшіть вогонь до найменшого.",
         "Варіть 12 хвилин, помішуючи кожні 2–3 хвилини, щоб молоко не пригоріло на дні.",
         "Знявши з вогню, вмішайте масло і дайте настоятися 5 хвилин під кришкою до загустіння."
       )
@@ -1268,7 +1270,7 @@ internal object EverydayHomeRecipes {
       ),
       listOf(
         "Відваріть макарони в підсоленій воді al dente, залишивши півсклянки відвару.",
-        "На пательні закипятіть пасату і варіть 6 хвилин на середньому вогні до загустіння.",
+        "На пательні закип'ятіть пасату і варіть 6 хвилин на середньому вогні до загустіння.",
         "Знявши з вогню, вмішайте холодне масло кусочками — саме воно зробить соус бархатистим.",
         "Додайте макарони і ложку відвару, посоліть і перемішайте протягом хвилини."
       )
@@ -1299,7 +1301,7 @@ internal object EverydayHomeRecipes {
     ),
     r(
       "rec_eh_twarog_syrnyky",
-      "Domowe serniki z patelni",
+      "Syrniki – placuszki twarogowe z patelni",
       "Сирники з кисломолочного сиру",
       RecipeCategory.BREAKFAST, 18, 3, "rec_syrnyky.webp",
       listOf(
@@ -1398,7 +1400,7 @@ internal object EverydayHomeRecipes {
       "rec_eh_tomato_egg_salad",
       "Szybka sałatka z pomidorów, jajka i mixu sałat",
       "Швидкий салат із помідорів, яйця та салатного міксу",
-      RecipeCategory.SNACK, 10, 2, "rec_fresh_salad.webp",
+      RecipeCategory.SNACK, 18, 2, "rec_fresh_salad.webp",
       listOf(
         ri("tomatoes", 2.0, UnitCode.PCS),
         ri("eggs", 2.0, UnitCode.PCS),
@@ -1414,7 +1416,7 @@ internal object EverydayHomeRecipes {
       ),
       listOf(
         "Залийте яйця окропом і варіть 9 хвилин, потім остудіть під холодною водою і почистіть.",
-        "Наріжте помідори скибками, а яйця — четвертинками.",
+        "Наріжте помідори часточками, а яйця — четвертинками.",
         "Перемішайте салатний мікс із помідорами в мисці і посоліть.",
         "Розведіть майонез ложкою води, полийте салат і викладіть згори яйця."
       )
@@ -1436,7 +1438,7 @@ internal object EverydayHomeRecipes {
         "Rozlej od razu do szklanek — po kilku minutach piana opada."
       ),
       listOf(
-        "Почистіть банани, поламайте на куски і покладіть у блендер — найкращі ті, що з коричневими крапками.",
+        "Почистіть банани, поламайте на шматки і покладіть у блендер — найкращі ті, що з коричневими крапками.",
         "Влийте добре охолоджене молоко і додайте цукор.",
         "Збивайте 40 секунд на найвищих обертах, доки коктейль не запіниться.",
         "Розлийте відразу по склянках — за кілька хвилин піна осідає."
@@ -1446,7 +1448,7 @@ internal object EverydayHomeRecipes {
       "rec_eh_fried_fish_potatoes",
       "Smażona ryba w jajku i mące z ziemniakami",
       "Смажена риба в яйці з картоплею",
-      RecipeCategory.LUNCH_DINNER, 25, 3, "rec_hc_fish_mash.jpg",
+      RecipeCategory.LUNCH_DINNER, 35, 3, "rec_hc_fish_mash.jpg",
       listOf(
         ri("salmon_fish", 400.0, UnitCode.GRAM),
         ri("potatoes", 600.0, UnitCode.GRAM),

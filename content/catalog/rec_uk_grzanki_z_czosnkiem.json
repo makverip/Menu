@@ -70,8 +70,7 @@
       ],
       "uses": [
         {
-          "key": "rye_bread",
-          "part": 0.3333
+          "key": "rye_bread"
         }
       ],
       "textPl": "Pokrój {i:rye_bread|chleb} w słupki grubości palca.",
@@ -90,7 +89,7 @@
         },
         {
           "key": "rye_bread",
-          "part": 0.3333
+          "part": 0
         }
       ],
       "timer": {
@@ -122,7 +121,7 @@
         },
         {
           "key": "rye_bread",
-          "part": 0.3333
+          "part": 0
         }
       ],
       "textPl": "Gorące grzanki natrzyj przekrojonym {i:garlic|czosnkiem}, posyp {i:salt|solą} i posiekanym {i:herbs|koperkiem}.",

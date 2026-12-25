@@ -12,6 +12,7 @@ val androidSources = layout.projectDirectory.dir("../../android/app/src/main/kot
 val androidOnly = listOf(
   "**/MainActivity.kt",
   "**/ReceiptShareActivity.kt",
+  "**/data/FamilyCodeKeeper.kt",
   "**/domain/PushPolicy.kt",
   "**/reminders/PantryReminders.kt",
   "**/scanner/PdfPages.kt",

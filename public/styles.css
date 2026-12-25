@@ -108,39 +108,6 @@ textarea {
   font-weight: 600;
 }
 
-.sync-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border);
-  border-radius: 999px;
-  padding: 8px 14px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--ink);
-  cursor: pointer;
-  box-shadow: var(--shadow-sm);
-  transition: transform 0.15s ease, border-color 0.2s ease;
-}
-
-.sync-pill:hover {
-  border-color: var(--primary);
-  transform: translateY(-1px);
-}
-
-.sync-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: #A0A5A1;
-}
-
-.sync-dot.online {
-  background: var(--primary);
-  box-shadow: 0 0 0 3px var(--primary-soft);
-}
-
 /* Desktop Navigation */
 .desktop-nav {
   display: flex;
@@ -1076,15 +1043,6 @@ textarea {
   text-transform: uppercase;
   font-weight: 800;
   letter-spacing: 1px;
-}
-
-.sync-status-box {
-  font-size: 0.86rem;
-  padding: 10px 12px;
-  border-radius: 10px;
-  background: var(--bg);
-  border: 1px solid var(--border);
-  color: var(--ink-muted);
 }
 
 /* Empty States */

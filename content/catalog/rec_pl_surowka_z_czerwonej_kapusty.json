@@ -133,7 +133,7 @@
         }
       ],
       "textPl": "Zetrzyj {i:apples|jabłko} na tarce o grubych oczkach, dodaj do kapusty z sokiem z {i:lemon|cytryny}, {i:sugar|cukrem} i {i:oil|olejem}, a potem wymieszaj.",
-      "textUk": "Натріть {i:apples|яблуко} на крупній тертці, додайте до капусти разом із соком {i:lemon|лимона}, {i:sugar|цукром} та {i:oil|олією}, а потім перемішайте."
+      "textUk": "Натріть {i:apples|яблуко} на грубій тертці, додайте до капусти разом із соком {i:lemon|лимона}, {i:sugar|цукром} та {i:oil|олією}, а потім перемішайте."
     },
     {
       "id": "s4",

@@ -90,11 +90,11 @@ object StepRenderer {
           if (ing == null) {
             RenderedSegment.Text(seg.form.ifBlank { seg.key })
           } else {
-            val amount = CookingScaler.scale(ing, k, partByKey[seg.key] ?: 1.0)
+            val part = partByKey[seg.key] ?: 1.0
             RenderedSegment.IngredientChip(
               key = seg.key,
               label = seg.form.ifBlank { ing.displayName(lang).lowercase() },
-              amountText = CookingScaler.format(amount, lang),
+              amountText = amountText(CookingScaler.scale(ing, k, part), part, lang),
               ingredient = ing
             )
           }
@@ -109,8 +109,9 @@ object StepRenderer {
     val keys = (step.uses.map { it.key } + StepTokens.ingredientKeys(step.text(lang))).distinct()
     val cards = keys.mapNotNull { key ->
       val ing = recipe.ingredientByKey(key) ?: return@mapNotNull null
-      val amount = CookingScaler.scale(ing, k, partByKey[key] ?: 1.0)
-      StepIngredient(key, ing, amount, CookingScaler.format(amount, lang))
+      val part = partByKey[key] ?: 1.0
+      val amount = CookingScaler.scale(ing, k, part)
+      StepIngredient(key, ing, amount, amountText(amount, part, lang))
     }
     return StepView(
       index = index,
@@ -129,6 +130,10 @@ object StepRenderer {
       fromText = false
     )
   }
+
+  /** A mention (`part: 0`) names a product another step measures, so it carries no amount. */
+  private fun amountText(amount: ScaledAmount, part: Double, lang: AppLanguage): String =
+    if (part == 0.0) "" else CookingScaler.format(amount, lang)
 
   fun renderText(recipe: Recipe, text: String, index: Int, k: Double, lang: AppLanguage): StepView {
     val analysis = StepTextAnalyzer.analyze(text, recipe, lang)
@@ -165,7 +170,12 @@ object StepRenderer {
 data class OvenHint(val stepIndex: Int, val oven: OvenSetting, val minutesUntil: Int)
 
 /** "Switch the oven on now": shown on step [stepIndex], with the settings of the first oven step. */
-data class OvenReminder(val stepIndex: Int, val oven: OvenSetting)
+data class OvenReminder(
+  val stepIndex: Int,
+  val oven: OvenSetting,
+  /** How long into the step: dough that rises for two hours needs the oven near their end. 0 = at once. */
+  val minutesLater: Int = 0
+)
 
 /** One kind of kitchen tool and how many a recipe needs at the same time. */
 data class ToolNeed(val id: String, val count: Int)
@@ -178,50 +188,63 @@ object CookingFlow {
   /** How long an oven takes to heat up when neither the vocabulary nor the recipe says otherwise. */
   const val DEFAULT_PREHEAT_MINUTES = 12
 
-  /**
-   * Rough length of one step for planning: its timer, a few minutes when it has none, nothing for
-   * a background step (it runs while the cook does the next ones).
-   */
-  private fun stepSeconds(s: StepView): Int {
-    val t = s.timers.firstOrNull()
-    return when {
-      s.background -> 0
-      t != null -> t.minSec
-      else -> UNTIMED_STEP_MINUTES * 60
-    }
-  }
+  /** Sooner than this it is simply "now": the cook reads the step once. */
+  private const val WORTH_WAITING_MINUTES = 15
+
+  private fun stepSeconds(s: StepView): Int = s.timers.firstOrNull()?.minSec ?: (UNTIMED_STEP_MINUTES * 60)
 
   private fun firstPreheatStep(steps: List<StepView>): Int =
     steps.indexOfFirst { it.oven != null && it.oven.preheat }
 
   /**
-   * The first step that needs a preheated oven, and the minutes of work before it: the timers of
-   * the earlier foreground steps (background ones run meanwhile) plus a few minutes per untimed step.
+   * When each step can begin, in seconds from the first one. A background step (rising, marinating,
+   * simmering) keeps the cook waiting only for the steps that may not start without it: with `after`
+   * those are the named ones, without it the author said nothing and the oven waits for all of them,
+   * while the hands do the steps in between.
    */
+  private fun startSeconds(steps: List<StepView>): List<Int> {
+    val starts = ArrayList<Int>(steps.size)
+    val endOf = HashMap<String, Int>()
+    var handsFree = 0
+    var allDone = 0
+    for (s in steps) {
+      val waitsFor = when {
+        s.after.isNotEmpty() -> s.after.maxOf { endOf[it] ?: 0 }
+        s.oven != null || s.background -> allDone
+        else -> 0
+      }
+      val start = maxOf(handsFree, waitsFor)
+      val end = start + stepSeconds(s)
+      starts += start
+      endOf[s.id] = end
+      allDone = maxOf(allDone, end)
+      handsFree = if (s.background) start else end
+    }
+    return starts
+  }
+
+  /** The first step that needs a preheated oven, and the minutes until it can begin. */
   fun ovenHint(steps: List<StepView>): OvenHint? {
     val first = firstPreheatStep(steps)
     if (first < 0) return null
-    val seconds = steps.subList(0, first).sumOf { stepSeconds(it) }
-    return OvenHint(first, steps[first].oven!!, (seconds + 59) / 60)
+    return OvenHint(first, steps[first].oven!!, (startSeconds(steps)[first] + 59) / 60)
   }
 
   /**
-   * The step during which the oven should be switched on: going back from the first oven step, the
-   * first step from which the work until the oven reaches [preheatMinutes]. When all the work
-   * before it is shorter, the very first step. Null without an oven step, or when the oven step is
-   * the first one (the "Przygotuj" page already says to heat it right away).
+   * The step during which the oven should be switched on: the last one that begins [preheatMinutes]
+   * or more before the oven is needed, and how long into it. When all the work before the oven is
+   * shorter, the very first step. Null without an oven step, or when the oven step is the first one
+   * (the "Przygotuj" page already says to heat it right away).
    */
   fun ovenReminder(steps: List<StepView>, preheatMinutes: Int = DEFAULT_PREHEAT_MINUTES): OvenReminder? {
     val first = firstPreheatStep(steps)
     if (first <= 0) return null
     val oven = steps[first].oven!!
-    val needed = preheatMinutes.coerceAtLeast(1) * 60
-    var seconds = 0
-    for (j in first - 1 downTo 0) {
-      seconds += stepSeconds(steps[j])
-      if (seconds >= needed) return OvenReminder(j, oven)
-    }
-    return OvenReminder(0, oven)
+    val starts = startSeconds(steps)
+    val switchOn = starts[first] - preheatMinutes.coerceAtLeast(1) * 60
+    val step = (first - 1 downTo 0).firstOrNull { starts[it] <= switchOn } ?: return OvenReminder(0, oven)
+    val later = (switchOn - starts[step]) / 60
+    return OvenReminder(step, oven, if (later >= WORTH_WAITING_MINUTES) later else 0)
   }
 
   /**

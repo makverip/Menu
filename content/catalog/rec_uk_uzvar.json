@@ -190,8 +190,8 @@
           "key": "honey"
         }
       ],
-      "textPl": "Gdy uzwar będzie letni, osłodź go {i:honey|miodem} do smaku.",
-      "textUk": "Коли узвар стане теплим, підсолодіть його {i:honey|медом} за смаком."
+      "textPl": "Gdy uzwar będzie letni, osłodź go {i:honey|miodem}.",
+      "textUk": "Коли узвар стане теплим, підсолодіть його {i:honey|медом}."
     },
     {
       "id": "s8",

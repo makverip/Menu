@@ -12,14 +12,18 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
+import pl.spizarnia.app.data.offersReadDay
 import pl.spizarnia.app.data.GroceryClassifier
 import pl.spizarnia.app.data.ProductVisuals
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.AppLanguage
+import pl.spizarnia.app.model.OfferPictures
+import pl.spizarnia.app.model.StoreFeedStatus
 import pl.spizarnia.app.model.StorePromo
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
@@ -98,7 +102,7 @@ fun PromosScreen(
     }
 
     item(key = "promos_store_tabs") {
-      StorePickerRow(stores = state.stores, selectedId = state.selectedStoreId, onSelect = vm::selectStore)
+      StorePickerRow(stores = state.promoShops, selectedId = state.selectedStoreId, onSelect = vm::selectStore)
     }
 
     item(key = "promos_search") {
@@ -111,7 +115,9 @@ fun PromosScreen(
       )
     }
 
-    if (visiblePromos.isEmpty() && search.isNotBlank()) {
+    if (state.selectedStorePromos.isEmpty()) {
+      item(key = "promos_none") { NoOffers(state, vm) }
+    } else if (visiblePromos.isEmpty() && search.isNotBlank()) {
       item(key = "promos_empty") {
         EmptyStateCard(
           title = str.noPromosFound,
@@ -129,7 +135,6 @@ fun PromosScreen(
             lang = lang,
             onOpen = { vm.setPromoForDishes(entry) },
             onToggle = { vm.togglePromoInShopping(entry.promo) },
-            onShown = { vm.wantDealTerms(entry.promo.id) },
             modifier = Modifier.weight(1f)
           )
         }
@@ -139,7 +144,10 @@ fun PromosScreen(
 
     item(key = "promos_source_caption") {
       Text(
-        text = str.liveBlixSourceLabel,
+        text = listOf(
+          str.chainsSourceLabel,
+          offersReadDay(state.promoStores[state.selectedStoreId]?.readAt.orEmpty()).let { if (it.isEmpty()) "" else str.offersReadOn(it) }
+        ).filter { it.isNotEmpty() }.joinToString(" · "),
         style = MaterialTheme.typography.labelMedium,
         color = TextTertiary
       )
@@ -147,10 +155,42 @@ fun PromosScreen(
   }
 
   state.promoForDishesSheet?.let { opened ->
-    // The card as it is now: its small print may have been read since it was opened.
+    // The card as it is now: the offers may have been refreshed since it was opened.
     val entry = state.sortedStorePromos.firstOrNull { it.promo.id == opened.promo.id } ?: opened
     PromoSheet(entry = entry, state = state, vm = vm, onDismiss = { vm.setPromoForDishes(null) })
   }
+}
+
+/** Why the chosen shop shows nothing: what the server said about its chain, else that nothing is stored. */
+@Composable
+private fun NoOffers(state: KitchenUiState, vm: KitchenViewModel) {
+  val str = stringsFor(state.language)
+  val store = state.selectedStore
+  val feed = state.promoStores[store.id]
+  val uriHandler = LocalUriHandler.current
+  when (feed?.status) {
+    StoreFeedStatus.OFF -> EmptyStateCard(title = str.pickAnotherStore)
+    StoreFeedStatus.EMPTY -> EmptyStateCard(title = str.storeHasNoLeaflet(store.name))
+    StoreFeedStatus.UNAVAILABLE -> EmptyStateCard(
+      title = str.storeOffersUnavailable(store.name),
+      actionText = str.openStorePageBtn.takeIf { feed.leafletUrl.isNotBlank() },
+      onAction = { runCatching { uriHandler.openUri(feed.leafletUrl) } }
+    )
+    StoreFeedStatus.OK, null -> if (!state.isSyncingPromos) {
+      EmptyStateCard(
+        title = str.noCurrentPromos,
+        actionText = str.refreshLivePromosBtn,
+        onAction = vm::refreshLivePromosExplicit
+      )
+    }
+  }
+}
+
+/** The shop aisle and picture of a promo, for when the server has no picture of its package. */
+@Composable
+private fun rememberPromoVisuals(promo: StorePromo): Pair<AisleCategory, String> = remember(promo.id) {
+  val aisle = SeedCatalog.ingredient(promo.ingredientId)?.aisle ?: AisleCategory.PANTRY_SPICES
+  aisle to ProductVisuals.resolveKey(promo.ingredientId.ifBlank { null }, promo.productTitlePl, promo.productTitleUk, aisle)
 }
 
 @Composable
@@ -159,19 +199,12 @@ private fun PromoTile(
   lang: AppLanguage,
   onOpen: () -> Unit,
   onToggle: () -> Unit,
-  onShown: () -> Unit,
   modifier: Modifier = Modifier
 ) {
   val promo = entry.promo
   val isBox = entry.variants.size > 1
   val str = stringsFor(lang)
-  LaunchedEffect(promo.id) { onShown() }
-  val aisle = remember(promo.ingredientId) {
-    SeedCatalog.ingredient(promo.ingredientId)?.aisle ?: AisleCategory.PANTRY_SPICES
-  }
-  val visualKey = remember(promo.id) {
-    ProductVisuals.resolveKey(promo.ingredientId.ifBlank { null }, promo.productTitlePl, promo.productTitleUk, aisle)
-  }
+  val (aisle, visualKey) = rememberPromoVisuals(promo)
   val title = promo.productTitle(lang)
   val price = remember(entry, lang) { promoPriceText(promo, lang, entry.fromPrice) }
 
@@ -208,7 +241,7 @@ private fun PromoTile(
   }
 }
 
-/** One promotion: the leaflet picture, what the price takes, what is in it, then what to cook from it. */
+/** One promotion: the product's picture, what the price takes, what is in it, then what to cook from it. */
 @Composable
 private fun PromoSheet(
   entry: PromoWithUsage,
@@ -227,8 +260,7 @@ private fun PromoSheet(
     else state.evaluations.filter { ev -> ev.recipe.ingredients.any { it.ingredientId in ingredientIds } }
   }
   val pickedPromoIds = state.shoppingList.filter { !it.isChecked && it.isStoreLocked }.mapNotNullTo(HashSet()) { it.attachedPromoId }
-  var isLeafletOpen by remember { mutableStateOf(false) }
-  if (isLeafletOpen) LeafletPageDialog(promo, lang, onDismiss = { isLeafletOpen = false })
+  val (aisle, visualKey) = rememberPromoVisuals(promo)
 
   AppSheet(
     onDismiss = onDismiss,
@@ -260,29 +292,29 @@ private fun PromoSheet(
     })
   ) {
     LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-      // The whole leaflet cut-out, big enough to read the mechanic and the small print.
-      if (promo.imageUrl.isNotBlank()) {
-        item(key = "promo_photo") {
-          Box(
-            modifier = Modifier
-              .fillMaxWidth()
-              .height(200.dp)
-              .clip(AppShapes.Control)
-              .background(PureWhite)
-          ) {
-            AsyncNetworkImage(
-              url = promo.imageUrl,
-              contentDescription = promo.productTitle(lang),
-              contentScale = ContentScale.Fit,
-              backgroundColor = PureWhite,
-              modifier = Modifier.fillMaxSize().padding(8.dp)
-            )
-          }
+      item(key = "promo_photo") {
+        // A piece of a leaflet brings its own ground, a package stands on a white one.
+        val isLeafletPhoto = OfferPictures.isLeafletPhoto(promo.imageUrl)
+        Box(
+          modifier = Modifier
+            .fillMaxWidth()
+            .height(if (isLeafletPhoto) 280.dp else 200.dp)
+            .clip(AppShapes.Control)
+            .background(if (isLeafletPhoto) Color.Transparent else PureWhite)
+        ) {
+          ProductThumb(
+            imageUrl = promo.imageUrl,
+            visualKey = visualKey,
+            aisle = aisle,
+            size = 112.dp,
+            fillContainer = true,
+            modifier = Modifier.fillMaxSize().padding(if (isLeafletPhoto) 0.dp else 8.dp)
+          )
         }
       }
       item(key = "promo_terms") { PromoOfferSummary(promo, lang, entry.fromPrice) }
-      if (promo.leafletPageUrl.isNotBlank()) {
-        item(key = "promo_leaflet") { ShowInLeafletButton(lang, onClick = { isLeafletOpen = true }) }
+      if (promo.leafletUrl.isNotBlank()) {
+        item(key = "promo_leaflet") { ShowInLeafletButton(promo, lang) }
       }
       if (isBox) {
         item(key = "promo_contents_header") {
@@ -330,8 +362,10 @@ private fun PromoVariantRow(
     Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
       Text(text = title, style = MaterialTheme.typography.bodyLarge, color = TextPrimary)
       val price = variant.promoPrice.takeIf { variant.hasPrice }?.let { KitchenEngine.formatPln(it) }
+      val kind = variant.badgeText(lang).takeIf { !variant.isPromotion }
+      val lowest = variant.lowestPrice30.takeIf { it > 0.0 }?.let { str.lowestPrice30Line(KitchenEngine.formatPln(it)) }
       Text(
-        text = (listOfNotNull(price) + promoTerms(variant, str)).joinToString(" · "),
+        text = (listOfNotNull(price, kind) + promoTerms(variant, str) + listOfNotNull(lowest)).joinToString(" · "),
         style = MaterialTheme.typography.bodyMedium,
         color = TextSecondary
       )

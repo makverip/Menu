@@ -2,7 +2,7 @@
   "schema": 2,
   "id": "rec_pl_kanapka_z_warzywami",
   "titlePl": "Kanapka z pomidorem i szczypiorkiem",
-  "titleUk": "Бутерброд з помідором",
+  "titleUk": "Бутерброд з помідором і зеленою цибулею",
   "categoryId": "breakfast",
   "courseId": "sandwich",
   "mealTimes": [
@@ -77,12 +77,10 @@
       ],
       "uses": [
         {
-          "key": "tomatoes",
-          "part": 0.5
+          "key": "tomatoes"
         },
         {
-          "key": "herbs",
-          "part": 0.5
+          "key": "herbs"
         }
       ],
       "textPl": "Pokrój {i:tomatoes|pomidory} w cienkie plastry, a {i:herbs|szczypiorek} posiekaj.",
@@ -103,11 +101,11 @@
         },
         {
           "key": "tomatoes",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "herbs",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "salt"

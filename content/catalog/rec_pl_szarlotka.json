@@ -187,7 +187,7 @@
         }
       ],
       "textPl": "Obierz {i:apples|jabłka}, usuń gniazda nasienne i zetrzyj na tarce o grubych oczkach.",
-      "textUk": "Очистіть {i:apples|яблука}, видаліть серцевини й натріть на крупній тертці."
+      "textUk": "Очистіть {i:apples|яблука}, видаліть серцевини й натріть на грубій тертці."
     },
     {
       "id": "s5",
@@ -245,7 +245,7 @@
       ],
       "uses": [],
       "textPl": "Wyłóż na ciasto przestudzone jabłka. Mniejszą część ciasta wyjmij z zamrażarki i zetrzyj na grubych oczkach równomiernie na wierzch.",
-      "textUk": "Викладіть на тісто охолоджені яблука. Меншу частину тіста дістаньте з морозильної камери й натріть на крупній тертці рівномірно зверху."
+      "textUk": "Викладіть на тісто охолоджені яблука. Меншу частину тіста дістаньте з морозильної камери й натріть на грубій тертці рівномірно зверху."
     },
     {
       "id": "s8",

@@ -173,7 +173,7 @@
         "minSec": 3600,
         "maxSec": 5400,
         "labelPl": "Wyrastanie",
-        "labelUk": "Підйом тіста"
+        "labelUk": "Підходження тіста"
       },
       "cuePl": "ciasto podwoiło objętość",
       "cueUk": "тісто збільшилося вдвічі",

@@ -14,7 +14,7 @@
     "quick",
     "kids"
   ],
-  "timeMinutes": 15,
+  "timeMinutes": 25,
   "activeMinutes": 15,
   "difficulty": 1,
   "baseServings": 2,
@@ -97,11 +97,8 @@
       "tools": [
         "cutting_board"
       ],
-      "after": [
-        "s1"
-      ],
-      "textPl": "Pokrój pomidory oraz odsączoną mozzarellę w niewielką kostkę.",
-      "textUk": "Наріжте помідори та кульки моцарели невеликими кубиками."
+      "textPl": "W tym czasie pokrój pomidory oraz odsączoną mozzarellę w niewielką kostkę.",
+      "textUk": "Тим часом наріжте помідори та кульки моцарели невеликими кубиками."
     },
     {
       "id": "s3",
@@ -115,7 +112,7 @@
         }
       ],
       "textPl": "W misce rozprowadź {i:pesto|sos pesto} gorącą wodą z makaronu na gładką emulsję. Nie podgrzewaj pesto na ogniu, żeby nie ściemniało.",
-      "textUk": "У глибокій мисці розведіть {i:pesto|соус песто} гарячою водою від пасти до кремової емульсії. Не кип'ятіть песто, щоб зберегти яскравий колір базиліку.",
+      "textUk": "У глибокій мисці розведіть {i:pesto|соус песто} гарячою водою від пасти до кремової емульсії. Не підігрівайте песто на вогні, щоб зберегти яскравий колір базиліку.",
       "cuePl": "sos jest kremowy i gładki",
       "cueUk": "соус кремовий і гладкий"
     },

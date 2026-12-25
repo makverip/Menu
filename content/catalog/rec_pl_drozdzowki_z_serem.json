@@ -173,8 +173,8 @@
           "part": 0.25
         }
       ],
-      "textPl": "Rozpuść w misce {i:fresh_yeast|drożdże} w letnim {i:milk|mleku} z odrobiną {i:sugar|cukru}.",
-      "textUk": "Розведіть у мисці {i:fresh_yeast|дріжджі} у теплому {i:milk|молоці} з дрібкою {i:sugar|цукру}."
+      "textPl": "Rozpuść w misce {i:fresh_yeast|drożdże} w letnim {i:milk|mleku} z częścią {i:sugar|cukru}.",
+      "textUk": "Розведіть у мисці {i:fresh_yeast|дріжджі} у теплому {i:milk|молоці} з частиною {i:sugar|цукру}."
     },
     {
       "id": "s2",
@@ -223,7 +223,7 @@
         "minSec": 3600,
         "maxSec": 5400,
         "labelPl": "Wyrastanie ciasta",
-        "labelUk": "Підйом тіста"
+        "labelUk": "Підходження тіста"
       },
       "textPl": "Przykryj miskę ściereczką i odstaw ciasto do wyrośnięcia w ciepłym miejscu.",
       "textUk": "Накрийте миску рушником і залиште тісто підійматися в теплому місці.",
@@ -296,8 +296,8 @@
         "labelPl": "Drugie wyrastanie",
         "labelUk": "Другий підйом"
       },
-      "textPl": "Przykryj drożdżówki ściereczką i odstaw, aż lekko urosną.",
-      "textUk": "Накрийте ватрушки рушником і залиште, доки трохи підійдуть.",
+      "textPl": "Przykryj drożdżówki ściereczką i odstaw, aż lekko urosną. W tym czasie rozgrzej piekarnik do 180°C.",
+      "textUk": "Накрийте ватрушки рушником і залиште, доки трохи підійдуть. Тим часом розігрійте духовку до 180°C.",
       "cuePl": "kulki są wyraźnie większe i puszyste",
       "cueUk": "кульки помітно збільшилися й стали пухкими"
     },

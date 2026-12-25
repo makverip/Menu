@@ -118,7 +118,7 @@
         }
       ],
       "textPl": "Pokrój {i:bacon_ham|szynkę} oraz oczyszczoną {i:bell_pepper|paprykę} w drobną kostkę, zetrzyj {i:hard_cheese|ser} na grubych oczkach tarki i posiekaj {i:herbs|szczypiorek}.",
-      "textUk": "Наріжте {i:bacon_ham|шинку} та очищений {i:bell_pepper|солодкий перець} дрібними кубиками, натріть {i:hard_cheese|сир} на крупній тертці й посічіть {i:herbs|зелену цибулю}."
+      "textUk": "Наріжте {i:bacon_ham|шинку} та очищений {i:bell_pepper|солодкий перець} дрібними кубиками, натріть {i:hard_cheese|сир} на грубій тертці й посічіть {i:herbs|зелену цибулю}."
     },
     {
       "id": "s2",
@@ -196,8 +196,8 @@
         "s4"
       ],
       "uses": [],
-      "textPl": "Odczekaj chwilę, wyjmij muffinki z foremek i podawaj na ciepło albo po ostudzeniu zapakuj do śniadaniówki.",
-      "textUk": "Зачекайте трохи, вийміть мафіни з формочок і подавайте теплими або після охолодження покладіть із собою в ланчбокс."
+      "textPl": "Odczekaj chwilę, wyjmij muffinki z foremek i podawaj na ciepło albo po ostudzeniu zapakuj do śniadaniówki. Ostudzone przechowuj w lodówce do 2–3 dni.",
+      "textUk": "Зачекайте трохи, вийміть мафіни з формочок і подавайте теплими або після охолодження покладіть із собою в ланчбокс. Охолоджені зберігайте в холодильнику до 2–3 днів."
     }
   ]
 }

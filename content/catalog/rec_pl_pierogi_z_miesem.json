@@ -107,7 +107,7 @@
       "quantity": 1,
       "unitCode": "g",
       "section": "filling",
-      "notePl": "około 1 łyżeczka",
+      "notePl": "około 1 łyżeczki",
       "noteUk": "близько 1 чайної ложки"
     },
     {
@@ -148,8 +148,8 @@
         "labelPl": "Wyrabianie",
         "labelUk": "Замішування"
       },
-      "textPl": "Wsyp {i:flour|mąkę} (trochę zostaw do podsypania) do miski z {i:salt_dough|solą}, dodaj {i:eggs|jajko} i {i:oil_dough|olej}, wlej {q:250 ml} ciepłej wody. Zagnieć gładkie, elastyczne ciasto.",
-      "textUk": "Всипте {i:flour|борошно} (трохи залиште для підсипання) в миску із {i:salt_dough|сіллю}, додайте {i:eggs|яйце} та {i:oil_dough|олію}, влийте {q:250 ml} теплої води. Замісіть гладке еластичне тісто."
+      "textPl": "Wsyp większość {i:flour|mąki} do miski z {i:salt_dough|solą}, dodaj {i:eggs|jajko} i {i:oil_dough|olej}, wlej {q:200 ml} ciepłej wody. Zagnieć gładkie, elastyczne ciasto.",
+      "textUk": "Всипте більшу частину {i:flour|борошна} в миску із {i:salt_dough|сіллю}, додайте {i:eggs|яйце} та {i:oil_dough|олію}, влийте {q:200 ml} теплої води. Замісіть гладке еластичне тісто."
     },
     {
       "id": "s2",
@@ -260,8 +260,8 @@
           "part": 0.1
         }
       ],
-      "textPl": "Rozwałkuj ciasto partiami na cienki placek (około 2 mm) na oprószonej {i:flour|mąką} stolnicy i wytnij szklanką kółka.",
-      "textUk": "Розкачайте тісто частинами в тонкий пласт (близько 2 мм) на присипаному {i:flour|борошном} столі й виріжте склянкою кружальця."
+      "textPl": "Rozwałkuj ciasto partiami na cienki placek (około 2 mm) na stolnicy oprószonej resztą {i:flour|mąki} i wytnij szklanką kółka.",
+      "textUk": "Розкачайте тісто частинами в тонкий пласт (близько 2 мм) на столі, присипаному рештою {i:flour|борошна}, й виріжте склянкою кружальця."
     },
     {
       "id": "s8",

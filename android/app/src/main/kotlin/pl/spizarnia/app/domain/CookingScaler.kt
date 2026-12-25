@@ -23,7 +23,7 @@ data class ScaledAmount(
 /**
  * Servings scaling for the cooking mode (plan §B6): factor `k = servings / baseServings`, the
  * ingredient's `scaling` rule (linear / fixed / to_taste) and kitchen rounding — pieces to ½,
- * eggs to whole ones, grams and millilitres to 5 or 10, spoons to ¼. Times never scale.
+ * eggs to whole ones, grams and millilitres to 5 or 10, spoons to ¼, a small share of a pack to 0.01. Times never scale.
  */
 object CookingScaler {
 
@@ -31,6 +31,10 @@ object CookingScaler {
     max(1, servings).toDouble() / max(1, baseServings).toDouble()
 
   fun factor(recipe: Recipe, servings: Int): Double = factor(servings, recipe.baseServings)
+
+  /** How many times more of [ingredient] the servings call for: a "fixed" one (a bay leaf) stays as it is. */
+  fun factorFor(ingredient: RecipeIngredient, k: Double): Double =
+    if (ingredient.scaling == RecipeIngredient.SCALING_FIXED) 1.0 else k
 
   /**
    * The key the cooking mode uses for the ingredient at [index]: its v2 key or ingredientId, else a
@@ -45,8 +49,7 @@ object CookingScaler {
     if (ingredient.scaling == RecipeIngredient.SCALING_TO_TASTE) {
       return ScaledAmount(ingredient.quantity * part, unit, toTaste = true)
     }
-    val factor = if (ingredient.scaling == RecipeIngredient.SCALING_FIXED) 1.0 else k
-    val raw = ingredient.quantity * part * factor
+    val raw = ingredient.quantity * part * factorFor(ingredient, k)
     return round(raw, unit, isEgg(ingredient))
   }
 
@@ -65,7 +68,8 @@ object CookingScaler {
       }
       UnitCode.KILOGRAM, UnitCode.LITER -> max(0.05, roundTo(raw, 0.05))
       UnitCode.TBSP, UnitCode.TSP -> max(0.25, roundTo(raw, 0.25))
-      UnitCode.PACK -> max(0.5, roundTo(raw, 0.5))
+      // a recipe may take a few tea bags out of a packet: half a pack would be ten times too much
+      UnitCode.PACK -> if (raw < 0.25) max(0.01, roundTo(raw, 0.01)) else max(0.5, roundTo(raw, 0.5))
     }
     val rough = egg && abs(rounded - raw) / raw > 0.25
     return ScaledAmount(KitchenEngine.roundQty(rounded), unit, roughlyRounded = rough)

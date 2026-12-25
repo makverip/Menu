@@ -83,6 +83,22 @@
       "nameUk": "Олія",
       "quantity": 15,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -97,6 +113,10 @@
       "uses": [
         {
           "key": "rice"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
         }
       ],
       "timer": {
@@ -104,8 +124,8 @@
         "labelPl": "Ryż",
         "labelUk": "Рис"
       },
-      "textPl": "Ugotuj {i:rice|ryż}.",
-      "textUk": "Відваріть {i:rice|рис}."
+      "textPl": "Ugotuj {i:rice|ryż} w wodzie z {i:salt|solą}.",
+      "textUk": "Відваріть {i:rice|рис} у воді з {i:salt|сіллю}."
     },
     {
       "id": "s2",
@@ -144,6 +164,13 @@
         },
         {
           "key": "oil"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
         }
       ],
       "timer": {
@@ -152,8 +179,8 @@
         "labelPl": "Kurczak",
         "labelUk": "Курка"
       },
-      "textPl": "Oprósz {i:chicken_fillet|kurczaka} solą i pieprzem i usmaż na złoto na {i:oil|oleju}.",
-      "textUk": "Приправте {i:chicken_fillet|куряче філе} сіллю й перцем та обсмажте до золотистості на {i:oil|олії}.",
+      "textPl": "Oprósz {i:chicken_fillet|kurczaka} {i:salt|solą} i {i:black_pepper|pieprzem} i usmaż na złoto na {i:oil|oleju}.",
+      "textUk": "Приправте {i:chicken_fillet|куряче філе} {i:salt|сіллю} й {i:black_pepper|перцем} та обсмажте до золотистості на {i:oil|олії}.",
       "cuePl": "kurczak jest złoty",
       "cueUk": "курка золотиста"
     },
@@ -170,7 +197,7 @@
         }
       ],
       "textPl": "Odcedź ryż i wymieszaj go z sokiem z połowy {i:lime|limonki}.",
-      "textUk": "Заправте відварений рис соком половини {i:lime|лайма}."
+      "textUk": "Відцідіть рис і заправте його соком половини {i:lime|лайма}."
     },
     {
       "id": "s6",

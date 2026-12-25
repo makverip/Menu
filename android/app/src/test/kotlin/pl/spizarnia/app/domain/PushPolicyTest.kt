@@ -54,4 +54,14 @@ class PushPolicyTest {
     assertEquals(23.0 * 60 * 60 * 1000, PushPolicy.delayUntilHour(evening, 18, zone).toDouble(), 1.0)
     assertTrue(PushPolicy.delayUntilHour(evening, 18, zone) > 0)
   }
+
+  @Test fun `a check held back until the night does not ask`() {
+    val zone = TimeZone.getTimeZone("Europe/Warsaw")
+    fun at(hour: Int) = Calendar.getInstance(zone).apply { clear(); set(2026, Calendar.MARCH, 10, hour, 30) }.timeInMillis
+    assertTrue(PushPolicy.isAround(at(18), 18, zone))
+    assertTrue(PushPolicy.isAround(at(20), 18, zone))
+    assertEquals(false, PushPolicy.isAround(at(23), 18, zone))
+    assertEquals(false, PushPolicy.isAround(at(3), 18, zone))
+    assertTrue(PushPolicy.isAround(at(0), 23, zone))
+  }
 }

@@ -109,7 +109,7 @@
         }
       ],
       "textPl": "Obierz {i:onion|cebulę} i pokrój w drobną kostkę, a {i:carrot|marchewkę} zetrzyj na tarce o grubych oczkach.",
-      "textUk": "Очистіть {i:onion|цибулю} й наріжте дрібними кубиками, а {i:carrot|моркву} натріть на крупній тертці."
+      "textUk": "Очистіть {i:onion|цибулю} й наріжте дрібними кубиками, а {i:carrot|моркву} натріть на грубій тертці."
     },
     {
       "id": "s2",
@@ -233,8 +233,8 @@
           "part": 0.5
         }
       ],
-      "textPl": "Wsyp makaron do patelni z mięsem, wymieszaj i podgrzewaj chwilę, żeby smaki się połączyły. Dopraw {i:salt|solą} do smaku.",
-      "textUk": "Висипте макарони на сковороду до фаршу, перемішайте й прогрійте, щоб смаки поєдналися. Досоліть за смаком {i:salt|сіллю}."
+      "textPl": "Wsyp makaron do patelni z mięsem, wymieszaj i podgrzewaj chwilę, żeby smaki się połączyły. Dopraw {i:salt|solą}.",
+      "textUk": "Висипте макарони на сковороду до фаршу, перемішайте й прогрійте, щоб смаки поєдналися. Приправте {i:salt|сіллю}."
     },
     {
       "id": "s7",

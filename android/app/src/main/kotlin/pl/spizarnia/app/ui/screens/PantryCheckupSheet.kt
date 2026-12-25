@@ -15,11 +15,14 @@ import androidx.compose.ui.unit.dp
 import pl.spizarnia.app.domain.CheckupAnswer
 import pl.spizarnia.app.domain.CheckupKind
 import pl.spizarnia.app.domain.PantryCheckup
+import pl.spizarnia.app.model.PantryItem
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
+
+private const val DOUBLE_TAP_MS = 400L
 
 /**
  * Asks about the products that have lain the longest, one at a time: "Is it finished?" for a product
@@ -50,12 +53,19 @@ fun PantryCheckupSheet(
   }
   if (checkup == null) return
 
+  // The product taken out by the last answer: the message with "undo" lies under this sheet.
+  var removed by remember { mutableStateOf<Pair<PantryItem, CheckupAnswer>?>(null) }
+  val askedAt = remember(checkup.item.id) { System.currentTimeMillis() }
+
   val isFreshness = checkup.kind == CheckupKind.FRESHNESS
   var addToShopping by remember(checkup.item.id) { mutableStateOf(true) }
   fun answer(answer: CheckupAnswer) {
+    // The next question takes the place of the last one: the second tap of a double one is not its answer.
+    if (System.currentTimeMillis() - askedAt < DOUBLE_TAP_MS) return
     haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
     answeredIds += checkup.item.id
     isUndoShown = answer == CheckupAnswer.FINISHED || answer == CheckupAnswer.WASTED
+    removed = if (isUndoShown) checkup.item to answer else null
     vm.answerCheckup(checkup.item.id, answer, addToShopping && answer == CheckupAnswer.FINISHED)
   }
 
@@ -65,6 +75,24 @@ fun PantryCheckupSheet(
     subtitle = str.checkupLyingLong(checkup.daysLying),
     leading = { ProductThumb(item = checkup.item, size = 56.dp) }
   ) {
+    removed?.let { (item, how) ->
+      Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        Text(
+          text = item.displayName(lang).let { if (how == CheckupAnswer.WASTED) str.toastCheckupWasted(it) else str.toastCheckupFinished(it) },
+          style = MaterialTheme.typography.bodyMedium,
+          color = TextSecondary,
+          modifier = Modifier.weight(1f)
+        )
+        TextLinkButton(
+          text = str.undoBtn,
+          onClick = {
+            removed = null
+            isUndoShown = false
+            vm.restorePantryItem(item)
+          }
+        )
+      }
+    }
     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
       if (total > 1) SectionEyebrow(text = str.checkupProgress(answered + 1, total))
       Text(

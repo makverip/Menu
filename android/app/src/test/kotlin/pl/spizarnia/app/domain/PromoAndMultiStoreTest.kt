@@ -312,7 +312,7 @@ class PromoAndMultiStoreTest {
 
   // ------------------------------------------------------------------ savings the leaflet vouches for
 
-  /** Biedronka 7.12-13.12: 0,99 zł per 100 g, and Blix gives no regular price. */
+  /** Biedronka 7.12-13.12: 0,99 zł per 100 g, and no regular price printed. */
   private val parowki = StorePromo(
     id = "p_parowki", storeId = "biedronka", ingredientId = "sausage",
     productTitlePl = "Parówki Gratka Sokołów", productTitleUk = "Сосиски",
@@ -359,7 +359,7 @@ class PromoAndMultiStoreTest {
 
   @Test
   fun `the split follows prices when the leaflets print no regular prices`() {
-    // Live Blix data: a price and nothing else, so no deal has a saving of its own.
+    // A price and nothing else, so no deal has a saving of its own.
     val promos = listOf(
       promo("p_lidl_chicken", "lidl", "chicken_fillet", 500.0, UnitCode.GRAM, 9.00, 9.00),
       promo("p_bied_chicken", "biedronka", "chicken_fillet", 500.0, UnitCode.GRAM, 12.00, 12.00),

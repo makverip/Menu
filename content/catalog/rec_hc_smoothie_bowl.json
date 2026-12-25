@@ -104,8 +104,8 @@
       },
       "cuePl": "masa jest gładka, zimna i gęsta jak miękkie lody",
       "cueUk": "маса однорідна, холодна й густа, як м'яке морозиво",
-      "textPl": "Włóż do blendera nierozmrożone {i:frozen_forest_berries|owoce leśne}, obranego {i:banana|banana}, {i:yogurt|gęsty jogurt} i {i:honey|miód}, po czym zmiksuj na bardzo gęsty krem.",
-      "textUk": "Покладіть у блендер нерозморожені {i:frozen_forest_berries|лісові ягоди}, очищений {i:banana|банан}, {i:yogurt|густий йогурт} та {i:honey|мед} і збийте до дуже густого крему."
+      "textPl": "Włóż do blendera nierozmrożone {i:frozen_forest_berries|owoce leśne}, połowę obranych {i:banana|bananów}, {i:yogurt|gęsty jogurt} i {i:honey|miód}, po czym zmiksuj na bardzo gęsty krem.",
+      "textUk": "Покладіть у блендер нерозморожені {i:frozen_forest_berries|лісові ягоди}, половину очищених {i:banana|бананів}, {i:yogurt|густий йогурт} та {i:honey|мед} і збийте до дуже густого крему."
     },
     {
       "id": "s2",

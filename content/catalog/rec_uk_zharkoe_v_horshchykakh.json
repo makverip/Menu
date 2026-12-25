@@ -13,7 +13,7 @@
     "oven",
     "party"
   ],
-  "timeMinutes": 75,
+  "timeMinutes": 110,
   "activeMinutes": 25,
   "difficulty": 2,
   "baseServings": 4,
@@ -189,8 +189,8 @@
       },
       "uses": [],
       "timer": {
-        "minSec": 2700,
-        "maxSec": 3000,
+        "minSec": 4200,
+        "maxSec": 5400,
         "labelPl": "Pieczenie",
         "labelUk": "Запікання"
       },

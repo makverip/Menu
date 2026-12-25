@@ -11,7 +11,6 @@
   "cuisineId": "mediterranean",
   "tags": [
     "oven",
-    "air_fryer",
     "budget",
     "lunchbox",
     "sheet_pan",
@@ -142,7 +141,7 @@
         "labelUk": "Запікання нуту"
       },
       "textPl": "Piecz w nagrzanym piekarniku, w połowie czasu potrząsając blachą, aby ziarna zrumieniły się równomiernie. Zostaw do krótkiego przestygnięcia, dzięki czemu staną się jeszcze bardziej chrupiące.",
-      "textUk": "Запікайте в розігрітій духовці, посередині часу струсивши деко, щоб горошини підрум'янилися рівномірно. Залиште трохи охолонути — завдяки цьому нут стане ще хрусткішим.",
+      "textUk": "Запікайте в розігрітій духовці, через половину часу струсивши деко, щоб горошини підрум'янилися рівномірно. Залиште трохи охолонути — завдяки цьому нут стане ще хрусткішим.",
       "cuePl": "ziarna są złocisto-brązowe, suche i chrupiące przy rozgryzieniu",
       "cueUk": "горошини золотисто-рум'яні, сухі та хрусткі на смак"
     }

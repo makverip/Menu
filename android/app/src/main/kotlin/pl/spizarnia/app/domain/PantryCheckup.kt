@@ -180,6 +180,32 @@ object PantryCheckup {
     updatedAt = now
   )
 
+  /**
+   * [after] with the question about every product that [before] had more of put off: what is left
+   * begins to be used up now, not on the day the whole of it was bought. Never past its shelf life.
+   */
+  fun afterUse(
+    before: List<PantryItem>,
+    after: List<PantryItem>,
+    now: Long,
+    householdSize: Int,
+    catalog: Map<String, CanonicalIngredient>,
+    usage: List<UsageObservation> = emptyList()
+  ): List<PantryItem> {
+    val had = before.associateBy { it.id }
+    val seen = usage.groupBy { it.ingredientId }
+    return after.map { item ->
+      val old = had[item.id] ?: return@map item
+      val isUsed = KitchenEngine.areUnitsCompatible(old.unit, item.unit) &&
+        KitchenEngine.toBaseUnit(item.quantity, item.unit) < KitchenEngine.toBaseUnit(old.quantity, old.unit)
+      if (!isUsed) return@map item
+      val profile = profileOf(item, seen)
+      val byUse = now + askAfterDays(item, profile, item.ingredientId?.let { catalog[it] }, householdSize) * DAY_MS
+      val byShelf = profile.shelfDays?.let { item.stocked + it * DAY_MS } ?: Long.MAX_VALUE
+      item.copy(remindAfter = maxOf(item.remindAfter, minOf(byUse, byShelf)))
+    }
+  }
+
   /** After "a little left" the product is asked about again in this many days. */
   private const val LITTLE_LEFT_DAYS = 3
   private const val LITTLE_LEFT_SHARE = 0.25

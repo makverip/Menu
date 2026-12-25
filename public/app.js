@@ -21,7 +21,6 @@ import {
 } from './engine.js';
 
 const STORAGE_KEY = 'kitchen_menu_state_v2';
-const FAMILY_CODE_KEY = 'kitchen_family_code_v1';
 
 const DEFAULT_STATE = {
   pantry: [],
@@ -33,22 +32,6 @@ const DEFAULT_STATE = {
 
 // Runtime UI state
 let state = loadLocalState();
-// Family codes are issued by the server (POST /api/family/create): 12 chars, shown as XXXX-XXXX-XXXX.
-const FAMILY_CODE_ALPHABET = '23456789ABCDEFGHJKMNPQRSTUVWXYZ';
-function normalizeFamilyCode(raw) {
-  const cleaned = String(raw || '').toUpperCase().replace(/[\s-]/g, '');
-  if (cleaned.length !== 12) return null;
-  return [...cleaned].every((ch) => FAMILY_CODE_ALPHABET.includes(ch)) ? cleaned : null;
-}
-function formatFamilyCode(code) {
-  return code && code.length === 12 ? code.match(/.{4}/g).join('-') : code;
-}
-// Older versions let users pick short codes; the server no longer accepts them.
-let familyCode = normalizeFamilyCode(localStorage.getItem(FAMILY_CODE_KEY)) || '';
-if (!familyCode) localStorage.removeItem(FAMILY_CODE_KEY);
-let syncTimer = null;
-let lastSyncStatus = familyCode ? 'Готово до синхронізації' : 'Локальний режим';
-
 let activeTab = 'recipes';
 let recipeSearchQuery = '';
 let readinessFilter = 'all';
@@ -95,11 +78,9 @@ function loadLocalState() {
   }
 }
 
-function saveState({ syncCloud = true } = {}) {
+// This page keeps everything in this browser. Families are shared by the phone app only.
+function saveState() {
   localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-  if (syncCloud && familyCode) {
-    scheduleCloudPush();
-  }
 }
 
 function showToast(message, type = 'info') {
@@ -111,114 +92,6 @@ function showToast(message, type = 'info') {
   setTimeout(() => {
     el.remove();
   }, 3200);
-}
-
-// Cloud Sync (/api/family)
-function scheduleCloudPush() {
-  clearTimeout(syncTimer);
-  syncTimer = setTimeout(() => pushCloudState(true), 800);
-}
-
-async function readApiError(res) {
-  const err = await res.json().catch(() => ({}));
-  return new Error(err.error || `HTTP ${res.status}`);
-}
-
-function applyCloudState(cloud) {
-  state = {
-    pantry: Array.isArray(cloud.pantry) ? cloud.pantry : [],
-    shoppingList: Array.isArray(cloud.shoppingList) ? cloud.shoppingList : [],
-    customRecipes: Array.isArray(cloud.customRecipes) ? cloud.customRecipes : [],
-    favoriteIds: Array.isArray(cloud.favoriteIds) ? cloud.favoriteIds : [],
-    history: Array.isArray(cloud.history) ? cloud.history : [],
-  };
-  saveState({ syncCloud: false });
-}
-
-function syncTime() {
-  return new Date().toLocaleTimeString('uk-UA', { hour: '2-digit', minute: '2-digit' });
-}
-
-// Returns 'ok' | 'not_found' | 'error'.
-async function pullCloudState(code, { silent = false } = {}) {
-  if (!code) return 'error';
-  try {
-    const res = await fetch('/api/family', { headers: { 'X-Family-Code': code } });
-    if (res.status === 404) {
-      if (!silent) showToast("Такого коду сім'ї не існує", 'error');
-      return 'not_found';
-    }
-    if (!res.ok) throw await readApiError(res);
-    const data = await res.json();
-    if (data.state) applyCloudState(data.state);
-    lastSyncStatus = `Синхронізовано (${syncTime()})`;
-    if (!silent) showToast('Сімейні дані завантажено', 'success');
-    renderAll();
-    return 'ok';
-  } catch (err) {
-    lastSyncStatus = `Офлайн / Локально (${err.message})`;
-    updateSyncUI();
-    if (!silent) showToast(`Не вдалося синхронізувати: ${err.message}`, 'error');
-    return 'error';
-  }
-}
-
-async function createCloudFamily() {
-  try {
-    const res = await fetch('/api/family/create', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ state }),
-    });
-    if (!res.ok) throw await readApiError(res);
-    const data = await res.json();
-    const code = normalizeFamilyCode(data.code);
-    if (!code) throw new Error('Сервер повернув некоректний код');
-    familyCode = code;
-    localStorage.setItem(FAMILY_CODE_KEY, familyCode);
-    lastSyncStatus = `Створено нову сімейну кімнату (${syncTime()})`;
-    showToast('Нову сімейну кімнату створено!', 'success');
-    renderAll();
-    return code;
-  } catch (err) {
-    showToast(`Не вдалося створити кімнату: ${err.message}`, 'error');
-    return null;
-  }
-}
-
-async function pushCloudState(silent = true) {
-  if (!familyCode) return;
-  try {
-    const res = await fetch('/api/family', {
-      method: 'PUT',
-      headers: { 'Content-Type': 'application/json', 'X-Family-Code': familyCode },
-      body: JSON.stringify({ state }),
-    });
-    if (!res.ok) throw await readApiError(res);
-    lastSyncStatus = `Збережено в хмарі (${syncTime()})`;
-    updateSyncUI();
-  } catch (err) {
-    lastSyncStatus = `Локально (хмара недоступна)`;
-    updateSyncUI();
-    if (!silent) showToast(`Помилка хмари: ${err.message}`, 'error');
-  }
-}
-
-function updateSyncUI() {
-  const dot = document.getElementById('syncDot');
-  const label = document.getElementById('syncLabel');
-  const statusBox = document.getElementById('syncStatusBox');
-
-  if (familyCode) {
-    dot.classList.add('online');
-    label.textContent = `Сім'я: ${formatFamilyCode(familyCode)}`;
-  } else {
-    dot.classList.remove('online');
-    label.textContent = 'Локально';
-  }
-  if (statusBox) {
-    statusBox.textContent = `Статус: ${lastSyncStatus}`;
-  }
 }
 
 // Navigation
@@ -301,7 +174,6 @@ function renderAll() {
   renderPantryList();
   renderShoppingList();
   renderFamilyMenu(evaluations);
-  updateSyncUI();
 }
 
 function renderRecipesGrid(evaluations) {
@@ -366,7 +238,7 @@ function renderRecipesGrid(evaluations) {
           <div class="recipe-top">
             <div class="recipe-emoji-badge">${escapeHtml(recipe.emoji || '🍽️')}</div>
             <div class="recipe-meta-right">
-              <span class="time-pill">⏱ ${recipe.timeMinutes || 15} хв</span>
+              <span class="time-pill">⏱ ${Number(recipe.timeMinutes) || 15} хв</span>
               <button type="button" class="fav-mini-btn" data-fav-id="${escapeHtml(recipe.id)}" title="У сімейне меню">
                 ${isFav ? '❤️' : '🤍'}
               </button>
@@ -554,7 +426,7 @@ function renderFamilyMenu(evaluations) {
               <span>${escapeHtml(entry.emoji || '🍽️')}</span>
               <div>
                 <strong>${escapeHtml(entry.title)}</strong>
-                <div class="item-sub">${entry.servings} порц. · ${dateStr}</div>
+                <div class="item-sub">${Number(entry.servings) || 1} порц. · ${dateStr}</div>
               </div>
             </div>
             <button type="button" class="btn btn-ghost btn-sm" data-open-recipe="${escapeHtml(entry.recipeId)}">Ще раз</button>
@@ -1091,54 +963,6 @@ function setupEventListeners() {
     closeNewRecipeModal();
     showToast(`Рецепт «${title}» збережено!`, 'success');
   });
-
-  // Family Sync Modal
-  document.getElementById('openSyncBtn').addEventListener('click', () => {
-    document.getElementById('familyCodeInput').value = formatFamilyCode(familyCode);
-    updateSyncUI();
-    document.getElementById('syncModal').classList.remove('hidden');
-  });
-
-  document.getElementById('syncCloseBtn').addEventListener('click', () => {
-    document.getElementById('syncModal').classList.add('hidden');
-  });
-
-  document.getElementById('syncModal').addEventListener('click', (e) => {
-    if (e.target.id === 'syncModal') {
-      document.getElementById('syncModal').classList.add('hidden');
-    }
-  });
-
-  document.getElementById('generateCodeBtn').addEventListener('click', async () => {
-    const btn = document.getElementById('generateCodeBtn');
-    btn.disabled = true;
-    const code = await createCloudFamily();
-    btn.disabled = false;
-    if (code) document.getElementById('familyCodeInput').value = formatFamilyCode(code);
-  });
-
-  document.getElementById('connectSyncBtn').addEventListener('click', async () => {
-    const code = normalizeFamilyCode(document.getElementById('familyCodeInput').value);
-    if (!code) {
-      showToast('Код має формат XXXX-XXXX-XXXX (12 символів)', 'error');
-      return;
-    }
-    // Only remember the code once the server confirms the family exists.
-    if ((await pullCloudState(code)) === 'ok') {
-      familyCode = code;
-      localStorage.setItem(FAMILY_CODE_KEY, familyCode);
-      updateSyncUI();
-    }
-  });
-
-  document.getElementById('disconnectSyncBtn').addEventListener('click', () => {
-    familyCode = '';
-    localStorage.removeItem(FAMILY_CODE_KEY);
-    lastSyncStatus = 'Локальний режим';
-    updateSyncUI();
-    document.getElementById('syncModal').classList.add('hidden');
-    showToast('Увімкнено локальний режим');
-  });
 }
 
 function toggleFavorite(recipeId) {
@@ -1162,12 +986,9 @@ function registerServiceWorker() {
 
 // Bootstrap
 document.addEventListener('DOMContentLoaded', () => {
+  localStorage.removeItem('kitchen_family_code_v1'); // left by versions that shared a family
   initStaticControls();
   setupEventListeners();
   renderAll();
   registerServiceWorker();
-
-  if (familyCode) {
-    pullCloudState(familyCode, { silent: true });
-  }
 });

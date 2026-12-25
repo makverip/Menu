@@ -137,8 +137,8 @@
           "key": "black_pepper"
         }
       ],
-      "textPl": "Wymieszaj {i:minced_meat|mięso} z drobno posiekaną {i:onion|cebulą}, {i:marjoram|majerankiem}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
-      "textUk": "Змішайте {i:minced_meat|фарш} із дрібно посіченою {i:onion|цибулею}, {i:marjoram|майораном}, {i:salt|сіллю} та {i:black_pepper|перцем}."
+      "textPl": "Wymieszaj {i:minced_meat|mięso} z połową drobno posiekanej {i:onion|cebuli}, {i:marjoram|majerankiem}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Змішайте {i:minced_meat|фарш} із половиною дрібно посіченої {i:onion|цибулі}, {i:marjoram|майораном}, {i:salt|сіллю} та {i:black_pepper|перцем}."
     },
     {
       "id": "s3",

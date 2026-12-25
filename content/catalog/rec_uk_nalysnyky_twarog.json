@@ -1,8 +1,8 @@
 {
   "id": "rec_uk_nalysnyky_twarog",
   "schema": 2,
-  "titlePl": "Zapiekane naleśniki ze słodkim twarogiem i masłem",
-  "titleUk": "Налисники з солодким сиром, запечені у вершковому маслі",
+  "titlePl": "Naleśniki ze słodkim twarogiem podsmażane na maśle",
+  "titleUk": "Налисники з солодким сиром, підсмажені на вершковому маслі",
   "categoryId": "breakfast",
   "courseId": "breakfast",
   "mealTimes": [
@@ -13,7 +13,7 @@
   "tags": [
     "kids"
   ],
-  "timeMinutes": 35,
+  "timeMinutes": 45,
   "activeMinutes": 30,
   "difficulty": 2,
   "baseServings": 3,
@@ -70,6 +70,13 @@
       "nameUk": "Сметана",
       "quantity": 80,
       "unitCode": "g"
+    },
+    {
+      "ingredientId": "oil",
+      "namePl": "Olej do ciasta",
+      "nameUk": "Олія для тіста",
+      "quantity": 1,
+      "unitCode": "tbsp"
     }
   ],
   "steps": [
@@ -93,10 +100,13 @@
         {
           "key": "sugar",
           "part": 0.1111
+        },
+        {
+          "key": "oil"
         }
       ],
-      "textPl": "Zmiksuj {i:eggs|jajka} z {i:milk|mlekiem}, {i:flour|mąką} i łyżeczką {i:sugar|cukru} na gładkie, rzadkie ciasto naleśnikowe.",
-      "textUk": "Збийте {i:eggs|яйця} з {i:milk|молоком}, {i:flour|борошном} і чайною ложкою {i:sugar|цукру} до однорідного рідкого тіста без грудочок.",
+      "textPl": "Zmiksuj {i:eggs|jajka} z {i:milk|mlekiem}, {i:flour|mąką} i łyżeczką {i:sugar|cukru} na gładkie, rzadkie ciasto naleśnikowe. Wlej też {i:oil|olej} i wymieszaj.",
+      "textUk": "Збийте {i:eggs|яйця} з {i:milk|молоком}, {i:flour|борошном} і чайною ложкою {i:sugar|цукру} до однорідного рідкого тіста без грудочок. Влийте також {i:oil|олію} і перемішайте.",
       "cuePl": "ciasto jest rzadkie i bez grudek",
       "cueUk": "тісто рідке й без грудочок"
     },
@@ -160,14 +170,15 @@
         }
       ],
       "timer": {
-        "minSec": 360,
+        "minSec": 720,
+        "maxSec": 900,
         "labelPl": "Naleśniki",
         "labelUk": "Налисники"
       },
-      "textPl": "Podsmaż naleśniki na roztopionym {i:butter|maśle} na małym ogniu pod przykryciem.",
-      "textUk": "Протушкуйте налисники на розтопленому {i:butter|вершковому маслі} під кришкою на слабкому вогні.",
-      "cuePl": "naleśniki są ciepłe i lekko zarumienione",
-      "cueUk": "налисники гарячі й злегка підрум'янені"
+      "textPl": "Podsmaż naleśniki na roztopionym {i:butter|maśle} na małym ogniu pod przykryciem, raz je obracając.",
+      "textUk": "Протушкуйте налисники на розтопленому {i:butter|вершковому маслі} під кришкою на слабкому вогні, один раз перевернувши.",
+      "cuePl": "nadzienie jest ścięte i gorące w środku",
+      "cueUk": "начинка схопилася й гаряча всередині"
     },
     {
       "id": "s6",
@@ -178,8 +189,8 @@
           "part": 0.75
         }
       ],
-      "textPl": "Podawaj ze {i:sour_cream|śmietaną}.",
-      "textUk": "Подавайте зі {i:sour_cream|сметаною}."
+      "textPl": "Podawaj z pozostałą {i:sour_cream|śmietaną}.",
+      "textUk": "Подавайте з рештою {i:sour_cream|сметани}."
     }
   ]
 }

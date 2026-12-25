@@ -75,12 +75,10 @@
       ],
       "uses": [
         {
-          "key": "cucumber",
-          "part": 0.5
+          "key": "cucumber"
         },
         {
-          "key": "tomatoes",
-          "part": 0.5
+          "key": "tomatoes"
         }
       ],
       "textPl": "Umyj {i:cucumber|ogórek} i {i:tomatoes|pomidor}, a potem pokrój w cienkie plasterki.",
@@ -104,11 +102,11 @@
         },
         {
           "key": "cucumber",
-          "part": 0.5
+          "part": 0
         },
         {
           "key": "tomatoes",
-          "part": 0.5
+          "part": 0
         }
       ],
       "textPl": "Posmaruj kromki {i:bread|chleba} {i:butter|masłem}, połóż {i:hard_cheese|ser} i warzywa.",

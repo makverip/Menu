@@ -2,9 +2,13 @@
   "name": "spizarnia-promo-tools",
   "private": true,
   "type": "module",
-  "description": "Leaflet scraping and OCR for the promo feed; installed only by the promos-enrich workflow.",
+  "description": "Reads the chains' own leaflets for the promo feed; installed only by the promos-collect workflow.",
   "dependencies": {
+    "onnxruntime-node": "^1.31.1",
     "sharp": "^0.35.6",
     "tesseract.js": "^6.0.1"
+  },
+  "scripts": {
+    "test": "node --test biedronka.test.mjs cutout.test.mjs leaflet-photos.test.mjs"
   }
 }

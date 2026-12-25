@@ -95,7 +95,8 @@ export function fromBaseUnit(baseQty, targetUnit) {
 
 export function formatQty(qty, unit) {
   const rounded = roundQty(Number(qty || 0));
-  return `${rounded} ${unit}`;
+  // The result goes into the page as HTML, and a stored unit can be any text.
+  return `${rounded} ${String(unit ?? '').replace(/[<>&"']/g, '')}`;
 }
 
 export function getSmartStep(unit) {

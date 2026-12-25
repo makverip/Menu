@@ -40,6 +40,8 @@ object Lookalikes {
    * and "bezpestkowe" describe fresh fruit and must not match.
    */
   private val notFreshProduce = listOf(
+    // Biedronka's own name for what comes in jars: "Nasza Spiżarnia borówka" is a jam
+    rx("nasza spi[żz]arni"), rx("konfitur"), rx("powid[łl]"),
     // drinks
     rx("(?<!\\bna )(?<!\\bdo )\\bsok(?:i|u|iem)?\\b"), rx("nap[óo]j"), rx("\\bnektar\\b"), rx("oran[żz]ad"),
     rx("lemoniad"), rx("\\bpiwo\\b"), rx("radler"), rx("\\bwino\\b"), rx("(?<!\\bna )kompot"), rx("herbat"),

@@ -62,6 +62,22 @@
       "unitCode": "ml"
     },
     {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
       "ingredientId": "herbs",
       "namePl": "Zielenina",
       "nameUk": "Зелень",
@@ -82,6 +98,10 @@
       "uses": [
         {
           "key": "pasta"
+        },
+        {
+          "key": "salt",
+          "part": 0.8
         }
       ],
       "timer": {
@@ -90,8 +110,8 @@
         "labelPl": "Makaron",
         "labelUk": "Макарони"
       },
-      "textPl": "Ugotuj {i:pasta|makaron} al dente w osolonej wodzie, a potem odcedź.",
-      "textUk": "Відваріть {i:pasta|макарони} до стану al dente в підсоленій воді, а потім злийте воду.",
+      "textPl": "Ugotuj {i:pasta|makaron} al dente w wodzie z {i:salt|solą}, a potem odcedź.",
+      "textUk": "Відваріть {i:pasta|макарони} до стану al dente у воді з {i:salt|сіллю}, а потім злийте воду.",
       "cuePl": "makaron jest al dente, sprawdź czas na opakowaniu",
       "cueUk": "макарони al dente, перевірте час на упаковці"
     },
@@ -101,9 +121,6 @@
       "heat": "medium",
       "tools": [
         "pan"
-      ],
-      "after": [
-        "s1"
       ],
       "uses": [
         {
@@ -118,8 +135,8 @@
         "labelPl": "Czosnek",
         "labelUk": "Часник"
       },
-      "textPl": "Na patelni podsmaż {i:garlic|czosnek} na {i:oil|oliwie}.",
-      "textUk": "На сковороді прогрійте {i:garlic|часник} на {i:oil|олії}."
+      "textPl": "Na patelni podsmaż posiekany {i:garlic|czosnek} na {i:oil|oliwie}.",
+      "textUk": "На сковороді прогрійте посічений {i:garlic|часник} на {i:oil|олії}."
     },
     {
       "id": "s3",
@@ -134,6 +151,13 @@
         },
         {
           "key": "olives"
+        },
+        {
+          "key": "salt",
+          "part": 0.2
+        },
+        {
+          "key": "black_pepper"
         }
       ],
       "timer": {
@@ -141,8 +165,8 @@
         "labelPl": "Sos",
         "labelUk": "Соус"
       },
-      "textPl": "Wlej {i:canned_tomatoes|krojone pomidory z puszki}, dodaj przekrojone {i:olives|oliwki} i duś.",
-      "textUk": "Додайте {i:canned_tomatoes|томати у власному соку} та половинки {i:olives|оливок} і тушкуйте.",
+      "textPl": "Wlej {i:canned_tomatoes|krojone pomidory z puszki}, dodaj przekrojone {i:olives|oliwki} i duś. Dopraw {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "Додайте {i:canned_tomatoes|томати у власному соку} та половинки {i:olives|оливок} і тушкуйте. Приправте {i:salt|сіллю} й {i:black_pepper|перцем}.",
       "cuePl": "sos lekko zgęstniał",
       "cueUk": "соус трохи загус"
     },

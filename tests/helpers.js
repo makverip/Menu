@@ -32,6 +32,7 @@ export function createFakeRedis() {
     async del(k) { return strings.delete(k) ? 1 : 0; },
     async incr(k) { const n = Number(strings.get(k) || 0) + 1; strings.set(k, String(n)); return n; },
     async expire() { return 1; },
+    async persist() { return 1; },
     async sadd(k, m) { if (!sets.has(k)) sets.set(k, new Set()); sets.get(k).add(m); return 1; },
     async smembers(k) { return [...(sets.get(k) || [])]; },
     async lpush(k, ...vs) { list(k).unshift(...vs.reverse()); return list(k).length; },

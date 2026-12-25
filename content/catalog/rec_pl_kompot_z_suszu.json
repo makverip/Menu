@@ -6,7 +6,8 @@
   "categoryId": "snack",
   "courseId": "drink",
   "mealTimes": [
-    "lunch"
+    "lunch",
+    "dinner"
   ],
   "cuisineId": "polish",
   "tags": [
@@ -14,7 +15,7 @@
     "make_ahead",
     "one_pot"
   ],
-  "timeMinutes": 80,
+  "timeMinutes": 100,
   "activeMinutes": 15,
   "difficulty": 1,
   "baseServings": 8,

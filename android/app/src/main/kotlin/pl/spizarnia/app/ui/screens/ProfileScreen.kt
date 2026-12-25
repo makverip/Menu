@@ -41,7 +41,7 @@ import pl.spizarnia.app.model.*
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.data.CommunityClient
-import pl.spizarnia.app.domain.LeafletReadings
+import pl.spizarnia.app.domain.LoyaltyCards
 import pl.spizarnia.app.reminders.PantryReminderScheduler
 import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.stringsFor
@@ -57,19 +57,35 @@ private enum class ProfileSubView {
 @Composable
 fun ProfileScreen(
   state: KitchenUiState,
-  vm: KitchenViewModel
+  vm: KitchenViewModel,
+  onNewRecipe: () -> Unit
 ) {
   val lang = state.language
   val str = stringsFor(lang)
+  var isAskingReset by remember { mutableStateOf(false) }
+  if (isAskingReset) {
+    AppDialog(
+      title = str.resetLearningAsk,
+      text = str.resetLearningAskBody,
+      confirmText = str.resetLearningRow,
+      confirmDanger = true,
+      onConfirm = {
+        isAskingReset = false
+        vm.resetLearning()
+      },
+      dismissText = str.cancelBtn,
+      onDismiss = { isAskingReset = false }
+    )
+  }
   val context = LocalContext.current
   val uriHandler = LocalUriHandler.current
 
   var subView by remember { mutableStateOf(ProfileSubView.MAIN) }
   var showJoinDialog by remember { mutableStateOf(false) }
+  var showLeaveDialog by remember { mutableStateOf(false) }
   var showSuggestDialog by remember { mutableStateOf(false) }
   var showStoreSheet by remember { mutableStateOf(false) }
   var showLangSheet by remember { mutableStateOf(false) }
-  var showNewRecipeSheet by remember { mutableStateOf(false) }
 
   // Android 13+ asks for the notification permission only when the user turns the reminder on.
   val askPushPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -180,11 +196,21 @@ fun ProfileScreen(
             CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp, color = TextPrimary)
           }
         }
+        if (hasFamily && state.isFamilyOutOfSync) {
+          Text(text = str.familyOutOfSync, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+        }
         TextLinkButton(
           text = str.haveCodeJoinBtn,
           onClick = { showJoinDialog = true },
           modifier = Modifier.align(Alignment.CenterHorizontally)
         )
+        if (hasFamily) {
+          TextLinkButton(
+            text = str.leaveFamilyBtn,
+            onClick = { showLeaveDialog = true },
+            modifier = Modifier.align(Alignment.CenterHorizontally)
+          )
+        }
       }
 
       // 2. Settings
@@ -273,7 +299,7 @@ fun ProfileScreen(
               icon = SpizarniaIcons.Refresh,
               title = str.resetLearningRow,
               trailingValue = state.usageLog.size.toString(),
-              onClick = vm::resetLearning
+              onClick = { isAskingReset = true }
             )
           }
         }
@@ -283,7 +309,7 @@ fun ProfileScreen(
       AppCard(spacing = 4.dp) {
         Text(text = str.storeCardsRow, style = MaterialTheme.typography.titleMedium, color = TextPrimary)
         Text(text = str.storeCardsHint, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
-        state.stores.filter { it.id in LeafletReadings.storesWithCard }.forEach { store ->
+        state.stores.filter { it.id in LoyaltyCards.storesWithCard }.forEach { store ->
           val hasCard = store.id !in state.storesWithoutCard
           val onToggle = { vm.setStoreCard(store.id, !hasCard) }
           Row(
@@ -296,7 +322,7 @@ fun ProfileScreen(
           ) {
             StoreLogoTile(storeId = store.id, storeName = store.name, size = 28.dp)
             Text(
-              text = LeafletReadings.cardName(store.id),
+              text = LoyaltyCards.cardName(store.id),
               style = MaterialTheme.typography.bodyLarge,
               color = TextPrimary,
               modifier = Modifier.weight(1f)
@@ -337,7 +363,7 @@ fun ProfileScreen(
           icon = SpizarniaIcons.Plus,
           title = str.addOwnRecipeRow,
           trailingValue = null,
-          onClick = { showNewRecipeSheet = true }
+          onClick = onNewRecipe
         )
         HorizontalDivider(thickness = 1.dp, color = LineRegular)
         ProfileActionRow(
@@ -395,13 +421,23 @@ fun ProfileScreen(
     )
   }
 
+  if (showLeaveDialog) {
+    LeaveFamilyDialog(
+      lang = lang,
+      onDismiss = { showLeaveDialog = false },
+      onLeave = { deleteForAll ->
+        vm.leaveFamily(deleteForAll)
+        showLeaveDialog = false
+      }
+    )
+  }
+
   if (showStoreSheet) {
     StoreSelectorBottomSheet(
       stores = state.stores,
       selectedStoreId = state.selectedStoreId,
       summaries = state.storeBasketSummaries,
       activeItemCount = state.uncheckedShoppingCount,
-      unreadDeals = state.unreadListDeals,
       lang = lang,
       onSelect = { id ->
         vm.selectStore(id)
@@ -422,20 +458,6 @@ fun ProfileScreen(
         }
       )
     }
-  }
-
-  if (showNewRecipeSheet) {
-    CustomRecipeEditorSheet(
-      lang = lang,
-      initial = null,
-      hasFamily = FamilyCode.isValid(state.familyCode),
-      onDismiss = { showNewRecipeSheet = false },
-      onNotice = vm::showNotice,
-      onSave = { draft, photo ->
-        vm.saveCustomRecipe(draft, photo)
-        showNewRecipeSheet = false
-      }
-    )
   }
 }
 
@@ -646,6 +668,7 @@ private fun JoinFamilyDialog(
   var code by remember { mutableStateOf("") }
   AppDialog(
     title = str.enterFamilyCodeTitle,
+    text = str.joinFamilyExplain,
     confirmText = str.joinBtn,
     confirmEnabled = FamilyCode.isValid(code),
     onConfirm = { onJoin(code) },
@@ -654,9 +677,48 @@ private fun JoinFamilyDialog(
   ) {
     SpizarniaInputField(
       value = code,
-      onValueChange = { code = it.uppercase().take(FamilyCode.MAX_INPUT_LENGTH) },
+      onValueChange = { code = FamilyCode.typed(it) },
       placeholder = "ABCD-EFGH-JKMN",
       modifier = Modifier.fillMaxWidth()
     )
+    if (FamilyCode.isMistyped(code)) {
+      Text(text = str.familyCodeMistyped, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
+    }
+  }
+}
+
+@Composable
+private fun LeaveFamilyDialog(
+  lang: AppLanguage,
+  onDismiss: () -> Unit,
+  onLeave: (deleteForAll: Boolean) -> Unit
+) {
+  val str = stringsFor(lang)
+  var deleteForAll by remember { mutableStateOf(false) }
+  AppDialog(
+    title = str.leaveFamilyTitle,
+    text = str.leaveFamilyText,
+    confirmText = str.leaveFamilyBtn,
+    confirmDanger = true,
+    onConfirm = { onLeave(deleteForAll) },
+    dismissText = str.cancelBtn,
+    onDismiss = onDismiss
+  ) {
+    Row(
+      modifier = Modifier
+        .fillMaxWidth()
+        .heightIn(min = 48.dp)
+        .clickable(role = Role.Checkbox) { deleteForAll = !deleteForAll },
+      horizontalArrangement = Arrangement.spacedBy(12.dp),
+      verticalAlignment = Alignment.CenterVertically
+    ) {
+      SpizarniaCheckbox(checked = deleteForAll, onToggle = { deleteForAll = !deleteForAll })
+      Text(
+        text = str.deleteFamilyToggle,
+        style = MaterialTheme.typography.bodyMedium,
+        color = TextPrimary,
+        modifier = Modifier.weight(1f)
+      )
+    }
   }
 }

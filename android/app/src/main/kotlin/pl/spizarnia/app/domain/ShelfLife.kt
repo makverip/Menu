@@ -258,23 +258,26 @@ object ShelfLife {
     AisleCategory.HOUSEHOLD to ShelfProfile(30.0, null, push = false)
   )
 
-  /** Words in a hand-typed name (Polish or Ukrainian) that pin down what the product is. */
+  /** How words of a hand-typed name (Polish or Ukrainian) begin when they pin down what the product is. */
   private val keywordRules: List<Pair<Regex, ShelfProfile>> = listOf(
-    Regex("mleko|молоко") to ShelfProfile(3.0, 7),
-    Regex("jajk|jaja|яйц|яєц") to ShelfProfile(6.7, 28),
-    Regex("chleb|хліб|bułk|булоч") to ShelfProfile(3.0, 5),
-    Regex("mrożon|заморож") to ShelfProfile(8.0, 240),
-    Regex("ryb|риб|łosoś|лосос") to ShelfProfile(1.5, 2),
-    Regex("kurczak|wieprzow|wołow|mięs|курк|свинин|яловичин|м'яс|фарш") to ShelfProfile(2.0, 3),
-    Regex("szynk|kiełbas|парів|ковбас|шинк") to ShelfProfile(5.0, 7),
-    Regex("jogurt|kefir|йогурт|кефір|twaróg|сир кисл") to ShelfProfile(4.0, 14),
-    Regex("\\bser\\b|\\bsery\\b|\\bсир\\b") to ShelfProfile(6.7, 30),
-    Regex("sok |sok$|сік|сок") to ShelfProfile(4.0, 7),
-    Regex("piwo|wino|пиво|вино") to ShelfProfile(8.0, 1095),
-    Regex("wódk|whisk|koniak|горілк|віскі|коньяк") to ShelfProfile(60.0, 1825),
-    Regex("sos |sos$|ketchup|кетчуп|соус") to ShelfProfile(60.0, 180, refBaseQty = 1000.0),
-    Regex("sałat|zieleni|салат|зелень|гриб|grzyb") to ShelfProfile(3.0, 5)
-  )
+    // What the seasoning or the pet food is for comes later in the name.
+    "przypraw|приправ|bulion|бульйон" to ShelfProfile(180.0, 730, push = false),
+    "karma|корм" to ShelfProfile(20.0, null, push = false),
+    "mleko|молоко" to ShelfProfile(3.0, 7),
+    "jajk|jaja|яйц|яєц" to ShelfProfile(6.7, 28),
+    "chleb|хліб|bułk|булоч" to ShelfProfile(3.0, 5),
+    "mrożon|заморож" to ShelfProfile(8.0, 240),
+    "ryb|риб|łosoś|лосос" to ShelfProfile(1.5, 2),
+    "kurczak|wieprzow|wołow|mięs|курк(?!ум)|свинин|яловичин|м'яс|фарш" to ShelfProfile(2.0, 3),
+    "szynk|kiełbas|парів|ковбас|шинк" to ShelfProfile(5.0, 7),
+    "jogurt|kefir|йогурт|кефір|twaróg|сир кисл" to ShelfProfile(4.0, 14),
+    "(?:sery?|сир)(?!\\p{L})" to ShelfProfile(6.7, 30),
+    "sok |sok$|сік|сок" to ShelfProfile(4.0, 7),
+    "piwo|wino(?!gr)|пиво|вино(?!гр)" to ShelfProfile(8.0, 1095),
+    "wódk|whisk|koniak|горілк|віскі|коньяк" to ShelfProfile(60.0, 1825),
+    "sos |sos$|ketchup|кетчуп|соус" to ShelfProfile(60.0, 180, refBaseQty = 1000.0),
+    "sałat|zieleni|салат|зелень|гриб|grzyb" to ShelfProfile(3.0, 5)
+  ).map { (words, profile) -> Regex("(?<!\\p{L})(?:$words)") to profile }
 
   /**
    * The profile for a pantry product: the table by catalog id, then the words in its name, then the

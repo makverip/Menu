@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' https: data:; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'none'; form-action 'self'" />
   <meta name="theme-color" content="#2D7A4F" />
   <meta name="description" content="Сімейна Кухня & Меню: вводьте продукти вдома, знаходьте готові рецепти, списуйте при готуванні та автоматично формуйте список покупок." />
   <meta name="mobile-web-app-capable" content="yes" />
@@ -30,13 +31,6 @@
           <h1 class="brand-title">Кухня &amp; Меню</h1>
           <p class="brand-subtitle" id="headerStats">Завантаження...</p>
         </div>
-      </div>
-
-      <div class="header-actions">
-        <button type="button" class="sync-pill" id="openSyncBtn" title="Сімейна синхронізація">
-          <span class="sync-dot" id="syncDot"></span>
-          <span id="syncLabel">Локально</span>
-        </button>
       </div>
     </header>
 
@@ -347,35 +341,6 @@
           <button type="submit" class="btn btn-primary">Зберегти рецепт</button>
         </div>
       </form>
-    </div>
-  </div>
-
-  <!-- MODAL: FAMILY SYNC -->
-  <div class="modal-backdrop hidden" id="syncModal" role="dialog" aria-modal="true" aria-labelledby="syncModalTitle">
-    <div class="modal-sheet compact-sheet">
-      <div class="modal-header">
-        <h2 id="syncModalTitle">👨‍👩‍👧 Сімейна синхронізація</h2>
-        <button type="button" class="icon-btn" id="syncCloseBtn" aria-label="Закрити">✕</button>
-      </div>
-      <div class="modal-body">
-        <p class="muted-text">
-          Створіть нову сімейну кімнату або введіть код, який вам надіслали рідні, щоб комора та список покупок оновлювались на всіх телефонах (через Vercel + Upstash Redis). Без коду дані надійно зберігаються локально на пристрої.
-        </p>
-
-        <div class="field-group">
-          <label for="familyCodeInput">Код сім'ї</label>
-          <div class="code-input-row">
-            <input type="text" id="familyCodeInput" placeholder="ABCD-EFGH-JKMN" maxlength="14" autocomplete="off" autocapitalize="characters" />
-            <button type="button" class="btn btn-outline" id="generateCodeBtn">Створити нову</button>
-          </div>
-        </div>
-
-        <div id="syncStatusBox" class="sync-status-box"></div>
-      </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-ghost" id="disconnectSyncBtn">Працювати локально</button>
-        <button type="button" class="btn btn-primary" id="connectSyncBtn">Приєднатися за кодом</button>
-      </div>
     </div>
   </div>
 

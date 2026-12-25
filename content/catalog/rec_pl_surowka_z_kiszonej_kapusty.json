@@ -103,7 +103,7 @@
         }
       ],
       "textPl": "Zetrzyj {i:carrot|marchew} i {i:apples|jabłko} na tarce o grubych oczkach, a {i:onion|cebulę} posiekaj drobno.",
-      "textUk": "Натріть {i:carrot|моркву} та {i:apples|яблуко} на крупній тертці, а {i:onion|цибулю} дрібно порубайте."
+      "textUk": "Натріть {i:carrot|моркву} та {i:apples|яблуко} на грубій тертці, а {i:onion|цибулю} дрібно порубайте."
     },
     {
       "id": "s3",

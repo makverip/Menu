@@ -55,7 +55,7 @@
       "nameUk": "Майоран",
       "quantity": 1,
       "unitCode": "g",
-      "notePl": "około 1 łyżeczka",
+      "notePl": "około 1 łyżeczki",
       "noteUk": "близько 1 чайної ложки"
     },
     {
@@ -115,8 +115,8 @@
           "key": "whole_chicken"
         }
       ],
-      "textPl": "Wyjmij z jamy {i:whole_chicken|kurczaka} podroby, opłucz go i dokładnie osusz ręcznikiem papierowym.",
-      "textUk": "Вийміть із порожнини {i:whole_chicken|курки} потрухи, промийте її й ретельно обсушіть паперовим рушником."
+      "textPl": "Wyjmij z jamy {i:whole_chicken|kurczaka} podroby i dokładnie osusz go ręcznikiem papierowym, nie myjąc.",
+      "textUk": "Вийміть із порожнини {i:whole_chicken|курки} потрухи й ретельно обсушіть її паперовим рушником, не промиваючи."
     },
     {
       "id": "s2",
@@ -209,7 +209,7 @@
         "labelUk": "Запікання курки"
       },
       "textPl": "Piecz w nagrzanym piekarniku, w połowie czasu polej kurczaka sokiem z naczynia. Jeśli skóra za szybko brązowieje, przykryj ją folią.",
-      "textUk": "Запікайте в розігрітій духовці, посередині часу полийте курку соком із форми. Якщо шкірка надто швидко темніє, накрийте її фольгою.",
+      "textUk": "Запікайте в розігрітій духовці, через половину часу полийте курку соком із форми. Якщо шкірка надто швидко темніє, накрийте її фольгою.",
       "cuePl": "skórka jest złocista, a z udka wypływa przejrzysty sok",
       "cueUk": "шкірка золотиста, а зі стегна витікає прозорий сік"
     },

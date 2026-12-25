@@ -1,4 +1,7 @@
 import { createHash, createPublicKey, timingSafeEqual, verify } from 'node:crypto';
+import { clientIp, networkSalt, sha256Hex } from '../../lib/request-guard.js';
+
+export { sha256Hex };
 
 /**
  * Shared request security for the community endpoints.
@@ -11,10 +14,6 @@ import { createHash, createPublicKey, timingSafeEqual, verify } from 'node:crypt
  */
 
 export const MAX_CLOCK_SKEW_MS = 10 * 60 * 1000;
-
-export function sha256Hex(input) {
-  return createHash('sha256').update(input).digest('hex');
-}
 
 export function parseStored(value) {
   if (value == null) return null;
@@ -74,9 +73,8 @@ export function verifyDeviceEnvelope(body, now = Date.now(), maxPayload = 4000) 
  * Coarse network id: IPv4 /24 or IPv6 /48, salted and hashed. Used only to require that
  * agreeing votes come from different networks and for rate limits; the address itself is never stored.
  */
-export function networkKey(req, salt = process.env.NETWORK_SALT || 'spizarnia-network-v1') {
-  const fwd = String(req.headers?.['x-forwarded-for'] || '');
-  const ip = (fwd.split(',')[0] || req.socket?.remoteAddress || 'unknown').trim();
+export function networkKey(req, salt = networkSalt()) {
+  const ip = clientIp(req);
   let prefix = ip;
   if (/^\d+\.\d+\.\d+\.\d+$/.test(ip)) {
     prefix = ip.split('.').slice(0, 3).join('.');

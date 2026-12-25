@@ -129,8 +129,8 @@
           "key": "eggs"
         }
       ],
-      "textPl": "Rozbij {i:eggs|jajka} do dwóch małych miseczek, zamieszaj wodę łyżką, żeby powstał wir, i wsuń po dwa jajka; resztę ugotuj tak samo.",
-      "textUk": "Розбийте {i:eggs|яйця} у дві маленькі мисочки, розмішайте воду ложкою, щоб утворилася воронка, і вилийте по два яйця; решту зваріть так само."
+      "textPl": "Rozbij {i:eggs|jajka} do osobnych miseczek. Zamieszaj wodę łyżką, żeby powstał wir, i wsuń w środek jedno jajko; kolejne gotuj tak samo, po jednym. Kilka naraz wsuwaj bez wiru, po przeciwnych stronach garnka.",
+      "textUk": "Розбийте {i:eggs|яйця} в окремі мисочки. Розмішайте воду ложкою, щоб утворилася воронка, і влийте в середину одне яйце; наступні варіть так само, по одному. Кілька яєць одразу вливайте без воронки, з різних боків каструлі."
     },
     {
       "id": "s4",
@@ -157,8 +157,8 @@
           "key": "black_pepper"
         }
       ],
-      "textPl": "Połóż jajka na grzankach i oprósz {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
-      "textUk": "Покладіть яйця на грінки й посоліть {i:salt|сіллю}, поперчіть {i:black_pepper|перцем}."
+      "textPl": "Połóż jajka na grzankach i dopraw {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
+      "textUk": "Покладіть яйця на грінки й приправте {i:salt|сіллю} та {i:black_pepper|перцем}."
     }
   ]
 }
