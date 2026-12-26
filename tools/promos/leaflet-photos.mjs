@@ -8,11 +8,11 @@ import sharp from 'sharp';
 import { MAX_PHOTO_BYTES } from '../../lib/chains/feed.js';
 import { fetchBytes } from '../../lib/chains/http.js';
 import { findBoxes, loadPage } from './biedronka-ocr.mjs';
-import { cutFragment, fragmentsOf } from './leaflet-crop.mjs';
+import { cutFragment, fragmentsBeside, fragmentsOf } from './leaflet-crop.mjs';
 import { createPageReader, hullOf, placesOf } from './lidl-page.mjs';
 
 /** Raised when the pictures get better, so that the ones already sent are made again. */
-const VERSION = 1;
+const VERSION = 2;
 
 /** The same offer has the same id in every run, so a picture is made and sent once. */
 export function leafletPhotoId(offer) {
@@ -76,29 +76,61 @@ async function fromBiedronkaPages(offers, { onPhoto, log, fetchPicture }) {
   }
 }
 
+/** The reader of Auchan's pages found every price box, so every neighbour is known. */
+async function fromAuchanPages(offers, { onPhoto, log, fetchPicture }) {
+  for (const [url, onPage] of groupBy(offers, (o) => o.picture.url)) {
+    try {
+      const bytes = await fetchPicture(url);
+      const placed = onPage.map((offer) => ({ id: offer, price: offer.picture.area.box, words: offer.picture.area.words }));
+      const isOwn = (box) => placed.some(({ price }) => price.x === box.x && price.y === box.y);
+      await cutAll(bytes, await fragmentsBeside(bytes, placed, onPage[0].picture.area.others.filter((box) => !isOwn(box))), onPhoto);
+    } catch (err) {
+      log(`page ${url}: ${err.message}`);
+    }
+  }
+}
+
 /** Lidl shows a product first alone on a page of its own, then among others on the next: looked for on both. */
-async function fromLidlPages(offers, { onPhoto, log, fetchPicture, pagesOf, cacheDir }) {
-  const reader = await createPageReader({ cacheDir });
+async function fromLidlPages(offers, { onPhoto, log, fetchPicture, pagesOf, cacheDir, openReader }) {
+  const reader = await openReader({ cacheDir });
   try {
     for (const [leafletId, ofLeaflet] of groupBy(offers, (o) => o.leaflet.id)) {
       const urls = pagesOf[leafletId] ?? [];
       const byPage = groupBy(ofLeaflet, (o) => o.leaflet.page);
-      let left = [];
-      for (let no = 1; no <= urls.length; no += 1) {
-        const wanted = [...(byPage.get(no) ?? []), ...left.map((offer) => ({ ...offer, onOtherPage: true, original: offer }))];
-        left = [];
-        if (!wanted.length) continue;
+      // Offers still to be found on the page after their own, each with the fragment to fall back on, if any.
+      let left = new Map();
+      for (let no = 1; no <= urls.length + 1; no += 1) {
+        const before = left;
+        left = new Map();
+        const own = byPage.get(no) ?? [];
+        const again = [...before.keys()].map((offer) => ({ ...offer, onOtherPage: true, original: offer }));
+        const found = new Set();
+        const fallBack = async () => {
+          for (const [offer, spare] of before) if (spare && !found.has(offer)) await cutAll(spare.bytes, [[offer, spare.box]], onPhoto);
+        };
+        if (no > urls.length || !(own.length + again.length)) {
+          await fallBack();
+          continue;
+        }
         try {
+          const wanted = [...own, ...again];
           const bytes = await fetchPicture(urls[no - 1]);
           const { places, others } = placesOf(wanted, await reader.wordsOf(bytes), await sharp(bytes).metadata());
           // Alone on its page a product stands under its words, large.
           const opens = wanted.length === 1 && !others.length ? 'round' : 'up';
           const fragments = await fragmentsOf(bytes, wanted.map((offer, i) => ({ id: offer, box: places[i], opens })).filter((p) => p.box), others);
-          await cutAll(bytes, [...fragments].map(([offer, box]) => [offer.original ?? offer, box]), onPhoto);
-          left = wanted.filter((offer) => !offer.onOtherPage && !fragments.has(offer));
+          for (const [offer, box] of fragments) {
+            if (box.isAround && !offer.onOtherPage) left.set(offer, { bytes, box });
+            else if (!box.isAround || !before.get(offer.original)) {
+              await cutAll(bytes, [[offer.original ?? offer, box]], onPhoto);
+              found.add(offer.original);
+            }
+          }
+          for (const offer of own) if (!fragments.has(offer)) left.set(offer, null);
         } catch (err) {
           log(`Lidl ${leafletId} page ${no}: ${err.message}`);
         }
+        await fallBack();
       }
     }
   } finally {
@@ -110,13 +142,15 @@ async function fromLidlPages(offers, { onPhoto, log, fetchPicture, pagesOf, cach
  * Makes the pictures of `offers`; one that cannot be made is left out and the app shows its own drawing.
  * @param {{storeId:string, leaflet:Object, picture:Object|null, name:string, price:number}[]} offers
  * @param {{onPhoto:(offer:Object, webp:Buffer)=>Promise<void>|void, pagesOf?:Object<string,string[]>, cacheDir?:string,
- *   log?:Function, fetchPicture?:(url:string)=>Promise<Buffer>}} options `pagesOf`: Lidl's leaflet id → its page pictures
+ *   log?:Function, fetchPicture?:(url:string)=>Promise<Buffer>, openReader?:typeof createPageReader}} options
+ *   `pagesOf`: Lidl's leaflet id → its page pictures; `openReader`: what reads the words of those pages
  */
-export async function makeLeafletPhotos(offers, { onPhoto, pagesOf = {}, cacheDir, log = () => {}, fetchPicture = (url) => fetchBytes(url) }) {
-  const options = { onPhoto, pagesOf, cacheDir, log, fetchPicture };
+export async function makeLeafletPhotos(offers, { onPhoto, pagesOf = {}, cacheDir, log = () => {}, fetchPicture = (url) => fetchBytes(url), openReader = createPageReader }) {
+  const options = { onPhoto, pagesOf, cacheDir, log, fetchPicture, openReader };
   const own = offers.filter((o) => o.picture && !o.picture.area);
   const biedronka = offers.filter((o) => o.storeId === 'biedronka' && o.picture?.area);
+  const auchan = offers.filter((o) => o.storeId === 'auchan' && o.picture?.area);
   const lidl = offers.filter((o) => o.storeId === 'lidl');
   // Different sites: they do not wait for each other.
-  await Promise.all([own.length && fromOwnPhotos(own, options), biedronka.length && fromBiedronkaPages(biedronka, options), lidl.length && fromLidlPages(lidl, options)]);
+  await Promise.all([own.length && fromOwnPhotos(own, options), biedronka.length && fromBiedronkaPages(biedronka, options), auchan.length && fromAuchanPages(auchan, options), lidl.length && fromLidlPages(lidl, options)]);
 }

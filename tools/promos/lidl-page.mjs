@@ -90,7 +90,8 @@ function textBlocks(words, page) {
 
 /** Gives every price the block of words it belongs to. A price without one stands for a block of its own. */
 function pricedBlocks(words, page) {
-  const blocks = textBlocks(words, page).filter((b) => b.lines.length > 1);
+  // Scraps of print on a package are no words of the leaflet.
+  const blocks = textBlocks(words, page).filter((b) => b.lines.length > 1 && b.lines.some((l) => /\p{L}{4}/u.test(l)));
   const yellow = words.filter((w) => w.isYellow);
   const items = [];
   // "Cena regularna" stands under every price.
@@ -112,6 +113,16 @@ function pricedBlocks(words, page) {
   return items;
 }
 
+/** What is left of the item's name, line by line, without the offer's words: another brand or kind, if anything. */
+function strangersIn(item, words, isSize) {
+  const end = item.lines.findIndex(isSize);
+  const longest = [...words].sort((a, b) => b.length - a.length);
+  return item.lines.slice(0, end < 0 ? item.lines.length : end).map((line) => {
+    const rest = longest.reduce((text, word) => text.replace(word, ' '), line);
+    return { isWhole: rest === line, letters: rest.replace(/[^\p{L}]/gu, '').length };
+  });
+}
+
 /**
  * How well an item of the page fits an offer: 0 when it cannot be the one. An offer looked for on a page
  * other than its own (`onOtherPage`) has to stand there at its very price.
@@ -125,12 +136,19 @@ export function fit(offer, item) {
   const size = squashed(pack);
   // The unit is a small letter that OCR may lose. "1kg = 23,98" is the price of a kilogram, not the size.
   const number = /^\d+(?:x\d+)?/.exec(size)?.[0] ?? '';
-  const hasSize = number.length > 1 && item.lines.some((l) => (l.startsWith(size) && l[size.length] !== '=') || l === number);
+  const isSize = (l) => (l.startsWith(size) && l[size.length] !== '=') || l === number;
+  const hasSize = number.length > 1 && item.lines.some(isSize);
   // "1 L" comes out as "1", "11" or "1l": enough only beside the whole name.
   const mayBeSize = number.length === 1 && share > 0.9 && item.lines.some((l) => l === size || l === number || l === `${number}1`);
   const digits = String(Math.round(offer.price * 100));
   // The first "1" of a price is thin enough to be missed: "2,49" for "12,49". The zlotys may stand apart from the grosze.
   const hasPrice = item.prices.some((p, i) => p.startsWith(digits) || p + (item.prices[i + 1] ?? '') === digits || (p.length > 2 && digits === `1${p.slice(0, digits.length - 1)}`));
+  const strangers = number ? strangersIn(item, words, isSize) : [];
+  // OCR may miss a word of the name. With the very price and size, and no word of another product, it is still the one.
+  if (share >= 0.45 && share < 0.85 && hasPrice && hasSize && strangers.every((s) => s.letters < 3)) return share;
+  // "Vizir" over "Kapsułki do prania 38 szt." makes them no capsules of Ariel's.
+  const begins = strangers.findIndex((s) => !s.isWhole);
+  if (!hasPrice && strangers.slice(0, Math.max(0, begins)).some((s) => s.letters > 3)) return 0;
   // "Ser edam" and "Ser gouda" share all but one word, their size and their price.
   if (share < 0.85 || !(hasPrice || (!offer.onOtherPage && (hasSize || mayBeSize)))) return 0;
   return share + (hasPrice ? 1 : 0) + (hasSize || mayBeSize ? 1 : 0);

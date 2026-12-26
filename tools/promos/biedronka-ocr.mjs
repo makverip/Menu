@@ -16,6 +16,7 @@
  * the OCR. `biedronka-page.mjs` then puts the texts together and keeps only what checks out.
  */
 import sharp from 'sharp';
+import { glyphOf } from './digits.mjs';
 
 /** Every length below is meant for a page this wide. */
 const PAGE_WIDTH = 1146;
@@ -225,27 +226,6 @@ export async function cut(page, box, ink, scale = 3) {
     .extend({ top: 20, bottom: 20, left: 20, right: 20, background: '#fff' })
     .png()
     .toBuffer();
-}
-
-/** Side of the grid a digit is reduced to before it is compared. */
-export const GLYPH_W = 12;
-export const GLYPH_H = 18;
-
-/** A digit's outline as shares of ink (0…9) on a GLYPH_W × GLYPH_H grid. */
-function glyphOf(a, at, stride) {
-  const cells = new Array(GLYPH_W * GLYPH_H);
-  for (let gy = 0; gy < GLYPH_H; gy += 1) {
-    for (let gx = 0; gx < GLYPH_W; gx += 1) {
-      const x0 = a.x + Math.floor((gx * a.w) / GLYPH_W);
-      const x1 = Math.max(x0 + 1, a.x + Math.floor(((gx + 1) * a.w) / GLYPH_W));
-      const y0 = a.y + Math.floor((gy * a.h) / GLYPH_H);
-      const y1 = Math.max(y0 + 1, a.y + Math.floor(((gy + 1) * a.h) / GLYPH_H));
-      let ink = 0;
-      for (let y = y0; y < y1; y += 1) for (let x = x0; x < x1; x += 1) if (at(y * stride + x)) ink += 1;
-      cells[gy * GLYPH_W + gx] = Math.round((ink / ((x1 - x0) * (y1 - y0))) * 9);
-    }
-  }
-  return { cells, aspect: a.w / a.h };
 }
 
 /**

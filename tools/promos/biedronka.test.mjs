@@ -2,8 +2,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { listBiedronkaLeaflets, parseLeafletLinks, parseLeafletPages, parseLeafletUuid } from '../../lib/chains/biedronka.js';
 import {
-  checkNumbers, dealFromDigits, finishName, kindsOf, packFromUnitPrice, parseCondition, parseOldPrice, parsePageDates, parsePercent,
-  parseUnitPrice, prettyName, priceUnder, readBlock, tidyLine,
+  checkNumbers, dealFromDigits, findTab, finishName, kindOf, kindsOf, packFromUnitPrice, parseCondition, parseOldPrice, parseOwnDays, parsePageDates, parsePercent,
+  parseUnitPrice, prettyName, priceUnder, readBlock, saysEveryday, tidyLine,
 } from './biedronka-page.mjs';
 
 const UUID = '01234567-89ab-cdef-0123-456789abcdef';
@@ -35,6 +35,40 @@ test('days of a page, across the new year too', () => {
   assert.deepEqual(parsePageDates('TYLKO W ŚRODĘ 23.12', '2026-12-22'), { from: '2026-12-23', to: '2026-12-23' });
   assert.equal(parsePageDates('Smacznego', '2026-12-22'), null);
   assert.equal(parsePageDates('31.02 - 32.13', '2026-12-22'), null);
+});
+
+test('an offer with days of its own', () => {
+  const page = { from: '2026-12-22', to: '2026-12-30' };
+  const own = (text) => parseOwnDays(text, page, '2026-12-22');
+  assert.deepEqual(own('OFERTA OD 23.12'), { from: '2026-12-23', to: '2026-12-30' });
+  assert.deepEqual(own('OFERTA DO 24.12'), { from: '2026-12-22', to: '2026-12-24' });
+  assert.deepEqual(own('OFERTA\nOD 22.12 DO 3.01'), { from: '2026-12-22', to: '2027-01-03' });
+  assert.deepEqual(own('OFERTA OD ŚRODY 23.12'), { from: '2026-12-23', to: '2026-12-30' });
+  assert.equal(own('OFERTA OD 31.12'), null, 'it would begin after its page has ended');
+  assert.equal(own('OFERTA OD'), null);
+});
+
+test('the tab with those days: yellow on black, right above the box', () => {
+  const picture = (ground, ink) => {
+    const [width, height] = [200, 120];
+    const data = Buffer.alloc(width * height * 3, 200);
+    for (let y = 40; y < 79; y += 1) for (let x = 20; x < 170; x += 1) (x % 5 ? ground : ink).forEach((v, i) => { data[(y * width + x) * 3 + i] = v; });
+    return { data, width, height };
+  };
+  const box = { x: 20, y: 80, w: 150, h: 40 };
+  assert.deepEqual(findTab(picture([10, 10, 10], [250, 230, 20]), box), { x: 20, y: 39, w: 150, h: 40 });
+  assert.equal(findTab(picture([10, 10, 10], [10, 10, 10]), box), null, 'a dark photo');
+  assert.equal(findTab(picture([250, 230, 20], [10, 10, 10]), box), null, 'the label of the card');
+  assert.equal(findTab(picture([10, 10, 10], [250, 230, 20]), { ...box, y: 20 }), null, 'no room above');
+});
+
+test('"Supercena" without a saving is the regular price', () => {
+  const group = { everyday: true, price: 9.99, condition: { type: 'none' }, percent: 0, lowest: 0 };
+  assert.equal(kindOf(group), 'regular');
+  for (const saving of [{ percent: 20 }, { pair: {} }, { lowest: 12.99 }, { loyalty: 'card' }, { condition: { type: 'min_qty', qty: 2 } }, { everyday: false }]) {
+    assert.equal(kindOf({ ...group, ...saving }), 'promo', JSON.stringify(saving));
+  }
+  assert.deepEqual(['SUPERCENA', 'Zawsze niskie ceny', '28% TANIEJ', 'CENA PRZY ZAKUPIE 3'].map(saysEveryday), [true, true, false, false]);
 });
 
 test('conditions in the yellow box', () => {

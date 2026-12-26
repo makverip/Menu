@@ -74,6 +74,18 @@ test('only groceries go to the app, never alcohol', () => {
   assert.deepEqual(groceriesOf(names.map((name) => offer({ name, price: 9.99 }))).map((o) => o.name), ['Kawa mielona Tchibo, 500 g', 'Orzeszki Felix, 240 g']);
 });
 
+test('party goods of a New Year leaflet are no groceries', () => {
+  const party = ['Balony New Year 6 szt.', 'Tuba ze złotymi gwiazdkami', 'Czapeczki, trąbki lub gwizdki 4 szt.', 'Wiaderko do chłodzenia szampana', 'Prezerwatywy Durex 12 szt.', 'Zestaw balonów foliowych', 'Girlanda'];
+  const food = ['Kurczak w tubce 100 g', 'Balonik gumy do żucia 20 g', 'Ryba w sosie po grecku 500 g', 'Krokiety z mięsem 400 g'];
+  assert.deepEqual(groceriesOf([...party, ...food].map((name) => offer({ name, price: 9.99 }))).map((o) => o.name), food);
+});
+
+test('infant formula is never sent, food for babies is', () => {
+  const rows = toPromos(['Mleko Nan Optipro plus 2, 800 g', 'Mleko początkowe Bebiko 1, 600 g', 'Kaszka mleczno-ryżowa BoboVita, 230 g', 'Mleko UHT Łaciate, 1 l']
+    .map((name) => offer({ name, pack: null, price: 9.99 })));
+  assert.deepEqual(rows.map((r) => r.productTitlePl), ['Kaszka mleczno-ryżowa BoboVita, 230 g', 'Mleko UHT Łaciate, 1 l']);
+});
+
 test('the same offer has the same id from run to run, and one row', () => {
   const rows = toPromos([offer({ price: 9.99 }), offer({ price: 9.99 })]);
   assert.equal(rows.length, 1);

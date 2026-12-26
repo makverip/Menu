@@ -2,7 +2,8 @@ name: Chain leaflets
 
 # Reads the current offers off the chains' own sites (Biedronka, Lidl, Auchan, Dino) and sends them to
 # /api/promos. A page read once is kept in the cache, so a run between two leaflets only looks at the
-# lists. A chain that cannot be read turns the run red and keeps its last good offers.
+# lists. A chain that cannot be read, or gives far fewer offers than usual, turns the run red and keeps
+# its last good offers; the others are sent all the same.
 on:
   push:
     branches: [main]
@@ -41,9 +42,12 @@ jobs:
           cache: npm
           cache-dependency-path: tools/promos/package-lock.json
 
-      # pdftotext reads Lidl's leaflet, tesseract Auchan's.
-      - name: Install PDF and OCR tools
-        run: sudo apt-get update && sudo apt-get install -y poppler-utils tesseract-ocr tesseract-ocr-pol
+      # libfontconfig1 is what xpdf below needs. Auchan's list of leaflets is drawn by a script of its site
+      # and is read with Chrome, which the runner has.
+      - name: Install what xpdf needs
+        run: |
+          sudo apt-get update && sudo apt-get install -y libfontconfig1
+          google-chrome --version || echo "::warning::No Chrome on this runner: Auchan cannot be read"
 
       - name: Install dependencies
         run: npm ci --prefix tools/promos --no-audit --no-fund
@@ -57,11 +61,33 @@ jobs:
           key: chain-leaflets-${{ github.run_id }}
           restore-keys: chain-leaflets-
 
+      # Lidl's leaflet is read with xpdf's pdftotext: poppler's program of the same name lays the text out
+      # differently. The program is kept in the cache and checked every time. Without it only Lidl is not
+      # read, which turns the run red at the end.
+      - name: Get pdftotext of xpdf
+        continue-on-error: true
+        env:
+          ARCHIVE: xpdf-tools-linux-4.06
+          ARCHIVE_SHA256: 940c137cbd1856e45813da1a25c12e8dd3dc8997b8ea735feb858684603031e3
+          PROGRAM_SHA256: 0d461a0914f5b87da1c2f008b2d0d52b7fef4d29d7f0d9c09441afe90ff2700b
+        run: |
+          kept=.cache/xpdf/pdftotext
+          bin="$RUNNER_TEMP/xpdf-bin"
+          mkdir -p .cache/xpdf "$bin"
+          if ! echo "$PROGRAM_SHA256  $kept" | sha256sum --check --status; then
+            curl --fail --silent --show-error --location --retry 3 --max-time 120 --output "$RUNNER_TEMP/xpdf.tar.gz" "https://dl.xpdfreader.com/$ARCHIVE.tar.gz"
+            echo "$ARCHIVE_SHA256  $RUNNER_TEMP/xpdf.tar.gz" | sha256sum --check
+            tar --extract --gzip --to-stdout --file "$RUNNER_TEMP/xpdf.tar.gz" "$ARCHIVE/bin64/pdftotext" > "$kept"
+            echo "$PROGRAM_SHA256  $kept" | sha256sum --check
+          fi
+          install -m 755 "$kept" "$bin/pdftotext"
+          echo "$bin" >> "$GITHUB_PATH"
+
       - name: Read the leaflets
         run: node tools/promos/collect.mjs
         env:
           PROMO_PUSH_URL: ${{ vars.PROMO_PUSH_URL || 'https://menu-spizarnia.vercel.app/api/promos' }}
-          PROMO_ADMIN_TOKEN: ${{ secrets.PROMO_ADMIN_TOKEN || secrets.ADMIN_TOKEN }}
+          PROMO_ADMIN_TOKEN: ${{ secrets.PROMO_ADMIN_TOKEN }}
 
       - name: Save cache
         if: always()

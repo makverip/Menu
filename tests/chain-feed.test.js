@@ -161,6 +161,15 @@ test('ended offers go at midnight in Warsaw; a chain without any says so', async
   assert.equal(store(await get(), 'biedronka').status, 'unavailable', 'nobody has looked for days');
 });
 
+test('Auchan without a leaflet found is not said to have none, and its page is named', async () => {
+  const { put, get } = setup();
+  await put({ reading: { storeId: 'auchan', offers: [], leafletUrl: 'https://www.auchan.pl/pl/gazetki' } });
+  const auchan = store(await get(), 'auchan');
+  assert.deepEqual([auchan.status, auchan.leafletUrl], ['unavailable', 'https://www.auchan.pl/pl/gazetki']);
+  await put(reading([offer({ storeId: 'auchan' })], 'auchan'));
+  assert.equal(store(await get(), 'auchan').status, 'ok');
+});
+
 test('"Od 28.12" turns to "Do 30.12" on the day', async () => {
   const { put, get, wait } = setup('2026-12-27T12:00:00Z');
   await put(reading([offer({ from: '2026-12-28', to: '2026-12-30' })]));

@@ -35,6 +35,21 @@ export function parsePageDates(text, today) {
   return days <= 31 ? { from, to } : null;
 }
 
+/**
+ * The days on an offer's own tab: "OFERTA OD 23.12", "OFERTA DO 24.12", "OFERTA OD 22.12 DO 3.01". What it
+ * does not say stands as on the page. Null when no day was read, or none that fits the page's.
+ */
+export function parseOwnDays(text, page, today) {
+  const t = ascii(text);
+  const both = parsePageDates(t.replace(/\s*(?<![a-z])do(?![a-z])\s*/g, '-').replace(/(?<=\d)\.(?=-)/g, ''), today);
+  if (both) return both;
+  const m = /(?<![a-z])(od|do)\D{0,16}?(\d{1,2})[.,](\d{1,2})(?!\d)/.exec(t);
+  const day = m && nearestDay(m[2], m[3], today);
+  if (!day) return null;
+  const days = m[1] === 'od' ? { from: day, to: page.to } : { from: page.from, to: day };
+  return days.from <= days.to ? days : null;
+}
+
 /** The leaflet prints no year: the one that puts the day nearest to `today`. */
 function nearestDay(day, month, today) {
   const year = Number(today.slice(0, 4));
@@ -255,6 +270,7 @@ export function checkNumbers({ price, single, percent, condition, packs = [], un
 
 const isCardLabel = (text) => /kart|apk|moja|aplikac/.test(ascii(text));
 const isNoise = (text) => /mieszaj|dowoln|codziennie|niskie ceny|biedronk/.test(ascii(text));
+export const saysEveryday = (text) => /super\s*cena|niskie\s*cen/.test(ascii(text));
 const isDealBox = (text) => /%|[\dtil]\s*\+|\+\s*[\dtil]|grat|taniej|drug|zakup|cena|za\s*\d|zl\b/.test(ascii(text));
 
 /** A line the OCR read, however short: "2+1" counts, a speck does not. */
@@ -295,6 +311,7 @@ export async function readPage(bytes, { ocr, leaflet, pageNo, today }) {
 
   const groups = [];
   for (const g of found.groups) {
+    const everyday = g.boxes.some((b) => saysEveryday(texts.get(b).text));
     const boxes = g.boxes.filter((b) => {
       const { text, deal } = texts.get(b);
       return deal || (!isNoise(text) && !(isCardLabel(text) && !/%|\+|zakup/.test(ascii(text))));
@@ -302,8 +319,8 @@ export async function readPage(bytes, { ocr, leaflet, pageNo, today }) {
     // Red digits on yellow, without a deal: "2,99 /kg".
     const plain = !g.price && boxes.length === 1 && !texts.get(boxes[0]).deal && !/%|taniej|grat|drug|zakup/.test(ascii(texts.get(boxes[0]).text))
       ? priceGlyphs(page, boxes[0], 'red') : null;
-    if (plain?.grosze.length === 2) groups.push({ price: boxes[0], ink: 'red', boxes: [] });
-    else if (g.price || boxes.some((b) => texts.get(b).deal || isDealBox(texts.get(b).text))) groups.push({ price: g.price, ink: 'white', boxes });
+    if (plain?.grosze.length === 2) groups.push({ price: boxes[0], ink: 'red', boxes: [], everyday });
+    else if (g.price || boxes.some((b) => texts.get(b).deal || isDealBox(texts.get(b).text))) groups.push({ price: g.price, ink: 'white', boxes, everyday });
   }
   const onTop = (l, box) => Math.abs(l.x - box.x) <= 24 && box.y - bottom(l) >= -14 && box.y - bottom(l) <= 30;
   await Promise.all(groups.map(async (g) => {
@@ -321,16 +338,17 @@ export async function readPage(bytes, { ocr, leaflet, pageNo, today }) {
     }
   }));
 
+  await Promise.all(groups.map(async (g) => { g.ownDays = await readOwnDays(page, g, ocr, dates, today); }));
   await matchWords(page, groups, found, ocr);
 
   const offers = [];
   for (const group of groups) {
-    const offer = await readGroup(page, group, { ocr, texts });
+    const offer = group.ownDays === null ? { why: 'its own days were not read', seen: group.name ?? '' } : await readGroup(page, group, { ocr, texts });
     if (offer.why) {
       skipped.push({ why: offer.why, seen: offer.seen });
       continue;
     }
-    const clean = cleanOffer({ ...offer, storeId: 'biedronka', kind: 'promo', ...dates, leaflet: { ...leaflet, page: pageNo }, source: 'ocr' });
+    const clean = cleanOffer({ ...offer, storeId: 'biedronka', ...dates, ...group.ownDays, leaflet: { ...leaflet, page: pageNo }, source: 'ocr' });
     // Where the offer stands on the page: what the picture is cut out by (tools/promos/cutout.mjs).
     if (clean) offers.push({ ...clean, area: { box: group.label ? outline({ boxes: [group.label, group.box] }) : group.box, words: offer.words } });
     else skipped.push({ why: 'not a usable offer', seen: offer.name });
@@ -345,6 +363,39 @@ async function readDates(page, ocr, today) {
     if (dates) return dates;
   }
   return null;
+}
+
+/** The black tab with yellow words that stands on some boxes, or null. */
+export function findTab(page, box) {
+  const h = 40;
+  const y0 = box.y - h - 1;
+  if (y0 < 0) return null;
+  let black = 0;
+  let yellow = 0;
+  for (let y = y0; y < y0 + h; y += 1) {
+    for (let x = box.x; x < right(box); x += 1) {
+      const i = (y * page.width + x) * 3;
+      const [r, g, b] = [page.data[i], page.data[i + 1], page.data[i + 2]];
+      if (Math.max(r, g, b) < 60) black += 1;
+      else if (r > 150 && g > 130 && b < 110) yellow += 1;
+    }
+  }
+  const all = box.w * h;
+  return black > all * 0.4 && yellow > all * 0.1 ? { x: box.x, y: y0, w: box.w, h } : null;
+}
+
+/** The days on the tab of a group: undefined when it has none, null when there are some that were not read. */
+async function readOwnDays(page, group, ocr, dates, today) {
+  const tab = findTab(page, group.box) ?? (group.label && findTab(page, { ...group.label, w: group.box.w }));
+  if (!tab) return undefined;
+  let isDated = false;
+  for (const scale of [3, 2, 4]) {
+    const text = await ocr.block(await cut(page, tab, 'onRed', scale));
+    const days = parseOwnDays(text, dates, today);
+    if (days) return days;
+    isDated ||= /ofert|\d[.,]\d/.test(ascii(text));
+  }
+  return isDated ? null : undefined;
 }
 
 /** A yellow box, enlarged or reduced to the size the OCR reads best; `complete` when no line is missing. */
@@ -463,6 +514,11 @@ async function readOld(page, pair, ocr, ink) {
   return found;
 }
 
+/** "SUPERCENA" and "Zawsze niskie ceny" that promise no saving are what the shop always asks, no promotion. */
+export function kindOf({ everyday, price, condition, percent, pair, lowest, loyalty }) {
+  return everyday && price && condition.type === 'none' && !percent && !pair && !lowest && !loyalty ? 'regular' : 'promo';
+}
+
 async function readGroup(page, group, { ocr, texts }) {
   const read = group.boxes.map((b) => texts.get(b));
   const boxTexts = read.map((r) => r.text);
@@ -541,6 +597,7 @@ async function readGroup(page, group, { ocr, texts }) {
     lowest30: group.lowest >= price ? group.lowest : 0,
     percent,
     condition,
+    kind: kindOf({ ...group, price, condition, percent }),
     loyalty: group.loyalty || (/kart[eęa]\s*mb|konto\s*mb/i.test(small) ? 'card' : ''),
     limit: limit ? Number(limit[1]) : 0,
     words: group.words,
