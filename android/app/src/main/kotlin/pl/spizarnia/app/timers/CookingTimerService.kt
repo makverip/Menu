@@ -16,7 +16,10 @@ import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
 import kotlinx.coroutines.cancel
 import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.collectLatest
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import pl.spizarnia.app.data.SpizarniaDatabase
@@ -73,6 +76,7 @@ class CookingTimerService : Service() {
     val display = TimerRuntime.display
     TimerNotifications.ensureChannels(this, display.lang)
     val notification = TimerNotifications.buildOngoing(this, session, now, display.lang, display.dish)
+    wasRefused = !areNotificationsOn(this)
     return try {
       if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
         ServiceCompat.startForeground(
@@ -92,11 +96,11 @@ class CookingTimerService : Service() {
     }
   }
 
-  /** Re-renders on every session change and wakes itself for the next ring / ring end. */
+  /** Re-renders on every session change (or when asked to) and wakes itself for the next ring / ring end. */
   private suspend fun follow() {
     val store = TimerRuntime.store(this)
     val db = SpizarniaDatabase.shared(this)
-    store.state.collectLatest { session ->
+    combine(store.state, redraws) { session, _ -> session }.collectLatest { session ->
       // Dish name and language for the notification (also right after a restart of the process).
       TimerRuntime.display = withContext(Dispatchers.IO) { AndroidTimerEffects.display(db, session) }
       while (true) {
@@ -120,6 +124,7 @@ class CookingTimerService : Service() {
   private fun render(session: CookingSessionState?, now: Long) {
     val display = TimerRuntime.display
     val notification = TimerNotifications.buildOngoing(this, session, now, display.lang, display.dish)
+    wasRefused = !areNotificationsOn(this)
     runCatching { NotificationManagerCompat.from(this).notify(TimerNotifications.ONGOING_ID, notification) }
   }
 
@@ -166,13 +171,29 @@ class CookingTimerService : Service() {
     @Volatile
     private var stopping = false
 
+    /** The notification was last drawn while the app might not show any, so nobody saw it. */
+    @Volatile
+    private var wasRefused = false
+
+    /** Counts the requests to draw the notification again although the session has not changed. */
+    private val redraws = MutableStateFlow(0)
+
+    private fun areNotificationsOn(context: Context) = NotificationManagerCompat.from(context).areNotificationsEnabled()
+
     /**
      * Starts the service unless it already runs (it follows the store by itself). Allowed while the
      * app is on screen, from an exact alarm and from a notification action; otherwise Android 12+
      * refuses, which is fine: the alarm path rings anyway.
+     *
+     * One that runs is asked to draw its notification again if the cook has allowed notifications
+     * since: the first timer starts before that question is answered, and Android does not bring a
+     * refused notification back by itself.
      */
     fun ensureStarted(context: Context) {
-      if (running && !stopping) return
+      if (running && !stopping) {
+        if (wasRefused && areNotificationsOn(context)) redraws.update { it + 1 }
+        return
+      }
       try {
         ContextCompat.startForegroundService(context, Intent(context, CookingTimerService::class.java))
       } catch (_: Exception) {

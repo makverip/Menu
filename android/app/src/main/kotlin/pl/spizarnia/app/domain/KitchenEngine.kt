@@ -1327,7 +1327,7 @@ object KitchenEngine {
     )
   }
 
-  private data class ItemDeal(val promo: StorePromo, val packs: Int, val calc: PromoCostCalc)
+  private data class ItemDeal(val promo: StorePromo, val calc: PromoCostCalc)
 
   /** The best deal one shop's [offers] have for [item], or null when there is none worth taking. */
   private fun dealFor(
@@ -1341,10 +1341,13 @@ object KitchenEngine {
       packs = { packsNeededForMissing(item.neededQty, item.unit, it) },
       cost = { promoCostFor(item, it, catalog).totalPln }
     ) ?: return null
-    val packs = packsNeededForMissing(item.neededQty, item.unit, promo)
     if (!isWorthTaking(item, promo, catalog)) return null
-    return ItemDeal(promo, packs, promoCostFor(item, promo, catalog))
+    return ItemDeal(promo, promoCostFor(item, promo, catalog))
   }
+
+  /** The very offer [item] was picked as from the leaflet, when it is one of this shop's [offers]. */
+  private fun pickedOffer(item: ShoppingItem, offers: StoreOffers): StorePromo? =
+    if (item.isStoreLocked) offers.withId(item.attachedPromoId) else null
 
   /** Below this, a second shop is not worth the trip and its items go back to the main store. */
   const val MIN_WORTHWHILE_STORE_SAVINGS_PLN = 2.0
@@ -1353,7 +1356,8 @@ object KitchenEngine {
    * Splits the active list over the stores the user allowed, honouring locked items and dropping
    * stores whose deals undercut the shelf price by under [MIN_WORTHWHILE_STORE_SAVINGS_PLN] in all —
    * nobody drives to a second shop for 80 groszy. Items with no deal anywhere land in the primary
-   * store. The plan's savings are only those the leaflets vouch for.
+   * store. The plan's savings are only those the leaflets vouch for. A row picked from the leaflet
+   * stays that very product, as it does with the whole list in one shop, cheaper ones beside it or not.
    *
    * A ticked row counts for the shop it was bought in: that stop is being made anyway, so ticking one
    * thing off never sends the rest of the shop's rows, and their prices, somewhere else.
@@ -1382,9 +1386,16 @@ object KitchenEngine {
     val chosen = HashMap<String, String>()
     val dealGain = HashMap<String, Double>()
     val unplaced = ArrayList<ShoppingItem>()
-    fun gainAt(item: ShoppingItem, storeId: String): Double =
-      dealFor(item, week.forStore(storeId), catalog)
-        ?.let { (shelfPrice(item, catalog) - it.calc.totalPln).coerceAtLeast(0.0) } ?: 0.0
+    fun gainAt(item: ShoppingItem, storeId: String): Double {
+      val offers = week.forStore(storeId)
+      val picked = pickedOffer(item, offers)
+      val cost = if (picked == null) {
+        dealFor(item, offers, catalog)?.calc?.totalPln
+      } else {
+        picked.takeIf { it.hasTerms && it.isCountable }?.let { promoCostFor(item, it, catalog).totalPln }
+      }
+      return cost?.let { (shelfPrice(item, catalog) - it).coerceAtLeast(0.0) } ?: 0.0
+    }
     for (item in shopping) {
       val boughtIn = item.assignedStoreId?.takeIf { item.isChecked && allowed.any { s -> s.id == it } } ?: continue
       chosen[item.id] = boughtIn
@@ -1442,7 +1453,8 @@ object KitchenEngine {
       chosen[item.id] = lockedStore ?: primaryStoreId
     }
 
-    // 4. Price each store's basket honestly: its own promos, catalog shelf price for the rest.
+    // 4. Price each store's basket as its rows are priced on the list: its own promos, and the usual
+    //    price for the rest, the leaflet's own where a picked deal has not begun yet.
     val allocations = allowed.mapNotNull { store ->
       val items = active.filter { chosen[it.id] == store.id }
       if (items.isEmpty()) return@mapNotNull null
@@ -1451,17 +1463,15 @@ object KitchenEngine {
       var matches = 0
       val assigned = items.map { item ->
         val offers = week.forStore(store.id)
-        val deal = dealFor(item, offers, catalog)
-        if (deal != null) {
-          if (dealApplies(deal.packs, deal.promo) && deal.promo.isPromotion) matches++
-          subtotal += deal.calc.totalPln
-          savings += deal.calc.savingsPln
-        } else {
-          subtotal += shelfPrice(item, catalog)
-        }
         // Another shop's offer is no use here, however it came to be attached.
-        val own = deal?.promo?.id ?: item.attachedPromoId?.takeIf { id -> offers.withId(id) != null }
-        item.copy(assignedStoreId = store.id, attachedPromoId = own)
+        val own = pickedOffer(item, offers) ?: dealFor(item, offers, catalog)?.promo ?: offers.withId(item.attachedPromoId)
+        val row = item.copy(assignedStoreId = store.id, attachedPromoId = own?.id)
+        val estimate = estimateShoppingItem(row, offers, catalog)
+        val deal = estimate.promo?.takeIf { it.hasTerms && it.isPromotion }
+        if (deal != null && dealApplies(packsNeededForMissing(row.neededQty, row.unit, deal), deal)) matches++
+        subtotal += estimate.pricePln
+        savings += estimate.savingsPln
+        row
       }
       StoreSplitAllocation(
         store = store,
@@ -1475,9 +1485,7 @@ object KitchenEngine {
     // 5. Compare with doing the whole list in one shop.
     val singleStoreCosts = allowed.map { store ->
       val promos = week.forStore(store.id)
-      store to active.sumOf { item ->
-        dealFor(item, promos, catalog)?.calc?.totalPln ?: shelfPrice(item, catalog)
-      }
+      store to active.sumOf { estimateShoppingItem(it, promos, catalog).pricePln }
     }
     val bestSingle = singleStoreCosts.minByOrNull { it.second }
     val splitCost = allocations.sumOf { it.subtotalPln }
