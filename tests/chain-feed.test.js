@@ -194,7 +194,7 @@ test('what cannot be vouched for is not stored', async () => {
     offer({ name: 'Piwo Żywiec, 500 ml' }), offer({ name: 'Karp filet', pack: null, singlePrice: 0, condition: { type: 'none' } }),
   ]));
   assert.deepEqual((await get()).body.promos, []);
-  for (const bad of [{}, { reading: { storeId: 'kaufland', offers: [] } }, { reading: { storeId: 'lidl' } }, { switches: { tesco: { offers: false } } },
+  for (const bad of [{}, { reading: { storeId: 'tesco', offers: [] } }, { reading: { storeId: 'lidl' } }, { switches: { tesco: { offers: false } } },
     { switches: { lidl: { offers: 'no' } } }, { switches: { lidl: { photos: true } } }, { switches: { lidl: { photos: 'on' } } }, { switches: {} }, { products: 'all' }, { promos: [] }, { switches: { lidl: { offers: false } }, products: [] }]) {
     assert.equal((await put(bad)).statusCode, 400, JSON.stringify(bad));
   }

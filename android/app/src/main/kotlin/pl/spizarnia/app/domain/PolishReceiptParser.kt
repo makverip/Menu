@@ -64,7 +64,7 @@ data class ParsedPolishReceipt(
 object PolishReceiptParser {
 
   // Built-in Polish supermarket receipt abbreviation stems -> canonical ingredient ID
-  // Covers Biedronka, Lidl, Kaufland, Dino, and Auchan thermal printer abbreviations.
+  // Covers Biedronka, Lidl, Kaufland, Dino, Auchan and Netto thermal printer abbreviations.
   private val receiptAbbreviationRules: List<Pair<String, List<String>>> = listOf(
     // ---- Fillets first: a weighed, unqualified "Filet" is chicken breast on every Polish POS,
     // so the fish and turkey fillets must claim their names before that fallback runs.
@@ -390,7 +390,7 @@ object PolishReceiptParser {
   )
 
   private val headerMetadataSkipRx = Regex(
-    """(\bNIP[\s:.-]*\d|\bSP\.\s*Z\s*O\.?\s*O|\bS\.A\.\b|JERONIMO\s+MARTINS|SKLEP\s+BIEDRONKA|LIDL\s+SP|KAUFLAND\s+POLSKA|DINO\s+POLSKA|MARKET\s+DINO|AUCHAN\s+POLSKA|^\s*UL\.|^\s*AL\.|\b\d{2}-\d{3}\b\s+[A-ZĄĆĘŁŃÓŚŹŻ]|^\s*\d{4}[-./]\d{2}[-./]\d{2}|\bNR\s+SYS|\bKASA\s*\d|\bKASJER)""",
+    """(\bNIP[\s:.-]*\d|\bSP\.\s*Z\s*O\.?\s*O|\bS\.A\.\b|JERONIMO\s+MARTINS|SKLEP\s+BIEDRONKA|LIDL\s+SP|KAUFLAND\s+POLSKA|DINO\s+POLSKA|MARKET\s+DINO|AUCHAN\s+POLSKA|NETTO\s+INDYGO|^\s*UL\.|^\s*AL\.|\b\d{2}-\d{3}\b\s+[A-ZĄĆĘŁŃÓŚŹŻ]|^\s*\d{4}[-./]\d{2}[-./]\d{2}|\bNR\s+SYS|\bKASA\s*\d|\bKASJER)""",
     RegexOption.IGNORE_CASE
   )
 
@@ -406,7 +406,7 @@ object PolishReceiptParser {
   private val weakFooterMarkerRx = Regex("""^\s*NIEFISKALNY\b""", RegexOption.IGNORE_CASE)
 
   private val discountOrRebateRx = Regex(
-    """(^\s*OPUST\b|^\s*RABAT\b|^\s*ZNI[ŻZ]KA\b|^\s*PROMOCJA\b|^\s*DISCOUNT\b|CENA\s+PO\s+OPU|RABAT\s+LIDL|LIDL\s+PLUS|MOJA\s+BIEDRONKA|KAUFLAND\s+CARD|SKARBONKA|UPUST\b)""",
+    """(^\s*OPUST\b|^\s*RABAT\b|^\s*ZNI[ŻZ]KA\b|^\s*PROMOCJA\b|^\s*DISCOUNT\b|CENA\s+PO\s+OPU|RABAT\s+LIDL|LIDL\s+PLUS|MOJA\s+BIEDRONKA|KAUFLAND\s+CARD|SKARBONKA|NETTO\+|UPUST\b)""",
     RegexOption.IGNORE_CASE
   )
 
@@ -803,6 +803,9 @@ object PolishReceiptParser {
   private val whitespaceRx = Regex("""\s+""")
   private val anyAmountRx = Regex("""(\d+[.,]\d{2})""")
   private val dinoWordRx = Regex("""\bdino\b""")
+
+  /** The company or a heading of its name alone: "netto" by itself is also the price without tax and the net weight. */
+  private val nettoShopRx = Regex("""\bnetto\s+(?:indygo\b|sp\.?\s*z\b)|\bnetto\+|\A\s*netto\s*\n""")
   private val fractionalKgWordRx = Regex("""\b(luz|na wage|waga)\b""")
   private val kgInLineRx = Regex("""\d+[.,]\d+\s*kg\b""")
   private val threeDecimalsRx = Regex("""^\d+[.,]\d{3}$""")
@@ -1022,6 +1025,7 @@ object PolishReceiptParser {
       folded.contains("kaufland") -> "kaufland"
       folded.contains("dino polska") || folded.contains("market dino") || dinoWordRx.containsMatchIn(folded) -> "dino"
       folded.contains("auchan") -> "auchan"
+      nettoShopRx.containsMatchIn(folded) -> "netto"
       else -> null
     }
   }

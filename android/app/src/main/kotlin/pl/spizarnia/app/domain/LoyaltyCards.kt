@@ -10,7 +10,8 @@ object LoyaltyCards {
     "biedronka" to "Moja Biedronka",
     "lidl" to "Lidl Plus",
     "kaufland" to "Kaufland Card",
-    "auchan" to "Skarbonka Auchan"
+    "auchan" to "Skarbonka Auchan",
+    "netto" to "Netto+"
   )
 
   /** The stores whose leaflets have prices for card holders only. */

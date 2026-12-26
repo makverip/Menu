@@ -38,6 +38,7 @@ import pl.spizarnia.app.model.CatalogTarget
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.components.*
+import pl.spizarnia.app.ui.i18n.promoSubtitle
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
 
@@ -400,7 +401,7 @@ private fun CatalogVariantTile(
     meta = variantMeta(variant, lang),
     note = when {
       packCount in 1 until minBuy -> str.catalogMinBuyNudge(minBuy)
-      promo != null -> if (promo.needsLoyaltyCard) str.onlyWithCard(promo.loyaltyCard) else promo.validLabel
+      promo != null -> if (promo.needsLoyaltyCard) str.onlyWithCard(promo.loyaltyCard) else promoSubtitle(promo, lang)
       else -> ""
     },
     price = price.headline,

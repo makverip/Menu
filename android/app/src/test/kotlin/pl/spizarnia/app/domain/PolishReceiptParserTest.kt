@@ -149,6 +149,28 @@ class PolishReceiptParserTest {
   }
 
   @Test
+  fun `a Netto receipt is told from the word netto on others`() {
+    val r = parse(
+      """
+      NETTO SP. Z O.O.
+      MOTANIEC 30, 73-108 KOBYLANKA
+      PARAGON FISKALNY
+      MLEKO UHT 3,2% 1L   1 * 3,49  3,49 C
+      MASLO EXTRA 200G    1 * 7,49  7,49 C
+      SUMA PLN 10,98
+      """
+    )
+    assertEquals("netto", r.detectedStoreId)
+    assertEquals(listOf("milk", "butter"), r.items.map { it.ingredientId })
+    assertEquals("netto", PolishReceiptParser.detectStoreFromReceipt("Netto\nul. Morska 12\nPARAGON FISKALNY"))
+    assertEquals("netto", PolishReceiptParser.detectStoreFromReceipt("NETTO INDYGO Sp. z o.o."))
+    for (other in listOf("WARTOSC NETTO 9,99\nVAT 23%", "SPRZEDAZ NETTO + PODATEK", "KAWA 500 G NETTO SPECJAL")) {
+      assertEquals(other, null, PolishReceiptParser.detectStoreFromReceipt(other))
+    }
+    assertEquals("lidl", PolishReceiptParser.detectStoreFromReceipt("LIDL SP. Z O.O. SP. K.\nRAZEM NETTO 8,12"))
+  }
+
+  @Test
   fun `learned user correction overrides fuzzy matching`() {
     val raw = "KAJZERKA PSZENNA 60G"
     val key = PolishReceiptParser.normalizeReceiptKey(raw)

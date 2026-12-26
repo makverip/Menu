@@ -1,6 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { collapseOf, isWorthSending, summaryOf } from './collect.mjs';
+import { CHAINS } from '../../lib/chains/feed.js';
+import { ProductCatalog } from '../../lib/catalog/products.js';
+import { READERS, collapseOf, isWorthSending, picturesWanted, summaryOf } from './collect.mjs';
 
 const today = '2026-12-25';
 const read = (storeId, offers, more = {}) => collapseOf({ storeId, offers, amount: offers, today, ...more });
@@ -23,6 +25,20 @@ test('few offers left after a holiday are no failure while the pages are read as
   assert.equal(read('biedronka', 10, { amount: 3.6, usual }), '');
   assert.match(read('biedronka', 10, { amount: 0.6, usual }), /0\.6 read, 3\.7 on/);
   assert.match(read('biedronka', 0, { amount: 0.6, usual }), /0\.6 read/, 'also when none of them is current');
+});
+
+test('every chain of the app has a reader', () => {
+  assert.deepEqual(Object.keys(READERS).sort(), [...CHAINS].sort());
+});
+
+test('a product is cut out of a picture of it, not out of a part of the page alone', () => {
+  const catalog = new ProductCatalog([]);
+  const offer = (storeId, name, area) => {
+    const o = { storeId, name, brand: '', pack: null, kinds: '', from: today, to: today, picture: { url: `https://pictures.test/${name}`, page: 1, area } };
+    return { ...o, productId: catalog.link(o, new Date(today)).product.id };
+  };
+  const offers = [offer('netto', 'Ser Gouda Mlekovita', { part: { x: 0, y: 0, w: 1, h: 1 } }), offer('kaufland', 'Kakao DecoMorreno', null)];
+  assert.deepEqual(picturesWanted(offers, catalog, ['netto', 'kaufland']).map((o) => o.name), ['Kakao DecoMorreno']);
 });
 
 test('no leaflet found is not a collapse', () => {

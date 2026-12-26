@@ -1,7 +1,7 @@
 # 🍲 Spiżarnia — Co na obiad, Spiżarnia i Promocje
 
 Rodzinny asystent kuchenny na rynek polski (**Android Native + Backend API**):
-wpisz produkty, które masz w domu, od razu zobacz gotowe przepisy, automatycznie odejmuj zużyte składniki podczas gotowania i generuj listę zakupów opartą na aktualnych promocjach (**Biedronka, Lidl, Kaufland, Auchan, Dino**).
+wpisz produkty, które masz w domu, od razu zobacz gotowe przepisy, automatycznie odejmuj zużyte składniki podczas gotowania i generuj listę zakupów opartą na aktualnych promocjach (**Biedronka, Lidl, Kaufland, Auchan, Dino, Netto**).
 
 ---
 
@@ -15,7 +15,7 @@ Zbudowana w 100% natywnie (zero WebView / zero warstwy przeglądarkowej — pły
 - **Kluczowe moduły MVP:**
   1. **🍳 Przepisy:** automatyczne sortowanie dań według zawartości Twojej spiżarni (`🟢 Gotowe teraz`, `🔥 Okazje w sklepie`, `🟡 Brakuje 1–2`), przeliczanie porcji, własne przepisy rodzinne oraz odliczanie zużytych składników ze spiżarni.
   2. **🧺 Spiżarnia:** szybkie dodawanie produktów z autouzupełnianiem, pakiety startowe 1 kliknięciem (*Podstawa w domu*, *Śniadania*, *Obiady*), konwersja jednostek (`g` ↔ `kg`, `ml` ↔ `l`).
-  3. **🛒 Zakupy (Tryb sklepowy):** porównanie koszyka między sieciami (**Biedronka, Lidl, Kaufland, Auchan, Dino**), automatyczne podpinanie promocji i realnej wielkości opakowań (np. kostka masła `200 g`), grupowanie według alejek sklepowych, blokada wygaszania ekranu oraz przenoszenie kupionych produktów prosto do spiżarni.
+  3. **🛒 Zakupy (Tryb sklepowy):** porównanie koszyka między sieciami (**Biedronka, Lidl, Kaufland, Auchan, Dino, Netto**), automatyczne podpinanie promocji i realnej wielkości opakowań (np. kostka masła `200 g`), grupowanie według alejek sklepowych, blokada wygaszania ekranu oraz przenoszenie kupionych produktów prosto do spiżarni.
   4. **🏷️ Promocje:** aktualne oferty w polskich sieciach z przyciskiem *„Dania z tym produktem”*, ulubione menu rodziny oraz historia gotowania.
 
 ### Budowanie aplikacji Android
@@ -67,7 +67,7 @@ Każde kolejne wydanie wymaga wyższego `versionCode` w `android/app/build.gradl
 
 Lekki serverless backend obsługujący aktualizację promocji oraz opcjonalną synchronizację między telefonami domowników:
 
-- `GET /api/promos` (`?store=biedronka|lidl|kaufland|auchan|dino`) — oferty odczytane z własnych stron i gazetek sieci (`lib/chains/`, workflow `promos-collect.yml`) oraz stan każdej sieci: `ok`, `empty` (brak ofert), `unavailable` (nie udało się odczytać), `off` (wyłączona). Zakończone oferty znikają o północy czasu warszawskiego.
+- `GET /api/promos` (`?store=biedronka|lidl|kaufland|auchan|dino|netto`) — oferty odczytane z własnych stron i gazetek sieci (`lib/chains/`, workflow `promos-collect.yml`) oraz stan każdej sieci: `ok`, `empty` (brak ofert), `unavailable` (nie udało się odczytać), `off` (wyłączona). Zakończone oferty znikają o północy czasu warszawskiego.
 - `GET /api/promos?photo=<id>` — fragment gazetki z ofertą albo wycięte zdjęcie produktu (WebP), tylko gdy przełącznik sieci, z której pochodzi, na to pozwala.
 - `PUT /api/promos` — jedno z: `{ reading }` (oferty jednej sieci), `{ products }` (katalog produktów), `{ photos }`, `{ switches }`. Chronione nagłówkiem `Authorization: Bearer <PROMO_ADMIN_TOKEN>` lub `<ADMIN_TOKEN>`; tak samo `GET ?products=1`, `GET ?leafletPhotos=1` i `GET ?switches=1`.
 - Wyłączniki: oferty i zdjęcia każdej sieci wyłącza się osobno, bez wdrożenia i bez aktualizacji aplikacji — w GitHubie *Actions → Chain switch* albo `node tools/promos/switch.mjs biedronka offers off`. Zdjęcia mają trzy stany: `leaflet` (fragment gazetki, domyślnie), `cutout` (same wycięte produkty) i `off`. Gdy sieć ma zastrzeżenia: `node tools/promos/switch.mjs biedronka photos cutout`. Wycięte produkty powstają w tle przy każdym zbieraniu ofert, więc zamiana działa od razu; oferta bez wyciętego zdjęcia pokazuje własny rysunek aplikacji.

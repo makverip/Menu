@@ -45,6 +45,18 @@ test('a percentage does not make up the price it was taken from', () => {
   assert.deepEqual(prices({ price: 5, percent: 40 }), [5, 0, 40]);
 });
 
+test('loose goods say in their name what the price is for', () => {
+  const title = (name, pack) => toPromo(offer({ name, pack, price: 3.49 })).productTitlePl;
+  assert.equal(title('Salami Gzella', { qty: 100, unit: 'g' }), 'Salami Gzella za 100 g');
+  assert.equal(title('Cytryna', { qty: 1000, unit: 'g' }), 'Cytryna za 1 kg');
+  assert.equal(title('Pomidor kg', { qty: 1000, unit: 'g' }), 'Pomidor kg');
+  assert.equal(title('Mąka Lubella 1 kg', { qty: 1000, unit: 'g' }), 'Mąka Lubella 1 kg');
+  assert.equal(title('Salami Gzella 150 g', { qty: 150, unit: 'g' }), 'Salami Gzella 150 g');
+  assert.equal(title('Mango', { qty: 1, unit: 'pcs' }), 'Mango');
+  const long = toPromo(offer({ name: `Kiełbasa ${'bardzo '.repeat(20)}długa`, pack: { qty: 100, unit: 'g' }, price: 3.49 }));
+  for (const text of [long.productTitlePl, long.productTitleUk]) assert.ok(text.length <= 100 && text.endsWith(' za 100 g'), text);
+});
+
 test('two sizes at one price are two rows', () => {
   const [small, big] = [250, 500].map((qty) => toPromo(offer({ price: 5, pack: { qty, unit: 'g' } })));
   assert.notEqual(small.id, big.id);

@@ -1,9 +1,9 @@
 name: Chain leaflets
 
-# Reads the current offers off the chains' own sites (Biedronka, Lidl, Auchan, Dino) and sends them to
-# /api/promos. A page read once is kept in the cache, so a run between two leaflets only looks at the
-# lists. A chain that cannot be read, or gives far fewer offers than usual, turns the run red and keeps
-# its last good offers; the others are sent all the same.
+# Reads the current offers off the chains' own sites (Biedronka, Lidl, Kaufland, Auchan, Dino, Netto) and
+# sends them to /api/promos. A page read once is kept in the cache, so a run between two leaflets only
+# looks at the lists. A chain that cannot be read, or gives far fewer offers than usual, turns the run red
+# and keeps its last good offers; the others are sent all the same.
 on:
   push:
     branches: [main]

@@ -6,6 +6,7 @@
 import sharp from 'sharp';
 import { createWorker } from 'tesseract.js';
 
+/** Not Netto: "masa netto" stands on every package, and Netto gives no pictures to cut products out of. */
 const CHAIN_NAME = /biedronk|\bdino\b|\blidl\b|auchan|kaufland/i;
 const SIDE = 1400;
 

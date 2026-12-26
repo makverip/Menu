@@ -55,6 +55,7 @@ fun storeLogoRes(storeId: String): Int = when (storeId.lowercase()) {
   "kaufland" -> R.drawable.logo_kaufland
   "auchan" -> R.drawable.logo_auchan
   "dino" -> R.drawable.logo_dino
+  "netto" -> R.drawable.logo_netto
   else -> R.drawable.logo_lidl
 }
 

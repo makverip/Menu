@@ -13,7 +13,7 @@ object R {
     "font/inter_regular.ttf", "font/inter_medium.ttf", "font/inter_semibold.ttf", "font/inter_bold.ttf",
     "font/manrope_semibold.ttf", "font/manrope_bold.ttf", "font/manrope_extrabold.ttf",
     "drawable-nodpi/logo_biedronka.png", "drawable-nodpi/logo_lidl.png", "drawable-nodpi/logo_kaufland.png",
-    "drawable-nodpi/logo_auchan.webp", "drawable-nodpi/logo_dino.webp"
+    "drawable-nodpi/logo_auchan.webp", "drawable-nodpi/logo_dino.webp", "drawable-nodpi/logo_netto.webp"
   )
 
   object font {
@@ -32,6 +32,7 @@ object R {
     const val logo_kaufland = 9
     const val logo_auchan = 10
     const val logo_dino = 11
+    const val logo_netto = 12
   }
 
   internal fun name(id: Int): String = files[id]

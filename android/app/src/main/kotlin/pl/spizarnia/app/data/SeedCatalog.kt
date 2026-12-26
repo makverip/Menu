@@ -34,6 +34,12 @@ object SeedCatalog {
       name = "Dino",
       subtitlePl = "Najbliżej domu · Świeże mięso i nabiał",
       subtitleUk = "Поруч із домом · Свіже м'ясо та молочка"
+    ),
+    Store(
+      id = "netto",
+      name = "Netto",
+      subtitlePl = "Duński dyskont · Nowa gazetka co tydzień",
+      subtitleUk = "Данський дискаунтер · Нова газетка щотижня"
     )
   )
 

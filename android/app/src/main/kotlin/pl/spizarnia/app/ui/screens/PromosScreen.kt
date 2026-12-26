@@ -30,6 +30,7 @@ import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.ui.PromoWithUsage
 import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.promoSmallPrint
+import pl.spizarnia.app.ui.i18n.promoSubtitle
 import pl.spizarnia.app.ui.i18n.promoTerms
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
@@ -213,8 +214,8 @@ private fun PromoTile(
 
   ProductTile(
     name = title,
-    meta = if (isBox) listOf(str.productsInPromo(entry.variants.size), promo.validLabel).filter { it.isNotBlank() }.joinToString(" · ")
-    else promo.validLabel,
+    meta = if (isBox) listOf(str.productsInPromo(entry.variants.size), promoSubtitle(promo, lang)).filter { it.isNotBlank() }.joinToString(" · ")
+    else promoSubtitle(promo, lang),
     // Leaflet small print the shopper needs at the shelf: loyalty card and daily limit.
     note = promoSmallPrint(promo, str),
     price = price.headline,
@@ -269,7 +270,7 @@ private fun PromoSheet(
   AppSheet(
     onDismiss = onDismiss,
     title = promo.productTitle(lang),
-    subtitle = promo.validLabel,
+    subtitle = promoSubtitle(promo, lang),
     scrollable = false,
     // A box has a button for each of its products instead.
     footer = if (isBox) null else ({
