@@ -381,6 +381,77 @@ class PromoAndMultiStoreTest {
     assertTrue(plan.bestSingleStoreCostPln > plan.totalSplitCostPln)
   }
 
+  @Test
+  fun `a shop of the split costs what its rows show while a picked deal has not begun`() {
+    // The leaflet of 28.12 read two days early: until then a lemon costs its regular price there.
+    val lemons = priced("netto-lemon", "netto", "lemon", 1000.0, "g", 5.99)
+      .copy(regularPrice = 11.99, discountPercent = 50, startsAt = "2026-12-28", validLabel = "Od 28.12")
+    val butter = priced("lidl-butter", "lidl", "butter", 200.0, "g", 1.99)
+    val shops = SeedCatalog.stores.filter { it.id == "lidl" || it.id == "netto" }
+    val list = listOf(
+      need("lemon", 1000.0, "g").copy(assignedStoreId = "netto", isStoreLocked = true, attachedPromoId = "netto-lemon"),
+      need("butter", 200.0, "g")
+    )
+    val promos = listOf(lemons, butter)
+    val plan = KitchenEngine.optimizeMultiStoreSplit(list, shops, setOf("lidl", "netto"), promos, catalog, "lidl")
+
+    val week = WeekOffers.of(promos)
+    val rows = plan.reassignedItems.associate {
+      it.id to KitchenEngine.estimateShoppingItemPrice(it, week.forStore(it.assignedStoreId!!), catalog).first
+    }
+    assertEquals(mapOf("lemon" to 11.99, "butter" to 1.99), rows)
+    assertEquals(mapOf("netto" to 11.99, "lidl" to 1.99), plan.allocations.associate { it.store.id to it.subtotalPln })
+    assertEquals(11.99 + 1.99, plan.totalSplitCostPln, 0.001)
+    assertEquals("Nothing is saved before the deal begins", 0.0, plan.totalSplitSavingsPln, 0.001)
+
+    // One shop for everything is priced the same way, or the split would claim a saving it has not got.
+    val ranking = KitchenEngine.compareStoresForShoppingList(list, shops, promos, catalog)
+    assertEquals(ranking.first().store.id, plan.bestSingleStore?.id)
+    assertEquals(ranking.first().totalPln, plan.bestSingleStoreCostPln, 0.001)
+  }
+
+  @Test
+  fun `the split keeps the product picked from the leaflet beside a cheaper one`() {
+    val farm = priced("lidl-farm-butter", "lidl", "butter", 200.0, "g", 5.49)
+    val plain = priced("lidl-butter", "lidl", "butter", 200.0, "g", 1.99)
+    val milk = priced("lidl-milk", "lidl", "milk", 1000.0, "ml", 2.49)
+    val promos = listOf(farm, plain, milk)
+    val picked = need("butter", 200.0, "g").copy(assignedStoreId = "lidl", isStoreLocked = true, attachedPromoId = "lidl-farm-butter")
+    fun planFor(butter: ShoppingItem) = KitchenEngine.optimizeMultiStoreSplit(
+      listOf(butter, need("milk", 1000.0, "ml")), stores, setOf("biedronka", "lidl"), promos, catalog, "biedronka"
+    )
+
+    val plan = planFor(picked)
+    assertEquals(listOf("lidl-farm-butter", "lidl-milk"), plan.reassignedItems.map { it.attachedPromoId })
+    assertEquals(5.49 + 2.49, plan.totalSplitCostPln, 0.001)
+    assertEquals("The same as with the whole list in Lidl", 5.49 + 2.49, plan.bestSingleStoreCostPln, 0.001)
+
+    // A row that only says "butter" still gets the cheapest one, also when the app chose another before.
+    assertEquals("lidl-butter", planFor(need("butter", 200.0, "g")).reassignedItems.first().attachedPromoId)
+    assertEquals(
+      "lidl-butter",
+      planFor(need("butter", 200.0, "g").copy(attachedPromoId = "lidl-farm-butter")).reassignedItems.first().attachedPromoId
+    )
+  }
+
+  @Test
+  fun `a picked product draws the rest of the list to its shop only by its own price`() {
+    // The cheap butter would make Lidl the main shop, but the dear one was picked and saves nothing there.
+    val butterPrice = catalog.first { it.id == "butter" }.referencePackPricePln
+    val dear = priced("lidl-dear-butter", "lidl", "butter", 200.0, "g", butterPrice)
+    val cheap = priced("lidl-butter", "lidl", "butter", 200.0, "g", 0.99)
+    val milk = priced("biedronka-milk", "biedronka", "milk", 1000.0, "ml", 0.99)
+    val picked = need("butter", 200.0, "g").copy(assignedStoreId = "lidl", isStoreLocked = true, attachedPromoId = "lidl-dear-butter")
+    val plan = KitchenEngine.optimizeMultiStoreSplit(
+      listOf(picked, need("milk", 1000.0, "ml"), need("rice", 400.0, "g")),
+      stores, setOf("biedronka", "lidl"), listOf(dear, cheap, milk), catalog, "biedronka"
+    )
+    assertEquals(
+      mapOf("butter" to "lidl", "milk" to "biedronka", "rice" to "biedronka"),
+      plan.reassignedItems.associate { it.id to it.assignedStoreId }
+    )
+  }
+
   // ------------------------------------------------------------------ one list, every store
 
   private fun need(id: String, qty: Double, unit: String): ShoppingItem {
