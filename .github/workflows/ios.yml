@@ -4,7 +4,8 @@ name: iPhone app
 #   checks  a walk through the screens in the simulator with pictures, and the unit tests
 #   ipa     an unsigned .ipa to sign and install from any computer (ios/README.md)
 # A free Mac is often hard to get, so each part waits in two queues and its first Mac does the work;
-# the second one, if it comes at all, skips every step.
+# the second one, if it comes at all, skips every step. The job "result" decides whether the run is green:
+# only by whether each part was done, not by whether a spare Mac came.
 # Uses no secrets.
 # The app's code is the Android app's, so a change there on main is built here as well.
 on:
@@ -30,6 +31,8 @@ jobs:
         os: [macos-26, macos-15]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 120
+    # GitHub cancels a job that got no Mac in 15 minutes; a real failure is reported by "result".
+    continue-on-error: true
     steps:
       - name: Is this the first Mac
         id: turn
@@ -62,6 +65,8 @@ jobs:
       - name: Tools
         if: steps.turn.outputs.mine == 'yes'
         run: |
+          # Git on Windows does not keep the executable bit.
+          chmod +x ios/gradlew
           brew install xcodegen
           bash ios/tools/get-tflite.sh
           cd ios/app && xcodegen generate
@@ -74,7 +79,7 @@ jobs:
           set -o pipefail
           xcodebuild -project Spizarnia.xcodeproj -scheme Spizarnia -configuration Release \
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' -derivedDataPath build \
-            ARCHS=arm64 build-for-testing | tee sim.log | grep -E '^(e: |error|\*\* )|error:|FAILED|BUILD' || { tail -80 sim.log; exit 1; }
+            ARCHS=arm64 CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" build-for-testing | tee sim.log | grep -E '^(e: |error|\*\* )|error:|FAILED|BUILD' || { tail -80 sim.log; exit 1; }
       - if: always() && steps.turn.outputs.mine == 'yes' && steps.sim.outcome != 'skipped' && steps.cache.outcome == 'success' && steps.cache.outputs.cache-hit != 'true'
         uses: actions/cache/save@v4
         with:
@@ -110,7 +115,7 @@ jobs:
           set -o pipefail
           xcodebuild -project Spizarnia.xcodeproj -scheme Spizarnia -configuration Release \
             -sdk iphoneos -destination 'generic/platform=iOS' -derivedDataPath build \
-            CODE_SIGNING_ALLOWED=NO build | tee device.log | grep -E '^(e: |error|\*\* )|error:|FAILED|BUILD' || { tail -80 device.log; exit 1; }
+            CODE_SIGNING_ALLOWED=NO CURRENT_PROJECT_VERSION="$GITHUB_RUN_NUMBER" build | tee device.log | grep -E '^(e: |error|\*\* )|error:|FAILED|BUILD' || { tail -80 device.log; exit 1; }
           mkdir -p Payload && cp -R build/Build/Products/Release-iphoneos/Spizarnia.app Payload/
           zip -qry Spizarnia-unsigned.ipa Payload && ls -la Spizarnia-unsigned.ipa && du -sh Payload
       - if: steps.turn.outputs.mine == 'yes' && matrix.part == 'ipa'
@@ -122,3 +127,31 @@ jobs:
         run: |
           echo "walk through the screens: ${{ steps.tour.outcome }}, unit tests: ${{ steps.unit.outcome }}"
           [ "${{ steps.tour.outcome }}${{ steps.unit.outcome }}" = successsuccess ]
+      # "result" looks for this step by its name; it runs only when nothing above failed.
+      - name: Part done
+        if: steps.turn.outputs.mine == 'yes'
+        run: echo "${{ matrix.part }} done"
+
+  result:
+    needs: iphone
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Were both parts done
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs" > jobs.json
+          failed=0
+          for part in checks ipa; do
+            jobs=$(jq --arg p "($part," '[.jobs[] | select(.name | contains($p))]' jobs.json)
+            if jq -e 'any(.[]; any(.steps[]?; .name == "Part done" and .conclusion == "success"))' <<< "$jobs" > /dev/null; then
+              echo "$part: done"
+            elif jq -e 'all(.[]; (.steps | length) == 0)' <<< "$jobs" > /dev/null; then
+              echo "::error::$part: no Mac came, nothing was built. Re-run all jobs later."; failed=1
+            else
+              echo "::error::$part: failed, see its job"; failed=1
+            fi
+          done
+          exit $failed

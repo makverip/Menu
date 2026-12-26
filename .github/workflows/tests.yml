@@ -1,7 +1,7 @@
 name: Tests
 
 # Safety net for every change: the Node tests of the Vercel backend (api/, lib/) and the Android
-# app's unit tests, lint and debug build run on each pull request and each push to main.
+# app's unit tests, lint, debug build and minified release bundle run on each pull request and each push to main.
 # No secrets are used, so this runs the same for pull requests from forks.
 on:
   pull_request:
@@ -40,7 +40,7 @@ jobs:
       - run: npm test --prefix tools/promos
 
   android:
-    name: Android unit tests, lint, debug build
+    name: Android unit tests, lint, debug and release build
     runs-on: ubuntu-latest
     timeout-minutes: 45
     defaults:
@@ -62,6 +62,8 @@ jobs:
       # gradlew is stored without the executable bit.
       - run: chmod +x gradlew
       - run: ./gradlew testDebugUnitTest lintDebug assembleDebug --stacktrace
+      # What goes to the store is minified, and that can break alone. Without the key the bundle is unsigned.
+      - run: ./gradlew bundleRelease --stacktrace
       - name: Upload test and lint reports
         if: failure()
         uses: actions/upload-artifact@v4
