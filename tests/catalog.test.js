@@ -11,6 +11,7 @@ import {
   readCatalogDir,
   renderAsset,
 } from '../tools/content/build-catalog.mjs';
+import { renderStepText } from '../lib/recipe-render.js';
 
 const recipe = (id, extra = {}) => ({
   id,
@@ -56,6 +57,91 @@ test('a recipe with potatoes says to wash them', () => {
     !says(r.steps.map((s) => s.textPl), /umy[jt]|myj|opłucz|wyszoruj/, /ziemniak|potatoes|warzywa/)
     || !says(r.steps.map((s) => s.textUk), /помий|помит|промий|вимий/, /картоп|potatoes|овочі/)));
   assert.deepEqual(silent.map((r) => r.id), []);
+});
+
+const builtIn = () => JSON.parse(readFileSync(ASSET_FILE, 'utf8')).recipes;
+const bothTexts = (r) => ({ pl: r.steps.map((s) => s.textPl).join(' '), uk: r.steps.map((s) => s.textUk).join(' ') });
+const rendered = (r) => r.steps.flatMap((s) => [renderStepText(s.textPl, r, s, 'pl'), renderStepText(s.textUk, r, s, 'uk')]);
+
+test('a new user starts with no favourite dish', () => {
+  assert.deepEqual(builtIn().filter((r) => r.isFavorite).map((r) => r.id), []);
+});
+
+/** amount of each ingredient a step takes: [step, ingredient, quantity x part] */
+const portions = (r) => r.steps.flatMap((step) => (step.uses || []).map((use) => {
+  const ing = r.ingredients.find((i) => (i.key || i.ingredientId) === use.key);
+  const part = use.part ?? 1;
+  return ing && part && ing.scaling !== 'to_taste' ? [step, ing, ing.quantity * part] : null;
+})).filter(Boolean);
+const multipleOf = (n, unit) => Math.abs(n / unit - Math.round(n / unit)) * unit < 0.01;
+
+test('a step takes whole eggs at the base servings', () => {
+  const bad = builtIn().flatMap((r) => portions(r)
+    .filter(([, ing, n]) => ing.ingredientId === 'eggs' && ing.unitCode === 'pcs' && !multipleOf(n, 1))
+    .map(([step, , n]) => `${r.id} ${step.id}: ${n}`));
+  assert.deepEqual(bad, []);
+});
+
+test('split amounts are round at the base servings', () => {
+  // these once came out as 1,02 and 1,98 spoons, 197,6 g or 99 ml
+  const split = {
+    rec_as_kurczak_kung_pao: 'soy_sauce', rec_pl_fale_dunaju: 'butter flour', rec_pl_ciasto_z_truskawkami: 'sugar',
+    rec_it_parmigiana: 'oil', rec_hc_mus_czekoladowy: 'cream_30',
+  };
+  const bad = [];
+  for (const r of builtIn().filter((x) => split[x.id])) {
+    const found = portions(r).filter(([, ing]) => split[r.id].split(' ').includes(ing.ingredientId));
+    assert.ok(found.length >= 2, `${r.id}: nothing to check`);
+    for (const [step, ing, n] of found) {
+      if (!multipleOf(n, ['g', 'ml'].includes(ing.unitCode) ? 5 : 0.5)) bad.push(`${r.id} ${step.id} ${ing.ingredientId}: ${n}`);
+    }
+  }
+  assert.deepEqual(bad, []);
+});
+
+test('kharcho is seasoned and its beef gets time to become tender', () => {
+  const r = builtIn().find((x) => x.id === 'rec_ge_kharcho');
+  for (const id of ['salt', 'black_pepper', 'coriander_seed', 'paprika_sweet']) {
+    assert.ok(r.ingredients.some((i) => i.ingredientId === id), `no ${id}`);
+    assert.ok(r.steps.some((s) => (s.uses || []).some((u) => u.key === id)), `${id} is never added`);
+  }
+  assert.ok(r.steps.some((s) => s.timer?.minSec >= 75 * 60), 'beef needs at least 75 minutes');
+  assert.ok(r.timeMinutes >= 100);
+});
+
+test('a dish with raw or runny egg warns the people it can hurt', () => {
+  const recipes = builtIn();
+  for (const id of ['rec_uk_paska', 'rec_hc_jajko_w_chlebie', 'rec_carbonara']) {
+    const t = bothTexts(recipes.find((r) => r.id === id));
+    assert.match(t.pl, /ciąży/, id);
+    assert.match(t.uk, /вагітн/, id);
+  }
+});
+
+test('raw chicken marinates in the refrigerator', () => {
+  const r = builtIn().find((x) => x.id === 'rec_uk_kurczak_z_ziemniakami_z_piekarnika');
+  assert.match(r.steps[0].textPl, /lodówk/);
+  assert.match(r.steps[0].textUk, /холодильник/);
+});
+
+test('a step never puts two brackets in a row or one inside another', () => {
+  const named = ['rec_hc_brokuly_z_czosnkiem', 'rec_pl_fasolka_szparagowa', 'rec_it_gnocchi_ze_szpinakiem',
+    'rec_it_makaron_z_krewetkami', 'rec_it_makaron_z_kurczakiem_i_szpinakiem', 'rec_it_makaron_z_lososiem',
+    'rec_it_makaron_z_sosem_serowym', 'rec_it_spaghetti_aglio_olio', 'rec_it_tortellini_w_sosie'];
+  const bad = builtIn().filter((r) => named.includes(r.id))
+    .flatMap((r) => rendered(r).filter((t) => /\)\s*\(|\([^()]*\(/.test(t)).map((t) => `${r.id}: ${t}`));
+  assert.deepEqual(bad, []);
+});
+
+test('everyday recipes: amounts follow the servings and raw liver is not rinsed', () => {
+  const source = readFileSync(join(ROOT, 'android', 'app', 'src', 'main', 'kotlin', 'pl', 'spizarnia', 'app', 'data', 'EverydayHomeRecipes.kt'), 'utf8');
+  // step texts are the lines that are one quoted sentence
+  const steps = source.split(/\r?\n/).map((l) => l.trim()).filter((l) => /^".*[.!]",?$/.test(l));
+  assert.ok(steps.length > 400, `only ${steps.length} step lines found`);
+  // an amount typed as text stays the same for 2 and for 8 servings; {q:300 ml} is scaled
+  const typed = steps.filter((l) => /\d ?(ml|мл|g|г|l|л)(?![\p{L}}])/u.test(l.replace(/\{q:[^}]*\}/g, '')));
+  assert.deepEqual(typed, []);
+  assert.deepEqual(steps.filter((l) => /Opłucz wątrób|Промийте печінку/.test(l)), []);
 });
 
 test('bundler orders by _index.json, then by id, and passes unknown fields through', () => {

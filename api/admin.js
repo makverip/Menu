@@ -1,4 +1,17 @@
-import { blockDevice, defaultRedis, getApproved, listAccepted, loadVotes, recomputeEan, sanitizeEan, sanitizeProduct } from './_lib/catalog-store.js';
+import {
+  BATCH,
+  blockDevices,
+  defaultRedis,
+  getApproved,
+  inBatches,
+  listAccepted,
+  loadVotes,
+  recomputeEan,
+  sanitizeEan,
+  sanitizeProduct,
+  votersForName,
+  withdrawVotes,
+} from './_lib/catalog-store.js';
 import { isAdmin, parseStored, setCors } from './_lib/security.js';
 import { QUEUES, STATUS_KEY, SUGGESTION_ID_RX, packRecipeIdFor, setSubmissionStatus } from './suggestions.js';
 import { ID_RX, validateRecipeFields } from '../lib/recipe-validate.js';
@@ -8,18 +21,28 @@ import { githubContentClient } from '../lib/github-content.js';
  * Moderation API, protected by ADMIN_TOKEN (Authorization: Bearer ...; at least 24 characters).
  *
  * POST /api/admin { action, ... }
- *   listSuggestions { limit }        resolveSuggestion { id }      rejectSuggestion { id }
+ *   listSuggestions { limit, offset } resolveSuggestion { id }      rejectSuggestion { id }
  *   createRecipePr { id, recipe? }   opens a pull request adding the offered recipe (as edited by
  *                                    the moderator) to content/recipes.json; nothing reaches phones
  *                                    until that pull request is merged
- *   listNames { }                    barcode names several phones agreed on and nobody approved yet
- *   eanDetails { ean }               lockEan { ean, product }   banEan { ean }   clearEan { ean }
+ *   listNames { offset }             barcode names several phones agreed on and nobody approved yet
+ *   refuseName { ean, name }         withdraws the votes for a waiting name; the barcode stays open for others
+ *   blockVoters { ean, name }        blocks the devices behind a waiting name and withdraws all their votes
+ *   eanDetails { ean }               lockEan { ean, product }   clearEan { ean }
+ *   banEan { ean }                   no name for this barcode at all, until clearEan
  *   blockDevice { deviceId }
  */
 
 /** No @mentions and no markup in what we write to GitHub. */
 function ghSafe(s) {
   return String(s || '').replace(/@/g, '@​').replace(/[<>`]/g, "'");
+}
+
+const NAMES_PER_PAGE = 100;
+
+function offsetOf(body) {
+  const n = Math.floor(Number(body.offset));
+  return n > 0 ? n : 0;
 }
 
 async function removeFromQueue(redis, id) {
@@ -41,17 +64,18 @@ export function createAdminHandler(getRedis = defaultRedis, getGithub = () => gi
       switch (body.action) {
         case 'listSuggestions': {
           const limit = Math.min(Math.max(Number(body.limit) || 50, 1), 200);
-          const ids = [];
-          for (const queue of Object.values(QUEUES)) ids.push(...((await redis.lrange(queue, 0, limit - 1)) || []));
-          const items = [];
-          for (const id of ids) {
+          const offset = offsetOf(body);
+          // One more than asked for tells whether there is another page.
+          const pages = await Promise.all(
+            Object.values(QUEUES).map(async (queue) => (await redis.lrange(queue, offset, offset + limit)) || []),
+          );
+          const found = await inBatches(pages.flatMap((ids) => ids.slice(0, limit)), BATCH, async (id) => {
             const s = parseStored(await redis.hget('suggestions', String(id)));
-            if (!s) continue;
-            if (s.kind === 'recipe_submission') s.status = parseStored(await redis.hget(STATUS_KEY, String(id)))?.status || 'pending';
-            items.push(s);
-          }
-          items.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-          return res.status(200).json({ items, publishing: Boolean(getGithub()) });
+            if (s?.kind === 'recipe_submission') s.status = parseStored(await redis.hget(STATUS_KEY, String(id)))?.status || 'pending';
+            return s;
+          });
+          const items = found.filter(Boolean).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+          return res.status(200).json({ items, more: pages.some((ids) => ids.length > limit), publishing: Boolean(getGithub()) });
         }
         case 'resolveSuggestion':
         case 'rejectSuggestion': {
@@ -104,8 +128,28 @@ export function createAdminHandler(getRedis = defaultRedis, getGithub = () => gi
         }
         case 'listNames': {
           const { waiting } = await listAccepted(redis);
-          waiting.sort((a, b) => (b.votes || 0) - (a.votes || 0));
-          return res.status(200).json({ total: waiting.length, items: waiting.slice(0, 200) });
+          const offset = offsetOf(body);
+          waiting.sort((a, b) => (b.votes || 0) - (a.votes || 0) || (a.ean < b.ean ? -1 : 1));
+          return res.status(200).json({
+            total: waiting.length,
+            items: waiting.slice(offset, offset + NAMES_PER_PAGE),
+            more: waiting.length > offset + NAMES_PER_PAGE,
+          });
+        }
+        case 'refuseName':
+        case 'blockVoters': {
+          const ean = sanitizeEan(body.ean);
+          if (!ean) return res.status(400).json({ error: 'Invalid EAN' });
+          const voters = await votersForName(redis, ean, String(body.name || ''));
+          if (!voters) return res.status(409).json({ error: 'The votes have changed: refresh the list' });
+          if (body.action === 'refuseName') {
+            await withdrawVotes(redis, ean, voters);
+            return res.status(200).json({ ok: true, withdrawnVotes: voters.length });
+          }
+          const withdrawn = await blockDevices(redis, voters);
+          // Also when nobody was left to block: the name goes off the list.
+          await recomputeEan(redis, ean);
+          return res.status(200).json({ ok: true, blocked: voters.length, withdrawnVotes: withdrawn });
         }
         case 'eanDetails': {
           const ean = sanitizeEan(body.ean);
@@ -115,6 +159,7 @@ export function createAdminHandler(getRedis = defaultRedis, getGithub = () => gi
             name: v.name,
             quantity: v.quantity,
             unit: v.unit,
+            ingredientId: v.ingredientId,
             net: v.net,
             ts: v.ts,
           }));
@@ -143,7 +188,7 @@ export function createAdminHandler(getRedis = defaultRedis, getGithub = () => gi
         case 'blockDevice': {
           const deviceId = String(body.deviceId || '');
           if (!/^[a-f0-9]{32}$/.test(deviceId)) return res.status(400).json({ error: 'Invalid device id' });
-          const withdrawn = await blockDevice(redis, deviceId);
+          const withdrawn = await blockDevices(redis, [deviceId]);
           return res.status(200).json({ ok: true, withdrawnVotes: withdrawn });
         }
         default:

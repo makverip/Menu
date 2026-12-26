@@ -52,21 +52,30 @@ test('applying a generated photo sets imageUrl and one generated credit, idempot
   assert.equal(credited.changed, false);
 });
 
+test('a real photo is replaced only when asked for, and its credit goes with it', () => {
+  const recipe = { imageUrl: 'asset:///recipes/rec_pl_test.jpg', id: 'rec_pl_test', titlePl: 'Test' };
+  const real = { asset: 'recipes/rec_pl_test.jpg', source: 'https://commons.wikimedia.org/x', license: 'CC BY 4.0' };
+  const other = { asset: 'recipes/other.webp', license: 'CC BY-SA 4.0' };
+  const moved = applyGeneratedPhoto(recipe, [real, other], { model: 'm', replaceReal: true });
+  assert.equal(moved.recipe.imageUrl, 'asset:///recipes/rec_pl_test.webp');
+  assert.deepEqual(moved.credits.map((c) => c.asset), ['recipes/other.webp', 'recipes/rec_pl_test.webp']);
+
+  const same = { ...recipe, imageUrl: 'asset:///recipes/rec_pl_test.webp' };
+  const inPlace = applyGeneratedPhoto(same, [{ ...real, asset: 'recipes/rec_pl_test.webp' }, other], { model: 'm', replaceReal: true });
+  assert.equal(inPlace.changed, true);
+  assert.deepEqual(inPlace.credits.map((c) => [c.asset, c.source]), [['recipes/rec_pl_test.webp', 'generated'], ['recipes/other.webp', undefined]]);
+  assert.equal(applyGeneratedPhoto(inPlace.recipe, inPlace.credits, { model: 'm', replaceReal: true }).changed, false);
+});
+
 // The everyday recipes live in Kotlin, not in the catalog; each needs a photo of that very dish.
 const ROOT = new URL('../', import.meta.url);
-const EVERYDAY = [...readFileSync(new URL('android/app/src/main/kotlin/pl/spizarnia/app/data/EverydayHomeRecipes.kt', ROOT), 'utf8')
-  .matchAll(/"(rec_eh_\w+)",\s*"[^"]+",\s*"[^"]+",\s*RecipeCategory\.\w+, \d+, \d+, "([^"]+)"/g)]
+const EVERYDAY_SOURCE = readFileSync(new URL('android/app/src/main/kotlin/pl/spizarnia/app/data/EverydayHomeRecipes.kt', ROOT), 'utf8');
+const EVERYDAY = [...EVERYDAY_SOURCE
+  .matchAll(/"(rec_eh_\w+)",\s*"[^"]+",\s*"[^"]+",\s*RecipeCategory\.\w+, \d+, \d+, "([^"]*)"/g)]
   .map(([, id, image]) => ({ id, image }));
 
-/** Still showing the photo of a similar dish. */
-const WAITING_FOR_PHOTO = [
-  'rec_eh_banana_milkshake', 'rec_eh_banana_pancakes', 'rec_eh_cheese_toast_pan',
-  'rec_eh_cocoa_pancakes', 'rec_eh_fluffy_omelette', 'rec_eh_french_toast_milk',
-  'rec_eh_fried_fish_potatoes', 'rec_eh_lazy_dumplings', 'rec_eh_pasta_egg_pan',
-  'rec_eh_pasta_tomato_butter', 'rec_eh_pierogi_butter_fried', 'rec_eh_scrambled_tomatoes_butter',
-  'rec_eh_sweet_milk_rice', 'rec_eh_thin_pancakes', 'rec_eh_tomato_egg_salad',
-  'rec_eh_twarog_syrnyky',
-];
+/** Word for word the catalog's rec_french_toast: the lists show the two as one dish (RecipeVariants.kt). */
+const SAME_DISH_AS_IN_CATALOG = ['rec_eh_french_toast_milk'];
 
 test('every everyday recipe is described and shows a credited photo of its own', () => {
   assert.equal(EVERYDAY.length, 56);
@@ -74,8 +83,7 @@ test('every everyday recipe is described and shows a credited photo of its own',
   assert.deepEqual(Object.keys(dishes).sort(), EVERYDAY.map((r) => r.id).sort());
   const assets = new URL('android/app/src/main/assets/', ROOT);
   const credits = JSON.parse(readFileSync(new URL('recipes/CREDITS.json', assets), 'utf8'));
-  const borrowed = EVERYDAY.filter((r) => r.image !== `${r.id}.webp`).map((r) => r.id).sort();
-  assert.deepEqual(borrowed, WAITING_FOR_PHOTO);
+  assert.deepEqual(EVERYDAY.filter((r) => r.image !== `${r.id}.webp`).map((r) => r.id), SAME_DISH_AS_IN_CATALOG);
   for (const { id, image } of EVERYDAY) {
     assert.ok(existsSync(new URL(`recipes/${image}`, assets)), `${id}: no file ${image}`);
     assert.ok(credits.some((c) => c.asset === `recipes/${image}`), `${id}: no credit for ${image}`);

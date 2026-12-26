@@ -13,6 +13,7 @@ import {
   generateFamilyCode,
   normalizeFamilyCode,
 } from '../lib/family.js';
+import { addressPrefix, createMemoryLimiter, limitInOrder } from '../lib/request-guard.js';
 
 function createMockRes() {
   return {
@@ -325,6 +326,43 @@ test('a database error is logged without the family code or its data', async (t)
   assert.equal((await call(family, req('GET', { code }))).statusCode, 500);
   assert.match(lines.join(), /max requests limit exceeded/);
   assert.ok(!lines.join().includes(code));
+});
+
+test('a flood is stopped in memory, before the limiter that asks the database', async () => {
+  const inDatabase = createFakeLimiter();
+  const limiter = limitInOrder(createMemoryLimiter(3), inDatabase);
+  const answers = [];
+  for (let i = 0; i < 6; i++) answers.push((await limiter.limit('x')).success);
+  assert.deepEqual(answers, [true, true, true, false, false, false]);
+  assert.equal(inDatabase.calls.get('x'), 3);
+});
+
+test('changing the address inside one IPv6 network does not reset a limit', async () => {
+  const { create } = setup({ createLimit: 2 });
+  const from = async (ip) => (await call(create, req('POST', { body: {}, ip }))).statusCode;
+  assert.deepEqual([await from('2001:db8:1:2::1'), await from('2001:db8:1:2:aaaa::7')], [201, 201]);
+  assert.equal(await from('2001:0db8:0001:0002:9:9:9:9'), 429);
+  assert.equal(await from('2001:db8:1:3::1'), 201, 'the next network is somebody else');
+
+  assert.equal(addressPrefix('2a02::5', 4), addressPrefix('2a02:0:0:0:1:2:3:4', 4));
+  assert.equal(addressPrefix('::ffff:10.1.2.3', 4), '10.1.2.3');
+  assert.equal(addressPrefix('10.1.2.3', 4), '10.1.2.3');
+});
+
+test('names every object has are not documents', async () => {
+  const { create, family, redis } = setup();
+  const { code } = (await call(create, req('POST', { body: {} }))).body;
+  for (const doc of ['__proto__', 'constructor', 'toString', ['recipes']]) {
+    const res = await call(family, req('PUT', { code, body: { doc, state: { pantry: [] }, baseRev: 0 } }));
+    assert.equal(res.statusCode, 400, String(doc));
+  }
+  assert.deepEqual([...redis.store.keys()].sort(), [`kitchen_family:${code}`, `kitchen_family_rev:${code}`]);
+});
+
+test('a family that does not exist is not found, whatever revisions the phone names', async () => {
+  const { family } = setup();
+  const res = await call(family, req('GET', { code: generateFamilyCode(), headers: { 'x-family-revs': '0,0' } }));
+  assert.equal(res.statusCode, 404);
 });
 
 test('family creation has its own tighter limit', async () => {

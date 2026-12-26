@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { defaultRedis, isDeviceBlocked, sanitizeEan } from './_lib/catalog-store.js';
+import { defaultRedis, inBatches, isDeviceBlocked, sanitizeEan } from './_lib/catalog-store.js';
 import { networkKey, parseStored, setCors, textRejectionReason, verifyDeviceEnvelope, withinLimit } from './_lib/security.js';
 import { allowCaller, createMemoryLimiter } from '../lib/request-guard.js';
 import { recipeTexts, validateRecipeFields } from '../lib/recipe-validate.js';
@@ -19,13 +19,18 @@ import { recipeTexts, validateRecipeFields } from '../lib/recipe-validate.js';
  * uploaded by users: the moderator picks a licensed photo for the pack.
  */
 
-export const KINDS = new Set(['recipe_photo', 'recipe_fix', 'new_recipe', 'barcode', 'other', 'recipe_submission']);
+export const KINDS = new Set(['recipe_photo', 'recipe_fix', 'new_recipe', 'report', 'barcode', 'other', 'recipe_submission']);
 export const STATUS_KEY = 'suggestion_status';
 export const SUGGESTION_ID_RX = /^s_[a-z0-9_]{4,40}$/;
 const DAY = 60 * 60 * 24;
-/** Texts and offered recipes wait in lists of their own, so notes cannot push a recipe out unseen. */
+/**
+ * Texts and offered recipes wait in lists of their own. A full list of texts loses its oldest one; a
+ * full list of recipes takes no new ones, because each author waits for an answer.
+ */
 export const QUEUES = { text: 'suggestions:ids', recipe: 'suggestions:recipe_ids' };
 const MAX_STORED = { text: 2000, recipe: 500 };
+/** A day, from one network. Recipes have a number of their own, so one place cannot fill their list. */
+const PER_NETWORK = { all: 40, recipe: 10 };
 /** A recipe with 40 ingredients and 30 steps in two languages fits; a vote needs far less. */
 const MAX_PAYLOAD = 24000;
 const MAX_STATUS_IDS = 20;
@@ -96,11 +101,11 @@ async function readStatuses(redis, query) {
     .filter((s) => SUGGESTION_ID_RX.test(s))
     .slice(0, MAX_STATUS_IDS);
   const statuses = {};
-  for (const id of ids) {
+  await inBatches(ids, MAX_STATUS_IDS, async (id) => {
     const s = parseStored(await redis.hget(STATUS_KEY, id));
-    if (!s?.status) continue;
+    if (!s?.status) return;
     statuses[id] = s.packRecipeId ? { status: s.status, packRecipeId: s.packRecipeId } : { status: s.status };
-  }
+  });
   return statuses;
 }
 
@@ -142,28 +147,36 @@ export function createSuggestionsHandler(getRedis = defaultRedis, now = () => Da
 
       // Read only: a suggestion does not make a phone known to the barcode votes, which limit new phones.
       if (await isDeviceBlocked(redis, env.deviceId)) return res.status(403).json({ error: 'Device blocked' });
+      // 429 is what the app answers with "try tomorrow".
+      if (recipe && (await redis.lrange(QUEUES.recipe, MAX_STORED.recipe - 1, MAX_STORED.recipe - 1))?.length) {
+        return res.status(429).json({ error: 'Too many recipes are waiting' });
+      }
       const net = networkKey(req);
       const day = new Date(now()).toISOString().slice(0, 10);
       if (!(await withinLimit(redis, `rl:sdev:${env.deviceId}:${day}`, 10, DAY))) {
         return res.status(429).json({ error: 'Too many suggestions' });
       }
-      if (!(await withinLimit(redis, `rl:snet:${net}:${day}`, 40, DAY))) {
+      if (!(await withinLimit(redis, `rl:snet:${net}:${day}`, PER_NETWORK.all, DAY))) {
+        return res.status(429).json({ error: 'Too many suggestions' });
+      }
+      if (recipe && !(await withinLimit(redis, `rl:srnet:${net}:${day}`, PER_NETWORK.recipe, DAY))) {
         return res.status(429).json({ error: 'Too many suggestions' });
       }
 
       const stored = { ...s, id, deviceId: env.deviceId, createdAt: now(), ...(recipe ? { recipe } : {}) };
       if (recipe && !stored.text) stored.text = recipe.titleUk;
       await redis.hset('suggestions', { [id]: JSON.stringify(stored) });
-      const queue = recipe ? 'recipe' : 'text';
-      await redis.lpush(QUEUES[queue], id);
-      const overflow = await redis.lrange(QUEUES[queue], MAX_STORED[queue], -1);
-      if (overflow?.length) {
-        await redis.ltrim(QUEUES[queue], 0, MAX_STORED[queue] - 1);
-        await redis.hdel('suggestions', ...overflow);
-        // Nobody will look at these any more: their authors must not wait for an answer.
-        if (recipe) for (const gone of overflow) await setSubmissionStatus(redis, gone, { status: 'rejected', ts: now() });
+      if (recipe) {
+        await setSubmissionStatus(redis, id, { status: 'pending', ts: now() });
+        await redis.lpush(QUEUES.recipe, id);
+      } else {
+        await redis.lpush(QUEUES.text, id);
+        const overflow = await redis.lrange(QUEUES.text, MAX_STORED.text, -1);
+        if (overflow?.length) {
+          await redis.ltrim(QUEUES.text, 0, MAX_STORED.text - 1);
+          await redis.hdel('suggestions', ...overflow);
+        }
       }
-      if (recipe) await setSubmissionStatus(redis, id, { status: 'pending', ts: now() });
       return res.status(200).json({ ok: true, id });
     } catch {
       return res.status(500).json({ error: 'Suggestion error' });

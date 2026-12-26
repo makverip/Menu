@@ -79,7 +79,8 @@ function majority(values) {
 
 /**
  * votes: [{ deviceId, net, name, quantity, unit, ingredientId, aisleId, ts }]
- * Returns { accepted: boolean, product?, devices, networks, share, totalVotes }.
+ * Returns { accepted: boolean, product?, voters?, devices, networks, share, totalVotes }; `voters` are the
+ * device ids behind the accepted name.
  */
 export function computeConsensus(votes, opts = {}) {
   const minDevices = opts.minDevices ?? MIN_DEVICES;
@@ -113,6 +114,7 @@ export function computeConsensus(votes, opts = {}) {
 
   const result = { accepted, devices, networks, share: Math.round(share * 100) / 100, totalVotes: valid.length };
   if (!accepted) return result;
+  result.voters = top.map((m) => m.deviceId);
 
   const nameByKey = new Map();
   for (const m of top) {
