@@ -39,7 +39,7 @@ internal class PantryStock(private val pantry: PantryIndex) {
   fun draw(ing: RecipeIngredient, neededQty: Double): Drawn {
     val needUnit = ing.unit
     val rows = pantry.matchAll(ing.ingredientId, ing.namePl, ing.nameUk).filter { leftOf(it) > 0.0 }
-    if (rows.isEmpty()) return Drawn(emptyList(), 0.0, needUnit, neededQty, 0.0)
+    if (rows.isEmpty()) return nothingOf(neededQty, needUnit)
 
     val related = rows.mapNotNull { row -> relation(ing.ingredientId, row.unit, needUnit)?.let { row to it } }.sortedBy { it.second }
     val unknown = rows.filter { row -> related.none { it.first === row } }.map { PantryTake(it, leftOf(it), 0.0) }
@@ -59,7 +59,7 @@ internal class PantryStock(private val pantry: PantryIndex) {
         val rest = if (relation == Relation.SAME_KIND) fromBaseUnit(restBase, row.unit)
         else estimateIngredientQty(ing.ingredientId, fromBaseUnit(restBase, needUnit), needUnit, row.unit) ?: 0.0
         openBase = 0.0
-        roundQty((available - rest).coerceIn(0.0, available))
+        roundQty((available - rest).coerceIn(0.0, available), row.unit)
       } else {
         openBase -= rowBase
         available
@@ -72,7 +72,7 @@ internal class PantryStock(private val pantry: PantryIndex) {
     if (isEstimate && coverage >= ENOUGH_BY_ESTIMATE) openBase = 0.0
     val isUnitUnknown = openBase > EPS && unknown.isNotEmpty()
     val all = if (isUnitUnknown) takes + unknown else takes
-    for (t in all) left[t.item.id] = roundQty(t.available - t.take)
+    for (t in all) left[t.item.id] = roundQty(t.available - t.take, t.item.unit)
 
     val only = all.singleOrNull()
     return Drawn(
@@ -87,7 +87,7 @@ internal class PantryStock(private val pantry: PantryIndex) {
 
   /** The line turned out to need none of [takes]: they are there for the next ones again. */
   fun putBack(takes: List<PantryTake>): List<PantryTake> = takes.map {
-    left[it.item.id] = roundQty(leftOf(it.item) + it.take)
+    left[it.item.id] = roundQty(leftOf(it.item) + it.take, it.item.unit)
     it.copy(take = 0.0)
   }
 
@@ -107,10 +107,13 @@ internal class PantryStock(private val pantry: PantryIndex) {
     else -> ceil(fromBaseUnit(openBase, unit))
   }
 
-  private companion object {
-    const val EPS = 1e-6
+  companion object {
+    /** As if the product were not in the pantry at all. */
+    fun nothingOf(neededQty: Double, unit: UnitCode) = Drawn(emptyList(), 0.0, unit, neededQty, 0.0)
+
+    private const val EPS = 1e-6
 
     /** Onions differ by more than this among themselves, so a guess this close is enough. */
-    const val ENOUGH_BY_ESTIMATE = 0.75
+    private const val ENOUGH_BY_ESTIMATE = 0.75
   }
 }

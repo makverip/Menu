@@ -32,6 +32,7 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.HorizontalDivider
@@ -94,6 +95,9 @@ import pl.spizarnia.app.ui.i18n.PlStrings
 import pl.spizarnia.app.ui.i18n.UkStrings
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
+
+/** How long the summary of a dish is on the screen before its button works. */
+private const val SUMMARY_SEEN_AFTER_MS = 600L
 
 /**
  * The visual cooking mode (plan §B3): "Przygotuj" page, one step per page in a horizontal pager,
@@ -330,6 +334,17 @@ fun CookingModeScreen(
       )
     }
 
+    // Quick taps on "next" run on into the summary: they must not finish the dish and take its products
+    // before the cook has seen what will be taken.
+    var isSummarySeen by remember { mutableStateOf(false) }
+    LaunchedEffect(pagerState.settledPage == finishPage) {
+      isSummarySeen = false
+      if (pagerState.settledPage == finishPage) {
+        delay(SUMMARY_SEEN_AFTER_MS)
+        isSummarySeen = true
+      }
+    }
+
     BottomActionBar(aboveSystemBar = false) {
       if (currentPage > 0) {
         SecondaryGrayButton(
@@ -351,6 +366,7 @@ fun CookingModeScreen(
         trailingIcon = if (currentPage == finishPage) null else SpizarniaIcons.ChevronRight,
         onClick = {
           if (currentPage == finishPage) {
+            if (!isSummarySeen) return@PrimaryGreenButton
             // The cake may still be in the oven: its timer ends with the cooking.
             if (CookingTimers.running(session, System.currentTimeMillis()).isEmpty()) finish() else showFinishAsk = true
           } else {
@@ -395,7 +411,7 @@ fun CookingModeScreen(
     }
     AppDialog(
       title = str.notifAskTitle,
-      text = str.notifAskBody,
+      text = if (TimerNotifications.MUTE_SILENCES_RING) str.notifAskBody + " " + str.notifAskMutedNote else str.notifAskBody,
       confirmText = str.notifAskAllowBtn,
       onConfirm = {
         close()
@@ -867,7 +883,7 @@ private fun DeductionRow(
   str: AppStrings,
   lang: AppLanguage
 ) {
-  val name = line.ingredient.displayName(lang)
+  val name = line.shown.displayName(lang)
   val value = takes[line.key] ?: line.defaultTake
   // In the pantry in other units ("1 pack" against "200 g"): nothing is taken off until asked for.
   val untouchedApprox = line.approx && line.key !in takes
@@ -885,7 +901,7 @@ private fun DeductionRow(
       verticalAlignment = Alignment.CenterVertically,
       horizontalArrangement = Arrangement.spacedBy(12.dp)
     ) {
-      IngredientThumb(line.ingredient, size = Dims.ProductPhoto)
+      IngredientThumb(line.shown, size = Dims.ProductPhoto)
       Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(name, style = MaterialTheme.typography.titleMedium, color = TextPrimary)
         Text(
@@ -1283,6 +1299,18 @@ private fun rememberExactAlarmsAllowed(): Boolean {
   return allowed
 }
 
+/** Whether the phone holds the app back while it is away ("Restricted" battery use); checked again on every resume. */
+@Composable
+private fun rememberBackgroundRestricted(): Boolean {
+  val context = LocalContext.current
+  var restricted by remember { mutableStateOf(TimerNotifications.isBackgroundRestricted(context)) }
+  LifecycleResumeEffect(context) {
+    restricted = TimerNotifications.isBackgroundRestricted(context)
+    onPauseOrDispose { }
+  }
+  return restricted
+}
+
 /** Opens the app's notification settings (the cook turned notifications off). */
 private fun openNotificationSettings(context: Context) {
   val intent = Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS)
@@ -1319,6 +1347,8 @@ private fun TimerPermissionNotices(
     (state.notificationsAsked || Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU)
   val showExact = anyRunning && !exactAllowed && !state.exactAlarmHintDone &&
     Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+  val restricted = rememberBackgroundRestricted()
+  var restrictedClosed by rememberSaveable { mutableStateOf(false) }
   // One at a time: two of them would push the step off the screen.
   when {
     showNotifOff -> NoticeStrip(
@@ -1337,6 +1367,13 @@ private fun TimerPermissionNotices(
         openExactAlarmSettings(context)
       },
       onClose = onExactHintDone
+    )
+    anyRunning && restricted && !restrictedClosed -> NoticeStrip(
+      text = str.backgroundRestrictedLine,
+      action = str.exactAlarmBtn,
+      closeDescription = str.closeBtn,
+      onAction = { openAppSettings(context) },
+      onClose = { restrictedClosed = true }
     )
   }
 }
@@ -1614,12 +1651,12 @@ private fun ToggleRow(text: String, checked: Boolean, onToggle: () -> Unit) {
     modifier = Modifier
       .fillMaxWidth()
       .heightIn(min = 60.dp)
-      .clickable(role = Role.Switch, onClick = onToggle)
+      .toggleable(value = checked, role = Role.Switch) { onToggle() }
       .padding(vertical = 8.dp),
     horizontalArrangement = Arrangement.spacedBy(12.dp),
     verticalAlignment = Alignment.CenterVertically
   ) {
     Text(text = text, style = MaterialTheme.typography.bodyLarge, color = TextPrimary, modifier = Modifier.weight(1f))
-    AppSwitch(checked = checked, onToggle = onToggle)
+    AppSwitch(checked = checked)
   }
 }

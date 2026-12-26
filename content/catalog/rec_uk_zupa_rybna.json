@@ -212,7 +212,7 @@
       "timer": {
         "minSec": 300,
         "maxSec": 300,
-        "labelPl": "Juszka",
+        "labelPl": "Zupa",
         "labelUk": "Юшка"
       },
       "textPl": "Dopraw {i:black_pepper|pieprzem}, wsyp posiekany {i:herbs|koperek}, przykryj i odstaw zupę poza ogniem.",

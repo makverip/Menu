@@ -25,8 +25,12 @@ class FamilyDocSyncTest {
   private class Server(var rev: Long, var doc: FamilyMainDoc) {
     var loseNextAnswer = false
     var answerAfterMs = 0L
+    var refusesOver = Int.MAX_VALUE
+    var uploads = 0
 
     suspend fun put(sent: FamilyMainDoc, baseRev: Long): Result<FamilyPutOutcome<FamilyMainDoc>> {
+      uploads++
+      if (sent.pantry.size > refusesOver) return Result.failure(FamilySyncHttpException(413))
       if (baseRev != rev) return Result.success(FamilyPutOutcome.Conflict(FamilyCopy(rev, doc)))
       rev++
       doc = sent
@@ -43,15 +47,21 @@ class FamilyDocSyncTest {
     var base: FamilySyncStore.Base<FamilyMainDoc>? = FamilySyncStore.Base(server.rev, server.doc)
     var sent: FamilyMainDoc? = null
 
+    /** As the real store does: a new base forgets the upload that was waiting for its answer. */
+    private fun newBase(rev: Long, d: FamilyMainDoc) {
+      base = FamilySyncStore.Base(rev, d)
+      sent = null
+    }
+
     suspend fun round(pull: Boolean): Throwable? = FamilyDocSync(
       same = FamilyMerge::sameMain,
       local = { lists },
       takeIn = { b, incoming ->
         lists = FamilyMerge.mergeMain(b, lists, incoming.doc, incoming.serverNow)
-        base = FamilySyncStore.Base(incoming.rev, incoming.doc)
+        newBase(incoming.rev, incoming.doc)
       },
       put = server::put,
-      saveBase = { rev, d -> base = FamilySyncStore.Base(rev, d) },
+      saveBase = ::newBase,
       loadSent = { sent },
       saveSent = { sent = it }
     ).run(base, if (pull && server.rev != base?.rev) FamilyCopy(server.rev, server.doc) else null)
@@ -80,6 +90,39 @@ class FamilyDocSyncTest {
     assertNull(phone.round(pull = true))
     assertEquals(1.0, phone.lists.pantry.single().quantity, 1e-9)
     assertEquals(1.0, server.doc.pantry.single().quantity, 1e-9)
+  }
+
+  @Test
+  fun `an edit made after a lost answer is counted once when the phone sends before it asks`() = runTest {
+    val server = Server(1, doc(milk(3.0))).apply { loseNextAnswer = true }
+    val phone = Phone(server, doc(milk(2.0)))
+    assertTrue(phone.round(pull = false) is java.io.IOException)
+    phone.lists = doc(milk(1.0))
+    assertNull(phone.round(pull = false))
+    assertEquals(1.0, phone.lists.pantry.single().quantity, 1e-9)
+    assertEquals(1.0, server.doc.pantry.single().quantity, 1e-9)
+  }
+
+  @Test
+  fun `an upload that never arrived is sent again, with what was changed since`() = runTest {
+    val server = Server(1, doc(milk(3.0)))
+    val phone = Phone(server, doc(milk(1.0))).apply { sent = doc(milk(2.0)) }
+    assertNull(phone.round(pull = false))
+    assertEquals(1.0, server.doc.pantry.single().quantity, 1e-9)
+    assertNull(phone.sent)
+  }
+
+  @Test
+  fun `a list the server refuses is not sent again for ever`() = runTest {
+    val server = Server(1, doc()).apply { refusesOver = 1 }
+    val phone = Phone(server, doc(milk(1.0, id = "a"), milk(1.0, id = "b").copy(ingredientId = "maslo", namePl = "Masło")))
+    assertTrue(phone.round(pull = false) is FamilySyncHttpException)
+    // Shortened by the user: the next round sends the short one, once.
+    phone.lists = doc(milk(1.0, id = "a"))
+    val before = server.uploads
+    assertNull(phone.round(pull = false))
+    assertEquals(before + 1, server.uploads)
+    assertEquals(listOf("a"), server.doc.pantry.map { it.id })
   }
 
   @Test
@@ -114,14 +157,23 @@ class FamilyDocSyncTest {
   }
 
   @Test
-  fun `the same product added on two phones becomes one row with one id on both`() {
-    val a = milk(1.0, id = "a")
-    val b = milk(2.0, id = "b")
-    val here = FamilyMerge.mergePantry(emptyList(), listOf(a), listOf(b))
-    val there = FamilyMerge.mergePantry(emptyList(), listOf(b), listOf(a))
-    assertEquals(here, there)
-    assertEquals("a", here.single().id)
-    assertEquals(2.0, here.single().quantity, 1e-9)
+  fun `the same product added on two phones becomes one row with one id on both`() = runTest {
+    val server = Server(1, doc())
+    val first = Phone(server, doc(milk(1.0, id = "z")))
+    val second = Phone(server, doc(milk(2.0, id = "a")))
+    assertNull(first.round(pull = false))
+    assertNull(second.round(pull = false))
+    assertNull(first.round(pull = true))
+    assertEquals(first.lists.pantry, second.lists.pantry)
+    assertEquals(2.0, first.lists.pantry.single().quantity, 1e-9)
+    // The id the family already had: an amount changed on a third phone at that moment is not lost.
+    assertEquals("z", first.lists.pantry.single().id)
+  }
+
+  @Test
+  fun `a list with one id twice can still be saved`() {
+    val merged = FamilyMerge.mergePantry(emptyList(), listOf(milk(1.0)), listOf(milk(1.0), milk(2.0)))
+    assertEquals(1, merged.size)
   }
 
   @Test

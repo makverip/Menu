@@ -117,8 +117,8 @@
           "part": 0.2
         }
       ],
-      "textPl": "Nabieraj porcje schłodzonej masy, wciskaj do środka po jednym ziarnie z {i:almonds|migdałów}, formuj w dłoniach równe kulki i obtaczaj w pozostałych {i:coconut_flakes|wiórkach kokosowych}.",
-      "textUk": "Набирайте порції охолодженої маси, вкладайте всередину по одному горішку {i:almonds|мигдалю}, формуйте долонями рівні кульки й обвалюйте в решті {i:coconut_flakes|кокосової стружки}."
+      "textPl": "Nabieraj porcje schłodzonej masy, wciskaj do środka po jednym ziarnie z {i:almonds|migdałów}, formuj w dłoniach równe kulki i obtaczaj w pozostałych {i:coconut_flakes|wiórkach kokosowych}. Dla małych dzieci formuj kulki bez migdała: całym orzechem łatwo się zadławić.",
+      "textUk": "Набирайте порції охолодженої маси, вкладайте всередину по одному горішку {i:almonds|мигдалю}, формуйте долонями рівні кульки й обвалюйте в решті {i:coconut_flakes|кокосової стружки}. Для маленьких дітей робіть кульки без мигдалю: цілим горіхом легко вдавитися."
     }
   ]
 }

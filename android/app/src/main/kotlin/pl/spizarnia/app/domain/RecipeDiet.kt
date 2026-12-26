@@ -84,19 +84,21 @@ object RecipeDiet {
       """
       butter cream_30 sour_cream kefir yogurt twarog cottage_cheese cream_cheese feta_cheese mozzarella
       hard_cheese milk
-      maasdam_cheese radamer_cheese smoked_cheese mozzarella_grated mozzarella_mini burrata_cheese
-      mascarpone ricotta_cheese brie_cheese camembert_cheese blue_cheese halloumi_cheese processed_cheese
+      maasdam_cheese radamer_cheese mozzarella_grated mozzarella_mini burrata_cheese
+      mascarpone ricotta_cheese brie_cheese camembert_cheese halloumi_cheese processed_cheese
       goat_cheese lactose_free_milk condensed_milk kajmak_spread cream_12 cream_18 spray_whipped_cream
       ayran_drink skyr_fruit fruit_yogurt drinking_yogurt protein_pudding chocolate_dessert curd_snack
       clarified_butter cheddar cheese_sauce hot_chocolate_drink chocolate_hazelnut_spread milk_chocolate
-      white_chocolate chocolate_with_nuts pralines_boxed
+      white_chocolate chocolate_with_nuts
       """.trimIndent()
     )
-    // Parmesan and grana padano (the cheese of a shop pesto) are made with calf rennet by law.
-    put(flags(DietFlag.DAIRY, DietFlag.RENNET), "parmesan pesto")
+    // Parmesan and grana padano (the cheese of a shop pesto) are made with calf rennet by law, and so
+    // are gorgonzola and oscypek, which the catalog names as its blue and its smoked cheese.
+    put(flags(DietFlag.DAIRY, DietFlag.RENNET), "parmesan pesto blue_cheese smoked_cheese")
     put(flags(DietFlag.EGG), "eggs quail_eggs mayo")
     put(flags(DietFlag.ANIMAL_OTHER), "honey")
-    put(flags(DietFlag.ANIMAL_OTHER, DietFlag.GLUTEN), "gingerbread_cookies")
+    // Gingerbread: honey, usually egg, often a glaze or a filling with milk.
+    put(flags(DietFlag.ANIMAL_OTHER, DietFlag.GLUTEN, DietFlag.DAIRY, DietFlag.EGG), "gingerbread_cookies")
     put(flags(DietFlag.ANIMAL_OTHER), "honey_mustard")
     // Plant drinks: oats are never claimed gluten-free (cross-contamination).
     put(GLUTEN, "oat_milk")
@@ -150,14 +152,23 @@ object RecipeDiet {
     put(
       GLUTEN,
       """
-      soy_sauce teriyaki_sauce oatmeal zurek_starter breadcrumbs bread rolls tortilla flour pasta
-      brioche_buns croissant baguette garlic_baguette ciabatta pita_bread graham_rolls rye_bread
-      sourdough_bread sweet_bun paczek_donut puff_pastry pizza_dough filo_dough croutons crispbread
+      soy_sauce teriyaki_sauce oatmeal zurek_starter tortilla flour pasta baguette ciabatta pita_bread
+      rye_bread sourdough_bread pizza_dough filo_dough crispbread
       couscous bulgur pearl_barley semolina fusilli ramen_noodles wholewheat_flour
-      rye_flour bagel_roll bread_rusks burger_buns hotdog_buns grain_coffee kvass_drink
-      non_alcoholic_beer salted_sticks pretzels_snack crackers
+      rye_flour grain_coffee kvass_drink non_alcoholic_beer salted_sticks pretzels_snack
       """.trimIndent()
     )
+    // Butter, milk and egg are what makes them. Shop puff pastry comes with butter or with margarine.
+    put(flags(DietFlag.GLUTEN, DietFlag.DAIRY, DietFlag.EGG), "croissant brioche_buns garlic_baguette sweet_bun paczek_donut")
+    put(flags(DietFlag.GLUTEN, DietFlag.DAIRY), "puff_pastry")
+    // Loaves, rolls and what is made of them often hold milk powder or whey: vegetarian, but no
+    // dairy-free or vegan claim.
+    put(
+      flags(DietFlag.GLUTEN, DietFlag.DAIRY),
+      "bread rolls breadcrumbs burger_buns hotdog_buns graham_rolls bagel_roll croutons crackers"
+    )
+    // Rusks are often baked with egg as well.
+    put(flags(DietFlag.GLUTEN, DietFlag.DAIRY, DietFlag.EGG), "bread_rusks")
     // Shop "corn" tortillas are usually part wheat; Polish baking powder is often bulked with wheat starch.
     put(GLUTEN, "corn_tortilla baking_powder")
     // Spice mixes are vegetarian but often carry wheat flour and milk powder (whey, lactose).
@@ -173,7 +184,9 @@ object RecipeDiet {
     )
     put(flags(DietFlag.GLUTEN, DietFlag.DAIRY, DietFlag.UNSURE), "frozen_pizza zapiekanka_frozen")
     put(flags(DietFlag.GLUTEN, DietFlag.DAIRY, DietFlag.EGG), "butter_biscuits chocolate_chip_cookies sandwich_cookies jaffa_cakes")
-    put(flags(DietFlag.GLUTEN, DietFlag.DAIRY), "chocolate_wafers chocolate_bar_snack ice_cream_cones")
+    put(flags(DietFlag.GLUTEN, DietFlag.DAIRY), "chocolate_wafers ice_cream_cones")
+    // Bars often have whipped egg white in the filling, boxed pralines a wafer or a biscuit.
+    put(flags(DietFlag.GLUTEN, DietFlag.DAIRY, DietFlag.EGG), "chocolate_bar_snack pralines_boxed")
     put(flags(DietFlag.DAIRY, DietFlag.EGG), "vanilla_ice_cream")
 
     // --- Mayonnaise-based and creamy sauces ---
@@ -252,7 +265,8 @@ object RecipeDiet {
 
   /**
    * vegetarian / vegan / gluten_free / lactose_free from every ingredient (optional ones count: the
-   * stricter reading is the safe one), plus oven / no_oven from the structured steps.
+   * stricter reading is the safe one), plus oven / no_oven from the structured steps, or from the
+   * words of the text when there are no others and the content does not say.
    */
   fun derivedTags(recipe: Recipe): Set<String> {
     val out = LinkedHashSet<String>()
@@ -269,6 +283,11 @@ object RecipeDiet {
     if (recipe.steps.isNotEmpty()) {
       val usesOven = recipe.steps.any { it.oven != null || "oven" in it.tools }
       out += if (usesOven) OVEN else NO_OVEN
+    } else if (OVEN !in recipe.tags && NO_OVEN !in recipe.tags) {
+      val texts = recipe.stepsPl + recipe.stepsUk
+      if (texts.any { text -> text.any { it.isLetter() } }) {
+        out += if (texts.any(StepTextAnalyzer::usesOven)) OVEN else NO_OVEN
+      }
     }
     return out
   }

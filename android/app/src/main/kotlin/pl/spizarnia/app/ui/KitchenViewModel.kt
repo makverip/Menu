@@ -93,6 +93,7 @@ import pl.spizarnia.app.domain.UsageStats
 import pl.spizarnia.app.reminders.DEFAULT_REMINDER_HOUR
 import pl.spizarnia.app.reminders.PantryReminderScheduler
 import pl.spizarnia.app.domain.RecipeSubmissionRules
+import pl.spizarnia.app.domain.RecipeVariants
 import pl.spizarnia.app.domain.WeekOffers
 import pl.spizarnia.app.model.*
 import pl.spizarnia.app.scanner.LiteRtProduceClassifier
@@ -106,7 +107,7 @@ private const val KEY_PROMO_FEED_FORMAT = "promo_feed_format"
 private const val PROMO_REFRESH_INTERVAL_MS = 3L * 60 * 60 * 1000
 private const val KEY_SWITCHES_MARK = "promo_switches_mark"
 /** How often an app left open asks whether a chain was switched off; opening it always asks. */
-private const val SWITCHES_CHECK_INTERVAL_MS = 10L * 60 * 1000
+private const val SWITCHES_CHECK_INTERVAL_MS = 4L * 60 * 1000
 private const val KEY_SHARES_BARCODE_NAMES = "shares_barcode_names"
 private const val KEY_DISH_NEEDS = "shopping_dish_needs"
 private const val KEY_MULTI_STORE_SPLIT = "multi_store_split_enabled"
@@ -132,6 +133,9 @@ private const val RECIPE_PHOTO_DIR = "recipe_photos"
 
 /** Long enough to skip the keystrokes of a fast typist, short enough to feel instant. */
 private const val CATALOG_SEARCH_DEBOUNCE_MS = 140L
+
+/** How long the search text has to rest before missing photos are looked up over the network. */
+private const val CATALOG_PHOTO_PAUSE_MS = 1200L
 private const val CATALOG_MIN_QUERY_LENGTH = 2
 private const val CATALOG_BROWSE_PROMO_LIMIT = 24
 private const val CATALOG_BROWSE_STAPLE_LIMIT = 24
@@ -179,6 +183,8 @@ data class SnackbarMessage(
   val id: Long = System.nanoTime()
 )
 
+data class SuggestionDraft(val recipeId: String?, val text: String)
+
 data class KitchenUiState(
   val isLoaded: Boolean = false,
   val showOnboarding: Boolean = false,
@@ -208,6 +214,10 @@ data class KitchenUiState(
   val language: AppLanguage = AppLanguage.UK,
   val stores: List<Store> = SeedCatalog.stores,
   val selectedStoreId: String = "lidl",
+  /** The shop whose offers are being looked at, when it is not the user's own one. */
+  val promoStoreId: String? = null,
+  /** What was written to the moderator and not sent, with the dish it is about. */
+  val suggestionDraft: SuggestionDraft? = null,
   val pantry: List<PantryItem> = emptyList(),
   val recipes: List<Recipe> = emptyList(),
   val promos: List<StorePromo> = emptyList(),
@@ -311,6 +321,15 @@ data class KitchenUiState(
   val selectedStore: Store
     get() = stores.firstOrNull { it.id == selectedStoreId } ?: stores.first()
 
+  val shownPromoStoreId: String
+    get() = promoStoreId ?: selectedStoreId
+
+  val shownPromoStore: Store
+    get() = stores.firstOrNull { it.id == shownPromoStoreId } ?: selectedStore
+
+  val shownStorePromos: List<StorePromo>
+    get() = WeekOffers.of(promos).forStore(shownPromoStoreId).all
+
   /** The shops the offers are shown for: all but those switched off on the server. */
   val promoShops: List<Store>
     get() = stores.filter { promoStores[it.id]?.status != StoreFeedStatus.OFF }
@@ -359,24 +378,29 @@ data class KitchenUiState(
     }
 
   fun findCatalogShoppingMatch(variant: CatalogItemVariant): ShoppingItem? {
+    // Of several rows of one product, the one counted in the units of the variant's pack.
+    fun List<ShoppingItem>.inPackUnits() = firstOrNull { it.unit.group == variant.packUnit.group } ?: firstOrNull()
+    val toBuy = shoppingList.filter { !it.isChecked }
     val promoId = variant.promo?.id
-    if (promoId != null) {
-      return shoppingList.firstOrNull { !it.isChecked && it.attachedPromoId == promoId }
-    }
+    if (promoId != null) return toBuy.filter { it.attachedPromoId == promoId }.inPackUnits()
     if (variant.sourceKind == CatalogSourceKind.BRANDED_PRODUCT ||
       variant.sourceKind == CatalogSourceKind.USER_CUSTOM
     ) {
       val target = KitchenEngine.cleanToken(variant.namePl)
-      return shoppingList.firstOrNull {
-        !it.isChecked && KitchenEngine.cleanToken(it.namePl) == target
-      }
+      return toBuy.filter { KitchenEngine.cleanToken(it.namePl) == target }.inPackUnits()
     }
-    return KitchenEngine.findActiveShoppingMatch(
+    val match = KitchenEngine.findActiveShoppingMatch(
       shopping = shoppingList,
       ingredientId = variant.ingredientId,
       namePl = variant.namePl,
       nameUk = variant.nameUk
-    )
+    ) ?: return null
+    if (match.unit.group == variant.packUnit.group) return match
+    val name = KitchenEngine.cleanToken(match.namePl)
+    return toBuy.filter {
+      it.unit.group == variant.packUnit.group &&
+        if (match.ingredientId.isNullOrBlank()) KitchenEngine.cleanToken(it.namePl) == name else it.ingredientId == match.ingredientId
+    }.inPackUnits() ?: match
   }
 
   /** The product's row in the pantry; of several, the one counted in the units of the variant's pack. */
@@ -398,9 +422,8 @@ data class KitchenUiState(
     val packBase = variant.packQty * variant.packUnit.factorToBase
     if (packBase <= 0.0 || unit.group != variant.packUnit.group) return 1
     val packs = qty * unit.factorToBase / packBase
-    // An opened pack counts too: 300 g and a new kilo are two, so every "+" shows.
-    if (activeCatalogTarget == CatalogTarget.PANTRY) return ceil(packs - 0.01).toInt().coerceAtLeast(1)
-    return Math.round(packs).toInt().coerceAtLeast(1)
+    // A part of a pack counts too: 300 g and a new kilo are two, so every "+" shows.
+    return ceil(packs - 0.01).toInt().coerceAtLeast(1)
   }
 
   /** Exact amount in the target list, for the counter's "tap the number" dialog. */
@@ -423,6 +446,65 @@ sealed interface RecipePhotoChange {
   data class Replace(val bitmap: Bitmap) : RecipePhotoChange
 }
 
+/** The shopping list with one more pack of [variant], on top of what is already asked for. */
+internal fun KitchenUiState.shoppingPlusPack(variant: CatalogItemVariant): List<ShoppingItem> {
+  // An amount in other units ("3 pieces") keeps its own row, as in the pantry.
+  val existing = findCatalogShoppingMatch(variant)?.takeIf { it.unit.group == variant.packUnit.group }
+  val unit = existing?.unit ?: variant.packUnit
+  val pack = variant.packQty * variant.packUnit.factorToBase / unit.factorToBase
+  val qty = KitchenEngine.roundQty((existing?.neededQty ?: 0.0) + pack)
+  var updated = catalogShoppingItem(variant, existing).copy(
+    neededQty = qty,
+    unitCode = unit.id,
+    buyPackQty = qty,
+    buyPackUnitCode = unit.id
+  )
+  // A generic catalog row is the one kind that should still hunt for the best current deal.
+  if (variant.sourceKind == CatalogSourceKind.CANONICAL_GENERIC) {
+    updated = KitchenEngine.attachPromoAndPackSize(updated, selectedStorePromos, SeedCatalog.ingredients)
+  }
+  return if (existing == null) shoppingList + updated
+  else shoppingList.map { if (it.id == existing.id) updated else it }
+}
+
+/**
+ * The shopping row a catalog variant becomes. A deal the user picked by hand pins its own store,
+ * so adding a Biedronka promo and then a Lidl one keeps both — the optimizer leaves them alone.
+ */
+private fun catalogShoppingItem(
+  variant: CatalogItemVariant,
+  existing: ShoppingItem?
+): ShoppingItem {
+  val promo = variant.promo
+  // More of plain "flour" on a row that is a chosen leaflet offer: the choice stays.
+  if (promo == null && existing?.attachedPromoId != null && existing.isStoreLocked &&
+    variant.sourceKind == CatalogSourceKind.CANONICAL_GENERIC
+  ) {
+    return existing.copy(isChecked = false, updatedAt = System.currentTimeMillis())
+  }
+  val base = existing ?: ShoppingItem(
+    id = "shop-${UUID.randomUUID()}",
+    ingredientId = variant.ingredientId,
+    namePl = variant.namePl,
+    nameUk = variant.nameUk.ifBlank { variant.namePl },
+    neededQty = variant.packQty,
+    unitCode = variant.packUnit.id,
+    aisleId = variant.aisle.id
+  )
+  return base.copy(
+    ingredientId = variant.ingredientId ?: base.ingredientId,
+    namePl = variant.namePl,
+    nameUk = variant.nameUk.ifBlank { variant.namePl },
+    aisleId = variant.aisle.id,
+    isChecked = false,
+    updatedAt = System.currentTimeMillis(),
+    attachedPromoId = promo?.id,
+    assignedStoreId = promo?.storeId ?: base.assignedStoreId,
+    isStoreLocked = if (promo != null) true else base.isStoreLocked,
+    imageUrl = OfferPictures.lastingInstead(variant.imageUrl, before = base.imageUrl)
+  )
+}
+
 class KitchenViewModel(application: Application) : AndroidViewModel(application) {
 
   private val db = SpizarniaDatabase.shared(application)
@@ -440,7 +522,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   val barcodeScanner = OfflineBarcodeScanner()
   private val receiptOcr = OfflineReceiptOcrEngine()
   private var receiptJob: Job? = null
-  private var barcodeJob: Job? = null
+  private var productJob: Job? = null
 
   /** The text of every picture on the receipt under review: a row on two of them is bought once. */
   private val receiptTexts = ArrayList<String>()
@@ -511,7 +593,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         // locally; the server no longer accepts those, so drop them (local-only mode).
         val storedCode = FamilyCodeKeeper.load(db)
         val famCode = FamilyCode.normalize(storedCode) ?: ""
-        if (famCode != storedCode) FamilyCodeKeeper.save(db, famCode)
+        if (famCode != storedCode) runCatching { FamilyCodeKeeper.save(db, famCode) }
         val onboardingDone = db.getSetting(SpizarniaDatabase.KEY_ONBOARDING_DONE, "false") == "true"
 
         val splitEnabled = db.getSetting(KEY_MULTI_STORE_SPLIT, "false") == "true"
@@ -533,6 +615,10 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         val recipes = db.loadRecipes()
         val shopping = KitchenEngine.withoutLookalikeOffers(db.loadShopping(), promos, SeedCatalog.ingredients)
         val prepReminders = PrepReminders.decode(db.getSetting(PrepReminders.KEY, ""))
+        // Their alarms are gone after a force stop, a move to a new phone or a permission taken back.
+        for ((recipeId, at) in prepReminders) {
+          if (at > System.currentTimeMillis()) TimerAlarmScheduler.schedulePrepReminder(getApplication(), recipeId, at)
+        }
         val dishNeeds = DishNeeds.decode(db.getSetting(KEY_DISH_NEEDS, ""))
         val history = db.loadHistory()
         val customProducts = db.loadUserCustomProducts()
@@ -548,14 +634,14 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
           (recipes.none { it.id == cooking!!.recipeId } || freshness == CookingSessionAge.Freshness.EXPIRED)
         ) {
           cookingStore.replace(null)
-          db.setSetting(SpizarniaDatabase.KEY_COOKING_MODE_OPEN, "false")
+          trySetting(SpizarniaDatabase.KEY_COOKING_MODE_OPEN, "false")
           cooking = null
         } else if (cooking != null && freshness == CookingSessionAge.Freshness.STALE) {
           // Hours with nothing going on: keep the "Continue" banner (the dish can still be finished
           // and deducted), but do not jump into the mode, and drop timers that rang long ago.
           cooking = CookingSessionAge.withoutFinishedTimers(cooking, loadedAt)
           cookingStore.replace(cooking)
-          db.setSetting(SpizarniaDatabase.KEY_COOKING_MODE_OPEN, "false")
+          trySetting(SpizarniaDatabase.KEY_COOKING_MODE_OPEN, "false")
         } else {
           // A fresh process: alarms, notifications and the service follow the stored session again.
           cookingStore.resync()
@@ -620,7 +706,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         applyLaunchRequest(it)
       }
 
-      // Background live sync of genuine Polish gazetka discounts & TheMealDB dishes
+      // The offers and the shared recipes, fetched in the background.
       syncLivePromosAndRecipesSilently()
     }
   }
@@ -660,10 +746,16 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     }
   }
 
+  fun keepSuggestionDraft(recipeId: String?, text: String) = _uiState.update {
+    it.copy(suggestionDraft = SuggestionDraft(recipeId, text).takeIf { text.isNotBlank() })
+  }
+
   /** Sends a change request (wrong photo, recipe fix, new dish) to the moderation queue. */
   fun submitSuggestion(kind: CommunityClient.SuggestionKind, text: String, recipeId: String?) {
     val clean = text.trim()
     val str = stringsFor(_uiState.value.language)
+    // Until the server has it, the text is only here.
+    keepSuggestionDraft(recipeId, text)
     if (clean.length < 3) {
       emitToast(str.suggestionTooShort)
       return
@@ -671,6 +763,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     viewModelScope.launch {
       val result = withContext(Dispatchers.IO) {
         community.suggest(kind, clean, recipeId, _uiState.value.language.code)
+      }
+      if (result == CommunityClient.SendResult.Sent) {
+        _uiState.update { s -> if (s.suggestionDraft == SuggestionDraft(recipeId, text)) s.copy(suggestionDraft = null) else s }
       }
       emitToast(
         when (result) {
@@ -711,7 +806,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       val feed = liveCatalog.fetchLivePolishPromos()
       if (feed != null) {
         takeFeed(feed)
-        val cnt = feed.promos.count { it.storeId == _uiState.value.selectedStoreId }
+        val cnt = feed.promos.count { it.storeId == _uiState.value.shownPromoStoreId }
         emitToast(stringsFor(_uiState.value.language).toastPromosUpdated(cnt))
       } else {
         _uiState.value = _uiState.value.copy(isSyncingPromos = false)
@@ -835,7 +930,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         slot = slot,
         month = now.monthValue
       )
-      val totalReadyCnt = allEvals.count { it.readiness == ReadinessLevel.READY }
+      val totalReadyCnt = RecipeVariants.onePerDish(allEvals).count { it.readiness == ReadinessLevel.READY }
 
       val tagsOf = tagsFor(base.recipes)
       val courseIds = base.recipes.mapTo(HashSet()) { it.effectiveCourseId }
@@ -843,24 +938,6 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       val availableTags = base.recipes.flatMapTo(HashSet()) { tagsOf(it) }
 
       val lowStock = base.pantry.filter { KitchenEngine.isLowStock(it, SeedCatalog.ingredients) }
-      val dishesWith = KitchenEngine.recipeCountsByIngredient(base.recipes)
-      val dishesWithAny = HashMap<Set<String>, Int>()
-      val promosSorted = leafletBoxes(base.promos, base.selectedStoreId)
-        .map { box ->
-          val ids = box.ingredientIds
-          val usage = if (ids.size < 2) dishesWith[ids.firstOrNull()] ?: 0
-          else dishesWithAny.getOrPut(ids) { KitchenEngine.countRecipesUsingAny(ids, base.recipes) }
-          PromoWithUsage(box.card, usage, isInShoppingList = false, variants = box.contents, rowIds = box.rowIds)
-        }
-        // A "2+2 gratis" row carries no percentage and no price, yet it is half off: rank every
-        // deal by what the shopper really saves so multi-buys are not buried at the bottom.
-        .sortedWith(
-          compareByDescending<PromoWithUsage> { it.recipeUsageCount > 0 }
-            .thenByDescending { it.recipeUsageCount }
-            .thenByDescending { it.promo.effectiveDiscountPercent }
-            .thenByDescending { it.promo.hasPrice || it.promo.isMultiBuy }
-            .thenBy { it.promo.productTitlePl }
-        )
 
       filterRecipeList(base.copy(evaluations = allEvals, currentMealSlot = slot)).copy(
         availableCourses = availableCourses,
@@ -868,9 +945,48 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         totalReadyCount = totalReadyCnt,
         lowStockItems = lowStock,
         checkupItems = checkupsFor(base),
-        sortedStorePromos = promosSorted
+        sortedStorePromos = promoCards(base)
       ).withShoppingTotals()
     }
+
+  /** The offers of the shop on the promotions tab, the most useful first. */
+  private fun promoCards(s: KitchenUiState): List<PromoWithUsage> {
+    val dishesWith = KitchenEngine.recipeCountsByIngredient(s.recipes)
+    val dishesWithAny = HashMap<Set<String>, Int>()
+    return leafletBoxes(s.promos, s.shownPromoStoreId)
+      .map { box ->
+        val ids = box.ingredientIds
+        val usage = if (ids.size < 2) dishesWith[ids.firstOrNull()] ?: 0
+        else dishesWithAny.getOrPut(ids) { KitchenEngine.countRecipesUsingAny(ids, s.recipes) }
+        PromoWithUsage(box.card, usage, isInShoppingList = false, variants = box.contents, rowIds = box.rowIds)
+      }
+      // A "2+2 gratis" row carries no percentage and no price, yet it is half off: rank every
+      // deal by what the shopper really saves so multi-buys are not buried at the bottom.
+      .sortedWith(
+        compareByDescending<PromoWithUsage> { it.recipeUsageCount > 0 }
+          .thenByDescending { it.recipeUsageCount }
+          .thenByDescending { it.promo.effectiveDiscountPercent }
+          .thenByDescending { it.promo.hasPrice || it.promo.isMultiBuy }
+          .thenBy { it.promo.productTitlePl }
+      )
+  }
+
+  /**
+   * Looks at another shop's offers. The user's own shop stays: the list, the dishes and their prices
+   * are worked out for that one, and an offer picked here is pinned to the shop it is from.
+   */
+  fun showPromosOf(storeId: String) {
+    _uiState.update { it.copy(promoStoreId = storeId) }
+    viewModelScope.launch(Dispatchers.Default) {
+      val base = _uiState.value
+      val cards = promoCards(base)
+      _uiState.update { s ->
+        // Another shop, or new offers meanwhile: whoever was later brings the cards.
+        if (s.shownPromoStoreId != base.shownPromoStoreId || s.promos !== base.promos) s
+        else s.copy(sortedStorePromos = cards).withShoppingTotals()
+      }
+    }
+  }
 
   /** Derived tags of one recipe list; a changed list gets a new one, so an edit is never missed. */
   private class RecipeTags(val recipes: List<Recipe>) {
@@ -891,17 +1007,19 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
    */
   private fun filterRecipeList(base: KitchenUiState): KitchenUiState {
     val q = base.recipeSearch.trim().lowercase()
-    val facetFiltered = RecipeBrowse.filterRecipeEvaluations(
-      base.evaluations,
-      RecipeQuery(
-        cuisines = base.selectedCuisines,
-        time = base.selectedTimeFilter,
-        courseId = base.selectedCourse,
-        mealTime = base.selectedMealTime,
-        tags = base.selectedTags,
-        search = q
-      ),
-      tagsFor(base.recipes)
+    val facetFiltered = RecipeVariants.onePerDish(
+      RecipeBrowse.filterRecipeEvaluations(
+        base.evaluations,
+        RecipeQuery(
+          cuisines = base.selectedCuisines,
+          time = base.selectedTimeFilter,
+          courseId = base.selectedCourse,
+          mealTime = base.selectedMealTime,
+          tags = base.selectedTags,
+          search = q
+        ),
+        tagsFor(base.recipes)
+      )
     )
 
     val readyCnt = facetFiltered.count { it.readiness == ReadinessLevel.READY }
@@ -1025,7 +1143,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         totalReadyCount = computed.totalReadyCount,
         lowStockItems = computed.lowStockItems,
         checkupItems = computed.checkupItems,
-        sortedStorePromos = computed.sortedStorePromos
+        // Another shop was opened on the promotions tab meanwhile: its cards are newer than ours.
+        sortedStorePromos = if (latest.shownPromoStoreId == base.shownPromoStoreId) computed.sortedStorePromos else latest.sortedStorePromos
       ).withShoppingTotals() // for the list as it is now, not as it was when this pass began
     }
     val now = _uiState.value
@@ -1065,6 +1184,14 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       save()
     } catch (_: SQLiteException) {
       emitToast(stringsFor(_uiState.value.language).toastNotSaved)
+    }
+  }
+
+  /** A mark the app can do without: on a full phone it is simply not written. */
+  private fun trySetting(key: String, value: String) {
+    try {
+      db.setSetting(key, value)
+    } catch (_: SQLiteException) {
     }
   }
 
@@ -1140,7 +1267,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   fun openScanner(mode: ScannerMode) {
     receiptJob?.cancel()
-    barcodeJob?.cancel()
+    productJob?.cancel()
     _uiState.value = _uiState.value.copy(
       activeScannerMode = mode,
       isScannerBusy = false,
@@ -1155,7 +1282,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   fun closeScanner() {
     receiptJob?.cancel()
-    barcodeJob?.cancel()
+    productJob?.cancel()
     _uiState.value = _uiState.value.copy(
       activeScannerMode = null,
       isScannerBusy = false,
@@ -1170,7 +1297,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   fun switchScannerMode(mode: ScannerMode) {
     receiptJob?.cancel()
-    barcodeJob?.cancel()
+    productJob?.cancel()
     _uiState.value = _uiState.value.copy(
       activeScannerMode = mode,
       isScannerBusy = false,
@@ -1195,7 +1322,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
 
   fun resetCurrentScanResult() {
     receiptJob?.cancel()
-    barcodeJob?.cancel()
+    productJob?.cancel()
     val s = _uiState.value
     _uiState.value = when (s.activeScannerMode) {
       ScannerMode.RECEIPT -> s.copy(parsedReceipt = null, isAddingToReceipt = false, isScannerBusy = false)
@@ -1357,13 +1484,17 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     val cur = _uiState.value.parsedReceipt ?: return
     val targetLine = cur.items.firstOrNull { it.id == lineId } ?: return
 
-    val canonical = KitchenEngine.resolveCanonical(cleanName, SeedCatalog.ingredients)
-    val finalNamePl = canonical?.namePl ?: cleanName
-    val finalNameUk = canonical?.nameUk ?: cleanName
+    // Only the amount was corrected: the row stays the product it was.
+    val shownName = if (_uiState.value.language == AppLanguage.PL) targetLine.namePl else targetLine.nameUk
+    val isSameName = cleanName == shownName.trim()
+    val canonical = if (isSameName) null else KitchenEngine.resolveCanonical(cleanName, SeedCatalog.ingredients)
+    val finalId = if (isSameName) targetLine.ingredientId else canonical?.id
+    val finalNamePl = if (isSameName) targetLine.namePl else canonical?.namePl ?: cleanName
+    val finalNameUk = if (isSameName) targetLine.nameUk else canonical?.nameUk ?: cleanName
     val finalAisleId = (canonical?.aisle ?: targetLine.aisle).id
 
     val updatedLine = targetLine.copy(
-      ingredientId = canonical?.id,
+      ingredientId = finalId,
       namePl = finalNamePl,
       nameUk = finalNameUk,
       quantity = KitchenEngine.roundQty(editedQty),
@@ -1384,17 +1515,17 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     )
 
     // Persist user correction in local SQLite dictionary so future Polish receipts auto-resolve it
-    if (targetLine.normalizedKey.isNotBlank()) {
+    if (targetLine.normalizedKey.isNotBlank() && (!isSameName || editedUnit.id != targetLine.unitCode)) {
       val learned = LearnedReceiptMapping(
         rawKey = targetLine.normalizedKey,
-        ingredientId = canonical?.id,
+        ingredientId = finalId,
         namePl = finalNamePl,
         nameUk = finalNameUk,
         unitCode = editedUnit.id,
         aisleId = finalAisleId
       )
       viewModelScope.launch(Dispatchers.IO) {
-        db.saveReceiptUserMappings(listOf(learned))
+        orTellNotSaved { db.saveReceiptUserMappings(listOf(learned)) }
       }
       emitToast(stringsFor(_uiState.value.language).toastMappingLearned)
     }
@@ -1454,7 +1585,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     if (clean.length < 8) return
     if (_uiState.value.isScannerBusy) return
 
-    barcodeJob = viewModelScope.launch {
+    productJob = viewModelScope.launch {
       _uiState.value = _uiState.value.copy(isScannerBusy = true)
       val product = withContext(Dispatchers.IO) { offRepo.lookupBarcode(clean) }
       val hint = if (product == null) withContext(Dispatchers.IO) { offRepo.manufacturerHint(clean) } else null
@@ -1468,8 +1599,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   }
 
   fun processBarcodeBitmap(bitmap: Bitmap) {
-    barcodeJob?.cancel()
-    barcodeJob = viewModelScope.launch {
+    productJob?.cancel()
+    productJob = viewModelScope.launch {
       _uiState.value = _uiState.value.copy(isScannerBusy = true)
       val code = barcodeScanner.scanBitmap(bitmap)
       if (code != null) {
@@ -1522,15 +1653,17 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     val isSizeCorrected = keptProd != null && ScannedProduct.isSizeCorrected(keptProd.quantity, keptProd.unit, qty, unit)
     if (ean.length >= 8 && (keptProd == null || isSizeCorrected)) {
       viewModelScope.launch(Dispatchers.IO) {
-        db.saveUserEanProduct(
-          ean = ean,
-          ingredientId = canonical?.id,
-          namePl = namePl,
-          nameUk = nameUk,
-          quantity = KitchenEngine.roundQty(qty),
-          unitCode = unit.id,
-          aisleId = aisleId
-        )
+        orTellNotSaved {
+          db.saveUserEanProduct(
+            ean = ean,
+            ingredientId = canonical?.id,
+            namePl = namePl,
+            nameUk = nameUk,
+            quantity = KitchenEngine.roundQty(qty),
+            unitCode = unit.id,
+            aisleId = aisleId
+          )
+        }
         // Product unknown to Open Food Facts: other households get its new name too, if the user agreed.
         if (snap.sharesBarcodeNames && keptProd == null && (existingProd == null || !existingProd.fromOpenFoodFacts)) {
           offRepo.contributeToCommunity(
@@ -1596,13 +1729,13 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   }
 
   fun processProducePhotoBitmap(bitmap: Bitmap) {
-    viewModelScope.launch {
-      _uiState.value = _uiState.value.copy(isScannerBusy = true)
+    if (_uiState.value.activeScannerMode != ScannerMode.PHOTO_PRODUCE) return
+    productJob?.cancel()
+    _uiState.update { it.copy(isScannerBusy = true) }
+    productJob = viewModelScope.launch {
       val result = produceClassifier.classifyTop3(bitmap)
-      _uiState.value = _uiState.value.copy(
-        isScannerBusy = false,
-        produceClassification = result
-      )
+      _uiState.update { it.copy(isScannerBusy = false, produceClassification = result) }
+      if (result == null) emitToast(stringsFor(_uiState.value.language).produceNotRead)
     }
   }
 
@@ -1648,6 +1781,19 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       isCookingStepsOpen = false,
       promoForDishesSheet = null
     )
+  }
+
+  /** Another way to cook the opened dish: the same page, for as many people as were chosen on it. */
+  fun openRecipeVariant(recipe: Recipe) {
+    _uiState.update { s ->
+      val chosen = s.openedRecipeServings.takeIf { it != s.openedRecipe?.baseServings }
+      s.copy(
+        openedRecipeId = recipe.id,
+        openedRecipeServings = s.cookingSession?.takeIf { it.recipeId == recipe.id }?.servings
+          ?: chosen?.coerceAtMost(maxServingsOf(s, recipe.id))
+          ?: recipe.baseServings
+      )
+    }
   }
 
   fun closeRecipe() {
@@ -1708,6 +1854,12 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   }
 
   private fun applyLaunchRequest(request: LaunchRequest) {
+    // A receipt being checked would be gone with its screen: it can be opened again.
+    val receipt = _uiState.value.parsedReceipt
+    if (receipt != null && request !is LaunchRequest.Receipts) {
+      closeScanner()
+      offerReceiptBack(receipt)
+    }
     // Whatever full-screen tool is open would hide the target: close it.
     _uiState.update {
       it.copy(activeScannerMode = null, activeCatalogTarget = null, isProfileOpen = false, isInStoreModeOpen = false)
@@ -1867,7 +2019,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       persistMutex.withLock {
         // The newest state, not this call's snapshot, so a slow write never goes backwards.
         val s = _uiState.value
-        db.setSetting(SpizarniaDatabase.KEY_COOKING_MODE_OPEN, (s.isCookingStepsOpen && s.cookingSession != null).toString())
+        trySetting(SpizarniaDatabase.KEY_COOKING_MODE_OPEN, (s.isCookingStepsOpen && s.cookingSession != null).toString())
       }
     }
   }
@@ -1901,7 +2053,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     TimerAlarmScheduler.schedulePrepReminder(app, recipe.id, reminder.at)
     changePrepReminders { it + (recipe.id to reminder.at) }
     val str = stringsFor(_uiState.value.language)
-    if (!TimerNotifications.enabled(app)) return emitToast(str.prepReminderNoNotifToast)
+    if (!TimerNotifications.prepEnabled(app)) return emitToast(str.prepReminderNoNotifToast)
     _snackbarEvents.tryEmit(
       SnackbarMessage(
         text = str.prepReminderSetToast(str.reminderMoment(reminder.clock, reminder.inDays)),
@@ -2076,6 +2228,8 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       .filter { it.imageUrl.isBlank() }
       .mapNotNull { it.ean?.takeIf { e -> e.isNotBlank() } }
     if (missingEans.isEmpty()) return
+    // Open Food Facts asks not to be searched while somebody types: only what the user stops at is looked up.
+    delay(CATALOG_PHOTO_PAUSE_MS)
 
     val photos = withContext(Dispatchers.IO) { offRepo.enrichProductImagesOnline(missingEans) }
     if (photos.isEmpty() || _uiState.value.activeCatalogTarget == null) return
@@ -2185,7 +2339,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       }
     ) { s ->
       when (target) {
-        CatalogTarget.SHOPPING -> s.copy(shoppingList = shoppingWithPacks(s, variant, s.catalogPackCount(variant) + 1))
+        CatalogTarget.SHOPPING -> s.copy(shoppingList = s.shoppingPlusPack(variant))
         // Onto what is really there; an amount in other units ("3 pieces") keeps its own row.
         CatalogTarget.PANTRY -> s.copy(pantry = KitchenEngine.mergeIntoPantry(s.pantry, catalogPantryItem(variant, null)))
       }
@@ -2244,59 +2398,6 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     }
   }
 
-  private fun shoppingWithPacks(
-    s: KitchenUiState,
-    variant: CatalogItemVariant,
-    packs: Int
-  ): List<ShoppingItem> {
-    val existing = s.findCatalogShoppingMatch(variant)
-    val qty = KitchenEngine.roundQty(variant.packQty * packs)
-    var updated = catalogShoppingItem(variant, existing).copy(
-      neededQty = qty,
-      unitCode = variant.packUnit.id,
-      buyPackQty = qty,
-      buyPackUnitCode = variant.packUnit.id
-    )
-    // A generic catalog row is the one kind that should still hunt for the best current deal.
-    if (variant.sourceKind == CatalogSourceKind.CANONICAL_GENERIC) {
-      updated = KitchenEngine.attachPromoAndPackSize(updated, s.selectedStorePromos, SeedCatalog.ingredients)
-    }
-    return if (existing == null) s.shoppingList + updated
-    else s.shoppingList.map { if (it.id == existing.id) updated else it }
-  }
-
-  /**
-   * The shopping row a catalog variant becomes. A deal the user picked by hand pins its own store,
-   * so adding a Biedronka promo and then a Lidl one keeps both — the optimizer leaves them alone.
-   */
-  private fun catalogShoppingItem(
-    variant: CatalogItemVariant,
-    existing: ShoppingItem?
-  ): ShoppingItem {
-    val promo = variant.promo
-    val base = existing ?: ShoppingItem(
-      id = "shop-${UUID.randomUUID()}",
-      ingredientId = variant.ingredientId,
-      namePl = variant.namePl,
-      nameUk = variant.nameUk.ifBlank { variant.namePl },
-      neededQty = variant.packQty,
-      unitCode = variant.packUnit.id,
-      aisleId = variant.aisle.id
-    )
-    return base.copy(
-      ingredientId = variant.ingredientId ?: base.ingredientId,
-      namePl = variant.namePl,
-      nameUk = variant.nameUk.ifBlank { variant.namePl },
-      aisleId = variant.aisle.id,
-      isChecked = false,
-      updatedAt = System.currentTimeMillis(),
-      attachedPromoId = promo?.id,
-      assignedStoreId = promo?.storeId ?: base.assignedStoreId,
-      isStoreLocked = if (promo != null) true else base.isStoreLocked,
-      imageUrl = OfferPictures.lasting(variant.imageUrl).ifBlank { base.imageUrl }
-    )
-  }
-
   private fun catalogPantryItem(variant: CatalogItemVariant, existing: PantryItem?): PantryItem {
     val base = existing ?: PantryItem(
       id = "pan-${UUID.randomUUID()}",
@@ -2314,7 +2415,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       nameUk = variant.nameUk.ifBlank { variant.namePl },
       aisleId = variant.aisle.id,
       updatedAt = System.currentTimeMillis(),
-      imageUrl = OfferPictures.lasting(variant.imageUrl).ifBlank { base.imageUrl }
+      imageUrl = OfferPictures.lastingInstead(variant.imageUrl, before = base.imageUrl)
     )
   }
 
@@ -2323,15 +2424,17 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     val id = variant.key.substringAfter(':').ifBlank { return }
     viewModelScope.launch {
       withContext(Dispatchers.IO) {
-        db.saveUserCustomProduct(
-          id = id,
-          namePl = variant.namePl,
-          nameUk = variant.nameUk.ifBlank { variant.namePl },
-          unitCode = variant.packUnit.id,
-          typicalQty = variant.packQty,
-          aisleId = variant.aisle.id,
-          imageUrl = variant.imageUrl
-        )
+        orTellNotSaved {
+          db.saveUserCustomProduct(
+            id = id,
+            namePl = variant.namePl,
+            nameUk = variant.nameUk.ifBlank { variant.namePl },
+            unitCode = variant.packUnit.id,
+            typicalQty = variant.packQty,
+            aisleId = variant.aisle.id,
+            imageUrl = OfferPictures.lasting(variant.imageUrl)
+          )
+        }
       }
       val saved = withContext(Dispatchers.IO) { db.loadUserCustomProducts() }
       _uiState.value = _uiState.value.copy(customProducts = saved)
@@ -2450,6 +2553,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     ) { current ->
       current.copy(
         selectedStoreId = storeId,
+        promoStoreId = null,
         shoppingList = KitchenEngine.rebindShoppingPromos(current.shoppingList, current.promos, storeId, SeedCatalog.ingredients)
       )
     }
@@ -2944,7 +3048,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
   private fun saveSubmissions(items: Map<String, RecipeSubmission>) {
     _uiState.update { it.copy(recipeSubmissions = items) }
     viewModelScope.launch(Dispatchers.IO) {
-      persistMutex.withLock { submissionStore.save(_uiState.value.recipeSubmissions.values.sortedBy { it.sentAt }) }
+      orTellNotSaved {
+        persistMutex.withLock { submissionStore.save(_uiState.value.recipeSubmissions.values.sortedBy { it.sentAt }) }
+      }
     }
   }
 

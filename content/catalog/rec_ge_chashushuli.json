@@ -17,7 +17,7 @@
   "activeMinutes": 25,
   "difficulty": 2,
   "baseServings": 4,
-  "imageUrl": "asset:///recipes/rec_ge_chashushuli.jpg",
+  "imageUrl": "asset:///recipes/rec_ge_chashushuli.webp",
   "ingredients": [
     {
       "ingredientId": "beef_meat",

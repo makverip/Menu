@@ -178,6 +178,98 @@ test('admin can lock, ban, block a device and export; requires the token', async
   delete process.env.ADMIN_TOKEN;
 });
 
+/** Calls the moderation API; `call(action, fields)`. */
+function moderator(redis) {
+  const admin = createAdminHandler(() => redis);
+  return async (action, fields = {}) => {
+    process.env.ADMIN_TOKEN = ADMIN;
+    const res = createMockRes();
+    await admin({ method: 'POST', headers: { authorization: `Bearer ${ADMIN}` }, body: { action, ...fields } }, res);
+    delete process.env.ADMIN_TOKEN;
+    return res;
+  };
+}
+
+test('refusing a name takes its votes back and leaves the barcode open for the right one', async () => {
+  const redis = createFakeRedis();
+  const handler = createProductsHandler(() => redis, () => NOW);
+  const call = moderator(redis);
+  for (let i = 0; i < 4; i++) await vote(handler, createDevice(), 'Trutka na szczury', `10.${i}.0.1`);
+  await vote(handler, createDevice(), 'Kefir', '10.9.0.1');
+  assert.equal((await waiting(redis))[0].name, 'Trutka na szczury');
+
+  assert.equal((await call('refuseName', { ean: EAN, name: 'Kefir' })).statusCode, 409, 'not the name the moderator saw');
+  assert.equal((await waiting(redis)).length, 1);
+  const refused = await call('refuseName', { ean: EAN, name: 'Trutka na szczury' });
+  assert.equal(refused.body.withdrawnVotes, 4);
+  assert.equal((await waiting(redis)).length, 0);
+
+  for (let i = 1; i < 3; i++) await vote(handler, createDevice(), 'Kefir', `10.1${i}.0.1`);
+  assert.equal((await waiting(redis))[0].name, 'Kefir', 'with the honest vote that was there before');
+});
+
+test('all who gave a false name are blocked at once, with their votes for other barcodes', async () => {
+  const redis = createFakeRedis();
+  const handler = createProductsHandler(() => redis, () => NOW);
+  const call = moderator(redis);
+  const other = '5900000000024';
+  const bad = [createDevice(), createDevice(), createDevice()];
+  for (const [i, d] of bad.entries()) {
+    await vote(handler, d, 'Trutka na szczury', `10.${i}.0.1`);
+    await vote(handler, d, 'Spam', `10.${i}.0.1`, { ean: other });
+  }
+  const honest = createDevice();
+  await vote(handler, honest, 'Kefir', '10.9.0.1');
+  const out = await call('blockVoters', { ean: EAN, name: 'Trutka na szczury' });
+  assert.deepEqual([out.body.blocked, out.body.withdrawnVotes], [3, 6]);
+  assert.equal((await waiting(redis)).length, 0);
+  assert.equal((await vote(handler, bad[0], 'Spam', '10.0.0.1')).statusCode, 403);
+  assert.equal((await vote(handler, honest, 'Kefir', '10.9.0.1')).statusCode, 200);
+});
+
+test('every waiting name is on some page of the list', async () => {
+  const redis = createFakeRedis();
+  const names = Array.from({ length: 250 }, (_, i) => [String(5900000000000 + i), JSON.stringify({ name: `Nazwa ${i}`, votes: i === 7 ? 3 : 4 })]);
+  await redis.hset('community:accepted', Object.fromEntries(names));
+  const call = moderator(redis);
+  const seen = [];
+  for (let more = true; more; ) {
+    const { body } = await call('listNames', { offset: seen.length });
+    seen.push(...body.items.map((p) => p.name));
+    more = body.more;
+  }
+  assert.equal(new Set(seen).size, 250);
+  assert.equal(seen.at(-1), 'Nazwa 7', 'the one with the fewest votes is last, not missing');
+});
+
+test('a vote that finds the barcode full is told so', async () => {
+  const redis = createFakeRedis();
+  const handler = createProductsHandler(() => redis, () => NOW);
+  await redis.hset(`ean:${EAN}:v`, Object.fromEntries(Array.from({ length: 60 }, (_, i) => [`d${i}`, JSON.stringify({ name: `N${i}` })])));
+  const res = await vote(handler, createDevice(), 'Kefir', '10.0.0.1');
+  assert.equal(res.statusCode, 200, 'an error would make the app send it again and again');
+  assert.equal(res.body.stored, false);
+  assert.equal(await redis.hlen(`ean:${EAN}:v`), 60);
+});
+
+test('blocking a device with many votes does not wait for them one after another', async () => {
+  const redis = createFakeRedis();
+  const id = 'a'.repeat(32);
+  for (let i = 0; i < 100; i++) await redis.sadd(`dev:${id}:eans`, String(5900000000000 + i));
+  let now = 0;
+  let most = 0;
+  const hgetall = redis.hgetall;
+  redis.hgetall = async (k) => {
+    most = Math.max(most, ++now);
+    await new Promise((r) => setImmediate(r));
+    now--;
+    return hgetall(k);
+  };
+  const out = await moderator(redis)('blockDevice', { deviceId: id });
+  assert.equal(out.body.withdrawnVotes, 100);
+  assert.ok(most > 1 && most <= 25, `${most} at the same time`);
+});
+
 test('label data: sanitizers keep only sane values', () => {
   const p = sanitizeProduct({ name: 'Jogurt', ingredients: '  Mleko,   kultury bakterii  ', nutrition: { kcal: 60, protein: 4.5, fat: 'x', carbs: 500, junk: 1 } });
   assert.equal(p.ingredients, 'Mleko, kultury bakterii');

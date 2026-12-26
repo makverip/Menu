@@ -40,6 +40,7 @@ import pl.spizarnia.app.domain.CookingTimers
 import pl.spizarnia.app.domain.DishNeeds
 import pl.spizarnia.app.domain.KitchenEngine
 import pl.spizarnia.app.domain.PrepAheadPlan
+import pl.spizarnia.app.domain.RecipeVariants
 import pl.spizarnia.app.model.*
 import pl.spizarnia.app.ui.AppTab
 import pl.spizarnia.app.ui.KitchenUiState
@@ -299,7 +300,7 @@ private class ChipSpec(val key: String, val label: String, val active: Boolean, 
 /** A titled block of wrapping chips in the filter sheet; nothing at all when there is no chip. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun ChipFlowSection(title: String, chips: List<ChipSpec>) {
+private fun ChipFlowSection(title: String, chips: List<ChipSpec>, note: String? = null) {
   if (chips.isEmpty()) return
   Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
     SectionEyebrow(text = title)
@@ -313,6 +314,7 @@ private fun ChipFlowSection(title: String, chips: List<ChipSpec>) {
         }
       }
     }
+    if (note != null) Text(text = note, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
   }
 }
 
@@ -393,7 +395,7 @@ private fun RecipeFilterBottomSheet(
       )
 
       // 6. Tag groups; a group without any available tag is not shown
-      ChipFlowSection(str.dietSectionLabel, tagChips(state, vm, lang, TagGroups.DIET))
+      ChipFlowSection(str.dietSectionLabel, tagChips(state, vm, lang, TagGroups.DIET), note = str.dietNote)
       ChipFlowSection(str.quickEasySectionLabel, tagChips(state, vm, lang, TagGroups.QUICK_EASY))
       ChipFlowSection(str.forWhomSectionLabel, tagChips(state, vm, lang, TagGroups.FOR_WHOM))
       ChipFlowSection(str.equipmentSectionLabel, tagChips(state, vm, lang, TagGroups.EQUIPMENT))
@@ -754,6 +756,25 @@ fun RecipeDetailScreen(
           }
         }
 
+        val variants = remember(recipe.id, state.recipes) { RecipeVariants.of(recipe.id, state.recipes) }
+        if (variants.isNotEmpty()) {
+          Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            SectionEyebrow(text = str.recipeVariantsLabel)
+            FlowRow(
+              horizontalArrangement = Arrangement.spacedBy(8.dp),
+              verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+              for (variant in variants) {
+                AppChip(
+                  label = variant.label(lang),
+                  selected = variant.recipe.id == recipe.id,
+                  onClick = { vm.openRecipeVariant(variant.recipe) }
+                )
+              }
+            }
+          }
+        }
+
         AppCard(padding = PaddingValues(start = 16.dp, end = 8.dp, top = 8.dp, bottom = 8.dp)) {
           Row(
             modifier = Modifier.fillMaxWidth(),
@@ -1007,9 +1028,14 @@ fun RecipeDetailScreen(
         kinds = listOf(
           CommunityClient.SuggestionKind.RECIPE_PHOTO,
           CommunityClient.SuggestionKind.RECIPE_FIX,
+          CommunityClient.SuggestionKind.REPORT,
           CommunityClient.SuggestionKind.OTHER
         ),
-        onDismiss = { showSuggestDialog = false },
+        draft = state.suggestionDraft?.takeIf { it.recipeId == recipe.id }?.text.orEmpty(),
+        onDismiss = { text ->
+          vm.keepSuggestionDraft(recipe.id, text)
+          showSuggestDialog = false
+        },
         onSend = { kind, text ->
           vm.submitSuggestion(kind, text, recipe.id)
           showSuggestDialog = false

@@ -81,21 +81,33 @@ object TimerAlarms {
       .filter { it > now }
       .minOrNull()
 
-  /** The foreground service runs while a timer counts down (not paused) or rings. */
+  /** [t] has rung at the minimum of a range and will ring again at its maximum. */
+  private fun isBetweenRings(t: CookingTimer, now: Long): Boolean =
+    !t.isPaused && CookingTimers.isFinished(t, now) && (t.reminderAtEpochMs ?: 0L) > now
+
+  /** The foreground service runs while a timer counts down (not paused), rings or has a second ring ahead. */
   fun needsService(session: CookingSessionState?, now: Long): Boolean =
     session?.timers.orEmpty().any { t ->
-      !t.isPaused && (!CookingTimers.isFinished(t, now) || isRinging(t, now))
+      !t.isPaused && (!CookingTimers.isFinished(t, now) || isRinging(t, now) || isBetweenRings(t, now))
     }
 
   /**
    * What the ongoing notification shows: the timer that rings next (a ringing one first), and how
-   * many other timers are active besides it. Null when nothing counts down or rings.
+   * many other timers are active besides it. Null when nothing counts down or rings. A range between
+   * its two rings counts down to the second one.
    */
   fun ongoingFocus(session: CookingSessionState?, now: Long): OngoingFocus? {
     val timers = session?.timers.orEmpty()
     val ringingNow = ringing(session, now)
     val counting = timers
-      .filter { !it.isPaused && !CookingTimers.isFinished(it, now) }
+      .filter { it !in ringingNow }
+      .mapNotNull { t ->
+        when {
+          isBetweenRings(t, now) -> t.copy(endsAtEpochMs = t.reminderAtEpochMs!!)
+          t.isPaused || CookingTimers.isFinished(t, now) -> null
+          else -> t
+        }
+      }
       .sortedBy { it.endsAtEpochMs }
     val focus = ringingNow.firstOrNull() ?: counting.firstOrNull() ?: return null
     val active = (ringingNow + counting + timers.filter { it.isPaused }).distinctBy { it.id }

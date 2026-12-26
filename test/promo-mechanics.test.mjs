@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { classify, matchOfferToIngredient, productHead, warsawToday } from '../lib/promo-mechanics.js';
+import { classify, isInfantFormula, matchOfferToIngredient, productHead, warsawToday } from '../lib/promo-mechanics.js';
 
 const id = (name) => matchOfferToIngredient(name)?.id ?? null;
 
@@ -168,4 +168,54 @@ test('baking powder is food, and cosmetics are no ingredient', () => {
   assert.equal(matchOfferToIngredient('Maszynka do golenia BIC3 Hybrid'), null);
   assert.equal(matchOfferToIngredient('Żel pod prysznic Kozie mleko Ziaja'), null);
   assert.equal(matchOfferToIngredient('Płyn do mycia naczyń Fairy Cytryna')?.id, 'dish_soap');
+});
+
+test('drinks, sweets and candied peel are not the fruit or cocoa they taste of', () => {
+  const expected = {
+    'Lizak o sm. mlecz-kakao. Adikam': null,
+    'Woda witaminowa liczi gruszka Dr Witt': null,
+    'Ciastko Duet truskawka-wanilia': null,
+    'Nektar czerwony grejpfrut Tymbark': null,
+    'Napój niegaz. mango Tymbark': null,
+    'Kawa mielona czekolada malina': 'coffee',
+    'Skórka pomarańczowa Orico': null,
+    'Gruszka konferencja': 'pear',
+    'Kakao ciemne DecoMorreno': 'cocoa',
+    'Maliny 125 g': 'berries',
+    'Grejpfrut czerwony': 'grapefruit_fruit',
+    'Mango': 'mango_fruit',
+    'Pomarańcze deserowe': 'orange',
+    'Woda gazowana Muszyna': 'water',
+    'Sok pomarańczowy Tymbark': 'juice',
+  };
+  for (const [name, ingredient] of Object.entries(expected)) assert.equal(id(name), ingredient, name);
+  assert.equal(productHead('Lizak o sm. mlecz-kakao. Adikam'), 'Lizak');
+});
+
+test('infant formula of every number is told from food for babies and from plain milk', () => {
+  for (const name of [
+    'Mleko Nan Optipro plus 2', 'Mleko Nan Optipro plus 3', 'Mleko Nan Optipro plus 1', 'Mleko początkowe Bebiko 1', 'Mleko modyfikowane Hipp 1',
+    'Bebilon Advance Pronutra 4 Junior', 'Mleko następne Bio Combiotik 2 po 6 m-cu HiPP', 'Humana 2', 'Formuła na bazie mleka 1 Nestlé', 'Mleko Holle 1 dla niemowląt',
+  ]) assert.equal(isInfantFormula(name), true, name);
+  for (const name of [
+    'Kaszka mleczno-ryżowa malina BoboVita', 'Kaszka z mlekiem następnym BoboVita po 6 m-cu', 'Danie dla niemowląt Spaghetti z kurczakiem Gerber',
+    'Deserek jabłko Hipp', 'Mus owocowy Hipp', 'Mleko UHT Łaciate 2%', 'Mleko w proszku', 'Mleko zagęszczone Gostyń', 'Herbatka dla niemowląt Humana', 'Ser Holle Beek',
+  ]) assert.equal(isInfantFormula(name), false, name);
+});
+
+test('what only sounds like rice, a tortilla or wheat flour is not taken for it', () => {
+  const expected = {
+    'Ryż jaśminowy 400 g': 'rice',
+    'Ryż biały': 'rice',
+    'Algi morskie lub papier ryżowy 100 g': null,
+    'Mąka ryżowa 500 g': null,
+    'Mąka pszenna tortowa 1 kg': 'flour',
+    'Tortilla pszenna 6 szt.': 'tortilla',
+    'Tortilla chips solone, serowe 150 g': 'tortilla_chips',
+    'Chipsy tortilla 200 g': 'tortilla_chips',
+    'Nachosy serowe 200 g': 'tortilla_chips',
+    'Sos do nachos 300 g': null,
+    "Chipsy Lay's 180 g": 'potato_chips_salted',
+  };
+  for (const [name, ingredient] of Object.entries(expected)) assert.equal(id(name), ingredient, name);
 });

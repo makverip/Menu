@@ -110,10 +110,10 @@ class CatalogAndPromoSyncTest {
   @Test
   fun `genuinely different promos survive deduplication`() {
     val others = listOf(
-      StorePromo("kuj", "biedronka", "oil", "Olej Kujawski rzepakowy 1 l", "Олія · Olej Kujawski", 1000.0, "ml", 6.99, 9.89, 29, "Do 10.12", "https://www.themealdb.com/images/ingredients/Olive%20Oil.png"),
-      // the same generic TheMealDB fallback icon must never merge two different products
-      StorePromo("milk", "biedronka", "milk", "Mleko UHT 3,2% Łaciate 1 l", "Молоко · Łaciate", 1000.0, "ml", 3.49, 3.99, 12, "Do 10.12", "https://www.themealdb.com/images/ingredients/Milk.png"),
-      StorePromo("butter", "biedronka", "butter", "Masło Ekstra Mlekovita 200 g", "Масло · Mlekovita", 200.0, "g", 4.99, 7.49, 33, "Do 10.12", "https://www.themealdb.com/images/ingredients/Milk.png")
+      StorePromo("kuj", "biedronka", "oil", "Olej Kujawski rzepakowy 1 l", "Олія · Olej Kujawski", 1000.0, "ml", 6.99, 9.89, 29, "Do 10.12", "asset:///products/oil.webp"),
+      // the same generic picture must never merge two different products
+      StorePromo("milk", "biedronka", "milk", "Mleko UHT 3,2% Łaciate 1 l", "Молоко · Łaciate", 1000.0, "ml", 3.49, 3.99, 12, "Do 10.12", "asset:///products/milk.webp"),
+      StorePromo("butter", "biedronka", "butter", "Masło Ekstra Mlekovita 200 g", "Масло · Mlekovita", 200.0, "g", 4.99, 7.49, 33, "Do 10.12", "asset:///products/milk.webp")
     )
     val deduped = LiveCatalogSync.deduplicateUmbrellaPromos(wybornyRows + others)
     assertEquals(4, deduped.size)
@@ -789,5 +789,18 @@ class CatalogAndPromoSyncTest {
     assertEquals("Śledzie", LiveCatalogSync.boxCard(box).productTitleUk)
     // Only the row that names the whole box is left out of its contents.
     assertEquals(listOf("r1", "r2", "r4", "r5"), LiveCatalogSync.promotionContents(box).map { it.id })
+  }
+
+  @Test
+  fun `what only tastes of a fruit or cocoa is not that product`() {
+    fun id(name: String) = sync.resolveOffer(name).ingredientId
+    val none = listOf(
+      "Lizak o sm. mlecz-kakao", "Baton sm. banan", "Woda witaminowa liczi gruszka", "Napój gruszka", "Skórka pomarańczowa kandyzowana",
+      "Deser twarogowy", "Desertwarogowy"
+    )
+    for (name in none) assertTrue("$name -> ${id(name)}", id(name) !in setOf("cocoa", "banana", "pear", "orange", "twarog"))
+    assertEquals("cocoa", id("Kakao DecoMorreno 150 g"))
+    assertEquals("pear", id("Gruszki Konferencja"))
+    assertEquals("twarog", id("Twaróg półtłusty 250 g"))
   }
 }

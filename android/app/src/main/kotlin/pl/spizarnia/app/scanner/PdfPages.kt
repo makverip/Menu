@@ -16,7 +16,10 @@ private const val MAX_PAGES = 10
 private const val PAGE_WIDTH_PX = 1600
 private const val MAX_PAGE_PIXELS = 14_000_000.0
 
-/** The pages of a PDF as pictures on white. False when it cannot be opened: damaged, or behind a password. [onLeftOut] hears how many pages were too many. */
+/**
+ * The pages of a PDF as pictures on white. False when it cannot be opened: damaged, or behind a password.
+ * [onLeftOut] hears how many pages were not read: too many, or damaged.
+ */
 internal suspend fun forEachPdfPage(
   context: Context,
   pdf: ByteArray,
@@ -30,18 +33,14 @@ internal suspend fun forEachPdfPage(
     ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY).use { source ->
       PdfRenderer(source).use { document ->
         if (document.pageCount > MAX_PAGES) onLeftOut(document.pageCount - MAX_PAGES)
-        for (i in 0 until min(document.pageCount, MAX_PAGES)) {
-          val picture = document.openPage(i).use { page ->
-            // A till roll of a hundred products is one page a metre long.
-            val scale = min(PAGE_WIDTH_PX.toDouble() / page.width, sqrt(MAX_PAGE_PIXELS / (page.width.toDouble() * page.height)))
-            Bitmap.createBitmap((page.width * scale).toInt().coerceAtLeast(1), (page.height * scale).toInt().coerceAtLeast(1), Bitmap.Config.ARGB_8888).also {
-              it.eraseColor(Color.WHITE)
-              page.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-            }
-          }
-          onPage(picture)
+        val count = min(document.pageCount, MAX_PAGES)
+        var damaged = 0
+        for (i in 0 until count) {
+          val picture = runCatching { pictureOf(document, i) }.getOrNull()
+          if (picture == null) damaged++ else onPage(picture)
         }
-        document.pageCount > 0
+        if (damaged in 1 until count) onLeftOut(damaged)
+        damaged < count
       }
     }
   } catch (e: CancellationException) {
@@ -50,5 +49,14 @@ internal suspend fun forEachPdfPage(
     false
   } finally {
     file.delete()
+  }
+}
+
+private fun pictureOf(document: PdfRenderer, index: Int): Bitmap = document.openPage(index).use { page ->
+  // A till roll of a hundred products is one page a metre long.
+  val scale = min(PAGE_WIDTH_PX.toDouble() / page.width, sqrt(MAX_PAGE_PIXELS / (page.width.toDouble() * page.height)))
+  Bitmap.createBitmap((page.width * scale).toInt().coerceAtLeast(1), (page.height * scale).toInt().coerceAtLeast(1), Bitmap.Config.ARGB_8888).also {
+    it.eraseColor(Color.WHITE)
+    page.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
   }
 }

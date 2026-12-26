@@ -100,7 +100,7 @@
       "uses": [
         {
           "key": "eggs",
-          "part": 0.89
+          "part": 0.888889
         }
       ],
       "timer": {
@@ -109,8 +109,8 @@
         "labelPl": "Jajka",
         "labelUk": "Яйця"
       },
-      "textPl": "Ugotuj większość {i:eggs|jajek} na twardo, jedno zostawiając surowe. Ostudź w zimnej wodzie, obierz i drobno posiekaj.",
-      "textUk": "Зваріть круто більшість {i:eggs|яєць}, одне залиште сирим. Остудіть у холодній воді, очистьте й дрібно посічіть."
+      "textPl": "Ugotuj na twardo {i:eggs|jajka}, a resztę zostaw surową. Ugotowane ostudź w zimnej wodzie, obierz i drobno posiekaj.",
+      "textUk": "Зваріть круто {i:eggs|яйця}, а решту залиште сирими. Зварені остудіть у холодній воді, очистьте й дрібно посічіть."
     },
     {
       "id": "s2",
@@ -155,7 +155,7 @@
         },
         {
           "key": "eggs",
-          "part": 0.11
+          "part": 0.111111
         },
         {
           "key": "breadcrumbs",

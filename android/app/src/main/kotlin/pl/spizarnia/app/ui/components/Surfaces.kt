@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -374,7 +375,10 @@ fun StoreChoiceRow(
       .clip(AppShapes.Control)
       .background(LocalControlColor.current)
       .border(1.5.dp, if (selected) TextPrimary else Color.Transparent, AppShapes.Control)
-      .clickable(role = Role.Button, onClick = onClick)
+      .then(
+        if (checked == null) Modifier.clickable(role = Role.Button, onClick = onClick)
+        else Modifier.toggleable(value = checked, role = Role.Checkbox) { onClick() }
+      )
       .padding(12.dp),
     horizontalArrangement = Arrangement.spacedBy(12.dp),
     verticalAlignment = Alignment.CenterVertically
@@ -393,7 +397,7 @@ fun StoreChoiceRow(
       }
     }
     trailing?.invoke()
-    if (checked != null) SpizarniaCheckbox(checked = checked, onToggle = onClick)
+    if (checked != null) SpizarniaCheckbox(checked = checked)
     else if (selected && !isCompact) {
       Icon(SpizarniaIcons.Check, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(20.dp))
     }

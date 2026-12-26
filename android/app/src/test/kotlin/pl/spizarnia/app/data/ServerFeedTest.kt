@@ -105,6 +105,13 @@ class ServerFeedTest {
     assertEquals("", OfferPictures.lasting(fragment))
     assertEquals(cutout, OfferPictures.lasting(cutout))
     assertEquals("asset://photos/milk.webp", OfferPictures.lasting("asset://photos/milk.webp"))
+    // The app's own picture is found by the product every time, so a newer one takes its place.
+    val plainMilk = CanonicalPhotoCatalog.photoUrlFor("milk")
+    assertEquals("", OfferPictures.lasting(plainMilk))
+    // A row that turns into plain milk does not keep the package of the brand it was before.
+    assertEquals("", OfferPictures.lastingInstead(plainMilk, before = cutout))
+    assertEquals(cutout, OfferPictures.lastingInstead(fragment, before = cutout))
+    assertEquals(cutout, OfferPictures.lastingInstead(cutout, before = ""))
   }
 
   @Test

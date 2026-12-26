@@ -121,8 +121,8 @@
       },
       "cuePl": "makaron jest al dente",
       "cueUk": "спагеті зварені al dente",
-      "textPl": "We wrzącej wodzie z {i:salt|solą} ({q:1500 ml}) ugotuj {i:pasta|makaron} al dente i przed odcedzeniem zachowaj odrobinę wody z gotowania.",
-      "textUk": "В окропі з {i:salt|сіллю} ({q:1500 ml}) зваріть {i:pasta|спагеті} до стану al dente, а перед зливанням залиште трохи води з варіння."
+      "textPl": "We wrzącej wodzie ({q:1500 ml}) z {i:salt|solą} ugotuj {i:pasta|makaron} al dente i przed odcedzeniem zachowaj odrobinę wody z gotowania.",
+      "textUk": "В окропі ({q:1500 ml}) з {i:salt|сіллю} зваріть {i:pasta|спагеті} до стану al dente, а перед зливанням залиште трохи води з варіння."
     },
     {
       "id": "s2",

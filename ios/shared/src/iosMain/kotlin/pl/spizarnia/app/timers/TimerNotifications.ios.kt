@@ -37,6 +37,8 @@ import platform.darwin.NSObject
  * While the app is open they stay silent: the in-app alert rings instead.
  */
 object TimerNotifications {
+  /** iOS gives an ordinary app no way to sound on a muted phone or through a Focus. */
+  const val MUTE_SILENCES_RING = true
   private const val RING_CATEGORY = "cooking_ring"
   private const val PREP_CATEGORY = "cooking_prep"
   private const val ACTION_STOP = "stop"
@@ -58,6 +60,12 @@ object TimerNotifications {
   private data class Ring(val at: Long, val title: String, val text: String, val timerId: String, val stepIndex: Int)
 
   fun enabled(context: Context): Boolean = NotificationPermission.granted
+
+  fun prepEnabled(context: Context): Boolean = NotificationPermission.granted
+
+  /** The rings are iOS's own notifications: they need nothing of the app in the background. */
+  @Suppress("UNUSED_PARAMETER")
+  fun isBackgroundRestricted(context: Context): Boolean = false
 
   internal fun sync(session: CookingSessionState?, now: Long, lang: AppLanguage, dish: String, appVisible: Boolean) {
     // iOS loses what is asked for without the permission, so rings are planned only with it. The app asks

@@ -17,9 +17,9 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import pl.spizarnia.app.data.offersReadDay
 import pl.spizarnia.app.data.GroceryClassifier
-import pl.spizarnia.app.data.ProductVisuals
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.domain.KitchenEngine
+import pl.spizarnia.app.domain.RecipeVariants
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.AppLanguage
 import pl.spizarnia.app.model.OfferPictures
@@ -102,7 +102,7 @@ fun PromosScreen(
     }
 
     item(key = "promos_store_tabs") {
-      StorePickerRow(stores = state.promoShops, selectedId = state.selectedStoreId, onSelect = vm::selectStore)
+      StorePickerRow(stores = state.promoShops, selectedId = state.shownPromoStoreId, onSelect = vm::showPromosOf)
     }
 
     item(key = "promos_search") {
@@ -115,7 +115,7 @@ fun PromosScreen(
       )
     }
 
-    if (state.selectedStorePromos.isEmpty()) {
+    if (state.shownStorePromos.isEmpty()) {
       item(key = "promos_none") { NoOffers(state, vm) }
     } else if (visiblePromos.isEmpty() && search.isNotBlank()) {
       item(key = "promos_empty") {
@@ -146,7 +146,7 @@ fun PromosScreen(
       Text(
         text = listOf(
           str.chainsSourceLabel,
-          offersReadDay(state.promoStores[state.selectedStoreId]?.readAt.orEmpty()).let { if (it.isEmpty()) "" else str.offersReadOn(it) }
+          offersReadDay(state.promoStores[state.shownPromoStoreId]?.readAt.orEmpty()).let { if (it.isEmpty()) "" else str.offersReadOn(it) }
         ).filter { it.isNotEmpty() }.joinToString(" · "),
         style = MaterialTheme.typography.labelMedium,
         color = TextTertiary
@@ -165,7 +165,7 @@ fun PromosScreen(
 @Composable
 private fun NoOffers(state: KitchenUiState, vm: KitchenViewModel) {
   val str = stringsFor(state.language)
-  val store = state.selectedStore
+  val store = state.shownPromoStore
   val feed = state.promoStores[store.id]
   val uriHandler = LocalUriHandler.current
   when (feed?.status) {
@@ -186,11 +186,14 @@ private fun NoOffers(state: KitchenUiState, vm: KitchenViewModel) {
   }
 }
 
-/** The shop aisle and picture of a promo, for when the server has no picture of its package. */
+/**
+ * The shop aisle of a promo, or null when it is not one of the catalog's products. Its icon stands in when
+ * the server has no picture of the package: a photo of some other product of that kind would pass for the
+ * one on offer.
+ */
 @Composable
-private fun rememberPromoVisuals(promo: StorePromo): Pair<AisleCategory, String> = remember(promo.id) {
-  val aisle = SeedCatalog.ingredient(promo.ingredientId)?.aisle ?: AisleCategory.PANTRY_SPICES
-  aisle to ProductVisuals.resolveKey(promo.ingredientId.ifBlank { null }, promo.productTitlePl, promo.productTitleUk, aisle)
+private fun rememberPromoAisle(promo: StorePromo): AisleCategory? = remember(promo.id) {
+  SeedCatalog.ingredient(promo.ingredientId)?.aisle
 }
 
 @Composable
@@ -204,13 +207,14 @@ private fun PromoTile(
   val promo = entry.promo
   val isBox = entry.variants.size > 1
   val str = stringsFor(lang)
-  val (aisle, visualKey) = rememberPromoVisuals(promo)
+  val aisle = rememberPromoAisle(promo)
   val title = promo.productTitle(lang)
   val price = remember(entry, lang) { promoPriceText(promo, lang, entry.fromPrice) }
 
   ProductTile(
     name = title,
-    meta = if (isBox) str.productsInPromo(entry.variants.size) else promo.validLabel,
+    meta = if (isBox) listOf(str.productsInPromo(entry.variants.size), promo.validLabel).filter { it.isNotBlank() }.joinToString(" · ")
+    else promo.validLabel,
     // Leaflet small print the shopper needs at the shelf: loyalty card and daily limit.
     note = promoSmallPrint(promo, str),
     price = price.headline,
@@ -218,7 +222,7 @@ private fun PromoTile(
     badge = price.badge,
     terms = price.terms,
     imageUrl = promo.imageUrl,
-    visualKey = visualKey,
+    visualKey = "",
     aisle = aisle,
     inBasket = entry.isInShoppingList,
     onClick = onOpen,
@@ -257,10 +261,10 @@ private fun PromoSheet(
   val ingredientIds = remember(entry.variants) { entry.variants.mapNotNullTo(HashSet()) { it.ingredientId.ifBlank { null } } }
   val dishes = remember(ingredientIds, state.evaluations) {
     if (ingredientIds.isEmpty()) emptyList()
-    else state.evaluations.filter { ev -> ev.recipe.ingredients.any { it.ingredientId in ingredientIds } }
+    else RecipeVariants.onePerDish(state.evaluations.filter { ev -> ev.recipe.ingredients.any { it.ingredientId in ingredientIds } })
   }
   val pickedPromoIds = state.shoppingList.filter { !it.isChecked && it.isStoreLocked }.mapNotNullTo(HashSet()) { it.attachedPromoId }
-  val (aisle, visualKey) = rememberPromoVisuals(promo)
+  val aisle = rememberPromoAisle(promo)
 
   AppSheet(
     onDismiss = onDismiss,
@@ -304,7 +308,7 @@ private fun PromoSheet(
         ) {
           ProductThumb(
             imageUrl = promo.imageUrl,
-            visualKey = visualKey,
+            visualKey = "",
             aisle = aisle,
             size = 112.dp,
             fillContainer = true,

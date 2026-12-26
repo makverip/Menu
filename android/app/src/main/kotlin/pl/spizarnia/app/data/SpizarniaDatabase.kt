@@ -4,8 +4,10 @@ import android.content.ContentValues
 import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
+import android.database.sqlite.SQLiteException
 import android.database.sqlite.SQLiteOpenHelper
 import androidx.core.database.getStringOrNull
+import java.util.Locale
 import kotlinx.serialization.builtins.ListSerializer
 import kotlinx.serialization.json.Json
 import pl.spizarnia.app.domain.CookingSessionState
@@ -277,6 +279,9 @@ class SpizarniaDatabase(context: Context) :
       // picture addresses the household's rows kept from where the app used to read them.
       for (sql in V13_SQL) runCatching { db.execSQL(sql) }
     }
+    if (oldVersion < 14) {
+      for (sql in V14_SQL) runCatching { db.execSQL(sql) }
+    }
     // The schema changed: re-apply the signed content pack on next sync.
     putSettingInternal(db, KEY_CONTENT_PACK_VERSION, "0")
     putSettingInternal(db, KEY_CONTENT_PACK_CHECKED_AT, "0")
@@ -304,7 +309,7 @@ class SpizarniaDatabase(context: Context) :
 
   private fun seedInitialData(db: SQLiteDatabase) {
     putSettingInternal(db, KEY_SELECTED_STORE, "lidl")
-    putSettingInternal(db, KEY_LANGUAGE, AppLanguage.UK.code)
+    putSettingInternal(db, KEY_LANGUAGE, AppLanguage.forPhone(Locale.getDefault().language).code)
     putSettingInternal(db, KEY_KEEP_SCREEN_ON, "true")
     putSettingInternal(db, KEY_ONBOARDING_DONE, "false")
     // No family code until the user creates or joins a family (codes are server-issued).
@@ -325,7 +330,12 @@ class SpizarniaDatabase(context: Context) :
    */
   override fun onOpen(db: SQLiteDatabase) {
     super.onOpen(db)
-    if (!db.isReadOnly) reseedBuiltinRecipesIfChanged(db)
+    if (db.isReadOnly) return
+    try {
+      reseedBuiltinRecipesIfChanged(db)
+    } catch (_: SQLiteException) {
+      // A full phone: the app opens with the recipes it has, and the next start tries again.
+    }
   }
 
   /**
@@ -1184,7 +1194,7 @@ class SpizarniaDatabase(context: Context) :
 
   companion object {
     private const val DB_NAME = "spizarnia.db"
-    private const val DB_VERSION = 13
+    private const val DB_VERSION = 14
 
     /** Added in v9 (recipe v2); each runs on its own so a column that already exists cannot stop the rest. */
     private val V9_COLUMNS = listOf(
@@ -1221,10 +1231,16 @@ class SpizarniaDatabase(context: Context) :
       "ALTER TABLE pantry_items ADD COLUMN snooze_count INTEGER NOT NULL DEFAULT 0"
     )
 
-    /** Where the app read leaflets before version 13; it takes nothing from there any more. */
-    private const val RETIRED_PHOTO_HOST = "blix.pl"
+    /** Where the app read leaflets before version 13 and product pictures before 14; it takes nothing from there any more. */
+    private const val RETIRED_LEAFLET_HOST = "blix.pl"
+    private const val RETIRED_PRODUCT_PHOTO_HOST = "themealdb.com"
 
-    fun isRetiredPhoto(url: String): Boolean = url.contains(RETIRED_PHOTO_HOST)
+    fun isRetiredPhoto(url: String): Boolean = RETIRED_LEAFLET_HOST in url || RETIRED_PRODUCT_PHOTO_HOST in url
+
+    /** Rows of the household lose a picture address from [host] and nothing else. */
+    private fun forgetPhotosFrom(host: String): List<String> =
+      listOf("pantry_items", "shopping_items", "user_custom_products")
+        .map { "UPDATE $it SET image_url = '' WHERE image_url LIKE '%$host%'" }
 
     /** The offers cache. It is filled anew from the server, so nothing in it has to survive an upgrade. */
     internal val PROMOS_SCHEMA: List<String> = listOf(
@@ -1268,11 +1284,11 @@ class SpizarniaDatabase(context: Context) :
     /** v13: only caches are dropped; rows of the household keep everything but a retired picture address. */
     internal val V13_SQL: List<String> = listOf(
       "DROP TABLE IF EXISTS store_promos",
-      "DROP TABLE IF EXISTS leaflet_readings",
-      "UPDATE pantry_items SET image_url = '' WHERE image_url LIKE '%$RETIRED_PHOTO_HOST%'",
-      "UPDATE shopping_items SET image_url = '' WHERE image_url LIKE '%$RETIRED_PHOTO_HOST%'",
-      "UPDATE user_custom_products SET image_url = '' WHERE image_url LIKE '%$RETIRED_PHOTO_HOST%'"
-    ) + PROMOS_SCHEMA
+      "DROP TABLE IF EXISTS leaflet_readings"
+    ) + forgetPhotosFrom(RETIRED_LEAFLET_HOST) + PROMOS_SCHEMA
+
+    /** v14: the app has product pictures of its own. */
+    internal val V14_SQL: List<String> = forgetPhotosFrom(RETIRED_PRODUCT_PHOTO_HOST)
 
     private const val KEY_STORE_FEEDS = "promo_store_feeds"
 

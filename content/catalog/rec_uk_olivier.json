@@ -18,7 +18,7 @@
   "activeMinutes": 25,
   "difficulty": 2,
   "baseServings": 6,
-  "imageUrl": "asset:///recipes/rec_uk_olivier.jpg",
+  "imageUrl": "asset:///recipes/rec_uk_olivier.webp",
   "ingredients": [
     {
       "ingredientId": "potatoes",
@@ -183,7 +183,7 @@
           "key": "canned_green_peas"
         }
       ],
-      "textPl": "Przełóż do miski, dodaj odsączony {i:canned_green_peas|zielony groszek z puszki}, i posiekany {i:herbs|koperek}.",
+      "textPl": "Przełóż do miski, dodaj odsączony {i:canned_green_peas|zielony groszek z puszki} i posiekany {i:herbs|koperek}.",
       "textUk": "Перекладіть у миску, додайте {i:canned_green_peas|консервований зелений горошок} без рідини і посічений {i:herbs|кріп}."
     },
     {

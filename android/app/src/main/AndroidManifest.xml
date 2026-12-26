@@ -26,6 +26,7 @@
         android:theme="@style/Theme.Spizarnia">
         <activity
             android:name=".MainActivity"
+            android:configChanges="orientation|screenSize|smallestScreenSize|screenLayout|keyboard|keyboardHidden|navigation"
             android:exported="true"
             android:theme="@style/Theme.Spizarnia.Launch"
             android:windowSoftInputMode="adjustResize">

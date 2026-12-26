@@ -162,4 +162,84 @@ class PantryAmountsTest {
     val five = KitchenEngine.estimateShoppingBasket(list(5.0), emptyList(), SeedCatalog.ingredients).estimatedTotalPln
     assertEquals(one * 5, five, 0.01)
   }
+
+  @Test
+  fun `the eggs the cook is told are the eggs taken and bought`() {
+    val threeForTwo = dish(ing("eggs", 3.0, "pcs"))
+    val told = CookingScaler.scale(threeForTwo.ingredients.single(), 0.5).qty
+    val e = eval(threeForTwo, emptyList(), servings = 1)
+    assertEquals(told, e.details.single().missingQty, 1e-9)
+    assertEquals(2.0, told, 1e-9)
+    assertEquals(8.0, cook(threeForTwo, listOf(row("p", "eggs", 10.0, "pcs")), servings = 1).nextPantry.single().quantity, 1e-9)
+  }
+
+  @Test
+  fun `a little taken from kilos and litres is not lost`() {
+    val pantry = listOf(row("f", "flour", 1.0, "kg"), row("o", "oil", 1.0, "l"))
+    val left = cook(dish(ing("flour", 4.0, "g"), ing("oil", 15.0, "ml")), pantry).nextPantry.associate { it.id to it.quantity }
+    assertEquals(mapOf("f" to 0.996, "o" to 0.985), left)
+    assertEquals("4 g", KitchenEngine.formatQty(0.004, UnitCode.KILOGRAM, AppLanguage.PL))
+  }
+
+  @Test
+  fun `water comes from the tap`() {
+    val soup = dish(ing("water", 1500.0, "ml"))
+    for (pantry in listOf(emptyList(), listOf(row("w", "water", 6000.0, "ml")))) {
+      assertEquals(0, eval(soup, pantry).missingCount)
+      assertEquals(pantry, cook(soup, pantry).nextPantry)
+    }
+  }
+
+  @Test
+  fun `honey and cream kept in grams are weighed against spoons and millilitres`() {
+    val honey = dish(ing("honey", 2.0, "tbsp"))
+    assertEquals(1, eval(honey, listOf(row("h", "honey", 20.0, "g"))).missingCount)
+    assertEquals(458.0, cook(honey, listOf(row("h", "honey", 500.0, "g"))).nextPantry.single().quantity, 0.05)
+    val cream = dish(ing("cream_30", 200.0, "ml"))
+    assertEquals(1, eval(cream, listOf(row("c", "cream_30", 100.0, "g"))).missingCount)
+    assertEquals(0, eval(cream, listOf(row("c", "cream_30", 200.0, "g"))).missingCount)
+  }
+
+  @Test
+  fun `another fat stands in only when there is enough of it`() {
+    val fried = dish(ing("oil", 60.0, "ml"))
+    assertEquals(1, eval(fried, listOf(row("b", "butter", 30.0, "g"))).missingCount)
+    assertEquals(0, eval(fried, listOf(row("b", "butter", 60.0, "g"))).missingCount)
+    // Half of it is there as oil: the butter makes up for the rest.
+    assertEquals(0, eval(fried, listOf(row("o", "oil", 30.0, "ml"), row("b", "butter", 30.0, "g"))).missingCount)
+  }
+
+  @Test
+  fun `a baguette is bread, but bread is not a baguette`() {
+    val toast = dish(ing("bread", 200.0, "g"))
+    val baguette = listOf(row("p", "baguette", 250.0, "g"))
+    assertEquals(0, eval(toast, baguette).missingCount)
+    assertEquals(50.0, cook(toast, baguette).nextPantry.single().quantity, 0.001)
+    assertEquals("baguette", CookingDeduction.lines(eval(toast, baguette)).single().shown.ingredientId)
+    assertEquals(1, eval(dish(ing("baguette", 200.0, "g")), listOf(row("p", "bread", 500.0, "g"))).missingCount)
+  }
+
+  @Test
+  fun `the product itself is used before the one that does as well`() {
+    val sweet = dish(ing("sugar", 150.0, "g"))
+    val left = cook(sweet, listOf(row("cane", "cane_sugar", 500.0, "g"), row("white", "sugar", 100.0, "g"))).nextPantry
+    assertEquals(450.0, left.single { it.id == "cane" }.quantity, 0.001)
+    assertTrue(left.none { it.id == "white" && it.quantity > 0.0 })
+  }
+
+  @Test
+  fun `cherry tomatoes count as tomatoes by weight only`() {
+    val salad = dish(ing("tomatoes", 3.0, "pcs"))
+    assertEquals(0, eval(salad, listOf(row("p", "cherry_tomatoes", 500.0, "g"))).missingCount)
+    assertEquals(1, eval(salad, listOf(row("p", "cherry_tomatoes", 3.0, "pcs"))).missingCount)
+  }
+
+  @Test
+  fun `what does for a product is in the catalogue and keeps the dish's labels`() {
+    for ((general, kin) in ProductKin.all) for (id in kin) {
+      assertTrue(id, SeedCatalog.ingredient(general) != null && SeedCatalog.ingredient(id) != null)
+      val lost = RecipeDiet.derivedTags(dish(ing(general, 1.0, "g"))) - RecipeDiet.derivedTags(dish(ing(id, 1.0, "g")))
+      assertEquals("$id for $general", emptySet<String>(), lost.toSet())
+    }
+  }
 }

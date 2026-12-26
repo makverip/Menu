@@ -62,6 +62,14 @@
       "nameUk": "Вершкове масло",
       "quantity": 30,
       "unitCode": "g"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -76,6 +84,9 @@
       "uses": [
         {
           "key": "pasta"
+        },
+        {
+          "key": "salt"
         }
       ],
       "timer": {
@@ -84,8 +95,8 @@
         "labelPl": "Makaron",
         "labelUk": "Макарони"
       },
-      "textPl": "Ugotuj {i:pasta|makaron} al dente w {q:2000 ml} osolonej wody.",
-      "textUk": "Зваріть {i:pasta|макарони} до стану al dente у {q:2000 ml} підсоленої води.",
+      "textPl": "Ugotuj {i:pasta|makaron} al dente w {q:2000 ml} wody z {i:salt|solą}.",
+      "textUk": "Зваріть {i:pasta|макарони} до стану al dente у {q:2000 ml} води з {i:salt|сіллю}.",
       "cuePl": "makaron jest al dente",
       "cueUk": "макарони al dente"
     },

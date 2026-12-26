@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
-  <title>Spiżarnia · конфіденційність / prywatność</title>
+  <title>Spiżarnia · Політика конфіденційності / Polityka prywatności</title>
   <style>
     :root { color-scheme: light dark; font-family: system-ui, sans-serif; }
     body { max-width: 760px; margin: 24px auto; padding: 0 16px; line-height: 1.55; }
@@ -17,8 +17,8 @@
   </style>
 </head>
 <body>
-  <h1>Spiżarnia: які дані ми зберігаємо</h1>
-  <p class="meta">Оновлено 24 грудня 2026 · <a href="#pl">Wersja polska</a></p>
+  <h1>Політика конфіденційності застосунку Spiżarnia</h1>
+  <p class="meta">Оновлено 25 грудня 2026 · <a href="#pl">Wersja polska</a></p>
 
   <p>Застосунок працює без облікового запису: немає імені, e-mail, телефону чи пароля. Більшість даних
   ніколи не покидає телефон.</p>
@@ -37,7 +37,7 @@
   </ul>
 
   <h2>На нашому сервері</h2>
-  <p>Сервер працює на Vercel, дані зберігаються в Upstash Redis.</p>
+  <p>Сервер працює на Vercel, дані зберігаються в Upstash Redis. Запити обробляються в США, тобто за межами ЄС.</p>
   <h3>Сім'я (лише якщо ви створили сім'ю або приєдналися до неї)</h3>
   <ul>
     <li>Запаси, список покупок і рецепти з позначкою «Моя сім'я». Фото рецептів і обране не надсилаються.</li>
@@ -62,6 +62,11 @@
     <li>Назва стає спільною лише тоді, коли її підтвердять кілька телефонів з різних мереж і схвалить модератор.
     Голоси зберігаються рік після останнього голосу за цей код; схвалена назва лишається в каталозі без зв'язку з вами.</li>
   </ul>
+  <h3>Пошук назви за штрихкодом</h3>
+  <ul>
+    <li>Якщо сканованого штрихкоду немає ні в телефоні, ні в Open Food Facts, телефон питає його назву в нашого сервера.
+    Сервер отримує лише штрихкод та IP-адресу й не зберігає цей запит. Це не залежить від позначки «Поділитися назвою з іншими».</li>
+  </ul>
   <h3>Технічні дані</h3>
   <ul>
     <li><b>Анонімний ідентифікатор телефону</b> — хеш публічного ключа, створеного в сховищі ключів телефону (Android Keystore,
@@ -78,8 +83,8 @@
   <ul>
     <li><b>Open Food Facts</b> — телефон надсилає туди штрихкод, який ви сканували, а під час пошуку в каталозі
     продуктів — штрихкоди знайдених товарів, для яких немає фото (до 24 за раз). Звідти ж завантажуються фото товарів.</li>
-    <li><b>TheMealDB</b>, <b>Wikimedia Commons</b> — звідти завантажуються фото продуктів, один раз для кожного.
-    В адресі фото є назва продукту, тож ці сервіси можуть побачити, фото яких продуктів завантажив ваш телефон.</li>
+    <li><b>Wikimedia Commons</b> — звідти завантажуються фото кількох десятків продуктів, один раз для кожного.
+    В адресі фото є назва продукту, тож цей сервіс може побачити, фото яких із них завантажив ваш телефон.</li>
     <li><b>GitHub Pages</b> — запасне місце, звідки телефон бере спільний набір рецептів, коли наш сервер недоступний.</li>
     <li><b>Google ML Kit</b> (лише Android) — розпізнає текст і штрихкоди на самому телефоні. Фото й розпізнаний текст
     Google не отримує, але бібліотека сама може надсилати Google технічну звітність: модель телефону, версію системи й
@@ -103,8 +108,8 @@
 
   <hr>
 
-  <h1 id="pl">Spiżarnia: jakie dane przechowujemy</h1>
-  <p class="meta">Aktualizacja: 24 grudnia 2026</p>
+  <h1 id="pl">Polityka prywatności aplikacji Spiżarnia</h1>
+  <p class="meta">Aktualizacja: 25 grudnia 2026</p>
 
   <p>Aplikacja działa bez konta: nie ma imienia, e-maila, telefonu ani hasła. Większość danych nigdy nie
   opuszcza telefonu.</p>
@@ -122,7 +127,7 @@
   </ul>
 
   <h2>Na naszym serwerze</h2>
-  <p>Serwer działa na Vercel, dane są przechowywane w Upstash Redis.</p>
+  <p>Serwer działa na Vercel, dane są przechowywane w Upstash Redis. Zapytania są przetwarzane w USA, czyli poza UE.</p>
   <h3>Rodzina (tylko jeśli utworzysz rodzinę lub do niej dołączysz)</h3>
   <ul>
     <li>Zapasy, lista zakupów i przepisy oznaczone „Moja rodzina”. Zdjęcia przepisów i ulubione nie są wysyłane.</li>
@@ -147,6 +152,11 @@
     <li>Nazwa staje się wspólna dopiero wtedy, gdy potwierdzi ją kilka telefonów z różnych sieci i zatwierdzi moderator.
     Głosy są przechowywane przez rok od ostatniego głosu na dany kod; zatwierdzona nazwa zostaje w katalogu bez związku z Tobą.</li>
   </ul>
+  <h3>Szukanie nazwy po kodzie kreskowym</h3>
+  <ul>
+    <li>Jeśli zeskanowanego kodu nie ma ani w telefonie, ani w Open Food Facts, telefon pyta o nazwę nasz serwer.
+    Serwer dostaje tylko kod kreskowy i adres IP i nie zapisuje tego zapytania. Nie zależy to od zaznaczenia „Udostępnij nazwę innym”.</li>
+  </ul>
   <h3>Dane techniczne</h3>
   <ul>
     <li><b>Anonimowy identyfikator telefonu</b> — skrót klucza publicznego utworzonego w magazynie kluczy telefonu (Android Keystore,
@@ -163,8 +173,8 @@
   <ul>
     <li><b>Open Food Facts</b> — telefon wysyła tam zeskanowany kod kreskowy, a podczas szukania w katalogu produktów
     kody znalezionych towarów, które nie mają zdjęcia (do 24 naraz). Stamtąd pobierane są też zdjęcia towarów.</li>
-    <li><b>TheMealDB</b>, <b>Wikimedia Commons</b> — stamtąd pobierane są zdjęcia produktów, każde raz.
-    Adres zdjęcia zawiera nazwę produktu, więc te usługi mogą zobaczyć, zdjęcia jakich produktów pobrał Twój telefon.</li>
+    <li><b>Wikimedia Commons</b> — stamtąd pobierane są zdjęcia kilkudziesięciu produktów, każde raz.
+    Adres zdjęcia zawiera nazwę produktu, więc ta usługa może zobaczyć, zdjęcia których z nich pobrał Twój telefon.</li>
     <li><b>GitHub Pages</b> — zapasowe miejsce, z którego telefon bierze wspólny zestaw przepisów, gdy nasz serwer nie działa.</li>
     <li><b>Google ML Kit</b> (tylko Android) — rozpoznaje tekst i kody na samym telefonie. Zdjęć ani odczytanego tekstu
     Google nie dostaje, ale biblioteka może sama wysyłać do Google raporty techniczne: model telefonu, wersję systemu i

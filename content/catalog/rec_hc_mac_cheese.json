@@ -18,7 +18,7 @@
   "activeMinutes": 25,
   "difficulty": 2,
   "baseServings": 4,
-  "imageUrl": "asset:///recipes/rec_hc_mac_cheese.jpg",
+  "imageUrl": "asset:///recipes/rec_hc_mac_cheese.webp",
   "ingredients": [
     {
       "ingredientId": "pasta",
@@ -168,8 +168,8 @@
           "key": "black_pepper"
         }
       ],
-      "textPl": "Zdejmij z ognia, wmieszaj 3/4 startego {i:hard_cheese|sera} i dopraw {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
-      "textUk": "Зніміть з вогню, вмішайте 3/4 тертого {i:hard_cheese|сиру} та приправте {i:salt|сіллю} й {i:black_pepper|перцем}."
+      "textPl": "Włącz piekarnik z funkcją grilla (220 °C). Zdejmij sos z ognia, wmieszaj 3/4 startego {i:hard_cheese|sera} i dopraw {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
+      "textUk": "Увімкніть духовку в режимі грилю (220 °C). Зніміть соус з вогню, вмішайте 3/4 тертого {i:hard_cheese|сиру} та приправте {i:salt|сіллю} й {i:black_pepper|перцем}."
     },
     {
       "id": "s5",

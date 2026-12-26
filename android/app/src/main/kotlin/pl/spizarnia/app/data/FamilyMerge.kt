@@ -38,7 +38,8 @@ object FamilyMerge {
     val remoteById = remote.associateBy(id)
     val out = ArrayList<T>(maxOf(local.size, remote.size))
 
-    for (l in local) {
+    // By id: a list with one id twice (from a foreign client) could never be saved.
+    for (l in localById.values) {
       val key = id(l)
       val b = baseById[key]
       val r = remoteById[key]
@@ -51,7 +52,7 @@ object FamilyMerge {
         else -> out += mergeItem(b, l, r)
       }
     }
-    for (r in remote) {
+    for (r in remoteById.values) {
       val key = id(r)
       if (key in localById) continue // handled above
       val b = baseById[key]
@@ -84,7 +85,7 @@ object FamilyMerge {
         val more = if (KitchenEngine.toBaseUnit(a.quantity, a.unit) >= KitchenEngine.toBaseUnit(b.quantity, b.unit)) a else b
         val clock = reminderClockOwner(a, b)
         more.copy(
-          id = minOf(a.id, b.id),
+          id = b.id,
           updatedAt = maxOf(a.updatedAt, b.updatedAt),
           stockedAt = clock.stocked,
           remindAfter = clock.remindAfter,
@@ -106,7 +107,8 @@ object FamilyMerge {
 
   /**
    * Two phones that add the same product before they hear of each other mean the same milk, but each
-   * gave its row an id of its own. Such a pair becomes one row; every phone picks the same id.
+   * gave its row an id of its own. Such a pair becomes one row with the id the server has: the rest of
+   * the family knows the product by it. [join] gets this phone's row, then the server's.
    */
   private fun <T> joinTwins(
     merged: List<T>,
@@ -192,7 +194,7 @@ object FamilyMerge {
       isSame = { a, b -> a.isChecked == b.isChecked && isSameProduct(a.ingredientId, a.namePl, a.unit, b.ingredientId, b.namePl, b.unit) },
       join = { a, b ->
         val more = if (KitchenEngine.toBaseUnit(a.neededQty, a.unit) >= KitchenEngine.toBaseUnit(b.neededQty, b.unit)) a else b
-        more.copy(id = minOf(a.id, b.id), updatedAt = maxOf(a.updatedAt, b.updatedAt))
+        more.copy(id = b.id, updatedAt = maxOf(a.updatedAt, b.updatedAt))
       }
     )
 

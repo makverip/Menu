@@ -189,7 +189,7 @@
         "labelUk": "Гуляш"
       },
       "textPl": "Dodaj {i:paprika_sweet|paprykę słodką}, {i:paprika_hot|ostrą}, {i:tomato_paste|koncentrat}, {i:salt|sól} i {q:300 ml} wody i duś pod przykryciem. W połowie dorzuć pokrojoną {i:bell_pepper|paprykę}.",
-      "textUk": "Додайте {i:paprika_sweet|солодку паприку}, {i:paprika_hot|гострий перець}, {i:tomato_paste|томатну пасту}, {i:salt|сіль} і {q:300 ml} води й тушкуйте під кришкою. На середині додайте нарізаний {i:bell_pepper|солодкий перець}.",
+      "textUk": "Додайте {i:paprika_sweet|солодку паприку}, {i:paprika_hot|гостру паприку}, {i:tomato_paste|томатну пасту}, {i:salt|сіль} і {q:300 ml} води й тушкуйте під кришкою. На середині додайте нарізаний {i:bell_pepper|солодкий перець}.",
       "cuePl": "mięso jest miękkie, sos gęsty",
       "cueUk": "м'ясо м'яке, соус густий"
     },

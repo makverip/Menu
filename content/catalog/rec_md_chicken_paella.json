@@ -18,7 +18,7 @@
   "activeMinutes": 30,
   "difficulty": 2,
   "baseServings": 4,
-  "imageUrl": "asset:///recipes/rec_md_chicken_paella.jpg",
+  "imageUrl": "asset:///recipes/rec_md_chicken_paella.webp",
   "ingredients": [
     {
       "ingredientId": "rice",

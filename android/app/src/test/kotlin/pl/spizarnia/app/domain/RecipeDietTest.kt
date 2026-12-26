@@ -4,6 +4,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import pl.spizarnia.app.data.EverydayHomeRecipes
 import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.data.TestBuiltinCatalog
 import pl.spizarnia.app.model.*
@@ -260,6 +261,33 @@ class RecipeDietTest {
       }
       // Whatever the content says, a recipe tagged vegetarian by hand with meat inside is corrected.
       if (r.tags.contains("vegetarian") && DietFlag.MEAT in all) assertFalse("vegetarian" in derived)
+    }
+  }
+
+  @Test
+  fun `bakery sweets and cheeses do not claim what they may hold`() {
+    for (id in listOf("croissant", "brioche_buns", "garlic_baguette", "sweet_bun", "paczek_donut", "gingerbread_cookies")) {
+      assertTrue(id, flags(id).containsAll(setOf(DietFlag.GLUTEN, DietFlag.DAIRY, DietFlag.EGG)))
+    }
+    for (id in listOf("puff_pastry", "burger_buns", "hotdog_buns", "rolls", "bread", "breadcrumbs", "croutons", "crackers")) {
+      val tags = RecipeDiet.derivedTags(recipe(ing(id)))
+      assertTrue(id, "vegetarian" in tags)
+      assertFalse(id, "lactose_free" in tags || "vegan" in tags)
+    }
+    for (id in listOf("blue_cheese", "smoked_cheese")) assertFalse(id, "vegetarian" in RecipeDiet.derivedTags(recipe(ing(id))))
+  }
+
+  @Test
+  fun `a recipe with nothing but text gets its oven tag from the words`() {
+    fun tags(pl: String, uk: String = "—", content: List<String> = emptyList()) =
+      RecipeDiet.effectiveTags(recipe(ing("potatoes"), tags = content).copy(stepsPl = listOf(pl), stepsUk = listOf(uk)))
+    assertTrue("oven" in tags("Piecz 40 minut w 200°C."))
+    assertTrue("oven" in tags("Wstaw do gorącego piekarnika."))
+    assertTrue("oven" in tags("—", "Запікайте 20 хвилин."))
+    assertTrue("no_oven" in tags("Pokrój pieczarki i smaż na maśle.", "Печіть млинці на сковороді."))
+    assertEquals(setOf("oven"), tags("Upiecz jak zwykle.", content = listOf("oven")).filterTo(HashSet()) { it.endsWith("oven") })
+    for (r in EverydayHomeRecipes.all) {
+      assertTrue(r.id, RecipeDiet.effectiveTags(r).count { it == "oven" || it == "no_oven" } == 1)
     }
   }
 }

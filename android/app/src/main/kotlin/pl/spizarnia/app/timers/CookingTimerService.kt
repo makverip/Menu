@@ -38,6 +38,7 @@ class CookingTimerService : Service() {
   private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
   private var observer: Job? = null
   private var wakeLock: PowerManager.WakeLock? = null
+  private var lastStartId = 0
 
   override fun onBind(intent: Intent?): IBinder? = null
 
@@ -48,6 +49,7 @@ class CookingTimerService : Service() {
 
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
     stopping = false
+    lastStartId = startId
     val store = TimerRuntime.store(this)
     // One row; usually already in memory. A restart after process death needs it read again.
     val session = runCatching { store.load() }.getOrNull()
@@ -61,7 +63,9 @@ class CookingTimerService : Service() {
       stopNow()
       return START_NOT_STICKY
     }
-    if (observer == null) observer = scope.launch { follow() }
+    // Afresh each time: the last one may have ended the service just before this start came.
+    observer?.cancel()
+    observer = scope.launch { follow() }
     return START_STICKY
   }
 
@@ -141,7 +145,8 @@ class CookingTimerService : Service() {
     stopping = true
     releaseWakeLock()
     ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
-    stopSelf()
+    // Not when another start is already on its way: Android wants every one of them answered.
+    stopSelf(lastStartId)
   }
 
   override fun onDestroy() {

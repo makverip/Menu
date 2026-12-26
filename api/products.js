@@ -19,7 +19,8 @@ export { sanitizeEan, sanitizeProduct };
  *
  * GET  /api/products?ean=5900000000000   -> { found, product }   (only names a moderator approved)
  * GET  /api/products?export=1            -> { products }         (admin token; used to build the signed pack)
- * POST /api/products  signed envelope    -> { ok, accepted }   (accepted: this barcode has an approved name)
+ * POST /api/products  signed envelope    -> { ok, accepted }   (accepted: this barcode has an approved name;
+ *                                           with stored: false the barcode has enough votes and this one was not kept)
  *      payload: { ean, name, quantity, unit, ingredientId, aisleId, ts }
  *
  * Votes only propose: when several phones agree, the name waits for the moderator (/admin.html).
@@ -80,7 +81,8 @@ export function createProductsHandler(getRedis = defaultRedis, now = () => Date.
         const votesKey = `ean:${ean}:v`;
         const already = await redis.hget(votesKey, deviceId);
         if (!already && (await redis.hlen(votesKey)) >= MAX_VOTERS_PER_EAN) {
-          return res.status(200).json({ ok: true, accepted: Boolean(await getApproved(redis, ean)) });
+          // Still 200: the app would take an error for a bad connection and send the vote again and again.
+          return res.status(200).json({ ok: true, stored: false, accepted: Boolean(await getApproved(redis, ean)) });
         }
         await redis.hset(votesKey, { [deviceId]: JSON.stringify({ ...product, net, ts: now() }) });
         await redis.sadd(`dev:${deviceId}:eans`, ean);

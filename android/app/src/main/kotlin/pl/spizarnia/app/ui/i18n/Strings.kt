@@ -56,6 +56,7 @@ interface AppStrings {
 
   // 1.1 · Recipe Detail & 1.2 · Cooking Now
   val servingsLabel: String
+  val recipeVariantsLabel: String
   fun ingredientsCountHeader(have: Int, total: Int): String
   val startCookingBtn: String
   val deductsAfterCookingHint: String
@@ -354,6 +355,16 @@ interface AppStrings {
   val odblAttributionNote: String
   val openDataLicensesRow: String
   val openDataLicensesBody: String
+  val licensesRow: String
+  val licensesPhotos: String
+  val licensesParts: String
+  val licensesTexts: String
+  fun appVersion(name: String): String
+  val dietNote: String
+  val barcodeMistyped: String
+  val produceNotRead: String
+  val photoNotOpened: String
+  val notifAskMutedNote: String
 
   // Photo Produce Top-3
   val photoProduceHint: String
@@ -388,6 +399,7 @@ interface AppStrings {
   val suggestKindFix: String
   val suggestKindNew: String
   val suggestKindOther: String
+  val suggestKindReport: String
   val suggestHint: String
   val suggestSend: String
   val suggestionTooShort: String
@@ -526,6 +538,7 @@ interface AppStrings {
   val notifAskLaterBtn: String
   val notifOffLine: String
   val notifOffBtn: String
+  val backgroundRestrictedLine: String
   val exactAlarmHint: String
   val exactAlarmBtn: String
   fun ovenTurnOnBanner(celsius: Int, mode: String): String
@@ -612,7 +625,9 @@ object UkStrings : AppStrings {
   override fun showFilteredDishesBtn(count: Int) = "Показати страви · $count"
 
   override val servingsLabel = "Порції"
-  override fun ingredientsCountHeader(have: Int, total: Int) = "Інгредієнти · $have з $total"
+  override val recipeVariantsLabel = "Варіант страви"
+  // Shown in capitals, where "2 З 4" reads as 234.
+  override fun ingredientsCountHeader(have: Int, total: Int) = "Інгредієнти · $have/$total"
   override val startCookingBtn = "Почати готувати"
   override val deductsAfterCookingHint = "Після приготування продукти спишуться з комори"
   override fun addMissingToListBtn(count: Int) = "Докупити у список · $count"
@@ -646,8 +661,8 @@ object UkStrings : AppStrings {
   override val emptyPantryHint = "Додайте продукти через поле зверху або відскануйте чек чи штрихкод."
   override fun incrementQtyContentDesc(name: String) = "Додати кількість: $name"
   override fun toastPantryDeleted(name: String) = "Видалено: $name"
-  override fun toastCheckupFinished(name: String) = "$name закінчилось — прибрано з комори"
-  override fun toastCheckupWasted(name: String) = "$name викинуто — прибрано з комори"
+  override fun toastCheckupFinished(name: String) = "Закінчилось: $name. Прибрано з комори"
+  override fun toastCheckupWasted(name: String) = "Викинуто: $name. Прибрано з комори"
 
   override val checkupBannerTitle = "Перевірте комору"
   override fun checkupBannerSubtitle(names: List<String>, extra: Int) =
@@ -866,7 +881,7 @@ object UkStrings : AppStrings {
   override fun receiptNotOpened(count: Int) = if (count == 1) "Не вдалося відкрити файл" else "Не вдалося відкрити файли: $count"
   override fun receiptPartsUnread(count: Int) = if (count == 1) "Одну частину чека не прочитано: список неповний" else "Не прочитано частин чека: $count. Список неповний"
   override fun receiptFilesLeftOut(count: Int) = "Забагато файлів за раз, не прочитано: $count"
-  override fun receiptPagesLeftOut(count: Int) = "Документ задовгий, не прочитано сторінок: $count"
+  override fun receiptPagesLeftOut(count: Int) = "Не прочитано сторінок документа: $count"
   override val receiptClosed = "Чек закрито"
   override val photoNotTaken = "Фото не вдалося. Спробуйте ще раз або виберіть із галереї"
   override val barcodeShopScaleHint = "Це код з ваг магазину. Впишіть назву і вагу з етикетки."
@@ -910,7 +925,18 @@ object UkStrings : AppStrings {
   override val addToPantrySingleBtn = "Додати в комору"
   override val odblAttributionNote = "Дані EAN: Open Food Facts (pl.openfoodfacts.org) · ліцензія ODbL 1.0"
   override val openDataLicensesRow = "Джерела даних"
-  override val openDataLicensesBody = "Дані про товари: © учасники Open Food Facts, ODbL 1.0.\nФото товарів: Open Food Facts, CC BY-SA 3.0.\nФото страв: Wikimedia Commons; автор і ліцензія вказані під кожним фото."
+  override val openDataLicensesBody = "Дані про товари: © учасники Open Food Facts, ODbL 1.0.\nФото товарів: Open Food Facts, CC BY-SA 3.0.\nФото страв і більшості продуктів без штрихкоду згенеровані ШІ для цього застосунку, решта з Wikimedia Commons: автори вказані в розділі «Ліцензії та автори».\nБазу штрихкодів у застосунку зроблено з даних Open Food Facts, вона теж доступна за ODbL 1.0."
+  override val licensesRow = "Ліцензії та автори"
+  override val licensesPhotos = "Фото продуктів із Wikimedia Commons"
+  override val licensesParts = "Бібліотеки, шрифти й модель"
+  override val licensesTexts = "Тексти ліцензій"
+  override fun appVersion(name: String) = "Версія $name"
+  override val dietNote = "Ми судимо за назвами продуктів. Якщо у вас алергія чи непереносимість, перевіряйте склад на упаковці."
+  override val barcodeMistyped = "Такого штрихкоду не буває. Перевірте цифри"
+  override val produceNotRead = "Не вдалося розпізнати фото. Додайте продукт у коморі вручну"
+  override val photoNotOpened = "Не вдалося відкрити фото. Виберіть інше"
+  override val notifAskMutedNote =
+    "Якщо iPhone у беззвучному режимі або ввімкнено «Фокусування», таймер може не задзвонити: на час готування ввімкніть звук."
 
   override val photoProduceHint = "Сфотографуйте фрукт або овоч без пакування"
   override val photoTop3Title = "Що це?"
@@ -949,13 +975,14 @@ object UkStrings : AppStrings {
   override val suggestKindFix = "Помилка в рецепті"
   override val suggestKindNew = "Нова страва"
   override val suggestKindOther = "Інше"
-  override val suggestHint = "Без посилань і контактів. Пропозицію перегляне модератор, ваші дані не передаються."
+  override val suggestKindReport = "Неприйнятний вміст"
+  override val suggestHint = "Без посилань і контактів. Модератор отримає цей текст і випадковий код застосунку."
   override val suggestSend = "Надіслати"
   override val suggestionTooShort = "Напишіть хоча б кілька слів"
   override val suggestionSent = "Дякуємо! Пропозицію надіслано модератору"
   override val suggestionRejected = "Текст не прийнято: приберіть посилання, контакти чи лайку"
   override val suggestionRateLimited = "Забагато пропозицій сьогодні — спробуйте завтра"
-  override val suggestionFailed = "Не вдалося надіслати. Перевірте інтернет"
+  override val suggestionFailed = "Не вдалося надіслати. Перевірте інтернет, ваш текст збережено"
   override val myRecipesRow = "Мої рецепти"
   override val editRecipeTitle = "Редагувати рецепт"
   override val editRecipeBtn = "Редагувати"
@@ -1163,6 +1190,7 @@ object UkStrings : AppStrings {
   override val notifAskLaterBtn = "Не зараз"
   override val notifOffLine = "Сповіщення вимкнено: таймер задзвонить лише у відкритому застосунку"
   override val notifOffBtn = "Увімкнути"
+  override val backgroundRestrictedLine = "Телефон обмежує роботу застосунку у фоні: таймер може запізнитися"
   override val exactAlarmHint =
     "Щоб таймер дзвонив точно вчасно, навіть коли телефон спить, дозвольте застосунку «Будильники й нагадування»."
   override val exactAlarmBtn = "Відкрити налаштування"
@@ -1253,6 +1281,7 @@ object PlStrings : AppStrings {
   override fun showFilteredDishesBtn(count: Int) = "Pokaż dania · $count"
 
   override val servingsLabel = "Porcje"
+  override val recipeVariantsLabel = "Wariant dania"
   override fun ingredientsCountHeader(have: Int, total: Int) = "Składniki · $have z $total"
   override val startCookingBtn = "Zacznij gotować"
   override val deductsAfterCookingHint = "Po ugotowaniu składniki zostaną odjęte ze spiżarni"
@@ -1287,8 +1316,8 @@ object PlStrings : AppStrings {
   override val emptyPantryHint = "Dodaj produkty powyżej albo zeskanuj paragon lub kod kreskowy."
   override fun incrementQtyContentDesc(name: String) = "Zwiększ ilość: $name"
   override fun toastPantryDeleted(name: String) = "Usunięto: $name"
-  override fun toastCheckupFinished(name: String) = "$name się skończyło — usunięto ze spiżarni"
-  override fun toastCheckupWasted(name: String) = "$name wyrzucono — usunięto ze spiżarni"
+  override fun toastCheckupFinished(name: String) = "Skończyło się: $name. Usunięto ze spiżarni"
+  override fun toastCheckupWasted(name: String) = "Wyrzucono: $name. Usunięto ze spiżarni"
 
   override val checkupBannerTitle = "Sprawdź spiżarnię"
   override fun checkupBannerSubtitle(names: List<String>, extra: Int) =
@@ -1508,7 +1537,7 @@ object PlStrings : AppStrings {
   override fun receiptNotOpened(count: Int) = if (count == 1) "Nie udało się otworzyć pliku" else "Nie udało się otworzyć plików: $count"
   override fun receiptPartsUnread(count: Int) = if (count == 1) "Nie odczytano jednej części paragonu: lista jest niepełna" else "Nieodczytane części paragonu: $count. Lista jest niepełna"
   override fun receiptFilesLeftOut(count: Int) = "Za dużo plików naraz, nieodczytane: $count"
-  override fun receiptPagesLeftOut(count: Int) = "Dokument jest za długi, nieodczytane strony: $count"
+  override fun receiptPagesLeftOut(count: Int) = "Nieodczytane strony dokumentu: $count"
   override val receiptClosed = "Paragon zamknięty"
   override val photoNotTaken = "Zdjęcie się nie udało. Spróbuj ponownie albo wybierz z galerii"
   override val barcodeShopScaleHint = "To kod z wagi w sklepie. Wpisz nazwę i wagę z etykiety."
@@ -1552,7 +1581,18 @@ object PlStrings : AppStrings {
   override val addToPantrySingleBtn = "Dodaj do spiżarni"
   override val odblAttributionNote = "Dane EAN: Open Food Facts (pl.openfoodfacts.org) · licencja ODbL 1.0"
   override val openDataLicensesRow = "Źródła danych"
-  override val openDataLicensesBody = "Dane o produktach: © współtwórcy Open Food Facts, ODbL 1.0.\nZdjęcia produktów: Open Food Facts, CC BY-SA 3.0.\nZdjęcia dań: Wikimedia Commons; autor i licencja podane pod każdym zdjęciem."
+  override val openDataLicensesBody = "Dane o produktach: © współtwórcy Open Food Facts, ODbL 1.0.\nZdjęcia produktów: Open Food Facts, CC BY-SA 3.0.\nZdjęcia dań i większości produktów bez kodu kreskowego wygenerowała AI na potrzeby tej aplikacji, pozostałe są z Wikimedia Commons: autorzy są w części „Licencje i autorzy”.\nBazę kodów kreskowych w aplikacji utworzono z danych Open Food Facts i też jest dostępna na licencji ODbL 1.0."
+  override val licensesRow = "Licencje i autorzy"
+  override val licensesPhotos = "Zdjęcia produktów z Wikimedia Commons"
+  override val licensesParts = "Biblioteki, czcionki i model"
+  override val licensesTexts = "Teksty licencji"
+  override fun appVersion(name: String) = "Wersja $name"
+  override val dietNote = "Oceniamy po nazwach produktów. Przy alergii lub nietolerancji sprawdź skład na opakowaniu."
+  override val barcodeMistyped = "Nie ma takiego kodu kreskowego. Sprawdź cyfry"
+  override val produceNotRead = "Nie udało się rozpoznać zdjęcia. Dodaj produkt ręcznie w spiżarni"
+  override val photoNotOpened = "Nie udało się otworzyć zdjęcia. Wybierz inne"
+  override val notifAskMutedNote =
+    "Gdy iPhone jest wyciszony lub włączone jest Skupienie, minutnik może nie zadzwonić: na czas gotowania włącz dźwięk."
 
   override val photoProduceHint = "Zrób zdjęcie owocu lub warzywa bez opakowania"
   override val photoTop3Title = "Co to jest?"
@@ -1591,13 +1631,14 @@ object PlStrings : AppStrings {
   override val suggestKindFix = "Błąd w przepisie"
   override val suggestKindNew = "Nowe danie"
   override val suggestKindOther = "Inne"
-  override val suggestHint = "Bez linków i kontaktów. Propozycję sprawdzi moderator, Twoje dane nie są przesyłane."
+  override val suggestKindReport = "Nieodpowiednie treści"
+  override val suggestHint = "Bez linków i kontaktów. Moderator otrzyma ten tekst i losowy kod aplikacji."
   override val suggestSend = "Wyślij"
   override val suggestionTooShort = "Napisz choć kilka słów"
   override val suggestionSent = "Dziękujemy! Propozycja trafiła do moderatora"
   override val suggestionRejected = "Tekst odrzucony: usuń linki, kontakty lub wulgaryzmy"
   override val suggestionRateLimited = "Za dużo propozycji dzisiaj — spróbuj jutro"
-  override val suggestionFailed = "Nie udało się wysłać. Sprawdź internet"
+  override val suggestionFailed = "Nie udało się wysłać. Sprawdź internet, Twój tekst jest zachowany"
   override val myRecipesRow = "Moje przepisy"
   override val editRecipeTitle = "Edytuj przepis"
   override val editRecipeBtn = "Edytuj"
@@ -1805,6 +1846,7 @@ object PlStrings : AppStrings {
   override val notifAskLaterBtn = "Nie teraz"
   override val notifOffLine = "Powiadomienia wyłączone: minutnik zadzwoni tylko w otwartej aplikacji"
   override val notifOffBtn = "Włącz"
+  override val backgroundRestrictedLine = "Telefon ogranicza działanie aplikacji w tle: minutnik może się spóźnić"
   override val exactAlarmHint =
     "Aby minutnik dzwonił punktualnie także wtedy, gdy telefon śpi, zezwól aplikacji na „Alarmy i przypomnienia”."
   override val exactAlarmBtn = "Otwórz ustawienia"

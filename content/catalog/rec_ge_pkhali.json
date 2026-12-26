@@ -19,7 +19,7 @@
   "activeMinutes": 20,
   "difficulty": 2,
   "baseServings": 4,
-  "imageUrl": "asset:///recipes/rec_ge_pkhali.jpg",
+  "imageUrl": "asset:///recipes/rec_ge_pkhali.webp",
   "ingredients": [
     {
       "ingredientId": "spinach",

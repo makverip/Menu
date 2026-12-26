@@ -19,7 +19,7 @@
   "activeMinutes": 25,
   "difficulty": 1,
   "baseServings": 4,
-  "imageUrl": "asset:///recipes/rec_mx_bean_soup.jpg",
+  "imageUrl": "asset:///recipes/rec_mx_bean_soup.webp",
   "ingredients": [
     {
       "ingredientId": "canned_beans",

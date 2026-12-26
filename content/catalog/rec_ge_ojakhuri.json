@@ -17,12 +17,12 @@
   "activeMinutes": 35,
   "difficulty": 2,
   "baseServings": 4,
-  "imageUrl": "asset:///recipes/rec_ge_ojakhuri.jpg",
+  "imageUrl": "asset:///recipes/rec_ge_ojakhuri.webp",
   "ingredients": [
     {
       "ingredientId": "pork_loin",
       "namePl": "Schab wieprzowy",
-      "nameUk": "Свинячий биток",
+      "nameUk": "Свиняча корейка",
       "quantity": 500,
       "unitCode": "g"
     },
@@ -169,10 +169,11 @@
       "timer": {
         "minSec": 300,
         "labelPl": "Razem",
-        "labelUk": "Разом"
+        "labelUk": "Разом",
+        "maxSec": 600
       },
-      "textPl": "Dodaj {i:onion|cebulę} i przełożone na bok mięso i smaż razem.",
-      "textUk": "Додайте {i:onion|цибулю} та відкладене м'ясо й смажте разом."
+      "textPl": "Dodaj {i:onion|cebulę} i przełożone na bok mięso i smaż razem, aż wieprzowina w środku nie będzie różowa.",
+      "textUk": "Додайте {i:onion|цибулю} та відкладене м'ясо й смажте разом, доки свинина всередині не перестане бути рожевою."
     },
     {
       "id": "s5",

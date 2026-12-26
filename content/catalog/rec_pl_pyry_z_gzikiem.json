@@ -46,13 +46,14 @@
       "unitCode": "g"
     },
     {
-      "ingredientId": "spring_onion",
+      "ingredientId": "herbs",
       "namePl": "Szczypiorek",
       "nameUk": "Зелена цибуля",
-      "quantity": 1,
-      "unitCode": "pcs",
+      "quantity": 30,
+      "unitCode": "g",
       "notePl": "1 pęczek",
-      "noteUk": "1 пучок"
+      "noteUk": "1 пучок",
+      "key": "spring_onion"
     },
     {
       "ingredientId": "radish",

@@ -40,4 +40,4 @@ jobs:
           WHAT: ${{ inputs.what }}
           STATE: ${{ inputs.state }}
           PROMO_PUSH_URL: ${{ vars.PROMO_PUSH_URL || 'https://menu-spizarnia.vercel.app/api/promos' }}
-          PROMO_ADMIN_TOKEN: ${{ secrets.PROMO_ADMIN_TOKEN || secrets.ADMIN_TOKEN }}
+          PROMO_ADMIN_TOKEN: ${{ secrets.PROMO_ADMIN_TOKEN }}

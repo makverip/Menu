@@ -37,6 +37,7 @@ import kotlinx.serialization.json.jsonObject
 import kotlinx.serialization.json.jsonPrimitive
 import org.tensorflow.lite.Interpreter
 import pl.spizarnia.app.data.SeedCatalog
+import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.CanonicalIngredient
 
 data class ProducePrediction(
@@ -519,12 +520,9 @@ class LiteRtProduceClassifier(private val context: Context) {
     }.getOrNull()
   }
 
-  /** All classes the model knows, for the "other product" picker. */
-  fun knownIngredients(): List<CanonicalIngredient> {
-    ensureLoaded()
-    val byId = SeedCatalog.ingredients.associateBy { it.id }
-    return classIds.mapNotNull { byId[it] }.sortedBy { it.namePl }
-  }
+  /** For the "other product" picker: every fruit and vegetable, also those the model was not taught. */
+  private fun pickableIngredients(): List<CanonicalIngredient> =
+    SeedCatalog.ingredients.filter { it.aisle == AisleCategory.VEG_FRUIT || it.id in classIds }.sortedBy { it.namePl }
 
   suspend fun classifyTop3(bitmap: Bitmap): ProduceClassificationResult? = withContext(Dispatchers.Default) {
     val interp = ensureLoaded() ?: return@withContext null
@@ -551,7 +549,10 @@ class LiteRtProduceClassifier(private val context: Context) {
 
     val probs = openSetProbabilities(meanLogits, classIds, greenFraction)
 
-    // Household examples: nearest neighbour similarity per class
+    val scores = LinkedHashMap<String, Float>()
+    for (c in 0 until numClasses) scores[classIds[c]] = probs[c]
+
+    // Household examples: nearest neighbour similarity per class; also products the model was not taught
     var bestKnnSim = -1f
     val examples = loadExamples()
     if (examples.isNotEmpty()) {
@@ -561,24 +562,23 @@ class LiteRtProduceClassifier(private val context: Context) {
         if (s > (bestSim[label] ?: -1f)) bestSim[label] = s
       }
       bestKnnSim = bestSim.values.maxOrNull() ?: -1f
-      for (c in 0 until numClasses) {
-        val s = bestSim[classIds[c]] ?: continue
-        if (s > KNN_MIN_SIM) probs[c] += KNN_WEIGHT * (s - KNN_MIN_SIM) / (1f - KNN_MIN_SIM)
+      for ((id, s) in bestSim) {
+        if (s > KNN_MIN_SIM) scores[id] = (scores[id] ?: 0f) + KNN_WEIGHT * (s - KNN_MIN_SIM) / (1f - KNN_MIN_SIM)
       }
       // Only a confident match against this household's own photos may spend the OOD mass; a weak
-      // one must leave `1 - probs.sum()` where it is, or every book becomes a 98 % answer again.
+      // one must leave the rest of the sum where it is, or every book becomes a 98 % answer again.
       if (bestKnnSim >= KNN_TRUST_SIM) {
-        val sum = probs.sum()
-        if (sum > 0f) for (c in 0 until numClasses) probs[c] /= sum
+        val sum = scores.values.sum()
+        if (sum > 0f) for (id in scores.keys.toList()) scores[id] = scores.getValue(id) / sum
       }
     }
 
     val catalogById = SeedCatalog.ingredients.associateBy { it.id }
-    val top = probs.indices
-      .filter { classIds[it] in catalogById }
-      .sortedByDescending { probs[it] }
+    val top = scores.entries
+      .filter { it.key in catalogById }
+      .sortedByDescending { it.value }
       .take(3)
-      .map { ProducePrediction(ingredient = catalogById.getValue(classIds[it]), confidence = probs[it].coerceIn(0f, 1f)) }
+      .map { ProducePrediction(ingredient = catalogById.getValue(it.key), confidence = it.value.coerceIn(0f, 1f)) }
 
     val maxRawLogit = meanLogits.maxOrNull() ?: 0f
     val topConf = top.firstOrNull()?.confidence ?: 0f
@@ -588,7 +588,7 @@ class LiteRtProduceClassifier(private val context: Context) {
       top3 = top,
       inferenceTimeMs = max(1L, SystemClock.elapsedRealtime() - t0),
       embedding = meanEmb,
-      allCandidates = knownIngredients(),
+      allCandidates = pickableIngredients(),
       isRecognizedProduce = isProduceLikely(
         maxRawLogit = maxRawLogit,
         topConfidence = topConf,

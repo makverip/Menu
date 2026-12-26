@@ -1,7 +1,7 @@
 // Lidl's leaflets, over short made-up pages laid out the way `pdftotext -raw` gives them.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { LIDL_LIST_URL, parseLidlPages, readLidlOffers } from '../lib/chains/lidl.js';
+import { LIDL_LIST_URL, parseLidlPages, readLidlOffers, requireXpdf } from '../lib/chains/lidl.js';
 
 const LEAFLET = { id: 'gazetka', name: 'Gazetka', url: 'https://www.lidl.pl/l/pl/gazetki/gazetka/ar/0', from: '2026-12-21', to: '2027-01-03' };
 
@@ -190,4 +190,18 @@ test('a failure throws instead of answering with no offers', async () => {
   await assert.rejects(run(site({ list: link('a'), a: flyer('a', { offerEndDate: '2026-12-01' }) })), /no current leaflet/);
   await assert.rejects(run(site(good), async () => { throw new Error('pdftotext failed'); }), /pdftotext failed/);
   await assert.rejects(run(site(good), async () => 'Baterie i fajerwerki'), /no offer/);
+});
+
+test('a leaflet most of whose products find no price tag is a failure, a few are not', async () => {
+  const s = () => site({ list: link('a'), a: flyer('a') });
+  const lost = (n) => Array.from({ length: n }, (_, i) => page(block('PILOS', `Serek numer ${'abc'[i]}`, '200 g', '1 kg = 10,00'), regular('7,77'))).join('\f');
+  assert.equal((await run(s(), async () => `${PAGE}\f${lost(1)}`)).offers.length, 1);
+  await assert.rejects(run(s(), async () => `${PAGE}\f${lost(3)}`), /3 products without a price tag that agrees, only 1/);
+});
+
+test('only the pdftotext of xpdf is accepted', async () => {
+  const says = (error, stdout, stderr) => (command, args, options, done) => done(error, stdout, stderr);
+  await requireXpdf(says(new Error('exit 99'), 'pdftotext version 4.06 [www.xpdfreader.com]\nCopyright 1996-2025 Glyph & Cog, LLC\n', ''));
+  await assert.rejects(requireXpdf(says(null, '', 'pdftotext version 26.12.0\nCopyright 2005-2026 The Poppler Developers\n')), /xpdf is needed, found: pdftotext version 26\.12\.0/);
+  await assert.rejects(requireXpdf(says(new Error('spawn pdftotext ENOENT'), '', '')), /ENOENT/);
 });

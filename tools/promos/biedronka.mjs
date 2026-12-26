@@ -6,7 +6,7 @@ import { warsawToday } from '../../lib/promo-mechanics.js';
 import { readPage } from './biedronka-page.mjs';
 
 /** Raised when the reader gets better, so that pages read by an older one are read again. */
-const READER_VERSION = 1;
+const READER_VERSION = 2;
 const PAGES_AT_ONCE = 3;
 
 export const pageKey = (url) => `${READER_VERSION}:${createHash('sha1').update(url).digest('hex')}`;
@@ -19,7 +19,8 @@ const dayOf = (now) => {
 /**
  * @param {{now?:Date, ocr:Object, cache?:Object, fetchImpl?:Function, log?:Function}} options
  *   `cache`: page key → what was read off it. A page picture never changes its address, so it is read once.
- * @returns {Promise<{offers:import('../../lib/chains/offer.js').ChainOffer[], leafletUrl:string}>}
+ * @returns {Promise<{offers:import('../../lib/chains/offer.js').ChainOffer[], perPage:number, leafletUrl:string}>}
+ *   `perPage`: how many offers a page gave, ended ones too, so that a holiday does not look like a failure
  */
 export async function readBiedronkaOffers({ now = new Date(), ocr, cache = {}, fetchImpl = fetch, log = () => {} }) {
   const leaflets = await listBiedronkaLeaflets({ fetchImpl, log });
@@ -47,8 +48,9 @@ export async function readBiedronkaOffers({ now = new Date(), ocr, cache = {}, f
     read.seen = today;
     if (!read.dates) continue;
     dated += 1;
-    if (read.dates.to < today) continue;
     for (const { area, ...offer } of read.offers) {
+      // By its own days: a tab may let an offer run longer than its page.
+      if (offer.to < today) continue;
       const { x, y, w, h } = area.box;
       offers.push({ ...offer, box: [x, y, w, h].map(Math.round).join('-'), picture: { url: page.url, page: page.no, area } });
     }
@@ -57,5 +59,5 @@ export async function readBiedronkaOffers({ now = new Date(), ocr, cache = {}, f
   log(`Biedronka: ${work.length} pages, ${dated} dated, ${all} offers read, ${offers.length} current; left out: ${JSON.stringify(skipped)}`);
   // A leaflet has several offers a page: a new layout nobody can read must not pass for an empty shop.
   if (all < work.length / 2) throw new Error(`Biedronka: only ${all} offers on ${work.length} pages, the layout must have changed`);
-  return { offers, leafletUrl: leaflets[0].url };
+  return { offers, perPage: all / work.length, leafletUrl: leaflets[0].url };
 }

@@ -152,8 +152,8 @@
     {
       "id": "s1",
       "action": "boil",
-      "textPl": "Odcedź namoczoną {i:dry_beans|fasolę}, zalej {q:1500 ml} świeżej zimnej wody i gotuj pod lekko uchyloną pokrywką, bez solenia.",
-      "textUk": "Відцідіть замочену {i:dry_beans|квасолю}, залийте {q:1500 ml} свіжої холодної води й варіть під злегка відкритою кришкою, не солячи.",
+      "textPl": "Odcedź namoczoną {i:dry_beans|fasolę}, zalej {q:1500 ml} świeżej zimnej wody, zagotuj i gotuj mocno 10 minut, a potem na małym ogniu pod lekko uchyloną pokrywką, bez solenia.",
+      "textUk": "Відцідіть замочену {i:dry_beans|квасолю}, залийте {q:1500 ml} свіжої холодної води, доведіть до кипіння й прокип'ятіть 10 хвилин, а потім варіть на малому вогні під злегка відкритою кришкою, не солячи.",
       "uses": [
         {
           "key": "dry_beans"

@@ -81,6 +81,14 @@
       "quantity": 1,
       "unitCode": "g",
       "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 6,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -206,10 +214,13 @@
         },
         {
           "key": "black_pepper"
+        },
+        {
+          "key": "salt"
         }
       ],
-      "textPl": "Rozrób {i:sour_cream|śmietanę} kilkoma łyżkami gorącej zupy, wlej do garnka i dopraw {i:black_pepper|pieprzem}.",
-      "textUk": "Розведіть {i:sour_cream|сметану} кількома ложками гарячого супу, влийте в каструлю й приправте чорним {i:black_pepper|перцем}."
+      "textPl": "Rozrób {i:sour_cream|śmietanę} kilkoma łyżkami gorącej zupy, wlej do garnka i dopraw {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
+      "textUk": "Розведіть {i:sour_cream|сметану} кількома ложками гарячого супу, влийте в каструлю й приправте {i:salt|сіллю} та чорним {i:black_pepper|перцем}."
     },
     {
       "id": "s7",

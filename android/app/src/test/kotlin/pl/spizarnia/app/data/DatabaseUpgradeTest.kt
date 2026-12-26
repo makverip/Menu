@@ -6,7 +6,7 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 /**
- * The statements that take a database from version 12 to 13. SQLite itself is not there on the JVM,
+ * The statements that take a database from version 12 to 13 and 14. SQLite itself is not there on the JVM,
  * so this holds them to what they may touch.
  */
 class DatabaseUpgradeTest {
@@ -33,6 +33,16 @@ class DatabaseUpgradeTest {
   }
 
   @Test
+  fun `version 14 takes only the old product picture addresses`() {
+    assertEquals(
+      listOf("pantry_items", "shopping_items", "user_custom_products").map {
+        "UPDATE $it SET image_url = '' WHERE image_url LIKE '%themealdb.com%'"
+      },
+      SpizarniaDatabase.V14_SQL
+    )
+  }
+
+  @Test
   fun `the offers table is made anew after the old one is gone`() {
     val created = sql.indexOfFirst { it.startsWith("CREATE TABLE store_promos") }
     assertTrue(created > sql.indexOf("DROP TABLE IF EXISTS store_promos"))
@@ -43,8 +53,9 @@ class DatabaseUpgradeTest {
   }
 
   @Test
-  fun `a picture address of the old feed is told from the app's own`() {
+  fun `a picture address the app gave up is told from the app's own`() {
     assertTrue(SpizarniaDatabase.isRetiredPhoto("https://imgproxy.blix.pl/product_occurrence//a.jpg"))
+    assertTrue(SpizarniaDatabase.isRetiredPhoto("https://www.themealdb.com/images/ingredients/Milk.png"))
     assertFalse(SpizarniaDatabase.isRetiredPhoto("https://images.openfoodfacts.org/a.jpg"))
     assertFalse(SpizarniaDatabase.isRetiredPhoto(""))
   }

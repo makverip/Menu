@@ -19,7 +19,7 @@ class FamilyDocSync<T>(
   private val takeIn: suspend (base: T?, incoming: FamilyCopy<T>) -> Unit,
   private val put: suspend (doc: T, baseRev: Long) -> Result<FamilyPutOutcome<T>>,
   private val saveBase: suspend (rev: Long, doc: T) -> Unit,
-  /** The document of an upload whose answer never came (no network, the app was closed), if any. */
+  /** The document of an upload whose answer never came (no network, the app was closed), if any; a new base forgets it. */
   private val loadSent: suspend () -> T?,
   private val saveSent: suspend (T) -> Unit,
   /** The server's copy as this app understands it. */
@@ -30,24 +30,37 @@ class FamilyDocSync<T>(
   suspend fun run(startBase: FamilySyncStore.Base<T>?, startRemote: FamilyCopy<T>?): Throwable? = withContext(NonCancellable) {
     var base = startBase
     var remote = startRemote
+    var unanswered = loadSent()
     repeat(ATTEMPTS) {
       val incoming = remote?.let { it.copy(doc = clean(it.doc)) }
       if (incoming != null && incoming.rev != base?.rev) {
         // The server's copy is what this phone sent last: the upload arrived, only its answer was lost.
-        val isOwn = loadSent()?.let { same(it, incoming.doc) } == true
+        val isOwn = unanswered?.let { same(it, incoming.doc) } == true
         takeIn(if (isOwn) incoming.doc else base?.doc, incoming)
         base = FamilySyncStore.Base(incoming.rev, incoming.doc)
+        unanswered = null
       }
       remote = null
       val current = base ?: return@withContext null
-      val mine = local()
-      if (same(mine, current.doc)) return@withContext null
-      saveSent(mine)
-      val outcome = put(mine, current.rev).getOrElse { return@withContext it }
+      // The unanswered upload goes first, unchanged: sent over it, a newer document would make the phone
+      // forget what the server may already have, and its own upload would come back as a stranger's.
+      val again = unanswered
+      val doc = again ?: local()
+      if (again == null) {
+        if (same(doc, current.doc)) return@withContext null
+        saveSent(doc)
+      }
+      val outcome = put(doc, current.rev).getOrElse { error ->
+        // Refused (too large, say) is an answer: nothing was saved, and the next round starts from the lists of then.
+        if ((error as? FamilySyncHttpException)?.status in 400..499) saveBase(current.rev, current.doc)
+        return@withContext error
+      }
       when (outcome) {
         is FamilyPutOutcome.Saved -> {
-          saveBase(outcome.rev, mine)
-          return@withContext null
+          saveBase(outcome.rev, doc)
+          if (again == null) return@withContext null
+          base = FamilySyncStore.Base(outcome.rev, doc)
+          unanswered = null
         }
         is FamilyPutOutcome.Conflict -> remote = outcome.current
       }
@@ -56,7 +69,7 @@ class FamilyDocSync<T>(
   }
 
   private companion object {
-    /** A family saving all the time is left for the next round after this many refused uploads. */
-    const val ATTEMPTS = 4
+    /** A family saving all the time is left for the next round after this many uploads. */
+    const val ATTEMPTS = 5
   }
 }

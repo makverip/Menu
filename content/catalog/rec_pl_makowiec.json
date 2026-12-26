@@ -172,7 +172,7 @@
         },
         {
           "key": "eggs",
-          "part": 0.34
+          "part": 0.333333
         }
       ],
       "textPl": "Zmiel mak dwukrotnie lub zblenduj na masę i przestudź. Dodaj {i:honey|miód}, większość {i:sugar|cukru}, {i:raisins|rodzynki}, posiekane {i:walnuts|orzechy} i część {i:eggs|jajek} i wymieszaj.",
@@ -204,7 +204,7 @@
         },
         {
           "key": "eggs",
-          "part": 0.66
+          "part": 0.666667
         },
         {
           "key": "salt"

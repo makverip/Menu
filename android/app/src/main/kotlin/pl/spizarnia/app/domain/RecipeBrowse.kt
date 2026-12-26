@@ -61,7 +61,7 @@ object RecipeBrowse {
     query: RecipeQuery,
     tagsOf: (Recipe) -> Set<String> = RecipeDiet::effectiveTags
   ): List<RecipeEvaluation> {
-    val q = query.search.trim().lowercase()
+    val wanted = NameSearch.wordsOf(query.search)
     return evaluations.filter { ev ->
       val recipe = ev.recipe
       (query.cuisines.isEmpty() || recipe.cuisine in query.cuisines) &&
@@ -69,16 +69,15 @@ object RecipeBrowse {
         (query.courseId == null || recipe.effectiveCourseId == query.courseId) &&
         (query.mealTime == null || fitsMealTime(recipe, query.mealTime)) &&
         (query.tags.isEmpty() || tagsOf(recipe).containsAll(query.tags)) &&
-        (q.isEmpty() || matchesSearch(recipe, q))
+        (wanted.isEmpty() || matchesSearch(recipe, wanted))
     }
   }
 
-  private fun matchesSearch(recipe: Recipe, q: String): Boolean =
-    recipe.titlePl.lowercase().contains(q) ||
-      recipe.titleUk.lowercase().contains(q) ||
-      recipe.cuisine.titlePl.lowercase().contains(q) ||
-      recipe.cuisine.titleUk.lowercase().contains(q) ||
-      recipe.ingredients.any { it.namePl.lowercase().contains(q) || it.nameUk.lowercase().contains(q) }
+  private fun matchesSearch(recipe: Recipe, wanted: List<String>): Boolean = NameSearch.matches(
+    wanted,
+    listOf(recipe.titlePl, recipe.titleUk, recipe.cuisine.titlePl, recipe.cuisine.titleUk) +
+      recipe.ingredients.flatMap { listOf(it.namePl, it.nameUk) }
+  )
 
   /** How many items at the head of [evaluations] fit [slot]; 0 without a slot. */
   fun leadingSlotMatches(evaluations: List<RecipeEvaluation>, slot: String?): Int {

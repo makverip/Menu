@@ -113,7 +113,7 @@
         },
         {
           "key": "eggs",
-          "part": 0.33
+          "part": 0.333333
         },
         {
           "key": "salt",
@@ -206,7 +206,7 @@
       "uses": [
         {
           "key": "eggs",
-          "part": 0.67
+          "part": 0.666667
         },
         {
           "key": "breadcrumbs"

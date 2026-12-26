@@ -66,7 +66,7 @@ object DeviceIdentity {
 /** Writes to the shared catalog / moderation queue. Reads go through the signed content pack. */
 class CommunityClient(private val baseUrl: String = LiveCatalogSync.BAKED_SERVER_URL) {
 
-  enum class SuggestionKind(val id: String) { RECIPE_PHOTO("recipe_photo"), RECIPE_FIX("recipe_fix"), NEW_RECIPE("new_recipe"), OTHER("other") }
+  enum class SuggestionKind(val id: String) { RECIPE_PHOTO("recipe_photo"), RECIPE_FIX("recipe_fix"), NEW_RECIPE("new_recipe"), REPORT("report"), OTHER("other") }
 
   sealed interface SendResult {
     data object Sent : SendResult

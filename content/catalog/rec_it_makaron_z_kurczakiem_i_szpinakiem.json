@@ -117,8 +117,8 @@
       },
       "cuePl": "makaron jest al dente",
       "cueUk": "макарони зварені al dente",
-      "textPl": "We wrzącej wodzie z {i:salt|solą} ({q:2000 ml}) ugotuj {i:pasta|makaron} al dente i odcedź.",
-      "textUk": "В окропі з {i:salt|сіллю} ({q:2000 ml}) зваріть {i:pasta|макарони} до стану al dente і злийте воду."
+      "textPl": "We wrzącej wodzie ({q:2000 ml}) z {i:salt|solą} ugotuj {i:pasta|makaron} al dente i odcedź.",
+      "textUk": "В окропі ({q:2000 ml}) з {i:salt|сіллю} зваріть {i:pasta|макарони} до стану al dente і злийте воду."
     },
     {
       "id": "s2",

@@ -277,7 +277,7 @@ object ExtendedCatalogFood {
     ),
     CanonicalIngredient(
       "egg_noodles", "Kluski jajeczne", "Яєчна локшина",
-      listOf("makaron jajeczny domowy", "яєчна локшина", "chow mein"),
+      listOf("makaron jajeczny", "makaron jajeczny domowy", "яєчна локшина", "chow mein"),
       AisleCategory.GRAINS_BAKERY, UnitCode.GRAM, 250.0, referencePackPricePln = 5.49
     ),
     CanonicalIngredient(
@@ -1015,12 +1015,12 @@ object ExtendedCatalogFood {
     ),
     CanonicalIngredient(
       "pork_neck", "Karkówka wieprzowa", "Свиняча шия",
-      listOf("karkówka wieprzowa świeża", "свиняча шия"),
+      listOf("karkówka", "karkówka wieprzowa świeża", "свиняча шия"),
       AisleCategory.MEAT_FISH, UnitCode.GRAM, 500.0, referencePackPricePln = 15.99
     ),
     CanonicalIngredient(
       "pork_shoulder", "Łopatka wieprzowa", "Свиняча лопатка",
-      listOf("łopatka wieprzowa bez kości", "свиняча лопатка"),
+      listOf("łopatka", "łopatka wieprzowa bez kości", "свиняча лопатка"),
       AisleCategory.MEAT_FISH, UnitCode.GRAM, 500.0, referencePackPricePln = 13.99
     ),
     CanonicalIngredient(

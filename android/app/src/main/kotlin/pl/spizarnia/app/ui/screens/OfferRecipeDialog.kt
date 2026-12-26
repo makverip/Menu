@@ -6,6 +6,7 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -76,11 +77,11 @@ fun OfferRecipeDialog(
         modifier = Modifier
           .fillMaxWidth()
           .clip(AppShapes.Inner)
-          .clickable(role = Role.Checkbox) { consent = !consent },
+          .toggleable(value = consent, role = Role.Checkbox) { consent = it },
         horizontalArrangement = Arrangement.spacedBy(12.dp),
         verticalAlignment = Alignment.Top
       ) {
-        SpizarniaCheckbox(checked = consent, onToggle = { consent = !consent })
+        SpizarniaCheckbox(checked = consent)
         Text(str.offerRecipeConsent, style = MaterialTheme.typography.bodyMedium, color = TextPrimary)
       }
     }

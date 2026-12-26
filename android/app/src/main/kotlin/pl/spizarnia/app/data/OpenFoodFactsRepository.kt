@@ -525,14 +525,15 @@ class OpenFoodFactsRepository(
     return scored.map { (row, _) ->
       val canonical = row.ingredientId?.takeIf { it.isNotBlank() }
         ?.let { id -> SeedCatalog.ingredient(id) }
+      val (packQty, packUnit) = resolvePackSize(row.quantity, row.unitCode, canonical)
       EanProductResult(
         ean = row.ean,
         ingredientId = canonical?.id ?: row.ingredientId,
         namePl = row.namePl,
         nameUk = canonical?.nameUk ?: row.namePl,
         brand = row.brand,
-        quantity = if (row.quantity > 0.0) row.quantity else (canonical?.typicalPackQty ?: 1.0),
-        unitCode = row.unitCode.ifBlank { canonical?.defaultUnit?.id ?: UnitCode.PCS.id },
+        quantity = packQty,
+        unitCode = packUnit,
         aisleId = canonical?.aisle?.id ?: row.aisleId.ifBlank { AisleCategory.PANTRY_SPICES.id },
         fromOpenFoodFacts = true,
         imageUrl = ProductSearchEngine.buildOffImageUrl(row.ean, row.imgRev)
@@ -554,7 +555,8 @@ class OpenFoodFactsRepository(
 
   /**
    * Fills in photos for the EANs currently on screen that have none yet, in one short batched call.
-   * Misses are cached as an empty URL too, so the same products are never queried twice.
+   * A product the database has no picture of is cached as an empty URL, so it is not asked about twice;
+   * a call that failed says nothing about the pictures and is not remembered.
    */
   fun enrichProductImagesOnline(eans: List<String>): Map<String, String> {
     val cached = runCatching { appDb.getCachedProductImages(eans) }.getOrDefault(emptyMap())
@@ -562,9 +564,9 @@ class OpenFoodFactsRepository(
       .filter { it.length >= 8 && it !in cached }
       .distinct()
       .take(ONLINE_IMAGE_BATCH)
-    if (todo.isEmpty()) return cached
+    if (todo.isEmpty() || !maySearchOnline(System.currentTimeMillis())) return cached
 
-    val fetched = runCatching {
+    val fetched: Map<String, String>? = runCatching {
       val url = "$OFF_SEARCH_URL?code=${todo.joinToString(",")}&fields=code,image_front_small_url,image_front_url"
       val conn = (URL(url).openConnection() as HttpURLConnection).apply {
         connectTimeout = IMAGE_TIMEOUT_MS
@@ -573,7 +575,7 @@ class OpenFoodFactsRepository(
         setRequestProperty("Accept", "application/json")
       }
       try {
-        if (conn.responseCode != 200) return@runCatching emptyMap()
+        if (conn.responseCode != 200) return@runCatching null
         val body = conn.inputStream.readTextAtMost()
         val products = json.parseToJsonElement(body).jsonObject["products"]?.jsonArray.orEmpty()
         products.mapNotNull { el ->
@@ -585,11 +587,22 @@ class OpenFoodFactsRepository(
       } finally {
         conn.disconnect()
       }
-    }.getOrDefault(emptyMap())
+    }.getOrNull()
+    if (fetched == null) return cached
 
     val resolved = todo.associateWith { fetched[it].orEmpty() }
     runCatching { appDb.cacheProductImages(resolved) }
     return cached + resolved
+  }
+
+  private val onlineSearches = ArrayDeque<Long>()
+
+  /** Open Food Facts allows 10 searches a minute from one address and blocks those who send more. */
+  private fun maySearchOnline(now: Long): Boolean = synchronized(onlineSearches) {
+    while (onlineSearches.isNotEmpty() && now - onlineSearches.first() !in 0 until 60_000L) onlineSearches.removeFirst()
+    if (onlineSearches.size >= ONLINE_SEARCHES_A_MINUTE) return@synchronized false
+    onlineSearches.addLast(now)
+    true
   }
 
   private fun escapeLike(raw: String): String =
@@ -783,11 +796,13 @@ class OpenFoodFactsRepository(
     const val ASSET_DB_NAME = "off_poland_ean.db"
     // Bump when the bundled extract is rebuilt so devices replace their copy
     private const val LOCAL_DB_FILENAME = "off_poland_ean_v4.db"
+    private val BARCODE_LENGTHS = setOf(8, 12, 13, 14)
     private const val CATEGORY_MAP_ASSET = "off_category_map.json"
     private const val STRICT_NAME_MATCH = 0.85
     /** One screenful of the catalog grid: covers every visible tile in a single OFF call. */
     private const val ONLINE_IMAGE_BATCH = 24
     private const val IMAGE_TIMEOUT_MS = 3500
+    private const val ONLINE_SEARCHES_A_MINUTE = 6
 
     /** See [ProductSearchEngine.buildOffImageUrl]; kept here because callers reach for the repository. */
     fun buildOffImageUrl(ean: String, imgRev: String?): String =
@@ -827,5 +842,13 @@ class OpenFoodFactsRepository(
 
     fun normalizeBarcode(raw: String): String =
       raw.filter { it.isDigit() }.take(14)
+
+    /** The last digit of a barcode follows from the others, so a mistyped one shows. */
+    fun isPossibleBarcode(code: String): Boolean {
+      // Eight digits with a zero in front are the short American code, which is checked another way.
+      if (code.length == 8 && code.startsWith("0")) return true
+      if (code.length !in BARCODE_LENGTHS || code.any { it !in '0'..'9' }) return false
+      return code.reversed().mapIndexed { i, c -> (c - '0') * (if (i % 2 == 0) 1 else 3) }.sum() % 10 == 0
+    }
   }
 }

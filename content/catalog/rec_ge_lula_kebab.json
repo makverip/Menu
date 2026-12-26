@@ -17,7 +17,7 @@
   "activeMinutes": 25,
   "difficulty": 2,
   "baseServings": 4,
-  "imageUrl": "asset:///recipes/rec_ge_lula_kebab.jpg",
+  "imageUrl": "asset:///recipes/rec_ge_lula_kebab.webp",
   "ingredients": [
     {
       "ingredientId": "minced_meat",

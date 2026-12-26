@@ -67,6 +67,22 @@
       "nameUk": "Олія",
       "quantity": 30,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 7,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 1,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -106,10 +122,16 @@
         },
         {
           "key": "flour"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
-      "textPl": "Dodaj drobno posiekany {i:herbs|koperek}, starte zimne {i:butter|masło}, {i:eggs|jajko}, {i:sour_cream|śmietanę}, {i:flour|mąkę}, sól oraz pieprz.",
-      "textUk": "Додайте подрібнену {i:herbs|зелень кропу}, натерте холодне {i:butter|вершкове масло}, {i:eggs|яйце}, {i:sour_cream|сметану}, {i:flour|борошно}, сіль і перець."
+      "textPl": "Dodaj drobno posiekany {i:herbs|koperek}, starte zimne {i:butter|masło}, {i:eggs|jajko}, {i:sour_cream|śmietanę}, {i:flour|mąkę}, {i:salt|sól} oraz {i:black_pepper|pieprz}.",
+      "textUk": "Додайте подрібнену {i:herbs|зелень кропу}, натерте холодне {i:butter|вершкове масло}, {i:eggs|яйце}, {i:sour_cream|сметану}, {i:flour|борошно}, {i:salt|сіль} і {i:black_pepper|перець}."
     },
     {
       "id": "s3",
@@ -157,8 +179,8 @@
         "labelPl": "Kotlety",
         "labelUk": "Котлети"
       },
-      "textPl": "Przykryj patelnię pokrywką i dopiekaj kotlety na małym ogniu, by pozostały soczyste.",
-      "textUk": "Накрийте сковороду кришкою й доводьте котлети на мінімальному вогні, щоб вони лишилися соковитими."
+      "textPl": "Przykryj patelnię pokrywką i dopiekaj kotlety na małym ogniu, by pozostały soczyste; w środku nie może być różowego mięsa (75 °C).",
+      "textUk": "Накрийте сковороду кришкою й доводьте котлети на мінімальному вогні, щоб вони лишилися соковитими; усередині не має бути рожевого м'яса (75 °C)."
     }
   ]
 }

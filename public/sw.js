@@ -1,4 +1,4 @@
-const CACHE_NAME = 'kitchen-menu-v4';
+const CACHE_NAME = 'kitchen-menu-v5';
 const ASSETS = [
   '/',
   '/index.html',
@@ -9,6 +9,9 @@ const ASSETS = [
   '/manifest.json',
   '/icon.svg',
 ];
+
+/** Always from the network, never kept: an old copy of these would mislead. */
+const FRESH = ['/admin.html', '/admin.js', '/privacy.html'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
@@ -31,7 +34,7 @@ self.addEventListener('fetch', (event) => {
   if (request.method !== 'GET') return;
 
   const url = new URL(request.url);
-  if (url.pathname.startsWith('/api/')) {
+  if (url.pathname.startsWith('/api/') || FRESH.includes(url.pathname)) {
     return;
   }
 

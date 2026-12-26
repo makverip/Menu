@@ -1,3 +1,5 @@
+import { digitReader } from './digits.mjs';
+
 /**
  * What the digits of Biedronka's price boxes look like: the mean of ~880 digits of the leaflet of
  * 22.12.2026, reduced to a 12 × 18 grid of ink shares (0…9), row by row. See priceGlyphs().
@@ -16,24 +18,5 @@ const SAMPLES = [
   { digit: '5', aspect: 0.65, cells: '201544444461107999999994006999999994009999999994009999899991009999000000049999000000039999999500059999999970059999999994045444999996000000199999000000089999260000499996299756999995999999999970999999999720025799754000' },
 ].map((s) => ({ ...s, cells: [...s.cells].map(Number) }));
 
-/** A glyph further than this from every sample is no digit of this typeface. */
-const MAX_DISTANCE = 0.13;
-/** How much nearer the best digit must be than the second best. */
-const MIN_LEAD = 0.05;
-
-function distance(glyph, sample) {
-  let sum = 0;
-  for (let i = 0; i < sample.cells.length; i += 1) sum += Math.abs(glyph.cells[i] - sample.cells[i]);
-  return sum / sample.cells.length / 9 + Math.abs(glyph.aspect - sample.aspect) * 0.3;
-}
-
 /** The digit a glyph shows, or '' when it is none or could be two. */
-export function readDigit(glyph) {
-  const nearest = new Map();
-  for (const sample of SAMPLES) {
-    const d = distance(glyph, sample);
-    if (d < (nearest.get(sample.digit) ?? Infinity)) nearest.set(sample.digit, d);
-  }
-  const [best, second] = [...nearest].sort((a, b) => a[1] - b[1]);
-  return best[1] <= MAX_DISTANCE && second[1] - best[1] >= MIN_LEAD ? best[0] : '';
-}
+export const readDigit = digitReader(SAMPLES);

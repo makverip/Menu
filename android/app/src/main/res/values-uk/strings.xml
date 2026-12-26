@@ -1,0 +1,4 @@
+<resources>
+    <string name="share_receipt_label">Spiżarnia: чек</string>
+    <string name="share_receipt_nothing">Spiżarnia не змогла взяти цей файл</string>
+</resources>

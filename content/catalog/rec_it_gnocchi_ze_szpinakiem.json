@@ -109,8 +109,8 @@
       },
       "cuePl": "kluseczki wypłyną na powierzchnię",
       "cueUk": "ньокі спливуть на поверхню",
-      "textPl": "We wrzącej wodzie z {i:salt|solą} ({q:1500 ml}) ugotuj {i:gnocchi|gnocchi} i wyjmij łyżką cedzakową, gdy wypłyną.",
-      "textUk": "В окропі з {i:salt|сіллю} ({q:1500 ml}) зваріть {i:gnocchi|ньокі} і вийміть шумівкою, щойно спливуть."
+      "textPl": "We wrzącej wodzie ({q:1500 ml}) z {i:salt|solą} ugotuj {i:gnocchi|gnocchi} i wyjmij łyżką cedzakową, gdy wypłyną.",
+      "textUk": "В окропі ({q:1500 ml}) з {i:salt|сіллю} зваріть {i:gnocchi|ньокі} і вийміть шумівкою, щойно спливуть."
     },
     {
       "id": "s2",

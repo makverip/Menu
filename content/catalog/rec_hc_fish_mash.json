@@ -17,7 +17,7 @@
   "activeMinutes": 30,
   "difficulty": 2,
   "baseServings": 3,
-  "imageUrl": "asset:///recipes/rec_hc_fish_mash.jpg",
+  "imageUrl": "asset:///recipes/rec_hc_fish_mash.webp",
   "ingredients": [
     {
       "ingredientId": "salmon_fish",

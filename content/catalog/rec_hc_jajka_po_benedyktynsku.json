@@ -95,11 +95,11 @@
         },
         {
           "key": "eggs",
-          "part": 0.34
+          "part": 0.333333
         }
       ],
-      "textPl": "Rozpuść {i:butter|masło}. Dwa żółtka z bardzo świeżych {i:eggs|jajek} (skorupki sparz) z łyżką wody ubijaj w misce nad parującą wodą, aż zgęstnieją i będą gorące.",
-      "textUk": "Розтопіть {i:butter|масло}. Два жовтки з дуже свіжих {i:eggs|яєць} (шкаралупу ошпарте) з ложкою води збивайте в мисці на водяній бані, доки не загуснуть і не стануть гарячими.",
+      "textPl": "Rozpuść {i:butter|masło}. Oddziel żółtka z bardzo świeżych {i:eggs|jajek} (skorupki sparz) i ubijaj je w misce nad parującą wodą z łyżką wody na każde dwa żółtka, aż zgęstnieją i będą gorące.",
+      "textUk": "Розтопіть {i:butter|масло}. Відділіть жовтки з дуже свіжих {i:eggs|яєць} (шкаралупу ошпарте) і збивайте їх у мисці на водяній бані з ложкою води на кожні два жовтки, доки не загуснуть і не стануть гарячими.",
       "cuePl": "masa jest jasna i gęsta jak rzadki budyń",
       "cueUk": "маса світла й густа, як рідкий пудинг"
     },
@@ -134,7 +134,7 @@
         },
         {
           "key": "eggs",
-          "part": 0.66
+          "part": 0.666667
         }
       ],
       "timer": {
@@ -143,8 +143,8 @@
         "labelPl": "Jajka w koszulce",
         "labelUk": "Яйця пашот"
       },
-      "textPl": "W garnku z lekko wrzącą wodą i {i:spirit_vinegar|octem} zrób delikatny wir i wbij po kolei pozostałe 4 {i:eggs|jajka}. Gotuj, aż białko się zetnie; dla dzieci i kobiet w ciąży trzymaj dłużej, aż żółtko stężeje.",
-      "textUk": "У каструлі з ледь киплячою водою та {i:spirit_vinegar|оцтом} зробіть легкий вир і по одному влийте решту — 4 {i:eggs|яйця}. Варіть, доки білок не схопиться; для дітей і вагітних тримайте довше, доки жовток не загусне."
+      "textPl": "W garnku z lekko wrzącą wodą i {i:spirit_vinegar|octem} zrób delikatny wir i wbij po kolei pozostałe {i:eggs|jajka}. Gotuj, aż białko się zetnie; dla dzieci i kobiet w ciąży trzymaj dłużej, aż żółtko stężeje.",
+      "textUk": "У каструлі з ледь киплячою водою та {i:spirit_vinegar|оцтом} зробіть легкий вир і по одному влийте решту {i:eggs|яєць}. Варіть, доки білок не схопиться; для дітей і вагітних тримайте довше, доки жовток не загусне."
     },
     {
       "id": "s4",

@@ -2,6 +2,7 @@
 
 package android.content
 
+import android.content.pm.PackageManager
 import android.net.ConnectivityManager
 import android.net.Uri
 import android.os.Vibrator
@@ -26,6 +27,7 @@ open class Context internal constructor() {
   val filesDir: File get() = File(AppFolders.FILES)
   val cacheDir: File get() = File(AppFolders.CACHE)
   val assets: AssetManager get() = AssetManager
+  val packageManager: PackageManager get() = PackageManager
   val contentResolver: ContentResolver get() = ContentResolver
 
   fun startActivity(intent: Intent) = intent.start()

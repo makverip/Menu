@@ -134,8 +134,8 @@
           "key": "chicken_thighs"
         }
       ],
-      "textPl": "Wymieszaj {i:oil_chicken|olej} z {i:paprika_sweet|papryką}, przeciśniętym przez praskę {i:garlic|czosnkiem}, połową {i:salt|soli} i {i:black_pepper|pieprzem}, po czym natrzyj tą mieszanką {i:chicken_thighs|udka} i odstaw.",
-      "textUk": "Змішайте {i:oil_chicken|олію} з {i:paprika_sweet|паприкою}, пропущеним через прес {i:garlic|часником}, половиною {i:salt|солі} та {i:black_pepper|перцем}, після чого натріть цією сумішшю {i:chicken_thighs|стегна} й залиште."
+      "textPl": "Wymieszaj {i:oil_chicken|olej} z {i:paprika_sweet|papryką}, przeciśniętym przez praskę {i:garlic|czosnkiem}, połową {i:salt|soli} i {i:black_pepper|pieprzem}, po czym natrzyj tą mieszanką {i:chicken_thighs|udka} i wstaw do lodówki.",
+      "textUk": "Змішайте {i:oil_chicken|олію} з {i:paprika_sweet|паприкою}, пропущеним через прес {i:garlic|часником}, половиною {i:salt|солі} та {i:black_pepper|перцем}, після чого натріть цією сумішшю {i:chicken_thighs|стегна} й поставте в холодильник."
     },
     {
       "id": "s2",
@@ -230,7 +230,7 @@
       "action": "serve",
       "uses": [],
       "textPl": "Podawaj prosto z blachy z kiszonymi ogórkami lub świeżą surówką.",
-      "textUk": "Подавайте просто з деко з квашеними огірками чи свіжим салатом."
+      "textUk": "Подавайте просто з дека з квашеними огірками чи свіжим салатом."
     }
   ],
   "imageUrl": "asset:///recipes/rec_uk_kurczak_z_ziemniakami_z_piekarnika.webp"

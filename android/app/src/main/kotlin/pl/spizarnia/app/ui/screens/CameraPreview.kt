@@ -15,6 +15,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
@@ -43,7 +44,10 @@ internal fun CameraPreview(
     }
   }
 
-  DisposableEffect(lifecycleOwner, mode, liveBarcodeAnalyzer != null) {
+  // The activity stays when the phone is turned, and a photo is upright only for the way the camera was started.
+  val orientation = LocalConfiguration.current.orientation
+
+  DisposableEffect(lifecycleOwner, mode, liveBarcodeAnalyzer != null, orientation) {
     val cameraProviderFuture = ProcessCameraProvider.getInstance(context)
     val analysisExecutor = Executors.newSingleThreadExecutor()
     var boundProvider: ProcessCameraProvider? = null

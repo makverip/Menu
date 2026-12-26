@@ -111,7 +111,7 @@ fun CustomRecipeEditorSheet(
         photo = bmp
         photoSource = uri.toString()
       } else {
-        onNotice(str.cameraUnavailable)
+        onNotice(str.photoNotOpened)
       }
     }
   }
@@ -155,7 +155,7 @@ fun CustomRecipeEditorSheet(
       onNotice(str.cameraUnavailable)
     }
   }
-  val cameraPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+  val requestCamera = rememberCameraRequest { granted ->
     if (granted) launchCamera() else onNotice(str.cameraUnavailable)
   }
   val pickImage = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
@@ -335,7 +335,7 @@ fun CustomRecipeEditorSheet(
           onClick = {
             val granted = ContextCompat.checkSelfPermission(context, Manifest.permission.CAMERA) ==
               PackageManager.PERMISSION_GRANTED
-            if (granted) launchCamera() else cameraPermission.launch(Manifest.permission.CAMERA)
+            if (granted) launchCamera() else requestCamera(true)
           }
         )
         SecondaryGrayButton(

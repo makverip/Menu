@@ -18,7 +18,7 @@
   "activeMinutes": 15,
   "difficulty": 1,
   "baseServings": 3,
-  "imageUrl": "asset:///recipes/rec_as_chicken_congee.jpg",
+  "imageUrl": "asset:///recipes/rec_as_chicken_congee.webp",
   "ingredients": [
     {
       "ingredientId": "rice",

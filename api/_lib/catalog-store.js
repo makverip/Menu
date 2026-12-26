@@ -22,6 +22,15 @@ export const MAX_VOTERS_PER_EAN = 60;
 export const KEEP_SECONDS = 365 * 24 * 60 * 60;
 const DAY = 24 * 60 * 60;
 const NEW_DEVICES_PER_NETWORK = 5;
+/** Barcodes, devices or suggestions handled at the same time. */
+export const BATCH = 25;
+
+/** Runs [work] on every item, [size] at a time: one after another is slow, all at once is a flood. */
+export async function inBatches(items, size, work) {
+  const out = [];
+  for (let i = 0; i < items.length; i += size) out.push(...(await Promise.all(items.slice(i, i + size).map(work))));
+  return out;
+}
 
 export function defaultRedis() {
   const url = redisCredentials()?.url;
@@ -144,14 +153,39 @@ export async function admitDevice(redis, deviceId, net, now = Date.now()) {
   return 'ok';
 }
 
-/** Blocks a device and withdraws all of its barcode votes. */
-export async function blockDevice(redis, deviceId) {
-  await redis.hset(`dev:${deviceId}`, { blocked: 1 });
-  await redis.persist(`dev:${deviceId}`);
-  const eans = (await redis.smembers(`dev:${deviceId}:eans`)) || [];
-  for (const ean of eans) {
-    await redis.hdel(`ean:${ean}:v`, deviceId);
+/** Blocks devices and withdraws all of their barcode votes. Returns the number of votes. */
+export async function blockDevices(redis, deviceIds) {
+  // All are blocked before the first vote goes, so none of them can vote again meanwhile.
+  await inBatches(deviceIds, BATCH, async (id) => {
+    await redis.hset(`dev:${id}`, { blocked: 1 });
+    await redis.persist(`dev:${id}`);
+  });
+  const votersOf = new Map();
+  await inBatches(deviceIds, BATCH, async (id) => {
+    for (const ean of (await redis.smembers(`dev:${id}:eans`)) || []) {
+      const ids = votersOf.get(String(ean)) || [];
+      votersOf.set(String(ean), [...ids, id]);
+    }
+  });
+  await inBatches([...votersOf], BATCH, async ([ean, ids]) => {
+    await redis.hdel(`ean:${ean}:v`, ...ids);
     await recomputeEan(redis, ean);
-  }
-  return eans.length;
+  });
+  return [...votersOf.values()].reduce((n, ids) => n + ids.length, 0);
+}
+
+/**
+ * The devices that agreed on the waiting name [name] of a barcode, or null when the votes now say
+ * something else than the moderator saw.
+ */
+export async function votersForName(redis, ean, name) {
+  const consensus = computeConsensus(await loadVotes(redis, ean));
+  if (!consensus.accepted) return [];
+  return consensus.product.name === name ? consensus.voters : null;
+}
+
+/** Withdraws the votes of [deviceIds] for one barcode; later votes count as usual. */
+export async function withdrawVotes(redis, ean, deviceIds) {
+  if (deviceIds.length) await redis.hdel(`ean:${ean}:v`, ...deviceIds);
+  return recomputeEan(redis, ean);
 }

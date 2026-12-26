@@ -13,7 +13,7 @@
     "oven",
     "budget"
   ],
-  "timeMinutes": 110,
+  "timeMinutes": 130,
   "activeMinutes": 30,
   "difficulty": 1,
   "baseServings": 6,
@@ -163,8 +163,8 @@
           "key": "butter"
         }
       ],
-      "textPl": "Przełóż masę do wysmarowanej {i:butter|masłem} keksówki. Włącz piekarnik.",
-      "textUk": "Перекладіть масу у форму, змащену {i:butter|маслом}. Увімкніть духовку."
+      "textPl": "Przełóż masę do keksówki o długości około 30 cm (albo do dwóch mniejszych), wysmarowanej {i:butter|masłem}. Włącz piekarnik.",
+      "textUk": "Перекладіть масу у форму для кексу завдовжки близько 30 см (або у дві менші), змащену {i:butter|маслом}. Увімкніть духовку."
     },
     {
       "id": "s4",
@@ -180,8 +180,8 @@
       ],
       "uses": [],
       "timer": {
-        "minSec": 3600,
-        "maxSec": 4200,
+        "minSec": 4500,
+        "maxSec": 5400,
         "labelPl": "Babka",
         "labelUk": "Бабка"
       },

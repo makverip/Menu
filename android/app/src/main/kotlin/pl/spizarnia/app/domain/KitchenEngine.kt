@@ -15,8 +15,19 @@ object KitchenEngine {
   fun roundQty(value: Double): Double =
     kotlin.math.round(value * 100.0) / 100.0
 
+  /** Kilos and litres are kept to the gram: to two places, a spoon of oil from a bottle in litres would be lost. */
+  internal fun roundQty(value: Double, unit: UnitCode): Double = when (unit) {
+    UnitCode.KILOGRAM, UnitCode.LITER -> kotlin.math.round(value * 1000.0) / 1000.0
+    else -> roundQty(value)
+  }
+
   fun formatQty(qty: Double, unit: UnitCode, lang: AppLanguage): String {
     val rounded = roundQty(qty)
+    // The last few grams of a row kept in kilos are not "0 kg".
+    if (qty > 0.0 && rounded < 0.01) {
+      if (unit == UnitCode.KILOGRAM) return formatQty(qty * 1000.0, UnitCode.GRAM, lang)
+      if (unit == UnitCode.LITER) return formatQty(qty * 1000.0, UnitCode.MILLILITER, lang)
+    }
     if (unit == UnitCode.MILLILITER && rounded >= 1000.0 && rounded % 100.0 == 0.0) {
       val liters = roundQty(rounded / 1000.0)
       val lStr = if (liters % 1.0 == 0.0) liters.toInt().toString()
@@ -34,7 +45,7 @@ object KitchenEngine {
     } else {
       String.format(Locale.GERMANY, "%.2f", rounded).trimEnd('0').trimEnd(',')
     }
-    return "$numStr ${unit.label(lang)}"
+    return "$numStr ${CookingScaler.unitLabel(unit, rounded, lang)}"
   }
 
   fun formatPln(amount: Double): String =
@@ -68,7 +79,7 @@ object KitchenEngine {
     qty * unit.factorToBase
 
   fun fromBaseUnit(baseQty: Double, targetUnit: UnitCode): Double =
-    roundQty(baseQty / targetUnit.factorToBase)
+    roundQty(baseQty / targetUnit.factorToBase, targetUnit)
 
   /**
    * Grams of one whole piece for the few ingredients a recipe measures in slices or cloves while
@@ -78,6 +89,13 @@ object KitchenEngine {
     "bread" to 500.0,
     "rye_bread" to 500.0,
     "garlic" to 50.0
+  )
+
+  /** Grams of one millilitre, for what one kitchen weighs and another measures in spoons. */
+  private val gramsPerMl: Map<String, Double> = mapOf(
+    "honey" to 1.4, "maple_syrup" to 1.3, "oil" to 0.92,
+    "milk" to 1.0, "cream_12" to 1.0, "cream_18" to 1.0, "cream_30" to 1.0, "sour_cream" to 1.0,
+    "yogurt" to 1.0, "kefir" to 1.0
   )
 
   /**
@@ -118,11 +136,13 @@ object KitchenEngine {
   private const val MIN_SUBSTITUTE_FAT_BASE = 20.0
 
   /**
-   * The cooking fat in [pantry] that can replace [ingredientId] at [neededBase], or null.
+   * The cooking fat in [pantry] that can replace [ingredientId] at [neededBase], or null. It has to
+   * make up for the [missingBase] the pantry lacks.
    */
   private fun substituteFat(
     ingredientId: String?,
     neededBase: Double,
+    missingBase: Double,
     recipe: Recipe,
     pantry: List<PantryItem>
   ): PantryItem? {
@@ -137,14 +157,15 @@ object KitchenEngine {
     if (id != "oil" && recipe.category == RecipeCategory.SNACK) return null
     for (alt in candidates) {
       val item = pantry.firstOrNull { it.ingredientId == alt } ?: continue
-      if (toBaseUnit(item.quantity, item.unit) >= MIN_SUBSTITUTE_FAT_BASE) return item
+      if (toBaseUnit(item.quantity, item.unit) >= max(MIN_SUBSTITUTE_FAT_BASE, missingBase)) return item
     }
     return null
   }
 
   /**
    * [qty] expressed in [toUnit], bridging mass and count for the ingredients in [gramsPerPiece] so
-   * 500 g of bread in the pantry can answer a recipe asking for 4 kromki. Null when the two units
+   * 500 g of bread in the pantry can answer a recipe asking for 4 kromki, and mass and volume for
+   * those in [gramsPerMl]. Null when the two units
    * cannot be related for this ingredient.
    */
   fun convertIngredientQty(
@@ -154,8 +175,12 @@ object KitchenEngine {
     toUnit: UnitCode
   ): Double? {
     if (areUnitsCompatible(fromUnit, toUnit)) return fromBaseUnit(toBaseUnit(qty, fromUnit), toUnit)
-    val grams = gramsPerPiece[ingredientId ?: return null] ?: return null
     val base = toBaseUnit(qty, fromUnit)
+    gramsPerMl[ingredientId ?: return null]?.let { density ->
+      if (fromUnit.group == UnitGroup.MASS && toUnit.group == UnitGroup.VOLUME) return fromBaseUnit(base / density, toUnit)
+      if (fromUnit.group == UnitGroup.VOLUME && toUnit.group == UnitGroup.MASS) return fromBaseUnit(base * density, toUnit)
+    }
+    val grams = gramsPerPiece[ingredientId] ?: return null
     return when {
       fromUnit.group == UnitGroup.MASS && toUnit.group == UnitGroup.COUNT ->
         fromBaseUnit(base / grams, toUnit)
@@ -200,28 +225,47 @@ object KitchenEngine {
    * punctuation) or the same words in another inflection. Qualifying words always change the
    * product, so "Булочки для бургерів" is not "Булочки", "Часниковий соус" is not "Часник" and
    * "Мигдальне молоко" is not "Молоко" — those return null and the caller keeps the typed text.
+   * A note in brackets is such a word too, unless it only tells the size or how to prepare it:
+   * "Makaron (jajeczny)" has egg in it, "Cebula (drobno posiekana)" is an onion.
+   *
+   * Names go before aliases: "Rukola" is a product of its own, although lettuce answers to it as well.
    */
   fun resolveCanonical(rawName: String, catalog: List<CanonicalIngredient>): CanonicalIngredient? {
-    val token = cleanToken(rawName)
-    if (token.isEmpty()) return null
-
-    val normalized = ProductSearchEngine.normalizeName(token)
-    if (normalized.isNotEmpty()) {
-      catalog.firstOrNull { ing ->
-        ProductSearchEngine.normalizeName(ing.namePl) == normalized ||
-          ProductSearchEngine.normalizeName(ing.nameUk) == normalized ||
-          ing.aliases.any { ProductSearchEngine.normalizeName(it) == normalized }
-      }?.let { return it }
+    val whole = ProductSearchEngine.normalizeName(rawName)
+    if (whole.isEmpty()) return null
+    fun byName(wanted: String, form: (String) -> String): CanonicalIngredient? = catalog.firstOrNull { ing ->
+      ProductSearchEngine.normalizeName(form(ing.namePl)) == wanted || ProductSearchEngine.normalizeName(form(ing.nameUk)) == wanted
     }
+    byName(whole) { it }?.let { return it }
+
+    val note = bracketsRx.findAll(rawName).joinToString(" ") { it.value }
+    val isPlain = ProductSearchEngine.significantWords(note).all { word -> neutralNoteStems.any { word.startsWith(it) } }
+    val token = if (isPlain) cleanToken(rawName) else rawName
+    val normalized = ProductSearchEngine.normalizeName(token)
+    if (normalized.isEmpty()) return null
+    byName(normalized, ::cleanToken)?.let { return it }
+    catalog.firstOrNull { ing -> ing.aliases.any { ProductSearchEngine.normalizeName(it) == normalized } }?.let { return it }
 
     val words = ProductSearchEngine.significantWords(token)
     if (words.isEmpty()) return null
     return catalog.firstOrNull { ing ->
-      ProductSearchEngine.sameWordSet(words, ing.namePl) ||
-        ProductSearchEngine.sameWordSet(words, ing.nameUk) ||
-        ing.aliases.any { ProductSearchEngine.sameWordSet(words, it) }
-    }
+      ProductSearchEngine.sameWordSet(words, cleanToken(ing.namePl)) || ProductSearchEngine.sameWordSet(words, cleanToken(ing.nameUk))
+    } ?: catalog.firstOrNull { ing -> ing.aliases.any { ProductSearchEngine.sameWordSet(words, it) } }
   }
+
+  /** Words of a note in brackets that leave the product what it is: size, state, cutting, "to taste". */
+  private val neutralNoteStems = listOf(
+    "swiez", "duz", "mala", "male", "maly", "sredn", "zimn", "ciepl", "letn", "miekk", "dojrzal", "obran", "umyt", "oplukan", "odsacz",
+    "ugotowan", "gotowan", "pokroj", "krojon", "posiek", "siekan", "drobn", "grub", "start", "tart", "roztop", "stopion", "ubit",
+    "rozdrobn", "wycisn", "przecisn", "przesian", "pokojow", "temperatur", "opcjonaln", "smak", "smazen", "posmarowan",
+    "posypan", "dekorac", "podani", "form", "ciasta", "sosu", "farszu", "rozmiar", "sztuk", "opakowan", "lyz", "szklan",
+    "zabk", "zabek", "peczek", "garsc", "szczypt", "okol", "lub", "wiecej", "mniej", "plastr", "kostk", "kawal", "luzem", "waga",
+    "свіж", "велик", "мала", "мале", "малі", "малий", "малих", "середн", "холодн", "тепл", "як", "стигл", "очищен", "помит", "варен", "відварен",
+    "наріз", "порізан", "посічен", "січен", "дрібн", "тонк", "терт", "натерт", "розтоплен", "збит", "подрібнен", "просіян",
+    "кімнатн", "температур", "необов", "бажан", "смак", "смажен", "змащ", "посип", "подач", "прикрас", "форм", "тіста", "соусу", "начинки",
+    "розмір", "штук", "упаков", "ложк", "склянк", "зубч", "пучок", "жмен", "щіпк", "близько", "більш", "менш",
+    "скибк", "кубик", "шматк"
+  )
 
   /** Every ingredient of every recipe is held against the pantry, so a name is cleaned once. */
   private val cleanNames = ConcurrentHashMap<String, String>()
@@ -265,11 +309,16 @@ object KitchenEngine {
   fun countRecipesUsingIngredient(ingredientId: String, recipes: List<Recipe>): Int =
     countRecipesUsingAny(setOf(ingredientId), recipes)
 
-  /** Dishes that use at least one of [ingredientIds]: a leaflet box often holds several products. */
+  /**
+   * Dishes that use at least one of [ingredientIds]: a leaflet box often holds several products.
+   * The ways to cook one dish count once, as the lists show them.
+   */
   fun countRecipesUsingAny(ingredientIds: Set<String>, recipes: List<Recipe>): Int {
     val ids = ingredientIds.filterTo(HashSet()) { it.isNotBlank() }
     if (ids.isEmpty()) return 0
-    return recipes.count { r -> r.ingredients.any { it.ingredientId in ids } }
+    return recipes.filter { r -> r.ingredients.any { it.ingredientId in ids } }
+      .distinctBy { RecipeVariants.dishIdOf(it.id) }
+      .size
   }
 
   /** The offers [ingredientId]'s price can be worked out from. */
@@ -288,13 +337,15 @@ object KitchenEngine {
 
   /** [countRecipesUsingIngredient] for every ingredient at once: one read of the recipes, not one per offer. */
   fun recipeCountsByIngredient(recipes: List<Recipe>): Map<String, Int> {
-    val counts = HashMap<String, Int>()
+    val dishes = HashMap<String, HashSet<String>>()
     for (r in recipes) {
-      for (id in r.ingredients.mapNotNullTo(HashSet()) { it.ingredientId }) {
-        if (id.isNotBlank()) counts[id] = (counts[id] ?: 0) + 1
+      val dishId = RecipeVariants.dishIdOf(r.id)
+      for (line in r.ingredients) {
+        val id = line.ingredientId
+        if (!id.isNullOrBlank()) dishes.getOrPut(id) { HashSet() }.add(dishId)
       }
     }
-    return counts
+    return dishes.mapValues { it.value.size }
   }
 
   /**
@@ -795,9 +846,10 @@ object KitchenEngine {
     val stock = PantryStock(pantry)
 
     for (ing in recipe.ingredients) {
-      val neededQty = roundQty(ing.quantity * CookingScaler.factorFor(ing, scale))
+      val neededQty = CookingScaler.neededQty(ing, scale)
       val needUnit = ing.unit
-      val drawn = stock.draw(ing, neededQty)
+      // Water comes from the tap: the bottles in the pantry are for drinking.
+      val drawn = if (ing.ingredientId == "water") PantryStock.nothingOf(neededQty, needUnit) else stock.draw(ing, neededQty)
       val rows = drawn.takes
       val toBuy = drawn.missingQty.takeIf { it > 0.0 } ?: neededQty
       val promo = bestPromoForNeed(ing.ingredientId, toBuy, needUnit, offers, catalog)
@@ -815,7 +867,7 @@ object KitchenEngine {
         haveQty = haveQty,
         haveUnit = haveUnit,
         missingQty = missingQty,
-        willRemainQty = takes.firstOrNull()?.let { roundQty(it.available - it.take) } ?: 0.0,
+        willRemainQty = takes.firstOrNull()?.let { roundQty(it.available - it.take, it.item.unit) } ?: 0.0,
         status = status,
         bestPromo = promo,
         takes = takes
@@ -842,7 +894,9 @@ object KitchenEngine {
 
       // Frying fat the recipe asks for, satisfied by whichever one is actually in the pantry.
       val fat = if (ing.blocksReadiness) {
-        substituteFat(ing.ingredientId, toBaseUnit(neededQty, needUnit), recipe, pantry.items)
+        substituteFat(
+          ing.ingredientId, toBaseUnit(neededQty, needUnit), toBaseUnit(drawn.missingQty, needUnit), recipe, pantry.items
+        )
       } else null
       if (fat != null) {
         coverageSum += 1.0
@@ -896,7 +950,7 @@ object KitchenEngine {
     )
   }
 
-  private fun readinessRank(ev: RecipeEvaluation): Int = when (ev.readiness) {
+  internal fun readinessRank(ev: RecipeEvaluation): Int = when (ev.readiness) {
     ReadinessLevel.READY -> 0
     ReadinessLevel.ALMOST -> 1
     ReadinessLevel.MISSING -> 2
@@ -978,7 +1032,7 @@ object KitchenEngine {
     // A product the app has never seen starts its clock now; a restored one keeps its own.
     mutable.add(
       incoming.copy(
-        quantity = roundQty(incoming.quantity),
+        quantity = roundQty(incoming.quantity, incoming.unit),
         stockedAt = if (incoming.stockedAt > 0L) incoming.stockedAt else now
       )
     )
@@ -997,7 +1051,7 @@ object KitchenEngine {
   ): PantryItem {
     val grew = areUnitsCompatible(item.unit, newUnit) &&
       toBaseUnit(newQty, newUnit) > toBaseUnit(item.quantity, item.unit) + 1e-6
-    val changed = item.copy(quantity = roundQty(newQty), unitCode = newUnit.id, updatedAt = now)
+    val changed = item.copy(quantity = roundQty(newQty, newUnit), unitCode = newUnit.id, updatedAt = now)
     return if (grew) changed.restocked(now) else changed
   }
 
@@ -1484,7 +1538,7 @@ object KitchenEngine {
       if (pIdx < 0) continue
       val current = mutablePantry[pIdx]
       touched += current.id
-      val remainQty = roundQty(current.quantity - take)
+      val remainQty = roundQty(current.quantity - take, current.unit)
       if (remainQty <= 0.0) {
         mutablePantry.removeAt(pIdx)
         usedUp += current
@@ -1612,7 +1666,7 @@ object KitchenEngine {
           (before?.let { toBaseUnit(it.quantity, it.unit) } ?: 0.0)
         val left = toBaseUnit(row.quantity, row.unit) - added
         if (left <= 1e-6) null
-        else row.copy(quantity = roundQty(fromBaseUnit(left, row.unit)), updatedAt = now)
+        else row.copy(quantity = fromBaseUnit(left, row.unit), updatedAt = now)
       }
     }
   }

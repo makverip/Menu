@@ -2,7 +2,7 @@
   "id": "rec_pl_zupa_owocowa",
   "schema": 2,
   "titlePl": "Zupa owocowa",
-  "titleUk": "Фруктовий холодний суп",
+  "titleUk": "Фруктовий суп",
   "categoryId": "soup",
   "courseId": "soup",
   "mealTimes": [
@@ -67,6 +67,14 @@
       "quantity": 100,
       "unitCode": "ml",
       "optional": true
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -82,6 +90,9 @@
       "uses": [
         {
           "key": "pasta"
+        },
+        {
+          "key": "salt"
         }
       ],
       "timer": {
@@ -90,8 +101,8 @@
         "labelPl": "Makaron",
         "labelUk": "Макарони"
       },
-      "textPl": "Ugotuj {i:pasta|makaron} w osolonej wodzie według opakowania i odcedź.",
-      "textUk": "Зваріть {i:pasta|макарони} в підсоленій воді за інструкцією на упаковці й злийте воду."
+      "textPl": "Ugotuj {i:pasta|makaron} w wodzie z {i:salt|solą} według opakowania i odcedź.",
+      "textUk": "Зваріть {i:pasta|макарони} у воді з {i:salt|сіллю} за інструкцією на упаковці й злийте воду."
     },
     {
       "id": "s2",

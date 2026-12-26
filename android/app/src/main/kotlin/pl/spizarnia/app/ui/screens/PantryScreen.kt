@@ -22,6 +22,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import pl.spizarnia.app.domain.CheckupItem
 import pl.spizarnia.app.domain.KitchenEngine
+import pl.spizarnia.app.domain.NameSearch
 import pl.spizarnia.app.model.AisleCategory
 import pl.spizarnia.app.model.AppLanguage
 import pl.spizarnia.app.model.CatalogTarget
@@ -43,12 +44,10 @@ fun PantryScreen(
 
   var editingItem by remember { mutableStateOf<PantryItem?>(null) }
 
-  val q = state.pantryQuery.trim().lowercase()
+  val q = NameSearch.wordsOf(state.pantryQuery)
   val visibleItems = remember(state.pantry, q) {
     if (q.isEmpty()) state.pantry
-    else state.pantry.filter {
-      it.namePl.lowercase().contains(q) || it.nameUk.lowercase().contains(q)
-    }
+    else state.pantry.filter { NameSearch.matches(q, listOf(it.namePl, it.nameUk)) }
   }
 
   // Days lying for the products the check-up wants to ask about; their row says so.

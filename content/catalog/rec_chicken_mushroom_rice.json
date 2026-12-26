@@ -15,7 +15,6 @@
   "difficulty": 1,
   "baseServings": 4,
   "imageUrl": "asset:///recipes/rec_chicken_mushroom_rice.webp",
-  "isFavorite": true,
   "ingredients": [
     {
       "ingredientId": "chicken_fillet",

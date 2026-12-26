@@ -79,8 +79,17 @@ class PantryIndex(val items: List<PantryItem>) {
     return listOfNotNull(pl, uk).minOrNull()?.let { items[it] }
   }
 
-  /** Every row of the product: "3 onions" and "1 kg of onions" are two rows of one. */
+  /**
+   * Every row a recipe's product can come from: "3 onions" and "1 kg of onions" are two rows of one, and
+   * after them the closer named products that do as well ([ProductKin]).
+   */
   fun matchAll(ingredientId: String?, namePl: String, nameUk: String): List<PantryItem> {
+    val own = rowsOf(ingredientId, namePl, nameUk)
+    val kin = ProductKin.of(ingredientId).flatMap { allByIngredient[it].orEmpty() }.filter { row -> ProductKin.counts(row) && own.none { it === row } }
+    return if (kin.isEmpty()) own else own + kin
+  }
+
+  private fun rowsOf(ingredientId: String?, namePl: String, nameUk: String): List<PantryItem> {
     if (!ingredientId.isNullOrBlank()) allByIngredient[ingredientId]?.let { return it }
     val first = match(null, namePl, nameUk) ?: return emptyList()
     val names = setOf(KitchenEngine.cleanToken(namePl), KitchenEngine.cleanToken(nameUk)) - ""

@@ -43,15 +43,18 @@ export function rawImages(rawDir = RAW_DIR) {
 
 /**
  * Points a recipe at its generated photo and credits it. Returns the changed recipe and credits list;
- * running it twice changes nothing more. A Wikimedia photo the recipe already has is never replaced.
+ * running it twice changes nothing more. A real photo the recipe already has stays, unless [replaceReal]:
+ * then its credit goes with it.
  */
-export function applyGeneratedPhoto(recipe, credits, { model = MODEL } = {}) {
+export function applyGeneratedPhoto(recipe, credits, { model = MODEL, replaceReal = false } = {}) {
   const asset = `recipes/${recipe.id}.webp`;
   const url = `asset:///${asset}`;
   const current = String(recipe.imageUrl || '').trim();
   const existing = credits.find((c) => c && c.asset === asset);
-  if (current && current !== url) return { recipe, credits, changed: false, reason: `already has ${current}` };
-  if (existing && existing.source !== GENERATED_SOURCE) return { recipe, credits, changed: false, reason: 'credited to a real photo' };
+  if (!replaceReal) {
+    if (current && current !== url) return { recipe, credits, changed: false, reason: `already has ${current}` };
+    if (existing && existing.source !== GENERATED_SOURCE) return { recipe, credits, changed: false, reason: 'credited to a real photo' };
+  }
   const credit = {
     asset,
     title: recipe.titlePl,
@@ -62,7 +65,8 @@ export function applyGeneratedPhoto(recipe, credits, { model = MODEL } = {}) {
     licenseUrl: GENERATED_LICENSE_URL,
     changes: 'generated for Spiżarnia from a text prompt (tools/recipe-photos), cropped to 4:3, resized to 720x540, converted to WebP',
   };
-  const nextCredits = existing ? credits.map((c) => (c === existing ? credit : c)) : [...credits, credit];
+  const nextCredits = (existing ? credits.map((c) => (c === existing ? credit : c)) : [...credits, credit])
+    .filter((c) => c.asset === asset || `asset:///${c.asset}` !== current);
   const changed = current !== url || JSON.stringify(existing) !== JSON.stringify(credit);
   return { recipe: { ...recipe, imageUrl: url }, credits: nextCredits, changed };
 }

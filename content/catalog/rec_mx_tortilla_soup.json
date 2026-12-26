@@ -204,8 +204,8 @@
         "labelPl": "Zupa",
         "labelUk": "Суп"
       },
-      "textPl": "Wlej {i:tomato_passata|passatę pomidorową} oraz {q:800 ml} gorącej wody, dodaj {i:canned_beans|fasolę} i {i:corn|kukurydzę} dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i gotuj.",
-      "textUk": "Влийте {i:tomato_passata|томатну пасату} та {q:800 ml} гарячої води, додайте {i:canned_beans|квасолю} й {i:corn|кукурудзу} приправте {i:salt|сіллю} та {i:black_pepper|перцем} і варіть."
+      "textPl": "Wlej {i:tomato_passata|passatę pomidorową} oraz {q:800 ml} gorącej wody, dodaj {i:canned_beans|fasolę} i {i:corn|kukurydzę}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i gotuj.",
+      "textUk": "Влийте {i:tomato_passata|томатну пасату} та {q:800 ml} гарячої води, додайте {i:canned_beans|квасолю} й {i:corn|кукурудзу}, приправте {i:salt|сіллю} та {i:black_pepper|перцем} і варіть."
     },
     {
       "id": "s5",

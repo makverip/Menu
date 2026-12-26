@@ -1,465 +1,337 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {
-  AUCHAN_LEAFLETS_URL,
-  parseAuchanOffersPage,
-  pdfPageImages,
-  readAuchanOffers,
-  readDetails,
-  readLeafletDays,
-  tesseractTsv,
-} from '../lib/chains/auchan.js';
+import { AUCHAN_LEAFLETS_URL, listAuchanLeaflets, offersOfPage, readAuchanOffers, readDetails, readLaterStarts, readSections } from '../lib/chains/auchan.js';
 
-// Tesseract's TSV typed by hand: a few words of a price box where a leaflet would have them.
+// What tools/promos/auchan-page.mjs gives of a page, made up by hand for a page as wide as the measures.
 
-/** A line of words starting at x,y. */
-const line = (x, y, text, h = 13) => ({ x, y, h, words: String(text).split(' ') });
+const PAGE = { width: 910, height: 1390 };
 
-function tsv(lines) {
-  const rows = ['1\t1\t0\t0\t0\t0\t0\t0\t910\t1390\t-1\t'];
-  lines.forEach((l, i) => {
-    let { x } = l;
-    l.words.forEach((word, k) => {
-      const w = Math.round(word.length * l.h * 0.55);
-      rows.push([5, 1, i + 1, 1, 1, k + 1, x, l.y, w, l.h, 95, word].join('\t'));
-      x += w + 5;
-    });
-  });
-  return rows.join('\n');
+/** Lines of words one under another from x,y. */
+const lines = (x, y, texts, conf = 95) =>
+  texts.map((text, i) => ({
+    left: x, right: x + text.length * 7, top: y + i * 16, bottom: y + i * 16 + 12, text, words: text.split(' ').map((word) => ({ text: word, conf })),
+  }));
+
+/** A word of the page as a whole. */
+const word = (text, x, y, h = 22) => ({ text, conf: 95, x, y, w: text.length * h * 0.6, h });
+
+const FIRST = ['* Cena sprzed pierwszego', 'zastosowania obniżki.'];
+const LOWEST = ['* Najniższa cena', 'z 30 dni przed obniżką.'];
+const digits = (text, more = {}) => ({ ocr: text, shape: text, conf: 95, ...more });
+
+/** One price box with its small print, name and detail lines. */
+function box({ x = 40, y = 340, price, before = '', unit = 'opak.', banner = '', percent = '', colour = 'red', colours = [], small = FIRST, words, inBox, gift = '', beside = [] }) {
+  const read = lines(x, y + 84, [...small, ...words]);
+  return {
+    place: { x, y: y - 40, w: 160, h: 120 },
+    price: { x, y, w: 160, h: 80 },
+    colour,
+    digits: typeof price === 'string' ? digits(price) : price,
+    inBox: inBox ?? `${before ? `${before}* ` : ''}${unit}`,
+    unit,
+    banner,
+    colours,
+    percent: typeof percent === 'string' ? (percent ? digits(percent) : null) : percent,
+    gift,
+    under: [read, read],
+    beside: [beside, beside],
+  };
 }
 
-/**
- * One box with its small print: banner, price before, big price, name and detail lines. `dy` moves it
- * down the page.
- */
-function box({ banner = [], before, zl, gr, footnote = 'first', name, details = [], dy = 0 }) {
-  const lines = banner.map((text, i) =>
-    /^\d/.test(text) ? line(40, 262 + dy + i * 20, text, 34) : line(40, 298 + dy + (i % 2) * 14, text, 11)
-  );
-  if (before) lines.push(line(132, 326 + dy, `${before}*`, 12));
-  if (zl) lines.push(line(48, 342 + dy, zl, 46));
-  if (gr) lines.push(line(zl && zl.length > 1 ? 104 : 82, 342 + dy, gr, 24));
-  if (footnote === 'first') {
-    lines.push(line(40, 392 + dy, '* Cena sprzed pierwszego'), line(40, 406 + dy, 'zastosowania obniżki.'));
-  } else {
-    lines.push(line(40, 392 + dy, '* Najniższa cena'), line(40, 406 + dy, 'z 30 dni przed obniżką.'));
-  }
-  lines.push(line(40, 423 + dy, name, 14));
-  details.forEach((text, i) => lines.push(line(40, 439 + dy + i * 16, text)));
-  return lines;
-}
+const LEAFLET = { id: 'swieta-0312', name: 'Święta', url: 'https://www.auchan.pl/pl/gazetka/swieta-0312', page: 4, from: '2026-12-03', to: '2026-12-09' };
 
-/** A SUPERCENA box: the label, the price in its own white box, the name under it. */
-const superBox = ({ zl, gr, name, details = [] }) => [
-  line(45, 300, 'SUPERCENA', 20),
-  line(48, 332, zl, 40),
-  line(104, 332, gr, 24),
-  line(40, 392, name, 14),
-  ...details.map((text, i) => line(40, 408 + i * 16, text)),
-];
-
-const LEAFLET = {
-  id: '2617',
-  name: 'Gazetka Auchan 2617',
-  url: AUCHAN_LEAFLETS_URL,
-  page: 4,
-  from: '2026-12-03',
-  to: '2026-12-09',
-};
-
-function parse(lines) {
+function parse(boxes, words = []) {
   const dropped = [];
-  const offers = parseAuchanOffersPage(typeof lines === 'string' ? lines : tsv(lines), LEAFLET, (why) => dropped.push(why));
-  return { offers, dropped };
+  const found = offersOfPage({ ...PAGE, words, boxes: [boxes].flat(), signs: [] }, LEAFLET, (why) => dropped.push(why));
+  return { found, offers: found.map((f) => f.offer), dropped };
 }
 
-const avocado = {
-  banner: ['24% TANIEJ'],
-  before: '12,99',
-  zl: '9',
-  gr: '79',
-  name: 'Awokado',
-  details: ['700 g, w siatce', '(13,99 zł/kg)'],
-};
+const avocado = { price: '979', before: '12,99', banner: '24% TANIEJ', percent: '24', colours: ['yellow'], words: ['Awokado', '700 g, w siatce', '(13,99 zł/kg)'] };
 
-test('a price the percentage and the unit price bear out becomes an offer', () => {
-  const { offers, dropped } = parse(box(avocado));
+test('a price box becomes an offer, with the place of its price and of its words', () => {
+  const { found, dropped } = parse(box(avocado));
   assert.deepEqual(dropped, []);
-  assert.equal(offers.length, 1);
-  const [o] = offers;
+  assert.equal(found.length, 1);
+  const { offer: o, box: place, words } = found[0];
   assert.equal(o.name, 'Awokado 700 g');
   assert.deepEqual(o.pack, { qty: 700, unit: 'g' });
-  assert.equal(o.price, 9.79);
-  assert.equal(o.singlePrice, 12.99);
-  assert.equal(o.percent, 24);
-  assert.equal(o.lowest30, 0);
+  assert.deepEqual([o.price, o.singlePrice, o.percent, o.lowest30, o.loyalty, o.source], [9.79, 12.99, 24, 0, '', 'ocr']);
   assert.deepEqual(o.condition, { type: 'none' });
-  assert.equal(o.loyalty, '');
-  assert.equal(o.source, 'ocr');
-  assert.equal(o.picture, null);
-  assert.equal(o.from, '2026-12-03');
-  assert.equal(o.to, '2026-12-09');
-  assert.deepEqual(o.leaflet, { id: '2617', name: 'Gazetka Auchan 2617', url: AUCHAN_LEAFLETS_URL, page: 4 });
+  assert.deepEqual([o.from, o.to], ['2026-12-03', '2026-12-09']);
+  assert.deepEqual(o.leaflet, { id: 'swieta-0312', name: 'Święta', url: LEAFLET.url, page: 4 });
+  assert.deepEqual(place, { x: 40, y: 300, w: 160, h: 120 });
+  assert.ok(words.y > place.y + place.h && words.h > 20, 'the words stand under the box');
+});
+
+test('places are told in the pixels of the page, however large it is', () => {
+  const twice = (v) => (Array.isArray(v) ? v.map(twice) : v && typeof v === 'object' ? Object.fromEntries(Object.entries(v).map(([k, w]) => [k, ['x', 'y', 'w', 'h', 'left', 'right', 'top', 'bottom', 'width', 'height'].includes(k) && typeof w === 'number' ? w * 2 : twice(w)])) : v);
+  const [one] = offersOfPage(twice({ ...PAGE, words: [], boxes: [box(avocado)], signs: [] }), LEAFLET);
+  assert.equal(one.offer.price, 9.79);
+  assert.deepEqual(one.box, { x: 80, y: 600, w: 320, h: 240 });
 });
 
 test('"najniższa cena z 30 dni" fills lowest30', () => {
-  const [o] = parse(box({ ...avocado, footnote: 'lowest' })).offers;
+  const [o] = parse(box({ ...avocado, small: LOWEST })).offers;
   assert.equal(o.lowest30, 12.99);
 });
 
-test('big digits that the percentage and the unit price contradict are dropped', () => {
-  const { offers, dropped } = parse(box({ ...avocado, zl: '8' }));
-  assert.equal(offers.length, 0);
-  assert.deepEqual(dropped, ['the numbers do not bear each other out']);
+test('a price counts only when its digits were read alike twice', () => {
+  for (const price of [digits('979', { shape: '879' }), digits('979', { shape: '97' }), digits('979', { conf: 60 })]) {
+    const { offers, dropped } = parse(box({ ...avocado, price }));
+    assert.deepEqual([offers.length, dropped], [0, ['the price was not read']]);
+  }
 });
 
-test('only the printed total of a set outweighs a big digit read otherwise', () => {
-  const [o] = parse(box({ ...surimi, gr: '09' })).offers;
-  assert.equal(o.price, 2);
+test('numbers that contradict each other drop the offer', () => {
+  const why = ['the numbers do not bear each other out'];
+  assert.deepEqual(parse(box({ ...avocado, price: '879' })).dropped, why, 'the percentage');
+  assert.deepEqual(parse(box({ ...avocado, words: ['Awokado', '700 g, w siatce', '(15,99 zł/kg)'] })).dropped, why, 'the price per kilo');
+  assert.deepEqual(parse(box({ ...avocado, before: '8,99', percent: '' })).dropped, why, 'a price before that is lower');
 });
 
-test('a unit price that does not fit the price is enough to drop it', () => {
-  const { offers } = parse(box({ ...avocado, details: ['700 g, w siatce', '(15,99 zł/kg)'] }));
-  assert.equal(offers.length, 0);
+test('a price before that no percentage confirms is not told', () => {
+  const [o] = parse(box({ ...avocado, percent: digits('24', { shape: '74' }) })).offers;
+  assert.deepEqual([o.price, o.singlePrice, o.percent], [9.79, 0, 0]);
 });
 
-test('a price with nothing to bear it out is dropped', () => {
-  const { offers, dropped } = parse(superBox({ zl: '58', gr: '99', name: 'Sople zewnętrzne', details: ['54 LED'] }));
-  assert.equal(offers.length, 0);
-  assert.equal(dropped.length, 1);
-});
-
-test('SUPERCENA: the big price and the unit price', () => {
-  const [o] = parse(superBox({ zl: '19', gr: '99', name: 'Filety śledziowe', details: ['700 g (2,86 zł/100 g)'] })).offers;
-  assert.equal(o.price, 19.99);
-  assert.equal(o.singlePrice, 0, 'no price before is printed, and the unit price is not one');
-  assert.equal(o.percent, 0);
+test('SUPERCENA: the big price alone', () => {
+  const [o] = parse(box({ price: '1999', banner: 'SUPERCENA', colour: 'white', colours: ['yellow'], small: [], words: ['Filety śledziowe', '700 g (2,86 zł/100 g)'] })).offers;
+  assert.deepEqual([o.price, o.singlePrice, o.percent], [19.99, 0, 0]);
   assert.deepEqual(o.pack, { qty: 700, unit: 'g' });
 });
 
-const surimi = {
-  banner: ['11% TANIEJ', 'PRZY ZAKUPIE 2'],
-  before: '2,27',
-  zl: '2',
-  gr: '00',
-  name: 'Surimi paluszki',
-  details: ['100 g', 'cena za 2 opak. - 4,00 zł (2,00 zł/100 g)', 'cena przy zakupie 1 opak. - 2,27 zł'],
-};
+const OUTSIDE = 'cena za 1 opak. poza promocją opak.';
+const crisps = { price: '947', banner: '60% TANIEJ! | DRUGI PRODUKT', percent: '60', colours: ['yellow', 'red'], small: [], inBox: OUTSIDE, words: ["Chipsy Lay's, wybrane rodzaje,", '180-200 g (5,26-4,74 zł/100 g)', 'cena za 2 opak. - 13,26 zł (3,68-3,32 zł/100 g)'] };
 
-test('a price for two packs', () => {
-  const [o] = parse(box(surimi)).offers;
-  assert.equal(o.price, 2);
-  assert.equal(o.singlePrice, 2.27);
+test('the second one cheaper: the big price is the one without the deal', () => {
+  const [o] = parse(box(crisps)).offers;
+  assert.deepEqual([o.price, o.singlePrice, o.percent], [6.63, 9.47, 0]);
+  assert.deepEqual(o.condition, { type: 'second_percent', percent: 60 });
+  assert.equal(o.name, "Chipsy Lay's 180 g/200 g", 'the price is for either size');
+  assert.equal(o.pack, null);
+});
+
+test('a leaflet that sets it the other way round: the big price is the one in the deal', () => {
+  const two = { price: '200', before: '2,27', banner: '11% TANIEJ PRZY ZAKUPIE 2', percent: '11', colours: ['yellow'], words: ['Surimi paluszki', '100 g', 'cena za 2 opak. - 4,00 zł (2,00 zł/100 g)', 'cena przy zakupie 1 opak. - 2,27 zł'] };
+  const [o] = parse(box(two)).offers;
+  assert.deepEqual([o.price, o.singlePrice], [2, 2.27]);
   assert.deepEqual(o.condition, { type: 'min_qty', qty: 2 });
   assert.equal(o.percent, 0, 'the percentage belongs to a plain cut only');
 });
 
-test('a percentage whose sign was lost is still told by the "TANIEJ" after it', () => {
-  const [o] = parse(box({ ...surimi, banner: ['11 o TANIEJ', 'PRZY ZAKUPIE 2'], details: ['100 g', 'cena przy zakupie 1 opak. - 2,27 zł'] })).offers;
-  assert.equal(o?.price, 2);
+test('a price for two packs, with the lowest one of 30 days in the small print', () => {
+  const pasta = { price: '639', banner: '21% TANIEJ PRZY ZAKUPIE 2', percent: '21', inBox: OUTSIDE, colours: ['yellow'], small: ['Najniższa cena z 30 dni', 'przed obniżką - 6,39 zł.'], words: ['Makarony 100% Durum', 'al Bronzo Molisana', 'wybrane rodzaje, 500 g (12,78 zł/kg)', 'cena za 2 opak. - 9,98 zł (9,98 zł/kg)'] };
+  const [o] = parse(box(pasta)).offers;
+  assert.equal(o.name, 'Makarony 100% Durum al Bronzo Molisana 500 g');
+  assert.deepEqual([o.price, o.singlePrice, o.lowest30], [4.99, 6.39, 6.39]);
   assert.deepEqual(o.condition, { type: 'min_qty', qty: 2 });
 });
 
-test('the second one cheaper', () => {
-  const [o] = parse(
-    box({
-      banner: ['60% TANIEJ!', 'DRUGI PRODUKT'],
-      before: '4,48',
-      zl: '3',
-      gr: '13',
-      name: 'Śmietana Piątnica',
-      details: ['200 g', 'cena za 2 szt. - 6,26 zł (15,65 zł/kg)', 'cena przy zakupie 1 szt. - 4,47 zł'],
-    })
-  ).offers;
-  assert.equal(o.price, 3.13);
-  assert.equal(o.singlePrice, 4.47);
-  assert.deepEqual(o.condition, { type: 'second_percent', percent: 60 });
+test('two and one: free, or for a złoty', () => {
+  const bars = { price: '348', banner: '2+1', gift: 'GRATIS(1)', colours: ['red'], colour: 'yellow', small: [], inBox: OUTSIDE, words: ['Baton czekoladowy', '45 g', 'cena za 1 opak. przy zakupie', '3 opak. - 2,32 zł'] };
+  const [free] = parse(box(bars)).offers;
+  assert.deepEqual([free.price, free.singlePrice, free.condition], [2.32, 3.48, { type: 'x_plus_y', qty: 3, free: 1 }]);
+  const [zloty] = parse(box({ ...bars, price: '999', gift: 'ZA1ZŁO', words: ['Tortilla chips', '400 g', 'cena za 1 opak. przy zakupie', '3 opak. - 6,99 zł'] })).offers;
+  assert.deepEqual([zloty.price, zloty.condition], [6.99, { type: 'min_qty', qty: 3 }], 'no pack of it is free');
 });
 
-test('two and one free', () => {
-  const [o] = parse(
-    box({
-      banner: ['2+1', 'GRATIS'],
-      zl: '2',
-      gr: '32',
-      name: 'Baton czekoladowy',
-      details: ['45 g', 'cena za 3 szt. - 6,96 zł', 'cena przy zakupie 1 szt. - 3,48 zł'],
-    })
-  ).offers;
-  assert.equal(o.price, 2.32);
-  assert.equal(o.singlePrice, 3.48);
-  assert.deepEqual(o.condition, { type: 'x_plus_y', qty: 3, free: 1 });
+test('the second one for a price of its own', () => {
+  const [o] = parse(box({ price: '996', banner: 'DRUGI ZA 5 ZŁ', colours: ['red', 'yellow'], colour: 'white', small: [], inBox: 'szt.', unit: 'szt.', words: ['Passata Mutti', 'wybrane rodzaje, 700 g (14,23 zł/kg)', 'cena za 1 szt. przy zakupie', '2 szt. - 7,48 zł'] })).offers;
+  assert.deepEqual([o.price, o.singlePrice, o.condition], [7.48, 9.96, { type: 'second_price', price: 5 }]);
 });
 
-test('a condition that was not read whole drops the offer', () => {
-  // "przy zakupie 1 …" says there is a deal, and nothing says which.
-  const { offers, dropped } = parse(
-    box({ ...surimi, banner: ['11% TANIEJ'], details: ['100 g (2,00 zł/100 g)', 'cena przy zakupie 1 opak. - 2,27 zł'] })
-  );
-  assert.equal(offers.length, 0);
-  assert.deepEqual(dropped, ['a condition that could not be read whole']);
+test('a deal that cannot be read whole, or whose price does not follow from it, is dropped', () => {
+  assert.deepEqual(parse(box({ ...crisps, words: crisps.words.slice(0, 2) })).dropped, ['the price in the deal was not read']);
+  assert.deepEqual(parse(box({ ...crisps, percent: '50' })).dropped, ['the deal and the price in it do not fit']);
+  assert.deepEqual(parse(box({ ...crisps, banner: '60% TANIEJ!' })).dropped, ['a condition that could not be read whole']);
+  assert.deepEqual(parse(box({ ...crisps, banner: 'TRZECI ZA GROSZ', percent: '' })).dropped, ['a condition that could not be read whole']);
 });
 
-test('Skarbonka: loyalty card, the till price, the price without the card', () => {
-  const [o] = parse(
-    box({
-      banner: ['20% TANIEJ', 'Z KARTĄ SKARBONKA'],
-      before: '9,99',
-      zl: '7',
-      gr: '99',
-      name: 'Bio kapusta kiszona',
-      details: ['450 g, 2 rodzaje', 'cena za 1 kg z kartą - 17,76 zł', 'cena bez karty - 9,99 zł'],
-    })
-  ).offers;
-  assert.equal(o.loyalty, 'card');
-  assert.equal(o.price, 7.99);
-  assert.equal(o.singlePrice, 9.99);
+test('Skarbonka: the till price, the price without the card, the star above it', () => {
+  const card = { price: '5998', before: '99,98', banner: 'Z KARTĄ SKARBONKA 40% TANIEJ', percent: '40', colour: 'blue', colours: ['pink'], small: LOWEST, words: ['Kapsułki do prania', '50 szt.', 'cena bez karty - 89,99 zł'] };
+  const [o] = parse(box(card)).offers;
+  assert.deepEqual([o.loyalty, o.price, o.singlePrice, o.lowest30], ['card', 59.98, 89.99, 99.98]);
 });
 
-test('a card deal whose starred price is above the price without the card', () => {
-  const [o] = parse(
-    box({
-      banner: ['40% TANIEJ', 'Z KARTĄ SKARBONKA'],
-      before: '99,98',
-      zl: '59',
-      gr: '98',
-      footnote: 'lowest',
-      name: 'Kapsułki do prania',
-      details: ['50 szt.', 'cena bez karty - 89,99 zł'],
-    })
-  ).offers;
-  assert.equal(o.price, 59.98);
-  assert.equal(o.singlePrice, 89.99);
-  assert.equal(o.lowest30, 99.98);
+test('loose goods are sold by the kilo, others of unknown size by the piece', () => {
+  const pears = { price: '489', before: '6,98', banner: '29% TANIEJ', percent: '29', colours: ['yellow'], words: ['Gruszki', 'luzem,', 'kraj pochodzenia: Polska'] };
+  assert.deepEqual(parse(box({ ...pears, unit: '' })).dropped, ['loose goods, and the unit of the price was not read']);
+  const [o] = parse(box({ ...pears, unit: 'kg' })).offers;
+  assert.deepEqual([o.name, o.pack], ['Gruszki 1 kg', { qty: 1000, unit: 'g' }]);
+  const [piece] = parse(box({ ...pears, unit: 'szt.', words: ['Awokado hass', 'kraj pochodzenia', 'w zależności od danej partii'] })).offers;
+  assert.deepEqual([piece.name, piece.pack], ['Awokado hass', null]);
 });
 
-test('loose goods need the unit of the price read', () => {
-  const apples = { banner: ['48% TANIEJ'], before: '5,75', zl: '2', gr: '95', name: 'Jabłka red prince', details: ['kraj pochodzenia: Polska'] };
-  assert.equal(parse(box(apples)).offers.length, 0);
-  const [o] = parse([...box(apples), line(100, 372, 'kg', 14)]).offers;
-  assert.deepEqual(o.pack, { qty: 1000, unit: 'g' });
-  assert.equal(o.price, 2.95);
+test('a name beside the box, past the words of a package', () => {
+  const beside = [...lines(230, 330, ['NAŁĘCZOWIANKA']), ...lines(236, 372, ['Woda Nałęczowianka', 'gazowana, lekko gazowana', 'lub niegazowana, 6 x 1,5 l (1,67 zł/l)', 'cena za 2 opak. - 20,28 zł (1,13 zł/l)'])];
+  const [o] = parse(box({ price: '1499', banner: '32% TANIEJ PRZY ZAKUPIE 2', percent: '32', inBox: OUTSIDE, words: [], small: ['Najniższa cena z 30 dni', 'przed obniżką - 14,99 zł.'], beside })).offers;
+  assert.equal(o.name, 'Woda Nałęczowianka gazowana, lekko gazowana lub niegazowana 9 l');
+  assert.deepEqual([o.price, o.singlePrice], [10.14, 14.99]);
 });
 
-test('alcohol is left out', () => {
-  const { offers, dropped } = parse(box({ ...avocado, name: 'Piwo jasne' }));
-  assert.equal(offers.length, 0);
-  assert.deepEqual(dropped, ['alcohol']);
+test('what stands far below a box is not its name', () => {
+  const far = box({ ...avocado, words: [] });
+  far.under = far.under.map((read) => [...read, ...lines(40, 500, ['Czystego alkoholu', '700 g'])]);
+  assert.deepEqual(parse(far).dropped, ['no name read under the price']);
 });
 
-test('a name that breaks off is not published', () => {
-  const { offers, dropped } = parse(box({ ...avocado, name: 'Praliny, lub' }));
-  assert.equal(offers.length, 0);
-  assert.deepEqual(dropped, ['the name is not whole']);
+test('of two readings the one with the spaces and the marks is taken, and different sizes drop the box', () => {
+  const twice = (a, b) => {
+    const one = box({ ...avocado, words: a });
+    return parse({ ...one, under: [one.under[0], box({ ...avocado, words: b }).under[0]] });
+  };
+  assert.equal(twice(['Awokadohass', '700 g'], ['Awokado hass', '700 g']).offers[0].name, 'Awokado hass 700 g');
+  assert.equal(twice(['Losos wedzony', '700 g'], ['Łosoś wędzony', '700 g']).offers[0].name, 'Łosoś wędzony 700 g');
+  assert.equal(twice(['Zeberka', '700 g'], ['Zeberka', '700 g']).offers[0].name, 'Żeberka 700 g');
+  assert.deepEqual(twice(['Awokado', '700 g'], ['Awokado', '100 g']).dropped, ['two readings of a number differ']);
 });
 
-test('two readings of a page complete each other, and their disagreement drops the box', () => {
-  const noPercent = tsv(box({ ...avocado, banner: [], details: ['700 g, w siatce'] }));
-  const percentOnly = tsv(box({ ...avocado, zl: '', gr: '', details: ['700 g, w siatce'] }));
-  assert.equal(parse(noPercent).offers.length, 0);
-  assert.equal(parse(percentOnly).offers.length, 0);
-  const both = parse(`${noPercent}\n${percentOnly}`);
-  assert.equal(both.offers.length, 1);
-  assert.equal(both.offers[0].price, 9.79);
-
-  const otherBefore = tsv(box({ ...avocado, before: '13,99' }));
-  assert.equal(parse(`${tsv(box(avocado))}\n${otherBefore}`).offers.length, 0);
+test('alcohol is left out: by its name, and all that stands under the warning', () => {
+  assert.deepEqual(parse(box({ ...avocado, words: ['Piwo jasne', '500 ml'] })).dropped, ['alcohol']);
+  const warning = [word('ALKOHOLU', 300, 600)];
+  const { offers, dropped } = parse([box({ ...avocado, y: 300 }), box({ ...avocado, y: 800 })], warning);
+  assert.deepEqual([offers.length, dropped], [1, ['alcohol']]);
 });
 
-/* ---------- weekday headings ---------- */
+test('a name that breaks off, and two prices under one name, are not published', () => {
+  assert.deepEqual(parse(box({ ...avocado, words: ['Praliny, lub', '700 g'] })).dropped, ['the name is not whole']);
+  assert.deepEqual(parse(box({ ...avocado, words: ['Lampki', 'dł.: 5 m - 44,99 zł'] })).dropped, ['several prices under one name']);
+});
 
-const heading = (first, second, date) => [
-  line(50, 100, first, 22),
-  ...(second ? [line(50, 136, second, 22)] : []),
-  ...(date ? [line(290, 96, date, 40)] : []),
-];
+/* ---------- days ---------- */
 
 test('a weekday heading narrows the days', () => {
   for (const date of ['7-9.12', '7-912']) {
-    const [o] = parse([...heading('PONIEDZIAŁEK-', '-ŚRODA', date), ...box(avocado)]).offers;
-    assert.equal(o.from, '2026-12-07', date);
-    assert.equal(o.to, '2026-12-09', date);
+    const [o] = parse(box(avocado), [word('PONIEDZIAŁEK-', 50, 100), word('-ŚRODA', 50, 136), word(date, 290, 96, 40)]).offers;
+    assert.deepEqual([o.from, o.to], ['2026-12-07', '2026-12-09'], date);
   }
-  const [o] = parse([...heading('NIEDZIELA', 'HANDLOWA', '6.12'), ...box(avocado)]).offers;
-  assert.deepEqual([o.from, o.to], ['2026-12-06', '2026-12-06']);
 });
 
 test('nothing is taken from under a heading whose days cannot be read or do not fit its weekdays', () => {
-  for (const top of [
-    heading('PONIEDZIAŁEK-', '-ŚRODA', ''),
-    // 7 December 2026 is a Monday.
-    heading('PIĄTEK-', '-NIEDZIELA', '7-9.12'),
-    // Outside the leaflet's own days.
-    heading('PONIEDZIAŁEK-', '-ŚRODA', '14-16.12'),
-  ]) {
-    const { offers, dropped } = parse([...top, ...box(avocado)]);
-    assert.equal(offers.length, 0);
-    assert.deepEqual(dropped, ['under a day heading whose days were not read']);
+  const heading = (first, second, date) => [word(first, 50, 100), word(second, 50, 136), ...(date ? [word(date, 290, 96, 40)] : [])];
+  // 7 December 2026 is a Monday; the 14th is past the leaflet.
+  for (const words of [heading('PONIEDZIAŁEK-', '-ŚRODA', ''), heading('PIĄTEK-', '-NIEDZIELA', '7-9.12'), heading('PONIEDZIAŁEK-', '-ŚRODA', '14-16.12')]) {
+    assert.equal(readSections(words, LEAFLET)[0].days, null);
+    assert.deepEqual(parse(box(avocado), words).dropped, ['under a heading whose days were not read']);
   }
 });
 
-/* ---------- details and dates ---------- */
+test('"dostępny od" moves the first day of what stands under it, and of nothing beside it', () => {
+  const heading = (...texts) => texts.map((text, i) => word(text, 60 + i * 130, 210));
+  const boxes = [box({ ...avocado, x: 40 }), box({ ...avocado, x: 640, words: ['Mango', '700 g'] })];
+  const { offers } = parse(boxes, heading('DOSTĘPNY', 'OD', '5', 'GRUDNIA'));
+  assert.deepEqual(offers.map((o) => [o.name, o.from]), [['Awokado 700 g', '2026-12-05'], ['Mango 700 g', '2026-12-03']]);
+  const unread = heading('DOSTĘPNY', 'OD', 'S', 'GRUDNIA');
+  assert.equal(readLaterStarts(unread, LEAFLET)[0].from, '');
+  assert.deepEqual(parse(boxes, unread).offers.map((o) => o.name), ['Mango 700 g'], 'a day that was not read hides the offer');
+});
 
-test('detail lines: the set, the price of one, the unit prices, the grams OCR reads as 9', () => {
+/* ---------- details ---------- */
+
+test('detail lines: the set, the price of one, the unit prices, the grams and litres OCR reads as digits', () => {
   const info = readDetails('4009 (4,25 zł/100 9) cena za 2 opak. - 7,48 zł (6,23 zł/kg) cena przy zakupie 1 opak. - 4,98 zł (8,30 zł/kg)');
-  assert.deepEqual(info.set, { n: 2, total: 7.48 });
-  assert.equal(info.one, 4.98);
+  assert.deepEqual(info.deal, { n: 2, each: 3.74 });
+  assert.equal(info.single, 4.98);
   assert.deepEqual(info.units.map((u) => u.value), [4.25, 6.23], 'the unit price of one pack is not the deal’s');
   assert.equal(readDetails('4509, 2 rodzaje').packs[0].qty, 450);
-});
-
-test('the leaflet’s days as the cover and the back cover print them', () => {
-  const week = { from: '2026-12-03', to: '2026-12-09' };
-  assert.deepEqual(readLeafletDays(['Data obowiązywania: 3-9.12.2026 r.']), week);
-  assert.deepEqual(
-    readLeafletDays(['Oferta ważna od 3.12.2026 r. do wyczerpania zapasów, ale nie dłużej niż do9.12.2026 r.']),
-    week
-  );
-  const folder = { year: 2026, month: 11 };
-  assert.deepEqual(readLeafletDays(['od 27.11 do 9.12'], folder), { from: '2026-11-27', to: '2026-12-09' });
-  assert.deepEqual(readLeafletDays(['Oferta od 3 do 9 grudnia'], folder), null, '"od 3" names no month');
-  assert.deepEqual(readLeafletDays(['3-9 grudnia'], folder), week);
-  assert.deepEqual(readLeafletDays(['od 28.12 do 6.01'], { year: 2026, month: 12 }), { from: '2026-12-28', to: '2027-01-06' });
-});
-
-test('no guessed days', () => {
-  assert.equal(readLeafletDays(['do 9 grudnia'], { year: 2026, month: 12 }), null, 'the first day is not printed');
-  assert.equal(readLeafletDays(['od 3.12 do 9.12']), null, 'no year printed and none known');
-  assert.equal(
-    readLeafletDays(['Oferta ważna 3-9.12.2026', 'Data obowiązywania: 10-16.12.2026']),
-    null,
-    'the two covers disagree'
-  );
-  assert.equal(readLeafletDays(['GODZ. 12:00, 05.11 i 9.12']), null);
+  assert.deepEqual(readDetails('wybrane rodzaje, 11 cena za 2 szt. - 7,16 zł').packs, [{ qty: 1000, unit: 'ml' }]);
 });
 
 /* ---------- the site ---------- */
 
-/** A PDF of objects only: the pages' pictures stored in the reverse of their order. */
-function fakePdf(pictures) {
-  const count = pictures.length;
-  const objects = [
-    '1 0 obj <</Type/Catalog/Pages 2 0 R>> endobj',
-    `2 0 obj <</Type/Pages/Count ${count}/Kids[${pictures.map((_, i) => `${10 + i} 0 R`).join(' ')}]>> endobj`,
-    ...pictures.map((_, i) => `${10 + i} 0 obj <</Type/Page/Parent 2 0 R/Resources<</XObject<</Im0 ${30 + i} 0 R>>>>>> endobj`),
-    ...pictures
-      .map((p, i) => `${30 + i} 0 obj <</Subtype/Image/Filter/DCTDecode/Length ${Buffer.byteLength(p)}>>stream\n${p}\nendstream endobj`)
-      .reverse(),
-  ];
-  return Buffer.from(`%PDF-1.6\n${objects.join('\n')}\n`);
-}
+const STORE = 'https://aristorsmi001.blob.core.windows.net/cms-content/pl/2026/12';
+const card = ({ id = 'swieta-0312', cover = `${STORE}/GAZ-INTERNET-SWIETA_INT-1796000000-0001-354x540.jpg`, title = 'Święta &amp; Nowy Rok', from = '03.12.2026', to = '09.12.2026' } = {}) =>
+  `<a class="card" href="/pl/gazetka/${id}" title="x"><picture><source data-srcset="${cover}"><img alt=""></picture><span class="coming-soon-flag"> Wkrótce </span><p class="s1-subtitle light">${title}</p><span> ${from} </span><span class="mx-1">-</span><span> ${to} </span></a>`;
 
-test('pages come in the order of the page tree', () => {
-  const images = pdfPageImages(fakePdf(['cover', 'inside', 'back']));
-  assert.deepEqual(images.map((i) => [i.page, i.jpeg.toString()]), [[1, 'cover'], [2, 'inside'], [3, 'back']]);
+test('the list of leaflets: names, days, and where the pages are', () => {
+  const [one] = listAuchanLeaflets(`<main>${card()}</main>`);
+  assert.deepEqual([one.id, one.name, one.url, one.from, one.to], ['swieta-0312', 'Święta & Nowy Rok', 'https://www.auchan.pl/pl/gazetka/swieta-0312', '2026-12-03', '2026-12-09']);
+  assert.equal(one.pageUrl(12), `${STORE}/GAZ-INTERNET-SWIETA_INT-1796000000-0012.jpg`);
 });
 
-const PDF_URL = 'https://aristorsmi001.blob.core.windows.net/cms-content/pl/2026/12/2617_INTERNET.pdf';
-const COVER = tsv([line(33, 35, 'Data obowiązywania: 3-9.12.2026 r.', 23)]);
-const PAGES = { cover: COVER, inside: tsv(box(avocado)), back: tsv([line(245, 1177, 'Regulamin')]) };
+test('a card that cannot be read is told of, and a page without any is a failure', () => {
+  const logs = [];
+  const html = card() + card({ id: 'bez-okladki', cover: 'https://www.auchan.pl/x.svg' }) + card({ id: 'bez-dat', to: 'wkrótce' });
+  assert.deepEqual(listAuchanLeaflets(html, (m) => logs.push(m)).map((l) => l.id), ['swieta-0312']);
+  assert.deepEqual(logs, ['Auchan bez-okladki: its cover could not be read off the list', 'Auchan bez-dat: its days could not be read off the list']);
+  assert.throws(() => listAuchanLeaflets('<main>Sprawdzamy, czy jesteś człowiekiem</main>'), /shows none/);
+  assert.throws(() => listAuchanLeaflets(card({ to: '' })), /could be read/);
+});
 
-/** The storage with one leaflet (or none), and what was asked of it. */
-function site({ live = true, pages = PAGES, uploaded = 'Fri, 27 Nov 2026 10:00:00 GMT' } = {}) {
+test('a list longer than its first page is told of', () => {
+  const logs = [];
+  listAuchanLeaflets(`${card()}<p>1-10 z 14</p>`, (m) => logs.push(m));
+  assert.match(logs[0], /10 of its 14/);
+});
+
+/** The site with one leaflet of `pages`: page number → what the reader gives of it. */
+function site({ html = card(), pages = { 1: [], 2: [box(avocado)] } } = {}) {
+  const asked = [];
   const read = [];
   const logs = [];
-  const fetchImpl = async (url, options) => {
-    const there = live && url === PDF_URL;
-    if (options?.method === 'HEAD') {
-      return { status: there ? 200 : 404, headers: { get: () => (there ? uploaded : null) } };
-    }
-    assert.ok(there, `asked for ${url}`);
-    return { ok: true, status: 200, arrayBuffer: async () => fakePdf(Object.keys(pages)) };
+  return {
+    asked, read, logs,
+    openPage: async (url) => { asked.push(url); return typeof html === 'function' ? html() : html; },
+    fetchImpl: async (url) => {
+      asked.push(url);
+      const no = Number(/-(\d{4})\.jpg$/.exec(url)[1]);
+      return pages[no] ? { ok: true, status: 200, arrayBuffer: async () => Buffer.from(String(no)) } : { ok: false, status: 404 };
+    },
+    readPage: async (jpeg) => {
+      read.push(Number(jpeg.toString()));
+      const boxes = pages[jpeg.toString()];
+      if (boxes instanceof Error) throw boxes;
+      return { ...PAGE, words: [], boxes, signs: [{ x: 700, y: 900, w: 90, h: 40 }] };
+    },
+    log: (message) => logs.push(message),
   };
-  const ocrTsv = async (jpeg) => {
-    read.push(jpeg.toString());
-    return pages[jpeg.toString()];
-  };
-  return { fetchImpl, ocrTsv, log: (message) => logs.push(message), read, logs };
 }
+const during = new Date('2026-12-05T10:00:00Z');
 
-test('the offers of a current leaflet', async () => {
+test('the offers of a current leaflet, each with its page and its place there', async () => {
   const s = site();
-  const offers = await readAuchanOffers({ now: new Date('2026-12-05T10:00:00Z'), ...s });
+  const offers = await readAuchanOffers({ now: during, ...s });
   assert.equal(offers.length, 1);
-  assert.equal(offers[0].price, 9.79);
-  assert.equal(offers[0].leaflet.page, 2);
-  assert.equal(offers[0].leaflet.url, 'https://www.auchan.pl/pl/gazetki');
-  assert.deepEqual(s.read, ['cover', 'back', 'inside'], 'each page is read once, the covers first');
+  const [{ leaflet, picture }] = offers;
+  assert.deepEqual([leaflet.page, leaflet.url], [2, 'https://www.auchan.pl/pl/gazetka/swieta-0312']);
+  assert.equal(picture.url, `${STORE}/GAZ-INTERNET-SWIETA_INT-1796000000-0002.jpg`);
+  assert.deepEqual(picture.area.others, [{ x: 40, y: 300, w: 160, h: 120 }, { x: 700, y: 900, w: 90, h: 40 }]);
+  assert.equal(s.asked[0], AUCHAN_LEAFLETS_URL);
+  assert.equal(s.asked.length, 4, 'the list, two pages, and the one after the last');
 });
 
-test('an ended leaflet gives nothing after its covers are read; its last day still counts, in Warsaw', async () => {
-  const last = await readAuchanOffers({ now: new Date('2026-12-09T22:30:00Z'), ...site() });
-  assert.equal(last.length, 1);
+test('a page read once is not read again while its leaflet runs', async () => {
+  const cache = {};
+  const first = await readAuchanOffers({ now: during, cache, ...site() });
+  const again = site();
+  assert.deepEqual(await readAuchanOffers({ now: during, cache: JSON.parse(JSON.stringify(cache)), ...again }), first);
+  assert.deepEqual(again.read, []);
+});
+
+test('an ended leaflet gives nothing; its last day still counts, in Warsaw', async () => {
+  assert.equal((await readAuchanOffers({ now: new Date('2026-12-09T22:30:00Z'), ...site() })).length, 1);
   const s = site();
   assert.deepEqual(await readAuchanOffers({ now: new Date('2026-12-09T23:30:00Z'), ...s }), []);
-  assert.deepEqual(s.read, ['cover', 'back']);
-  assert.ok(s.logs.includes('Auchan 2617: ended 2026-12-09'));
-  assert.ok(s.logs.includes('Auchan: no current leaflet'));
+  assert.deepEqual(s.asked, [AUCHAN_LEAFLETS_URL]);
+  assert.deepEqual(s.logs, ['Auchan swieta-0312: ended 2026-12-09', 'Auchan: no current leaflet']);
 });
 
-test('an ended leaflet is not downloaded a second time, one put up anew under its number is', async () => {
-  const now = new Date('2026-12-20T10:00:00Z');
-  const ended = {};
-  await readAuchanOffers({ now, ended, ...site() });
-  const again = site();
-  assert.deepEqual(await readAuchanOffers({ now, ended, ...again }), []);
-  assert.deepEqual(again.read, []);
-  const anew = site({ uploaded: 'Sat, 19 Dec 2026 10:00:00 GMT' });
-  await readAuchanOffers({ now, ended, ...anew });
-  assert.deepEqual(anew.read, ['cover', 'back']);
+test('the list is asked for again when the page came without it', async () => {
+  let n = 0;
+  const s = site({ html: () => ((n += 1) < 3 ? '<main></main>' : card()) });
+  assert.equal((await readAuchanOffers({ now: during, ...s })).length, 1);
+  assert.equal(n, 3);
+  await assert.rejects(readAuchanOffers({ now: during, ...site({ html: '<main></main>' }) }), /shows none/);
 });
 
-test('a leaflet whose days are not read gives nothing', async () => {
-  const s = site({ pages: { ...PAGES, cover: tsv([line(33, 35, 'do 9 grudnia', 23)]) } });
-  assert.deepEqual(await readAuchanOffers({ now: new Date('2026-12-05T10:00:00Z'), ...s }), []);
-  assert.deepEqual(s.read, ['cover', 'back']);
+test('a leaflet that is there and cannot be read is a failure, never "no leaflet"', async () => {
+  await assert.rejects(readAuchanOffers({ now: during, ...site({ pages: {} }) }), /pages are not where its cover is/);
+  await assert.rejects(readAuchanOffers({ now: during, ...site({ pages: { 1: [] } }) }), /no offer could be read/);
+  await assert.rejects(readAuchanOffers({ now: during, ...site({ pages: { 1: [], 2: new Error('a broken picture'), 3: [], 4: [], 5: [] } }) }), /a broken picture/);
 });
 
-test('no leaflet, or only a stale upload, is an empty list and a log line', async () => {
-  const none = site({ live: false });
-  assert.deepEqual(await readAuchanOffers({ now: new Date('2026-12-24T10:00:00Z'), ...none }), []);
-  assert.deepEqual(none.logs, ['Auchan: no current leaflet']);
-
-  const stale = site({ uploaded: 'Mon, 05 Oct 2026 10:00:00 GMT' });
-  assert.deepEqual(await readAuchanOffers({ now: new Date('2026-12-24T10:00:00Z'), ...stale }), []);
-  assert.deepEqual(stale.read, []);
-});
-
-test('a storage that cannot be read throws', async () => {
-  const now = new Date('2026-12-05T10:00:00Z');
-  const quiet = { now, log: () => {}, ocrTsv: async () => '' };
-  let asked = 0;
-  const offline = async () => {
-    asked += 1;
-    throw new Error('fetch failed');
-  };
-  await assert.rejects(readAuchanOffers({ ...quiet, fetchImpl: offline }), /could not be read \(fetch failed\)/);
-  assert.equal(asked, 3, 'it is not asked for every candidate');
-  const erring = async () => ({ status: 503, headers: { get: () => null } });
-  await assert.rejects(readAuchanOffers({ ...quiet, fetchImpl: erring }), /HTTP 503/);
-});
-
-test('a current leaflet with no offer read is a failure, not an empty week', async () => {
-  const s = site({ pages: { ...PAGES, inside: tsv([line(40, 40, 'Świąteczne gotowanie?')]) } });
-  await assert.rejects(readAuchanOffers({ now: new Date('2026-12-05T10:00:00Z'), ...s }), /no offer could be read/);
-});
-
-test('tesseract is run without a shell, twice, on the picture from stdin', async () => {
-  const calls = [];
-  const run = (command, args, options, done) => {
-    const call = { command, args };
-    calls.push(call);
-    return {
-      stdin: {
-        on() {},
-        end(bytes) {
-          call.input = bytes.toString();
-          done(null, `pass ${calls.length}`);
-        },
-      },
-    };
-  };
-  assert.equal(await tesseractTsv(Buffer.from('jpeg'), { run }), 'pass 1\npass 2');
-  assert.deepEqual(calls[0], { command: 'tesseract', args: ['stdin', 'stdout', '-l', 'pol+eng', '--psm', '11', 'tsv'], input: 'jpeg' });
-  assert.deepEqual(calls[1].args, ['stdin', 'stdout', '-l', 'pol+eng', '--psm', '11', '-c', 'thresholding_method=1', 'tsv']);
+test('one offer with two prices in a week is left out', async () => {
+  const s = site({ pages: { 1: [box(avocado), box({ ...avocado, x: 400, words: ['Mango', '700 g'] })], 2: [box({ ...avocado, price: '969', percent: '25', words: ['Awokado', '700 g'] })] } });
+  assert.deepEqual((await readAuchanOffers({ now: during, ...s })).map((o) => o.name), ['Mango 700 g']);
+  assert.ok(s.logs.some((l) => /two prices in one week/.test(l)));
 });

@@ -83,8 +83,9 @@ async function post(url, body, extraHeaders = {}) {
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': KEY, ...extraHeaders },
       body: JSON.stringify(body),
     });
-    if ((res.status === 429 || res.status >= 500) && attempt < 4) {
-      const wait = 5000 * 2 ** attempt;
+    // 429 is the per-minute limit: it passes, so it gets more patience than a server error.
+    if (attempt < (res.status === 429 ? 12 : res.status >= 500 ? 4 : 0)) {
+      const wait = Math.min(5000 * 2 ** attempt, 30000);
       console.warn(`  HTTP ${res.status}, retrying in ${wait / 1000}s`);
       await sleep(wait);
       continue;

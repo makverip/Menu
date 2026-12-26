@@ -1,5 +1,4 @@
-// The one style every generated recipe photo shares. It copies the look of the 112 photos the app already
-// has (Wikimedia Commons): a real, home-cooked dish shot close up in daylight at about 45 degrees, filling
+// The one style every recipe photo shares: a real, home-cooked dish shot close up in daylight at about 45 degrees, filling
 // a 4:3 landscape frame, on ordinary tableware. Not a studio product shot, not an illustration.
 //
 // A recipe's own description (dishes.json) says what is on the plate; keep it to what the recipe makes.
@@ -12,7 +11,8 @@ export const STYLE = (subject) =>
   'and the plate or bowl may be cut off at the edges. Shallow depth of field, the far edge softly blurred. ' +
   'Served in ordinary home tableware on a simple table or tablecloth; at most a fork, spoon or napkin at the edge. ' +
   'True-to-life natural colours, appetising but not over-styled, no glossy advertising look, no dramatic dark background. ' +
-  'Portion and garnish as a family in Poland or Ukraine would serve it. ' +
+  'A portion as a family in Poland or Ukraine would serve it, with nothing on the plate that is not named here: ' +
+  'no extra herbs, spices or garnish. ' +
   'No text, no labels, no logos, no watermark, no people, no hands.';
 
 /** The full prompt for one recipe, or throws when the recipe has no description. */

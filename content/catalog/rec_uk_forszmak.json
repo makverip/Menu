@@ -160,8 +160,8 @@
           "key": "herbs"
         }
       ],
-      "textPl": "Przełóż śledzia, jajka, jabłko i cebulę do malaksera, dodaj miękkie {i:butter|masło}, wyciśnięty sok z {i:lemon|cytryny} oraz {i:black_pepper|pieprz} i zmiksuj pulsacyjnie na pastę z drobną strukturą. Posyp posiekanym {i:herbs|szczypiorkiem} i podawaj z ciemnym pieczywem.",
-      "textUk": "Перекладіть оселедець, яйця, яблуко й цибулю в чашу блендера, додайте м'яке {i:butter|масло}, вичавлений сік {i:lemon|лимона} та {i:black_pepper|перець} і перебийте імпульсами на пасту з ніжною текстурою. Посипте посіченою {i:herbs|зеленою цибулею} й подавайте з темним хлібом."
+      "textPl": "Przełóż śledzia, jajka, jabłko i cebulę do malaksera, dodaj miękkie {i:butter|masło}, wyciśnięty sok z {i:lemon|cytryny} oraz {i:black_pepper|pieprz} i zmiksuj pulsacyjnie na pastę z drobną strukturą. Posyp posiekanym {i:herbs|szczypiorkiem} i podawaj z pieczywem (bezglutenowym, jeśli trzeba).",
+      "textUk": "Перекладіть оселедець, яйця, яблуко й цибулю в чашу блендера, додайте м'яке {i:butter|масло}, вичавлений сік {i:lemon|лимона} та {i:black_pepper|перець} і перебийте імпульсами на пасту з ніжною текстурою. Посипте посіченою {i:herbs|зеленою цибулею} й подавайте з хлібом (за потреби безглютеновим)."
     }
   ]
 }

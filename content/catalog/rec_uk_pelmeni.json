@@ -209,7 +209,7 @@
           "key": "black_pepper"
         }
       ],
-      "textPl": "Wyrabiaj {i:minced_meat|mięso} z zetartą cebulą, {i:salt_filling|solą}, {i:black_pepper|pieprzem} i {q:50 ml} zimnej wody, aż farsz będzie gładki i lepki.",
+      "textPl": "Wyrabiaj {i:minced_meat|mięso} ze startą cebulą, {i:salt_filling|solą}, {i:black_pepper|pieprzem} i {q:50 ml} zimnej wody, aż farsz będzie gładki i lepki.",
       "textUk": "Вимішуйте {i:minced_meat|фарш} з натертою цибулею, {i:salt_filling|сіллю}, {i:black_pepper|перцем} та {q:50 ml} холодної води, доки начинка не стане гладкою й липкою."
     },
     {

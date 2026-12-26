@@ -25,6 +25,7 @@ import androidx.compose.ui.uikit.OnFocusBehavior
 import androidx.compose.ui.window.ComposeUIViewController
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
+import pl.spizarnia.app.ios.FamilyCodeLostDialog
 import pl.spizarnia.app.ios.NotificationPermission
 import pl.spizarnia.app.ios.prepareStorage
 import pl.spizarnia.app.timers.TimerNotifications
@@ -69,6 +70,7 @@ fun MainViewController(): UIViewController = ComposeUIViewController(
     Box(Modifier.fillMaxSize().background(BgPrimary).closesKeyboard(LocalFocusManager.current).imePadding()) {
       SpizarniaApp(vm = vm, showBottomBars = !typing)
     }
+    FamilyCodeLostDialog(vm)
   }
 }
 

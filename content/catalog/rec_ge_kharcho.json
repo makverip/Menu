@@ -13,7 +13,7 @@
   "tags": [
     "make_ahead"
   ],
-  "timeMinutes": 55,
+  "timeMinutes": 110,
   "activeMinutes": 25,
   "difficulty": 2,
   "baseServings": 4,
@@ -74,6 +74,36 @@
       "nameUk": "Олія",
       "quantity": 20,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 10,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "coriander_seed",
+      "namePl": "Kolendra mielona (lub chmeli-suneli)",
+      "nameUk": "Мелений коріандр (або хмелі-сунелі)",
+      "quantity": 5,
+      "unitCode": "g"
+    },
+    {
+      "ingredientId": "paprika_sweet",
+      "namePl": "Papryka słodka mielona",
+      "nameUk": "Мелена солодка паприка",
+      "quantity": 4,
+      "unitCode": "g"
     }
   ],
   "steps": [
@@ -100,9 +130,10 @@
         }
       ],
       "timer": {
-        "minSec": 1800,
+        "minSec": 4500,
         "labelPl": "Wywar",
-        "labelUk": "Бульйон"
+        "labelUk": "Бульйон",
+        "maxSec": 5400
       },
       "textPl": "Włóż {i:beef_meat|wołowinę} do garnka, zalej {q:1800 ml} wody i gotuj pod przykryciem na małym ogniu.",
       "textUk": "Покладіть {i:beef_meat|яловичину} в каструлю, залийте {q:1800 ml} води й варіть під кришкою на малому вогні.",
@@ -140,6 +171,12 @@
         },
         {
           "key": "canned_tomatoes"
+        },
+        {
+          "key": "coriander_seed"
+        },
+        {
+          "key": "paprika_sweet"
         }
       ],
       "timer": {
@@ -147,8 +184,8 @@
         "labelPl": "Sos pomidorowy",
         "labelUk": "Томатна засмажка"
       },
-      "textPl": "Na patelni zeszklij {i:onion|cebulę} na {i:oil|oleju}, dodaj {i:canned_tomatoes|pomidory z puszki} i duś.",
-      "textUk": "На сковороді обсмажте {i:onion|цибулю} на {i:oil|олії}, додайте {i:canned_tomatoes|томати у власному соку} й тушкуйте.",
+      "textPl": "Na patelni zeszklij {i:onion|cebulę} na {i:oil|oleju}, wsyp {i:coriander_seed|kolendrę} i {i:paprika_sweet|słodką paprykę}, przesmaż chwilę, dodaj {i:canned_tomatoes|pomidory z puszki} i duś.",
+      "textUk": "На сковороді обсмажте {i:onion|цибулю} на {i:oil|олії}, всипте {i:coriander_seed|коріандр} і {i:paprika_sweet|солодку паприку}, прогрійте хвильку, додайте {i:canned_tomatoes|томати у власному соку} й тушкуйте.",
       "cuePl": "sos jest gęsty",
       "cueUk": "засмажка густа"
     },
@@ -162,6 +199,12 @@
       "uses": [
         {
           "key": "rice"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
         }
       ],
       "timer": {
@@ -169,8 +212,8 @@
         "labelPl": "Ryż",
         "labelUk": "Рис"
       },
-      "textPl": "Wsyp opłukany {i:rice|ryż} do wywaru z mięsem, dodaj sos pomidorowy z cebulą i gotuj.",
-      "textUk": "Всипте промитий {i:rice|рис} у бульйон до м'яса, додайте томатну засмажку й варіть.",
+      "textPl": "Wsyp opłukany {i:rice|ryż} do wywaru z mięsem, dodaj sos pomidorowy z cebulą, {i:salt|sól} i {i:black_pepper|pieprz} i gotuj.",
+      "textUk": "Всипте промитий {i:rice|рис} у бульйон до м'яса, додайте томатну засмажку, {i:salt|сіль} і {i:black_pepper|перець} й варіть.",
       "cuePl": "ryż jest miękki",
       "cueUk": "рис м'який"
     },
@@ -209,8 +252,8 @@
         "labelPl": "Zupa",
         "labelUk": "Суп"
       },
-      "textPl": "Dodaj {i:walnuts|orzechy włoskie} z {i:garlic|czosnkiem} do garnka razem ze świeżą {i:herbs|zieleniną} i gotuj ostatnie minuty.",
-      "textUk": "Додайте {i:walnuts|волоські горіхи} з {i:garlic|часником} у каструлю разом зі свіжою {i:herbs|зеленню} й варіть до кінця."
+      "textPl": "Dodaj {i:walnuts|orzechy włoskie} z {i:garlic|czosnkiem} do garnka razem ze świeżą {i:herbs|zieleniną} i gotuj ostatnie minuty. Spróbuj i w razie potrzeby dosól.",
+      "textUk": "Додайте {i:walnuts|волоські горіхи} з {i:garlic|часником} у каструлю разом зі свіжою {i:herbs|зеленню} й варіть до кінця. Скуштуйте й за потреби досоліть."
     }
   ]
 }

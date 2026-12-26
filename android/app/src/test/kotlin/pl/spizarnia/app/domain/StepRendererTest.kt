@@ -141,4 +141,11 @@ class StepRendererTest {
     assertEquals("medium", uk.heat)
     assertEquals(listOf("onion", "oil"), uk.ingredients.map { it.key })
   }
+
+  @Test
+  fun `water of an everyday dish grows with the servings`() {
+    val dish = pl.spizarnia.app.data.EverydayHomeRecipes.all.single { it.id == "rec_eh_buckwheat_minced" }
+    val text = StepRenderer.render(dish, 8, AppLanguage.PL).joinToString(" ") { it.plainText }
+    assertTrue(text, "1 l wrzątku" in text)
+  }
 }

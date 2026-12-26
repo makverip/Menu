@@ -6,15 +6,17 @@
  * PROMO_PUSH_URL and PROMO_ADMIN_TOKEN: where the offers go; without them everything stays in --out.
  *
  * A chain that cannot be read changes nothing on the server, so its last good offers stay until they end.
+ * The same goes for one that suddenly gives far fewer offers than usual. Either way the other chains are
+ * sent as always, and the run ends red with the reason in its summary.
  * Every offer gets its photo from the leaflet while its chain's pictures stand at "leaflet". After the
  * offers are sent, the time left goes to cutting the products out of their pictures, so that they are
  * ready the moment a chain is switched to "cutout" (--cutout-minutes 0 leaves that out: it is heavy work).
  */
-import { mkdir, readFile, writeFile } from 'node:fs/promises';
+import { appendFile, mkdir, readFile, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { parseArgs } from 'node:util';
 import { ProductCatalog, describe } from '../../lib/catalog/products.js';
-import { readAuchanOffers, tesseractTsv } from '../../lib/chains/auchan.js';
+import { readAuchanOffers } from '../../lib/chains/auchan.js';
 import { readDinoOffers } from '../../lib/chains/dino.js';
 import { LEAFLET_PAGES, READ_CHAINS, readSwitches } from '../../lib/chains/feed.js';
 import { fetchBytes } from '../../lib/chains/http.js';
@@ -26,6 +28,12 @@ const CACHE_FILE = join(CACHE_DIR, 'chains.json');
 /** A leaflet page nobody has listed for so long will not come back. */
 const FORGET_PAGES_AFTER_DAYS = 21;
 const PHOTOS_PER_PUSH = 20;
+/** Fewer offers than this were never seen in a leaflet read well. Biedronka's reader has a floor of its own. */
+const FEWEST_OFFERS = { lidl: 10, dino: 30, auchan: 10 };
+/** A reading under this share of the last good one is taken for a failure of the reader. */
+const COLLAPSED_BELOW = 0.25;
+/** After so long the last good reading says nothing about today's leaflets. */
+const USUAL_FOR_DAYS = 14;
 
 /** A long list of what was left out is cut: its beginning says enough. */
 const log = (text) => console.log(text.length > 700 ? `${text.slice(0, 700)}…` : text);
@@ -38,24 +46,52 @@ async function readJson(path, otherwise) {
   }
 }
 
-/** Each reader: the caches it keeps between runs → its offers, for Lidl with the pages' pictures. */
+/**
+ * Why a reading must be a failure although nothing was thrown, or ''. `amount` is what the leaflets gave
+ * (offers, or offers a page), `usual` the chain's last good reading `{ amount, day }`, kept between runs.
+ */
+export function collapseOf({ storeId, offers, amount, usual, today }) {
+  // Only Auchan's reader answers with nothing: its list had no current leaflet. Said apart, for it is no misreading.
+  if (amount === 0) return '';
+  if (offers < (FEWEST_OFFERS[storeId] ?? 0)) return `only ${offers} offers were read, at least ${FEWEST_OFFERS[storeId]} are expected`;
+  const isRecent = usual && Date.parse(today) - Date.parse(usual.day) <= USUAL_FOR_DAYS * 86_400_000;
+  const short = (n) => String(Math.round(n * 10) / 10);
+  return isRecent && amount < usual.amount * COLLAPSED_BELOW ? `${short(amount)} read, ${short(usual.amount)} on ${usual.day}` : '';
+}
+
+/** Whether a collapsed or empty reading may take the place of what the phones are shown: never of more. */
+export const isWorthSending = (rows, rowsOnAir, isOn) => isOn && rows >= rowsOnAir;
+
+/** The table shown on the page of the workflow's run. */
+export const summaryOf = (states) =>
+  ['## Chain leaflets', '', '| Chain | Groceries read | State |', '|---|---|---|', ...states.map((s) => `| ${s.storeId} | ${s.groceries ?? '–'} | ${s.isBad ? '❌ ' : ''}${s.text.replace(/\s+/g, ' ').replace(/\|/g, '/')} |`), ''].join('\n');
+
+/** Each reader: the caches it keeps between runs → its offers, for Lidl with the pages' pictures, for Biedronka with how many a page gave. */
 const READERS = {
   async biedronka({ cache, now }) {
     const [{ createOcr }, { readBiedronkaOffers }] = await Promise.all([import('./ocr.mjs'), import('./biedronka.mjs')]);
     const ocr = await createOcr({ cacheDir: join(CACHE_DIR, 'tessdata'), workers: Number(process.env.PROMO_OCR_WORKERS) || 4 });
     try {
-      return (await readBiedronkaOffers({ now, ocr, cache: cache.biedronka ??= {}, log })).offers;
+      return await readBiedronkaOffers({ now, ocr, cache: cache.biedronka ??= {}, log });
     } finally {
       await ocr.close();
     }
   },
-  dino: async ({ cache, now }) => (await readDinoOffers({ now, detailsCache: cache.dino ??= {}, log })).offers,
+  dino: ({ cache, now }) => readDinoOffers({ now, detailsCache: cache.dino ??= {}, log }),
   lidl: async ({ now, pagesOf }) => {
     const { offers, leaflets } = await readLidlOffers({ now, log });
     for (const leaflet of leaflets) pagesOf[leaflet.id] = leaflet.pages;
-    return offers;
+    return { offers };
   },
-  auchan: ({ cache, now }) => readAuchanOffers({ now, ended: cache.auchan ??= {}, ocrTsv: tesseractTsv, log }),
+  async auchan({ cache, now }) {
+    const [{ createAuchanReader }, { openPage }] = await Promise.all([import('./auchan-page.mjs'), import('./site-page.mjs')]);
+    const reader = await createAuchanReader({ cacheDir: join(CACHE_DIR, 'tessdata') });
+    try {
+      return { offers: await readAuchanOffers({ now, openPage, readPage: reader.read, cache: cache.auchan ??= {}, log }) };
+    } finally {
+      await reader.close();
+    }
+  },
 };
 
 class Server {
@@ -72,6 +108,11 @@ class Server {
 
   async switches() {
     return (await this.#send(`${this.url}?switches=1`)).switches;
+  }
+
+  /** How many offers of a chain the phones are shown now. */
+  async rowsOnAir(storeId) {
+    return (await this.#send(`${this.url}?store=${storeId}`)).promos.length;
   }
 
   async leafletPhotos() {
@@ -185,6 +226,8 @@ export async function addLeafletPhotos(offers, { known, isWanted, pagesOf, putPh
   if (wanted.length) await (make ?? makeLeafletPhotos)(wanted, { onPhoto, pagesOf, cacheDir: join(CACHE_DIR, 'tessdata'), log });
   await send();
   log(`leaflet photos: ${made} made of ${wanted.length} wanted, ${offers.filter((o) => o.leafletPhoto).length} of ${offers.length} offers have one`);
+  const bare = wanted.filter((o) => !o.leafletPhoto);
+  if (bare.length) log(`leaflet photos: none for ${bare.map((o) => `${o.storeId} p${o.leaflet?.page ?? '?'} ${o.name}`).join('; ')}`);
 }
 
 const chunks = (list, size) => Array.from({ length: Math.ceil(list.length / size) }, (_, i) => list.slice(i * size, (i + 1) * size));
@@ -206,7 +249,8 @@ async function main() {
   if (url && !token) throw new Error('PROMO_PUSH_URL is set and PROMO_ADMIN_TOKEN is not');
 
   await mkdir(args.out, { recursive: true });
-  await mkdir(CACHE_DIR, { recursive: true });
+  // The OCR keeps its language model there, and without the folder silently fetches it anew every time.
+  await mkdir(join(CACHE_DIR, 'tessdata'), { recursive: true });
   const cache = await readJson(CACHE_FILE, {});
   // Without the server's catalogue every product would look new and get a second card.
   const productsFile = join(args.out, 'products.json');
@@ -214,25 +258,44 @@ async function main() {
   const switches = server ? await server.switches() : readSwitches(null);
   const pagesOf = {};
 
+  const today = now.toISOString().slice(0, 10);
+  const usual = cache.usual ??= {};
   const readings = [];
-  const failed = [];
+  const states = [];
+  const fail = (storeId, text, groceries) => {
+    states.push({ storeId, groceries, text, isBad: true });
+    console.error(`::error title=${storeId}::${text.replace(/\s+/g, ' ')}`);
+  };
   for (const storeId of chains) {
     const started = Date.now();
     try {
-      const all = await READERS[storeId]({ cache, now, pagesOf });
-      const offers = groceriesOf(all).map((offer) => {
+      const { offers: all, perPage } = await READERS[storeId]({ cache, now, pagesOf });
+      const groceries = groceriesOf(all);
+      const rows = toPromos(groceries).length;
+      const amount = perPage ?? all.length;
+      const collapse = collapseOf({ storeId, offers: all.length, amount, usual: usual[storeId], today });
+      const isSent = (amount && !collapse) || !server || isWorthSending(rows, await server.rowsOnAir(storeId), switches[storeId].offers);
+      if (collapse) fail(storeId, `far fewer offers than usual: ${collapse}; ${isSent ? 'sent all the same' : 'not sent, the offers from before stay'}`, groceries.length);
+      else if (amount) {
+        usual[storeId] = { amount, day: today };
+        states.push({ storeId, groceries: groceries.length, text: 'read' });
+      } else {
+        states.push({ storeId, groceries: 0, text: 'no current leaflet was found' });
+        console.log(`::warning title=${storeId}::no current leaflet was found`);
+      }
+      if (!isSent) continue;
+      const offers = groceries.map((offer) => {
         const { product } = catalog.link(offer, now);
         return { ...offer, productId: product.id };
       });
       readings.push({ storeId, offers, leafletUrl: offers[0]?.leaflet.url || LEAFLET_PAGES[storeId] });
-      log(`${storeId}: ${all.length} offers, ${offers.length} groceries, ${toPromos(offers).length} rows, ${Math.round((Date.now() - started) / 1000)} s`);
+      log(`${storeId}: ${all.length} offers, ${offers.length} groceries, ${rows} rows, ${Math.round((Date.now() - started) / 1000)} s`);
     } catch (err) {
-      failed.push(storeId);
-      console.error(`${storeId} not read: ${err.message}`);
+      fail(storeId, `not read: ${err.message}`);
     }
   }
   const oldest = new Date(now.getTime() - FORGET_PAGES_AFTER_DAYS * 86_400_000).toISOString().slice(0, 10);
-  for (const [key, page] of Object.entries(cache.biedronka ?? {})) if (page.seen < oldest) delete cache.biedronka[key];
+  for (const pages of [cache.biedronka ?? {}, cache.auchan ?? {}]) for (const [key, page] of Object.entries(pages)) if (!(page?.seen >= oldest)) delete pages[key];
   await writeFile(CACHE_FILE, JSON.stringify(cache));
 
   await mkdir(join(args.out, 'photos'), { recursive: true });
@@ -257,6 +320,9 @@ async function main() {
   // A picture is always sent before the offer or the product that names it.
   await addLeafletPhotos(offers, { known: server ? await server.leafletPhotos() : new Set(), isWanted: (o) => isShown(o, 'leaflet'), pagesOf, putPhotos });
   await putOffers();
+  // A red run is how the owner learns that a chain has changed its site. Said only now, with everything sent.
+  if (states.some((s) => s.isBad)) process.exitCode = 1;
+  if (process.env.GITHUB_STEP_SUMMARY) await appendFile(process.env.GITHUB_STEP_SUMMARY, summaryOf(states));
 
   const minutes = Number(args['cutout-minutes']);
   const wanted = minutes > 0 ? picturesWanted(offers, catalog, chains.filter((id) => switches[id].offers && switches[id].photos !== 'off')) : [];
@@ -265,8 +331,6 @@ async function main() {
     await putPhotos(cutouts);
     await putOffers();
   }
-  // A red run is how the owner learns that a chain has changed its site.
-  if (failed.length) process.exitCode = 1;
 }
 
 if (process.argv[1]?.endsWith('collect.mjs')) await main();

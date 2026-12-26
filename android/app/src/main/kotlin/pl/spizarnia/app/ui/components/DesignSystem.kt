@@ -10,9 +10,11 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -120,20 +122,27 @@ private fun ButtonFrame(
       }
     }
     if (!iconAtEnd) glyph()
-    Text(
+    val fontSize = when {
+      height >= Dims.ButtonLarge -> 18.sp
+      height >= Dims.Button -> 16.sp
+      else -> 14.sp
+    }
+    // One word cannot go on two lines: with a very large font it is made to fit instead of being cut in two.
+    val isOneWord = ' ' !in text
+    BasicText(
       text = text,
-      fontFamily = InterFamily,
-      fontWeight = weight,
-      fontSize = when {
-        height >= Dims.ButtonLarge -> 18.sp
-        height >= Dims.Button -> 16.sp
-        else -> 14.sp
-      },
-      lineHeight = if (height >= Dims.ButtonLarge) 22.sp else 20.sp,
-      color = fg,
-      textAlign = TextAlign.Center,
-      maxLines = 2,
+      style = TextStyle(
+        fontFamily = InterFamily,
+        fontWeight = weight,
+        fontSize = fontSize,
+        lineHeight = if (height >= Dims.ButtonLarge) 22.sp else 20.sp,
+        color = fg,
+        textAlign = TextAlign.Center
+      ),
+      maxLines = if (isOneWord) 1 else 2,
+      softWrap = !isOneWord,
       overflow = TextOverflow.Ellipsis,
+      autoSize = if (isOneWord) TextAutoSize.StepBased(minFontSize = 10.sp, maxFontSize = fontSize, stepSize = 0.5.sp) else null,
       modifier = Modifier.weight(1f, fill = false)
     )
     if (iconAtEnd) glyph()
@@ -584,10 +593,10 @@ fun SpizarniaInputField(
   }
 }
 
+/** Only the picture of the tick: the row around it is what is tapped, and says what it is about. */
 @Composable
 fun SpizarniaCheckbox(
   checked: Boolean,
-  onToggle: () -> Unit,
   size: Dp = 24.dp,
   modifier: Modifier = Modifier
 ) {
@@ -600,8 +609,7 @@ fun SpizarniaCheckbox(
         width = if (checked) 0.dp else 1.75.dp,
         color = if (checked) AccentGreen else TextTertiary,
         shape = AppShapes.Badge
-      )
-      .toggleable(value = checked, role = Role.Checkbox) { onToggle() },
+      ),
     contentAlignment = Alignment.Center
   ) {
     if (checked) {
@@ -653,16 +661,15 @@ fun SectionEyebrow(
   )
 }
 
-/** On / off for a setting. A checkbox is only for picking things from a list. */
+/** On / off for a setting; the row around it is what is tapped. A checkbox is only for picking things from a list. */
 @Composable
-fun AppSwitch(checked: Boolean, onToggle: () -> Unit, modifier: Modifier = Modifier) {
+fun AppSwitch(checked: Boolean, modifier: Modifier = Modifier) {
   Box(
     modifier = modifier
       .size(width = 48.dp, height = 28.dp)
       .clip(CircleShape)
       .background(if (checked) TextPrimary else LocalControlColor.current)
       .then(if (checked) Modifier else Modifier.border(1.5.dp, TextTertiary, CircleShape))
-      .toggleable(value = checked, role = Role.Switch) { onToggle() }
       .padding(4.dp),
     contentAlignment = if (checked) Alignment.CenterEnd else Alignment.CenterStart
   ) {

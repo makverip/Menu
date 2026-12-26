@@ -111,8 +111,8 @@
           "part": 0
         }
       ],
-      "textPl": "Odcedź {i:potatoes|ziemniaki} i dokładnie osusz je ręcznikiem papierowym.",
-      "textUk": "Відкиньте {i:potatoes|картоплю} на друшляк і ретельно обсушіть паперовим рушником."
+      "textPl": "Odcedź {i:potatoes|ziemniaki} i dokładnie osusz je ręcznikiem papierowym. Jeśli pieczesz w piekarniku, rozgrzej go teraz do 210 °C (termoobieg).",
+      "textUk": "Відкиньте {i:potatoes|картоплю} на друшляк і ретельно обсушіть паперовим рушником. Якщо запікатимете в духовці, увімкніть її зараз: 210 °C з конвекцією."
     },
     {
       "id": "s4",
@@ -153,7 +153,7 @@
       "oven": {
         "celsius": 210,
         "mode": "fan",
-        "preheat": true
+        "preheat": false
       },
       "timer": {
         "minSec": 900,
@@ -162,8 +162,8 @@
         "labelUk": "Запікання"
       },
       "uses": [],
-      "textPl": "Wstaw blachę do piekarnika. W air fryerze piecz frytki w koszu w temperaturze 190 °C.",
-      "textUk": "Поставте деко в духовку. В аерогрилі смажте картоплю в кошику за температури 190 °C."
+      "textPl": "W piekarniku: wstaw blachę do środka. Albo w air fryerze: piecz frytki w koszu partiami w temperaturze 190 °C, co jakiś czas nim potrząsając.",
+      "textUk": "У духовці: поставте деко всередину. Або в аерогрилі: смажте картоплю в кошику порціями за температури 190 °C, час від часу струшуючи його."
     },
     {
       "id": "s6",
@@ -190,8 +190,8 @@
       "cuePl": "frytki są złote i chrupiące",
       "cueUk": "картопля золотиста й хрумка",
       "uses": [],
-      "textPl": "Obróć frytki na drugą stronę i piecz dalej.",
-      "textUk": "Переверніть картоплю на другий бік і запікайте далі."
+      "textPl": "W piekarniku obróć frytki na drugą stronę i piecz dalej.",
+      "textUk": "У духовці переверніть картоплю на другий бік і запікайте далі."
     },
     {
       "id": "s7",

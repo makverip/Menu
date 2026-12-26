@@ -15,7 +15,6 @@
   "difficulty": 1,
   "baseServings": 3,
   "imageUrl": "asset:///recipes/rec_buckwheat_chicken.webp",
-  "isFavorite": true,
   "ingredients": [
     {
       "ingredientId": "buckwheat",
@@ -56,7 +55,7 @@
       "ingredientId": "salt",
       "namePl": "Sól",
       "nameUk": "Сіль",
-      "quantity": 5,
+      "quantity": 8,
       "unitCode": "g",
       "scaling": "to_taste"
     }
@@ -72,7 +71,8 @@
       "background": true,
       "uses": [
         {
-          "key": "salt"
+          "key": "salt",
+          "part": 0.5
         },
         {
           "key": "buckwheat"
@@ -120,10 +120,14 @@
         },
         {
           "key": "oil"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
         }
       ],
-      "textPl": "Podsmaż {i:chicken_fillet|kurczaka} z {i:onion|cebulą} i {i:carrot|marchewką} na {i:oil|oleju}.",
-      "textUk": "Обсмажте {i:chicken_fillet|філе} з {i:onion|цибулею} та {i:carrot|морквою} на {i:oil|олії}.",
+      "textPl": "Podsmaż {i:chicken_fillet|kurczaka} z {i:onion|cebulą} i {i:carrot|marchewką} na {i:oil|oleju} i dopraw {i:salt|solą}.",
+      "textUk": "Обсмажте {i:chicken_fillet|філе} з {i:onion|цибулею} та {i:carrot|морквою} на {i:oil|олії} й приправте {i:salt|сіллю}.",
       "cuePl": "mięso jest zrumienione, warzywa miękkie",
       "cueUk": "м'ясо підрум'яніле, овочі м'які"
     },

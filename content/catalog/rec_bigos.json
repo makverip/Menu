@@ -169,8 +169,8 @@
         "labelPl": "Bigos",
         "labelUk": "Бігос"
       },
-      "textPl": "Dodaj {i:tomato_passata|passatę pomidorową} dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i gotuj jeszcze. Przed podaniem wyjmij liść laurowy.",
-      "textUk": "Додайте {i:tomato_passata|томатну пасату} приправте {i:salt|сіллю} та {i:black_pepper|перцем} і прогрійте ще. Перед подачею вийміть лавровий лист."
+      "textPl": "Dodaj {i:tomato_passata|passatę pomidorową}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i gotuj jeszcze. Przed podaniem wyjmij liść laurowy.",
+      "textUk": "Додайте {i:tomato_passata|томатну пасату}, приправте {i:salt|сіллю} та {i:black_pepper|перцем} і прогрійте ще. Перед подачею вийміть лавровий лист."
     }
   ]
 }

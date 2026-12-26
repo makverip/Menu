@@ -103,6 +103,20 @@ test('suggestions are signed, filtered, rate limited and listed for the admin', 
   delete process.env.ADMIN_TOKEN;
 });
 
+test('every kind of note the app can send is taken by the server and named in the panel', async () => {
+  const app = readFileSync(new URL('../android/app/src/main/kotlin/pl/spizarnia/app/data/CommunityClient.kt', import.meta.url), 'utf8');
+  const kinds = [...app.match(/enum class SuggestionKind[^{]*\{([^}]*)\}/)[1].matchAll(/\("(\w+)"\)/g)].map((m) => m[1]);
+  assert.ok(kinds.includes('report'), 'objectionable content can be reported');
+  const panel = readFileSync(new URL('../public/admin.js', import.meta.url), 'utf8');
+  const handler = createSuggestionsHandler(() => createFakeRedis(), () => NOW);
+  for (const kind of kinds) {
+    const res = createMockRes();
+    await handler({ method: 'POST', headers: { 'x-forwarded-for': '10.0.0.7' }, body: createDevice().envelope({ ts: NOW, kind, text: 'some text', lang: 'pl' }) }, res);
+    assert.equal(res.statusCode, 200, kind);
+    assert.match(panel, new RegExp(`\\b${kind}: '`), kind);
+  }
+});
+
 const offered = {
   titleUk: 'Сирники бабусі',
   categoryId: 'breakfast',
@@ -260,7 +274,7 @@ test('/content relays the signed pack from the content-pack branch and lets the 
   assert.equal(unconfigured.statusCode, 503);
 });
 
-test('notes do not push offered recipes out of the queue, and a dropped recipe is answered', async () => {
+test('nothing pushes an offered recipe out of the queue: when it is full, new ones wait', async () => {
   process.env.ADMIN_TOKEN = 'test-admin-token-0123456789abcdef';
   const redis = createFakeRedis();
   let clock = NOW;
@@ -270,7 +284,7 @@ test('notes do not push offered recipes out of the queue, and a dropped recipe i
     n++;
     const res = createMockRes();
     await handler({ method: 'POST', headers: { 'x-forwarded-for': `10.${n >> 8}.${n & 255}.1` }, body: createDevice().envelope({ ts: clock, ...payload }) }, res);
-    return res.body.id;
+    return res.body.id ?? res.statusCode;
   };
   const first = await send({ kind: 'recipe_submission', recipe: offered, consent: true });
   // Stand-ins for a full queue of notes.
@@ -281,7 +295,25 @@ test('notes do not push offered recipes out of the queue, and a dropped recipe i
   assert.ok((await items()).includes(first));
 
   await redis.lpush('suggestions:recipe_ids', ...Array.from({ length: 499 }, (_, i) => `s_recipe_${i}`));
-  await send({ kind: 'recipe_submission', recipe: offered, consent: true });
-  assert.equal(JSON.parse(await redis.hget('suggestion_status', first)).status, 'rejected');
+  assert.equal(await send({ kind: 'recipe_submission', recipe: offered, consent: true }), 429);
+  assert.equal(JSON.parse(await redis.hget('suggestion_status', first)).status, 'pending');
+  assert.ok(!(await items()).includes(first), 'the oldest is on the last page');
+  const last = await adminCall(admin, { action: 'listSuggestions', limit: 100, offset: 400 });
+  assert.ok(last.body.items.some((s) => s.id === first));
   delete process.env.ADMIN_TOKEN;
+});
+
+test('one network cannot fill the queue of recipes', async () => {
+  const redis = createFakeRedis();
+  const handler = createSuggestionsHandler(() => redis, () => NOW);
+  const send = async (ip) => {
+    const res = createMockRes();
+    const body = createDevice().envelope({ ts: NOW, kind: 'recipe_submission', recipe: offered, consent: true });
+    await handler({ method: 'POST', headers: { 'x-forwarded-for': ip }, body }, res);
+    return res.statusCode;
+  };
+  const answers = [];
+  for (let i = 0; i < 12; i++) answers.push(await send(`10.0.0.${i}`));
+  assert.deepEqual(answers, [...Array(10).fill(200), 429, 429]);
+  assert.equal(await send('10.0.1.1'), 200);
 });

@@ -1,5 +1,5 @@
 import { createHash, createPublicKey, timingSafeEqual, verify } from 'node:crypto';
-import { clientIp, networkSalt, sha256Hex } from '../../lib/request-guard.js';
+import { addressPrefix, clientIp, networkSalt, sha256Hex } from '../../lib/request-guard.js';
 
 export { sha256Hex };
 
@@ -74,14 +74,8 @@ export function verifyDeviceEnvelope(body, now = Date.now(), maxPayload = 4000) 
  * agreeing votes come from different networks and for rate limits; the address itself is never stored.
  */
 export function networkKey(req, salt = networkSalt()) {
-  const ip = clientIp(req);
-  let prefix = ip;
-  if (/^\d+\.\d+\.\d+\.\d+$/.test(ip)) {
-    prefix = ip.split('.').slice(0, 3).join('.');
-  } else if (ip.includes(':')) {
-    const v4 = ip.match(/(\d+\.\d+\.\d+)\.\d+$/);
-    prefix = v4 ? v4[1] : ip.split(':').slice(0, 3).join(':');
-  }
+  let prefix = addressPrefix(clientIp(req), 3);
+  if (/^\d+\.\d+\.\d+\.\d+$/.test(prefix)) prefix = prefix.split('.').slice(0, 3).join('.');
   return sha256Hex(`${salt}|${prefix}`).slice(0, 16);
 }
 
