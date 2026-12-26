@@ -14,11 +14,11 @@
     "oven",
     "greek"
   ],
-  "timeMinutes": 65,
+  "timeMinutes": 90,
   "activeMinutes": 30,
   "difficulty": 2,
   "baseServings": 4,
-  "imageUrl": "asset:///recipes/rec_md_gemista.jpg",
+  "imageUrl": "asset:///recipes/rec_md_gemista.webp",
   "ingredients": [
     {
       "ingredientId": "bell_pepper",
@@ -94,8 +94,8 @@
       "tools": [
         "cutting_board"
       ],
-      "textPl": "Odetnij paprykom wierzchy i usuń gniazda nasienne; wierzchy zachowaj.",
-      "textUk": "Зріжте з перців верхівки й видаліть насіння; верхівки збережіть."
+      "textPl": "Rozgrzej piekarnik do 190 °C. Odetnij paprykom wierzchy i usuń gniazda nasienne; wierzchy zachowaj.",
+      "textUk": "Розігрійте духовку до 190 °C. Зріжте з перців верхівки й видаліть насіння; верхівки збережіть."
     },
     {
       "id": "s2",
@@ -195,13 +195,33 @@
         "oven"
       ],
       "timer": {
-        "minSec": 2400,
-        "maxSec": 2700,
+        "minSec": 1800,
+        "labelPl": "Pod folią",
+        "labelUk": "Під фольгою"
+      },
+      "textPl": "Przykryj naczynie folią i piecz w rozgrzanym piekarniku.",
+      "textUk": "Накрийте форму фольгою й запікайте в розігрітій духовці.",
+      "cuePl": "ryż jest miękki",
+      "cueUk": "рис м'який"
+    },
+    {
+      "id": "s6b",
+      "action": "bake",
+      "oven": {
+        "celsius": 190,
+        "preheat": false
+      },
+      "tools": [
+        "baking_dish",
+        "oven"
+      ],
+      "timer": {
+        "minSec": 1800,
         "labelPl": "Gemista",
         "labelUk": "Геміста"
       },
-      "textPl": "Piecz w rozgrzanym piekarniku.",
-      "textUk": "Запікайте в розігрітій духовці.",
+      "textPl": "Zdejmij folię i piecz dalej, aż ryż będzie miękki, a papryki zrumienione.",
+      "textUk": "Зніміть фольгу й запікайте далі, доки рис не стане м'яким, а перці не підрум'яняться.",
       "cuePl": "ryż jest miękki",
       "cueUk": "рис м'який"
     },

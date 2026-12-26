@@ -8,6 +8,8 @@ import { STYLE } from './style.mjs';
 
 const here = dirname(fileURLToPath(import.meta.url));
 const products = JSON.parse(readFileSync(join(here, 'products.json'), 'utf8'));
+// A picture that stands for several products has its own wording, as in generate.mjs.
+const shared = JSON.parse(readFileSync(join(here, 'shared-subjects.json'), 'utf8'));
 const rawDir = join(here, 'raw');
 const done = new Set(existsSync(rawDir) ? readdirSync(rawDir).map((f) => f.replace(/\.[a-z]+$/i, '')) : []);
 
@@ -35,12 +37,12 @@ const keys = Object.keys(products);
 let out = `# Промпти для пака продуктів\n\n` +
   `Усього ${keys.length}, готово ${keys.filter((k) => done.has(k)).length}. ` +
   `Згенероване зберігайте в \`tools/product-pack/raw/\` з назвою з заголовка (.png, .jpg або .webp), співвідношення 1:1.\n` +
-  `Опис продукту (частина після "photograph of") живе в \`products.json\`; спільний стиль — у \`style.mjs\`. ` +
+  `Опис продукту (частина після "photograph of") живе в \`products.json\` (для спільних картинок — у \`shared-subjects.json\`); спільний стиль — у \`style.mjs\`. ` +
   `Якщо правите промпт, поправте й там, щоб наступна генерація була такою ж. Файл перезбирається командою ` +
   `\`node tools/product-pack/export-prompts.mjs\`.\n`;
 for (const key of keys) {
   if (sections[key]) out += `\n## ${sections[key]}\n`;
-  out += `\n### [${done.has(key) ? 'x' : ' '}] ${names[key] || key} — \`${key}.png\`\n\n\`\`\`text\n${STYLE(products[key])}\n\`\`\`\n`;
+  out += `\n### [${done.has(key) ? 'x' : ' '}] ${names[key] || key} — \`${key}.png\`\n\n\`\`\`text\n${STYLE(shared[key] ?? products[key])}\n\`\`\`\n`;
 }
 const outName = process.argv[2] || 'PROMPTS.md'; // another name when PROMPTS.md is open and locked
 writeFileSync(join(here, outName), out);

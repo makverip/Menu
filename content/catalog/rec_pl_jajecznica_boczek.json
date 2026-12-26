@@ -17,7 +17,7 @@
   "activeMinutes": 12,
   "difficulty": 1,
   "baseServings": 2,
-  "imageUrl": "asset:///recipes/rec_pl_jajecznica_boczek.jpg",
+  "imageUrl": "asset:///recipes/rec_pl_jajecznica_boczek.webp",
   "ingredients": [
     {
       "ingredientId": "eggs",

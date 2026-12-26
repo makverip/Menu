@@ -2,11 +2,12 @@
 
     py -3.11 -I tools/recipe-photos/build_photos.py                  build every raw photo
     py -3.11 -I tools/recipe-photos/build_photos.py --only rec_pl_rosol,rec_it_tiramisu
+    py -3.11 -I tools/recipe-photos/build_photos.py --only rec_borscht --replace-real   also over a real photo
     py -3.11 -I tools/recipe-photos/build_photos.py --sheet sheet.png also write a contact sheet to look through
 
 Each raw image is centre-cropped to 4:3, resized to 720x540 (the size of the app's existing photos) and saved
 as WebP in android/app/src/main/assets/recipes/<recipe id>.webp. A recipe that already has a real photo
-credited in CREDITS.json is skipped, so a Wikimedia photo is never overwritten. Needs Pillow with WebP support.
+credited in CREDITS.json is skipped, so a Wikimedia photo is only overwritten when asked for. Needs Pillow with WebP support.
 Afterwards run `node tools/recipe-photos/apply.mjs` to point the recipes at the new files.
 """
 import argparse
@@ -38,8 +39,8 @@ def crop_4_3(im):
     return im.crop((0, top, im.width, top + h))
 
 
-def build(only):
-    taken = real_photo_assets()
+def build(only, replace_real):
+    taken = set() if replace_real else real_photo_assets()
     built = []
     for raw in sorted(RAW_DIR.glob("*")):
         if raw.suffix.lower() not in (".png", ".jpg", ".jpeg", ".webp"):
@@ -77,10 +78,11 @@ def sheet(ids, path):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--only", help="comma-separated recipe ids")
+    parser.add_argument("--replace-real", action="store_true", help="overwrite photos credited to a real author too")
     parser.add_argument("--sheet", help="write a contact sheet PNG of the built photos")
     args = parser.parse_args()
     only = {s.strip() for s in args.only.split(",")} if args.only else None
-    built = build(only)
+    built = build(only, args.replace_real)
     if args.sheet:
         sheet(built, args.sheet)
     print(f"built {len(built)} photo(s); next: node tools/recipe-photos/apply.mjs")

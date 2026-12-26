@@ -13,11 +13,11 @@
   "tags": [
     "greek"
   ],
-  "timeMinutes": 35,
+  "timeMinutes": 40,
   "activeMinutes": 30,
   "difficulty": 2,
   "baseServings": 4,
-  "imageUrl": "asset:///recipes/rec_md_souvlaki_tzatziki.jpg",
+  "imageUrl": "asset:///recipes/rec_md_souvlaki_tzatziki.webp",
   "ingredients": [
     {
       "ingredientId": "chicken_fillet",
@@ -172,13 +172,13 @@
         "grill_pan"
       ],
       "timer": {
-        "minSec": 480,
-        "maxSec": 600,
+        "minSec": 720,
+        "maxSec": 900,
         "labelPl": "Souvlaki",
         "labelUk": "Сувлакі"
       },
-      "textPl": "Nadziej mięso na szpikulce i smaż na patelni grillowej, obracając.",
-      "textUk": "Нанижіть м'ясо на шпажки й смажте на пательні-гриль, перевертаючи.",
+      "textPl": "Nadziej mięso na szpikulce i smaż na patelni grillowej, obracając, aż mięso w środku nie będzie różowe.",
+      "textUk": "Нанижіть м'ясо на шпажки й смажте на пательні-гриль, перевертаючи, доки м'ясо всередині не перестане бути рожевим.",
       "cuePl": "mięso jest zrumienione i upieczone w środku",
       "cueUk": "м'ясо підрум'янене й пропеклося всередині"
     },

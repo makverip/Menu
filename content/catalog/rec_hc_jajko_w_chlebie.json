@@ -105,8 +105,8 @@
         "labelPl": "Smażenie",
         "labelUk": "Смаження"
       },
-      "textPl": "Roztop {i:butter|masło} na patelni, podsmaż kromki oraz wycięte krążki z jednej strony na złoto, odwróć je, wbij w każdy otwór {i:eggs|jajko} i smaż na małym ogniu do ścięcia białka.",
-      "textUk": "Розтопіть {i:butter|масло} на сковороді, підсмажте скибки й вирізані кружальця з одного боку до золотистості, переверніть їх, вбийте в кожен отвір {i:eggs|яйце} та смажте на малому вогні, поки білок схопиться.",
+      "textPl": "Roztop {i:butter|masło} na patelni, podsmaż kromki oraz wycięte krążki z jednej strony na złoto, odwróć je, wbij w każdy otwór {i:eggs|jajko} i smaż na małym ogniu do ścięcia białka. Dla małych dzieci, kobiet w ciąży i osób starszych smaż pod przykryciem, aż żółtko stężeje.",
+      "textUk": "Розтопіть {i:butter|масло} на сковороді, підсмажте скибки й вирізані кружальця з одного боку до золотистості, переверніть їх, вбийте в кожен отвір {i:eggs|яйце} та смажте на малому вогні, поки білок схопиться. Для маленьких дітей, вагітних і літніх людей смажте під кришкою, доки жовток не загусне.",
       "cuePl": "chleb jest chrupiący, białko ścięte, a żółtko wciąż płynne",
       "cueUk": "хліб хрусткий, білок схопився, а жовток залишається рідким"
     },

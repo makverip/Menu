@@ -34,8 +34,8 @@
       "nameUk": "Чорний чай",
       "quantity": 0.06,
       "unitCode": "pack",
-      "notePl": "3 torebki",
-      "noteUk": "3 пакетики"
+      "notePl": "3 torebki na 4 porcje",
+      "noteUk": "3 пакетики на 4 порції"
     },
     {
       "ingredientId": "lemon",
@@ -88,8 +88,8 @@
         "labelPl": "Herbata",
         "labelUk": "Чай"
       },
-      "textPl": "Zalej {i:tea|herbatę} (na 4 porcje to 3 torebki) {q:600 ml} wrzątku w dzbanku i zaparzaj pod przykryciem.",
-      "textUk": "Залийте {i:tea|чай} (на 4 порції це 3 пакетики) {q:600 ml} окропу в глечику й заварюйте під накриттям.",
+      "textPl": "Włóż do dzbanka torebki herbaty (po jednej na każde 200 ml wody), zalej je {q:600 ml} wrzątku i zaparzaj pod przykryciem.",
+      "textUk": "Покладіть у глечик пакетики чаю (по одному на кожні 200 мл води), залийте їх {q:600 ml} окропу й заварюйте під накриттям.",
       "cuePl": "napar jest ciemny i mocny",
       "cueUk": "настій темний і міцний"
     },

@@ -121,7 +121,7 @@
         },
         {
           "key": "sugar",
-          "part": 0.27
+          "part": 0.272727
         }
       ],
       "textPl": "Na kruszonkę rozetrzyj palcami część {i:butter|masła}, {i:flour|mąki} i {i:sugar|cukru}, aż powstaną grudki. Wstaw do lodówki.",
@@ -141,7 +141,7 @@
         },
         {
           "key": "sugar",
-          "part": 0.73
+          "part": 0.727273
         },
         {
           "key": "vanilla_sugar"

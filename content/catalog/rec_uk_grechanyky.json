@@ -74,6 +74,22 @@
       "nameUk": "Олія",
       "quantity": 30,
       "unitCode": "ml"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 8,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -88,6 +104,10 @@
       "uses": [
         {
           "key": "buckwheat"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
         }
       ],
       "timer": {
@@ -95,8 +115,8 @@
         "labelPl": "Kasza",
         "labelUk": "Гречка"
       },
-      "textPl": "Ugotuj {i:buckwheat|kaszę gryczaną} w osolonej wodzie do miękkości.",
-      "textUk": "Відваріть {i:buckwheat|гречку} у підсоленій воді до м'якості.",
+      "textPl": "Ugotuj {i:buckwheat|kaszę gryczaną} w wodzie z {i:salt|solą} do miękkości.",
+      "textUk": "Відваріть {i:buckwheat|гречку} у воді з {i:salt|сіллю} до м'якості.",
       "cuePl": "ziarna są miękkie",
       "cueUk": "крупа м'яка"
     },
@@ -141,10 +161,17 @@
         },
         {
           "key": "eggs"
+        },
+        {
+          "key": "salt",
+          "part": 0.5
+        },
+        {
+          "key": "black_pepper"
         }
       ],
-      "textPl": "Wymieszaj {i:minced_meat|mięso mielone} z lekko przestudzoną kaszą, cebulą, {i:eggs|jajkiem}, solą i pieprzem.",
-      "textUk": "З'єднайте {i:minced_meat|фарш} із трохи охолодженою гречкою, цибулею, {i:eggs|яйцем}, сіллю й перцем."
+      "textPl": "Wymieszaj {i:minced_meat|mięso mielone} z lekko przestudzoną kaszą, cebulą, {i:eggs|jajkiem}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
+      "textUk": "З'єднайте {i:minced_meat|фарш} із трохи охолодженою гречкою, цибулею, {i:eggs|яйцем}, {i:salt|сіллю} й {i:black_pepper|перцем}."
     },
     {
       "id": "s4",

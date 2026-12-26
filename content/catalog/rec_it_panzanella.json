@@ -18,7 +18,7 @@
   "activeMinutes": 15,
   "difficulty": 1,
   "baseServings": 3,
-  "imageUrl": "asset:///recipes/rec_it_panzanella.jpg",
+  "imageUrl": "asset:///recipes/rec_it_panzanella.webp",
   "ingredients": [
     {
       "ingredientId": "bread",

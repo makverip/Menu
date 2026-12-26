@@ -102,12 +102,12 @@
         }
       ],
       "timer": {
-        "minSec": 300,
-        "labelPl": "Jedna strona",
-        "labelUk": "Один бік"
+        "minSec": 600,
+        "labelPl": "Obsmażanie",
+        "labelUk": "Обсмажування"
       },
-      "textPl": "Rozgrzej {i:butter|masło} na patelni i obsmaż mięso na średnio-wysokim ogniu, każdą stronę do mocnego zrumienienia.",
-      "textUk": "Розтопіть {i:butter|вершкове масло} на пательні й обсмажте курку на середньо-сильному вогні, кожен бік до апетитної скоринки.",
+      "textPl": "Rozgrzej {i:butter|masło} na patelni i obsmaż mięso na średnio-wysokim ogniu, po około 5 minut z każdej strony, aż mocno się zrumieni.",
+      "textUk": "Розтопіть {i:butter|вершкове масло} на пательні й обсмажте курку на середньо-сильному вогні, приблизно по 5 хвилин з кожного боку до апетитної скоринки.",
       "cuePl": "mięso jest mocno zrumienione",
       "cueUk": "м'ясо добре підрум'янене"
     },

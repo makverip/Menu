@@ -86,8 +86,8 @@
           "key": "salt"
         }
       ],
-      "textPl": "Podziel {i:broccoli|brokuły} na różyczki. Wrzuć je do osolonego wrzątku z czajnika ({q:2000 ml}, {i:salt|sól}), gotuj krótko i odcedź.",
-      "textUk": "Розберіть {i:broccoli|броколі} на суцвіття. Покладіть їх у підсолений окріп із чайника ({q:2000 ml}, {i:salt|сіль}), коротко проваріть і відкиньте на друшляк."
+      "textPl": "Podziel {i:broccoli|brokuły} na różyczki. Wrzuć je do wrzątku z czajnika ({q:2000 ml}), dodaj {i:salt|sól}, gotuj krótko i odcedź.",
+      "textUk": "Розберіть {i:broccoli|броколі} на суцвіття. Покладіть їх в окріп із чайника ({q:2000 ml}), додайте {i:salt|сіль}, коротко проваріть і відкиньте на друшляк."
     },
     {
       "id": "s2",

@@ -17,7 +17,6 @@
   "difficulty": 1,
   "baseServings": 2,
   "imageUrl": "asset:///recipes/rec_syrnyky.webp",
-  "isFavorite": true,
   "ingredients": [
     {
       "ingredientId": "twarog",

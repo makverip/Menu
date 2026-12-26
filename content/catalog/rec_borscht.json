@@ -221,8 +221,8 @@
         "labelPl": "Barszcz",
         "labelUk": "Борщ"
       },
-      "textPl": "Przełóż warzywa z patelni do garnka, dodaj pokrojonego kurczaka dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i gotuj razem.",
-      "textUk": "Перекладіть овочі зі сковороди в каструлю, додайте нарізану курку приправте {i:salt|сіллю} та {i:black_pepper|перцем} й варіть разом.",
+      "textPl": "Przełóż warzywa z patelni do garnka, dodaj pokrojonego kurczaka, dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i gotuj razem.",
+      "textUk": "Перекладіть овочі зі сковороди в каструлю, додайте нарізану курку, приправте {i:salt|сіллю} та {i:black_pepper|перцем} й варіть разом.",
       "cuePl": "buraki oddały kolor, ziemniaki są miękkie",
       "cueUk": "буряк віддав колір, картопля м'яка",
       "uses": [

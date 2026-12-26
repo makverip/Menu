@@ -96,7 +96,7 @@
           "key": "oil"
         }
       ],
-      "textPl": "Posmaruj nieprzywierającą patelnię cienką warstwą {i:oil|oleju}, wlej jedną trzecią część masy na mały ogień i gdy spód się zetnie, zwiń w rulonik na brzeg patelni.",
+      "textPl": "Posmaruj nieprzywierającą patelnię cienką warstwą {i:oil|oleju}, wlej jedną trzecią część masy na patelnię i smaż na małym ogniu; gdy spód się zetnie, zwiń w rulonik na brzeg patelni.",
       "textUk": "Змастіть антипригарну сковороду краплею {i:oil|олії}, на малому вогні влийте третину суміші й, коли низ схопиться, згорніть рулетиком до краю.",
       "cuePl": "spód jest ścięty, wierzch jeszcze lekko wilgotny",
       "cueUk": "низ схопився, верх ще злегка вологий"

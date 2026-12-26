@@ -373,8 +373,8 @@
           "part": 0
         }
       ],
-      "textPl": "Ubij białko z {i:egg_glaze|jajka} z {i:powdered_sugar|cukrem pudrem} oraz 1–2 łyżeczkami soku z {i:lemon|cytryny} na gęsty lukier. Rozsmaruj go na wierzchu pasek.",
-      "textUk": "Збийте білок {i:egg_glaze|яйця} з {i:powdered_sugar|цукровою пудрою} й 1–2 чайними ложками соку {i:lemon|лимона} в густу глазур. Розподіліть її по верху пасок.",
+      "textPl": "Ubij białko z {i:egg_glaze|jajka} z {i:powdered_sugar|cukrem pudrem} oraz 1–2 łyżeczkami soku z {i:lemon|cytryny} na gęsty lukier. Rozsmaruj go na wierzchu pasek. Lukier z surowego białka nie jest dla małych dzieci, kobiet w ciąży i osób starszych: dla nich weź białko pasteryzowane albo utrzyj sam cukier puder z sokiem z cytryny.",
+      "textUk": "Збийте білок {i:egg_glaze|яйця} з {i:powdered_sugar|цукровою пудрою} й 1–2 чайними ложками соку {i:lemon|лимона} в густу глазур. Розподіліть її по верху пасок. Глазур із сирого білка не для маленьких дітей, вагітних і літніх людей: для них візьміть пастеризований білок або розітріть лише цукрову пудру з лимонним соком.",
       "cuePl": "lukier jest biały, gęsty i nie spływa z łyżki",
       "cueUk": "глазур біла, густа й не стікає"
     },

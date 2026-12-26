@@ -18,7 +18,7 @@
   "activeMinutes": 20,
   "difficulty": 1,
   "baseServings": 4,
-  "imageUrl": "asset:///recipes/rec_hc_oven_chicken_veg.jpg",
+  "imageUrl": "asset:///recipes/rec_hc_oven_chicken_veg.webp",
   "ingredients": [
     {
       "ingredientId": "chicken_fillet",
@@ -93,8 +93,8 @@
       "tools": [
         "cutting_board"
       ],
-      "textPl": "Obierz i umyj ziemniaki i marchew. Pokrój ziemniaki w ćwiartki, marchew w grube plastry, a cebulę w ósemki.",
-      "textUk": "Почистіть і помийте картоплю й моркву. Наріжте картоплю четвертинками, моркву — товстими кружальцями, а цибулю — на 8 частин."
+      "textPl": "Rozgrzej piekarnik do 210 °C. Obierz i umyj ziemniaki i marchew. Pokrój ziemniaki w ćwiartki, marchew w grube plastry, a cebulę w ósemki.",
+      "textUk": "Розігрійте духовку до 210 °C. Почистіть і помийте картоплю й моркву. Наріжте картоплю четвертинками, моркву — товстими кружальцями, а цибулю — на 8 частин."
     },
     {
       "id": "s2",

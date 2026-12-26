@@ -98,8 +98,8 @@
           "key": "salt"
         }
       ],
-      "textPl": "Wrzuć {i:green_beans_fresh|fasolkę} do garnka z osoloną wodą ({q:2000 ml}, {i:salt|sól}) i gotuj bez przykrycia.",
-      "textUk": "Покладіть {i:green_beans_fresh|квасолю} в каструлю з підсоленою водою ({q:2000 ml}, {i:salt|сіль}) й варіть без кришки."
+      "textPl": "Wrzuć {i:green_beans_fresh|fasolkę} do garnka z wodą ({q:2000 ml}), dodaj {i:salt|sól} i gotuj bez przykrycia.",
+      "textUk": "Покладіть {i:green_beans_fresh|квасолю} в каструлю з водою ({q:2000 ml}), додайте {i:salt|сіль} й варіть без кришки."
     },
     {
       "id": "s3",

@@ -148,8 +148,8 @@
           "key": "potato_starch"
         }
       ],
-      "textPl": "Wyrównaj masę, oddziel łopatką jedną czwartą i w jej miejsce wsyp {i:potato_starch|mąkę ziemniaczaną}.",
-      "textUk": "Вирівняйте масу, відокремте лопаткою четверту частину й на її місце всипте {i:potato_starch|картопляний крохмаль}."
+      "textPl": "Wyrównaj masę, oddziel łopatką jedną czwartą i w jej miejsce wsyp {i:potato_starch|mąkę ziemniaczaną}, a odłożone puree włóż z powrotem.",
+      "textUk": "Вирівняйте масу, відокремте лопаткою четверту частину й на її місце всипте {i:potato_starch|картопляний крохмаль}, а відкладене пюре поверніть у миску."
     },
     {
       "id": "s6",

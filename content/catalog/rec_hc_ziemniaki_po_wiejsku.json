@@ -118,8 +118,8 @@
           "part": 0
         }
       ],
-      "textPl": "W misce wymieszaj {i:oil|olej}, {i:paprika_sweet|paprykę}, {i:granulated_garlic|czosnek granulowany}, {i:salt|sól} i {i:black_pepper|pieprz}, a potem obtocz w tym {i:potatoes|ziemniaki}.",
-      "textUk": "У мисці змішайте {i:oil|олію}, {i:paprika_sweet|паприку}, {i:granulated_garlic|гранульований часник}, {i:salt|сіль} та {i:black_pepper|перець}, а потім обваляйте в цьому {i:potatoes|картоплю}."
+      "textPl": "W misce wymieszaj {i:oil|olej}, {i:paprika_sweet|paprykę}, {i:granulated_garlic|czosnek granulowany}, {i:salt|sól} i {i:black_pepper|pieprz}, a potem obtocz w tym {i:potatoes|ziemniaki}. Jeśli pieczesz w piekarniku, rozgrzej go teraz do 210 °C (termoobieg).",
+      "textUk": "У мисці змішайте {i:oil|олію}, {i:paprika_sweet|паприку}, {i:granulated_garlic|гранульований часник}, {i:salt|сіль} та {i:black_pepper|перець}, а потім обваляйте в цьому {i:potatoes|картоплю}. Якщо запікатимете в духовці, увімкніть її зараз: 210 °C з конвекцією."
     },
     {
       "id": "s3",
@@ -135,7 +135,7 @@
       "oven": {
         "celsius": 210,
         "mode": "fan",
-        "preheat": true
+        "preheat": false
       },
       "timer": {
         "minSec": 1200,
@@ -144,8 +144,8 @@
         "labelUk": "Запікання"
       },
       "uses": [],
-      "textPl": "Rozłóż łódeczki skórką do dołu w jednej warstwie na blasze z papierem do pieczenia. W air fryerze piecz w koszu w temperaturze 190 °C.",
-      "textUk": "Розкладіть часточки шкіркою донизу в один шар на деку з пергаментом. В аерогрилі запікайте в кошику за температури 190 °C."
+      "textPl": "W piekarniku: rozłóż łódeczki skórką do dołu w jednej warstwie na blasze z papierem do pieczenia i wstaw ją do środka. Albo w air fryerze: piecz w koszu partiami w temperaturze 190 °C, co jakiś czas nim potrząsając.",
+      "textUk": "У духовці: розкладіть часточки шкіркою донизу в один шар на деку з пергаментом і поставте його всередину. Або в аерогрилі: запікайте в кошику порціями за температури 190 °C, час від часу струшуючи його."
     },
     {
       "id": "s4",
@@ -172,8 +172,8 @@
       "cuePl": "ziemniaki są złote, a w środku miękkie",
       "cueUk": "картопля золотиста, а всередині м'яка",
       "uses": [],
-      "textPl": "Obróć łódeczki na drugą stronę i piecz dalej.",
-      "textUk": "Переверніть часточки на другий бік і запікайте далі."
+      "textPl": "W piekarniku obróć łódeczki na drugą stronę i piecz dalej.",
+      "textUk": "У духовці переверніть часточки на другий бік і запікайте далі."
     }
   ]
 }

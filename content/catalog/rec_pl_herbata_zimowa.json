@@ -34,8 +34,8 @@
       "nameUk": "Чорний чай",
       "quantity": 0.05,
       "unitCode": "pack",
-      "notePl": "2 torebki",
-      "noteUk": "2 пакетики"
+      "notePl": "2 torebki na 2 porcje",
+      "noteUk": "2 пакетики на 2 порції"
     },
     {
       "ingredientId": "orange",
@@ -126,8 +126,8 @@
         "labelPl": "Herbata",
         "labelUk": "Чай"
       },
-      "textPl": "Zdejmij rondelek z ognia, wrzuć {i:tea|herbatę} (na 2 porcje to 2 torebki) i zaparzaj.",
-      "textUk": "Зніміть каструлю з вогню, покладіть {i:tea|чай} (на 2 порції це 2 пакетики) і заварюйте.",
+      "textPl": "Zdejmij rondelek z ognia, wrzuć po torebce herbaty na każdą porcję i zaparzaj.",
+      "textUk": "Зніміть каструлю з вогню, покладіть по пакетику чаю на кожну порцію й заварюйте.",
       "cuePl": "napar jest bursztynowy",
       "cueUk": "настій бурштинового кольору"
     },

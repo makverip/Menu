@@ -17,7 +17,7 @@
   "activeMinutes": 25,
   "difficulty": 2,
   "baseServings": 2,
-  "imageUrl": "asset:///recipes/rec_mx_chilaquiles.jpg",
+  "imageUrl": "asset:///recipes/rec_mx_chilaquiles.webp",
   "ingredients": [
     {
       "ingredientId": "tortilla",

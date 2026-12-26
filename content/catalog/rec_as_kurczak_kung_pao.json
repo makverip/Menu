@@ -121,7 +121,7 @@
         },
         {
           "key": "soy_sauce",
-          "part": 0.34
+          "part": 0.333333
         },
         {
           "key": "cornstarch",
@@ -155,7 +155,7 @@
       "uses": [
         {
           "key": "soy_sauce",
-          "part": 0.66
+          "part": 0.666667
         },
         {
           "key": "rice_vinegar"

@@ -17,7 +17,7 @@
   "activeMinutes": 25,
   "difficulty": 2,
   "baseServings": 3,
-  "imageUrl": "asset:///recipes/rec_ge_chvishtari.jpg",
+  "imageUrl": "asset:///recipes/rec_ge_chvishtari.webp",
   "ingredients": [
     {
       "ingredientId": "cornmeal",

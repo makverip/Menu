@@ -17,7 +17,7 @@
   "activeMinutes": 20,
   "difficulty": 1,
   "baseServings": 5,
-  "imageUrl": "asset:///recipes/rec_hc_chicken_noodle_soup.jpg",
+  "imageUrl": "asset:///recipes/rec_hc_chicken_noodle_soup.webp",
   "ingredients": [
     {
       "ingredientId": "chicken_fillet",

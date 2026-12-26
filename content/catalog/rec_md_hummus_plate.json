@@ -121,8 +121,8 @@
         "labelPl": "Blendowanie",
         "labelUk": "Блендування"
       },
-      "textPl": "Najpierw zblenduj {i:sesame|sezam} z sokiem z {i:lemon|cytryny} i większą częścią {i:oil|oliwy} na gładką pastę, a potem dodaj {i:chickpeas|ciecierzycę}, {i:garlic|czosnek}, {i:salt|sól} i zachowaną zalewę i blenduj dalej.",
-      "textUk": "Спершу збийте блендером {i:sesame|кунжут} із соком {i:lemon|лимона} та більшою частиною {i:oil|олії} в гладку пасту, потім додайте {i:chickpeas|нут}, {i:garlic|часник}, {i:salt|сіль} і збережену рідину й збивайте далі.",
+      "textPl": "Sezam upraż na suchej patelni na złoto i zmiel w młynku (albo weź tyle samo tahini). Najpierw zblenduj {i:sesame|sezam} z sokiem z {i:lemon|cytryny} i większą częścią {i:oil|oliwy} na gładką pastę, a potem dodaj {i:chickpeas|ciecierzycę}, {i:garlic|czosnek}, {i:salt|sól} i zachowaną zalewę i blenduj dalej.",
+      "textUk": "Кунжут підсмажте на сухій сковороді до золотистості та змеліть у кавомолці (або візьміть стільки ж тахіні). Спершу збийте блендером {i:sesame|кунжут} із соком {i:lemon|лимона} та більшою частиною {i:oil|олії} в гладку пасту, потім додайте {i:chickpeas|нут}, {i:garlic|часник}, {i:salt|сіль} і збережену рідину й збивайте далі.",
       "cuePl": "hummus jest gładki i puszysty",
       "cueUk": "хумус гладкий і повітряний"
     },

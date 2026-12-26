@@ -18,6 +18,7 @@
   "activeMinutes": 15,
   "difficulty": 1,
   "baseServings": 2,
+  "emoji": "🍳",
   "imageUrl": "asset:///recipes/rec_it_frittata.webp",
   "ingredients": [
     {

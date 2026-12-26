@@ -62,6 +62,22 @@
       "nameUk": "Часник",
       "quantity": 1,
       "unitCode": "clove"
+    },
+    {
+      "ingredientId": "salt",
+      "namePl": "Sól",
+      "nameUk": "Сіль",
+      "quantity": 5,
+      "unitCode": "g",
+      "scaling": "to_taste"
+    },
+    {
+      "ingredientId": "black_pepper",
+      "namePl": "Pieprz czarny",
+      "nameUk": "Чорний перець",
+      "quantity": 2,
+      "unitCode": "g",
+      "scaling": "to_taste"
     }
   ],
   "steps": [
@@ -153,10 +169,18 @@
         "labelPl": "Fasolka",
         "labelUk": "Квасоля"
       },
-      "textPl": "Dopraw solą i czarnym pieprzem i duś na małym ogniu bez przykrycia.",
-      "textUk": "Приправте сіллю й чорним перцем і тушкуйте на повільному вогні без кришки.",
+      "textPl": "Dopraw {i:salt|solą} i {i:black_pepper|czarnym pieprzem} i duś na małym ogniu bez przykrycia.",
+      "textUk": "Приправте {i:salt|сіллю} й {i:black_pepper|чорним перцем} і тушкуйте на повільному вогні без кришки.",
       "cuePl": "sos zgęstniał",
-      "cueUk": "соус загустів"
+      "cueUk": "соус загустів",
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "black_pepper"
+        }
+      ]
     }
   ]
 }

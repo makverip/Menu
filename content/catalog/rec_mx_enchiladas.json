@@ -18,7 +18,7 @@
   "activeMinutes": 30,
   "difficulty": 2,
   "baseServings": 4,
-  "imageUrl": "asset:///recipes/rec_mx_enchiladas.jpg",
+  "imageUrl": "asset:///recipes/rec_mx_enchiladas.webp",
   "ingredients": [
     {
       "ingredientId": "tortilla",

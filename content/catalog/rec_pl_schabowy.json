@@ -19,7 +19,7 @@
     {
       "ingredientId": "pork_loin",
       "namePl": "Schab wieprzowy",
-      "nameUk": "Свинячий биток",
+      "nameUk": "Свиняча корейка",
       "quantity": 500,
       "unitCode": "g"
     },
@@ -136,7 +136,7 @@
         }
       ],
       "textPl": "Pokrój {i:pork_loin|schab} na 3 plastry, cienko rozbij tłuczkiem przez folię i oprósz {i:salt|solą} oraz czarnym {i:black_pepper|pieprzem}.",
-      "textUk": "Наріжте {i:pork_loin|свинячий биток} на 3 скибки, тонко відбийте через плівку та приправте {i:salt|сіллю} й чорним {i:black_pepper|перцем}."
+      "textUk": "Наріжте {i:pork_loin|свинячу корейку} на 3 скибки, тонко відбийте через плівку та приправте {i:salt|сіллю} й чорним {i:black_pepper|перцем}."
     },
     {
       "id": "s3",

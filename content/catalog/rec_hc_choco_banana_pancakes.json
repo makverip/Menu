@@ -17,6 +17,7 @@
   "activeMinutes": 18,
   "difficulty": 1,
   "baseServings": 2,
+  "emoji": "🥞",
   "imageUrl": "asset:///recipes/rec_hc_choco_banana_pancakes.webp",
   "ingredients": [
     {

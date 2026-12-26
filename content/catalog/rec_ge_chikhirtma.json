@@ -16,7 +16,7 @@
   "activeMinutes": 25,
   "difficulty": 2,
   "baseServings": 4,
-  "imageUrl": "asset:///recipes/rec_ge_chikhirtma.jpg",
+  "imageUrl": "asset:///recipes/rec_ge_chikhirtma.webp",
   "ingredients": [
     {
       "ingredientId": "chicken_fillet",

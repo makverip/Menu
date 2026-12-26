@@ -4,8 +4,8 @@
 //   node tools/product-pack/generate.mjs --all                every key in products.json that has no raw image yet
 //   options: --force (regenerate existing), --dry-run (print what would be generated and the cost)
 //
-// The API key is read from GEMINI_API_KEY or from tools/product-pack/.env.local (GEMINI_API_KEY=...),
-// which git ignores. Raw images go to tools/product-pack/raw/ (also ignored); build_pack.py turns
+// The API key is read from GEMINI_API_KEY, or from a GEMINI_API_KEY=... line in tools/product-pack/.env.local
+// or tools/recipe-photos/.env.local, which git ignores. Raw images go to tools/product-pack/raw/ (also ignored); build_pack.py turns
 // them into the app assets.
 import { existsSync, mkdirSync, readFileSync, writeFileSync, readdirSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -16,7 +16,9 @@ const here = dirname(fileURLToPath(import.meta.url));
 const RAW_DIR = join(here, 'raw');
 const MODEL = process.env.PACK_MODEL || 'gemini-3.1-flash-lite-image';
 const PRICE_PER_IMAGE_USD = 0.0336; // Google's standard rate for a 1K image of this model, Nov 2026
-const API = 'https://generativelanguage.googleapis.com/v1beta';
+// GOOGLE_VERTEX=1 sends the requests to Vertex AI instead (a Google Cloud API key, billed to that Cloud project).
+const VERTEX = process.env.GOOGLE_VERTEX === '1';
+const API = VERTEX ? 'https://aiplatform.googleapis.com/v1/publishers/google' : 'https://generativelanguage.googleapis.com/v1beta';
 
 const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
@@ -26,6 +28,8 @@ const opt = (name) => {
 };
 
 const products = JSON.parse(readFileSync(join(here, 'products.json'), 'utf8'));
+// A picture several products share is described for all of them, not just for the one it is named after.
+const shared = JSON.parse(readFileSync(join(here, 'shared-subjects.json'), 'utf8'));
 let keys;
 if (opt('--only')) {
   keys = opt('--only').split(',').map((k) => k.trim()).filter(Boolean);
@@ -46,8 +50,8 @@ if (flag('--dry-run') || todo.length === 0) process.exit(0);
 
 function apiKey() {
   if (process.env.GEMINI_API_KEY) return process.env.GEMINI_API_KEY.trim();
-  const envFile = join(here, '.env.local');
-  if (existsSync(envFile)) {
+  for (const envFile of [join(here, '.env.local'), join(here, '..', 'recipe-photos', '.env.local')]) {
+    if (!existsSync(envFile)) continue;
     const text = readFileSync(envFile, 'utf8').replace(/^﻿/, '');
     for (const line of text.split(/\r?\n/)) {
       const m = line.match(/^\s*GEMINI_API_KEY\s*=\s*(.+?)\s*$/);
@@ -83,8 +87,9 @@ async function post(url, body, extraHeaders = {}) {
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': KEY, ...extraHeaders },
       body: JSON.stringify(body),
     });
-    if ((res.status === 429 || res.status >= 500) && attempt < 4) {
-      const wait = 5000 * 2 ** attempt;
+    // 429 is the per-minute limit: it passes, so it gets more patience than a server error.
+    if (attempt < (res.status === 429 ? 12 : res.status >= 500 ? 4 : 0)) {
+      const wait = Math.min(5000 * 2 ** attempt, 30000);
       console.warn(`  HTTP ${res.status}, retrying in ${wait / 1000}s`);
       await sleep(wait);
       continue;
@@ -98,7 +103,7 @@ let useInteractions = false;
 async function generate(prompt) {
   if (!useInteractions) {
     const r = await post(`${API}/models/${MODEL}:generateContent`, {
-      contents: [{ parts: [{ text: prompt }] }],
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
       generationConfig: { responseModalities: ['TEXT', 'IMAGE'], imageConfig: { aspectRatio: '1:1' } },
     });
     if (r.status === 200) return findImage(r.json);
@@ -106,7 +111,7 @@ async function generate(prompt) {
       // Billing or key problem: every further request would fail the same way.
       throw Object.assign(new Error(`HTTP ${r.status}: ${r.json?.error?.message || JSON.stringify(r.json).slice(0, 300)}`), { fatal: true });
     }
-    if (r.status !== 404 && r.status !== 400) throw new Error(`generateContent HTTP ${r.status}: ${JSON.stringify(r.json).slice(0, 300)}`);
+    if (VERTEX || (r.status !== 404 && r.status !== 400)) throw new Error(`generateContent HTTP ${r.status}: ${JSON.stringify(r.json).slice(0, 300)}`);
     console.warn(`  generateContent answered ${r.status}; switching to the Interactions API`);
     useInteractions = true;
   }
@@ -124,7 +129,7 @@ const failed = [];
 for (const key of todo) {
   process.stdout.write(`${key} … `);
   try {
-    const img = await generate(STYLE(products[key]));
+    const img = await generate(STYLE(shared[key] ?? products[key]));
     if (!img) throw new Error('no image in the response');
     const ext = img.mime.includes('jpeg') ? 'jpg' : img.mime.includes('webp') ? 'webp' : 'png';
     writeFileSync(join(RAW_DIR, `${key}.${ext}`), Buffer.from(img.data, 'base64'));

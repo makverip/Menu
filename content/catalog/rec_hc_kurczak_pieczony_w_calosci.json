@@ -236,9 +236,9 @@
   ],
   "prepAhead": [
     {
-      "textPl": "Wyjmij kurczaka z lodówki godzinę przed pieczeniem, aby ogrzał się do temperatury pokojowej.",
-      "textUk": "Вийміть курку з холодильника за годину до запікання, щоб вона прогрілася до кімнатної температури.",
-      "minutesBefore": 60
+      "textPl": "Wyjmij kurczaka z lodówki na 20–30 minut przed pieczeniem, nie dłużej.",
+      "textUk": "Вийміть курку з холодильника за 20–30 хвилин до запікання, не довше.",
+      "minutesBefore": 30
     }
   ],
   "imageUrl": "asset:///recipes/rec_hc_kurczak_pieczony_w_calosci.webp"

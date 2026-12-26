@@ -19,7 +19,7 @@
   "yieldMode": "pieces",
   "yieldCount": 4,
   "baseServings": 4,
-  "imageUrl": "asset:///recipes/rec_as_scallion_pancakes.jpg",
+  "imageUrl": "asset:///recipes/rec_as_scallion_pancakes.webp",
   "ingredients": [
     {
       "ingredientId": "flour",
