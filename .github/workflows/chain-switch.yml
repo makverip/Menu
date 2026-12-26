@@ -10,7 +10,7 @@ on:
         description: Chain
         type: choice
         required: true
-        options: [biedronka, lidl, kaufland, auchan, dino, all]
+        options: [biedronka, lidl, kaufland, auchan, dino, netto, all]
       what:
         description: What to switch
         type: choice

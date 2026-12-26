@@ -25,12 +25,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.max
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import pl.spizarnia.app.model.Store
@@ -322,36 +325,60 @@ fun EmptyStateCard(
 }
 
 /**
- * The five shops side by side. The chosen one is outlined in white. A longer name gets a wider tile, so
- * the outline goes round "Biedronka", not through it.
+ * The shops side by side, in two rows where their names do not fit one. The chosen one is outlined
+ * in white. In one row a longer name gets a wider tile, so the outline goes round "Biedronka", not
+ * through it.
  */
 @Composable
 fun StorePickerRow(stores: List<Store>, selectedId: String, onSelect: (String) -> Unit) {
-  Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-    stores.forEach { store ->
-      val active = store.id == selectedId
-      Column(
-        modifier = Modifier
-          .weight(store.name.length + 10f)
-          .clip(AppShapes.Control)
-          .background(if (active) BgInput else Color.Transparent)
-          .border(1.5.dp, if (active) TextPrimary else Color.Transparent, AppShapes.Control)
-          .selectable(selected = active, role = Role.RadioButton) { onSelect(store.id) }
-          .padding(vertical = 8.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(8.dp)
-      ) {
-        StoreLogoTile(storeId = store.id, storeName = store.name)
-        Text(
-          text = store.name,
-          style = MaterialTheme.typography.labelSmall,
-          color = if (active) TextPrimary else TextSecondary,
-          maxLines = 1,
-          overflow = TextOverflow.Ellipsis,
-          modifier = Modifier.padding(horizontal = 4.dp)
-        )
+  val measurer = rememberTextMeasurer()
+  val nameStyle = MaterialTheme.typography.labelSmall
+  val widths = with(LocalDensity.current) {
+    stores.associate { it.id to max(measurer.measure(it.name, nameStyle, maxLines = 1).size.width.toDp(), 44.dp) + 9.dp }
+  }
+  val gap = 2.dp
+  BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+    val isOneRow = stores.fold(-gap) { sum, store -> sum + widths.getValue(store.id) + gap } <= maxWidth
+    val perRow = if (isOneRow) stores.size.coerceAtLeast(1) else (stores.size + 1) / 2
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+      stores.chunked(perRow).forEach { row ->
+        Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(gap)) {
+          row.forEach { store ->
+            StorePickerTile(
+              store = store,
+              active = store.id == selectedId,
+              onSelect = onSelect,
+              modifier = Modifier.weight(if (isOneRow) widths.getValue(store.id).value else 1f)
+            )
+          }
+          repeat(perRow - row.size) { Spacer(Modifier.weight(1f)) }
+        }
       }
     }
+  }
+}
+
+@Composable
+private fun StorePickerTile(store: Store, active: Boolean, onSelect: (String) -> Unit, modifier: Modifier) {
+  Column(
+    modifier = modifier
+      .clip(AppShapes.Control)
+      .background(if (active) BgInput else Color.Transparent)
+      .border(1.5.dp, if (active) TextPrimary else Color.Transparent, AppShapes.Control)
+      .selectable(selected = active, role = Role.RadioButton) { onSelect(store.id) }
+      .padding(vertical = 8.dp),
+    horizontalAlignment = Alignment.CenterHorizontally,
+    verticalArrangement = Arrangement.spacedBy(8.dp)
+  ) {
+    StoreLogoTile(storeId = store.id, storeName = store.name)
+    Text(
+      text = store.name,
+      style = MaterialTheme.typography.labelSmall,
+      color = if (active) TextPrimary else TextSecondary,
+      maxLines = 1,
+      overflow = TextOverflow.Ellipsis,
+      modifier = Modifier.padding(horizontal = 4.dp)
+    )
   }
 }
 

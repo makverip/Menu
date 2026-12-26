@@ -18,9 +18,11 @@ import { parseArgs } from 'node:util';
 import { ProductCatalog, describe } from '../../lib/catalog/products.js';
 import { readAuchanOffers } from '../../lib/chains/auchan.js';
 import { readDinoOffers } from '../../lib/chains/dino.js';
-import { LEAFLET_PAGES, READ_CHAINS, readSwitches } from '../../lib/chains/feed.js';
+import { CHAINS, LEAFLET_PAGES, readSwitches } from '../../lib/chains/feed.js';
 import { fetchBytes } from '../../lib/chains/http.js';
+import { readKauflandOffers } from '../../lib/chains/kaufland.js';
 import { readLidlOffers } from '../../lib/chains/lidl.js';
+import { readNettoOffers } from '../../lib/chains/netto.js';
 import { groceriesOf, toPromos } from '../../lib/chains/to-promos.js';
 
 const CACHE_DIR = process.env.PROMO_CACHE_DIR || '.cache';
@@ -29,7 +31,7 @@ const CACHE_FILE = join(CACHE_DIR, 'chains.json');
 const FORGET_PAGES_AFTER_DAYS = 21;
 const PHOTOS_PER_PUSH = 20;
 /** Fewer offers than this were never seen in a leaflet read well. Biedronka's reader has a floor of its own. */
-const FEWEST_OFFERS = { lidl: 10, dino: 30, auchan: 10 };
+const FEWEST_OFFERS = { lidl: 10, kaufland: 40, dino: 30, auchan: 10, netto: 30 };
 /** A reading under this share of the last good one is taken for a failure of the reader. */
 const COLLAPSED_BELOW = 0.25;
 /** After so long the last good reading says nothing about today's leaflets. */
@@ -67,7 +69,7 @@ export const summaryOf = (states) =>
   ['## Chain leaflets', '', '| Chain | Groceries read | State |', '|---|---|---|', ...states.map((s) => `| ${s.storeId} | ${s.groceries ?? '–'} | ${s.isBad ? '❌ ' : ''}${s.text.replace(/\s+/g, ' ').replace(/\|/g, '/')} |`), ''].join('\n');
 
 /** Each reader: the caches it keeps between runs → its offers, for Lidl with the pages' pictures, for Biedronka with how many a page gave. */
-const READERS = {
+export const READERS = {
   async biedronka({ cache, now }) {
     const [{ createOcr }, { readBiedronkaOffers }] = await Promise.all([import('./ocr.mjs'), import('./biedronka.mjs')]);
     const ocr = await createOcr({ cacheDir: join(CACHE_DIR, 'tessdata'), workers: Number(process.env.PROMO_OCR_WORKERS) || 4 });
@@ -78,6 +80,8 @@ const READERS = {
     }
   },
   dino: ({ cache, now }) => readDinoOffers({ now, detailsCache: cache.dino ??= {}, log }),
+  kaufland: ({ now }) => readKauflandOffers({ now, log }),
+  netto: ({ now }) => readNettoOffers({ now, log }),
   lidl: async ({ now, pagesOf }) => {
     const { offers, leaflets } = await readLidlOffers({ now, log });
     for (const leaflet of leaflets) pagesOf[leaflet.id] = leaflet.pages;
@@ -139,7 +143,8 @@ export function picturesWanted(offers, catalog, chains) {
   const wanted = new Map();
   for (const offer of offers) {
     const product = catalog.products.get(offer.productId);
-    if (!product || !offer.picture || !chains.includes(offer.storeId) || wanted.has(product.id)) continue;
+    // Netto gives a part of its page, price and all, and no picture of the product alone.
+    if (!product || !offer.picture || offer.picture.area?.part || !chains.includes(offer.storeId) || wanted.has(product.id)) continue;
     // Refused once from this chain's material: its next leaflet shows the same package.
     if (product.photo === 'ok' || (product.photo === 'no' && product.photoFrom === offer.storeId)) continue;
     // "Wszystkie kawy": a picture of one of them would claim too much.
@@ -241,7 +246,7 @@ async function main() {
     },
   });
   const now = new Date();
-  const chains = args.only ? args.only.split(',') : READ_CHAINS;
+  const chains = args.only ? args.only.split(',') : CHAINS;
   const unknown = chains.filter((id) => !READERS[id]);
   if (unknown.length) throw new Error(`unknown chain: ${unknown.join(', ')}`);
   const { PROMO_PUSH_URL: url, PROMO_ADMIN_TOKEN: token } = process.env;

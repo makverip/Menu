@@ -138,8 +138,28 @@ test('beside a price: with no package near there is no picture', async () => {
 
 const dino = (more = {}) => ({ storeId: 'dino', name: 'Kawa Tchibo 250 g', price: 9.99, box: '', leaflet: { id: '388', page: 3 }, picture: { url: 'https://dino.test/kawa.webp', page: null, area: null }, ...more });
 
+/** A red box in the middle of a ground, clear or of one colour. */
+const pictureOf = async ({ width, height, background }) => sharp({ create: { width, height, channels: 4, background } })
+  .composite([{ input: await sharp({ create: { width: 200, height: 200, channels: 3, background: '#c00' } }).png().toBuffer() }]).webp().toBuffer();
+
+test('an empty picture is no photo of a product', async () => {
+  const got = [];
+  const empty = await sharp({ create: { width: 300, height: 300, channels: 3, background: '#fff' } }).jpeg().toBuffer();
+  await makeLeafletPhotos([dino({ storeId: 'kaufland' })], { fetchPicture: async () => empty, onPhoto: () => { got.push(1); } });
+  assert.deepEqual(got, []);
+});
+
+test('the part of its page that Netto gives is taken as it is', async () => {
+  const part = await pictureOf({ width: 1000, height: 600, background: '#ffd950' });
+  const offer = dino({ storeId: 'netto', picture: { url: 'https://netto.test/7.webp', page: 7, area: { part: { x: 0.5, y: 0.2, w: 0.4, h: 0.2 } } } });
+  const got = [];
+  await makeLeafletPhotos([offer], { fetchPicture: async () => part, onPhoto: (_, webp) => { got.push(webp); } });
+  const { width, height } = await sharp(got[0]).metadata();
+  assert.deepEqual([got.length, width, height], [1, 480, 288]);
+});
+
 test("a chain's own product photo comes on white", async () => {
-  const clear = await sharp({ create: { width: 900, height: 600, channels: 4, background: { r: 0, g: 0, b: 0, alpha: 0 } } }).webp().toBuffer();
+  const clear = await pictureOf({ width: 900, height: 600, background: { r: 0, g: 0, b: 0, alpha: 0 } });
   const got = [];
   await makeLeafletPhotos([dino(), dino({ name: 'Kawa Tchibo 500 g' })], { fetchPicture: async () => clear, onPhoto: (offer, webp) => { got.push([offer.name, webp]); } });
   assert.deepEqual(got.map(([name]) => name), ['Kawa Tchibo 250 g', 'Kawa Tchibo 500 g']);

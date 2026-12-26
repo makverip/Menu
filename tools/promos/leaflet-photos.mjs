@@ -1,7 +1,8 @@
 /**
  * The picture of each offer straight from its chain's leaflet: the fragment of the page with the package
- * and its price, or the photo the chain itself publishes with the offer (Dino). Shown while the chain's
- * pictures stand at "leaflet"; the cut-out products take their place when they are switched to "cutout".
+ * and its price, or what the chain itself publishes with the offer (a photo of the product from Dino and
+ * Kaufland, the part of its page from Netto). Shown while the chain's pictures stand at "leaflet"; the
+ * cut-out products take their place when they are switched to "cutout".
  */
 import { createHash } from 'node:crypto';
 import sharp from 'sharp';
@@ -20,8 +21,11 @@ export function leafletPhotoId(offer) {
   return `l${createHash('sha1').update(key).digest('hex').slice(0, 14)}`;
 }
 
-/** A chain's own product photo, on white where it has no ground. */
+/** A picture the chain itself publishes with the offer, on white where it has no ground. */
 async function ownPhoto(bytes) {
+  // Kaufland gives an empty white picture for a product it has no photo of.
+  const { channels } = await sharp(await sharp(bytes).flatten({ background: '#fff' }).png().toBuffer()).stats();
+  if (channels.every((c) => c.stdev < 1)) return null;
   let webp;
   for (const [side, quality] of [[480, 80], [480, 65], [400, 55], [320, 45]]) {
     webp = await sharp(bytes).flatten({ background: '#fff' }).resize(side, side, { fit: 'inside', withoutEnlargement: true }).webp({ quality, effort: 5 }).toBuffer();
@@ -52,7 +56,8 @@ async function fromOwnPhotos(offers, { onPhoto, log, fetchPicture }) {
   for (const [url, same] of groupBy(offers, (o) => o.picture.url)) {
     try {
       const webp = await ownPhoto(await fetchPicture(url));
-      if (webp) for (const offer of same) await onPhoto(offer, webp);
+      if (!webp) log(`photo of ${same[0].name}: an empty picture`);
+      else for (const offer of same) await onPhoto(offer, webp);
     } catch (err) {
       log(`photo of ${same[0].name}: ${err.message}`);
     }
@@ -147,7 +152,7 @@ async function fromLidlPages(offers, { onPhoto, log, fetchPicture, pagesOf, cach
  */
 export async function makeLeafletPhotos(offers, { onPhoto, pagesOf = {}, cacheDir, log = () => {}, fetchPicture = (url) => fetchBytes(url), openReader = createPageReader }) {
   const options = { onPhoto, pagesOf, cacheDir, log, fetchPicture, openReader };
-  const own = offers.filter((o) => o.picture && !o.picture.area);
+  const own = offers.filter((o) => o.picture && (!o.picture.area || o.picture.area.part));
   const biedronka = offers.filter((o) => o.storeId === 'biedronka' && o.picture?.area);
   const auchan = offers.filter((o) => o.storeId === 'auchan' && o.picture?.area);
   const lidl = offers.filter((o) => o.storeId === 'lidl');

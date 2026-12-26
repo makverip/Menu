@@ -91,7 +91,7 @@ object GroceryClassifier {
     "pasta do zeb", "szczotecz", "nici dent", "jamy ustnej", "do ust", "perfum", "wod[ay] toalet", "wod[ay] perfum", "zapach do",
     "krem (?:do|pod|na) (?:twarz|rak|ciala|stop|golenia|protez|oczy|dzien|noc)", "krem bb", "balsam (?:do|po)", "serum", "maseczk",
     "maska do", "maska hydro", "lakier", "paznokc", "kosmety", "makijaz", "tusz do", "pomadk", "blyszczyk", "esencja tonizuj",
-    "pianka do (?:mycia|golenia|wlos|kapieli)", "maszynk", "golark", "micelarn", "do kapieli", "kapiel", "do wlosow", "stylizuj",
+    "pianka do (?:mycia|golenia|wlos|kapieli)", "maszynk", "golark", "micelarn", "do kapieli", "kapiel", "do wlosow", "stylizuj", "stylizacj",
     "modelujac", "suplement", "do ciala", "do mycia", "myjac", "do twarzy", "na usta", "toner", "protez", "corega", "masc$",
     "nivea", "rexona", "gillette", "colgate", "blend-a-med", "sensodyne", "oral-b", "listerine", "elmex", "elseve", "garnier", "ziaja",
     "pantene", "head & shoulders", "old spice", "syoss", "taft", "wellaflex", "loreal", "l'oreal", "eveline", "bielenda", "niuqi",
@@ -116,7 +116,7 @@ object GroceryClassifier {
     // kitchenware & appliances
     "garn", "patel", "minipatel", "rondel", "noz", "sztuc", "kub(?!us)", "szklan", "kielisz", "filizan", "talerz", "misk[ai]$", "misecz",
     "pojemnik", "form(?!ul[a-z]* na bazie)", "blach", "naczyn", "salaterk", "serwis", "akcesori", "woreczk", "wykrawacz", "lyzk",
-    "lopatk[ai]$", "keksowk", "tortownic", "desk", "stolnic", "tluczek", "wyciskar", "sitk", "sitek", "dzban", "czajnik", "ekspres",
+    "lopatk[ai]$", "keksowk", "tortownic", "desk(?!a serow)", "stolnic", "tluczek", "wyciskar", "sitk", "sitek", "dzban", "czajnik", "ekspres",
     "blender", "mikser", "robot", "termorobot", "frytkownic", "toster", "opiekacz", "gofrownic", "wolnowar", "multicooker", "sokowir",
     "rozdrabniacz", "odkurzacz", "zelazk", "parownic", "generator", "suszark", "prostownic", "lokowk", "urzadzen", "dziadek do",
     // electronics & tools

@@ -1,9 +1,11 @@
 package pl.spizarnia.app.ui.i18n
 
 import pl.spizarnia.app.domain.KitchenEngine
+import pl.spizarnia.app.model.AppLanguage
 import pl.spizarnia.app.model.BoxReadingStatus
 import pl.spizarnia.app.model.PromoMechanicType
 import pl.spizarnia.app.model.StorePromo
+import pl.spizarnia.app.model.UnitCode
 
 /**
  * The lines that go under an offer's price: how many packs it takes, and what a single one costs.
@@ -29,6 +31,16 @@ fun promoTerms(promo: StorePromo, str: AppStrings): List<String> {
     else -> str.priceInLeaflet
   }
   return listOfNotNull(terms, noPrice)
+}
+
+private val looseRx = Regex("""\bza (?:100 g|1 kg)$|(?<!\d )\bkg$""", RegexOption.IGNORE_CASE)
+
+/** "за 100 г · Від 28.12": the weight the price of loose goods is for, and the day the offer starts or ends. */
+fun promoSubtitle(promo: StorePromo, lang: AppLanguage): String {
+  val str = stringsFor(lang)
+  val isLoose = promo.packUnit == UnitCode.GRAM && looseRx.containsMatchIn(promo.productTitlePl.trim())
+  val weight = if (isLoose) str.priceFor(KitchenEngine.formatQty(promo.packQty, promo.packUnit, lang)) else ""
+  return listOf(weight, str.offerDay(promo.validLabel)).filter { it.isNotBlank() }.joinToString(" · ")
 }
 
 /** What has to stand beside a price quoted on its own, as in a recipe: the condition and the card. */

@@ -224,6 +224,9 @@ interface AppStrings {
   val conditionInLeaflet: String
   val noPriceInLeaflet: String
   fun onlyWithCard(card: String): String
+  /** "Od 28.12" and "Do 03.01", as the feed words them, in this language. */
+  fun offerDay(label: String): String
+  fun priceFor(weight: String): String
   fun packsLimit(packs: Int): String
   fun showInLeafletBtn(page: Int): String
   fun dealFromPacks(packs: Int): String
@@ -787,6 +790,13 @@ object UkStrings : AppStrings {
   override val conditionInLeaflet = "Є умова, дивіться в газетці"
   override val noPriceInLeaflet = "Ціни в газетці немає"
   override fun onlyWithCard(card: String) = "З карткою $card"
+  override fun offerDay(label: String) = when {
+    label.startsWith("Od ") -> "Від " + label.removePrefix("Od ")
+    label.startsWith("Do ") -> "До " + label.removePrefix("Do ")
+    label == "Gazetka tygodnia" -> "Газетка тижня"
+    else -> label
+  }
+  override fun priceFor(weight: String) = "за $weight"
   override fun packsLimit(packs: Int) = "Ліміт: $packs шт"
   override fun showInLeafletBtn(page: Int) = if (page > 0) "Показати в газетці, стор. $page" else "Показати в газетці"
   override fun dealFromPacks(packs: Int) = "акція від $packs шт"
@@ -1443,6 +1453,8 @@ object PlStrings : AppStrings {
   override val conditionInLeaflet = "Jest warunek, sprawdź w gazetce"
   override val noPriceInLeaflet = "Gazetka nie podaje ceny"
   override fun onlyWithCard(card: String) = "Z kartą $card"
+  override fun offerDay(label: String) = label
+  override fun priceFor(weight: String) = "za $weight"
   override fun packsLimit(packs: Int) = "Limit: $packs szt."
   override fun showInLeafletBtn(page: Int) = if (page > 0) "Pokaż w gazetce, str. $page" else "Pokaż w gazetce"
   override fun dealFromPacks(packs: Int) = "promocja od $packs szt."
