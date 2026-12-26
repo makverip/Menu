@@ -28,6 +28,7 @@ export function createFakeRedis() {
     async hdel(k, ...fs) { let n = 0; for (const f of fs) if (hashes.get(k)?.delete(f)) n++; return n; },
     async hlen(k) { return hashes.get(k)?.size || 0; },
     async get(k) { return strings.get(k) ?? null; },
+    async mget(...ks) { return ks.map((k) => strings.get(k) ?? null); },
     async set(k, v) { strings.set(k, String(v)); return 'OK'; },
     async del(k) { return strings.delete(k) ? 1 : 0; },
     async incr(k) { const n = Number(strings.get(k) || 0) + 1; strings.set(k, String(n)); return n; },
