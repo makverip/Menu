@@ -90,6 +90,12 @@ object StepTextAnalyzer {
   private val NOT_OVEN_RX =
     Regex("ole[jz]|tłuszcz|mlek|wod[aęyzą]|syrop|środku|wewnątrz|termometr|олі|жир|молок|вод[аиоу]|сироп|середин|термометр", RegexOption.IGNORE_CASE)
 
+  /** "Piecz do 75°C w środku": a thermometer in the meat, as long as the number is no oven's. */
+  private val INSIDE_AFTER_RX =
+    Regex("^\\s*(?:w(?:e)?\\s+(?:samym\\s+)?(?:środku|najgrubsz)|wewnątrz|всередині|усередині|[ув]\\s+(?:середині|найтовщ))", RegexOption.IGNORE_CASE)
+
+  private const val MEAT_DONE_BELOW = 100
+
   private val SENTENCE_END = charArrayOf('.', '!', '?', ';', '\n')
 
   private val TEMP_RX = Regex(
@@ -174,6 +180,19 @@ object StepTextAnalyzer {
     )
   }
 
+  private val OVEN_NOUN_RX = Regex("piekarnik|termoobieg|(?<![\\p{L}])piecu(?![\\p{L}])|духов|конвекц", RegexOption.IGNORE_CASE)
+
+  /** "Печіть млинці" is said of a pan, so of the Ukrainian verbs only those that are never. */
+  private val BAKE_VERB_RX = Regex(
+    "(?<![\\p{L}])(?:(?:u|za|wy|do)?piecz(?:emy|cie)?|(?:u|za|wy|do)?piec|zapiekaj(?:cie|my)?|zapiekać)(?![\\p{L}])|запік|запеч",
+    RegexOption.IGNORE_CASE
+  )
+  private val ON_THE_STOVE_RX = Regex("pateln|grill|сковор|гриль", RegexOption.IGNORE_CASE)
+
+  /** Whether a text step uses the oven, for a recipe that has nothing but text. */
+  fun usesOven(text: String): Boolean =
+    OVEN_NOUN_RX.containsMatchIn(text) || (BAKE_VERB_RX.containsMatchIn(text) && !ON_THE_STOVE_RX.containsMatchIn(text))
+
   /** The first temperature that is the oven's, by the words around it. */
   private fun findOvenCelsius(text: String): Int? {
     val hasOven = OVEN_RX.containsMatchIn(text)
@@ -182,6 +201,7 @@ object StepTextAnalyzer {
       val celsius = m.groupValues[1].toIntOrNull()?.takeIf { it in 50..300 } ?: continue
       val before = text.substring(text.lastIndexOfAny(SENTENCE_END, m.range.first) + 1, m.range.first)
       val sentenceEnd = text.indexOfAny(SENTENCE_END, m.range.last + 1).let { if (it < 0) text.length else it }
+      if (celsius < MEAT_DONE_BELOW && INSIDE_AFTER_RX.containsMatchIn(text.substring(m.range.last + 1))) continue
       // The clause the number stands in: "natrzyj olejem, piecz w 180°C" is about the oven.
       if (NOT_OVEN_RX.containsMatchIn(before.substringAfterLast(','))) continue
       if (OVEN_RX.containsMatchIn(before + text.substring(m.range.last + 1, sentenceEnd)) || celsius >= 120) return celsius

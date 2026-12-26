@@ -33,6 +33,14 @@ class ReceiptAmountsTest {
   }
 
   @Test
+  fun `a weight the camera read with a gap is still a weight`() {
+    assertEquals(850.0 to "g", amount("LOPATKA WIEPRZ B/K C 0, 850 x17,99 15,29C"))
+    assertEquals(850.0 to "g", amount("LOPATKA WIEPRZ B/K C 0 ,850 kg x 17,99 15,29C"))
+    assertEquals(850.0 to "g", amount("LOPATKA WIEPRZ B/KC   0, 850 >x17,99 15,29C"))
+    assertEquals("Ser 10, 250 g", PolishReceiptParser.normalizeOcrLine("Ser 10, 250 g"))
+  }
+
+  @Test
   fun `the l after the size of a bottle stays a litre`() {
     assertEquals("Woda 1,5l 6 x 1,99 11,94C", PolishReceiptParser.normalizeOcrLine("Woda 1,5l 6 x 1,99 11,94C"))
     assertEquals("Woda 1,5l", PolishReceiptParser.normalizeOcrLine("Woda 1,5l"))
@@ -107,5 +115,13 @@ class ReceiptAmountsTest {
     assertTrue(ScannedProduct.isSizeCorrected(500.0, UnitCode.GRAM, 400.0, UnitCode.GRAM))
     assertFalse(ScannedProduct.isSizeCorrected(400.0, UnitCode.GRAM, 800.0, UnitCode.GRAM))
     assertFalse(ScannedProduct.isSizeCorrected(1.0, UnitCode.PCS, 1.0, UnitCode.PCS))
+  }
+
+  @Test
+  fun `a litre written with a decimal is a litre`() {
+    assertEquals(1000.0 to "ml", amount("Olej Kujawski 1,0l 8,99"))
+    assertEquals(2000.0 to "ml", amount("Woda mineralna 2,0l 1 x 1,99 1,99C"))
+    assertEquals(1000.0 to "ml", amount("Mleko 3,2% ll 1 x 3,99 3,99C"))
+    assertEquals(100.0 to "g", amount("Drożdże 100g 1 x 1,99 1,99C"))
   }
 }

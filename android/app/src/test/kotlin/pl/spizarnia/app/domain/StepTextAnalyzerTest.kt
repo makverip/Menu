@@ -110,4 +110,13 @@ class StepTextAnalyzerTest {
     assertEquals(200, celsius("Włącz piekarnik. Rozgrzej do 200°C."))
     assertEquals(180, celsius("Поставте в духовку при 180°C.", AppLanguage.UK))
   }
+
+  @Test
+  fun `the temperature inside the meat is not that of the oven`() {
+    fun celsius(text: String, lang: AppLanguage = AppLanguage.PL) = StepTextAnalyzer.analyze(text, recipe, lang).celsius
+    assertNull(celsius("Piecz do 75°C w środku."))
+    assertNull(celsius("Запікайте до 75°C всередині.", AppLanguage.UK))
+    assertEquals(180, celsius("Piecz w 180°C w środku piekarnika."))
+    assertEquals(180, celsius("Piecz w 180°C do 75°C w środku."))
+  }
 }

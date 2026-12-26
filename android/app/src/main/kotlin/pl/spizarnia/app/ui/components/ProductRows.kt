@@ -319,7 +319,7 @@ fun ProductTile(
   price: String,
   imageUrl: String,
   visualKey: String,
-  aisle: AisleCategory,
+  aisle: AisleCategory?,
   onClick: () -> Unit,
   modifier: Modifier = Modifier,
   oldPrice: String = "",

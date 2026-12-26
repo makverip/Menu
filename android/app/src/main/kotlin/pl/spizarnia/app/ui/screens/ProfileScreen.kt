@@ -12,12 +12,15 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -37,6 +40,7 @@ import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
 import pl.spizarnia.app.data.FamilyCode
+import pl.spizarnia.app.data.SeedCatalog
 import pl.spizarnia.app.model.*
 import pl.spizarnia.app.ui.KitchenUiState
 import pl.spizarnia.app.ui.KitchenViewModel
@@ -51,7 +55,8 @@ private enum class ProfileSubView {
   MAIN,
   FAVORITES,
   HISTORY,
-  MY_RECIPES
+  MY_RECIPES,
+  LICENSES
 }
 
 @Composable
@@ -81,6 +86,8 @@ fun ProfileScreen(
   val uriHandler = LocalUriHandler.current
 
   var subView by remember { mutableStateOf(ProfileSubView.MAIN) }
+  // Kept here, so "back" from a page of the profile returns to the row it was opened from.
+  val mainScroll = rememberScrollState()
   var showJoinDialog by remember { mutableStateOf(false) }
   var showLeaveDialog by remember { mutableStateOf(false) }
   var showSuggestDialog by remember { mutableStateOf(false) }
@@ -95,7 +102,8 @@ fun ProfileScreen(
   if (subView != ProfileSubView.MAIN) {
     // The system "back" does what the arrow does: one level up, not out of the profile.
     BackHandler { subView = ProfileSubView.MAIN }
-    ProfileLibrarySubScreen(
+    if (subView == ProfileSubView.LICENSES) LicensesSubScreen(lang, onBack = { subView = ProfileSubView.MAIN })
+    else ProfileLibrarySubScreen(
       subView = subView,
       state = state,
       vm = vm,
@@ -119,7 +127,7 @@ fun ProfileScreen(
     Column(
       modifier = Modifier
         .fillMaxSize()
-        .verticalScroll(rememberScrollState())
+        .verticalScroll(mainScroll)
         .padding(horizontal = Dims.Screen)
         .padding(bottom = 20.dp),
       verticalArrangement = Arrangement.spacedBy(16.dp)
@@ -311,12 +319,11 @@ fun ProfileScreen(
         Text(text = str.storeCardsHint, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
         state.stores.filter { it.id in LoyaltyCards.storesWithCard }.forEach { store ->
           val hasCard = store.id !in state.storesWithoutCard
-          val onToggle = { vm.setStoreCard(store.id, !hasCard) }
           Row(
             modifier = Modifier
               .fillMaxWidth()
               .heightIn(min = 52.dp)
-              .clickable(role = Role.Switch, onClick = onToggle),
+              .toggleable(value = hasCard, role = Role.Switch) { vm.setStoreCard(store.id, it) },
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
           ) {
@@ -327,7 +334,7 @@ fun ProfileScreen(
               color = TextPrimary,
               modifier = Modifier.weight(1f)
             )
-            AppSwitch(checked = hasCard, onToggle = onToggle)
+            AppSwitch(checked = hasCard)
           }
         }
       }
@@ -394,6 +401,13 @@ fun ProfileScreen(
           text = str.privacyLink,
           onClick = { runCatching { uriHandler.openUri(PRIVACY_POLICY_URL) } }
         )
+        TextLinkButton(text = str.licensesRow, onClick = { subView = ProfileSubView.LICENSES })
+      }
+      val version = remember {
+        runCatching { context.packageManager.getPackageInfo(context.packageName, 0).versionName }.getOrNull()
+      }
+      if (version != null) {
+        Text(text = "Spiżarnia · " + str.appVersion(version), style = MaterialTheme.typography.bodySmall, color = TextTertiary)
       }
     }
   }
@@ -402,7 +416,11 @@ fun ProfileScreen(
     SuggestionDialog(
       lang = lang,
       kinds = listOf(CommunityClient.SuggestionKind.NEW_RECIPE, CommunityClient.SuggestionKind.OTHER),
-      onDismiss = { showSuggestDialog = false },
+      draft = state.suggestionDraft?.takeIf { it.recipeId == null }?.text.orEmpty(),
+      onDismiss = { text ->
+        vm.keepSuggestionDraft(null, text)
+        showSuggestDialog = false
+      },
       onSend = { kind, text ->
         vm.submitSuggestion(kind, text, null)
         showSuggestDialog = false
@@ -513,7 +531,7 @@ private fun ProfileSwitchRow(
     modifier = Modifier
       .fillMaxWidth()
       .heightIn(min = 60.dp)
-      .clickable(role = Role.Switch, onClick = onToggle)
+      .toggleable(value = checked, role = Role.Switch) { onToggle() }
       .padding(vertical = 12.dp),
     horizontalArrangement = Arrangement.spacedBy(12.dp),
     verticalAlignment = Alignment.CenterVertically
@@ -523,7 +541,7 @@ private fun ProfileSwitchRow(
       Text(text = title, style = MaterialTheme.typography.bodyLarge, color = TextPrimary)
       Text(text = hint, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
     }
-    AppSwitch(checked = checked, onToggle = onToggle)
+    AppSwitch(checked = checked)
   }
 }
 
@@ -618,6 +636,76 @@ private fun ProfileLibrarySubScreen(
   }
 }
 
+private const val LICENCE_TEXT_INDEX = 3
+
+@Composable
+private fun LicensesSubScreen(lang: AppLanguage, onBack: () -> Unit) {
+  val str = stringsFor(lang)
+  val context = LocalContext.current
+  val uriHandler = LocalUriHandler.current
+  var opened by rememberSaveable { mutableStateOf<String?>(null) }
+  val paragraphs = remember(opened) { opened?.let { Credits.paragraphs(context, it) }.orEmpty() }
+  val listState = rememberLazyListState()
+  // The text opens under the three cards: go to it.
+  LaunchedEffect(opened) { if (opened != null) listState.animateScrollToItem(LICENCE_TEXT_INDEX) }
+
+  Column(
+    modifier = Modifier
+      .fillMaxSize()
+      .background(BgPrimary)
+      .statusBarsPadding()
+      .navigationBarsPadding()
+  ) {
+    SubScreenHeader(title = str.licensesRow, backDescription = str.backBtn, onBack = onBack)
+    LazyColumn(
+      state = listState,
+      contentPadding = PaddingValues(start = Dims.Screen, end = Dims.Screen, bottom = 20.dp),
+      verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+      item(key = "parts") {
+        AppCard {
+          Text(text = str.licensesParts, style = MaterialTheme.typography.titleMedium, color = TextPrimary)
+          for (work in Credits.WORKS) CreditRow(title = work.name, detail = work.licence)
+        }
+      }
+      item(key = "photos") {
+        AppCard {
+          Text(text = str.licensesPhotos, style = MaterialTheme.typography.titleMedium, color = TextPrimary)
+          for (photo in Credits.PHOTOS) {
+            CreditRow(
+              title = photo.productIds.mapNotNull { SeedCatalog.ingredient(it)?.name(lang) }.joinToString(", "),
+              detail = "© ${photo.author} · ${photo.licence}",
+              onClick = { runCatching { uriHandler.openUri(photo.url) } }
+            )
+          }
+        }
+      }
+      item(key = "texts") {
+        AppCard {
+          Text(text = str.licensesTexts, style = MaterialTheme.typography.titleMedium, color = TextPrimary)
+          for ((name, asset) in Credits.TEXTS) {
+            TextLinkButton(text = name, onClick = { opened = if (opened == asset) null else asset })
+          }
+        }
+      }
+      items(paragraphs) { Text(text = it, style = MaterialTheme.typography.bodySmall, color = TextSecondary) }
+    }
+  }
+}
+
+@Composable
+private fun CreditRow(title: String, detail: String, onClick: (() -> Unit)? = null) {
+  Column(
+    modifier = Modifier
+      .fillMaxWidth()
+      .then(if (onClick != null) Modifier.heightIn(min = 48.dp).clickable(role = Role.Button, onClick = onClick) else Modifier),
+    verticalArrangement = Arrangement.Center
+  ) {
+    Text(text = title, style = MaterialTheme.typography.bodyMedium, color = TextPrimary)
+    Text(text = detail, style = MaterialTheme.typography.bodySmall, color = if (onClick != null) AccentGreen else TextSecondary)
+  }
+}
+
 /** A cooked dish, drawn like every other dish row. A dish that no longer exists cannot be opened. */
 @Composable
 private fun HistoryRowCard(entry: CookHistoryEntry, recipe: Recipe?, lang: AppLanguage, onClick: (() -> Unit)?) {
@@ -708,11 +796,11 @@ private fun LeaveFamilyDialog(
       modifier = Modifier
         .fillMaxWidth()
         .heightIn(min = 48.dp)
-        .clickable(role = Role.Checkbox) { deleteForAll = !deleteForAll },
+        .toggleable(value = deleteForAll, role = Role.Checkbox) { deleteForAll = it },
       horizontalArrangement = Arrangement.spacedBy(12.dp),
       verticalAlignment = Alignment.CenterVertically
     ) {
-      SpizarniaCheckbox(checked = deleteForAll, onToggle = { deleteForAll = !deleteForAll })
+      SpizarniaCheckbox(checked = deleteForAll)
       Text(
         text = str.deleteFamilyToggle,
         style = MaterialTheme.typography.bodyMedium,

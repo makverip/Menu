@@ -460,7 +460,7 @@ class PolishReceiptParserTest {
       "Żeberka wieprzowe surowe" to "pork_ribs",
       "Polędwiczka wieprzowa" to "pork_tenderloin",
       "Rostbef wołowy" to "beef_meat",
-      "Łopatka wieprzowa" to "pork_loin",
+      "Łopatka wieprzowa" to "pork_shoulder",
       // Pantry & jars
       "Sos czosnkowy Kania 300g" to "garlic_sauce",
       "Sos sojowy Kikkoman" to "soy_sauce",
@@ -474,7 +474,7 @@ class PolishReceiptParserTest {
       "Kapusta kiszona 500g" to "sauerkraut",
       "Hummus klasyczny 200g" to "hummus",
       "Syrop klonowy 250ml" to "maple_syrup",
-      "Cukier trzcinowy 500g" to "brown_sugar",
+      "Cukier trzcinowy 500g" to "cane_sugar",
       "Cukier wanilinowy 32g" to "vanilla_sugar",
       "Proszek do pieczenia 30g" to "baking_powder",
       "Soda oczyszczona 70g" to "baking_soda",

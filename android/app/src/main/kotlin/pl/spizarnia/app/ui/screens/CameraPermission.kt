@@ -39,7 +39,7 @@ internal fun rememberCameraRequest(onAnswer: (Boolean) -> Unit): (openSettings: 
   }
 }
 
-private fun openAppSettings(context: Context) {
+internal fun openAppSettings(context: Context) {
   val intent = Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.parse("package:${context.packageName}"))
     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
   runCatching { context.startActivity(intent) }

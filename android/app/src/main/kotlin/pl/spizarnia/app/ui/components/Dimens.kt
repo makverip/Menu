@@ -1,7 +1,11 @@
 package pl.spizarnia.app.ui.components
 
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Dp
@@ -12,8 +16,9 @@ object Dims {
   /** Side margin of every screen, header, sheet and bottom bar. */
   val Screen = 20.dp
 
-  /** Space below the last row of a tab, so the navigation bar never covers it. */
-  val TabBottom = 108.dp
+  /** Space below the last row of a tab, so the navigation bar never covers it; the system's own bar is under that. */
+  val TabBottom: Dp
+    @Composable get() = BottomNav + 13.dp + systemBarBottom()
 
   /** The navigation bar with its line, without the system inset below it. */
   val BottomNav = 71.dp
@@ -42,6 +47,10 @@ object Dims {
   /** A product in any list. */
   val ProductPhoto = 44.dp
 }
+
+/** Height of the system's bar at the bottom: three buttons are twice as tall as the gesture line. */
+@Composable
+fun systemBarBottom(): Dp = WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding()
 
 object AppShapes {
   val Badge = RoundedCornerShape(8.dp)

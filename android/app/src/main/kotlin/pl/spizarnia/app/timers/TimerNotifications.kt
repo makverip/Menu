@@ -1,5 +1,6 @@
 package pl.spizarnia.app.timers
 
+import android.app.ActivityManager
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -9,6 +10,7 @@ import android.content.Intent
 import android.media.AudioAttributes
 import android.media.RingtoneManager
 import android.net.Uri
+import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import java.util.concurrent.ConcurrentHashMap
@@ -31,6 +33,8 @@ import pl.spizarnia.app.ui.i18n.stringsFor
  * notification is posted (the in-app alert rings), once it goes away the notification rings.
  */
 object TimerNotifications {
+  /** An alarm sounds on a muted phone too. On the iPhone it does not: see the twin of this object. */
+  const val MUTE_SILENCES_RING = false
   const val CHANNEL_ONGOING = "cooking_ongoing"
   const val CHANNEL_ALARM = "cooking_timer_alarm"
   const val CHANNEL_PREP = "cooking_prep"
@@ -57,13 +61,23 @@ object TimerNotifications {
   private var ringingIds: Set<Int> = emptySet()
 
   /** Whether a timer can be heard while the app is away: notifications on, and the timers' channel not switched off. */
-  fun enabled(context: Context): Boolean {
+  fun enabled(context: Context): Boolean = canPost(context, CHANNEL_ALARM, NotificationManager.IMPORTANCE_DEFAULT)
+
+  /** Whether a "start the dough tonight" reminder will show: it has a channel of its own. */
+  fun prepEnabled(context: Context): Boolean = canPost(context, CHANNEL_PREP, NotificationManager.IMPORTANCE_MIN)
+
+  private fun canPost(context: Context, channel: String, atLeast: Int): Boolean {
     val nm = NotificationManagerCompat.from(context)
     if (!nm.areNotificationsEnabled()) return false
     // Not created yet: it will be, and switched on.
-    val importance = nm.getNotificationChannel(CHANNEL_ALARM)?.importance ?: return true
-    return importance >= NotificationManager.IMPORTANCE_DEFAULT
+    val importance = nm.getNotificationChannel(channel)?.importance ?: return true
+    return importance >= atLeast
   }
+
+  /** The user (or the phone's battery care) set this app to "Restricted": alarms and the service are held back. */
+  fun isBackgroundRestricted(context: Context): Boolean =
+    Build.VERSION.SDK_INT >= Build.VERSION_CODES.P &&
+      context.getSystemService(ActivityManager::class.java)?.isBackgroundRestricted == true
 
   /** Creates (or renames, after a language change) the channels. */
   fun ensureChannels(context: Context, lang: AppLanguage) {

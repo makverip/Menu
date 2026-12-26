@@ -183,6 +183,9 @@ object ProductSearchEngine {
     "курин" to listOf("kurczak"),
     "філе" to listOf("filet"),
     "фарш" to listOf("mielon"),
+    // The apostrophe of "м'ясо" cuts the word in two.
+    "ясо" to listOf("mies"),
+    "мясо" to listOf("mies"),
     "свинин" to listOf("wieprz", "schab"),
     "яловичин" to listOf("wolow"),
     "теляч" to listOf("cielec"),
@@ -209,7 +212,9 @@ object ProductSearchEngine {
     "кревет" to listOf("krewet"),
     // Vegetables
     "картопл" to listOf("ziemniak", "kartofl"),
+    "kartofl" to listOf("ziemniak"),
     "цибул" to listOf("cebul"),
+    "лук" to listOf("cebul"),
     // Deliberately NOT "czosnk": that is a prefix of "czosnkowy", so "часник" used to find every
     // garlic-flavoured sauce, bread and crisp. The adjective keeps its own entry below.
     "часник" to listOf("czosnek", "czosnku"),
@@ -282,7 +287,8 @@ object ProductSearchEngine {
     "булк" to listOf("bulk"),
     "багет" to listOf("bagiet"),
     "тост" to listOf("tost"),
-    "борошн" to listOf("mak", "maki"),
+    "борошн" to listOf("maka", "maki"),
+    "мука" to listOf("maka", "maki"),
     "рис" to listOf("ryz"),
     "гречк" to listOf("gryczan", "kasza"),
     "гречан" to listOf("gryczan"),
@@ -386,6 +392,16 @@ object ProductSearchEngine {
   )
 
   /**
+   * The Polish stems of one typed word. The longest Ukrainian stem in it decides: "маслини" are
+   * olives and not "масло", although they begin alike.
+   */
+  private fun polishStemsOf(word: String): List<String> {
+    val met = uaToPlStems.filter { (ua, _) -> word.startsWith(ua) || ua.startsWith(word) }
+    val longest = met.filter { word.startsWith(it.first) }.maxOfOrNull { it.first.length } ?: 0
+    return met.filter { (ua, _) -> !word.startsWith(ua) || ua.length == longest }.flatMap { it.second }
+  }
+
+  /**
    * Query stems to match product names by: the typed words plus their Polish equivalents.
    * Matching is prefix-based in both directions, so a stem finds every inflection on the label.
    */
@@ -395,9 +411,7 @@ object ProductSearchEngine {
     val out = LinkedHashSet<String>()
     for (word in words) {
       out.add(word)
-      for ((ua, pl) in uaToPlStems) {
-        if (word.startsWith(ua) || ua.startsWith(word)) out.addAll(pl)
-      }
+      out.addAll(polishStemsOf(word))
     }
     return out.toList()
   }
@@ -507,9 +521,7 @@ object ProductSearchEngine {
     val stems = words.map { word ->
       val set = LinkedHashSet<String>()
       set.add(word)
-      for ((ua, pl) in uaToPlStems) {
-        if (word.startsWith(ua) || ua.startsWith(word)) set.addAll(pl)
-      }
+      set.addAll(polishStemsOf(word))
       set.toList()
     }
     return words to stems
@@ -573,8 +585,9 @@ object ProductSearchEngine {
   // ---------------------------------------------------------------- catalog results
 
   /**
-   * Ranked rows for the full-screen catalog: matching store deals first (best discount on top, so
-   * Biedronka / Lidl / Kaufland can be compared at a glance), then the user's own saved products,
+   * Ranked rows for the full-screen catalog: matching store deals first (those on the product itself
+   * before the ones that only name it, then the best discount, so Biedronka / Lidl / Kaufland can be
+   * compared at a glance), then the user's own saved products,
    * the generic catalog entry, and finally branded shelf products from Open Food Facts.
    *
    * The typed text is always offered last as a [CatalogSourceKind.USER_CUSTOM] row, kept 1:1, so a
@@ -606,6 +619,11 @@ object ProductSearchEngine {
       return onPoint.isNotEmpty() && onPoint.any { !processedFormRx.containsMatchIn(foldDiacritics(it)) }
     }
 
+    // Eggs answer "jajka" before a pasta of five eggs does, whatever the discounts.
+    val isItself = HashMap<String, Boolean>()
+    fun isDealOnItself(ing: CanonicalIngredient?): Boolean =
+      ing != null && isItself.getOrPut(ing.id) { plainness(queryWords, stems, ing) >= NAMED_SO }
+
     // 1. Store deals, best discount first so the cheapest shop is obvious.
     val promoRows = allPromos
       .filter { storeFilter == null || it.storeId == storeFilter }
@@ -616,12 +634,15 @@ object ProductSearchEngine {
           canonical?.let { maxOf(score(it.namePl, it.nameUk), scoreAliases(queryWords, stems, it)) } ?: 0
         )
         if (queryWords.isNotEmpty() && hits == 0) return@mapNotNull null
-        if (!isPrimaryProduct(promo.productTitlePl, promo.productTitleUk)) return@mapNotNull null
+        // "Jaja świeże" are the eggs asked for, though "jajka" is written otherwise.
+        val isNamedOtherwise = isDealOnItself(canonical) && !processedFormRx.containsMatchIn(foldDiacritics(primaryProductHead(promo.productTitlePl)))
+        if (!isNamedOtherwise && !isPrimaryProduct(promo.productTitlePl, promo.productTitleUk)) return@mapNotNull null
         val strong = queryWords.isEmpty() || hits >= queryWords.size
         Triple(promo, canonical, strong)
       }
       .sortedWith(
         compareByDescending<Triple<StorePromo, CanonicalIngredient?, Boolean>> { it.third }
+          .thenByDescending { isDealOnItself(it.second) }
           .thenByDescending { it.first.effectiveDiscountPercent }
           .thenBy { if (it.first.hasPrice) it.first.promoPrice else Double.MAX_VALUE }
           .thenBy { it.first.storeId }
@@ -661,12 +682,16 @@ object ProductSearchEngine {
         .mapNotNull { ing ->
           val hits = maxOf(score(ing.namePl, ing.nameUk), scoreAliases(queryWords, stems, ing))
           if (queryWords.isNotEmpty() && hits == 0) return@mapNotNull null
-          if (!isPrimaryProduct(ing.namePl, ing.nameUk)) return@mapNotNull null
-          ing to hits
+          val rank = plainness(queryWords, stems, ing)
+          if (rank < NAMED_SO && !isPrimaryProduct(ing.namePl, ing.nameUk)) return@mapNotNull null
+          Triple(ing, hits, rank)
         }
-        .sortedByDescending { it.second }
+        .sortedWith(compareByDescending<Triple<CanonicalIngredient, Int, Int>> { it.second }.thenByDescending { it.third })
+        .map { it.first }
         .take(GENERIC_LIMIT)
-      for ((ing, _) in generics) {
+        // Nothing at all by these letters: perhaps one of them is wrong.
+        .ifEmpty { if (results.isEmpty() && brandedMatches.isEmpty()) misspelt(queryWords, catalog) else emptyList() }
+      for (ing in generics) {
         if (results.any { it.sourceKind == CatalogSourceKind.CANONICAL_GENERIC && it.ingredientId == ing.id }) continue
         results.add(
           CatalogItemVariant(
@@ -755,6 +780,57 @@ object ProductSearchEngine {
     }
 
     return results
+  }
+
+  private const val NAMED_SO = 2
+
+  /** 4 = one of the names letter for letter, 3 = the typed words are the product's whole name, 2 = one of its other names, 1 = its first word, 0 = somewhere in it. */
+  private fun plainness(queryWords: List<String>, stems: List<List<String>>, ing: CanonicalIngredient): Int {
+    if (queryWords.isEmpty()) return 0
+    val names = listOf(ing.namePl, ing.nameUk)
+    // A stem of the dictionary is the word without its ending: "maka" for "mąka", "oliwk" for "oliwki".
+    fun isWord(word: String, group: List<String>) = group.any { sameStem(it, word) }
+    fun isWhole(name: String): Boolean {
+      val words = significantWords(name)
+      return words.size == queryWords.size && stems.all { group -> words.any { isWord(it, group) } }
+    }
+    fun isExact(name: String): Boolean {
+      val words = significantWords(name)
+      return words.size == queryWords.size && stems.all { group -> words.any { it in group } }
+    }
+    return when {
+      (names + ing.aliases).any(::isExact) -> 4
+      names.any(::isWhole) -> 3
+      ing.aliases.any { sameWordSet(queryWords, it) } -> NAMED_SO
+      names.any { name -> significantWords(name).firstOrNull()?.let { first -> stems.any { isWord(first, it) } } == true } -> 1
+      else -> 0
+    }
+  }
+
+  /** Products whose name or alias has every typed word with one letter wrong, missing, added or swapped. */
+  private fun misspelt(queryWords: List<String>, catalog: List<CanonicalIngredient>): List<CanonicalIngredient> {
+    if (queryWords.isEmpty() || queryWords.any { it.length < 4 }) return emptyList()
+    return catalog
+      .mapNotNull { ing ->
+        val fitting = (ing.aliases + ing.namePl + ing.nameUk).map(::wordsOf)
+          .filter { words -> queryWords.all { typed -> words.any { isOneLetterOff(typed, it) } } }
+        fitting.minOfOrNull { it.size }?.let { ing to it }
+      }
+      .sortedBy { it.second }.map { it.first }.take(GENERIC_LIMIT)
+  }
+
+  internal fun isOneLetterOff(a: String, b: String): Boolean {
+    if (a == b) return true
+    if (kotlin.math.abs(a.length - b.length) > 1 || a.first() != b.first()) return false
+    val i = commonPrefixLength(a, b)
+    val restA = a.substring(i)
+    val restB = b.substring(i)
+    return when {
+      a.length > b.length -> restA.drop(1) == restB
+      a.length < b.length -> restA == restB.drop(1)
+      restA.drop(1) == restB.drop(1) -> true
+      else -> restA.length >= 2 && restA[0] == restB[1] && restA[1] == restB[0] && restA.drop(2) == restB.drop(2)
+    }
   }
 
   private fun scoreAliases(

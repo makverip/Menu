@@ -5,9 +5,9 @@ import org.json.JSONArray
 import pl.spizarnia.app.data.ContentPackSync
 
 /**
- * Author + licence captions for bundled recipe photos (Wikimedia Commons, CC BY / CC BY-SA / CC0).
- * Source of truth: assets/recipes/CREDITS.json. CC BY(-SA) requires visible attribution in the app.
- * A photo generated for the app (`"source": "generated"`, tools/recipe-photos) is captioned as such instead.
+ * Captions for recipe photos. Source of truth for the bundled ones: assets/recipes/CREDITS.json.
+ * A photo generated for the app (`"source": "generated"`, tools/recipe-photos) is captioned as such; one from
+ * Wikimedia Commons names its author and licence, because CC BY(-SA) requires visible attribution in the app.
  */
 object PhotoCredits {
   @Volatile private var cache: Map<String, String>? = null

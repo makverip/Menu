@@ -346,4 +346,27 @@ class RecipeBrowseTest {
     assertNull(slot(0, 0))
     assertNull(slot(23, 59))
   }
+
+  @Test
+  fun `the search needs neither Polish letters nor the right word order`() {
+    fun found(q: String) = ids(RecipeBrowse.filterRecipeEvaluations(evalAll(emptyList()), RecipeQuery(search = q))).toSet()
+    assertEquals(found("śmietana"), found("smietana"))
+    assertTrue(found("smietana").isNotEmpty())
+    assertTrue("rec_pl_pierogi_ruskie" in found("ruskie pierogi"))
+    assertTrue(found("kurczak z ryżem").isNotEmpty())
+    assertEquals(found("ryżem kurczak"), found("kurczak z ryżem"))
+    assertEquals(recipes.size, found("  ").size)
+    assertEquals(emptySet<String>(), found("kurczak xyz"))
+  }
+
+  @Test
+  fun `the pantry search finds a name however it is typed`() {
+    fun hit(q: String, vararg names: String) = NameSearch.matches(q, *names)
+    assertTrue(hit("smietana 18", "Śmietana 18%", "Сметана 18%"))
+    assertTrue(hit("мясо", "Mięso", "М'ясо"))
+    assertTrue(hit("гречана", "Kasza", "Ґречана крупа"))
+    assertTrue(hit("оселедец", "Śledź", "Оселедець"))
+    assertTrue(hit("sm", "Śmietana", "Сметана"))
+    assertFalse(hit("mleko", "Śmietana", "Сметана"))
+  }
 }

@@ -54,13 +54,13 @@ class ReceiptFilteringTest {
     val expected = linkedMapOf(
       "CHLEB PSZENNY 500G" to "bread",
       "CHLEB TOSTOWY 500G" to "bread",
-      "BAGIETKA PSZENNA" to "bread",
+      "BAGIETKA PSZENNA" to "baguette",
       "POLBAGIETKA" to "bread",
       "WEKA" to "bread",
       "BULKA PARYSKA" to "bread",
       "KAJZERKA" to "rolls",
       "BULKA WROCLAWSKA" to "rolls",
-      "CIABATTA" to "rolls",
+      "CIABATTA" to "ciabatta",
       "GRAHAMKA" to "rolls",
       "BULKA DO HAMBURGEROW" to "rolls",
       "BULKA TARTA 450G" to "breadcrumbs"
@@ -87,7 +87,7 @@ class ReceiptFilteringTest {
     assertEquals(ReceiptSkipReason.NON_FOOD, reasons["PAPIEROSY LM"])
     assertEquals(ReceiptSkipReason.ALCOHOL, reasons["PIWO TYSKIE"])
     // "Łopatka" is also a spatula, but the receipt abbreviation rules know it as pork shoulder
-    assertEquals("pork_loin", r.item("LOPATKA WIEPRZOWA").ingredientId)
+    assertEquals("pork_shoulder", r.item("LOPATKA WIEPRZOWA").ingredientId)
     r.item("PIWO BEZALKOHOLOWE 0,0%")
   }
 
@@ -203,5 +203,80 @@ class ReceiptFilteringTest {
     assertNotEquals("butter", PolishReceiptParser.matchProductToCatalog("Masło orzechowe kremowe", catalog).canonical?.id)
     assertNotEquals("milk", PolishReceiptParser.matchProductToCatalog("Mleko kokosowe 17%", catalog).canonical?.id)
     assertEquals("milk", PolishReceiptParser.matchProductToCatalog("Mleko UHT Pilos 3,2%", catalog).canonical?.id)
+  }
+
+  @Test
+  fun `a product printed under its own catalog name is that product or nothing`() {
+    val bracketsRx = Regex("\\([^)]*\\)")
+    val ways = listOf<(String) -> String>(
+      { it }, { PolishReceiptParser.foldPolishDiacritics(it).uppercase() }, { "$it 200G" }, { it.replace(bracketsRx, "").trim() }
+    )
+    val wrong = ArrayList<String>()
+    var recognised = 0
+    for (product in catalog) for (way in ways) {
+      val title = way(product.namePl)
+      val line = receipt(title).items.firstOrNull { it.isSelected } ?: continue
+      if (line.ingredientId == product.id) recognised++ else wrong += "$title -> ${line.ingredientId}"
+    }
+    assertEquals(emptyList<String>(), wrong)
+    // Household goods, sweets and food to go are hidden; the other four fifths come back as themselves.
+    assertTrue("only $recognised of ${catalog.size * ways.size}", recognised > catalog.size * ways.size * 0.75)
+  }
+
+  @Test
+  fun `the full name goes before the abbreviations`() {
+    val expected = linkedMapOf(
+      "Karkówka" to "pork_neck", "KARKÓWKA B/K" to "pork_neck", "Karkówka wp" to "pork_neck",
+      "Łopatka" to "pork_shoulder", "ŁOPATKA B/K" to "pork_shoulder",
+      "Papryka słodka mielona" to "paprika_sweet", "PAPRYKA MIEL SŁODKA" to "paprika_sweet",
+      "Papryka mielona ostra Prymat" to "paprika_hot", "Papryka czerwona" to "bell_pepper",
+      "Kapusta pekińska" to "chinese_cabbage", "KAPUSTA CZERWONA" to "red_cabbage",
+      "KAPUSTA BIALA KISZONA" to "sauerkraut", "Makrela wędzona" to "smoked_mackerel",
+      "LOSOS WEDZONY PLASTRY" to "smoked_salmon", "FILET Z PSTRAGA" to "trout_fish", "Tunczyk w oleju" to "tuna_canned",
+      "Śmietana 12%" to "sour_cream", "Śmietana 18%" to "sour_cream", "Śmietanka 12%" to "cream_12",
+      "Śmietanka 18%" to "cream_18", "Śmietanka 30%" to "cream_30",
+      "Groszek mrozony" to "frozen_green_peas", "Groszek konserwowy" to "canned_green_peas",
+      "Kasza jęczmienna wiejska" to "pearl_barley", "SZYNKA Z INDYKA" to "poultry_ham"
+    )
+    for ((title, id) in expected) assertEquals(title, id, receipt(title).item(title).ingredientId)
+  }
+
+  @Test
+  fun `abbreviations are still understood`() {
+    val expected = linkedMapOf(
+      "PAPR CZERW" to "bell_pepper", "SMIET 18%" to "sour_cream", "SMIET 30%" to "cream_30", "KURCZ FILET" to "chicken_fillet",
+      "GROSZEK ZIEL MROZ 450G" to "frozen_green_peas", "MIESO MIEL WP" to "minced_meat", "SER GOUDA PL" to "hard_cheese"
+    )
+    for ((title, id) in expected) {
+      val line = receipt(title).item(title)
+      assertEquals(title, id, line.ingredientId)
+      assertTrue(title, line.isSelected)
+    }
+  }
+
+  @Test
+  fun `what is no product of the catalog is not ticked as its neighbour`() {
+    val r = receipt("Filet z dorsza", "FILET Z MORSZCZUKA", "Cebula prażona", "Płatki kukurydziane", "Mleko czekoladowe")
+    assertEquals(emptyList<String>(), r.items.filter { it.isSelected }.map { "${it.rawLine} -> ${it.ingredientId}" })
+    assertEquals(ReceiptSkipReason.NON_FOOD, receipt("Woda utleniona").skippedItems.single().skipReason)
+    assertEquals(ReceiptSkipReason.ALCOHOL, receipt("Wino biale 0,75l").skippedItems.single().skipReason)
+  }
+
+  @Test
+  fun `the tax and payment lines at the foot are no products`() {
+    val r = PolishReceiptParser.parseReceipt(
+      """
+      PARAGON FISKALNY
+      Mleko UHT 1 x3,99 3,99C
+      Opak. zwrotne PET 1 x0,50 0,50C
+      SPRZED. OPOD. PTU C 3,99
+      Kwota C 05,00% 0,19
+      SUMA PLN 3,99
+      Płatność kartą 3,99
+      Karta VISA 3,99
+      """.trimIndent(),
+      catalog
+    )
+    assertEquals(listOf("milk"), r.items.map { it.ingredientId })
   }
 }

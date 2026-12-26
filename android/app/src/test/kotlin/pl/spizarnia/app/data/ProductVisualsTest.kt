@@ -8,6 +8,7 @@ import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import pl.spizarnia.app.model.AisleCategory
+import pl.spizarnia.app.model.OfferPictures
 
 class ProductVisualsTest {
 
@@ -38,13 +39,31 @@ class ProductVisualsTest {
     )
   }
 
+  /** The app's own pictures its products show, by file name, as the catalogue points at them. */
+  private val shownOwn: Map<String, List<String>> =
+    (ProductVisuals.allKeys + SeedCatalog.ingredients.map { it.id }).toSet()
+      .groupBy { CanonicalPhotoCatalog.photoUrlFor(it) }
+      .filterKeys { it.startsWith(OfferPictures.OWN_PRODUCTS) }
+      .mapKeys { it.key.removePrefix(OfferPictures.OWN_PRODUCTS) }
+
   @Test
-  fun `bundled pack pictures all belong to a key`() {
-    val dir = repoFile("android/app/src/main/assets").resolve("products")
-    val orphans = dir.listFiles().orEmpty()
-      .map { it.name }
-      .filter { !it.endsWith(".webp") || it.removeSuffix(".webp") !in ProductVisuals.allKeys }
-    assertTrue("Unexpected files in assets/products: $orphans", orphans.isEmpty())
+  fun `every picture of the app's own is in the app, and none lies there unused`() {
+    val files = repoFile("android/app/src/main/assets").resolve("products").listFiles().orEmpty()
+    assertEquals(shownOwn.keys.sorted(), files.map { it.name }.sorted())
+    for (f in files) assertTrue("${f.name}: ${f.length()} bytes", f.length() in 1_500..80_000)
+  }
+
+  @Test
+  fun `a picture several products share is described for all of them`() {
+    val shared = Json.parseToJsonElement(repoFile("tools/product-pack/shared-subjects.json").readText()).jsonObject.keys
+    val needless = shared.filter { shownOwn["$it.webp"].orEmpty().size < 2 }
+    assertTrue("Described as shared, but only one product shows it: $needless", needless.isEmpty())
+  }
+
+  @Test
+  fun `no product picture is read from a site the app gave up`() {
+    val retired = SeedCatalog.ingredients.map { CanonicalPhotoCatalog.photoUrlFor(it.id) }.filter { SpizarniaDatabase.isRetiredPhoto(it) }
+    assertEquals(emptyList<String>(), retired)
   }
 
   @Test

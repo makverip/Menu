@@ -59,10 +59,10 @@ object SeedCatalog {
     CanonicalIngredient("chicken_fillet", "Pierś z kurczaka", "Куряче філе", listOf("filet z kurczaka", "filet z piersi kurczaka", "kurczak", "філе курки", "курка"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 500.0, lowStockBaseQty = 180.0, referencePackPricePln = 13.49),
     CanonicalIngredient("minced_meat", "Mięso mielone", "Фарш", listOf("mielone", "mięso mielone wieprzowe", "фарш свинячо-яловичий"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 500.0, lowStockBaseQty = 180.0, referencePackPricePln = 12.49),
     CanonicalIngredient("bacon_ham", "Boczek lub szynka", "Бекон або шинка", listOf("boczek", "szynka", "polędwica", "бекон", "шинка"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 200.0, lowStockBaseQty = 70.0, referencePackPricePln = 8.99),
-    CanonicalIngredient("pork_loin", "Schab wieprzowy", "Свинячий биток", listOf("schab", "свинина", "łopatka", "karkówka"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 500.0, lowStockBaseQty = 180.0, referencePackPricePln = 13.99),
+    CanonicalIngredient("pork_loin", "Schab wieprzowy", "Свинячий биток", listOf("schab", "свинина"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 500.0, lowStockBaseQty = 180.0, referencePackPricePln = 13.99),
     CanonicalIngredient("beef_meat", "Wołowina", "Яловичина", listOf("wołowina gulaszowa", "udziec wołowy", "antrykot", "яловичина", "телятина"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 500.0, lowStockBaseQty = 180.0, referencePackPricePln = 22.99),
     CanonicalIngredient("sausage", "Kiełbasa", "Ковбаса", listOf("kiełbasa śląska", "biała kiełbasa", "parówki", "kabanosy", "сосиски", "сардельки"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 400.0, lowStockBaseQty = 120.0, referencePackPricePln = 11.99),
-    CanonicalIngredient("salmon_fish", "Łosoś / Ryba", "Лосось / Риба", listOf("łosoś", "filet z dorsza", "ryba", "лосось", "риба"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 250.0, lowStockBaseQty = 100.0, referencePackPricePln = 16.99),
+    CanonicalIngredient("salmon_fish", "Łosoś / Ryba", "Лосось / Риба", listOf("łosoś", "ryba", "лосось", "риба"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 250.0, lowStockBaseQty = 100.0, referencePackPricePln = 16.99),
     CanonicalIngredient("tuna_canned", "Tuńczyk w puszce", "Тунець консервований", listOf("tuńczyk", "tuńczyk w sosie własnym", "tuńczyk w oleju", "тунець"), AisleCategory.MEAT_FISH, UnitCode.GRAM, 160.0, lowStockBaseQty = 80.0, referencePackPricePln = 6.99),
 
     // Veg & Fruit (50+ Polish market coverage)

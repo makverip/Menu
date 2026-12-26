@@ -22,7 +22,7 @@ data class ScaledAmount(
 
 /**
  * Servings scaling for the cooking mode (plan §B6): factor `k = servings / baseServings`, the
- * ingredient's `scaling` rule (linear / fixed / to_taste) and kitchen rounding — pieces to ½,
+ * ingredient's `scaling` rule (linear / fixed / to_taste) and kitchen rounding — pieces to ½ (less than half a piece to ¼),
  * eggs to whole ones, grams and millilitres to 5 or 10, spoons to ¼, a small share of a pack to 0.01. Times never scale.
  */
 object CookingScaler {
@@ -35,6 +35,15 @@ object CookingScaler {
   /** How many times more of [ingredient] the servings call for: a "fixed" one (a bay leaf) stays as it is. */
   fun factorFor(ingredient: RecipeIngredient, k: Double): Double =
     if (ingredient.scaling == RecipeIngredient.SCALING_FIXED) 1.0 else k
+
+  /**
+   * What the pantry gives and the list gets for [ingredient] at [k] times the servings. Eggs are whole
+   * here too: the cook who is told to break 2 has not used 1,5.
+   */
+  fun neededQty(ingredient: RecipeIngredient, k: Double): Double {
+    val raw = ingredient.quantity * factorFor(ingredient, k)
+    return if (isEgg(ingredient)) round(raw, ingredient.unit, egg = true).qty else KitchenEngine.roundQty(raw)
+  }
 
   /**
    * The key the cooking mode uses for the ingredient at [index]: its v2 key or ingredientId, else a
@@ -59,7 +68,7 @@ object CookingScaler {
   fun round(raw: Double, unit: UnitCode, egg: Boolean): ScaledAmount {
     if (raw <= 0.0) return ScaledAmount(0.0, unit)
     val rounded = when (unit) {
-      UnitCode.PCS -> if (egg) max(1.0, roundTo(raw, 1.0)) else max(0.5, roundTo(raw, 0.5))
+      UnitCode.PCS -> if (egg) max(1.0, roundTo(raw, 1.0)) else if (raw < 0.5) max(0.25, roundTo(raw, 0.25)) else roundTo(raw, 0.5)
       UnitCode.SLICE, UnitCode.CLOVE -> max(1.0, roundTo(raw, 1.0))
       UnitCode.GRAM, UnitCode.MILLILITER -> when {
         raw < 10.0 -> max(1.0, roundTo(raw, 1.0))

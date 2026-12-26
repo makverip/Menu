@@ -484,4 +484,26 @@ class KitchenEngineTest {
     val same = KitchenEngine.withQuantity(stockItem(1000.0), 1.0, UnitCode.LITER, now = 5_000L)
     assertEquals(1_000L, same.stockedAt)
   }
+
+  @Test
+  fun `every catalog name resolves to its own product`() {
+    val all = pl.spizarnia.app.data.SeedCatalog.ingredients
+    val wrong = all.flatMap { p -> listOf(p.namePl, p.nameUk).map { it to p.id } }
+      .filter { (name, id) -> KitchenEngine.resolveCanonical(name, all)?.id != id }
+    assertEquals(emptyList<Pair<String, String>>(), wrong)
+  }
+
+  @Test
+  fun `a typed name goes to its own product before a broader one`() {
+    val all = pl.spizarnia.app.data.SeedCatalog.ingredients
+    val expected = mapOf(
+      "Rukola" to "arugula", "Зелена цибуля" to "spring_onion", "Телятина" to "veal_meat", "Лаваш" to "lavash",
+      "Chleb żytni" to "rye_bread", "Pomidorki koktajlowe" to "cherry_tomatoes", "Kabanosy" to "kabanosy_sausage",
+      "Kiełbasa śląska" to "silesian_sausage", "Biała kiełbasa" to "white_sausage", "Вода 5Л" to "water_5l",
+      // The note in brackets counts, unless it is only about size or cutting.
+      "Makaron (jajeczny)" to "egg_noodles", "Makaron (razowy)" to null, "Cebula (drobno posiekana)" to "onion",
+      "Jajka (duże)" to "eggs", "Цибуля (велика)" to "onion"
+    )
+    assertEquals(expected, expected.keys.associateWith { KitchenEngine.resolveCanonical(it, all)?.id })
+  }
 }

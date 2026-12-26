@@ -44,7 +44,11 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalAccessibilityManager
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
@@ -69,6 +73,9 @@ private const val UNDO_DURATION_MS = 4_500L
 
 /** How long a plain information message stays up. */
 private const val INFO_DURATION_MS = 2_600L
+
+/** The most a message is stretched for somebody who needs longer to reach it. */
+private const val LONGEST_DURATION_MS = 30_000L
 
 private val ToastSurface = Color(0xFF2A2A2A)
 
@@ -122,7 +129,11 @@ private fun UndoToastCard(
 ) {
   val currentOnDismiss by rememberUpdatedState(onDismiss)
   val hasAction = message.actionLabel != null
-  val total = if (hasAction) UNDO_DURATION_MS else INFO_DURATION_MS
+  val base = if (hasAction) UNDO_DURATION_MS else INFO_DURATION_MS
+  // With a screen reader or "time to take action" set on the phone, but never "until dismissed".
+  val total = LocalAccessibilityManager.current
+    ?.calculateRecommendedTimeoutMillis(base, containsIcons = false, containsText = true, containsControls = hasAction)
+    ?.coerceIn(base, LONGEST_DURATION_MS) ?: base
   var remainingMs by remember(message.id) { mutableLongStateOf(total) }
 
   LaunchedEffect(message.id, isActive) {
@@ -199,7 +210,7 @@ private fun UndoToastCard(
       color = TextPrimary,
       maxLines = 2,
       overflow = TextOverflow.Ellipsis,
-      modifier = Modifier.weight(1f)
+      modifier = Modifier.weight(1f).semantics { liveRegion = LiveRegionMode.Polite }
     )
     if (message.actionLabel != null) {
       Box(

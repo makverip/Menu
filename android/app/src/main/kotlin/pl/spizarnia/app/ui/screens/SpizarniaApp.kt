@@ -14,6 +14,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.CompositionLocalProvider
@@ -25,6 +27,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -404,13 +407,17 @@ private fun BottomNavItem(
       }
     }
     Spacer(Modifier.height(4.dp))
-    Text(
+    BasicText(
       text = label,
-      fontFamily = InterFamily,
-      fontSize = 12.sp,
-      fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
-      color = if (selected) TextPrimary else TextTertiary,
-      maxLines = 1
+      style = TextStyle(
+        fontFamily = InterFamily,
+        fontWeight = if (selected) FontWeight.SemiBold else FontWeight.Medium,
+        color = if (selected) TextPrimary else TextTertiary
+      ),
+      maxLines = 1,
+      softWrap = false,
+      // With the largest system font a label is made to fit instead of losing its end.
+      autoSize = TextAutoSize.StepBased(minFontSize = 9.sp, maxFontSize = 12.sp, stepSize = 0.5.sp)
     )
   }
 }

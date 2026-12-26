@@ -2,6 +2,7 @@ package pl.spizarnia.app.domain
 
 import java.text.Normalizer
 import java.util.UUID
+import java.util.concurrent.ConcurrentHashMap
 import kotlin.math.max
 import kotlin.math.min
 import pl.spizarnia.app.data.GroceryClassifier
@@ -72,9 +73,10 @@ object PolishReceiptParser {
     ),
     "pollock_fillet" to listOf("filet z mintaj", "fil mintaj", "mintaj filet", "mintaj fil"),
     "salmon_fish" to listOf(
-      "filet z losos", "filet z dorsz", "filet z morszczuk", "filet z pstrag", "filet z makrel",
-      "filet z mirun", "filet z tilapi", "filet z halibut", "filet ryb"
+      "filet z losos", "filet ryb"
     ),
+    "trout_fish" to listOf("filet z pstrag"),
+    "halibut_fish" to listOf("filet z halibut"),
     "herring_fish" to listOf(
       "filet sledz", "plat sledz", "sledz w olej", "sledz po wiejsk", "sledzie ", "platki sledziow"
     ),
@@ -100,23 +102,28 @@ object PolishReceiptParser {
     "pork_ribs" to listOf("zeberka wieprz", "zeberka surow", "zeberka wedz"),
     "pork_tenderloin" to listOf("poledwiczka wieprz", "poledwiczki wieprz", "poledwiczka surow"),
     "pork_loin" to listOf(
-      "schab wieprz", "schab b/k", "schab bez kosci", "lopatka wieprz", "karkowka wieprz",
-      "szynka wieprz swiez"
+      "schab wieprz", "schab b/k", "schab bez kosci", "szynka wieprz swiez"
     ),
+    "pork_neck" to listOf("karkowk"),
+    "pork_shoulder" to listOf("lopatka wieprz", "lopatka wp", "lopatka b/k", "lopatka b k", "lopatka bez kosci", "lopatka swiez"),
+    "raw_bacon" to listOf("boczek surow"),
+    "poultry_ham" to listOf("szynka z indyk", "szynka z kurcz", "szynka drobiow"),
+    "poledwica_sopocka" to listOf("poledwica sopock"),
     "bacon_ham" to listOf(
-      "boczek wedz", "boczek surow", "boczek kroj", "boczek plastry", "szynka konserw",
-      "szynka gotow", "szynka z indyka", "szynka wiejska", "poledwica sopock", "poledwica lososiow"
+      "boczek wedz", "boczek kroj", "boczek plastry", "szynka konserw",
+      "szynka gotow", "szynka wiejska", "poledwica lososiow"
     ),
     "sausage" to listOf(
       "kielbasa slask", "kielbasa podwaw", "kielbasa wiejsk", "kielbasa torun", "parowki berlinki",
-      "parowki z szynk", "parowki drobiow", "parowki wieprz", "kabanosy", "frankfurterki"
+      "parowki z szynk", "parowki drobiow", "parowki wieprz", "frankfurterki"
     ),
-    "salmon_fish" to listOf(
-      "losos norwesk", "losos wedz", "losos atlant", "losos porcj",
-      "tunczyk w sos", "tunczyk w olej", "makrela wedz"
-    ),
+    "kabanosy_sausage" to listOf("kabanos"),
+    "smoked_salmon" to listOf("losos wedz"),
+    "smoked_mackerel" to listOf("makrela wedz"),
+    "tuna_canned" to listOf("tunczyk w sos", "tunczyk w olej"),
+    "salmon_fish" to listOf("losos norwesk", "losos atlant", "losos porcj"),
     // Before "milk": a lactose-free carton is its own product on the shelf and in the pantry.
-    "lactose_free_milk" to listOf("mleko bez laktoz", "mleko bezlaktoz", "mleko lactose free"),
+    "lactose_free_milk" to listOf("mleko bez laktoz", "mleko bezlaktoz", "mleko lactose free", "mleko b lakt", "mleko uht b lakt"),
     "milk" to listOf(
       "mleko uht", "mleko swieze", "mleko pasteryz", "mleko laciate", "mleko pilos",
       "mleko prawdziwe", "mleko wypasione", "mleko polskie", "mleko wiejsk", "mleko mlekovita",
@@ -149,17 +156,19 @@ object PolishReceiptParser {
     ),
     "hard_cheese" to listOf(
       "ser zolty", "ser gouda", "ser edamsk", "ser morsk", "ser krolewsk", "ser salami",
-      "ser cheddar", "ser radamer", "ser tylzyck", "swiatowid gouda", "pilos gouda", "ser w plastr"
+      "ser tylzyck", "swiatowid gouda", "pilos gouda", "ser w plastr"
     ),
     "mozzarella" to listOf(
       "ser mozzarella", "mozzarella kulk", "mozzarella light", "mozzarella klas", "mozzarella w zalew"
     ),
     "sour_cream" to listOf(
-      "smietana 18", "smietana 12", "smietana 22", "smietana do zup", "piatnica smietan",
+      "smietana 18", "smietana 12", "smietana 22", "smiet 18", "smiet 12", "smiet 22", "smietana do zup", "piatnica smietan",
       "pilos smietana", "krasnystaw smietan", "delikate smietana"
     ),
+    "cream_12" to listOf("smietanka 12"),
+    "cream_18" to listOf("smietanka 18"),
     "cream_30" to listOf(
-      "smietanka 30", "smietanka 36", "smietanka uht", "smietanka kremow", "laciata smietanka"
+      "smietanka 30", "smietanka 36", "smiet 30", "smiet 36", "smietanka uht", "smietanka kremow", "laciata smietanka"
     ),
     "yogurt" to listOf(
       "jogurt natural", "jogurt greck", "jogurt typu greck", "skyr natural", "bakoma jogurt",
@@ -178,7 +187,7 @@ object PolishReceiptParser {
     ),
     // Before "tomatoes": a punnet of cocktail tomatoes is its own product on the shelf.
     "cherry_tomatoes" to listOf(
-      "pomidorki koktajl", "pomidor koktajl", "pomidorki cherry", "pomidory cherry", "pomidorki czereni"
+      "pomidorki koktajl", "pomidor koktajl", "pomidory koktajl", "pomidorki cherry", "pomidory cherry", "pomidorki czereni"
     ),
     "tomatoes" to listOf(
       "pomidor malin", "pomidory malin", "pomidor galazk", "pomidory galazk", "pomidor luz",
@@ -190,7 +199,8 @@ object PolishReceiptParser {
       "ogorek ziel", "ogorek dlug", "ogorek szklarn", "ogorki grunt", "ogorek grunt", "ogorek krotk", "ogorek luz"
     ),
     "bell_pepper" to listOf(
-      "papryka czerw", "papryka zolt", "papryka ziel", "papryka mix", "papryka slodk", "papryka luz"
+      "papryka czerw", "papryka zolt", "papryka ziel", "papryka mix", "papryka slodk", "papryka luz",
+      "papr czerw", "papr zolt", "papr ziel"
     ),
     "mushrooms" to listOf(
       "pieczarki swiez", "pieczarka bial", "pieczarki biale", "pieczarki tack", "pieczarki brunat", "pieczarki polsk"
@@ -204,13 +214,15 @@ object PolishReceiptParser {
     "beetroot" to listOf(
       "burak czerw", "buraki czerw", "burak luz", "buraki gotow", "burak myty"
     ),
+    "chinese_cabbage" to listOf("kapusta pek", "kap pek"),
+    "red_cabbage" to listOf("kapusta czerw"),
     // "kapusta kiszona" belongs to sauerkraut, which claims it further down the list.
-    "cabbage" to listOf(
-      "kapusta bial", "kapusta mlod", "kapusta pekinsk", "kapusta czerw", "kapusta glow"
-    ),
+    "cabbage" to listOf("kapusta bial", "kapusta mlod", "kapusta glow"),
     "garlic" to listOf(
       "czosnek polsk", "czosnek glowk", "czosnek siatk", "czosnek szt", "czosnek luz"
     ),
+    "coriander_seed" to listOf("kolendra miel", "kolendra ziarn"),
+    "fresh_cilantro" to listOf("kolendra swiez", "kolendra pecz", "kolendra donicz"),
     "herbs" to listOf(
       "koperek peczek", "szczypiorek pecz", "natka pietruszk", "pietruszka natk", "bazylia donicz", "kolendra"
     ),
@@ -220,7 +232,8 @@ object PolishReceiptParser {
     // Before "lettuce": a bag of baby leaves is its own product, not a head of lettuce.
     "salad_mix" to listOf("salata baby", "mix salat"),
     "arugula" to listOf("rukola", "rokietta"),
-    "lettuce" to listOf("salata maslow", "salata lodow", "salata rzymsk", "roszponka"),
+    "romaine_lettuce" to listOf("salata rzymsk"),
+    "lettuce" to listOf("salata maslow", "salata lodow", "roszponka"),
     "spinach" to listOf("szpinak baby", "szpinak swiez", "szpinak lisci"),
     "radish" to listOf("rzodkiewka pecz", "rzodkiewka czerw"),
     "corn" to listOf("kukurydza konserw", "kukurydza zlocist", "kolba kukurydz"),
@@ -261,6 +274,7 @@ object PolishReceiptParser {
     "buckwheat" to listOf("kasza grycz", "gryczana prazon", "kasza biala grycz"),
     "rice" to listOf("ryz bialy", "ryz basmati", "ryz jasmin", "ryz parboiled", "ryz dlugoz"),
     // Biedronka prints "Makaron" as "Mak" ("MakSpagPastani500g"), which must never read as poppy seeds.
+    "rice_noodles" to listOf("makaron ryz", "mak ryz"),
     "pasta" to listOf(
       "makaron", "spaghetti", "pastani",
       "mak spag", "mak penne", "mak swid", "mak kokard", "mak nitk", "mak rurk", "mak pior",
@@ -271,14 +285,17 @@ object PolishReceiptParser {
     "poppy_seeds" to listOf("mak niebieski", "mak do strucli", "mak mielon", "mak konopn", "mak piekar"),
     // Before "flour": potato starch is also sold as "mąka ziemniaczana", but it is not flour.
     "potato_starch" to listOf("maka ziemniacz", "skrobia ziemniacz", "krochmal"),
+    "rye_flour" to listOf("maka zytn"),
+    "wholewheat_flour" to listOf("maka pelnoziarn"),
     // Leading/trailing spaces mark word boundaries: " maka " is flour, never "makaron".
     "flour" to listOf(
-      "maka pszen", "maka tortow", "maka poznan", "maka luksus", "maka krupcz", "maka chleb", "maka zytn",
-      "maka orkisz", "maka razow", "maka pelnoziarn", " maka "
+      "maka pszen", "maka tortow", "maka poznan", "maka luksus", "maka krupcz", "maka chleb",
+      "maka orkisz", "maka razow", " maka "
     ),
+    "rye_bread" to listOf("chleb zytn"),
     // Loaves: Polish receipts print the Ukrainian "батон" as BAGIETKA / WEKA / BUŁKA PARYSKA.
     "bread" to listOf(
-      "chleb tost", "chleb balton", "chleb zytn", "chleb wiejsk", "chleb kroj", "chleb razow", "chleb slonecz",
+      "chleb tost", "chleb balton", "chleb wiejsk", "chleb kroj", "chleb razow", "chleb slonecz",
       "chleb", "baltonowsk", "bagietk", "polbagietk", " weka ", "bulka paryska", "pieczywo", "razowiec",
       // Biedronka's toast loaves print as "Tost Maślany" / "Tost pszenny"
       "tost maslan", "tost pszen"
@@ -330,10 +347,12 @@ object PolishReceiptParser {
     "squid" to listOf("kalmar"),
     "kale" to listOf("jarmuz"),
     "canned_beans" to listOf("fasola czerw", "fasola bial", "fasola konser", "fasolka w sos"),
+    "frozen_green_peas" to listOf("groszek mroz", "groszek ziel mroz", "groszek zielony mroz"),
     "canned_green_peas" to listOf("groszek konser", "groszek zielon", "groszek w puszc"),
     "chickpeas" to listOf("ciecierzyc", "cieciorka"),
     "olives" to listOf("oliwki ziel", "oliwki czarn", "oliwki bez pestek", "oliwki z pestk"),
-    "pickles" to listOf("ogorki kisz", "ogorki kwasz", "ogorek kisz", "ogorki konser", "korniszon"),
+    "pickles" to listOf("ogorki kisz", "ogorki kwasz", "ogorek kisz", "ogorki konser"),
+    "pickled_gherkins" to listOf("korniszon"),
     "sauerkraut" to listOf("kapusta kiszon", "kapusta kwasz", "kapusta z beczk"),
     "maple_syrup" to listOf("syrop klonow"),
     "brown_sugar" to listOf("cukier trzcin", "cukier brazow", "cukier demerara"),
@@ -341,7 +360,7 @@ object PolishReceiptParser {
     "baking_powder" to listOf("proszek do piecz", "proszek do ciast"),
     "baking_soda" to listOf("soda oczyszcz", "soda spozyw"),
     "dry_yeast" to listOf("drozdze susz", "drozdze instant", "drozdze w prosz"),
-    "fresh_yeast" to listOf("drozdze swiez", "drozdze babuni", "drozdze prasow"),
+    "fresh_yeast" to listOf("drozdze swiez", "drozdze babuni", "drozdze prasow", "drozdze 100", "drozdze 42"),
     "citric_acid" to listOf("kwasek cytryn", "kwas cytrynow"),
     "gelatin" to listOf("zelatyna", "zelatyn wieprz"),
     "pearl_barley" to listOf("kasza jeczm", "kasza perlow", "kasza wiejsk", "kasza mazursk"),
@@ -376,7 +395,7 @@ object PolishReceiptParser {
   )
 
   private val footerMarkerRx = Regex(
-    """(SPRZEDA[ŻZ]\s+OPODATK|^\s*SP\.?\s*OP\.?\s*[A-G]|^\s*PTU\s+[A-G]\b|^\s*SUMA\s+PTU\b|^\s*PODATEK\s+PTU\b|^\s*SUMA\s*(?:PLN|:|\d)|\bSUMA\s+PLN\b|^\s*RAZEM\b|\bDO\s+ZAP[ŁL]ATY\b|^\s*GOT[ÓO]WKA\b|^\s*KARTA\s+P[ŁL]AT|^\s*ROZLICZENIE\s+P[ŁL]AT)""",
+    """(SPRZED(?:A[ŻZ]|\.)?\s*OPOD|^\s*KWOTA\s+(?:PTU\s+)?[A-G]\b|^\s*P[ŁL]ATNO[ŚS][ĆC]\b|^\s*RESZTA\b|^\s*SP\.?\s*OP\.?\s*[A-G]|^\s*PTU\s+[A-G]\b|^\s*SUMA\s+PTU\b|^\s*PODATEK\s+PTU\b|^\s*SUMA\s*(?:PLN|:|\d)|\bSUMA\s+PLN\b|^\s*RAZEM\b|\bDO\s+ZAP[ŁL]ATY\b|^\s*GOT[ÓO]WKA\b|^\s*KARTA\s+(?:P[ŁL]AT|VISA|MASTER)|^\s*ROZLICZENIE\s+P[ŁL]AT)""",
     RegexOption.IGNORE_CASE
   )
 
@@ -440,7 +459,7 @@ object PolishReceiptParser {
   )
 
   private val nonFoodSkipRx = Regex(
-    """(REKLAM[ÓO]WKA|TORBA\s+(?:FOLIOW|PAPIEROW|ZAKUP|EKO|BAWE|CHLODN)|SIATKA\s+ZAKUP|OP[ŁL]ATA\s+RECYKL|OP[ŁL]\.?\s*RECYKL|\bKAUCJA\b|DO[ŁL]ADOWANIE|KARTA\s+PODARUNK)""",
+    """(REKLAM[ÓO]WKA|TORBA\s+(?:FOLIOW|PAPIEROW|ZAKUP|EKO|BAWE|CHLODN)|SIATKA\s+ZAKUP|OP[ŁL]ATA\s+RECYKL|OP[ŁL]\.?\s*RECYKL|\bKAUCJA\b|\b(?:OPAK\w*|BUT\w*)\.?\s+(?:ZWROTN|KAUCYJ)|DO[ŁL]ADOWANIE|KARTA\s+PODARUNK)""",
     RegexOption.IGNORE_CASE
   )
 
@@ -492,7 +511,7 @@ object PolishReceiptParser {
   private val purposeSplitRx = Regex("""\s(?:do|na)\s""")
 
   /** Non-food the leaflet classifier does not cover: tobacco, lottery, press, tickets. */
-  private val extraNonFoodRx = Regex("""\b(?:papieros|tyton|heets|terea|iqos|marlboro|lotto|zdrapk|gazeta|czasopism|bilet|karma\b|dla (?:kot|psa\b|psow)|whiskas|pedigree|friskies|szampon|odzywka do|mydl[oa]\b|dezodorant|balsam do|krem do (?:rak|twarzy|stop|ciala)|zel (?:pod|do)\b|past[ay] do zeb|plyn do)""")
+  private val extraNonFoodRx = Regex("""\b(?:papieros|tyton|heets|terea|iqos|marlboro|lotto|zdrapk|gazeta|czasopism|bilet|karma\b|dla (?:kot|psa\b|psow)|whiskas|pedigree|friskies|szampon|odzywka do|mydl[oa]\b|dezodorant|woda utlenion|balsam do|krem do (?:rak|twarzy|stop|ciala)|zel (?:pod|do)\b|past[ay] do zeb|plyn do)""")
 
   // ---- Look-alike products that must not stand for a cooking ingredient ----
 
@@ -507,6 +526,14 @@ object PolishReceiptParser {
       """\b(?:indyk|indi|losos|dorsz|mintaj|sledz|makrel|pstrag|morszczuk|mirun|tilapi|halibut|""" +
         """ryb|karp|sandacz|tuncz|wieprz|wolow|kaczk|gesi|anchov)"""
     ),
+    "salmon_fish" to Regex("""\b(?:dorsz|mintaj|sledz|makrel|pstrag|morszczuk|mirun|tilapi|halibut|karp|sandacz|tuncz)"""),
+    "halibut_fish" to Regex("""\b(?:dorsz|mintaj|makrel|pstrag|morszczuk|mirun|tilapi|karp|sandacz)"""),
+    "pollock_fillet" to Regex("""\b(?:dorsz|makrel|pstrag|morszczuk|mirun|tilapi|halibut|karp|sandacz)"""),
+    "bell_pepper" to Regex("""\bmiel|\bwedz|\bkonserw|\bmarynow"""),
+    "dried_onion" to Regex("""\bprazon"""),
+    "cabbage" to Regex("""\bkisz|\bkwasz"""),
+    "canned_green_peas" to Regex("""\bmroz"""),
+    "corn_puffs" to Regex("""\bplatki"""),
     // "Mak" on a Biedronka receipt is nearly always "Makaron": poppy seeds say so by name.
     "poppy_seeds" to Regex(
       """\bmak(?:aron|\s*(?:spag|penne|swid|fusil|pior|rurk|kokard|nitk|muszl|lasag|tagliat|lazank|""" +
@@ -515,9 +542,10 @@ object PolishReceiptParser {
     ),
     "plum" to Regex("""\bpomid|\bschab|\bsledz|\bherbat|\bczekolad|\bcukierk|\bpowidl"""),
     "milk" to Regex(
-      """\bmleko (?:kokos|owsian|sojow|migdal|ryzow|roslin|zageszcz|skondens|w proszku|czekolad|kakao|truskaw|banan|wanil)|""" +
-        """\bmleczk|\bmleczn|\bnapoj"""
+      """\bmleko (?:kokos|owsian|sojow|migdal|ryzow|roslin|zag\b|zageszcz|skondens|w proszku|czekolad|kakao|truskaw|banan|wanil)|""" +
+        """\bmleczk|\bmleczn|\bnapoj|\bb(?:ez)? ?lakt"""
     ),
+    "coconut_milk" to Regex("""\b(?:czekolad|kakao|wanil|truskaw|banan)"""),
     "bread" to Regex("""\bkwas chleb|\bmaka\b|\bzakwas|\bprzypraw|\bchlebow"""),
     "rolls" to Regex("""\bbulk[aiy] tart|\bmaka\b"""),
     "hard_cheese" to Regex("""\bserek|\bsernik|\bserow"""),
@@ -528,7 +556,7 @@ object PolishReceiptParser {
   /** Processed products named after a fruit or vegetable: tomato juice is not tomatoes, pumpkin seeds are not pumpkin. */
   private val processedProduceRx = Regex(
     """\b(?:sok|soki|nektar|napoj|syrop|dzem|konfitur|powidl|kompot|lemoniad|herbat\w*|zupa|zupka|sos|mus|musy|musik|""" +
-      """przecier|platki|galaretk|kisiel|budyn|przypraw\w*|aromat|pestk\w*|suszon\w*|kandyzow\w*|liofiliz\w*|chips\w*|chrupk\w*)\b"""
+      """przecier|platki|galaretk|kisiel|budyn|przypraw\w*|aromat|pestk\w*|suszon\w*|prazon\w*|granulowan\w*|kandyzow\w*|liofiliz\w*|chips\w*|chrupk\w*)\b"""
   )
 
   /**
@@ -580,12 +608,129 @@ object PolishReceiptParser {
     if (isReadyToEatKey(normKey)) return ReceiptSkipReason.READY_TO_EAT
     // Before the abbreviations: "KARMA DLA KOTA FILET" is not a chicken fillet.
     if (extraNonFoodRx.containsMatchIn(normKey)) return ReceiptSkipReason.NON_FOOD
+    catalogNameMatch(titleRaw, normKey, catalog)?.let {
+      if (it.ingredient.aisle == AisleCategory.HOUSEHOLD) return ReceiptSkipReason.NON_FOOD
+      if (it.isExact) return null
+    }
     if (abbreviationRuleMatch(titleRaw, normKey, catalog) != null) return null
     return when (GroceryClassifier.classify(titleRaw)) {
       GroceryClassifier.Kind.NON_FOOD -> ReceiptSkipReason.NON_FOOD
       GroceryClassifier.Kind.ALCOHOL -> ReceiptSkipReason.ALCOHOL
       else -> null
     }
+  }
+
+  // ---- Products printed under the catalog's own name ----
+
+  private class NameMatch(val ingredient: CanonicalIngredient, val isExact: Boolean)
+
+  /** The tax letter at the end of a line, but not the grams of "200 G". */
+  private val trailingVatNotGramsRx = Regex("""\s+[a-f]$|(?<!\d)\s+g$""")
+  private val percentValueRx = Regex("""(\d+)(?:[.,](\d+))?\s*%""")
+  private val eitherWordRx = Regex("""([^\s/()]+)/([^\s/()]+)""")
+  private val bracketsRx = Regex("""\([^)]*\)""")
+
+  /**
+   * The words of a name to compare it by. The fat content stays, as the one word "p18" or "p3x2":
+   * it is all that tells one cream from another.
+   */
+  private fun nameWords(raw: String): List<String> {
+    var s = repairPolishReceiptOcr(foldPolishDiacritics(splitGluedWords(raw))).replace(trailingVatNotGramsRx, "")
+    s = percentValueRx.replace(s) { m ->
+      val tenths = m.groupValues[2].trimEnd('0')
+      " p${m.groupValues[1]}${if (tenths.isEmpty()) "" else "x$tenths"} "
+    }
+    s = s.replace(packWeightRx, " ").replace(looseWeightWordRx, " ").replace(nonKeyCharRx, " ").trim()
+    return if (s.isEmpty()) emptyList() else s.split(whitespaceRx)
+  }
+
+  /** The catalog's names cut into words once: every line of a receipt is held against all of them. */
+  private val spellingsOf = ConcurrentHashMap<String, List<List<String>>>()
+
+  /** The ways a catalog name can be printed: without its note in brackets, by either side of a "/". */
+  private fun spellings(name: String): List<List<String>> = spellingsOf.getOrPut(name) {
+    val whole = listOf(name, name.replace(bracketsRx, " "))
+    (whole + whole.flatMap { it.split(" / ") })
+      .flatMap { listOf(it, eitherWordRx.replace(it, "$1"), eitherWordRx.replace(it, "$2")) }
+      .map { nameWords(it) }.filter { it.isNotEmpty() }.distinct()
+  }
+
+  private const val WHOLE_WORD_FIT = 9
+
+  /** How well a printed word stands for a word of the name: as it is, in another case, cut short; 0 = not at all. */
+  private fun wordFit(printed: String, word: String): Int = when {
+    printed == word -> 10
+    word.length < 4 || word.any { it.isDigit() } -> 0
+    ProductSearchEngine.sameStem(printed, word) -> WHOLE_WORD_FIT
+    printed.length >= 4 && word.startsWith(printed) -> 5
+    else -> 0
+  }
+
+  private val qualifierWords = setOf("z", "ze", "w", "we", "na", "do", "o")
+
+  @Volatile private var wordsOfCatalog: Pair<List<CanonicalIngredient>, Set<String>>? = null
+
+  /** Every word of the catalog's names: "kasza" is one, so it is no cut-short "kaszanka". */
+  private fun catalogWords(catalog: List<CanonicalIngredient>): Set<String> {
+    wordsOfCatalog?.takeIf { it.first === catalog }?.let { return it.second }
+    val words = catalog.flatMapTo(HashSet()) { ing -> (ing.aliases + ing.namePl).flatMap { spellings(it).flatten() } }
+    // Nor is "wino białe" a cut-short "winogrona białe".
+    words += "wino"
+    wordsOfCatalog = catalog to words
+    return words
+  }
+
+  /** The sum of [wordFit] when every word of [name] is printed in [line], or 0. A filling ("z …") is not the product. */
+  private fun allWordsFit(line: List<String>, name: List<String>, known: Set<String>): Int {
+    val tail = line.indexOfFirst { it in qualifierWords && it !in name }.let { if (it < 0) line.size else it }
+    val free = line.subList(0, tail).toMutableList()
+    var sum = 0
+    for (word in name) {
+      val best = free.maxByOrNull { wordFit(it, word) } ?: return 0
+      val fit = wordFit(best, word)
+      if (fit == 0 || (fit < WHOLE_WORD_FIT && best in known)) return 0
+      sum += fit
+      free.remove(best)
+    }
+    return sum
+  }
+
+  /**
+   * The product whose own name or alias the line prints, in any order and with anything added to it:
+   * "PAPRYKA MIEL SŁODKA" is the spice, whatever the abbreviations below make of "papryka slodk".
+   * Two products named equally well leave the line to those abbreviations.
+   */
+  private fun catalogNameMatch(titleRaw: String, normKey: String, catalog: List<CanonicalIngredient>): NameMatch? {
+    val printed = nameWords(titleRaw)
+    val line = printed.dropWhile { w -> knownReceiptBrands.any { w.startsWith(it) } }.ifEmpty { printed }
+    if (line.isEmpty()) return null
+    val sorted = line.sorted()
+    fun isPrinted(name: String) = spellings(name).any { it.size == line.size && it.sorted() == sorted }
+    catalog.firstOrNull { isPrinted(it.namePl) }?.let { return NameMatch(it, isExact = true) }
+    catalog.firstOrNull { ing -> ing.aliases.any(::isPrinted) }?.let { return NameMatch(it, isExact = true) }
+
+    val known = catalogWords(catalog)
+    var best: CanonicalIngredient? = null
+    var bestScore = 0
+    var isTie = false
+    for (ing in catalog) {
+      var own = 0
+      for (i in -1 until ing.aliases.size) {
+        for (words in spellings(if (i < 0) ing.namePl else ing.aliases[i])) {
+          // One word alone is too little: "masło" is in "masło orzechowe" as well.
+          if (words.size < 2 || words.none { wordFit(line[0], it) > 0 }) continue
+          val fit = allWordsFit(line, words, known)
+          // A name goes before an alias, but not when it is a guess: "SMIET" is śmietana and śmietanka.
+          val isOwnName = i < 0 && fit >= words.size * WHOLE_WORD_FIT
+          if (fit > 0) own = max(own, words.size * 1000 + fit * 2 + if (isOwnName) 1 else 0)
+        }
+      }
+      if (own == 0 || own < bestScore || isExcludedLookAlike(ing.id, ing.aisle, normKey)) continue
+      isTie = own == bestScore
+      best = ing
+      bestScore = own
+    }
+    return best?.takeUnless { isTie }?.let { NameMatch(it, isExact = false) }
   }
 
   /** Every ingredient the built-in abbreviation rules point at, so a test can check they all exist. */
@@ -1122,14 +1267,24 @@ object PolishReceiptParser {
     )
   }
 
+  /** "0,850 >x17,99": a speck read as a sign between the amount and its "x". */
+  private val speckBeforeTimesRx = Regex("""(?<=\d)\s*[<>«»‹›|·•~^'`"]\s*(?=[xX×*]\s*\d)""")
+
+  /** "0, 850 x17,99": the weight of loose goods, told by the "x" after it. */
+  private val splitWeightRx = Regex("""(?<=\d)\s*[.,]\s*(?=\d{3}\s*(?:kg\s*)?[xX×*]\s*\d)""")
   private val splitDecimalRx = Regex("""(?<=\d)\s*([.,])\s+(?=\d{2}(?!\d))|(?<=\d)\s+([.,])\s*(?=\d{2}(?!\d))""")
   private val noisyNumberRx = Regex("""(?<![A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż])[0-9OoIlS]{1,4}[.,][0-9OoIlS]{2,3}(?![A-Za-zĄĆĘŁŃÓŚŹŻąćęłńóśźż])""")
+
+  /** "Mleko 3,2% ll": no Polish word is written so, it is one litre. */
+  private val oneLitreRx = Regex("""(?<=\s)[lI]l(?=\s|$)""")
 
   private val litresRx = Regex("""\d{1,2}[.,]\d{1,2}l""")
   private val timesAheadRx = Regex("""\d\s*(?:szt\.?|op\.?)?\s*[xX×*]\s*\d""")
   private val timesJustBeforeRx = Regex("""\d\s+[xX×*]\s*$|[xX×*]\s+$""")
   private val amountBeforeRx = Regex("""\d[.,]\d{2}(?!\d)""")
-  private val bottleSizes = setOf("0,2", "0,25", "0,3", "0,33", "0,4", "0,5", "0,7", "0,75", "0,9", "1,5", "1,75", "2,5")
+  private val bottleSizes = setOf(
+    "0,2", "0,25", "0,3", "0,33", "0,4", "0,5", "0,7", "0,75", "0,9", "0,95", "1,0", "1,25", "1,5", "1,75", "2,0", "2,25", "2,5", "3,0", "5,0"
+  )
 
   /** The "l" of a bottle in a product's name ("Woda 1,5l"), not a misread 1 at the end of a price. */
   private fun isLitres(token: String, before: String, after: String): Boolean {
@@ -1148,6 +1303,9 @@ object PolishReceiptParser {
   fun normalizeOcrLine(line: String): String {
     if (line.isEmpty()) return line
     var out = splitDecimalRx.replace(line) { m -> m.groupValues[1].ifEmpty { m.groupValues[2] } }
+    out = speckBeforeTimesRx.replace(out, " ")
+    out = splitWeightRx.replace(out) { it.value.trim() }
+    out = oneLitreRx.replace(out, "1l")
     out = noisyNumberRx.replace(out) { m ->
       val token = m.value
       if (token.none { it.isDigit() } || isLitres(token, out.substring(0, m.range.first), out.substring(m.range.last + 1))) token
@@ -1456,12 +1614,17 @@ object PolishReceiptParser {
       }
     }
 
-    // 3. Built-in Polish receipt abbreviation stems
+    // 3. The catalog's own name for it
+    catalogNameMatch(titleRaw, normKey, catalog)?.let {
+      return MatchCandidate(canonical = it.ingredient, learned = null, confidence = if (it.isExact) 0.96 else 0.94)
+    }
+
+    // 4. Built-in Polish receipt abbreviation stems
     abbreviationRuleMatch(titleRaw, normKey, catalog)?.let {
       return MatchCandidate(canonical = it, learned = null, confidence = 0.93)
     }
 
-    // 4. Fuzzy search (Trigram Sorensen-Dice + Word-level Normalized Levenshtein) over catalog.
+    // 5. Fuzzy search (Trigram Sorensen-Dice + Word-level Normalized Levenshtein) over catalog.
     //    Only the product part of the name counts: "pierogi z serem" are pierogi, not cheese.
     if (normKey.isEmpty()) return MatchCandidate(null, null, 0.0)
     val productKey = normKey.split(qualifierSplitRx, limit = 2).first()

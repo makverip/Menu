@@ -1,9 +1,11 @@
 package pl.spizarnia.app.data
 
 import android.content.Context
+import android.database.sqlite.SQLiteException
 import android.graphics.BitmapFactory
 import java.io.ByteArrayOutputStream
 import java.io.File
+import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
@@ -37,7 +39,15 @@ class ContentPackSync(
 
   private val photoDir get() = File(context.filesDir, "content_photos").apply { mkdirs() }
 
-  suspend fun sync(force: Boolean = false): Result = withContext(Dispatchers.IO) {
+  suspend fun sync(force: Boolean = false): Result = try {
+    fetchAndApply(force)
+  } catch (_: SQLiteException) {
+    Result.Unavailable // no room left on the phone: the recipes stay as they are
+  } catch (_: IOException) {
+    Result.Unavailable
+  }
+
+  private suspend fun fetchAndApply(force: Boolean): Result = withContext(Dispatchers.IO) {
     val now = System.currentTimeMillis()
     val lastCheck = db.getSetting(SpizarniaDatabase.KEY_CONTENT_PACK_CHECKED_AT, "0").toLongOrNull() ?: 0L
     // Restored from a backup, which leaves the photos out: fetch and apply the pack again.
@@ -81,7 +91,12 @@ class ContentPackSync(
             break
           }
           val tmp = File(photoDir, "${file.name}.tmp")
-          tmp.writeBytes(bytes)
+          try {
+            tmp.writeBytes(bytes)
+          } catch (e: IOException) {
+            tmp.delete()
+            throw e
+          }
           if (!tmp.renameTo(file)) {
             tmp.delete()
             photosOk = false

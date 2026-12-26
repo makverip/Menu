@@ -154,4 +154,17 @@ class TimerAlarmsTest {
     p = CookingTimers.resume(p, "a", t0)
     assertEquals(listOf("a"), TimerAlarms.ringing(p, t0 + 18 * 60_000L + 1_000).map { it.id })
   }
+
+  @Test
+  fun `between the two rings of a wide range the service stays and counts to the second`() {
+    val s = CookingTimers.start(session(), "a", "s2", 1, minSec = 600, maxSec = 1800, now = t0)
+    val quiet = t0 + 600_000 + ring + 1_000
+    assertTrue(TimerAlarms.ringing(s, quiet).isEmpty())
+    assertTrue(TimerAlarms.needsService(s, quiet))
+    val focus = TimerAlarms.ongoingFocus(s, quiet)!!
+    assertFalse(focus.ringing)
+    assertEquals(t0 + 1_800_000, focus.timer.endsAtEpochMs)
+    assertEquals(0, focus.others)
+    assertFalse(TimerAlarms.needsService(s, t0 + 1_800_000 + ring))
+  }
 }

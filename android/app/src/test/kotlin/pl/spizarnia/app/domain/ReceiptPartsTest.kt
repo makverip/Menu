@@ -41,7 +41,7 @@ class ReceiptPartsTest {
   private fun ParsedPolishReceipt.amounts() = items.associate { it.namePl to it.lineTotalPln }
 
   /** In grams, millilitres and pieces: a loaf is kept as one. */
-  private val whole = mapOf("milk" to 2000.0, "butter" to 200.0, "bread" to 1.0, "tomatoes" to 645.0, "onion" to 1020.0, "rice" to 1000.0)
+  private val whole = mapOf("milk" to 2000.0, "butter" to 200.0, "rye_bread" to 1.0, "tomatoes" to 645.0, "onion" to 1020.0, "rice" to 1000.0)
 
   private fun ParsedPolishReceipt.stock() = items.associate { it.ingredientId to KitchenEngine.toBaseUnit(it.quantity, it.unit) }
 
@@ -102,10 +102,10 @@ class ReceiptPartsTest {
     val rows = top.lines().drop(4)
     val pieces = listOf((top.lines() + rows).joinToString("\n"), (rows + "SUMA PLN 77,28").joinToString("\n"), "Karta płatnicza 77,28")
     val receipt = ReceiptParts.receiptsIn(pieces).single().let { read(it) }
-    assertEquals(mapOf("milk" to 6000.0, "butter" to 600.0, "bread" to 3.0, "tomatoes" to 1935.0), receipt.stock())
+    assertEquals(mapOf("milk" to 6000.0, "butter" to 600.0, "rye_bread" to 3.0, "tomatoes" to 1935.0), receipt.stock())
     assertEquals(77.28, receipt.totalPln!!, 0.001)
     val twice = ReceiptParts.combine(listOf(receipt, read(bottom)))
-    assertEquals("4× Chleb Żytni 500g 1 x4,99 4,99C", twice.items.single { it.ingredientId == "bread" }.rawLine)
+    assertEquals("4× Chleb Żytni 500g 1 x4,99 4,99C", twice.items.single { it.ingredientId == "rye_bread" }.rawLine)
   }
 
   @Test

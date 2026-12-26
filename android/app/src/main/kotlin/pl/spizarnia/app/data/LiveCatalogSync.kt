@@ -111,7 +111,7 @@ class LiveCatalogSync {
     OfferRule("milk", 1000.0, "ml", 3.99, "Молоко 1 л", listOf(rx("\\bmleko\\b")), listOf(rx("kokosow"), rx("zag[ęe]szcz"), rx("proszk"), rx("modyfikow"), rx("czekolad"), rx("cia[łl]a"), rx("czyszcz"), rx("smakow"), rx("o smaku"), rx("truskaw"), rx("wanili"))),
     OfferRule("eggs", 10.0, "pcs", 10.49, "Яйця 10 шт", listOf(rx("\\bjaja\\b"), rx("\\bjajka\\b")), listOf(rx("czekolad"), rx("kinder"), rx("niespodzian"), rx("majonez"), rx("makaron"))),
     OfferRule("cottage_cheese", 200.0, "g", 3.29, "Зернистий сир", listOf(rx("serek wiejski"))),
-    OfferRule("twarog", 250.0, "g", 5.49, "Сир кисломолочний", listOf(rx("twar[óo]g"), rx("ser bia[łl]y")), listOf(rx("sernik"), rx("^deser\\b"), rx("almette"))),
+    OfferRule("twarog", 250.0, "g", 5.49, "Сир кисломолочний", listOf(rx("twar[óo]g"), rx("ser bia[łl]y")), listOf(rx("sernik"), rx("^deser"), rx("almette"))),
     // Polish ripened cheeses are sold under their regional name ("Ser Koryciński", "Ser Tylżycki"):
     // matching only "ser żółty" left them to be claimed by whatever their flavour list named.
     OfferRule(
@@ -341,7 +341,19 @@ class LiveCatalogSync {
       "mielon|stek|w[ąa]tr[óo]b|watrob|serca|[żz]o[łl][ąa]dk|zoladk|olej|oliwa|p[łl]atki|platki|" +
       "m[ąa]ka|maka|kasza|kluski|makaron)\\w*\\s*$"
   )
-  private val flavourTailRx = rx("\\b(?:o smaku|smak|z dodatkiem|nadzieni\\w*|w polewie)\\b.*$")
+  private val flavourTailRx = rx("\\b(?:o smaku|o sm|sm(?=\\.)|smak|z dodatkiem|nadzieni\\w*|w polewie)\\b.*$")
+  /**
+   * Drinks, sweets and candied peel only taste of the fruit or cocoa in their names. The same two
+   * lists as ONLY_TASTES_RX and TASTE_IDS in lib/promo-mechanics.js: change them together.
+   */
+  private val onlyTastesRx = Regex(
+    "^(?:wod[ay]\\b|napo[ij]|nektar|sok[iu]?\\b|syrop|oranzad|lemoniad|kompot|smoothie|koktajl|izotonik|herbat|kaw[ay]\\b|" +
+      "piw[oa]\\b|lizak|cukierk|ciast|wafel|wafl|baton|galaretk|zelk|gum[ay]\\b|skork)"
+  )
+  private val tasteIds = setOf(
+    "avocado", "banana", "apples", "pear", "mandarin", "plum", "peach", "berries", "lemon", "lime", "orange", "grapes", "watermelon",
+    "pineapple", "kiwi", "mango_fruit", "pomegranate_fruit", "grapefruit_fruit", "pomelo_fruit", "persimmon_fruit", "cocoa"
+  )
   private val withTailRx = rx("\\s+(?:z|ze)\\s+.*$")
 
   /**
@@ -376,9 +388,11 @@ class LiveCatalogSync {
     if (!anyInclude.hits(head, normHead)) return null
     // "Żel pod prysznic Kozie mleko", "Kula do kąpieli o zapachu jabłka": only household rules may claim them.
     val notGrocery = GroceryClassifier.isNeverGrocery(name)
+    val onlyTastes = onlyTastesRx.containsMatchIn(norm)
     for (c in compiledRules) {
       if (notGrocery && c.rule.ingredientId !in householdIds) continue
       if (!c.include.hits(head, normHead) || c.exclude.hits(name, norm)) continue
+      if (onlyTastes && c.rule.ingredientId in tasteIds) continue
       if (Lookalikes.isLookalike(c.rule.ingredientId, name)) continue
       if (c.rule.ingredientId in animalProductIds && plantBased.hits(name, norm)) continue
       return c.rule

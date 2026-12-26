@@ -9,6 +9,9 @@ enum class AppLanguage(val code: String, val displayName: String) {
   companion object {
     fun fromCode(code: String?): AppLanguage =
       entries.firstOrNull { it.code.equals(code, ignoreCase = true) } ?: UK
+
+    /** The language to start in on a phone set to [phoneLanguage] (an ISO code): the app is for shops in Poland. */
+    fun forPhone(phoneLanguage: String): AppLanguage = if (phoneLanguage.lowercase() in setOf("uk", "ru", "be")) UK else PL
   }
 }
 
@@ -446,11 +449,22 @@ object OfferPictures {
   /** A photo from a chain's leaflet; the others are cut-out packages from the server's own catalogue. */
   fun isLeafletPhoto(url: String): Boolean = "/api/promos?photo=l" in url
 
+  /** Where the product pictures that come with the app are; a product finds its own by what it is. */
+  const val OWN_PRODUCTS = "asset:///products/"
+
   /**
    * The picture to keep with a product of the user's own, in the list or the pantry. A leaflet photo is
    * shown with its offer only: it goes with the offer, and when its chain takes such photos off the air.
+   * The app's own picture is not kept either: another version of the app may have another one.
    */
-  fun lasting(url: String): String = if (isLeafletPhoto(url)) "" else url
+  fun lasting(url: String): String = if (isLeafletPhoto(url) || url.startsWith(OWN_PRODUCTS)) "" else url
+
+  /**
+   * The same for a row that turns into another product: a leaflet photo leaves the picture it had, but a
+   * plain product, known by the app's own picture, must not go on under the package of the one before.
+   */
+  fun lastingInstead(url: String, before: String): String =
+    if (url.startsWith(OWN_PRODUCTS)) "" else lasting(url).ifBlank { before }
 }
 
 @Serializable

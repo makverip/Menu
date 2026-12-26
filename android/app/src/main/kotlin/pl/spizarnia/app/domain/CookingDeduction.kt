@@ -32,6 +32,14 @@ data class DeductionLine(
 ) {
   /** Nothing to deduct from: the product is not in the pantry. */
   val adjustable: Boolean get() = pantryItem != null && maxTake > 0.0
+
+  /** The product as the cook knows it: the baguette that goes for the recipe's "bread" ([ProductKin]) is a baguette. */
+  val shown: RecipeIngredient
+    get() {
+      val item = pantryItem ?: return ingredient
+      if (item.ingredientId == null || ingredient.ingredientId == null || item.ingredientId == ingredient.ingredientId) return ingredient
+      return ingredient.copy(ingredientId = item.ingredientId, namePl = item.namePl, nameUk = item.nameUk)
+    }
 }
 
 object CookingDeduction {
@@ -90,7 +98,7 @@ object CookingDeduction {
   }
 
   fun clamp(line: DeductionLine, value: Double): Double =
-    KitchenEngine.roundQty(value.coerceIn(0.0, line.maxTake))
+    KitchenEngine.roundQty(value.coerceIn(0.0, line.maxTake), line.unit)
 
   /** The amounts to pass to executeCookTransaction: only lines the cook changed. */
   fun overrides(lines: List<DeductionLine>, takes: Map<String, Double>): Map<String, Double> =

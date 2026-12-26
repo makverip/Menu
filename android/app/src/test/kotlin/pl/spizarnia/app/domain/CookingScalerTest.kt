@@ -52,8 +52,8 @@ class CookingScalerTest {
     assertEquals("1½ szt.", CookingScaler.format(a, AppLanguage.PL))
     // 2 carrots × 5/4 = 2.5; 3 × 5/4 = 3.75 → 4
     assertEquals(4.0, CookingScaler.scale(ing("carrot", 3.0, "pcs"), 1.25).qty, 1e-9)
-    // Never below half a piece.
-    assertEquals(0.5, CookingScaler.scale(ing("lemon", 1.0, "pcs"), 0.1).qty, 1e-9)
+    // Never below a quarter of a piece.
+    assertEquals(0.25, CookingScaler.scale(ing("lemon", 1.0, "pcs"), 0.1).qty, 1e-9)
   }
 
   @Test
@@ -137,5 +137,24 @@ class CookingScalerTest {
     assertEquals(0.06, CookingScaler.scale(tea, 1.0).qty, 1e-9)
     assertEquals(0.12, CookingScaler.scale(tea, 2.0).qty, 1e-9)
     assertEquals(0.5, CookingScaler.round(0.4, UnitCode.PACK, egg = false).qty, 1e-9)
+  }
+
+  @Test
+  fun `less than half a piece keeps its quarter`() {
+    assertEquals(0.25, CookingScaler.round(0.25, UnitCode.PCS, egg = false).qty, 1e-9)
+    assertEquals(0.5, CookingScaler.round(0.4, UnitCode.PCS, egg = false).qty, 1e-9)
+    assertEquals(1.0, CookingScaler.round(0.25, UnitCode.PCS, egg = true).qty, 1e-9)
+  }
+
+  @Test
+  fun `the plain amounts decline too`() {
+    fun pl(qty: Double, unit: UnitCode) = KitchenEngine.formatQty(qty, unit, AppLanguage.PL)
+    assertEquals("6 ząbków", pl(6.0, UnitCode.CLOVE))
+    assertEquals("2 łyżki", pl(2.0, UnitCode.TBSP))
+    assertEquals("4 kromki", pl(4.0, UnitCode.SLICE))
+    assertEquals("1,5 łyżeczki", pl(1.5, UnitCode.TSP))
+    assertEquals("2 szt.", pl(2.0, UnitCode.PCS))
+    assertEquals("6 зубч.", KitchenEngine.formatQty(6.0, UnitCode.CLOVE, AppLanguage.UK))
+    assertEquals("2 ст. л.", KitchenEngine.formatQty(2.0, UnitCode.TBSP, AppLanguage.UK))
   }
 }

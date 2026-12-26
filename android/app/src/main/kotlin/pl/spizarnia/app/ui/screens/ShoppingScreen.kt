@@ -8,6 +8,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -16,6 +17,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
@@ -97,7 +100,7 @@ fun ShoppingScreen(
         start = Dims.Screen,
         end = Dims.Screen,
         top = 16.dp,
-        bottom = if (state.shoppingList.isEmpty()) Dims.TabBottom else 196.dp
+        bottom = if (state.shoppingList.isEmpty()) Dims.TabBottom else Dims.TabBottom + Dims.ActionBar + 11.dp
       ),
       verticalArrangement = Arrangement.spacedBy(16.dp)
     ) {
@@ -297,7 +300,7 @@ fun ShoppingScreen(
         }
 
         item(key = "shopping_utilities") {
-          Row(
+          FlowRow(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.SpaceBetween
           ) {
@@ -541,10 +544,11 @@ private fun ShoppingRow(
       Box(
         modifier = Modifier
           .size(width = 48.dp, height = if (large) 72.dp else 56.dp)
-          .clickable(role = Role.Checkbox, onClick = onToggleChecked),
+          .toggleable(value = item.isChecked, role = Role.Checkbox) { onToggleChecked() }
+          .semantics { contentDescription = item.displayName(lang) },
         contentAlignment = Alignment.CenterStart
       ) {
-        SpizarniaCheckbox(checked = item.isChecked, onToggle = onToggleChecked, size = if (large) 28.dp else 24.dp)
+        SpizarniaCheckbox(checked = item.isChecked, size = if (large) 28.dp else 24.dp)
       }
     }
 

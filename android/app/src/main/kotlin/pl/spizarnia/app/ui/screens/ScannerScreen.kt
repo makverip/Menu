@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
@@ -35,7 +36,10 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardType
@@ -364,6 +368,28 @@ private fun CameraPermissionCard(
   }
 }
 
+/**
+ * A screen with a camera picture that takes all the room the rest leaves. Where little is left (the phone on
+ * its side, the keyboard up, a very large font) the picture gets a size of its own and the screen scrolls.
+ */
+@Composable
+private fun CaptureColumn(content: @Composable ColumnScope.(camera: Modifier, card: Modifier) -> Unit) {
+  BoxWithConstraints(modifier = Modifier.fillMaxSize().imePadding()) {
+    val isLow = maxHeight < 420.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)
+    Column(
+      modifier = Modifier
+        .fillMaxSize()
+        .then(if (isLow) Modifier.verticalScroll(rememberScrollState()) else Modifier)
+        .padding(horizontal = Dims.Screen),
+      verticalArrangement = Arrangement.spacedBy(12.dp)
+    ) {
+      // The card in place of the picture holds text, so it may grow; the camera needs one exact height.
+      if (isLow) content(Modifier.height(240.dp), Modifier.heightIn(min = 240.dp))
+      else content(Modifier.weight(1f), Modifier.weight(1f))
+    }
+  }
+}
+
 @Composable
 private fun ReceiptCaptureSection(
   hasCameraPermission: Boolean,
@@ -380,26 +406,19 @@ private fun ReceiptCaptureSection(
   val context = LocalContext.current
   val imageCaptureRef = remember { mutableStateOf<ImageCapture?>(null) }
 
-  Column(
-    modifier = Modifier
-      .fillMaxSize()
-      .padding(horizontal = Dims.Screen),
-    verticalArrangement = Arrangement.spacedBy(12.dp)
-  ) {
+  CaptureColumn { camera, card ->
     if (hasCameraPermission) {
       CameraViewfinderBox(
         mode = ScannerMode.RECEIPT,
         imageCaptureRef = imageCaptureRef,
         liveBarcodeAnalyzer = null,
-        modifier = Modifier
-          .fillMaxWidth()
-          .weight(1f)
+        modifier = camera.fillMaxWidth()
       )
     } else {
       CameraPermissionCard(
         lang = lang,
         onGrantClick = onRequestCamera,
-        modifier = Modifier.weight(1f)
+        modifier = card
       )
     }
 
@@ -539,15 +558,14 @@ private fun ReceiptReviewSection(
             modifier = Modifier
               .heightIn(min = Dims.ButtonSmall)
               .clip(AppShapes.Inner)
-              .clickable(role = Role.Checkbox) { vm.toggleAllReceiptItemsSelection() }
+              .toggleable(value = selectedCount == parsed.items.size, role = Role.Checkbox) {
+                vm.toggleAllReceiptItemsSelection()
+              }
               .padding(end = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp)
           ) {
-            SpizarniaCheckbox(
-              checked = selectedCount == parsed.items.size,
-              onToggle = vm::toggleAllReceiptItemsSelection
-            )
+            SpizarniaCheckbox(checked = selectedCount == parsed.items.size)
             Text(text = str.receiptSelectAllBtn, style = MaterialTheme.typography.titleSmall, color = TextPrimary)
           }
         }
@@ -654,14 +672,16 @@ private fun ReceiptLineRow(
   onToggle: () -> Unit,
   onOpen: () -> Unit
 ) {
+  val name = if (lang == AppLanguage.PL) line.namePl else line.nameUk
   Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
     Box(
       modifier = Modifier
         .size(width = 36.dp, height = 56.dp)
-        .clickable(role = Role.Checkbox, onClick = onToggle),
+        .toggleable(value = line.isSelected, role = Role.Checkbox) { onToggle() }
+        .semantics { contentDescription = name },
       contentAlignment = Alignment.CenterStart
     ) {
-      SpizarniaCheckbox(checked = line.isSelected, onToggle = onToggle)
+      SpizarniaCheckbox(checked = line.isSelected)
     }
     Row(
       modifier = Modifier
@@ -674,7 +694,7 @@ private fun ReceiptLineRow(
     ) {
       Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
         Text(
-          text = if (lang == AppLanguage.PL) line.namePl else line.nameUk,
+          text = name,
           style = MaterialTheme.typography.bodyLarge,
           fontWeight = FontWeight.Medium,
           color = if (line.isSelected) TextPrimary else TextTertiary,
@@ -791,12 +811,7 @@ private fun BarcodeScannerSection(
     }
   }
 
-  Column(
-    modifier = Modifier
-      .fillMaxSize()
-      .padding(horizontal = Dims.Screen),
-    verticalArrangement = Arrangement.spacedBy(12.dp)
-  ) {
+  CaptureColumn { camera, card ->
     Text(
       text = str.barcodeHintText,
       style = MaterialTheme.typography.bodySmall,
@@ -808,22 +823,21 @@ private fun BarcodeScannerSection(
         mode = ScannerMode.BARCODE,
         imageCaptureRef = null,
         liveBarcodeAnalyzer = liveAnalyzer,
-        modifier = Modifier
-          .fillMaxWidth()
-          .weight(1f)
+        modifier = camera.fillMaxWidth()
       )
     } else {
       CameraPermissionCard(
         lang = lang,
         onGrantClick = onRequestCamera,
-        modifier = Modifier.weight(1f)
+        modifier = card
       )
     }
 
     // Manual EAN input fallback
     val submitManual = {
-      if (manualCode.count { it.isDigit() } >= 8) {
-        vm.lookupManualBarcode(manualCode)
+      if (manualCode.length >= 8) {
+        if (OpenFoodFactsRepository.isPossibleBarcode(manualCode)) vm.lookupManualBarcode(manualCode)
+        else vm.showNotice(str.barcodeMistyped)
       }
     }
     Row(
@@ -961,11 +975,11 @@ private fun BarcodeConfirmCard(
             modifier = Modifier
               .fillMaxWidth()
               .heightIn(min = 48.dp)
-              .clickable(role = Role.Checkbox) { onSharesNameChange(!sharesName) },
+              .toggleable(value = sharesName, role = Role.Checkbox) { onSharesNameChange(it) },
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalAlignment = Alignment.CenterVertically
           ) {
-            SpizarniaCheckbox(checked = sharesName, onToggle = { onSharesNameChange(!sharesName) })
+            SpizarniaCheckbox(checked = sharesName)
             Column(modifier = Modifier.weight(1f)) {
               Text(text = str.shareBarcodeNameLabel, style = MaterialTheme.typography.bodyMedium, color = TextPrimary)
               Text(text = str.shareBarcodeNameHint, style = MaterialTheme.typography.bodySmall, color = TextSecondary)
@@ -1030,12 +1044,7 @@ private fun ProduceCaptureSection(
   val context = LocalContext.current
   val imageCaptureRef = remember { mutableStateOf<ImageCapture?>(null) }
 
-  Column(
-    modifier = Modifier
-      .fillMaxSize()
-      .padding(horizontal = Dims.Screen),
-    verticalArrangement = Arrangement.spacedBy(12.dp)
-  ) {
+  CaptureColumn { camera, card ->
     Text(
       text = str.photoProduceHint,
       style = MaterialTheme.typography.bodySmall,
@@ -1047,15 +1056,13 @@ private fun ProduceCaptureSection(
         mode = ScannerMode.PHOTO_PRODUCE,
         imageCaptureRef = imageCaptureRef,
         liveBarcodeAnalyzer = null,
-        modifier = Modifier
-          .fillMaxWidth()
-          .weight(1f)
+        modifier = camera.fillMaxWidth()
       )
     } else {
       CameraPermissionCard(
         lang = lang,
         onGrantClick = onRequestCamera,
-        modifier = Modifier.weight(1f)
+        modifier = card
       )
     }
 

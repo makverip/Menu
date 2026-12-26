@@ -102,6 +102,22 @@ class ProductSearchEngineTest {
   }
 
   @Test
+  fun `deals on the product itself come before those that only name it`() {
+    val promos = listOf(
+      promo("p_pasta", "dino", "pasta", "Makaron 5 jaj Czaniecki 250 g", discountPercent = 35),
+      promo("p_eggs", "dino", "eggs", "Jaja świeże M ściółkowe 10 szt", discountPercent = 10),
+      promo("p_eggs_lidl", "lidl", "eggs", "Jaja L 10 szt", discountPercent = 20)
+    )
+    for (typed in listOf("jajka", "яйця", "jaja")) {
+      val results = ProductSearchEngine.buildCatalogResults(
+        query = typed, storeFilter = null, onlyPromos = true, allPromos = promos, catalog = catalog,
+        brandedMatches = emptyList(), customProducts = emptyList(), lang = AppLanguage.UK
+      )
+      assertEquals(typed, listOf("p_eggs_lidl", "p_eggs"), results.mapNotNull { it.promo?.id }.take(2))
+    }
+  }
+
+  @Test
   fun `store filter narrows the deals to one shop`() {
     val promos = listOf(
       promo("p_roleski", "biedronka", "garlic_sauce", "Sos czosnkowy Roleski 300 g"),
@@ -396,5 +412,27 @@ class ProductSearchEngineTest {
       lang = AppLanguage.UK
     )
     assertEquals(10, results.count { it.sourceKind == CatalogSourceKind.BRANDED_PRODUCT })
+  }
+
+  private fun generics(query: String): List<String?> = ProductSearchEngine.buildCatalogResults(
+    query, null, false, emptyList(), catalog, emptyList(), emptyList(), AppLanguage.PL
+  ).filter { it.sourceKind == CatalogSourceKind.CANONICAL_GENERIC }.map { it.ingredientId }
+
+  @Test
+  fun `the plain product comes first`() {
+    val first = mapOf(
+      "jajka" to "eggs", "борошно" to "flour", "mąka" to "flour", "маслини" to "olives", "чай" to "tea",
+      "kartofle" to "potatoes", "лук" to "onion", "мука" to "flour", "м'ясо" to "minced_meat", "mleko" to "milk", "масло" to "butter"
+    )
+    assertEquals(first, first.keys.associateWith { generics(it).firstOrNull() })
+    assertTrue("butter" !in generics("маслини"))
+  }
+
+  @Test
+  fun `one wrong letter still finds the product but never mixes into a real answer`() {
+    val first = mapOf("melko" to "milk", "ziemiaki" to "potatoes", "kurcak" to "chicken_fillet", "молко" to "milk")
+    assertEquals(first, first.keys.associateWith { generics(it).firstOrNull() })
+    assertEquals(emptyList<String?>(), generics("xqzwv"))
+    assertEquals(listOf<String?>("eggs"), generics("jajka"))
   }
 }
