@@ -238,3 +238,74 @@ test('a phone learns of a flipped switch from a short answer', async () => {
   await put({ switches: { lidl: { photos: 'leaflet', offers: false } } });
   assert.ok(![photosOn, before.switchesMark].includes((await get({ status: '1' })).body.switchesMark));
 });
+
+const mark = async (get, on) => (await get({ status: '1' }, on)).body.switchesMark;
+
+test('a phone learns of newly read offers from the short answer, and finds them', async () => {
+  const { put, get, wait, newFeed } = setup();
+  const phone = (await get()).body.switchesMark;
+  assert.equal(await mark(get), phone);
+
+  await put(reading());
+  const news = await mark(get);
+  assert.notEqual(news, phone);
+  const fetched = (await get()).body;
+  assert.equal(fetched.promos.length, 1);
+  assert.equal(fetched.switchesMark, news);
+
+  // Another chain, and a price of the same one.
+  await put(reading([offer({ storeId: 'dino' })], 'dino'));
+  const withDino = await mark(get);
+  await put(reading([offer({ price: 2.99 })]));
+  const cheaper = await mark(get);
+  assert.equal(new Set([phone, news, withDino, cheaper]).size, 4);
+  wait(SWITCHES_FRESH_MS + 1);
+  assert.equal(await mark(get, newFeed()), cheaper);
+});
+
+test('a leaflet read again with the same offers is no news', async () => {
+  const { put, get, wait } = setup();
+  await put(reading());
+  const before = await mark(get);
+  wait(24 * 60 * 60 * 1000);
+  await put(reading());
+  assert.equal(await mark(get), before);
+});
+
+test('an offer that got a picture is news', async () => {
+  const { put, get } = setup();
+  await put(reading());
+  const before = await mark(get);
+  await put(reading([offer({ leafletPhoto: 'l0123456789abcd' })]));
+  const withLeaflet = await mark(get);
+  await put({ products: [{ id: PRODUCT, name: 'Masło Ekstra', photo: 'ok', photoFrom: 'dino', seenAt: '2026-12-24' }] });
+  await put(reading([offer({ leafletPhoto: 'l0123456789abcd' })]));
+  assert.equal(new Set([before, withLeaflet, await mark(get)]).size, 3);
+});
+
+test('an instance that still has the old offers does not pass them off as the new ones', async () => {
+  const { put, get, wait, newFeed } = setup();
+  await put(reading());
+  const other = newFeed();
+  await get({}, other);
+  await put(reading([offer({ price: 2.99 })]));
+  wait(SWITCHES_FRESH_MS + 1);
+  const stale = (await get({}, other)).body;
+  assert.equal(stale.promos[0].promoPrice, 3.49);
+  assert.notEqual(stale.switchesMark, await mark(get, other));
+  wait(60_000);
+  const fresh = (await get({}, other)).body;
+  assert.equal(fresh.promos[0].promoPrice, 2.99);
+  assert.equal(fresh.switchesMark, await mark(get, other));
+});
+
+test('offers stored before there were revisions do not make a phone ask for ever', async () => {
+  const { put, get, redis, newFeed } = setup();
+  await put(reading());
+  const { revision, ...old } = JSON.parse(await redis.get(KEYS.offers('biedronka')));
+  assert.match(revision, /^r[0-9a-f]{10}$/);
+  await redis.set(KEYS.offers('biedronka'), JSON.stringify(old));
+  await redis.del(KEYS.revision('biedronka'));
+  const server = newFeed();
+  assert.equal((await get({}, server)).body.switchesMark, await mark(get, server));
+});

@@ -1,6 +1,6 @@
 import { Redis } from '@upstash/redis';
 import { redisCredentials } from '../lib/redis-env.js';
-import { ChainFeed, switchesMark } from '../lib/chains/feed.js';
+import { ChainFeed } from '../lib/chains/feed.js';
 import { allowCaller, createMemoryLimiter } from '../lib/request-guard.js';
 import { isAdmin } from './_lib/security.js';
 
@@ -10,7 +10,8 @@ import { isAdmin } from './_lib/security.js';
  *
  *   GET                       the offers of every chain, and how each chain stands (`stores`)
  *   GET ?store=lidl           one chain
- *   GET ?status=1             only `switchesMark`, by which a phone sees that a switch was flipped
+ *   GET ?status=1             only `switchesMark`, by which a phone sees that a switch was flipped or that
+ *                             a chain's offers are new ones, and fetches them
  *   GET ?photo=<id>           a fragment of a leaflet or a cut-out product, while its chain's switch allows it
  *   GET ?products=1           the product catalogue, on from `&after=<id>` (token)
  *   GET ?leafletPhotos=1      ids of the leaflet photos the current offers have (token)
@@ -62,9 +63,9 @@ export function createPromosHandler(getFeed = defaultFeed, limiter = createMemor
       if (req.query?.leafletPhotos === '1') return res.status(200).json({ ids: await feed.leafletPhotoIds() });
       if (req.query?.switches === '1') return res.status(200).json({ switches: await feed.switches() });
 
-      if (req.query?.status === '1') return res.status(200).json({ switchesMark: switchesMark(await feed.switches()) });
+      if (req.query?.status === '1') return res.status(200).json({ switchesMark: await feed.mark() });
 
-      const { promos, stores, switchesMark: mark } = await feed.current();
+      const { promos, stores, mark } = await feed.current();
       const wanted = req.query?.store ? String(req.query.store).toLowerCase() : '';
       const ofStore = (row) => !wanted || row.storeId === wanted;
       return res.status(200).json({
