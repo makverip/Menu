@@ -46,7 +46,7 @@
       "quantity": 45,
       "unitCode": "ml",
       "notePl": "3 łyżki",
-      "noteUk": "3 ст. ложки"
+      "noteUk": "3 столові ложки"
     },
     {
       "ingredientId": "peanut_butter",
@@ -55,7 +55,7 @@
       "quantity": 30,
       "unitCode": "g",
       "notePl": "1 czubata łyżka",
-      "noteUk": "1 ст. ложка з гіркою",
+      "noteUk": "1 столова ложка з гіркою",
       "optional": true
     },
     {

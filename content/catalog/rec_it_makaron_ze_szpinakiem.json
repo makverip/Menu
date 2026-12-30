@@ -108,9 +108,9 @@
         "labelUk": "Макарони"
       },
       "textPl": "Ugotuj {i:pasta|makaron} w {q:3000 ml} wody z {i:salt|solą} do stanu al dente.",
-      "textUk": "Зваріть {i:pasta|макарони} у {q:3000 ml} води з {i:salt|сіллю} до стану al dente.",
+      "textUk": "Зваріть {i:pasta|макарони} у {q:3000 ml} води з {i:salt|сіллю} до легкої пружності всередині.",
       "cuePl": "makaron jest al dente",
-      "cueUk": "макарони al dente"
+      "cueUk": "макарони до легкої пружності всередині"
     },
     {
       "id": "s2",

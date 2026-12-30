@@ -59,9 +59,29 @@
   "steps": [
     {
       "id": "s1",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "tomatoes"
+        },
+        {
+          "key": "hard_cheese"
+        }
+      ],
+      "textPl": "Pokrój {i:tomatoes|pomidora} w cienkie plasterki, a {i:hard_cheese|ser żółty} w plastry, jeśli nie jest jeszcze pokrojony.",
+      "textUk": "Наріжте {i:tomatoes|помідор} тонкими кружальцями, а {i:hard_cheese|твердий сир} наріжте скибками, якщо він ще не нарізаний."
+    },
+    {
+      "id": "s2",
       "action": "assemble",
       "tools": [
         "cutting_board"
+      ],
+      "after": [
+        "s1"
       ],
       "uses": [
         {
@@ -71,21 +91,26 @@
           "key": "butter"
         },
         {
-          "key": "hard_cheese"
+          "key": "hard_cheese",
+          "part": 0
         },
         {
-          "key": "tomatoes"
+          "key": "tomatoes",
+          "part": 0
         }
       ],
-      "textPl": "Posmaruj z jednej strony kromki {i:bread|chleba} {i:butter|masłem}, a na dwóch kromkach ułóż {i:hard_cheese|ser} i plasterki {i:tomatoes|pomidora}. Przykryj pozostałymi kromkami, masłem na zewnątrz.",
-      "textUk": "Змастіть з одного боку скибки {i:bread|хліба} {i:butter|маслом}, а на двох скибках викладіть {i:hard_cheese|сир} і кружальця {i:tomatoes|помідора}. Накрийте рештою скибок, маслом назовні."
+      "textPl": "Posmaruj wszystkie kromki {i:bread|chleba} {i:butter|masłem} z jednej strony. Na połowie kromek ułóż {i:hard_cheese|ser} i {i:tomatoes|pomidora}, a potem przykryj pozostałymi kromkami, masłem na zewnątrz.",
+      "textUk": "Змастіть увесь {i:bread|хліб} {i:butter|маслом} з одного боку. На половину скибок покладіть {i:hard_cheese|сир} і {i:tomatoes|помідор}, а зверху накрийте рештою скибок маслом назовні."
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "toast",
       "heat": "medium",
       "tools": [
         "pan"
+      ],
+      "after": [
+        "s2"
       ],
       "uses": [],
       "timer": {
@@ -95,9 +120,9 @@
         "labelUk": "Тости"
       },
       "textPl": "Smaż tosty na suchej patelni, delikatnie je dociskając i raz odwracając.",
-      "textUk": "Смажте тости на сухій сковороді, злегка притискаючи й один раз перевернувши.",
-      "cuePl": "chleb jest złocisty, a ser się rozpuścił",
-      "cueUk": "хліб золотистий, а сир розтопився"
+      "textUk": "Смажте тости на сухій пательні, злегка притискаючи, й один раз переверніть.",
+      "cuePl": "chleb jest złocisty, a ser się roztopił",
+      "cueUk": "хліб золотистий, а сир розплавився"
     }
   ],
   "imageUrl": "asset:///recipes/rec_hc_tosty_z_serem.webp"

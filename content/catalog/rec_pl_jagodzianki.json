@@ -98,7 +98,7 @@
   "steps": [
     {
       "id": "s1",
-      "action": "knead",
+      "action": "mix",
       "tools": [
         "bowl"
       ],
@@ -110,26 +110,56 @@
           "key": "dry_yeast"
         },
         {
-          "key": "sugar"
-        },
+          "key": "sugar",
+          "part": 0.2
+        }
+      ],
+      "textPl": "Wlej do dużej miski ciepłe (nie gorące) {i:milk|mleko}, wsyp {i:dry_yeast|drożdże} oraz część {i:sugar|cukru} i wymieszaj łyżką, aż drożdże się rozpuszczą.",
+      "textUk": "Налийте у велику миску тепле (не гаряче) {i:milk|молоко}, всипте {i:dry_yeast|дріжджі} та частину {i:sugar|цукру} й перемішайте ложкою, щоб дріжджі розійшлися."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "eggs"
         },
         {
-          "key": "flour"
+          "key": "sugar",
+          "part": 0.8
         },
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Rozbij do miski {i:eggs|jajko}, wsyp resztę {i:sugar|cukru} i krótko wymieszaj. Następnie partiami dodawaj {i:flour|mąkę}, mieszając łyżką, aż powstanie miękkie ciasto.",
+      "textUk": "Розбийте в миску {i:eggs|яйце}, додайте решту {i:sugar|цукру} і перемішайте. Потім частинами підсипайте {i:flour|борошно}, мішаючи ложкою, доки маса не збереться в м'яке тісто."
+    },
+    {
+      "id": "s3",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "butter"
         }
       ],
-      "textPl": "Wymieszaj ciepłe {i:milk|mleko} z {i:dry_yeast|drożdżami} i {i:sugar|cukrem}. Dodaj {i:eggs|jajko}, {i:flour|mąkę} i miękkie {i:butter|masło}, następnie wyrób gładkie ciasto.",
-      "textUk": "Змішайте тепле {i:milk|молоко} з {i:dry_yeast|дріжджами} та {i:sugar|цукром}. Додайте {i:eggs|яйце}, {i:flour|борошно} і м'яке {i:butter|масло}, після чого вимісіть гладке тісто.",
-      "cuePl": "ciasto odstaje od ścianek miski",
-      "cueUk": "тісто відстає від стінок миски"
+      "textPl": "Dodaj miękkie {i:butter|masło} w temperaturze pokojowej i wyrabiaj ciasto rękami lub mikserem z hakami, aż stanie się gładkie, miękkie i elastyczne.",
+      "textUk": "Додайте м'яке {i:butter|масло} кімнатної температури й добре вимісіть тісто руками або міксером із насадками для тіста, поки воно не стане гладким і м'яким.",
+      "cuePl": "ciasto jest gładkie i odstaje od ścianek miski",
+      "cueUk": "тісто гладке й відстає від стінок миски"
     },
     {
-      "id": "s2",
+      "id": "s4",
       "action": "rest",
+      "tools": [
+        "bowl"
+      ],
       "uses": [],
       "timer": {
         "minSec": 3600,
@@ -137,16 +167,19 @@
         "labelPl": "Wyrastanie",
         "labelUk": "Підходження тіста"
       },
-      "textPl": "Przykryj miskę i odstaw ciasto w ciepłe miejsce do wyrośnięcia.",
-      "textUk": "Накрийте миску й поставте тісто в тепле місце, щоб підійшло.",
+      "textPl": "Przykryj miskę czystą ściereczką i odstaw ciasto w ciepłe miejsce bez przeciągów, aż podwoi objętość.",
+      "textUk": "Накрийте миску чистим рушником і поставте тісто в тепле місце без протягів, щоб воно підійшло.",
       "cuePl": "ciasto podwoiło objętość",
       "cueUk": "тісто збільшилося вдвічі"
     },
     {
-      "id": "s3",
-      "action": "shape",
+      "id": "s5",
+      "action": "mix",
       "tools": [
-        "baking_tray"
+        "bowl"
+      ],
+      "after": [
+        "s4"
       ],
       "uses": [
         {
@@ -156,12 +189,28 @@
           "key": "sugar_filling"
         }
       ],
-      "textPl": "Podziel ciasto na równe części i spłaszcz każdą w placek. Nałóż na środek {i:berries|jagody} wymieszane z {i:sugar_filling|cukrem}, dokładnie zlep brzegi i ułóż bułeczki łączeniem do dołu na blasze z papierem do pieczenia.",
-      "textUk": "Розділіть тісто на рівні частини й розплющте кожну в коржик. Покладіть у центр {i:berries|чорниці}, змішані з {i:sugar_filling|цукром}, добре защипніть краї й викладіть булочки швом донизу на деко з пергаментом."
+      "textPl": "Opłucz i osusz {i:berries|jagody} na ręczniku papierowym, a tuż przed lepieniem delikatnie wymieszaj je w misce z {i:sugar_filling|cukrem}.",
+      "textUk": "Сполосніть і обсушіть {i:berries|чорниці} на паперовому рушнику, а перед самим ліпленням обережно перемішайте їх у мисці з {i:sugar_filling|цукром}."
     },
     {
-      "id": "s4",
+      "id": "s6",
+      "action": "shape",
+      "tools": [
+        "baking_tray"
+      ],
+      "after": [
+        "s5"
+      ],
+      "uses": [],
+      "textPl": "Wyłóż blachę papierem do pieczenia. Podziel ciasto na 10 równych kawałków i każdy spłaszcz dłonią na okrągły placek. Na środek nałóż porcję jagód, bardzo dokładnie zlep brzegi, żeby sok nie wypłynął, i ułóż bułeczki łączeniem do dołu w odstępach.",
+      "textUk": "Застеліть деко папером для випікання. Розділіть тісто на 10 рівних частин і розплющте кожну долонею в круглий коржик. Покладіть у центр начинку з ягід, дуже щільно защипніть краї, щоб сік не витік, і викладіть булочки швом донизу з проміжками."
+    },
+    {
+      "id": "s7",
       "action": "rest",
+      "tools": [
+        "oven"
+      ],
       "uses": [],
       "timer": {
         "minSec": 1200,
@@ -169,11 +218,13 @@
         "labelPl": "Drugie wyrastanie",
         "labelUk": "Другий підйом"
       },
-      "textPl": "Przykryj jagodzianki ściereczką i odstaw do napuszenia.",
-      "textUk": "Накрийте булочки рушником і залиште трохи підійти."
+      "textPl": "Przykryj jagodzianki ściereczką i odstaw do napuszenia. W tym czasie rozgrzej piekarnik do 180 °C.",
+      "textUk": "Накрийте булочки рушником і залиште трохи підійти. Тим часом увімкніть духовку на 180 °C, щоб вона добре прогрілася.",
+      "cuePl": "bułeczki wyraźnie urosły i są puszyste",
+      "cueUk": "булочки помітно підросли й стали пухкими"
     },
     {
-      "id": "s5",
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -191,10 +242,17 @@
         "labelPl": "Jagodzianki",
         "labelUk": "Булочки"
       },
-      "textPl": "Piecz jagodzianki w nagrzanym piekarniku na złoty kolor.",
-      "textUk": "Випікайте булочки в розігрітій духовці до золотистого кольору.",
-      "cuePl": "bułeczki są rumiane",
-      "cueUk": "булочки рум'яні"
+      "textPl": "Wstaw blachę do nagrzanego piekarnika i piecz, aż jagodzianki nabiorą apetycznego złotego koloru.",
+      "textUk": "Поставте деко в розігріту духовку й випікайте, поки булочки не стануть приємно золотистими.",
+      "cuePl": "bułeczki są rumiane z wierzchu",
+      "cueUk": "булочки рум'яні зверху"
+    },
+    {
+      "id": "s9",
+      "action": "cool",
+      "uses": [],
+      "textPl": "Przełóż bułeczki na kratkę lub talerz i pozwól im przestygnąć przed jedzeniem, bo gorący sok z jagód łatwo parzy.",
+      "textUk": "Перекладіть булочки на решітку або тарілку й дайте їм трохи охолонути перед подачею, бо гаряча ягідна начинка може обпекти."
     }
   ]
 }

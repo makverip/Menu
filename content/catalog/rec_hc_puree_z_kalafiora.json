@@ -58,7 +58,9 @@
       "nameUk": "Сіль",
       "quantity": 8,
       "unitCode": "g",
-      "scaling": "to_taste"
+      "scaling": "to_taste",
+      "notePl": "ok. 1 lub półtorej łyżeczki",
+      "noteUk": "приблизно одна або півтори чайної ложки"
     },
     {
       "ingredientId": "black_pepper",
@@ -96,7 +98,7 @@
         }
       ],
       "textPl": "Umyj {i:cauliflower|kalafior}, podziel na różyczki, a grubszy głąb pokrój w plasterki. Obierz {i:garlic|czosnek}. Zagotuj wodę ({q:1500 ml}) w czajniku.",
-      "textUk": "Помийте {i:cauliflower|цвітну капусту}, розберіть на суцвіття, а товсту качанину наріжте скибочками. Очистіть {i:garlic|часник}. Закип'ятіть воду ({q:1500 ml}) в чайнику."
+      "textUk": "Помийте {i:cauliflower|цвітну капусту}, розберіть на суцвіття, а товсте стебло наріжте скибочками. Очистіть {i:garlic|часник}. Закип'ятіть воду ({q:1500 ml}) в чайнику."
     },
     {
       "id": "s2",
@@ -126,8 +128,8 @@
           "part": 0.5
         }
       ],
-      "textPl": "Przełóż kalafior z czosnkiem do garnka, zalej wrzątkiem, dodaj {i:salt|sól} i gotuj pod przykryciem do miękkości.",
-      "textUk": "Перекладіть капусту з часником у каструлю, залийте окропом, додайте {i:salt|сіль} і варіть під кришкою до м'якості."
+      "textPl": "Przełóż kalafior z czosnkiem do garnka i zalej wrzątkiem. Dodaj {i:salt|sól}, około 1 lub półtorej łyżeczki, i gotuj pod przykryciem do miękkości.",
+      "textUk": "Перекладіть капусту з часником у каструлю та залийте киплячою водою. Додайте {i:salt|сіль}, приблизно одну або півтори чайної ложки, і варіть під кришкою до м'якості."
     },
     {
       "id": "s3",
@@ -140,7 +142,7 @@
       ],
       "uses": [],
       "textPl": "Odcedź warzywa bardzo dokładnie i odstaw na sitku na minutę, żeby odparowały – wtedy puree nie będzie wodniste.",
-      "textUk": "Дуже ретельно відцідіть овочі й залиште на друшляку на хвилинку, щоб пара вийшла, тоді пюре не буде водянистим."
+      "textUk": "Дуже ретельно злийте воду через сито й залиште овочі на ситі на хвилинку, щоб вийшла пара. Тоді пюре не буде водянистим."
     },
     {
       "id": "s4",

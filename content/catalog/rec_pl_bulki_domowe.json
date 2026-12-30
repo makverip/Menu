@@ -48,7 +48,7 @@
       "quantity": 10,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "salt",
@@ -57,7 +57,7 @@
       "quantity": 8,
       "unitCode": "g",
       "notePl": "1,5 łyżeczki",
-      "noteUk": "1,5 ч. ложки"
+      "noteUk": "півтори чайної ложки"
     },
     {
       "ingredientId": "milk",
@@ -77,7 +77,41 @@
   "steps": [
     {
       "id": "s1",
-      "action": "knead",
+      "action": "prep",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Roztop {i:butter|masło} w małym rondelku na małym ogniu i odstaw do lekkiego przestudzenia, żeby nie było gorące.",
+      "textUk": "Розтопіть {i:butter|масло} в невеликому сотейнику на малому вогні й відставте, щоб воно трохи охололо й не було гарячим."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "milk"
+        },
+        {
+          "key": "dry_yeast"
+        },
+        {
+          "key": "sugar"
+        }
+      ],
+      "textPl": "Wlej do dużej miski ciepłe {i:milk|mleko} oraz {q:150 ml} ciepłej, ale nie gorącej wody. Wsyp {i:dry_yeast|drożdże} i {i:sugar|cukier}, następnie wymieszaj łyżką, aż się rozpuszczą.",
+      "textUk": "Влийте у велику миску тепле {i:milk|молоко} та {q:150 ml} теплої, але не гарячої води. Всипте {i:dry_yeast|дріжджі} й {i:sugar|цукор} та перемішайте ложкою, щоб усе розчинилося."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
       "tools": [
         "bowl"
       ],
@@ -86,29 +120,30 @@
           "key": "flour"
         },
         {
-          "key": "dry_yeast"
-        },
-        {
-          "key": "sugar"
-        },
-        {
           "key": "salt"
-        },
-        {
-          "key": "milk"
-        },
-        {
-          "key": "butter"
         }
       ],
-      "textPl": "Wymieszaj {i:flour|mąkę} z {i:dry_yeast|drożdżami}, {i:sugar|cukrem} i {i:salt|solą}. Dolej ciepłe {i:milk|mleko}, {q:150 ml} ciepłej wody i roztopione {i:butter|masło}, następnie wyrób gładkie ciasto.",
-      "textUk": "Змішайте {i:flour|борошно} з {i:dry_yeast|дріжджами}, {i:sugar|цукром} та {i:salt|сіллю}. Влийте тепле {i:milk|молоко}, {q:150 ml} теплої води й розтоплене {i:butter|масло}, після чого вимісіть гладке тісто.",
-      "cuePl": "ciasto jest elastyczne i nie klei się do rąk",
-      "cueUk": "тісто еластичне й не липне до рук"
+      "textPl": "Wsyp stopniowo {i:flour|mąkę} razem z {i:salt|solą} i wymieszaj łyżką, aż składniki zaczną łączyć się w miękkie ciasto.",
+      "textUk": "Поступово всипте {i:flour|борошно} разом із {i:salt|сіллю} і перемішайте ложкою, доки продукти не почнуть збиратися в м'яке тісто."
     },
     {
-      "id": "s2",
+      "id": "s4",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Wlej przestudzone, roztopione masło i wyrabiaj ciasto rękami na lekko oprószonym blacie lub mikserem z hakami, aż stanie się gładkie, miękkie i elastyczne.",
+      "textUk": "Влийте охололе розтоплене масло й вимішуйте тісто руками на злегка присипаній борошном поверхні або міксером із гаками, доки воно не стане гладким, м'яким і еластичним.",
+      "cuePl": "ciasto jest gładkie, elastyczne i nie klei się do rąk",
+      "cueUk": "тісто гладке, еластичне й не липне до рук"
+    },
+    {
+      "id": "s5",
       "action": "rest",
+      "tools": [
+        "bowl"
+      ],
       "uses": [],
       "timer": {
         "minSec": 3600,
@@ -116,24 +151,28 @@
         "labelPl": "Wyrastanie",
         "labelUk": "Підходження тіста"
       },
-      "textPl": "Przykryj miskę ściereczką i odstaw w ciepłe miejsce do wyrośnięcia.",
-      "textUk": "Накрийте миску рушником і поставте в тепле місце, щоб тісто підійшло.",
+      "textPl": "Uformuj z ciasta kulę, włóż z powrotem do miski, przykryj czystą ściereczką i odstaw w ciepłe miejsce bez przeciągów do wyrośnięcia.",
+      "textUk": "Сформуйте з тіста кулю, покладіть назад у миску, накрийте чистим рушником і поставте в тепле місце без протягів, щоб тісто підійшло.",
       "cuePl": "ciasto podwoiło objętość",
       "cueUk": "тісто збільшилося вдвічі"
     },
     {
-      "id": "s3",
+      "id": "s6",
       "action": "shape",
       "tools": [
         "baking_tray"
       ],
       "uses": [],
-      "textPl": "Podziel ciasto na równe części, uformuj okrągłe bułki i ułóż na blasze wyłożonej papierem do pieczenia.",
-      "textUk": "Розділіть тісто на рівні частини, сформуйте круглі булочки й викладіть на деко, вистелене пергаментом."
+      "textPl": "Wyłóż blachę papierem do pieczenia. Podziel wyrośnięte ciasto na równe części, uformuj dłońmi gładkie okrągłe bułki i ułóż je na blasze w sporych odstępach.",
+      "textUk": "Застеліть деко папером для випікання. Розділіть тісто на рівні частини, сформуйте долонями гладкі круглі булочки й викладіть на деко з відступами між ними."
     },
     {
-      "id": "s4",
+      "id": "s7",
       "action": "rest",
+      "tools": [
+        "baking_tray",
+        "oven"
+      ],
       "uses": [],
       "timer": {
         "minSec": 1200,
@@ -141,11 +180,13 @@
         "labelPl": "Drugie wyrastanie",
         "labelUk": "Другий підйом"
       },
-      "textPl": "Przykryj bułki ściereczką i odstaw do ponownego wyrośnięcia. W tym czasie rozgrzej piekarnik do 200°C.",
-      "textUk": "Накрийте булочки рушником і залиште ще раз підійти. Тим часом розігрійте духовку до 200°C."
+      "textPl": "Przykryj bułki luźno ściereczką i odstaw do ponownego wyrośnięcia, aż wyraźnie napuszą się. W tym czasie rozgrzej piekarnik do 200 °C (góra i dół).",
+      "textUk": "Легенько накрийте булочки рушником і залиште ще раз підійти, доки вони помітно не підростуть. Тим часом увімкніть духовку на 200 °C (верх і низ).",
+      "cuePl": "bułki wyraźnie urosły i są puszyste",
+      "cueUk": "булочки помітно збільшилися й стали пишними"
     },
     {
-      "id": "s5",
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 200,
@@ -163,10 +204,17 @@
         "labelPl": "Bułki",
         "labelUk": "Булочки"
       },
-      "textPl": "Piecz bułki w nagrzanym piekarniku na złoty kolor.",
-      "textUk": "Випікайте булочки в розігрітій духовці до золотистого кольору.",
-      "cuePl": "spód przy stuknięciu brzmi głucho",
-      "cueUk": "при постукуванні знизу чути глухий звук"
+      "textPl": "Wstaw blachę do nagrzanego piekarnika i piecz bułki na złoty kolor. Aby sprawdzić gotowość, postukaj w spód jednej bułki: powinna brzmieć głucho.",
+      "textUk": "Поставте деко в розігріту духовку й випікайте булочки до золотистого кольору. Щоб перевірити готовність, постукайте по дну однієї булочки: звук має бути глухим.",
+      "cuePl": "wierzch jest rumiany, a spód przy stuknięciu brzmi głucho",
+      "cueUk": "верх рум'яний, а при постукуванні по дну чути глухий звук"
+    },
+    {
+      "id": "s9",
+      "action": "cool",
+      "uses": [],
+      "textPl": "Przełóż upieczone bułki na kratkę lub drewnianą deskę i pozwól im lekko przestygnąć przed podaniem.",
+      "textUk": "Перекладіть готові булочки на решітку або дерев'яну дошку й дайте їм трохи охолонути перед подачею."
     }
   ]
 }

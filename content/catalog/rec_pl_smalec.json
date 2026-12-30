@@ -51,7 +51,7 @@
       "quantity": 4,
       "unitCode": "g",
       "notePl": "1 czubata łyżka",
-      "noteUk": "1 ст. ложка з гіркою"
+      "noteUk": "1 столова ложка з гіркою"
     },
     {
       "ingredientId": "salt",
@@ -61,7 +61,7 @@
       "unitCode": "g",
       "scaling": "to_taste",
       "notePl": "około 1 łyżeczki",
-      "noteUk": "близько 1 ч. ложки"
+      "noteUk": "близько 1 чайної ложки"
     },
     {
       "ingredientId": "black_pepper",

@@ -87,7 +87,7 @@
       "textPl": "Zalej {i:gelatin|żelatynę} {q:100 ml} zimnej wody i odstaw do napęcznienia.",
       "textUk": "Залийте {i:gelatin|желатин} {q:100 ml} холодної води й залиште набрякати.",
       "cuePl": "żelatyna wchłonęła wodę i jest galaretowata",
-      "cueUk": "желатин увібрав воду і став драглистим"
+      "cueUk": "желатин впитав воду і став желеподібним"
     },
     {
       "id": "s2",
@@ -126,7 +126,7 @@
       ],
       "uses": [],
       "textPl": "Podgrzewaj napęczniałą żelatynę w rondelku na małym ogniu, mieszając, aż się rozpuści, ale nie gotuj. Wlewaj ją cienkim strumieniem do śmietany, cały czas mieszając.",
-      "textUk": "Підігрівайте набряклий желатин у малій каструлі на малому вогні, помішуючи, поки він не розчиниться, але не кип'ятіть. Вливайте його тонким струменем у сметану, весь час помішуючи.",
+      "textUk": "Підігрівайте набряклий желатин у невеликій каструлі на малому вогні, помішуючи, поки він не розчиниться, але не кип'ятіть. Вливайте його тонким струменем у сметану, весь час помішуючи.",
       "cuePl": "masa jest gładka, bez grudek żelatyny",
       "cueUk": "маса гладка, без грудочок желатину"
     },

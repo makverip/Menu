@@ -48,7 +48,7 @@
       "unitCode": "g",
       "optional": true,
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "salt",
@@ -112,7 +112,7 @@
         }
       ],
       "textPl": "Odcedź {i:potatoes|ziemniaki} i dokładnie osusz je ręcznikiem papierowym. Jeśli pieczesz w piekarniku, rozgrzej go teraz do 210 °C (termoobieg).",
-      "textUk": "Відкиньте {i:potatoes|картоплю} на друшляк і ретельно обсушіть паперовим рушником. Якщо запікатимете в духовці, увімкніть її зараз: 210 °C з конвекцією."
+      "textUk": "Злийте воду з {i:potatoes|картоплі} через сито і ретельно обсушіть її паперовим рушником. Якщо запікатимете в духовці, увімкніть її зараз: 210 °C з конвекцією."
     },
     {
       "id": "s4",

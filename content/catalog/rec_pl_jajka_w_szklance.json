@@ -79,8 +79,8 @@
         "saucepan"
       ],
       "uses": [],
-      "textPl": "Zagotuj w rondelku taką ilość wody, aby jajka całkowicie się w niej zanurzyły.",
-      "textUk": "Закип'ятіть у малій каструлі стільки води, щоб яйця повністю в неї занурилися."
+      "textPl": "Wlej do rondelka tyle wody, aby całkowicie przykryła jajka, i doprowadź do wrzenia.",
+      "textUk": "Налийте води в невелику каструлю так, щоб вона повністю покривала яйця, і доведіть до кипіння."
     },
     {
       "id": "s2",
@@ -104,9 +104,9 @@
         "labelUk": "Яйця некруто"
       },
       "textPl": "Opuść {i:eggs|jajka} łyżką do wrzątku i gotuj na średnim ogniu, po czym krótko przelej zimną wodą, aby dało się je utrzymać w dłoni.",
-      "textUk": "Опустіть {i:eggs|яйця} ложкою в окріп і варіть на середньому вогні, після чого коротко облийте холодною водою, щоб їх можна було тримати в руці.",
+      "textUk": "Опустіть {i:eggs|яйця} ложкою в киплячу воду і варіть на середньому вогні, після чого коротко облийте холодною водою, щоб їх можна було тримати в руці.",
       "cuePl": "białko jest miękko ścięte, a żółtko w środku ciepłe i płynne",
-      "cueUk": "білок м'яко схопився, а жовток усередині теплий і рідкий"
+      "cueUk": "білок став білим і ніжним, а жовток усередині теплий і рідкий"
     },
     {
       "id": "s3",

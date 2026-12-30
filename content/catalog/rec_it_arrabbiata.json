@@ -105,7 +105,7 @@
       "textPl": "Wstaw wodę na makaron i ugotuj {i:pasta|penne} w wodzie z {i:salt|solą} minutę krócej niż na opakowaniu.",
       "textUk": "Поставте варитися {i:pasta|пасту} у воді з {i:salt|сіллю} на 1 хвилину менше, ніж зазначено на пакуванні.",
       "cuePl": "makaron jest prawie al dente",
-      "cueUk": "паста майже al dente"
+      "cueUk": "паста майже до легкої пружності всередині"
     },
     {
       "id": "s2",
@@ -134,7 +134,7 @@
         "labelUk": "Часник і чилі"
       },
       "textPl": "Na chłodną patelnię wlej {i:oil|oliwę lub olej}, dodaj cienkie plasterki {i:garlic|czosnku} i posiekaną {i:chili_pepper|papryczkę chili} i podgrzewaj powoli, aż uwolnią aromat.",
-      "textUk": "На холодну сковороду влийте {i:oil|олію}, покладіть тонкі пластинки {i:garlic|часнику} й подрібнений {i:chili_pepper|перець чилі} та прогрівайте на малому вогні до аромату.",
+      "textUk": "На холодну пательню влийте {i:oil|олію}, покладіть тонкі пластинки {i:garlic|часнику} й подрібнений {i:chili_pepper|перець чилі} та прогрівайте на малому вогні до аромату.",
       "cuePl": "czosnek pachnie, ale nie zbrązowiał",
       "cueUk": "часник пахне, але не підрум'янився"
     },

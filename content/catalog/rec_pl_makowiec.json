@@ -141,13 +141,13 @@
       "timer": {
         "minSec": 1800,
         "maxSec": 2400,
-        "labelPl": "Mak",
-        "labelUk": "Мак"
+        "labelPl": "Gotowanie maku",
+        "labelUk": "Варіння маку"
       },
-      "textPl": "Zalej {i:poppy_seeds|mak} większością gorącego {i:milk|mleka} i gotuj na bardzo małym ogniu, mieszając, aż zmięknie. Odsącz na gęstym sicie.",
-      "textUk": "Залийте {i:poppy_seeds|мак} більшою частиною гарячого {i:milk|молока} й варіть на дуже малому вогні, помішуючи, доки не розм'якне. Відцідіть на дрібному ситі.",
-      "cuePl": "mak daje się rozetrzeć w palcach",
-      "cueUk": "мак розтирається в пальцях"
+      "textPl": "Wsyp {i:poppy_seeds|mak} do garnka, zalej większością gorącego {i:milk|mleka} i gotuj na bardzo małym ogniu, często mieszając, aż zmięknie. Odcedź dokładnie na gęstym sitku.",
+      "textUk": "Всипте {i:poppy_seeds|мак} у каструлю, залийте більшою частиною гарячого {i:milk|молока} і варіть на дуже малому вогні, часто помішуючи, поки зерна не стануть м'якими. Добре відцідіть через дрібне сито.",
+      "cuePl": "ziarna maku łatwo rozcierają się w palcach",
+      "cueUk": "зерна маку легко розтираються в пальцях"
     },
     {
       "id": "s2",
@@ -165,88 +165,145 @@
           "part": 0.55
         },
         {
-          "key": "raisins"
-        },
-        {
-          "key": "walnuts"
-        },
-        {
           "key": "eggs",
           "part": 0.333333
         }
       ],
-      "textPl": "Zmiel mak dwukrotnie lub zblenduj na masę i przestudź. Dodaj {i:honey|miód}, większość {i:sugar|cukru}, {i:raisins|rodzynki}, posiekane {i:walnuts|orzechy} i część {i:eggs|jajek} i wymieszaj.",
-      "textUk": "Двічі перемеліть мак або збийте блендером у масу й остудіть. Додайте {i:honey|мед}, більшу частину {i:sugar|цукру}, {i:raisins|родзинки}, посічені {i:walnuts|горіхи} та частину {i:eggs|яєць} й перемішайте."
+      "textPl": "Zmiel odcedzony mak dwukrotnie w maszynce lub dokładnie zblenduj, aż stanie się gęstą pastą, i przestudź. Dodaj {i:honey|miód}, większą część {i:sugar|cukru} oraz rozbij część {i:eggs|jajek}, po czym dobrze wymieszaj łyżką.",
+      "textUk": "Двічі перемеліть відціджений мак або ретельно перебийте блендером до густої маси й дайте трохи охолонути. Додайте {i:honey|мед}, більшу частину {i:sugar|цукру} та розбийте частину {i:eggs|яєць}, після чого добре перемішайте ложкою."
     },
     {
       "id": "s3",
-      "action": "knead",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "walnuts"
+        },
+        {
+          "key": "raisins"
+        }
+      ],
+      "textPl": "Drobno posiekaj {i:walnuts|orzechy}, dodaj je razem z {i:raisins|rodzynkami} do masy makowej i dokładnie wymieszaj łyżką. Odstaw nadzienie na bok.",
+      "textUk": "Дрібно наріжте {i:walnuts|горіхи}, додайте їх разом із {i:raisins|родзинками} у макову масу й добре перемішайте ложкою. Відставте начинку вбік."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
       "tools": [
         "bowl"
       ],
       "uses": [
         {
-          "key": "flour"
+          "key": "milk",
+          "part": 0.242
         },
         {
           "key": "dry_yeast"
         },
         {
-          "key": "milk",
-          "part": 0.242
-        },
-        {
           "key": "sugar",
           "part": 0.45
-        },
-        {
-          "key": "butter"
-        },
+        }
+      ],
+      "textPl": "Zacznij przygotowywać ciasto: do dużej miski wlej resztę ciepłego (nie gorącego) {i:milk|mleka}, wsyp {i:dry_yeast|drożdże} oraz resztę {i:sugar|cukru} i wymieszaj łyżką, aż się rozpuszczą.",
+      "textUk": "Почніть замішувати тісто: налийте у велику миску решту теплого (не гарячого) {i:milk|молока}, всипте {i:dry_yeast|дріжджі} та решту {i:sugar|цукру} і розмішайте ложкою, щоб усе розійшлося."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "eggs",
           "part": 0.666667
         },
         {
           "key": "salt"
+        },
+        {
+          "key": "flour"
         }
       ],
-      "textPl": "Z {i:flour|mąki}, {i:dry_yeast|drożdży}, reszty ciepłego {i:milk|mleka}, reszty {i:sugar|cukru}, miękkiego {i:butter|masła}, reszty {i:eggs|jajek} i {i:salt|soli} wyrób gładkie, elastyczne ciasto.",
-      "textUk": "З {i:flour|борошна}, {i:dry_yeast|дріжджів}, решти теплого {i:milk|молока}, решти {i:sugar|цукру}, м'якого {i:butter|масла}, решти {i:eggs|яєць} та {i:salt|солі} замісіть гладке еластичне тісто."
+      "textPl": "Rozbij do miski resztę {i:eggs|jajek}, dodaj {i:salt|sól} i krótko wymieszaj. Następnie stopniowo dosypuj {i:flour|mąkę}, mieszając łyżką, aż składniki zaczną się łączyć w ciasto.",
+      "textUk": "Розбийте в миску решту {i:eggs|яєць}, додайте {i:salt|сіль} і трохи перемішайте. Потім частинами підсипайте {i:flour|борошно}, мішаючи ложкою, поки маса не почне збиратися в тісто."
     },
     {
-      "id": "s4",
+      "id": "s6",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Dodaj miękkie {i:butter|masło} i wyrabiaj ciasto rękami lub mikserem z hakami, aż będzie gładkie, miękkie i elastyczne.",
+      "textUk": "Додайте м'яке {i:butter|масло} й вимішуйте тісто руками або міксером із насадками для тіста, поки воно не стане гладким, м'яким і еластичним.",
+      "cuePl": "ciasto jest gładkie i nie klei się do ścianek miski",
+      "cueUk": "тісто гладке й не липне до стінок миски"
+    },
+    {
+      "id": "s7",
       "action": "rest",
       "tools": [
         "bowl"
       ],
       "background": true,
       "after": [
-        "s3"
+        "s6"
       ],
       "uses": [],
       "timer": {
         "minSec": 3600,
         "maxSec": 4500,
         "labelPl": "Wyrastanie",
-        "labelUk": "Підходження"
+        "labelUk": "Підходження тіста"
       },
-      "textPl": "Przykryj i odstaw w ciepłe miejsce, aż podwoi objętość.",
-      "textUk": "Накрийте й залиште в теплі, доки тісто не подвоїться в об'ємі."
+      "textPl": "Przykryj miskę ściereczką i odstaw ciasto w ciepłe miejsce bez przeciągów, aż podwoi objętość.",
+      "textUk": "Накрийте миску рушником і поставте тісто в тепле місце без протягів, поки воно не збільшиться вдвічі.",
+      "cuePl": "ciasto podwoiło objętość",
+      "cueUk": "тісто збільшилося вдвічі"
     },
     {
-      "id": "s5",
+      "id": "s8",
       "action": "roll",
+      "tools": [
+        "cutting_board"
+      ],
       "after": [
-        "s2",
-        "s4"
+        "s3",
+        "s7"
       ],
       "uses": [],
-      "textPl": "Podziel ciasto na pół, rozwałkuj na prostokąty, rozsmaruj masę makową i zwiń ciasno. Zlep końce i owiń luźno papierem do pieczenia.",
-      "textUk": "Розділіть тісто навпіл, розкачайте прямокутники, намажте маковою начинкою й щільно скрутіть. Защипніть кінці й вільно обгорніть пергаментом."
+      "textPl": "Podziel wyrośnięte ciasto na dwie równe części. Każdą rozwałkuj na prostokąt grubości około 5 mm, rozsmaruj połowę masy makowej (zostawiając mały margines przy brzegach), zwiń ciasno w roladę i dokładnie zlep końce.",
+      "textUk": "Розділіть тісто, що підійшло, на дві рівні частини. Кожну розкачайте в прямокутник завтовшки приблизно 5 мм, розподіліть половину макової начинки (залишивши невеликий відступ від країв), щільно скрутіть рулетом і добре защипніть кінці."
     },
     {
-      "id": "s6",
+      "id": "s9",
+      "action": "shape",
+      "tools": [
+        "baking_tray"
+      ],
+      "after": [
+        "s8"
+      ],
+      "uses": [],
+      "textPl": "Każdą roladę owiń luźno w arkusz papieru do pieczenia (zostaw trochę luzu, żeby ciasto mogło urosnąć i nie popękało) i ułóż na blasze łączeniem do dołu.",
+      "textUk": "Кожен рулет вільно обгорніть аркушем паперу для випікання (залиште трохи місця, щоб тісто могло підрости й не тріснуло) та викладіть на деко швом донизу."
+    },
+    {
+      "id": "s10",
       "action": "rest",
+      "tools": [
+        "oven"
+      ],
       "background": true,
       "uses": [],
       "timer": {
@@ -255,11 +312,11 @@
         "labelPl": "Drugie wyrastanie",
         "labelUk": "Друге підходження"
       },
-      "textPl": "Ułóż rolady na blasze szwem do dołu i pozwól im podrosnąć. Włącz piekarnik.",
-      "textUk": "Викладіть рулети швом донизу на деко й дайте їм підрости. Увімкніть духовку."
+      "textPl": "Zostaw rolady w ciepłym miejscu, aby jeszcze trochę podrosły. W tym czasie rozgrzej piekarnik do 180 °C.",
+      "textUk": "Залиште рулети в теплому місці, щоб вони ще трохи підросли. Тим часом увімкніть духовку на 180 °C, щоб вона добре прогрілася."
     },
     {
-      "id": "s7",
+      "id": "s11",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -277,14 +334,17 @@
         "labelPl": "Makowiec",
         "labelUk": "Маківник"
       },
-      "textPl": "Piecz, aż ciasto będzie złote.",
-      "textUk": "Випікайте, доки тісто не стане золотистим.",
+      "textPl": "Piecz rolady w nagrzanym piekarniku, aż wierzch będzie ładnie złoty i suchy w dotyku.",
+      "textUk": "Випікайте рулети в розігрітій духовці, поки верх не стане рівномірно золотистим і сухим на дотик.",
       "cuePl": "skórka jest złota i sucha",
       "cueUk": "скоринка золотиста й суха"
     },
     {
-      "id": "s8",
+      "id": "s12",
       "action": "cool",
+      "tools": [
+        "bowl"
+      ],
       "background": true,
       "uses": [
         {
@@ -299,8 +359,8 @@
         "labelPl": "Studzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Ostudź. Z {i:powdered_sugar|cukru pudru} i soku z {i:lemon|cytryny} zrób lukier i polej rolady.",
-      "textUk": "Остудіть. Із {i:powdered_sugar|цукрової пудри} та соку {i:lemon|лимона} зробіть глазур і полийте рулети."
+      "textPl": "Ostrożnie rozwiń papier i całkowicie ostudź rolady. W miseczce wymieszaj łyżką {i:powdered_sugar|cukier puder} z wyciśniętym sokiem z {i:lemon|cytryny} (dodaj kilka kropel wody, jeśli lukier jest zbyt gęsty) i polej wierzch makowców.",
+      "textUk": "Обережно розгорніть папір і повністю остудіть рулети. У мисці змішайте ложкою {i:powdered_sugar|цукрову пудру} з вичавленим соком {i:lemon|лимона} (додайте кілька крапель води, якщо глазур надто густа) і полийте нею маківники."
     }
   ]
 }

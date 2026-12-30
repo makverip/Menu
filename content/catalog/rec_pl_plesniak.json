@@ -82,14 +82,11 @@
   "steps": [
     {
       "id": "s1",
-      "action": "knead",
+      "action": "mix",
       "tools": [
         "bowl"
       ],
       "uses": [
-        {
-          "key": "butter"
-        },
         {
           "key": "flour"
         },
@@ -102,17 +99,43 @@
         {
           "key": "sugar",
           "part": 0.3
-        },
-        {
-          "key": "eggs"
         }
       ],
-      "textPl": "Posiekaj {i:butter|masło} z {i:flour|mąką}, {i:baking_powder|proszkiem}, {i:salt|solą}, częścią {i:sugar|cukru} i żółtkami z {i:eggs|jajek} (białka odłóż). Zagnieć ciasto.",
-      "textUk": "Посічіть {i:butter|масло} з {i:flour|борошном}, {i:baking_powder|розпушувачем}, {i:salt|сіллю}, частиною {i:sugar|цукру} та жовтками з {i:eggs|яєць} (білки відкладіть). Замісіть тісто."
+      "textPl": "Wsyp do dużej miski {i:flour|mąkę}, {i:baking_powder|proszek do pieczenia}, {i:salt|sól} oraz część {i:sugar|cukru} i wymieszaj łyżką.",
+      "textUk": "Всипте у велику миску {i:flour|борошно}, {i:baking_powder|розпушувач}, {i:salt|сіль} та частину {i:sugar|цукру} і перемішайте ложкою."
     },
     {
       "id": "s2",
       "action": "mix",
+      "tools": [
+        "bowl",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Pokrój zimne {i:butter|masło} w drobną kostkę, wrzuć do mąki i rozcieraj palcami, aż powstaną drobne okruchy.",
+      "textUk": "Наріжте холодне {i:butter|масло} дрібними кубиками, додайте до борошна й розітріть пальцями до дрібної крихти."
+    },
+    {
+      "id": "s3",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Oddziel żółtka od białek z {i:eggs|jajek}, odkładając białka do czystej, suchej miski na pianę. Dodaj żółtka do okruchów i szybko zbierz ciasto rękami w gładką kulę.",
+      "textUk": "Відокремте жовтки від білків із {i:eggs|яєць}, відклавши білки в чисту суху миску для піни. Додайте жовтки до крихти й швидко зберіть тісто руками в гладку кулю."
+    },
+    {
+      "id": "s4",
+      "action": "knead",
       "tools": [
         "bowl"
       ],
@@ -121,43 +144,63 @@
           "key": "cocoa"
         }
       ],
-      "textPl": "Podziel ciasto na 3 części i do jednej wgnieć {i:cocoa|kakao}.",
-      "textUk": "Розділіть тісто на 3 частини й в одну вмісіть {i:cocoa|какао}."
+      "textPl": "Podziel ciasto na 3 równe części. Do jednej części dodaj {i:cocoa|kakao} i dokładnie zagnieć rękami, aż ciasto nabierze równomiernego, ciemnego koloru.",
+      "textUk": "Розділіть тісто на 3 рівні частини. До однієї частини додайте {i:cocoa|какао} й добре вимісіть руками, поки тісто не стане рівномірно коричневим."
     },
     {
-      "id": "s3",
+      "id": "s5",
       "action": "rest",
       "background": true,
       "uses": [],
       "timer": {
         "minSec": 1800,
-        "labelPl": "Mrożenie",
-        "labelUk": "Заморожування"
+        "labelPl": "Chłodzenie i mrożenie",
+        "labelUk": "Охолодження і заморожування"
       },
-      "textPl": "Jedną jasną część zostaw w lodówce, a kakaową i drugą jasną włóż do zamrażarki, żeby dały się zetrzeć.",
-      "textUk": "Одну світлу частину залиште в холодильнику, а частину з какао та другу світлу покладіть у морозилку, щоб їх можна було натерти."
+      "textPl": "Owiń każdą część osobno folią. Jedną jasną część wstaw do lodówki (na spód), a część kakaową i drugą jasną włóż do zamrażarki, żeby stwardniały i dały się łatwo zetrzeć na tarce.",
+      "textUk": "Загорніть кожну частину окремо в плівку. Одну світлу частину покладіть у холодильник (на основу), а шоколадну й другу світлу покладіть у морозилку, щоб вони затвердли й легко натиралися на тертці."
     },
     {
-      "id": "s4",
+      "id": "s6",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "after": [
+        "s5"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 170 °C i wyłóż prostokątną formę (około 25 × 35 cm) papierem do pieczenia. Wylep równomiernie dno formy jasnym ciastem wyjętym z lodówki.",
+      "textUk": "Увімкніть духовку на 170 °C і застеліть прямокутну форму (приблизно 25 × 35 см) папером для випікання. Рівномірно розподіліть по дну форми світле тісто з холодильника."
+    },
+    {
+      "id": "s7",
       "action": "spread",
       "tools": [
         "cake_tin",
-        "oven"
+        "grater"
+      ],
+      "after": [
+        "s6"
       ],
       "uses": [
         {
           "key": "raspberry_jam"
         }
       ],
-      "textPl": "Włącz piekarnik. Wylep formę (około 25 × 35 cm, wyłożoną papierem) ciastem z lodówki, posmaruj {i:raspberry_jam|dżemem} i zetrzyj na to ciasto kakaowe.",
-      "textUk": "Увімкніть духовку. Викладіть у форму (приблизно 25 × 35 см, застелену пергаментом) тісто з холодильника, змастіть {i:raspberry_jam|джемом} і натріть зверху тісто з какао."
+      "textPl": "Posmaruj spód równą warstwą {i:raspberry_jam|dżemu}, a następnie zetrzyj na niego na grubych oczkach tarki zamrożone ciasto kakaowe.",
+      "textUk": "Змастіть основу рівним шаром {i:raspberry_jam|джему}, а потім натріть зверху на крупній тертці заморожене шоколадне тісто."
     },
     {
-      "id": "s5",
+      "id": "s8",
       "action": "whisk",
       "tools": [
         "mixer",
         "bowl"
+      ],
+      "after": [
+        "s3"
       ],
       "uses": [
         {
@@ -165,11 +208,28 @@
           "part": 0.7
         }
       ],
-      "textPl": "Ubij białka na sztywno, dodając po łyżce resztę {i:sugar|cukru}. Rozłóż pianę na cieście i zetrzyj na wierzch drugą jasną część.",
-      "textUk": "Збийте білки до стійких піків, додаючи по ложці решту {i:sugar|цукру}. Розподіліть піну по пирогу й натріть зверху другу світлу частину."
+      "textPl": "Ubij odłożone białka mikserem na gęstą pianę, dodając po jednej łyżce resztę {i:sugar|cukru}, aż powstanie gęsta, biała i lśniąca piana, która trzyma kształt i nie wylewa się po przechyleniu miski.",
+      "textUk": "Збийте відкладені білки міксером у пишну піну, додаючи по одній ложці решту {i:sugar|цукру}, поки не вийде густа біла блискуча піна, яка тримає форму і не виливається, якщо нахилити миску.",
+      "cuePl": "piana jest gęsta, błyszcząca i trzyma kształt",
+      "cueUk": "піна густа, блискуча й тримає форму"
     },
     {
-      "id": "s6",
+      "id": "s9",
+      "action": "assemble",
+      "tools": [
+        "cake_tin",
+        "grater"
+      ],
+      "after": [
+        "s7",
+        "s8"
+      ],
+      "uses": [],
+      "textPl": "Wyłóż delikatnie pianę białkową na warstwę kakaową i wyrównaj łyżką. Na sam wierzch zetrzyj na grubych oczkach tarki drugą zamrożoną jasną część ciasta.",
+      "textUk": "Обережно викладіть білкову піну на шоколадний шар і розрівняйте ложкою. Зверху рівномірно натріть на крупній тертці другу заморожену світлу частину тіста."
+    },
+    {
+      "id": "s10",
       "action": "bake",
       "oven": {
         "celsius": 170,
@@ -187,10 +247,10 @@
         "labelPl": "Pleśniak",
         "labelUk": "Пиріг"
       },
-      "textPl": "Piecz, aż wierzch będzie złoty. Ostudź przed krojeniem.",
-      "textUk": "Випікайте, доки верх не стане золотистим. Остудіть перед нарізанням.",
-      "cuePl": "kruszonka jest złota",
-      "cueUk": "крихта золотиста"
+      "textPl": "Piecz w nagrzanym piekarniku, aż starta kruszonka na wierzchu stanie się ładnie złota. Ostudź ciasto całkowicie w formie przed krojeniem.",
+      "textUk": "Випікайте в розігрітій духовці, поки натерта крихта зверху не стане гарно золотистою. Дайте пирогу повністю охолонути у формі перед нарізанням.",
+      "cuePl": "wierzch jest równomiernie złoty",
+      "cueUk": "верх рівномірно золотистий"
     }
   ]
 }

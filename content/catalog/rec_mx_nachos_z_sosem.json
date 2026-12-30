@@ -46,7 +46,7 @@
       "quantity": 15,
       "unitCode": "g",
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка"
+      "noteUk": "1 столова ложка"
     },
     {
       "ingredientId": "flour",
@@ -55,7 +55,7 @@
       "quantity": 10,
       "unitCode": "g",
       "notePl": "1 płaska łyżka",
-      "noteUk": "1 ст. ложка без гірки"
+      "noteUk": "1 столова ложка без гірки"
     },
     {
       "ingredientId": "milk",
@@ -71,7 +71,7 @@
       "quantity": 2,
       "unitCode": "g",
       "notePl": "0,5 łyżeczki",
-      "noteUk": "0,5 ч. ложки"
+      "noteUk": "половина чайної ложки"
     },
     {
       "ingredientId": "pickled_jalapenos",

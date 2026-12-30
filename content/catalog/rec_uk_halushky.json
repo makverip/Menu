@@ -142,7 +142,7 @@
         }
       ],
       "textPl": "Pokrój {i:salo|słoninę} w drobną kostkę, a {i:onion|cebulę} w półplasterki.",
-      "textUk": "Наріжте {i:salo|сало} дрібними кубиками, а {i:onion|цибулю} — півкільцями."
+      "textUk": "Наріжте {i:salo|сало} дрібними кубиками, а {i:onion|цибулю} наріжте півкільцями."
     },
     {
       "id": "s4",
@@ -159,7 +159,7 @@
         "labelUk": "Шкварки"
       },
       "textPl": "Wytop słoninę na patelni, aż zostaną chrupiące skwarki, potem dodaj cebulę i smaż, aż się zezłoci.",
-      "textUk": "Витопіть сало на сковороді до хрустких шкварок, потім додайте цибулю й смажте до золотистого кольору.",
+      "textUk": "Витопіть сало на пательні до хрустких шкварок, потім додайте цибулю й смажте до золотистого кольору.",
       "cuePl": "skwarki są chrupiące, cebula złota",
       "cueUk": "шкварки хрусткі, цибуля золотиста"
     },
@@ -171,7 +171,7 @@
       ],
       "uses": [],
       "textPl": "Rozwałkuj ciasto na grubość około 1 cm i pokrój w paski, a paski w kwadraty.",
-      "textUk": "Розкачайте тісто завтовшки близько 1 см, наріжте смужками, а смужки — квадратиками."
+      "textUk": "Розкачайте тісто завтовшки близько 1 см, наріжте смужками, а потім смужки поріжте квадратиками."
     },
     {
       "id": "s6",

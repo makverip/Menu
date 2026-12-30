@@ -45,7 +45,9 @@
       "nameUk": "Сіль",
       "quantity": 10,
       "unitCode": "g",
-      "scaling": "to_taste"
+      "scaling": "to_taste",
+      "notePl": "ok. półtorej lub dwie łyżeczki",
+      "noteUk": "приблизно півтори або дві чайні ложки"
     },
     {
       "ingredientId": "butter",
@@ -87,8 +89,8 @@
           "key": "salt"
         }
       ],
-      "textPl": "Umyj {i:cauliflower|kalafior} i podziel na różyczki. Zalej je w garnku wrzątkiem z czajnika ({q:2000 ml}), dodaj {i:salt|sól} i gotuj bez przykrycia, a potem odcedź.",
-      "textUk": "Помийте {i:cauliflower|цвітну капусту} й розберіть на суцвіття. Залийте їх у каструлі окропом із чайника ({q:2000 ml}), додайте {i:salt|сіль} і варіть без кришки, а потім відкиньте на друшляк."
+      "textPl": "Umyj {i:cauliflower|kalafior} i podziel na różyczki. Zalej je w garnku wrzątkiem z czajnika ({q:2000 ml}) i dodaj {i:salt|sól}, około półtorej lub dwóch łyżeczek. Gotuj bez przykrycia, a potem odcedź na sitku.",
+      "textUk": "Помийте {i:cauliflower|цвітну капусту} й розберіть на суцвіття. Залийте їх у каструлі киплячою водою з чайника ({q:2000 ml}) і додайте {i:salt|сіль}, приблизно півтори або дві чайні ложки. Варіть без кришки, а потім злийте воду через сито."
     },
     {
       "id": "s2",
@@ -114,7 +116,7 @@
         }
       ],
       "textPl": "Pod koniec gotowania roztop na patelni {i:butter|masło}, wsyp {i:breadcrumbs|bułkę tartą} i zrumień, mieszając. Polej nią gorący kalafior i od razu podawaj.",
-      "textUk": "Наприкінці варіння розтопіть на сковорідці {i:butter|масло}, всипте {i:breadcrumbs|панірувальні сухарі} й підрум'яньте, помішуючи. Полийте ними гарячу цвітну капусту й одразу подавайте."
+      "textUk": "Наприкінці варіння розтопіть на пательні {i:butter|масло}, всипте {i:breadcrumbs|панірувальні сухарі} й підрум'яньте, помішуючи. Полийте ними гарячу цвітну капусту й одразу подавайте."
     }
   ]
 }

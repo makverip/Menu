@@ -148,7 +148,7 @@
         }
       ],
       "textPl": "Roztop {i:butter|masło} na patelni i smaż cebulę na średnim ogniu, często mieszając. Przełóż ją na talerz.",
-      "textUk": "Розтопіть {i:butter|вершкове масло} на сковороді й смажте цибулю на середньому вогні, часто помішуючи. Перекладіть її на тарілку."
+      "textUk": "Розтопіть {i:butter|вершкове масло} на пательні й смажте цибулю на середньому вогні, часто помішуючи. Перекладіть її на тарілку."
     },
     {
       "id": "s4",
@@ -195,7 +195,7 @@
         }
       ],
       "textPl": "Rozgrzej {i:oil|olej} na patelni na mocnym ogniu i smaż wątróbkę partiami, obracając, aż się zarumieni. Nie smaż jej zbyt długo, bo stanie się twarda.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді на сильному вогні й смажте печінку порціями, перевертаючи, доки не підрум'яниться. Не пересмажуйте, бо вона стане твердою."
+      "textUk": "Розігрійте {i:oil|олію} на пательні на сильному вогні й смажте печінку порціями, перевертаючи, доки не підрум'яниться. Не пересмажуйте, бо вона стане твердою."
     },
     {
       "id": "s6",
@@ -222,7 +222,7 @@
         }
       ],
       "textPl": "Wróć cebulę na patelnię, dopraw {i:salt|solą}, {i:black_pepper|pieprzem} i {i:marjoram|majerankiem} i chwilę razem podgrzej.",
-      "textUk": "Поверніть цибулю на сковороду, приправте {i:salt|сіллю}, {i:black_pepper|перцем} і {i:marjoram|майораном} та разом прогрійте."
+      "textUk": "Поверніть цибулю на пательню, приправте {i:salt|сіллю}, {i:black_pepper|перцем} і {i:marjoram|майораном} та разом прогрійте."
     },
     {
       "id": "s7",

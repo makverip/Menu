@@ -102,9 +102,9 @@
         "labelUk": "Яйця"
       },
       "cuePl": "żółtko jest całkiem ścięte",
-      "cueUk": "жовток повністю зсівся",
+      "cueUk": "жовток повністю зварився і став твердим",
       "textPl": "Ugotuj {i:eggs|jajka} na twardo we wrzącej wodzie, a potem schłodź je pod zimną wodą.",
-      "textUk": "Зваріть {i:eggs|яйця} круто в окропі, а потім охолодьте під холодною водою."
+      "textUk": "Зваріть {i:eggs|яйця} вкруту в киплячій воді, а потім охолодіть під холодною водою."
     },
     {
       "id": "s2",

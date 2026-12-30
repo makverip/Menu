@@ -154,7 +154,7 @@
         "labelUk": "М'ясо"
       },
       "textPl": "Rozgrzej {i:oil|olej} w szerokim garnku lub głębokiej patelni i smaż {i:minced_meat|mięso}, rozbijając grudki.",
-      "textUk": "Розігрійте {i:oil|олію} в широкій каструлі або глибокій сковороді й смажте {i:minced_meat|фарш}, розбиваючи грудочки.",
+      "textUk": "Розігрійте {i:oil|олію} в широкій каструлі або глибокій пательні й смажте {i:minced_meat|фарш}, розбиваючи грудочки.",
       "cuePl": "mięso jest szare i lekko zrumienione",
       "cueUk": "фарш сірий і трохи підрум'янений"
     },

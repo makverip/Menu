@@ -60,7 +60,7 @@
       "quantity": 60,
       "unitCode": "ml",
       "notePl": "4 łyżki",
-      "noteUk": "4 ст. ложки"
+      "noteUk": "4 столові ложки"
     },
     {
       "ingredientId": "cocoa",
@@ -69,7 +69,7 @@
       "quantity": 35,
       "unitCode": "g",
       "notePl": "3,5 łyżki",
-      "noteUk": "3,5 ст. ложки"
+      "noteUk": "3,5 столової ложки"
     },
     {
       "ingredientId": "powdered_sugar",
@@ -78,7 +78,7 @@
       "quantity": 15,
       "unitCode": "g",
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка",
+      "noteUk": "1 столова ложка",
       "section": "serve",
       "optional": true
     }
@@ -120,7 +120,7 @@
         "labelUk": "Шоколадна основа"
       },
       "textPl": "Połam w dłoniach {i:butter_biscuits|herbatniki} na małe kawałki do miski i dorzuć posiekane {i:walnuts|orzechy włoskie}. W rondlu podgrzej na małym ogniu {i:butter|masło}, {i:milk|mleko}, {i:sugar|cukier} oraz {i:cocoa|kakao}, mieszając do rozpuszczenia cukru bez gotowania.",
-      "textUk": "Поламайте руками {i:butter_biscuits|печиво} на дрібні шматочки в миску й додайте посічені {i:walnuts|волоські горіхи}. У малій каструлі підігрійте на малому вогні {i:butter|вершкове масло}, {i:milk|молоко}, {i:sugar|цукор} та {i:cocoa|какао}, помішуючи до розчинення цукру без кипіння.",
+      "textUk": "Поламайте руками {i:butter_biscuits|печиво} на дрібні шматочки в миску й додайте посічені {i:walnuts|волоські горіхи}. У невеликій каструлі підігрійте на малому вогні {i:butter|вершкове масло}, {i:milk|молоко}, {i:sugar|цукор} та {i:cocoa|какао}, помішуючи до розчинення цукру без кипіння.",
       "cuePl": "polewa kakaowa jest jednolita, gęsta i lśniąca",
       "cueUk": "шоколадна маса однорідна, густа й блискуча"
     },

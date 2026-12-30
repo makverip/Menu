@@ -80,7 +80,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "salt",
@@ -101,12 +101,37 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     }
   ],
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C (grzanie góra i dół), aby nagrzał się w czasie przygotowania ciasta. Dno tortownicy o średnicy 22 lub 24 cm wyłóż papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 180 °C (режим верх і низ), щоб вона нагрілася, поки готуєте тісто. Дно круглої форми діаметром 22 або 24 см застеліть папером для випікання."
+    },
+    {
+      "id": "s2",
+      "action": "prep",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Roztop {i:butter|masło} w rondelku na małym ogniu i odstaw do przestudzenia, żeby przed dodaniem do jajek nie było gorące.",
+      "textUk": "Розтопіть {i:butter|вершкове масло} в невеликій каструльці на малому вогні й відставте охолонути, щоб перед додаванням до яєць воно не було гарячим."
+    },
+    {
+      "id": "s3",
       "action": "whisk",
       "tools": [
         "bowl",
@@ -126,35 +151,39 @@
           "key": "salt"
         }
       ],
-      "textPl": "Ubij {i:eggs|jajka} z {i:sugar|cukrem}, {i:vanilla_sugar|cukrem wanilinowym} i szczyptą {i:salt|soli} na jasną, puszystą masę.",
-      "textUk": "Збийте {i:eggs|яйця} з {i:sugar|цукром}, {i:vanilla_sugar|ванільним цукром} і дрібкою {i:salt|солі} до світлої пишної маси.",
+      "textPl": "Do dużej miski wbij {i:eggs|jajka}, wsyp {i:sugar|cukier}, {i:vanilla_sugar|cukier wanilinowy} i szczyptę {i:salt|soli}. Ubijaj mikserem lub trzepaczką na jasną, puszystą masę.",
+      "textUk": "У велику миску розбийте {i:eggs|яйця}, всипте {i:sugar|цукор}, {i:vanilla_sugar|ванільний цукор} і дрібку {i:salt|солі}. Збийте міксером або вінчиком, поки маса не стане світлою й пишною.",
       "cuePl": "masa jest jasna i puszysta",
       "cueUk": "маса світла й пишна"
     },
     {
-      "id": "s2",
+      "id": "s4",
       "action": "mix",
       "tools": [
         "bowl",
         "whisk"
+      ],
+      "after": [
+        "s2",
+        "s3"
       ],
       "uses": [
         {
           "key": "sour_cream"
         },
         {
-          "key": "butter"
+          "key": "butter",
+          "part": 0
         }
       ],
-      "textPl": "Dodaj {i:sour_cream|śmietanę} i ostudzone, roztopione {i:butter|masło}, a następnie wymieszaj do połączenia.",
-      "textUk": "Додайте {i:sour_cream|сметану} й охолоджене розтоплене {i:butter|масло}, після чого перемішайте до однорідності."
+      "textPl": "Dodaj do ubitych jajek {i:sour_cream|śmietanę} oraz przestudzone roztopione {i:butter|masło}. Delikatnie wymieszaj trzepaczką, aż wszystkie składniki dobrze się wymieszają.",
+      "textUk": "Додайте до збитих яєць {i:sour_cream|сметану} та охолоджене розтоплене {i:butter|масло}. Обережно перемішайте вінчиком, поки всі продукти добре не змішаються."
     },
     {
-      "id": "s3",
+      "id": "s5",
       "action": "mix",
       "tools": [
-        "bowl",
-        "whisk"
+        "bowl"
       ],
       "uses": [
         {
@@ -165,11 +194,24 @@
           "key": "baking_powder"
         }
       ],
-      "textPl": "Wsyp większą część {i:flour|mąki} oraz {i:baking_powder|proszek do pieczenia} i wymieszaj gładkie ciasto o konsystencji gęstej śmietany.",
-      "textUk": "Всипте більшу частину {i:flour|борошна} і {i:baking_powder|розпушувач} та розмішайте гладке тісто консистенції густої сметани."
+      "textPl": "W osobnej misce wymieszaj większą część {i:flour|mąki} (odłóż 2 łyżki do jasnej części ciasta) z {i:baking_powder|proszkiem do pieczenia}.",
+      "textUk": "В окремій мисці змішайте більшу частину {i:flour|борошна} (відкладіть 2 столові ложки для світлої частини тіста) з {i:baking_powder|розпушувачем}."
     },
     {
-      "id": "s4",
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [],
+      "textPl": "Stopniowo wsyp mąkę z proszkiem do płynnej masy i dokładnie wymieszaj trzepaczką lub łyżką, żeby nie zostało grudek. Ciasto powinno być gładkie i gęste jak śmietana.",
+      "textUk": "Поступово всипте борошно з розпушувачем у рідку суміш і ретельно перемішайте вінчиком або ложкою, щоб не залишилося грудочок. Тісто має вийти гладким і густим, як сметана.",
+      "cuePl": "ciasto jest gładkie, bez grudek i gęste jak śmietana",
+      "cueUk": "тісто гладке, без грудочок і густе, як сметана"
+    },
+    {
+      "id": "s7",
       "action": "mix",
       "tools": [
         "bowl"
@@ -183,21 +225,21 @@
           "part": 0.1
         }
       ],
-      "textPl": "Podziel ciasto na dwie równe części. Do jednej wmieszaj {i:cocoa|kakao}, a do drugiej resztę {i:flour|mąki}, aby obie miały taką samą gęstość.",
-      "textUk": "Розділіть тісто на дві рівні частини. В одну вмішайте {i:cocoa|какао}, а в другу решту {i:flour|борошна}, щоб обидві мали однакову густоту."
+      "textPl": "Przelej dokładnie połowę ciasta do drugiej miski. Do jednej miski wsyp {i:cocoa|kakao}, a do drugiej resztę {i:flour|mąki} (odłożone 2 łyżki) i dokładnie wymieszaj każdą łyżką, żeby nie było grudek i obie masy miały taką samą gęstość.",
+      "textUk": "Перелийте рівно половину тіста в іншу миску. В одну миску всипте {i:cocoa|какао-порошок}, а в другу решту {i:flour|борошна} (відкладені 2 столові ложки) й добре перемішайте кожну ложкою, щоб не залишилося грудочок і обидві маси мали однакову густоту."
     },
     {
-      "id": "s5",
+      "id": "s8",
       "action": "assemble",
       "tools": [
         "cake_tin"
       ],
       "uses": [],
-      "textPl": "Wyłóż dno tortownicy o średnicy 22–24 cm papierem do pieczenia. Na sam środek wlewaj na zmianę po dwie łyżki jasnego i ciemnego ciasta, aż zużyjesz obie masy.",
-      "textUk": "Вистеліть пергаментом дно форми діаметром 22–24 см. У самий центр вливайте по черзі по дві ложки світлого й темного тіста, доки не закінчаться обидві маси."
+      "textPl": "Na sam środek przygotowanej formy nakładaj na zmianę po dwie łyżki jasnego i dwie łyżki ciemnego ciasta, jedno na drugie, aż zużyjesz obie miski. Ciasto samo rozpłynie się w równe pierścienie.",
+      "textUk": "У самий центр підготовленої форми викладайте по черзі по дві столові ложки світлого й дві столові ложки темного тіста, одне поверх іншого, доки не закінчаться обидві миски. Тісто саме розтечеться рівними кільцями."
     },
     {
-      "id": "s6",
+      "id": "s9",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -215,13 +257,13 @@
         "labelPl": "Pieczenie ciasta",
         "labelUk": "Випікання пирога"
       },
-      "textPl": "Piecz ciasto w nagrzanym piekarniku, aż wierzch się zarumieni, a wbita wykałaczka wyjdzie sucha.",
-      "textUk": "Випікайте пиріг у розігрітій духовці, доки верх не підрум'яниться, а встромлена зубочистка вийде сухою.",
-      "cuePl": "wykałaczka jest sucha",
-      "cueUk": "зубочистка суха"
+      "textPl": "Wstaw formę do piekarnika rozgrzanego do 180 °C i piecz ciasto, aż wyrośnie i ładnie się zarumieni. Pod koniec wbij w środek wykałaczkę: jeśli wychodzi sucha bez surowego ciasta, ciasto jest gotowe.",
+      "textUk": "Поставте форму в розігріту до 180 °C духовку й випікайте пиріг, доки він підніметься й гарно підрум'яниться. Наприкінці проткніть середину зубочисткою: якщо вона виходить сухою без сирого тіста, пиріг готовий.",
+      "cuePl": "wierzch się zarumienił, a wykałaczka jest sucha",
+      "cueUk": "верх підрум'янився, а зубочистка суха"
     },
     {
-      "id": "s7",
+      "id": "s10",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -230,8 +272,8 @@
         "labelPl": "Studzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Ostudź ciasto w formie, a następnie pokrój na porcje, aby było widać charakterystyczne paski.",
-      "textUk": "Остудіть пиріг у формі, а потім наріжте на порції, щоб було видно характерні смужки."
+      "textPl": "Ostudź ciasto w formie, a następnie wyjmij na talerz i pokrój na porcje, aby było widać charakterystyczne paski.",
+      "textUk": "Остудіть пиріг у формі, а потім перекладіть на тарілку й наріжте на порції, щоб було видно красиві смужки."
     }
   ]
 }

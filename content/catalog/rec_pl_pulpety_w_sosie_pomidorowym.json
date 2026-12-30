@@ -84,7 +84,7 @@
       "quantity": 40,
       "unitCode": "g",
       "notePl": "4 łyżki",
-      "noteUk": "4 ст. ложки"
+      "noteUk": "4 столові ложки"
     },
     {
       "ingredientId": "oil",
@@ -147,7 +147,7 @@
       "unitCode": "g",
       "section": "sauce",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "salt",
@@ -200,7 +200,7 @@
       "textPl": "Ugotuj {i:rice|ryż} w {q:200 ml} wody pod przykryciem, aż woda się wchłonie, i ostudź.",
       "textUk": "Зваріть {i:rice|рис} у {q:200 ml} води під кришкою, доки вода не вбереться, і охолодіть.",
       "cuePl": "ryż jest miękki, a woda wchłonięta",
-      "cueUk": "рис м'який, а вода увібралася"
+      "cueUk": "рис м'який і впитав у себе всю воду"
     },
     {
       "id": "s2",

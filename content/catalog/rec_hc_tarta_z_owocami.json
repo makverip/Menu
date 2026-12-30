@@ -97,7 +97,7 @@
   "steps": [
     {
       "id": "s1",
-      "action": "knead",
+      "action": "mix",
       "tools": [
         "bowl"
       ],
@@ -106,21 +106,34 @@
           "key": "flour"
         },
         {
-          "key": "butter"
-        },
-        {
           "key": "powdered_sugar",
           "part": 0.55
         },
         {
-          "key": "eggs"
+          "key": "butter"
         }
       ],
-      "textPl": "Posiekaj {i:flour|mąkę} z {i:butter|masłem} i większą częścią {i:powdered_sugar|cukru pudru} na okruchy, dodaj {i:eggs|jajko} i szybko zagnieć ciasto.",
-      "textUk": "Порубайте {i:flour|борошно} з {i:butter|маслом} та більшою частиною {i:powdered_sugar|цукрової пудри} в крихту, додайте {i:eggs|яйце} й швидко замісіть тісто."
+      "textPl": "Wsyp do dużej miski {i:flour|mąkę} i większą część {i:powdered_sugar|cukru pudru}. Pokrój zimne {i:butter|masło} w drobną kostkę, dodaj do miski i rozcieraj palcami z mąką na drobną kruszonkę.",
+      "textUk": "Всипте у велику миску {i:flour|борошно} та більшу частину {i:powdered_sugar|цукрової пудри}. Наріжте холодне {i:butter|масло} дрібними кубиками, додайте в миску й розітріть із борошном пальцями до дрібної крихти."
     },
     {
       "id": "s2",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Rozbij do kruszonki {i:eggs|jajko} i szybko zagnieć rękami gładką, zwartą kulę ciasta (nie wyrabiaj długo, żeby spód pozostał kruchy).",
+      "textUk": "Розбийте до крихти {i:eggs|яйце} й швидко зберіть руками тісто в гладку кулю (не вимішуйте довго, щоб основа залишилася розсипчастою).",
+      "cuePl": "ciasto jest gładkie i zwarte, bez suchych okruchów",
+      "cueUk": "тісто гладке й зібране в кулю, без сухих крихт"
+    },
+    {
+      "id": "s3",
       "action": "cool",
       "background": true,
       "uses": [],
@@ -129,22 +142,32 @@
         "labelPl": "Chłodzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Zawiń ciasto i schłodź w lodówce.",
-      "textUk": "Загорніть тісто й охолодіть у холодильнику."
-    },
-    {
-      "id": "s3",
-      "action": "roll",
-      "tools": [
-        "cake_tin",
-        "oven"
-      ],
-      "uses": [],
-      "textPl": "Włącz piekarnik. Rozwałkuj ciasto, wyłóż nim formę 26 cm, nakłuj dno widelcem i obciąż papierem z fasolą lub ryżem.",
-      "textUk": "Увімкніть духовку. Розкачайте тісто, викладіть у форму 26 см, наколіть дно виделкою й притисніть пергаментом із квасолею чи рисом."
+      "textPl": "Zawiń kulę ciasta w folię spożywczą lub włóż do woreczka i schłodź w lodówce, żeby masło stwardniało i ciasto łatwo się wałkowało.",
+      "textUk": "Загорніть кулю тіста в харчову плівку або покладіть у пакет і охолодіть у холодильнику, щоб масло затверділо й тісто легко розкачувалося."
     },
     {
       "id": "s4",
+      "action": "roll",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C. Rozwałkuj schłodzone ciasto na lekko oprószonym mąką blacie i wyłóż nim równomiernie dno oraz boki formy do tarty o średnicy 26 cm.",
+      "textUk": "Увімкніть духовку на 180 °C. Розкачайте охолоджене тісто на злегка присипаній борошном поверхні й рівномірно викладіть ним дно та бортики форми для тарту діаметром 26 см."
+    },
+    {
+      "id": "s5",
+      "action": "prep",
+      "tools": [
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Nakłuj całe dno ciasta widelcem, żeby nie urosło podczas pieczenia. Przykryj ciasto arkuszem papieru do pieczenia i wysyp na niego suchą fasolę lub ryż jako obciążenie, które utrzyma kształt brzegów.",
+      "textUk": "Наколіть усе дно тіста виделкою, щоб воно не здувалося під час випікання. Накрийте тісто аркушем пергаменту й насипте зверху суху квасолю або рис як тягарець, щоб бортики тримали форму."
+    },
+    {
+      "id": "s6",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -161,11 +184,11 @@
         "labelPl": "Spód",
         "labelUk": "Основа"
       },
-      "textPl": "Piecz z obciążeniem.",
-      "textUk": "Випікайте з тягарцем."
+      "textPl": "Piecz spód z papierem i obciążeniem w nagrzanym piekarniku, aż brzegi lekko się zetną.",
+      "textUk": "Випікайте основу з пергаментом і тягарцем у розігрітій духовці, доки краї злегка не підсохнуть."
     },
     {
-      "id": "s5",
+      "id": "s7",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -183,13 +206,13 @@
         "labelPl": "Rumienienie",
         "labelUk": "Підрум'янювання"
       },
-      "textPl": "Zdejmij obciążenie i dopiecz spód na złoto, potem wystudź.",
-      "textUk": "Приберіть тягарець і допечіть основу до золотистості, потім остудіть.",
-      "cuePl": "spód jest suchy i złocisty",
-      "cueUk": "основа суха й золотиста"
+      "textPl": "Ostrożnie zdejmij papier z fasolą lub ryżem i dopiecz spód, aż będzie suchy i równomiernie złocisty.",
+      "textUk": "Обережно зніміть пергамент із квасолею або рисом і допечіть основу, доки вона не стане сухою та рівномірно золотистою.",
+      "cuePl": "spód jest suchy i równomiernie złocisty",
+      "cueUk": "основа суха й рівномірно золотиста"
     },
     {
-      "id": "s6",
+      "id": "s8",
       "action": "cool",
       "background": true,
       "uses": [],
@@ -198,12 +221,12 @@
         "labelPl": "Studzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Poczekaj, aż spód będzie zupełnie zimny.",
-      "textUk": "Зачекайте, доки основа повністю охолоне."
+      "textPl": "Wystudź upieczony spód całkowicie przed nałożeniem kremu, inaczej krem się roztopi.",
+      "textUk": "Повністю охолодіть спечену основу перед тим, як викладати крем, інакше крем розтечеться."
     },
     {
-      "id": "s7",
-      "action": "assemble",
+      "id": "s9",
+      "action": "whisk",
       "tools": [
         "mixer",
         "bowl"
@@ -221,7 +244,20 @@
         },
         {
           "key": "vanilla_sugar"
-        },
+        }
+      ],
+      "textPl": "Wlej do miski zimną {i:cream_30|śmietankę}, dodaj {i:mascarpone|mascarpone}, resztę {i:powdered_sugar|cukru pudru} oraz {i:vanilla_sugar|cukier wanilinowy} i ubij mikserem na gęsty, puszysty krem.",
+      "textUk": "Влийте в миску холодні {i:cream_30|вершки}, додайте {i:mascarpone|маскарпоне}, решту {i:powdered_sugar|цукрової пудри} та {i:vanilla_sugar|ванільний цукор} і збийте міксером у густий пухкий крем.",
+      "cuePl": "krem jest gęsty, gładki i dobrze trzyma kształt",
+      "cueUk": "крем густий, гладкий і добре тримає форму"
+    },
+    {
+      "id": "s10",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
         {
           "key": "berries"
         },
@@ -229,8 +265,24 @@
           "key": "kiwi"
         }
       ],
-      "textPl": "Ubij {i:cream_30|śmietankę} z {i:mascarpone|mascarpone}, resztą {i:powdered_sugar|cukru pudru} i {i:vanilla_sugar|cukrem wanilinowym}, rozłóż na spodzie i ułóż {i:berries|owoce jagodowe} oraz plasterki {i:kiwi|kiwi}. Przechowuj w lodówce.",
-      "textUk": "Збийте {i:cream_30|вершки} з {i:mascarpone|маскарпоне}, рештою {i:powdered_sugar|пудри} та {i:vanilla_sugar|ванільним цукром}, викладіть на основу й прикрасьте {i:berries|ягодами} та кружальцями {i:kiwi|ківі}. Зберігайте в холодильнику."
+      "textPl": "Umyj i delikatnie osusz {i:berries|owoce jagodowe} (większe truskawki przekrój na połówki). Obierz {i:kiwi|kiwi} i pokrój w cienkie plasterki.",
+      "textUk": "Помийте й обережно обсушіть {i:berries|ягоди} (більшу полуницю розріжте навпіл). Очистіть {i:kiwi|ківі} й наріжте тонкими кружальцями."
+    },
+    {
+      "id": "s11",
+      "action": "assemble",
+      "uses": [
+        {
+          "key": "berries",
+          "part": 0
+        },
+        {
+          "key": "kiwi",
+          "part": 0
+        }
+      ],
+      "textPl": "Wyłóż krem równą warstwą na zupełnie zimny spód i ułóż na wierzchu przygotowane {i:berries|owoce jagodowe} oraz plasterki {i:kiwi|kiwi}. Do podania przechowuj tartę w lodówce.",
+      "textUk": "Викладіть крем рівним шаром на повністю холодну основу й розкладіть зверху підготовлені {i:berries|ягоди} та кружальця {i:kiwi|ківі}. До подачі зберігайте тарт у холодильнику."
     }
   ]
 }

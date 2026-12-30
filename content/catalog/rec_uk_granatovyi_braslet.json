@@ -158,7 +158,7 @@
         "labelUk": "Курка"
       },
       "textPl": "W rondlu zalej {i:chicken_fillet|pierś z kurczaka} {q:1000 ml} wody z {i:salt|solą} i gotuj na średnim ogniu.",
-      "textUk": "У малій каструлі залийте {i:chicken_fillet|куряче філе} {q:1000 ml} води з {i:salt|сіллю} та варіть на середньому вогні.",
+      "textUk": "У невеликій каструлі залийте {i:chicken_fillet|куряче філе} {q:1000 ml} води з {i:salt|сіллю} та варіть на середньому вогні.",
       "cuePl": "mięso jest miękkie i białe w środku",
       "cueUk": "м'ясо м'яке та біле всередині"
     },
@@ -207,7 +207,7 @@
         "labelUk": "Яйця"
       },
       "textPl": "Gdy rondel będzie wolny, ugotuj w nim {i:eggs|jajka} na twardo w {q:800 ml} wody.",
-      "textUk": "Коли мала каструля звільниться, зваріть у ній {i:eggs|яйця} круто у {q:800 ml} води."
+      "textUk": "Коли невелика каструля звільниться, зваріть у ній {i:eggs|яйця} вкруту у {q:800 ml} води."
     },
     {
       "id": "s5",

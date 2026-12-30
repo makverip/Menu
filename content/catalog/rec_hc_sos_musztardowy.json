@@ -30,7 +30,7 @@
       "quantity": 40,
       "unitCode": "g",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     },
     {
       "ingredientId": "french_mustard",
@@ -40,7 +40,7 @@
       "unitCode": "g",
       "optional": true,
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка"
+      "noteUk": "1 столова ложка"
     },
     {
       "ingredientId": "honey",

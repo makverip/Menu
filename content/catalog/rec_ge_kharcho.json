@@ -185,7 +185,7 @@
         "labelUk": "Томатна засмажка"
       },
       "textPl": "Na patelni zeszklij {i:onion|cebulę} na {i:oil|oleju}, wsyp {i:coriander_seed|kolendrę} i {i:paprika_sweet|słodką paprykę}, przesmaż chwilę, dodaj {i:canned_tomatoes|pomidory z puszki} i duś.",
-      "textUk": "На сковороді обсмажте {i:onion|цибулю} на {i:oil|олії}, всипте {i:coriander_seed|коріандр} і {i:paprika_sweet|солодку паприку}, прогрійте хвильку, додайте {i:canned_tomatoes|томати у власному соку} й тушкуйте.",
+      "textUk": "На пательні обсмажте {i:onion|цибулю} на {i:oil|олії}, всипте {i:coriander_seed|коріандр} і {i:paprika_sweet|солодку паприку}, прогрійте хвильку, додайте {i:canned_tomatoes|томати у власному соку} й тушкуйте.",
       "cuePl": "sos jest gęsty",
       "cueUk": "засмажка густа"
     },

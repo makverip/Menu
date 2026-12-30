@@ -53,7 +53,7 @@
       "unitCode": "g",
       "scaling": "to_taste",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "salt",
@@ -151,7 +151,7 @@
         }
       ],
       "textPl": "W szerokim garnku lub na patelni rozpuść {i:butter|masło}, dodaj {i:flour|mąkę} i smaż, mieszając.",
-      "textUk": "У широкій каструлі або на сковорідці розтопіть {i:butter|масло}, додайте {i:flour|борошно} й підсмажте, помішуючи."
+      "textUk": "У широкій каструлі або на пательні розтопіть {i:butter|масло}, додайте {i:flour|борошно} й підсмажте, помішуючи."
     },
     {
       "id": "s4",

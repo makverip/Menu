@@ -125,7 +125,7 @@
       "section": "topping",
       "optional": true,
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     }
   ],
   "steps": [
@@ -147,18 +147,19 @@
           "part": 0.2
         }
       ],
-      "textPl": "Rozpuść w misce {i:fresh_yeast|drożdże} w letnim {i:milk|mleku} z odrobiną {i:sugar|cukru}.",
-      "textUk": "Розведіть у мисці {i:fresh_yeast|дріжджі} у теплому {i:milk|молоці} з дрібкою {i:sugar|цукру}."
+      "textPl": "Pokrusz {i:fresh_yeast|drożdże} do dużej miski, wlej letnie (nie gorące) {i:milk|mleko} oraz wsyp część {i:sugar|cukru}. Wymieszaj łyżką, aż drożdże całkowicie się rozpuszczą.",
+      "textUk": "Покришіть {i:fresh_yeast|дріжджі} у велику миску, влийте тепле (не гаряче) {i:milk|молоко} і додайте частину {i:sugar|цукру}. Розмішайте ложкою, щоб дріжджі повністю розчинилися."
     },
     {
       "id": "s2",
-      "action": "knead",
+      "action": "mix",
       "tools": [
-        "bowl"
+        "bowl",
+        "whisk"
       ],
       "uses": [
         {
-          "key": "flour"
+          "key": "eggs"
         },
         {
           "key": "sugar",
@@ -169,10 +170,32 @@
         },
         {
           "key": "salt"
-        },
+        }
+      ],
+      "textPl": "Rozbij do miski {i:eggs|jajka}, dodaj resztę {i:sugar|cukru}, {i:vanilla_sugar|cukier wanilinowy} (jeśli używasz) oraz {i:salt|sól} i krótko roztrzep trzepaczką lub łyżką.",
+      "textUk": "Розбийте в миску {i:eggs|яйця}, всипте решту {i:sugar|цукру}, {i:vanilla_sugar|ванільний цукор} (якщо додаєте) та {i:salt|сіль} і коротко перемішайте вінчиком або ложкою."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
-          "key": "eggs"
-        },
+          "key": "flour"
+        }
+      ],
+      "textPl": "Partiami dosypuj {i:flour|mąkę} do miski, mieszając łyżką, aż składniki zaczną się łączyć w miękkie ciasto.",
+      "textUk": "Частинами додавайте {i:flour|борошно} в миску, мішаючи ложкою, поки маса не почне збиратися в м'яке тісто."
+    },
+    {
+      "id": "s4",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "butter"
         }
@@ -183,13 +206,13 @@
         "labelPl": "Wyrabianie ciasta",
         "labelUk": "Замішування тіста"
       },
-      "textPl": "Dodaj {i:flour|mąkę}, resztę {i:sugar|cukru}, {i:vanilla_sugar|cukier wanilinowy}, {i:salt|sól}, {i:eggs|jajka} i letnie, roztopione {i:butter|masło}, po czym wyrabiaj ciasto, aż będzie gładkie.",
-      "textUk": "Додайте {i:flour|борошно}, решту {i:sugar|цукру}, {i:vanilla_sugar|ванільний цукор}, {i:salt|сіль}, {i:eggs|яйця} та тепле розтоплене {i:butter|масло} й замішуйте тісто, доки воно не стане гладким.",
-      "cuePl": "ciasto jest gładkie i odchodzi od ścianek miski",
-      "cueUk": "тісто гладке й відстає від стінок миски"
+      "textPl": "Wlej przestudzone, roztopione {i:butter|masło} i wyrabiaj ciasto rękami lub mikserem z hakami, aż stanie się miękkie, gładkie i elastyczne.",
+      "textUk": "Влийте злегка тепле розтоплене {i:butter|масло} й вимішуйте тісто руками або міксером із насадками для тіста, поки воно не стане м'яким, гладким і еластичним.",
+      "cuePl": "ciasto jest gładkie i odchodzi od rąk oraz ścianek miski",
+      "cueUk": "тісто гладке й легко відстає від рук та стінок миски"
     },
     {
-      "id": "s3",
+      "id": "s5",
       "action": "rest",
       "tools": [
         "bowl"
@@ -202,16 +225,17 @@
         "labelPl": "Wyrastanie ciasta",
         "labelUk": "Підходження тіста"
       },
-      "textPl": "Przykryj miskę ściereczką i odstaw ciasto do wyrośnięcia w ciepłym miejscu.",
-      "textUk": "Накрийте миску рушником і залиште тісто підійматися в теплому місці.",
+      "textPl": "Przykryj miskę czystą ściereczką i odstaw ciasto w ciepłe miejsce bez przeciągów, aby wyrosło.",
+      "textUk": "Накрийте миску чистим рушником і поставте тісто в тепле місце без протягів, щоб воно підійшло.",
       "cuePl": "ciasto podwoiło objętość",
       "cueUk": "тісто збільшилося вдвічі"
     },
     {
-      "id": "s4",
+      "id": "s6",
       "action": "mix",
       "tools": [
-        "bowl"
+        "bowl",
+        "cutting_board"
       ],
       "uses": [
         {
@@ -227,25 +251,28 @@
           "key": "butter_streusel"
         }
       ],
-      "textPl": "W międzyczasie połącz w misce {i:flour_streusel|mąkę}, {i:sugar_streusel|cukier} i {i:cinnamon|cynamon}, dodaj {i:butter_streusel|masło} pokrojone w kostkę i rozcieraj palcami na grube okruchy.",
-      "textUk": "Тим часом змішайте в мисці {i:flour_streusel|борошно}, {i:sugar_streusel|цукор} і {i:cinnamon|корицю}, додайте {i:butter_streusel|масло}, нарізане кубиками, й розітріть пальцями на крупну крихту."
+      "textPl": "W czasie wyrastania ciasta przygotuj kruszonkę: w osobnej misce wymieszaj {i:flour_streusel|mąkę}, {i:sugar_streusel|cukier} i {i:cinnamon|cynamon} (jeśli używasz). Pokrój zimne {i:butter_streusel|masło} w drobną kostkę, dodaj do miski i rozcieraj palcami na grube okruchy.",
+      "textUk": "Поки тісто підходить, зробіть посипку: в окремій мисці змішайте {i:flour_streusel|борошно}, {i:sugar_streusel|цукор} і {i:cinnamon|корицю} (якщо додаєте). Наріжте холодне {i:butter_streusel|масло} дрібними кубиками, додайте в миску й розітріть пальцями на крупну крихту."
     },
     {
-      "id": "s5",
+      "id": "s7",
       "action": "spread",
       "tools": [
         "baking_tray"
       ],
       "after": [
-        "s3"
+        "s5"
       ],
       "uses": [],
-      "textPl": "Wyrośnięte ciasto wyłóż na blachę o wymiarach około 25×35 cm wyłożoną papierem i rozprowadź zwilżonymi dłońmi na całej powierzchni.",
-      "textUk": "Підняте тісто викладіть на деко приблизно 25×35 см, вистелене папером, і розрівняйте змоченими руками по всій поверхні."
+      "textPl": "Wyłóż blachę o wymiarach około 25 × 35 cm papierem do pieczenia. Przełóż wyrośnięte ciasto i równomiernie rozprowadź je po całej powierzchni lekko zwilżonymi dłońmi.",
+      "textUk": "Застеліть деко розміром приблизно 25 × 35 см папером для випікання. Перекладіть тісто, що підійшло, і рівномірно розтягніть його по всій формі злегка вологими руками."
     },
     {
-      "id": "s6",
+      "id": "s8",
       "action": "rest",
+      "tools": [
+        "oven"
+      ],
       "background": true,
       "uses": [],
       "timer": {
@@ -254,23 +281,24 @@
         "labelPl": "Wyrastanie na blasze",
         "labelUk": "Підходження на деку"
       },
-      "textPl": "Odstaw ciasto na blasze, żeby jeszcze trochę urosło.",
-      "textUk": "Залиште тісто на деку, щоб воно ще трохи піднялося.",
+      "textPl": "Przykryj blachę ściereczką i odstaw ciasto, żeby jeszcze trochę urosło. W tym czasie rozgrzej piekarnik do 180 °C.",
+      "textUk": "Накрийте деко рушником і залиште тісто, щоб воно ще трохи підросло. Тим часом увімкніть духовку на 180 °C, щоб вона добре прогрілася.",
       "cuePl": "ciasto jest wyraźnie wyższe i miękkie",
       "cueUk": "тісто помітно підросло й м'яке"
     },
     {
-      "id": "s7",
+      "id": "s9",
       "action": "spread",
       "after": [
-        "s6"
+        "s6",
+        "s8"
       ],
       "uses": [],
-      "textPl": "Posyp ciasto równomiernie kruszonką.",
-      "textUk": "Рівномірно посипте тісто посипкою."
+      "textPl": "Posyp równomiernie cały wierzch ciasta przygotowaną kruszonką.",
+      "textUk": "Рівномірно посипте всю поверхню тіста підготовленою крихтою."
     },
     {
-      "id": "s8",
+      "id": "s10",
       "action": "bake",
       "tools": [
         "oven",
@@ -288,13 +316,13 @@
         "labelPl": "Placek",
         "labelUk": "Пиріг"
       },
-      "textPl": "Piecz placek w nagrzanym piekarniku.",
-      "textUk": "Випікайте пиріг у розігрітій духовці.",
-      "cuePl": "kruszonka jest złota, a patyczek wbity w ciasto wychodzi suchy",
-      "cueUk": "посипка золотиста, а шпажка, встромлена в тісто, виходить сухою"
+      "textPl": "Piecz placek w nagrzanym piekarniku. Pod koniec wbij w środek wykałaczkę: jeśli wychodzi sucha bez surowego ciasta, a kruszonka jest złota, placek jest gotowy.",
+      "textUk": "Випікайте пиріг у розігрітій духовці. Наприкінці проткніть середину зубочисткою: якщо вона виходить сухою без сирого тіста, а посипка золотиста, пиріг готовий.",
+      "cuePl": "kruszonka jest złota, a wykałaczka ze środka wychodzi sucha",
+      "cueUk": "посипка золотиста, а зубочистка із середини виходить сухою"
     },
     {
-      "id": "s9",
+      "id": "s11",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -303,8 +331,8 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Wystudź placek na blasze, potem pokrój go w kwadraty.",
-      "textUk": "Дайте пирогу охолонути на деку, потім наріжте квадратами."
+      "textPl": "Wystudź placek na blasze, żeby nie kruszył się przy krojeniu, a potem pokrój w równe kwadraty.",
+      "textUk": "Дайте пирогу охолонути на деку, щоб він не кришився під час нарізання, а потім наріжте рівними квадратами."
     }
   ],
   "imageUrl": "asset:///recipes/rec_pl_placek_drozdzowy_z_kruszonka.webp"

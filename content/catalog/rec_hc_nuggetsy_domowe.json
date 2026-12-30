@@ -60,7 +60,7 @@
       "quantity": 3,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "granulated_garlic",
@@ -69,7 +69,7 @@
       "quantity": 3,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "salt",
@@ -175,7 +175,7 @@
         }
       ],
       "textPl": "Rozgrzej {i:oil|olej} na dużej patelni i smaż nuggetsy partiami na średnim ogniu, obracając.",
-      "textUk": "Розігрійте {i:oil|олію} на великій сковороді й смажте нагетси порціями на середньому вогні, перевертаючи."
+      "textUk": "Розігрійте {i:oil|олію} на великій пательні й смажте нагетси порціями на середньому вогні, перевертаючи."
     },
     {
       "id": "s5",

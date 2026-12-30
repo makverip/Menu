@@ -262,7 +262,7 @@
       "cuePl": "wątróbka jest szara w środku",
       "cueUk": "печінка сіра всередині",
       "textPl": "Rozgrzej na patelni {i:butter_fry|masło}, zeszklij na nim drobno posiekaną {i:onion_liver|cebulę}, a potem dodaj pokrojoną {i:chicken_liver|wątróbkę} i smaż, aż przestanie być różowa.",
-      "textUk": "Розтопіть на сковороді {i:butter_fry|масло}, обсмажте на ньому дрібно посічену {i:onion_liver|цибулю}, потім додайте нарізану {i:chicken_liver|печінку} й смажте, доки вона не перестане бути рожевою."
+      "textUk": "Розтопіть на пательні {i:butter_fry|масло}, обсмажте на ньому дрібно посічену {i:onion_liver|цибулю}, потім додайте нарізану {i:chicken_liver|печінку} й смажте, доки вона не перестане бути рожевою."
     },
     {
       "id": "s4",

@@ -66,7 +66,7 @@
         "cutting_board"
       ],
       "textPl": "Obierz i umyj ziemniaki, pokrój w cienkie plasterki (3 mm), a cebulę w piórka.",
-      "textUk": "Очистіть і помийте картоплю, наріжте тонкими скибочками (близько 3 мм), а цибулю — півкільцями."
+      "textUk": "Очистіть і помийте картоплю. Наріжте її тонкими скибочками (близько 3 мм), а цибулю наріжте півкільцями."
     },
     {
       "id": "s2",
@@ -143,7 +143,7 @@
         "labelUk": "Перший бік"
       },
       "textPl": "Wylej masę z powrotem na małą patelnię i smaż.",
-      "textUk": "Вилийте суміш назад на невелику сковороду й смажте.",
+      "textUk": "Вилийте суміш назад на невелику пательню й смажте.",
       "cuePl": "brzegi są ścięte, a środek lekko wilgotny",
       "cueUk": "краї схопились, а середина ледь волога"
     },

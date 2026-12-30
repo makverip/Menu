@@ -118,7 +118,7 @@
         "labelUk": "Булгур"
       },
       "cuePl": "ziarna są miękkie i wchłonęły wodę",
-      "cueUk": "зернята м'які й увібрали воду"
+      "cueUk": "зернята м'які й впитали в себе воду"
     },
     {
       "id": "s2",
@@ -168,7 +168,7 @@
         }
       ],
       "textPl": "Jeśli została woda, odcedź kaszę i rozluźnij ją widelcem. Wymieszaj z warzywami i ziołami, sokiem z {i:lemon|cytryny}, {i:oil|oliwą}, {i:salt|solą} i {i:black_pepper|pieprzem}.",
-      "textUk": "Якщо лишилася вода, відцідіть крупу й розпушіть виделкою. Змішайте з овочами та зеленню, соком {i:lemon|лимона}, {i:oil|оливковою олією}, {i:salt|сіллю} і {i:black_pepper|перцем}.",
+      "textUk": "Якщо лишилася вода, злийте її через сито й обережно перемішайте крупу виделкою, щоб зерна не злипалися. Змішайте з овочами та зеленню, соком {i:lemon|лимона}, {i:oil|оливковою олією}, {i:salt|сіллю} і {i:black_pepper|перцем}.",
       "after": [
         "s1"
       ]

@@ -55,7 +55,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     },
     {
       "ingredientId": "salt",
@@ -66,7 +66,7 @@
       "section": "dough",
       "scaling": "fixed",
       "notePl": "0,5 łyżeczki",
-      "noteUk": "0,5 ч. ложки"
+      "noteUk": "половина чайної ложки"
     },
     {
       "ingredientId": "eggs",
@@ -91,7 +91,7 @@
       "quantity": 30,
       "unitCode": "ml",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     },
     {
       "ingredientId": "butter",
@@ -188,7 +188,7 @@
         "labelUk": "Смаження млинців"
       },
       "textPl": "Rozgrzej patelnię i cienko posmaruj ją pozostałym {i:oil|olejem}. Wlewaj porcje ciasta i smaż bliny z obu stron na złoty kolor.",
-      "textUk": "Розігрійте сковороду й тонко змастіть її рештою {i:oil|олії}. Вливайте порції тіста й смажте млинці з обох боків до золотистого кольору.",
+      "textUk": "Розігрійте пательню й тонко змастіть її рештою {i:oil|олії}. Вливайте порції тіста й смажте млинці з обох боків до золотистого кольору.",
       "cuePl": "powierzchnia jest dziurkowana i złocista",
       "cueUk": "поверхня пориста й золотиста"
     },

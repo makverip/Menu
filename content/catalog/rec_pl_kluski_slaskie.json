@@ -201,7 +201,7 @@
         "labelUk": "Шкварки"
       },
       "textPl": "Jeśli chcesz skwarki, pokrój {i:raw_bacon|boczek} i {i:onion|cebulę} w kostkę i smaż na patelni, aż boczek wytopi tłuszcz.",
-      "textUk": "Якщо хочете шкварки, наріжте {i:raw_bacon|сало} та {i:onion|цибулю} кубиками й смажте на сковороді, доки сало не витопиться.",
+      "textUk": "Якщо хочете шкварки, наріжте {i:raw_bacon|сало} та {i:onion|цибулю} кубиками й смажте на пательні, доки сало не витопиться.",
       "cuePl": "skwarki są rumiane, a cebula złota",
       "cueUk": "шкварки рум'яні, а цибуля золотиста"
     },

@@ -109,7 +109,7 @@
       "unitCode": "g",
       "scaling": "to_taste",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "sugar",
@@ -119,7 +119,7 @@
       "unitCode": "g",
       "scaling": "to_taste",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "lemon",
@@ -150,7 +150,7 @@
         "labelUk": "Цибуля"
       },
       "textPl": "Przekrój {i:onion|cebulę} na pół i opiekaj przekrojem do dołu na suchej patelni, aż mocno się przyrumieni.",
-      "textUk": "Розріжте {i:onion|цибулю} навпіл і підсмажуйте зрізом донизу на сухій сковороді, доки добре не підрум'яниться.",
+      "textUk": "Розріжте {i:onion|цибулю} навпіл і підсмажуйте зрізом донизу на сухій пательні, доки добре не підрум'яниться.",
       "cuePl": "przekrój jest ciemnobrązowy",
       "cueUk": "зріз темно-коричневий"
     },

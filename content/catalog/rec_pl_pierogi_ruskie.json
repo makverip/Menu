@@ -170,7 +170,7 @@
         }
       ],
       "textPl": "Wsyp {i:flour|mąkę} i {i:salt_dough|sól} do miski, wlej {i:oil|olej} oraz {q:250 ml} gorącej, ale nie wrzącej wody i wyrabiaj ciasto.",
-      "textUk": "Висипте {i:flour|борошно} і {i:salt_dough|сіль} у миску, влийте {i:oil|олію} та {q:250 ml} гарячої, але не окропу, води й вимішуйте тісто."
+      "textUk": "Висипте {i:flour|борошно} і {i:salt_dough|сіль} у миску, влийте {i:oil|олію} та {q:250 ml} гарячої, але не киплячої води, води й вимішуйте тісто."
     },
     {
       "id": "s3",

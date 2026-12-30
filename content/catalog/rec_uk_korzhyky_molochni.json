@@ -81,7 +81,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "salt",
@@ -98,6 +98,17 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C (grzanie góra i dół), aby nagrzał się w czasie przygotowania ciasta. Wyłóż dużą blachę papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 180 °C (режим верх і низ), щоб вона нагрілася, поки ви готуєте тісто. Застеліть велике деко папером для випікання."
+    },
+    {
+      "id": "s2",
       "action": "whisk",
       "tools": [
         "bowl",
@@ -112,49 +123,81 @@
         },
         {
           "key": "vanilla_sugar"
-        },
+        }
+      ],
+      "textPl": "W dużej misce utrzyj miękkie {i:butter|masło} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym} łyżką, trzepaczką lub mikserem, aż masa stanie się jaśniejsza i puszysta.",
+      "textUk": "У великій мисці розітріть м'яке {i:butter|вершкове масло} з {i:sugar|цукром} та {i:vanilla_sugar|ванільним цукром} ложкою, вінчиком або міксером, поки маса не стане світлішою й пишною."
+    },
+    {
+      "id": "s3",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
         {
           "key": "eggs"
         },
         {
-          "key": "salt"
+          "key": "milk"
         }
       ],
-      "textPl": "Utrzyj miękkie {i:butter|masło} z {i:sugar|cukrem}, {i:vanilla_sugar|cukrem wanilinowym} i szczyptą {i:salt|soli}. Dodaj {i:eggs|jajko} i wymieszaj do gładkości.",
-      "textUk": "Розітріть м'яке {i:butter|масло} з {i:sugar|цукром}, {i:vanilla_sugar|ванільним цукром} і дрібкою {i:salt|солі}. Додайте {i:eggs|яйце} і перемішайте до однорідності."
+      "textPl": "Wbij do miski {i:eggs|jajko}, wlej {i:milk|mleko} i dokładnie wymieszaj trzepaczką, aż wszystkie składniki dobrze się połączą.",
+      "textUk": "Розбийте в миску {i:eggs|яйце}, влийте {i:milk|молоко} і добре перемішайте вінчиком, поки всі продукти не змішаються."
     },
     {
-      "id": "s2",
-      "action": "knead",
+      "id": "s4",
+      "action": "mix",
       "tools": [
         "bowl"
       ],
       "uses": [
         {
-          "key": "milk"
-        },
-        {
           "key": "flour"
         },
         {
           "key": "baking_powder"
+        },
+        {
+          "key": "salt"
         }
       ],
-      "textPl": "Wlej {i:milk|mleko}, a następnie wsyp {i:flour|mąkę} z {i:baking_powder|proszkiem do pieczenia}. Szybko zagnieć miękkie, nieklejące się ciasto.",
-      "textUk": "Влийте {i:milk|молоко}, а потім всипте {i:flour|борошно} з {i:baking_powder|розпушувачем}. Швидко замісіть м'яке тісто, що не липне до рук."
+      "textPl": "W osobnej misce wymieszaj łyżką {i:flour|mąkę}, {i:baking_powder|proszek do pieczenia} i szczyptę {i:salt|soli}.",
+      "textUk": "В окремій мисці змішайте ложкою {i:flour|борошно}, {i:baking_powder|розпушувач} і дрібку {i:salt|солі}."
     },
     {
-      "id": "s3",
+      "id": "s5",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Stopniowo wsyp suche składniki do płynnej masy, najpierw mieszając łyżką, a potem szybko zbierz dłońmi miękkie ciasto, które nie klei się do rąk. Nie wyrabiaj go za długo, żeby korżyki pozostały delikatne.",
+      "textUk": "Поступово всипте суху суміш до рідкої частини, спершу перемішуючи ложкою, а потім швидко зберіть руками в м'яке тісто, яке не липне до долонь. Не вимішуйте його занадто довго, щоб коржики залишилися ніжними."
+    },
+    {
+      "id": "s6",
       "action": "roll",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [],
+      "textPl": "Oprósz blat odrobiną mąki i rozwałkuj ciasto na placek o grubości około 7 mm.",
+      "textUk": "Присипте робочу поверхню дрібкою борошна й розкачайте тісто качалкою в пласт завтовшки приблизно 7 мм."
+    },
+    {
+      "id": "s7",
+      "action": "shape",
       "tools": [
         "baking_tray"
       ],
       "uses": [],
-      "textPl": "Rozwałkuj ciasto na grubość około 7 mm i wytnij okrągłe lub karbowane ciasteczka. Ułóż je na blasze wyłożonej papierem do pieczenia.",
-      "textUk": "Розкачайте тісто завтовшки близько 7 мм і виріжте круглі або фігурні коржики. Викладіть їх на деко, вистелене пергаментом."
+      "textPl": "Wytnij foremką lub szklanką okrągłe albo karbowane ciasteczka i ułóż je w niewielkich odstępach na przygotowanej blasze. Skrawki ciasta zbierz razem, ponownie rozwałkuj i wytnij resztę korżyków.",
+      "textUk": "Виріжте формочкою або склянкою круглі чи фігурні коржики й викладіть їх на підготовлене деко на невеликій відстані один від одного. Обрізки тіста зберіть разом, знову розкачайте й виріжте решту коржиків."
     },
     {
-      "id": "s4",
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -172,13 +215,13 @@
         "labelPl": "Pieczenie korżyków",
         "labelUk": "Випікання коржиків"
       },
-      "textPl": "Piecz korżyki w nagrzanym piekarniku, aż brzegi lekko się zarumienią. Nie przypiekaj ich zbyt długo, aby pozostały miękkie w środku.",
-      "textUk": "Випікайте коржики в розігрітій духовці, доки краї злегка не підрум'яняться. Не перетримуйте їх, щоб вони залишилися м'якими всередині.",
-      "cuePl": "brzegi są lekko złociste",
-      "cueUk": "краї злегка золотисті"
+      "textPl": "Wstaw blachę do piekarnika rozgrzanego do 180 °C i piecz korżyki, aż brzegi lekko się zarumienią. Nie trzymaj ich za długo, aby pozostały miękkie w środku.",
+      "textUk": "Поставте деко в розігріту до 180 °C духовку й випікайте коржики, доки краї лише злегка підрум'яняться. Не тримайте їх занадто довго, щоб усередині вони залишилися м'якими.",
+      "cuePl": "brzegi są lekko złociste, a środek nadal jasny",
+      "cueUk": "краї злегка золотисті, а серединка ще світла"
     },
     {
-      "id": "s5",
+      "id": "s9",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -187,8 +230,8 @@
         "labelPl": "Studzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Ostudź korżyki na blasze i podawaj do mleka lub herbaty.",
-      "textUk": "Остудіть коржики на деці й подавайте до молока або чаю."
+      "textPl": "Ostudź korżyki na blasze lub kratce i podawaj do mleka albo herbaty.",
+      "textUk": "Остудіть коржики на деку або решітці й подавайте до молока чи чаю."
     }
   ]
 }

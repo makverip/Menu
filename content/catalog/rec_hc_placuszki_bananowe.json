@@ -55,8 +55,8 @@
       "nameUk": "Мелена кориця",
       "quantity": 2,
       "unitCode": "g",
-      "notePl": "ok. ¾ łyżeczki",
-      "noteUk": "близько ¾ ч. ложки",
+      "notePl": "prawie pełna łyżeczka",
+      "noteUk": "майже повна чайна ложка",
       "optional": true
     },
     {
@@ -143,7 +143,7 @@
         "labelUk": "Один бік"
       },
       "cuePl": "spód jest złocisty, a brzegi się ścięły",
-      "cueUk": "спідній бік золотистий, а краї зсілися",
+      "cueUk": "нижній бік золотистий, а краї вже не рідкі й пропеклися",
       "uses": [
         {
           "key": "oil"

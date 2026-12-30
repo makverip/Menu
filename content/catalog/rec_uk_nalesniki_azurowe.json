@@ -39,7 +39,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     },
     {
       "ingredientId": "salt",
@@ -50,7 +50,7 @@
       "section": "dough",
       "scaling": "fixed",
       "notePl": "0,5 łyżeczki",
-      "noteUk": "0,5 ч. ложки"
+      "noteUk": "половина чайної ложки"
     },
     {
       "ingredientId": "kefir",
@@ -77,7 +77,7 @@
       "section": "dough",
       "scaling": "fixed",
       "notePl": "0,5 łyżeczki",
-      "noteUk": "0,5 ч. ложки"
+      "noteUk": "половина чайної ложки"
     },
     {
       "ingredientId": "oil",
@@ -86,7 +86,7 @@
       "quantity": 30,
       "unitCode": "ml",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     }
   ],
   "steps": [
@@ -133,7 +133,7 @@
         }
       ],
       "textPl": "Rozpuść {i:baking_soda|sodę oczyszczoną} w {q:250 ml} wrzątku i od razu wlej cienkim strumieniem do ciasta, ciągle mieszając. Dodaj {i:oil|olej} i ponownie wymieszaj.",
-      "textUk": "Розчиніть {i:baking_soda|харчову соду} у {q:250 ml} окропу й одразу вливайте тонкою цівкою в тісто, постійно помішуючи. Додайте {i:oil|олію} і ще раз перемішайте."
+      "textUk": "Розчиніть {i:baking_soda|харчову соду} у {q:250 ml} киплячої води й одразу вливайте тонкою цівкою в тісто, постійно помішуючи. Додайте {i:oil|олію} і ще раз перемішайте."
     },
     {
       "id": "s3",
@@ -163,7 +163,7 @@
         "labelUk": "Смаження млинців"
       },
       "textPl": "Dobrze rozgrzej patelnię. Wlewaj cienką warstwę ciasta i smaż naleśniki z obu stron na złoty kolor, aż pojawią się charakterystyczne dziurki.",
-      "textUk": "Добре розігрійте сковороду. Вливайте тонкий шар тіста й смажте млинці з обох боків до золотистого кольору, доки не з'являться характерні дірочки.",
+      "textUk": "Добре розігрійте пательню. Вливайте тонкий шар тіста й смажте млинці з обох боків до золотистого кольору, доки не з'являться характерні дірочки.",
       "cuePl": "brzegi są złociste i pełne dziurek",
       "cueUk": "краї золотисті й у дірочках"
     },

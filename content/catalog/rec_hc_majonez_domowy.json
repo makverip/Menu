@@ -49,7 +49,7 @@
       "quantity": 10,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "lemon",
@@ -58,7 +58,7 @@
       "quantity": 0.5,
       "unitCode": "pcs",
       "notePl": "około 1 łyżki soku",
-      "noteUk": "близько 1 ст. ложки соку"
+      "noteUk": "близько 1 столової ложки соку"
     },
     {
       "ingredientId": "salt",
@@ -68,7 +68,7 @@
       "unitCode": "g",
       "scaling": "to_taste",
       "notePl": "pół łyżeczki",
-      "noteUk": "пів ч. ложки"
+      "noteUk": "пів чайної ложки"
     },
     {
       "ingredientId": "sugar",
@@ -79,7 +79,7 @@
       "optional": true,
       "scaling": "to_taste",
       "notePl": "pół łyżeczki",
-      "noteUk": "пів ч. ложки"
+      "noteUk": "пів чайної ложки"
     }
   ],
   "steps": [

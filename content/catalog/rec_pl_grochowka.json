@@ -105,7 +105,7 @@
       "unitCode": "g",
       "scaling": "to_taste",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "salt",
@@ -244,7 +244,7 @@
         "labelUk": "Цибуля й ковбаса"
       },
       "textPl": "Rozgrzej {i:oil|olej} na patelni i podsmaż cebulę z kiełbasą, a na końcu dodaj przeciśnięty przez praskę {i:garlic|czosnek}.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді й підсмажте цибулю з ковбасою, наприкінці додайте {i:garlic|часник}, пропущений через прес.",
+      "textUk": "Розігрійте {i:oil|олію} на пательні й підсмажте цибулю з ковбасою, наприкінці додайте {i:garlic|часник}, пропущений через прес.",
       "cuePl": "cebula jest szklista, a kiełbasa zarumieniona",
       "cueUk": "цибуля прозора, а ковбаса підрум'янена"
     },

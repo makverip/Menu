@@ -92,20 +92,29 @@
       "id": "s1",
       "action": "prep",
       "tools": [
-        "bowl",
-        "cake_tin",
-        "oven"
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C (góra i dół). Wyłóż prostokątną blachę o wymiarach około 25 × 35 cm papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 180 °C (верх і низ). Застеліть прямокутну форму приблизно 25 × 35 см папером для випікання."
+    },
+    {
+      "id": "s2",
+      "action": "slice",
+      "tools": [
+        "cutting_board"
       ],
       "uses": [
         {
           "key": "berries"
         }
       ],
-      "textPl": "Umyj i osusz {i:berries|truskawki}, usuń szypułki, większe przekrój na pół. Blachę około 25 × 35 cm wyłóż papierem i włącz piekarnik.",
-      "textUk": "Помийте й обсушіть {i:berries|полуницю}, приберіть плодоніжки, великі ягоди розріжте навпіл. Деко приблизно 25 × 35 см застеліть пергаментом і увімкніть духовку."
+      "textPl": "Opłucz delikatnie {i:berries|truskawki} i osusz ręcznikiem papierowym. Usuń zielone szypułki, a większe owoce przekrój na pół.",
+      "textUk": "Обережно помийте {i:berries|полуницю} й обсушіть паперовим рушником. Зніміть зелені хвостики, а більші ягоди розріжте навпіл."
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "mix",
       "tools": [
         "bowl"
@@ -124,15 +133,15 @@
           "part": 0.272727
         }
       ],
-      "textPl": "Na kruszonkę rozetrzyj palcami część {i:butter|masła}, {i:flour|mąki} i {i:sugar|cukru}, aż powstaną grudki. Wstaw do lodówki.",
-      "textUk": "Для посипки розітріть пальцями частину {i:butter|масла}, {i:flour|борошна} та {i:sugar|цукру} до грудочок. Поставте в холодильник."
+      "textPl": "Przygotuj kruszonkę: pokrój część zimnego {i:butter|masła} w drobną kostkę, dodaj część {i:flour|mąki} oraz część {i:sugar|cukru} i rozetrzyj wszystko palcami na drobną kruszonkę. Wstaw ją do lodówki.",
+      "textUk": "Зробіть посипку: наріжте частину холодного {i:butter|масла} дрібними кубиками, додайте частину {i:flour|борошна} й частину {i:sugar|цукру} та розітріть пальцями до дрібної крихти. Поставте миску в холодильник."
     },
     {
-      "id": "s3",
+      "id": "s4",
       "action": "whisk",
       "tools": [
-        "mixer",
-        "bowl"
+        "bowl",
+        "mixer"
       ],
       "uses": [
         {
@@ -145,10 +154,36 @@
         },
         {
           "key": "vanilla_sugar"
-        },
+        }
+      ],
+      "textPl": "W dużej misce ubij mikserem resztę miękkiego {i:butter|masła} w temperaturze pokojowej z resztą {i:sugar|cukru} i {i:vanilla_sugar|cukrem wanilinowym} na jasną, puszystą masę.",
+      "textUk": "У великій мисці збийте міксером решту м'якого {i:butter|масла} кімнатної температури з рештою {i:sugar|цукру} та {i:vanilla_sugar|ванільним цукром}, поки маса не стане світлою й пишною.",
+      "cuePl": "masa jest jasna i puszysta",
+      "cueUk": "маса світла й пишна"
+    },
+    {
+      "id": "s5",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
         {
           "key": "eggs"
-        },
+        }
+      ],
+      "textPl": "Rozbijaj {i:eggs|jajka} do miski po jednym, za każdym razem dokładnie miksując, aż masa będzie gładka.",
+      "textUk": "Розбивайте {i:eggs|яйця} в миску по одному, щоразу добре збиваючи міксером, щоб маса залишалася гладкою."
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "sieve"
+      ],
+      "uses": [
         {
           "key": "flour",
           "part": 0.75
@@ -157,25 +192,25 @@
           "key": "baking_powder"
         }
       ],
-      "textPl": "Utrzyj resztę {i:butter|masła} z resztą {i:sugar|cukru} i {i:vanilla_sugar|cukrem wanilinowym} na puszystą masę, dodawaj po jednym {i:eggs|jajku}. Na koniec wmieszaj resztę {i:flour|mąki} z {i:baking_powder|proszkiem}.",
-      "textUk": "Решту {i:butter|масла} з рештою {i:sugar|цукру} та {i:vanilla_sugar|ванільним цукром} збийте до пишності, додайте по одному {i:eggs|яйця}. Наприкінці вмішайте решту {i:flour|борошна} з {i:baking_powder|розпушувачем}."
+      "textPl": "Przesiej przez sito do miski resztę {i:flour|mąki} razem z {i:baking_powder|proszkiem do pieczenia} w dwóch porcjach. Wymieszaj delikatnie łyżką lub łopatką, aż nie zostanie grudek mąki.",
+      "textUk": "Просійте через сито в миску решту {i:flour|борошна} разом із {i:baking_powder|розпушувачем} у два заходи, частинами. Обережно перемішайте ложкою або лопаткою, щоб не залишилося грудочок."
     },
     {
-      "id": "s4",
+      "id": "s7",
       "action": "assemble",
       "tools": [
         "cake_tin"
       ],
       "after": [
-        "s2",
-        "s3"
+        "s3",
+        "s6"
       ],
       "uses": [],
-      "textPl": "Rozsmaruj ciasto w blasze, ułóż truskawki i posyp kruszonką.",
-      "textUk": "Розрівняйте тісто на деку, викладіть полуницю й посипте крихтою."
+      "textPl": "Przełóż ciasto do przygotowanej blachy i rozsmaruj równo łopatką. Ułóż na wierzchu przygotowane truskawki (przekrojone połówki rozcięciem do góry) i posyp równomiernie schłodzoną kruszonką.",
+      "textUk": "Перекладіть тісто в підготовлену форму й рівномірно розрівняйте лопаткою. Викладіть зверху підготовлену полуницю (половинки розрізом догори) і рівномірно посипте охолодженою крихтою."
     },
     {
-      "id": "s5",
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -193,27 +228,34 @@
         "labelPl": "Ciasto",
         "labelUk": "Пиріг"
       },
-      "textPl": "Piecz, aż ciasto i kruszonka się zrumienią.",
-      "textUk": "Випікайте, доки пиріг і крихта не підрум'яняться.",
-      "cuePl": "patyczek wbity w ciasto wychodzi suchy",
-      "cueUk": "дерев'яна паличка, вийнята з пирога, суха"
+      "textPl": "Piecz ciasto w nagrzanym piekarniku, aż wierzch i kruszonka będą złociste. Pod koniec wbij w ciasto (obok owoców) wykałaczkę: jeśli wychodzi sucha, bez surowego ciasta, wypiek jest gotowy.",
+      "textUk": "Випікайте пиріг у розігрітій духовці, доки верх і крихта не стануть рум'яними. Наприкінці проткніть тісто (між ягодами) зубочисткою: якщо вона виходить сухою без сирого тіста, пиріг готовий.",
+      "cuePl": "kruszonka jest rumiana, a patyczek wbity w ciasto wychodzi suchy",
+      "cueUk": "крихта рум'яна, а зубочистка виходить сухою"
     },
     {
-      "id": "s6",
+      "id": "s9",
       "action": "cool",
       "background": true,
-      "uses": [
-        {
-          "key": "powdered_sugar"
-        }
-      ],
+      "uses": [],
       "timer": {
         "minSec": 1200,
         "labelPl": "Studzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Wystudź ciasto w blasze i posyp {i:powdered_sugar|cukrem pudrem}.",
-      "textUk": "Остудіть пиріг у деку й посипте {i:powdered_sugar|цукровою пудрою}."
+      "textPl": "Wystudź ciasto w blasze, żeby owoce stężały i kawałki ładnie trzymały kształt podczas krojenia.",
+      "textUk": "Залиште пиріг охолонути у формі, щоб ягоди не розтікалися, а шматочки добре тримали форму при нарізанні."
+    },
+    {
+      "id": "s10",
+      "action": "serve",
+      "uses": [
+        {
+          "key": "powdered_sugar"
+        }
+      ],
+      "textPl": "Oprósz ostudzone ciasto {i:powdered_sugar|cukrem pudrem} przez małe sitko i pokrój w kwadraty.",
+      "textUk": "Посипте охолоджений пиріг {i:powdered_sugar|цукровою пудрою} через дрібне сито й наріжте квадратними шматочками."
     }
   ]
 }

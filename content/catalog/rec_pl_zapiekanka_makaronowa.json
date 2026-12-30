@@ -65,7 +65,7 @@
       "quantity": 3,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "cream_18",
@@ -176,7 +176,7 @@
       "textPl": "Dorzuć do garnka różyczki brokułu i gotuj razem z makaronem.",
       "textUk": "Додайте в каструлю суцвіття броколі й варіть разом із макаронами.",
       "cuePl": "makaron jest al dente, a brokuł jasnozielony i jędrny",
-      "cueUk": "макарони al dente, а броколі світло-зелені й пружні"
+      "cueUk": "макарони до легкої пружності всередині, а броколі світло-зелені й пружні"
     },
     {
       "id": "s4",

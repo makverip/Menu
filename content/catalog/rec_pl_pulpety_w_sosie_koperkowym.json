@@ -222,7 +222,7 @@
         "labelUk": "Тефтелі"
       },
       "textPl": "Wkładaj pulpety do wrzątku, zmniejsz ogień i gotuj bez przykrycia.",
-      "textUk": "Опускайте тефтелі в окріп, зменште вогонь і варіть без кришки.",
+      "textUk": "Опускайте тефтелі у киплячу воду, зменште вогонь і варіть без кришки.",
       "cuePl": "pulpety wypłynęły na wierzch i są jędrne",
       "cueUk": "тефтелі сплили на поверхню й тверді на дотик"
     },
@@ -259,7 +259,7 @@
         "labelUk": "Борошняна заправка"
       },
       "textPl": "W czystym rondlu roztop {i:butter|masło}, dodaj {i:flour|mąkę} i smaż, ciągle mieszając, bez przyrumieniania.",
-      "textUk": "У чистій малій каструлі розтопіть {i:butter|масло}, додайте {i:flour|борошно} й смажте, постійно помішуючи, не давши підрум'янитися.",
+      "textUk": "У чистій невеликій каструлі розтопіть {i:butter|масло}, додайте {i:flour|борошно} й смажте, постійно помішуючи, не давши підрум'янитися.",
       "cuePl": "masa jest jasnożółta i lekko się pieni",
       "cueUk": "маса світло-жовта й злегка піниться"
     },

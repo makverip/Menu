@@ -62,7 +62,7 @@
       "quantity": 30,
       "unitCode": "ml",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     },
     {
       "ingredientId": "butter",
@@ -141,7 +141,7 @@
         "labelUk": "Часник"
       },
       "textPl": "Rozgrzej na patelni {i:oil|oliwę} z {i:butter|masłem}, wrzuć czosnek z chili i podsmaż krótko, pilnując, aby czosnek się nie przypalił.",
-      "textUk": "Розігрійте на сковороді {i:oil|оливкову олію} з {i:butter|маслом}, покладіть часник із чилі й коротко підсмажте, пильнуючи, щоб часник не підгорів.",
+      "textUk": "Розігрійте на пательні {i:oil|оливкову олію} з {i:butter|маслом}, покладіть часник із чилі й коротко підсмажте, пильнуючи, щоб часник не підгорів.",
       "cuePl": "czosnek wyraźnie pachnie, ale pozostaje jasny",
       "cueUk": "часник виразно пахне, але залишається світлим"
     },
@@ -167,7 +167,7 @@
         "labelUk": "Креветки"
       },
       "textPl": "Zwiększ ogień, ułóż krewetki w jednej warstwie, dopraw {i:salt|solą} i smaż krótko z obu stron. Zdejmij patelnię z ognia, skrop całość sokiem z {i:lemon|cytryny}, posyp natką i podawaj od razu.",
-      "textUk": "Збільште вогонь, викладіть креветки в один шар, приправте {i:salt|сіллю} й швидко обсмажте з обох боків. Зніміть сковороду з вогню, збризніть усе соком {i:lemon|лимона}, посипте петрушкою й подавайте одразу.",
+      "textUk": "Збільште вогонь, викладіть креветки в один шар, приправте {i:salt|сіллю} й швидко обсмажте з обох боків. Зніміть пательню з вогню, збризніть усе соком {i:lemon|лимона}, посипте петрушкою й подавайте одразу.",
       "cuePl": "krewetki są różowe i sprężyste",
       "cueUk": "креветки рожеві та пружні"
     }

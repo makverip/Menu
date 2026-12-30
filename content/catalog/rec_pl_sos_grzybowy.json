@@ -110,7 +110,7 @@
         "labelUk": "Сушені гриби"
       },
       "textPl": "Zalej {i:dried_forest_mushrooms|suszone grzyby} {q:200 ml} wrzątku i odstaw do namoczenia.",
-      "textUk": "Залийте {i:dried_forest_mushrooms|сушені гриби} {q:200 ml} окропу й залиште розмокати."
+      "textUk": "Залийте {i:dried_forest_mushrooms|сушені гриби} {q:200 ml} киплячої води й залиште розмокати."
     },
     {
       "id": "s2",
@@ -151,7 +151,7 @@
         "labelUk": "Цибуля"
       },
       "textPl": "Na patelni roztop {i:butter|masło} i zeszklij na nim cebulę.",
-      "textUk": "На сковороді розтопіть {i:butter|масло} й пасеруйте на ньому цибулю.",
+      "textUk": "На пательні розтопіть {i:butter|масло} й пасеруйте на ньому цибулю.",
       "cuePl": "cebula jest szklista",
       "cueUk": "цибуля прозора"
     },
@@ -243,7 +243,7 @@
         "labelUk": "Сметана"
       },
       "textPl": "Wymieszaj {i:sour_cream|śmietanę} z kilkoma łyżkami gorącego sosu, wlej do patelni, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}. Podgrzewaj, nie doprowadzając do wrzenia.",
-      "textUk": "Змішайте {i:sour_cream|сметану} з кількома ложками гарячої підливи, влийте у сковороду, приправте {i:salt|сіллю} та {i:black_pepper|перцем}. Прогрівайте, не доводячи до кипіння."
+      "textUk": "Змішайте {i:sour_cream|сметану} з кількома ложками гарячої підливи, влийте у пательню, приправте {i:salt|сіллю} та {i:black_pepper|перцем}. Прогрівайте, не доводячи до кипіння."
     },
     {
       "id": "s8",

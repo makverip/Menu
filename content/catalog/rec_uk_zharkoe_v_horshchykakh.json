@@ -129,7 +129,7 @@
         }
       ],
       "textPl": "Pokrój {i:pork_shoulder|łopatkę wieprzową} i obrane i umyte {i:potatoes|ziemniaki} w grubą kostkę. {i:onion|Cebulę} posiekaj, {i:carrot|marchew} pokrój w półplasterki, a {i:mushrooms|pieczarki} w plastry.",
-      "textUk": "Наріжте {i:pork_shoulder|свинячу лопатку} та очищену й помиту {i:potatoes|картоплю} крупними кубиками. {i:onion|Цибулю} посічіть, {i:carrot|моркву} наріжте півкружальцями, а {i:mushrooms|печериці} — пластинками."
+      "textUk": "Наріжте {i:pork_shoulder|свинячу лопатку} та очищену й помиту {i:potatoes|картоплю} крупними кубиками. {i:onion|Цибулю} посічіть, {i:carrot|моркву} наріжте півкружальцями, а {i:mushrooms|печериці} наріжте пластинками."
     },
     {
       "id": "s2",
@@ -150,7 +150,7 @@
         "labelUk": "Обсмажування м'яса"
       },
       "textPl": "Rozgrzej {i:oil|olej} na patelni i obsmaż mięso na złoty kolor. Pod koniec dodaj cebulę, marchew i pieczarki i krótko podsmaż.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді й обсмажте м'ясо до золотистого кольору. Наприкінці додайте цибулю, моркву та печериці й коротко підсмажте."
+      "textUk": "Розігрійте {i:oil|олію} на пательні й обсмажте м'ясо до золотистого кольору. Наприкінці додайте цибулю, моркву та печериці й коротко підсмажте."
     },
     {
       "id": "s3",

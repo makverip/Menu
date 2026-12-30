@@ -92,9 +92,9 @@
         "labelUk": "Сало"
       },
       "textPl": "Pokrój {i:salo|słoninę} w cienkie paski, ułóż na zimnej patelni i smaż na średnim ogniu, aż wytopi się tłuszcz, a paski zmienią się w złociste skwarki.",
-      "textUk": "Наріжте {i:salo|сало} тонкими смужками, викладіть на холодну сковороду й смажте на середньому вогні, доки не витопиться жир, а смужки не стануть золотистими шкварками.",
+      "textUk": "Наріжте {i:salo|сало} тонкими смужками, викладіть на холодну пательню й смажте на середньому вогні, доки не витопиться жир, а смужки не стануть золотистими шкварками.",
       "cuePl": "skwarki są rumiane i chrupiące, a na patelni jest warstwa gorącego tłuszczu",
-      "cueUk": "шкварки рум'яні та хрусткі, а на сковороді є шар гарячого жиру"
+      "cueUk": "шкварки рум'яні та хрусткі, а на пательні є шар гарячого жиру"
     },
     {
       "id": "s2",

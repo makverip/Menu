@@ -48,7 +48,7 @@
       "unitCode": "g",
       "section": "marinade",
       "notePl": "około 2 łyżeczek",
-      "noteUk": "близько 2 ч. ложок"
+      "noteUk": "близько 2 чайних ложок"
     },
     {
       "ingredientId": "garlic",
@@ -67,7 +67,7 @@
       "section": "marinade",
       "optional": true,
       "notePl": "około 1 łyżeczki",
-      "noteUk": "близько 1 ч. ложки"
+      "noteUk": "близько 1 чайної ложки"
     },
     {
       "ingredientId": "black_pepper",
@@ -158,7 +158,7 @@
         "labelUk": "Маринування"
       },
       "textPl": "Przykryj udka i odstaw w lodówce, żeby przeszły przyprawami.",
-      "textUk": "Накрийте стегна й залиште в холодильнику, щоб увібрали аромат спецій."
+      "textUk": "Накрийте стегна й залиште в холодильнику, щоб вони просочилися ароматом спецій."
     },
     {
       "id": "s3",

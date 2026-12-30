@@ -67,7 +67,7 @@
       "quantity": 8,
       "unitCode": "g",
       "notePl": "1,5 łyżeczki",
-      "noteUk": "1,5 ч. ложки"
+      "noteUk": "півтори чайної ложки"
     },
     {
       "ingredientId": "vanilla_sugar",
@@ -81,6 +81,17 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C (góra i dół). Wyłóż okrągłą formę o średnicy 22-24 cm lub keksówkę papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 180 °C (верх і низ). Застеліть круглу форму діаметром 22-24 см або прямокутну форму для кексу папером для випікання."
+    },
+    {
+      "id": "s2",
       "action": "whisk",
       "tools": [
         "bowl",
@@ -95,7 +106,19 @@
         },
         {
           "key": "vanilla_sugar"
-        },
+        }
+      ],
+      "textPl": "Rozbij {i:eggs|jajka} do dużej miski, wsyp {i:sugar|cukier} i {i:vanilla_sugar|cukier wanilinowy}, a następnie ubij trzepaczką lub mikserem, aż masa lekko pojaśnieje i stanie się puszysta.",
+      "textUk": "Розбийте {i:eggs|яйця} у велику миску, всипте {i:sugar|цукор} і {i:vanilla_sugar|ванільний цукор} та збийте вінчиком або міксером, доки маса трохи не посвітлішає й не стане пишною."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
         {
           "key": "yogurt"
         },
@@ -103,14 +126,15 @@
           "key": "oil"
         }
       ],
-      "textPl": "Rozgrzej piekarnik do 180°C. W misce roztrzep {i:eggs|jajka} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym}. Dodaj {i:yogurt|jogurt} oraz {i:oil|olej} i dokładnie wymieszaj.",
-      "textUk": "Розігрійте духовку до 180°C. У мисці збийте {i:eggs|яйця} з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром}. Додайте {i:yogurt|йогурт} та {i:oil|олію} й ретельно перемішайте."
+      "textPl": "Dodaj do miski {i:yogurt|jogurt} oraz {i:oil|olej} i wymieszaj delikatnie trzepaczką, aż wszystkie składniki dobrze się połączą.",
+      "textUk": "Додайте в миску {i:yogurt|йогурт} та {i:oil|олію} й обережно перемішайте вінчиком, поки всі продукти добре не змішаються."
     },
     {
-      "id": "s2",
+      "id": "s4",
       "action": "mix",
       "tools": [
-        "bowl"
+        "bowl",
+        "sieve"
       ],
       "uses": [
         {
@@ -120,11 +144,33 @@
           "key": "baking_powder"
         }
       ],
-      "textPl": "Wsyp {i:flour|mąkę} wymieszaną z {i:baking_powder|proszkiem do pieczenia} i krótko połącz składniki do uzyskania gładkiego ciasta.",
-      "textUk": "Всипте {i:flour|борошно}, змішане з {i:baking_powder|розпушувачем}, і коротко перемішайте до однорідного тіста."
+      "textPl": "W osobnej misce przesiej przez sito {i:flour|mąkę}, dodaj {i:baking_powder|proszek do pieczenia} i wymieszaj łyżką.",
+      "textUk": "В окремій мисці просійте через сито {i:flour|борошно}, додайте {i:baking_powder|розпушувач} і перемішайте ложкою."
     },
     {
-      "id": "s3",
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Wsyp suche składniki do mokrej masy w dwóch porcjach i wymieszaj delikatnie łyżką lub łopatką, tylko do momentu, aż nie zostanie grudek mąki.",
+      "textUk": "Всипте суху суміш у рідку основу у два заходи, частинами, й обережно перемішайте ложкою або лопаткою, щоб не залишилося грудочок борошна (не мішайте надто довго, щоб пиріг вийшов ніжним).",
+      "cuePl": "ciasto jest gładkie, bez grudek mąki",
+      "cueUk": "тісто гладке, без грудочок борошна"
+    },
+    {
+      "id": "s6",
+      "action": "pour",
+      "tools": [
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Przelej ciasto do przygotowanej formy i lekko wyrównaj wierzch łyżką lub łopatką.",
+      "textUk": "Перелийте тісто в підготовлену форму й злегка розрівняйте поверхню ложкою або лопаткою."
+    },
+    {
+      "id": "s7",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -142,13 +188,13 @@
         "labelPl": "Ciasto jogurtowe",
         "labelUk": "Пиріг на йогурті"
       },
-      "textPl": "Przelej ciasto do formy wyłożonej papierem do pieczenia i piecz w nagrzanym piekarniku.",
-      "textUk": "Перелийте тісто у форму, вистелену пергаментом, і випікайте в розігрітій духовці.",
-      "cuePl": "wierzch jest złocisty, a wykałaczka sucha",
-      "cueUk": "верх золотистий, а зубочистка суха"
+      "textPl": "Piecz ciasto w nagrzanym piekarniku na złocisty kolor. Pod koniec wbij w środek wykałaczkę: jeśli wychodzi sucha, bez surowego ciasta, wypiek jest gotowy.",
+      "textUk": "Випікайте пиріг у розігрітій духовці до золотистого кольору. Наприкінці проткніть середину зубочисткою: якщо вона виходить сухою без сирого тіста, пиріг готовий.",
+      "cuePl": "wierzch jest złocisty, a wykałaczka wychodzi sucha",
+      "cueUk": "верх золотистий, а зубочистка виходить сухою"
     },
     {
-      "id": "s4",
+      "id": "s8",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -157,8 +203,8 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Odstaw ciasto do wystygnięcia w formie, a potem wyjmij i pokrój.",
-      "textUk": "Залиште пиріг охолонути у формі, а потім вийміть і наріжте."
+      "textPl": "Odstaw ciasto do wystygnięcia w formie, a potem wyjmij je na talerz lub kratkę i pokrój.",
+      "textUk": "Залиште пиріг охолонути у формі, а потім перекладіть на тарілку або решітку й наріжте."
     }
   ]
 }

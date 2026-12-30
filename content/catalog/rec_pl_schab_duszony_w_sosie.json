@@ -34,7 +34,7 @@
       "quantity": 50,
       "unitCode": "g",
       "notePl": "5 łyżek",
-      "noteUk": "5 ст. ложок"
+      "noteUk": "5 столових ложок"
     },
     {
       "ingredientId": "oil",
@@ -189,7 +189,7 @@
         "labelUk": "Один бік"
       },
       "textPl": "Rozgrzej {i:oil|olej} na głębokiej patelni i zrumień kotlety z obu stron, po czym przełóż je na talerz.",
-      "textUk": "Розігрійте {i:oil|олію} на глибокій сковороді й підрум'яньте відбивні з обох боків, після чого перекладіть їх на тарілку.",
+      "textUk": "Розігрійте {i:oil|олію} на глибокій пательні й підрум'яньте відбивні з обох боків, після чого перекладіть їх на тарілку.",
       "cuePl": "kotlety są rumiane z obu stron",
       "cueUk": "відбивні рум'яні з обох боків"
     },
@@ -229,7 +229,7 @@
         "labelUk": "Печериці"
       },
       "textPl": "Na tej samej patelni roztop {i:butter|masło} i podsmaż cebulę z pieczarkami.",
-      "textUk": "На цій самій сковороді розтопіть {i:butter|масло} й підсмажте цибулю з печерицями.",
+      "textUk": "На цій самій пательні розтопіть {i:butter|масло} й підсмажте цибулю з печерицями.",
       "cuePl": "pieczarki są złote, a płyn z nich odparował",
       "cueUk": "печериці золотисті, а рідина з них википіла"
     },
@@ -279,7 +279,7 @@
         "labelUk": "Тушкування"
       },
       "textPl": "Włóż kotlety do sosu, przykryj patelnię i duś na małym ogniu.",
-      "textUk": "Покладіть відбивні в соус, накрийте сковороду кришкою й тушкуйте на малому вогні.",
+      "textUk": "Покладіть відбивні в соус, накрийте пательню кришкою й тушкуйте на малому вогні.",
       "cuePl": "mięso jest miękkie, a widelec wchodzi bez oporu",
       "cueUk": "м'ясо м'яке, а виделка входить без опору"
     },
@@ -299,7 +299,7 @@
         }
       ],
       "textPl": "Wymieszaj {i:sour_cream|śmietanę} z łyżką gorącego sosu, wlej do patelni, dopraw {i:salt|solą} i nie gotuj już.",
-      "textUk": "Змішайте {i:sour_cream|сметану} з ложкою гарячого соусу, влийте у сковороду, приправте {i:salt|сіллю} й більше не кип'ятіть."
+      "textUk": "Змішайте {i:sour_cream|сметану} з ложкою гарячого соусу, влийте у пательню, приправте {i:salt|сіллю} й більше не кип'ятіть."
     },
     {
       "id": "s9",

@@ -43,7 +43,7 @@
       "quantity": 40,
       "unitCode": "g",
       "notePl": "ok. 2,5 łyżki, do obtoczenia",
-      "noteUk": "близько 2,5 ст. ложки, для панірування"
+      "noteUk": "близько дві з половиною столові ложки, для панірування"
     },
     {
       "ingredientId": "oil",
@@ -52,7 +52,7 @@
       "quantity": 45,
       "unitCode": "ml",
       "notePl": "3 łyżki",
-      "noteUk": "3 ст. ложки"
+      "noteUk": "3 столові ложки"
     },
     {
       "ingredientId": "garlic",
@@ -68,7 +68,7 @@
       "quantity": 60,
       "unitCode": "g",
       "notePl": "ok. 4 łyżek",
-      "noteUk": "близько 4 ст. ложок"
+      "noteUk": "близько 4 столових ложок"
     },
     {
       "ingredientId": "herbs",

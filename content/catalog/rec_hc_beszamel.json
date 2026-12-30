@@ -38,7 +38,7 @@
       "quantity": 40,
       "unitCode": "g",
       "notePl": "około 2,5 łyżki",
-      "noteUk": "близько 2,5 ст. ложки"
+      "noteUk": "близько дві з половиною столові ложки"
     },
     {
       "ingredientId": "milk",
@@ -98,7 +98,7 @@
         "labelUk": "Заправка"
       },
       "textPl": "Roztop {i:butter|masło} w rondlu na małym ogniu, wsyp {i:flour|mąkę} i mieszaj ciągle trzepaczką, nie dopuszczając do zrumienienia.",
-      "textUk": "Розтопіть {i:butter|масло} в малій каструлі на малому вогні, всипте {i:flour|борошно} й постійно помішуйте вінчиком, не даючи борошняній заправці підрум'янитися.",
+      "textUk": "Розтопіть {i:butter|масло} в невеликій каструлі на малому вогні, всипте {i:flour|борошно} й постійно помішуйте вінчиком, не даючи борошняній заправці підрум'янитися.",
       "cuePl": "zasmażka jest jasna, gładka i lekko się pieni",
       "cueUk": "борошняна заправка світла, гладка й злегка піниться"
     },

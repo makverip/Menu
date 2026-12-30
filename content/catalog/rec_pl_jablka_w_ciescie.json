@@ -65,7 +65,7 @@
       "quantity": 20,
       "unitCode": "g",
       "notePl": "1,5 łyżki",
-      "noteUk": "1,5 ст. ложки"
+      "noteUk": "півтори столової ложки"
     },
     {
       "ingredientId": "vanilla_sugar",
@@ -83,7 +83,7 @@
       "quantity": 3,
       "unitCode": "g",
       "notePl": "0,5 łyżeczki",
-      "noteUk": "0,5 ч. ложки"
+      "noteUk": "половина чайної ложки"
     },
     {
       "ingredientId": "oil",
@@ -109,7 +109,7 @@
       "section": "serve",
       "optional": true,
       "notePl": "0,5 łyżeczki",
-      "noteUk": "0,5 ч. ложки"
+      "noteUk": "половина чайної ложки"
     }
   ],
   "steps": [
@@ -178,7 +178,7 @@
         "labelUk": "Смаження яблук"
       },
       "textPl": "Rozgrzej {i:oil|olej} na patelni. Zanurzaj krążki jabłek w cieście i smaż partiami na średnim ogniu z obu stron na złoty kolor, po czym wyjmij na ręcznik papierowy.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді. Занурюйте яблучні кільця в тісто й смажте партіями на середньому вогні з обох боків до золотистого кольору, після чого викладіть на паперовий рушник.",
+      "textUk": "Розігрійте {i:oil|олію} на пательні. Занурюйте яблучні кільця в тісто й смажте партіями на середньому вогні з обох боків до золотистого кольору, після чого викладіть на паперовий рушник.",
       "cuePl": "ciasto jest puszyste i złociste, a jabłko w środku miękkie",
       "cueUk": "тісто пухке й золотисте, а яблуко всередині м'яке"
     },

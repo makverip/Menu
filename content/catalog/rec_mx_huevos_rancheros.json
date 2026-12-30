@@ -113,7 +113,7 @@
         "labelUk": "Квасоля в соусі"
       },
       "textPl": "Podgrzej na małej patelni {i:tomato_passata|passatę pomidorową} z odsączoną {i:canned_beans|fasolą}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}.",
-      "textUk": "Прогрійте на сковороді {i:tomato_passata|томатну пасату} з відцідженою {i:canned_beans|квасолею}, приправивши {i:salt|сіллю} та {i:black_pepper|перцем}.",
+      "textUk": "Прогрійте на пательні {i:tomato_passata|томатну пасату} з відцідженою {i:canned_beans|квасолею}, приправивши {i:salt|сіллю} та {i:black_pepper|перцем}.",
       "cuePl": "sos jest gorący i lekko zgęstniał",
       "cueUk": "соус гарячий і трохи загус"
     },
@@ -130,7 +130,7 @@
         }
       ],
       "textPl": "Opiecz krótko {i:tortilla|tortille} na suchej patelni.",
-      "textUk": "Підрум'яньте {i:tortilla|тортильї} на сухій сковороді.",
+      "textUk": "Підрум'яньте {i:tortilla|тортильї} на сухій пательні.",
       "cuePl": "tortille są ciepłe i lekko zrumienione",
       "cueUk": "тортильї теплі й злегка підрум'янені"
     },

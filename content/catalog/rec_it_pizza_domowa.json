@@ -49,7 +49,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "salt",
@@ -60,7 +60,7 @@
       "section": "dough",
       "key": "salt_dough",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "oil",
@@ -94,7 +94,7 @@
       "unitCode": "g",
       "section": "sauce",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "salt",

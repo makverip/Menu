@@ -63,7 +63,7 @@
       "quantity": 60,
       "unitCode": "g",
       "notePl": "4 łyżki",
-      "noteUk": "4 ст. ложки"
+      "noteUk": "4 столові ложки"
     },
     {
       "ingredientId": "garlic",
@@ -103,7 +103,7 @@
         "labelUk": "Яйця"
       },
       "textPl": "Ugotuj {i:eggs|jajka} na twardo.",
-      "textUk": "Зваріть {i:eggs|яйця} круто."
+      "textUk": "Зваріть {i:eggs|яйця} вкруту."
     },
     {
       "id": "s2",

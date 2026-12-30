@@ -42,7 +42,7 @@
       "quantity": 30,
       "unitCode": "ml",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     },
     {
       "ingredientId": "paprika_sweet",
@@ -51,7 +51,7 @@
       "quantity": 4,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "granulated_garlic",
@@ -60,7 +60,7 @@
       "quantity": 3,
       "unitCode": "g",
       "notePl": "0,5 łyżeczki",
-      "noteUk": "0,5 ч. ложки"
+      "noteUk": "половина чайної ложки"
     },
     {
       "ingredientId": "herbes_de_provence",
@@ -69,7 +69,7 @@
       "quantity": 2,
       "unitCode": "g",
       "notePl": "0,5 łyżeczki",
-      "noteUk": "0,5 ч. ложки",
+      "noteUk": "половина чайної ложки",
       "optional": true
     },
     {

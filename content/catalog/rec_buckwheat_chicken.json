@@ -86,7 +86,7 @@
       "textPl": "Zagotuj {q:500 ml} wody z {i:salt|solą}, wsyp {i:buckwheat|kaszę gryczaną} (proporcja 1:2) i ugotuj pod przykryciem.",
       "textUk": "Закип'ятіть {q:500 ml} води з {i:salt|сіллю}, всипте {i:buckwheat|гречку} (пропорція 1:2) і варіть під кришкою.",
       "cuePl": "woda się wchłonęła, kasza jest sypka",
-      "cueUk": "вода увібралася, гречка розсипчаста"
+      "cueUk": "гречка впитала всю воду і стала розсипчастою"
     },
     {
       "id": "s2",

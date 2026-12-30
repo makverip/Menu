@@ -86,7 +86,7 @@
       "quantity": 4,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "herbs",
@@ -135,7 +135,7 @@
         }
       ],
       "textPl": "Pokrój {i:onion|cebulę} w piórka, {i:zucchini|cukinię} w półplasterki o grubości 1 cm, {i:bell_pepper|paprykę} w paski, a {i:cherry_tomatoes|pomidorki} przekrój na pół.",
-      "textUk": "Наріжте {i:onion|цибулю} пір'ям, {i:zucchini|кабачок} — півкружечками завтовшки 1 см, {i:bell_pepper|перець} — смужками, а {i:cherry_tomatoes|помідори черрі} розріжте навпіл."
+      "textUk": "Наріжте {i:onion|цибулю} пір'ям, {i:zucchini|кабачок} півкружечками завтовшки 1 см, а {i:bell_pepper|перець} смужками. {i:cherry_tomatoes|Помідори черрі} розріжте навпіл."
     },
     {
       "id": "s2",

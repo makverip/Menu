@@ -35,7 +35,9 @@
       "nameUk": "Сіль",
       "quantity": 3,
       "unitCode": "g",
-      "scaling": "to_taste"
+      "scaling": "to_taste",
+      "notePl": "ok. pół łyżeczki",
+      "noteUk": "приблизно половина чайної ложки"
     },
     {
       "ingredientId": "butter",
@@ -58,8 +60,8 @@
           "key": "quinoa"
         }
       ],
-      "textPl": "Dokładnie przepłucz {i:quinoa|komosę} na sicie pod bieżącą wodą, żeby nie była gorzka.",
-      "textUk": "Ретельно промийте {i:quinoa|кіноа} на ситі під проточною водою, щоб не гірчила."
+      "textPl": "Dokładnie przepłucz {i:quinoa|komosę} na sitku pod bieżącą wodą (ok. 1 min), żeby nie była gorzka.",
+      "textUk": "Ретельно промийте {i:quinoa|кіноа} в ситі під проточною водою (приблизно 1 хвилину), щоб не гірчила."
     },
     {
       "id": "s2",
@@ -79,8 +81,8 @@
         "labelPl": "Komosa",
         "labelUk": "Кіноа"
       },
-      "textPl": "Zalej {q:400 ml} wody, dodaj {i:salt|sól}, zagotuj i gotuj pod przykryciem na małym ogniu, aż woda się wchłonie.",
-      "textUk": "Залийте {q:400 ml} води, додайте {i:salt|сіль}, закип'ятіть і варіть під кришкою на малому вогні, доки вода не вбереться.",
+      "textPl": "Zalej {q:400 ml} wody i dodaj {i:salt|sól}, około pół łyżeczki. Zagotuj i gotuj pod przykryciem na małym ogniu, aż woda się wchłonie.",
+      "textUk": "Залийте {q:400 ml} води і додайте {i:salt|сіль}, приблизно половину чайної ложки. Доведіть до кипіння і варіть під кришкою на малому вогні, поки кіноа не впитає всю воду.",
       "cuePl": "przy ziarnach widać białe ogonki",
       "cueUk": "біля зерен видно білі хвостики"
     },
@@ -98,7 +100,7 @@
         "labelUk": "Відпочинок"
       },
       "textPl": "Zdejmij z ognia, odstaw pod przykryciem, potem rozdziel widelcem i dodaj {i:butter|masło}.",
-      "textUk": "Зніміть з вогню, залиште під кришкою, потім розпушіть виделкою й додайте {i:butter|масло}."
+      "textUk": "Зніміть з вогню, залиште під кришкою, потім обережно перемішайте виделкою, щоб зерна не злипалися, і додайте {i:butter|масло}."
     }
   ]
 }

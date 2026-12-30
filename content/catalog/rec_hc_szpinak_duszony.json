@@ -99,7 +99,7 @@
         }
       ],
       "textPl": "Obierz i drobno posiekaj {i:garlic|czosnek}. Roztop {i:butter|masło} na dużej patelni i krótko podsmaż na nim czosnek.",
-      "textUk": "Очистіть і дрібно посічіть {i:garlic|часник}. Розтопіть {i:butter|масло} на великій сковорідці й коротко підсмажте на ньому часник."
+      "textUk": "Очистіть і дрібно посічіть {i:garlic|часник}. Розтопіть {i:butter|масло} на великій пательні й коротко підсмажте на ньому часник."
     },
     {
       "id": "s2",
@@ -118,7 +118,7 @@
         "labelUk": "Шпинат"
       },
       "cuePl": "liście zwiędły, a na patelni zostało niewiele płynu",
-      "cueUk": "листя опало, а рідини на сковорідці залишилося небагато",
+      "cueUk": "листя опало, а рідини на пательні залишилося небагато",
       "uses": [
         {
           "key": "spinach"

@@ -50,7 +50,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "1,5 łyżeczki",
-      "noteUk": "1,5 ч. ложки"
+      "noteUk": "півтори чайної ложки"
     },
     {
       "ingredientId": "sugar",
@@ -114,6 +114,17 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C (góra i dół). Wyłóż okrągłą formę o średnicy 24 cm papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 180 °C (верх і низ). Застеліть круглу форму діаметром 24 см папером для випікання."
+    },
+    {
+      "id": "s2",
       "action": "slice",
       "tools": [
         "cutting_board"
@@ -123,11 +134,11 @@
           "key": "rhubarb"
         }
       ],
-      "textPl": "Rozgrzej piekarnik do 180°C. Umyj {i:rhubarb|rabarbar}, odetnij końce i pokrój łodygi na małe kawałki.",
-      "textUk": "Розігрійте духовку до 180°C. Помийте {i:rhubarb|ревінь}, відріжте кінці й наріжте стебла невеликими шматочками."
+      "textPl": "Umyj {i:rhubarb|rabarbar}, odetnij końce, a grubsze łodygi obierz z twardych włókien. Pokrój łodygi na małe kawałki o długości około 1-2 cm.",
+      "textUk": "Помийте {i:rhubarb|ревінь}, відріжте кінчики, а з товстіших стебел за потреби зніміть грубі волокна. Наріжте стебла невеликими шматочками завдовжки приблизно 1-2 см."
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "mix",
       "tools": [
         "bowl"
@@ -143,12 +154,12 @@
           "key": "sugar_topping"
         }
       ],
-      "textPl": "Rozetrzyj palcami zimne {i:butter|masło} z {i:flour_topping|mąką} i {i:sugar_topping|cukrem}, aż powstanie kruszonka.",
-      "textUk": "Розітріть пальцями холодне {i:butter|масло} з {i:flour_topping|борошном} і {i:sugar_topping|цукром}, доки не утвориться крихта."
+      "textPl": "Przygotuj kruszonkę: pokrój zimne {i:butter|masło} w drobną kostkę, dodaj {i:flour_topping|mąkę} i {i:sugar_topping|cukier}, a następnie rozetrzyj wszystko palcami na drobną kruszonkę. Wstaw miskę do lodówki na czas robienia ciasta.",
+      "textUk": "Зробіть посипку: наріжте холодне {i:butter|масло} дрібними кубиками, додайте {i:flour_topping|борошно} та {i:sugar_topping|цукор} і розітріть усе пальцями до дрібної крихти. Поставте миску в холодильник, поки готуватимете тісто."
     },
     {
-      "id": "s3",
-      "action": "mix",
+      "id": "s4",
+      "action": "whisk",
       "tools": [
         "bowl",
         "whisk"
@@ -159,13 +170,37 @@
         },
         {
           "key": "sugar"
-        },
+        }
+      ],
+      "textPl": "Rozbij {i:eggs|jajka} do drugiej dużej miski, wsyp {i:sugar|cukier} i ubij trzepaczką lub mikserem, aż masa lekko pojaśnieje i się spieni.",
+      "textUk": "Розбийте {i:eggs|яйця} в іншу велику миску, всипте {i:sugar|цукор} і збийте вінчиком або міксером, доки маса трохи не посвітлішає й не стане пишною."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
         {
           "key": "oil"
         },
         {
           "key": "yogurt"
-        },
+        }
+      ],
+      "textPl": "Wlej do miski {i:oil|olej} i dodaj {i:yogurt|jogurt}, po czym wymieszaj delikatnie trzepaczką, aż wszystkie składniki dobrze się połączą.",
+      "textUk": "Влийте в миску {i:oil|олію} й додайте {i:yogurt|йогурт}, після чого обережно перемішайте вінчиком, поки всі продукти добре не змішаються."
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "sieve"
+      ],
+      "uses": [
         {
           "key": "flour"
         },
@@ -173,11 +208,21 @@
           "key": "baking_powder"
         }
       ],
-      "textPl": "W drugiej misce roztrzep {i:eggs|jajka} z {i:sugar|cukrem}, dodaj {i:oil|olej} i {i:yogurt|jogurt}. Wsyp {i:flour|mąkę} z {i:baking_powder|proszkiem do pieczenia} i wymieszaj do gładkości.",
-      "textUk": "В іншій мисці збийте {i:eggs|яйця} з {i:sugar|цукром}, додайте {i:oil|олію} та {i:yogurt|йогурт}. Всипте {i:flour|борошно} з {i:baking_powder|розпушувачем} і перемішайте до однорідності."
+      "textPl": "Przesiej przez sito do osobnej miski {i:flour|mąkę} i wymieszaj z {i:baking_powder|proszkiem do pieczenia}. Wsyp suche składniki do mokrej masy w dwóch porcjach i wymieszaj delikatnie łyżką lub łopatką, aż nie zostanie grudek mąki.",
+      "textUk": "Просійте через сито в окрему миску {i:flour|борошно} й змішайте з {i:baking_powder|розпушувачем}. Всипте суху суміш у рідку основу у два заходи, частинами, й обережно перемішайте ложкою або лопаткою, щоб не залишилося грудочок."
     },
     {
-      "id": "s4",
+      "id": "s7",
+      "action": "assemble",
+      "tools": [
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Przelej ciasto do przygotowanej formy i wyrównaj wierzch. Rozłóż równomiernie pokrojony rabarbar i posyp wszystko schłodzoną kruszonką.",
+      "textUk": "Перелийте тісто в підготовлену форму й розрівняйте поверхню. Рівномірно розкладіть зверху нарізаний ревінь і посипте охолодженою крихтою."
+    },
+    {
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -195,13 +240,13 @@
         "labelPl": "Ciasto z rabarbarem",
         "labelUk": "Пиріг з ревенем"
       },
-      "textPl": "Przelej ciasto do formy o średnicy około 24 cm, wyłożonej papierem do pieczenia, ułóż na wierzchu rabarbar i posyp kruszonką. Piecz w nagrzanym piekarniku.",
-      "textUk": "Перелийте тісто у форму діаметром близько 24 см, вистелену пергаментом, викладіть зверху ревінь і посипте крихтою. Випікайте в розігрітій духовці.",
-      "cuePl": "kruszonka jest złocista, a wykałaczka sucha",
-      "cueUk": "крихта золотиста, а зубочистка суха"
+      "textPl": "Piecz ciasto w nagrzanym piekarniku, aż kruszonka ładnie się zrumieni. Pod koniec wbij w środek wykałaczkę: jeśli wychodzi sucha, bez surowego ciasta, wypiek jest gotowy.",
+      "textUk": "Випікайте пиріг у розігрітій духовці, доки крихта не стане золотистою. Наприкінці проткніть середину зубочисткою: якщо вона виходить сухою без сирого тіста, пиріг готовий.",
+      "cuePl": "kruszonka jest złocista, a wykałaczka wychodzi sucha",
+      "cueUk": "крихта золотиста, а зубочистка виходить сухою"
     },
     {
-      "id": "s5",
+      "id": "s9",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -210,8 +255,8 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Wystudź ciasto w formie przed pokrojeniem.",
-      "textUk": "Залиште пиріг охолонути у формі перед нарізанням."
+      "textPl": "Wystudź ciasto w formie przed wyjęciem i pokrojeniem, żeby miękka warstwa owoców dobrze się związała.",
+      "textUk": "Залиште пиріг охолонути у формі перед тим, як виймати й нарізати, щоб ніжна фруктова начинка добре тримала форму."
     }
   ]
 }

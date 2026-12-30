@@ -147,7 +147,7 @@
         "labelUk": "Рис"
       },
       "cuePl": "ryż wchłonął całą wodę",
-      "cueUk": "рис увібрав усю воду",
+      "cueUk": "рис впитав у себе всю воду",
       "uses": [
         {
           "key": "rice"

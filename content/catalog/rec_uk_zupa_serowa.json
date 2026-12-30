@@ -204,9 +204,9 @@
         "labelUk": "Сир"
       },
       "textPl": "Wyjmij liść laurowy, dodaj pokrojony w kostkę {i:processed_cheese|ser topiony} i mieszaj na małym ogniu, aż się rozpuści.",
-      "textUk": "Вийміть лавровий лист, додайте нарізаний кубиками {i:processed_cheese|плавлений сир} і помішуйте на малому вогні, доки він не розтане.",
+      "textUk": "Вийміть лавровий лист, додайте нарізаний кубиками {i:processed_cheese|плавлений сир} і помішуйте на малому вогні, доки він не розплавиться.",
       "cuePl": "ser się rozpuścił, a zupa jest gładka",
-      "cueUk": "сир розтанув, а суп однорідний"
+      "cueUk": "сир розплавився, а суп став однорідним"
     },
     {
       "id": "s5",

@@ -51,7 +51,7 @@
       "unitCode": "g",
       "scaling": "to_taste",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "black_pepper",
@@ -121,7 +121,7 @@
         "labelUk": "Перший бік"
       },
       "textPl": "Rozgrzej {i:oil|olej} na dużej patelni, wyłóż ziemniaki i smaż na mocnym ogniu, nie mieszając.",
-      "textUk": "Розігрійте {i:oil|олію} на великій сковороді, викладіть картоплю й смажте на сильному вогні, не перемішуючи.",
+      "textUk": "Розігрійте {i:oil|олію} на великій пательні, викладіть картоплю й смажте на сильному вогні, не перемішуючи.",
       "cuePl": "spód ziemniaków jest złoty",
       "cueUk": "низ картоплі золотистий"
     },

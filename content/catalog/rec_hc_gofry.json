@@ -62,7 +62,7 @@
       "quantity": 40,
       "unitCode": "g",
       "notePl": "około 3 łyżek",
-      "noteUk": "близько 3 ст. ложок"
+      "noteUk": "близько 3 столових ложок"
     },
     {
       "ingredientId": "vanilla_sugar",
@@ -80,7 +80,7 @@
       "quantity": 6,
       "unitCode": "g",
       "notePl": "1,5 łyżeczki",
-      "noteUk": "1,5 ч. ложки"
+      "noteUk": "півтори чайної ложки"
     },
     {
       "ingredientId": "salt",

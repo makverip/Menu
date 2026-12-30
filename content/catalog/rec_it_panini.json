@@ -52,7 +52,7 @@
       "quantity": 30,
       "unitCode": "g",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     },
     {
       "ingredientId": "prosciutto_ham",
@@ -128,7 +128,7 @@
         "labelUk": "Підсмажування"
       },
       "textPl": "Posmaruj wierzch bułek {i:oil|oliwą} i opiekaj na rozgrzanej patelni grillowej lub zwykłej patelni z obu stron, lekko dociskając łopatką.",
-      "textUk": "Змастіть верх булочок {i:oil|оливковою олією} і підсмажуйте на розігрітій сковороді-гриль або звичайній сковороді з обох боків, злегка притискаючи лопаткою.",
+      "textUk": "Змастіть верх булочок {i:oil|оливковою олією} і підсмажуйте на розігрітій пательні-гриль або звичайній пательні з обох боків, злегка притискаючи лопаткою.",
       "cuePl": "pieczywo jest chrupiące i rumiane, a mozzarella w środku się ciągnie",
       "cueUk": "булочка хрустка й рум’яна, а моцарела всередині тягнеться"
     }

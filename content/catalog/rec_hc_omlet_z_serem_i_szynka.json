@@ -135,14 +135,14 @@
         "labelUk": "Омлет"
       },
       "cuePl": "brzegi są ścięte, środek lekko błyszczy",
-      "cueUk": "краї зсілися, середина ледь блищить",
+      "cueUk": "краї пропеклися й стали твердішими, а середина ледь блищить",
       "uses": [
         {
           "key": "butter"
         }
       ],
       "textPl": "Rozpuść {i:butter|masło} na patelni na średnim ogniu, wlej jajka i smaż, aż brzegi się zetną, a środek będzie jeszcze lekko płynny.",
-      "textUk": "Розтопіть {i:butter|масло} на пательні на середньому вогні, влийте яйця й смажте, поки краї не зсідуться, а середина буде ще трохи рідкою."
+      "textUk": "Розтопіть {i:butter|масло} на пательні на середньому вогні, влийте яйця й смажте, поки краї не стануть твердішими, а середина буде ще трохи рідкою."
     },
     {
       "id": "s4",
@@ -161,10 +161,10 @@
         "labelUk": "Сир"
       },
       "cuePl": "ser jest miękki i się roztopił",
-      "cueUk": "сир м’який і розтанув",
+      "cueUk": "сир став м’яким і розплавився",
       "uses": [],
       "textPl": "Posyp połowę omletu szynką i serem, zmniejsz ogień, przykryj patelnię i odczekaj, aż ser się roztopi.",
-      "textUk": "Посипте половину омлету шинкою та сиром, зменште вогонь, накрийте пательню й зачекайте, поки сир розтане."
+      "textUk": "Посипте половину омлету шинкою та сиром, зменште вогонь, накрийте пательню й зачекайте, поки сир розплавиться."
     },
     {
       "id": "s5",

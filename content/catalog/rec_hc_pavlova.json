@@ -90,6 +90,17 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 120 °C. Wyłóż płaską blachę papierem do pieczenia i narysuj na spodniej stronie papieru koło o średnicy 22 cm, żeby łatwo uformować równą bezę.",
+      "textUk": "Увімкніть духовку на 120 °C. Застеліть пласке деко пергаментом і намалюйте на нижньому боці паперу коло діаметром 22 см, щоб зручно було сформувати рівне безе."
+    },
+    {
+      "id": "s2",
       "action": "wash",
       "tools": [
         "bowl"
@@ -99,11 +110,11 @@
           "key": "eggs"
         }
       ],
-      "textPl": "Umyj i sparz skorupki {i:eggs|jajek}, rozbij je i oddziel białka. Żółtka przechowaj w lodówce i zużyj do ciasta lub sosu w ciągu 1-2 dni.",
-      "textUk": "Помийте й ошпарте шкаралупу {i:eggs|яєць}, розбийте їх і відокремте білки. Жовтки сховайте в холодильник і використайте в тісто чи соус протягом 1-2 днів."
+      "textPl": "Umyj {i:eggs|jajka}, polej skorupki gorącą wodą i wytrzyj do sucha. Ostrożnie rozbij je i oddziel białka do idealnie czystej, suchej miski (uważaj, żeby nie trafiła tam ani kropla żółtka). Żółtka schowaj do lodówki i wykorzystaj do innego dania w ciągu 1–2 dni.",
+      "textUk": "Помийте {i:eggs|яйця}, облийте шкаралупу гарячою водою й витріть насухо. Обережно розбийте їх і відокремте білки в абсолютно чисту й суху миску (стежте, щоб туди не потрапило жодної краплі жовтка). Жовтки сховайте в холодильник і використайте в іншій страві протягом 1–2 днів."
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "whisk",
       "tools": [
         "mixer",
@@ -112,10 +123,37 @@
       "uses": [
         {
           "key": "salt"
-        },
+        }
+      ],
+      "textPl": "Wsyp {i:salt|sól} do białek i ubijaj mikserem na średnich obrotach na gęstą białą pianę, która trzyma kształt i nie wylewa się po przechyleniu miski.",
+      "textUk": "Додайте {i:salt|сіль} до білків і збийте міксером на середніх обертах у густу білу піну, яка тримає форму і не виливається, якщо нахилити миску.",
+      "cuePl": "piana jest biała, gęsta i nie wylewa się z przechylonej miski",
+      "cueUk": "піна біла, густа й не виливається з нахиленої миски"
+    },
+    {
+      "id": "s4",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "sugar"
-        },
+        }
+      ],
+      "textPl": "Nie przerywając ubijania mikserem, dodawaj po jednej łyżce {i:sugar|cukier}, za każdym razem chwilę ubijając, aż masa stanie się bardzo gęsta, gładka i błyszcząca, a kryształki cukru przestaną być wyczuwalne między palcami.",
+      "textUk": "Продовжуючи збивати міксером, додавайте по одній столовій ложці {i:sugar|цукор}, щоразу добре збиваючи, доки маса не стане дуже густою, гладкою й блискучою, а крупинки цукру повністю не розчиняться.",
+      "cuePl": "masa jest bardzo gęsta, lśniąca i bez wyczuwalnych kryształków cukru",
+      "cueUk": "маса дуже густа, блискуча й без відчутних крупинок цукру"
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "cornstarch"
         },
@@ -123,22 +161,21 @@
           "key": "apple_cider_vinegar"
         }
       ],
-      "textPl": "Ubij białka z {i:salt|solą} na sztywno, dodawaj po łyżce {i:sugar|cukier} i ubijaj, aż masa będzie gęsta i błyszcząca. Wmieszaj {i:cornstarch|skrobię} i {i:apple_cider_vinegar|ocet}.",
-      "textUk": "Збийте білки із {i:salt|сіллю} до стійких піків, додавайте по ложці {i:sugar|цукор} і збивайте, доки маса не стане густою й блискучою. Вмішайте {i:cornstarch|крохмаль} та {i:apple_cider_vinegar|оцет}."
+      "textPl": "Wsyp {i:cornstarch|skrobię kukurydzianą}, wlej {i:apple_cider_vinegar|ocet jabłkowy} i bardzo delikatnie wymieszaj łopatką ruchami od dołu do góry, żeby piana nie opadła.",
+      "textUk": "Всипте {i:cornstarch|кукурудзяний крохмаль}, влийте {i:apple_cider_vinegar|яблучний оцет} і дуже обережно перемішайте лопаткою рухами знизу вгору, щоб піна залишилася пишною."
     },
     {
-      "id": "s3",
+      "id": "s6",
       "action": "shape",
       "tools": [
-        "baking_tray",
-        "oven"
+        "baking_tray"
       ],
       "uses": [],
-      "textPl": "Włącz piekarnik. Na papierze uformuj krąg o średnicy 22 cm z zagłębieniem w środku.",
-      "textUk": "Увімкніть духовку. На пергаменті сформуйте коло діаметром 22 см із заглибленням посередині."
+      "textPl": "Wyłóż masę bezową łyżką w obrębie narysowanego koła na papierze. Uformuj równy krąg z lekko podniesionymi brzegami i płytkim zagłębieniem w środku na krem.",
+      "textUk": "Викладіть білкову масу ложкою в межах намальованого кола на пергаменті. Сформуйте рівне коло зі злегка піднятими краями й неглибокою ямкою посередині для крему."
     },
     {
-      "id": "s4",
+      "id": "s7",
       "action": "bake",
       "oven": {
         "celsius": 120,
@@ -155,13 +192,13 @@
         "labelPl": "Beza",
         "labelUk": "Безе"
       },
-      "textPl": "Piecz, aż wierzch będzie suchy i twardy, a spód odejdzie od papieru.",
-      "textUk": "Випікайте, доки верх не стане сухим і твердим, а дно не почне відходити від паперу.",
-      "cuePl": "skorupka jest sucha i twarda",
-      "cueUk": "скоринка суха й тверда"
+      "textPl": "Piecz bezę w nagrzanym piekarniku, nie otwierając drzwiczek, aż wierzch będzie suchy i chrupiący, a spód zacznie łatwo odchodzić od papieru.",
+      "textUk": "Випікайте безе в розігрітій духовці, не відчиняючи дверцята, доки верх не стане сухим і хрустким, а низ не почне легко відходити від паперу.",
+      "cuePl": "skorupka jest sucha i twarda, a spód odchodzi od papieru",
+      "cueUk": "скоринка суха й хрустка, а низ відходить від паперу"
     },
     {
-      "id": "s5",
+      "id": "s8",
       "action": "cool",
       "background": true,
       "uses": [],
@@ -170,12 +207,12 @@
         "labelPl": "W piekarniku",
         "labelUk": "У духовці"
       },
-      "textPl": "Wyłącz piekarnik i zostaw bezę w środku do ostygnięcia.",
-      "textUk": "Вимкніть духовку й залиште безе всередині, доки не охолоне."
+      "textPl": "Wyłącz piekarnik i zostaw bezę w środku do całkowitego ostygnięcia, żeby nie popękała od nagłej zmiany temperatury.",
+      "textUk": "Вимкніть духовку й залиште безе всередині до повного охолодження, щоб воно не потріскалося від різкого перепаду температури."
     },
     {
-      "id": "s6",
-      "action": "assemble",
+      "id": "s9",
+      "action": "whisk",
       "tools": [
         "mixer",
         "bowl"
@@ -189,13 +226,23 @@
         },
         {
           "key": "powdered_sugar"
-        },
+        }
+      ],
+      "textPl": "Tuż przed podaniem wlej do miski zimną {i:cream_30|śmietankę}, dodaj {i:mascarpone|mascarpone} i {i:powdered_sugar|cukier puder}, a potem ubij mikserem na gęsty, puszysty krem.",
+      "textUk": "Перед самою подачею влийте в миску холодні {i:cream_30|вершки}, додайте {i:mascarpone|маскарпоне} та {i:powdered_sugar|цукрову пудру} й збийте міксером до густого пишного крему.",
+      "cuePl": "krem jest gęsty, puszysty i dobrze trzyma kształt",
+      "cueUk": "крем густий, пухкий і добре тримає форму"
+    },
+    {
+      "id": "s10",
+      "action": "assemble",
+      "uses": [
         {
           "key": "berries"
         }
       ],
-      "textPl": "Ubij {i:cream_30|śmietankę} z {i:mascarpone|mascarpone} i {i:powdered_sugar|cukrem pudrem}, nałóż na bezę i ułóż umyte {i:berries|owoce}. Złóż tuż przed podaniem i trzymaj w lodówce.",
-      "textUk": "Збийте {i:cream_30|вершки} з {i:mascarpone|маскарпоне} та {i:powdered_sugar|цукровою пудрою}, викладіть на безе й прикрасьте помитими {i:berries|ягодами}. Складайте безпосередньо перед подачею й зберігайте в холодильнику."
+      "textPl": "Umyj i delikatnie osusz {i:berries|owoce} (większe truskawki przekrój na połówki). Przełóż ostudzoną bezę na talerz, wyłóż krem w środek i ułóż na wierzchu owoce. Podawaj od razu i przechowuj w lodówce.",
+      "textUk": "Помийте й обережно обсушіть {i:berries|ягоди} (більшу полуницю розріжте навпіл). Перекладіть охолоджене безе на тарілку, викладіть крем у заглиблення й прикрасьте зверху ягодами. Подавайте одразу та зберігайте в холодильнику."
     }
   ]
 }

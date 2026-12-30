@@ -232,9 +232,9 @@
         "labelUk": "Один бік"
       },
       "textPl": "Rozgrzej {i:oil_fry|olej} na patelni i smaż kotlety porcjami na średnim ogniu, aż zrumienią się z obu stron.",
-      "textUk": "Розігрійте {i:oil_fry|олію} на сковороді й смажте котлети порціями на середньому вогні, доки не підрум'яняться з обох боків.",
+      "textUk": "Розігрійте {i:oil_fry|олію} на пательні й смажте котлети порціями на середньому вогні, доки не підрум'яняться з обох боків.",
       "cuePl": "kotlet jest rumiany i łatwo odchodzi od patelni",
-      "cueUk": "котлета рум'яна й легко відстає від сковороди"
+      "cueUk": "котлета рум'яна й легко відстає від пательні"
     },
     {
       "id": "s7",
@@ -254,7 +254,7 @@
         "labelUk": "Допікання"
       },
       "textPl": "Wszystkie kotlety złóż na patelnię, zmniejsz ogień, przykryj i dosmażaj do końca.",
-      "textUk": "Складіть усі котлети на сковороду, зменште вогонь, накрийте кришкою й доведіть до готовності.",
+      "textUk": "Складіть усі котлети на пательню, зменште вогонь, накрийте кришкою й доведіть до готовності.",
       "cuePl": "po nakłuciu wypływa przejrzysty sok",
       "cueUk": "після проколу витікає прозорий сік"
     },

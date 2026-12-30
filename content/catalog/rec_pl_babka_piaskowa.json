@@ -97,7 +97,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "butter",
@@ -118,7 +118,7 @@
       "section": "dough",
       "scaling": "fixed",
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка"
+      "noteUk": "1 столова ложка"
     },
     {
       "ingredientId": "powdered_sugar",
@@ -135,18 +135,40 @@
       "id": "s1",
       "action": "prep",
       "tools": [
-        "bowl"
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [
+        {
+          "key": "butter_tin"
+        },
+        {
+          "key": "breadcrumbs"
+        }
+      ],
+      "textPl": "Rozgrzej piekarnik do 170 °C (góra i dół). Dokładnie wysmaruj formę na babkę lub keksówkę {i:butter_tin|masłem} i obsyp równomiernie {i:breadcrumbs|bułką tartą}, wysypując nadmiar.",
+      "textUk": "Увімкніть духовку на 170 °C (верх і низ). Добре змастіть форму для бабки або кексу {i:butter_tin|маслом} і рівномірно обсипте {i:breadcrumbs|панірувальними сухарями}, струсивши зайве."
+    },
+    {
+      "id": "s2",
+      "action": "prep",
+      "tools": [
+        "bowl",
+        "grater"
       ],
       "uses": [
         {
           "key": "eggs"
+        },
+        {
+          "key": "lemon"
         }
       ],
-      "textPl": "Rozgrzej piekarnik do 170°C. Oddziel białka od żółtek {i:eggs|jajek} i odstaw białka w czystej, suchej misce.",
-      "textUk": "Розігрійте духовку до 170°C. Відокремте білки від жовтків {i:eggs|яєць} і залиште білки в чистій сухій мисці."
+      "textPl": "Rozbij ostrożnie {i:eggs|jajka} i oddziel białka do czystej, zupełnie suchej miski, a żółtka do osobnej miseczki. Umyj {i:lemon|cytrynę}, osusz i zetrzyj na drobnej tarce tylko żółtą warstwę skórki bez białej, gorzkiej części.",
+      "textUk": "Обережно розбийте {i:eggs|яйця} й відокремте білки в чисту, повністю суху миску, а жовтки в окрему мисочку. Помийте {i:lemon|лимон}, обсушіть і натріть на дрібній тертці тільки жовту частину шкірки лимона (без білої гіркої частини)."
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "whisk",
       "tools": [
         "bowl",
@@ -169,25 +191,10 @@
         "labelPl": "Ubijanie masła",
         "labelUk": "Збивання масла"
       },
-      "textPl": "Ubij mikserem miękkie {i:butter|masło} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym} na jasną, puszystą masę.",
-      "textUk": "Збийте міксером м'яке {i:butter|масло} з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром} до світлої пишної маси.",
+      "textPl": "W dużej misce ubij mikserem miękkie {i:butter|masło} w temperaturze pokojowej z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym} na bardzo jasną, puszystą masę.",
+      "textUk": "У великій мисці збийте міксером м'яке {i:butter|масло} кімнатної температури з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром}, поки маса не стане світлою й дуже пишною.",
       "cuePl": "masa jest jasna i puszysta",
       "cueUk": "маса світла й пишна"
-    },
-    {
-      "id": "s3",
-      "action": "whisk",
-      "tools": [
-        "bowl",
-        "mixer"
-      ],
-      "uses": [
-        {
-          "key": "lemon"
-        }
-      ],
-      "textPl": "Dodawaj po jednym żółtku, za każdym razem dokładnie miksując. Na koniec wmieszaj otartą skórkę z {i:lemon|cytryny}.",
-      "textUk": "Додавайте по одному жовтку, щоразу ретельно збиваючи. Наприкінці вмішайте цедру з {i:lemon|лимона}."
     },
     {
       "id": "s4",
@@ -196,21 +203,9 @@
         "bowl",
         "mixer"
       ],
-      "uses": [
-        {
-          "key": "salt"
-        }
-      ],
-      "timer": {
-        "minSec": 180,
-        "maxSec": 300,
-        "labelPl": "Ubijanie białek",
-        "labelUk": "Збивання білків"
-      },
-      "textPl": "Czystymi końcówkami ubij białka ze {i:salt|szczyptą soli} na sztywną pianę.",
-      "textUk": "Чистими вінчиками збийте білки зі {i:salt|щіпкою солі} до стійкої піни.",
-      "cuePl": "piana trzyma kształt po odwróceniu miski",
-      "cueUk": "піна тримає форму, коли перевернути миску"
+      "uses": [],
+      "textPl": "Dodawaj do masy maślanej po jednym żółtku, za każdym razem dokładnie miksując. Na koniec dodaj startą skórkę z cytryny i krótko wymieszaj.",
+      "textUk": "Додавайте до масляної маси по одному жовтку, щоразу добре збиваючи міксером. Наприкінці додайте натерту шкірку лимона й коротко перемішайте."
     },
     {
       "id": "s5",
@@ -230,28 +225,54 @@
           "key": "baking_powder"
         }
       ],
-      "textPl": "Przesiej do masy maślanej {i:flour|mąkę}, {i:potato_starch|mąkę ziemniaczaną} i {i:baking_powder|proszek do pieczenia} i wymieszaj. Dodaj ubite białka w dwóch porcjach, delikatnie mieszając łyżką.",
-      "textUk": "Просійте до масляної маси {i:flour|борошно}, {i:potato_starch|картопляний крохмаль} і {i:baking_powder|розпушувач} та вимішайте. Додайте збиті білки у два прийоми, обережно перемішуючи ложкою."
+      "textPl": "W osobnej misce przesiej przez sito {i:flour|mąkę} i {i:potato_starch|mąkę ziemniaczaną}, dodaj {i:baking_powder|proszek do pieczenia} i wymieszaj łyżką.",
+      "textUk": "В окремій мисці просійте через сито {i:flour|борошно} та {i:potato_starch|картопляний крохмаль}, додайте {i:baking_powder|розпушувач} і перемішайте ложкою."
     },
     {
       "id": "s6",
-      "action": "shape",
+      "action": "whisk",
       "tools": [
-        "cake_tin"
+        "bowl",
+        "mixer"
       ],
       "uses": [
         {
-          "key": "butter_tin"
-        },
-        {
-          "key": "breadcrumbs"
+          "key": "salt"
         }
       ],
-      "textPl": "Natłuść formę na babkę lub keksówkę {i:butter_tin|masłem} i wysyp {i:breadcrumbs|bułką tartą}. Przełóż ciasto i wyrównaj wierzch.",
-      "textUk": "Змастіть форму для бабки або кексу {i:butter_tin|маслом} і посипте {i:breadcrumbs|панірувальними сухарями}. Перекладіть тісто та вирівняйте поверхню."
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Ubijanie białek",
+        "labelUk": "Збивання білків"
+      },
+      "textPl": "Umyj i dobrze osusz końcówki miksera. Ubij białka ze {i:salt|szczyptą soli} na gęstą białą pianę, która trzyma kształt i nie wylewa się po przechyleniu miski.",
+      "textUk": "Помийте й витріть насухо вінчики міксера. Збийте білки зі {i:salt|щіпкою солі} міксером у густу білу піну, яка тримає форму і не виливається, якщо нахилити миску.",
+      "cuePl": "piana jest gęsta i nie wylewa się po przechyleniu miski",
+      "cueUk": "піна густа й не виливається, якщо нахилити миску"
     },
     {
       "id": "s7",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Wsyp suche składniki do masy maślanej w dwóch porcjach i wymieszaj delikatnie łyżką lub szpatułką, aż nie zostanie grudek mąki.",
+      "textUk": "Всипте суху борошняну суміш у масляну масу у два заходи, частинами, й обережно перемішайте ложкою або лопаткою, щоб не залишилося грудочок."
+    },
+    {
+      "id": "s8",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Dodaj ubite białka do ciasta w dwóch porcjach, mieszając bardzo delikatnie łyżką lub szpatułką od dołu do góry, aby ciasto pozostało lekkie i puszyste.",
+      "textUk": "Додайте збиті білки в тісто у два заходи, частинами, обережно перемішуючи ложкою або лопаткою знизу вгору, щоб тісто залишилося легким і повітряним."
+    },
+    {
+      "id": "s9",
       "action": "bake",
       "oven": {
         "celsius": 170,
@@ -269,13 +290,13 @@
         "labelPl": "Babka",
         "labelUk": "Бабка"
       },
-      "textPl": "Piecz babkę w nagrzanym piekarniku.",
-      "textUk": "Випікайте бабку в розігрітій духовці.",
+      "textPl": "Przełóż ciasto do przygotowanej formy, wyrównaj wierzch łyżką i piecz w nagrzanym piekarniku. Pod koniec sprawdź środek patyczkiem: ma wyjść suchy, bez surowego ciasta.",
+      "textUk": "Перекладіть тісто в підготовлену форму, розрівняйте верх ложкою й випікайте в розігрітій духовці. Наприкінці проткніть середину зубочисткою: якщо вона виходить сухою без сирого тіста, бабка готова.",
       "cuePl": "patyczek wbity w środek wychodzi suchy",
-      "cueUk": "шпажка, встромлена в середину, виходить сухою"
+      "cueUk": "зубочистка виходить сухою, без сирого тіста"
     },
     {
-      "id": "s8",
+      "id": "s10",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -284,19 +305,19 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Zostaw babkę w formie, aż lekko przestygnie, potem wyjmij ją i wystudź na kratce.",
-      "textUk": "Залиште бабку у формі, доки вона трохи охолоне, потім вийміть і охолодіть на решітці."
+      "textPl": "Zostaw babkę w formie, aż lekko przestygnie, potem ostrożnie wyjmij ją i wystudź całkowicie na kratce.",
+      "textUk": "Залиште бабку у формі, доки вона трохи охолоне, потім обережно вийміть і повністю охолодіть на решітці."
     },
     {
-      "id": "s9",
+      "id": "s11",
       "action": "serve",
       "uses": [
         {
           "key": "powdered_sugar"
         }
       ],
-      "textPl": "Oprósz wystudzoną babkę {i:powdered_sugar|cukrem pudrem} i pokrój.",
-      "textUk": "Посипте охолоджену бабку {i:powdered_sugar|цукровою пудрою} та наріжте."
+      "textPl": "Oprósz wystudzoną babkę {i:powdered_sugar|cukrem pudrem} przez małe sitko i pokrój w kromki.",
+      "textUk": "Посипте охолоджену бабку {i:powdered_sugar|цукровою пудрою} через дрібне сито й наріжте скибками."
     }
   ]
 }

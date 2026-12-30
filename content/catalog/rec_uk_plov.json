@@ -72,7 +72,7 @@
       "quantity": 3,
       "unitCode": "g",
       "notePl": "1 łyżeczka z czubkiem",
-      "noteUk": "1 ч. ложка з гіркою"
+      "noteUk": "1 чайна ложка з гіркою"
     },
     {
       "ingredientId": "salt",
@@ -80,7 +80,9 @@
       "nameUk": "Сіль",
       "quantity": 12,
       "unitCode": "g",
-      "scaling": "to_taste"
+      "scaling": "to_taste",
+      "notePl": "ok. 2 łyżeczki",
+      "noteUk": "приблизно 2 чайні ложки"
     },
     {
       "ingredientId": "black_pepper",
@@ -111,7 +113,7 @@
         "labelUk": "Замочування рису"
       },
       "textPl": "Przepłucz {i:rice|ryż} do klarownej wody, zalej gorącą wodą {q:1000 ml} i odstaw.",
-      "textUk": "Промийте {i:rice|рис} до прозорої води, залийте гарячою водою {q:1000 ml} і залиште."
+      "textUk": "Промийте {i:rice|рис} у холодній воді, поки вода, що стікає, не стане прозорою, залийте гарячою водою {q:1000 ml} і залиште."
     },
     {
       "id": "s2",
@@ -229,8 +231,8 @@
         "labelPl": "Mięso z warzywami",
         "labelUk": "М'ясо з овочами"
       },
-      "textPl": "Dodaj {i:salt|sól}, {i:black_pepper|pieprz} i {i:cumin|kmin}, wlej {q:150 ml} gorącej wody, przykryj i duś na małym ogniu.",
-      "textUk": "Додайте {i:salt|сіль}, {i:black_pepper|перець} і {i:cumin|кумін}, влийте {q:150 ml} гарячої води, накрийте кришкою й тушкуйте на малому вогні.",
+      "textPl": "Dodaj {i:salt|sól}, czyli około 2 łyżeczki, a także {i:black_pepper|pieprz} i {i:cumin|kmin}. Wlej {q:150 ml} gorącej wody, przykryj i duś na małym ogniu.",
+      "textUk": "Додайте {i:salt|сіль}, це приблизно 2 чайні ложки, а також {i:black_pepper|перець} і {i:cumin|кумін}. Влийте {q:150 ml} гарячої води, накрийте кришкою й тушкуйте на малому вогні.",
       "cuePl": "mięso jest prawie miękkie",
       "cueUk": "м'ясо майже м'яке"
     },
@@ -239,7 +241,8 @@
       "action": "boil",
       "heat": "high",
       "tools": [
-        "pot"
+        "pot",
+        "sieve"
       ],
       "after": [
         "s1",
@@ -257,7 +260,7 @@
         "labelUk": "Википання води"
       },
       "textPl": "Odcedź ryż i rozłóż go równo na mięsie, nie mieszając. Wciśnij w ryż {i:garlic|ząbki czosnku}, a następnie ostrożnie wlej wrzątek {q:600 ml}, tak aby sięgał około 1 cm ponad ryż.",
-      "textUk": "Відкиньте рис на друшляк і рівномірно викладіть на м'ясо, не перемішуючи. Втисніть у рис {i:garlic|зубчики часнику}, а потім обережно влийте окріп {q:600 ml} так, щоб він сягав приблизно на 1 см вище рису.",
+      "textUk": "Злийте воду з рису через сито і рівномірно викладіть рис на м'ясо, не перемішуючи. Втисніть у рис {i:garlic|зубчики часнику}, а потім обережно влийте киплячу воду {q:600 ml} так, щоб вона покрила рис приблизно на 1 см.",
       "cuePl": "woda odparowała, a na powierzchni ryżu widać dziurki",
       "cueUk": "вода википіла, а на поверхні рису видно дірочки"
     },
@@ -300,7 +303,7 @@
       "tools": [],
       "uses": [],
       "textPl": "Delikatnie przemieszaj plov od dołu do góry, przełóż na półmisek i podawaj od razu, na przykład z surówką z pomidorów i cebuli.",
-      "textUk": "Обережно перемішайте плов знизу вгору, викладіть на блюдо й подавайте одразу, наприклад із салатом із помідорів та цибулі."
+      "textUk": "Обережно перемішайте плов знизу вгору, викладіть на велику тарілку й подавайте одразу, наприклад із салатом із помідорів та цибулі."
     }
   ]
 }

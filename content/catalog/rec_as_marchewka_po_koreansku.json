@@ -37,7 +37,7 @@
       "quantity": 12,
       "unitCode": "g",
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка"
+      "noteUk": "1 столова ложка"
     },
     {
       "ingredientId": "salt",
@@ -68,7 +68,7 @@
       "quantity": 2,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "paprika_hot",
@@ -77,7 +77,7 @@
       "quantity": 1,
       "unitCode": "g",
       "notePl": "0,5 łyżeczki",
-      "noteUk": "0,5 ч. ложки"
+      "noteUk": "половина чайної ложки"
     },
     {
       "ingredientId": "black_pepper",
@@ -144,7 +144,7 @@
         "labelUk": "Маринування"
       },
       "textPl": "Odstaw marchewkę, żeby wchłonęła zalewę.",
-      "textUk": "Залиште моркву, щоб вона увібрала маринад."
+      "textUk": "Залиште моркву, щоб вона просочилася маринадом."
     },
     {
       "id": "s4",
@@ -188,7 +188,7 @@
         "labelUk": "Олія"
       },
       "textPl": "Rozgrzej {i:oil|olej} w małym rondelku i od razu wylej na marchewkę z przyprawami.",
-      "textUk": "Розігрійте {i:oil|олію} в маленькій каструлі й одразу вилийте на моркву зі спеціями.",
+      "textUk": "Розігрійте {i:oil|олію} в невеликій каструлі й одразу вилийте на моркву зі спеціями.",
       "cuePl": "olej jest bardzo gorący i lekko dymi",
       "cueUk": "олія дуже гаряча й ледь димить"
     },

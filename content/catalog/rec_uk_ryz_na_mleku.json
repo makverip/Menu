@@ -46,7 +46,7 @@
       "quantity": 18,
       "unitCode": "g",
       "notePl": "1,5 łyżki",
-      "noteUk": "1,5 ст. ложки",
+      "noteUk": "півтори столової ложки",
       "scaling": "to_taste"
     },
     {
@@ -71,7 +71,7 @@
       "quantity": 3,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка",
+      "noteUk": "1 чайна ложка",
       "optional": true
     }
   ],

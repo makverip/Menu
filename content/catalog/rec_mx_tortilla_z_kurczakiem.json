@@ -37,7 +37,7 @@
       "quantity": 6,
       "unitCode": "g",
       "notePl": "około 2 łyżeczek",
-      "noteUk": "близько 2 ч. ложок"
+      "noteUk": "близько 2 чайних ложок"
     },
     {
       "ingredientId": "cumin",
@@ -46,7 +46,7 @@
       "quantity": 3,
       "unitCode": "g",
       "notePl": "około 1 łyżeczki",
-      "noteUk": "близько 1 ч. ложки"
+      "noteUk": "близько 1 чайної ложки"
     },
     {
       "ingredientId": "salt",
@@ -199,7 +199,7 @@
         "labelUk": "Курка"
       },
       "textPl": "Rozgrzej {i:oil|olej} na patelni i smaż kurczaka, często mieszając, aż mięso przestanie być różowe i lekko się zrumieni.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді й смажте курку, часто помішуючи, доки м'ясо не втратить рожевий колір і не підрум'яниться.",
+      "textUk": "Розігрійте {i:oil|олію} на пательні й смажте курку, часто помішуючи, доки м'ясо не втратить рожевий колір і не підрум'яниться.",
       "cuePl": "mięso jest białe w środku i lekko zrumienione",
       "cueUk": "м'ясо біле всередині й злегка підрум'янене"
     },
@@ -225,7 +225,7 @@
         "labelUk": "Тортильї"
       },
       "textPl": "Podgrzej każdą {i:tortilla|tortillę} krótko na suchej patelni z obu stron, aż będzie miękka i elastyczna.",
-      "textUk": "Прогрійте кожну {i:tortilla|тортилью} на сухій сковороді з обох боків, доки не стане м'якою й еластичною."
+      "textUk": "Прогрійте кожну {i:tortilla|тортилью} на сухій пательні з обох боків, доки не стане м'якою й еластичною."
     },
     {
       "id": "s6",

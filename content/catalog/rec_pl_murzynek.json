@@ -46,7 +46,7 @@
       "quantity": 30,
       "unitCode": "g",
       "notePl": "3 łyżki",
-      "noteUk": "3 ст. ложки"
+      "noteUk": "3 столові ложки"
     },
     {
       "ingredientId": "eggs",
@@ -69,7 +69,7 @@
       "quantity": 8,
       "unitCode": "g",
       "notePl": "1,5 łyżeczki",
-      "noteUk": "1,5 ч. ложки"
+      "noteUk": "півтори чайної ложки"
     },
     {
       "ingredientId": "milk",
@@ -82,10 +82,22 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C i wyłóż prostokątną keksówkę papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 180 °C і застеліть прямокутну форму для кексу папером для випікання."
+    },
+    {
+      "id": "s2",
       "action": "simmer",
       "heat": "low",
       "tools": [
-        "saucepan"
+        "saucepan",
+        "whisk"
       ],
       "uses": [
         {
@@ -107,22 +119,46 @@
         "labelPl": "Masa kakaowa",
         "labelUk": "Какао-маса"
       },
-      "textPl": "W rondlu rozpuść {i:butter|masło} z {i:sugar|cukrem}, {i:cocoa|kakao} i {i:milk|mlekiem}, cały czas mieszając. Odstaw masę do lekkiego przestudzenia.",
-      "textUk": "У малій каструлі розтопіть {i:butter|масло} з {i:sugar|цукром}, {i:cocoa|какао} та {i:milk|молоком}, постійно помішуючи. Залиште масу трохи охолонути.",
-      "cuePl": "cukier się rozpuścił, masa jest gładka i lśniąca",
-      "cueUk": "цукор розчинився, маса гладка й блискуча"
+      "textPl": "Włóż do rondelka {i:butter|masło}, wsyp {i:sugar|cukier} i {i:cocoa|kakao}, wlej {i:milk|mleko} i podgrzewaj na małym ogniu, cały czas mieszając trzepaczką lub łyżką, aż masło i cukier całkowicie się rozpuszczą. Nie doprowadzaj do mocnego wrzenia.",
+      "textUk": "Покладіть у невелику каструлю {i:butter|масло}, всипте {i:sugar|цукор} і {i:cocoa|какао}, влийте {i:milk|молоко} та прогрівайте на малому вогні, постійно помішуючи вінчиком або ложкою, поки масло й цукор повністю не розчиняться. Не доводьте до сильного кипіння.",
+      "cuePl": "cukier się rozpuścił, a masa jest gładka i lśniąca",
+      "cueUk": "цукор розчинився, а маса гладка й блискуча"
     },
     {
-      "id": "s2",
-      "action": "mix",
+      "id": "s3",
+      "action": "cool",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Przelej gorącą masę kakaową do dużej miski i odstaw na chwilę, aż stanie się tylko lekko ciepła w dotyku.",
+      "textUk": "Перелийте гарячу какао-масу у велику миску й залиште ненадовго, поки вона не стане ледь теплою на дотик."
+    },
+    {
+      "id": "s4",
+      "action": "whisk",
       "tools": [
         "bowl",
         "whisk"
       ],
+      "after": [
+        "s3"
+      ],
       "uses": [
         {
           "key": "eggs"
-        },
+        }
+      ],
+      "textPl": "Do lekko ciepłej masy rozbij {i:eggs|jajka} i dokładnie wymieszaj trzepaczką, aż wszystkie składniki dobrze się połączą.",
+      "textUk": "У ледь теплу масу розбийте {i:eggs|яйця} і добре перемішайте вінчиком, поки всі продукти не змішаються."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "flour"
         },
@@ -130,11 +166,26 @@
           "key": "baking_powder"
         }
       ],
-      "textPl": "Do lekko ciepłej masy kakaowej wbij {i:eggs|jajka} i wymieszaj trzepaczką. Wsyp {i:flour|mąkę} wymieszaną z {i:baking_powder|proszkiem do pieczenia} i połącz do gładkości.",
-      "textUk": "У злегка теплу какао-масу вбийте {i:eggs|яйця} та перемішайте вінчиком. Всипте {i:flour|борошно}, змішане з {i:baking_powder|розпушувачем}, і перемішайте до однорідності."
+      "textPl": "W osobnej misce wymieszaj {i:flour|mąkę} z {i:baking_powder|proszkiem do pieczenia}, żeby proszek równomiernie się rozprowadził.",
+      "textUk": "В окремій мисці змішайте {i:flour|борошно} з {i:baking_powder|розпушувачем}, щоб він рівномірно розподілився."
     },
     {
-      "id": "s3",
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "cake_tin"
+      ],
+      "after": [
+        "s4",
+        "s5"
+      ],
+      "uses": [],
+      "textPl": "Stopniowo wsypuj mąkę z proszkiem do masy kakaowej i delikatnie mieszaj łyżką lub łopatką, aż nie będzie grudek. Przelej gładkie ciasto do przygotowanej formy i wyrównaj wierzch.",
+      "textUk": "Поступово всипайте борошно з розпушувачем у какао-масу й обережно перемішуйте ложкою або лопаткою, щоб не залишилося грудочок. Перелийте гладке тісто в підготовлену форму й розрівняйте верх."
+    },
+    {
+      "id": "s7",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -152,13 +203,13 @@
         "labelPl": "Murzynek",
         "labelUk": "Пиріг"
       },
-      "textPl": "Przelej ciasto do keksówki wyłożonej papierem do pieczenia i wstaw do nagrzanego piekarnika.",
-      "textUk": "Перелийте тісто у прямокутну форму, вистелену пергаментом, і поставте в розігріту духовку.",
-      "cuePl": "wykałaczka wbita w środek jest sucha",
-      "cueUk": "зубочистка, встромлена в середину, суха"
+      "textPl": "Wstaw formę do nagrzanego piekarnika i piecz. Pod koniec sprawdź środek wykałaczką: jeśli wychodzi sucha bez surowego ciasta, murzynek jest gotowy.",
+      "textUk": "Поставте форму в розігріту духовку й випікайте. Наприкінці проткніть середину зубочисткою: якщо вона виходить сухою без сирого тіста, пиріг готовий.",
+      "cuePl": "wykałaczka wbita w środek wychodzi sucha",
+      "cueUk": "зубочистка із середини пирога виходить сухою"
     },
     {
-      "id": "s4",
+      "id": "s8",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -167,8 +218,8 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Wyjmij ciasto z piekarnika i wystudź w formie przed pokrojeniem.",
-      "textUk": "Вийміть пиріг із духовки й залиште охолонути у формі перед нарізанням."
+      "textPl": "Wyjmij ciasto z piekarnika i pozwól mu całkowicie ostygnąć w formie przed pokrojeniem.",
+      "textUk": "Дістаньте пиріг із духовки й дайте йому повністю охолонути у формі перед нарізанням."
     }
   ]
 }

@@ -37,7 +37,7 @@
       "quantity": 80,
       "unitCode": "g",
       "notePl": "3–4 łyżki",
-      "noteUk": "3–4 ст. ложки"
+      "noteUk": "3–4 столові ложки"
     },
     {
       "ingredientId": "apple_cider_vinegar",
@@ -53,7 +53,7 @@
       "quantity": 10,
       "unitCode": "g",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "salt",

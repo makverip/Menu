@@ -40,7 +40,7 @@
       "quantity": 15,
       "unitCode": "ml",
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка"
+      "noteUk": "1 столова ложка"
     },
     {
       "ingredientId": "paprika_smoked",
@@ -49,7 +49,7 @@
       "quantity": 3,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "cumin",
@@ -58,7 +58,7 @@
       "quantity": 2,
       "unitCode": "g",
       "notePl": "0,5 łyżeczki",
-      "noteUk": "0,5 ч. ложки",
+      "noteUk": "половина чайної ложки",
       "optional": true
     },
     {
@@ -68,7 +68,7 @@
       "quantity": 2,
       "unitCode": "g",
       "notePl": "0,5 łyżeczki",
-      "noteUk": "0,5 ч. ложки"
+      "noteUk": "половина чайної ложки"
     },
     {
       "ingredientId": "salt",
@@ -141,7 +141,7 @@
         "labelUk": "Запікання нуту"
       },
       "textPl": "Piecz w nagrzanym piekarniku, w połowie czasu potrząsając blachą, aby ziarna zrumieniły się równomiernie. Zostaw do krótkiego przestygnięcia, dzięki czemu staną się jeszcze bardziej chrupiące.",
-      "textUk": "Запікайте в розігрітій духовці, через половину часу струсивши деко, щоб горошини підрум'янилися рівномірно. Залиште трохи охолонути — завдяки цьому нут стане ще хрусткішим.",
+      "textUk": "Запікайте в розігрітій духовці, через половину часу струсивши деко, щоб горошини підрум'янилися рівномірно. Залиште трохи охолонути, тому що завдяки цьому нут стане ще хрусткішим.",
       "cuePl": "ziarna są złocisto-brązowe, suche i chrupiące przy rozgryzieniu",
       "cueUk": "горошини золотисто-рум'яні, сухі та хрусткі на смак"
     }

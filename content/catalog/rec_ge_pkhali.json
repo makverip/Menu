@@ -1,8 +1,8 @@
 {
   "id": "rec_ge_pkhali",
   "schema": 2,
-  "titlePl": "Pchali — przystawka ze szpinaku i orzechów włoskich",
-  "titleUk": "Пхалі — закуска зі шпинату та волоських горіхів",
+  "titlePl": "Pchali: przystawka ze szpinaku i orzechów włoskich",
+  "titleUk": "Пхалі: закуска зі шпинату та волоських горіхів",
   "categoryId": "snack",
   "courseId": "snack",
   "mealTimes": [
@@ -92,7 +92,7 @@
         "labelUk": "Шпинат"
       },
       "textPl": "Wrzuć {i:spinach|szpinak} do wrzącej wody.",
-      "textUk": "Опустіть {i:spinach|шпинат} в окріп."
+      "textUk": "Опустіть {i:spinach|шпинат} у киплячу воду."
     },
     {
       "id": "s2",

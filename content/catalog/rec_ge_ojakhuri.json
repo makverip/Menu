@@ -1,8 +1,8 @@
 {
   "id": "rec_ge_ojakhuri",
   "schema": 2,
-  "titlePl": "Odżachuri — wieprzowina smażona z ziemniakami po gruzińsku",
-  "titleUk": "Оджахурі — смажена свинина з картоплею по-грузинськи",
+  "titlePl": "Odżachuri: wieprzowina smażona z ziemniakami po gruzińsku",
+  "titleUk": "Оджахурі: смажена свинина з картоплею по-грузинськи",
   "categoryId": "lunch",
   "courseId": "main",
   "mealTimes": [
@@ -87,7 +87,7 @@
         "cutting_board"
       ],
       "textPl": "Obierz i umyj ziemniaki, pokrój je w ćwiartki lub grube słupki, wieprzowinę w kostkę 3 cm, a cebulę w półplasterki.",
-      "textUk": "Почистіть і помийте картоплю, наріжте її четвертинками або товстими брусочками, свинину — кубиками по 3 см, а цибулю — півкільцями."
+      "textUk": "Почистіть і помийте картоплю, наріжте її четвертинками або товстими брусочками. Свинину наріжте кубиками по 3 см, а цибулю півкільцями."
     },
     {
       "id": "s2",
@@ -150,7 +150,7 @@
         "labelUk": "Картопля"
       },
       "textPl": "Na tej samej patelni smaż {i:potatoes|ziemniaki} na reszcie {i:oil|oleju}, częściowo pod przykryciem, i dodaj {i:salt|sól}.",
-      "textUk": "На тій самій сковороді смажте {i:potatoes|картоплю} на решті {i:oil|олії}, частину часу під кришкою, і додайте {i:salt|сіль}.",
+      "textUk": "На тій самій пательні смажте {i:potatoes|картоплю} на решті {i:oil|олії}, частину часу під кришкою, і додайте {i:salt|сіль}.",
       "cuePl": "ziemniaki są złote i miękkie w środku",
       "cueUk": "картопля золотиста й м'яка всередині"
     },

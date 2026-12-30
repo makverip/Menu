@@ -73,7 +73,7 @@
       "section": "dough",
       "scaling": "fixed",
       "notePl": "0,5 łyżeczki",
-      "noteUk": "0,5 ч. ложки"
+      "noteUk": "половина чайної ложки"
     },
     {
       "ingredientId": "salt",
@@ -106,14 +106,25 @@
   "steps": [
     {
       "id": "s1",
-      "action": "mix",
+      "action": "mash",
       "tools": [
         "bowl"
       ],
       "uses": [
         {
           "key": "twarog"
-        },
+        }
+      ],
+      "textPl": "Przełóż {i:twarog|twaróg} do głębokiej miski i dokładnie rozgnieć go widelcem, żeby nie zostało dużych grudek.",
+      "textUk": "Викладіть {i:twarog|кисломолочний сир} у глибоку миску й добре розімніть його виделкою, щоб не залишилося великих грудочок."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "eggs"
         },
@@ -122,17 +133,14 @@
         },
         {
           "key": "vanilla_sugar"
-        },
-        {
-          "key": "salt"
         }
       ],
-      "textPl": "Rozgnieć {i:twarog|twaróg} widelcem i wymieszaj z {i:eggs|jajkami}, {i:sugar|cukrem}, {i:vanilla_sugar|cukrem wanilinowym} i szczyptą {i:salt|soli} do uzyskania jednolitej masy.",
-      "textUk": "Розімніть {i:twarog|сир} виделкою й перемішайте з {i:eggs|яйцями}, {i:sugar|цукром}, {i:vanilla_sugar|ванільним цукром} і дрібкою {i:salt|солі} до однорідної маси."
+      "textPl": "Wbij do twarogu {i:eggs|jajka}, wsyp {i:sugar|cukier} i {i:vanilla_sugar|cukier wanilinowy}. Dokładnie wymieszaj widelcem lub łyżką, aż masa będzie gładka.",
+      "textUk": "Розбийте до сиру {i:eggs|яйця}, всипте {i:sugar|цукор} і {i:vanilla_sugar|ванільний цукор}. Ретельно перемішайте виделкою або ложкою, поки маса не стане гладкою."
     },
     {
-      "id": "s2",
-      "action": "knead",
+      "id": "s3",
+      "action": "mix",
       "tools": [
         "bowl"
       ],
@@ -142,21 +150,34 @@
         },
         {
           "key": "baking_soda"
+        },
+        {
+          "key": "salt"
         }
       ],
-      "textPl": "Wsyp {i:flour|mąkę} wymieszaną z {i:baking_soda|sodą oczyszczoną} i zagnieć miękkie, lekko lepkie ciasto.",
-      "textUk": "Всипте {i:flour|борошно}, змішане з {i:baking_soda|харчовою содою}, і замісіть м'яке, злегка липке тісто."
-    },
-    {
-      "id": "s3",
-      "action": "shape",
-      "uses": [],
-      "textPl": "Zwilżonymi dłońmi uformuj z ciasta niewielkie kulki wielkości orzecha włoskiego.",
-      "textUk": "Зволоженими долонями сформуйте з тіста невеликі кульки розміром із волоський горіх."
+      "textPl": "W osobnej miseczce wymieszaj łyżką {i:flour|mąkę}, {i:baking_soda|sodę oczyszczoną} i szczyptę {i:salt|soli}.",
+      "textUk": "В окремій мисочці змішайте ложкою {i:flour|борошно}, {i:baking_soda|харчову соду} і дрібку {i:salt|солі}."
     },
     {
       "id": "s4",
-      "action": "fry",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Stopniowo wsyp mąkę z sodą do masy serowej i zagnieć dłońmi miękkie, lekko lepkie ciasto. Nie dosypuj nadmiaru mąki, aby pączki pozostały puszyste.",
+      "textUk": "Поступово всипте борошно із содою до сирної маси й замісіть руками м'яке, злегка липке тісто. Не додавайте зайвого борошна, щоб пончики вийшли пухкими."
+    },
+    {
+      "id": "s5",
+      "action": "shape",
+      "uses": [],
+      "textPl": "Zwilż dłonie wodą lub lekko natłuść olejem, żeby ciasto się nie kleiło. Odrywaj niewielkie porcje ciasta i turlaj w dłoniach równe kulki wielkości orzecha włoskiego.",
+      "textUk": "Злегка змочіть долоні водою або змастіть краплею олії, щоб тісто не липло. Відщипуйте невеликі шматочки тіста й скачуйте між долонями рівні кульки розміром приблизно з волоський горіх."
+    },
+    {
+      "id": "s6",
+      "action": "prep",
       "heat": "medium",
       "tools": [
         "pot"
@@ -166,27 +187,48 @@
           "key": "oil"
         }
       ],
+      "textPl": "Wlej {i:oil|olej} do małego głębokiego garnka i dobrze rozgrzej na średnim ogniu. Wrzuć drobny kawałek ciasta na próbę: jeśli od razu otoczą go bąbelki, tłuszcz jest gotowy.",
+      "textUk": "Влийте {i:oil|олію} в невелику глибоку каструлю й добре розігрійте на середньому вогні. Киньте крихітний шматочок тіста для перевірки: якщо навколо нього одразу з'являться бульбашки, олія готова."
+    },
+    {
+      "id": "s7",
+      "action": "fry",
+      "heat": "medium",
+      "tools": [
+        "pot"
+      ],
+      "uses": [],
       "timer": {
         "minSec": 360,
         "maxSec": 480,
         "labelPl": "Smażenie pączków",
         "labelUk": "Смаження пончиків"
       },
-      "textPl": "Rozgrzej {i:oil|olej} w garnku i smaż kulki partiami w głębokim tłuszczu, aż się równomiernie zarumienią. Wyjmij łyżką cedzakową na ręcznik papierowy.",
-      "textUk": "Розігрійте {i:oil|олію} у каструлі й смажте кульки партіями у фритюрі, доки вони рівномірно не підрум'яняться. Викладіть шумівкою на паперовий рушник.",
-      "cuePl": "kulki są równomiernie złociste",
-      "cueUk": "кульки рівномірно золотисті"
+      "textPl": "Ostrożnie wkładaj kulki do gorącego oleju małymi partiami, żeby miały miejsce i mogły się obracać. Smaż na średnim ogniu, przewracając łyżką, aż urosną i równomiernie się zarumienią.",
+      "textUk": "Обережно опускайте кульки в гарячу олію невеликими партіями, щоб їм не було тісно. Смажте на середньому вогні, перевертаючи ложкою, поки пончики не підростуть і не стануть рівномірно золотисто-рум'яними з усіх боків.",
+      "cuePl": "kulki urosły i są równomiernie złociste",
+      "cueUk": "кульки підросли й рівномірно золотисті"
     },
     {
-      "id": "s5",
+      "id": "s8",
+      "action": "drain",
+      "uses": [],
+      "textPl": "Wyjmuj gotowe pączki łyżką cedzakową na talerz wyłożony ręcznikiem papierowym, żeby odsączyć nadmiar oleju.",
+      "textUk": "Діставайте готові пончики ложкою з дірочками на тарілку, застелену паперовими рушниками, щоб стекли залишки олії."
+    },
+    {
+      "id": "s9",
       "action": "serve",
+      "tools": [
+        "sieve"
+      ],
       "uses": [
         {
           "key": "powdered_sugar"
         }
       ],
-      "textPl": "Przed podaniem oprósz ciepłe pączki {i:powdered_sugar|cukrem pudrem}.",
-      "textUk": "Перед подачею присипте теплі пончики {i:powdered_sugar|цукровою пудрою}."
+      "textPl": "Gdy pączki lekko przestygną, oprósz je przez małe sitko {i:powdered_sugar|cukrem pudrem} i podawaj jeszcze ciepłe.",
+      "textUk": "Коли пончики трохи охолонуть, але ще будуть теплими, посипте їх через невелике сито {i:powdered_sugar|цукровою пудрою} й подавайте."
     }
   ]
 }

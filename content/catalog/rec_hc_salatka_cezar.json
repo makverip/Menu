@@ -56,7 +56,7 @@
       "quantity": 45,
       "unitCode": "g",
       "notePl": "3 łyżki",
-      "noteUk": "3 ст. ложки"
+      "noteUk": "3 столові ложки"
     },
     {
       "ingredientId": "lemon",
@@ -79,7 +79,7 @@
       "quantity": 5,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "oil",
@@ -192,7 +192,7 @@
         "labelUk": "Курка"
       },
       "textPl": "Rozgrzej {i:oil|olej} na patelni i usmaż kurczaka z obu stron.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді й посмажте курку з обох боків.",
+      "textUk": "Розігрійте {i:oil|олію} на пательні й посмажте курку з обох боків.",
       "cuePl": "mięso jest złociste, a po przekrojeniu białe w środku",
       "cueUk": "м'ясо золотисте, а в розрізі біле всередині"
     },

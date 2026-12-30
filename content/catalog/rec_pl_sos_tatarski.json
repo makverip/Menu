@@ -29,7 +29,7 @@
       "quantity": 120,
       "unitCode": "g",
       "notePl": "około 6 łyżek",
-      "noteUk": "близько 6 ст. ложок"
+      "noteUk": "близько 6 столових ложок"
     },
     {
       "ingredientId": "sour_cream",
@@ -38,7 +38,7 @@
       "quantity": 40,
       "unitCode": "g",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     },
     {
       "ingredientId": "pickles",
@@ -69,7 +69,7 @@
       "quantity": 10,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "herbs",
@@ -116,9 +116,9 @@
         "labelUk": "Яйце"
       },
       "textPl": "Zalej {i:eggs|jajko} w rondelku zimną wodą, zagotuj i gotuj na twardo. Ostudź w zimnej wodzie i obierz.",
-      "textUk": "Залийте {i:eggs|яйце} в малій каструлі холодною водою, доведіть до кипіння й зваріть круто. Остудіть у холодній воді й очистіть.",
+      "textUk": "Залийте {i:eggs|яйце} в невеликій каструлі холодною водою, доведіть до кипіння й зваріть вкруту. Остудіть у холодній воді й очистіть.",
       "cuePl": "żółtko jest całkowicie ścięte",
-      "cueUk": "жовток повністю зсівся"
+      "cueUk": "жовток повністю зварився і став твердим"
     },
     {
       "id": "s2",

@@ -99,9 +99,21 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 170 °C. Wyłóż dno tortownicy o średnicy 23–24 cm papierem do pieczenia, a spód i boki formy szczelnie owiń od zewnątrz dwiema warstwami mocnej folii aluminiowej, żeby woda nie dostała się do środka.",
+      "textUk": "Увімкніть духовку на 170 °C. Застеліть дно роз'ємної форми діаметром 23–24 см пергаментом, а дно й боки форми зовні щільно обгорніть двома шарами фольги, щоб вода не потрапила всередину."
+    },
+    {
+      "id": "s2",
       "action": "blend",
       "tools": [
         "blender",
+        "bowl",
         "cake_tin"
       ],
       "uses": [
@@ -112,11 +124,11 @@
           "key": "butter"
         }
       ],
-      "textPl": "Zmiel {i:butter_biscuits|herbatniki}, wymieszaj z rozpuszczonym {i:butter|masłem} i ugnieć na dnie tortownicy o średnicy 23–24 cm, owiniętej od zewnątrz folią.",
-      "textUk": "Подрібніть {i:butter_biscuits|печиво}, змішайте з розтопленим {i:butter|маслом} й утрамбуйте на дні роз'ємної форми діаметром 23–24 см, обгорнутої зовні фольгою."
+      "textPl": "Zmiel {i:butter_biscuits|herbatniki} w blenderze na drobny piasek. Rozpuść {i:butter|masło}, wlej do okruchów i wymieszaj łyżką jak mokry piasek. Przesyp na dno formy i mocno ugnieć płaskim dnem szklanki.",
+      "textUk": "Подрібніть {i:butter_biscuits|печиво} блендером у дрібну крихту. Розтопіть {i:butter|масло}, влийте до крихти й перемішайте ложкою, щоб маса стала схожа на вологий пісок. Висипте на дно форми й щільно утрамбуйте пласким дном склянки."
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "bake",
       "oven": {
         "celsius": 170,
@@ -133,11 +145,11 @@
         "labelPl": "Spód",
         "labelUk": "Корж"
       },
-      "textPl": "Podpiecz spód i ostudź.",
-      "textUk": "Підпечіть корж і остудіть."
+      "textPl": "Podpiecz spód w nagrzanym piekarniku, potem wyjmij go do przestudzenia i zmniejsz temperaturę piekarnika do 150 °C.",
+      "textUk": "Підпечіть основу в розігрітій духовці, потім дістаньте її, щоб трохи охолола, і зменште температуру духовки до 150 °C."
     },
     {
-      "id": "s3",
+      "id": "s4",
       "action": "mix",
       "tools": [
         "bowl",
@@ -149,7 +161,19 @@
         },
         {
           "key": "sugar"
-        },
+        }
+      ],
+      "textPl": "Przełóż do dużej miski {i:cream_cheese|serek śmietankowy} w temperaturze pokojowej, wsyp {i:sugar|cukier} i mieszaj mikserem na najniższych obrotach (lub łopatką), aż masa będzie miękka i gładka, bez napowietrzania.",
+      "textUk": "Викладіть у велику миску {i:cream_cheese|крем-сир} кімнатної температури, всипте {i:sugar|цукор} і перемішуйте міксером на найменших обертах (або лопаткою), поки маса не стане м'якою й гладкою, без зайвих бульбашок повітря."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
         {
           "key": "cornstarch"
         },
@@ -158,10 +182,33 @@
         },
         {
           "key": "salt"
-        },
+        }
+      ],
+      "textPl": "Dodaj {i:cornstarch|skrobię kukurydzianą}, {i:vanilla_sugar|cukier wanilinowy} i {i:salt|sól}, a potem krótko wymieszaj na najniższych obrotach, aż wszystko się połączy bez grudek.",
+      "textUk": "Додайте {i:cornstarch|кукурудзяний крохмаль}, {i:vanilla_sugar|ванільний цукор} та {i:salt|сіль} і коротко перемішайте на найменших обертах, щоб не залишилося грудочок."
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
         {
           "key": "eggs"
-        },
+        }
+      ],
+      "textPl": "Rozbijaj {i:eggs|jajka} do miski po jednym, po każdym mieszając powoli na niskich obrotach tylko do wymieszania, żeby nie wbić powietrza do masy.",
+      "textUk": "Розбивайте {i:eggs|яйця} в миску по одному, після кожного повільно перемішуючи на найменших обертах лише поки воно не змішається з масою, щоб усередині не з'явилися бульбашки повітря."
+    },
+    {
+      "id": "s7",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "sour_cream"
         },
@@ -169,11 +216,24 @@
           "key": "lemon"
         }
       ],
-      "textPl": "Na wolnych obrotach wymieszaj {i:cream_cheese|serek}, {i:sugar|cukier}, {i:cornstarch|skrobię}, {i:vanilla_sugar|cukier wanilinowy} i {i:salt|sól}. Dodawaj po jednym {i:eggs|jajku}, potem {i:sour_cream|śmietanę} i sok z {i:lemon|cytryny}, bez napowietrzania.",
-      "textUk": "На малих обертах змішайте {i:cream_cheese|крем-сир}, {i:sugar|цукор}, {i:cornstarch|крохмаль}, {i:vanilla_sugar|ванільний цукор} та {i:salt|сіль}. Додавайте по одному {i:eggs|яйцю}, потім {i:sour_cream|сметану} й сік {i:lemon|лимона}, намагаючись не збити в масу повітря."
+      "textPl": "Dodaj {i:sour_cream|śmietanę} oraz wyciśnięty sok z {i:lemon|cytryny} i delikatnie wymieszaj łopatką na gładką, jednolitą masę serową.",
+      "textUk": "Додайте {i:sour_cream|сметану} та вичавлений сік {i:lemon|лимона} й обережно перемішайте лопаткою до гладкої сирної маси без грудочок.",
+      "cuePl": "masa serowa jest gładka i kremowa, bez pęcherzyków powietrza",
+      "cueUk": "сирна маса гладка й кремова, без бульбашок повітря"
     },
     {
-      "id": "s4",
+      "id": "s8",
+      "action": "pour",
+      "tools": [
+        "cake_tin",
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Przelej masę serową na podpieczony spód i wyrównaj wierzch. Wstaw owiniętą folią tortownicę do większej głębokiej blachy lub naczynia żaroodpornego, wsuń do piekarnika i ostrożnie nalej gorącej wody do większego naczynia mniej więcej do połowy wysokości tortownicy.",
+      "textUk": "Вилийте сирну масу на підпечений корж і розрівняйте поверхню. Поставте обгорнуту фольгою форму всередину більшого глибокого дека або форми для запікання, поставте конструкцію в духовку й обережно налийте гарячу воду в зовнішнє деко приблизно до половини висоти форми з чизкейком."
+    },
+    {
+      "id": "s9",
       "action": "bake",
       "oven": {
         "celsius": 150,
@@ -182,7 +242,8 @@
       },
       "tools": [
         "oven",
-        "cake_tin"
+        "cake_tin",
+        "baking_tray"
       ],
       "uses": [],
       "timer": {
@@ -191,13 +252,13 @@
         "labelPl": "Sernik",
         "labelUk": "Чизкейк"
       },
-      "textPl": "Wlej masę na spód i piecz w kąpieli wodnej (w większym naczyniu z gorącą wodą), aż brzegi się zetną, a środek będzie lekko drżał jak galaretka.",
-      "textUk": "Вилийте масу на корж і випікайте на водяній бані (у більшій формі з гарячою водою), доки краї не схопляться, а середина ще злегка тремтітиме, як желе.",
-      "cuePl": "brzegi są ścięte, środek nie jest płynny",
-      "cueUk": "краї схоплені, середина не рідка"
+      "textPl": "Piecz sernik w tej kąpieli wodnej w temperaturze 150 °C, aż brzegi będą ścięte i zwarte, a sam środek będzie lekko drżał jak galaretka przy delikatnym poruszeniu formą.",
+      "textUk": "Випікайте чизкейк на цій водяній бані при 150 °C, доки краї не стануть щільними, а сама середина ще злегка тремтітиме, як желе, якщо обережно хитнути форму.",
+      "cuePl": "brzegi są ścięte, a środek lekko drży jak galaretka i nie jest płynny",
+      "cueUk": "краї щільні, а середина злегка тремтить, як желе, і вже не рідка"
     },
     {
-      "id": "s5",
+      "id": "s10",
       "action": "cool",
       "background": true,
       "uses": [],
@@ -206,11 +267,11 @@
         "labelPl": "W piekarniku",
         "labelUk": "У духовці"
       },
-      "textPl": "Wyłącz piekarnik, uchyl drzwiczki i zostaw sernik do ostygnięcia.",
-      "textUk": "Вимкніть духовку, прочиніть дверцята й залиште чизкейк остигати."
+      "textPl": "Wyłącz piekarnik, lekko uchyl drzwiczki i zostaw sernik w środku, żeby ostygł powoli i nie popękał na wierzchu.",
+      "textUk": "Вимкніть духовку, злегка прочиніть дверцята й залиште чизкейк усередині, щоб він остигав повільно і верх не потріскався."
     },
     {
-      "id": "s6",
+      "id": "s11",
       "action": "cool",
       "background": true,
       "uses": [],
@@ -220,8 +281,8 @@
         "labelPl": "W lodówce",
         "labelUk": "У холодильнику"
       },
-      "textPl": "Schłodź w lodówce kilka godzin, najlepiej przez noc. Przechowuj tam do 3 dni.",
-      "textUk": "Охолодіть у холодильнику кілька годин, найкраще протягом ночі. Зберігайте там до 3 днів."
+      "textPl": "Wyjmij formę z wody, zdejmij folię i wstaw sernik do lodówki do pełnego schłodzenia, najlepiej na całą noc. Przechowuj w lodówce do 3 dni.",
+      "textUk": "Дістаньте форму з води, зніміть фольгу й поставте чизкейк у холодильник до повного застигання, найкраще на ніч. Зберігайте в холодильнику до 3 днів."
     }
   ]
 }

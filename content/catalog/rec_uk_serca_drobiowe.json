@@ -144,9 +144,9 @@
         "labelUk": "Сердечка"
       },
       "textPl": "Rozgrzej {i:oil|olej} w głębokiej patelni i smaż serca na dużym ogniu, aż odparuje sok.",
-      "textUk": "Розігрійте {i:oil|олію} в глибокій сковороді й смажте сердечка на сильному вогні, доки не випарується сік.",
+      "textUk": "Розігрійте {i:oil|олію} в глибокій пательні й смажте сердечка на сильному вогні, доки не випарується сік.",
       "cuePl": "serca są zrumienione, na patelni nie ma płynu",
-      "cueUk": "сердечка підрум'янені, рідини на сковороді немає"
+      "cueUk": "сердечка підрум'янені, рідини на пательні немає"
     },
     {
       "id": "s4",
@@ -215,7 +215,7 @@
         "labelUk": "Соус"
       },
       "textPl": "Wymieszaj {i:sour_cream|śmietanę} z kilkoma łyżkami gorącego sosu, wlej na patelnię i podgrzewaj, mieszając, aż sos zgęstnieje.",
-      "textUk": "Змішайте {i:sour_cream|сметану} з кількома ложками гарячого соусу, влийте на сковороду й прогрівайте, помішуючи, доки соус не загусне.",
+      "textUk": "Змішайте {i:sour_cream|сметану} з кількома ложками гарячого соусу, влийте на пательню й прогрівайте, помішуючи, доки соус не загусне.",
       "cuePl": "sos jest kremowy i lekko gęsty",
       "cueUk": "соус кремовий і трохи густий"
     },

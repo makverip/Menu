@@ -147,7 +147,7 @@
         "labelUk": "Ньокі"
       },
       "textPl": "W międzyczasie wrzuć {i:gnocchi|gnocchi} do wrzątku z {i:salt|solą} i wyjmij łyżką cedzakową od razu po wypłynięciu.",
-      "textUk": "Паралельно опустіть {i:gnocchi|ньокі} в окріп із {i:salt|сіллю} й дістаньте шумівкою одразу після спливання.",
+      "textUk": "Паралельно опустіть {i:gnocchi|ньокі} у киплячу воду із {i:salt|сіллю} й дістаньте шумівкою одразу після спливання.",
       "cuePl": "gnocchi wypłynęły na powierzchnię",
       "cueUk": "ньокі спливли на поверхню"
     },

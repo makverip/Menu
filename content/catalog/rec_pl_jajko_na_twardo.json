@@ -2,7 +2,7 @@
   "id": "rec_pl_jajko_na_twardo",
   "schema": 2,
   "titlePl": "Jajko na twardo",
-  "titleUk": "Яйце круто",
+  "titleUk": "Яйця вкруту",
   "categoryId": "breakfast",
   "courseId": "breakfast",
   "mealTimes": [
@@ -60,8 +60,8 @@
         "saucepan"
       ],
       "uses": [],
-      "textPl": "Zagotuj w rondelku wodę tak, żeby jajka były w niej całkowicie zanurzone.",
-      "textUk": "Доведіть до кипіння воду в малій каструлі так, щоб яйця були повністю занурені."
+      "textPl": "Wlej do rondelka tyle wody, żeby całkowicie przykryła jajka, i doprowadź do wrzenia.",
+      "textUk": "Налийте води в невелику каструлю так, щоб вона повністю покривала яйця, і доведіть до кипіння."
     },
     {
       "id": "s2",
@@ -85,9 +85,9 @@
         "labelUk": "Яйця"
       },
       "textPl": "Opuść {i:eggs|jajka} łyżką do wrzątku i gotuj na średnim ogniu.",
-      "textUk": "Опустіть {i:eggs|яйця} ложкою в окріп і варіть на середньому вогні.",
+      "textUk": "Опустіть {i:eggs|яйця} ложкою в киплячу воду і варіть на середньому вогні.",
       "cuePl": "żółtko jest całkowicie ścięte",
-      "cueUk": "жовток повністю зварився"
+      "cueUk": "жовток повністю зварився і став твердим"
     },
     {
       "id": "s3",
@@ -103,8 +103,8 @@
           "key": "herbs"
         }
       ],
-      "textPl": "Przelej jajka zimną wodą, obierz je, przekrój na połówki i posyp {i:salt|solą} oraz {i:herbs|szczypiorkiem}.",
-      "textUk": "Облийте яйця холодною водою, очистіть їх, розріжте навпіл і посипте {i:salt|сіллю} та {i:herbs|зеленою цибулею}."
+      "textPl": "Przelej jajka zimną wodą, obierz je, przekrój na połówki i posyp {i:salt|solą} oraz {i:herbs|szczypiorkiem} lub podawaj z ulubionym sosem.",
+      "textUk": "Облийте яйця холодною водою, очистіть, розріжте навпіл і посипте {i:salt|сіллю} та {i:herbs|зеленою цибулею} або подавайте з улюбленим соусом."
     }
   ]
 }

@@ -2,7 +2,7 @@
   "id": "rec_pl_jajko_na_miekko",
   "schema": 2,
   "titlePl": "Jajko na miękko",
-  "titleUk": "Яйце некруто",
+  "titleUk": "Яйця некруто",
   "categoryId": "breakfast",
   "courseId": "breakfast",
   "mealTimes": [
@@ -65,8 +65,8 @@
         "saucepan"
       ],
       "uses": [],
-      "textPl": "Zagotuj w rondelku wodę tak, żeby jajka były w niej całkowicie zanurzone.",
-      "textUk": "Доведіть до кипіння воду в малій каструлі так, щоб яйця були повністю занурені."
+      "textPl": "Wlej do rondelka tyle wody, żeby całkowicie przykryła jajka, i doprowadź do wrzenia.",
+      "textUk": "Налийте води в невелику каструлю так, щоб вона повністю покривала яйця, і доведіть до кипіння."
     },
     {
       "id": "s2",
@@ -85,14 +85,14 @@
         "labelUk": "Яйця"
       },
       "cuePl": "białko jest ścięte, a żółtko płynne",
-      "cueUk": "білок зсівся, а жовток рідкий",
+      "cueUk": "білок став білим і твердим, а жовток усередині ще рідкий",
       "uses": [
         {
           "key": "eggs"
         }
       ],
       "textPl": "Opuść {i:eggs|jajka} łyżką do wrzątku i gotuj na średnim ogniu.",
-      "textUk": "Опустіть {i:eggs|яйця} ложкою в окріп і варіть на середньому вогні."
+      "textUk": "Опустіть {i:eggs|яйця} ложкою в киплячу воду і варіть на середньому вогні."
     },
     {
       "id": "s3",

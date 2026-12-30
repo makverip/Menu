@@ -56,7 +56,7 @@
       "quantity": 2,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "salt",
@@ -104,7 +104,7 @@
       "quantity": 15,
       "unitCode": "g",
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка"
+      "noteUk": "1 столова ложка"
     },
     {
       "ingredientId": "lemon",
@@ -207,7 +207,7 @@
         "labelUk": "Курка"
       },
       "textPl": "Rozgrzej {i:oil_fry|olej} na patelni i smaż kurczaka, od czasu do czasu mieszając.",
-      "textUk": "Розігрійте {i:oil_fry|олію} на сковороді й смажте курку, час від часу помішуючи.",
+      "textUk": "Розігрійте {i:oil_fry|олію} на пательні й смажте курку, час від часу помішуючи.",
       "cuePl": "kawałki są złociste, a w środku białe",
       "cueUk": "шматочки золотисті, а всередині білі"
     },

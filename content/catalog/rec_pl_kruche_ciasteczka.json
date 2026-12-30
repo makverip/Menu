@@ -78,7 +78,7 @@
       "optional": true,
       "scaling": "fixed",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     }
   ],
   "steps": [
@@ -100,16 +100,28 @@
         },
         {
           "key": "salt"
-        },
+        }
+      ],
+      "textPl": "Wsyp do dużej miski {i:flour|mąkę}, {i:powdered_sugar|cukier puder}, {i:vanilla_sugar|cukier wanilinowy} (jeśli używasz) oraz {i:salt|sól} i dokładnie wymieszaj łyżką.",
+      "textUk": "Всипте у велику миску {i:flour|борошно}, {i:powdered_sugar|цукрову пудру}, {i:vanilla_sugar|ванільний цукор} (якщо додаєте) та {i:salt|сіль} і добре перемішайте ложкою."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "cutting_board"
+      ],
+      "uses": [
         {
           "key": "butter"
         }
       ],
-      "textPl": "Wymieszaj w misce {i:flour|mąkę}, {i:powdered_sugar|cukier puder}, {i:vanilla_sugar|cukier wanilinowy} i {i:salt|sól}. Dodaj zimne {i:butter|masło} pokrojone w kostkę i rozcieraj palcami, aż powstaną drobne okruchy.",
-      "textUk": "Змішайте в мисці {i:flour|борошно}, {i:powdered_sugar|цукрову пудру}, {i:vanilla_sugar|ванільний цукор} і {i:salt|сіль}. Додайте холодне {i:butter|масло}, нарізане кубиками, і розітріть пальцями до дрібної крихти."
+      "textPl": "Pokrój zimne {i:butter|masło} w drobną kostkę, wrzuć do miski z mąką i rozcieraj palcami, aż powstanie drobna, sypka kruszonka przypominająca mokry piasek.",
+      "textUk": "Наріжте холодне {i:butter|масло} дрібними кубиками, додайте до борошна й розітріть пальцями до дрібної крихти."
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "knead",
       "tools": [
         "bowl"
@@ -119,11 +131,11 @@
           "key": "eggs"
         }
       ],
-      "textPl": "Dodaj {i:eggs|jajko} i szybko zagnieć gładkie ciasto, nie wyrabiaj go zbyt długo. Uformuj płaski krążek i zawiń w folię.",
-      "textUk": "Додайте {i:eggs|яйце} та швидко замісіть гладке тісто, не місіть його надто довго. Сформуйте плаский диск і загорніть у плівку."
+      "textPl": "Rozbij do miski {i:eggs|jajko} i szybko zbierz ciasto rękami w gładką kulę. Nie wyrabiaj go zbyt długo, żeby ciasteczka pozostały kruche. Spłaszcz kulę w dysk i owiń folią spożywczą.",
+      "textUk": "Розбийте в миску {i:eggs|яйце} і швидко зберіть тісто руками в гладку кулю. Не вимішуйте його надто довго, щоб печиво вийшло розсипчастим. Сплющіть кулю в плаский диск і загорніть у харчову плівку."
     },
     {
-      "id": "s3",
+      "id": "s4",
       "action": "rest",
       "background": true,
       "uses": [],
@@ -133,35 +145,56 @@
         "labelPl": "Chłodzenie ciasta",
         "labelUk": "Охолодження тіста"
       },
-      "textPl": "Wstaw ciasto w folii do lodówki.",
-      "textUk": "Покладіть тісто в плівці в холодильник."
+      "textPl": "Włóż owinięte ciasto do lodówki, aby dobrze się schłodziło i łatwiej wałkowało.",
+      "textUk": "Покладіть загорнуте тісто в холодильник, щоб воно стало щільним і легко розкачувалося."
     },
     {
-      "id": "s4",
-      "action": "roll",
+      "id": "s5",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
       "after": [
-        "s3"
+        "s4"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C i wyłóż blachę papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 180 °C і застеліть деко папером для випікання."
+    },
+    {
+      "id": "s6",
+      "action": "roll",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s4"
       ],
       "uses": [
         {
           "key": "flour_dust"
         }
       ],
-      "textPl": "Rozwałkuj ciasto na blacie lekko oprószonym {i:flour_dust|mąką}, do grubości około 4 mm.",
-      "textUk": "Розкачайте тісто на стільниці, злегка присипаній {i:flour_dust|борошном}, до товщини близько 4 мм."
+      "textPl": "Lekko oprósz blat {i:flour_dust|mąką} i rozwałkuj schłodzone ciasto równo na grubość około 4 mm.",
+      "textUk": "Злегка присипте стільницю {i:flour_dust|борошном} і рівномірно розкачайте охолоджене тісто завтовшки приблизно 4 мм."
     },
     {
-      "id": "s5",
+      "id": "s7",
       "action": "shape",
       "tools": [
         "baking_tray"
       ],
+      "after": [
+        "s5",
+        "s6"
+      ],
       "uses": [],
-      "textPl": "Wykrawaj foremkami ciasteczka i układaj je na blasze wyłożonej papierem do pieczenia w niewielkich odstępach. Resztki ciasta szybko zagnieć i rozwałkuj ponownie.",
-      "textUk": "Вирізайте формочками печиво та викладайте на деко, вистелене папером для випікання, з невеликими проміжками. Залишки тіста швидко зберіть і розкачайте знову."
+      "textPl": "Wykrawaj foremkami lub szklanką ciasteczka i układaj je na blasze w niewielkich odstępach. Skrawki ciasta szybko zbierz, rozwałkuj jeszcze raz i wytnij resztę ciasteczek.",
+      "textUk": "Вирізайте формочками або склянкою печиво й викладайте на деко з невеликими проміжками. Обрізки тіста швидко зберіть докупи, розкачайте ще раз і виріжте решту печива."
     },
     {
-      "id": "s6",
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -179,13 +212,13 @@
         "labelPl": "Ciasteczka",
         "labelUk": "Печиво"
       },
-      "textPl": "Piecz ciasteczka partiami w nagrzanym piekarniku.",
-      "textUk": "Випікайте печиво партіями в розігрітій духовці.",
-      "cuePl": "brzegi są lekko złote",
-      "cueUk": "краї злегка золотисті"
+      "textPl": "Piecz ciasteczka partiami w nagrzanym piekarniku, aż brzegi lekko się zarumienią.",
+      "textUk": "Випікайте печиво партіями в розігрітій духовці, поки краї не стануть злегка золотистими.",
+      "cuePl": "brzegi ciasteczek są jasnozłote",
+      "cueUk": "краї печива світло-золотисті"
     },
     {
-      "id": "s7",
+      "id": "s9",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -194,8 +227,8 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Zostaw ciasteczka na blasze na chwilę, potem przełóż na kratkę do całkowitego wystudzenia.",
-      "textUk": "Залиште печиво на деку ненадовго, потім перекладіть на решітку до повного охолодження."
+      "textPl": "Zostaw upieczone ciasteczka na chwilę na blasze, żeby stwardniały, a potem przełóż je na kratkę do całkowitego ostygnięcia.",
+      "textUk": "Залиште спечене печиво ненадовго на деку, щоб воно зміцніло, а потім перекладіть на решітку до повного охолодження."
     }
   ]
 }

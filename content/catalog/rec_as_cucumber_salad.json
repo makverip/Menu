@@ -75,8 +75,8 @@
           "key": "cucumber"
         }
       ],
-      "textPl": "Ułóż {i:cucumber|ogórki} na desce, przyciśnij płaską stroną szerokiego noża, aż lekko pękną, i pokrój ukośnie na kawałki — chropowate brzegi dobrze chłoną sos.",
-      "textUk": "Покладіть {i:cucumber|огірки} на дошку, злегка притисніть пласким боком широкого ножа до тріщинок і наріжте навскоси — нерівні краї добре вбирають соус."
+      "textPl": "Ułóż {i:cucumber|ogórki} na desce, przyciśnij płaską stroną szerokiego noża, aż lekko pękną, i pokrój ukośnie na kawałki, bo chropowate brzegi dobrze chłoną sos.",
+      "textUk": "Покладіть {i:cucumber|огірки} на дошку, злегка притисніть пласким боком широкого ножа до тріщинок і наріжте навскоси, тому що нерівні краї добре вбирають соус."
     },
     {
       "id": "s2",
@@ -91,7 +91,7 @@
         }
       ],
       "textPl": "Podpraż {i:sesame|sezam} na suchej patelni.",
-      "textUk": "Підсушіть {i:sesame|кунжут} на сухій сковороді.",
+      "textUk": "Підсушіть {i:sesame|кунжут} на сухій пательні.",
       "cuePl": "sezam jest lekko złocisty",
       "cueUk": "кунжут злегка золотистий"
     },

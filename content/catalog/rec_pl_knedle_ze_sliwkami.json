@@ -208,7 +208,7 @@
       "cuePl": "knedle wypłynęły na powierzchnię",
       "cueUk": "кнедлі спливли на поверхню",
       "textPl": "Wkładaj knedle partiami do osolonego wrzątku ({q:2000 ml}). Gdy wypłyną na powierzchnię, gotuj na małym ogniu jeszcze chwilę i wyjmij łyżką cedzakową.",
-      "textUk": "Опускайте кнедлі порціями в підсолений окріп ({q:2000 ml}). Коли вони спливуть на поверхню, варіть на малому вогні ще кілька хвилин і вийміть шумівкою."
+      "textUk": "Опускайте кнедлі порціями в підсолений киплячу воду ({q:2000 ml}). Коли вони спливуть на поверхню, варіть на малому вогні ще кілька хвилин і вийміть шумівкою."
     },
     {
       "id": "s6",
@@ -234,7 +234,7 @@
       "cuePl": "bułka jest złocista",
       "cueUk": "сухарі золотисті",
       "textPl": "Na patelni roztop {i:butter|masło}, wsyp {i:breadcrumbs|bułkę tartą} i mieszając, podsmaż na złoty kolor.",
-      "textUk": "На сковороді розтопіть {i:butter|масло}, всипте {i:breadcrumbs|панірувальні сухарі} та, помішуючи, підсмажте до золотистого кольору."
+      "textUk": "На пательні розтопіть {i:butter|масло}, всипте {i:breadcrumbs|панірувальні сухарі} та, помішуючи, підсмажте до золотистого кольору."
     },
     {
       "id": "s7",

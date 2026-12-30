@@ -104,6 +104,17 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C i wyłóż prostokątną formę (około 25 × 35 cm) papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 180 °C і застеліть прямокутну форму (приблизно 25 × 35 см) папером для випікання."
+    },
+    {
+      "id": "s2",
       "action": "whisk",
       "tools": [
         "mixer",
@@ -120,7 +131,18 @@
         },
         {
           "key": "eggs"
-        },
+        }
+      ],
+      "textPl": "Utrzyj mikserem miękką część {i:butter|masła} z większością {i:sugar|cukru}, aż masa będzie jasna i puszysta. Następnie rozbijaj po jednym {i:eggs|jajka}, dobrze miksując po każdym dodaniu.",
+      "textUk": "Збийте міксером м'яку частину {i:butter|масла} з більшою частиною {i:sugar|цукру}, поки маса не стане світлою та пишною. Потім розбивайте по одному {i:eggs|яйця}, добре збиваючи міксером після кожного."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "flour",
           "part": 0.9375
@@ -129,15 +151,15 @@
           "key": "baking_powder"
         }
       ],
-      "textPl": "Utrzyj część {i:butter|masła} z większością {i:sugar|cukru}, dodawaj po jednym {i:eggs|jajku}, a potem {i:flour|mąkę} z {i:baking_powder|proszkiem}.",
-      "textUk": "Збийте частину {i:butter|масла} з більшою частиною {i:sugar|цукру}, додавайте по одному {i:eggs|яйцю}, а потім {i:flour|борошно} з {i:baking_powder|розпушувачем}."
+      "textPl": "W osobnej misce wymieszaj większość {i:flour|mąki} z {i:baking_powder|proszkiem do pieczenia}. Dosypuj suche składniki partiami do masy maślanej i delikatnie mieszaj łyżką lub łopatką, aż nie będzie grudek.",
+      "textUk": "В окремій мисці змішайте більшу частину {i:flour|борошна} з {i:baking_powder|розпушувачем}. Додавайте суху суміш частинами до масляної маси й обережно перемішуйте ложкою або лопаткою, щоб не залишилося грудочок."
     },
     {
-      "id": "s2",
+      "id": "s4",
       "action": "spread",
       "tools": [
         "cake_tin",
-        "oven"
+        "bowl"
       ],
       "uses": [
         {
@@ -147,11 +169,11 @@
           "key": "sour_cherries"
         }
       ],
-      "textPl": "Włącz piekarnik. Połowę ciasta wyłóż do formy (blacha około 25 × 35 cm, wyłożona papierem), do reszty dodaj {i:cocoa|kakao} i rozsmaruj na jasnym. Ułóż {i:sour_cherries|wiśnie}, lekko je wciskając.",
-      "textUk": "Увімкніть духовку. Половину тіста викладіть у форму (деко близько 25 × 35 см, застелене пергаментом), у решту додайте {i:cocoa|какао} та розмажте поверх світлого. Викладіть {i:sour_cherries|вишні}, трохи втискаючи їх."
+      "textPl": "Wyłóż połowę jasnego ciasta do formy i wyrównaj łyżką. Do drugiej połowy dodaj {i:cocoa|kakao}, dokładnie wymieszaj i rozsmaruj na jasnej warstwie. Na wierzchu równomiernie ułóż odsączone {i:sour_cherries|wiśnie}, lekko je wciskając.",
+      "textUk": "Викладіть половину світлого тіста у форму й розрівняйте ложкою. До решти тіста додайте {i:cocoa|какао}, добре перемішайте й обережно розподіліть поверх світлого шару. Зверху рівномірно викладіть відціджені {i:sour_cherries|вишні}, злегка втискаючи їх у тісто."
     },
     {
-      "id": "s3",
+      "id": "s5",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -166,32 +188,25 @@
       "timer": {
         "minSec": 2100,
         "maxSec": 2400,
-        "labelPl": "Biszkopt",
+        "labelPl": "Ciasto",
         "labelUk": "Корж"
       },
-      "textPl": "Piecz, aż patyczek wyjdzie suchy, i ostudź w formie.",
-      "textUk": "Випікайте, доки паличка не виходитиме сухою, й остудіть у формі.",
-      "cuePl": "patyczek jest suchy",
-      "cueUk": "паличка суха"
+      "textPl": "Piecz w nagrzanym piekarniku. Pod koniec wbij w środek wykałaczkę: jeśli wychodzi sucha bez surowego ciasta, wyjmij formę i całkowicie ostudź ciasto.",
+      "textUk": "Випікайте в розігрітій духовці. Наприкінці проткніть середину зубочисткою: якщо вона виходить сухою без сирого тіста, дістаньте форму й дайте коржу повністю охолонути.",
+      "cuePl": "wykałaczka ze środka ciasta jest sucha",
+      "cueUk": "зубочистка із середини коржа виходить сухою"
     },
     {
-      "id": "s4",
-      "action": "simmer",
-      "heat": "low",
+      "id": "s6",
+      "action": "mix",
       "tools": [
-        "saucepan",
+        "bowl",
         "whisk"
       ],
       "uses": [
         {
-          "key": "milk"
-        },
-        {
-          "key": "sugar",
-          "part": 0.3
-        },
-        {
-          "key": "vanilla_sugar"
+          "key": "milk",
+          "part": 0.2
         },
         {
           "key": "cornstarch"
@@ -201,34 +216,63 @@
           "part": 0.0625
         }
       ],
+      "textPl": "Przygotuj bazę do kremu: w małej misce wymieszaj trzepaczką część zimnego {i:milk|mleka} ze {i:cornstarch|skrobią kukurydzianą} oraz resztą {i:flour|mąki}, aż nie będzie grudek.",
+      "textUk": "Підготуйте основу для крему: у невеликій мисці розмішайте вінчиком частину холодного {i:milk|молока} з {i:cornstarch|кукурудзяним крохмалем} і рештою {i:flour|борошна}, щоб не залишилося грудочок."
+    },
+    {
+      "id": "s7",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "milk",
+          "part": 0.8
+        },
+        {
+          "key": "sugar",
+          "part": 0.3
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
       "timer": {
         "minSec": 300,
         "maxSec": 480,
         "labelPl": "Budyń",
         "labelUk": "Пудинг"
       },
-      "textPl": "Z {i:milk|mleka} odlej {q:100 ml}, a resztę zagotuj z resztą {i:sugar|cukru} i {i:vanilla_sugar|cukrem wanilinowym}. W odlanej części mleka rozmieszaj {i:cornstarch|skrobię} i resztę {i:flour|mąki}, wlej i gotuj, mieszając, aż zgęstnieje.",
-      "textUk": "Із {i:milk|молока} відлийте {q:100 ml}, а решту закип'ятіть із рештою {i:sugar|цукру} та {i:vanilla_sugar|ванільним цукром}. У відлитій частині молока розмішайте {i:cornstarch|крохмаль} і решту {i:flour|борошна}, влийте й варіть, помішуючи, до загустіння."
+      "textPl": "Resztę {i:milk|mleka} wlej do rondelka, dodaj resztę {i:sugar|cukru} oraz {i:vanilla_sugar|cukier wanilinowy} i zagotuj. Cienkim strumieniem wlej mieszankę ze skrobią, cały czas mieszając trzepaczką, i gotuj na małym ogniu, aż masa zgęstnieje jak budyń.",
+      "textUk": "Решту {i:milk|молока} налийте в каструлю, додайте решту {i:sugar|цукру} та {i:vanilla_sugar|ванільний цукор} і доведіть до кипіння. Тонкою цівкою влийте суміш із крохмалем, постійно помішуючи вінчиком, і варіть на малому вогні, доки маса не стане густою, як пудинг.",
+      "cuePl": "masa jest gęsta, gładka i zaczyna powoli bulgotać",
+      "cueUk": "маса густа, гладка й починає повільно булькати"
     },
     {
-      "id": "s5",
+      "id": "s8",
       "action": "cool",
       "background": true,
       "uses": [],
       "timer": {
         "minSec": 3600,
-        "labelPl": "Studzenie",
-        "labelUk": "Охолодження"
+        "labelPl": "Studzenie budyniu",
+        "labelUk": "Охолодження пудингу"
       },
-      "textPl": "Przykryj budyń folią przy powierzchni i ostudź.",
-      "textUk": "Накрийте пудинг плівкою впритул і остудіть."
+      "textPl": "Przykryj gorący budyń folią spożywczą bezpośrednio przy jego powierzchni, aby nie zrobił się kożuch, i ostudź go całkowicie do temperatury pokojowej.",
+      "textUk": "Накрийте гарячий пудинг харчовою плівкою впритул до поверхні, щоб не утворилася плівочка, і повністю остудіть до кімнатної температури."
     },
     {
-      "id": "s6",
-      "action": "spread",
+      "id": "s9",
+      "action": "whisk",
       "tools": [
         "mixer",
         "bowl"
+      ],
+      "after": [
+        "s8"
       ],
       "uses": [
         {
@@ -236,14 +280,31 @@
           "part": 0.394737
         }
       ],
-      "textPl": "Utrzyj miękkie {i:butter|masło}, dodawaj po łyżce budyń i rozsmaruj krem na cieście.",
-      "textUk": "Збийте м'яке {i:butter|масло}, додавайте по ложці пудинг і розмажте крем по коржу."
+      "textPl": "Utrzyj mikserem miękką drugą część {i:butter|masła}, aż będzie jasna i puszysta. Dodawaj po jednej łyżce ostudzony budyń, miksując po każdej porcji, aż powstanie gładki krem.",
+      "textUk": "Збийте міксером м'яку другу частину {i:butter|масла} до світлої пишної маси. Додавайте по одній ложці охолоджений пудинг і щоразу збивайте міксером, поки не вийде гладкий ніжний крем."
     },
     {
-      "id": "s7",
+      "id": "s10",
+      "action": "spread",
+      "tools": [
+        "cake_tin"
+      ],
+      "after": [
+        "s5",
+        "s9"
+      ],
+      "uses": [],
+      "textPl": "Wyłóż krem waniliowy na całkowicie ostudzone ciasto i wyrównaj powierzchnię łopatką lub łyżką.",
+      "textUk": "Викладіть ванільний крем на повністю остиглий корж і рівномірно розрівняйте лопаткою або ложкою."
+    },
+    {
+      "id": "s11",
       "action": "pour",
       "tools": [
         "saucepan"
+      ],
+      "after": [
+        "s10"
       ],
       "uses": [
         {
@@ -254,11 +315,11 @@
           "part": 0.078947
         }
       ],
-      "textPl": "Rozpuść {i:dark_chocolate|czekoladę} z resztą {i:butter|masła}, przestudź i polej krem.",
-      "textUk": "Розтопіть {i:dark_chocolate|шоколад} з рештою {i:butter|масла}, трохи остудіть і полийте крем."
+      "textPl": "Połam {i:dark_chocolate|czekoladę} na kawałki i rozpuść ją na bardzo małym ogniu razem z resztą {i:butter|masła}, ciągle mieszając. Lekko przestudź polewę i równomiernie rozprowadź ją na wierzchu kremu.",
+      "textUk": "Наламайте {i:dark_chocolate|шоколад} шматочками й розтопіть його на дуже малому вогні разом із рештою {i:butter|масла}, постійно помішуючи. Дайте глазурі трохи охолонути до теплого стану й рівномірно полийте крем зверху."
     },
     {
-      "id": "s8",
+      "id": "s12",
       "action": "cool",
       "background": true,
       "uses": [],
@@ -267,8 +328,8 @@
         "labelPl": "W lodówce",
         "labelUk": "У холодильнику"
       },
-      "textPl": "Wstaw do lodówki przed krojeniem i tam przechowuj do 3 dni.",
-      "textUk": "Поставте в холодильник перед нарізанням і зберігайте там до 3 днів."
+      "textPl": "Wstaw ciasto do lodówki, aby krem i polewa dobrze stężały przed krojeniem. Przechowuj w lodówce do 3 dni.",
+      "textUk": "Поставте пиріг у холодильник, щоб крем і шоколадна глазур добре застигли перед нарізанням. Зберігайте в холодильнику до 3 днів."
     }
   ]
 }

@@ -110,7 +110,7 @@
       "cuePl": "kluseczki wypłyną na powierzchnię",
       "cueUk": "ньокі спливуть на поверхню",
       "textPl": "We wrzącej wodzie ({q:1500 ml}) z {i:salt|solą} ugotuj {i:gnocchi|gnocchi} i wyjmij łyżką cedzakową, gdy wypłyną.",
-      "textUk": "В окропі ({q:1500 ml}) з {i:salt|сіллю} зваріть {i:gnocchi|ньокі} і вийміть шумівкою, щойно спливуть."
+      "textUk": "У киплячій воді ({q:1500 ml}) з {i:salt|сіллю} зваріть {i:gnocchi|ньокі} і вийміть шумівкою, щойно спливуть."
     },
     {
       "id": "s2",
@@ -139,7 +139,7 @@
       "cuePl": "szpinak zwiędnie",
       "cueUk": "шпинат зів'яне",
       "textPl": "Roztop {i:butter|masło} na patelni, krótko podsmaż posiekany {i:garlic|czosnek}, a następnie wrzuć {i:spinach|szpinak} i mieszaj, aż zwiędnie.",
-      "textUk": "Розтопіть {i:butter|масло} на сковороді, коротко підсмажте посічений {i:garlic|часник}, а потім додайте {i:spinach|шпинат} і помішуйте, доки не зів'яне."
+      "textUk": "Розтопіть {i:butter|масло} на пательні, коротко підсмажте посічений {i:garlic|часник}, а потім додайте {i:spinach|шпинат} і помішуйте, доки не зів'яне."
     },
     {
       "id": "s3",

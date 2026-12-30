@@ -64,7 +64,7 @@
       "quantity": 6,
       "unitCode": "g",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "oil",
@@ -152,7 +152,7 @@
         }
       ],
       "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój je w ósemki, a {i:onion|cebulę} w grube półplasterki.",
-      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте часточками, а {i:onion|цибулю} — товстими півкільцями."
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте її часточками, а {i:onion|цибулю} наріжте товстими півкільцями."
     },
     {
       "id": "s3",

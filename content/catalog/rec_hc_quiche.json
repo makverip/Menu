@@ -201,7 +201,7 @@
         }
       ],
       "textPl": "Pokrój {i:smoked_bacon_slices|boczek} w paski, a {i:onion|cebulę} w drobną kostkę.",
-      "textUk": "Наріжте {i:smoked_bacon_slices|бекон} смужками, а {i:onion|цибулю} — дрібними кубиками."
+      "textUk": "Наріжте {i:smoked_bacon_slices|бекон} смужками, а {i:onion|цибулю} подрібніть дрібними кубиками."
     },
     {
       "id": "s5",
@@ -218,7 +218,7 @@
         "labelUk": "Бекон із цибулею"
       },
       "textPl": "Podsmaż boczek na suchej patelni, a gdy wytopi się tłuszcz, dodaj cebulę i smaż, aż się zeszkli. Odstaw do przestudzenia.",
-      "textUk": "Підсмажте бекон на сухій сковороді, а коли витопиться жир, додайте цибулю й смажте до прозорості. Залиште охолонути.",
+      "textUk": "Підсмажте бекон на сухій пательні, а коли витопиться жир, додайте цибулю й смажте до прозорості. Залиште охолонути.",
       "cuePl": "boczek jest rumiany, a cebula szklista",
       "cueUk": "бекон рум'яний, а цибуля прозора"
     },

@@ -1,8 +1,8 @@
 {
   "id": "rec_it_pappa_pomodoro",
   "schema": 2,
-  "titlePl": "Pappa al pomodoro — toskańska zupa pomidorowa z chlebem",
-  "titleUk": "Паппа аль помодоро — тосканський томатний суп із хлібом",
+  "titlePl": "Pappa al pomodoro: toskańska zupa pomidorowa z chlebem",
+  "titleUk": "Паппа аль помодоро: тосканський томатний суп із хлібом",
   "categoryId": "soup",
   "courseId": "soup",
   "mealTimes": [

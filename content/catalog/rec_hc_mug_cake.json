@@ -31,7 +31,7 @@
       "quantity": 30,
       "unitCode": "g",
       "notePl": "3 łyżki",
-      "noteUk": "3 ст. ложки"
+      "noteUk": "3 столові ложки"
     },
     {
       "ingredientId": "sugar",
@@ -40,7 +40,7 @@
       "quantity": 25,
       "unitCode": "g",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     },
     {
       "ingredientId": "cocoa",
@@ -49,7 +49,7 @@
       "quantity": 10,
       "unitCode": "g",
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка"
+      "noteUk": "1 столова ложка"
     },
     {
       "ingredientId": "baking_powder",
@@ -59,7 +59,7 @@
       "unitCode": "g",
       "scaling": "fixed",
       "notePl": "0,5 łyżeczki",
-      "noteUk": "0,5 ч. ложки"
+      "noteUk": "половина чайної ложки"
     },
     {
       "ingredientId": "milk",
@@ -68,7 +68,7 @@
       "quantity": 45,
       "unitCode": "ml",
       "notePl": "3 łyżki",
-      "noteUk": "3 ст. ложки"
+      "noteUk": "3 столові ложки"
     },
     {
       "ingredientId": "oil",
@@ -77,7 +77,7 @@
       "quantity": 15,
       "unitCode": "ml",
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка"
+      "noteUk": "1 столова ложка"
     }
   ],
   "steps": [
@@ -99,7 +99,18 @@
         },
         {
           "key": "baking_powder"
-        },
+        }
+      ],
+      "textPl": "Weź duży kubek do mikrofali (około 300 ml), żeby ciasto miało miejsce wyrosnąć. Wsyp {i:flour|mąkę}, {i:sugar|cukier}, {i:cocoa|kakao} i {i:baking_powder|proszek do pieczenia}, a potem dobrze wymieszaj widelcem, rozbijając grudki kakao.",
+      "textUk": "Візьміть велику чашку для мікрохвильовки (близько 300 мл), щоб кексу було куди підніматися. Всипте {i:flour|борошно}, {i:sugar|цукор}, {i:cocoa|какао} і {i:baking_powder|розпушувач} та добре перемішайте виделкою, розбиваючи грудочки какао."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "microwave"
+      ],
+      "uses": [
         {
           "key": "milk"
         },
@@ -107,11 +118,13 @@
           "key": "oil"
         }
       ],
-      "textPl": "Wsyp do dużego kubka {i:flour|mąkę}, {i:sugar|cukier}, {i:cocoa|kakao} i {i:baking_powder|proszek do pieczenia}, wymieszaj. Wlej {i:milk|mleko} oraz {i:oil|olej} i dokładnie wymieszaj widelcem na gładkie ciasto.",
-      "textUk": "Всипте у велику чашку {i:flour|борошно}, {i:sugar|цукор}, {i:cocoa|какао} і {i:baking_powder|розпушувач}, перемішайте. Влийте {i:milk|молоко} та {i:oil|олію} і ретельно розмішайте виделкою до гладкого тіста."
+      "textPl": "Wlej do kubka {i:milk|mleko} oraz {i:oil|olej} i dokładnie wymieszaj widelcem, zgarniając mąkę z dna i brzegów, aż powstanie gładkie ciasto bez grudek.",
+      "textUk": "Влийте в чашку {i:milk|молоко} та {i:oil|олію} й ретельно розмішайте виделкою, добре підбираючи борошно з дна й стінок, щоб вийшло гладке тісто без грудочок.",
+      "cuePl": "ciasto jest gładkie, bez suchej mąki na dnie kubka",
+      "cueUk": "тісто гладке, без сухого борошна на дні чашки"
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "bake",
       "tools": [
         "microwave"
@@ -123,17 +136,30 @@
         "labelPl": "Pieczenie w mikrofali",
         "labelUk": "Випікання в мікрохвильовці"
       },
-      "textPl": "Wstaw kubek do mikrofali i piecz na wysokiej mocy, aż ciasto wyrośnie i przestanie być mokre na wierzchu.",
+      "textPl": "Wstaw kubek do mikrofali i piecz na wysokiej mocy, aż ciasto wyrośnie, a wierzch przestanie być mokry.",
       "textUk": "Поставте чашку в мікрохвильовку й випікайте на високій потужності, доки кекс не підніметься і верх не перестане бути вологим.",
-      "cuePl": "ciasto wyrosło i jest sprężyste",
-      "cueUk": "кекс піднявся й став пружним"
+      "cuePl": "ciasto wyrosło i jest sprężyste na wierzchu",
+      "cueUk": "кекс піднявся, а верх став пружним і сухим"
     },
     {
-      "id": "s3",
+      "id": "s4",
+      "action": "cool",
+      "uses": [],
+      "timer": {
+        "minSec": 60,
+        "maxSec": 120,
+        "labelPl": "Przestudzenie",
+        "labelUk": "Охолодження"
+      },
+      "textPl": "Ostrożnie wyjmij gorący kubek przez ściereczkę i pozwól ciastu lekko przestygnąć, żeby środek dobrze doszedł i nie parzył.",
+      "textUk": "Обережно дістаньте гарячу чашку через рушник і дайте кексу трохи охолонути, щоб він не обпікав."
+    },
+    {
+      "id": "s5",
       "action": "serve",
       "uses": [],
-      "textPl": "Odczekaj chwilę, aż ciasto lekko przestygnie, i podawaj od razu prosto z kubka.",
-      "textUk": "Зачекайте хвилину, щоб кекс злегка охолов, і подавайте одразу просто в чашці."
+      "textPl": "Podawaj ciepłe ciasto od razu prosto z kubka.",
+      "textUk": "Подавайте теплий кекс одразу просто в чашці."
     }
   ]
 }

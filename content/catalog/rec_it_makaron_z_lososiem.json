@@ -113,9 +113,9 @@
         "labelUk": "Тальятелле"
       },
       "cuePl": "makaron jest al dente",
-      "cueUk": "тальятелле зварені al dente",
+      "cueUk": "тальятелле зварені до легкої пружності всередині",
       "textPl": "We wrzącej wodzie ({q:1500 ml}) z {i:salt|solą} ugotuj {i:tagliatelle|makaron} al dente i odcedź.",
-      "textUk": "В окропі ({q:1500 ml}) з {i:salt|сіллю} зваріть {i:tagliatelle|тальятелле} до стану al dente і злийте воду."
+      "textUk": "У киплячій воді ({q:1500 ml}) з {i:salt|сіллю} зваріть {i:tagliatelle|тальятелле} до легкої пружності всередині і злийте воду."
     },
     {
       "id": "s2",
@@ -167,7 +167,7 @@
       "cuePl": "sos lekko zgęstniał",
       "cueUk": "соус злегка загус",
       "textPl": "Roztop {i:butter|masło} na patelni, krótko podsmaż czosnek, wlej {i:cream_30|śmietankę} i duś chwilę; na koniec dodaj sok z {i:lemon|cytryny} oraz {i:black_pepper|pieprz}.",
-      "textUk": "Розтопіть {i:butter|масло} на сковороді, коротко підсмажте часник, влийте {i:cream_30|вершки} й прогрійте; наприкінці додайте сік {i:lemon|лимона} та {i:black_pepper|перець}."
+      "textUk": "Розтопіть {i:butter|масло} на пательні, коротко підсмажте часник, влийте {i:cream_30|вершки} й прогрійте; наприкінці додайте сік {i:lemon|лимона} та {i:black_pepper|перець}."
     },
     {
       "id": "s4",

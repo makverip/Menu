@@ -54,7 +54,7 @@
       "quantity": 10,
       "unitCode": "ml",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "mayo",
@@ -63,7 +63,7 @@
       "quantity": 45,
       "unitCode": "g",
       "notePl": "3 łyżki",
-      "noteUk": "3 ст. ложки"
+      "noteUk": "3 столові ложки"
     },
     {
       "ingredientId": "hard_cheese",
@@ -163,7 +163,7 @@
         "labelUk": "Бекон"
       },
       "textPl": "Wyjmij kurczaka, a na tej samej patelni wytop {i:smoked_bacon_slices|plastry boczku} na chrupko. W tym samym czasie opiecz kromki {i:bread|chleba tostowego} w tosterze lub na suchej patelni.",
-      "textUk": "Вийміть курку, а на тій самій сковороді підсмажте {i:smoked_bacon_slices|скибки бекону} до хрусткості. Водночас підсмажте скибки {i:bread|тостового хліба} в тостері або на сухій сковороді.",
+      "textUk": "Вийміть курку, а на тій самій пательні підсмажте {i:smoked_bacon_slices|скибки бекону} до хрусткості. Водночас підсмажте скибки {i:bread|тостового хліба} в тостері або на сухій пательні.",
       "cuePl": "boczek jest chrupiący, a tosty rumiane",
       "cueUk": "бекон хрусткий, а тости рум'яні"
     },

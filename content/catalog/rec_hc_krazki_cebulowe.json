@@ -68,7 +68,7 @@
       "quantity": 4,
       "unitCode": "g",
       "notePl": "1 płaska łyżeczka",
-      "noteUk": "1 ч. ложка без гірки"
+      "noteUk": "1 чайна ложка без гірки"
     },
     {
       "ingredientId": "paprika_sweet",
@@ -77,7 +77,7 @@
       "quantity": 3,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "salt",
@@ -86,7 +86,7 @@
       "quantity": 4,
       "unitCode": "g",
       "notePl": "około 0,5 łyżeczki",
-      "noteUk": "близько 0,5 ч. ложки"
+      "noteUk": "близько половина чайної ложки"
     },
     {
       "ingredientId": "black_pepper",
@@ -187,7 +187,7 @@
         "labelUk": "Одна партія"
       },
       "textPl": "Rozgrzej {i:oil|olej} na głębokiej patelni. Zanurzaj krążki partiami w cieście i smaż na średnim ogniu z obu stron na złoty kolor.",
-      "textUk": "Розігрійте {i:oil|олію} на глибокій сковороді. Занурюйте кільця партіями в кляр і смажте на середньому вогні з обох боків до золотистого кольору.",
+      "textUk": "Розігрійте {i:oil|олію} на глибокій пательні. Занурюйте кільця партіями в кляр і смажте на середньому вогні з обох боків до золотистого кольору.",
       "cuePl": "krążki są złociste i chrupiące z obu stron",
       "cueUk": "кільця золотисті й хрусткі з обох боків"
     },
@@ -196,7 +196,7 @@
       "action": "serve",
       "uses": [],
       "textPl": "Wyjmuj usmażone krążki na ręcznik papierowy, aby odsączyć nadmiar tłuszczu, i podawaj od razu na ciepło.",
-      "textUk": "Викладайте посмажені кільця на паперовий рушник, щоб увібрався зайвий жир, і подавайте одразу гарячими."
+      "textUk": "Викладайте посмажені кільця на паперовий рушник, щоб він забрав зайвий жир, і подавайте одразу гарячими."
     }
   ]
 }

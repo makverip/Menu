@@ -110,8 +110,7 @@
       "id": "s1",
       "action": "soak",
       "tools": [
-        "bowl",
-        "oven"
+        "bowl"
       ],
       "background": true,
       "uses": [
@@ -127,14 +126,25 @@
       ],
       "timer": {
         "minSec": 900,
-        "labelPl": "Bakalie",
-        "labelUk": "Сухофрукти"
+        "labelPl": "Namaczanie bakalii",
+        "labelUk": "Замочування сухофруктів"
       },
-      "textPl": "Zalej {i:raisins|rodzynki}, {i:dried_apricots|morele} i {i:dried_cranberries|żurawinę} ciepłą wodą, potem odsącz i pokrój morele. Włącz piekarnik.",
-      "textUk": "Залийте {i:raisins|родзинки}, {i:dried_apricots|курагу} та {i:dried_cranberries|журавлину} теплою водою, потім відцідіть і наріжте курагу. Увімкніть духовку."
+      "textPl": "Wsyp {i:raisins|rodzynki}, {i:dried_apricots|morele} i {i:dried_cranberries|żurawinę} do miski i zalej ciepłą wodą, aby zmiękły.",
+      "textUk": "Покладіть {i:raisins|родзинки}, {i:dried_apricots|курагу} та {i:dried_cranberries|журавлину} у миску й залийте теплою водою, щоб вони стали м'якими."
     },
     {
       "id": "s2",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 170 °C i wyłóż prostokątną keksówkę papierem do pieczenia, żeby łatwo było wyjąć gotowe ciasto.",
+      "textUk": "Увімкніть духовку на 170 °C і застеліть прямокутну форму для кексу папером для випікання, щоб готовий кекс легко діставався."
+    },
+    {
+      "id": "s3",
       "action": "whisk",
       "tools": [
         "mixer",
@@ -149,10 +159,33 @@
         },
         {
           "key": "vanilla_sugar"
-        },
+        }
+      ],
+      "textPl": "Utrzyj mikserem miękkie {i:butter|masło} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym}, aż masa będzie jasna i puszysta.",
+      "textUk": "Збийте міксером м'яке {i:butter|масло} з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром}, поки маса не стане світлою та пишною."
+    },
+    {
+      "id": "s4",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "eggs"
-        },
+        }
+      ],
+      "textPl": "Rozbijaj do miski po jednym {i:eggs|jajka}, za każdym razem dokładnie miksując, aż masa będzie gładka.",
+      "textUk": "Розбивайте в миску по одному {i:eggs|яйця}, щоразу добре збиваючи міксером, поки маса не стане гладкою."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "flour",
           "part": 0.9
@@ -161,15 +194,15 @@
           "key": "baking_powder"
         }
       ],
-      "textPl": "Utrzyj miękkie {i:butter|masło} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym}, dodawaj po jednym {i:eggs|jajku}. Wmieszaj większość {i:flour|mąki} z {i:baking_powder|proszkiem}.",
-      "textUk": "Збийте м'яке {i:butter|масло} з {i:sugar|цукром} та {i:vanilla_sugar|ванільним цукром}, по одному додайте {i:eggs|яйця}. Вмішайте більшу частину {i:flour|борошна} з {i:baking_powder|розпушувачем}."
+      "textPl": "W osobnej misce wymieszaj większość {i:flour|mąki} z {i:baking_powder|proszkiem do pieczenia}. Dosypuj stopniowo do masy maślanej i delikatnie mieszaj łyżką lub łopatką, aż nie będzie grudek.",
+      "textUk": "В окремій мисці змішайте більшу частину {i:flour|борошна} з {i:baking_powder|розпушувачем}. Додавайте цю суміш поступово в масляну масу й обережно перемішуйте ложкою або лопаткою, щоб не залишилося грудочок."
     },
     {
-      "id": "s3",
-      "action": "mix",
+      "id": "s6",
+      "action": "chop",
       "tools": [
-        "bowl",
-        "cake_tin"
+        "cutting_board",
+        "bowl"
       ],
       "after": [
         "s1"
@@ -183,11 +216,26 @@
           "part": 0.1
         }
       ],
-      "textPl": "Bakalie i posiekane {i:walnuts|orzechy} obtocz w reszcie {i:flour|mąki}, wmieszaj w ciasto i przełóż je do wyłożonej papierem keksówki.",
-      "textUk": "Сухофрукти й подрібнені {i:walnuts|горіхи} обваляйте в решті {i:flour|борошна}, вмішайте в тісто й перекладіть у форму, застелену пергаментом."
+      "textPl": "Odsącz bakalie z wody i osusz je ręcznikiem papierowym. Pokrój morele oraz {i:walnuts|orzechy} (jeśli ich używasz) na małe kawałki, a potem obtocz wszystkie dodatki w reszcie {i:flour|mąki}, żeby nie opadły na dno ciasta.",
+      "textUk": "Злийте воду із сухофруктів і просушіть їх паперовим рушником. Наріжте курагу та {i:walnuts|горіхи} (якщо додаєте їх) дрібними шматочками, а потім обваляйте всі додатки в решті {i:flour|борошна}, щоб вони не осіли на дно під час випікання."
     },
     {
-      "id": "s4",
+      "id": "s7",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "cake_tin"
+      ],
+      "after": [
+        "s5",
+        "s6"
+      ],
+      "uses": [],
+      "textPl": "Wsyp bakalie i orzechy do ciasta, delikatnie wymieszaj łyżką lub łopatką i przełóż masę do przygotowanej formy. Wyrównaj wierzch.",
+      "textUk": "Додайте сухофрукти й горіхи в тісто, обережно перемішайте ложкою або лопаткою й перекладіть масу у підготовлену форму. Розрівняйте верх."
+    },
+    {
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 170,
@@ -205,13 +253,13 @@
         "labelPl": "Keks",
         "labelUk": "Кекс"
       },
-      "textPl": "Piecz, a jeśli wierzch ciemnieje zbyt szybko, przykryj go folią.",
-      "textUk": "Випікайте, а якщо верх темніє надто швидко, накрийте його фольгою.",
-      "cuePl": "patyczek wychodzi suchy",
-      "cueUk": "дерев'яна паличка виходить сухою"
+      "textPl": "Piecz keks w nagrzanym piekarniku. Jeśli wierzch zacznie zbyt szybko ciemnieć, luźno przykryj go folią aluminiową. Pod koniec sprawdź środek wykałaczką: powinna wyjść sucha bez surowego ciasta.",
+      "textUk": "Випікайте кекс у розігрітій духовці. Якщо верх почне темніти надто швидко, вільно накрийте його фольгою. Наприкінці проткніть середину зубочисткою: якщо вона виходить сухою без сирого тіста, кекс готовий.",
+      "cuePl": "wykałaczka wbita w środek wychodzi sucha",
+      "cueUk": "зубочистка із середини кексу виходить сухою"
     },
     {
-      "id": "s5",
+      "id": "s9",
       "action": "cool",
       "background": true,
       "uses": [
@@ -224,8 +272,8 @@
         "labelPl": "Studzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Zostaw w formie na 10–15 minut, potem wyjmij na kratkę, wystudź całkowicie i posyp {i:powdered_sugar|cukrem pudrem}.",
-      "textUk": "Залиште у формі на 10–15 хвилин, потім вийміть на решітку, повністю остудіть і посипте {i:powdered_sugar|цукровою пудрою}."
+      "textPl": "Odstaw keks na chwilę w formie, potem ostrożnie wyjmij go na kratkę i ostudź całkowicie. Przed pokrojeniem oprósz {i:powdered_sugar|cukrem pudrem}.",
+      "textUk": "Залиште кекс ненадовго у формі, потім обережно перекладіть на решітку й дайте повністю охолонути. Перед нарізанням присипте {i:powdered_sugar|цукровою пудрою}."
     }
   ]
 }

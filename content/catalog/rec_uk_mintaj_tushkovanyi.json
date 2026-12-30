@@ -183,7 +183,7 @@
         "labelUk": "Риба"
       },
       "textPl": "Rozgrzej {i:oil_fish|olej} na głębokiej patelni i krótko obsmaż rybę z obu stron. Przełóż ją na talerz.",
-      "textUk": "Розігрійте {i:oil_fish|олію} в глибокій сковороді й коротко обсмажте рибу з обох боків. Перекладіть її на тарілку.",
+      "textUk": "Розігрійте {i:oil_fish|олію} в глибокій пательні й коротко обсмажте рибу з обох боків. Перекладіть її на тарілку.",
       "cuePl": "ryba ma lekko złotą skórkę",
       "cueUk": "риба має легку золотисту скоринку"
     },
@@ -206,7 +206,7 @@
         "labelUk": "Овочі"
       },
       "textPl": "Na tej samej patelni rozgrzej {i:oil_veg|olej} i podsmaż cebulę z marchwią, mieszając.",
-      "textUk": "На тій самій сковороді розігрійте {i:oil_veg|олію} й підсмажте цибулю з морквою, помішуючи.",
+      "textUk": "На тій самій пательні розігрійте {i:oil_veg|олію} й підсмажте цибулю з морквою, помішуючи.",
       "cuePl": "warzywa są miękkie",
       "cueUk": "овочі м'які"
     },

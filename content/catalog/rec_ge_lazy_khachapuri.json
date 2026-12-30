@@ -130,7 +130,7 @@
       "textPl": "Rozpuść połowę {i:butter|masła} na patelni, rozprowadź masę równym plackiem i piecz pod przykryciem na małym ogniu.",
       "textUk": "Розтопіть половину {i:butter|вершкового масла} на пательні, розрівняйте сирне тісто коржем і готуйте під кришкою на малому вогні.",
       "cuePl": "spód jest złoty, wierzch ścięty",
-      "cueUk": "низ золотистий, верх схопився"
+      "cueUk": "низ золотистий, а верх став твердішим і не тече"
     },
     {
       "id": "s4",
@@ -145,7 +145,7 @@
         "labelUk": "Другий бік"
       },
       "textPl": "Obróć placek za pomocą talerza i smaż jeszcze kilka minut.",
-      "textUk": "Переверніть хачапурі за допомогою тарілки та підрум'яньте ще.",
+      "textUk": "Переверніть хачапурі за допомогою тарілки та смажте ще кілька хвилин до золотистого кольору.",
       "cuePl": "placek jest złoty z obu stron",
       "cueUk": "корж золотистий з обох боків"
     },

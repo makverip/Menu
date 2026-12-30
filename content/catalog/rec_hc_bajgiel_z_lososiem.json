@@ -67,7 +67,7 @@
       "quantity": 15,
       "unitCode": "g",
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка",
+      "noteUk": "1 столова ложка",
       "optional": true
     },
     {
@@ -107,7 +107,7 @@
         }
       ],
       "textPl": "Przekrój {i:bagel_roll|bajgle} poziomo na pół, {i:cucumber|ogórka} pokrój w cienkie plasterki, a {i:onion|czerwoną cebulę} w cienkie krążki.",
-      "textUk": "Розріжте {i:bagel_roll|бейгли} горизонтально навпіл, {i:cucumber|огірок} наріжте тонкими кружальцями, а {i:onion|червону цибулю} — тонкими кільцями."
+      "textUk": "Розріжте {i:bagel_roll|бейгли} горизонтально навпіл. {i:cucumber|Огірок} наріжте тонкими кружальцями, а {i:onion|червону цибулю} наріжте тонкими кільцями."
     },
     {
       "id": "s2",
