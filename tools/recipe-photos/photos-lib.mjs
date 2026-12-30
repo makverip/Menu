@@ -9,14 +9,18 @@ export const RAW_DIR = join(HERE, 'raw');
 export const CATALOG_DIR = join(ROOT, 'content', 'catalog');
 export const ASSETS_DIR = join(ROOT, 'android', 'app', 'src', 'main', 'assets', 'recipes');
 export const CREDITS_FILE = join(ASSETS_DIR, 'CREDITS.json');
-export const MODEL = process.env.RECIPE_PHOTO_MODEL || 'gemini-3.1-flash-lite-image';
-export const PRICE_PER_IMAGE_USD = 0.0336; // Google's standard rate for a 1K image of this model, Nov 2026
+export const MODEL = process.env.RECIPE_PHOTO_MODEL || 'gemini-nano-banana-3';
+export const PRICE_PER_IMAGE_USD = 0.039; // estimated Vertex AI rate per 1K image
 export const GENERATED_SOURCE = 'generated';
 export const GENERATED_LICENSE = 'CC0 1.0';
 export const GENERATED_LICENSE_URL = 'https://creativecommons.org/publicdomain/zero/1.0/';
 
+/** Everyday recipes whose file is shared with a catalog recipe (see RecipeVariants.kt and tests/recipe-photos.test.js). */
+export const EVERYDAY_SHARED = new Set(['rec_eh_french_toast_milk']);
+
 export const readJson = (file) => JSON.parse(readFileSync(file, 'utf8').replace(/^﻿/, ''));
 export const loadDishes = () => readJson(join(HERE, 'dishes.json'));
+export const loadEverydayDishes = () => readJson(join(HERE, 'everyday-dishes.json'));
 
 /** Recipe ids in catalog order (content/catalog/_index.json). */
 export function catalogIds(catalogDir = CATALOG_DIR) {

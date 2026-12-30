@@ -30,7 +30,7 @@ data class CookingTimer(
   val background: Boolean = false
 ) {
   val isPaused: Boolean get() = pausedRemainingMs != null
-  fun label(lang: AppLanguage): String = if (lang == AppLanguage.PL) labelPl.ifBlank { labelUk } else labelUk.ifBlank { labelPl }
+  fun label(lang: AppLanguage): String = lang.pick(labelPl, labelUk)
 }
 
 /** The cooking mode's single active session (the `cooking_session` row). */
@@ -255,7 +255,11 @@ object CookingTimers {
   /** "5:00" for a fixed timer, "8–10 min" / "8–10 хв" for a range. */
   fun formatSpec(minSec: Int, maxSec: Int, lang: AppLanguage): String {
     if (maxSec <= minSec) return formatClock(minSec * 1000L)
-    val unit = if (lang == AppLanguage.PL) "min" else "хв"
+    val unit = when (lang) {
+      AppLanguage.PL, AppLanguage.EN -> "min"
+      AppLanguage.UK -> "хв"
+      AppLanguage.RU -> "мин"
+    }
     return if (minSec % 60 == 0 && maxSec % 60 == 0) {
       "${minSec / 60}–${maxSec / 60} $unit"
     } else {

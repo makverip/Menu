@@ -96,7 +96,12 @@ object CookingScaler {
 
   /** "1½ szt.", "250 g", "¾ łyżki" → as the app shows units; "do smaku" for to_taste. */
   fun format(amount: ScaledAmount, lang: AppLanguage): String {
-    if (amount.toTaste) return if (lang == AppLanguage.PL) "do smaku" else "за смаком"
+    if (amount.toTaste) return when (lang) {
+      AppLanguage.PL -> "do smaku"
+      AppLanguage.UK -> "за смаком"
+      AppLanguage.EN -> "to taste"
+      AppLanguage.RU -> "по вкусу"
+    }
     return formatQty(amount.qty, amount.unit, lang)
   }
 
@@ -115,6 +120,16 @@ object CookingScaler {
    * stay as [UnitCode.label].
    */
   fun unitLabel(unit: UnitCode, qty: Double, lang: AppLanguage): String {
+    if (lang == AppLanguage.EN) {
+      val rounded = KitchenEngine.roundQty(qty)
+      val singular = rounded == 1.0
+      return when (unit) {
+        UnitCode.SLICE -> if (singular) "slice" else "slices"
+        UnitCode.CLOVE -> if (singular) "clove" else "cloves"
+        UnitCode.PACK -> if (singular) "pack" else "packs"
+        else -> unit.label(lang)
+      }
+    }
     if (lang != AppLanguage.PL) return unit.label(lang)
     // singular, fraction (genitive singular), 2–4 (nominative plural), other (genitive plural)
     val forms = when (unit) {

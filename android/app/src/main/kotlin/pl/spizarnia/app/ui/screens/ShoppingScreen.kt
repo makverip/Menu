@@ -616,7 +616,7 @@ private fun ShoppingRow(
             Icon(SpizarniaIcons.Sparkle, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(14.dp))
             Text(
               text = str.multiBuyNudgeChip(
-                if (lang == AppLanguage.PL) nudge.badgeLabelPl else nudge.badgeLabelUk,
+                nudge.badgeLabel(lang),
                 nudge.extraPacksNeeded
               ),
               style = MaterialTheme.typography.labelSmall,

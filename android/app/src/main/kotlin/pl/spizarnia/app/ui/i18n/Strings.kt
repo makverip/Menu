@@ -129,6 +129,17 @@ interface AppStrings {
   val pushHint: String
   val pushHourRow: String
   val toastPushDenied: String
+  val promoAlertsChannelName: String
+  val promoAlertsRow: String
+  val promoAlertsHint: String
+  val promoAlertsHourRow: String
+  val promoAlertsStoresLabel: String
+  val promoAlertShoppingTitle: String
+  fun promoAlertShoppingBody(name: String, price: String, store: String, until: String, extra: Int): String
+  val promoAlertLowPantryTitle: String
+  fun promoAlertLowPantryBody(name: String, price: String, store: String, until: String, extra: Int): String
+  val promoAlertNewOffersTitle: String
+  fun promoAlertNewOffersBody(stores: String, count: Int): String
   val toastLearningReset: String
   val undoBtn: String
   val closeBtn: String
@@ -704,6 +715,26 @@ object UkStrings : AppStrings {
   override val pushHint = "Раз на день, лише коли є що перевірити"
   override val pushHourRow = "Година сповіщення"
   override val toastPushDenied = "Сповіщення вимкнені в налаштуваннях телефону"
+  override val promoAlertsChannelName = "Акції в магазинах"
+  override val promoAlertsRow = "Сповіщення про акції"
+  override val promoAlertsHint = "Не частіше ніж раз на день — нові знижки на ваші товари"
+  override val promoAlertsHourRow = "Коли перевіряти"
+  override val promoAlertsStoresLabel = "Які магазини відстежувати"
+  override val promoAlertShoppingTitle = "Знижка на товар зі списку"
+  override fun promoAlertShoppingBody(name: String, price: String, store: String, until: String, extra: Int): String {
+    val tail = if (until.isNotBlank()) ", $until" else ""
+    val more = if (extra > 0) " (та ще $extra)" else ""
+    return "$name: $price у $store$tail$more"
+  }
+  override val promoAlertLowPantryTitle = "Закінчується? Є акція"
+  override fun promoAlertLowPantryBody(name: String, price: String, store: String, until: String, extra: Int): String {
+    val tail = if (until.isNotBlank()) ", $until" else ""
+    val more = if (extra > 0) " (та ще $extra)" else ""
+    return "$name: $price у $store$tail$more"
+  }
+  override val promoAlertNewOffersTitle = "Нові акції в магазинах"
+  override fun promoAlertNewOffersBody(stores: String, count: Int) =
+    "$stores: $count нових акцій. Перегляньте, що вигідно взяти."
   override val toastLearningReset = "Навчання скинуто"
   override val undoBtn = "Повернути"
   override val closeBtn = "Закрити"
@@ -1367,6 +1398,26 @@ object PlStrings : AppStrings {
   override val pushHint = "Raz dziennie, tylko gdy jest co sprawdzić"
   override val pushHourRow = "Godzina powiadomienia"
   override val toastPushDenied = "Powiadomienia są wyłączone w ustawieniach telefonu"
+  override val promoAlertsChannelName = "Promocje w sklepach"
+  override val promoAlertsRow = "Powiadomienia o promocjach"
+  override val promoAlertsHint = "Najwyżej raz dziennie — nowe zniżki na Twoje produkty"
+  override val promoAlertsHourRow = "O której sprawdzać"
+  override val promoAlertsStoresLabel = "Które sklepy śledzić"
+  override val promoAlertShoppingTitle = "Promocja na produkt z listy"
+  override fun promoAlertShoppingBody(name: String, price: String, store: String, until: String, extra: Int): String {
+    val tail = if (until.isNotBlank()) ", $until" else ""
+    val more = if (extra > 0) " (i jeszcze $extra)" else ""
+    return "$name: $price w $store$tail$more"
+  }
+  override val promoAlertLowPantryTitle = "Kończy się? Jest promocja"
+  override fun promoAlertLowPantryBody(name: String, price: String, store: String, until: String, extra: Int): String {
+    val tail = if (until.isNotBlank()) ", $until" else ""
+    val more = if (extra > 0) " (i jeszcze $extra)" else ""
+    return "$name: $price w $store$tail$more"
+  }
+  override val promoAlertNewOffersTitle = "Nowe promocje w sklepach"
+  override fun promoAlertNewOffersBody(stores: String, count: Int) =
+    "$stores: $count nowych promocji. Sprawdź, co warto kupić."
   override val toastLearningReset = "Nauka zresetowana"
   override val undoBtn = "Cofnij"
   override val closeBtn = "Zamknij"
@@ -1895,8 +1946,12 @@ object PlStrings : AppStrings {
   override val prepReminderNoNotifToast = "Powiadomienia wyłączone: przypomnienie się nie pojawi"
 }
 
-fun stringsFor(lang: AppLanguage): AppStrings =
-  if (lang == AppLanguage.PL) PlStrings else UkStrings
+fun stringsFor(lang: AppLanguage): AppStrings = when (lang) {
+  AppLanguage.PL -> PlStrings
+  AppLanguage.UK -> UkStrings
+  AppLanguage.EN -> EnStrings
+  AppLanguage.RU -> RuStrings
+}
 
 /** From 10 h on a total time is shown in whole hours: 1110 min reads "19 h", not "18 h 30 min". */
 internal fun roundLongMinutes(min: Int): Int = if (min >= 600) (min + 30) / 60 * 60 else min

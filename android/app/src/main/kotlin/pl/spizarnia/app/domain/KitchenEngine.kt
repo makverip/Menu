@@ -499,7 +499,9 @@ object KitchenEngine {
     unitPromoPrice: Double,
     potentialSavings: Double,
     pl: String,
-    uk: String
+    uk: String,
+    en: String = pl,
+    ru: String = uk
   ) = MultiBuyNudge(
     requiredPacks = required,
     currentPacks = current,
@@ -507,7 +509,9 @@ object KitchenEngine {
     unitPromoPricePln = roundQty(unitPromoPrice),
     potentialSavingsPln = roundQty(potentialSavings),
     badgeLabelPl = pl,
-    badgeLabelUk = uk
+    badgeLabelUk = uk,
+    badgeLabelEn = en,
+    badgeLabelRu = ru
   )
 
   /**
@@ -559,7 +563,9 @@ object KitchenEngine {
           nudge(
             inSets + required, n, each, potential,
             pl = "Dodaj $missing szt. → ${formatPln(each)}/szt.",
-            uk = "Додайте $missing шт → ${formatPln(each)}/шт"
+            uk = "Додайте $missing шт → ${formatPln(each)}/шт",
+            en = "Add $missing pcs → ${formatPln(each)}/pc",
+            ru = "Добавьте $missing шт → ${formatPln(each)}/шт"
           )
         } else null
         PromoCostCalc(
@@ -592,7 +598,9 @@ object KitchenEngine {
             unitPromoPrice = reg * buyX / setSize,
             potentialSavings = freeGain,
             pl = "Dodaj $missing szt. → ${formatPln(freeGain)} gratis",
-            uk = "Додайте $missing шт → ${formatPln(freeGain)} безкоштовно"
+            uk = "Додайте $missing шт → ${formatPln(freeGain)} безкоштовно",
+            en = "Add $missing pcs → ${formatPln(freeGain)} free",
+            ru = "Добавьте $missing шт → ${formatPln(freeGain)} бесплатно"
           )
         } else null
         PromoCostCalc(roundQty(total), roundQty(savings), hint)
@@ -617,7 +625,9 @@ object KitchenEngine {
             unitPromoPrice = secondPrice,
             potentialSavings = reg - secondPrice,
             pl = "Drugi produkt -$percent%",
-            uk = "Другий товар -$percent%"
+            uk = "Другий товар -$percent%",
+            en = "2nd item -$percent%",
+            ru = "Второй товар -$percent%"
           )
         } else null
         PromoCostCalc(roundQty(total), roundQty(savings), hint)

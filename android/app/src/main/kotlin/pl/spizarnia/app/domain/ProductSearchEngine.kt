@@ -631,7 +631,7 @@ object ProductSearchEngine {
         val canonical = with(KitchenEngine) { catalog.withId(promo.ingredientId) }
         val hits = if (queryWords.isEmpty()) 0 else maxOf(
           score(promo.productTitlePl, promo.productTitleUk),
-          canonical?.let { maxOf(score(it.namePl, it.nameUk), scoreAliases(queryWords, stems, it)) } ?: 0
+          canonical?.let { maxOf(score(it.namePl, it.nameUk, it.nameEn, it.nameRu), scoreAliases(queryWords, stems, it)) } ?: 0
         )
         if (queryWords.isNotEmpty() && hits == 0) return@mapNotNull null
         // "Jaja świeże" are the eggs asked for, though "jajka" is written otherwise.
@@ -664,7 +664,9 @@ object ProductSearchEngine {
           storeId = promo.storeId,
           promo = promo,
           estimatedPricePln = if (promo.hasPrice) promo.promoPrice else canonical?.referencePackPricePln ?: 0.0,
-          imageUrl = promo.imageUrl
+          imageUrl = promo.imageUrl,
+          nameEn = canonical?.nameEn.orEmpty(),
+          nameRu = canonical?.nameRu.orEmpty()
         )
       )
     }
@@ -673,17 +675,17 @@ object ProductSearchEngine {
       // 2. Products the user saved before, so repeat purchases are one tap.
       results.addAll(
         customProducts
-          .filter { queryWords.isEmpty() || score(it.namePl, it.nameUk) > 0 }
-          .sortedByDescending { score(it.namePl, it.nameUk) }
+          .filter { queryWords.isEmpty() || score(it.namePl, it.nameUk, it.nameEn, it.nameRu) > 0 }
+          .sortedByDescending { score(it.namePl, it.nameUk, it.nameEn, it.nameRu) }
       )
 
       // 3. The generic catalog entry, which is what multi-store auto-matching works on.
       val generics = catalog
         .mapNotNull { ing ->
-          val hits = maxOf(score(ing.namePl, ing.nameUk), scoreAliases(queryWords, stems, ing))
+          val hits = maxOf(score(ing.namePl, ing.nameUk, ing.nameEn, ing.nameRu), scoreAliases(queryWords, stems, ing))
           if (queryWords.isNotEmpty() && hits == 0) return@mapNotNull null
           val rank = plainness(queryWords, stems, ing)
-          if (rank < NAMED_SO && !isPrimaryProduct(ing.namePl, ing.nameUk)) return@mapNotNull null
+          if (rank < NAMED_SO && !isPrimaryProduct(ing.namePl, ing.nameUk, ing.nameEn, ing.nameRu)) return@mapNotNull null
           Triple(ing, hits, rank)
         }
         .sortedWith(compareByDescending<Triple<CanonicalIngredient, Int, Int>> { it.second }.thenByDescending { it.third })
@@ -704,7 +706,9 @@ object ProductSearchEngine {
             packQty = ing.typicalPackQty,
             packUnit = ing.defaultUnit,
             estimatedPricePln = ing.referencePackPricePln,
-            imageUrl = ing.imageUrl
+            imageUrl = ing.imageUrl,
+            nameEn = ing.nameEn,
+            nameRu = ing.nameRu
           )
         )
       }
@@ -757,11 +761,13 @@ object ProductSearchEngine {
       val alreadyThere = results.any {
         normalizeName(it.displayName(lang)) == typed ||
           normalizeName(it.namePl) == typed ||
-          normalizeName(it.nameUk) == typed
+          normalizeName(it.nameUk) == typed ||
+          (it.nameEn.isNotBlank() && normalizeName(it.nameEn) == typed) ||
+          (it.nameRu.isNotBlank() && normalizeName(it.nameRu) == typed)
       }
       if (!alreadyThere) {
         val guess = catalog.firstOrNull { ing ->
-          queryWords.isNotEmpty() && sameWordSet(queryWords, ing.namePl)
+          queryWords.isNotEmpty() && (sameWordSet(queryWords, ing.namePl) || sameWordSet(queryWords, ing.nameEn) || sameWordSet(queryWords, ing.nameRu))
         }
         results.add(
           CatalogItemVariant(
@@ -773,7 +779,9 @@ object ProductSearchEngine {
             aisle = guess?.aisle ?: AisleCategory.PANTRY_SPICES,
             packQty = 1.0,
             packUnit = UnitCode.PCS,
-            estimatedPricePln = 0.0
+            estimatedPricePln = 0.0,
+            nameEn = cleanQuery,
+            nameRu = cleanQuery
           )
         )
       }
@@ -787,7 +795,7 @@ object ProductSearchEngine {
   /** 4 = one of the names letter for letter, 3 = the typed words are the product's whole name, 2 = one of its other names, 1 = its first word, 0 = somewhere in it. */
   private fun plainness(queryWords: List<String>, stems: List<List<String>>, ing: CanonicalIngredient): Int {
     if (queryWords.isEmpty()) return 0
-    val names = listOf(ing.namePl, ing.nameUk)
+    val names = listOf(ing.namePl, ing.nameUk, ing.nameEn, ing.nameRu).filter { it.isNotBlank() }
     // A stem of the dictionary is the word without its ending: "maka" for "mąka", "oliwk" for "oliwki".
     fun isWord(word: String, group: List<String>) = group.any { sameStem(it, word) }
     fun isWhole(name: String): Boolean {
@@ -812,7 +820,7 @@ object ProductSearchEngine {
     if (queryWords.isEmpty() || queryWords.any { it.length < 4 }) return emptyList()
     return catalog
       .mapNotNull { ing ->
-        val fitting = (ing.aliases + ing.namePl + ing.nameUk).map(::wordsOf)
+        val fitting = (ing.aliases + listOf(ing.namePl, ing.nameUk, ing.nameEn, ing.nameRu).filter { it.isNotBlank() }).map(::wordsOf)
           .filter { words -> queryWords.all { typed -> words.any { isOneLetterOff(typed, it) } } }
         fitting.minOfOrNull { it.size }?.let { ing to it }
       }

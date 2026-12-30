@@ -47,9 +47,15 @@ import pl.spizarnia.app.ui.KitchenViewModel
 import pl.spizarnia.app.data.CommunityClient
 import pl.spizarnia.app.domain.LoyaltyCards
 import pl.spizarnia.app.reminders.PantryReminderScheduler
+import pl.spizarnia.app.reminders.PromoAlertScheduler
 import pl.spizarnia.app.ui.components.*
 import pl.spizarnia.app.ui.i18n.stringsFor
 import pl.spizarnia.app.ui.theme.*
+
+private enum class PushTarget {
+  PANTRY,
+  PROMOS
+}
 
 private enum class ProfileSubView {
   MAIN,
@@ -93,10 +99,18 @@ fun ProfileScreen(
   var showSuggestDialog by remember { mutableStateOf(false) }
   var showStoreSheet by remember { mutableStateOf(false) }
   var showLangSheet by remember { mutableStateOf(false) }
+  var pendingPushTarget by remember { mutableStateOf(PushTarget.PANTRY) }
 
-  // Android 13+ asks for the notification permission only when the user turns the reminder on.
+  // Android 13+ asks for the notification permission only when the user turns a reminder on.
   val askPushPermission = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-    if (granted) vm.setRemindersPush(true) else vm.showNotice(str.toastPushDenied)
+    if (granted) {
+      when (pendingPushTarget) {
+        PushTarget.PANTRY -> vm.setRemindersPush(true)
+        PushTarget.PROMOS -> vm.setPromoAlertsPush(true)
+      }
+    } else {
+      vm.showNotice(str.toastPushDenied)
+    }
   }
 
   if (subView != ProfileSubView.MAIN) {
@@ -275,7 +289,10 @@ fun ProfileScreen(
                 when {
                   state.remindersPush -> vm.setRemindersPush(false)
                   PantryReminderScheduler.canPost(context) -> vm.setRemindersPush(true)
-                  else -> askPushPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                  else -> {
+                    pendingPushTarget = PushTarget.PANTRY
+                    askPushPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                  }
                 }
               }
             )
@@ -309,6 +326,67 @@ fun ProfileScreen(
               trailingValue = state.usageLog.size.toString(),
               onClick = { isAskingReset = true }
             )
+          }
+        }
+      }
+
+      // 3b. Daily store-promotion alerts (Android only)
+      if (PromoAlertScheduler.isSupported) {
+        ProfileGroup {
+          ProfileSwitchRow(
+            icon = SpizarniaIcons.PromoTag,
+            title = str.promoAlertsRow,
+            hint = str.promoAlertsHint,
+            checked = state.promoAlertsPush,
+            onToggle = {
+              when {
+                state.promoAlertsPush -> vm.setPromoAlertsPush(false)
+                PromoAlertScheduler.canPost(context) -> vm.setPromoAlertsPush(true)
+                else -> {
+                  pendingPushTarget = PushTarget.PROMOS
+                  askPushPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
+                }
+              }
+            }
+          )
+          if (state.promoAlertsPush) {
+            HorizontalDivider(thickness = 1.dp, color = LineRegular)
+            ProfileStepperRow(
+              icon = SpizarniaIcons.Clock,
+              title = str.promoAlertsHourRow,
+              value = "${state.promoAlertsHour}:00",
+              canDecrement = state.promoAlertsHour > 8,
+              canIncrement = state.promoAlertsHour < 21,
+              onChange = { vm.setPromoAlertsHour(state.promoAlertsHour + it) }
+            )
+            HorizontalDivider(thickness = 1.dp, color = LineRegular)
+            Column(
+              modifier = Modifier
+                .fillMaxWidth()
+                .padding(vertical = 12.dp),
+              verticalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+              Text(
+                text = str.promoAlertsStoresLabel,
+                style = MaterialTheme.typography.bodyMedium,
+                color = TextSecondary
+              )
+              @OptIn(ExperimentalLayoutApi::class)
+              FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp)
+              ) {
+                for (store in state.stores) {
+                  val selected = store.id in state.promoAlertStoreIds
+                  AppChip(
+                    label = store.name,
+                    selected = selected,
+                    onClick = { vm.togglePromoAlertStore(store.id) },
+                    storeId = store.id
+                  )
+                }
+              }
+            }
           }
         }
       }
@@ -467,11 +545,10 @@ fun ProfileScreen(
 
   if (showLangSheet) {
     AppSheet(onDismiss = { showLangSheet = false }, title = str.languageRow) {
-      SegmentedTabBar(
-        items = listOf("Українська", "Polski"),
-        selectedIndex = if (lang == AppLanguage.UK) 0 else 1,
-        onSelect = { idx ->
-          vm.setLanguage(if (idx == 0) AppLanguage.UK else AppLanguage.PL)
+      LanguageGridPicker(
+        selectedLanguage = lang,
+        onSelect = { chosen ->
+          vm.setLanguage(chosen)
           showLangSheet = false
         }
       )

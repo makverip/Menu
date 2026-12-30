@@ -561,7 +561,9 @@ class LiveCatalogSync {
         false -> BoxReadingStatus.UNCLEAR
         null -> null
       },
-      limitPacks = obj.int("limitPacks").coerceAtLeast(0)
+      limitPacks = obj.int("limitPacks").coerceAtLeast(0),
+      promoBadgeEn = obj.string("promoBadgeEn"),
+      promoBadgeRu = obj.string("promoBadgeRu")
     )
   }
 

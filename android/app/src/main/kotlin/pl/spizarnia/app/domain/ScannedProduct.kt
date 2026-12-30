@@ -9,15 +9,23 @@ import kotlin.math.round
 /** What the user made of a scanned barcode. */
 object ScannedProduct {
 
-  class Named(val canonical: CanonicalIngredient?, val namePl: String, val nameUk: String)
+  class Named(
+    val canonical: CanonicalIngredient?,
+    val namePl: String,
+    val nameUk: String,
+    val nameEn: String = canonical?.nameEn.orEmpty(),
+    val nameRu: String = canonical?.nameRu.orEmpty()
+  )
 
-  /** The user's own words stay as typed; the other language gets the catalog's name for them. */
+  /** The user's own words stay as typed; the other languages get the catalog's name for them. */
   fun named(typed: String, lang: AppLanguage, catalog: List<CanonicalIngredient>): Named {
     val canonical = KitchenEngine.resolveCanonical(typed, catalog)
     return Named(
       canonical,
       namePl = if (lang == AppLanguage.PL) typed else canonical?.namePl ?: typed,
-      nameUk = if (lang == AppLanguage.UK) typed else canonical?.nameUk ?: typed
+      nameUk = if (lang == AppLanguage.UK) typed else canonical?.nameUk ?: typed,
+      nameEn = if (lang == AppLanguage.EN) typed else canonical?.nameEn.orEmpty(),
+      nameRu = if (lang == AppLanguage.RU) typed else canonical?.nameRu.orEmpty()
     )
   }
 

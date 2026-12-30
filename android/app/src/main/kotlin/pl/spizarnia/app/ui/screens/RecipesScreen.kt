@@ -1106,7 +1106,7 @@ private fun ResumeCookingBanner(
 }
 
 private fun prepText(item: PrepAhead, lang: AppLanguage): String =
-  if (lang == AppLanguage.PL) item.textPl.ifBlank { item.textUk } else item.textUk.ifBlank { item.textPl }
+  lang.pick(item.textPl, item.textUk)
 
 /** "Підготуйте заздалегідь": what the dish needs hours before (soak, marinate overnight), with the lead time. */
 @Composable

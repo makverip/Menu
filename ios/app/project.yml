@@ -34,7 +34,7 @@ targets:
       properties:
         CFBundleDisplayName: Spiżarnia
         CFBundleDevelopmentRegion: pl
-        CFBundleLocalizations: [pl, uk]
+        CFBundleLocalizations: [pl, uk, en, ru]
         CFBundleShortVersionString: $(MARKETING_VERSION)
         CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         CADisableMinimumFrameDurationOnPhone: true

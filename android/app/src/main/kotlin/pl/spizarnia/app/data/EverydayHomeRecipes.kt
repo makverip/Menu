@@ -23,7 +23,7 @@ import pl.spizarnia.app.model.UnitCode
  */
 internal object EverydayHomeRecipes {
   /** Bump when a recipe here changes, so installed databases pick it up. */
-  const val REVISION = 5
+  const val REVISION = 6
 
   private fun r(
     id: String,

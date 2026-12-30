@@ -1,18 +1,19 @@
-// The one style every recipe photo shares: a real, home-cooked dish shot close up in daylight at about 45 degrees, filling
-// a 4:3 landscape frame, on ordinary tableware. Not a studio product shot, not an illustration.
+// The one style every recipe photo shares: a crisp, tight 90-degree top-down overhead shot of a home-cooked dish
+// isolated on a uniform dark charcoal surface, with zero room, window, table or props around it.
 //
-// A recipe's own description (dishes.json) says what is on the plate; keep it to what the recipe makes.
+// A recipe's own description (dishes.json / everyday-dishes.json) says what is on the plate; keep it to what the recipe makes.
 export const ASPECT_RATIO = '4:3';
 
 export const STYLE = (subject) =>
   `Photorealistic food photograph of ${subject}. ` +
-  'It looks like a real photo of a home-cooked meal, taken by a person at the table: natural daylight from a window, ' +
-  'a camera angle of about 45 degrees from above, close up, so the dish fills most of a 4:3 landscape frame ' +
-  'and the plate or bowl may be cut off at the edges. Shallow depth of field, the far edge softly blurred. ' +
-  'Served in ordinary home tableware on a simple table or tablecloth; at most a fork, spoon or napkin at the edge. ' +
-  'True-to-life natural colours, appetising but not over-styled, no glossy advertising look, no dramatic dark background. ' +
-  'A portion as a family in Poland or Ukraine would serve it, with nothing on the plate that is not named here: ' +
-  'no extra herbs, spices or garnish. ' +
+  'Straight-down 90-degree overhead flat-lay shot, tightly framed and centered so the dish and its plate, bowl or pan fill about 82% of the 4:3 landscape frame. ' +
+  'Isolated on a completely uniform, seamless matte dark charcoal studio surface (#1C1C1C) extending cleanly to all four edges, ' +
+  'with only a faint, soft natural contact shadow directly beneath the vessel. ' +
+  'Zero surroundings: no kitchen, no room, no window, no plants, no wooden table, no tablecloth, no napkins, no cutlery, no glasses, no extra props, no blurred background or bokeh. ' +
+  'Authentic, unretouched, natural home-cooked food texture and realistic colours under soft, even, diffused overhead daylight — ' +
+  'not glossy CGI, not over-saturated advertising photography. ' +
+  'Served in a simple, ordinary matte ceramic or stoneware plate or bowl (or the skillet/baking dish named in the description). ' +
+  'A real home portion with nothing on the plate that is not named here: no extra herbs, spices or garnish. ' +
   'No text, no labels, no logos, no watermark, no people, no hands.';
 
 /** The full prompt for one recipe, or throws when the recipe has no description. */
