@@ -133,7 +133,7 @@ test('a step never puts two brackets in a row or one inside another', () => {
   assert.deepEqual(bad, []);
 });
 
-test('everyday recipes: amounts follow the servings and raw liver is not rinsed', () => {
+test('everyday recipes: amounts follow the servings and raw meat is not rinsed', () => {
   const source = readFileSync(join(ROOT, 'android', 'app', 'src', 'main', 'kotlin', 'pl', 'spizarnia', 'app', 'data', 'EverydayHomeRecipes.kt'), 'utf8');
   // step texts are the lines that are one quoted sentence
   const steps = source.split(/\r?\n/).map((l) => l.trim()).filter((l) => /^".*[.!]",?$/.test(l));
@@ -141,7 +141,12 @@ test('everyday recipes: amounts follow the servings and raw liver is not rinsed'
   // an amount typed as text stays the same for 2 and for 8 servings; {q:300 ml} is scaled
   const typed = steps.filter((l) => /\d ?(ml|мл|g|г|l|л)(?![\p{L}}])/u.test(l.replace(/\{q:[^}]*\}/g, '')));
   assert.deepEqual(typed, []);
-  assert.deepEqual(steps.filter((l) => /Opłucz wątrób|Промийте печінку/.test(l)), []);
+  // water splashes the bacteria of raw meat over the kitchen: it is only patted dry
+  const rinsed = /(?:(?<!\p{L})(?:umyj|myj|opłucz|przepłucz|wypłucz|płucz) |(?<!\p{L})(?:по|про|об|ви)?мийте )[^.,]*(?<!\p{L})(?:kurcz|skrzyd|udk|pałk|wątr|mięs|schab|żeber|karków|wieprz|wołow|ryb|куряч|курк|крил|гоміл|стегн|печінк|м'яс|свин|ялович|ребер|фарш|риб)/iu;
+  assert.match('Промийте курячу печінку, зріжте плівки.', rinsed);
+  assert.match('Umyj pierś z kurczaka, osusz ją.', rinsed);
+  assert.doesNotMatch('Помийте помідори і наріжте кубиками приблизно по 2 см.', rinsed);
+  assert.deepEqual(steps.filter((l) => rinsed.test(l)), []);
 });
 
 test('bundler orders by _index.json, then by id, and passes unknown fields through', () => {

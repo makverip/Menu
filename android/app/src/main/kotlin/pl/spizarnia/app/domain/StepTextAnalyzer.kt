@@ -307,7 +307,14 @@ object StepTextAnalyzer {
     WORD_RX.findAll(name.lowercase().replace(Regex("\\([^)]*\\)"), " "))
       .map { it.value }
       .filter { it.length >= 3 && it !in STOP_WORDS }
-      .map { w -> w.take(maxOf(3, w.length - if (w.length <= 5) 1 else 2)) }
+      .flatMap { w -> IRREGULAR_STEMS[w] ?: listOf(w.take(maxOf(3, w.length - if (w.length <= 5) 1 else 2))) }
       .distinct()
       .toList()
+
+  /** Names whose forms do not share a stem: "пере" would find pepper in every "переверніть", and "sól" not in "solą". */
+  private val IRREGULAR_STEMS = mapOf(
+    "перець" to listOf("перець", "перц"),
+    "сіль" to listOf("сіль", "сілл", "солі"),
+    "sól" to listOf("sól", "soli", "solą")
+  )
 }
