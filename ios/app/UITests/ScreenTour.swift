@@ -130,7 +130,9 @@ final class ScreenTour: XCTestCase {
 
     // A dish whose second step has a timer of one minute
     restart()
-    type("klasyczne", into: "Danie lub produkt")
+    // A part of "klasyczne", so that it is the only dish found: "klasyczny" and "klasyczna" are the same word to the
+    // search, and of several dishes the time of day decides which are on the screen.
+    type("lasyczne", into: "Danie lub produkt")
     sleep(3)
     shot("szukanie-dania")
     closeKeyboard()
