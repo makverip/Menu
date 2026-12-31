@@ -128,6 +128,71 @@ test('a page with its own days, and one product at two prices', () => {
   assert.deepEqual(twice.notes, ['Ser gouda Pilos 300 g: two prices in one leaflet']);
 });
 
+/* ---------- the weekly leaflets, whose tags run two prices together ---------- */
+
+const terms = (offers) => offers.map((o) => [o.name, o.price, o.singlePrice, o.condition.qty ?? 1, o.loyalty, o.limit]);
+const several = (qty, ...more) => page(`* cena za 1 szt. przy zakupie ${qty} szt.`, `lub wielokrotności ${qty} szt.`, ...more);
+const roll = page('Bułka fitness', '80 g', '100 g = 1,11', 'Cena przed obniżką/', 'cena poza promocją:', '0,99/szt., 100 g = 1,24', several(4), '0,89*0,99', 'Taniej', 'przy zakupie 4');
+
+test('two prices run together: a cut, a price for several, a price as it is', () => {
+  const { offers, notes } = read(
+    page(
+      page('Winogrona jasne', 'bezpestkowe', '500 g', '1 kg = 17,98', '* cena przed obniżką:', '14,99/opak., 1 kg = 29,98', '8,9914,99*', '-40%'),
+      page('Miniarbuzy, luzem', '1 kg', '* cena przed obniżką/', 'cena poza promocją:', '1 kg = 9,99', 'Limit: 3 kg na paragon.', '7,999,99*', '-20% DESKA SERÓW'),
+      page('Ser gran reserva', '100 g', '1 kg = 99,90', '* cena przed obniżką:', '12,99/100 g, 1 kg = 129,90', '9,9912,99*', '-23%'),
+      roll,
+      page('LET’S HAVE', 'A PARTY!', 'Churrosy', '200 g', '1 kg = 49,95', '9,99', 'Supercena'),
+      page('Bułka typu górskiego', '75 g', '100 g = 1,32', '0,99', '75 g')
+    )
+  );
+  assert.deepEqual(notes, []);
+  assert.deepEqual(terms(offers), [
+    ['Winogrona jasne bezpestkowe 500 g', 8.99, 14.99, 1, '', 0],
+    ['Miniarbuzy, luzem 1 kg', 7.99, 9.99, 1, '', 0],
+    ['Ser gran reserva Deska Serów 100 g', 9.99, 12.99, 1, '', 0],
+    ['Bułka fitness 80 g', 0.89, 0.99, 4, '', 0],
+    ['Churrosy Let’S Have A Party! 200 g', 9.99, 0, 1, '', 0],
+    ['Bułka typu górskiego 75 g', 0.99, 0, 1, '', 0],
+  ]);
+  assert.deepEqual(offers.map((o) => [o.kind, o.percent]), [['promo', 40], ['promo', 20], ['promo', 23], ['promo', 0], ['regular', 0], ['regular', 0]]);
+});
+
+const APP = page('Szczegóły promocji dostępne', 'w aplikacji Lidl Plus.');
+const tartare = page('SOKOŁÓW', 'Tatar wołowy', '200 g', '100 g = 2,50', 'Cena przed obniżką/cena poza', 'promocją: 9,99/opak., 100 g = 5,00', '* cena za 1 opak. przy zakupie', '2 opak. lub wielokrotności 2 opak.', 'Limit: 4 opak. na ofertę.', APP);
+const tripe = page('RZEŹNIK', 'Flaki wołowe', '500 g', '1 kg = 17,98', '* cena przed obniżką:', '10,99/opak., 1 kg = 21,98', '8,9910,99*', '-18%');
+
+test('a coupon and a number of packs belong to the product whose footnote names them', () => {
+  const free = page('Awokado Hass', '1 szt.', 'Cena poza promocją: 6,99/szt.', 'Cena za 1 szt. przy zakupie 2 szt.', 'lub wielokrotności 2 szt.: 3,49/szt.', 'Limit: 3 szt. gratis na kupon.', APP, 'Aktywuj kupon i zeskanuj aplikację', '1 + 1 gratis', '6,99', 'Cena poza promocją', '3,49', 'To wychodzi', 'za sztukę');
+  const { offers, notes } = read(page('4,99*9,99', 'Zeskanuj aplikację', '-50%', 'przy zakupie 2', tartare, tripe, free));
+  assert.deepEqual(notes, []);
+  assert.deepEqual(terms(offers), [
+    ['Tatar wołowy Sokołów 200 g', 4.99, 9.99, 2, 'app', 4],
+    ['Flaki wołowe Rzeźnik 500 g', 8.99, 10.99, 1, '', 0],
+    ['Awokado Hass 1 szt.', 3.49, 6.99, 2, 'coupon', 0],
+  ]);
+
+  // A coupon no footnote explains could be anyone's.
+  const stray = read(page(tripe, 'Aktywuj kupon', 'i zeskanuj aplikację'));
+  assert.equal(stray.offers.length, 0);
+  assert.match(stray.notes[0], /coupon or a multi-buy/);
+});
+
+test('prices of the weekly leaflet that prove nothing are left out', () => {
+  const why = (text) => {
+    const { offers, notes } = read(text);
+    assert.equal(offers.length, 0);
+    return notes.join(' ');
+  };
+  assert.match(why(roll.replace('0,89*0,99', '0,79*0,99')), /no price tag agrees/);
+  assert.match(why(roll.replace('100 g = 1,24', '100 g = 1,50')), /disagree/);
+  assert.match(why(roll.replace('lub wielokrotności 4', 'lub wielokrotności 6')), /number of packs/);
+  // The tags of two cuts mixed up, without a percentage to tell: 12,99 is not the price of the first.
+  assert.match(why(page('Karkówka', '1 kg', '* cena przed obniżką:', '1 kg = 18,49', '11,99', '12,99', 'j p n', '18,49*')), /unclear/);
+  // Days in letters the PDF does not name.
+  assert.match(why(page(tripe, 'd d . d .')), /days of the page/);
+  assert.match(why(page('Corona', '330 ml', '1 L = 12,09', '3,99', 'Supercena', 'Piwa')), /alcohol/);
+});
+
 /* ---------- reading the site ---------- */
 
 const NOW = new Date('2026-12-24T11:00:00Z');
