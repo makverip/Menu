@@ -14,23 +14,25 @@ final class ScreenTour: XCTestCase {
     continueAfterFailure = true
     app.launchArguments = ["-AppleLanguages", "(pl)", "-AppleLocale", "pl_PL"]
 
-    // First start: Ukrainian, as on Android.
+    // First start: in the phone's language, as on Android. The other one is a tap away.
     app.launch()
     let launched = Date()
-    waitFor("Почати", 90)
+    waitFor("Zaczynamy", 90)
     note(String(format: "first screen %.1f s after the launch", Date().timeIntervalSince(launched)))
     shot("start")
+    tap("Українська")
+    waitFor("Почати", 10)
+    shot("start-ukrainska")
     tap("Polski")
-    shot("start-polski")
     tap("Zaczynamy")
     waitFor("Co dziś gotujemy?", 60)
     waitForPrefix("Wszystkie · 6", 90)
     note(String(format: "all recipes are listed %.1f s after the launch", Date().timeIntervalSince(launched)))
 
     shot("gotuj")
-    app.swipeUp()
+    swipeUp()
     shot("gotuj-nizej")
-    app.swipeDown()
+    swipeDown()
     tap("Filtry")
     shot("filtry")
     back()
@@ -98,25 +100,26 @@ final class ScreenTour: XCTestCase {
     tapTab("Promocje")
     sleep(8)
     shot("promocje")
-    app.swipeUp()
+    swipeUp()
     shot("promocje-nizej")
 
     // Profile
     restart()
     tap("Profil")
     shot("profil")
-    app.swipeUp()
+    swipeUp()
     shot("profil-nizej")
-    tapIfThere("Historia gotowania")
+    scrollTo("Historia gotowania")
+    tap("Historia gotowania")
     shot("historia")
     back()
     shot("profil-po-powrocie")
-    app.swipeDown()
+    scrollTo("Mam kod — dołącz", up: true)
     tapButton("Mam kod — dołącz")
     tapLastField()
     shot("kod-rodziny-klawiatura")
     tapButton("Anuluj")
-    app.swipeUp()
+    scrollTo("Dodaj własny przepis")
     tapButton("Dodaj własny przepis")
     sleep(1)
     shot("wlasny-przepis")
@@ -127,7 +130,9 @@ final class ScreenTour: XCTestCase {
 
     // A dish whose second step has a timer of one minute
     restart()
-    type("klasyczne", into: "Danie lub produkt")
+    // A part of "klasyczne", so that it is the only dish found: "klasyczny" and "klasyczna" are the same word to the
+    // search, and of several dishes the time of day decides which are on the screen.
+    type("lasyczne", into: "Danie lub produkt")
     sleep(3)
     shot("szukanie-dania")
     closeKeyboard()
@@ -135,7 +140,7 @@ final class ScreenTour: XCTestCase {
     tapFirst(startingWith: "Domowe naleśniki klasyczne")
     sleep(2)
     shot("przepis")
-    app.swipeUp()
+    swipeUp()
     shot("przepis-nizej")
     tap("Zacznij gotować")
     sleep(1)
@@ -198,8 +203,8 @@ final class ScreenTour: XCTestCase {
     shot("lista-po-ponownym-uruchomieniu")
     tapTab("Gotuj")
     tap("Profil")
-    app.swipeUp()
-    tapIfThere("Historia gotowania")
+    scrollTo("Historia gotowania")
+    tap("Historia gotowania")
     waitForPrefix("Domowe naleśniki klasyczne", 5)
     shot("historia-po-gotowaniu")
 
@@ -214,9 +219,11 @@ final class ScreenTour: XCTestCase {
     note(String(format: "restarted in %.1f s", Date().timeIntervalSince(start)))
   }
 
-  private func any(_ format: String, _ label: String) -> XCUIElement {
-    app.descendants(matching: .any).matching(NSPredicate(format: "label \(format) %@", label)).firstMatch
+  private func all(_ format: String, _ label: String) -> XCUIElementQuery {
+    app.descendants(matching: .any).matching(NSPredicate(format: "label \(format) %@", label))
   }
+
+  private func any(_ format: String, _ label: String) -> XCUIElement { all(format, label).firstMatch }
 
   /// The notification of the one-minute timer, on screen now.
   private func ringing() -> XCUIElement {
@@ -248,11 +255,11 @@ final class ScreenTour: XCTestCase {
     if !any("BEGINSWITH", label).waitForExistence(timeout: seconds) { miss(label + "…") }
   }
 
-  private func tap(_ label: String) { press(any("==", label), label) }
+  private func tap(_ label: String) { press(all("==", label), label) }
 
   /// Where a text beside it begins with the same words.
   private func tapButton(_ label: String) {
-    press(app.buttons.matching(NSPredicate(format: "label == %@", label)).firstMatch, "button \(label)")
+    press(app.buttons.matching(NSPredicate(format: "label == %@", label)), "button \(label)")
   }
 
   private func tapField(_ index: Int) {
@@ -264,50 +271,89 @@ final class ScreenTour: XCTestCase {
   /// The "+" of the first product found. The card, a button too, carries the names of all that is in it.
   private func tapPlus() {
     let plus = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@ OR label BEGINSWITH %@", "Dodaj", "Zwiększ ilość"))
-    let found = plus.allElementsBoundByIndex.first { $0.frame.width < 60 && $0.frame.minY > 250 }
-    guard let found else {
-      miss("plus of a product")
-      return shot("brak")
+    func reachable() -> XCUIElement? {
+      plus.allElementsBoundByIndex.first { $0.frame.width < 60 && $0.frame.minY > 250 && $0.isHittable }
     }
-    press(found, found.label)
+    var found = reachable()
+    if found == nil {
+      // The tile of a leaflet offer is higher than the others.
+      note("no plus above the keyboard")
+      closeKeyboard()
+      found = reachable()
+    }
+    guard let product = found else { return absent("plus of a product") }
+    press(product, product.label)
   }
 
   /// Scrolls the list a little, which must close the keyboard.
   private func closeKeyboard() {
     app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5))
       .press(forDuration: 0.05, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)))
-    sleep(1)
+    waitUntilStill()
     if app.keyboards.firstMatch.exists { miss("scrolling closes the keyboard") }
   }
 
   private func tapLastField() { tapField(max(app.textViews.count - 1, 0)) }
 
-  /// A tab's icon and its text both carry its name.
-  private func tapTab(_ label: String) {
-    // "Lista, Lista", or "Lista, 4, Lista" with a number on it.
-    press(app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@ AND label ENDSWITH %@", label + ", ", ", " + label)).firstMatch, "tab \(label)")
+  private func swipeUp() {
+    app.swipeUp()
+    waitUntilStill()
   }
 
-  private func tapFirst(startingWith label: String, orAny other: String? = nil) {
-    let element = any("BEGINSWITH", label)
-    if let other, !element.waitForExistence(timeout: 3) {
-      press(any("BEGINSWITH", other), other + "…")
-    } else {
-      press(element, label + "…")
+  private func swipeDown() {
+    app.swipeDown()
+    waitUntilStill()
+  }
+
+  /// A finger put on a list that still glides only stops it, as everywhere on the iPhone: such a tap opens nothing.
+  private func waitUntilStill() {
+    var before = places()
+    for _ in 0..<12 {
+      usleep(700_000)
+      let now = places()
+      if now == before { return }
+      before = now
+    }
+    note("still moving")
+  }
+
+  /// Where everything on the screen is.
+  private func places() -> [CGRect] {
+    func frames(_ element: XCUIElementSnapshot) -> [CGRect] { [element.frame] + element.children.flatMap(frames) }
+    guard let screen = try? app.snapshot() else { return [] }
+    return frames(screen)
+  }
+
+  /// Scrolls the profile, which is longer than the screen, until the text is clear of its edges.
+  private func scrollTo(_ label: String, up: Bool = false) {
+    for _ in 0..<5 {
+      let text = any("==", label)
+      if text.exists, text.frame.midY > 130, text.frame.midY < app.frame.height - 70 { return }
+      if up { swipeDown() } else { swipeUp() }
     }
   }
 
+  private func tapTab(_ label: String) {
+    // "Lista", or "4, Lista" with a number on it.
+    press(app.buttons.matching(NSPredicate(format: "label == %@ OR label ENDSWITH %@", label, ", " + label)), "tab \(label)")
+  }
+
+  private func tapFirst(startingWith label: String) { press(all("BEGINSWITH", label), label + "…") }
+
   private func tapIfThere(_ label: String) {
-    let element = any("==", label)
-    if element.waitForExistence(timeout: 2) { press(element, label) } else { note("not there: \(label)") }
+    if any("==", label).waitForExistence(timeout: 2) { press(all("==", label), label) } else { note("not there: \(label)") }
+  }
+
+  /// What is behind a dialog may stay in the tree: of several alike, takes the one a finger can reach.
+  private func press(_ alike: XCUIElementQuery, _ label: String) {
+    let first = alike.firstMatch
+    guard first.waitForExistence(timeout: 10) else { return absent(label) }
+    let front = first.isHittable ? first : alike.allElementsBoundByIndex.first { $0.isHittable }
+    press(front ?? first, label)
   }
 
   private func press(_ element: XCUIElement, _ label: String) {
-    guard element.waitForExistence(timeout: 10) else {
-      miss(label)
-      shot("brak")
-      return
-    }
+    guard element.waitForExistence(timeout: 10) else { return absent(label) }
     if !element.isHittable { note("covered: \(label)") }
     let start = Date()
     element.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.5)).tap()
@@ -359,6 +405,11 @@ final class ScreenTour: XCTestCase {
   private func miss(_ label: String) {
     missing.append(label)
     note("MISSING \(label)")
+  }
+
+  private func absent(_ label: String) {
+    miss(label)
+    shot("brak")
   }
 
   private func note(_ line: String) {

@@ -384,8 +384,12 @@ private fun CaptureColumn(content: @Composable ColumnScope.(camera: Modifier, ca
       verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
       // The card in place of the picture holds text, so it may grow; the camera needs one exact height.
-      if (isLow) content(Modifier.height(240.dp), Modifier.heightIn(min = 240.dp))
-      else content(Modifier.weight(1f), Modifier.weight(1f))
+      // One call for both cases: two calls would build the content anew when the keyboard comes up, and the
+      // field that asked for the keyboard would lose it at once.
+      content(
+        if (isLow) Modifier.height(240.dp) else Modifier.weight(1f),
+        if (isLow) Modifier.heightIn(min = 240.dp) else Modifier.weight(1f)
+      )
     }
   }
 }
