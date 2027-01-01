@@ -18,7 +18,7 @@ class CreditsTest {
     val shown = SeedCatalog.ingredients.mapNotNull { i -> commonsFile(CanonicalPhotoCatalog.photoUrlFor(i.id))?.let { i.id to it } }.toMap()
     val credited = Credits.PHOTOS.flatMap { p -> p.productIds.map { it to p.file } }.toMap()
     assertTrue(shown.size > 20)
-    assertEquals(shown.toSortedMap(), credited.toSortedMap())
+    assertEquals(shown.toList().sortedBy { it.first }, credited.toList().sortedBy { it.first })
     assertTrue(Credits.PHOTOS.all { it.author.isNotBlank() && it.licence.isNotBlank() })
   }
 
