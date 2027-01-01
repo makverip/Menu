@@ -119,8 +119,8 @@
           "key": "whole_chicken"
         }
       ],
-      "textPl": "Opłucz {i:whole_chicken|kurczaka}, włóż do dużego garnka i zalej {q:3000 ml} zimnej wody.",
-      "textUk": "Ополосніть {i:whole_chicken|курку}, покладіть у велику каструлю й залийте {q:3000 ml} холодної води."
+      "textPl": "Włóż {i:whole_chicken|kurczaka} do dużego garnka i zalej {q:3000 ml} zimnej wody.",
+      "textUk": "Покладіть {i:whole_chicken|курку} у велику каструлю й залийте {q:3000 ml} холодної води."
     },
     {
       "id": "s2",

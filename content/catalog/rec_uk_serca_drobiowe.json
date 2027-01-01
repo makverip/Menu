@@ -104,8 +104,8 @@
           "key": "chicken_hearts"
         }
       ],
-      "textPl": "Opłucz {i:chicken_hearts|serca}, odetnij tłuszcz i naczynia, a większe przekrój wzdłuż na pół.",
-      "textUk": "Промийте {i:chicken_hearts|сердечка}, зріжте жир і судини, а більші розріжте вздовж навпіл."
+      "textPl": "Osusz {i:chicken_hearts|serca} ręcznikiem papierowym, odetnij tłuszcz i naczynia, a większe przekrój wzdłuż na pół.",
+      "textUk": "Обсушіть {i:chicken_hearts|сердечка} паперовим рушником, зріжте жир і судини, а більші розріжте вздовж навпіл."
     },
     {
       "id": "s2",

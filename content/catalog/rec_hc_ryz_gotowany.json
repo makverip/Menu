@@ -60,12 +60,6 @@
           "key": "rice"
         }
       ],
-      "timer": {
-        "minSec": 60,
-        "maxSec": 120,
-        "labelPl": "Płukanie",
-        "labelUk": "Промивання"
-      },
       "textPl": "Przepłucz {i:rice|ryż} na sitku pod zimną bieżącą wodą (ok. 1–2 min), aż woda spływająca spod sitka będzie prawie przejrzysta.",
       "textUk": "Промийте {i:rice|рис} у ситі під холодною проточною водою (приблизно 1–2 хвилини), поки вода, що стікає знизу, не стане майже прозорою."
     },

@@ -99,8 +99,8 @@
           "key": "onion"
         }
       ],
-      "textPl": "Opłucz {i:chicken_liver|wątróbkę}, odetnij błony i przekrój większe kawałki na pół. {i:onion|Cebulę} pokrój w półplasterki.",
-      "textUk": "Промийте {i:chicken_liver|печінку}, зріжте плівки й розріжте більші шматки навпіл. {i:onion|Цибулю} наріжте півкільцями."
+      "textPl": "Osusz {i:chicken_liver|wątróbkę} ręcznikiem papierowym, odetnij błony i przekrój większe kawałki na pół. {i:onion|Cebulę} pokrój w półplasterki.",
+      "textUk": "Обсушіть {i:chicken_liver|печінку} паперовим рушником, зріжте плівки й розріжте більші шматки навпіл. {i:onion|Цибулю} наріжте півкільцями."
     },
     {
       "id": "s2",

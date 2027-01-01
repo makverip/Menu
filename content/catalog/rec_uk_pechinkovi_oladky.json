@@ -99,8 +99,8 @@
           "key": "chicken_liver"
         }
       ],
-      "textPl": "Oczyść {i:chicken_liver|wątróbkę} z błonek i żyłek, opłucz i osusz ręcznikiem papierowym.",
-      "textUk": "Очистіть {i:chicken_liver|печінку} від плівок і жилок, промийте й обсушіть паперовим рушником."
+      "textPl": "Oczyść {i:chicken_liver|wątróbkę} z błonek i żyłek, a potem osusz ręcznikiem papierowym.",
+      "textUk": "Очистіть {i:chicken_liver|печінку} від плівок і жилок, а потім обсушіть паперовим рушником."
     },
     {
       "id": "s2",

@@ -369,7 +369,8 @@ function analyze(entry, ctx) {
 
   const structured = structuredSteps(r);
   if (structured.length) {
-    const bad = structured.filter((s) => !s.timer && (hasDuration(s.textPl) || hasDuration(s.textUk)));
+    // Washing is not timed, whatever its text says (the same in lib/recipe-validate.js).
+    const bad = structured.filter((s) => !s.timer && s.action !== 'wash' && (hasDuration(s.textPl) || hasDuration(s.textUk)));
     if (bad.length) q.durationNoTimer = `${bad.length} of ${structured.length} structured step(s) mention a duration without a timer`;
     const waits = structured.filter((s) => !s.timer && WAIT_ACTIONS.has(s.action));
     if (waits.length) q.waitNoTimer = waits.map((s) => `${s.id} ${s.action}`).join(', ');
