@@ -99,7 +99,7 @@
         "labelUk": "Рис"
       },
       "textPl": "Wsyp {i:rice|ryż} do wrzątku z {i:salt|solą} i ugotuj na sypko.",
-      "textUk": "Всипте {i:rice|рис} в окріп із {i:salt|сіллю} й зваріть до розсипчастості.",
+      "textUk": "Всипте {i:rice|рис} у киплячу воду із {i:salt|сіллю} й зваріть до розсипчастості.",
       "cuePl": "ziarna są miękkie, ale sypkie",
       "cueUk": "зерна м'які, але розсипчасті"
     },
@@ -143,7 +143,7 @@
         "labelUk": "Курка"
       },
       "textPl": "Rozgrzej {i:oil|olej} na patelni i podsmaż na nim {i:chicken_fillet|kurczaka} z {i:onion|cebulą}, dopraw {i:salt|solą} i {i:black_pepper|pieprzem}.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді й обсмажте на ній {i:chicken_fillet|курку} з {i:onion|цибулею}, приправте {i:salt|сіллю} й поперчіть {i:black_pepper|перцем}.",
+      "textUk": "Розігрійте {i:oil|олію} на пательні й обсмажте на ній {i:chicken_fillet|курку} з {i:onion|цибулею}, приправте {i:salt|сіллю} й поперчіть {i:black_pepper|перцем}.",
       "cuePl": "mięso jest białe i lekko zrumienione",
       "cueUk": "м'ясо біле й злегка підрум'янене"
     },

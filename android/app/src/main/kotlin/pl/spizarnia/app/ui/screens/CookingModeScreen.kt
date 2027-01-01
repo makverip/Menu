@@ -234,14 +234,14 @@ fun CookingModeScreen(
           .clip(AppShapes.Control)
           .background(BgInput)
           .clickable(role = Role.Button) { showServings = true }
-          .semantics(mergeDescendants = true) { contentDescription = "${str.cookServingsCd}: ${yieldLabel(recipe, servings, str)}" }
+          .semantics(mergeDescendants = true) { contentDescription = "${str.cookServingsCd}: ${yieldLabel(recipe, servings, lang, str)}" }
           .padding(horizontal = 12.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp)
       ) {
         Icon(CookingIcons.Servings, contentDescription = null, tint = TextPrimary, modifier = Modifier.size(20.dp))
         Text(
-          text = yieldLabel(recipe, servings, str),
+          text = yieldLabel(recipe, servings, lang, str),
           style = MaterialTheme.typography.titleSmall,
           color = TextPrimary,
           maxLines = 1
@@ -398,6 +398,7 @@ fun CookingModeScreen(
       recipe = recipe,
       servings = servings,
       warn = session.stepIndex > 1,
+      lang = lang,
       str = str,
       onChange = vm::setCookingServings,
       onDismiss = { showServings = false }
@@ -510,7 +511,7 @@ private fun PrepPage(
     for (p in recipe.prepAhead) {
       NoticeCard(
         icon = CookingIcons.Timer,
-        text = if (lang == AppLanguage.PL) p.textPl.ifBlank { p.textUk } else p.textUk.ifBlank { p.textPl },
+        text = lang.pick(p.textPl, p.textUk),
         warning = true
       )
     }
@@ -1485,6 +1486,7 @@ private fun ServingsDialog(
   recipe: Recipe,
   servings: Int,
   warn: Boolean,
+  lang: AppLanguage,
   str: AppStrings,
   onChange: (Int) -> Unit,
   onDismiss: () -> Unit
@@ -1504,7 +1506,7 @@ private fun ServingsDialog(
         enabled = servings > 1
       )
       Text(
-        text = yieldLabel(recipe, servings, str),
+        text = yieldLabel(recipe, servings, lang, str),
         style = MaterialTheme.typography.headlineSmall,
         color = TextPrimary,
         textAlign = TextAlign.Center,
@@ -1525,10 +1527,10 @@ private fun ServingsDialog(
 // Small pieces
 
 /** "4 porcje", or "12 szt." for a recipe that yields pieces (plan §B6). */
-private fun yieldLabel(recipe: Recipe, servings: Int, str: AppStrings): String {
+private fun yieldLabel(recipe: Recipe, servings: Int, lang: AppLanguage, str: AppStrings): String {
   if (recipe.yieldMode == Recipe.YIELD_PIECES && recipe.yieldCount > 0) {
     val pieces = (recipe.yieldCount * CookingScaler.factor(recipe, servings)).roundToInt().coerceAtLeast(1)
-    return "$pieces ${UnitCode.PCS.label(if (str === PlStrings) AppLanguage.PL else AppLanguage.UK)}"
+    return "$pieces ${UnitCode.PCS.label(lang)}"
   }
   return str.servingsShort(servings)
 }

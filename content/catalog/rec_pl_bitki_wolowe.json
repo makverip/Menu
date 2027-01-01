@@ -166,7 +166,7 @@
         "labelUk": "Одна порція"
       },
       "textPl": "Rozgrzej {i:oil|olej} na patelni i smaż bitki partiami na dużym ogniu, aż się zrumienią z obu stron.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді й смажте битки порціями на сильному вогні, доки не підрум'яняться з обох боків.",
+      "textUk": "Розігрійте {i:oil|олію} на пательні й смажте битки порціями на сильному вогні, доки не підрум'яняться з обох боків.",
       "cuePl": "mięso ma złotobrązową skórkę",
       "cueUk": "м'ясо вкрите золотисто-коричневою скоринкою"
     },
@@ -189,7 +189,7 @@
         "labelUk": "Цибуля"
       },
       "textPl": "Na tej samej patelni podsmaż cebulę do miękkości, zbierając drewnianą łyżką przyrumienione resztki z dna.",
-      "textUk": "На цій самій сковороді підсмажте цибулю до м'якості, зіскрібаючи дерев'яною лопаткою підрум'янені залишки з дна.",
+      "textUk": "На цій самій пательні підсмажте цибулю до м'якості, зіскрібаючи дерев'яною лопаткою підрум'янені залишки з дна.",
       "cuePl": "cebula jest miękka i złota",
       "cueUk": "цибуля м'яка й золотиста"
     },

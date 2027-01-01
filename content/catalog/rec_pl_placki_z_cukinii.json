@@ -51,7 +51,7 @@
       "quantity": 80,
       "unitCode": "g",
       "notePl": "6 łyżek",
-      "noteUk": "6 ст. ложок"
+      "noteUk": "6 столових ложок"
     },
     {
       "ingredientId": "garlic",
@@ -216,7 +216,7 @@
         "labelUk": "Один бік"
       },
       "textPl": "Rozgrzej {i:oil|olej} na patelni i smaż placki nakładane łyżką porcjami, aż zrumienią się z obu stron.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді й смажте оладки, викладаючи їх ложкою, порціями, доки не підрум'яняться з обох боків.",
+      "textUk": "Розігрійте {i:oil|олію} на пательні й смажте оладки, викладаючи їх ложкою, порціями, доки не підрум'яняться з обох боків.",
       "cuePl": "spód jest złoty, a placek łatwo się odwraca",
       "cueUk": "спідній бік золотистий, а оладку легко перевернути"
     },

@@ -249,6 +249,12 @@ test('the list of leaflets: names, days, and where the pages are', () => {
   assert.equal(one.pageUrl(12), `${STORE}/GAZ-INTERNET-SWIETA_INT-1796000000-0012.jpg`);
 });
 
+test('a cover put up anew, with a time in its address, leads to the same pages', () => {
+  const [one] = listAuchanLeaflets(card({ cover: `${STORE}/2629_INT-1798712880-0001-354x540.1798713031.jpg` }));
+  assert.equal(one.pageUrl(1), `${STORE}/2629_INT-1798712880-0001.jpg`);
+  assert.equal(one.pageUrl(12), `${STORE}/2629_INT-1798712880-0012.jpg`);
+});
+
 test('a card that cannot be read is told of, and a page without any is a failure', () => {
   const logs = [];
   const html = card() + card({ id: 'bez-okladki', cover: 'https://www.auchan.pl/x.svg' }) + card({ id: 'bez-dat', to: 'wkrótce' });

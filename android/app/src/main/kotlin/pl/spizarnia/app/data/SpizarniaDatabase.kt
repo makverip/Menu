@@ -47,6 +47,8 @@ class SpizarniaDatabase(context: Context) :
         ingredient_id TEXT,
         name_pl TEXT NOT NULL,
         name_uk TEXT NOT NULL,
+        name_en TEXT NOT NULL DEFAULT '',
+        name_ru TEXT NOT NULL DEFAULT '',
         quantity REAL NOT NULL,
         unit_code TEXT NOT NULL,
         aisle_id TEXT NOT NULL,
@@ -115,6 +117,8 @@ class SpizarniaDatabase(context: Context) :
         ingredient_id TEXT,
         name_pl TEXT NOT NULL,
         name_uk TEXT NOT NULL,
+        name_en TEXT NOT NULL DEFAULT '',
+        name_ru TEXT NOT NULL DEFAULT '',
         needed_qty REAL NOT NULL,
         unit_code TEXT NOT NULL,
         aisle_id TEXT NOT NULL,
@@ -282,6 +286,9 @@ class SpizarniaDatabase(context: Context) :
     if (oldVersion < 14) {
       for (sql in V14_SQL) runCatching { db.execSQL(sql) }
     }
+    if (oldVersion < 15) {
+      for (sql in V15_COLUMNS) runCatching { db.execSQL(sql) }
+    }
     // The schema changed: re-apply the signed content pack on next sync.
     putSettingInternal(db, KEY_CONTENT_PACK_VERSION, "0")
     putSettingInternal(db, KEY_CONTENT_PACK_CHECKED_AT, "0")
@@ -401,16 +408,17 @@ class SpizarniaDatabase(context: Context) :
     readableDatabase.rawQuery(
       """
       SELECT id, ingredient_id, name_pl, name_uk, quantity, unit_code, aisle_id, updated_at, image_url,
-             stocked_at, remind_after, snooze_count
+             stocked_at, remind_after, snooze_count, name_en, name_ru
       FROM pantry_items ORDER BY name_pl COLLATE NOCASE ASC
       """.trimIndent(),
       null
     ).use { c ->
       while (c.moveToNext()) {
+        val ingId = c.getStringOrNull(1)
         list.add(
           PantryItem(
             id = c.getString(0),
-            ingredientId = c.getStringOrNull(1),
+            ingredientId = ingId,
             namePl = c.getString(2),
             nameUk = c.getString(3),
             quantity = c.getDouble(4),
@@ -420,7 +428,9 @@ class SpizarniaDatabase(context: Context) :
             imageUrl = c.getString(8).orEmpty(),
             stockedAt = c.getLong(9),
             remindAfter = c.getLong(10),
-            snoozeCount = c.getInt(11)
+            snoozeCount = c.getInt(11),
+            nameEn = c.getString(12).orEmpty().ifBlank { CatalogTranslations.nameEn(ingId) },
+            nameRu = c.getString(13).orEmpty().ifBlank { CatalogTranslations.nameRu(ingId) }
           )
         )
       }
@@ -496,6 +506,8 @@ class SpizarniaDatabase(context: Context) :
           put("ingredient_id", item.ingredientId)
           put("name_pl", item.namePl)
           put("name_uk", item.nameUk)
+          put("name_en", item.nameEn)
+          put("name_ru", item.nameRu)
           put("quantity", item.quantity)
           put("unit_code", item.unitCode)
           put("aisle_id", item.aisleId)
@@ -520,16 +532,17 @@ class SpizarniaDatabase(context: Context) :
       """
       SELECT id, ingredient_id, name_pl, name_uk, needed_qty, unit_code, aisle_id,
              attached_promo_id, buy_pack_qty, buy_pack_unit_code, is_checked, updated_at,
-             assigned_store_id, is_store_locked, image_url
+             assigned_store_id, is_store_locked, image_url, name_en, name_ru
       FROM shopping_items
       """.trimIndent(),
       null
     ).use { c ->
       while (c.moveToNext()) {
+        val ingId = c.getStringOrNull(1)
         list.add(
           ShoppingItem(
             id = c.getString(0),
-            ingredientId = c.getStringOrNull(1),
+            ingredientId = ingId,
             namePl = c.getString(2),
             nameUk = c.getString(3),
             neededQty = c.getDouble(4),
@@ -542,7 +555,9 @@ class SpizarniaDatabase(context: Context) :
             updatedAt = c.getLong(11),
             assignedStoreId = c.getStringOrNull(12),
             isStoreLocked = c.getInt(13) != 0,
-            imageUrl = c.getString(14).orEmpty()
+            imageUrl = c.getString(14).orEmpty(),
+            nameEn = c.getString(15).orEmpty().ifBlank { CatalogTranslations.nameEn(ingId) },
+            nameRu = c.getString(16).orEmpty().ifBlank { CatalogTranslations.nameRu(ingId) }
           )
         )
       }
@@ -561,6 +576,8 @@ class SpizarniaDatabase(context: Context) :
           put("ingredient_id", item.ingredientId)
           put("name_pl", item.namePl)
           put("name_uk", item.nameUk)
+          put("name_en", item.nameEn)
+          put("name_ru", item.nameRu)
           put("needed_qty", item.neededQty)
           put("unit_code", item.unitCode)
           put("aisle_id", item.aisleId)
@@ -696,7 +713,7 @@ class SpizarniaDatabase(context: Context) :
              mechanic_type, min_buy_qty, free_qty, second_discount_percent,
              promo_badge_pl, promo_badge_uk, loyalty_card, limit_label, box_key,
              leaflet_url, leaflet_page_no, price_kind, lowest_price_30, starts_at, ends_at,
-             box_status, limit_packs, image_url
+             box_status, limit_packs, image_url, promo_badge_en, promo_badge_ru
       FROM store_promos
       ORDER BY discount_percent DESC
       """.trimIndent(),
@@ -734,7 +751,9 @@ class SpizarniaDatabase(context: Context) :
             endsAt = c.getString(25).orEmpty(),
             boxStatus = c.getString(26).orEmpty().let { name -> BoxReadingStatus.entries.firstOrNull { it.name == name } },
             limitPacks = c.getInt(27),
-            imageUrl = c.getString(28).orEmpty()
+            imageUrl = c.getString(28).orEmpty(),
+            promoBadgeEn = c.getString(29).orEmpty(),
+            promoBadgeRu = c.getString(30).orEmpty()
           )
         )
       }
@@ -762,6 +781,8 @@ class SpizarniaDatabase(context: Context) :
       put("second_discount_percent", promo.secondDiscountPercent)
       put("promo_badge_pl", promo.promoBadgePl)
       put("promo_badge_uk", promo.promoBadgeUk)
+      put("promo_badge_en", promo.promoBadgeEn)
+      put("promo_badge_ru", promo.promoBadgeRu)
       put("loyalty_card", promo.loyaltyCard)
       put("limit_label", promo.limitLabel)
       put("box_key", promo.boxKey)
@@ -1194,7 +1215,7 @@ class SpizarniaDatabase(context: Context) :
 
   companion object {
     private const val DB_NAME = "spizarnia.db"
-    private const val DB_VERSION = 14
+    private const val DB_VERSION = 15
 
     /** Added in v9 (recipe v2); each runs on its own so a column that already exists cannot stop the rest. */
     private val V9_COLUMNS = listOf(
@@ -1231,6 +1252,16 @@ class SpizarniaDatabase(context: Context) :
       "ALTER TABLE pantry_items ADD COLUMN snooze_count INTEGER NOT NULL DEFAULT 0"
     )
 
+    /** Added in v15: EN/RU names on pantry & shopping rows and EN/RU promo badges. */
+    private val V15_COLUMNS = listOf(
+      "ALTER TABLE pantry_items ADD COLUMN name_en TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE pantry_items ADD COLUMN name_ru TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE shopping_items ADD COLUMN name_en TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE shopping_items ADD COLUMN name_ru TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE store_promos ADD COLUMN promo_badge_en TEXT NOT NULL DEFAULT ''",
+      "ALTER TABLE store_promos ADD COLUMN promo_badge_ru TEXT NOT NULL DEFAULT ''"
+    )
+
     /** Where the app read leaflets before version 13 and product pictures before 14; it takes nothing from there any more. */
     private const val RETIRED_LEAFLET_HOST = "blix.pl"
     private const val RETIRED_PRODUCT_PHOTO_HOST = "themealdb.com"
@@ -1264,6 +1295,8 @@ class SpizarniaDatabase(context: Context) :
         second_discount_percent INTEGER NOT NULL DEFAULT 0,
         promo_badge_pl TEXT NOT NULL DEFAULT '',
         promo_badge_uk TEXT NOT NULL DEFAULT '',
+        promo_badge_en TEXT NOT NULL DEFAULT '',
+        promo_badge_ru TEXT NOT NULL DEFAULT '',
         loyalty_card TEXT NOT NULL DEFAULT '',
         limit_label TEXT NOT NULL DEFAULT '',
         box_key TEXT NOT NULL DEFAULT '',
@@ -1324,6 +1357,12 @@ class SpizarniaDatabase(context: Context) :
     /** When the last pantry push was sent, and how many in a row went unanswered. */
     const val KEY_PUSH_LAST_AT = "reminders_push_last_at"
     const val KEY_PUSH_IGNORED = "reminders_push_ignored"
+    const val KEY_PROMO_ALERTS_PUSH = "promo_alerts_push"
+    const val KEY_PROMO_ALERTS_HOUR = "promo_alerts_hour"
+    const val KEY_PROMO_ALERTS_STORES = "promo_alerts_stores"
+    const val KEY_PROMO_ALERTS_LAST_AT = "promo_alerts_last_at"
+    const val KEY_PROMO_ALERTS_SEEN_IDS = "promo_alerts_seen_ids"
+    const val KEY_PROMO_ALERTS_SEEN_INIT = "promo_alerts_seen_init"
     const val KEY_ONBOARDING_DONE = "onboarding_done"
     const val KEY_LAST_PROMO_SYNC = "last_promo_sync"
     const val KEY_LAST_RECIPE_SYNC = "last_recipe_sync"

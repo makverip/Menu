@@ -177,7 +177,7 @@
         "labelUk": "Овочі"
       },
       "textPl": "Na patelni rozgrzej {i:oil|olej}, podsmaż posiekaną {i:onion|cebulę} i startą {i:carrot|marchewkę}, a potem wmieszaj {i:tomato_passata|passatę}.",
-      "textUk": "На сковороді розігрійте {i:oil|олію}, підсмажте дрібно нарізану {i:onion|цибулю} й терту {i:carrot|моркву}, а потім вмішайте {i:tomato_passata|томатну пасату}.",
+      "textUk": "На пательні розігрійте {i:oil|олію}, підсмажте дрібно нарізану {i:onion|цибулю} й терту {i:carrot|моркву}, а потім вмішайте {i:tomato_passata|томатну пасату}.",
       "cuePl": "warzywa są miękkie",
       "cueUk": "овочі м'які"
     },

@@ -108,7 +108,7 @@
         }
       ],
       "textPl": "Pokrój {i:pork_neck|karkówkę} w grubą kostkę. Obierz i umyj {i:potatoes|ziemniaki}, pokrój je w cząstki lub duże kawałki, a {i:onion|cebulę} w piórka.",
-      "textUk": "Наріжте {i:pork_neck|свинячу шию} крупними кубиками. Очистіть і помийте {i:potatoes|картоплю}, наріжте часточками або великими шматочками, а {i:onion|цибулю} — тонкими півкільцями."
+      "textUk": "Наріжте {i:pork_neck|свинячу шию} крупними кубиками. Очистіть і помийте {i:potatoes|картоплю}, наріжте часточками або великими шматочками, а {i:onion|цибулю} поріжте тонкими півкільцями."
     },
     {
       "id": "s2",

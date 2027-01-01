@@ -58,7 +58,7 @@
       "quantity": 1,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "sugar",
@@ -68,7 +68,7 @@
       "unitCode": "g",
       "scaling": "to_taste",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "salt",
@@ -78,7 +78,7 @@
       "unitCode": "g",
       "scaling": "to_taste",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "black_pepper",

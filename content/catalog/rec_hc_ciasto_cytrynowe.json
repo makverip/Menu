@@ -77,22 +77,32 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 175 °C i wyłóż prostokątną formę keksową o długości około 25 cm papierem do pieczenia. Upewnij się, że masło jest miękkie, w temperaturze pokojowej.",
+      "textUk": "Увімкніть духовку на 175 °C і застеліть прямокутну форму для кексу завдовжки близько 25 см пергаментом. Переконайтеся, що масло м'яке, кімнатної температури."
+    },
+    {
+      "id": "s2",
       "action": "grate",
       "tools": [
         "grater",
-        "bowl",
-        "oven"
+        "bowl"
       ],
       "uses": [
         {
           "key": "lemon"
         }
       ],
-      "textPl": "Sparz {i:lemon|cytryny}, zetrzyj z nich skórkę i wyciśnij sok. Włącz piekarnik, formę keksową około 25 cm wyłóż papierem.",
-      "textUk": "Ошпарте {i:lemon|лимони}, натріть цедру й вичавіть сік. Увімкніть духовку, форму для кексу близько 25 см застеліть пергаментом."
+      "textPl": "Umyj {i:lemon|cytryny}, polej je gorącą wodą i osusz ręcznikiem. Zetrzyj na drobnej tarce tylko żółtą część skórki (bez białej gorzkiej warstwy), a potem przekrój owoce i wyciśnij sok do osobnej miseczki.",
+      "textUk": "Помийте {i:lemon|лимони}, облийте їх гарячою водою й обсушіть рушником. Натріть на дрібній тертці тільки жовту частину шкірки лимона (без білої гіркої частини), а потім розріжте плоди й вичавіть сік в окрему мисочку."
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "whisk",
       "tools": [
         "mixer",
@@ -108,10 +118,35 @@
         {
           "key": "lemon",
           "part": 0
-        },
+        }
+      ],
+      "textPl": "W dużej misce utrzyj mikserem miękkie {i:butter|masło} z {i:sugar|cukrem} i startą skórką z {i:lemon|cytryn}, aż masa stanie się jasna i puszysta.",
+      "textUk": "У великій мисці збийте міксером м'яке {i:butter|масло} з {i:sugar|цукром} і натертою шкіркою {i:lemon|лимонів}, доки маса не стане світлою й пухкою.",
+      "cuePl": "masa jest jasna, kremowa i puszysta",
+      "cueUk": "маса світла, кремова й пухка"
+    },
+    {
+      "id": "s4",
+      "action": "whisk",
+      "tools": [
+        "mixer",
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "eggs"
-        },
+        }
+      ],
+      "textPl": "Rozbijaj {i:eggs|jajka} do miski po jednym, za każdym razem dokładnie miksując, aż składniki dobrze się wymieszają.",
+      "textUk": "Розбивайте {i:eggs|яйця} у миску по одному, щоразу добре збиваючи міксером, поки всі продукти добре не змішаються."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "flour"
         },
@@ -119,11 +154,28 @@
           "key": "baking_powder"
         }
       ],
-      "textPl": "Utrzyj miękkie {i:butter|masło} z {i:sugar|cukrem} i skórką z {i:lemon|cytryn}, dodawaj po jednym {i:eggs|jajku}. Wmieszaj {i:flour|mąkę} z {i:baking_powder|proszkiem} i kilka łyżek soku.",
-      "textUk": "Збийте м'яке {i:butter|масло} з {i:sugar|цукром} і цедрою {i:lemon|лимонів}, по одному додайте {i:eggs|яйця}. Вмішайте {i:flour|борошно} з {i:baking_powder|розпушувачем} і кілька ложок соку."
+      "textPl": "W osobnej misce wymieszaj łyżką {i:flour|mąkę} z {i:baking_powder|proszkiem do pieczenia}, żeby równomiernie się rozprowadził.",
+      "textUk": "В окремій мисці перемішайте ложкою {i:flour|борошно} з {i:baking_powder|розпушувачем}, щоб він рівномірно розподілився."
     },
     {
-      "id": "s3",
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "lemon",
+          "part": 0
+        }
+      ],
+      "textPl": "Wsypuj stopniowo mąkę z proszkiem do miski z masą maślaną, wlej kilka łyżek wyciśniętego soku z {i:lemon|cytryny} (resztę soku zostaw do lukru) i delikatnie wymieszaj łyżką lub łopatką, aż nie zostanie grudek.",
+      "textUk": "Поступово всипайте борошно з розпушувачем до масляної маси, влийте кілька столових ложок вичавленого соку {i:lemon|лимона} (решту соку залиште для глазурі) й обережно перемішайте ложкою або лопаткою, щоб не залишилося грудочок.",
+      "cuePl": "ciasto jest gładkie i gęste, bez grudek mąki",
+      "cueUk": "тісто гладке й густе, без грудочок борошна"
+    },
+    {
+      "id": "s7",
       "action": "bake",
       "oven": {
         "celsius": 175,
@@ -141,13 +193,13 @@
         "labelPl": "Keks",
         "labelUk": "Кекс"
       },
-      "textPl": "Przełóż ciasto do formy i piecz.",
-      "textUk": "Перекладіть тісто у форму й випікайте.",
-      "cuePl": "patyczek wychodzi suchy",
-      "cueUk": "дерев'яна паличка виходить сухою"
+      "textPl": "Przełóż ciasto do przygotowanej formy, wyrównaj wierzch i piecz w nagrzanym piekarniku. Sprawdź gotowość wykałaczką wbitą w środek: powinna wyjść sucha bez surowego ciasta.",
+      "textUk": "Перекладіть тісто у підготовлену форму, розрівняйте верх і випікайте в розігрітій духовці. Перевірте готовність зубочисткою в середині кексу: вона має виходити сухою без сирого тіста.",
+      "cuePl": "wykałaczka wbita w środek wychodzi sucha, bez surowego ciasta",
+      "cueUk": "зубочистка, встромлена в середину, виходить сухою, без сирого тіста"
     },
     {
-      "id": "s4",
+      "id": "s8",
       "action": "cool",
       "background": true,
       "uses": [],
@@ -156,11 +208,11 @@
         "labelPl": "Studzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Odstaw w formie, potem wyjmij na kratkę.",
-      "textUk": "Залиште у формі, потім вийміть на решітку."
+      "textPl": "Odstaw keks do lekkiego przestudzenia w formie, a potem wyjmij go na kratkę i wystudź całkowicie przed polaniem lukrem.",
+      "textUk": "Залиште кекс трохи охолонути у формі, а потім перекладіть його на решітку й дайте повністю охолонути перед нанесенням глазурі."
     },
     {
-      "id": "s5",
+      "id": "s9",
       "action": "pour",
       "tools": [
         "bowl"
@@ -174,8 +226,8 @@
           "part": 0
         }
       ],
-      "textPl": "Utrzyj {i:powdered_sugar|cukier puder} z niewielką ilością soku z {i:lemon|cytryny} na gęsty lukier i polej nim ciasto.",
-      "textUk": "Розітріть {i:powdered_sugar|цукрову пудру} з невеликою кількістю соку {i:lemon|лимона} до густої глазурі й полийте кекс."
+      "textPl": "Wsyp {i:powdered_sugar|cukier puder} do małej miski, dolewaj po odrobinie pozostały sok z {i:lemon|cytryny} i ucieraj łyżką na gęsty, gładki lukier. Polej nim ostudzony keks i poczekaj, aż lukier zastygnie.",
+      "textUk": "Всипте {i:powdered_sugar|цукрову пудру} в невелику миску, потроху додавайте решту соку {i:lemon|лимона} й розтирайте ложкою до густої гладкої глазурі. Полийте нею охолоджений кекс і дайте глазурі застигнути."
     }
   ]
 }

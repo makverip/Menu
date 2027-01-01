@@ -122,7 +122,7 @@
         "labelUk": "Овочі"
       },
       "textPl": "Ugotuj pokrojone {i:beetroot|buraki}, {i:potatoes|ziemniaki} i {i:carrot|marchew} na parze lub w małej ilości wody; buraki w osobnym garnku lub koszyku, dłużej niż resztę, aż zmiękną.",
-      "textUk": "Зваріть нарізані {i:beetroot|буряк}, {i:potatoes|картоплю} та {i:carrot|моркву} на парі або в невеликій кількості води; буряк — в окремій каструлі чи кошику, довше за інші овочі, доки не стане м'яким.",
+      "textUk": "Зваріть нарізані {i:beetroot|буряк}, {i:potatoes|картоплю} та {i:carrot|моркву} на парі або в невеликій кількості води. Буряк варіть в окремій каструлі чи кошику довше за інші овочі, доки не стане м'яким.",
       "cuePl": "kostki są miękkie, ale się nie rozpadają",
       "cueUk": "кубики м'які, але не розварилися"
     },

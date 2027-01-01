@@ -80,7 +80,7 @@
       "quantity": 10,
       "unitCode": "g",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "salt",
@@ -121,13 +121,38 @@
         "labelPl": "Pęcznienie kaszy",
         "labelUk": "Набухання манки"
       },
-      "textPl": "Wymieszaj {i:kefir|kefir} z {i:semolina|kaszą manną} i odstaw, żeby kasza napęczniała.",
-      "textUk": "Змішайте {i:kefir|кефір} із {i:semolina|манною крупою} і залиште, щоб крупа набухла.",
-      "cuePl": "kasza jest miękka, a masa gęsta",
-      "cueUk": "манка м'яка, а маса густа"
+      "textPl": "W głębokiej misce wymieszaj łyżką {i:kefir|kefir} z {i:semolina|kaszą manną} i odstaw w temperaturze pokojowej, aby kasza zmiękła i napęczniała.",
+      "textUk": "У глибокій мисці змішайте ложкою {i:kefir|кефір} із {i:semolina|манною крупою} й залиште за кімнатної температури, щоб крупа розм'якла й набухла.",
+      "cuePl": "kasza jest miękka, a masa wyraźnie gęstsza",
+      "cueUk": "манка м'яка, а маса помітно густіша"
     },
     {
       "id": "s2",
+      "action": "prep",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Roztop {i:butter|masło} w rondelku na małym ogniu i odstaw do przestudzenia, żeby przed dodaniem do jajek było ciepłe, a nie gorące.",
+      "textUk": "Розтопіть {i:butter|вершкове масло} в невеликій каструльці на малому вогні й відставте охолонути, щоб перед додаванням до яєць воно було теплим, а не гарячим."
+    },
+    {
+      "id": "s3",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C (grzanie góra i dół). Dno okrągłej formy o średnicy 22 cm wyłóż papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 180 °C (режим верх і низ), щоб вона добре розігрілася. Дно круглої форми діаметром 22 см застеліть папером для випікання."
+    },
+    {
+      "id": "s4",
       "action": "whisk",
       "tools": [
         "mixer",
@@ -150,25 +175,39 @@
         "labelPl": "Ubijanie jajek",
         "labelUk": "Збивання яєць"
       },
-      "textPl": "W międzyczasie ubij {i:eggs|jajka} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym}, aż masa będzie jasna i puszysta.",
-      "textUk": "Тим часом збийте {i:eggs|яйця} з {i:sugar|цукром} та {i:vanilla_sugar|ванільним цукром} до світлої пишної маси.",
+      "textPl": "Do osobnej dużej miski wbij {i:eggs|jajka}, wsyp {i:sugar|cukier} i {i:vanilla_sugar|cukier wanilinowy}. Ubijaj mikserem lub trzepaczką, aż masa stanie się jasna i puszysta.",
+      "textUk": "В окрему велику миску розбийте {i:eggs|яйця}, додайте {i:sugar|цукор} і {i:vanilla_sugar|ванільний цукор}. Збивайте міксером або вінчиком, поки маса не стане світлою й пишною.",
       "cuePl": "masa jest jasna i puszysta",
       "cueUk": "маса світла й пишна"
     },
     {
-      "id": "s3",
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "after": [
+        "s1",
+        "s2",
+        "s4"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0
+        }
+      ],
+      "textPl": "Wlej do ubitych jajek przestudzone roztopione {i:butter|masło} i przełóż napęczniałą kaszę z kefirem. Delikatnie wymieszaj wszystko trzepaczką lub łyżką.",
+      "textUk": "Влийте до збитих яєць охолоджене розтоплене {i:butter|масло} і перекладіть набухлу манку з кефіром. Обережно перемішайте все вінчиком або ложкою."
+    },
+    {
+      "id": "s6",
       "action": "mix",
       "tools": [
         "bowl"
       ],
-      "after": [
-        "s1",
-        "s2"
-      ],
       "uses": [
-        {
-          "key": "butter"
-        },
         {
           "key": "flour"
         },
@@ -177,26 +216,39 @@
         },
         {
           "key": "salt"
-        },
+        }
+      ],
+      "textPl": "W osobnej miseczce wymieszaj łyżką {i:flour|mąkę}, {i:baking_powder|proszek do pieczenia} i szczyptę {i:salt|soli}.",
+      "textUk": "В окремій мисочці змішайте ложкою {i:flour|борошно}, {i:baking_powder|розпушувач} і дрібку {i:salt|солі}."
+    },
+    {
+      "id": "s7",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "raisins"
         }
       ],
-      "textPl": "Dodaj roztopione i przestudzone {i:butter|masło}, kaszę z kefirem, {i:flour|mąkę} wymieszaną z {i:baking_powder|proszkiem do pieczenia} i {i:salt|solą}, a na końcu {i:raisins|rodzynki}. Wymieszaj do jednolitej masy.",
-      "textUk": "Додайте розтоплене й охолоджене {i:butter|масло}, манку з кефіром, {i:flour|борошно}, змішане з {i:baking_powder|розпушувачем} та {i:salt|сіллю}, а наприкінці {i:raisins|родзинки}. Перемішайте до однорідної маси."
+      "textPl": "Stopniowo wsyp mąkę z proszkiem do płynnej masy i delikatnie wymieszaj łyżką lub szpatułką, żeby nie zostało grudek. Jeśli dodajesz {i:raisins|rodzynki}, opłucz je, osusz i również delikatnie wymieszaj z ciastem.",
+      "textUk": "Поступово всипте борошно з розпушувачем у рідку масу й обережно перемішайте ложкою або лопаткою, щоб не залишилося грудочок. Якщо додаєте {i:raisins|родзинки}, промийте їх, обсушіть і також обережно перемішайте з тістом.",
+      "cuePl": "ciasto jest gęste jak śmietana i bez grudek",
+      "cueUk": "тісто густе, як сметана, і без грудочок"
     },
     {
-      "id": "s4",
+      "id": "s8",
       "action": "pour",
       "tools": [
         "cake_tin"
       ],
       "uses": [],
-      "textPl": "Wlej ciasto do formy o średnicy 22 cm wyłożonej papierem do pieczenia i wyrównaj wierzch.",
-      "textUk": "Вилийте тісто у форму діаметром 22 см, вистелену папером для випікання, і вирівняйте поверхню."
+      "textPl": "Przelej ciasto do przygotowanej formy i wyrównaj wierzch szpatułką.",
+      "textUk": "Перелийте тісто в підготовлену форму й акуратно розрівняйте поверхню лопаткою."
     },
     {
-      "id": "s5",
+      "id": "s9",
       "action": "bake",
       "tools": [
         "oven",
@@ -214,13 +266,13 @@
         "labelPl": "Mannik",
         "labelUk": "Манник"
       },
-      "textPl": "Piecz mannik w nagrzanym piekarniku.",
-      "textUk": "Випікайте манник у розігрітій духовці.",
-      "cuePl": "wierzch jest złocisty, a patyczek wbity w ciasto wychodzi suchy",
-      "cueUk": "верх золотистий, а шпажка, встромлена в тісто, виходить сухою"
+      "textPl": "Wstaw formę do piekarnika rozgrzanego do 180 °C i piecz mannik na złocisty kolor. Pod koniec wbij w środek wykałaczkę: jeśli wychodzi sucha bez surowego ciasta, ciasto jest gotowe.",
+      "textUk": "Поставте форму в розігріту до 180 °C духовку й випікайте манник до золотистого кольору. Наприкінці проткніть середину зубочисткою: якщо вона виходить сухою без сирого тіста, пиріг готовий.",
+      "cuePl": "wierzch jest złocisty, a wykałaczka wychodzi sucha",
+      "cueUk": "верх золотистий, а зубочистка виходить сухою"
     },
     {
-      "id": "s6",
+      "id": "s10",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -229,8 +281,8 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Zostaw mannik w formie do przestudzenia, potem wyjmij go i pokrój.",
-      "textUk": "Залиште манник у формі до охолодження, потім виймайте й нарізайте."
+      "textPl": "Zostaw mannik w formie do przestudzenia, żeby się nie kruszył, a potem wyjmij go i pokrój na kawałki.",
+      "textUk": "Залиште манник у формі, щоб трохи охолонув і не кришився, а потім вийміть і наріжте на шматочки."
     }
   ],
   "imageUrl": "asset:///recipes/rec_uk_mannik.webp"

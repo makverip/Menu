@@ -119,7 +119,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "1,5 łyżeczki",
-      "noteUk": "1,5 ч. ложки"
+      "noteUk": "півтори чайної ложки"
     },
     {
       "ingredientId": "sugar",
@@ -129,7 +129,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "salt",
@@ -140,7 +140,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "pół łyżeczki",
-      "noteUk": "пів ч. ложки"
+      "noteUk": "пів чайної ложки"
     },
     {
       "ingredientId": "butter",
@@ -180,20 +180,18 @@
         "minSec": 540,
         "maxSec": 600,
         "labelPl": "Jajka na twardo",
-        "labelUk": "Яйця круто"
+        "labelUk": "Яйця вкруту"
       },
-      "textPl": "Ugotuj {i:eggs_filling|jajka do farszu} na twardo we wrzątku, po czym ostudź je w zimnej wodzie, obierz i pokrój w kostkę.",
-      "textUk": "Зваріть {i:eggs_filling|яйця для начинки} круто в окропі, після чого охолодіть у холодній воді, очистіть від шкаралупи й наріжте кубиками.",
+      "textPl": "Włóż {i:eggs_filling|jajka do farszu} do rondelka, zalej wodą i ugotuj na twardo na średnim ogniu. Po ugotowaniu przełóż je od razu do zimnej wody, żeby ostygły i łatwo się obierały.",
+      "textUk": "Покладіть {i:eggs_filling|яйця для начинки} в невелику каструльку, залийте водою й зваріть вкруту на середньому вогні. Готові яйця одразу перекладіть у холодну воду, щоб вони охололи й легко очистилися.",
       "cuePl": "żółtko jest całkowicie ścięte",
       "cueUk": "жовток повністю щільний"
     },
     {
       "id": "s2",
-      "action": "saute",
-      "heat": "medium",
+      "action": "chop",
       "tools": [
-        "cutting_board",
-        "pan"
+        "cutting_board"
       ],
       "uses": [
         {
@@ -201,7 +199,19 @@
         },
         {
           "key": "cabbage"
-        },
+        }
+      ],
+      "textPl": "Gdy jajka się gotują, obierz i drobno pokrój {i:onion|cebulę}, a {i:cabbage|kapustę} cienko poszatkuj nożem.",
+      "textUk": "Поки варяться яйця, очистіть і дрібно наріжте {i:onion|цибулю}, а {i:cabbage|капусту} тонко нашаткуйте ножем."
+    },
+    {
+      "id": "s3",
+      "action": "stew",
+      "heat": "medium",
+      "tools": [
+        "pan"
+      ],
+      "uses": [
         {
           "key": "oil"
         }
@@ -212,20 +222,21 @@
         "labelPl": "Kapusta",
         "labelUk": "Капуста"
       },
-      "textPl": "Pokrój {i:onion|cebulę} w drobną kostkę, a {i:cabbage|kapustę} cienko poszatkuj. Rozgrzej {i:oil|olej} na głębokiej patelni, zeszklij cebulę, dodaj kapustę i duś pod przykryciem, mieszając od czasu do czasu, aż zmięknie.",
-      "textUk": "Наріжте {i:onion|цибулю} дрібними кубиками, а {i:cabbage|капусту} тонко нашаткуйте. Розігрійте {i:oil|олію} на глибокій сковороді, пасеруйте цибулю, додайте капусту й тушкуйте під кришкою, час від часу помішуючи, до м'якості.",
+      "textPl": "Rozgrzej {i:oil|olej} na głębokiej patelni na średnim ogniu i podsmaż cebulę, aż zmięknie. Dodaj kapustę, wymieszaj, przykryj pokrywką i duś, od czasu do czasu mieszając, aż kapusta zmięknie i zmniejszy objętość.",
+      "textUk": "Розігрійте {i:oil|олію} на глибокій пательні на середньому вогні й обсмажте цибулю до м'якості. Додайте капусту, перемішайте, накрийте кришкою й тушкуйте, час від часу помішуючи, поки капуста не стане м'якою і не зменшиться в об'ємі.",
       "cuePl": "kapusta zmiękła i zmniejszyła objętość",
-      "cueUk": "капуста стала м'якою і зменшилася в об'ємі"
+      "cueUk": "капуста м'яка і зменшилася в об'ємі"
     },
     {
-      "id": "s3",
+      "id": "s4",
       "action": "mix",
       "tools": [
         "pan",
         "cutting_board"
       ],
       "after": [
-        "s1"
+        "s1",
+        "s3"
       ],
       "uses": [
         {
@@ -238,11 +249,27 @@
           "key": "black_pepper"
         }
       ],
-      "textPl": "Zdejmij kapustę z ognia, wmieszaj pokrojone jajka oraz drobno posiekany {i:herbs|koperek}, dopraw {i:salt_filling|solą} i {i:black_pepper|pieprzem} i lekko przestudź.",
-      "textUk": "Зніміть капусту з вогню, вмішайте нарізані яйця та дрібно посічений {i:herbs|кріп}, приправте {i:salt_filling|сіллю} і {i:black_pepper|перцем} та трохи остудіть."
+      "textPl": "Obierz ugotowane jajka i pokrój je w drobną kostkę, a {i:herbs|koperek} drobno pokrój. Zdejmij kapustę z ognia, dodaj jajka, koperek, {i:salt_filling|sól} i {i:black_pepper|pieprz}, dokładnie wymieszaj łopatką i lekko przestudź.",
+      "textUk": "Очистіть зварені яйця й наріжте невеликими кубиками, а {i:herbs|кріп} дрібно наріжте. Зніміть капусту з вогню, додайте яйця, кріп, {i:salt_filling|сіль} і {i:black_pepper|перець}, добре перемішайте лопаткою й дайте начинці трохи охолонути."
     },
     {
-      "id": "s4",
+      "id": "s5",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.67
+        }
+      ],
+      "textPl": "Rozgrzej piekarnik do 180 °C (grzanie góra i dół). Większą część {i:butter|masła} (20 g) roztop w rondelku na małym ogniu i odstaw do lekkiego przestudzenia, żeby nie było gorące.",
+      "textUk": "Увімкніть духовку на 180 °C (режим верх і низ), щоб вона нагрілася. Більшу частину {i:butter|вершкового масла} (20 г) розтопіть у каструльці на малому вогні й відставте трохи охолонути, щоб воно не було гарячим."
+    },
+    {
+      "id": "s6",
       "action": "whisk",
       "tools": [
         "bowl",
@@ -257,14 +284,42 @@
         },
         {
           "key": "sugar"
-        },
+        }
+      ],
+      "textPl": "Do dużej miski wbij {i:eggs_dough|jajka do ciasta}, dodaj {i:salt_dough|sól} i {i:sugar|cukier}. Roztrzep wszystko trzepaczką lub widelcem, aż masa lekko się spieni.",
+      "textUk": "У велику миску розбийте {i:eggs_dough|яйця в тісто}, додайте {i:salt_dough|сіль} і {i:sugar|цукор}. Збийте все вінчиком або виделкою, поки суміш злегка не спіниться."
+    },
+    {
+      "id": "s7",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "after": [
+        "s5",
+        "s6"
+      ],
+      "uses": [
         {
           "key": "kefir"
         },
         {
           "key": "butter",
-          "part": 0.67
-        },
+          "part": 0
+        }
+      ],
+      "textPl": "Wlej do miski {i:kefir|kefir} w temperaturze pokojowej oraz przestudzone roztopione {i:butter|masło}, a następnie dobrze wymieszaj trzepaczką.",
+      "textUk": "Влийте в миску {i:kefir|кефір} кімнатної температури й охолоджене розтоплене {i:butter|масло}, і добре перемішайте вінчиком."
+    },
+    {
+      "id": "s8",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
         {
           "key": "flour"
         },
@@ -272,14 +327,14 @@
           "key": "baking_powder"
         }
       ],
-      "textPl": "Roztrzep w misce {i:eggs_dough|jajka} z {i:salt_dough|solą} i {i:sugar|cukrem}. Wlej {i:kefir|kefir} oraz większość roztopionego {i:butter|masła}, wsyp {i:flour|mąkę} z {i:baking_powder|proszkiem do pieczenia} i wymieszaj trzepaczką na gładkie ciasto.",
-      "textUk": "Збийте в мисці {i:eggs_dough|яйця} із {i:salt_dough|сіллю} та {i:sugar|цукром}. Влийте {i:kefir|кефір} і більшу частину розтопленого {i:butter|вершкового масла}, всипте {i:flour|борошно} з {i:baking_powder|розпушувачем} і розмішайте вінчиком до однорідного тіста.",
-      "cuePl": "ciasto ma gęstość śmietany i nie ma grudek",
-      "cueUk": "тісто має густину сметани й без грудочок"
+      "textPl": "W osobnej miseczce wymieszaj {i:flour|mąkę} z {i:baking_powder|proszkiem do pieczenia}. Stopniowo wsyp suche składniki do płynnej masy i dokładnie wymieszaj trzepaczką lub łyżką, żeby nie zostało grudek.",
+      "textUk": "В окремій мисочці змішайте {i:flour|борошно} з {i:baking_powder|розпушувачем}. Поступово всипте суху суміш у рідку основу й ретельно перемішайте вінчиком або ложкою, щоб не залишилося грудочок.",
+      "cuePl": "ciasto jest gęste jak śmietana i bez grudek",
+      "cueUk": "тісто густе, як сметана, і без грудочок"
     },
     {
-      "id": "s5",
-      "action": "assemble",
+      "id": "s9",
+      "action": "prep",
       "tools": [
         "baking_dish"
       ],
@@ -287,16 +342,32 @@
         {
           "key": "butter",
           "part": 0.33
-        },
+        }
+      ],
+      "textPl": "Wysmaruj formę do pieczenia (około 20 na 30 cm lub okrągłą o średnicy 24 cm) resztą {i:butter|masła} (10 g).",
+      "textUk": "Змастіть форму для випікання (приблизно 20 на 30 см або круглу діаметром 24 см) рештою {i:butter|масла} (10 г)."
+    },
+    {
+      "id": "s10",
+      "action": "assemble",
+      "tools": [
+        "baking_dish"
+      ],
+      "after": [
+        "s4",
+        "s8",
+        "s9"
+      ],
+      "uses": [
         {
           "key": "sesame"
         }
       ],
-      "textPl": "Wysmaruj formę (około 20 × 30 cm lub o średnicy 24 cm) resztą {i:butter|masła}. Wylej połowę ciasta na dno, rozłóż równomiernie farsz z kapusty, zalej pozostałym ciastem i posyp wierzch {i:sesame|sezamem}.",
-      "textUk": "Змастіть форму (приблизно 20 × 30 см або діаметром 24 см) рештою {i:butter|масла}. Вилийте половину тіста на дно, рівномірно розкладіть капустяну начинку, залийте рештою тіста й посипте зверху {i:sesame|кунжутом}."
+      "textPl": "Wylej połowę ciasta na dno formy i wyrównaj łyżką. Rozłóż równomiernie farsz z kapusty, zalej resztą ciasta i posyp wierzch {i:sesame|sezamem}.",
+      "textUk": "Вилийте половину тіста на дно форми й розрівняйте ложкою. Зверху рівномірно розкладіть капустяну начинку, залийте рештою тіста й посипте зверху {i:sesame|кунжутом}."
     },
     {
-      "id": "s6",
+      "id": "s11",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -314,13 +385,13 @@
         "labelPl": "Pieczenie placka",
         "labelUk": "Випікання пирога"
       },
-      "textPl": "Wstaw formę do nagrzanego piekarnika i piecz placek, aż wyrośnie i ładnie się zrumieni.",
-      "textUk": "Поставте форму в розігріту духовку й випікайте пиріг, доки він не підніметься і гарно не підрум'яниться.",
-      "cuePl": "wierzch jest złocisty, a drewniany patyczek wbity w środek wychodzi suchy",
-      "cueUk": "верх золотистий, а дерев'яна шпажка, встромлена в середину, виходить сухою"
+      "textPl": "Wstaw formę do piekarnika rozgrzanego do 180 °C i piecz placek, aż wyrośnie i ładnie się zrumieni. Pod koniec wbij w środek wykałaczkę: jeśli wychodzi sucha bez surowego ciasta, placek jest gotowy.",
+      "textUk": "Поставте форму в розігріту до 180 °C духовку й випікайте пиріг, доки він підніметься й гарно підрум'яниться. Наприкінці проткніть середину зубочисткою: якщо вона виходить сухою без сирого тіста, пиріг готовий.",
+      "cuePl": "wierzch jest złocisty, a wykałaczka wychodzi sucha",
+      "cueUk": "верх золотистий, а зубочистка виходить сухою"
     },
     {
-      "id": "s7",
+      "id": "s12",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -329,8 +400,8 @@
         "labelPl": "Przestudzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Zostaw placek w formie do lekkiego przestygnięcia, aby łatwiej się kroił, po czym podziel na porcje i podawaj ciepły lub na zimno.",
-      "textUk": "Залиште пиріг у формі трохи охолонути, щоб він легко нарізався, після чого розділіть на порції та подавайте теплим або холодним."
+      "textPl": "Zostaw placek w formie do lekkiego przestygnięcia, aby łatwiej się kroił, a następnie podziel na porcje i podawaj ciepły albo na zimno.",
+      "textUk": "Залиште пиріг у формі трохи охолонути, щоб він легко нарізався, а потім розділіть на порції й подавайте теплим або холодним."
     }
   ]
 }

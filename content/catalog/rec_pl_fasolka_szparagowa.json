@@ -39,7 +39,9 @@
       "nameUk": "Сіль",
       "quantity": 8,
       "unitCode": "g",
-      "scaling": "to_taste"
+      "scaling": "to_taste",
+      "notePl": "ok. 1 lub półtorej łyżeczki",
+      "noteUk": "приблизно одна або півтори чайної ложки"
     },
     {
       "ingredientId": "butter",
@@ -98,8 +100,8 @@
           "key": "salt"
         }
       ],
-      "textPl": "Wrzuć {i:green_beans_fresh|fasolkę} do garnka z wodą ({q:2000 ml}), dodaj {i:salt|sól} i gotuj bez przykrycia.",
-      "textUk": "Покладіть {i:green_beans_fresh|квасолю} в каструлю з водою ({q:2000 ml}), додайте {i:salt|сіль} й варіть без кришки."
+      "textPl": "Wrzuć {i:green_beans_fresh|fasolkę} do garnka z wodą ({q:2000 ml}). Dodaj {i:salt|sól}, około 1 lub półtorej łyżeczki, i gotuj bez przykrycia.",
+      "textUk": "Покладіть {i:green_beans_fresh|квасолю} в каструлю з водою ({q:2000 ml}). Додайте {i:salt|сіль}, приблизно одну або півтори чайної ложки, й варіть без кришки."
     },
     {
       "id": "s3",
@@ -117,7 +119,7 @@
         }
       ],
       "textPl": "Odcedź {i:green_beans_fresh|fasolkę} na sitku.",
-      "textUk": "Відкиньте {i:green_beans_fresh|квасолю} на друшляк."
+      "textUk": "Злийте воду з {i:green_beans_fresh|квасолі} через сито."
     },
     {
       "id": "s4",
@@ -143,7 +145,7 @@
         }
       ],
       "textPl": "Na patelni rozpuść {i:butter|masło}, dodaj {i:breadcrumbs|bułkę tartą} i mieszaj.",
-      "textUk": "На сковорідці розтопіть {i:butter|масло}, додайте {i:breadcrumbs|панірувальні сухарі} й помішуйте."
+      "textUk": "На пательні розтопіть {i:butter|масло}, додайте {i:breadcrumbs|панірувальні сухарі} й помішуйте."
     },
     {
       "id": "s5",

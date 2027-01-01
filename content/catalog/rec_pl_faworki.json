@@ -79,14 +79,12 @@
   "steps": [
     {
       "id": "s1",
-      "action": "knead",
+      "action": "mix",
       "tools": [
-        "bowl"
+        "bowl",
+        "whisk"
       ],
       "uses": [
-        {
-          "key": "flour"
-        },
         {
           "key": "eggs"
         },
@@ -100,11 +98,25 @@
           "key": "salt"
         }
       ],
-      "textPl": "Z {i:flour|mąki}, żółtek z {i:eggs|jajek}, {i:sour_cream|śmietany}, {i:spirit_vinegar|octu} i {i:salt|soli} zagnieć ciasto.",
-      "textUk": "З {i:flour|борошна}, жовтків {i:eggs|яєць}, {i:sour_cream|сметани}, {i:spirit_vinegar|оцту} та {i:salt|солі} замісіть тісто."
+      "textPl": "Oddziel żółtka z {i:eggs|jajek} do miski (białka zostaw do innego dania). Dodaj {i:sour_cream|śmietanę}, {i:spirit_vinegar|ocet} oraz {i:salt|sól} i dokładnie wymieszaj widelcem lub trzepaczką.",
+      "textUk": "Відокремте жовтки з {i:eggs|яєць} у миску (білки відкладіть для іншої страви). Додайте {i:sour_cream|сметану}, {i:spirit_vinegar|оцет} та {i:salt|сіль} і добре перемішайте виделкою або вінчиком."
     },
     {
       "id": "s2",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Partiami dosypuj {i:flour|mąkę} do masy żółtkowej, najpierw mieszając łyżką, a potem zagnieć rękami gładkie, zwarte ciasto, które nie klei się do rąk.",
+      "textUk": "Частинами додавайте {i:flour|борошно} до жовткової маси, спочатку перемішуючи ложкою, а потім вимісіть руками гладке й щільне тісто, яке не липне до рук."
+    },
+    {
+      "id": "s3",
       "action": "rest",
       "tools": [
         "bowl"
@@ -113,34 +125,53 @@
       "uses": [],
       "timer": {
         "minSec": 1800,
-        "labelPl": "Odpoczynek",
-        "labelUk": "Відпочинок"
+        "labelPl": "Odpoczynek ciasta",
+        "labelUk": "Відпочинок тіста"
       },
-      "textPl": "Przykryj i odstaw.",
-      "textUk": "Накрийте й залиште."
+      "textPl": "Przykryj ciasto miską lub folią spożywczą i odstaw na blat, aby stało się bardziej miękkie i elastyczne.",
+      "textUk": "Накрийте тісто мискою або харчовою плівкою й залиште на столі, щоб воно стало м'якшим та еластичнішим."
     },
     {
-      "id": "s3",
+      "id": "s4",
       "action": "roll",
       "tools": [
         "cutting_board"
       ],
+      "after": [
+        "s3"
+      ],
       "uses": [],
-      "textPl": "Zbij ciasto wałkiem, składając je kilka razy, aż pojawią się pęcherzyki. Rozwałkuj bardzo cienko.",
-      "textUk": "Відбийте тісто качалкою, кілька разів складаючи його, доки не з'являться бульбашки. Розкачайте дуже тонко."
+      "textPl": "Połóż ciasto na blacie i kilka razy mocno je zbij wałkiem, za każdym razem składając na pół. Dzięki temu w środku pojawią się pęcherzyki powietrza, a faworki będą bardzo kruche.",
+      "textUk": "Викладіть тісто на стіл і кілька разів добре відбийте його качалкою, щоразу складаючи навпіл. Так усередині з'являться бульбашки повітря, а вергуни вийдуть дуже хрусткими."
     },
     {
-      "id": "s4",
+      "id": "s5",
+      "action": "roll",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s4"
+      ],
+      "uses": [],
+      "textPl": "Podziel ciasto na 2 lub 3 kawałki (resztę trzymaj pod miską, żeby nie wyschła) i rozwałkuj każdy kawałek bardzo cienko, prawie na prześwitujący placek.",
+      "textUk": "Розділіть тісто на 2 або 3 шматочки (решту тримайте під мискою, щоб не підсихала) і розкачайте кожен дуже тонко, майже до прозорості."
+    },
+    {
+      "id": "s6",
       "action": "shape",
       "tools": [
         "cutting_board"
       ],
+      "after": [
+        "s5"
+      ],
       "uses": [],
-      "textPl": "Pokrój w paski, w środku każdego zrób nacięcie i przewlecz przez nie jeden koniec.",
-      "textUk": "Наріжте смужками, посередині кожної зробіть надріз і протягніть крізь нього один кінець."
+      "textPl": "Pokrój ciasto na paski szerokości około 3 cm i długości około 10 cm. W środku każdego paska zrób małe nacięcie i przewlecz przez nie jeden koniec ciasta.",
+      "textUk": "Наріжте тісто смужками завширшки приблизно 3 см і завдовжки близько 10 см. Посередині кожної смужки зробіть невеликий надріз і протягніть крізь нього один кінець тіста."
     },
     {
-      "id": "s5",
+      "id": "s7",
       "action": "fry",
       "heat": "medium",
       "tools": [
@@ -154,24 +185,24 @@
       "timer": {
         "minSec": 30,
         "maxSec": 60,
-        "labelPl": "Smażenie",
-        "labelUk": "Смаження"
+        "labelPl": "Smażenie partii",
+        "labelUk": "Смаження партії"
       },
-      "textPl": "Rozgrzej {i:lard|tłuszcz} w szerokim garnku i smaż po kilka faworków, obracając raz. Nie zostawiaj gorącego tłuszczu bez opieki.",
-      "textUk": "Розігрійте {i:lard|жир} у широкій каструлі й смажте по кілька вергунів, перевертаючи один раз. Не залишайте гарячий жир без нагляду.",
-      "cuePl": "są jasnozłote i pełne pęcherzyków",
-      "cueUk": "світло-золотисті й у бульбашках"
+      "textPl": "Rozgrzej {i:lard|tłuszcz} w szerokim garnku na średnim ogniu. Sprawdź temperaturę małym skrawkiem ciasta: powinien od razu wypłynąć i skwierczeć. Smaż faworki po kilka sztuk, obracając raz. Nie zostawiaj gorącego tłuszczu bez opieki.",
+      "textUk": "Розігрійте {i:lard|жир} у широкій каструлі на середньому вогні. Перевірте нагрів маленьким шматочком тіста: він має одразу спливти й зашипіти. Смажте вергуни невеликими партіями, перевертаючи один раз. Не залишайте гарячий жир без нагляду.",
+      "cuePl": "faworki są jasnozłote i pokryte pęcherzykami",
+      "cueUk": "вергуни світло-золотисті й вкриті бульбашками"
     },
     {
-      "id": "s6",
+      "id": "s8",
       "action": "serve",
       "uses": [
         {
           "key": "powdered_sugar"
         }
       ],
-      "textPl": "Odsącz na papierze i posyp {i:powdered_sugar|cukrem pudrem}.",
-      "textUk": "Викладіть на паперовий рушник і посипте {i:powdered_sugar|цукровою пудрою}."
+      "textPl": "Wyjmuj usmażone faworki na ręcznik papierowy, aby pozbyć się nadmiaru tłuszczu. Kiedy lekko przestygną, obficie posyp je {i:powdered_sugar|cukrem pudrem}.",
+      "textUk": "Викладайте готові вергуни на паперовий рушник, щоб прибрати зайвий жир. Коли вони трохи охолонуть, щедро посипте їх {i:powdered_sugar|цукровою пудрою}."
     }
   ]
 }

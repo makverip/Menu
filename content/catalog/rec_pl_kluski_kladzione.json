@@ -110,7 +110,7 @@
       "cuePl": "kluski wypłyną na powierzchnię wody",
       "cueUk": "галушки спливуть на поверхню води",
       "textPl": "Zagotuj {q:2000 ml} wody z resztą {i:salt|soli}. Maczając łyżeczkę w gorącej wodzie, kładź porcje ciasta do wrzątku i gotuj.",
-      "textUk": "Закип'ятіть {q:2000 ml} води з рештою {i:salt|солі}. Вмочуючи чайну ложку в гарячу воду, викладайте порції тіста в окріп і варіть."
+      "textUk": "Закип'ятіть {q:2000 ml} води з рештою {i:salt|солі}. Вмочуючи чайну ложку в гарячу воду, викладайте порції тіста у киплячу воду і варіть."
     },
     {
       "id": "s3",

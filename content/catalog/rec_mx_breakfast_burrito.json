@@ -71,7 +71,7 @@
         "grater"
       ],
       "textPl": "Zetrzyj ser, pokrój awokado w cienkie plasterki, a pomidora w kostkę.",
-      "textUk": "Натріть сир, наріжте авокадо тонкими скибочками, а помідор — кубиками."
+      "textUk": "Натріть сир, наріжте авокадо тонкими скибочками, а помідор поріжте кубиками."
     },
     {
       "id": "s2",
@@ -86,7 +86,7 @@
         }
       ],
       "textPl": "Pokrój {i:bacon_ham|boczek} w drobną kostkę i podsmaż na patelni na chrupko.",
-      "textUk": "Наріжте {i:bacon_ham|бекон} дрібними кубиками й підсмажте на сковороді до хрускоту.",
+      "textUk": "Наріжте {i:bacon_ham|бекон} дрібними кубиками й підсмажте на пательні до хрускоту.",
       "cuePl": "boczek jest chrupiący",
       "cueUk": "бекон хрусткий"
     },
@@ -146,7 +146,7 @@
         "labelUk": "Буріто"
       },
       "textPl": "Opiecz burrito na suchej patelni złączeniem do dołu.",
-      "textUk": "Підсмажте буріто на сухій сковороді швом донизу.",
+      "textUk": "Підсмажте буріто на сухій пательні швом донизу.",
       "cuePl": "tortilla jest lekko zrumieniona i zamknięta",
       "cueUk": "тортилья злегка підрум'янилась і склеїлась"
     }

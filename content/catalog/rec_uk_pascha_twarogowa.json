@@ -185,7 +185,7 @@
         "labelUk": "Жовткова суміш"
       },
       "textPl": "Wymieszaj w rondlu {i:eggs|żółtka} z {i:sugar|cukrem}, {i:vanilla_sugar|cukrem wanilinowym} i {i:sour_cream|śmietaną}. Podgrzewaj na małym ogniu, ciągle mieszając, aż masa zacznie parować i oblepi łyżkę (około 72 °C), ale nie doprowadzaj do wrzenia, po czym ją przestudź.",
-      "textUk": "Змішайте в малій каструлі {i:eggs|жовтки} з {i:sugar|цукром}, {i:vanilla_sugar|ванільним цукром} та {i:sour_cream|сметаною}. Прогрівайте на малому вогні, постійно помішуючи, доки суміш не почне парувати й обволікати ложку (близько 72 °C), але не доводьте до кипіння, після чого трохи остудіть.",
+      "textUk": "Змішайте в невеликій каструлі {i:eggs|жовтки} з {i:sugar|цукром}, {i:vanilla_sugar|ванільним цукром} та {i:sour_cream|сметаною}. Прогрівайте на малому вогні, постійно помішуючи, доки суміш не почне парувати й обволікати ложку (близько 72 °C), але не доводьте до кипіння, після чого трохи остудіть.",
       "cuePl": "masa jest ciepła, gładka i lekko gęstnieje",
       "cueUk": "маса тепла, гладка й злегка загусла"
     },
@@ -218,7 +218,7 @@
       ],
       "uses": [],
       "textPl": "Wyłóż durszlak lub formę do paschy podwójną warstwą wilgotnej gazy, przełóż masę, zawiń brzegi gazy na wierzch, przykryj małym talerzykiem z obciążeniem i ustaw nad miską, do której będzie ściekać serwatka.",
-      "textUk": "Вистеліть друшляк або форму для паски подвійним шаром вологої марлі, викладіть сирну масу, загорніть краї марлі зверху, накрийте маленькою тарілкою з гнітом і поставте над мискою, куди стікатиме сироватка."
+      "textUk": "Вистеліть сито або форму для паски подвійним шаром вологої марлі, викладіть сирну масу, загорніть краї марлі зверху, накрийте маленькою тарілкою з гнітом і поставте над мискою, куди стікатиме сироватка."
     },
     {
       "id": "s6",

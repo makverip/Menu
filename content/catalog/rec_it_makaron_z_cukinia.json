@@ -135,9 +135,9 @@
         "labelUk": "Паста"
       },
       "textPl": "Ugotuj {i:pasta|makaron} al dente w osolonej wodzie ({q:3000 ml}), a przed odcedzeniem odlej {q:150 ml} wody z gotowania.",
-      "textUk": "Зваріть {i:pasta|пасту} до стану al dente в підсоленій воді ({q:3000 ml}), а перед тим як злити воду, відлийте {q:150 ml} відвару.",
+      "textUk": "Зваріть {i:pasta|пасту} до легкої пружності всередині в підсоленій воді ({q:3000 ml}), а перед тим як злити воду, відлийте {q:150 ml} відвару.",
       "cuePl": "makaron jest al dente",
-      "cueUk": "паста al dente"
+      "cueUk": "паста до легкої пружності всередині"
     },
     {
       "id": "s3",
@@ -161,7 +161,7 @@
         "labelUk": "Кабачок"
       },
       "textPl": "Rozgrzej {i:oil|oliwę} na dużej patelni, wsyp cukinię, dopraw {i:salt|solą} i smaż na dużym ogniu, od czasu do czasu mieszając.",
-      "textUk": "Розігрійте {i:oil|олію} на великій сковороді, висипте кабачок, приправте {i:salt|сіллю} й смажте на сильному вогні, час від часу помішуючи.",
+      "textUk": "Розігрійте {i:oil|олію} на великій пательні, висипте кабачок, приправте {i:salt|сіллю} й смажте на сильному вогні, час від часу помішуючи.",
       "cuePl": "cukinia jest miękka i złota na brzegach",
       "cueUk": "кабачок м'який і золотистий по краях"
     },
@@ -213,7 +213,7 @@
         "labelUk": "Перемішування"
       },
       "textPl": "Odcedź makaron i przełóż na patelnię z cukinią. Dodaj odlaną wodę, {i:parmesan|parmezan} i skórkę otartą z {i:lemon|cytryny}, po czym energicznie wymieszaj.",
-      "textUk": "Злийте воду з пасти й перекладіть на сковороду з кабачком. Додайте відлитий відвар, {i:parmesan|пармезан} і цедру {i:lemon|лимона}, після чого енергійно перемішайте.",
+      "textUk": "Злийте воду з пасти й перекладіть на пательню з кабачком. Додайте відлитий відвар, {i:parmesan|пармезан} і цедру {i:lemon|лимона}, після чого енергійно перемішайте.",
       "cuePl": "sos otula makaron i jest kremowy",
       "cueUk": "соус огортає пасту й кремовий"
     },

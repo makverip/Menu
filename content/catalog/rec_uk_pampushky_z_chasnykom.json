@@ -46,7 +46,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка"
+      "noteUk": "1 столова ложка"
     },
     {
       "ingredientId": "salt",
@@ -56,7 +56,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "1 płaska łyżeczka",
-      "noteUk": "1 ч. ложка без гірки"
+      "noteUk": "1 чайна ложка без гірки"
     },
     {
       "ingredientId": "milk",
@@ -74,7 +74,7 @@
       "unitCode": "tbsp",
       "section": "dough",
       "notePl": "2 łyżki do ciasta, 1 łyżka do formy",
-      "noteUk": "2 ст. ложки в тісто, 1 ст. ложка для форми"
+      "noteUk": "2 столові ложки в тісто, 1 столова ложка для форми"
     },
     {
       "ingredientId": "eggs",
@@ -118,7 +118,7 @@
       "unitCode": "g",
       "section": "dressing",
       "notePl": "pół łyżeczki",
-      "noteUk": "пів ч. ложки"
+      "noteUk": "пів чайної ложки"
     }
   ],
   "steps": [
@@ -130,31 +130,50 @@
       ],
       "uses": [
         {
-          "key": "flour"
+          "key": "milk"
         },
         {
           "key": "dry_yeast"
         },
         {
           "key": "sugar"
-        },
-        {
-          "key": "salt"
         }
       ],
-      "textPl": "Wymieszaj w misce {i:flour|mąkę}, {i:dry_yeast|drożdże suszone}, {i:sugar|cukier} i {i:salt|sól}.",
-      "textUk": "Змішайте в мисці {i:flour|борошно}, {i:dry_yeast|сухі дріжджі}, {i:sugar|цукор} і {i:salt|сіль}."
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Aktywacja drożdży",
+        "labelUk": "Оживлення дріжджів"
+      },
+      "textPl": "Podgrzej {i:milk|mleko}, aby było przyjemnie ciepłe, ale nie gorące. Wsyp do niego {i:dry_yeast|drożdże suszone} i {i:sugar|cukier}, wymieszaj łyżką i zostaw w ciepłym miejscu, aż na wierzchu pojawi się lekka pianka.",
+      "textUk": "Підігрійте {i:milk|молоко}, щоб воно було приємно теплим, але не гарячим. Всипте в нього {i:dry_yeast|сухі дріжджі} і {i:sugar|цукор}, перемішайте ложкою й залиште в теплі, поки зверху не з'явиться легка пінка.",
+      "cuePl": "na powierzchni pojawiła się lekka pianka",
+      "cueUk": "на поверхні з'явилася легка пінка"
     },
     {
       "id": "s2",
-      "action": "knead",
+      "action": "mix",
       "tools": [
         "bowl"
       ],
       "uses": [
         {
-          "key": "milk"
+          "key": "flour"
         },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "W dużej misce wymieszaj łyżką {i:flour|mąkę} i {i:salt|sól}. Wlej ciepłe mleko z drożdżami i wymieszaj łyżką, aż mąka połączy się w miękką grudkę ciasta.",
+      "textUk": "У великій мисці змішайте ложкою {i:flour|борошно} і {i:salt|сіль}. Влийте тепле молоко з дріжджами й перемішайте ложкою, поки борошно не збереться в м'яку грудку тіста."
+    },
+    {
+      "id": "s3",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "oil",
           "part": 0.67
@@ -166,13 +185,13 @@
         "labelPl": "Wyrabianie ciasta",
         "labelUk": "Вимішування тіста"
       },
-      "textPl": "Wlej ciepłe {i:milk|mleko} oraz część {i:oil|oleju} i wyrób gładkie, miękkie oraz elastyczne ciasto.",
-      "textUk": "Влийте тепле {i:milk|молоко} та частину {i:oil|олії} й вимісіть гладке, м'яке та еластичне тісто.",
+      "textPl": "Dodaj do ciasta większą część {i:oil|oleju} (2 łyżki) i wyrabiaj je dłońmi w misce lub na blacie, aż stanie się gładkie, miękkie i elastyczne.",
+      "textUk": "Додайте до тіста більшу частину {i:oil|олії} (2 столові ложки) й добре вимісіть руками в мисці або на столі, доки воно не стане гладким, м'яким та еластичним.",
       "cuePl": "ciasto jest gładkie i odchodzi od dłoni",
-      "cueUk": "тісто гладке й відстає від рук"
+      "cueUk": "тісто гладке й не липне до рук"
     },
     {
-      "id": "s3",
+      "id": "s4",
       "action": "rest",
       "tools": [
         "bowl"
@@ -184,13 +203,13 @@
         "labelPl": "Wyrastanie ciasta",
         "labelUk": "Підходження тіста"
       },
-      "textPl": "Przykryj miskę ściereczką i odstaw w ciepłe miejsce do wyrośnięcia.",
-      "textUk": "Накрийте миску рушником і поставте в тепле місце, щоб тісто підійшло.",
+      "textPl": "Uformuj z ciasta kulę, włóż do miski, przykryj czystą ściereczką i odstaw w ciepłe miejsce bez przeciągów, aż podwoi objętość.",
+      "textUk": "Сформуйте з тіста кулю, покладіть у миску, накрийте чистим рушником і поставте в тепле місце без протягів, доки тісто не збільшиться вдвічі.",
       "cuePl": "ciasto podwoiło objętość",
       "cueUk": "тісто збільшилося вдвічі"
     },
     {
-      "id": "s4",
+      "id": "s5",
       "action": "shape",
       "tools": [
         "baking_dish"
@@ -201,11 +220,11 @@
           "part": 0.33
         }
       ],
-      "textPl": "Posmaruj okrągłą formę resztą {i:oil|oleju}. Podziel ciasto na dwanaście równych części, uformuj gładkie kulki i ułóż je w formie w niewielkich odstępach.",
-      "textUk": "Змастіть круглу форму рештою {i:oil|олії}. Розділіть тісто на дванадцять рівних частин, сформуйте гладкі кульки й викладіть їх у форму на невеликій відстані одна від одної."
+      "textPl": "Posmaruj okrągłą formę resztą {i:oil|oleju} (1 łyżka). Lekko zagnieć ciasto, podziel je na 12 równych części, uformuj gładkie kulki i ułóż w formie w niewielkich odstępach.",
+      "textUk": "Змастіть круглу форму рештою {i:oil|олії} (1 столова ложка). Злегка обімніть тісто, розділіть на 12 рівних частин, сформуйте гладкі кульки й викладіть у форму на невеликій відстані одна від одної."
     },
     {
-      "id": "s5",
+      "id": "s6",
       "action": "rest",
       "tools": [
         "baking_dish"
@@ -217,13 +236,28 @@
         "labelPl": "Wyrastanie pampuszek",
         "labelUk": "Підйом пампушок"
       },
-      "textPl": "Przykryj uformowane bułeczki i zostaw do podrośnięcia, a w tym czasie nagrzej piekarnik.",
-      "textUk": "Накрийте сформовані пампушки й залиште підійти, а тим часом розігрійте духовку.",
+      "textPl": "Przykryj formę ściereczką i zostaw bułeczki w cieple do podrośnięcia. W tym czasie rozgrzej piekarnik do 180 °C (grzanie góra i dół).",
+      "textUk": "Накрийте форму рушником і залиште пампушки в теплі, щоб вони піднялися. Тим часом увімкніть духовку на 180 °C (режим верх і низ).",
       "cuePl": "pampuszki urosły i połączyły się bokami",
       "cueUk": "пампушки піднялися й з'єдналися боками"
     },
     {
-      "id": "s6",
+      "id": "s7",
+      "action": "coat",
+      "tools": [
+        "bowl",
+        "baking_dish"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Wbij {i:eggs|jajko} do miseczki, lekko roztrzep widelcem i delikatnie posmaruj nim wierzch wszystkich pampuszek pędzelkiem.",
+      "textUk": "Розбийте {i:eggs|яйце} в мисочку, злегка збовтайте виделкою й обережно змастіть ним верх усіх пампушок пензликом."
+    },
+    {
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -235,28 +269,23 @@
         "baking_dish"
       ],
       "background": true,
-      "uses": [
-        {
-          "key": "eggs"
-        }
-      ],
+      "uses": [],
       "timer": {
         "minSec": 1200,
         "maxSec": 1500,
         "labelPl": "Pieczenie pampuszek",
         "labelUk": "Випікання пампушок"
       },
-      "textPl": "Posmaruj wierzch roztrzepanym {i:eggs|jajkiem} i piecz w nagrzanym piekarniku na złoty kolor.",
-      "textUk": "Змастіть верх збитим {i:eggs|яйцем} і випікайте в розігрітій духовці до золотистого кольору.",
+      "textPl": "Wstaw formę do piekarnika rozgrzanego do 180 °C i piecz pampuszki na złoty kolor.",
+      "textUk": "Поставте форму в розігріту до 180 °C духовку й випікайте пампушки до красивого золотистого кольору.",
       "cuePl": "wierzch jest błyszczący i złocistobrązowy",
-      "cueUk": "верх блискучий і золотисто-коричневий"
+      "cueUk": "верх блискучий і золотисто-рум'яний"
     },
     {
-      "id": "s7",
-      "action": "mix",
+      "id": "s9",
+      "action": "chop",
       "tools": [
-        "cutting_board",
-        "bowl"
+        "cutting_board"
       ],
       "uses": [
         {
@@ -264,7 +293,18 @@
         },
         {
           "key": "garlic"
-        },
+        }
+      ],
+      "textPl": "Gdy pampuszki się pieką, umyj, osusz i drobno pokrój {i:herbs|koperek}. Obierz {i:garlic|czosnek} i przeciśnij go przez praskę lub zetrzyj na drobnej tarce.",
+      "textUk": "Поки пампушки печуться, вимийте, обсушіть і дрібно наріжте {i:herbs|кріп}. Очистіть {i:garlic|часник} і пропустіть його через прес або натріть на дрібній тертці."
+    },
+    {
+      "id": "s10",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "salt_dressing"
         },
@@ -272,17 +312,28 @@
           "key": "oil_dressing"
         }
       ],
-      "textPl": "W czasie pieczenia drobno posiekaj {i:herbs|koperek}, przeciśnij {i:garlic|czosnek} przez praskę, rozetrzyj go z {i:salt_dressing|solą} i wymieszaj z {i:oil_dressing|olejem}. Wlej {q:2 tbsp} chłodnej wody i jeszcze raz wymieszaj.",
-      "textUk": "Під час випікання дрібно посічіть {i:herbs|кріп}, видавіть {i:garlic|часник} через прес, розітріть його із {i:salt_dressing|сіллю} та змішайте з {i:oil_dressing|олією}. Долийте {q:2 tbsp} холодної води й знову перемішайте."
+      "textPl": "Przełóż czosnek i koperek do miseczki, dodaj {i:salt_dressing|sól}, {i:oil_dressing|olej} oraz {q:2 tbsp} chłodnej wody i dokładnie wymieszaj łyżką.",
+      "textUk": "Перекладіть часник і кріп у мисочку, додайте {i:salt_dressing|сіль}, {i:oil_dressing|олію} та {q:2 tbsp} холодної води й добре перемішайте ложкою."
     },
     {
-      "id": "s8",
-      "action": "rest",
+      "id": "s11",
+      "action": "coat",
       "tools": [
         "baking_dish"
       ],
       "after": [
-        "s6"
+        "s8",
+        "s10"
+      ],
+      "uses": [],
+      "textPl": "Zaraz po wyjęciu gorących pampuszek z piekarnika równomiernie polej je z wierzchu sosem czosnkowym za pomocą łyżki.",
+      "textUk": "Одразу після виймання гарячих пампушок із духовки рівномірно полийте їх зверху часниковою заливкою за допомогою ложки."
+    },
+    {
+      "id": "s12",
+      "action": "rest",
+      "tools": [
+        "baking_dish"
       ],
       "uses": [],
       "timer": {
@@ -291,8 +342,8 @@
         "labelPl": "Nasiąkanie czosnkiem",
         "labelUk": "Просочення часником"
       },
-      "textPl": "Gorące pampuszki zaraz po wyjęciu z piekarnika obficie polej sosem czosnkowym, przykryj ściereczką, aby skórka zmiękła i przeszła aromatem, po czym podawaj na ciepło.",
-      "textUk": "Гарячі пампушки одразу після виймання з духовки щедро полийте часниковою заливкою, накрийте рушником, щоб скоринка пом'якшала й увібрала аромат, і подавайте теплими."
+      "textPl": "Przykryj formę czystą ściereczką, aby skórka zmiękła i przeszła aromatem czosnku z koperkiem, a następnie podawaj na ciepło.",
+      "textUk": "Накрийте форму чистим рушником, щоб скоринка пом'якшала й просочилася ароматом часнику та кропу, і подавайте теплими."
     }
   ]
 }

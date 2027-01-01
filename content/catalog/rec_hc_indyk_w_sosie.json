@@ -137,7 +137,7 @@
         "labelUk": "Індичка"
       },
       "textPl": "Rozgrzej {i:oil|olej} z {i:butter|masłem} na patelni. Wrzuć indyka, dopraw {i:salt|solą} i {i:black_pepper|pieprzem} i obsmaż do lekkiego zrumienienia.",
-      "textUk": "Розігрійте {i:oil|олію} з {i:butter|вершковим маслом} на сковороді. Викладіть індичку, приправте {i:salt|сіллю} та {i:black_pepper|перцем} і обсмажте до легкої рум'яності."
+      "textUk": "Розігрійте {i:oil|олію} з {i:butter|вершковим маслом} на пательні. Викладіть індичку, приправте {i:salt|сіллю} та {i:black_pepper|перцем} і обсмажте до легкої рум'яності."
     },
     {
       "id": "s3",
@@ -154,7 +154,7 @@
         "labelUk": "Цибуля"
       },
       "textPl": "Dodaj cebulę i czosnek na patelnię i podsmażaj przez chwilę, aż cebula zmięknie i stanie się szklista.",
-      "textUk": "Додайте цибулю й часник на сковороду та пасеруйте короткий час, доки цибуля не стане м'якою й прозорою."
+      "textUk": "Додайте цибулю й часник на пательню та пасеруйте короткий час, доки цибуля не стане м'якою й прозорою."
     },
     {
       "id": "s4",

@@ -52,7 +52,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "vanilla_sugar",
@@ -106,7 +106,7 @@
       "unitCode": "g",
       "section": "filling",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "breadcrumbs",
@@ -116,7 +116,7 @@
       "unitCode": "g",
       "section": "filling",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     }
   ],
   "steps": [
@@ -138,16 +138,30 @@
         },
         {
           "key": "vanilla_sugar"
-        },
+        }
+      ],
+      "textPl": "W dużej misce wymieszaj łyżką {i:flour|mąkę}, {i:powdered_sugar|cukier puder}, {i:baking_powder|proszek do pieczenia} i {i:vanilla_sugar|cukier wanilinowy}.",
+      "textUk": "У великій мисці змішайте ложкою {i:flour|борошно}, {i:powdered_sugar|цукрову пудру}, {i:baking_powder|розпушувач} та {i:vanilla_sugar|ванільний цукор}."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "cutting_board",
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "butter"
         }
       ],
-      "textPl": "Wymieszaj w misce {i:flour|mąkę}, {i:powdered_sugar|cukier puder}, {i:baking_powder|proszek do pieczenia} i {i:vanilla_sugar|cukier wanilinowy}. Dodaj zimne {i:butter|masło} pokrojone w kostkę i rozcieraj palcami do drobnych okruchów.",
-      "textUk": "Змішайте в мисці {i:flour|борошно}, {i:powdered_sugar|цукрову пудру}, {i:baking_powder|розпушувач} та {i:vanilla_sugar|ванільний цукор}. Додайте холодне {i:butter|масло}, нарізане кубиками, і розітріть пальцями до дрібної крихти."
+      "textPl": "Pokrój zimne {i:butter|masło} w drobną kostkę i wrzuć do miski z mąką. Rozcieraj masło z mąką opuszkami palców, aż powstanie drobna kruszonka.",
+      "textUk": "Наріжте холодне {i:butter|вершкове масло} дрібними кубиками й додайте в миску з борошном. Розітріть масло з борошном кінчиками пальців, поки суміш не стане схожою на дрібну крихту.",
+      "cuePl": "mieszanka przypomina drobne okruchy",
+      "cueUk": "суміш нагадує дрібну крихту"
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "knead",
       "tools": [
         "bowl"
@@ -157,11 +171,11 @@
           "key": "eggs"
         }
       ],
-      "textPl": "Dodaj {i:eggs|jajka} i szybko zagnieć gładkie, miękkie ciasto.",
-      "textUk": "Додайте {i:eggs|яйця} і швидко замісіть гладке м'яке тісто."
+      "textPl": "Wbij do miski {i:eggs|jajka} i szybko zbierz ciasto dłońmi w gładką, miękką kulę. Nie wyrabiaj go za długo, żeby masło się nie ogrzało i ciasto pozostało kruche.",
+      "textUk": "Розбийте в миску {i:eggs|яйця} і швидко зберіть тісто руками в гладку м'яку кулю. Не вимішуйте його занадто довго, щоб масло не розтануло від рук і тісто залишилося розсипчастим."
     },
     {
-      "id": "s3",
+      "id": "s4",
       "action": "rest",
       "background": true,
       "uses": [],
@@ -171,26 +185,36 @@
         "labelPl": "Chłodzenie ciasta",
         "labelUk": "Охолодження тіста"
       },
-      "textPl": "Podziel ciasto na dwie części: większą (około dwóch trzecich) i mniejszą. Zawiń w folię, większą wstaw do lodówki, a mniejszą do zamrażarki.",
-      "textUk": "Розділіть тісто на дві частини: більшу (близько двох третин) і меншу. Загорніть у плівку, більшу покладіть у холодильник, а меншу в морозильну камеру."
+      "textPl": "Podziel ciasto na dwie części: większą (około dwóch trzecich) i mniejszą (jedną trzecią). Zawiń obie części w folię spożywczą, większą włóż do lodówki, a mniejszą do zamrażarki, aby później łatwo było ją zetrzeć.",
+      "textUk": "Розділіть тісто на дві частини: більшу (приблизно дві третини) і меншу (одну третину). Загорніть обидві частини в харчову плівку, більшу покладіть у холодильник, а меншу в морозильну камеру, щоб потім її було легко натерти."
     },
     {
-      "id": "s4",
-      "action": "grate",
+      "id": "s5",
+      "action": "peel",
       "tools": [
-        "grater",
-        "bowl"
+        "cutting_board"
       ],
       "uses": [
         {
           "key": "apples"
         }
       ],
-      "textPl": "Obierz {i:apples|jabłka}, usuń gniazda nasienne i zetrzyj na tarce o grubych oczkach.",
-      "textUk": "Очистіть {i:apples|яблука}, видаліть серцевини й натріть на грубій тертці."
+      "textPl": "Gdy ciasto się chłodzi, obierz {i:apples|jabłka} ze skórki, przekrój na ćwiartki i wytnij gniazda nasienne.",
+      "textUk": "Поки тісто охолоджується, очистіть {i:apples|яблука} від шкірки, розріжте на четвертинки й виріжте серцевини з насінням."
     },
     {
-      "id": "s5",
+      "id": "s6",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Zetrzyj przygotowane jabłka na tarce o grubych oczkach do dużej miski.",
+      "textUk": "Натріть підготовлені яблука на грубій тертці в глибоку миску."
+    },
+    {
+      "id": "s7",
       "action": "stew",
       "heat": "medium",
       "tools": [
@@ -210,45 +234,56 @@
         "labelPl": "Jabłka",
         "labelUk": "Яблука"
       },
-      "textPl": "Duś jabłka na patelni z {i:sugar|cukrem} i {i:cinnamon|cynamonem}, od czasu do czasu mieszając. Odstaw do przestudzenia.",
-      "textUk": "Тушкуйте яблука на сковороді з {i:sugar|цукром} і {i:cinnamon|корицею}, час від часу помішуючи. Залиште охолонути.",
+      "textPl": "Przełóż starte jabłka na patelnię, wsyp {i:sugar|cukier} i {i:cinnamon|cynamon}. Duś na średnim ogniu, od czasu do czasu mieszając łopatką, aż sok odparuje, a masa zgęstnieje. Zdejmij z ognia i ostudź.",
+      "textUk": "Перекладіть терті яблука на пательню, додайте {i:sugar|цукор} і {i:cinnamon|корицю}. Тушкуйте на середньому вогні, час від часу помішуючи лопаткою, поки зайвий сік не випарується, а маса не стане густою. Зніміть із вогню й дайте охолонути.",
       "cuePl": "masa jest gęsta i prawie bez płynu",
       "cueUk": "маса густа й майже без рідини"
     },
     {
-      "id": "s6",
-      "action": "shape",
+      "id": "s8",
+      "action": "prep",
       "tools": [
+        "oven",
         "cake_tin"
       ],
       "after": [
-        "s3"
+        "s4"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C (grzanie góra i dół). Dno okrągłej formy o średnicy 24 cm wyłóż papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 180 °C (режим верх і низ), щоб вона розігрілася. Дно круглої форми діаметром 24 см застеліть папером для випікання."
+    },
+    {
+      "id": "s9",
+      "action": "shape",
+      "tools": [
+        "cake_tin"
       ],
       "uses": [
         {
           "key": "breadcrumbs"
         }
       ],
-      "textPl": "Większą część ciasta wciśnij palcami w dno formy o średnicy 24 cm wyłożonej papierem do pieczenia, zrób niski brzeg, nakłuj widelcem i posyp {i:breadcrumbs|bułką tartą}.",
-      "textUk": "Більшу частину тіста втисніть пальцями на дно форми діаметром 24 см, вистеленої папером для випікання, зробіть невеликий борт, наколіть виделкою й посипте {i:breadcrumbs|панірувальними сухарями}."
+      "textPl": "Wyjmij większą część ciasta z lodówki, wciśnij ją równomiernie palcami w dno formy i uformuj niski brzeg. Nakłuj spód widelcem w kilku miejscach i posyp {i:breadcrumbs|bułką tartą}, która wchłonie nadmiar soku z jabłek.",
+      "textUk": "Дістаньте більшу частину тіста з холодильника, рівномірно розподіліть пальцями по дну форми й зробіть невисокий бортик уздовж країв. Наколіть дно виделкою в кількох місцях і посипте {i:breadcrumbs|панірувальними сухарями}, щоб вони забрали зайву вологу з яблук."
     },
     {
-      "id": "s7",
+      "id": "s10",
       "action": "assemble",
       "tools": [
         "grater",
         "cake_tin"
       ],
       "after": [
-        "s5",
-        "s6"
+        "s7",
+        "s9"
       ],
       "uses": [],
-      "textPl": "Wyłóż na ciasto przestudzone jabłka. Mniejszą część ciasta wyjmij z zamrażarki i zetrzyj na grubych oczkach równomiernie na wierzch.",
-      "textUk": "Викладіть на тісто охолоджені яблука. Меншу частину тіста дістаньте з морозильної камери й натріть на грубій тертці рівномірно зверху."
+      "textPl": "Wyłóż przestudzone jabłka na ciasto i wyrównaj łyżką. Wyjmij mniejszą część ciasta z zamrażarki i zetrzyj ją na grubych oczkach tarki równomiernie na wierzch jabłek.",
+      "textUk": "Викладіть охолоджені яблука на основу з тіста й розрівняйте ложкою. Дістаньте меншу частину тіста з морозильної камери й натріть її на грубій тертці рівномірно поверх яблук."
     },
     {
-      "id": "s8",
+      "id": "s11",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -266,13 +301,13 @@
         "labelPl": "Szarlotka",
         "labelUk": "Пиріг"
       },
-      "textPl": "Piecz szarlotkę w nagrzanym piekarniku.",
-      "textUk": "Випікайте пиріг у розігрітій духовці.",
-      "cuePl": "wierzch jest złocisty",
-      "cueUk": "верх золотистий"
+      "textPl": "Wstaw formę do piekarnika rozgrzanego do 180 °C i piecz szarlotkę, aż kruszonka na wierzchu będzie pięknie złocista.",
+      "textUk": "Поставте форму в розігріту до 180 °C духовку й випікайте шарлотку, доки верхня крихта не стане рум'яною й золотистою.",
+      "cuePl": "wierzch jest równomiernie złocisty",
+      "cueUk": "верх рівномірно золотистий"
     },
     {
-      "id": "s9",
+      "id": "s12",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -281,8 +316,8 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Wystudź szarlotkę w formie przed pokrojeniem.",
-      "textUk": "Залиште пиріг охолонути у формі перед нарізанням."
+      "textPl": "Wyjmij szarlotkę z piekarnika i wystudź całkowicie w formie przed krojeniem, żeby nadzienie dobrze trzymało kształt.",
+      "textUk": "Дістаньте пиріг із духовки й залиште його повністю охолонути у формі перед нарізанням, щоб начинка добре тримала форму."
     }
   ],
   "imageUrl": "asset:///recipes/rec_pl_szarlotka.webp"

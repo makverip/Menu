@@ -117,9 +117,9 @@
         "labelUk": "Макарони"
       },
       "cuePl": "makaron jest al dente",
-      "cueUk": "макарони зварені al dente",
+      "cueUk": "макарони зварені до легкої пружності всередині",
       "textPl": "We wrzącej wodzie z {i:salt|solą} ({q:2000 ml}) ugotuj {i:pasta|makaron} al dente i odcedź.",
-      "textUk": "В окропі з {i:salt|сіллю} ({q:2000 ml}) зваріть {i:pasta|макарони} до стану al dente і злийте воду."
+      "textUk": "У киплячій воді з {i:salt|сіллю} ({q:2000 ml}) зваріть {i:pasta|макарони} до легкої пружності всередині і злийте воду."
     },
     {
       "id": "s2",
@@ -162,7 +162,7 @@
       "cuePl": "kiełbasa jest rumiana, a cebula miękka",
       "cueUk": "ковбаса рум'яна, а цибуля м'яка",
       "textPl": "Rozgrzej {i:oil|olej} na patelni, podsmaż kiełbasę z cebulą do zrumienienia, a pod koniec dorzuć czosnek.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді, обсмажте ковбасу з цибулею до рум'яності, а наприкінці додайте часник."
+      "textUk": "Розігрійте {i:oil|олію} на пательні, обсмажте ковбасу з цибулею до рум'яності, а наприкінці додайте часник."
     },
     {
       "id": "s4",

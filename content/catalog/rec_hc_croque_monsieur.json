@@ -58,7 +58,7 @@
       "quantity": 15,
       "unitCode": "g",
       "notePl": "1 płaska łyżka",
-      "noteUk": "1 ст. ложка без гірки"
+      "noteUk": "1 столова ложка без гірки"
     },
     {
       "ingredientId": "milk",
@@ -74,7 +74,7 @@
       "quantity": 10,
       "unitCode": "g",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "nutmeg",
@@ -138,7 +138,7 @@
         "labelUk": "Бешамель"
       },
       "textPl": "Roztop {i:butter|masło} w rondelku, wsyp {i:flour|mąkę} i mieszaj krótko na jasną zasmażkę, po czym wlewaj {i:milk|mleko}, cały czas rozcierając trzepaczką, aż sos zgęstnieje; dopraw {i:salt|solą}, {i:black_pepper|pieprzem} oraz {i:nutmeg|gałką muszkatołową}.",
-      "textUk": "Розтопіть {i:butter|масло} в малій каструлі, всипте {i:flour|борошно} й коротко прогрійте світлу борошняну заправку, після чого вливайте {i:milk|молоко}, постійно розмішуючи вінчиком, доки соус загусне; приправте {i:salt|сіллю}, {i:black_pepper|перцем} і {i:nutmeg|мускатним горіхом}.",
+      "textUk": "Розтопіть {i:butter|масло} в невеликій каструлі, всипте {i:flour|борошно} й коротко прогрійте світлу борошняну заправку, після чого вливайте {i:milk|молоко}, постійно розмішуючи вінчиком, доки соус загусне; приправте {i:salt|сіллю}, {i:black_pepper|перцем} і {i:nutmeg|мускатним горіхом}.",
       "cuePl": "sos jest gładki, bez grudek i gęsty jak śmietana",
       "cueUk": "соус гладкий, без грудочок і густий, як сметана"
     },

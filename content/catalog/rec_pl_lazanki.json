@@ -65,7 +65,7 @@
       "unitCode": "g",
       "optional": true,
       "notePl": "około 1 łyżeczki",
-      "noteUk": "близько 1 ч. ложки"
+      "noteUk": "близько 1 чайної ложки"
     },
     {
       "ingredientId": "salt",
@@ -135,7 +135,7 @@
         "labelUk": "Ковбаса з цибулею"
       },
       "textPl": "Rozgrzej {i:oil|olej} na dużej, głębokiej patelni i smaż kiełbasę z cebulą, mieszając, aż się zrumieni.",
-      "textUk": "Розігрійте {i:oil|олію} на великій глибокій сковороді й смажте ковбасу з цибулею, помішуючи, доки не підрум'яниться.",
+      "textUk": "Розігрійте {i:oil|олію} на великій глибокій пательні й смажте ковбасу з цибулею, помішуючи, доки не підрум'яниться.",
       "cuePl": "kiełbasa jest zrumieniona, a cebula szklista",
       "cueUk": "ковбаса підрум'янена, а цибуля прозора"
     },
@@ -182,9 +182,9 @@
         "labelUk": "Макарони"
       },
       "textPl": "Gdy kapusta będzie już prawie miękka, ugotuj {i:pasta|makaron} al dente w {q:2000 ml} osolonej wody i odcedź.",
-      "textUk": "Коли капуста вже майже м'яка, зваріть {i:pasta|макарони} до стану al dente у {q:2000 ml} підсоленої води й відцідіть.",
+      "textUk": "Коли капуста вже майже м'яка, зваріть {i:pasta|макарони} до легкої пружності всередині у {q:2000 ml} підсоленої води й відцідіть.",
       "cuePl": "makaron jest al dente",
-      "cueUk": "макарони al dente"
+      "cueUk": "макарони до легкої пружності всередині"
     },
     {
       "id": "s6",
@@ -221,7 +221,7 @@
       "action": "serve",
       "uses": [],
       "textPl": "Podawaj gorące prosto z patelni.",
-      "textUk": "Подавайте гарячими просто зі сковороди."
+      "textUk": "Подавайте гарячими просто зі пательні."
     }
   ],
   "imageUrl": "asset:///recipes/rec_pl_lazanki.webp"

@@ -48,7 +48,7 @@
       "quantity": 10,
       "unitCode": "ml",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "rosemary_dried",
@@ -57,7 +57,7 @@
       "quantity": 1,
       "unitCode": "g",
       "notePl": "0,5 łyżeczki",
-      "noteUk": "0,5 ч. ложки"
+      "noteUk": "половина чайної ложки"
     },
     {
       "ingredientId": "cranberry_sauce",
@@ -66,7 +66,7 @@
       "quantity": 40,
       "unitCode": "g",
       "notePl": "2 łyżki, do podania",
-      "noteUk": "2 ст. ложки, для подачі",
+      "noteUk": "2 столові ложки, для подачі",
       "optional": true
     },
     {
@@ -142,7 +142,7 @@
         }
       ],
       "textPl": "Podawaj od razu na gorąco z {i:cranberry_sauce|żurawiną} i chrupiącą bagietką do maczania w roztopionym serze.",
-      "textUk": "Подавайте одразу гарячим із {i:cranberry_sauce|журавлиним соусом} та хрустким багетом для вмочування в розтоплений сир."
+      "textUk": "Подавайте одразу гарячим із {i:cranberry_sauce|журавлиним соусом} та хрустким багетом, щоб вмочувати його в розплавлений сир."
     }
   ]
 }

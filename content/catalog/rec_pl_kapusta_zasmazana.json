@@ -85,7 +85,7 @@
       "unitCode": "g",
       "scaling": "to_taste",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     }
   ],
   "steps": [
@@ -168,9 +168,9 @@
         "labelUk": "Грудинка"
       },
       "textPl": "Wytop boczek na suchej patelni, mieszając, aż puści tłuszcz.",
-      "textUk": "Витопіть грудинку на сухій сковороді, помішуючи, доки не витопиться жир.",
+      "textUk": "Витопіть грудинку на сухій пательні, помішуючи, доки не витопиться жир.",
       "cuePl": "boczek jest rumiany, a na patelni jest tłuszcz",
-      "cueUk": "грудинка рум'яна, а на сковороді є жир"
+      "cueUk": "грудинка рум'яна, а на пательні є жир"
     },
     {
       "id": "s5",
@@ -210,7 +210,7 @@
         "labelUk": "Заправка"
       },
       "textPl": "Posyp zawartość patelni {i:flour|mąką} i smaż, ciągle mieszając. Powstanie zasmażka, która ma się lekko zarumienić.",
-      "textUk": "Посипте вміст сковороди {i:flour|борошном} і смажте, постійно помішуючи. Так вийде борошняна заправка, яка має злегка підрум'янитися.",
+      "textUk": "Посипте вміст пательні {i:flour|борошном} і смажте, постійно помішуючи. Так вийде борошняна заправка, яка має злегка підрум'янитися.",
       "cuePl": "mąka jest lekko złota i pachnie orzechowo",
       "cueUk": "борошно світло-золотисте й пахне горіхами"
     },

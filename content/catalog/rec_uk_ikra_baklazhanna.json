@@ -80,7 +80,7 @@
       "quantity": 5,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "apple_cider_vinegar",
@@ -97,7 +97,7 @@
       "unitCode": "g",
       "scaling": "to_taste",
       "notePl": "około 1 łyżeczki",
-      "noteUk": "близько 1 ч. ложки"
+      "noteUk": "близько 1 чайної ложки"
     },
     {
       "ingredientId": "black_pepper",
@@ -172,7 +172,7 @@
         "labelUk": "Пасерування цибулі й перцю"
       },
       "textPl": "Rozgrzej {i:oil|olej} na głębokiej patelni i podsmaż na średnim ogniu cebulę z papryką, mieszając od czasu do czasu, aż zmiękną.",
-      "textUk": "Розігрійте {i:oil|олію} на глибокій сковороді й пасеруйте на середньому вогні цибулю з перцем, час від часу помішуючи, до м'якості.",
+      "textUk": "Розігрійте {i:oil|олію} на глибокій пательні й пасеруйте на середньому вогні цибулю з перцем, час від часу помішуючи, до м'якості.",
       "cuePl": "cebula jest szklista, a papryka lekko miękka",
       "cueUk": "цибуля прозора, а перець злегка м'який"
     },
@@ -191,7 +191,7 @@
         "labelUk": "Тушкування баклажанів"
       },
       "textPl": "Dodaj na patelnię pokrojone bakłażany oraz starte pomidory, wymieszaj, przykryj i duś na małym ogniu, aż bakłażan zupełnie zmięknie.",
-      "textUk": "Додайте на сковороду нарізані баклажани й натерті помідори, перемішайте, накрийте кришкою й тушкуйте на малому вогні до повної м'якості баклажанів.",
+      "textUk": "Додайте на пательню нарізані баклажани й натерті помідори, перемішайте, накрийте кришкою й тушкуйте на малому вогні до повної м'якості баклажанів.",
       "cuePl": "kostki bakłażana są zupełnie miękkie pod naciskiem łopatki",
       "cueUk": "кубики баклажана зовсім м'які під натиском лопатки"
     },

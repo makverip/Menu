@@ -68,7 +68,7 @@
       "quantity": 5,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "dried_basil",
@@ -77,7 +77,7 @@
       "quantity": 1,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "salt",
@@ -224,9 +224,9 @@
         "labelUk": "Макарони"
       },
       "textPl": "Ugotuj {i:pasta|makaron} w {q:3500 ml} wody z {i:salt|solą} do stanu al dente.",
-      "textUk": "Зваріть {i:pasta|макарони} у {q:3500 ml} води з {i:salt|сіллю} до стану al dente.",
+      "textUk": "Зваріть {i:pasta|макарони} у {q:3500 ml} води з {i:salt|сіллю} до легкої пружності всередині.",
       "cuePl": "makaron jest al dente",
-      "cueUk": "макарони al dente"
+      "cueUk": "макарони до легкої пружності всередині"
     },
     {
       "id": "s6",

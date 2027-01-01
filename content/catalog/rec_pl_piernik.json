@@ -156,7 +156,25 @@
         },
         {
           "key": "milk"
-        },
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 300,
+        "labelPl": "Baza miodowa",
+        "labelUk": "Медова основа"
+      },
+      "textPl": "Włóż do rondelka {i:honey|miód}, większość {i:butter|masła}, {i:sugar|cukier} i wlej {i:milk|mleko}. Podgrzewaj na małym ogniu, mieszając łyżką, aż masło i cukier całkowicie się rozpuszczą. Nie gotuj mocno.",
+      "textUk": "Покладіть у невелику каструлю {i:honey|мед}, більшу частину {i:butter|масла}, {i:sugar|цукор} і влийте {i:milk|молоко}. Прогрівайте на малому вогні, помішуючи ложкою, поки масло й цукор повністю не розчиняться. Сильно не кип'ятіть."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
         {
           "key": "cinnamon"
         },
@@ -173,17 +191,11 @@
           "key": "cocoa"
         }
       ],
-      "timer": {
-        "minSec": 180,
-        "maxSec": 300,
-        "labelPl": "Miód",
-        "labelUk": "Мед"
-      },
-      "textPl": "W rondlu podgrzej {i:honey|miód}, większość {i:butter|masła}, {i:sugar|cukier}, {i:milk|mleko}, {i:cinnamon|cynamon}, {i:ground_ginger|imbir}, {i:cloves_spice|goździki}, {i:nutmeg|gałkę} i {i:cocoa|kakao}, aż wszystko się połączy. Nie gotuj długo.",
-      "textUk": "У малій каструлі прогрійте {i:honey|мед}, більшу частину {i:butter|масла}, {i:sugar|цукор}, {i:milk|молоко}, {i:cinnamon|корицю}, {i:ground_ginger|імбир}, {i:cloves_spice|гвоздику}, {i:nutmeg|мускатний горіх} та {i:cocoa|какао} до однорідності. Довго не кип'ятіть."
+      "textPl": "Zdejmij garnek z ognia, wsyp {i:cinnamon|cynamon}, {i:ground_ginger|imbir}, {i:cloves_spice|goździki}, {i:nutmeg|gałkę muszkatołową} oraz {i:cocoa|kakao} i dokładnie roztrzep trzepaczką, żeby nie było grudek.",
+      "textUk": "Зніміть каструлю з вогню, всипте {i:cinnamon|корицю}, {i:ground_ginger|імбир}, {i:cloves_spice|гвоздику}, {i:nutmeg|мускатний горіх} і {i:cocoa|какао} та ретельно розмішайте вінчиком, щоб не залишилося грудочок."
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "cool",
       "tools": [
         "bowl"
@@ -195,21 +207,27 @@
         "labelPl": "Studzenie masy",
         "labelUk": "Охолодження маси"
       },
-      "textPl": "Przelej masę do miski i odstaw, aż będzie tylko ciepła.",
-      "textUk": "Перелийте масу в миску й залиште, доки вона не стане ледь теплою."
+      "textPl": "Przelej pachnącą masę miodową do dużej miski i odstaw, aż przestygnie i będzie tylko lekko ciepła w dotyku.",
+      "textUk": "Перелийте ароматну медову масу у велику миску й залиште, поки вона не охолоне до ледь теплого стану."
     },
     {
-      "id": "s3",
+      "id": "s4",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 170 °C i wyłóż prostokątną keksówkę papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 170 °C і застеліть прямокутну форму для кексу папером для випікання."
+    },
+    {
+      "id": "s5",
       "action": "mix",
       "tools": [
-        "bowl",
-        "cake_tin",
-        "oven"
+        "bowl"
       ],
       "uses": [
-        {
-          "key": "eggs"
-        },
         {
           "key": "flour"
         },
@@ -220,11 +238,45 @@
           "key": "salt"
         }
       ],
-      "textPl": "Włącz piekarnik. Do masy dodaj {i:eggs|jajka}, {i:flour|mąkę} z {i:baking_soda|sodą} i {i:salt|solą} i mieszaj tylko do połączenia. Przełóż do wyłożonej papierem keksówki.",
-      "textUk": "Увімкніть духовку. У масу додайте {i:eggs|яйця}, {i:flour|борошно} із {i:baking_soda|содою} та {i:salt|сіллю} і мішайте лише до поєднання. Перекладіть у форму, вистелену папером."
+      "textPl": "W osobnej misce wymieszaj łyżką {i:flour|mąkę}, {i:baking_soda|sodę oczyszczoną} i {i:salt|sól}.",
+      "textUk": "В окремій мисці змішайте ложкою {i:flour|борошно}, {i:baking_soda|харчову соду} та {i:salt|сіль}."
     },
     {
-      "id": "s4",
+      "id": "s6",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "after": [
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Do lekko ciepłej masy miodowej rozbij {i:eggs|jajka} i dokładnie wymieszaj trzepaczką.",
+      "textUk": "У ледь теплу медову масу розбийте {i:eggs|яйця} і добре перемішайте вінчиком."
+    },
+    {
+      "id": "s7",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "cake_tin"
+      ],
+      "after": [
+        "s4",
+        "s5",
+        "s6"
+      ],
+      "uses": [],
+      "textPl": "Stopniowo dosypuj mąkę z sodą do mokrej masy i delikatnie mieszaj łyżką lub łopatką, aż znikną suche grudki. Przelej ciasto do przygotowanej keksówki i wyrównaj wierzch.",
+      "textUk": "Поступово всипайте борошно із содою в рідку масу й обережно перемішуйте ложкою або лопаткою, щоб не залишилося сухих грудочок. Перелийте тісто в підготовлену форму й розрівняйте верх."
+    },
+    {
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 170,
@@ -242,33 +294,49 @@
         "labelPl": "Piernik",
         "labelUk": "Пиріг"
       },
-      "textPl": "Piecz, aż patyczek wbity w środek wyjdzie suchy.",
-      "textUk": "Випікайте, доки паличка з середини не виходитиме сухою.",
-      "cuePl": "patyczek jest suchy, wierzch sprężysty",
-      "cueUk": "паличка суха, верх пружний"
+      "textPl": "Piecz w nagrzanym piekarniku. Pod koniec wbij w środek wykałaczkę: jeśli wychodzi sucha bez surowego ciasta, a wierzch lekko sprężynuje pod palcem, piernik jest gotowy.",
+      "textUk": "Випікайте в розігрітій духовці. Наприкінці проткніть середину зубочисткою: якщо вона виходить сухою без сирого тіста, а верх злегка пружинить під пальцем, пиріг готовий.",
+      "cuePl": "wykałaczka jest sucha, a wierzch sprężysty",
+      "cueUk": "зубочистка суха, а верх пружний"
     },
     {
-      "id": "s5",
+      "id": "s9",
       "action": "cool",
       "background": true,
-      "uses": [
-        {
-          "key": "plum_butter"
-        }
-      ],
+      "uses": [],
       "timer": {
         "minSec": 1800,
         "labelPl": "Studzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Ostudź ciasto, przekrój poziomo i przełóż {i:plum_butter|powidłami}.",
-      "textUk": "Остудіть пиріг, розріжте по горизонталі й прошаруйте {i:plum_butter|повидлом}."
+      "textPl": "Wyjmij piernik z piekarnika i pozwól mu całkowicie ostygnąć na kratce przed krojeniem.",
+      "textUk": "Дістаньте пиріг із духовки й дайте йому повністю охолонути на решітці перед нарізанням."
     },
     {
-      "id": "s6",
+      "id": "s10",
+      "action": "spread",
+      "tools": [
+        "cutting_board"
+      ],
+      "after": [
+        "s9"
+      ],
+      "uses": [
+        {
+          "key": "plum_butter"
+        }
+      ],
+      "textPl": "Przekrój ostudzony piernik poziomo na pół długim nożem. Posmaruj dolną część {i:plum_butter|powidłami śliwkowymi} i przykryj górnym blatem.",
+      "textUk": "Розріжте остиглий пиріг горизонтально навпіл довгим ножем. Змастіть усередині {i:plum_butter|сливовим повидлом} і накрийте верхнім коржем."
+    },
+    {
+      "id": "s11",
       "action": "pour",
       "tools": [
         "saucepan"
+      ],
+      "after": [
+        "s10"
       ],
       "uses": [
         {
@@ -279,8 +347,8 @@
           "part": 0.2
         }
       ],
-      "textPl": "Rozpuść {i:dark_chocolate|czekoladę} z resztą {i:butter|masła} i polej wierzch. Piernik smakuje lepiej następnego dnia.",
-      "textUk": "Розтопіть {i:dark_chocolate|шоколад} з рештою {i:butter|масла} й полийте верх. Наступного дня пиріг ще смачніший."
+      "textPl": "Połam {i:dark_chocolate|czekoladę} na kawałki i rozpuść na bardzo małym ogniu z resztą {i:butter|masła}, cały czas mieszając. Polej wierzch piernika i odstaw do stężenia. Następnego dnia smakuje jeszcze lepiej.",
+      "textUk": "Наламайте {i:dark_chocolate|шоколад} шматочками й розтопіть на дуже малому вогні з рештою {i:butter|масла}, постійно помішуючи. Полийте верх пирога й дайте глазурі застигнути. Наступного дня пиріг стає ще смачнішим."
     }
   ]
 }

@@ -12,6 +12,8 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.core.content.IntentCompat
 import pl.spizarnia.app.reminders.EXTRA_OPEN_CHECKUP
+import pl.spizarnia.app.reminders.EXTRA_OPEN_PROMOS
+import pl.spizarnia.app.reminders.EXTRA_PROMOS_STORE_ID
 import pl.spizarnia.app.timers.TimerNotifications
 import pl.spizarnia.app.timers.TimerRuntime
 import pl.spizarnia.app.ui.KitchenViewModel
@@ -77,6 +79,10 @@ class MainActivity : ComponentActivity() {
     }
     if (intent?.getBooleanExtra(EXTRA_OPEN_CHECKUP, false) == true) {
       vm.handleLaunchRequest(KitchenViewModel.LaunchRequest.PantryCheckup)
+      return
+    }
+    if (intent?.getBooleanExtra(EXTRA_OPEN_PROMOS, false) == true) {
+      vm.handleLaunchRequest(KitchenViewModel.LaunchRequest.Promos(intent.getStringExtra(EXTRA_PROMOS_STORE_ID)))
       return
     }
     when (intent?.getStringExtra(TimerNotifications.EXTRA_OPEN)) {

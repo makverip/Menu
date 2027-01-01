@@ -1,17 +1,34 @@
 package pl.spizarnia.app.model
 
 import kotlinx.serialization.Serializable
+import pl.spizarnia.app.data.CatalogTranslations
 
 enum class AppLanguage(val code: String, val displayName: String) {
   PL("pl", "Polski"),
-  UK("uk", "Українська");
+  UK("uk", "Українська"),
+  EN("en", "English"),
+  RU("ru", "Русский");
+
+  /** Picks the text for this language; EN falls back to PL first, RU falls back to UK first. */
+  fun pick(pl: String, uk: String, en: String = "", ru: String = ""): String = when (this) {
+    PL -> pl.ifBlank { uk.ifBlank { en } }
+    UK -> uk.ifBlank { pl.ifBlank { ru } }
+    EN -> en.ifBlank { pl.ifBlank { uk } }
+    RU -> ru.ifBlank { uk.ifBlank { pl } }
+  }
 
   companion object {
     fun fromCode(code: String?): AppLanguage =
       entries.firstOrNull { it.code.equals(code, ignoreCase = true) } ?: UK
 
-    /** The language to start in on a phone set to [phoneLanguage] (an ISO code): the app is for shops in Poland. */
-    fun forPhone(phoneLanguage: String): AppLanguage = if (phoneLanguage.lowercase() in setOf("uk", "ru", "be")) UK else PL
+    /** The language to start in on a phone set to [phoneLanguage] (an ISO code). */
+    fun forPhone(phoneLanguage: String): AppLanguage = when (phoneLanguage.lowercase()) {
+      "uk" -> UK
+      "ru", "be" -> RU
+      "pl" -> PL
+      "en" -> EN
+      else -> PL
+    }
   }
 }
 
@@ -28,22 +45,29 @@ enum class UnitCode(
   val factorToBase: Double,
   val labelPl: String,
   val labelUk: String,
-  val smartStep: Double
+  val smartStep: Double,
+  val labelEn: String = labelPl,
+  val labelRu: String = labelUk
 ) {
-  GRAM("g", UnitGroup.MASS, 1.0, "g", "г", 50.0),
-  KILOGRAM("kg", UnitGroup.MASS, 1000.0, "kg", "кг", 0.5),
-  MILLILITER("ml", UnitGroup.VOLUME, 1.0, "ml", "мл", 100.0),
-  LITER("l", UnitGroup.VOLUME, 1000.0, "l", "л", 0.5),
-  PCS("pcs", UnitGroup.COUNT, 1.0, "szt.", "шт", 1.0),
+  GRAM("g", UnitGroup.MASS, 1.0, "g", "г", 50.0, "g", "г"),
+  KILOGRAM("kg", UnitGroup.MASS, 1000.0, "kg", "кг", 0.5, "kg", "кг"),
+  MILLILITER("ml", UnitGroup.VOLUME, 1.0, "ml", "мл", 100.0, "ml", "мл"),
+  LITER("l", UnitGroup.VOLUME, 1000.0, "l", "л", 0.5, "L", "л"),
+  PCS("pcs", UnitGroup.COUNT, 1.0, "szt.", "шт", 1.0, "pcs", "шт"),
   /** Culinary sub-count of a loaf: a recipe asks for 4 slices, the shop sells whole loaves. */
-  SLICE("slice", UnitGroup.COUNT, 0.0625, "kromka", "скиб.", 1.0),
+  SLICE("slice", UnitGroup.COUNT, 0.0625, "kromka", "скиб.", 1.0, "slice", "ломт."),
   /** Culinary sub-count of a head of garlic: 10 cloves to one head. */
-  CLOVE("clove", UnitGroup.COUNT, 0.1, "ząbek", "зубч.", 1.0),
-  TBSP("tbsp", UnitGroup.VOLUME, 15.0, "łyżka", "ст. л.", 1.0),
-  TSP("tsp", UnitGroup.VOLUME, 5.0, "łyżeczka", "ч. л.", 1.0),
-  PACK("pack", UnitGroup.PACK, 1.0, "opak.", "уп", 1.0);
+  CLOVE("clove", UnitGroup.COUNT, 0.1, "ząbek", "зубч.", 1.0, "clove", "зубч."),
+  TBSP("tbsp", UnitGroup.VOLUME, 15.0, "łyżka", "ст. л.", 1.0, "tbsp", "ст. л."),
+  TSP("tsp", UnitGroup.VOLUME, 5.0, "łyżeczka", "ч. л.", 1.0, "tsp", "ч. л."),
+  PACK("pack", UnitGroup.PACK, 1.0, "opak.", "уп", 1.0, "pack", "уп");
 
-  fun label(lang: AppLanguage): String = if (lang == AppLanguage.PL) labelPl else labelUk
+  fun label(lang: AppLanguage): String = when (lang) {
+    AppLanguage.PL -> labelPl
+    AppLanguage.UK -> labelUk
+    AppLanguage.EN -> labelEn
+    AppLanguage.RU -> labelRu
+  }
 
   companion object {
     fun fromAny(raw: String?): UnitCode {
@@ -53,12 +77,12 @@ enum class UnitCode(
         "kg", "кг" -> KILOGRAM
         "ml", "мл" -> MILLILITER
         "l", "л" -> LITER
-        "pcs", "szt", "szt.", "шт", "шт." -> PCS
-        "slice", "kromka", "kromki", "скиб", "скиб.", "скибочка" -> SLICE
-        "clove", "ząbek", "zabek", "ząbki", "zabki", "зубч", "зубч.", "зубчик", "зуб", "зуб.", "зубок" -> CLOVE
+        "pcs", "pc", "piece", "pieces", "szt", "szt.", "шт", "шт." -> PCS
+        "slice", "slices", "kromka", "kromki", "скиб", "скиб.", "скибочка", "ломт", "ломт.", "ломтик" -> SLICE
+        "clove", "cloves", "ząbek", "zabek", "ząbki", "zabki", "зубч", "зубч.", "зубчик", "зуб", "зуб.", "зубок" -> CLOVE
         "tbsp", "łyżka", "łyżki", "ст.л.", "ст. л.", "ст.л" -> TBSP
         "tsp", "łyżeczka", "ч.л.", "ч. л.", "ч.л" -> TSP
-        "pack", "opak", "opak.", "уп", "уп." -> PACK
+        "pack", "packs", "opak", "opak.", "уп", "уп." -> PACK
         else -> PCS
       }
     }
@@ -69,19 +93,26 @@ enum class AisleCategory(
   val id: String,
   val orderIndex: Int,
   val titlePl: String,
-  val titleUk: String
+  val titleUk: String,
+  val titleEn: String = titlePl,
+  val titleRu: String = titleUk
 ) {
-  VEG_FRUIT("veg_fruit", 1, "Warzywa i owoce", "Овочі та фрукти"),
-  MEAT_FISH("meat_fish", 2, "Mięso i ryby", "М'ясо та риба"),
-  DAIRY_EGGS("dairy_eggs", 3, "Nabiał i jajka", "Молочне та яйця"),
-  GRAINS_BAKERY("grains_bakery", 4, "Kasze, makarony i mąka", "Крупи та борошно"),
-  PANTRY_SPICES("pantry_spices", 5, "Spiżarnia, oleje i sosy", "Бакалія та соуси"),
-  FROZEN("frozen", 6, "Mrożonki i dania gotowe", "Заморожене та готові страви"),
-  SWEETS_SNACKS("sweets_snacks", 7, "Słodycze i przekąski", "Солодощі та снеки"),
-  DRINKS("drinks", 8, "Napoje", "Напої"),
-  HOUSEHOLD("household", 9, "Dom i chemia", "Дім та хімія");
+  VEG_FRUIT("veg_fruit", 1, "Warzywa i owoce", "Овочі та фрукти", "Produce", "Овощи и фрукты"),
+  MEAT_FISH("meat_fish", 2, "Mięso i ryby", "М'ясо та риба", "Meat & fish", "Мясо и рыба"),
+  DAIRY_EGGS("dairy_eggs", 3, "Nabiał i jajka", "Молочне та яйця", "Dairy & eggs", "Молочное и яйца"),
+  GRAINS_BAKERY("grains_bakery", 4, "Kasze, makarony i mąka", "Крупи та борошно", "Grains, pasta & bakery", "Крупы, макароны и мука"),
+  PANTRY_SPICES("pantry_spices", 5, "Spiżarnia, oleje i sosy", "Бакалія та соуси", "Pantry, oils & sauces", "Бакалея, масла и соусы"),
+  FROZEN("frozen", 6, "Mrożonki i dania gotowe", "Заморожене та готові страви", "Frozen & ready meals", "Заморозка и готовые блюда"),
+  SWEETS_SNACKS("sweets_snacks", 7, "Słodycze i przekąski", "Солодощі та снеки", "Sweets & snacks", "Сладости и снеки"),
+  DRINKS("drinks", 8, "Napoje", "Напої", "Drinks", "Напитки"),
+  HOUSEHOLD("household", 9, "Dom i chemia", "Дім та хімія", "Home & cleaning", "Дом и бытовая химия");
 
-  fun title(lang: AppLanguage): String = if (lang == AppLanguage.PL) titlePl else titleUk
+  fun title(lang: AppLanguage): String = when (lang) {
+    AppLanguage.PL -> titlePl
+    AppLanguage.UK -> titleUk
+    AppLanguage.EN -> titleEn
+    AppLanguage.RU -> titleRu
+  }
 
   companion object {
     fun fromId(id: String?): AisleCategory =
@@ -92,15 +123,22 @@ enum class AisleCategory(
 enum class RecipeCategory(
   val id: String,
   val titlePl: String,
-  val titleUk: String
+  val titleUk: String,
+  val titleEn: String = titlePl,
+  val titleRu: String = titleUk
 ) {
-  ALL("all", "Wszystkie", "Усі"),
-  BREAKFAST("breakfast", "Śniadanie", "Сніданок"),
-  SOUP("soup", "Zupa", "Суп"),
-  LUNCH_DINNER("lunch", "Obiad", "Обід"),
-  SNACK("snack", "Sałatka / Przekąska", "Салат / Перекус");
+  ALL("all", "Wszystkie", "Усі", "All", "Все"),
+  BREAKFAST("breakfast", "Śniadanie", "Сніданок", "Breakfast", "Завтрак"),
+  SOUP("soup", "Zupa", "Суп", "Soup", "Суп"),
+  LUNCH_DINNER("lunch", "Obiad", "Обід", "Lunch / Dinner", "Обед"),
+  SNACK("snack", "Sałatka / Przekąska", "Салат / Перекус", "Salad / Snack", "Салат / Перекус");
 
-  fun title(lang: AppLanguage): String = if (lang == AppLanguage.PL) titlePl else titleUk
+  fun title(lang: AppLanguage): String = when (lang) {
+    AppLanguage.PL -> titlePl
+    AppLanguage.UK -> titleUk
+    AppLanguage.EN -> titleEn
+    AppLanguage.RU -> titleRu
+  }
 
   companion object {
     fun fromId(id: String?): RecipeCategory =
@@ -113,20 +151,34 @@ enum class RecipeCuisine(
   val titlePl: String,
   val titleUk: String,
   val shortPl: String = titlePl,
-  val shortUk: String = titleUk
+  val shortUk: String = titleUk,
+  val titleEn: String = titlePl,
+  val titleRu: String = titleUk,
+  val shortEn: String = titleEn,
+  val shortRu: String = titleRu
 ) {
-  ALL("all", "Wszystkie kuchnie", "Усі кухні", "Wszystkie", "Усі"),
-  UKRAINIAN("ukrainian", "Ukraińska", "Українська"),
-  POLISH("polish", "Polska", "Польська"),
-  ITALIAN("italian", "Włoska", "Італійська"),
-  ASIAN("asian", "Azjatycka", "Азійська"),
-  MEXICAN("mexican", "Meksykańska", "Мексиканська"),
-  MEDITERRANEAN("mediterranean", "Śródziemnomorska", "Середземноморська", "Śródziemn.", "Середземн."),
-  GEORGIAN("georgian", "Gruzińska i wschodnia", "Грузинська та східна", "Gruzińska", "Грузинська"),
-  HOME_CLASSIC("home_classic", "Domowa klasyka", "Домашня класика", "Klasyka", "Класика");
+  ALL("all", "Wszystkie kuchnie", "Усі кухні", "Wszystkie", "Усі", "All cuisines", "Все кухни", "All", "Все"),
+  UKRAINIAN("ukrainian", "Ukraińska", "Українська", "Ukraińska", "Українська", "Ukrainian", "Украинская"),
+  POLISH("polish", "Polska", "Польська", "Polska", "Польська", "Polish", "Польская"),
+  ITALIAN("italian", "Włoska", "Італійська", "Włoska", "Італійська", "Italian", "Итальянская"),
+  ASIAN("asian", "Azjatycka", "Азійська", "Azjatycka", "Азійська", "Asian", "Азиатская"),
+  MEXICAN("mexican", "Meksykańska", "Мексиканська", "Meksykańska", "Мексиканська", "Mexican", "Мексиканская"),
+  MEDITERRANEAN("mediterranean", "Śródziemnomorska", "Середземноморська", "Śródziemn.", "Середземн.", "Mediterranean", "Средиземноморская", "Medit.", "Средиземн."),
+  GEORGIAN("georgian", "Gruzińska i wschodnia", "Грузинська та східна", "Gruzińska", "Грузинська", "Georgian & Eastern", "Грузинская и восточная", "Georgian", "Грузинская"),
+  HOME_CLASSIC("home_classic", "Domowa klasyka", "Домашня класика", "Klasyka", "Класика", "Home classics", "Домашняя классика", "Classics", "Классика");
 
-  fun title(lang: AppLanguage): String = if (lang == AppLanguage.PL) titlePl else titleUk
-  fun shortTitle(lang: AppLanguage): String = if (lang == AppLanguage.PL) shortPl else shortUk
+  fun title(lang: AppLanguage): String = when (lang) {
+    AppLanguage.PL -> titlePl
+    AppLanguage.UK -> titleUk
+    AppLanguage.EN -> titleEn
+    AppLanguage.RU -> titleRu
+  }
+  fun shortTitle(lang: AppLanguage): String = when (lang) {
+    AppLanguage.PL -> shortPl
+    AppLanguage.UK -> shortUk
+    AppLanguage.EN -> shortEn
+    AppLanguage.RU -> shortRu
+  }
 
   companion object {
     val selectableCuisines: List<RecipeCuisine>
@@ -142,16 +194,30 @@ enum class RecipeTimeFilter(
   val titlePl: String,
   val titleUk: String,
   val chipPl: String,
-  val chipUk: String
+  val chipUk: String,
+  val titleEn: String = titlePl,
+  val titleRu: String = titleUk,
+  val chipEn: String = chipPl,
+  val chipRu: String = chipUk
 ) {
-  ANY("any", "Dowolny czas", "Будь-який час", "Dowolny", "Будь-який"),
-  UNDER_15("u15", "Do 15 min", "До 15 хв", "≤ 15 min", "≤ 15 хв"),
-  UNDER_30("u30", "Do 30 min", "До 30 хв", "≤ 30 min", "≤ 30 хв"),
-  UNDER_45("u45", "Do 45 min", "До 45 хв", "≤ 45 min", "≤ 45 хв"),
-  OVER_45("o45", "Powyżej 45 min", "Понад 45 хв", "45+ min", "45+ хв");
+  ANY("any", "Dowolny czas", "Будь-який час", "Dowolny", "Будь-який", "Any time", "Любое время", "Any", "Любое"),
+  UNDER_15("u15", "Do 15 min", "До 15 хв", "≤ 15 min", "≤ 15 хв", "Up to 15 min", "До 15 мин", "≤ 15 min", "≤ 15 мин"),
+  UNDER_30("u30", "Do 30 min", "До 30 хв", "≤ 30 min", "≤ 30 хв", "Up to 30 min", "До 30 мин", "≤ 30 min", "≤ 30 мин"),
+  UNDER_45("u45", "Do 45 min", "До 45 хв", "≤ 45 min", "≤ 45 хв", "Up to 45 min", "До 45 мин", "≤ 45 min", "≤ 45 мин"),
+  OVER_45("o45", "Powyżej 45 min", "Понад 45 хв", "45+ min", "45+ хв", "Over 45 min", "Более 45 мин", "45+ min", "45+ мин");
 
-  fun title(lang: AppLanguage): String = if (lang == AppLanguage.PL) titlePl else titleUk
-  fun chipLabel(lang: AppLanguage): String = if (lang == AppLanguage.PL) chipPl else chipUk
+  fun title(lang: AppLanguage): String = when (lang) {
+    AppLanguage.PL -> titlePl
+    AppLanguage.UK -> titleUk
+    AppLanguage.EN -> titleEn
+    AppLanguage.RU -> titleRu
+  }
+  fun chipLabel(lang: AppLanguage): String = when (lang) {
+    AppLanguage.PL -> chipPl
+    AppLanguage.UK -> chipUk
+    AppLanguage.EN -> chipEn
+    AppLanguage.RU -> chipRu
+  }
 
   fun matches(minutes: Int): Boolean = when (this) {
     ANY -> true
@@ -165,13 +231,20 @@ enum class RecipeTimeFilter(
 enum class RecipeSortOrder(
   val id: String,
   val titlePl: String,
-  val titleUk: String
+  val titleUk: String,
+  val titleEn: String = titlePl,
+  val titleRu: String = titleUk
 ) {
-  PANTRY_BEST("pantry", "Według składników w domu i promocji", "За продуктами вдома та знижками"),
-  FASTEST("fastest", "Najszybsze najpierw", "Найшвидші спочатку"),
-  MAX_SAVINGS("savings", "Największa oszczędność na promocjach", "Найбільша вигода за акціями");
+  PANTRY_BEST("pantry", "Według składników w domu i promocji", "За продуктами вдома та знижками", "By pantry items and deals", "По продуктам дома и скидкам"),
+  FASTEST("fastest", "Najszybsze najpierw", "Найшвидші спочатку", "Fastest first", "Сначала быстрые"),
+  MAX_SAVINGS("savings", "Największa oszczędność na promocjach", "Найбільша вигода за акціями", "Biggest savings on deals", "Максимальная выгода по акциям");
 
-  fun title(lang: AppLanguage): String = if (lang == AppLanguage.PL) titlePl else titleUk
+  fun title(lang: AppLanguage): String = when (lang) {
+    AppLanguage.PL -> titlePl
+    AppLanguage.UK -> titleUk
+    AppLanguage.EN -> titleEn
+    AppLanguage.RU -> titleRu
+  }
 }
 
 data class CanonicalIngredient(
@@ -185,9 +258,11 @@ data class CanonicalIngredient(
   val lowStockBaseQty: Double = typicalPackQty * defaultUnit.factorToBase * 0.35,
   val referencePackPricePln: Double = 5.99,
   /** Optional catalog photo (Open Food Facts or a bundled asset); empty means "use the emoji/pack tile". */
-  val imageUrl: String = ""
+  val imageUrl: String = "",
+  val nameEn: String = "",
+  val nameRu: String = ""
 ) {
-  fun name(lang: AppLanguage): String = if (lang == AppLanguage.PL) namePl else nameUk
+  fun name(lang: AppLanguage): String = lang.pick(namePl, nameUk, nameEn, nameRu)
 }
 
 @Serializable
@@ -210,7 +285,9 @@ data class PantryItem(
   /** Do not ask "is it finished?" about this product before this moment (the user said "still have"). */
   val remindAfter: Long = 0L,
   /** How many times in a row the user answered "still have"; spaces the next questions out. */
-  val snoozeCount: Int = 0
+  val snoozeCount: Int = 0,
+  val nameEn: String = "",
+  val nameRu: String = ""
 ) {
   val unit: UnitCode get() = UnitCode.fromAny(unitCode)
   val aisle: AisleCategory get() = AisleCategory.fromId(aisleId)
@@ -221,8 +298,7 @@ data class PantryItem(
   /** The same product freshly bought: the lying-time clock and any "still have" answers start over. */
   fun restocked(now: Long): PantryItem = copy(stockedAt = now, remindAfter = 0L, snoozeCount = 0)
 
-  fun displayName(lang: AppLanguage): String =
-    if (lang == AppLanguage.PL) namePl.ifBlank { nameUk } else nameUk.ifBlank { namePl }
+  fun displayName(lang: AppLanguage): String = lang.pick(namePl, nameUk, nameEn, nameRu)
 }
 
 /**
@@ -253,7 +329,9 @@ data class RecipeIngredient(
   /** linear | fixed | to_taste. */
   val scaling: String = SCALING_LINEAR,
   val notePl: String = "",
-  val noteUk: String = ""
+  val noteUk: String = "",
+  val nameEn: String = "",
+  val nameRu: String = ""
 ) {
   val unit: UnitCode get() = UnitCode.fromAny(unitCode)
   /** The key steps use for this ingredient: [key], else [ingredientId]. */
@@ -266,8 +344,7 @@ data class RecipeIngredient(
    */
   val blocksReadiness: Boolean
     get() = !optional && !(scaling == SCALING_TO_TASTE && ingredientId in BASIC_SEASONINGS)
-  fun note(lang: AppLanguage): String =
-    if (lang == AppLanguage.PL) notePl.ifBlank { noteUk } else noteUk.ifBlank { notePl }
+  fun note(lang: AppLanguage): String = lang.pick(notePl, noteUk)
 
   companion object {
     const val SCALING_LINEAR = "linear"
@@ -276,8 +353,7 @@ data class RecipeIngredient(
     /** Seasonings every kitchen has and a cook adds by taste; missing them never blocks READY. */
     val BASIC_SEASONINGS: Set<String> = setOf("salt", "black_pepper")
   }
-  fun displayName(lang: AppLanguage): String =
-    if (lang == AppLanguage.PL) namePl.ifBlank { nameUk } else nameUk.ifBlank { namePl }
+  fun displayName(lang: AppLanguage): String = lang.pick(namePl, nameUk, nameEn, nameRu)
 }
 
 @Serializable
@@ -325,10 +401,11 @@ data class Recipe(
 
   val category: RecipeCategory get() = RecipeCategory.fromId(categoryId)
   val cuisine: RecipeCuisine get() = RecipeCuisine.fromId(cuisineId)
-  fun title(lang: AppLanguage): String =
-    if (lang == AppLanguage.PL) titlePl.ifBlank { titleUk } else titleUk.ifBlank { titlePl }
-  fun steps(lang: AppLanguage): List<String> =
-    if (lang == AppLanguage.PL) stepsPl.ifEmpty { stepsUk } else stepsUk.ifEmpty { stepsPl }
+  fun title(lang: AppLanguage): String = lang.pick(titlePl, titleUk)
+  fun steps(lang: AppLanguage): List<String> = when (lang) {
+    AppLanguage.PL, AppLanguage.EN -> stepsPl.ifEmpty { stepsUk }
+    AppLanguage.UK, AppLanguage.RU -> stepsUk.ifEmpty { stepsPl }
+  }
 
   /** [courseId], or the course an old recipe's [categoryId] stands for. */
   val effectiveCourseId: String get() = courseId.ifBlank { RecipeVocab.courseForCategory(categoryId) }
@@ -370,10 +447,9 @@ data class RecipeStep(
   val cueUk: String = "",
   val photo: String = ""
 ) {
-  fun text(lang: AppLanguage): String = if (lang == AppLanguage.PL) textPl.ifBlank { textUk } else textUk.ifBlank { textPl }
-  fun cue(lang: AppLanguage): String = if (lang == AppLanguage.PL) cuePl.ifBlank { cueUk } else cueUk.ifBlank { cuePl }
-  fun section(lang: AppLanguage): String =
-    if (lang == AppLanguage.PL) sectionPl.ifBlank { sectionUk } else sectionUk.ifBlank { sectionPl }
+  fun text(lang: AppLanguage): String = lang.pick(textPl, textUk)
+  fun cue(lang: AppLanguage): String = lang.pick(cuePl, cueUk)
+  fun section(lang: AppLanguage): String = lang.pick(sectionPl, sectionUk)
 }
 
 /**
@@ -404,9 +480,11 @@ data class Store(
   val id: String,
   val name: String,
   val subtitlePl: String,
-  val subtitleUk: String
+  val subtitleUk: String,
+  val subtitleEn: String = subtitlePl,
+  val subtitleRu: String = subtitleUk
 ) {
-  fun subtitle(lang: AppLanguage): String = if (lang == AppLanguage.PL) subtitlePl else subtitleUk
+  fun subtitle(lang: AppLanguage): String = lang.pick(subtitlePl, subtitleUk, subtitleEn, subtitleRu)
 }
 
 /** How a leaflet deal is actually charged at the till. */
@@ -515,7 +593,9 @@ data class StorePromo(
   /** Packs a day the deal is limited to; 0 when the leaflet prints no limit. */
   val limitPacks: Int = 0,
   /** The deal needs a loyalty card this household does not have. */
-  val cardMissing: Boolean = false
+  val cardMissing: Boolean = false,
+  val promoBadgeEn: String = "",
+  val promoBadgeRu: String = ""
 ) {
   val packUnit: UnitCode get() = UnitCode.fromAny(packUnitCode)
 
@@ -563,32 +643,68 @@ data class StorePromo(
     }
 
   fun badgeText(lang: AppLanguage): String {
-    if (!isPromotion) return if (lang == AppLanguage.PL) "Cena regularna" else "Звичайна ціна"
-    val custom = if (lang == AppLanguage.PL) promoBadgePl else promoBadgeUk
+    if (!isPromotion) return when (lang) {
+      AppLanguage.PL -> "Cena regularna"
+      AppLanguage.UK -> "Звичайна ціна"
+      AppLanguage.EN -> "Regular price"
+      AppLanguage.RU -> "Обычная цена"
+    }
+    val custom = when (lang) {
+      AppLanguage.PL -> promoBadgePl
+      AppLanguage.UK -> promoBadgeUk
+      AppLanguage.EN -> promoBadgeEn
+      AppLanguage.RU -> promoBadgeRu
+    }
     if (custom.isNotBlank()) return custom
-    val pl = lang == AppLanguage.PL
     return when (mechanicType) {
       PromoMechanicType.BUY_X_GET_Y_FREE -> {
         val buyX = (minBuyQty - freeQty).coerceAtLeast(1)
-        if (pl) "$buyX+$freeQty GRATIS" else "$buyX+$freeQty БЕЗКОШТОВНО"
+        when (lang) {
+          AppLanguage.PL -> "$buyX+$freeQty GRATIS"
+          AppLanguage.UK -> "$buyX+$freeQty БЕЗКОШТОВНО"
+          AppLanguage.EN -> "$buyX+$freeQty FREE"
+          AppLanguage.RU -> "$buyX+$freeQty БЕСПЛАТНО"
+        }
       }
-      PromoMechanicType.SECOND_PERCENT_OFF ->
-        if (pl) "Drugi -$secondDiscountPercent%" else "Другий -$secondDiscountPercent%"
-      PromoMechanicType.MULTI_BUY_PRICE ->
-        if (pl) "Od $minBuyQty szt." else "Від $minBuyQty шт"
+      PromoMechanicType.SECOND_PERCENT_OFF -> when (lang) {
+        AppLanguage.PL -> "Drugi -$secondDiscountPercent%"
+        AppLanguage.UK -> "Другий -$secondDiscountPercent%"
+        AppLanguage.EN -> "2nd -$secondDiscountPercent%"
+        AppLanguage.RU -> "2-й -$secondDiscountPercent%"
+      }
+      PromoMechanicType.MULTI_BUY_PRICE -> when (lang) {
+        AppLanguage.PL -> "Od $minBuyQty szt."
+        AppLanguage.UK -> "Від $minBuyQty шт"
+        AppLanguage.EN -> "From $minBuyQty pcs"
+        AppLanguage.RU -> "От $minBuyQty шт"
+      }
       PromoMechanicType.SINGLE_DISCOUNT -> {
         val pct = effectiveDiscountPercent
         when {
           pct > 0 -> "-$pct%"
-          hasUnclearCondition -> if (pl) "Z warunkiem" else "Є умова"
+          hasUnclearCondition -> when (lang) {
+            AppLanguage.PL -> "Z warunkiem"
+            AppLanguage.UK -> "Є умова"
+            AppLanguage.EN -> "With condition"
+            AppLanguage.RU -> "С условием"
+          }
           else -> ""
         }
       }
     }
   }
 
-  fun productTitle(lang: AppLanguage): String =
-    if (lang == AppLanguage.PL) productTitlePl.ifBlank { productTitleUk } else productTitleUk.ifBlank { productTitlePl }
+  /**
+   * "Butter · Masło ekstra 200 g": the product's name before the leaflet's own words, as the Ukrainian title
+   * has it. Blank where that one has no name either: a product the app does not know, a box of several.
+   */
+  val productTitleEn: String get() = titleAfter(CatalogTranslations.nameEn(ingredientId))
+  val productTitleRu: String get() = titleAfter(CatalogTranslations.nameRu(ingredientId))
+
+  private fun titleAfter(name: String): String =
+    if (name.isBlank() || productTitleUk.isBlank() || productTitleUk == productTitlePl) "" else "$name · $productTitlePl"
+
+  fun productTitle(lang: AppLanguage): String = lang.pick(productTitlePl, productTitleUk, productTitleEn, productTitleRu)
 }
 
 /** How the server's reading of one chain went. */
@@ -641,13 +757,14 @@ data class ShoppingItem(
   val assignedStoreId: String? = null,
   /** True when the user pinned the store by hand, so the optimizer must leave it alone. */
   val isStoreLocked: Boolean = false,
-  val imageUrl: String = ""
+  val imageUrl: String = "",
+  val nameEn: String = "",
+  val nameRu: String = ""
 ) {
   val unit: UnitCode get() = UnitCode.fromAny(unitCode)
   val buyPackUnit: UnitCode get() = UnitCode.fromAny(buyPackUnitCode)
   val aisle: AisleCategory get() = AisleCategory.fromId(aisleId)
-  fun displayName(lang: AppLanguage): String =
-    if (lang == AppLanguage.PL) namePl.ifBlank { nameUk } else nameUk.ifBlank { namePl }
+  fun displayName(lang: AppLanguage): String = lang.pick(namePl, nameUk, nameEn, nameRu)
 }
 
 @Serializable
@@ -661,8 +778,7 @@ data class CookHistoryEntry(
   val cookedAt: Long,
   val imageUrl: String = ""
 ) {
-  fun title(lang: AppLanguage): String =
-    if (lang == AppLanguage.PL) titlePl.ifBlank { titleUk } else titleUk.ifBlank { titlePl }
+  fun title(lang: AppLanguage): String = lang.pick(titlePl, titleUk)
 }
 
 data class StarterPack(
@@ -671,10 +787,14 @@ data class StarterPack(
   val titleUk: String,
   val subtitlePl: String,
   val subtitleUk: String,
-  val items: List<StarterPackEntry>
+  val items: List<StarterPackEntry>,
+  val titleEn: String = titlePl,
+  val titleRu: String = titleUk,
+  val subtitleEn: String = subtitlePl,
+  val subtitleRu: String = subtitleUk
 ) {
-  fun title(lang: AppLanguage): String = if (lang == AppLanguage.PL) titlePl else titleUk
-  fun subtitle(lang: AppLanguage): String = if (lang == AppLanguage.PL) subtitlePl else subtitleUk
+  fun title(lang: AppLanguage): String = lang.pick(titlePl, titleUk, titleEn, titleRu)
+  fun subtitle(lang: AppLanguage): String = lang.pick(subtitlePl, subtitleUk, subtitleEn, subtitleRu)
 }
 
 data class StarterPackEntry(
@@ -792,10 +912,11 @@ data class CatalogItemVariant(
   val promo: StorePromo? = null,
   /** Promo or reference price; 0.0 when a branded shelf item has no known price. */
   val estimatedPricePln: Double = 0.0,
-  val imageUrl: String = ""
+  val imageUrl: String = "",
+  val nameEn: String = "",
+  val nameRu: String = ""
 ) {
-  fun displayName(lang: AppLanguage): String =
-    if (lang == AppLanguage.PL) namePl.ifBlank { nameUk } else nameUk.ifBlank { namePl }
+  fun displayName(lang: AppLanguage): String = lang.pick(namePl, nameUk, nameEn, nameRu)
 }
 
 /** "Add 3 more packs and each costs 3,49 zł instead of 4,99 zł." */
@@ -806,10 +927,12 @@ data class MultiBuyNudge(
   val unitPromoPricePln: Double,
   val potentialSavingsPln: Double,
   val badgeLabelPl: String,
-  val badgeLabelUk: String
+  val badgeLabelUk: String,
+  val badgeLabelEn: String = badgeLabelPl,
+  val badgeLabelRu: String = badgeLabelUk
 ) {
   fun badgeLabel(lang: AppLanguage): String =
-    if (lang == AppLanguage.PL) badgeLabelPl else badgeLabelUk
+    lang.pick(badgeLabelPl, badgeLabelUk, badgeLabelEn, badgeLabelRu)
 }
 
 data class StoreSplitAllocation(

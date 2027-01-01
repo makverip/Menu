@@ -75,7 +75,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "milk",
@@ -111,12 +111,23 @@
       "section": "topping",
       "optional": true,
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     }
   ],
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C (góra i dół). Wyłóż okrągłą formę o średnicy 24 cm papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 180 °C (верх і низ). Застеліть круглу форму діаметром 24 см папером для випікання."
+    },
+    {
+      "id": "s2",
       "action": "slice",
       "tools": [
         "cutting_board"
@@ -126,11 +137,11 @@
           "key": "plum"
         }
       ],
-      "textPl": "Rozgrzej piekarnik do 180°C. Umyj {i:plum|śliwki}, przekrój je na połówki i usuń pestki.",
-      "textUk": "Розігрійте духовку до 180°C. Помийте {i:plum|сливи}, розріжте навпіл і видаліть кісточки."
+      "textPl": "Umyj {i:plum|śliwki}, osusz ręcznikiem papierowym, przekrój każdą na połówki i usuń pestki.",
+      "textUk": "Помийте {i:plum|сливи}, обсушіть паперовим рушником, розріжте кожну навпіл і видаліть кісточки."
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "whisk",
       "tools": [
         "mixer",
@@ -153,13 +164,13 @@
         "labelPl": "Ucieranie",
         "labelUk": "Збивання"
       },
-      "textPl": "Utrzyj mikserem miękkie {i:butter|masło} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym} na jasną, puszystą masę.",
-      "textUk": "Збийте міксером м'яке {i:butter|масло} з {i:sugar|цукром} та {i:vanilla_sugar|ванільним цукром} до світлої пишної маси.",
+      "textPl": "W dużej misce ubij mikserem miękkie {i:butter|masło} w temperaturze pokojowej z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym} na jasną, puszystą masę.",
+      "textUk": "У великій мисці збийте міксером м'яке {i:butter|масло} кімнатної температури з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром}, поки маса не стане світлою й пишною.",
       "cuePl": "masa jest jasna i puszysta",
       "cueUk": "маса світла й пишна"
     },
     {
-      "id": "s3",
+      "id": "s4",
       "action": "whisk",
       "tools": [
         "mixer",
@@ -170,14 +181,15 @@
           "key": "eggs"
         }
       ],
-      "textPl": "Dodawaj {i:eggs|jajka} po jednym, miksując po każdym.",
-      "textUk": "Додавайте {i:eggs|яйця} по одному, щоразу збиваючи міксером."
+      "textPl": "Rozbijaj {i:eggs|jajka} do miski po jednym, za każdym razem dokładnie miksując, aby masa pozostała gładka.",
+      "textUk": "Розбивайте {i:eggs|яйця} в миску по одному, щоразу добре збиваючи міксером, щоб маса залишалася гладкою."
     },
     {
-      "id": "s4",
+      "id": "s5",
       "action": "mix",
       "tools": [
-        "bowl"
+        "bowl",
+        "sieve"
       ],
       "uses": [
         {
@@ -185,26 +197,37 @@
         },
         {
           "key": "baking_powder"
-        },
+        }
+      ],
+      "textPl": "W osobnej misce przesiej przez sito {i:flour|mąkę}, dodaj {i:baking_powder|proszek do pieczenia} i wymieszaj łyżką.",
+      "textUk": "В окремій мисці просійте через сито {i:flour|борошно}, додайте {i:baking_powder|розпушувач} і перемішайте ложкою."
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "milk"
         }
       ],
-      "textPl": "Dodaj {i:flour|mąkę} wymieszaną z {i:baking_powder|proszkiem do pieczenia} na przemian z {i:milk|mlekiem} i krótko wymieszaj do jednolitego ciasta.",
-      "textUk": "По черзі додайте {i:flour|борошно}, змішане з {i:baking_powder|розпушувачем}, і {i:milk|молоко} та коротко вимішайте до однорідного тіста."
+      "textPl": "Dodawaj mieszankę mąki do masy maślanej w dwóch porcjach na przemian z {i:milk|mlekiem}, mieszając delikatnie łyżką lub łopatką, aż nie zostanie grudek mąki.",
+      "textUk": "Додавайте борошняну суміш у масляну масу у два заходи, частинами, чергуючи з {i:milk|молоком}. Обережно перемішуйте ложкою або лопаткою, щоб не залишилося грудочок борошна."
     },
     {
-      "id": "s5",
+      "id": "s7",
       "action": "spread",
       "tools": [
         "cake_tin"
       ],
       "uses": [],
-      "textPl": "Przełóż ciasto do formy o średnicy 24 cm wyłożonej papierem do pieczenia i wyrównaj wierzch.",
-      "textUk": "Перекладіть тісто у форму діаметром 24 см, вистелену папером для випікання, і вирівняйте поверхню."
+      "textPl": "Przełóż ciasto do przygotowanej formy i wyrównaj wierzch łyżką lub łopatką.",
+      "textUk": "Перекладіть тісто в підготовлену форму й рівномірно розрівняйте поверхню ложкою або лопаткою."
     },
     {
-      "id": "s6",
+      "id": "s8",
       "action": "assemble",
       "tools": [
         "cake_tin"
@@ -217,11 +240,11 @@
           "key": "cinnamon"
         }
       ],
-      "textPl": "Ułóż na cieście połówki śliwek przekrojem do góry, lekko dociskając, i posyp {i:sugar_topping|cukrem} oraz {i:cinnamon|cynamonem}.",
-      "textUk": "Викладіть на тісто половинки слив розрізом догори, злегка притискаючи, і посипте {i:sugar_topping|цукром} та {i:cinnamon|корицею}."
+      "textPl": "Ułóż na cieście połówki śliwek przekrojem do góry, lekko je dociskając, i posyp równomiernie {i:sugar_topping|cukrem} oraz {i:cinnamon|cynamonem}.",
+      "textUk": "Викладіть на тісто половинки слив розрізом догори, злегка притискаючи, і рівномірно посипте {i:sugar_topping|цукром} та {i:cinnamon|корицею}."
     },
     {
-      "id": "s7",
+      "id": "s9",
       "action": "bake",
       "tools": [
         "oven",
@@ -239,13 +262,13 @@
         "labelPl": "Ciasto",
         "labelUk": "Пиріг"
       },
-      "textPl": "Piecz ciasto w nagrzanym piekarniku.",
-      "textUk": "Випікайте пиріг у розігрітій духовці.",
-      "cuePl": "wierzch jest złocisty, a patyczek wbity w ciasto wychodzi suchy",
-      "cueUk": "верх золотистий, а шпажка, встромлена в тісто, виходить сухою"
+      "textPl": "Piecz ciasto w nagrzanym piekarniku, aż wierzch będzie złocisty, a śliwki miękkie. Pod koniec wbij w ciasto między śliwkami wykałaczkę: jeśli wychodzi sucha, bez surowego ciasta, wypiek jest gotowy.",
+      "textUk": "Випікайте пиріг у розігрітій духовці, доки верх не стане золотистим, а сливи м'якими. Наприкінці проткніть тісто між сливами зубочисткою: якщо вона виходить сухою без сирого тіста, пиріг готовий.",
+      "cuePl": "wierzch jest złocisty, a wykałaczka wbita w ciasto wychodzi sucha",
+      "cueUk": "верх золотистий, а зубочистка виходить сухою"
     },
     {
-      "id": "s8",
+      "id": "s10",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -254,8 +277,8 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Wystudź ciasto w formie, zanim je wyjmiesz i pokroisz.",
-      "textUk": "Дайте пирогу охолонути у формі, перш ніж виймати й нарізати."
+      "textPl": "Zostaw ciasto w formie do całkowitego wystygnięcia, zanim je wyjmiesz i pokroisz, żeby kawałki ładnie trzymały kształt.",
+      "textUk": "Залиште пиріг охолонути у формі, перш ніж виймати й нарізати, щоб шматочки добре тримали форму."
     }
   ],
   "imageUrl": "asset:///recipes/rec_pl_ciasto_ze_sliwkami.webp"

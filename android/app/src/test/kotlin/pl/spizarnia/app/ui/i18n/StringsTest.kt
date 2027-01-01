@@ -27,9 +27,9 @@ class StringsTest {
   }
 
   @Test
-  fun `no emoji codepoints in any UK or PL string`() {
+  fun `no emoji codepoints in any supported language string`() {
     val emojiRange = 0x1F300..0x1FAFF
-    for (lang in listOf(AppLanguage.UK, AppLanguage.PL)) {
+    for (lang in AppLanguage.entries) {
       for (s in collectAllStrings(lang)) {
         s.codePoints().forEach { cp ->
           assertTrue(

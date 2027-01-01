@@ -111,9 +111,9 @@
         "labelUk": "Макарони"
       },
       "textPl": "Ugotuj {i:pasta|makaron} al dente w wodzie z {i:salt|solą}, a potem odcedź.",
-      "textUk": "Відваріть {i:pasta|макарони} до стану al dente у воді з {i:salt|сіллю}, а потім злийте воду.",
+      "textUk": "Відваріть {i:pasta|макарони} до легкої пружності всередині у воді з {i:salt|сіллю}, а потім злийте воду.",
       "cuePl": "makaron jest al dente, sprawdź czas na opakowaniu",
-      "cueUk": "макарони al dente, перевірте час на упаковці"
+      "cueUk": "макарони до легкої пружності всередині, перевірте час на упаковці"
     },
     {
       "id": "s2",
@@ -136,7 +136,7 @@
         "labelUk": "Часник"
       },
       "textPl": "Na patelni podsmaż posiekany {i:garlic|czosnek} na {i:oil|oliwie}.",
-      "textUk": "На сковороді прогрійте посічений {i:garlic|часник} на {i:oil|олії}."
+      "textUk": "На пательні прогрійте посічений {i:garlic|часник} на {i:oil|олії}."
     },
     {
       "id": "s3",

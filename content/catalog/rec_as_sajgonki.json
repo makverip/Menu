@@ -236,7 +236,7 @@
       "cuePl": "mięso zmieniło kolor i nie ma różowych grudek",
       "cueUk": "фарш змінив колір і без рожевих грудочок",
       "textPl": "Rozgrzej {i:oil_saute|olej} na dużej patelni i smaż {i:minced_meat|mięso mielone} z cebulą, czosnkiem i imbirem, rozdrabniając grudki.",
-      "textUk": "Розігрійте {i:oil_saute|олію} на великій сковороді й смажте {i:minced_meat|фарш} з цибулею, часником та імбиром, розбиваючи грудочки."
+      "textUk": "Розігрійте {i:oil_saute|олію} на великій пательні й смажте {i:minced_meat|фарш} з цибулею, часником та імбиром, розбиваючи грудочки."
     },
     {
       "id": "s5",

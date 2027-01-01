@@ -124,7 +124,7 @@
       "unitCode": "g",
       "section": "filling",
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка"
+      "noteUk": "1 столова ложка"
     },
     {
       "ingredientId": "raisins",
@@ -173,18 +173,18 @@
           "part": 0.25
         }
       ],
-      "textPl": "Rozpuść w misce {i:fresh_yeast|drożdże} w letnim {i:milk|mleku} z częścią {i:sugar|cukru}.",
-      "textUk": "Розведіть у мисці {i:fresh_yeast|дріжджі} у теплому {i:milk|молоці} з частиною {i:sugar|цукру}."
+      "textPl": "Pokrusz {i:fresh_yeast|drożdże} do dużej miski, wlej letnie (nie gorące) {i:milk|mleko} i dodaj część {i:sugar|cukru}. Mieszaj łyżką, aż drożdże całkowicie się rozpuszczą.",
+      "textUk": "Покришіть {i:fresh_yeast|дріжджі} у велику миску, влийте тепле (не гаряче) {i:milk|молоко} і додайте частину {i:sugar|цукру}. Перемішайте ложкою, щоб дріжджі повністю розчинилися."
     },
     {
       "id": "s2",
-      "action": "knead",
+      "action": "mix",
       "tools": [
         "bowl"
       ],
       "uses": [
         {
-          "key": "flour"
+          "key": "eggs"
         },
         {
           "key": "sugar",
@@ -194,8 +194,19 @@
           "key": "salt"
         },
         {
-          "key": "eggs"
-        },
+          "key": "flour"
+        }
+      ],
+      "textPl": "Rozbij do miski {i:eggs|jajko}, wsyp resztę {i:sugar|cukru} oraz {i:salt|sól} i krótko wymieszaj. Następnie partiami dosypuj {i:flour|mąkę}, mieszając łyżką, aż składniki zaczną się łączyć w ciasto.",
+      "textUk": "Розбийте в миску {i:eggs|яйце}, всипте решту {i:sugar|цукру} та {i:salt|сіль} і трохи перемішайте. Потім частинами додавайте {i:flour|борошно}, перемішуючи ложкою, поки маса не почне збиратися в тісто."
+    },
+    {
+      "id": "s3",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "butter"
         }
@@ -206,13 +217,13 @@
         "labelPl": "Wyrabianie ciasta",
         "labelUk": "Замішування тіста"
       },
-      "textPl": "Dodaj {i:flour|mąkę}, resztę {i:sugar|cukru}, {i:salt|sól}, {i:eggs|jajko} i letnie, roztopione {i:butter|masło}, po czym wyrabiaj ciasto, aż będzie gładkie.",
-      "textUk": "Додайте {i:flour|борошно}, решту {i:sugar|цукру}, {i:salt|сіль}, {i:eggs|яйце} та тепле розтоплене {i:butter|масло} й замішуйте тісто, доки воно не стане гладким.",
-      "cuePl": "ciasto jest gładkie i odchodzi od ścianek miski",
-      "cueUk": "тісто гладке й відстає від стінок миски"
+      "textPl": "Wlej przestudzone, roztopione {i:butter|masło} i wyrabiaj ciasto rękami lub mikserem z hakami, aż stanie się miękkie, gładkie i elastyczne.",
+      "textUk": "Влийте злегка тепле розтоплене {i:butter|масло} й вимішуйте тісто руками або міксером із насадками для тіста, поки воно не стане м'яким, гладким та еластичним.",
+      "cuePl": "ciasto jest gładkie i łatwo odchodzi od dłoni oraz ścianek miski",
+      "cueUk": "тісто гладке й легко відстає від рук та стінок миски"
     },
     {
-      "id": "s3",
+      "id": "s4",
       "action": "rest",
       "tools": [
         "bowl"
@@ -225,13 +236,13 @@
         "labelPl": "Wyrastanie ciasta",
         "labelUk": "Підходження тіста"
       },
-      "textPl": "Przykryj miskę ściereczką i odstaw ciasto do wyrośnięcia w ciepłym miejscu.",
-      "textUk": "Накрийте миску рушником і залиште тісто підійматися в теплому місці.",
+      "textPl": "Przykryj miskę czystą ściereczką i odstaw ciasto w ciepłe miejsce bez przeciągów, aby wyrosło.",
+      "textUk": "Накрийте миску чистим рушником і поставте тісто в тепле місце без протягів, щоб воно підійшло.",
       "cuePl": "ciasto podwoiło objętość",
       "cueUk": "тісто збільшилося вдвічі"
     },
     {
-      "id": "s4",
+      "id": "s5",
       "action": "mix",
       "tools": [
         "bowl"
@@ -248,7 +259,18 @@
         },
         {
           "key": "vanilla_sugar"
-        },
+        }
+      ],
+      "textPl": "W osobnej misce dokładnie rozgnieć widelcem {i:twarog|twaróg}. Rozbij do niego {i:egg_filling|jajko}, wsyp {i:sugar_filling|cukier} i {i:vanilla_sugar|cukier wanilinowy}, po czym rozetrzyj łyżką, aż nie będzie dużych grudek.",
+      "textUk": "В окремій мисці добре розімніть виделкою {i:twarog|сир}. Розбийте туди {i:egg_filling|яйце}, додайте {i:sugar_filling|цукор} і {i:vanilla_sugar|ванільний цукор} та перемішайте ложкою, щоб не залишилося великих грудочок."
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "potato_starch"
         },
@@ -256,38 +278,42 @@
           "key": "raisins"
         }
       ],
-      "textPl": "W międzyczasie rozgnieć widelcem {i:twarog|twaróg} i wymieszaj go z {i:egg_filling|jajkiem}, {i:sugar_filling|cukrem}, {i:vanilla_sugar|cukrem wanilinowym}, {i:potato_starch|mąką ziemniaczaną} i {i:raisins|rodzynkami}.",
-      "textUk": "Тим часом розімніть виделкою {i:twarog|сир} і змішайте його з {i:egg_filling|яйцем}, {i:sugar_filling|цукром}, {i:vanilla_sugar|ванільним цукром}, {i:potato_starch|картопляним крохмалем} та {i:raisins|родзинками}."
-    },
-    {
-      "id": "s5",
-      "action": "shape",
-      "tools": [
-        "baking_tray"
-      ],
-      "after": [
-        "s3"
-      ],
-      "uses": [],
-      "textPl": "Wyrośnięte ciasto podziel na 12 równych części i uformuj kulki. Ułóż je na blasze wyłożonej papierem w odstępach.",
-      "textUk": "Підняте тісто розділіть на 12 рівних частин і зліпіть кульки. Викладіть їх на деко, вистелене папером, з відступами."
-    },
-    {
-      "id": "s6",
-      "action": "shape",
-      "tools": [
-        "baking_tray"
-      ],
-      "after": [
-        "s5"
-      ],
-      "uses": [],
-      "textPl": "Dnem szklanki zrób w każdej kulce szerokie wgłębienie i napełnij je serowym farszem.",
-      "textUk": "Дном склянки зробіть у кожній кульці широке заглиблення й заповніть його сирною начинкою."
+      "textPl": "Dodaj do masy serowej {i:potato_starch|mąkę ziemniaczaną} oraz {i:raisins|rodzynki} (jeśli ich używasz) i wymieszaj łyżką, żeby składniki równomiernie się rozprowadziły.",
+      "textUk": "Додайте до сирної маси {i:potato_starch|картопляний крохмаль} і {i:raisins|родзинки} (якщо додаєте їх) та перемішайте ложкою, щоб усе рівномірно розподілилося."
     },
     {
       "id": "s7",
+      "action": "shape",
+      "tools": [
+        "baking_tray"
+      ],
+      "after": [
+        "s4"
+      ],
+      "uses": [],
+      "textPl": "Wyłóż blachę papierem do pieczenia. Wyrośnięte ciasto podziel na 12 równych kawałków, uformuj gładkie kulki i ułóż je na blasze z dużymi odstępami.",
+      "textUk": "Застеліть деко папером для випікання. Тісто, що підійшло, розділіть на 12 рівних шматочків, скатайте гладкі кульки й викладіть на деко на великій відстані одна від одної."
+    },
+    {
+      "id": "s8",
+      "action": "shape",
+      "tools": [
+        "baking_tray"
+      ],
+      "after": [
+        "s6",
+        "s7"
+      ],
+      "uses": [],
+      "textPl": "Dnem szklanki dociśnij środek każdej kulki, robiąc szerokie wgłębienie z wyraźnym brzegiem. Nałóż łyżką po solidnej porcji farszu serowego do każdego wgłębienia.",
+      "textUk": "Дном склянки притисніть середину кожної кульки, щоб утворилося широке заглиблення з бортиком. Ложкою викладіть сирну начинку в кожне заглиблення."
+    },
+    {
+      "id": "s9",
       "action": "rest",
+      "tools": [
+        "oven"
+      ],
       "background": true,
       "uses": [],
       "timer": {
@@ -296,27 +322,30 @@
         "labelPl": "Drugie wyrastanie",
         "labelUk": "Другий підйом"
       },
-      "textPl": "Przykryj drożdżówki ściereczką i odstaw, aż lekko urosną. W tym czasie rozgrzej piekarnik do 180°C.",
-      "textUk": "Накрийте ватрушки рушником і залиште, доки трохи підійдуть. Тим часом розігрійте духовку до 180°C.",
-      "cuePl": "kulki są wyraźnie większe i puszyste",
-      "cueUk": "кульки помітно збільшилися й стали пухкими"
+      "textPl": "Przykryj drożdżówki ściereczką i pozwól im jeszcze podrosnąć. W tym czasie rozgrzej piekarnik do 180 °C.",
+      "textUk": "Накрийте ватрушки рушником і залиште ще трохи підрости. Тим часом увімкніть духовку на 180 °C, щоб вона добре прогрілася.",
+      "cuePl": "bułeczki są wyraźnie większe i puszyste",
+      "cueUk": "ватрушки помітно збільшилися й стали пухкими"
     },
     {
-      "id": "s8",
+      "id": "s10",
       "action": "coat",
+      "tools": [
+        "bowl"
+      ],
       "after": [
-        "s7"
+        "s9"
       ],
       "uses": [
         {
           "key": "egg_wash"
         }
       ],
-      "textPl": "Roztrzep {i:egg_wash|jajko} i posmaruj nim brzegi ciasta.",
-      "textUk": "Збийте {i:egg_wash|яйце} і змастіть ним краї тіста."
+      "textPl": "Rozbij {i:egg_wash|jajko} do małej miseczki, roztrzep je widelcem i delikatnie posmaruj brzegi ciasta dookoła nadzienia.",
+      "textUk": "Розбийте {i:egg_wash|яйце} у невелику миску, злегка збовтайте виделкою й обережно змастіть краї тіста навколо начинки."
     },
     {
-      "id": "s9",
+      "id": "s11",
       "action": "bake",
       "tools": [
         "oven",
@@ -334,13 +363,13 @@
         "labelPl": "Drożdżówki",
         "labelUk": "Ватрушки"
       },
-      "textPl": "Piecz drożdżówki w nagrzanym piekarniku.",
-      "textUk": "Випікайте ватрушки в розігрітій духовці.",
-      "cuePl": "brzegi są złote, a ser lekko ścięty",
-      "cueUk": "краї золотисті, а сир злегка схопився"
+      "textPl": "Wstaw blachę do nagrzanego piekarnika i piecz, aż ciasto będzie apetycznie złote, a ser delikatnie się zetnie.",
+      "textUk": "Поставте деко в розігріту духовку й випікайте, поки тісто не стане рум'яним, а сирна начинка злегка не підсохне зверху.",
+      "cuePl": "brzegi są złote, a nadzienie serowe lekko ścięte",
+      "cueUk": "краї золотисті, а сирна начинка тримає форму"
     },
     {
-      "id": "s10",
+      "id": "s12",
       "action": "cool",
       "uses": [
         {
@@ -353,8 +382,8 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Przełóż drożdżówki na kratkę, wystudź i oprósz {i:powdered_sugar|cukrem pudrem}.",
-      "textUk": "Перекладіть ватрушки на решітку, дайте охолонути й присипте {i:powdered_sugar|цукровою пудрою}."
+      "textPl": "Przełóż drożdżówki na kratkę, aby całkowicie ostygły, i oprósz je {i:powdered_sugar|cukrem pudrem} przed podaniem.",
+      "textUk": "Перекладіть ватрушки на решітку, дайте їм охолонути й за бажанням посипте {i:powdered_sugar|цукровою пудрою} перед подачею."
     }
   ],
   "imageUrl": "asset:///recipes/rec_pl_drozdzowki_z_serem.webp"

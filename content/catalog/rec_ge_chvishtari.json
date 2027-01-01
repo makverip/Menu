@@ -1,8 +1,8 @@
 {
   "id": "rec_ge_chvishtari",
   "schema": 2,
-  "titlePl": "Czwisztari — gruzińskie placki kukurydziane z serem",
-  "titleUk": "Чвіштарі — грузинські кукурудзяні коржики з сиром",
+  "titlePl": "Czwisztari: gruzińskie placki kukurydziane z serem",
+  "titleUk": "Чвіштарі: грузинські кукурудзяні коржики з сиром",
   "categoryId": "breakfast",
   "courseId": "breakfast",
   "mealTimes": [
@@ -141,7 +141,7 @@
         "labelUk": "Перший бік"
       },
       "textPl": "Smaż placki na suchej lub lekko natłuszczonej patelni z jednej strony.",
-      "textUk": "Смажте коржики на сухій або злегка змащеній сковороді з одного боку."
+      "textUk": "Смажте коржики на сухій або злегка змащеній пательні з одного боку."
     },
     {
       "id": "s6",

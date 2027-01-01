@@ -38,8 +38,7 @@ data class EanProductResult(
 ) {
   val unit: UnitCode get() = UnitCode.fromAny(unitCode)
   val aisle: AisleCategory get() = AisleCategory.fromId(aisleId)
-  fun displayName(lang: AppLanguage): String =
-    if (lang == AppLanguage.PL) namePl.ifBlank { nameUk } else nameUk.ifBlank { namePl }
+  fun displayName(lang: AppLanguage): String = lang.pick(namePl, nameUk)
 }
 
 class OpenFoodFactsRepository(

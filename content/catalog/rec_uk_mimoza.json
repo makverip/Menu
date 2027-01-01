@@ -136,7 +136,7 @@
         "labelUk": "Яйця"
       },
       "textPl": "W rondelku zalej {i:eggs|jajka} {q:800 ml} wody i ugotuj na twardo.",
-      "textUk": "У малій каструлі залийте {i:eggs|яйця} {q:800 ml} води та зваріть круто."
+      "textUk": "У невеликій каструлі залийте {i:eggs|яйця} {q:800 ml} води та зваріть вкруту."
     },
     {
       "id": "s3",
@@ -172,7 +172,7 @@
         }
       ],
       "textPl": "Pokrój {i:onion|cebulę} w drobną kostkę, przełóż na sito, przelej {q:200 ml} wrzątku i dobrze odsącz. Odsącz {i:tuna_canned|rybę z puszki} z zalewy i rozgnieć widelcem.",
-      "textUk": "Наріжте {i:onion|цибулю} дрібними кубиками, перекладіть на сито, ошпарте {q:200 ml} окропу й добре відцідіть. Відцідіть {i:tuna_canned|рибу з банки} від рідини та розімніть виделкою."
+      "textUk": "Наріжте {i:onion|цибулю} дрібними кубиками, перекладіть на сито, ошпарте {q:200 ml} киплячої води й добре відцідіть. Відцідіть {i:tuna_canned|рибу з банки} від рідини та розімніть виделкою."
     },
     {
       "id": "s5",

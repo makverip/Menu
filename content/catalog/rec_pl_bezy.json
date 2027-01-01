@@ -57,29 +57,65 @@
       "id": "s1",
       "action": "prep",
       "tools": [
-        "bowl",
-        "baking_tray",
-        "oven"
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Włącz piekarnik na 100 °C (góra i dół) i wyłóż dużą blachę papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 100 °C (верх і низ) і застеліть велике деко папером для випікання."
+    },
+    {
+      "id": "s2",
+      "action": "prep",
+      "tools": [
+        "bowl"
       ],
       "uses": [
         {
           "key": "eggs"
         }
       ],
-      "textPl": "Włącz piekarnik na 100°C (góra-dół), blachę wyłóż papierem. Użyj bardzo świeżych {i:eggs|jajek}, sparz skorupki i oddziel białka do suchej, czystej miski.",
-      "textUk": "Увімкніть духовку на 100°C (верх і низ), деко застеліть пергаментом. Візьміть дуже свіжі {i:eggs|яйця}, ошпарте шкаралупу й відділіть білки в суху чисту миску."
+      "textPl": "Użyj bardzo świeżych {i:eggs|jajek}, polej skorupki gorącą wodą i wytrzyj do sucha. Ostrożnie oddziel białka do zupełnie czystej, suchej miski, uważając, aby nie wpadła ani kropla żółtka.",
+      "textUk": "Візьміть дуже свіжі {i:eggs|яйця}, облийте шкаралупу гарячою водою й витріть насухо. Обережно відділіть білки в ідеально чисту суху миску, стежачи, щоб у них не потрапило жодної краплі жовтка."
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "whisk",
       "tools": [
-        "mixer",
-        "bowl"
+        "bowl",
+        "mixer"
+      ],
+      "uses": [],
+      "textPl": "Ubijaj białka mikserem, aż powstanie gęsta biała piana, która trzyma kształt i nie wylewa się po przechyleniu miski.",
+      "textUk": "Збийте білки міксером у густу білу піну, яка тримає форму і не виливається, якщо нахилити миску.",
+      "cuePl": "piana jest gęsta, biała i trzyma kształt",
+      "cueUk": "піна густа, біла й тримає форму"
+    },
+    {
+      "id": "s4",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
       ],
       "uses": [
         {
           "key": "sugar"
-        },
+        }
+      ],
+      "textPl": "Nie przerywając miksowania, dodawaj {i:sugar|cukier} powoli, łyżka po łyżce, czekając po każdej porcji, aż cukier się rozpuści. Ubijaj, aż masa będzie gęsta, lśniąca i bez wyczuwalnych między palcami kryształków.",
+      "textUk": "Продовжуючи збивати міксером, додавайте {i:sugar|цукор} повільно, по одній ложці, щоразу чекаючи, поки він розчиниться. Збивайте, доки маса не стане густою, блискучою й гладкою, без крупинок цукру між пальцями.",
+      "cuePl": "masa jest gęsta, lśniąca i nie wypada z odwróconej miski",
+      "cueUk": "маса густа, блискуча й не виливається з перевернутої миски"
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
         {
           "key": "lemon"
         },
@@ -87,23 +123,21 @@
           "key": "potato_starch"
         }
       ],
-      "textPl": "Ubij białka na sztywną pianę, potem łyżka po łyżce dodawaj {i:sugar|cukier}, aż masa będzie gęsta i lśniąca, a kryształków nie będzie czuć. Na koniec wmieszaj sok z {i:lemon|cytryny} i {i:potato_starch|mąkę ziemniaczaną}.",
-      "textUk": "Збийте білки в міцну піну, потім по ложці додавайте {i:sugar|цукор}, доки маса не стане густою й блискучою, а кристаликів не буде відчутно. Наприкінці вмішайте сік {i:lemon|лимона} та {i:potato_starch|крохмаль}.",
-      "cuePl": "piana nie wypada z odwróconej miski",
-      "cueUk": "піна не випадає з перевернутої миски"
+      "textPl": "Wyciśnij sok z {i:lemon|cytryny}, dodaj go razem z {i:potato_starch|mąką ziemniaczaną} do piany i bardzo krótko wymieszaj mikserem na niskich obrotach lub delikatnie łopatką.",
+      "textUk": "Вичавіть сік із {i:lemon|лимона}, додайте його разом із {i:potato_starch|крохмалем} у збиту піну й коротко перемішайте міксером на малих обертах або обережно лопаткою."
     },
     {
-      "id": "s3",
+      "id": "s6",
       "action": "shape",
       "tools": [
         "baking_tray"
       ],
       "uses": [],
-      "textPl": "Wyciśnij lub nałóż łyżką małe kopczyki z odstępami.",
-      "textUk": "Відсадіть із мішка або викладіть ложкою невеликі купки з проміжками."
+      "textPl": "Przełóż masę do rękawa cukierniczego lub nakładaj dwiema łyżkami małe kopczyki na blachę z papierem, zachowując odstępy między bezami.",
+      "textUk": "Перекладіть масу в кондитерський мішок або викладіть двома ложками невеликі акуратні гірки на деко з пергаментом, залишаючи проміжки між безе."
     },
     {
-      "id": "s4",
+      "id": "s7",
       "action": "bake",
       "oven": {
         "celsius": 100,
@@ -121,13 +155,13 @@
         "labelPl": "Bezy",
         "labelUk": "Безе"
       },
-      "textPl": "Susz, aż bezy będą twarde i będą łatwo odchodzić od papieru.",
-      "textUk": "Підсушуйте, доки безе не стануть твердими й легко відставатимуть від паперу.",
-      "cuePl": "beza jest sucha i lekka",
-      "cueUk": "безе сухе й легке"
+      "textPl": "Susz bezy w piekarniku, aż będą twarde, lekkie i będą łatwo odchodzić od papieru do pieczenia bez klejenia się.",
+      "textUk": "Підсушуйте безе в духовці, доки вони не стануть твердими, легкими й не почнуть легко відставати від паперу для випікання.",
+      "cuePl": "beza jest sucha, lekka i łatwo odchodzi od papieru",
+      "cueUk": "безе сухе, легке й вільно відстає від пергаменту"
     },
     {
-      "id": "s5",
+      "id": "s8",
       "action": "cool",
       "tools": [
         "oven"
@@ -139,8 +173,8 @@
         "labelPl": "Studzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Zostaw w wyłączonym, uchylonym piekarniku do ostygnięcia. Przechowuj w szczelnym pudełku.",
-      "textUk": "Залиште у вимкненій прочиненій духовці, доки не охолонуть. Зберігайте в щільно закритій коробці."
+      "textPl": "Wyłącz piekarnik, lekko uchyl drzwiczki i zostaw bezy w środku, aby powoli ostygły. Całkowicie wystudzone przechowuj w szczelnie zamkniętym pojemniku.",
+      "textUk": "Вимкніть духовку, трохи прочиніть дверцята й залиште безе всередині, щоб вони повільно охололи й не потріскалися. Зберігайте в щільно закритій коробці."
     }
   ]
 }

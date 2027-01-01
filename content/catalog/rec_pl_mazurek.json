@@ -101,14 +101,11 @@
   "steps": [
     {
       "id": "s1",
-      "action": "knead",
+      "action": "mix",
       "tools": [
         "bowl"
       ],
       "uses": [
-        {
-          "key": "butter"
-        },
         {
           "key": "flour"
         },
@@ -117,43 +114,69 @@
         },
         {
           "key": "salt"
-        },
+        }
+      ],
+      "textPl": "Wsyp do miski {i:flour|mąkę}, {i:powdered_sugar|cukier puder} oraz {i:salt|sól} i wymieszaj łyżką.",
+      "textUk": "Всипте в миску {i:flour|борошно}, {i:powdered_sugar|цукрову пудру} та {i:salt|сіль} і перемішайте ложкою."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Pokrój zimne {i:butter|masło} w drobną kostkę, wrzuć do mąki i rozcieraj palcami, aż powstaną drobne, sypkie okruchy.",
+      "textUk": "Наріжте холодне {i:butter|масло} дрібними кубиками, додайте до борошна й розітріть пальцями до дрібної крихти."
+    },
+    {
+      "id": "s3",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "eggs"
         }
       ],
-      "textPl": "Posiekaj {i:butter|masło} z {i:flour|mąką}, {i:powdered_sugar|cukrem pudrem} i {i:salt|solą}, dodaj żółtka z {i:eggs|jajek} i szybko zagnieć ciasto.",
-      "textUk": "Посічіть {i:butter|масло} з {i:flour|борошном}, {i:powdered_sugar|цукровою пудрою} та {i:salt|сіллю}, додайте жовтки з {i:eggs|яєць} і швидко замісіть тісто."
+      "textPl": "Oddziel żółtka z {i:eggs|jajek} (białka zostaw do innego dania), dodaj żółtka do okruchów i szybko zbierz ciasto rękami w gładką kulę. Nie wyrabiaj zbyt długo, potem zawiń w folię spożywczą.",
+      "textUk": "Відокремте жовтки з {i:eggs|яєць} (білки відкладіть для іншої страви), додайте жовтки до крихти й швидко зберіть тісто руками в гладку кулю. Не місіть надто довго, а потім загорніть у харчову плівку."
     },
     {
-      "id": "s2",
+      "id": "s4",
       "action": "rest",
-      "tools": [
-        "bowl"
-      ],
       "background": true,
       "uses": [],
       "timer": {
         "minSec": 1800,
         "labelPl": "Chłodzenie",
-        "labelUk": "Охолодження"
+        "labelUk": "Охолодження тіста"
       },
-      "textPl": "Owiń i włóż do lodówki.",
-      "textUk": "Загорніть і покладіть у холодильник."
+      "textPl": "Włóż ciasto w folii do lodówki, aby stwardniało i łatwo się wałkowało.",
+      "textUk": "Покладіть тісто в плівці в холодильник, щоб воно стало щільним і легко розкачувалося."
     },
     {
-      "id": "s3",
+      "id": "s5",
       "action": "roll",
       "tools": [
         "baking_tray",
         "oven"
       ],
+      "after": [
+        "s4"
+      ],
       "uses": [],
-      "textPl": "Włącz piekarnik. Rozwałkuj ciasto na prostokąt na papierze, z reszty zrób ozdobny rant i ponakłuwaj spód widelcem.",
-      "textUk": "Увімкніть духовку. Розкачайте тісто прямокутником на пергаменті, з обрізків зробіть бортик і наколіть дно виделкою."
+      "textPl": "Rozgrzej piekarnik do 180 °C. Rozwałkuj schłodzone ciasto na papierze do pieczenia w równy prostokąt grubości około 5 mm. Ze skrawków ulep wokół niski rant, ponakłuwaj cały spód widelcem, żeby nie urósł, i przenieś z papierem na blachę.",
+      "textUk": "Увімкніть духовку на 180 °C. Розкачайте охолоджене тісто на папері для випікання в рівний прямокутник завтовшки приблизно 5 мм. З обрізків зліпіть по краях невисокий бортик, наколіть усе дно виделкою, щоб корж не здувся, і перенесіть із папером на деко."
     },
     {
-      "id": "s4",
+      "id": "s6",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -171,13 +194,13 @@
         "labelPl": "Spód",
         "labelUk": "Корж"
       },
-      "textPl": "Piecz na jasnozłoty kolor i ostudź.",
-      "textUk": "Випікайте до світло-золотистого кольору й остудіть.",
-      "cuePl": "brzegi są lekko złote",
-      "cueUk": "краї злегка золотисті"
+      "textPl": "Piecz spód w nagrzanym piekarniku, aż lekko się zarumieni, a następnie całkowicie go ostudź.",
+      "textUk": "Випікайте корж у розігрітій духовці, поки краї не стануть світло-золотистими, а потім повністю його остудіть.",
+      "cuePl": "brzegi spodu są jasnozłote",
+      "cueUk": "краї коржа світло-золотисті"
     },
     {
-      "id": "s5",
+      "id": "s7",
       "action": "simmer",
       "heat": "low",
       "tools": [
@@ -194,28 +217,43 @@
       "timer": {
         "minSec": 180,
         "maxSec": 300,
-        "labelPl": "Polewa",
-        "labelUk": "Глазур"
+        "labelPl": "Polewa czekoladowa",
+        "labelUk": "Шоколадна глазур"
       },
-      "textPl": "Zagrzej {i:cream_30|śmietankę}, zdejmij z ognia, wrzuć połamaną {i:dark_chocolate|czekoladę} i mieszaj do gładkości.",
-      "textUk": "Прогрійте {i:cream_30|вершки}, зніміть з вогню, вкиньте наламаний {i:dark_chocolate|шоколад} і мішайте до гладкості."
+      "textPl": "Podgrzej {i:cream_30|śmietankę} w rondelku na małym ogniu, aż będzie bardzo gorąca, ale jeszcze nie zacznie wrzeć. Zdejmij z ognia, wrzuć połamaną na małe kawałki {i:dark_chocolate|czekoladę} i delikatnie mieszaj łyżką, aż czekolada całkowicie się rozpuści i polewa będzie gładka.",
+      "textUk": "Прогрійте {i:cream_30|вершки} в невеликій каструлі на малому вогні, поки вони не стануть дуже гарячими, але ще не кипітимуть. Зніміть із вогню, додайте дрібно наламаний {i:dark_chocolate|шоколад} і спокійно перемішуйте ложкою, поки шоколад повністю не розтане в гладку блискучу глазур."
     },
     {
-      "id": "s6",
-      "action": "spread",
+      "id": "s8",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
       "uses": [
         {
-          "key": "almonds"
+          "key": "dried_apricots"
         },
         {
-          "key": "dried_apricots"
+          "key": "almonds"
         },
         {
           "key": "raisins"
         }
       ],
-      "textPl": "Rozsmaruj polewę na spodzie i ozdób {i:almonds|migdałami}, pokrojonymi {i:dried_apricots|morelami} i {i:raisins|rodzynkami}. Odstaw, aż stężeje.",
-      "textUk": "Розподіліть глазур по коржу та прикрасьте {i:almonds|мигдалем}, нарізаною {i:dried_apricots|курагою} й {i:raisins|родзинками}. Залиште, доки не застигне."
+      "textPl": "Pokrój {i:dried_apricots|morele} w paski lub kostkę i przygotuj obok {i:almonds|migdały} oraz {i:raisins|rodzynki} do dekoracji.",
+      "textUk": "Наріжте {i:dried_apricots|курагу} смужками або шматочками й підготуйте поруч {i:almonds|мигдаль} та {i:raisins|родзинки} для прикрашання."
+    },
+    {
+      "id": "s9",
+      "action": "spread",
+      "after": [
+        "s6",
+        "s7",
+        "s8"
+      ],
+      "uses": [],
+      "textPl": "Wylej ciepłą polewę czekoladową na całkowicie ostudzony spód i wyrównaj łyżką. Od razu ułóż na wierzchu pokrojone morele, migdały i rodzynki, po czym odstaw ciasto w chłodne miejsce, aż polewa stężeje.",
+      "textUk": "Вилийте теплу шоколадну глазур на повністю остиглий корж і розрівняйте ложкою. Одразу прикрасьте зверху нарізаною курагою, мигдалем і родзинками, після чого залиште мазурок у прохолодному місці, щоб глазур застигла."
     }
   ]
 }

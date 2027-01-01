@@ -1,8 +1,8 @@
 {
   "id": "rec_ge_chashushuli",
   "schema": 2,
-  "titlePl": "Czaszuszuli — pikantny gulasz wołowy z pomidorami i papryką",
-  "titleUk": "Чашушулі — пікантне рагу з яловичини з томатами та перцем",
+  "titlePl": "Czaszuszuli: pikantny gulasz wołowy z pomidorami i papryką",
+  "titleUk": "Чашушулі: пікантне рагу з яловичини з томатами та перцем",
   "categoryId": "lunch",
   "courseId": "main",
   "mealTimes": [
@@ -93,7 +93,7 @@
         "cutting_board"
       ],
       "textPl": "Pokrój wołowinę w kostkę 2–3 cm, cebulę posiekaj, paprykę pokrój w paski, a pomidory w kawałki.",
-      "textUk": "Наріжте яловичину кубиками по 2–3 см, цибулю посічіть, перець наріжте соломкою, а помідори — шматочками."
+      "textUk": "Наріжте яловичину кубиками по 2–3 см, цибулю посічіть, перець наріжте соломкою, а помідори поріжте шматочками."
     },
     {
       "id": "s2",

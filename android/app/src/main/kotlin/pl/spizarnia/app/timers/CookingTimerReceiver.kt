@@ -56,7 +56,7 @@ class CookingTimerReceiver : BroadcastReceiver() {
         db.setSetting(PrepReminders.KEY, PrepReminders.encode(PrepReminders.decode(db.getSetting(PrepReminders.KEY, "")) - recipeId))
         val lang = AppLanguage.fromCode(db.getSetting(SpizarniaDatabase.KEY_LANGUAGE, "uk"))
         val (pl, uk) = db.loadRecipeTitle(recipeId) ?: return
-        TimerNotifications.postPrepReady(context, recipeId, if (lang == AppLanguage.PL) pl.ifBlank { uk } else uk.ifBlank { pl }, lang)
+        TimerNotifications.postPrepReady(context, recipeId, lang.pick(pl, uk), lang)
       }
       Intent.ACTION_BOOT_COMPLETED -> {
         store.resync()

@@ -119,7 +119,7 @@
         "labelUk": "Варіння локшини"
       },
       "textPl": "Zagotuj w garnku {q:2000 ml} wody, posól {i:salt|solą}, wrzuć {i:egg_noodles|makaron} i ugotuj al dente według czasu na opakowaniu.",
-      "textUk": "Закип'ятіть у каструлі {q:2000 ml} води, підсоліть {i:salt|сіллю}, всипте {i:egg_noodles|локшину} та зваріть до стану al dente згідно з інструкцією на пакуванні.",
+      "textUk": "Закип'ятіть у каструлі {q:2000 ml} води, підсоліть {i:salt|сіллю}, всипте {i:egg_noodles|локшину} та зваріть до легкої пружності всередині згідно з інструкцією на пакуванні.",
       "cuePl": "kluski są miękkie, ale sprężyste",
       "cueUk": "локшина м'яка, але пружна"
     },
@@ -149,9 +149,9 @@
         "labelUk": "Заварювання маку"
       },
       "textPl": "W tym samym czasie podgrzej w rondlu {i:milk|mleko}, wsyp {i:poppy_seeds|mak mielony} oraz opłukane {i:raisins|rodzynki} i gotuj na małym ogniu, mieszając, aż mak napęcznieje.",
-      "textUk": "Тим часом підігрійте в малій каструлі {i:milk|молоко}, всипте {i:poppy_seeds|мелений мак} і промиті {i:raisins|родзинки} та варіть на малому вогні, помішуючи, доки мак не набрякне.",
+      "textUk": "Тим часом підігрійте в невеликій каструлі {i:milk|молоко}, всипте {i:poppy_seeds|мелений мак} і промиті {i:raisins|родзинки} та варіть на малому вогні, помішуючи, доки мак не набрякне.",
       "cuePl": "mak wchłonął mleko, jest miękki i wilgotny",
-      "cueUk": "мак увібрав молоко, став м'яким і соковитим"
+      "cueUk": "мак впитав молоко, став м'яким і соковитим"
     },
     {
       "id": "s3",

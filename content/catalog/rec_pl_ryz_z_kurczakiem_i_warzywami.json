@@ -180,7 +180,7 @@
         }
       ],
       "textPl": "Obierz i drobno pokrój {i:onion|cebulę}, {i:carrot|marchewkę} pokrój w półplasterki, {i:bell_pepper|paprykę} w paski, a {i:garlic|czosnek} posiekaj.",
-      "textUk": "Очистіть і дрібно наріжте {i:onion|цибулю}, {i:carrot|моркву} наріжте півкружечками, {i:bell_pepper|перець} — смужками, а {i:garlic|часник} посічіть."
+      "textUk": "Очистіть і дрібно наріжте {i:onion|цибулю}. {i:carrot|Моркву} наріжте півкружечками, {i:bell_pepper|перець} смужками, а {i:garlic|часник} посічіть."
     },
     {
       "id": "s4",
@@ -203,7 +203,7 @@
         }
       ],
       "textPl": "Rozgrzej {i:oil|olej} na głębokiej patelni i smaż kurczaka na średnim ogniu, od czasu do czasu mieszając.",
-      "textUk": "Розігрійте {i:oil|олію} на глибокій сковороді й смажте курку на середньому вогні, час від часу помішуючи."
+      "textUk": "Розігрійте {i:oil|олію} на глибокій пательні й смажте курку на середньому вогні, час від часу помішуючи."
     },
     {
       "id": "s5",
@@ -243,7 +243,7 @@
         }
       ],
       "textPl": "Dodaj ryż i paprykę, wlej {i:stock_cubes|kostkę rosołową} rozpuszczoną w {q:500 ml} wrzątku i wymieszaj. Zagotuj, przykryj i gotuj na małym ogniu, nie mieszając.",
-      "textUk": "Додайте рис і перець, влийте {i:stock_cubes|бульйонний кубик}, розчинений у {q:500 ml} окропу, і перемішайте. Доведіть до кипіння, накрийте кришкою й варіть на малому вогні, не помішуючи."
+      "textUk": "Додайте рис і перець, влийте {i:stock_cubes|бульйонний кубик}, розчинений у {q:500 ml} киплячої води, і перемішайте. Доведіть до кипіння, накрийте кришкою й варіть на малому вогні, не помішуючи."
     },
     {
       "id": "s7",
@@ -289,7 +289,7 @@
         }
       ],
       "textPl": "Zdejmij patelnię z ognia, dopraw {i:salt|solą} i odstaw pod przykryciem. Posyp {i:herbs|natką pietruszki}.",
-      "textUk": "Зніміть сковороду з вогню, приправте {i:salt|сіллю} і залиште під кришкою. Посипте {i:herbs|петрушкою}."
+      "textUk": "Зніміть пательню з вогню, приправте {i:salt|сіллю} і залиште під кришкою. Посипте {i:herbs|петрушкою}."
     }
   ],
   "imageUrl": "asset:///recipes/rec_pl_ryz_z_kurczakiem_i_warzywami.webp"

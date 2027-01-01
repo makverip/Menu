@@ -77,6 +77,17 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 200 °C i wyłóż płaską blachę papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 200 °C і застеліть пласке деко пергаментом."
+    },
+    {
+      "id": "s2",
       "action": "boil",
       "heat": "medium",
       "tools": [
@@ -90,11 +101,11 @@
           "key": "salt"
         }
       ],
-      "textPl": "Zagotuj {q:250 ml} wody z {i:butter|masłem} i {i:salt|solą}.",
-      "textUk": "Закип'ятіть {q:250 ml} води з {i:butter|маслом} та {i:salt|сіллю}."
+      "textPl": "Wlej do garnka {q:250 ml} wody, dodaj {i:butter|masło} i {i:salt|sól}. Zagotuj na średnim ogniu, aż masło całkowicie się rozpuści.",
+      "textUk": "Налийте в каструлю {q:250 ml} води, додайте {i:butter|масло} та {i:salt|сіль}. Доведіть до кипіння на середньому вогні, щоб масло повністю розтопилося."
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "stew",
       "heat": "low",
       "tools": [
@@ -111,27 +122,50 @@
         "labelPl": "Zaparzanie",
         "labelUk": "Заварювання"
       },
-      "textPl": "Wsyp od razu całą {i:flour|mąkę} i mieszaj na małym ogniu, aż ciasto będzie gładkie i odejdzie od ścianek. Przestudź kilka minut.",
-      "textUk": "Всипте одразу все {i:flour|борошно} й мішайте на малому вогні, доки тісто не стане гладким і не відставатиме від стінок. Трохи остудіть."
+      "textPl": "Zmniejsz ogień na mały, wsyp od razu całą {i:flour|mąkę} i energicznie mieszaj drewnianą łyżką, aż ciasto zbije się w gładką kulę i łatwo odejdzie od ścianek garnka.",
+      "textUk": "Зменште вогонь до малого, всипте одразу все {i:flour|борошно} й енергійно мішайте дерев'яною ложкою, доки тісто не збереться в гладку кулю й не відставатиме від стінок каструлі.",
+      "cuePl": "ciasto jest gładkie, zbite w kulę i odchodzi od ścianek garnka",
+      "cueUk": "тісто гладке, зібране в кулю й легко відстає від стінок каструлі"
     },
     {
-      "id": "s3",
-      "action": "mix",
+      "id": "s4",
+      "action": "cool",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Przełóż gorące ciasto do miski i odstaw, aż lekko przestygnie i będzie ciepłe w dotyku, a nie gorące, żeby jajka się nie ścięły.",
+      "textUk": "Перекладіть гаряче тісто в миску й залиште, поки воно не стане теплим на дотик, а не гарячим, щоб яйця не зварилися."
+    },
+    {
+      "id": "s5",
+      "action": "whisk",
       "tools": [
         "bowl",
-        "mixer",
-        "oven"
+        "mixer"
       ],
       "uses": [
         {
           "key": "eggs"
         }
       ],
-      "textPl": "Włącz piekarnik. Wbijaj {i:eggs|jajka} po jednym, za każdym razem dobrze mieszając, aż ciasto będzie lśniące i gęste.",
-      "textUk": "Увімкніть духовку. Вбивайте {i:eggs|яйця} по одному, щоразу добре вимішуючи, доки тісто не стане блискучим і густим."
+      "textPl": "Rozbijaj {i:eggs|jajka} do ciepłego ciasta po jednym, za każdym razem dokładnie mieszając mikserem lub mocną łyżką przed dodaniem kolejnego, aż ciasto będzie gęste, gładkie i błyszczące.",
+      "textUk": "Розбивайте {i:eggs|яйця} в тепле тісто по одному, щоразу ретельно вимішуючи міксером або міцною ложкою перед наступним яйцем, доки тісто не стане густим, гладким і блискучим.",
+      "cuePl": "ciasto jest gęste, gładkie i błyszczące",
+      "cueUk": "тісто густе, гладке й блискуче"
     },
     {
-      "id": "s4",
+      "id": "s6",
+      "action": "shape",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Nakładaj łyżką lub rękawem cukierniczym równe kulki ciasta na blachę z papierem, zostawiając duże odstępy, bo ptysie mocno urosną w piekarniku.",
+      "textUk": "Викладайте ложкою або кондитерським мішком рівні кульки тіста на деко з пергаментом на великій відстані одна від одної, бо тістечка сильно збільшаться в духовці."
+    },
+    {
+      "id": "s7",
       "action": "bake",
       "oven": {
         "celsius": 200,
@@ -149,13 +183,13 @@
         "labelPl": "Ptysie",
         "labelUk": "Тістечка"
       },
-      "textPl": "Na blachę z papierem nakładaj kulki w dużych odstępach i piecz, nie otwierając piekarnika.",
-      "textUk": "На деко з пергаментом викладайте кульки на великій відстані й випікайте, не відчиняючи духовку.",
-      "cuePl": "ptysie są mocno złote i lekkie",
-      "cueUk": "тістечка добре зарум'янені й легкі"
+      "textPl": "Piecz ptysie w nagrzanym piekarniku, nie otwierając drzwiczek podczas pieczenia, żeby nie opadły.",
+      "textUk": "Випікайте тістечка в розігрітій духовці, не відчиняючи дверцята під час випікання, щоб вони не осіли.",
+      "cuePl": "ptysie są dobrze wyrośnięte, mocno złote i lekkie",
+      "cueUk": "тістечка добре піднялися, стали яскраво-золотистими й легкими"
     },
     {
-      "id": "s5",
+      "id": "s8",
       "action": "cool",
       "background": true,
       "uses": [],
@@ -164,11 +198,11 @@
         "labelPl": "Studzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Przekrój i ostudź, żeby para uciekła.",
-      "textUk": "Розріжте й остудіть, щоб вийшла пара."
+      "textPl": "Wyjmij blachę z piekarnika, przekrój ptysie w poprzek na połówki, żeby uciekła gorąca para, i wystudź je całkowicie przed napełnieniem kremem.",
+      "textUk": "Дістаньте деко з духовки, розріжте тістечка навпіл упоперек, щоб вийшла гаряча пара, і дайте їм повністю охолонути перед наповненням кремом."
     },
     {
-      "id": "s6",
+      "id": "s9",
       "action": "whisk",
       "tools": [
         "mixer",
@@ -185,8 +219,17 @@
           "key": "vanilla_sugar"
         }
       ],
-      "textPl": "Ubij {i:cream_30|śmietankę} z {i:powdered_sugar|cukrem pudrem} i {i:vanilla_sugar|cukrem wanilinowym}, napełnij ptysie i trzymaj w lodówce do 1 dnia.",
-      "textUk": "Збийте {i:cream_30|вершки} з {i:powdered_sugar|цукровою пудрою} та {i:vanilla_sugar|ванільним цукром}, наповніть тістечка й зберігайте в холодильнику до доби."
+      "textPl": "Wlej do miski dobrze schłodzoną {i:cream_30|śmietankę}, wsyp {i:powdered_sugar|cukier puder} i {i:vanilla_sugar|cukier wanilinowy}, a następnie ubij mikserem na gęsty, puszysty krem.",
+      "textUk": "Влийте в миску добре охолоджені {i:cream_30|вершки}, додайте {i:powdered_sugar|цукрову пудру} та {i:vanilla_sugar|ванільний цукор} і збийте міксером у густий пухкий крем.",
+      "cuePl": "krem jest gęsty, puszysty i dobrze trzyma kształt",
+      "cueUk": "крем густий, пухкий і добре тримає форму"
+    },
+    {
+      "id": "s10",
+      "action": "assemble",
+      "uses": [],
+      "textPl": "Nałóż bitą śmietanę łyżką lub rękawem na dolne połówki ostudzonych ptysiów, przykryj górnymi i podawaj. Przechowuj w lodówce do 1 dnia.",
+      "textUk": "Викладіть збиті вершки ложкою або мішком на нижні половинки охолоджених тістечок, накрийте верхніми й подавайте. Зберігайте в холодильнику до доби."
     }
   ]
 }

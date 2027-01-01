@@ -53,7 +53,7 @@
       "quantity": 20,
       "unitCode": "g",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     },
     {
       "ingredientId": "oil",
@@ -122,7 +122,7 @@
         "labelUk": "Рис"
       },
       "cuePl": "ryż wchłonął całą wodę",
-      "cueUk": "рис увібрав усю воду",
+      "cueUk": "рис впитав у себе всю воду",
       "uses": [
         {
           "key": "rice"

@@ -63,20 +63,31 @@
       ],
       "uses": [
         {
+          "key": "honey"
+        }
+      ],
+      "textPl": "Wlej do dużej miski {q:380 ml} letniej wody, dodaj 150 g aktywnego, bąbelkującego zakwasu oraz {i:honey|miód} i wymieszaj łyżką, aż zakwas dobrze rozprowadzi się w wodzie. Pozostały zakwas dokarm i schowaj do lodówki.",
+      "textUk": "Влийте у велику миску {q:380 ml} теплої води, додайте 150 г активної закваски з бульбашками та {i:honey|мед} і перемішайте ложкою, щоб закваска рівномірно розійшлася у воді. Решту закваски підгодуйте й поставте в холодильник."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
           "key": "rye_flour"
         },
         {
           "key": "flour"
-        },
-        {
-          "key": "honey"
         }
       ],
-      "textPl": "Wymieszaj {i:rye_flour|mąkę żytnią}, {i:flour|mąkę pszenną}, 150 g aktywnego zakwasu i {q:380 ml} letniej wody z {i:honey|miodem}. Pozostały zakwas dokarm i schowaj do lodówki.",
-      "textUk": "Змішайте {i:rye_flour|житнє} та {i:flour|пшеничне борошно}, 150 г активної закваски й {q:380 ml} теплуватої води з {i:honey|медом}. Решту закваски підгодуйте й сховайте в холодильник."
+      "textPl": "Wsyp do miski {i:rye_flour|mąkę żytnią} oraz {i:flour|mąkę pszenną} i wymieszaj dokładnie łyżką lub ręką, aż nie zostanie nigdzie suchej mąki.",
+      "textUk": "Всипте в миску {i:rye_flour|житнє борошно} та {i:flour|пшеничне борошно} й добре перемішайте ложкою або рукою, щоб не залишилося сухого борошна."
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "rest",
       "tools": [
         "bowl"
@@ -85,14 +96,14 @@
       "uses": [],
       "timer": {
         "minSec": 1800,
-        "labelPl": "Autoliza",
-        "labelUk": "Автоліз"
+        "labelPl": "Odpoczynek ciasta",
+        "labelUk": "Відпочинок тіста"
       },
-      "textPl": "Przykryj i odstaw.",
-      "textUk": "Накрийте й залиште."
+      "textPl": "Przykryj miskę pokrywką lub ściereczką i odstaw ciasto, aby mąka dobrze się nawilżyła i łatwiej się potem wyrabiała.",
+      "textUk": "Накрийте миску кришкою або рушником і дайте тісту постояти, щоб борошно добре зволожилося й тісто стало еластичнішим."
     },
     {
-      "id": "s3",
+      "id": "s4",
       "action": "knead",
       "tools": [
         "bowl"
@@ -102,11 +113,13 @@
           "key": "salt"
         }
       ],
-      "textPl": "Dodaj {i:salt|sól} i wyrabiaj mokrymi rękami, aż ciasto będzie sprężyste.",
-      "textUk": "Додайте {i:salt|сіль} і вимішуйте мокрими руками, доки тісто не стане пружним."
+      "textPl": "Posyp ciasto {i:salt|solą} i wyrabiaj lekko zwilżonymi dłońmi bezpośrednio w misce, aż sól się rozpuści, a ciasto stanie się sprężyste.",
+      "textUk": "Посипте тісто {i:salt|сіллю} й вимішуйте злегка вологими руками прямо в мисці, доки сіль не розчиниться, а тісто не стане пружним і гладким.",
+      "cuePl": "ciasto jest sprężyste i nie rwie się łatwo",
+      "cueUk": "тісто пружне й не рветься"
     },
     {
-      "id": "s4",
+      "id": "s5",
       "action": "rest",
       "tools": [
         "bowl"
@@ -119,23 +132,23 @@
         "labelPl": "Wyrastanie",
         "labelUk": "Підйом"
       },
-      "textPl": "Zostaw pod przykryciem w cieple, w pierwszej godzinie dwa razy złóż ciasto od brzegów do środka.",
-      "textUk": "Залиште під кришкою в теплі, за першу годину двічі складіть тісто від країв до середини.",
+      "textPl": "Zostaw ciasto pod przykryciem w ciepłym miejscu do wyrośnięcia. W pierwszej godzinie dwa razy zwilż dłonie, unieś brzegi ciasta i złóż je do środka, żeby wzmocnić ciasto.",
+      "textUk": "Залиште тісто під кришкою в теплому місці, щоб підходило. За першу годину двічі змочіть руки водою, підніміть краї тіста й складіть їх до середини, щоб тісто краще тримало форму.",
       "cuePl": "ciasto wyraźnie urosło i ma pęcherzyki",
-      "cueUk": "тісто помітно піднялося й має бульбашки"
+      "cueUk": "тісто помітно піднялося й має дрібні бульбашки"
     },
     {
-      "id": "s5",
+      "id": "s6",
       "action": "shape",
       "tools": [
         "bowl"
       ],
       "uses": [],
-      "textPl": "Uformuj bochenek na posypanym mąką blacie i przełóż do wyłożonego ściereczką koszyka lub miski.",
-      "textUk": "Сформуйте буханець на присипаній борошном поверхні й перекладіть у кошик або миску, вистелену рушником."
+      "textPl": "Wyłóż ciasto na lekko oprószony mąką blat, złóż brzegi do środka i uformuj zwarty okrągły lub podłużny bochenek. Przełóż go do koszyka lub miski wyłożonej czystą, dobrze oprószoną mąką ściereczką.",
+      "textUk": "Викладіть тісто на злегка присипану борошном поверхню, складіть краї до середини й сформуйте щільний круглий або овальний буханець. Перекладіть його в кошик або миску, вистелену чистим рушником, добре присипаним борошном."
     },
     {
-      "id": "s6",
+      "id": "s7",
       "action": "rest",
       "tools": [
         "bowl",
@@ -149,11 +162,11 @@
         "labelPl": "Drugie wyrastanie",
         "labelUk": "Другий підйом"
       },
-      "textPl": "Odstaw do podrośnięcia. Pod koniec rozgrzej piekarnik z naczyniem żeliwnym lub blachą.",
-      "textUk": "Залиште підростати. Наприкінці розігрійте духовку разом із чавунною посудиною або деком."
+      "textPl": "Przykryj bochenek i odstaw do ponownego wyrośnięcia. Pod koniec rozgrzej piekarnik do 240 °C (góra i dół) razem z naczyniem żeliwnym z pokrywką lub pustą blachą w środku.",
+      "textUk": "Накрийте буханець і залиште ще раз підрости. Наприкінці увімкніть духовку на 240 °C (верх і низ) разом із чавунною каструлею з кришкою або порожнім деком усередині, щоб вони добре прогрілися."
     },
     {
-      "id": "s7",
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 240,
@@ -170,11 +183,11 @@
         "labelPl": "Para",
         "labelUk": "З парою"
       },
-      "textPl": "Przełóż bochenek na gorącą blachę, natnij wierzch i piecz z naczyniem z wrzątkiem na dnie piekarnika. W naczyniu żeliwnym piecz bochenek pod przykryciem, bez wody, a pokrywę zdejmij w następnym etapie.",
-      "textUk": "Перекладіть буханець на гаряче деко, надріжте верх і випікайте з посудиною окропу на дні духовки. У чавунній посудині випікайте буханець під кришкою, без води, а кришку зніміть на наступному етапі."
+      "textPl": "Ostrożnie przełóż bochenek na gorącą blachę (lub do gorącego naczynia żeliwnego na papierze do pieczenia) i natnij wierzch ostrym nożem. Na blasze piecz z żaroodpornym naczyniem z gorącą, zagotowaną wodą na dnie piekarnika; w naczyniu żeliwnym piecz pod przykryciem bez wody.",
+      "textUk": "Обережно перекладіть буханець на гаряче деко (або в гарячу чавунну каструлю на пергаменті) й надріжте верх гострим ножем. На деку випікайте, поставивши на дно духовки жаростійку форму з киплячою водою для пари; у чавунній каструлі випікайте під кришкою без води."
     },
     {
-      "id": "s8",
+      "id": "s9",
       "action": "bake",
       "oven": {
         "celsius": 210,
@@ -192,13 +205,13 @@
         "labelPl": "Dopiekanie",
         "labelUk": "Допікання"
       },
-      "textPl": "Wyjmij wodę, zmniejsz temperaturę i dopiecz na ciemny brąz.",
-      "textUk": "Приберіть воду, зменште температуру й допечіть до темно-коричневого кольору.",
-      "cuePl": "spód stukany palcem brzmi głucho",
-      "cueUk": "дно буханця при постукуванні звучить глухо"
+      "textPl": "Wyjmij ostrożnie naczynie z wodą (lub zdejmij pokrywkę z naczynia żeliwnego), zmniejsz temperaturę do 210 °C i dopiecz chleb na ciemny brąz. Postukaj palcem w spód bochenka: powinien brzmieć głucho.",
+      "textUk": "Обережно приберіть посудину з водою (або зніміть кришку з чавунної каструлі), зменште температуру до 210 °C і допечіть хліб до темно-коричневої скоринки. Постукайте по дну буханця: звук має бути глухим.",
+      "cuePl": "skórka jest ciemnobrązowa, a spód stukany palcem brzmi głucho",
+      "cueUk": "скоринка темно-коричнева, а при постукуванні по дну буханця чути глухий звук"
     },
     {
-      "id": "s9",
+      "id": "s10",
       "action": "cool",
       "background": true,
       "uses": [],
@@ -207,14 +220,14 @@
         "labelPl": "Studzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Wystudź na kratce przed krojeniem, inaczej miąższ będzie gliniasty.",
-      "textUk": "Остудіть на решітці перед нарізанням, інакше м'якуш буде глевким."
+      "textPl": "Przełóż chleb na kratkę i wystudź całkowicie przed krojeniem, inaczej ciepły miąższ będzie gliniasty.",
+      "textUk": "Перекладіть хліб на решітку й повністю остудіть перед нарізанням, інакше теплий м'якуш буде глевким."
     }
   ],
   "prepAhead": [
     {
       "textPl": "Zakwas: 5 dni, co 24 h dodawaj do słoika 30 g mąki żytniej i 30 ml letniej wody (mąka poza listą), trzymaj w cieple. Gotowy rośnie i pachnie kwaśno. Z pleśnią lub różowym nalotem wyrzuć.",
-      "textUk": "Закваска: 5 днів щодоби додавайте в банку 30 г житнього борошна й 30 мл теплої води (борошно понад список), тримайте в теплі. Готова піднімається й пахне кисло. Пліснява чи рожевий наліт — викинути.",
+      "textUk": "Закваска: 5 днів щодня додавайте в банку 30 г житнього борошна й 30 мл теплої води (понад список), тримайте в теплі. Готова піднімається й пахне кисло. З пліснявою чи рожевим нальотом викиньте.",
       "minutesBefore": 7200
     }
   ]

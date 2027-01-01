@@ -46,7 +46,7 @@
       "unitCode": "g",
       "scaling": "to_taste",
       "notePl": "około 3 łyżek",
-      "noteUk": "близько 3 ст. ложок"
+      "noteUk": "близько 3 столових ложок"
     },
     {
       "ingredientId": "sour_cream",
@@ -96,9 +96,9 @@
         "labelUk": "Макарони"
       },
       "textPl": "Ugotuj {i:pasta|makaron} al dente w {q:2000 ml} wody z {i:salt|solą}.",
-      "textUk": "Зваріть {i:pasta|макарони} до стану al dente у {q:2000 ml} води з {i:salt|сіллю}.",
+      "textUk": "Зваріть {i:pasta|макарони} до легкої пружності всередині у {q:2000 ml} води з {i:salt|сіллю}.",
       "cuePl": "makaron jest al dente",
-      "cueUk": "макарони al dente"
+      "cueUk": "макарони до легкої пружності всередині"
     },
     {
       "id": "s2",

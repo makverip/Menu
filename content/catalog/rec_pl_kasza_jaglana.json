@@ -35,7 +35,9 @@
       "nameUk": "Сіль",
       "quantity": 3,
       "unitCode": "g",
-      "scaling": "to_taste"
+      "scaling": "to_taste",
+      "notePl": "ok. pół łyżeczki",
+      "noteUk": "приблизно половина чайної ложки"
     },
     {
       "ingredientId": "butter",
@@ -59,7 +61,7 @@
         }
       ],
       "textPl": "Przelej {i:millet_groats|kaszę} na sitku wrzątkiem, a potem zimną wodą, żeby nie była gorzka.",
-      "textUk": "Ошпарте {i:millet_groats|крупу} окропом на ситі, а потім промийте холодною водою, щоб не була гірка."
+      "textUk": "Облийте {i:millet_groats|крупу} киплячою водою на ситі, а потім промийте холодною водою, щоб не була гіркою."
     },
     {
       "id": "s2",
@@ -78,7 +80,7 @@
         "labelUk": "Каша"
       },
       "cuePl": "woda jest wchłonięta, a ziarenka miękkie",
-      "cueUk": "вода вбралася, а зернята м'які",
+      "cueUk": "крупа впитала всю воду, а зернята стали м'якими",
       "uses": [
         {
           "key": "millet_groats",
@@ -88,8 +90,8 @@
           "key": "salt"
         }
       ],
-      "textPl": "Wsyp {i:millet_groats|kaszę} do garnka z {q:450 ml} wrzącej wody i {i:salt|solą}, przykryj i gotuj na małym ogniu.",
-      "textUk": "Висипте {i:millet_groats|крупу} в каструлю з {q:450 ml} киплячої води й {i:salt|сіллю}, накрийте й варіть на малому вогні."
+      "textPl": "Wsyp {i:millet_groats|kaszę} do garnka z {q:450 ml} wrzącej wody. Dodaj {i:salt|sól}, około pół łyżeczki, przykryj i gotuj na małym ogniu.",
+      "textUk": "Висипте {i:millet_groats|крупу} в каструлю з {q:450 ml} киплячої води. Додайте {i:salt|сіль}, приблизно половину чайної ложки, накрийте й варіть на малому вогні."
     },
     {
       "id": "s3",
@@ -119,7 +121,7 @@
         }
       ],
       "textPl": "Dodaj {i:butter|masło} i lekko rozluźnij kaszę widelcem.",
-      "textUk": "Додайте {i:butter|масло} й злегка розпушіть кашу виделкою."
+      "textUk": "Додайте {i:butter|масло} й обережно перемішайте кашу виделкою, щоб зерна не злипалися."
     }
   ]
 }

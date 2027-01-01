@@ -52,7 +52,7 @@
       "quantity": 30,
       "unitCode": "g",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     },
     {
       "ingredientId": "tomatoes",
@@ -136,10 +136,10 @@
         "labelPl": "Kanapki",
         "labelUk": "Бутерброди"
       },
-      "textPl": "Wstaw blachę do piekarnika i zapiekaj, aż ser się rozpuści i lekko zarumieni.",
-      "textUk": "Поставте деко в духовку й запікайте, поки сир розтане й злегка зарум’яниться.",
+      "textPl": "Wstaw blachę do piekarnika i zapiekaj, aż ser się roztopi i lekko zarumieni.",
+      "textUk": "Поставте деко в духовку й запікайте, поки сир не розплавиться і злегка не зарум'яниться.",
       "cuePl": "ser jest roztopiony i złocisty",
-      "cueUk": "сир розтопився й золотистий"
+      "cueUk": "сир розплавився і став золотистим"
     }
   ],
   "imageUrl": "asset:///recipes/rec_uk_gorace_kanapki.webp"

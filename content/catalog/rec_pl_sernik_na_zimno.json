@@ -83,7 +83,7 @@
       "unitCode": "g",
       "section": "filling",
       "notePl": "około 5 łyżeczek",
-      "noteUk": "близько 5 ч. ложок"
+      "noteUk": "близько 5 чайних ложок"
     },
     {
       "ingredientId": "berries",
@@ -126,7 +126,7 @@
         }
       ],
       "textPl": "Roztop {i:butter|masło} w rondelku i wymieszaj z okruchami na wilgotny piasek.",
-      "textUk": "Розтопіть {i:butter|масло} в малій каструлі й змішайте з крихтою до стану вологого піску."
+      "textUk": "Розтопіть {i:butter|масло} в невеликій каструлі й змішайте з крихтою до стану вологого піску."
     },
     {
       "id": "s3",

@@ -35,7 +35,7 @@
       "quantity": 6,
       "unitCode": "g",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "milk",
@@ -53,7 +53,7 @@
       "scaling": "to_taste",
       "optional": true,
       "notePl": "4 łyżeczki",
-      "noteUk": "4 ч. ложки"
+      "noteUk": "4 чайні ложки"
     }
   ],
   "steps": [

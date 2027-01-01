@@ -66,7 +66,7 @@
       "quantity": 70,
       "unitCode": "g",
       "notePl": "około 2 czubate łyżki",
-      "noteUk": "близько 2 ст. ложок з гіркою"
+      "noteUk": "близько 2 столових ложок з гіркою"
     },
     {
       "ingredientId": "oil",
@@ -82,7 +82,7 @@
       "quantity": 10,
       "unitCode": "g",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "apple_cider_vinegar",
@@ -99,7 +99,7 @@
       "unitCode": "g",
       "scaling": "to_taste",
       "notePl": "około 1,5 łyżeczki",
-      "noteUk": "близько 1,5 ч. ложки"
+      "noteUk": "близько півтори чайної ложки"
     },
     {
       "ingredientId": "black_pepper",

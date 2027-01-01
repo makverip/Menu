@@ -180,7 +180,7 @@
         "labelUk": "Стегна"
       },
       "textPl": "Rozgrzej {i:oil|olej} na dużej patelni z pokrywką i obsmaż udka z obu stron, zaczynając od strony skóry. Przełóż je na talerz.",
-      "textUk": "Розігрійте {i:oil|олію} на великій сковороді з кришкою й обсмажте стегна з обох боків, починаючи зі шкіри. Перекладіть їх на тарілку.",
+      "textUk": "Розігрійте {i:oil|олію} на великій пательні з кришкою й обсмажте стегна з обох боків, починаючи зі шкіри. Перекладіть їх на тарілку.",
       "cuePl": "skóra jest złocista",
       "cueUk": "шкіра золотиста"
     },
@@ -233,7 +233,7 @@
         "labelUk": "Тушкування"
       },
       "textPl": "Włóż udka z powrotem na patelnię, dodaj {i:bay_leaf|liście laurowe} i {i:allspice|ziele angielskie}, wlej {q:300 ml} wody. Przykryj i duś na małym ogniu.",
-      "textUk": "Поверніть стегна на сковороду, додайте {i:bay_leaf|лавровий лист} і {i:allspice|духмяний перець}, влийте {q:300 ml} води. Накрийте кришкою й тушкуйте на малому вогні.",
+      "textUk": "Поверніть стегна на пательню, додайте {i:bay_leaf|лавровий лист} і {i:allspice|духмяний перець}, влийте {q:300 ml} води. Накрийте кришкою й тушкуйте на малому вогні.",
       "cuePl": "mięso łatwo odchodzi od kości",
       "cueUk": "м'ясо легко відстає від кістки"
     },
@@ -256,7 +256,7 @@
         }
       ],
       "textPl": "W miseczce wymieszaj {i:sour_cream|śmietanę} z {i:flour|mąką} i kilkoma łyżkami gorącego sosu z patelni.",
-      "textUk": "У мисочці змішайте {i:sour_cream|сметану} з {i:flour|борошном} і кількома ложками гарячого соусу зі сковороди."
+      "textUk": "У мисочці змішайте {i:sour_cream|сметану} з {i:flour|борошном} і кількома ложками гарячого соусу зі пательні."
     },
     {
       "id": "s7",

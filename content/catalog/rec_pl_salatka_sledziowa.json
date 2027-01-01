@@ -71,7 +71,7 @@
       "quantity": 30,
       "unitCode": "g",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     },
     {
       "ingredientId": "herbs",
@@ -111,7 +111,7 @@
         "labelUk": "Яйця"
       },
       "textPl": "Ugotuj {i:eggs|jajka} na twardo.",
-      "textUk": "Зваріть {i:eggs|яйця} круто."
+      "textUk": "Зваріть {i:eggs|яйця} вкруту."
     },
     {
       "id": "s2",

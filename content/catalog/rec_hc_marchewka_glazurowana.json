@@ -101,7 +101,7 @@
         "labelUk": "Морква"
       },
       "textPl": "Włóż marchew na patelnię z {i:butter|masłem}, {i:honey|miodem}, {i:salt|solą} i {q:100 ml} wody, gotuj pod przykryciem, aż zmięknie.",
-      "textUk": "Покладіть моркву на сковороду з {i:butter|маслом}, {i:honey|медом}, {i:salt|сіллю} та {q:100 ml} води й варіть під кришкою, доки не пом'якшає."
+      "textUk": "Покладіть моркву на пательню з {i:butter|маслом}, {i:honey|медом}, {i:salt|сіллю} та {q:100 ml} води й варіть під кришкою, доки не пом'якшає."
     },
     {
       "id": "s3",

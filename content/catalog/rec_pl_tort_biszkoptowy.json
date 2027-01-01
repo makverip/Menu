@@ -99,11 +99,21 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 170 °C (grzanie góra i dół). Dno tortownicy o średnicy 24 cm wyłóż papierem do pieczenia, a boków nie smaruj, żeby biszkopt równo urósł.",
+      "textUk": "Увімкніть духовку на 170 °C (режим верх і низ), щоб вона встигла нагрітися. Дно роз'ємної форми діаметром 24 см застеліть папером для випікання, а боки не змащуйте, щоб бісквіт рівно піднявся."
+    },
+    {
+      "id": "s2",
       "action": "whisk",
       "tools": [
         "mixer",
-        "bowl",
-        "oven"
+        "bowl"
       ],
       "uses": [
         {
@@ -113,17 +123,23 @@
           "key": "sugar"
         }
       ],
-      "textPl": "Włącz piekarnik, dno tortownicy 24 cm wyłóż papierem. Ubij {i:eggs|jajka} w temperaturze pokojowej z {i:sugar|cukrem} na gęstą jasną pianę, co trwa kilka minut.",
-      "textUk": "Увімкніть духовку, дно роз'ємної форми 24 см застеліть пергаментом. Збийте {i:eggs|яйця} кімнатної температури з {i:sugar|цукром} у густу світлу піну, це триває кілька хвилин.",
-      "cuePl": "piana jest trzy razy większa",
-      "cueUk": "маса збільшилася втричі"
+      "timer": {
+        "minSec": 360,
+        "maxSec": 480,
+        "labelPl": "Ubijanie jajek",
+        "labelUk": "Збивання яєць"
+      },
+      "textPl": "Wbij do głębokiej miski {i:eggs|jajka} w temperaturze pokojowej i wsyp {i:sugar|cukier}. Ubijaj mikserem na wysokich obrotach na bardzo jasną, gęstą i puszystą pianę.",
+      "textUk": "Розбийте в глибоку миску {i:eggs|яйця} кімнатної температури й всипте {i:sugar|цукор}. Збивайте міксером на високій швидкості, поки маса не стане дуже світлою, густою й пишною.",
+      "cuePl": "piana jest trzy razy większa i zostawia ślad na powierzchni",
+      "cueUk": "маса збільшилася втричі й залишає слід на поверхні"
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "mix",
       "tools": [
-        "sieve",
-        "cake_tin"
+        "bowl",
+        "sieve"
       ],
       "uses": [
         {
@@ -133,11 +149,21 @@
           "key": "potato_starch"
         }
       ],
-      "textPl": "Przesiej {i:flour|mąkę} z {i:potato_starch|mąką ziemniaczaną} i delikatnie wmieszaj szpatułką. Przelej do tortownicy.",
-      "textUk": "Просійте {i:flour|борошно} з {i:potato_starch|крохмалем} і обережно вмішайте лопаткою. Перелийте у форму."
+      "textPl": "W osobnej miseczce wymieszaj {i:flour|mąkę} z {i:potato_starch|mąką ziemniaczaną}. Przesiej je przez sitko do masy jajecznej w dwóch lub trzech porcjach, za każdym razem delikatnie mieszając szpatułką od dołu do góry, żeby nie zostały grudki i nie stracić puszystości.",
+      "textUk": "В окремій мисочці змішайте {i:flour|борошно} з {i:potato_starch|картопляним крохмалем}. Просійте цю суміш через сито в яєчну масу за два або три рази, щоразу обережно перемішуючи лопаткою знизу вгору, щоб не залишилося грудочок і тісто залишилося повітряним."
     },
     {
-      "id": "s3",
+      "id": "s4",
+      "action": "pour",
+      "tools": [
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Delikatnie przelej ciasto do przygotowanej tortownicy i lekko wyrównaj wierzch szpatułką.",
+      "textUk": "Обережно перелийте тісто в підготовлену форму й злегка розрівняйте поверхню лопаткою."
+    },
+    {
+      "id": "s5",
       "action": "bake",
       "oven": {
         "celsius": 170,
@@ -155,13 +181,13 @@
         "labelPl": "Biszkopt",
         "labelUk": "Бісквіт"
       },
-      "textPl": "Piecz bez otwierania piekarnika przez pierwsze 20 minut.",
-      "textUk": "Випікайте, не відчиняючи духовку перші 20 хвилин.",
-      "cuePl": "biszkopt sprężynuje po naciśnięciu",
-      "cueUk": "бісквіт пружинить після натискання"
+      "textPl": "Wstaw formę do piekarnika rozgrzanego do 170 °C i piecz biszkopt, nie otwierając drzwiczek w pierwszej połowie pieczenia. Pod koniec wbij w środek wykałaczkę: jeśli wychodzi sucha bez surowego ciasta, biszkopt jest gotowy.",
+      "textUk": "Поставте форму в розігріту до 170 °C духовку й випікайте бісквіт, не відчиняючи дверцята в першій половині випікання. Наприкінці проткніть середину зубочисткою: якщо вона виходить сухою без сирого тіста, бісквіт готовий.",
+      "cuePl": "biszkopt sprężynuje po naciśnięciu, a wykałaczka jest sucha",
+      "cueUk": "бісквіт пружинить після натискання, а зубочистка суха"
     },
     {
-      "id": "s4",
+      "id": "s6",
       "action": "cool",
       "background": true,
       "uses": [],
@@ -170,11 +196,25 @@
         "labelPl": "Studzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Wystudź całkowicie i przekrój na trzy blaty.",
-      "textUk": "Повністю остудіть і розріжте на три коржі."
+      "textPl": "Wystudź biszkopt całkowicie, żeby nie kruszył się przy krojeniu. Następnie ostrożnie oddziel nożem boki od formy, wyjmij ciasto i przekrój długim nożem poziomo na trzy równe blaty.",
+      "textUk": "Повністю остудіть бісквіт, щоб він не кришився під час нарізання. Потім обережно проведіть ножем уздовж стінок форми, дістаньте бісквіт і розріжте довгим ножем горизонтально на три рівні коржі."
     },
     {
-      "id": "s5",
+      "id": "s7",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Wyciśnij sok z {i:lemon|cytryny} do miseczki, wlej {q:80 ml} chłodnej wody pitnej i wymieszaj łyżką. Tym lekkim ponczem nasączysz blaty.",
+      "textUk": "Вичавіть сік із {i:lemon|лимона} в мисочку, влийте {q:80 ml} прохолодної питної води й перемішайте ложкою. Цією легкою сумішшю ви зволожите коржі."
+    },
+    {
+      "id": "s8",
       "action": "whisk",
       "tools": [
         "mixer",
@@ -191,35 +231,56 @@
           "key": "powdered_sugar"
         }
       ],
-      "textPl": "Ubij schłodzoną {i:cream_30|śmietankę} z {i:mascarpone|mascarpone} i {i:powdered_sugar|cukrem pudrem} na sztywny krem. Nie ubijaj za długo, żeby się nie zwarzył.",
-      "textUk": "Збийте охолоджені {i:cream_30|вершки} з {i:mascarpone|маскарпоне} та {i:powdered_sugar|цукровою пудрою} в густий крем. Не перебивайте, щоб він не розшарувався."
+      "textPl": "Do dużej miski włóż dobrze schłodzoną {i:cream_30|śmietankę}, zimne {i:mascarpone|mascarpone} i {i:powdered_sugar|cukier puder}. Ubijaj mikserem na średnich obrotach tylko do momentu, aż krem stanie się gęsty i będzie trzymał kształt, żeby się nie rozwarstwił.",
+      "textUk": "У велику миску покладіть добре охолоджені {i:cream_30|вершки}, холодне {i:mascarpone|маскарпоне} та {i:powdered_sugar|цукрову пудру}. Збивайте міксером на середній швидкості лише доти, поки крем не стане густим і не триматиме форму, щоб він не розшарувався.",
+      "cuePl": "krem jest gęsty i dobrze trzyma kształt na łyżce",
+      "cueUk": "крем густий і добре тримає форму на ложці"
     },
     {
-      "id": "s6",
+      "id": "s9",
       "action": "assemble",
-      "tools": [
-        "bowl"
-      ],
       "after": [
-        "s4",
-        "s5"
+        "s6",
+        "s7",
+        "s8"
       ],
       "uses": [
         {
-          "key": "lemon"
-        },
+          "key": "strawberry_jam",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Połóż pierwszy blat na dużym talerzu i równomiernie skrop go jedną trzecią wody z cytryną. Rozsmaruj na nim połowę {i:strawberry_jam|dżemu truskawkowego}, a następnie wyłóż równą warstwę z około jednej trzeciej kremu.",
+      "textUk": "Покладіть перший корж на велику тарілку й рівномірно полийте третиною лимонної води за допомогою ложки. Намастіть половину {i:strawberry_jam|полуничного джему}, а зверху рівним шаром викладіть приблизно третину крему."
+    },
+    {
+      "id": "s10",
+      "action": "assemble",
+      "uses": [
         {
-          "key": "strawberry_jam"
-        },
+          "key": "strawberry_jam",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Przykryj drugim blatem, skrop kolejną trzecią częścią wody z cytryną, rozsmaruj resztę {i:strawberry_jam|dżemu} i drugą trzecią część kremu. Na wierzch połóż trzeci blat i skrop go pozostałą wodą z cytryną.",
+      "textUk": "Накрийте другим коржем, полийте другою третиною лимонної води, намастіть решту {i:strawberry_jam|джему} і ще третину крему. Зверху покладіть третій корж і полийте рештою лимонної води."
+    },
+    {
+      "id": "s11",
+      "action": "assemble",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
         {
           "key": "berries"
         }
       ],
-      "textPl": "Skrop blaty sokiem z {i:lemon|cytryny} rozmieszanym z {q:80 ml} wody. Posmaruj dwa blaty {i:strawberry_jam|dżemem} i kremem, złóż, resztą kremu pokryj wierzch i boki, udekoruj {i:berries|truskawkami}.",
-      "textUk": "Збризніть коржі соком {i:lemon|лимона}, розведеним у {q:80 ml} води. Два коржі намастіть {i:strawberry_jam|джемом} і кремом, складіть, рештою крему покрийте верх і боки та прикрасьте {i:berries|полуницею}."
+      "textPl": "Resztą kremu równomiernie pokryj wierzch i boki tortu szpatułką lub szerokim nożem. Umyj, osusz i przekrój na połówki {i:berries|truskawki}, a następnie udekoruj nimi wierzch tortu.",
+      "textUk": "Рештою крему рівномірно змастіть верх і боки торта лопаткою або широким ножем. Вимийте, обсушіть і розріжте навпіл {i:berries|полуницю} та прикрасьте нею верх торта."
     },
     {
-      "id": "s7",
+      "id": "s12",
       "action": "cool",
       "background": true,
       "uses": [],
@@ -229,8 +290,8 @@
         "labelPl": "Chłodzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Wstaw tort do lodówki, żeby krem stężał i blaty nasiąkły. Przechowuj w lodówce do 2 dni.",
-      "textUk": "Поставте торт у холодильник, щоб крем застиг, а коржі просочилися. Зберігайте в холодильнику до 2 днів."
+      "textPl": "Wstaw tort do lodówki, żeby krem stężał, a blaty dobrze nasiąkły. Przechowuj gotowy tort w lodówce do 2 dni.",
+      "textUk": "Поставте торт у холодильник, щоб крем добре застиг, а коржі просочилися. Зберігайте готовий торт у холодильнику до 2 днів."
     }
   ]
 }

@@ -87,7 +87,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "milk",
@@ -114,7 +114,7 @@
       "key": "flour_fruit",
       "section": "topping",
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка"
+      "noteUk": "1 столова ложка"
     },
     {
       "ingredientId": "powdered_sugar",
@@ -129,6 +129,34 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 175 °C (góra i dół). Wyłóż okrągłą formę o średnicy 24 cm papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 175 °C (верх і низ). Застеліть круглу форму діаметром 24 см папером для випікання."
+    },
+    {
+      "id": "s2",
+      "action": "coat",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "berries"
+        },
+        {
+          "key": "flour_fruit"
+        }
+      ],
+      "textPl": "Opłucz delikatnie {i:berries|owoce} i osusz ręcznikiem papierowym, większe przekrój na pół. Obtocz je lekko w misce w {i:flour_fruit|mące}, żeby nie opadły na dno podczas pieczenia.",
+      "textUk": "Обережно помийте {i:berries|ягоди} й обсушіть паперовим рушником, більші розріжте навпіл. Злегка обваляйте їх у мисці в {i:flour_fruit|борошні}, щоб під час випікання ягоди не опустилися на дно."
+    },
+    {
+      "id": "s3",
       "action": "whisk",
       "tools": [
         "bowl",
@@ -143,9 +171,6 @@
         },
         {
           "key": "vanilla_sugar"
-        },
-        {
-          "key": "lemon"
         }
       ],
       "timer": {
@@ -154,28 +179,32 @@
         "labelPl": "Ubijanie masła",
         "labelUk": "Збивання масла"
       },
-      "textPl": "Rozgrzej piekarnik do 175°C. Ubij mikserem miękkie {i:butter|masło} z {i:sugar|cukrem}, {i:vanilla_sugar|cukrem wanilinowym} i otartą skórką z {i:lemon|cytryny} na jasną, puszystą masę.",
-      "textUk": "Розігрійте духовку до 175°C. Збийте міксером м'яке {i:butter|масло} з {i:sugar|цукром}, {i:vanilla_sugar|ванільним цукром} і цедрою з {i:lemon|лимона} до світлої пишної маси.",
+      "textPl": "W dużej misce ubij mikserem miękkie {i:butter|masło} w temperaturze pokojowej z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym} na jasną, puszystą masę.",
+      "textUk": "У великій мисці збийте міксером м'яке {i:butter|масло} кімнатної температури з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром}, поки маса не стане світлою й пишною.",
       "cuePl": "masa jest jasna i puszysta",
       "cueUk": "маса світла й пишна"
     },
     {
-      "id": "s2",
+      "id": "s4",
       "action": "whisk",
       "tools": [
         "bowl",
-        "mixer"
+        "mixer",
+        "grater"
       ],
       "uses": [
         {
           "key": "eggs"
+        },
+        {
+          "key": "lemon"
         }
       ],
-      "textPl": "Dodawaj {i:eggs|jajka} po jednym, za każdym razem dokładnie miksując.",
-      "textUk": "Додавайте {i:eggs|яйця} по одному, щоразу ретельно збиваючи."
+      "textPl": "Rozbijaj {i:eggs|jajka} do miski po jednym, za każdym razem dokładnie miksując. Umyj {i:lemon|cytrynę}, zetrzyj do masy na drobnej tarce tylko żółtą część skórki bez białej, gorzkiej warstwy i krótko wymieszaj.",
+      "textUk": "Розбивайте {i:eggs|яйця} в миску по одному, щоразу добре збиваючи міксером. Помийте {i:lemon|лимон}, натріть у масу на дрібній тертці тільки жовту частину шкірки лимона (без білої гіркої частини) і коротко перемішайте."
     },
     {
-      "id": "s3",
+      "id": "s5",
       "action": "mix",
       "tools": [
         "bowl",
@@ -187,43 +216,37 @@
         },
         {
           "key": "baking_powder"
-        },
-        {
-          "key": "milk"
         }
       ],
-      "textPl": "Przesiej do masy {i:flour|mąkę} z {i:baking_powder|proszkiem do pieczenia}, wlej {i:milk|mleko} i wymieszaj tylko do połączenia składników.",
-      "textUk": "Просійте до маси {i:flour|борошно} з {i:baking_powder|розпушувачем}, влийте {i:milk|молоко} та вимішайте лише до однорідності."
+      "textPl": "W osobnej misce przesiej przez sito {i:flour|mąkę}, dodaj {i:baking_powder|proszek do pieczenia} i wymieszaj łyżką.",
+      "textUk": "В окремій мисці просійте через сито {i:flour|борошно}, додайте {i:baking_powder|розпушувач} і перемішайте ложкою."
     },
     {
-      "id": "s4",
-      "action": "coat",
+      "id": "s6",
+      "action": "mix",
       "tools": [
         "bowl"
       ],
       "uses": [
         {
-          "key": "berries"
-        },
-        {
-          "key": "flour_fruit"
+          "key": "milk"
         }
       ],
-      "textPl": "Umyj i osusz {i:berries|owoce}, większe pokrój, a potem obtocz w {i:flour_fruit|mące}, żeby nie opadły na dno.",
-      "textUk": "Помийте й обсушіть {i:berries|ягоди}, більші наріжте, потім обваляйте в {i:flour_fruit|борошні}, щоб вони не опустилися на дно."
+      "textPl": "Dodawaj mieszankę mąki do masy maślanej w dwóch porcjach na przemian z {i:milk|mlekiem}, mieszając delikatnie łyżką lub łopatką, aż nie zostanie grudek mąki.",
+      "textUk": "Додавайте борошняну суміш у масляну масу у два заходи, частинами, чергуючи з {i:milk|молоком}. Обережно перемішуйте ложкою або лопаткою, щоб не залишилося грудочок борошна."
     },
     {
-      "id": "s5",
-      "action": "shape",
+      "id": "s7",
+      "action": "assemble",
       "tools": [
         "cake_tin"
       ],
       "uses": [],
-      "textPl": "Przełóż ciasto do formy o średnicy 24 cm wyłożonej papierem do pieczenia i wyrównaj wierzch. Rozłóż na nim owoce i lekko je wciśnij.",
-      "textUk": "Перекладіть тісто у форму діаметром 24 см, вистелену папером для випікання, і вирівняйте поверхню. Розкладіть зверху ягоди та злегка втисніть їх."
+      "textPl": "Przełóż ciasto do przygotowanej formy i wyrównaj wierzch łopatką. Rozłóż na nim równomiernie przygotowane owoce i bardzo lekko je wciśnij.",
+      "textUk": "Перекладіть тісто в підготовлену форму й розрівняйте поверхню лопаткою. Рівномірно розкладіть зверху підготовлені ягоди й злегка втисніть їх у тісто."
     },
     {
-      "id": "s6",
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 175,
@@ -241,13 +264,13 @@
         "labelPl": "Ciasto",
         "labelUk": "Пиріг"
       },
-      "textPl": "Piecz ciasto w nagrzanym piekarniku.",
-      "textUk": "Випікайте пиріг у розігрітій духовці.",
-      "cuePl": "wierzch jest złocisty, a patyczek wychodzi suchy",
-      "cueUk": "верх золотистий, а шпажка виходить сухою"
+      "textPl": "Piecz ciasto w nagrzanym piekarniku na złocisty kolor. Pod koniec sprawdź środek (omijając owoce) wykałaczką: jeśli wychodzi sucha, bez surowego ciasta, wypiek jest gotowy.",
+      "textUk": "Випікайте пиріг у розігрітій духовці до золотистого кольору. Наприкінці проткніть середину (між ягодами) зубочисткою: якщо вона виходить сухою без сирого тіста, пиріг готовий.",
+      "cuePl": "wierzch jest złocisty, a wykałaczka wychodzi sucha",
+      "cueUk": "верх золотистий, а зубочистка виходить сухою"
     },
     {
-      "id": "s7",
+      "id": "s9",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -256,19 +279,19 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Zostaw ciasto w formie do przestudzenia.",
-      "textUk": "Залиште пиріг у формі охолонути."
+      "textPl": "Zostaw ciasto w formie do całkowitego wystygnięcia, dzięki temu ładnie się pokroi i nie będzie się kruszyć.",
+      "textUk": "Залиште пиріг у формі до повного охолодження, щоб він рівно нарізався й не кришився."
     },
     {
-      "id": "s8",
+      "id": "s10",
       "action": "serve",
       "uses": [
         {
           "key": "powdered_sugar"
         }
       ],
-      "textPl": "Oprósz ciasto {i:powdered_sugar|cukrem pudrem} i pokrój.",
-      "textUk": "Посипте пиріг {i:powdered_sugar|цукровою пудрою} та наріжте."
+      "textPl": "Oprósz wystudzone ciasto {i:powdered_sugar|cukrem pudrem} przez małe sitko i pokrój na kawałki.",
+      "textUk": "Посипте охолоджений пиріг {i:powdered_sugar|цукровою пудрою} через дрібне сито й наріжте порційними шматочками."
     }
   ]
 }

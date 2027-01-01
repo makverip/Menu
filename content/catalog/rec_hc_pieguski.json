@@ -80,6 +80,17 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C i wyłóż płaską blachę papierem do pieczenia. Upewnij się, że masło jest miękkie.",
+      "textUk": "Увімкніть духовку на 180 °C і застеліть пласке деко пергаментом. Переконайтеся, що масло м'яке."
+    },
+    {
+      "id": "s2",
       "action": "chop",
       "tools": [
         "cutting_board"
@@ -89,11 +100,11 @@
           "key": "dark_chocolate"
         }
       ],
-      "textPl": "Posiekaj grubo {i:dark_chocolate|czekoladę gorzką} na małe kawałki.",
-      "textUk": "Крупно посічіть {i:dark_chocolate|чорний шоколад} на невеликі шматочки."
+      "textPl": "Pokrój grubo nożem {i:dark_chocolate|czekoladę gorzką} na małe kawałki.",
+      "textUk": "Крупно наріжте ножем {i:dark_chocolate|чорний шоколад} на невеликі шматочки."
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "whisk",
       "tools": [
         "bowl",
@@ -108,16 +119,30 @@
         },
         {
           "key": "sugar"
-        },
+        }
+      ],
+      "textPl": "W dużej misce utrzyj mikserem miękkie {i:butter|masło} z {i:brown_sugar|cukrem brązowym} i {i:sugar|cukrem białym}, aż masa stanie się jasna i kremowa.",
+      "textUk": "У великій мисці збийте міксером м'яке {i:butter|масло} з {i:brown_sugar|коричневим цукром} і {i:sugar|білим цукром}, доки маса не стане світлою й кремовою.",
+      "cuePl": "masa maślana jest jasna i kremowa",
+      "cueUk": "масляна маса світла й кремова"
+    },
+    {
+      "id": "s4",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "mixer"
+      ],
+      "uses": [
         {
           "key": "eggs"
         }
       ],
-      "textPl": "Utrzyj miękkie {i:butter|masło} z {i:brown_sugar|cukrem brązowym} i {i:sugar|cukrem białym}, następnie wbij {i:eggs|jajko} i krótko wymieszaj.",
-      "textUk": "Збийте м'яке {i:butter|масло} з {i:brown_sugar|коричневим цукром} і {i:sugar|білим цукром}, потім вбийте {i:eggs|яйце} та коротко перемішайте."
+      "textPl": "Rozbij do miski {i:eggs|jajko} i krótko zmiksuj lub wymieszaj trzepaczką, aż wszystkie składniki dobrze się wymieszają.",
+      "textUk": "Розбийте в миску {i:eggs|яйце} й коротко перемішайте міксером або вінчиком, поки всі продукти добре не змішаються."
     },
     {
-      "id": "s3",
+      "id": "s5",
       "action": "mix",
       "tools": [
         "bowl"
@@ -130,11 +155,36 @@
           "key": "baking_soda"
         }
       ],
-      "textPl": "Wsyp {i:flour|mąkę} wymieszaną z {i:baking_soda|sodą}, połącz składniki, a na koniec wmieszaj posiekaną czekoladę.",
-      "textUk": "Всипте {i:flour|борошно}, змішане з {i:baking_soda|содою}, перемішайте й наприкінці вмішайте посічений шоколад."
+      "textPl": "W małej miseczce wymieszaj łyżką {i:flour|mąkę} z {i:baking_soda|sodą oczyszczoną}, żeby soda równomiernie się rozprowadziła.",
+      "textUk": "У невеликій мисці перемішайте ложкою {i:flour|борошно} з {i:baking_soda|харчовою содою}, щоб сода рівномірно розподілилася."
     },
     {
-      "id": "s4",
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "dark_chocolate",
+          "part": 0
+        }
+      ],
+      "textPl": "Wsyp mąkę z sodą do masy maślanej i wymieszaj łyżką lub łopatką na miękkie ciasto bez suchych grudek. Dodaj pokrojoną {i:dark_chocolate|czekoladę} i delikatnie przemieszaj.",
+      "textUk": "Всипте борошно із содою до масляної маси й перемішайте ложкою або лопаткою до м'якого тіста без сухих грудочок. Додайте нарізаний {i:dark_chocolate|шоколад} і обережно перемішайте."
+    },
+    {
+      "id": "s7",
+      "action": "shape",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Nakładaj łyżką równe porcje ciasta na wyłożoną blachę, zostawiając duże odstępy (około 4–5 cm), bo ciasteczka rozpłyną się podczas pieczenia.",
+      "textUk": "Викладайте ложкою рівні кульки тіста на застелене деко, залишаючи великі відступи (близько 4–5 см), бо печиво розтечеться під час випікання."
+    },
+    {
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -152,13 +202,13 @@
         "labelPl": "Pieguski",
         "labelUk": "Печиво"
       },
-      "textPl": "Nakładaj łyżką kulki ciasta na blachę wyłożoną papierem do pieczenia, zostawiając odstępy, i piecz w nagrzanym piekarniku.",
-      "textUk": "Викладайте ложкою кульки тіста на деко, вистелене пергаментом, залишаючи відступи, і випікайте в розігрітій духовці.",
+      "textPl": "Piecz ciasteczka w nagrzanym piekarniku, aż brzegi będą lekko złociste, a środek nadal miękki (stwardnieje podczas stygnięcia).",
+      "textUk": "Випікайте печиво в розігрітій духовці, доки краї не стануть злегка золотистими, а середина залишатиметься м'якою (вона затвердіє під час охолодження).",
       "cuePl": "brzegi są lekko złociste, a środek miękki",
       "cueUk": "краї злегка золотисті, а середина м'яка"
     },
     {
-      "id": "s5",
+      "id": "s9",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -167,8 +217,8 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Zostaw ciasteczka na blasze do lekkiego przestudzenia, aż stwardnieją.",
-      "textUk": "Залиште печиво на деці трохи охолонути, доки воно не стане щільнішим."
+      "textPl": "Zostaw ciasteczka na gorącej blasze do przestudzenia, aż staną się jędrniejsze, a dopiero potem przełóż je na talerz.",
+      "textUk": "Залиште печиво на гарячому деку охолонути, доки воно не стане щільнішим, і лише потім перекладіть його на тарілку."
     }
   ]
 }

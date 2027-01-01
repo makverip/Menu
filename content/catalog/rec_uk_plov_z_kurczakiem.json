@@ -131,7 +131,7 @@
         }
       ],
       "textPl": "Pokrój {i:chicken_thighs|udka} na kawałki około 4 cm, {i:onion|cebulę} w półplasterki, a {i:carrot|marchew} w grube słupki.",
-      "textUk": "Наріжте {i:chicken_thighs|стегна} шматками близько 4 см, {i:onion|цибулю} — півкільцями, а {i:carrot|моркву} — товстою соломкою."
+      "textUk": "Наріжте {i:chicken_thighs|стегна} шматками близько 4 см. {i:onion|Цибулю} наріжте півкільцями, а {i:carrot|моркву} товстою соломкою."
     },
     {
       "id": "s3",
@@ -225,7 +225,7 @@
         "labelUk": "Рис"
       },
       "textPl": "Odcedź ryż i rozłóż go równo na mięsie, nie mieszając. Wciśnij w środek całą {i:garlic|główkę czosnku}, wlej wrzątek {q:650 ml} i gotuj bez przykrycia, aż woda wsiąknie.",
-      "textUk": "Відцідіть рис і рівномірно розкладіть на м'ясі, не перемішуючи. Встроміть у центр цілу {i:garlic|головку часнику}, влийте окріп {q:650 ml} і варіть без кришки, доки вода не вбереться.",
+      "textUk": "Відцідіть рис і рівномірно розкладіть на м'ясі, не перемішуючи. Встроміть у центр цілу {i:garlic|головку часнику}, влийте киплячу воду {q:650 ml} і варіть без кришки, доки вода не вбереться.",
       "cuePl": "na powierzchni ryżu nie ma już wody",
       "cueUk": "на поверхні рису вже немає води"
     },

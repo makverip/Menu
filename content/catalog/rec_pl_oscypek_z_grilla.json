@@ -48,16 +48,16 @@
       "quantity": 60,
       "unitCode": "g",
       "notePl": "ok. 3 łyżek",
-      "noteUk": "близько 3 ст. ложок"
+      "noteUk": "близько 3 столових ложок"
     },
     {
       "ingredientId": "oil",
       "namePl": "Olej do posmarowania patelni",
-      "nameUk": "Олія для змащування сковороди",
+      "nameUk": "Олія для змащування пательні",
       "quantity": 5,
       "unitCode": "ml",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     }
   ],
   "steps": [
@@ -77,7 +77,7 @@
         }
       ],
       "textPl": "Pokrój {i:smoked_cheese|oscypek} w grube plastry o grubości około 1,5 cm (małe serki możesz zostawić w całości). Posmaruj patelnię grillową cienką warstwą {i:oil|oleju} i dobrze ją rozgrzej.",
-      "textUk": "Наріжте {i:smoked_cheese|осципек} товстими скибками завтовшки близько 1,5 см (маленькі сирки можна залишити цілими). Змастіть сковороду-гриль тонким шаром {i:oil|олії} й добре її розігрійте."
+      "textUk": "Наріжте {i:smoked_cheese|осципек} товстими скибками завтовшки близько 1,5 см (маленькі сирки можна залишити цілими). Змастіть пательню-гриль тонким шаром {i:oil|олії} й добре її розігрійте."
     },
     {
       "id": "s2",
@@ -94,7 +94,7 @@
         "labelUk": "Смаження на грилі"
       },
       "textPl": "Ułóż plastry sera na rozgrzanej patelni grillowej i opiekaj na średnim ogniu z obu stron, aż zmiękną w środku i nabiorą wyraźnych prążków.",
-      "textUk": "Викладіть скибки сиру на розігріту сковороду-гриль і підсмажте на середньому вогні з обох боків, доки вони не стануть м'якими всередині й не вкриються виразними смужками.",
+      "textUk": "Викладіть скибки сиру на розігріту пательню-гриль і підсмажте на середньому вогні з обох боків, доки вони не стануть м'якими всередині й не вкриються виразними смужками.",
       "cuePl": "ser jest miękki, sprężysty i ma złocisto-brązowe paski z grilla",
       "cueUk": "сир м'який, пружний і має золотисто-рум'яні смужки від гриля"
     },

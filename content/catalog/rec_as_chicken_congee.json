@@ -1,8 +1,8 @@
 {
   "id": "rec_as_chicken_congee",
   "schema": 2,
-  "titlePl": "Congee — kleik ryżowy z kurczakiem i imbirem",
-  "titleUk": "Конджі — рисова каша з куркою та імбиром",
+  "titlePl": "Congee: kleik ryżowy z kurczakiem i imbirem",
+  "titleUk": "Конджі: рисова каша з куркою та імбиром",
   "categoryId": "breakfast",
   "courseId": "breakfast",
   "mealTimes": [

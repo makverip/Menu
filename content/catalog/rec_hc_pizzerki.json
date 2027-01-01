@@ -38,7 +38,7 @@
       "quantity": 80,
       "unitCode": "g",
       "notePl": "5 łyżek",
-      "noteUk": "5 ст. ложок"
+      "noteUk": "5 столових ложок"
     },
     {
       "ingredientId": "dried_oregano",
@@ -47,7 +47,7 @@
       "quantity": 2,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "bacon_ham",
@@ -111,7 +111,7 @@
         }
       ],
       "textPl": "Ułóż połówki bułek na blasze, posmaruj je {i:tomato_passata|passatą}, rozłóż szynkę z pieczarkami i przykryj startym serem. {i:dried_oregano|Oregano} podziel na pół: jedną częścią posyp passatę, a drugą wierzch.",
-      "textUk": "Викладіть половинки булочок на деко, змастіть їх {i:tomato_passata|пасатою}, розкладіть шинку з печерицями й накрийте тертим сиром. {i:dried_oregano|Орегано} розділіть навпіл: однією частиною присипте пасату, другою — верх."
+      "textUk": "Викладіть половинки булочок на деко, змастіть їх {i:tomato_passata|пасатою}, розкладіть шинку з печерицями й накрийте тертим сиром. {i:dried_oregano|Орегано} розділіть навпіл: однією частиною присипте пасату, а другою посипте верх."
     },
     {
       "id": "s3",
@@ -133,7 +133,7 @@
         "labelUk": "Запікання"
       },
       "textPl": "Wstaw blachę do nagrzanego piekarnika i zapiekaj, aż brzegi bułek staną się chrupiące, a ser całkowicie się roztopi i lekko zrumieni.",
-      "textUk": "Поставте деко в розігріту духовку й запікайте, поки краї булочок стануть хрусткими, а сир повністю розтане та злегка підрум’яниться.",
+      "textUk": "Поставте деко в розігріту духовку й запікайте, поки краї булочок стануть хрусткими, а сир повністю розплавиться та злегка підрум’яниться.",
       "cuePl": "ser bulgocze i ma złociste plamki, a bułka chrupie",
       "cueUk": "сир пузириться й має золотисті цятки, а булочка хрустка"
     }

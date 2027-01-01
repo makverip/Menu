@@ -214,6 +214,9 @@ object FamilyMerge {
       else -> p.of { it.quantity to it.unitCode }
     }
     val (ingredientId, namePl, nameUk) = p.of { Triple(it.ingredientId, it.namePl, it.nameUk) }
+    // The English and Russian names go with the product that won; a phone with an older app sends none.
+    val named = (if (preferLocal) listOf(l, r) else listOf(r, l))
+      .filter { it.ingredientId == ingredientId && it.namePl == namePl && it.nameUk == nameUk }
     val clock = reminderClockOwner(l, r)
     return PantryItem(
       id = l.id,
@@ -227,7 +230,9 @@ object FamilyMerge {
       imageUrl = p.of { it.imageUrl },
       stockedAt = clock.stocked,
       remindAfter = clock.remindAfter,
-      snoozeCount = clock.snoozeCount
+      snoozeCount = clock.snoozeCount,
+      nameEn = named.firstOrNull { it.nameEn.isNotBlank() }?.nameEn.orEmpty(),
+      nameRu = named.firstOrNull { it.nameRu.isNotBlank() }?.nameRu.orEmpty()
     )
   }
 
@@ -236,6 +241,8 @@ object FamilyMerge {
     if (b == null) return if (preferLocal) l else r
     val p = Pick(b, l, r, preferLocal)
     val (ingredientId, namePl, nameUk) = p.of { Triple(it.ingredientId, it.namePl, it.nameUk) }
+    val named = (if (preferLocal) listOf(l, r) else listOf(r, l))
+      .filter { it.ingredientId == ingredientId && it.namePl == namePl && it.nameUk == nameUk }
     val (neededQty, unitCode) = p.of { it.neededQty to it.unitCode }
     // The pack choice and the promo it was picked for only make sense together.
     val (pack, promoId) = p.of { (it.buyPackQty to it.buyPackUnitCode) to it.attachedPromoId }
@@ -255,7 +262,9 @@ object FamilyMerge {
       updatedAt = maxOf(l.updatedAt, r.updatedAt),
       assignedStoreId = storeId,
       isStoreLocked = storeLocked,
-      imageUrl = p.of { it.imageUrl }
+      imageUrl = p.of { it.imageUrl },
+      nameEn = named.firstOrNull { it.nameEn.isNotBlank() }?.nameEn.orEmpty(),
+      nameRu = named.firstOrNull { it.nameRu.isNotBlank() }?.nameRu.orEmpty()
     )
   }
 

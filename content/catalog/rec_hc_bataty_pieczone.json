@@ -43,7 +43,7 @@
       "quantity": 4,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "granulated_garlic",
@@ -51,8 +51,8 @@
       "nameUk": "Гранульований часник",
       "quantity": 3,
       "unitCode": "g",
-      "notePl": "½ łyżeczki",
-      "noteUk": "½ ч. ложки"
+      "notePl": "pół łyżeczki",
+      "noteUk": "половина чайної ложки"
     },
     {
       "ingredientId": "salt",

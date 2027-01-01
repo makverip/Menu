@@ -43,7 +43,9 @@
       "nameUk": "Сіль",
       "quantity": 4,
       "unitCode": "g",
-      "scaling": "to_taste"
+      "scaling": "to_taste",
+      "notePl": "prawie pełna łyżeczka",
+      "noteUk": "майже повна чайна ложка"
     },
     {
       "ingredientId": "herbs",
@@ -97,8 +99,8 @@
         "labelPl": "Bulgur",
         "labelUk": "Булгур"
       },
-      "cuePl": "kasza wchłonęła całą wodę",
-      "cueUk": "крупа ввібрала всю воду",
+      "cuePl": "kasza wchłonęła całą wodę i na dnie nic nie zostało",
+      "cueUk": "булгур впитав у себе всю воду, і на дні її не лишилося",
       "uses": [
         {
           "key": "bulgur",
@@ -108,8 +110,8 @@
           "key": "salt"
         }
       ],
-      "textPl": "Zalej {i:bulgur|kaszę} wrzątkiem, dodaj {i:salt|sól}, przykryj i gotuj na małym ogniu bez mieszania.",
-      "textUk": "Залийте {i:bulgur|булгур} окропом, додайте {i:salt|сіль}, накрийте кришкою й варіть на малому вогні, не помішуючи."
+      "textPl": "Zalej {i:bulgur|kaszę} wrzątkiem i dodaj {i:salt|sól}, prawie pełną łyżeczkę. Przykryj i gotuj na małym ogniu bez mieszania.",
+      "textUk": "Залийте {i:bulgur|булгур} киплячою водою і додайте {i:salt|сіль}, майже повну чайну ложку. Накрийте кришкою й варіть на малому вогні, не помішуючи."
     },
     {
       "id": "s3",
@@ -132,7 +134,7 @@
         }
       ],
       "textPl": "Zdejmij garnek z ognia i zostaw pod przykryciem. Spulchnij kaszę widelcem i posyp posiekaną {i:herbs|natką}.",
-      "textUk": "Зніміть каструлю з вогню й залиште під кришкою. Розпушіть крупу виделкою й посипте посіченою {i:herbs|петрушкою}."
+      "textUk": "Зніміть каструлю з вогню й залиште під кришкою. Обережно перемішайте крупу виделкою, щоб зерна не злипалися, і посипте посіченою {i:herbs|петрушкою}."
     }
   ]
 }

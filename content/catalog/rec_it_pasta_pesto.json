@@ -87,9 +87,9 @@
         "labelUk": "Макарони"
       },
       "textPl": "Ugotuj {i:pasta|makaron} al dente w wodzie z {i:salt|solą}, a przed odcedzeniem odlej 4 łyżki gorącej wody.",
-      "textUk": "Відваріть {i:pasta|пасту} до стану al dente у воді з {i:salt|сіллю}, а перед зливанням відберіть 4 столові ложки гарячої води.",
+      "textUk": "Відваріть {i:pasta|пасту} до легкої пружності всередині у воді з {i:salt|сіллю}, а перед зливанням відберіть 4 столові ложки гарячої води.",
       "cuePl": "makaron jest al dente",
-      "cueUk": "паста al dente"
+      "cueUk": "паста до легкої пружності всередині"
     },
     {
       "id": "s2",

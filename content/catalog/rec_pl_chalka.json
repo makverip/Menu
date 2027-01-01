@@ -76,42 +76,76 @@
   "steps": [
     {
       "id": "s1",
-      "action": "knead",
+      "action": "prep",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.7
+        }
+      ],
+      "textPl": "Roztop w małym rondelku na małym ogniu większą część {i:butter|masła} i odstaw do lekkiego przestudzenia, żeby nie było gorące (pozostałe zimne masło zostaw w lodówce na kruszonkę).",
+      "textUk": "Розтопіть у невеликому сотейнику на малому вогні більшу частину {i:butter|масла} й відставте, щоб воно трохи охололо й не було гарячим (решту холодного масла залиште в холодильнику для посипки)."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
       "tools": [
         "bowl"
       ],
       "uses": [
         {
-          "key": "flour",
-          "part": 0.9
+          "key": "milk"
         },
         {
           "key": "dry_yeast"
         },
         {
-          "key": "milk"
-        },
-        {
           "key": "sugar",
           "part": 0.7
-        },
+        }
+      ],
+      "textPl": "Podgrzej lekko {i:milk|mleko}, aby było przyjemnie ciepłe, nie gorące. Przelej do dużej miski, wsyp {i:dry_yeast|drożdże} oraz większą część {i:sugar|cukru} i wymieszaj łyżką, aż się rozpuszczą.",
+      "textUk": "Злегка підігрійте {i:milk|молоко}, щоб воно було приємно теплим, не гарячим. Перелийте у велику миску, всипте {i:dry_yeast|дріжджі} та більшу частину {i:sugar|цукру} і перемішайте ложкою, щоб усе розчинилося."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "eggs",
           "part": 0.5
         },
         {
-          "key": "butter",
-          "part": 0.7
+          "key": "flour",
+          "part": 0.9
         },
         {
           "key": "salt"
         }
       ],
-      "textPl": "Z większości {i:flour|mąki}, {i:dry_yeast|drożdży}, ciepłego {i:milk|mleka}, większości {i:sugar|cukru}, połowy {i:eggs|jajek}, większości {i:butter|masła} i {i:salt|soli} wyrób gładkie ciasto.",
-      "textUk": "З більшої частини {i:flour|борошна}, {i:dry_yeast|дріжджів}, теплого {i:milk|молока}, більшої частини {i:sugar|цукру}, половини {i:eggs|яєць}, більшої частини {i:butter|масла} та {i:salt|солі} замісіть гладке тісто."
+      "textPl": "Rozbij do miski połowę {i:eggs|jajek}, dodaj {i:salt|sól} oraz stopniowo większą część {i:flour|mąki} i wymieszaj łyżką, aż zacznie powstawać miękkie ciasto.",
+      "textUk": "Розбийте в миску половину {i:eggs|яєць}, додайте {i:salt|сіль} і поступово всипте більшу частину {i:flour|борошна}, перемішуючи ложкою, поки не збереться м'яке тісто."
     },
     {
-      "id": "s2",
+      "id": "s4",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Wlej przestudzone, roztopione masło i wyrabiaj ciasto rękami lub mikserem z hakami, aż stanie się gładkie, miękkie, elastyczne i przestanie mocno kleić się do dłoni.",
+      "textUk": "Влийте охололе розтоплене масло й вимішуйте тісто руками або міксером із гаками, доки воно не стане гладким, м'яким, еластичним і майже не липнутиме до рук.",
+      "cuePl": "ciasto jest gładkie, miękkie i elastyczne",
+      "cueUk": "тісто гладке, м'яке й еластичне"
+    },
+    {
+      "id": "s5",
       "action": "rest",
       "tools": [
         "bowl"
@@ -124,22 +158,28 @@
         "labelPl": "Wyrastanie",
         "labelUk": "Підходження"
       },
-      "textPl": "Odstaw pod przykryciem do podwojenia.",
-      "textUk": "Залиште під накриттям, доки не подвоїться."
+      "textPl": "Przykryj miskę czystą ściereczką i odstaw w ciepłe miejsce bez przeciągów, aż ciasto podwoi objętość.",
+      "textUk": "Накрийте миску чистим рушником і поставте в тепле місце без протягів, доки тісто не збільшиться вдвічі.",
+      "cuePl": "ciasto podwoiło objętość",
+      "cueUk": "тісто збільшилося вдвічі"
     },
     {
-      "id": "s3",
+      "id": "s6",
       "action": "shape",
       "tools": [
         "baking_tray"
       ],
       "uses": [],
-      "textPl": "Podziel ciasto na 3 części, zroluj wałki, zapleć warkocz i ułóż na blasze z papierem.",
-      "textUk": "Розділіть тісто на 3 частини, скачайте джгути, заплетіть косу й викладіть на деко з пергаментом."
+      "textPl": "Wyłóż blachę papierem do pieczenia. Podziel wyrośnięte ciasto na 3 równe części, zroluj każdą w równy wałek, sklej końce z jednej strony, zapleć klasyczny warkocz i podwiń końce pod spód. Przełóż chałkę na blachę.",
+      "textUk": "Застеліть деко папером для випікання. Розділіть тісто на 3 рівні частини, розкачайте кожну в рівний джгут, защипніть кінці з одного боку, заплетіть звичайну косу й підверніть краї під низ. Перекладіть халу на деко."
     },
     {
-      "id": "s4",
+      "id": "s7",
       "action": "rest",
+      "tools": [
+        "baking_tray",
+        "oven"
+      ],
       "background": true,
       "uses": [],
       "timer": {
@@ -147,20 +187,18 @@
         "labelPl": "Drugie wyrastanie",
         "labelUk": "Друге підходження"
       },
-      "textPl": "Odstaw do wyrośnięcia. Włącz piekarnik.",
-      "textUk": "Залиште підростати. Увімкніть духовку."
+      "textPl": "Przykryj chałkę luźno ściereczką i odstaw do ponownego wyrośnięcia. W tym czasie rozgrzej piekarnik do 180 °C (góra i dół).",
+      "textUk": "Легенько накрийте халу рушником і залиште ще раз підрости. Тим часом увімкніть духовку на 180 °C (верх і низ).",
+      "cuePl": "chałka wyraźnie urosła i jest puszysta",
+      "cueUk": "хала помітно підросла й стала пухкою"
     },
     {
-      "id": "s5",
+      "id": "s8",
       "action": "mix",
       "tools": [
         "bowl"
       ],
       "uses": [
-        {
-          "key": "eggs",
-          "part": 0.5
-        },
         {
           "key": "butter",
           "part": 0.3
@@ -174,11 +212,27 @@
           "part": 0.3
         }
       ],
-      "textPl": "Posmaruj chałkę resztą rozmąconych {i:eggs|jajek}. Resztę {i:butter|masła}, {i:flour|mąki} i {i:sugar|cukru} rozetrzyj na kruszonkę i posyp wierzch.",
-      "textUk": "Змастіть халу рештою збитих {i:eggs|яєць}. Решту {i:butter|масла}, {i:flour|борошна} та {i:sugar|цукру} розітріть у крихту й посипте верх."
+      "textPl": "Przygotuj kruszonkę: pokrój resztę zimnego {i:butter|masła} w drobną kostkę, wsyp resztę {i:flour|mąki} oraz resztę {i:sugar|cukru} i rozetrzyj wszystko palcami na drobną kruszonkę.",
+      "textUk": "Зробіть посипку: наріжте решту холодного {i:butter|масла} дрібними кубиками, додайте решту {i:flour|борошна} й решту {i:sugar|цукру} та розітріть усе пальцями до дрібної крихти."
     },
     {
-      "id": "s6",
+      "id": "s9",
+      "action": "coat",
+      "tools": [
+        "bowl",
+        "baking_tray"
+      ],
+      "uses": [
+        {
+          "key": "eggs",
+          "part": 0.5
+        }
+      ],
+      "textPl": "Rozbij resztę {i:eggs|jajek} do małej miseczki i lekko roztrzep widelcem. Delikatnie posmaruj wierzch wyrośniętej chałki i posyp równomiernie kruszonką.",
+      "textUk": "Розбийте решту {i:eggs|яєць} у невелику мисочку й злегка збовтайте виделкою. Обережно змастіть верх підрослої хали й рівномірно посипте крихтою."
+    },
+    {
+      "id": "s10",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -196,10 +250,17 @@
         "labelPl": "Chałka",
         "labelUk": "Хала"
       },
-      "textPl": "Piecz, aż będzie rumiana i odezwie się głucho po postukaniu od spodu.",
-      "textUk": "Випікайте, доки не підрум'яниться й не звучатиме глухо при постукуванні знизу.",
-      "cuePl": "skórka jest ciemnozłota",
-      "cueUk": "скоринка темно-золотиста"
+      "textPl": "Piecz chałkę w nagrzanym piekarniku na ciemnozłoty kolor. Aby sprawdzić gotowość, postukaj w spód bochenka: powinien brzmieć głucho.",
+      "textUk": "Випікайте халу в розігрітій духовці до темно-золотистої скоринки. Щоб перевірити готовність, постукайте по дну буханця: звук має бути глухим.",
+      "cuePl": "skórka jest ciemnozłota, a spód brzmi głucho po postukaniu",
+      "cueUk": "скоринка темно-золотиста, а при постукуванні по дну чути глухий звук"
+    },
+    {
+      "id": "s11",
+      "action": "cool",
+      "uses": [],
+      "textPl": "Przełóż upieczoną chałkę na kratkę i wystudź całkowicie przed krojeniem, aby miękki środek się nie zgniatał.",
+      "textUk": "Перекладіть готову халу на решітку й повністю охолодіть перед нарізанням, щоб м'яка середина не зминалася."
     }
   ]
 }

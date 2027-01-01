@@ -102,7 +102,7 @@
       "cuePl": "tortellini wypłyną na powierzchnię",
       "cueUk": "тортеліні спливуть на поверхню",
       "textPl": "We wrzącej wodzie ({q:1500 ml}) z {i:salt|solą} ugotuj {i:tortellini|tortellini} zgodnie z czasem na opakowaniu i odcedź.",
-      "textUk": "В окропі ({q:1500 ml}) з {i:salt|сіллю} зваріть {i:tortellini|тортеліні} за інструкцією на пакуванні і злийте воду."
+      "textUk": "У киплячій воді ({q:1500 ml}) з {i:salt|сіллю} зваріть {i:tortellini|тортеліні} за інструкцією на пакуванні і злийте воду."
     },
     {
       "id": "s2",
@@ -141,7 +141,7 @@
       "cuePl": "sos jest gładki i lekko gęsty",
       "cueUk": "соус гладкий і злегка густий",
       "textPl": "Roztop {i:butter|masło} na patelni, krótko podsmaż posiekany {i:garlic|czosnek}, wlej {i:cream_30|śmietankę}, wsyp {i:parmesan|parmezan} i dopraw {i:salt|solą} oraz {i:black_pepper|pieprzem}.",
-      "textUk": "Розтопіть {i:butter|масло} на сковороді, коротко підсмажте посічений {i:garlic|часник}, влийте {i:cream_30|вершки}, додайте {i:parmesan|пармезан} і приправте {i:salt|сіллю} та {i:black_pepper|перцем}."
+      "textUk": "Розтопіть {i:butter|масло} на пательні, коротко підсмажте посічений {i:garlic|часник}, влийте {i:cream_30|вершки}, додайте {i:parmesan|пармезан} і приправте {i:salt|сіллю} та {i:black_pepper|перцем}."
     },
     {
       "id": "s3",

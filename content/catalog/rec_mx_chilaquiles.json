@@ -1,8 +1,8 @@
 {
   "id": "rec_mx_chilaquiles",
   "schema": 2,
-  "titlePl": "Chilaquiles — tortille w sosie pomidorowym z jajkiem sadzonym",
-  "titleUk": "Чилакілес — тортильї в томатному соусі з яйцем",
+  "titlePl": "Chilaquiles: tortille w sosie pomidorowym z jajkiem sadzonym",
+  "titleUk": "Чилакілес: тортильї в томатному соусі з яйцем",
   "categoryId": "breakfast",
   "courseId": "breakfast",
   "mealTimes": [
@@ -157,7 +157,7 @@
         "labelUk": "Соус"
       },
       "textPl": "Wlej sos na patelnię, dodaj {i:salt|sól} i gotuj.",
-      "textUk": "Вилийте соус на сковороду, додайте {i:salt|сіль} і варіть.",
+      "textUk": "Вилийте соус на пательню, додайте {i:salt|сіль} і варіть.",
       "cuePl": "sos zgęstniał",
       "cueUk": "соус загус",
       "uses": [
@@ -193,7 +193,7 @@
         }
       ],
       "textPl": "Na drugiej patelni usmaż {i:eggs|jajka} jako jajka sadzone na reszcie {i:oil|oleju}.",
-      "textUk": "На другій сковороді посмажте {i:eggs|яйця} у вигляді глазуньї на решті {i:oil|олії}."
+      "textUk": "На другій пательні посмажте {i:eggs|яйця} у вигляді глазуньї на решті {i:oil|олії}."
     },
     {
       "id": "s6",
@@ -211,7 +211,7 @@
         }
       ],
       "textPl": "Nałóż chilaquiles na talerze, połóż jajka, posyp startym {i:hard_cheese|serem} i resztą {i:onion|cebuli}, dodaj {i:sour_cream|śmietanę}.",
-      "textUk": "Розкладіть чилакілес по тарілках, зверху — яйця, посипте тертим {i:hard_cheese|сиром} і рештою {i:onion|цибулі}, додайте {i:sour_cream|сметану}."
+      "textUk": "Розкладіть чилакілес по тарілках, зверху покладіть яйця, посипте тертим {i:hard_cheese|сиром} і рештою {i:onion|цибулі}, додайте {i:sour_cream|сметану}."
     }
   ]
 }

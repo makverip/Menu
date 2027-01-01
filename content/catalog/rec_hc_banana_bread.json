@@ -68,7 +68,7 @@
       "quantity": 5,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "cinnamon",
@@ -77,13 +77,38 @@
       "quantity": 3,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка",
+      "noteUk": "1 чайна ложка",
       "optional": true
     }
   ],
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C i wyłóż prostokątną formę keksową papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 180 °C і застеліть прямокутну форму для кексу пергаментом."
+    },
+    {
+      "id": "s2",
+      "action": "prep",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Rozpuść {i:butter|masło} w małym garnku na małym ogniu lub w mikrofali i odstaw, żeby lekko przestygło przed połączeniem z jajkami.",
+      "textUk": "Розтопіть {i:butter|масло} в невеликій каструлі на малому вогні або в мікрохвильовці й відставте, щоб воно трохи охололо перед змішуванням із яйцями."
+    },
+    {
+      "id": "s3",
       "action": "mash",
       "tools": [
         "bowl"
@@ -93,26 +118,38 @@
           "key": "banana"
         }
       ],
-      "textPl": "Obierz {i:banana|banany} i dokładnie rozgnieć je widelcem w misce na gładką masę.",
-      "textUk": "Очистіть {i:banana|банани} й ретельно розімніть їх виделкою в мисці до однорідної маси."
+      "textPl": "Obierz {i:banana|banany} i dokładnie rozgnieć je widelcem w dużej misce na gładką masę bez dużych kawałków.",
+      "textUk": "Очистіть {i:banana|банани} й ретельно розімніть їх виделкою у великій мисці до гладкої маси без великих шматочків."
     },
     {
-      "id": "s2",
-      "action": "mix",
+      "id": "s4",
+      "action": "whisk",
       "tools": [
         "bowl",
         "whisk"
       ],
       "uses": [
         {
-          "key": "butter"
+          "key": "butter",
+          "part": 0
         },
         {
           "key": "sugar"
         },
         {
           "key": "eggs"
-        },
+        }
+      ],
+      "textPl": "Wlej do bananów lekko przestudzone {i:butter|masło}, wsyp {i:sugar|cukier} i rozbij {i:eggs|jajka}. Wymieszaj dokładnie trzepaczką lub widelcem, aż wszystkie składniki dobrze się ze sobą wymieszają.",
+      "textUk": "Влийте до бананів злегка охолоджене {i:butter|масло}, всипте {i:sugar|цукор} і розбийте {i:eggs|яйця}. Добре перемішайте вінчиком або виделкою, поки всі продукти добре не змішаються."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "flour"
         },
@@ -123,11 +160,23 @@
           "key": "cinnamon"
         }
       ],
-      "textPl": "Dodaj do bananów roztopione {i:butter|masło}, {i:sugar|cukier} i {i:eggs|jajka}, wymieszaj. Wsyp {i:flour|mąkę} z {i:baking_soda|sodą} i {i:cinnamon|cynamonem}, krótko połącz.",
-      "textUk": "Додайте до бананів розтоплене {i:butter|масло}, {i:sugar|цукор} і {i:eggs|яйця}, перемішайте. Всипте {i:flour|борошно} з {i:baking_soda|содою} та {i:cinnamon|корицею}, коротко з'єднайте."
+      "textPl": "W osobnej misce wymieszaj łyżką {i:flour|mąkę}, {i:baking_soda|sodę oczyszczoną} i {i:cinnamon|cynamon}, żeby równomiernie się rozprowadziły.",
+      "textUk": "В окремій мисці перемішайте ложкою {i:flour|борошно}, {i:baking_soda|харчову соду} та {i:cinnamon|корицю}, щоб вони рівномірно розподілилися."
     },
     {
-      "id": "s3",
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Wsypuj suche składniki stopniowo do miski z bananami i delikatnie mieszaj łyżką lub łopatką tylko do momentu, aż nie zostanie sucha mąka. Nie mieszaj zbyt długo, żeby chlebek był miękki.",
+      "textUk": "Поступово всипайте суху суміш до миски з бананами й обережно перемішуйте ложкою або лопаткою лише доки не зникне сухе борошно. Не вимішуйте надто довго, щоб хліб залишився ніжним.",
+      "cuePl": "ciasto jest gęste, bez suchych grudek mąki",
+      "cueUk": "тісто густе, без сухих грудочок борошна"
+    },
+    {
+      "id": "s7",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -145,13 +194,13 @@
         "labelPl": "Chlebek bananowy",
         "labelUk": "Банановий хліб"
       },
-      "textPl": "Przelej ciasto do keksówki wyłożonej papierem do pieczenia i piecz w nagrzanym piekarniku.",
-      "textUk": "Перелийте тісто у прямокутну форму, вистелену пергаментом, і випікайте в розігрітій духовці.",
-      "cuePl": "wykałaczka wbita w środek jest sucha",
-      "cueUk": "зубочистка, встромлена в середину, суха"
+      "textPl": "Przelej ciasto do przygotowanej formy, wyrównaj wierzch łyżką i piecz w nagrzanym piekarniku. Pod koniec pieczenia sprawdź środek wykałaczką: jeśli wychodzi sucha bez surowego ciasta, chlebek jest gotowy.",
+      "textUk": "Перелийте тісто у підготовлену форму, розрівняйте верх ложкою і випікайте в розігрітій духовці. Наприкінці проткніть середину зубочисткою: якщо вона виходить сухою без сирого тіста, хліб готовий.",
+      "cuePl": "wykałaczka wbita w środek wychodzi sucha, bez surowego ciasta",
+      "cueUk": "зубочистка, встромлена в середину, виходить сухою, без сирого тіста"
     },
     {
-      "id": "s4",
+      "id": "s8",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -160,8 +209,8 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Wystudź chlebek przed wyjęciem z formy i pokrojeniem.",
-      "textUk": "Залиште хліб охолонути перед тим, як виймати з форми й нарізати."
+      "textPl": "Wystudź chlebek najpierw w formie, potem wyjmij go za papier do pieczenia i pozwól mu całkowicie ostygnąć przed krojeniem, żeby się nie kruszył.",
+      "textUk": "Дайте хлібу спочатку охолонути у формі, потім дістаньте його за пергамент і дочекайтеся повного охолодження перед нарізанням, щоб він не кришився."
     }
   ]
 }

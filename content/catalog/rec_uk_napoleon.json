@@ -74,7 +74,7 @@
       "unitCode": "g",
       "section": "filling",
       "notePl": "ok. 3,5 łyżki",
-      "noteUk": "близько 3,5 ст. ложки"
+      "noteUk": "близько 3,5 столової ложки"
     },
     {
       "ingredientId": "butter",
@@ -92,6 +92,17 @@
       "id": "s1",
       "action": "prep",
       "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 200 °C (grzanie góra i dół). Wyłóż jedną lub dwie blachy papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 200 °C (режим верх і низ), щоб вона добре розігрілася. Застеліть одне або два дека папером для випікання."
+    },
+    {
+      "id": "s2",
+      "action": "prep",
+      "tools": [
         "cutting_board",
         "baking_tray"
       ],
@@ -100,11 +111,11 @@
           "key": "puff_pastry"
         }
       ],
-      "textPl": "Rozwiń arkusze {i:puff_pastry|ciasta francuskiego} i przekrój każdy na dwa równe prostokąty. Ułóż je na blachach wyłożonych papierem do pieczenia i gęsto nakłuj widelcem na całej powierzchni.",
-      "textUk": "Розгорніть пласти {i:puff_pastry|листкового тіста} й розріжте кожен на два рівні прямокутники. Викладіть їх на дека, вистелені пергаментом для випікання, і густо наколіть виделкою по всій поверхні."
+      "textPl": "Rozwiń arkusze {i:puff_pastry|ciasta francuskiego} i przekrój każdy na dwa równe prostokąty. Ułóż je na blachach i gęsto nakłuj widelcem na całej powierzchni, żeby podczas pieczenia nie wybrzuszały się nierówno.",
+      "textUk": "Розгорніть листи {i:puff_pastry|листкового тіста} й розріжте кожен на два рівні прямокутники. Викладіть їх на дека й часто наколіть виделкою по всій поверхні, щоб під час випікання коржі не здувалися великими бульбашками."
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "bake",
       "oven": {
         "celsius": 200,
@@ -122,13 +133,13 @@
         "labelPl": "Pieczenie blatów",
         "labelUk": "Випікання коржів"
       },
-      "textPl": "Piecz blaty partiami w dobrze nagrzanym piekarniku na złoty kolor, a po wyjęciu odstaw na kratkę do całkowitego wystudzenia.",
-      "textUk": "Випікайте коржі партіями в добре розігрітій духовці до золотистого кольору, а після виймання залиште на решітці до повного охолодження.",
+      "textPl": "Piecz blaty partiami w piekarniku rozgrzanym do 200 °C na ładny złoty kolor. Upieczone blaty przełóż ostrożnie na kratkę lub deskę i całkowicie wystudź.",
+      "textUk": "Випікайте коржі партіями в розігрітій до 200 °C духовці до красивого золотистого кольору. Готові коржі обережно перекладіть на решітку або дошку й повністю остудіть.",
       "cuePl": "blaty wyrosły, są chrupiące i równomiernie złociste",
       "cueUk": "коржі піднялися, стали хрусткими й рівномірно золотистими"
     },
     {
-      "id": "s3",
+      "id": "s4",
       "action": "whisk",
       "tools": [
         "pot",
@@ -143,7 +154,19 @@
         },
         {
           "key": "vanilla_sugar"
-        },
+        }
+      ],
+      "textPl": "W garnku o grubym dnie roztrzep trzepaczką {i:eggs|jajka} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym}, aż składniki dobrze się wymieszają.",
+      "textUk": "У каструлю з товстим дном розбийте {i:eggs|яйця}, додайте {i:sugar|цукор} і {i:vanilla_sugar|ванільний цукор} та добре розмішайте вінчиком."
+    },
+    {
+      "id": "s5",
+      "action": "whisk",
+      "tools": [
+        "pot",
+        "whisk"
+      ],
+      "uses": [
         {
           "key": "flour"
         },
@@ -151,11 +174,11 @@
           "key": "milk"
         }
       ],
-      "textPl": "Roztrzep w garnku o grubym dnie {i:eggs|jajka} z {i:sugar|cukrem}, {i:vanilla_sugar|cukrem wanilinowym} i {i:flour|mąką} na jednolitą pastę, po czym stopniowo wlewaj {i:milk|mleko}, dokładnie mieszając trzepaczką.",
-      "textUk": "Розмішайте в каструлі з товстим дном {i:eggs|яйця} з {i:sugar|цукром}, {i:vanilla_sugar|ванільним цукром} і {i:flour|борошном} до однорідної пасти, після чого поступово вливайте {i:milk|молоко}, ретельно вимішуючи вінчиком."
+      "textPl": "Wsyp do garnka {i:flour|mąkę} i dokładnie wymieszaj trzepaczką, żeby nie zostało żadnych grudek. Następnie cienkim strumieniem stopniowo wlewaj {i:milk|mleko}, cały czas mieszając trzepaczką na gładką masę.",
+      "textUk": "Всипте в каструлю {i:flour|борошно} й ретельно перемішайте вінчиком, щоб не залишилося жодних грудочок. Потім тонкою цівкою поступово вливайте {i:milk|молоко}, постійно помішуючи вінчиком до гладкої суміші."
     },
     {
-      "id": "s4",
+      "id": "s6",
       "action": "simmer",
       "heat": "low",
       "tools": [
@@ -169,13 +192,13 @@
         "labelPl": "Gotowanie budyniu",
         "labelUk": "Заварювання крему"
       },
-      "textPl": "Podgrzewaj masę na małym ogniu, cały czas mieszając trzepaczką przy dnie, aż zgęstnieje w gładki budyń i pojawią się pierwsze bąbelki.",
-      "textUk": "Прогрівайте масу на малому вогні, постійно помішуючи вінчиком біля дна, доки крем не загусне й не з'являться перші бульбашки.",
-      "cuePl": "krem jest gęsty i gładki",
-      "cueUk": "крем густий і гладкий"
+      "textPl": "Postaw garnek na małym ogniu i podgrzewaj masę, cały czas mieszając trzepaczką przy dnie, aby się nie przypaliła. Gdy masa zgęstnieje w gładki budyń i pojawią się pierwsze duże bąbelki, od razu zdejmij garnek z ognia.",
+      "textUk": "Поставте каструлю на малий вогонь і варіть масу, безперервно помішуючи вінчиком біля самого дна, щоб вона не пригоріла. Коли крем загусне й на поверхні з'являться перші великі бульбашки, одразу зніміть каструлю з вогню.",
+      "cuePl": "krem jest gęsty, gładki i bez grudek",
+      "cueUk": "крем густий, гладкий і без грудочок"
     },
     {
-      "id": "s5",
+      "id": "s7",
       "action": "cool",
       "tools": [
         "pot"
@@ -187,13 +210,13 @@
         "labelPl": "Studzenie budyniu",
         "labelUk": "Охолодження основи"
       },
-      "textPl": "Przykryj powierzchnię gorącego budyniu folią spożywczą tak, by jej dotykała, żeby nie powstał kożuch, i ostudź do temperatury pokojowej.",
-      "textUk": "Накрийте поверхню гарячого заварного крему харчовою плівкою впритул, щоб не утворилася скоринка, та остудіть до кімнатної температури.",
+      "textPl": "Przykryj gorący budyń folią spożywczą tak, aby dotykała jego powierzchni (wtedy nie utworzy się kożuch), i całkowicie ostudź do temperatury pokojowej.",
+      "textUk": "Накрийте гарячий заварний крем харчовою плівкою так, щоб вона торкалася самої поверхні (тоді зверху не з'явиться скоринка), і повністю остудіть до кімнатної температури.",
       "cuePl": "budyń ma temperaturę pokojową",
-      "cueUk": "заварна основа кімнатної температури"
+      "cueUk": "заварна основа має кімнатну температуру"
     },
     {
-      "id": "s6",
+      "id": "s8",
       "action": "whisk",
       "tools": [
         "bowl",
@@ -204,23 +227,45 @@
           "key": "butter"
         }
       ],
-      "textPl": "Ubij miękkie {i:butter|masło} mikserem na jasny puch, a następnie partiami dodawaj ostudzony budyń, miksując na gładki, aksamitny krem.",
-      "textUk": "Збийте м'яке {i:butter|вершкове масло} міксером до світлої пухкої маси, а потім порціями додавайте охолоджену заварну основу, збиваючи до гладкого шовковистого крему.",
-      "cuePl": "krem jest jednolity i puszysty",
-      "cueUk": "крем однорідний і пухкий"
+      "textPl": "W głębokiej misce ubij miękkie {i:butter|masło} w temperaturze pokojowej mikserem na jasny puch. Następnie po jednej lub dwie łyżki dodawaj ostudzony budyń, za każdym razem miksując na gładki, puszysty krem.",
+      "textUk": "У глибокій мисці збийте м'яке {i:butter|вершкове масло} кімнатної температури міксером до світлої пухкої маси. Потім по одній або дві столові ложки додавайте охолоджену заварну основу, щоразу збиваючи міксером до гладкого й пухкого крему.",
+      "cuePl": "krem jest gładki, jasny i puszysty",
+      "cueUk": "крем гладкий, світлий і пухкий"
     },
     {
-      "id": "s7",
-      "action": "assemble",
+      "id": "s9",
+      "action": "prep",
       "tools": [
+        "cutting_board",
         "bowl"
       ],
+      "after": [
+        "s3"
+      ],
       "uses": [],
-      "textPl": "Wyrównaj brzegi upieczonych blatów nożem. Rozdziel ostrożnie wyrośnięte blaty poziomo na cieńsze warstwy, a jeden blat oraz okrawki pokrusz dłońmi w misce. Przekładaj warstwy obficie kremem, lekko dociskając, po czym posmaruj wierzch oraz boki tortu resztą kremu i obsyp okruchami.",
-      "textUk": "Підрівняйте краї спечених коржів ножем. Обережно розділіть спечені коржі горизонтально на тонші шари, а один корж та обрізки розкришіть руками в мисці. Перекладайте коржі щедрим шаром крему, злегка притискаючи, після чого змастіть верх і боки торта рештою крему та обсипте крихтою."
+      "textPl": "Wyrównaj nożem brzegi wystudzonych blatów. Jeśli mocno wyrosły, ostrożnie rozdziel je poziomo na cieńsze warstwy. Jeden blat oraz wszystkie okrawki pokrusz dłońmi do miski na posypkę.",
+      "textUk": "Підрівняйте ножем краї остиглих коржів. Якщо коржі сильно піднялися, обережно розділіть їх горизонтально на тонші шари. Один корж і всі обрізки розкришіть руками в миску для посипки."
     },
     {
-      "id": "s8",
+      "id": "s10",
+      "action": "assemble",
+      "after": [
+        "s8",
+        "s9"
+      ],
+      "uses": [],
+      "textPl": "Połóż pierwszy blat na dużym płaskim talerzu i posmaruj go obficie kremem. Tak samo ułóż na sobie kolejne warstwy, każdą smarując kremem i lekko dociskając dłońmi, aby tort był równy.",
+      "textUk": "Покладіть перший корж на велику плоску тарілку й щедро змастіть його кремом. Так само складіть один на одного всі коржі, змащуючи кожен кремом і злегка притискаючи руками, щоб торт був рівним."
+    },
+    {
+      "id": "s11",
+      "action": "assemble",
+      "uses": [],
+      "textPl": "Resztą kremu równomiernie posmaruj wierzch i boki tortu szpatułką. Następnie obficie obsyp cały tort przygotowanymi okruchami, lekko dociskając je dłonią lub łyżką.",
+      "textUk": "Рештою крему рівномірно змастіть верх і боки торта лопаткою. Потім щедро обсипте весь торт підготовленою крихтою, злегка притискаючи її долонею або ложкою."
+    },
+    {
+      "id": "s12",
       "action": "cool",
       "uses": [],
       "timer": {

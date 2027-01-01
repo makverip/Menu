@@ -23,7 +23,7 @@ import pl.spizarnia.app.model.UnitCode
  */
 internal object EverydayHomeRecipes {
   /** Bump when a recipe here changes, so installed databases pick it up. */
-  const val REVISION = 5
+  const val REVISION = 6
 
   private fun r(
     id: String,
@@ -100,16 +100,16 @@ internal object EverydayHomeRecipes {
         ri("black_pepper", 2.0, UnitCode.GRAM)
       ),
       listOf(
-        "Przekrój piersi wzdłuż na dwa cieńsze płaty, osusz je i obficie dopraw solą i pieprzem.",
-        "Rozgrzej masło na średnio-wysokim ogniu i smaż mięso 4–5 minut z jednej strony, bez ruszania, aż zrobi się złote.",
-        "Przewróć, przełącz na średni ogień i smaż kolejne 4–5 minut, polewając mięso masłem z patelni.",
-        "Zdejmij z ognia i odstaw na 3 minuty pod przykryciem — sok zostanie w środku."
+        "Przekrój pierś z kurczaka wzdłuż na dwa cieńsze płaty, żeby usmażyły się równo. Osusz mięso ręcznikiem papierowym i obficie dopraw solą oraz czarnym pieprzem z obu stron.",
+        "Postaw patelnię na średnio-wysokim ogniu i roztop masło. Połóż filety i smaż 4–5 minut z jednej strony bez ruszania, aż spód będzie złoty.",
+        "Przewróć mięso i zmniejsz ogień do średniego. Smaż kolejne 4–5 minut, od czasu do czasu polewając kurczaka roztopionym masłem z patelni. Natnij najgrubszy kawałek, żeby sprawdzić, czy jest gotowy: mięso w środku musi być białe i już nie różowe, a sok przezroczysty.",
+        "Zdejmij patelnię z ognia i przykryj pokrywką. Odstaw mięso na 3 minuty, dzięki czemu sok zostanie w środku, a kurczak będzie soczysty."
       ),
       listOf(
-        "Розріжте філе вдовж на два тонші пласти, обсушіть і щедро посоліть та поперчіть.",
-        "Розігрійте масло на середньо-сильному вогні й смажте м'ясо 4–5 хвилин з одного боку, не рухаючи, до золотої кірочки.",
-        "Переверніть, перемкніть на середній вогонь і смажте ще 4–5 хвилин, поливаючи м'ясо маслом із пательні.",
-        "Знявши з вогню, дайте полежати 3 хвилини під кришкою — сік залишиться всередині."
+        "Розріжте куряче філе вздовж на два тонші шматки, щоб вони рівномірно просмажилися. Промокніть м'ясо паперовим рушником і щедро приправте сіллю та чорним перцем з обох боків.",
+        "Поставте пательню на середньо-сильний вогонь і розтопіть масло. Покладіть філе й смажте 4–5 хвилин з одного боку, не рухаючи його, поки низ не стане золотистим.",
+        "Переверніть м'ясо й зменште вогонь до середнього. Смажте ще 4–5 хвилин, час від часу поливаючи філе розтопленим маслом із пательні. Надріжте найтовщий шматок, щоб перевірити готовність: усередині м'ясо має бути білим і вже не рожевим, а сік прозорим.",
+        "Зніміть пательню з вогню й накрийте кришкою. Дайте м'ясу постояти 3 хвилини, щоб сік залишився всередині й філе вийшло соковитим."
       )
     ),
     r(
@@ -125,16 +125,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 5.0, UnitCode.GRAM)
       ),
       listOf(
-        "Pokrój filet na płaty grubości 1 cm, rozbij tłuczkiem i posól z obu stron.",
-        "Roztrzep jajka w jednej miseczce, mąkę wsyp do drugiej; obtocz każdy kotlet najpierw w mące, potem w jajku.",
-        "Smaż na rozgrzanym oleju na średnim ogniu po 3–4 minuty z każdej strony, aż panierka będzie równo złota.",
-        "Odkładaj na papierowy ręcznik, by odsączyć nadmiar tłuszczu."
+        "Osusz pierś z kurczaka ręcznikiem papierowym i pokrój ją w plastry grubości około 1 cm. Lekko rozbij je tłuczkiem i dopraw solą z obu stron.",
+        "Wbij jajka do jednej miski i roztrzep je widelcem, aż żółtka połączą się z białkami. Do drugiej miski wsyp mąkę.",
+        "Obtocz każdy kawałek mięsa najpierw z obu stron w mące, a potem zanurz go w roztrzepanym jajku.",
+        "Wlej olej na patelnię i rozgrzej go na średnim ogniu.",
+        "Połóż kotlety na rozgrzanej patelni i smaż na średnim ogniu po 3–4 minuty z każdej strony. Są gotowe, gdy panierka zrobi się równo złota, a mięso w środku będzie białe i nie będzie już różowe.",
+        "Przełóż gotowe kotlety na talerz wyłożony ręcznikiem papierowym, żeby odsączyć nadmiar tłuszczu."
       ),
       listOf(
-        "Наріжте філе пластами по 1 см, відбийте молоточком і посоліть з обох боків.",
-        "Збийте яйця в одній мисці, борошно насипте в другу; обкачайте кожну котлету спершу в борошні, потім у яйці.",
-        "Смажте на розігрітій олії на середньому вогні по 3–4 хвилини з кожного боку, до рівної золотої кірочки.",
-        "Викладайте на паперовий рушник, щоб стік надлишок жиру."
+        "Обсушіть куряче філе паперовим рушником і наріжте пластами завтовшки близько 1 см. Злегка відбийте їх кухонним молоточком і приправте сіллю з обох боків.",
+        "Розбийте яйця в одну миску й збийте їх виделкою, поки жовтки й білки не змішаються. В іншу миску насипте борошно.",
+        "Обваляйте кожен шматок філе спочатку в борошні з обох боків, а потім занурте у збиті яйця.",
+        "Налийте олію на пательню й розігрійте її на середньому вогні.",
+        "Викладіть котлети на гарячу пательню та смажте на середньому вогні по 3–4 хвилини з кожного боку. Вони готові, коли скоринка стане рівномірно золотистою, а м'ясо всередині буде білим і вже не рожевим.",
+        "Перекладіть готові котлети на тарілку з паперовим рушником, щоб увібрався зайвий жир."
       )
     ),
     r(
@@ -149,16 +153,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 6.0, UnitCode.GRAM)
       ),
       listOf(
-        "Obierz i umyj ziemniaki, pokrój je w cienkie półplasterki, a kurczaka w kostkę 2 cm.",
-        "Na dużej patelni rozpuść masło, wrzuć kurczaka i smaż 5 minut na dużym ogniu, aż się zrumieni; przełóż na talerz.",
-        "Na tę samą patelnię wsyp ziemniaki, przykryj i smaż 12 minut na średnim ogniu, mieszając co 4 minuty.",
-        "Dodaj kurczaka z powrotem, posól i smaż razem jeszcze 4 minuty bez przykrycia, żeby ziemniaki chrupnęły."
+        "Obierz i umyj ziemniaki. Pokrój je w cienkie półplasterki.",
+        "Pokrój pierś z kurczaka w kostkę wielkości około 2 cm.",
+        "Postaw dużą patelnię na dużym ogniu i rozpuść masło. Wrzuć kurczaka i smaż 5 minut, od czasu do czasu mieszając, aż kawałki się zrumienią.",
+        "Przełóż zrumienionego kurczaka na talerz, żeby się nie przesuszył, gdy będą się smażyć ziemniaki.",
+        "Na tę samą patelnię wsyp ziemniaki, zmniejsz ogień do średniego i przykryj pokrywką. Smaż 12 minut, mieszając łopatką co 4 minuty, aż ziemniaki zmiękną w środku.",
+        "Wrzuć kurczaka z powrotem na patelnię, dodaj sól i wymieszaj. Smaż razem bez pokrywki jeszcze 4 minuty, aż ziemniaki będą złociste i chrupiące, a mięso w środku nie będzie już różowe."
       ),
       listOf(
-        "Почистіть і помийте картоплю, наріжте її тонкими півкружальцями, а курку — кубиком 2 см.",
-        "На великій пательні розтопіть масло, викладіть курку і смажте 5 хвилин на сильному вогні до рум'яності; відкладіть на тарілку.",
-        "На ту саму пательню висипте картоплю, накрийте й смажте 12 хвилин на середньому вогні, перемішуючи кожні 4 хвилини.",
-        "Поверніть курку, посоліть і смажте разом ще 4 хвилини без кришки, щоб картопля стала хрусткою."
+        "Почистіть і помийте картоплю. Наріжте її тонкими півкружальцями.",
+        "Наріжте куряче філе кубиками приблизно по 2 см.",
+        "Поставте велику пательню на сильний вогонь і розтопіть вершкове масло. Викладіть курку і смажте 5 хвилин, час від часу перемішуючи, поки шматочки не стануть рум'яними.",
+        "Перекладіть підрум'янену курку на тарілку, щоб вона не пересохла, поки смажитиметься картопля.",
+        "На ту саму пательню висипте картоплю, зменште вогонь до середнього і накрийте кришкою. Смажте 12 хвилин, перемішуючи лопаткою кожні 4 хвилини, поки картопля не стане м'якою всередині.",
+        "Поверніть курку на пательню, додайте сіль і перемішайте. Смажте разом без кришки ще 4 хвилини, поки картопля не стане золотистою і хрусткою, а м'ясо всередині вже не буде рожевим."
       )
     ),
     r(
@@ -174,16 +182,22 @@ internal object EverydayHomeRecipes {
         ri("salt", 6.0, UnitCode.GRAM)
       ),
       listOf(
-        "Obierz i umyj ziemniaki, pokrój je, zalej osoloną wodą i gotuj 18–20 minut, aż będą zupełnie miękkie.",
-        "W tym czasie pokrój kurczaka w paski, posól i smaż na {q:15 g} masła 8 minut na średnio-wysokim ogniu.",
-        "Odcedź ziemniaki, wlej ciepłe mleko, dodaj resztę masła i rozgnieć na gładkie purée.",
-        "Nałóż purée na talerze i ułóż na nim gorące paski kurczaka wraz z masłem z patelni."
+        "Obierz ziemniaki, umyj je i pokrój na równe kawałki wielkości około 3 cm, dzięki czemu ugotują się równomiernie.",
+        "Pokrój pierś z kurczaka w paski szerokości około 1 cm i dopraw solą.",
+        "Przełóż ziemniaki do garnka, zalej zimną wodą tak, aby całkowicie je przykryła, i lekko posól wodę. Zagotuj na dużym ogniu, zmniejsz ogień na średni i gotuj 18–20 minut, aż ziemniaki będą zupełnie miękkie i widelec łatwo w nie wejdzie.",
+        "Gdy ziemniaki się gotują, rozpuść na patelni {q:15 g} masła na średnio-wysokim ogniu. Wrzuć kurczaka i smaż 8 minut, co jakiś czas mieszając, aż paski będą złociste, a mięso w środku całkowicie białe, bez różowych miejsc. Następnie wyłącz ogień.",
+        "Zdejmij garnek z ognia i odcedź ugotowane ziemniaki. Lekko podgrzej mleko, wlej je do garnka z ziemniakami i dodaj resztę masła.",
+        "Rozgnieć ziemniaki tłuczkiem na gładkie, kremowe purée bez grudek.",
+        "Nałóż purée na talerze, a na wierzchu ułóż gorące paski kurczaka razem z masłem z patelni."
       ),
       listOf(
-        "Почистіть і помийте картоплю, наріжте її, залийте підсоленою водою і варіть 18–20 хвилин до повної м'якості.",
-        "Тим часом наріжте курку смужками, посоліть і смажте на {q:15 g} масла 8 хвилин на середньо-сильному вогні.",
-        "Злийте воду, влийте тепле молоко, додайте решту масла і розімніть у гладке пюре.",
-        "Викладіть пюре на тарілки, а згори — гарячі смужки курки разом із маслом із пательні."
+        "Почистіть картоплю, помийте її та наріжте однаковими шматками приблизно по 3 см, щоб вона зварилася рівномірно.",
+        "Наріжте куряче філе смужками завширшки приблизно 1 см і приправте сіллю.",
+        "Перекладіть картоплю в каструлю, залийте холодною водою, щоб вона повністю покрила шматки, і трохи посоліть воду. Доведіть до кипіння на сильному вогні, зменште вогонь до середнього і варіть 18–20 хвилин, поки картопля не стане зовсім м'якою і виделка легко входитиме в неї.",
+        "Поки вариться картопля, розтопіть на пательні {q:15 g} масла на середньо-сильному вогні. Викладіть курку і смажте 8 хвилин, періодично перемішуючи, поки смужки не стануть золотистими, а м'ясо всередині не стане повністю білим, без рожевих місць. Потім вимкніть вогонь.",
+        "Зніміть каструлю з вогню і злийте воду з готової картоплі. Злегка підігрійте молоко, влийте його до картоплі та додайте решту масла.",
+        "Розімніть картоплю товкачкою до однорідного гладкого пюре без грудочок.",
+        "Викладіть пюре на тарілки, а зверху покладіть гарячі смужки курки разом із маслом із пательні."
       )
     ),
     r(
@@ -200,16 +214,22 @@ internal object EverydayHomeRecipes {
         ri("salt", 5.0, UnitCode.GRAM)
       ),
       listOf(
-        "Wrzuć makaron do osolonego wrzątku i gotuj zgodnie z opakowaniem, zwykle 9 minut.",
-        "Kurczaka pokrój w kostkę, posól i smaż na maśle 7 minut na średnio-wysokim ogniu.",
-        "Oprósz mięso mąką, wymieszaj i po pół minuty wlej mleko; gotuj 3 minuty na małym ogniu, aż sos zgęstnieje.",
-        "Przełóż odcedzony makaron na patelnię i wymieszaj z sosem przez minutę."
+        "Pokrój pierś z kurczaka w kostkę wielkości około 2 cm, posyp solą i wymieszaj.",
+        "Zagotuj wodę w dużym garnku, lekko ją posól i wrzuć makaron. Gotuj zgodnie z czasem na opakowaniu, zwykle 9 minut, aż będzie miękki, ale jeszcze sprężysty.",
+        "Odcedź makaron na sitku i odstaw na bok.",
+        "Roztop masło na patelni na średnio-wysokim ogniu. Wrzuć kurczaka i smaż 7 minut, od czasu do czasu mieszając, aż kawałki się zarumienią, a mięso w środku będzie białe i już nie różowe.",
+        "Posyp mięso mąką, wymieszaj łopatką i podsmażaj pół minuty, aż mąka równomiernie oblepi kawałki i straci surowy smak.",
+        "Zmniejsz ogień do małego i wlej mleko. Dokładnie wymieszaj i gotuj 3 minuty, ciągle mieszając, aż sos zgęstnieje i będzie gładki, bez grudek.",
+        "Przełóż ugotowany makaron na patelnię z sosem. Mieszaj wszystko razem przez minutę, aż sos dokładnie oblepi makaron, wyłącz ogień i od razu podawaj."
       ),
       listOf(
-        "Закиньте макарони в підсолений окріп і варіть за інструкцією на упаковці, зазвичай 9 хвилин.",
-        "Курку наріжте кубиком, посоліть і смажте на маслі 7 хвилин на середньо-сильному вогні.",
-        "Притрусіть м'ясо борошном, перемішайте і через півхвилини влийте молоко; варіть 3 хвилини на малому вогні до загустіння.",
-        "Викладіть зціджені макарони на пательню і перемішайте із соусом протягом хвилини."
+        "Наріжте куряче філе кубиками приблизно по 2 см, посипте сіллю й перемішайте.",
+        "Закип'ятіть воду у великій каструлі, трохи посоліть її й опустіть макарони. Варіть за інструкцією на упаковці, зазвичай 9 хвилин, поки вони не стануть м'якими, але ще пружними.",
+        "Злийте воду через сито й відставте макарони вбік.",
+        "Розтопіть масло на пательні на середньо-сильному вогні. Викладіть куряче філе й смажте 7 хвилин, час від часу помішуючи, поки шматочки не стануть золотистими, а м'ясо всередині не буде білим і вже не рожевим.",
+        "Посипте м'ясо борошном, перемішайте лопаткою й прогрійте півхвилини, щоб борошно рівномірно покрило шматочки й зник його сирий присмак.",
+        "Зменште вогонь до малого й влийте молоко. Добре перемішайте й варіть 3 хвилини, постійно помішуючи, поки соус не загусне й не стане гладким без грудочок.",
+        "Викладіть відварені макарони на пательню із соусом. Перемішуйте все разом протягом хвилини, щоб соус рівномірно покрив макарони, вимкніть вогонь і відразу подавайте."
       )
     ),
     r(
@@ -225,16 +245,22 @@ internal object EverydayHomeRecipes {
         ri("salt", 5.0, UnitCode.GRAM)
       ),
       listOf(
-        "Ugotuj makaron w osolonej wodzie, zachowując pół szklanki wody z gotowania.",
-        "Kurczaka pokrój w kostkę i smaż na oleju 6 minut na dużym ogniu, aż złapie kolor.",
-        "Wlej passatę, posól i duś 6 minut na małym ogniu, rozcieńczając wodą z makaronu, jeśli sos zrobi się zbyt gęsty.",
-        "Wmieszaj makaron do sosu i podgrzewaj razem jeszcze minutę."
+        "Osusz pierś z kurczaka ręcznikiem papierowym i pokrój ją w niedużą kostkę wielkości około 2 cm.",
+        "Zagotuj wodę w dużym garnku i lekko ją posól. Wrzuć makaron do wrzącej wody i gotuj według czasu na opakowaniu, aż będzie miękki, ale jeszcze sprężysty.",
+        "Zanim odcedzisz makaron, nabierz pół szklanki wody z gotowania i odstaw ją na bok. Potem odcedź makaron na sicie.",
+        "Rozgrzej olej na dużej patelni na dużym ogniu. Wrzuć kurczaka i smaż 6 minut, mieszając od czasu do czasu, aż kawałki się zrumienią ze wszystkich stron.",
+        "Zmniejsz ogień na mały, wlej passatę pomidorową i dodaj sól. Duś 6 minut, aż sos lekko zgęstnieje, a mięso w środku będzie białe i nie będzie już różowe.",
+        "Jeśli sos jest zbyt gęsty, dolej trochę odstawionej wody z gotowania makaronu i wymieszaj łyżką.",
+        "Przełóż makaron na patelnię do sosu i delikatnie wymieszaj. Podgrzewaj wszystko razem jeszcze minutę na małym ogniu, aż sos równomiernie oblepi makaron."
       ),
       listOf(
-        "Відваріть макарони в підсоленій воді, залишивши півсклянки відвару.",
-        "Курку наріжте кубиком і смажте на олії 6 хвилин на сильному вогні до рум'яності.",
-        "Влийте пасату, посоліть і тушкуйте 6 хвилин на малому вогні, розводячи відваром, якщо соус надто густий.",
-        "Вмішайте макарони в соус і прогрійте разом ще хвилину."
+        "Обсушіть куряче філе паперовим рушником і наріжте невеликими кубиками приблизно по 2 см.",
+        "Закип'ятіть воду у великій каструлі й трохи посоліть її. Опустіть макарони в киплячу воду й варіть за часом на упаковці, поки вони не стануть м'якими, але ще пружними.",
+        "Перед тим як зливати воду, зачерпніть половину склянки води з каструлі й відставте вбік. Потім злийте решту води з макаронів через сито.",
+        "Розігрійте олію на великій пательні на сильному вогні. Викладіть куряче філе й смажте 6 хвилин, час від часу помішуючи, поки шматочки не підрум'яняться з усіх боків.",
+        "Зменште вогонь до малого, влийте томатну пасату й додайте сіль. Тушкуйте 6 хвилин, щоб соус трохи загус, а м'ясо всередині стало білим і вже не рожевим.",
+        "Якщо соус видається надто густим, влийте трохи відставленої води від макаронів і перемішайте ложкою.",
+        "Перекладіть макарони на пательню до соусу й обережно перемішайте. Прогрійте все разом ще хвилину на малому вогні, щоб соус рівномірно покрив макарони."
       )
     ),
     r(
@@ -250,16 +276,22 @@ internal object EverydayHomeRecipes {
         ri("salt", 5.0, UnitCode.GRAM)
       ),
       listOf(
-        "Ugotuj ryż w osolonej wodzie 12 minut, potem odcedź i rozłóż na talerzu, żeby odparował.",
-        "Na połowie masła usmaż na dużym ogniu pokrojonego w kostkę kurczaka — 6 minut, aż się zrumieni.",
-        "Odsuń mięso na brzeg patelni, wlej roztrzepane jajka i mieszaj 1 minutę, aż się zetną.",
-        "Dodaj ryż i resztę masła, posól i smaż razem 4 minuty na dużym ogniu, cały czas mieszając."
+        "Pokrój pierś z kurczaka w kostkę wielkości około 2 cm. Wbij jajka do małej miski i lekko roztrzep widelcem.",
+        "Zagotuj wodę w garnku i lekko ją posól. Wsyp ryż i gotuj 12 minut na średnim ogniu, aż ziarna będą miękkie.",
+        "Odlej wodę z ryżu przez sitko i rozłóż go cienką warstwą na talerzu. Dzięki temu odparuje nadmiar wilgoci i ryż nie poskleja się na patelni.",
+        "Postaw dużą patelnię na dużym ogniu i rozpuść połowę masła. Wrzuć kurczaka i smaż 6 minut, od czasu do czasu mieszając, aż kawałki się zrumienią, a mięso w środku nie będzie już różowe.",
+        "Odsuń kurczaka na jedną stronę patelni, a na wolne miejsce wlej roztrzepane jajka. Szybko mieszaj jajka łopatką przez 1 minutę, aż zamienią się w miękkie grudki i przestaną być płynne.",
+        "Wsyp na patelnię ryż, dodaj resztę masła i sól. Wymieszaj wszystko razem z kurczakiem i jajkami.",
+        "Smaż wszystko razem na dużym ogniu przez 4 minuty, cały czas mieszając łopatką, aż ryż dobrze się nagrzeje i lekko się zrumieni."
       ),
       listOf(
-        "Відваріть рис у підсоленій воді 12 хвилин, потім зцідіть і розкладіть на тарілці, щоб випарувалася волога.",
-        "На половині масла обсмажте на сильному вогні нарізану кубиком курку — 6 хвилин до рум'яності.",
-        "Відсуньте м'ясо до краю пательні, влийте збиті яйця і мішайте 1 хвилину, доки не схопляться.",
-        "Додайте рис і решту масла, посоліть і смажте разом 4 хвилини на сильному вогні, постійно перемішуючи."
+        "Наріжте куряче філе кубиками приблизно по 2 см. Розбийте яйця в невелику миску і злегка збийте виделкою.",
+        "Закип'ятіть воду в каструлі й трохи посоліть її. Всипте рис і варіть 12 хвилин на середньому вогні, поки зерна не стануть м'якими.",
+        "Злийте воду з рису через сито і розкладіть його тонким шаром на тарілці. Так зайва волога випарується, і рис не злипнеться на пательні.",
+        "Поставте велику пательню на сильний вогонь і розтопіть половину вершкового масла. Викладіть курку і смажте 6 хвилин, час від часу перемішуючи, поки шматочки не стануть рум'яними, а м'ясо всередині вже не буде рожевим.",
+        "Відсуньте курку на один бік пательні, а на вільне місце влийте збиті яйця. Швидко мішайте яйця лопаткою 1 хвилину, поки вони не стануть м'якими грудочками і не перестануть бути рідкими.",
+        "Висипте на пательню рис, додайте решту масла і сіль. Перемішайте все разом із куркою та яйцями.",
+        "Смажте все разом на сильному вогні 4 хвилини, постійно помішуючи лопаткою, поки рис не прогріється і не стане злегка золотистим."
       )
     ),
     r(
@@ -277,18 +309,22 @@ internal object EverydayHomeRecipes {
         ri("water", 1800.0, UnitCode.MILLILITER).copy(namePl = "Woda", nameUk = "Вода")
       ),
       listOf(
-        "Obierz i umyj ziemniaki, pokrój je w kostkę.",
-        "Zalej pokrojonego w kostkę kurczaka {q:1800 ml} zimnej wody, zagotuj i zbierz szumowiny.",
-        "Dodaj ziemniaki, posól i gotuj 12 minut na małym ogniu pod uchyloną pokrywką.",
-        "Wsyp makaron i gotuj kolejne 8 minut, aż będzie miękki.",
-        "Zdejmij z ognia, wrzuć masło, dopraw solą i pieprzem do smaku i odstaw na 5 minut pod przykryciem."
+        "Obierz ziemniaki, umyj je i pokrój w niedużą kostkę wielkości około 2 cm.",
+        "Pokrój pierś z kurczaka w taką samą kostkę wielkości około 2 cm.",
+        "Włóż kurczaka do garnka i zalej {q:1800 ml} zimnej wody. Zagotuj na dużym ogniu, a potem zbierz łyżką białą pianę, która pojawi się na wierzchu.",
+        "Wrzuć ziemniaki do garnka i dodaj sól. Zmniejsz ogień na mały, przykryj garnek lekko uchyloną pokrywką i gotuj 12 minut, aż ziemniaki będą prawie miękkie.",
+        "Wsyp makaron, zamieszaj i gotuj na małym ogniu jeszcze 8 minut. Sprawdź, czy makaron i ziemniaki są już miękkie, a kawałki kurczaka w środku całkowicie białe, bez różowego koloru.",
+        "Zdejmij garnek z ognia. Dodaj masło i czarny pieprz, spróbuj zupy i w razie potrzeby jeszcze lekko dosól.",
+        "Przykryj garnek pokrywką i odstaw zupę na 5 minut, żeby masło całkiem się rozpuściło, a smaki połączyły."
       ),
       listOf(
-        "Почистіть і помийте картоплю, наріжте її кубиком.",
-        "Залийте нарізану кубиком курку {q:1800 ml} холодної води, доведіть до кипіння і зніміть шумовиння.",
-        "Додайте картоплю, посоліть і варіть 12 хвилин на малому вогні під нещільно накритою кришкою.",
-        "Засипте макарони і варіть ще 8 хвилин до м'якості.",
-        "Знявши з вогню, покладіть масло, досоліть і поперчіть до смаку та дайте настоятися 5 хвилин під кришкою."
+        "Почистіть картоплю, помийте її та наріжте невеликими кубиками приблизно по 2 см.",
+        "Наріжте куряче філе такими самими кубиками приблизно по 2 см.",
+        "Покладіть курку в каструлю і залийте {q:1800 ml} холодної води. Доведіть до кипіння на сильному вогні та зніміть ложкою білу піну, яка збереться зверху.",
+        "Додайте в каструлю картоплю і сіль. Зменште вогонь до малого, нещільно накрийте кришкою і варіть 12 хвилин, поки картопля не стане майже м'якою.",
+        "Всипте макарони, перемішайте і варіть на малому вогні ще 8 хвилин. Перевірте, щоб макарони й картопля стали м'якими, а шматочки курки всередині були білими й уже не рожевими.",
+        "Зніміть каструлю з вогню. Додайте масло і чорний перець, спробуйте суп і за потреби ще трохи досоліть.",
+        "Накрийте каструлю кришкою і залиште суп на 5 хвилин, щоб масло повністю розтопилося, а смаки поєдналися."
       )
     ),
     r(
@@ -306,18 +342,20 @@ internal object EverydayHomeRecipes {
         ri("water", 1800.0, UnitCode.MILLILITER).copy(namePl = "Woda", nameUk = "Вода")
       ),
       listOf(
-        "Obierz i umyj ziemniaki, pokrój je w kostkę.",
-        "Pokrój kurczaka w kostkę, zalej {q:1800 ml} wody, zagotuj, zbierz szumowiny i gotuj 10 minut na małym ogniu.",
-        "Wsyp opłukany ryż i ziemniaki, posól i gotuj 15 minut, aż ryż zmięknie.",
-        "Dodaj masło, zamieszaj i gotuj jeszcze 2 minuty.",
-        "Dopraw solą i pieprzem do smaku i odstaw pod przykryciem na 5 minut przed podaniem."
+        "Obierz i umyj ziemniaki. Pokrój je w niewielką kostkę wielkości około 2 cm.",
+        "Pokrój pierś z kurczaka w podobną kostkę. Przepłucz ryż na sitku pod zimną bieżącą wodą, aż woda będzie prawie czysta.",
+        "Włóż kurczaka do garnka i zalej {q:1800 ml} wody. Zagotuj na dużym ogniu, zbierz łyżką pianę z wierzchu, zmniejsz ogień do małego i gotuj 10 minut.",
+        "Dodaj do garnka opłukany ryż, ziemniaki oraz sól. Gotuj na małym ogniu 15 minut, aż ryż i ziemniaki zmiękną, a mięso w środku będzie całkowicie białe i już nie różowe.",
+        "Dodaj do zupy masło i zamieszaj, aż się rozpuści. Gotuj zupę jeszcze 2 minuty na małym ogniu.",
+        "Spróbuj zupy, dodaj czarny pieprz i w razie potrzeby jeszcze lekko dosól. Wyłącz ogień, przykryj garnek pokrywką i odstaw na 5 minut przed podaniem."
       ),
       listOf(
-        "Почистіть і помийте картоплю, наріжте її кубиком.",
-        "Наріжте курку кубиком, залийте {q:1800 ml} води, доведіть до кипіння, зніміть шумовиння і варіть 10 хвилин на малому вогні.",
-        "Засипте промитий рис і картоплю, посоліть і варіть 15 хвилин, доки рис не стане м'яким.",
-        "Додайте масло, перемішайте і проваріть ще 2 хвилини.",
-        "Досоліть і поперчіть до смаку та дайте настоятися під кришкою 5 хвилин перед подачею."
+        "Почистіть і помийте картоплю. Наріжте її невеликими кубиками приблизно по 2 см.",
+        "Наріжте куряче філе такими самими кубиками. Промийте рис у ситі під холодною проточною водою, поки вода не стане майже прозорою.",
+        "Покладіть куряче філе в каструлю й залийте {q:1800 ml} води. Доведіть до кипіння на сильному вогні, зніміть ложкою піну з поверхні, зменште вогонь до малого й варіть 10 хвилин.",
+        "Додайте в каструлю промитий рис, картоплю та сіль. Варіть на малому вогні 15 хвилин, поки рис і картопля не стануть м'якими, а м'ясо всередині не буде повністю білим і вже не рожевим.",
+        "Додайте в суп масло й перемішайте, щоб воно розтопилося. Проваріть суп ще 2 хвилини на малому вогні.",
+        "Скуштуйте суп, додайте чорний перець і за потреби ще трохи досоліть. Вимкніть вогонь, накрийте каструлю кришкою й дайте супу постояти 5 хвилин перед подачею."
       )
     ),
     r(
@@ -334,14 +372,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 5.0, UnitCode.GRAM)
       ),
       listOf(
-        "Pokrój filet ostrym nożem w drobną kostkę 5 mm — nie miel go, od tego zależy soczystość.",
-        "Wymieszaj mięso z jajkami, mąką, majonezem i solą; odstaw na 10 minut, żeby masa się związała.",
-        "Nakładaj łyżką placuszki na rozgrzany olej i smaż po 3–4 minuty z każdej strony na średnim ogniu; przy przewracaniu dociśnij łopatką, by placki były równe i dopiekły się w środku."
+        "Osusz pierś z kurczaka ręcznikiem papierowym i pokrój ją ostrym nożem w drobną kostkę wielkości około 5 mm. Nie miel mięsa, bo dzięki krojeniu placuszki będą soczyste.",
+        "Przełóż pokrojonego kurczaka do miski i wbij jajka. Dodaj majonez oraz sól i dokładnie wymieszaj łyżką.",
+        "Wsyp do miski mąkę i ponownie wymieszaj łyżką, aż masa będzie gęsta i bez suchych grudek. Odstaw ją na 10 minut, żeby składniki dobrze się połączyły.",
+        "Wlej olej na patelnię i dobrze go rozgrzej na średnim ogniu.",
+        "Nakładaj masę mięsną na patelnię łyżką, formując małe, płaskie placuszki. Zostaw między nimi trochę miejsca, żeby łatwo było je przewracać.",
+        "Smaż placuszki na średnim ogniu po 3–4 minuty z każdej strony, a po przewróceniu lekko dociśnij je łopatką. Są gotowe, gdy zrumienią się z obu stron na złoto, a mięso w środku będzie białe i nie będzie już różowe."
       ),
       listOf(
-        "Наріжте філе гострим ножем дрібним кубиком 5 мм — не перекручуйте, від цього залежить сочність.",
-        "Змішайте м'ясо з яйцями, борошном, майонезом і сіллю; залиште на 10 хвилин, щоб маса зв'язалася.",
-        "Викладайте ложкою оладки на розігріту олію і смажте по 3–4 хвилини з кожного боку на середньому вогні; перевертаючи, притискайте лопаткою, щоб котлетки були рівні й пропеклися всередині."
+        "Обсушіть куряче філе паперовим рушником і наріжте гострим ножем на дрібні кубики приблизно по 5 мм. Не перемелюйте м'ясо, бо саме завдяки нарізанню котлетки залишаться соковитими.",
+        "Перекладіть нарізане куряче філе в миску й розбийте туди яйця. Додайте майонез і сіль та добре перемішайте ложкою.",
+        "Всипте в миску борошно й ще раз перемішайте ложкою, поки маса не стане густою і без сухих грудочок. Залиште її постояти на 10 хвилин, щоб інгредієнти краще трималися купи.",
+        "Налийте олію на пательню й добре розігрійте її на середньому вогні.",
+        "Викладайте м'ясну масу на пательню ложкою, формуючи невеликі пласкі оладки. Залишайте між ними трохи місця, щоб їх було зручно перевертати.",
+        "Смажте котлетки на середньому вогні по 3–4 хвилини з кожного боку, а коли перевернете, злегка притисніть їх лопаткою. Вони готові, коли стануть золотистими з обох боків, а м'ясо всередині буде білим і вже не рожевим."
       )
     ),
     r(
@@ -358,16 +402,22 @@ internal object EverydayHomeRecipes {
         ri("salt", 4.0, UnitCode.GRAM)
       ),
       listOf(
-        "Zalej jajka wodą i gotuj 9 minut od zagotowania, potem ostudź pod zimną wodą i obierz.",
-        "Kurczaka pokrój w paski, posól i smaż 8 minut na suchej, dobrze rozgrzanej patelni na średnio-wysokim ogniu.",
-        "Na talerzach rozłóż mix sałat, pomidory w ósemkach i ćwiartki jajek.",
-        "Ułóż na wierzchu ciepłego kurczaka i polej majonezem rozprowadzonym łyżką wody."
+        "Umyj pomidory i pokrój je w cząstki. Pierś z kurczaka pokrój w paski grubości około 2 cm i dopraw solą.",
+        "Włóż jajka do małego garnka, zalej zimną wodą i postaw na dużym ogniu. Gdy woda się zagotuje, zmniejsz ogień do średniego i gotuj jajka na twardo 9 minut.",
+        "Odlej gorącą wodę i zalej jajka zimną wodą, żeby szybko ostygły i łatwo się obierały.",
+        "Dobrze rozgrzej suchą patelnię na średnio-wysokim ogniu. Połóż na niej paski kurczaka i smaż 8 minut, od czasu do czasu obracając, aż mięso się zrumieni, a w środku nie będzie już różowe.",
+        "Obierz ostudzone jajka ze skorupki i pokrój każde na ćwiartki.",
+        "W małej miseczce wymieszaj majonez z łyżką wody, aż sos stanie się gładki i nieco rzadszy.",
+        "Rozłóż na talerzach mix sałat, cząstki pomidorów i ćwiartki jajek. Na wierzchu ułóż ciepłego kurczaka i polej sosem z majonezu."
       ),
       listOf(
-        "Залийте яйця водою і варіть 9 хвилин від закипання, потім остудіть під холодною водою і почистіть.",
-        "Курку наріжте смужками, посоліть і смажте 8 хвилин на сухій добре розігрітій пательні на середньо-сильному вогні.",
-        "На тарілках розкладіть салатний мікс, помідори часточками та четвертинки яєць.",
-        "Викладіть згори теплу курку і полийте майонезом, розведеним ложкою води."
+        "Помийте помідори і наріжте їх часточками. Куряче філе наріжте смужками завтовшки приблизно 2 см і приправте сіллю.",
+        "Покладіть яйця в невелику каструлю, залийте холодною водою і поставте на сильний вогонь. Коли вода закипить, зменште вогонь до середнього і варіть яйця вкруту 9 хвилин.",
+        "Злийте гарячу воду і залийте яйця холодною водою, щоб вони швидко охололи і легко чистилися.",
+        "Добре розігрійте суху пательню на середньо-сильному вогні. Викладіть смужки курки і смажте 8 хвилин, час від часу перевертаючи, поки м'ясо не зарум'яниться, а всередині вже не буде рожевим.",
+        "Почистіть охолоджені яйця від шкаралупи і розріжте кожне на четвертинки.",
+        "У невеликій мисці перемішайте майонез зі столовою ложкою води, поки соус не стане однорідним і трохи рідшим.",
+        "Розкладіть по тарілках салатний мікс, часточки помідорів і четвертинки яєць. Зверху викладіть теплу курку і полийте соусом із майонезу."
       )
     ),
     r(
@@ -384,16 +434,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 3.0, UnitCode.GRAM)
       ),
       listOf(
-        "Pokrój kurczaka w cienkie paski, posól i smaż na maśle 7 minut na średnio-wysokim ogniu. Przełóż kurczaka na talerz.",
-        "Podsmaż kromki chleba na tej samej patelni po minucie z każdej strony, aż się zarumienią.",
-        "Posmaruj tosty majonezem i ułóż na nich plasterki pomidora.",
-        "Nałóż gorącego kurczaka, przykryj drugą kromką i przekrój na pół."
+        "Umyj pomidora i pokrój go w cienkie plasterki.",
+        "Pokrój pierś z kurczaka w cienkie paski szerokości około 1 cm i dopraw solą.",
+        "Rozpuść masło na patelni na średnio-wysokim ogniu. Wrzuć kurczaka i smaż 7 minut, mieszając, aż paski się zarumienią, a mięso w środku będzie całkowicie białe, bez różowych miejsc. Przełóż kurczaka na talerz.",
+        "Na tej samej patelni podsmaż kromki chleba na średnim ogniu po minucie z każdej strony, aż będą złociste i chrupiące. Zdejmij chleb z patelni i wyłącz ogień.",
+        "Posmaruj podsmażone kromki chleba majonezem. Na połowie kromek ułóż plasterki pomidora.",
+        "Na plasterkach pomidora połóż gorącego kurczaka i przykryj pozostałymi kromkami chleba stroną z majonezem do środka. Przekrój tosty na pół i podaj na ciepło."
       ),
       listOf(
-        "Наріжте курку тонкими смужками, посоліть і смажте на маслі 7 хвилин на середньо-сильному вогні. Перекладіть курку на тарілку.",
-        "Підсмажте скибки хліба на тій самій пательні по хвилині з кожного боку до рум'яності.",
-        "Намажте тости майонезом і викладіть кружальця помідора.",
-        "Покладіть гарячу курку, накрийте другою скибкою і розріжте навпіл."
+        "Помийте помідор і наріжте його тонкими кружальцями.",
+        "Наріжте куряче філе тонкими смужками завширшки приблизно 1 см і приправте сіллю.",
+        "Розтопіть масло на пательні на середньо-сильному вогні. Викладіть курку і смажте 7 хвилин, перемішуючи, поки смужки не зарум'яняться, а м'ясо всередині не стане повністю білим, без рожевих місць. Перекладіть курку на тарілку.",
+        "На тій самій пательні підсмажте скибки хліба на середньому вогні по хвилині з кожного боку, поки вони не стануть золотистими й хрусткими. Зніміть хліб із пательні й вимкніть вогонь.",
+        "Змастіть підсмажені скибки хліба майонезом. На половину скибок викладіть кружальця помідора.",
+        "Зверху на кружальця помідора покладіть гарячу курку і накрийте рештою скибок хліба майонезом усередину. Розріжте тости навпіл і подавайте гарячими."
       )
     ),
     r(
@@ -410,16 +464,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 3.0, UnitCode.GRAM)
       ),
       listOf(
-        "Pokrój kurczaka w drobną kostkę i smaż na maśle 6 minut na średnim ogniu.",
-        "Dodaj pomidory w kostce i smaż 2 minuty, aż puszczą sok i odparują.",
-        "Roztrzep jajka z mlekiem i solą, wlej na patelnię i zmniejsz ogień do małego.",
-        "Przykryj i trzymaj 5 minut, aż omlet się zetnie, ale zostanie wilgotny w środku."
+        "Pokrój pierś z kurczaka w drobną kostkę wielkości około 1 cm. Umyj pomidory i również pokrój je w niewielką kostkę.",
+        "Roztop masło na patelni na średnim ogniu. Wrzuć kurczaka i smaż 6 minut, mieszając, aż kawałki się zarumienią, a mięso w środku będzie białe i już nie różowe.",
+        "Dodaj na patelnię pokrojone pomidory i smaż 2 minuty na średnim ogniu, mieszając, aż nadmiar soku odparuje.",
+        "Wbij jajka do miski, wlej mleko i dodaj sól. Roztrzep wszystko widelcem lub trzepaczką na jednolitą masę.",
+        "Wlej równomiernie masę jajeczną na patelnię do kurczaka z pomidorami i zmniejsz ogień do małego.",
+        "Przykryj patelnię pokrywką i smaż 5 minut, a potem wyłącz ogień. Omlet jest gotowy, gdy wierzch nie jest już płynny, ale środek pozostaje delikatny i lekko wilgotny."
       ),
       listOf(
-        "Наріжте курку дрібним кубиком і смажте на маслі 6 хвилин на середньому вогні.",
-        "Додайте помідори кубиком і смажте 2 хвилини, доки не випарується сік.",
-        "Збийте яйця з молоком і сіллю, влийте на пательню і зменшіть вогонь до малого.",
-        "Накрийте кришкою і тримайте 5 хвилин, щоб омлет схопився, але залишився вологим усередині."
+        "Наріжте куряче філе дрібними кубиками приблизно по 1 см. Помийте помідори й також наріжте невеликими кубиками.",
+        "Розтопіть масло на пательні на середньому вогні. Викладіть куряче філе й смажте 6 хвилин, помішуючи, поки шматочки не підрум'яняться, а м'ясо всередині не стане білим і вже не рожевим.",
+        "Додайте на пательню нарізані помідори й смажте 2 хвилини на середньому вогні, помішуючи, поки зайвий сік не випарується.",
+        "Розбийте яйця в миску, влийте молоко й додайте сіль. Збийте все виделкою або вінчиком до однорідного кольору.",
+        "Рівномірно влийте яєчну суміш на пательню до курки з помідорами й зменште вогонь до малого.",
+        "Накрийте пательню кришкою й готуйте 5 хвилин, потім вимкніть вогонь. Омлет готовий, коли верх перестане бути рідким, але середина залишиться ніжною і злегка вологою."
       )
     ),
     r(
@@ -435,16 +493,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 5.0, UnitCode.GRAM)
       ),
       listOf(
-        "Pokrój kurczaka w kostkę, a cebulę w piórka.",
-        "Rozpuść masło i smaż mięso 6 minut na dużym ogniu, aż złapie złoty kolor.",
-        "Dodaj cebulę, przełącz na średni ogień i smaż 5 minut, aż zmięknie i zeszkli się.",
-        "Zdejmij patelnię z ognia, wmieszaj śmietanę i sól, a potem duś 8 minut na małym ogniu bez przykrycia, aż sos zgęstnieje."
+        "Osusz pierś z kurczaka ręcznikiem papierowym i pokrój ją w kostkę wielkości około 2 cm.",
+        "Obierz cebulę, przekrój ją na pół i pokrój w cienkie piórka.",
+        "Rozpuść masło na patelni na dużym ogniu. Wrzuć kurczaka i smaż 6 minut, mieszając od czasu do czasu, aż kawałki się zrumienią na złoto.",
+        "Zmniejsz ogień na średni i dodaj cebulę. Smaż 5 minut, mieszając łopatką, aż cebula zmięknie i stanie się szklista.",
+        "Zdejmij patelnię z ognia, żeby w śmietanie nie zrobiły się grudki. Dodaj śmietanę oraz sól i dokładnie wymieszaj łyżką.",
+        "Postaw patelnię z powrotem na małym ogniu i duś 8 minut bez przykrycia, mieszając od czasu do czasu. Danie jest gotowe, gdy sos zgęstnieje, a mięso w środku będzie białe i nie będzie już różowe."
       ),
       listOf(
-        "Наріжте курку кубиком, а цибулю — пір'ячками.",
-        "Розтопіть масло і смажте м'ясо 6 хвилин на сильному вогні до золотого кольору.",
-        "Додайте цибулю, перемкніть на середній вогонь і смажте 5 хвилин, доки вона не стане прозорою.",
-        "Зніміть пательню з вогню, вмішайте сметану з сіллю, а тоді тушкуйте 8 хвилин на малому вогні без кришки до загустіння соусу."
+        "Обсушіть куряче філе паперовим рушником і наріжте кубиками приблизно по 2 см.",
+        "Почистіть цибулю, розріжте її навпіл і наріжте тонкими смужками.",
+        "Розтопіть вершкове масло на пательні на сильному вогні. Викладіть куряче філе й смажте 6 хвилин, час від часу помішуючи, поки шматочки не стануть золотистими.",
+        "Зменште вогонь до середнього й додайте цибулю. Смажте 5 хвилин, помішуючи лопаткою, поки цибуля не стане м'якою та напівпрозорою.",
+        "Зніміть пательню з вогню, щоб сметана не взялася грудочками. Додайте сметану й сіль та добре перемішайте ложкою.",
+        "Поверніть пательню на малий вогонь і тушкуйте 8 хвилин без кришки, іноді помішуючи. Страва готова, коли соус загусне, а м'ясо всередині буде білим і вже не рожевим."
       )
     ),
     r(
@@ -460,16 +522,20 @@ internal object EverydayHomeRecipes {
         ri("black_pepper", 3.0, UnitCode.GRAM)
       ),
       listOf(
-        "Rozgrzej piekarnik do 200 °C. Obierz i umyj ziemniaki, pokrój je w grube ćwiartki.",
-        "Wymieszaj ziemniaki z olejem i połową soli i pieprzu, rozłóż na blasze. Udka natrzyj resztą soli i pieprzu i ułóż na ziemniakach skórą do góry.",
-        "Piecz 35 minut w 200 °C.",
-        "Podnieś temperaturę do 220 °C i dopiekaj w piekarniku 10 minut, aż skórka będzie chrupiąca, a sok z nakłutego udka będzie przezroczysty."
+        "Włącz piekarnik, żeby rozgrzał się do 200 °C.",
+        "Obierz i umyj ziemniaki. Pokrój je w duże ćwiartki.",
+        "Przełóż ziemniaki do dużej miski, polej olejem, lekko posól i popieprz. Wymieszaj rękami lub łyżką i rozłóż ziemniaki na blasze w jednej warstwie.",
+        "Natrzyj udka z kurczaka solą i czarnym pieprzem ze wszystkich stron. Ułóż je na ziemniakach skórą do góry.",
+        "Wstaw blachę do nagrzanego piekarnika i piecz 35 minut w temperaturze 200 °C.",
+        "Zwiększ temperaturę do 220 °C i piecz jeszcze 10 minut, aż skórka będzie złocista i chrupiąca. Nakłuj udko nożem przy kości: sok powinien być przezroczysty, a mięso w środku nie może być już różowe. Ziemniaki powinny być miękkie po nakłuciu widelcem."
       ),
       listOf(
-        "Розігрійте духовку до 200 °C. Почистіть і помийте картоплю, наріжте її великими четвертинками.",
-        "Перемішайте картоплю з олією та половиною солі й перцю, розкладіть на деко. Стегна натріть рештою солі й перцю та покладіть на картоплю шкірою догори.",
-        "Запікайте 35 хвилин при 200 °C.",
-        "Підніміть температуру до 220 °C і допікайте в духовці 10 хвилин, доки шкірка не стане хрусткою, а сік із проколу не піде прозорий."
+        "Увімкніть духовку розігріватися до 200 °C.",
+        "Почистіть і помийте картоплю. Наріжте її великими четвертинками.",
+        "Перекладіть картоплю у велику миску, полийте олією, трохи посоліть і поперчіть. Перемішайте руками або ложкою і розкладіть картоплю на деку в один шар.",
+        "Натріть курячі стегна сіллю та чорним перцем з усіх боків. Покладіть їх зверху на картоплю шкірою догори.",
+        "Поставте деко в розігріту духовку і запікайте 35 хвилин при 200 °C.",
+        "Збільште температуру до 220 °C і запікайте ще 10 хвилин, поки шкірка не стане золотистою і хрусткою. Проколіть стегно ножем біля кістки: сік має бути прозорим, а м'ясо всередині вже не рожевим. Картопля має легко проколюватися виделкою."
       )
     ),
     r(
@@ -484,16 +550,18 @@ internal object EverydayHomeRecipes {
         ri("salt", 7.0, UnitCode.GRAM)
       ),
       listOf(
-        "Osusz pałki papierowym ręcznikiem i natrzyj solą — mokra skóra nigdy nie zbrązowieje.",
-        "Rozgrzej olej i smaż pałki 10 minut na średnio-wysokim ogniu, obracając je co 2–3 minuty.",
-        "Dodaj rozgnieciony czosnek, przykryj patelnię i duś 18 minut na małym ogniu.",
-        "Zdejmij pokrywkę i podsmaż jeszcze 4 minuty, żeby skórka odzyskała chrupkość. Sok z mięsa nakłutego przy kości ma być przezroczysty."
+        "Dokładnie osusz pałki z kurczaka ręcznikiem papierowym, bo mokra skórka się nie zarumieni. Natrzyj je solą ze wszystkich stron.",
+        "Obierz czosnek i lekko rozgnieć go płaską stroną noża, żeby lepiej oddał aromat.",
+        "Wlej olej na dużą patelnię i rozgrzej go na średnio-wysokim ogniu. Ułóż pałki w jednej warstwie i smaż 10 minut, obracając je co 2–3 minuty, aż skórka będzie złocista ze wszystkich stron.",
+        "Zmniejsz ogień na mały i dorzuć na patelnię czosnek. Przykryj pokrywką i duś 18 minut, aż mięso będzie miękkie przy kości.",
+        "Zdejmij pokrywkę, zwiększ ogień na średni i podsmaż pałki jeszcze 4 minuty, żeby skórka znów stała się chrupiąca. Nakłuj mięso nożem lub widelcem przy kości. Sok ma być przezroczysty, a mięso w środku nie może być różowe."
       ),
       listOf(
-        "Обсушіть гомілки паперовим рушником і натріть сіллю — мокра шкірка ніколи не підрум'яниться.",
-        "Розігрійте олію і смажте гомілки 10 хвилин на середньо-сильному вогні, перевертаючи кожні 2–3 хвилини.",
-        "Додайте роздавлений часник, накрийте пательню і тушкуйте 18 хвилин на малому вогні.",
-        "Зніміть кришку і підсмажте ще 4 хвилини, щоб шкірка знову стала хрусткою. Сік із проколу біля кістки має бути прозорим."
+        "Ретельно обсушіть курячі гомілки паперовим рушником, бо мокра шкірка не підрум'яниться. Натріть їх сіллю з усіх боків.",
+        "Почистіть часник і злегка роздушіть його пласким боком ножа, щоб він краще віддав аромат.",
+        "Влийте олію у велику пательню й розігрійте її на середньо-сильному вогні. Викладіть гомілки в один шар і смажте 10 хвилин, перевертаючи кожні 2–3 хвилини, поки шкірка не стане золотистою з усіх боків.",
+        "Зменште вогонь до малого й покладіть у пательню часник. Накрийте кришкою й тушкуйте 18 хвилин, щоб м'ясо стало м'яким біля кістки.",
+        "Зніміть кришку, збільште вогонь до середнього й підсмажте гомілки ще 4 хвилини, щоб шкірка знову стала хрусткою. Проколіть м'ясо ножем або виделкою біля кістки. Сік має бути прозорим, а м'ясо всередині вже не рожевим."
       )
     ),
     r(
@@ -509,16 +577,20 @@ internal object EverydayHomeRecipes {
         ri("black_pepper", 2.0, UnitCode.GRAM)
       ),
       listOf(
-        "Rozgrzej piekarnik do 210 °C i wymieszaj skrzydełka z olejem, sosem sojowym, ketchupem i pieprzem.",
-        "Rozłóż je w jednej warstwie na blasze — stłoczone będą się dusić, a nie piec.",
-        "Piecz 20 minut, potem przewróć i polej sosem, który zebrał się na blasze.",
-        "Dopiekaj 10 minut, aż glazura skarmelizuje się i zacznie lepko błyszczeć, a sok z nakłutego skrzydełka będzie przezroczysty."
+        "Włącz piekarnik na 210 °C, aby zdążył się dobrze nagrzać. Wyłóż blachę papierem do pieczenia, dzięki czemu sos nie przywrze.",
+        "W dużej misce połącz olej, sos sojowy, ketchup i czarny pieprz. Dokładnie wymieszaj łyżką, aż powstanie jednolity sos.",
+        "Dokładnie osusz skrzydełka z kurczaka ręcznikiem papierowym, żeby skórka była chrupiąca. Włóż skrzydełka do miski z sosem i dokładnie wymieszaj rękami lub łyżką, aby każde było pokryte sosem z każdej strony.",
+        "Rozłóż skrzydełka na blasze w jednej warstwie z małymi odstępami. Jeśli będą stłoczone, zaczną się dusić zamiast piec.",
+        "Wstaw blachę do nagrzanego piekarnika i piecz 20 minut. Następnie wyjmij blachę, przewróć skrzydełka szczypcami lub widelcem i polej sosem, który zebrał się na dole.",
+        "Wstaw blachę z powrotem do piekarnika i piecz jeszcze 10 minut, aż sos zgęstnieje i zacznie lepko błyszczeć. Wyjmij blachę i nakłuj najgrubsze skrzydełko wykałaczką lub nożem: wypływający sok powinien być przezroczysty, a mięso w środku już nie różowe."
       ),
       listOf(
-        "Розігрійте духовку до 210 °C і перемішайте крильця з олією, соєвим соусом, кетчупом і перцем.",
-        "Розкладіть їх одним шаром на деко — скупчені вони тушкуватимуться, а не запікатимуться.",
-        "Запікайте 20 хвилин, потім переверніть і полийте соусом, що зібрався на деку.",
-        "Допікайте 10 хвилин, доки глазур не скарамелізується і не почне липко блищати, а сік із проколу не стане прозорим."
+        "Увімкніть духовку на 210 °C, щоб вона встигла добре прогрітися. Застеліть деко папером для випікання, тоді соус не прилипне до металу.",
+        "У великій мисці змішайте олію, соєвий соус, кетчуп і чорний перець. Добре перемішайте ложкою до однорідного соусу.",
+        "Добре обсушіть курячі крильця паперовим рушником, щоб шкірка стала хрусткою. Покладіть крильця в миску з соусом і добре перемішайте руками або ложкою, щоб кожне вкрилося соусом з усіх боків.",
+        "Розкладіть крильця на деку в один шар із невеликими проміжками. Якщо покласти їх впритул, вони тушкуватимуться, а не запікатимуться.",
+        "Поставте деко в розігріту духовку і запікайте 20 хвилин. Потім дістаньте деко, переверніть крильця щипцями або виделкою і полийте соусом, що зібрався знизу.",
+        "Поверніть деко в духовку і запікайте ще 10 хвилин, поки соус не стане густим, липким і блискучим. Дістаньте деко й проколіть найтовще крильце зубочисткою або ножем: сік має бути прозорим, а м'ясо всередині вже не рожевим."
       )
     ),
     r(
@@ -534,16 +606,18 @@ internal object EverydayHomeRecipes {
         ri("salt", 5.0, UnitCode.GRAM)
       ),
       listOf(
-        "Oczyść wątróbkę z błon, osusz ręcznikiem papierowym i obtocz w mące — to ona utrzyma sok w środku.",
-        "Smaż ją na rozgrzanym oleju 3 minuty z każdej strony na dużym ogniu i przełóż na talerz.",
-        "Na tej samej patelni podsmaż cebulę w piórkach 6 minut na średnim ogniu, aż zmięknie i zrobi się słodka.",
-        "Dodaj wątróbkę z powrotem, posól i smaż razem 2 minuty — solona wcześniej stwardnieje. W środku nie może być różowa."
+        "Obierz cebulę, przekrój ją na pół i pokrój w cienkie piórka.",
+        "Wytnij nożem białe błony z wątróbki drobiowej i osusz kawałki ręcznikiem papierowym. Wsyp mąkę na talerz i obtocz w niej każdy kawałek, dzięki czemu sok zostanie w środku.",
+        "Rozgrzej olej na patelni na dużym ogniu. Ułóż wątróbkę w jednej warstwie i smaż po 3 minuty z każdej strony, aż się zarumieni, a potem przełóż ją na czysty talerz.",
+        "Na tę samą patelnię wrzuć cebulę i zmniejsz ogień do średniego. Smaż ją 6 minut, mieszając, aż zmięknie, lekko się zrumieni i zrobi się słodka.",
+        "Przełóż wątróbkę z powrotem na patelnię do cebuli, dodaj sól i smaż razem 2 minuty, delikatnie mieszając. Posól dopiero teraz, bo posolona wcześniej wątróbka stwardnieje. Przed podaniem przekrój największy kawałek: w środku nie może być już różowy."
       ),
       listOf(
-        "Очистіть печінку від плівок, обсушіть паперовим рушником і обкачайте в борошні — саме воно втримає сік усередині.",
-        "Смажте її на розігрітій олії по 3 хвилини з кожного боку на сильному вогні і відкладіть на тарілку.",
-        "На тій самій пательні підсмажте цибулю пір'ячками 6 хвилин на середньому вогні, доки не стане солодкою.",
-        "Поверніть печінку, посоліть і смажте разом 2 хвилини — посолена раніше, вона затвердіє. Усередині вона не має бути рожевою."
+        "Почистіть цибулю, розріжте навпіл і наріжте тонкими півкільцями.",
+        "Зріжте ножем білі плівки з курячої печінки й промокніть шматочки паперовим рушником. Насипте борошно на тарілку й обваляйте в ньому кожен шматочок, бо борошно втримає сік усередині.",
+        "Розігрійте олію на пательні на сильному вогні. Викладіть печінку в один шар і смажте по 3 хвилини з кожного боку до рум'яної скоринки, а потім перекладіть на чисту тарілку.",
+        "На ту саму пательню викладіть цибулю й зменште вогонь до середнього. Смажте її 6 хвилин, помішуючи, поки вона не стане м'якою, золотистою й солодкою.",
+        "Поверніть печінку на пательню до цибулі, додайте сіль і смажте все разом 2 хвилини, обережно перемішуючи. Соліть саме зараз, бо посолена раніше печінка стане твердою. Перед подачею розріжте найбільший шматочок: усередині він уже не має бути рожевим."
       )
     )
   )
@@ -565,16 +639,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 6.0, UnitCode.GRAM)
       ),
       listOf(
-        "Pokrój schab na plastry 1,5 cm, rozbij tłuczkiem do 7 mm i dopraw solą z obu stron.",
-        "Przygotuj trzy miseczki: mąka, roztrzepane jajka, bułka tarta — i obtaczaj w tej kolejności.",
-        "Smaż na dobrze rozgrzanym oleju po 3–4 minuty z każdej strony na średnio-wysokim ogniu.",
-        "Odkładaj na kratkę, nie na talerz — panierka zostanie chrupiąca także od spodu."
+        "Osusz schab ręcznikiem papierowym i pokrój go w plastry grubości około 1,5 cm. Rozbij każdy plaster tłuczkiem na grubość około 7 mm i dopraw solą z obu stron.",
+        "Ustaw obok siebie trzy miski: do pierwszej wsyp mąkę, do drugiej wbij jajka i roztrzep je widelcem, a do trzeciej wsyp bułkę tartą.",
+        "Obtocz każdego kotleta najpierw w mące, potem zanurz w jajku, a na koniec dokładnie obtocz w bułce tartej. Lekko strzep nadmiar bułki, żeby nie przypalała się na patelni.",
+        "Wlej olej na dużą patelnię i dobrze go rozgrzej na średnio-wysokim ogniu.",
+        "Połóż kotlety na gorącej patelni i smaż na średnio-wysokim ogniu po 3–4 minuty z każdej strony. Są gotowe, gdy panierka będzie złota i chrupiąca, a mięso w środku nie będzie już różowe.",
+        "Przełóż gotowe kotlety na kratkę, a nie na talerz, dzięki czemu panierka pozostanie chrupiąca także od spodu."
       ),
       listOf(
-        "Наріжте свинячу корейку скибками 1,5 см, відбийте молоточком до 7 мм і посоліть з обох боків.",
-        "Підготуйте три мисочки: борошно, збиті яйця, сухарі — і обкачуйте саме в такому порядку.",
-        "Смажте на добре розігрітій олії по 3–4 хвилини з кожного боку на середньо-сильному вогні.",
-        "Викладайте на решітку, а не на тарілку — панірування залишиться хрустким і знизу."
+        "Обсушіть свинячий биток паперовим рушником і наріжте його скибками завтовшки приблизно 1,5 см. Відбийте кожну скибку кухонним молоточком до товщини близько 7 мм і приправте сіллю з обох боків.",
+        "Поставте поруч три миски: в першу насипте борошно, у другу розбийте яйця й збийте їх виделкою, а в третю насипте панірувальні сухарі.",
+        "Обваляйте кожну відбивну спочатку в борошні, потім занурте в яйця, а наприкінці щільно обваляйте в панірувальних сухарях. Злегка струсіть зайві сухарі, щоб вони не горіли на пательні.",
+        "Налийте олію на велику пательню й добре розігрійте її на середньо-сильному вогні.",
+        "Викладіть відбивні на гарячу пательню та смажте на середньо-сильному вогні по 3–4 хвилини з кожного боку. Вони готові, коли панірування стане золотистим і хрустким, а м'ясо всередині вже не буде рожевим.",
+        "Перекладіть готові відбивні на металеву решітку, а не на тарілку, щоб панірування залишилося хрустким і знизу."
       )
     ),
     r(
@@ -590,18 +668,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 7.0, UnitCode.GRAM)
       ),
       listOf(
-        "Obierz i umyj ziemniaki, pokrój je w półplasterki.",
-        "Pokrój mięso w kostkę 2 cm i smaż na oleju 8 minut na dużym ogniu, nie mieszając zbyt często.",
-        "Dodaj cebulę w piórkach i smaż 4 minuty, aż się zeszkli.",
-        "Wsyp ziemniaki, przykryj i smaż 12 minut na średnim ogniu, mieszając dwa razy.",
-        "Posól, zdejmij pokrywkę i smaż 4 minuty na dużym ogniu, aż ziemniaki się zrumienią."
+        "Obierz i umyj ziemniaki, a następnie pokrój je w półplasterki. Obierz cebulę, przekrój ją na pół i pokrój w cienkie paski.",
+        "Pokrój schab wieprzowy w kostkę wielkości około 2 cm.",
+        "Rozgrzej olej na dużej patelni na dużym ogniu. Rozłóż mięso w jednej warstwie i smaż 8 minut, nie mieszając zbyt często, żeby kawałki dobrze się zrumieniły.",
+        "Dodaj cebulę do mięsa i smaż 4 minuty, mieszając co jakiś czas łopatką, aż cebula zmięknie i stanie się przezroczysta.",
+        "Wsyp na patelnię ziemniaki, zmniejsz ogień do średniego i przykryj pokrywką. Smaż 12 minut, mieszając dwa razy w trakcie, aż ziemniaki zmiękną.",
+        "Zdejmij pokrywkę, dodaj sól i wymieszaj. Zwiększ ogień do dużego i smaż jeszcze 4 minuty, aż ziemniaki się zrumienią. Sprawdź, czy wieprzowina w środku nie jest już różowa."
       ),
       listOf(
-        "Почистіть і помийте картоплю, наріжте її півкружальцями.",
-        "Наріжте м'ясо кубиком 2 см і смажте на олії 8 хвилин на сильному вогні, не перемішуючи надто часто.",
-        "Додайте цибулю пір'ячками і смажте 4 хвилини, доки не стане прозорою.",
-        "Висипте картоплю, накрийте і смажте 12 хвилин на середньому вогні, двічі перемішавши.",
-        "Посоліть, зніміть кришку і смажте 4 хвилини на сильному вогні, доки картопля не зарум'яниться."
+        "Почистіть і помийте картоплю, наріжте її півкружальцями. Почистіть цибулю, розріжте навпіл і наріжте тонкими смужками.",
+        "Наріжте свинячий биток кубиками приблизно по 2 см.",
+        "Розігрійте олію на великій пательні на сильному вогні. Викладіть м'ясо в один шар і смажте 8 хвилин, не перемішуючи занадто часто, щоб шматочки добре підрум'янилися.",
+        "Додайте цибулю до м'яса і смажте 4 хвилини, періодично помішуючи лопаткою, поки цибуля не стане м'якою і прозорою.",
+        "Висипте на пательню картоплю, зменште вогонь до середнього і накрийте кришкою. Смажте 12 хвилин, перемішавши двічі за цей час, поки картопля не стане м'якою.",
+        "Зніміть кришку, додайте сіль і перемішайте. Збільште вогонь до сильного і смажте ще 4 хвилини, поки картопля не підрум'яниться. Перевірте, щоб свинина всередині вже не була рожевою."
       )
     ),
     r(
@@ -618,16 +698,22 @@ internal object EverydayHomeRecipes {
         ri("salt", 7.0, UnitCode.GRAM)
       ),
       listOf(
-        "Pokrój mięso w paski i obsmaż na oleju 7 minut na dużym ogniu, aż zbrązowieje.",
-        "Dodaj cebulę w kostce, smaż 4 minuty, oprósz mąką i wymieszaj, żeby wchłonęła tłuszcz.",
-        "Wlej {q:300 ml} wrzątku, posól i duś 18 minut na małym ogniu pod przykryciem, aż sos zgęstnieje.",
-        "W tym czasie ugotuj makaron i podaj go polany gorącym sosem z mięsem."
+        "Obierz cebulę i pokrój ją w drobną kostkę.",
+        "Schab wieprzowy pokrój w cienkie paski szerokości około 1 cm.",
+        "Rozgrzej olej na głębokiej patelni na dużym ogniu. Wrzuć mięso i smaż 7 minut, mieszając, aż paski wyraźnie się zarumienią ze wszystkich stron.",
+        "Zmniejsz ogień do średniego, dodaj cebulę i smaż 4 minuty, aż zmięknie i stanie się lekko przezroczysta. Oprósz wszystko mąką i dokładnie wymieszaj łopatką, żeby wchłonęła tłuszcz i nie zostały suche grudki.",
+        "Powoli wlej {q:300 ml} wrzątku, cały czas mieszając, aby sos był gładki. Dodaj sól, przykryj pokrywką, zmniejsz ogień do małego i duś 18 minut, aż sos zgęstnieje, a mięso będzie miękkie i bez różowego koloru w środku, a potem wyłącz ogień.",
+        "Gdy mięso się dusi, zagotuj wodę w dużym garnku i lekko ją posól. Ugotuj makaron według instrukcji na opakowaniu, aż będzie miękki, a potem odcedź go na sitku.",
+        "Nałóż gorący makaron na talerze i polej go gorącym sosem z wieprzowiną."
       ),
       listOf(
-        "Наріжте м'ясо смужками і обсмажте на олії 7 хвилин на сильному вогні до рум'яності.",
-        "Додайте цибулю кубиком, смажте 4 хвилини, притрусіть борошном і перемішайте, щоб воно ввібрало жир.",
-        "Влийте {q:300 ml} окропу, посоліть і тушкуйте 18 хвилин на малому вогні під кришкою до загустіння.",
-        "Тим часом відваріть макарони і подайте їх, политі гарячою підливою з м'ясом."
+        "Почистіть цибулю і наріжте її дрібними кубиками.",
+        "Свинячий биток наріжте тонкими смужками завширшки приблизно 1 см.",
+        "Розігрійте олію на глибокій пательні на сильному вогні. Викладіть свинину і смажте 7 хвилин, перемішуючи, поки шматочки не підрум'яняться з усіх боків.",
+        "Зменште вогонь до середнього, додайте цибулю і смажте 4 хвилини, поки вона не стане м'якою і злегка прозорою. Посипте все борошном і добре перемішайте лопаткою, щоб воно ввібрало жир і не залишилося сухих грудочок.",
+        "Повільно влийте {q:300 ml} киплячої води, постійно помішуючи, щоб підлива стала гладкою. Додайте сіль, накрийте кришкою, зменште вогонь до малого і тушкуйте 18 хвилин, поки підлива не загусне, а свинина не стане м'якою і вже не рожевою всередині, потім вимкніть вогонь.",
+        "Поки м'ясо тушкується, закип'ятіть воду у великій каструлі й трохи посоліть її. Зваріть макарони за інструкцією на упаковці, поки вони не стануть м'якими, а потім злийте воду через сито.",
+        "Викладіть гарячі макарони на тарілки і полийте їх гарячою підливою зі свининою."
       )
     ),
     r(
@@ -643,16 +729,18 @@ internal object EverydayHomeRecipes {
         ri("black_pepper", 3.0, UnitCode.GRAM)
       ),
       listOf(
-        "Pokrój karkówkę na steki grubości 1,5 cm, osusz i dopraw solą oraz pieprzem.",
-        "Rozgrzej olej do lekkiego dymu i smaż mięso 4 minuty z jednej strony bez ruszania.",
-        "Przewróć, dołóż cebulę w piórkach i smaż razem 6 minut na średnim ogniu.",
-        "Przykryj i trzymaj 5 minut na najmniejszym ogniu — karkówka dojdzie i zostanie soczysta."
+        "Obierz cebulę, przekrój na pół i pokrój w cienkie piórka.",
+        "Pokrój karkówkę w plastry grubości około 1,5 cm. Osusz mięso ręcznikiem papierowym, a potem dopraw solą i czarnym pieprzem z obu stron.",
+        "Rozgrzej olej na patelni na dużym ogniu, aż zacznie lekko dymić. Połóż mięso i smaż 4 minuty z jednej strony bez ruszania, żeby ładnie się zarumieniło.",
+        "Przewróć mięso i zmniejsz ogień do średniego. Dorzuć obok pokrojoną cebulę i smaż wszystko razem 6 minut, co jakiś czas mieszając cebulę, żeby się nie przypaliła.",
+        "Przykryj patelnię pokrywką i zmniejsz ogień do małego. Duś jeszcze 5 minut, żeby karkówka doszła w środku i została soczysta. Przed podaniem natnij kawałek: mięso w środku nie może być już różowe, a sok powinien być przejrzysty."
       ),
       listOf(
-        "Наріжте шию стейками по 1,5 см, обсушіть і приправте сіллю та перцем.",
-        "Розігрійте олію до легкого диму і смажте м'ясо 4 хвилини з одного боку, не рухаючи.",
-        "Переверніть, додайте цибулю пір'ячками і смажте разом 6 хвилин на середньому вогні.",
-        "Накрийте і тримайте 5 хвилин на найменшому вогні — м'ясо дійде і залишиться соковитим."
+        "Почистіть цибулю, розріжте навпіл і наріжте тонкими півкільцями.",
+        "Наріжте свинячу шию скибками завтовшки приблизно 1,5 см. Промокніть м'ясо паперовим рушником, а потім приправте сіллю та чорним перцем з обох боків.",
+        "Розігрійте олію на пательні на сильному вогні, поки над нею не з'явиться легкий димок. Покладіть м'ясо й смажте 4 хвилини з одного боку, не рухаючи його, щоб утворилася рум'яна скоринка.",
+        "Переверніть м'ясо й зменште вогонь до середнього. Викладіть поруч нарізану цибулю й смажте все разом 6 хвилин, час від часу помішуючи цибулю, щоб вона не підгоріла.",
+        "Накрийте пательню кришкою й зменште вогонь до малого. Готуйте ще 5 хвилин, щоб свиняча шия просмажилася всередині й залишилася соковитою. Перед подачею надріжте шматок: усередині м'ясо вже не має бути рожевим, а сік має бути прозорим."
       )
     ),
     r(
@@ -667,16 +755,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 8.0, UnitCode.GRAM)
       ),
       listOf(
-        "Natrzyj żeberka solą i rozgniecionym czosnkiem, włóż do naczynia i przykryj folią.",
-        "Piecz 90 minut w 175 °C — pod folią mięso odejdzie od kości.",
-        "Zdejmij folię, posmaruj żeberka ketchupem i podnieś temperaturę piekarnika do 220 °C.",
-        "Dopiekaj w piekarniku 15 minut, smarując raz w połowie, aż glazura zrobi się ciemna i lepka."
+        "Rozgrzej piekarnik do 175 °C.",
+        "Obierz czosnek i drobno go posiekaj albo przeciśnij przez praskę. Osusz żeberka wieprzowe ręcznikiem papierowym.",
+        "Natrzyj żeberka solą i czosnkiem ze wszystkich stron. Włóż mięso do naczynia do pieczenia i szczelnie przykryj folią aluminiową, żeby nie wyschło.",
+        "Wstaw naczynie do piekarnika rozgrzanego do 175 °C i piecz 90 minut. Pod folią mięso stanie się bardzo miękkie i będzie łatwo odchodzić od kości.",
+        "Ostrożnie zdejmij folię, żeby nie poparzyć się parą, i zwiększ temperaturę piekarnika do 220 °C. Posmaruj żeberka z wierzchu połową ketchupu łyżką lub pędzelkiem.",
+        "Dopiekaj żeberka bez folii jeszcze 15 minut, a w połowie tego czasu posmaruj je resztą ketchupu. Są gotowe, gdy glazura zrobi się ciemna, błyszcząca i lepka."
       ),
       listOf(
-        "Натріть реберця сіллю та роздавленим часником, складіть у форму і накрийте фольгою.",
-        "Запікайте 90 хвилин при 175 °C — під фольгою м'ясо відійде від кістки.",
-        "Зніміть фольгу, намажте реберця кетчупом і підніміть температуру в духовці до 220 °C.",
-        "Допікайте в духовці 15 хвилин, змастивши ще раз посередині, доки глазур не стане темною і липкою."
+        "Увімкніть духовку розігріватися до 175 °C.",
+        "Почистіть часник і дрібно наріжте його ножем або пропустіть через прес для часнику. Обсушіть свинячі реберця паперовим рушником.",
+        "Натріть реберця сіллю та часником з усіх боків. Викладіть м'ясо у форму для запікання й щільно накрийте фольгою, щоб воно не пересохло.",
+        "Поставте форму в розігріту до 175 °C духовку й запікайте 90 хвилин. Під фольгою м'ясо стане дуже м'яким і легко відходитиме від кістки.",
+        "Обережно зніміть фольгу, щоб не обпектися парою, і збільште температуру в духовці до 220 °C. Змастіть реберця зверху половиною кетчупу ложкою або пензликом.",
+        "Запікайте реберця без фольги ще 15 хвилин, а посередині цього часу змастіть їх рештою кетчупу. Вони готові, коли глазур стане темною, блискучою й липкою."
       )
     ),
     r(
@@ -693,16 +785,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 6.0, UnitCode.GRAM)
       ),
       listOf(
-        "Zalej kromki chleba mlekiem i odstaw na 5 minut, potem rozdrobnij widelcem.",
-        "Wymieszaj mięso z namoczonym chlebem, jajkiem i solą i wyrabiaj masę 2 minuty, aż zrobi się kleista.",
-        "Formuj zwilżonymi rękami kotlety i smaż na oleju po 4 minuty z każdej strony na średnim ogniu.",
-        "Wlej {q:50 ml} wody, przykryj i duś 6 minut — kotlety dojdą w środku i zostaną puszyste."
+        "Włóż kromki chleba do miski, zalej mlekiem i odstaw na 5 minut, żeby chleb zmiękł. Potem rozgnieć go widelcem na jednolitą masę.",
+        "Do dużej miski przełóż mięso mielone i namoczony chleb. Wbij jajko i dodaj sól.",
+        "Dokładnie wyrabiaj masę rękami przez 2 minuty, aż stanie się jednolita i lekko kleista. Dzięki temu kotlety nie rozpadną się na patelni.",
+        "Zwilż ręce zimną wodą, żeby mięso nie kleiło się do dłoni, i uformuj płaskie owalne kotlety grubości około 2 cm.",
+        "Rozgrzej olej na patelni na średnim ogniu. Połóż kotlety i smaż po 4 minuty z każdej strony, aż nabiorą złocistego koloru.",
+        "Wlej na patelnię {q:50 ml} wody, zmniejsz ogień do małego i przykryj pokrywką. Duś 6 minut, żeby kotlety były puszyste i doszły w środku. Przekrój jednego kotleta: mięso w środku nie może być już różowe, a sok powinien być przezroczysty."
       ),
       listOf(
-        "Залийте скибки хліба молоком і залиште на 5 хвилин, потім розімніть виделкою.",
-        "Змішайте фарш із розмоченим хлібом, яйцем і сіллю та вимішуйте 2 хвилини, доки маса не стане тягучою.",
-        "Формуйте котлети змоченими руками і смажте на олії по 4 хвилини з кожного боку на середньому вогні.",
-        "Влийте {q:50 ml} води, накрийте і тушкуйте 6 хвилин — котлети дійдуть усередині й залишаться пишними."
+        "Покладіть скибки хліба в миску, залийте молоком і залиште на 5 хвилин, щоб хліб розм'як. Потім розімніть його виделкою в однорідну кашку.",
+        "Покладіть фарш у велику миску разом із розмоченим хлібом. Розбийте туди яйце і додайте сіль.",
+        "Ретельно вимішуйте масу руками 2 хвилини, поки вона не стане однорідною і злегка липкою. Завдяки цьому котлети не розваляться на пательні.",
+        "Змочіть руки холодною водою, щоб фарш не лип до долонь, і сформуйте плоскі овальні котлети завтовшки приблизно 2 см.",
+        "Розігрійте олію на пательні на середньому вогні. Викладіть котлети і смажте по 4 хвилини з кожного боку до рум'яної золотистої скоринки.",
+        "Влийте на пательню {q:50 ml} води, зменште вогонь до малого і накрийте кришкою. Тушкуйте 6 хвилин, щоб котлети стали пишними й приготувалися всередині. Розріжте одну котлету: м'ясо всередині вже не має бути рожевим, а сік повинен бути прозорим."
       )
     ),
     r(
@@ -717,16 +813,18 @@ internal object EverydayHomeRecipes {
         ri("salt", 7.0, UnitCode.GRAM)
       ),
       listOf(
-        "Ugotuj makaron w osolonej wodzie i odcedź, zachowując pół szklanki wody.",
-        "Rozpuść masło i smaż mięso 10 minut na dużym ogniu, rozbijając je łyżką na drobne grudki.",
-        "Posól i smaż jeszcze 3 minuty, aż mięso naprawdę się zrumieni, a nie tylko zszarzeje.",
-        "Dodaj makaron i łyżkę wody z gotowania, wymieszaj i podgrzewaj razem 2 minuty."
+        "Zagotuj wodę w dużym garnku i lekko ją posól. Ugotuj makaron według instrukcji na opakowaniu, aż będzie miękki.",
+        "Zanim odcedzisz makaron, nabierz pół szklanki wody z garnka i odstaw ją na bok. Następnie odcedź makaron na sitku.",
+        "Rozpuść masło na dużej patelni na dużym ogniu. Wrzuć mięso mielone i smaż 10 minut, cały czas rozdrabniając je drewnianą łyżką lub łopatką na drobne kawałki.",
+        "Dodaj do mięsa sól, wymieszaj i smaż jeszcze 3 minuty, co jakiś czas mieszając. Gotowe mięso powinno się wyraźnie zarumienić i nie mieć już żadnych różowych kawałków.",
+        "Przełóż makaron na patelnię do mięsa i wlej jedną łyżkę zachowanej wody z gotowania, żeby danie było soczyste. Dokładnie wymieszaj i podgrzewaj razem na średnim ogniu 2 minuty, wyłącz ogień i podaj na gorąco."
       ),
       listOf(
-        "Відваріть макарони в підсоленій воді і зцідіть, залишивши півсклянки відвару.",
-        "Розтопіть масло і смажте фарш 10 хвилин на сильному вогні, розбиваючи ложкою на дрібні крупинки.",
-        "Посоліть і смажте ще 3 хвилини, щоб фарш справді зарум'янився, а не просто посірів.",
-        "Додайте макарони і ложку відвару, перемішайте і прогрійте разом 2 хвилини."
+        "Закип'ятіть воду у великій каструлі й трохи посоліть її. Зваріть макарони за інструкцією на упаковці, поки вони не стануть м'якими.",
+        "Перед тим як злити воду, наберіть половину склянки води з каструлі й відставте. Потім злийте решту води з макаронів через сито.",
+        "Розтопіть масло на великій пательні на сильному вогні. Викладіть фарш і смажте 10 хвилин, постійно розбиваючи його дерев'яною ложкою або лопаткою на дрібні шматочки.",
+        "Додайте до фаршу сіль, перемішайте і смажте ще 3 хвилини, періодично помішуючи. Готовий фарш має добре зарум'янитися, а всередині не повинно залишитися рожевих шматочків.",
+        "Перекладіть макарони на пательню до фаршу і влийте одну столову ложку води, яку ви залишили, щоб страва була соковитою. Добре перемішайте і прогрійте все разом на середньому вогні 2 хвилини, вимкніть вогонь і подавайте гарячим."
       )
     ),
     r(
@@ -742,16 +840,18 @@ internal object EverydayHomeRecipes {
         ri("salt", 6.0, UnitCode.GRAM)
       ),
       listOf(
-        "Wrzuć makaron do osolonego wrzątku i gotuj al dente, zwykle 9 minut.",
-        "Smaż mięso na oleju 8 minut na dużym ogniu, rozbijając je na drobne grudki.",
-        "Wlej passatę, posól i duś 8 minut na małym ogniu, aż sos przestanie być wodnisty.",
-        "Wmieszaj odcedzone spaghetti do sosu i podgrzewaj razem minutę."
+        "Zagotuj wodę w dużym garnku, lekko ją posól i wrzuć makaron. Gotuj zgodnie z czasem na opakowaniu, zwykle 9 minut, aż będzie miękki, ale jeszcze sprężysty.",
+        "Odcedź makaron na sitku i odstaw na bok.",
+        "Rozgrzej olej na patelni na dużym ogniu. Wrzuć mięso mielone i smaż 8 minut, cały czas rozdrabniając je łopatką na małe kawałki, aż całkowicie zbrązowieje i nie będzie już różowe.",
+        "Wlej do mięsa passatę pomidorową, dodaj sól i wymieszaj. Zmniejsz ogień do małego i duś 8 minut, co jakiś czas mieszając, aż sos zgęstnieje i przestanie być wodnisty.",
+        "Przełóż ugotowany makaron na patelnię z sosem. Mieszaj i podgrzewaj wszystko razem minutę na małym ogniu, żeby sos równomiernie oblepił makaron."
       ),
       listOf(
-        "Закиньте макарони в підсолений окріп і варіть al dente, зазвичай 9 хвилин.",
-        "Смажте фарш на олії 8 хвилин на сильному вогні, розбиваючи на дрібні крупинки.",
-        "Влийте пасату, посоліть і тушкуйте 8 хвилин на малому вогні, доки соус не перестане бути водянистим.",
-        "Вмішайте зціджені спагеті в соус і прогрійте разом хвилину."
+        "Закип'ятіть воду у великій каструлі, трохи посоліть її й опустіть макарони. Варіть за інструкцією на упаковці, зазвичай 9 хвилин, поки вони не стануть м'якими, але ще пружними.",
+        "Злийте воду через сито й відставте макарони вбік.",
+        "Розігрійте олію на пательні на сильному вогні. Викладіть фарш і смажте 8 хвилин, постійно розбиваючи його лопаткою на дрібні шматочки, поки м'ясо повністю не стане коричневим і вже не буде рожевим.",
+        "Влийте до фаршу томатну пасату, додайте сіль і перемішайте. Зменште вогонь до малого й тушкуйте 8 хвилин, час від часу помішуючи, поки соус не загусне й не перестане бути водянистим.",
+        "Додайте відварені макарони на пательню із соусом. Перемішуйте й прогрівайте все разом хвилину на малому вогні, щоб соус рівномірно покрив макарони."
       )
     ),
     r(
@@ -767,16 +867,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 7.0, UnitCode.GRAM)
       ),
       listOf(
-        "Smaż mięso na oleju 8 minut na dużym ogniu, aż odparuje sok z mięsa i zacznie się ono rumienić.",
-        "Dodaj cebulę w kostce i smaż 4 minuty na średnim ogniu.",
-        "Wsyp przebraną kaszę, wlej {q:500 ml} wrzątku, posól i zagotuj.",
-        "Przykryj i gotuj 18 minut na najmniejszym ogniu, nie mieszając, aż kasza wchłonie całą wodę."
+        "Obierz cebulę i pokrój ją w drobną kostkę.",
+        "Przebierz kaszę gryczaną, żeby usunąć ciemne ziarenka, przepłucz ją w zimnej wodzie na sicie i odstaw do odsączenia. Przy okazji zagotuj wodę w czajniku.",
+        "Rozgrzej olej na głębokiej patelni na dużym ogniu. Wrzuć mięso mielone, rozdrobnij je łopatką i smaż 8 minut, mieszając, aż płyn odparuje. Mięso powinno być całkowicie brązowe i w środku już nie różowe.",
+        "Zmniejsz ogień na średni i dodaj pokrojoną cebulę. Smaż 4 minuty, mieszając, aż cebula zmięknie i lekko się zrumieni.",
+        "Wsyp kaszę gryczaną na patelnię do mięsa, dodaj sól i wlej {q:500 ml} wrzątku. Wymieszaj raz łyżką i zagotuj na dużym ogniu.",
+        "Zmniejsz ogień do minimum, przykryj patelnię pokrywką i gotuj 18 minut, nie mieszając. Kasza jest gotowa, gdy będzie miękka, sypka i wchłonie całą wodę."
       ),
       listOf(
-        "Смажте фарш на олії 8 хвилин на сильному вогні, доки не випарується сік і він не почне рум'янитися.",
-        "Додайте цибулю кубиком і смажте 4 хвилини на середньому вогні.",
-        "Засипте перебрану гречку, влийте {q:500 ml} окропу, посоліть і дайте закипіти.",
-        "Накрийте і варіть 18 хвилин на найменшому вогні, не перемішуючи, доки крупа не вбере всю воду."
+        "Почистіть цибулю й наріжте її дрібними кубиками.",
+        "Переберіть гречку, щоб прибрати темні зернятка, промийте її в холодній воді через сито й дайте воді стекти. Також поставте кип'ятитися воду в чайнику.",
+        "Розігрійте олію на глибокій пательні на сильному вогні. Викладіть фарш, розбийте грудочки лопаткою й смажте 8 хвилин, помішуючи, поки не випарується рідина. М'ясо має стати повністю коричневим і всередині вже не рожевим.",
+        "Зменште вогонь до середнього й додайте нарізану цибулю. Смажте 4 хвилини, помішуючи, поки цибуля не стане м'якою й злегка золотистою.",
+        "Всипте гречку на пательню до фаршу, додайте сіль і влийте {q:500 ml} киплячої води. Перемішайте один раз ложкою й доведіть до кипіння на сильному вогні.",
+        "Зменште вогонь до найменшого, накрийте пательню кришкою й варіть 18 хвилин, не перемішуючи. Гречка готова, коли вона стане м'якою та розсипчастою і вбере всю воду."
       )
     ),
     r(
@@ -792,16 +896,24 @@ internal object EverydayHomeRecipes {
         ri("salt", 7.0, UnitCode.GRAM)
       ),
       listOf(
-        "Ugotuj {q:270 g} ryżu na sypko w osolonej wodzie; resztę surowego wmieszaj do mięsa z jajkiem i solą.",
-        "Formuj pulpeciki wielkości orzecha włoskiego i obsmaż je na suchej patelni 5 minut, obracając.",
-        "Zalej passatą rozcieńczoną {q:300 ml} wody, zagotuj i duś 30 minut na małym ogniu pod przykryciem.",
-        "Podawaj pulpeciki z sosem na ugotowanym ryżu."
+        "Zagotuj wodę w garnku, lekko ją posól i wsyp {q:270 g} ryżu. Zmniejsz ogień na mały i gotuj, aż ziarna będą miękkie. Odcedź ryż na sitku i zostaw w garnku pod przykryciem, żeby nie wystygł.",
+        "Przełóż mięso mielone do dużej miski i wbij jajko. Dodaj sól i dokładnie wymieszaj dłońmi lub łyżką.",
+        "Wsyp do mięsa resztę surowego ryżu i jeszcze raz dobrze wyrób dłońmi, żeby ryż równomiernie się rozłożył.",
+        "Zwilż dłonie zimną wodą, żeby mięso się nie kleiło, i uformuj kulki wielkości orzecha włoskiego.",
+        "Rozgrzej suchą patelnię na średnim ogniu i ułóż na niej pulpeciki. Obsmażaj je 5 minut, ostrożnie obracając łopatką, aż lekko się zarumienią ze wszystkich stron.",
+        "W misce lub kubku wymieszaj łyżką passatę pomidorową z {q:300 ml} wody. Zalej tym sosem pulpeciki na patelni i zagotuj sos na średnim ogniu.",
+        "Zmniejsz ogień na mały, przykryj patelnię pokrywką i duś pulpeciki 30 minut. Żeby sprawdzić, czy są gotowe, przekrój jeden pulpecik na pół. Mięso w środku nie może już być różowe, a ryż powinien być miękki.",
+        "Nałóż ugotowany ryż na talerze, a na wierzch połóż pulpeciki i polej je sosem pomidorowym z patelni."
       ),
       listOf(
-        "Відваріть {q:270 g} рису в підсоленій воді; решту сирого вмішайте у фарш із яйцем і сіллю.",
-        "Скачайте тефтельки розміром з волоський горіх і обсмажте на сухій пательні 5 хвилин, перевертаючи.",
-        "Залийте пасатою, розведеною {q:300 ml} води, доведіть до кипіння і тушкуйте 30 хвилин на малому вогні під кришкою.",
-        "Подавайте тефтельки з соусом на відвареному рисі."
+        "Закип'ятіть воду в каструлі, трохи посоліть її й всипте {q:270 g} рису. Зменште вогонь до малого й варіть, поки зерна не стануть м'якими. Злийте воду через сито й залиште рис у каструлі під кришкою, щоб він не охолов.",
+        "Викладіть фарш у велику миску й розбийте туди яйце. Додайте сіль і добре перемішайте руками або ложкою.",
+        "Всипте у фарш решту сирого рису й ще раз ретельно вимішайте руками, щоб рис рівномірно розподілився.",
+        "Змочіть руки холодною водою, щоб фарш не лип, і скачайте кульки розміром із волоський горіх.",
+        "Розігрійте суху пательню на середньому вогні й викладіть тефтельки. Обсмажуйте їх 5 хвилин, обережно перевертаючи лопаткою, поки вони злегка не підрум'яняться з усіх боків.",
+        "У мисці або чашці змішайте ложкою томатну пасату з {q:300 ml} води. Залийте цим соусом тефтельки в пательні й доведіть соус до кипіння на середньому вогні.",
+        "Зменште вогонь до малого, накрийте пательню кришкою й тушкуйте тефтельки 30 хвилин. Щоб перевірити, чи вони готові, розріжте одну тефтельку навпіл. М'ясо всередині вже не має бути рожевим, а рис у ньому повинен стати м'яким.",
+        "Викладіть відварений рис на тарілки, а зверху покладіть тефтельки й полийте томатним соусом із пательні."
       )
     ),
     r(
@@ -818,18 +930,22 @@ internal object EverydayHomeRecipes {
         ri("water", 1800.0, UnitCode.MILLILITER).copy(namePl = "Woda", nameUk = "Вода")
       ),
       listOf(
-        "Obierz i umyj ziemniaki i marchewkę. Ziemniaki pokrój w kostkę, a marchewkę zetrzyj.",
-        "Zagotuj {q:1800 ml} wody, wsyp opłukany ryż, ziemniaki i marchewkę.",
-        "Posól mięso, formuj mokrymi rękami małe klopsiki i wrzucaj je pojedynczo do wrzątku.",
-        "Gotuj 15 minut na małym ogniu, zbierając szumowiny z powierzchni.",
-        "Dopraw solą do smaku i odstaw na 5 minut pod przykryciem."
+        "Obierz i umyj ziemniaki oraz marchewkę. Ziemniaki pokrój w niedużą kostkę około 2 cm, a marchewkę zetrzyj na tarce o grubych oczkach.",
+        "Wsyp ryż na sitko i opłucz pod zimną wodą, aż woda będzie czysta.",
+        "Przełóż mięso mielone do miski, lekko posól i dokładnie wymieszaj. Zwilż dłonie wodą i uformuj małe klopsiki wielkości mniej więcej orzecha włoskiego.",
+        "Wlej do garnka {q:1800 ml} wody i zagotuj na dużym ogniu. Wsyp opłukany ryż, ziemniaki i marchewkę.",
+        "Gdy woda ponownie się zagotuje, ostrożnie wrzucaj klopsiki pojedynczo do wrzątku.",
+        "Zmniejsz ogień do małego i gotuj zupę 15 minut, zbierając łyżką pianę z powierzchni. Ziemniaki powinny być miękkie, a klopsik po przekrojeniu nie może być już różowy w środku.",
+        "Spróbuj zupy i dopraw solą do smaku. Wyłącz ogień, przykryj garnek pokrywką i odstaw zupę na 5 minut."
       ),
       listOf(
-        "Почистіть і помийте картоплю та моркву. Картоплю наріжте кубиком, а моркву натріть.",
-        "Закип'ятіть {q:1800 ml} води, засипте промитий рис, картоплю і моркву.",
-        "Посоліть фарш, формуйте мокрими руками маленькі фрикадельки і вкидайте їх по одній в окріп.",
-        "Варіть 15 хвилин на малому вогні, знімаючи шумовиння з поверхні.",
-        "Досоліть до смаку і дайте настоятися 5 хвилин під кришкою."
+        "Почистіть і помийте картоплю та моркву. Картоплю наріжте невеликими кубиками приблизно по 2 см, а моркву натріть на великій тертці.",
+        "Насипте рис у сито і промийте під холодною водою, поки вода не стане прозорою.",
+        "Перекладіть фарш у миску, трохи посоліть і добре перемішайте. Змочіть руки водою і сформуйте маленькі фрикадельки розміром приблизно з волоський горіх.",
+        "Налийте в каструлю {q:1800 ml} води і доведіть до кипіння на сильному вогні. Всипте промитий рис, картоплю та моркву.",
+        "Коли вода знову закипить, обережно опустіть фрикадельки по одній у киплячу воду.",
+        "Зменште вогонь до малого і варіть суп 15 хвилин, знімаючи ложкою піну з поверхні. Картопля має стати м'якою, а фрикаделька на розрізі вже не має бути рожевою всередині.",
+        "Скуштуйте суп і приправте сіллю до смаку. Вимкніть вогонь, накрийте каструлю кришкою і дайте супу настоятися 5 хвилин."
       )
     ),
     r(
@@ -846,18 +962,24 @@ internal object EverydayHomeRecipes {
         ri("salt", 8.0, UnitCode.GRAM)
       ),
       listOf(
-        "Obierz i umyj ziemniaki, pokrój je na równe kawałki.",
-        "Ugotuj ziemniaki w osolonej wodzie 18 minut, odcedź i rozgnieć z masłem i mlekiem.",
-        "Podsmaż mięso na suchej patelni 8 minut na dużym ogniu, posól i odparuj nadmiar soku.",
-        "Wyłóż połowę purée do formy, rozłóż mięso, przykryj resztą purée i wygładź.",
-        "Posmaruj roztrzepanymi jajkami i piecz 20 minut w 190 °C, aż wierzch będzie złoty."
+        "Włącz piekarnik na 190 °C, żeby zdążył się dobrze nagrzać.",
+        "Obierz ziemniaki, umyj je i pokrój na równe kawałki wielkości około 3 cm, aby ugotowały się równomiernie.",
+        "Przełóż ziemniaki do garnka, zalej zimną wodą tak, aby całkowicie je przykryła, i lekko posól wodę. Zagotuj, zmniejsz ogień na średni i gotuj 18 minut, aż ziemniaki będą miękkie i widelec łatwo w nie wejdzie.",
+        "Gdy ziemniaki się gotują, rozgrzej suchą patelnię na dużym ogniu. Wrzuć mięso mielone i smaż 8 minut, rozdrabniając je łopatką na małe kawałki, aż odparuje nadmiar płynu, a mięso całkowicie straci różowy kolor. Na koniec dodaj sól i wymieszaj.",
+        "Odcedź ugotowane ziemniaki. Dodaj masło oraz mleko i rozgnieć wszystko tłuczkiem na gładkie purée bez grudek.",
+        "Wyłóż połowę purée do formy do zapiekania i wyrównaj łyżką. Na wierzchu rozłóż równomiernie podsmażone mięso, przykryj resztą purée i ponownie wygładź powierzchnię.",
+        "Wbij jajka do małej miski i roztrzep je widelcem. Posmaruj wierzch zapiekanki jajkami za pomocą pędzelka kuchennego lub łyżki.",
+        "Wstaw formę do nagrzanego piekarnika i piecz 20 minut, aż wierzch będzie ładnie złocisty i lekko chrupiący."
       ),
       listOf(
-        "Почистіть і помийте картоплю, наріжте її однаковими шматками.",
-        "Відваріть картоплю в підсоленій воді 18 хвилин, зцідіть і розімніть з маслом і молоком.",
-        "Підсмажте фарш на сухій пательні 8 хвилин на сильному вогні, посоліть і випаруйте надлишок соку.",
-        "Викладіть половину пюре у форму, розподіліть фарш, накрийте рештою пюре і вирівняйте.",
-        "Змастіть збитими яйцями і запікайте 20 хвилин при 190 °C до золотої поверхні."
+        "Увімкніть духовку на 190 °C, щоб вона встигла добре прогрітися.",
+        "Почистіть картоплю, помийте її та наріжте однаковими шматками приблизно по 3 см, щоб вона зварилася рівномірно.",
+        "Перекладіть картоплю в каструлю, залийте холодною водою, щоб вона повністю покрила шматки, і трохи посоліть воду. Доведіть до кипіння, зменште вогонь до середнього й варіть 18 хвилин, поки картопля не стане м'якою і не почне легко протикатися виделкою.",
+        "Поки вариться картопля, розігрійте суху пательню на сильному вогні. Викладіть фарш і смажте 8 хвилин, розбиваючи його лопаткою на дрібні шматочки, поки не випарується зайва рідина, а м'ясо повністю не потемніє і вже не буде рожевим. Наприкінці додайте сіль і перемішайте.",
+        "Злийте воду з готової картоплі. Додайте вершкове масло й молоко та розімніть картоплю товкачкою до гладкого пюре без грудочок.",
+        "Викладіть половину пюре у форму для запікання і розрівняйте ложкою. Зверху рівномірно розподіліть обсмажений фарш, накрийте рештою пюре і знову розрівняйте поверхню.",
+        "Розбийте яйця в невелику миску і збийте їх виделкою до однорідності. Змастіть верх запіканки збитими яйцями за допомогою кулінарного пензлика або ложки.",
+        "Поставте форму в розігріту духовку і запікайте 20 хвилин, поки зверху не з'явиться рум'яна золотава скоринка."
       )
     ),
     r(
@@ -874,16 +996,22 @@ internal object EverydayHomeRecipes {
         ri("salt", 8.0, UnitCode.GRAM)
       ),
       listOf(
-        "Pokrój wołowinę w kostkę 3 cm, osusz i obsmaż partiami na oleju po 3 minuty na dużym ogniu.",
-        "Dodaj cebulę w kostce, smaż 5 minut, wlej passatę i {q:400 ml} wrzątku.",
-        "Przykryj i duś 90 minut na małym ogniu, w razie potrzeby dolewając wody, aż mięso zacznie się rozpadać pod widelcem. W tym czasie obierz i umyj ziemniaki, pokrój je w kostkę.",
-        "Dołóż ziemniaki, posól i gotuj jeszcze 15 minut, aż zmiękną."
+        "Obierz i umyj ziemniaki, pokrój je w kostkę wielkości około 3 cm i zalej zimną wodą w misce, żeby nie ściemniały. Obierz cebulę i pokrój ją w drobną kostkę.",
+        "Pokrój wołowinę w kostkę wielkości 3 cm. Osusz mięso ręcznikiem papierowym, dzięki czemu dobrze się zarumieni zamiast się gotować.",
+        "Rozgrzej olej w dużym garnku z grubym dnem na dużym ogniu. Obsmaż wołowinę partiami po 3 minuty, obracając, aż zarumieni się ze wszystkich stron, i przekładaj obsmażone kawałki na talerz.",
+        "Zmniejsz ogień do średniego, wrzuć do tego samego garnka cebulę i smaż ją 5 minut, mieszając, aż zmięknie i lekko się zrumieni. W tym czasie zagotuj wodę w czajniku.",
+        "Włóż wołowinę z powrotem do garnka, wlej passatę pomidorową oraz {q:400 ml} wrzątku. Dokładnie wymieszaj i doprowadź do lekkiego wrzenia.",
+        "Przykryj garnek pokrywką, zmniejsz ogień do małego i duś 90 minut. Mięso jest gotowe, gdy łatwo rozpada się pod widelcem. Jeśli płynu będzie za mało, dolej trochę wody.",
+        "Odlej wodę z ziemniaków, wrzuć je do garnka i dodaj sól. Zamieszaj, przykryj pokrywką i gotuj jeszcze 15 minut na małym ogniu, aż ziemniaki zmiękną i łatwo wejdzie w nie widelec."
       ),
       listOf(
-        "Наріжте яловичину кубиком 3 см, обсушіть і обсмажте партіями на олії по 3 хвилини на сильному вогні.",
-        "Додайте цибулю кубиком, смажте 5 хвилин, влийте пасату і {q:400 ml} окропу.",
-        "Накрийте і тушкуйте 90 хвилин на малому вогні, за потреби доливаючи води, доки м'ясо не почне розпадатися під виделкою. Тим часом почистіть і помийте картоплю, наріжте її кубиком.",
-        "Додайте картоплю, посоліть і варіть ще 15 хвилин до м'якості."
+        "Почистіть і помийте картоплю, наріжте її кубиками приблизно по 3 см і залийте холодною водою в мисці, щоб вона не потемніла. Почистіть цибулю й наріжте її дрібними кубиками.",
+        "Наріжте яловичину кубиками по 3 см. Промокніть м'ясо паперовим рушником, щоб воно підрум'янилося, а не варилося.",
+        "Розігрійте олію у великій каструлі з товстим дном на сильному вогні. Обсмажте яловичину невеликими порціями по 3 хвилини, перевертаючи, до рум'яної скоринки з усіх боків, і перекладайте обсмажені шматочки на тарілку.",
+        "Зменште вогонь до середнього, висипте в ту саму каструлю цибулю й смажте її 5 хвилин, помішуючи, поки вона не стане м'якою та золотистою. Тим часом закип'ятіть воду в чайнику.",
+        "Поверніть яловичину в каструлю, влийте томатну пасату й {q:400 ml} киплячої води. Добре перемішайте й доведіть до легкого кипіння.",
+        "Накрийте каструлю кришкою, зменште вогонь до малого й тушкуйте 90 хвилин. М'ясо готове, коли воно легко розпадається під виделкою. Якщо рідини стане замало, долийте трохи води.",
+        "Злийте воду з картоплі, перекладіть її в каструлю й додайте сіль. Перемішайте, накрийте кришкою й варіть ще 15 хвилин на малому вогні, поки картопля не стане м'якою й не буде легко проколюватися виделкою."
       )
     ),
     r(
@@ -898,16 +1026,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 5.0, UnitCode.GRAM)
       ),
       listOf(
-        "Obierz i umyj ziemniaki, pokrój je w półplasterki, a kiełbasę w grube krążki.",
-        "Smaż ziemniaki na oleju pod przykryciem 14 minut na średnim ogniu, mieszając dwa razy.",
-        "Dodaj kiełbasę i smaż 6 minut bez przykrycia, aż krążki się wybrzuszą i zrumienią.",
-        "Posól ostrożnie — kiełbasa jest już słona — i podaj od razu z patelni."
+        "Obierz i umyj ziemniaki, następnie przekrój każdy na pół i pokrój w półplasterki grubości około pół centymetra.",
+        "Pokrój kiełbasę w grube plasterki o grubości około 1 cm.",
+        "Wlej olej na dużą patelnię i rozgrzej go na średnim ogniu.",
+        "Wsyp ziemniaki na patelnię, przykryj pokrywką i smaż 14 minut na średnim ogniu. W tym czasie zamieszaj je dwa razy łopatką, żeby równo się zrumieniły i nie przypaliły.",
+        "Zdejmij pokrywkę, dodaj kiełbasę i smaż razem jeszcze 6 minut na średnim ogniu, mieszając od czasu do czasu. Danie jest gotowe, gdy plasterki kiełbasy się zrumienią i lekko wygną, a ziemniaki będą miękkie po wbiciu widelca.",
+        "Zdejmij patelnię z ognia i ostrożnie dodaj sól, bo kiełbasa jest już słona. Wymieszaj i podaj od razu na gorąco."
       ),
       listOf(
-        "Почистіть і помийте картоплю, наріжте її півкружальцями, а ковбасу — товстими кільцями.",
-        "Смажте картоплю на олії під кришкою 14 хвилин на середньому вогні, двічі перемішавши.",
-        "Додайте ковбасу і смажте 6 хвилин без кришки, доки кільця не вигнуться і не зарум'яняться.",
-        "Посоліть обережно — ковбаса вже солона — і подавайте відразу з пательні."
+        "Почистіть і помийте картоплю, потім розріжте кожну картоплину навпіл і наріжте півкружальцями завтовшки приблизно пів сантиметра.",
+        "Наріжте ковбасу товстими кружальцями завтовшки близько 1 см.",
+        "Налийте олію на велику пательню й розігрійте її на середньому вогні.",
+        "Викладіть картоплю на пательню, накрийте кришкою й смажте 14 хвилин на середньому вогні. За цей час двічі перемішайте її лопаткою, щоб картопля підрум'янилася рівномірно і не пригоріла.",
+        "Зніміть кришку, додайте ковбасу й смажте разом ще 6 хвилин на середньому вогні, час від часу помішуючи. Страва готова, коли кружальця ковбаси зарум'яняться й злегка вигнуться, а картопля стане м'якою й легко проколюватиметься виделкою.",
+        "Зніміть пательню з вогню й обережно додайте сіль, бо ковбаса вже солона. Перемішайте й подавайте страву відразу гарячою."
       )
     ),
     r(
@@ -923,16 +1055,18 @@ internal object EverydayHomeRecipes {
         ri("salt", 3.0, UnitCode.GRAM)
       ),
       listOf(
-        "Zrumień kromki chleba na suchej patelni po minucie z każdej strony i odłóż na talerz.",
-        "Natnij kiełbaski po skosie i smaż na tej samej patelni na maśle 5 minut na średnim ogniu, obracając.",
-        "Odsuń je na brzeg patelni i wlej roztrzepane jajka na wolne miejsce.",
-        "Mieszaj jajka 2 minuty na małym ogniu, zdejmij z ognia, gdy są jeszcze lekko wilgotne, posól i od razu podaj z tostami."
+        "Natnij kiełbaski płytko po skosie, żeby równomiernie się usmażyły. Wbij jajka do miski i lekko roztrzep widelcem.",
+        "Postaw suchą patelnię na średnim ogniu. Połóż kromki chleba i podpiecz po minucie z każdej strony, aż lekko się zrumienią, potem odłóż je na talerz.",
+        "Na tej samej patelni rozpuść masło na średnim ogniu. Połóż kiełbaski i smaż 5 minut, od czasu do czasu obracając, aż zrumienią się ze wszystkich stron.",
+        "Odsuń kiełbaski na jedną stronę patelni. Na wolne miejsce wlej roztrzepane jajka i zmniejsz ogień do małego.",
+        "Mieszaj jajka łopatką przez 2 minuty, aż będą miękkie, ale jeszcze lekko wilgotne. Zdejmij patelnię z ognia, dopraw jajka solą i od razu podaj z kiełbaskami i ciepłymi tostami."
       ),
       listOf(
-        "Підрум'яньте скибки хліба на сухій пательні по хвилині з кожного боку і відкладіть на тарілку.",
-        "Надріжте ковбаски навскіс і смажте на тій самій пательні на маслі 5 хвилин на середньому вогні, перевертаючи.",
-        "Відсуньте їх до краю пательні і влийте збиті яйця на вільне місце.",
-        "Мішайте яйця 2 хвилини на малому вогні, зніміть, доки вони ще трохи вологі, посоліть і відразу подавайте з тостами."
+        "Зробіть на ковбасках неглибокі надрізи навскіс, щоб вони рівномірно просмажилися. Розбийте яйця в миску і злегка збийте виделкою.",
+        "Поставте суху пательню на середній вогонь. Викладіть скибки хліба і підсмажте по хвилині з кожного боку до легкої золотистої скоринки, потім перекладіть на тарілку.",
+        "На тій самій пательні розтопіть масло на середньому вогні. Викладіть ковбаски і смажте 5 хвилин, час від часу перевертаючи, поки вони не підрум'яняться з усіх боків.",
+        "Відсуньте ковбаски на один бік пательні. На вільне місце влийте збиті яйця і зменште вогонь до малого.",
+        "Постійно перемішуйте яйця лопаткою 2 хвилини, поки вони не стануть м'якими, але ще трохи вологими. Зніміть пательню з вогню, приправте яйця сіллю і відразу подавайте з ковбасками та теплими тостами."
       )
     ),
     r(
@@ -949,16 +1083,18 @@ internal object EverydayHomeRecipes {
         ri("salt", 5.0, UnitCode.GRAM)
       ),
       listOf(
-        "Ugotuj makaron w osolonej wodzie, zachowując pół szklanki wody z gotowania.",
-        "Pokrój boczek w słupki i wytop go na maśle 6 minut na średnim ogniu, aż będzie chrupiący.",
-        "Roztrzep jajka z pieprzem i wodą z makaronu: po łyżce na każde jajko.",
-        "Zdejmij patelnię z ognia, wrzuć gorący makaron, wlej jajka i mieszaj energicznie 30 sekund — sos zrobi się kremowy, a nie zważy się. Jajka ścina tu tylko ciepło makaronu: dla małych dzieci, kobiet w ciąży i osób starszych użyj pasteryzowanych."
+        "Pokrój boczek w małe słupki lub paski.",
+        "Zagotuj wodę w dużym garnku i dodaj sól. Ugotuj makaron według instrukcji na opakowaniu, aż będzie miękki. Zanim go odcedzisz, nabierz pół szklanki wody z garnka, a potem odcedź makaron przez sitko.",
+        "Gdy makaron się gotuje, rozpuść masło na patelni na średnim ogniu. Wrzuć boczek i smaż 6 minut, mieszając, aż się zarumieni i będzie chrupiący.",
+        "Wbij jajka do miski, dodaj czarny pieprz i wlej wodę z gotowania makaronu: po jednej łyżce na każde jajko. Dokładnie roztrzep wszystko widelcem lub trzepaczką.",
+        "Zdejmij patelnię z boczkiem z ognia, żeby jajka nie zamieniły się w jajecznicę. Przełóż gorący makaron na patelnię, wlej mieszankę jajeczną i energicznie mieszaj 30 sekund, aż sos stanie się kremowy. Jajka ogrzewa tu tylko ciepło makaronu, więc dla małych dzieci, kobiet w ciąży i osób starszych użyj jajek pasteryzowanych."
       ),
       listOf(
-        "Відваріть макарони в підсоленій воді, залишивши півсклянки відвару.",
-        "Наріжте бекон брусочками і витопіть його на маслі 6 хвилин на середньому вогні до хрусткості.",
-        "Збийте яйця з перцем і відваром: по ложці на кожне яйце.",
-        "Знявши пательню з вогню, викладіть гарячі макарони, влийте яйця і швидко мішайте 30 секунд — соус стане кремовим, а не зсядеться. Яйця тут гріє лише тепло макаронів: для маленьких дітей, вагітних і літніх людей беріть пастеризовані."
+        "Наріжте бекон невеликими брусочками або смужками.",
+        "Закип'ятіть воду у великій каструлі й додайте сіль. Зваріть макарони за інструкцією на упаковці, поки вони не стануть м'якими. Перед тим як злити воду, наберіть половину склянки води з каструлі, а решту злийте через сито.",
+        "Поки варяться макарони, розтопіть вершкове масло на пательні на середньому вогні. Викладіть бекон і смажте 6 хвилин, помішуючи, поки він не стане рум'яним і хрустким.",
+        "Розбийте яйця в миску, додайте чорний перець і влийте воду, в якій варилися макарони: по одній столовій ложці на кожне яйце. Добре збийте все виделкою або вінчиком.",
+        "Зніміть пательню з беконом із вогню, щоб яйця не згорнулися грудочками. Перекладіть гарячі макарони на пательню, влийте яєчну суміш і швидко перемішуйте 30 секунд, поки соус не стане кремовим. Яйця тут прогріваються лише від тепла макаронів, тому для маленьких дітей, вагітних і літніх людей беріть пастеризовані."
       )
     ),
     r(
@@ -973,16 +1109,20 @@ internal object EverydayHomeRecipes {
         ri("black_pepper", 2.0, UnitCode.GRAM)
       ),
       listOf(
-        "Pokrój boczek w kostkę i wytop go na suchej patelni 4 minuty na średnim ogniu.",
-        "Dodaj pomidory w kostce i smaż 2 minuty, aż puszczą sok i lekko odparują.",
-        "Wlej roztrzepane jajka, zmniejsz ogień do małego i mieszaj 2 minuty.",
-        "Zdejmij z ognia, gdy jajka są jeszcze wilgotne, i dopraw pieprzem — soli boczek dał już dość."
+        "Pokrój boczek w niewielką kostkę. Umyj pomidory i również pokrój je w kostkę.",
+        "Wbij jajka do miski i lekko roztrzep widelcem, aż białka i żółtka się połączą.",
+        "Rozgrzej suchą patelnię na średnim ogniu. Wrzuć boczek i smaż 4 minuty, mieszając, aż wytopi się tłuszcz i kawałki się zarumienią.",
+        "Dodaj na patelnię pokrojone pomidory i smaż 2 minuty na średnim ogniu, mieszając, aż część soku odparuje.",
+        "Wlej na patelnię roztrzepane jajka i od razu zmniejsz ogień do małego. Mieszaj powoli łopatką przez 2 minuty, aż jajka utworzą miękkie grudki, ale wciąż będą lekko wilgotne.",
+        "Zdejmij patelnię z ognia, gdy jajecznica jest jeszcze delikatna i niewysuszona. Dopraw czarnym pieprzem i od razu podawaj."
       ),
       listOf(
-        "Наріжте бекон кубиком і витопіть на сухій пательні 4 хвилини на середньому вогні.",
-        "Додайте помідори кубиком і смажте 2 хвилини, доки не випарується частина соку.",
-        "Влийте збиті яйця, зменшіть вогонь до малого і мішайте 2 хвилини.",
-        "Знімайте з вогню, доки яйця ще вологі, і приправте перцем — солі бекон дав уже достатньо."
+        "Наріжте бекон невеликими кубиками. Помийте помідори й також наріжте кубиками.",
+        "Розбийте яйця в миску й злегка збийте виделкою, поки білок і жовток не змішаються.",
+        "Розігрійте суху пательню на середньому вогні. Викладіть бекон і смажте 4 хвилини, помішуючи, поки не витопиться жир і шматочки не підрум'яняться.",
+        "Додайте на пательню нарізані помідори й смажте 2 хвилини на середньому вогні, помішуючи, поки частина соку не випарується.",
+        "Влийте на пательню збиті яйця й відразу зменште вогонь до малого. Повільно перемішуйте лопаткою 2 хвилини, поки яйця не зберуться в м'які грудочки, але ще залишаться злегка вологими.",
+        "Зніміть пательню з вогню, поки яєчня ще ніжна й не пересушена. Приправте чорним перцем і відразу подавайте."
       )
     ),
     r(
@@ -998,16 +1138,22 @@ internal object EverydayHomeRecipes {
         ri("salt", 4.0, UnitCode.GRAM)
       ),
       listOf(
-        "Ugotuj ryż w osolonej wodzie 12 minut, odcedź i rozłóż, żeby wystygł i nie był kleisty.",
-        "Wytop boczek w kostce na maśle 5 minut na średnio-wysokim ogniu.",
-        "Odsuń go na brzeg, wlej roztrzepane jajka i mieszaj minutę, aż się zetną.",
-        "Dodaj ryż, posól i smaż 4 minuty na dużym ogniu, cały czas przewracając."
+        "Pokrój boczek w niedużą kostkę wielkości około 1 cm.",
+        "Wbij jajka do miski i roztrzep je widelcem, aż żółtka połączą się z białkami.",
+        "Zagotuj wodę w garnku, lekko ją posól i wsyp ryż. Gotuj 12 minut na średnim ogniu, aż ziarenka będą miękkie, ale zachowają kształt.",
+        "Odcedź ryż na sitku i rozłóż go cienką warstwą na dużym talerzu. Pozwól mu lekko przestygnąć i odparować, wtedy nie będzie się sklejać na patelni.",
+        "Rozpuść masło na dużej patelni na średnio-wysokim ogniu. Dodaj boczek i smaż 5 minut, mieszając, aż kawałki się zrumienią.",
+        "Odsuń boczek łopatką na jedną stronę patelni, a na wolne miejsce wlej roztrzepane jajka. Szybko je mieszaj przez minutę, aż przestaną być płynne i podzielą się na małe, miękkie kawałki.",
+        "Zwiększ ogień na duży, wsyp na patelnię ryż i dodaj sól. Smaż wszystko razem 4 minuty, cały czas mieszając łopatką, aż ryż dobrze się nagrzeje i lekko się zrumieni."
       ),
       listOf(
-        "Відваріть рис у підсоленій воді 12 хвилин, зцідіть і розсипте, щоб він охолов і не був клейким.",
-        "Витопіть бекон кубиком на маслі 5 хвилин на середньо-сильному вогні.",
-        "Відсуньте його до краю, влийте збиті яйця і мішайте хвилину до схоплення.",
-        "Додайте рис, посоліть і смажте 4 хвилини на сильному вогні, постійно перевертаючи."
+        "Наріжте бекон невеликими кубиками приблизно по 1 см.",
+        "Розбийте яйця в миску й збийте їх виделкою, поки жовтки й білки не змішаються.",
+        "Закип'ятіть воду в каструлі, трохи посоліть її й всипте рис. Варіть 12 хвилин на середньому вогні, поки зерна не стануть м'якими, але ще триматимуть форму.",
+        "Злийте воду з рису через сито й розкладіть його тонким шаром на великій тарілці. Дайте рису трохи охолонути й підсохнути, тоді він не злипатиметься на пательні.",
+        "Розтопіть масло на великій пательні на середньо-сильному вогні. Додайте бекон і смажте 5 хвилин, помішуючи, поки шматочки не підрум'яняться.",
+        "Відсуньте бекон лопаткою до одного краю пательні, а на вільне місце влийте збиті яйця. Швидко помішуйте їх хвилину, поки яйця не перестануть бути рідкими й не розпадуться на дрібні м'які шматочки.",
+        "Збільште вогонь до сильного, всипте на пательню рис і додайте сіль. Смажте все разом 4 хвилини, постійно помішуючи лопаткою, поки рис не прогріється й злегка не підрум'яниться."
       )
     )
   )
@@ -1027,16 +1173,18 @@ internal object EverydayHomeRecipes {
         ri("black_pepper", 2.0, UnitCode.GRAM)
       ),
       listOf(
-        "Obierz i umyj ziemniaki, pokrój je w półplasterki 5 mm, opłucz z nadmiaru skrobi i dobrze osusz.",
-        "Rozpuść masło na dużej patelni i rozłóż ziemniaki (jeśli się nie mieszczą w cienkiej warstwie, użyj dwóch patelni); smaż 6 minut, nie mieszając.",
-        "Przewróć, przykryj i smaż 10 minut na średnim ogniu, mieszając raz w połowie.",
-        "Zdejmij pokrywkę, posól i pieprz i smaż 5 minut na dużym ogniu, aż brzegi staną się chrupiące."
+        "Obierz i umyj ziemniaki. Pokrój je w półplasterki grubości około 5 mm.",
+        "Opłucz pokrojone ziemniaki na sitku pod zimną wodą, żeby zmyć nadmiar skrobi. Dokładnie osusz kawałki ręcznikiem papierowym lub czystą ściereczką, dzięki temu ziemniaki ładnie się zrumienią i nie posklejają.",
+        "Rozpuść masło na dużej patelni na średnim ogniu. Rozłóż ziemniaki cienką warstwą i smaż 6 minut bez mieszania, żeby od spodu zrobiła się złocista skórka. Jeśli ziemniaki nie mieszczą się cienką warstwą, użyj dwóch patelni.",
+        "Przewróć ziemniaki łopatką i przykryj patelnię pokrywką. Smaż na średnim ogniu 10 minut, mieszając raz w połowie czasu, aż ziemniaki zmiękną.",
+        "Zdejmij pokrywkę, dopraw ziemniaki solą i czarnym pieprzem oraz zwiększ ogień do dużego. Smaż jeszcze 5 minut, aż brzegi będą złociste i chrupiące, a środek miękki, a potem wyłącz ogień."
       ),
       listOf(
-        "Почистіть і помийте картоплю, наріжте її півкружальцями по 5 мм, промийте від зайвого крохмалю і добре обсушіть.",
-        "Розтопіть масло на великій пательні і розкладіть картоплю (якщо вона не вміщується тонким шаром, візьміть дві пательні); смажте 6 хвилин, не перемішуючи.",
-        "Переверніть, накрийте і смажте 10 хвилин на середньому вогні, перемішавши раз посередині.",
-        "Зніміть кришку, посоліть і поперчіть, смажте 5 хвилин на сильному вогні до хрустких країв."
+        "Почистіть і помийте картоплю. Наріжте її півкружальцями товщиною приблизно 5 мм.",
+        "Промийте нарізану картоплю в ситі під холодною водою, щоб змити зайвий крохмаль. Добре обсушіть шматочки паперовим або чистим кухонним рушником, тоді картопля підрум'яниться, а не злипнеться.",
+        "Розтопіть масло на великій пательні на середньому вогні. Розкладіть картоплю тонким шаром і смажте 6 хвилин, не перемішуючи, щоб знизу утворилася золотиста скоринка. Якщо вся картопля не вміщується в тонкий шар, візьміть дві пательні.",
+        "Переверніть картоплю лопаткою і накрийте пательню кришкою. Смажте на середньому вогні 10 хвилин, перемішавши один раз посередині, поки картопля не стане м'якою.",
+        "Зніміть кришку, приправте картоплю сіллю та чорним перцем і збільште вогонь до сильного. Смажте ще 5 хвилин, поки краї не стануть золотистими й хрусткими, а всередині картопля не буде м'якою, потім вимкніть вогонь."
       )
     ),
     r(
@@ -1051,18 +1199,18 @@ internal object EverydayHomeRecipes {
         ri("salt", 5.0, UnitCode.GRAM)
       ),
       listOf(
-        "Obierz i umyj ziemniaki, pokrój je w kostkę 1,5 cm.",
-        "Smaż ziemniaki na maśle pod przykryciem 14 minut na średnim ogniu.",
-        "Zdejmij pokrywkę, posól i smaż 4 minuty na dużym ogniu, aż kostki się zrumienią.",
-        "Zrób w ziemniakach tyle wgłębień, ile jest jajek, i wbij w każde po jednym.",
-        "Przykryj i trzymaj 3 minuty na małym ogniu — białko zetnie się, a żółtko zostanie płynne."
+        "Obierz ziemniaki, umyj je i pokrój w równą kostkę o wielkości około 1,5 cm.",
+        "Rozpuść masło na dużej patelni na średnim ogniu. Wsyp ziemniaki, przykryj pokrywką i smaż 14 minut, co jakiś czas mieszając, aż kostki zmiękną w środku.",
+        "Zdejmij pokrywkę, dodaj sól i zwiększ ogień na duży. Smaż jeszcze 4 minuty, co jakiś czas mieszając, aż kostki będą złociste i chrupiące.",
+        "Zmniejsz ogień na mały. Łyżką zrób w ziemniakach tyle małych wgłębień, ile masz jajek, i ostrożnie wbij do każdego po jednym jajku, starając się nie uszkodzić żółtka.",
+        "Przykryj patelnię pokrywką i smaż na małym ogniu 3 minuty, aż białko będzie całkowicie białe i ścięte, a żółtko zostanie płynne. Wyłącz ogień i podaj danie od razu, póki jest gorące."
       ),
       listOf(
-        "Почистіть і помийте картоплю, наріжте її кубиком 1,5 см.",
-        "Смажте картоплю на маслі під кришкою 14 хвилин на середньому вогні.",
-        "Зніміть кришку, посоліть і смажте 4 хвилини на сильному вогні, доки кубики не зарум'яняться.",
-        "Зробіть у картоплі стільки заглибин, скільки є яєць, і вбийте в кожну по одному.",
-        "Накрийте і тримайте 3 хвилини на малому вогні — білок схопиться, а жовток залишиться рідким."
+        "Почистіть картоплю, помийте її та наріжте однаковими кубиками приблизно по 1,5 см.",
+        "Розтопіть вершкове масло на великій пательні на середньому вогні. Викладіть картоплю, накрийте кришкою і смажте 14 хвилин, час від часу перемішуючи, поки кубики не стануть м'якими всередині.",
+        "Зніміть кришку, додайте сіль і збільште вогонь до сильного. Смажте ще 4 хвилини, іноді перемішуючи, поки кубики не стануть золотистими й хрусткими.",
+        "Зменште вогонь до малого. Ложкою зробіть у картоплі стільки невеликих ямок, скільки маєте яєць, і обережно розбийте в кожну ямку по одному яйцю, намагаючись не пошкодити жовток.",
+        "Накрийте пательню кришкою і готуйте на малому вогні 3 хвилини, поки білок не стане повністю білим і щільним, а жовток залишиться рідким. Вимкніть вогонь і подавайте страву відразу гарячою."
       )
     ),
     r(
@@ -1077,16 +1225,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 7.0, UnitCode.GRAM)
       ),
       listOf(
-        "Obierz i umyj ziemniaki, pokrój na równe kawałki, zalej osoloną wodą i gotuj 20 minut.",
-        "Odcedź i odparuj je 1 minutę w gorącym garnku — mokre ziemniaki nigdy nie dadzą gładkiego purée.",
-        "Dodaj masło i rozgnieć tłuczkiem, potem wlewaj ciepłe mleko stopniowo, mieszając.",
-        "Dopraw solą i ubijaj jeszcze pół minuty, aż purée będzie puszyste."
+        "Obierz i umyj ziemniaki. Pokrój je na równe kawałki wielkości około 4 cm, żeby wszystkie ugotowały się w tym samym czasie.",
+        "Włóż ziemniaki do garnka, zalej zimną wodą tak, żeby całkiem je przykryła, i dodaj sól. Zagotuj na dużym ogniu, potem zmniejsz ogień do średniego i gotuj 20 minut, aż ziemniaki będą miękkie i łatwo wejdzie w nie nóż.",
+        "Odcedź ziemniaki na sitku i przełóż z powrotem do gorącego garnka. Trzymaj je na małym ogniu przez 1 minutę bez pokrywki, żeby odparowała resztka wody, bo z mokrych ziemniaków nie wyjdzie gładkie purée.",
+        "Zdejmij garnek z ognia, dodaj masło i dokładnie rozgnieć ziemniaki tłuczkiem, aż znikną większe grudki. Osobno lekko podgrzej mleko, ale go nie zagotuj.",
+        "Wlewaj stopniowo ciepłe mleko do ziemniaków i mieszaj łyżką lub tłuczkiem, aż masa będzie jednolita.",
+        "Spróbuj purée, w razie potrzeby jeszcze je dosól i energicznie mieszaj łyżką lub trzepaczką jeszcze pół minuty, aż stanie się gładkie i puszyste."
       ),
       listOf(
-        "Почистіть і помийте картоплю, наріжте однаковими шматками, залийте підсоленою водою і варіть 20 хвилин.",
-        "Зцідіть і випаруйте 1 хвилину у гарячій каструлі — мокра картопля ніколи не дасть гладкого пюре.",
-        "Додайте масло і розімніть товкачем, потім поступово вливайте тепле молоко, помішуючи.",
-        "Досоліть і збивайте ще півхвилини, доки пюре не стане пишним."
+        "Почистіть і помийте картоплю. Наріжте її однаковими шматками приблизно по 4 см, щоб усі вони зварилися одночасно.",
+        "Складіть картоплю в каструлю, залийте холодною водою так, щоб вона повністю її покрила, і додайте сіль. Доведіть до кипіння на сильному вогні, потім зменште вогонь до середнього й варіть 20 хвилин, поки картопля не стане м'якою й не буде легко проколюватися ножем.",
+        "Злийте воду через сито й поверніть картоплю в ту саму гарячу каструлю. Потримайте її на малому вогні 1 хвилину без кришки, щоб випарувалася зайва волога, бо з мокрої картоплі пюре не вийде гладким.",
+        "Зніміть каструлю з вогню, додайте вершкове масло й ретельно розімніть картоплю товкачем, поки не зникнуть великі грудочки. Окремо злегка підігрійте молоко, але не доводьте його до кипіння.",
+        "Поступово вливайте тепле молоко до картоплі й перемішуйте ложкою або товкачем, поки маса не стане однорідною.",
+        "Скуштуйте пюре, за потреби ще досоліть і енергійно перемішуйте ложкою або вінчиком ще півхвилини, поки воно не стане гладким і пишним."
       ),
       courseId = "side"
     ),
@@ -1103,18 +1255,22 @@ internal object EverydayHomeRecipes {
         ri("salt", 5.0, UnitCode.GRAM)
       ),
       listOf(
-        "Obierz ziemniaki i dobrze je umyj.",
-        "Zetrzyj ziemniaki na drobnej tarce i odciśnij sok dłońmi — to on sprawia, że placki są gumowate.",
-        "Wymieszaj masę z jajkiem, mąką i solą i smaż od razu, bo starte ziemniaki szybko ciemnieją.",
-        "Nakładaj cienkie placki na dobrze rozgrzany olej i smaż po 3 minuty z każdej strony na średnio-wysokim ogniu.",
-        "Odkładaj na papierowy ręcznik i podawaj gorące, dopóki brzegi są chrupiące."
+        "Obierz ziemniaki i dokładnie je umyj pod zimną wodą.",
+        "Zetrzyj ziemniaki na drobnej tarce do miski. Potem nabieraj masę garściami i dokładnie odciśnij dłońmi nadmiar soku, bo to przez niego placki stają się gumowate.",
+        "Przełóż odciśnięte ziemniaki do czystej miski, wbij jajko i dodaj sól. Wymieszaj wszystko łyżką.",
+        "Wsyp mąkę i jeszcze raz dobrze wymieszaj łyżką, żeby nie zostało suchych grudek. Zacznij smażyć od razu, bo starte ziemniaki szybko ciemnieją.",
+        "Wlej olej na patelnię i dobrze go rozgrzej na średnio-wysokim ogniu. Nakładaj masę ziemniaczaną łyżką i lekko ją spłaszczaj, żeby placki były cienkie.",
+        "Smaż placki na średnio-wysokim ogniu po 3 minuty z każdej strony. Są gotowe, gdy zrobią się złote, a brzegi będą zrumienione i chrupiące.",
+        "Przekładaj gotowe placki na talerz z ręcznikiem papierowym, żeby odsączyć nadmiar tłuszczu. Podawaj je od razu na gorąco, dopóki brzegi są chrupiące."
       ),
       listOf(
-        "Почистіть картоплю і добре її помийте.",
-        "Натріть картоплю на дрібній тертці й відіжміть сік руками — саме він робить деруни гумовими.",
-        "Змішайте масу з яйцем, борошном і сіллю і смажте відразу, бо натерта картопля швидко темніє.",
-        "Викладайте тонкі деруни на добре розігріту олію і смажте по 3 хвилини з кожного боку на середньо-сильному вогні.",
-        "Викладайте на паперовий рушник і подавайте гарячими, доки краї хрусткі."
+        "Почистіть картоплю й добре промийте її під холодною водою.",
+        "Натріть картоплю на дрібній тертці в миску. Потім набирайте масу жменями й добре відтискайте руками зайвий сік, бо через нього деруни стають гумовими.",
+        "Перекладіть відтиснуту картоплю в чисту миску, розбийте туди яйце й додайте сіль. Перемішайте все ложкою.",
+        "Всипте борошно й ще раз добре перемішайте ложкою, щоб не залишилося сухих грудочок. Починайте смажити відразу, бо натерта картопля швидко темніє.",
+        "Налийте олію на пательню й добре розігрійте її на середньо-сильному вогні. Викладайте картопляну масу ложкою й злегка розрівнюйте її, щоб деруни вийшли тонкими.",
+        "Смажте деруни на середньо-сильному вогні по 3 хвилини з кожного боку. Вони готові, коли стануть золотистими, а краї будуть підрум'яненими й хрусткими.",
+        "Перекладайте готові деруни на тарілку з паперовим рушником, щоб увібрався зайвий жир. Подавайте їх відразу гарячими, поки краї залишаються хрусткими."
       )
     ),
     r(
@@ -1129,16 +1285,18 @@ internal object EverydayHomeRecipes {
         ri("salt", 3.0, UnitCode.GRAM)
       ),
       listOf(
-        "Roztrzep jajka z mlekiem i solą widelcem przez pełną minutę, aż masa się spieni.",
-        "Rozpuść masło na patelni na średnim ogniu, nie dopuszczając, by zbrązowiało.",
-        "Wlej masę, policz do dziesięciu i zmniejsz ogień do najmniejszego.",
-        "Przykryj i trzymaj 6 minut, aż wierzch się zetnie — bez mieszania omlet wyrośnie."
+        "Wbij jajka do miski, wlej mleko i dodaj sól.",
+        "Roztrzep jajka z mlekiem widelcem przez pełną minutę, aż na wierzchu pojawi się lekka piana.",
+        "Postaw patelnię na średnim ogniu i rozpuść masło. Pilnuj, żeby nie zaczęło brązowieć.",
+        "Wlej masę jajeczną na patelnię, policz do dziesięciu i zmniejsz ogień do najmniejszego.",
+        "Przykryj patelnię pokrywką i smaż 6 minut bez mieszania, żeby omlet wyrósł i był puszysty. Jest gotowy, gdy wierzch będzie miękki, sprężysty i przestanie być płynny, wtedy wyłącz ogień."
       ),
       listOf(
-        "Збийте яйця з молоком і сіллю виделкою цілу хвилину, доки маса не запіниться.",
-        "Розтопіть масло на пательні на середньому вогні, не давши йому підрум'янитися.",
-        "Влийте масу, порахуйте до десяти і зменшіть вогонь до найменшого.",
-        "Накрийте і тримайте 6 хвилин, доки верх не схопиться — без перемішування омлет підніметься."
+        "Розбийте яйця в миску, влийте молоко й додайте сіль.",
+        "Збийте яйця з молоком виделкою цілу хвилину, поки на поверхні не з'явиться легка піна.",
+        "Поставте пательню на середній вогонь і розтопіть масло. Стежте, щоб воно не почало темніти.",
+        "Влийте яєчну суміш на пательню, порахуйте до десяти і зменште вогонь до найменшого.",
+        "Накрийте пательню кришкою і готуйте 6 хвилин, не перемішуючи, щоб омлет піднявся і став пишним. Він готовий, коли верх стане м'яким і пружним та перестане бути рідким, тоді вимкніть вогонь."
       )
     ),
     r(
@@ -1153,16 +1311,18 @@ internal object EverydayHomeRecipes {
         ri("salt", 3.0, UnitCode.GRAM)
       ),
       listOf(
-        "Pokrój pomidory w grubą kostkę i podsmaż na maśle 3 minuty na średnio-wysokim ogniu, aż odparuje sok.",
-        "Wlej roztrzepane jajka i natychmiast zmniejsz ogień do małego.",
-        "Mieszaj łopatką 2 minuty, zgarniając masę od brzegów do środka.",
-        "Zdejmij z ognia, gdy jajka są jeszcze wilgotne, posól i podaj od razu."
+        "Umyj pomidory i pokrój je w grubą kostkę wielkości około 2 cm.",
+        "Wbij jajka do miski i roztrzep je widelcem, aż żółtka i białka się połączą.",
+        "Rozpuść masło na patelni na średnio-wysokim ogniu. Wrzuć pomidory i smaż 3 minuty, mieszając, aż zmiękną, a nadmiar soku odparuje.",
+        "Zmniejsz ogień na mały i wlej roztrzepane jajka do pomidorów. Delikatnie mieszaj łopatką 2 minuty, zgarniając jajka od brzegów patelni do środka.",
+        "Gdy jajka będą już miękkie, ale wciąż lekko wilgotne i błyszczące, zdejmij patelnię z ognia. Dodaj sól, wymieszaj i od razu przełóż jajecznicę na talerze, żeby nie wyschła."
       ),
       listOf(
-        "Наріжте помідори великим кубиком і підсмажте на маслі 3 хвилини на середньо-сильному вогні, щоб випарувався сік.",
-        "Влийте збиті яйця і відразу зменшіть вогонь до малого.",
-        "Мішайте лопаткою 2 хвилини, згортаючи масу від країв до центру.",
-        "Знімайте з вогню, доки яйця ще вологі, посоліть і подавайте відразу."
+        "Помийте помідори і наріжте їх великими кубиками приблизно по 2 см.",
+        "Розбийте яйця в миску і збийте їх виделкою, поки жовтки й білки не перемішаються.",
+        "Розтопіть вершкове масло на пательні на середньо-сильному вогні. Викладіть помідори і смажте 3 хвилини, помішуючи, поки вони не стануть м'якими, а зайвий сік не випарується.",
+        "Зменште вогонь до малого і влийте збиті яйця до помідорів. Обережно перемішуйте лопаткою 2 хвилини, згортаючи яйця від країв пательні до середини.",
+        "Коли яйця стануть м'якими, але залишаться трохи вологими й блискучими, зніміть пательню з вогню. Додайте сіль, перемішайте і відразу перекладіть яєчню на тарілки, щоб вона не пересушилася."
       )
     ),
     r(
@@ -1178,16 +1338,16 @@ internal object EverydayHomeRecipes {
         ri("salt", 2.0, UnitCode.GRAM)
       ),
       listOf(
-        "Roztrzep jajka z mlekiem i szczyptą soli w szerokim, płaskim naczyniu.",
-        "Zanurz każdą kromkę na 10 sekund z każdej strony — dłużej i chleb się rozpadnie.",
-        "Smaż na maśle po 2 minuty z każdej strony na średnim ogniu, aż będą równo złote.",
-        "Podawaj od razu, same lub z łyżką dżemu albo startym serem."
+        "Wbij jajka do szerokiego, głębokiego talerza, żeby łatwo zmieściła się w nim kromka chleba. Wlej mleko, dodaj sól i roztrzep wszystko widelcem na jednolitą masę.",
+        "Zanurz każdą kromkę chleba w masie jajecznej na 10 sekund z każdej strony. Nie trzymaj jej dłużej, bo chleb za mocno nasiąknie i zacznie się rozpadać.",
+        "Postaw patelnię na średnim ogniu i rozpuść na niej masło, żeby równomiernie pokryło dno.",
+        "Ułóż kromki chleba na patelni i smaż po 2 minuty z każdej strony na średnim ogniu, aż będą równo złote. Podawaj tosty od razu, póki są ciepłe."
       ),
       listOf(
-        "Збийте яйця з молоком і дрібкою солі в широкій плоскій посудині.",
-        "Занурте кожну скибку на 10 секунд з кожного боку — довше, і хліб розлізеться.",
-        "Смажте на маслі по 2 хвилини з кожного боку на середньому вогні до рівного золотого кольору.",
-        "Подавайте відразу — самі або з ложкою джему чи тертим сиром."
+        "Розбийте яйця в широку глибоку тарілку, щоб у неї легко помістилася скибка хліба. Влийте молоко, додайте сіль і збийте все виделкою до однорідності.",
+        "Умочіть кожну скибку хліба в яєчну суміш на 10 секунд з кожного боку. Не тримайте довше, бо хліб надто розмокне й почне розпадатися.",
+        "Поставте пательню на середній вогонь і розтопіть на ній вершкове масло, щоб воно рівномірно покрило дно.",
+        "Викладіть скибки хліба на пательню й смажте по 2 хвилини з кожного боку на середньому вогні, поки вони не стануть рівномірно золотистими. Подавайте грінки відразу, поки вони гарячі."
       )
     ),
     r(
@@ -1204,16 +1364,22 @@ internal object EverydayHomeRecipes {
         ri("salt", 2.0, UnitCode.GRAM)
       ),
       listOf(
-        "Roztrzep jajka z cukrem i solą, wlej połowę mleka i wsyp mąkę — wymieszaj do gładkości.",
-        "Dolej resztę mleka i rozpuszczone masło; ciasto ma mieć konsystencję śmietanki.",
-        "Odstaw na 10 minut, żeby mąka wchłonęła płyn — naleśniki nie będą się rwać.",
-        "Smaż na gorącej patelni po 60 sekund z pierwszej strony i 30 sekund z drugiej."
+        "Rozpuść masło w małym garnku na małym ogniu lub w mikrofalówce i odstaw, żeby lekko przestygło.",
+        "Wbij jajka do dużej miski. Dodaj cukier i sól i roztrzep trzepaczką.",
+        "Wlej połowę mleka i wsyp mąkę. Mieszaj trzepaczką, aż znikną grudki.",
+        "Dolej resztę mleka oraz rozpuszczone masło i dokładnie wymieszaj trzepaczką. Ciasto powinno być gładkie i płynne jak śmietanka.",
+        "Odstaw ciasto na 10 minut. W tym czasie mąka wchłonie płyn i naleśniki nie będą się rwać.",
+        "Dobrze rozgrzej suchą patelnię na średnim ogniu. Wlej trochę ciasta na środek i szybko zakręć patelnią, żeby rozlało się cienką warstwą. Smaż 60 sekund, aż góra przestanie być mokra, a brzegi lekko się zarumienią.",
+        "Ostrożnie podważ naleśnik łopatką i przewróć go na drugą stronę. Smaż jeszcze 30 sekund, aż od spodu pojawią się lekkie rumiane plamki. W ten sam sposób usmaż resztę ciasta, układając gotowe naleśniki na talerzu."
       ),
       listOf(
-        "Збийте яйця з цукром і сіллю, влийте половину молока і всипте борошно — розмішайте до гладкості.",
-        "Долийте решту молока і розтоплене масло; тісто має бути консистенції вершків.",
-        "Дайте постояти 10 хвилин, щоб борошно вбрало рідину — млинці не рватимуться.",
-        "Смажте на гарячій пательні по 60 секунд з першого боку і 30 секунд з другого."
+        "Розтопіть масло в маленькій каструлі на малому вогні або в мікрохвильовці й відставте, щоб воно трохи охололо.",
+        "Розбийте яйця у велику миску. Додайте цукор і сіль та збийте вінчиком.",
+        "Влийте половину молока й всипте борошно. Мішайте вінчиком, поки не зникнуть грудочки.",
+        "Долийте решту молока й розтоплене масло та добре перемішайте вінчиком. Тісто має вийти гладким і рідким, як вершки.",
+        "Залиште тісто постояти 10 хвилин. За цей час борошно вбере рідину, і тоді млинці не будуть рватися.",
+        "Добре розігрійте суху пательню на середньому вогні. Налийте трохи тіста в центр і швидко покрутіть пательню, щоб воно розтеклося тонким шаром. Смажте 60 секунд, поки верх не перестане бути вологим, а краї злегка не підрум'яняться.",
+        "Обережно підчепіть млинець лопаткою й переверніть. Смажте ще 30 секунд, поки знизу не з'являться легкі рум'яні плямки. Так само посмажте решту тіста, складаючи готові млинці на тарілку."
       )
     ),
     r(
@@ -1231,16 +1397,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 2.0, UnitCode.GRAM)
       ),
       listOf(
-        "Rozgnieć widelcem bardzo dojrzałe banany — one zastępują w tym ciaście cukier.",
-        "Wmieszaj jajka, mleko, mąkę z proszkiem do pieczenia i sól; mieszaj krótko, grudki są tu w porządku.",
-        "Nakładaj łyżką małe placuszki na rozgrzane masło i smaż 2–3 minuty na średnim ogniu.",
-        "Przewróć, gdy na wierzchu pojawią się pęcherzyki, i dosmaż jeszcze 2 minuty."
+        "Obierz bardzo dojrzałe banany ze skórki, włóż do dużej miski i rozgnieć widelcem, aż nie będzie dużych kawałków. Dojrzałe banany są naturalnie słodkie, więc placuszki będą smaczne same w sobie.",
+        "Wbij do bananów jajka, wlej mleko i dodaj sól. Wymieszaj wszystko trzepaczką albo widelcem.",
+        "Wsyp mąkę z proszkiem do pieczenia i krótko wymieszaj łyżką, tylko do połączenia składników. Małe grudki w cieście są w porządku, bo dzięki temu placuszki będą bardziej puszyste.",
+        "Rozpuść masło na patelni na średnim ogniu. Nakładaj ciasto łyżką, formując małe okrągłe placuszki z niewielkimi odstępami.",
+        "Smaż placuszki 2–3 minuty na średnim ogniu. Gdy na wierzchu pojawią się pęcherzyki, a spód zrobi się złoty, możesz je przewrócić.",
+        "Ostrożnie przewróć placuszki łopatką i dosmaż jeszcze 2 minuty na średnim ogniu. Są gotowe, gdy będą puszyste i złote z obu stron."
       ),
       listOf(
-        "Розімніть виделкою дуже стиглі банани — саме вони замінюють у цьому тісті цукор.",
-        "Вмішайте яйця, молоко, борошно з розпушувачем і сіль; мішайте недовго, грудочки тут не завадять.",
-        "Викладайте ложкою маленькі оладки на розігріте масло і смажте 2–3 хвилини на середньому вогні.",
-        "Перевертайте, коли на поверхні з'являться бульбашки, і досмажте ще 2 хвилини."
+        "Почистіть дуже стиглі банани від шкірки, покладіть у велику миску й розімніть виделкою, щоб не залишилося великих шматочків. Стиглі банани природно солодкі, тому оладки будуть смачними самі по собі.",
+        "Розбийте до бананів яйця, влийте молоко й додайте сіль. Перемішайте все вінчиком або виделкою.",
+        "Всипте борошно та розпушувач і недовго перемішайте ложкою, поки сухе борошно не змішається з рідиною. Маленькі грудочки в тісті можна залишити, тоді оладки будуть пишнішими.",
+        "Розтопіть масло на пательні на середньому вогні. Викладайте тісто ложкою, формуючи невеликі круглі оладки й залишаючи між ними трохи місця.",
+        "Смажте оладки 2–3 хвилини на середньому вогні. Коли на поверхні з'являться бульбашки, а низ стане золотистим, їх можна перевертати.",
+        "Обережно переверніть оладки лопаткою й досмажте ще 2 хвилини на середньому вогні. Вони готові, коли стануть пишними й золотистими з обох боків."
       )
     ),
     r(
@@ -1257,16 +1427,20 @@ internal object EverydayHomeRecipes {
         ri("butter", 20.0, UnitCode.GRAM)
       ),
       listOf(
-        "Przesiej mąkę z kakao — nieprzesiane kakao zostanie w cieście ciemnymi grudkami.",
-        "Roztrzep jajka z cukrem, wlej mleko i wmieszaj suche składniki do gładkości.",
-        "Dodaj rozpuszczone masło i odstaw ciasto na 10 minut.",
-        "Smaż na gorącej patelni po 60 sekund z każdej strony; kakaowe ciasto rumieni się szybciej, więc pilnuj ognia."
+        "Przesiej mąkę razem z kakao przez sitko do miski. Dzięki temu w cieście nie zostaną ciemne grudki kakao.",
+        "Rozpuść masło na małym ogniu w małym garnku lub na patelni i odstaw, żeby lekko przestygło.",
+        "Do dużej miski wbij jajka, dodaj cukier i roztrzep trzepaczką do połączenia składników.",
+        "Wlej do miski mleko i wymieszaj. Stopniowo wsypuj przesianą mąkę z kakao, cały czas mieszając trzepaczką, aż znikną wszystkie grudki.",
+        "Wlej rozpuszczone masło, wymieszaj ciasto trzepaczką i odstaw je na 10 minut. Dzięki temu naleśniki nie będą się rwać przy przewracaniu.",
+        "Dobrze rozgrzej patelnię na średnim ogniu. Wlej porcję ciasta, obracając patelnię, żeby rozlało się cienką warstwą, i smaż po 60 sekund z każdej strony. Pilnuj ognia, bo kakaowe ciasto rumieni się szybciej: przewróć naleśnik, gdy brzegi lekko podeschną, a powierzchnia stanie się matowa."
       ),
       listOf(
-        "Просійте борошно з какао — непросіяне какао залишиться в тісті темними грудочками.",
-        "Збийте яйця з цукром, влийте молоко і вмішайте сухі складники до гладкості.",
-        "Додайте розтоплене масло і дайте тісту постояти 10 хвилин.",
-        "Смажте на гарячій пательні по 60 секунд з кожного боку; тісто з какао рум'яниться швидше, тож пильнуйте вогонь."
+        "Просійте борошно разом із какао через сито в миску. Так у тісті не залишиться темних грудочок какао.",
+        "Розтопіть вершкове масло на малому вогні в невеликій каструлі або на пательні та відставте, щоб трохи охололо.",
+        "У велику миску розбийте яйця, додайте цукор і збийте вінчиком до однорідності.",
+        "Влийте в миску молоко й перемішайте. Поступово всипайте просіяне борошно з какао, постійно мішаючи вінчиком, поки не зникнуть усі грудочки.",
+        "Влийте розтоплене масло, перемішайте тісто вінчиком і залиште його постояти 10 хвилин. Тоді млинці не будуть рватися під час перевертання.",
+        "Добре розігрійте пательню на середньому вогні. Налийте трохи тіста, повертаючи пательню, щоб воно розтеклося тонким шаром, і смажте по 60 секунд з кожного боку. Пильнуйте вогонь, бо тісто з какао темніє швидше: перевертайте млинець, коли краї підсохнуть, а поверхня перестане блищати."
       ),
       emoji = "🥞"
     ),
@@ -1283,16 +1457,18 @@ internal object EverydayHomeRecipes {
         ri("salt", 2.0, UnitCode.GRAM)
       ),
       listOf(
-        "Zalej opłukany ryż {q:200 ml} wody i gotuj 7 minut na małym ogniu, aż woda wsiąknie.",
-        "Wlej mleko, dodaj cukier i szczyptę soli, zagotuj i zmniejsz ogień do najmniejszego.",
-        "Gotuj 12 minut, mieszając co 2–3 minuty, żeby mleko nie przypaliło się na dnie.",
-        "Zdejmij z ognia, wmieszaj masło i odstaw na 5 minut pod przykryciem, aż ryż zgęstnieje."
+        "Wsyp ryż na sitko i opłucz pod bieżącą zimną wodą, aż woda będzie prawie przezroczysta.",
+        "Przełóż opłukany ryż do garnka, zalej {q:200 ml} wody i zagotuj. Zmniejsz ogień na mały i gotuj 7 minut, aż ryż wchłonie całą wodę.",
+        "Wlej mleko, dodaj cukier i sól, a potem wymieszaj łyżką. Zagotuj całość na średnim ogniu, pilnując, żeby mleko nie wykipiało, i od razu zmniejsz ogień do najmniejszego.",
+        "Gotuj ryż na najmniejszym ogniu 12 minut, mieszając łyżką co 2–3 minuty, żeby mleko nie przypaliło się na dnie. Gdy ziarna będą miękkie, a całość wyraźnie zgęstnieje, zdejmij garnek z ognia.",
+        "Dodaj masło i wymieszaj, aż się rozpuści. Przykryj garnek pokrywką i odstaw na 5 minut, żeby ryż jeszcze bardziej zgęstniał i stał się kremowy."
       ),
       listOf(
-        "Залийте промитий рис {q:200 ml} води і варіть 7 хвилин на малому вогні, доки вода не вбереться.",
-        "Влийте молоко, додайте цукор і дрібку солі, доведіть до кипіння і зменшіть вогонь до найменшого.",
-        "Варіть 12 хвилин, помішуючи кожні 2–3 хвилини, щоб молоко не пригоріло на дні.",
-        "Знявши з вогню, вмішайте масло і дайте настоятися 5 хвилин під кришкою до загустіння."
+        "Висипте рис у сито і промийте під проточною холодною водою, поки вода не стане майже прозорою.",
+        "Перекладіть промитий рис у каструлю, залийте {q:200 ml} води і доведіть до кипіння. Зменште вогонь до малого і варіть 7 хвилин, поки рис не вбере всю воду.",
+        "Влийте молоко, додайте цукор і сіль, потім перемішайте ложкою. Доведіть кашу до кипіння на середньому вогні, стежачи, щоб молоко не втекло, і відразу зменште вогонь до найменшого.",
+        "Варіть кашу на найменшому вогні 12 хвилин, помішуючи ложкою кожні 2–3 хвилини, щоб молоко не пригоріло до дна. Коли рис стане м'яким, а каша помітно загусне, зніміть каструлю з вогню.",
+        "Додайте вершкове масло і перемішайте, поки воно не розтопиться. Накрийте каструлю кришкою і залиште кашу на 5 хвилин, щоб вона стала ще густішою й ніжнішою."
       )
     ),
     r(
@@ -1307,16 +1483,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 5.0, UnitCode.GRAM)
       ),
       listOf(
-        "Ugotuj makaron w osolonej wodzie al dente, zachowując pół szklanki wody.",
-        "Na drugiej patelni zagotuj passatę i gotuj ją 6 minut na średnim ogniu, aż zgęstnieje.",
-        "Zdejmij z ognia i wmieszaj zimne masło w kawałkach — to ono zrobi sos aksamitnym.",
-        "Dodaj makaron i łyżkę wody z gotowania, posól i wymieszaj przez minutę."
+        "Pokrój zimne masło w małe kawałki i włóż z powrotem do lodówki, żeby zostało zimne do końca gotowania.",
+        "Zagotuj wodę w dużym garnku, lekko ją posól i wrzuć makaron. Gotuj zgodnie z czasem na opakowaniu, aż będzie miękki, ale jeszcze sprężysty.",
+        "Zanim odcedzisz makaron, odlej trochę wody z garnka do kubka. Następnie odcedź makaron na sitku.",
+        "Wlej passatę pomidorową na patelnię i zagotuj na średnim ogniu. Gotuj 6 minut, co jakiś czas mieszając, aż sos wyraźnie zgęstnieje.",
+        "Zdejmij patelnię z ognia i dodaj kawałki zimnego masła. Mieszaj powoli łyżką, aż masło całkowicie się rozpuści, a sos będzie gładki i kremowy.",
+        "Przełóż ugotowany makaron do sosu, dolej trochę odlanej wody z gotowania i dodaj sól. Mieszaj wszystko razem przez minutę, aż sos dokładnie oblepi makaron, i od razu podawaj."
       ),
       listOf(
-        "Відваріть макарони в підсоленій воді al dente, залишивши півсклянки відвару.",
-        "На пательні закип'ятіть пасату і варіть 6 хвилин на середньому вогні до загустіння.",
-        "Знявши з вогню, вмішайте холодне масло шматочками — саме воно зробить соус бархатистим.",
-        "Додайте макарони і ложку відвару, посоліть і перемішайте протягом хвилини."
+        "Наріжте холодне масло невеликими шматочками й покладіть назад у холодильник, щоб воно залишилося холодним до кінця готування.",
+        "Закип'ятіть воду у великій каструлі, трохи посоліть її й всипте макарони. Варіть за часом на упаковці, поки вони не стануть м'якими, але ще пружними.",
+        "Перед тим як зливати воду, відлийте трохи гарячої води з каструлі в чашку. Потім злийте решту води через сито.",
+        "Вилийте томатну пасату на пательню й доведіть до кипіння на середньому вогні. Варіть 6 хвилин, час від часу помішуючи, поки соус не стане помітно густішим.",
+        "Зніміть пательню з вогню й додайте шматочки холодного масла. Повільно перемішуйте ложкою, поки масло повністю не розтопиться й соус не стане гладким і ніжним.",
+        "Викладіть відварені макарони в соус, влийте трохи залишеної води з каструлі й додайте сіль. Перемішуйте все разом протягом хвилини, щоб соус рівномірно покрив макарони, і відразу подавайте."
       )
     ),
     r(
@@ -1331,16 +1511,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 4.0, UnitCode.GRAM)
       ),
       listOf(
-        "Ugotuj makaron w osolonej wodzie i dobrze odcedź.",
-        "Rozpuść masło na dużej patelni i podsmaż makaron 4 minuty na średnio-wysokim ogniu, aż gdzieniegdzie się zrumieni.",
-        "Wlej roztrzepane z solą jajka i mieszaj 1,5 minuty, żeby oblepiły każdą nitkę.",
-        "Zdejmij z ognia natychmiast, gdy jajka się zetną — przesmażone zrobią się sypkie."
+        "Wbij jajka do miski, dodaj sól i roztrzep je widelcem, aż żółtka połączą się z białkami.",
+        "Zagotuj wodę w dużym garnku i lekko ją posól. Wrzuć makaron do wrzącej wody i gotuj według czasu na opakowaniu, aż będzie miękki, ale jeszcze sprężysty.",
+        "Odcedź makaron na sitku i dokładnie go odsącz, żeby na patelni nie było nadmiaru wody.",
+        "Rozpuść masło na dużej patelni na średnio-wysokim ogniu. Wrzuć makaron i podsmażaj 4 minuty, mieszając co jakiś czas łopatką, aż gdzieniegdzie lekko się zrumieni.",
+        "Wlej do makaronu roztrzepane jajka i cały czas mieszaj łopatką przez 1,5 minuty, żeby jajka równomiernie oblepiły cały makaron.",
+        "Zdejmij patelnię z ognia od razu, gdy jajka przestaną być płynne, bo przesmażone staną się suche."
       ),
       listOf(
-        "Відваріть макарони в підсоленій воді і добре зцідіть.",
-        "Розтопіть масло на великій пательні і підсмажте макарони 4 хвилини на середньо-сильному вогні до місцями рум'яного кольору.",
-        "Влийте збиті з сіллю яйця і мішайте 1,5 хвилини, щоб вони обліпили кожну макаронину.",
-        "Знімайте з вогню відразу, як яйця схопляться — пересмажені стануть сухими."
+        "Розбийте яйця в миску, додайте сіль і збийте їх виделкою, поки жовтки й білки не змішаються.",
+        "Закип'ятіть воду у великій каструлі й трохи посоліть її. Опустіть макарони в киплячу воду й варіть за часом на упаковці, поки вони не стануть м'якими, але ще пружними.",
+        "Злийте воду з макаронів через сито й дайте їм добре стекти, щоб макарони не були мокрими на пательні.",
+        "Розтопіть масло на великій пательні на середньо-сильному вогні. Викладіть макарони й підсмажуйте 4 хвилини, періодично помішуючи лопаткою, поки вони місцями не підрум'яняться.",
+        "Влийте до макаронів збиті яйця й постійно помішуйте лопаткою 1,5 хвилини, щоб яйця рівномірно покрили всі макарони.",
+        "Зніміть пательню з вогню одразу, як яйця перестануть бути рідкими, бо пересмажені вони стануть сухими."
       ),
       emoji = "🍝"
     ),
@@ -1357,16 +1541,18 @@ internal object EverydayHomeRecipes {
         ri("butter", 25.0, UnitCode.GRAM)
       ),
       listOf(
-        "Rozetrzyj twaróg widelcem z jajkiem i cukrem na jednolitą masę.",
-        "Wsyp {q:35 g} mąki i wymieszaj; resztę mąki rozsyp na stolnicy do formowania.",
-        "Formuj krążki grubości 1,5 cm, obtocz je w mące i otrzep nadmiar.",
-        "Smaż na maśle po 3 minuty z każdej strony na małym ogniu — na dużym przypalą się, zostając surowe w środku."
+        "Przełóż twaróg do miski, wbij jajko i dodaj cukier. Dokładnie rozetrzyj wszystko widelcem na gładką, miękką masę bez dużych grudek.",
+        "Wsyp do miski {q:35 g} mąki i wymieszaj łyżką. Resztę mąki rozsyp cienką warstwą na desce do formowania placuszków.",
+        "Nabieraj dłońmi niewielkie porcje masy twarogowej i formuj okrągłe placuszki grubości około 1,5 cm. Obtocz każdy w mące na desce i delikatnie strzep nadmiar.",
+        "Postaw patelnię na małym ogniu i rozpuść masło.",
+        "Ułóż placuszki na patelni i smaż na małym ogniu po 3 minuty z każdej strony, aż się zrumienią na złoto. Nie zwiększaj ognia, bo inaczej przypalą się z zewnątrz, a w środku zostaną surowe."
       ),
       listOf(
-        "Розітріть сир виделкою з яйцем і цукром до однорідної маси.",
-        "Всипте {q:35 g} борошна і перемішайте; решту борошна насипте на дошку для формування.",
-        "Формуйте кружальця товщиною 1,5 см, обкачайте в борошні і струсіть надлишок.",
-        "Смажте на маслі по 3 хвилини з кожного боку на малому вогні — на сильному підгорять, залишившись сирими всередині."
+        "Викладіть кисломолочний сир у миску, розбийте туди яйце і додайте цукор. Ретельно розітріть усе виделкою до однорідної м'якої маси без великих грудочок.",
+        "Всипте в миску {q:35 g} борошна й перемішайте ложкою. Решту борошна розсипте тонким шаром на дошці для формування сирників.",
+        "Беріть руками невеликі порції сирної маси і формуйте круглі сирники завтовшки приблизно 1,5 см. Обваляйте кожен у борошні на дошці й легенько струсіть зайве.",
+        "Поставте пательню на малий вогонь і розтопіть вершкове масло.",
+        "Викладіть сирники на пательню і смажте на малому вогні по 3 хвилини з кожного боку до золотистої скоринки. Не збільшуйте вогонь, бо інакше сирники підгорять зовні, але залишаться сирими всередині."
       )
     ),
     r(
@@ -1382,16 +1568,22 @@ internal object EverydayHomeRecipes {
         ri("salt", 4.0, UnitCode.GRAM)
       ),
       listOf(
-        "Rozetrzyj twaróg z jajkiem i solą, dodaj mąkę i zagnieć miękkie, lekko klejące ciasto.",
-        "Podziel je na dwa walce, spłaszcz je i pokrój na ukos w romby wielkości kęsa.",
-        "Wrzucaj kluski na osolony wrzątek i gotuj 3 minuty od wypłynięcia na powierzchnię.",
-        "Odcedź i od razu przełóż na patelnię z rozpuszczonym masłem, delikatnie przewracając."
+        "Włóż twaróg do miski, wbij jajko i dodaj sól. Dokładnie rozgnieć wszystko widelcem, żeby nie było dużych grudek.",
+        "Wsyp prawie całą mąkę, zostawiając trochę do podsypania blatu, i zagnieć rękami miękkie, lekko klejące ciasto.",
+        "Posyp blat resztą mąki, podziel ciasto na pół i uformuj dwa wałki grubości około 2 cm. Lekko spłaszcz je dłonią i pokrój nożem na ukos w nieduże kawałki wielkości kęsa.",
+        "Zagotuj wodę w dużym garnku na dużym ogniu i lekko ją posól.",
+        "Ostrożnie wrzuć kluski do gotującej się wody i raz zamieszaj łyżką, żeby nie przywarły do dna.",
+        "Zmniejsz ogień na średni. Gdy kluski wypłyną na powierzchnię, gotuj je jeszcze 3 minuty, aż będą miękkie i puszyste.",
+        "Odcedź kluski na sitku. Na patelni rozpuść masło na małym ogniu, przełóż gorące kluski i delikatnie wymieszaj, żeby masło pokryło każdą z nich."
       ),
       listOf(
-        "Розітріть сир з яйцем і сіллю, додайте борошно і замісіть м'яке, трохи липке тісто.",
-        "Поділіть його на два валики, приплющіть і наріжте навскіс ромбиками на один укус.",
-        "Вкидайте вареники в підсолений окріп і варіть 3 хвилини з моменту, коли вони випливуть.",
-        "Зцідіть і відразу перекладіть на пательню з розтопленим маслом, обережно перевертаючи."
+        "Викладіть кисломолочний сир у миску, розбийте до нього яйце і додайте сіль. Добре розімніть усе виделкою, щоб не залишилося великих грудочок.",
+        "Всипте майже все борошно, залишивши трохи для посипання столу, і замісіть руками м'яке, злегка липке тісто.",
+        "Посипте стіл рештою борошна, поділіть тісто навпіл і сформуйте два валики завтовшки приблизно 2 см. Злегка притисніть їх долонею і наріжте ножем навскіс на невеликі шматочки на один укус.",
+        "Закип'ятіть воду у великій каструлі на сильному вогні й трохи посоліть її.",
+        "Обережно опустіть вареники в киплячу воду й один раз перемішайте ложкою, щоб вони не прилипли до дна.",
+        "Зменште вогонь до середнього. Коли вареники спливуть на поверхню, варіть їх ще 3 хвилини, поки вони не стануть м'якими й пухкими.",
+        "Злийте воду через сито. На пательні розтопіть вершкове масло на малому вогні, викладіть гарячі вареники й обережно перемішайте, щоб масло вкрило кожен шматочок."
       )
     ),
     r(
@@ -1406,16 +1598,16 @@ internal object EverydayHomeRecipes {
         ri("black_pepper", 1.0, UnitCode.GRAM)
       ),
       listOf(
-        "Zetrzyj ser na grubych oczkach i posmaruj masłem jedną stronę każdej kromki.",
-        "Ułóż połowę kromek na patelni masłem do dołu, nasyp ser, oprósz pieprzem i przykryj pozostałymi kromkami.",
-        "Smaż 3 minuty na małym ogniu, przyciskając łopatką — przy większym ogniu chleb przypali się, zanim ser się rozpuści.",
-        "Przewróć i smaż jeszcze 3 minuty, aż ser pociągnie się przy przekrojeniu."
+        "Zetrzyj żółty ser na tarce o grubych oczkach. Posmaruj masłem jedną stronę każdej kromki chleba.",
+        "Ułóż połowę kromek masłem do dołu na desce lub talerzu. Rozłóż na nich starty ser, posyp czarnym pieprzem i przykryj pozostałymi kromkami masłem do góry.",
+        "Przełóż tosty na suchą patelnię i smaż 3 minuty na małym ogniu, lekko przyciskając łopatką. Ważne, żeby ogień był mały, bo na dużym chleb przypali się, zanim ser się rozpuści.",
+        "Ostrożnie przewróć tosty łopatką i smaż jeszcze 3 minuty na małym ogniu, aż chleb z obu stron będzie złoty i chrupiący, a ser w środku całkiem się rozpuści i zacznie się ciągnąć po przekrojeniu."
       ),
       listOf(
-        "Натріть сир на великій тертці і намажте маслом один бік кожної скибки.",
-        "Викладіть половину скибок на пательню маслом донизу, насипте сир, поперчіть і накрийте рештою скибок.",
-        "Смажте 3 хвилини на малому вогні, притискаючи лопаткою — на сильному хліб підгорить раніше, ніж розтане сир.",
-        "Переверніть і смажте ще 3 хвилини, доки сир не почне тягнутися при розрізанні."
+        "Натріть твердий сир на великій тертці. Змастіть кожну скибку хліба маслом з одного боку.",
+        "Покладіть половину скибок маслом донизу на дошку або тарілку. Зверху викладіть натертий сир, посипте чорним перцем і накрийте рештою хліба маслом догори.",
+        "Перекладіть тости на суху пательню й смажте 3 хвилини на малому вогні, злегка притискаючи лопаткою. Важливо тримати саме малий вогонь, бо на сильному хліб підгорить раніше, ніж сир розплавиться.",
+        "Обережно переверніть тости лопаткою й смажте ще 3 хвилини на малому вогні, поки хліб з обох боків не стане хрустким і золотистим, а сир усередині повністю не розплавиться й не почне тягнутися при розрізанні."
       )
     ),
     r(
@@ -1429,16 +1621,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 5.0, UnitCode.GRAM)
       ),
       listOf(
-        "Wrzuć mrożone pierogi na osolony wrzątek i gotuj 5 minut od wypłynięcia.",
-        "Odcedź je i odstaw na 2 minuty, żeby obeschły — mokre nie zrumienią się nigdy.",
-        "Rozpuść masło na patelni i rozłóż pierogi w jednej warstwie.",
-        "Smaż po 3 minuty z każdej strony na średnim ogniu, aż boki będą złote i chrupiące."
+        "Zagotuj wodę w dużym garnku i dodaj sól.",
+        "Ostrożnie wrzuć mrożone pierogi do wrzącej wody i raz zamieszaj łyżką, żeby nie przywarły do dna.",
+        "Gdy pierogi wypłyną na powierzchnię, zmniejsz ogień do średniego i gotuj je jeszcze 5 minut, aż ciasto będzie miękkie.",
+        "Odcedź pierogi na sitku i zostaw je na 2 minuty, żeby obeschły. Mokre pierogi nie zrumienią się dobrze na patelni.",
+        "Rozpuść masło na dużej patelni na średnim ogniu. Ułóż pierogi w jednej warstwie tak, żeby się ze sobą nie stykały.",
+        "Smaż pierogi na średnim ogniu po 3 minuty z każdej strony, ostrożnie przewracając je łopatką. Są gotowe, gdy z obu stron będą złote i chrupiące, wtedy wyłącz ogień."
       ),
       listOf(
-        "Вкиньте заморожені вареники в підсолений окріп і варіть 5 хвилин з моменту, коли випливуть.",
-        "Зцідіть і дайте постояти 2 хвилини, щоб обсохли — мокрі ніколи не зарум'яняться.",
-        "Розтопіть масло на пательні і розкладіть вареники одним шаром.",
-        "Смажте по 3 хвилини з кожного боку на середньому вогні, доки боки не стануть золотими і хрусткими."
+        "Закип'ятіть воду у великій каструлі й додайте сіль.",
+        "Обережно опустіть заморожені вареники в киплячу воду й один раз перемішайте ложкою, щоб вони не прилипли до дна.",
+        "Коли вареники спливуть на поверхню, зменште вогонь до середнього й варіть їх ще 5 хвилин, поки тісто не стане м'яким.",
+        "Злийте воду через сито й залиште вареники в ньому на 2 хвилини, щоб вони обсохли. Якщо вареники будуть мокрими, на пательні вони не зарум'яняться.",
+        "Розтопіть масло на великій пательні на середньому вогні. Викладіть вареники в один шар так, щоб вони не торкалися один одного.",
+        "Смажте вареники на середньому вогні по 3 хвилини з кожного боку, обережно перевертаючи лопаткою. Вони готові, коли обидва боки стануть золотистими й хрусткими, тоді вимкніть вогонь."
       )
     ),
     r(
@@ -1454,16 +1650,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 3.0, UnitCode.GRAM)
       ),
       listOf(
-        "Zalej jajka wrzątkiem i gotuj 9 minut, potem ostudź pod zimną wodą i obierz.",
-        "Pokrój pomidory w ósemki, a jajka w ćwiartki.",
-        "Wymieszaj mix sałat z pomidorami w misce i posól.",
-        "Rozprowadź majonez łyżką wody, polej sałatkę i ułóż na wierzchu jajka."
+        "Umyj pomidory i pokrój je w cząstki.",
+        "Włóż jajka do małego garnka, zalej wrzątkiem i gotuj na twardo 9 minut na średnim ogniu.",
+        "Odlej gorącą wodę i zalej jajka zimną wodą, żeby ostygły. Potem obierz je ze skorupki i pokrój każde na ćwiartki.",
+        "Włóż do miski mix sałat i pokrojone pomidory. Dodaj sól i delikatnie wymieszaj łyżką.",
+        "W małej miseczce wymieszaj majonez z łyżką wody, aż sos stanie się gładki i nieco rzadszy.",
+        "Polej sałatkę sosem z majonezu, a na wierzchu ułóż ćwiartki jajek."
       ),
       listOf(
-        "Залийте яйця окропом і варіть 9 хвилин, потім остудіть під холодною водою і почистіть.",
-        "Наріжте помідори часточками, а яйця — четвертинками.",
-        "Перемішайте салатний мікс із помідорами в мисці і посоліть.",
-        "Розведіть майонез ложкою води, полийте салат і викладіть згори яйця."
+        "Помийте помідори і наріжте їх часточками.",
+        "Покладіть яйця в невелику каструлю, залийте киплячою водою і варіть вкруту 9 хвилин на середньому вогні.",
+        "Злийте гарячу воду і залийте яйця холодною водою, щоб вони охололи. Потім почистіть їх від шкаралупи і розріжте кожне на четвертинки.",
+        "Викладіть у миску салатний мікс і нарізані помідори. Додайте сіль і обережно перемішайте ложкою.",
+        "У невеликій мисці розмішайте майонез зі столовою ложкою води, поки соус не стане однорідним і трохи рідшим.",
+        "Полийте салат соусом із майонезу, а зверху викладіть четвертинки яєць."
       ),
       emoji = "🥗"
     ),
@@ -1478,16 +1678,16 @@ internal object EverydayHomeRecipes {
         ri("sugar", 10.0, UnitCode.GRAM)
       ),
       listOf(
-        "Obierz banany, połam je na kawałki i włóż do blendera — najlepsze są te z brązowymi plamkami.",
-        "Wlej dobrze zimne mleko i dodaj cukier.",
-        "Miksuj 40 sekund na najwyższych obrotach, aż koktajl się spieni.",
-        "Rozlej od razu do szklanek — po kilku minutach piana opada."
+        "Obierz banany, połam je na kawałki i włóż do blendera. Najlepsze są dojrzałe banany z brązowymi plamkami na skórce.",
+        "Wlej dobrze schłodzone mleko i wsyp cukier.",
+        "Miksuj wszystko na najwyższych obrotach przez 40 sekund, aż napój będzie zupełnie gładki, a na wierzchu pojawi się lekka piana.",
+        "Od razu rozlej koktajl do szklanek i podawaj, bo piana szybko opada."
       ),
       listOf(
-        "Почистіть банани, поламайте на шматки і покладіть у блендер — найкращі ті, що з коричневими крапками.",
-        "Влийте добре охолоджене молоко і додайте цукор.",
-        "Збивайте 40 секунд на найвищих обертах, доки коктейль не запіниться.",
-        "Розлийте відразу по склянках — за кілька хвилин піна осідає."
+        "Почистіть банани, поламайте їх на шматки і покладіть у блендер. Найсмачніше виходить зі стиглих бананів із коричневими крапками на шкірці.",
+        "Влийте добре охолоджене молоко і всипте цукор.",
+        "Збивайте все на найвищій швидкості 40 секунд, поки напій не стане однорідним, а зверху не з'явиться легка піна.",
+        "Відразу розлийте коктейль по склянках і подавайте, тому що піна швидко осідає."
       ),
       emoji = "🥤"
     ),
@@ -1505,18 +1705,20 @@ internal object EverydayHomeRecipes {
         ri("salt", 6.0, UnitCode.GRAM)
       ),
       listOf(
-        "Obierz i umyj ziemniaki, większe przekrój na pół.",
-        "Ugotuj ziemniaki w osolonej wodzie 20 minut, aż będą miękkie.",
-        "Pokrój rybę na porcje, osusz i posól; obtocz w mące, a potem w roztrzepanym jajku.",
-        "Smaż na rozgrzanym oleju po 3–4 minuty z każdej strony na średnim ogniu, nie ruszając w trakcie.",
-        "Podaj rybę z ziemniakami polanymi tłuszczem z patelni."
+        "Obierz i umyj ziemniaki. Większe przekrój na pół, żeby wszystkie kawałki były podobnej wielkości.",
+        "Pokrój rybę na równe porcje szerokości około 5 cm. Osusz ją ręcznikiem papierowym i posyp solą z obu stron.",
+        "Włóż ziemniaki do garnka, zalej zimną wodą tak, żeby całkiem je przykryła, i lekko posól wodę. Zagotuj na dużym ogniu, zmniejsz ogień do średniego i gotuj 20 minut, aż ziemniaki zmiękną i łatwo wejdzie w nie widelec. Zdejmij garnek z ognia i odcedź ziemniaki na sitku.",
+        "Wsyp mąkę na płaski talerz. Do osobnej miski wbij jajko i roztrzep je widelcem. Obtocz każdy kawałek ryby najpierw w mące, a potem zanurz w roztrzepanym jajku.",
+        "Rozgrzej olej na patelni na średnim ogniu. Połóż rybę i smaż po 3–4 minuty z każdej strony bez ruszania w trakcie, aż panierka będzie złota. Mięso ryby w środku powinno się rozjaśnić i łatwo dzielić widelcem.",
+        "Wyłóż gorące ziemniaki na talerze, polej je odrobiną ciepłego oleju z patelni i podawaj razem ze smażoną rybą."
       ),
       listOf(
-        "Почистіть і помийте картоплю, більші бульби розріжте навпіл.",
-        "Відваріть картоплю в підсоленій воді 20 хвилин до м'якості.",
-        "Наріжте рибу порційними шматками, обсушіть і посоліть; обкачайте в борошні, а потім у збитому яйці.",
-        "Смажте на розігрітій олії по 3–4 хвилини з кожного боку на середньому вогні, не рухаючи під час смаження.",
-        "Подавайте рибу з картоплею, политою жиром із пательні."
+        "Почистіть і помийте картоплю. Більші картоплини розріжте навпіл, щоб усі шматки були приблизно однакового розміру.",
+        "Наріжте рибу однаковими порційними шматками завширшки приблизно 5 см. Промокніть її паперовим рушником і посипте сіллю з обох боків.",
+        "Покладіть картоплю в каструлю, залийте холодною водою, щоб вона повністю її покрила, і трохи посоліть воду. Доведіть до кипіння на сильному вогні, зменште вогонь до середнього й варіть 20 хвилин, поки картопля не стане м'якою і виделка легко входитиме в неї. Зніміть каструлю з вогню й злийте воду через сито.",
+        "Насипте борошно на плоску тарілку. В окрему миску розбийте яйце й збийте його виделкою до однорідності. Обваляйте кожен шматок риби спочатку в борошні, а потім умочіть у збите яйце.",
+        "Розігрійте олію на пательні на середньому вогні. Викладіть рибу й смажте по 3–4 хвилини з кожного боку, не рухаючи її під час смаження, поки скоринка не стане золотистою. Риба всередині має посвітлішати й легко розділятися виделкою.",
+        "Викладіть гарячу картоплю на тарілки, трохи полийте її теплою олією з пательні й подавайте разом зі смаженою рибою."
       )
     )
   )

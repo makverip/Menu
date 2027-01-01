@@ -78,8 +78,8 @@
       "nameUk": "Томатна паста",
       "quantity": 30,
       "unitCode": "g",
-      "notePl": "1½ łyżki",
-      "noteUk": "1½ ст. ложки"
+      "notePl": "półtorej łyżki",
+      "noteUk": "півтори столової ложки"
     },
     {
       "ingredientId": "lemon",
@@ -122,7 +122,7 @@
       "unitCode": "g",
       "scaling": "to_taste",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "salt",
@@ -265,7 +265,7 @@
         "labelUk": "Засмажка"
       },
       "textPl": "Rozgrzej {i:oil|olej} na patelni i zeszklij na nim cebulę z marchewką.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді й пасеруйте на ній цибулю з морквою.",
+      "textUk": "Розігрійте {i:oil|олію} на пательні й пасеруйте на ній цибулю з морквою.",
       "cuePl": "cebula jest szklista, marchew zmiękła",
       "cueUk": "цибуля прозора, морква м'яка"
     },

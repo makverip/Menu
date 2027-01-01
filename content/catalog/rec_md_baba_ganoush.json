@@ -79,7 +79,7 @@
       "quantity": 2,
       "unitCode": "g",
       "notePl": "0,5 łyżeczki",
-      "noteUk": "0,5 ч. ложки"
+      "noteUk": "половина чайної ложки"
     },
     {
       "ingredientId": "paprika_smoked",
@@ -88,7 +88,7 @@
       "quantity": 2,
       "unitCode": "g",
       "notePl": "0,5 łyżeczki",
-      "noteUk": "0,5 ч. ложки"
+      "noteUk": "половина чайної ложки"
     },
     {
       "ingredientId": "salt",
@@ -157,7 +157,7 @@
         "labelUk": "Підсмажування кунжуту"
       },
       "textPl": "W międzyczasie podpraż {i:sesame|sezam} na suchej patelni na średnim ogniu, często mieszając, aż lekko się zezłoci i zapachnie.",
-      "textUk": "Тим часом підсмажте {i:sesame|кунжут} на сухій сковороді на середньому вогні, часто помішуючи, до легкого золотистого кольору й аромату.",
+      "textUk": "Тим часом підсмажте {i:sesame|кунжут} на сухій пательні на середньому вогні, часто помішуючи, до легкого золотистого кольору й аромату.",
       "cuePl": "ziarna są jasnozłote i intensywnie pachną",
       "cueUk": "зернята світло-золотисті й ароматно пахнуть"
     },

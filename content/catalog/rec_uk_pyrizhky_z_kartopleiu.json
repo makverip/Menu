@@ -51,7 +51,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка"
+      "noteUk": "1 столова ложка"
     },
     {
       "ingredientId": "salt",
@@ -61,7 +61,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "milk",
@@ -158,36 +158,55 @@
       ],
       "uses": [
         {
-          "key": "flour"
+          "key": "milk"
         },
         {
           "key": "dry_yeast"
         },
         {
           "key": "sugar"
-        },
-        {
-          "key": "salt"
         }
       ],
-      "textPl": "Wymieszaj w misce {i:flour|mąkę}, {i:dry_yeast|drożdże suszone}, {i:sugar|cukier} i {i:salt|sól}.",
-      "textUk": "Змішайте в мисці {i:flour|борошно}, {i:dry_yeast|сухі дріжджі}, {i:sugar|цукор} і {i:salt|сіль}."
+      "timer": {
+        "minSec": 600,
+        "maxSec": 900,
+        "labelPl": "Aktywacja drożdży",
+        "labelUk": "Оживлення дріжджів"
+      },
+      "textPl": "Podgrzej {i:milk|mleko}, aby było przyjemnie ciepłe, ale nie gorące. Wsyp do niego {i:dry_yeast|drożdże suszone} i {i:sugar|cukier}, wymieszaj łyżką i zostaw w ciepłym miejscu, aż na wierzchu pojawi się lekka pianka.",
+      "textUk": "Підігрійте {i:milk|молоко}, щоб воно було приємно теплим, але не гарячим. Всипте в нього {i:dry_yeast|сухі дріжджі} і {i:sugar|цукор}, перемішайте ложкою й залиште в теплі, поки зверху не з'явиться легка пінка.",
+      "cuePl": "na powierzchni pojawiła się lekka pianka",
+      "cueUk": "на поверхні з'явилася легка пінка"
     },
     {
       "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "salt"
+        },
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "W dużej misce wymieszaj {i:flour|mąkę} i {i:salt|sól}. Wlej ciepłe mleko z drożdżami, wbij {i:eggs|jajko} i wymieszaj łyżką, aż ciasto zacznie się łączyć.",
+      "textUk": "У великій мисці змішайте {i:flour|борошно} і {i:salt|сіль}. Влийте тепле молоко з дріжджами, розбийте {i:eggs|яйце} й перемішайте ложкою, поки тісто не почне збиратися докупи."
+    },
+    {
+      "id": "s3",
       "action": "knead",
       "tools": [
         "bowl"
       ],
       "uses": [
         {
-          "key": "milk"
-        },
-        {
           "key": "oil"
-        },
-        {
-          "key": "eggs"
         }
       ],
       "timer": {
@@ -196,13 +215,13 @@
         "labelPl": "Wyrabianie ciasta",
         "labelUk": "Замішування тіста"
       },
-      "textPl": "Dodaj ciepłe {i:milk|mleko}, {i:oil|olej} i {i:eggs|jajko}, po czym zagnieć miękkie ciasto, które nie klei się do rąk.",
-      "textUk": "Додайте тепле {i:milk|молоко}, {i:oil|олію} та {i:eggs|яйце}, потім замісіть м'яке тісто, що не липне до рук.",
-      "cuePl": "ciasto jest gładkie i elastyczne",
-      "cueUk": "тісто гладке й еластичне"
+      "textPl": "Wlej do ciasta {i:oil|olej} i wyrabiaj je dłońmi w misce lub na blacie, aż będzie gładkie, miękkie, elastyczne i przestanie kleić się do rąk.",
+      "textUk": "Додайте в тісто {i:oil|олію} й вимішуйте його руками в мисці або на столі, поки воно не стане гладким, м'яким, еластичним і перестане липнути до рук.",
+      "cuePl": "ciasto jest gładkie, miękkie i elastyczne",
+      "cueUk": "тісто гладке, м'яке й еластичне"
     },
     {
-      "id": "s3",
+      "id": "s4",
       "action": "rest",
       "tools": [
         "bowl"
@@ -215,13 +234,13 @@
         "labelPl": "Wyrastanie ciasta",
         "labelUk": "Підходження тіста"
       },
-      "textPl": "Przykryj ciasto ściereczką i zostaw w cieple do wyrośnięcia. W tym czasie przygotuj farsz.",
-      "textUk": "Накрийте тісто рушником і залиште в теплі, щоб воно піднялося. Тим часом приготуйте начинку.",
+      "textPl": "Uformuj z ciasta kulę, przykryj miskę czystą ściereczką i odstaw w ciepłe miejsce bez przeciągów, aż podwoi objętość. W tym czasie przygotuj farsz.",
+      "textUk": "Сформуйте з тіста кулю, накрийте миску чистим рушником і поставте в тепле місце без протягів, доки тісто не збільшиться вдвічі. Тим часом приготуйте начинку.",
       "cuePl": "ciasto podwoiło objętość",
       "cueUk": "тісто збільшилося вдвічі"
     },
     {
-      "id": "s4",
+      "id": "s5",
       "action": "boil",
       "heat": "medium",
       "tools": [
@@ -239,13 +258,13 @@
         "labelPl": "Ziemniaki",
         "labelUk": "Картопля"
       },
-      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój na kawałki, zalej {q:1500 ml} wody i gotuj do miękkości.",
-      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте шматками, залийте {q:1500 ml} води й варіть до м'якості.",
+      "textPl": "Obierz i umyj {i:potatoes|ziemniaki}, pokrój na równe kawałki, włóż do garnka, zalej {q:1500 ml} wody i gotuj na średnim ogniu do pełnej miękkości.",
+      "textUk": "Очистіть і помийте {i:potatoes|картоплю}, наріжте однаковими шматками, перекладіть у каструлю, залийте {q:1500 ml} води й варіть на середньому вогні до повної м'якості.",
       "cuePl": "nóż łatwo wchodzi w ziemniaki",
       "cueUk": "ніж легко входить у картоплю"
     },
     {
-      "id": "s5",
+      "id": "s6",
       "action": "saute",
       "heat": "medium",
       "tools": [
@@ -266,19 +285,20 @@
         "labelPl": "Cebula",
         "labelUk": "Цибуля"
       },
-      "textPl": "Drobno posiekaj {i:onion|cebulę} i zeszklij ją na {i:oil_filling|oleju}, aż lekko się zrumieni.",
-      "textUk": "Дрібно наріжте {i:onion|цибулю} й обсмажте на {i:oil_filling|олії} до легкого золотистого кольору.",
+      "textPl": "Obierz i drobno pokrój {i:onion|cebulę}. Rozgrzej {i:oil_filling|olej} na patelni na średnim ogniu i smaż cebulę, mieszając łopatką, aż zmięknie i lekko się zrumieni.",
+      "textUk": "Очистіть і дрібно наріжте {i:onion|цибулю}. Розігрійте {i:oil_filling|олію} на пательні на середньому вогні й обсмажуйте цибулю, помішуючи лопаткою, поки вона не стане м'якою й злегка золотистою.",
       "cuePl": "cebula jest miękka i złotawa",
       "cueUk": "цибуля м'яка й золотиста"
     },
     {
-      "id": "s6",
+      "id": "s7",
       "action": "mash",
       "tools": [
         "pot"
       ],
       "after": [
-        "s4"
+        "s5",
+        "s6"
       ],
       "uses": [
         {
@@ -291,11 +311,11 @@
           "key": "herbs"
         }
       ],
-      "textPl": "Odcedź ziemniaki i utłucz na gładkie purée. Wmieszaj cebulę, dopraw {i:salt_filling|solą} i {i:black_pepper|pieprzem}, dodaj posiekany {i:herbs|koperek}.",
-      "textUk": "Злийте воду з картоплі й розтовчіть її на гладке пюре. Вмішайте цибулю, приправте {i:salt_filling|сіллю} і {i:black_pepper|перцем}, додайте посічений {i:herbs|кріп}."
+      "textPl": "Dokładnie odcedź ziemniaki i utłucz tłuczkiem na gładkie purée bez grudek. Dodaj smażoną cebulę z olejem, drobno pokrojony {i:herbs|koperek}, dopraw {i:salt_filling|solą} i {i:black_pepper|pieprzem} i dobrze wymieszaj łyżką.",
+      "textUk": "Повністю злийте воду з картоплі й розтовчіть її товкачем у гладке пюре без грудочок. Додайте смажену цибулю разом з олією, дрібно нарізаний {i:herbs|кріп}, посоліть {i:salt_filling|сіллю}, поперчіть {i:black_pepper|перцем} і добре перемішайте ложкою."
     },
     {
-      "id": "s7",
+      "id": "s8",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -304,22 +324,22 @@
         "labelPl": "Stygnięcie farszu",
         "labelUk": "Охолодження начинки"
       },
-      "textPl": "Odstaw farsz do wystudzenia, żeby nie rozmiękczył ciasta.",
-      "textUk": "Залиште начинку охолонути, щоб вона не розм'якшила тісто."
-    },
-    {
-      "id": "s8",
-      "action": "shape",
-      "after": [
-        "s3",
-        "s7"
-      ],
-      "uses": [],
-      "textPl": "Podziel ciasto na 14 kulek. Każdą rozpłaszcz dłonią, nałóż porcję farszu, mocno zlep brzegi i lekko spłaszcz pirożek szwem do dołu.",
-      "textUk": "Розділіть тісто на 14 кульок. Кожну розплющіть долонею, покладіть порцію начинки, міцно защипніть краї й злегка сплющте пиріжок швом донизу."
+      "textPl": "Przełóż farsz do miski i całkowicie ostudź, żeby nie rozmiękczył ciasta.",
+      "textUk": "Перекладіть начинку в миску й повністю остудіть, щоб вона не розм'якшила тісто."
     },
     {
       "id": "s9",
+      "action": "shape",
+      "after": [
+        "s4",
+        "s8"
+      ],
+      "uses": [],
+      "textPl": "Lekko zagnieć ciasto i podziel je na 14 równych kulek. Każdą rozpłaszcz dłonią w krążek, nałóż na środek porcję farszu, mocno zlep brzegi i lekko spłaszcz pirożek szwem do dołu.",
+      "textUk": "Злегка обімніть тісто руками й розділіть на 14 рівних кульок. Кожну розплющіть долонею в коржик, покладіть у середину порцію начинки, міцно защипніть краї пальцями й злегка приплюсніть пиріжок швом донизу."
+    },
+    {
+      "id": "s10",
       "action": "rest",
       "uses": [],
       "timer": {
@@ -328,13 +348,13 @@
         "labelPl": "Odpoczynek pirożków",
         "labelUk": "Пиріжки відпочивають"
       },
-      "textPl": "Ułóż pirożki na oprószonej mąką stolnicy, przykryj ściereczką i zostaw, aż lekko napuchną.",
-      "textUk": "Викладіть пиріжки на присипану борошном дошку, накрийте рушником і залиште, доки трохи не підіймуться.",
+      "textPl": "Ułóż pirożki na oprószonej mąką desce, przykryj czystą ściereczką i zostaw, aż lekko podrosną.",
+      "textUk": "Викладіть пиріжки на присипану борошном дошку, накрийте чистим рушником і залиште, поки вони трохи підростуть.",
       "cuePl": "pirożki są lekko puszyste",
-      "cueUk": "пиріжки трохи пухкі"
+      "cueUk": "пиріжки стали трохи пухкішими"
     },
     {
-      "id": "s10",
+      "id": "s11",
       "action": "fry",
       "heat": "medium",
       "tools": [
@@ -351,17 +371,17 @@
         "labelPl": "Smażenie pirożków",
         "labelUk": "Смаження пиріжків"
       },
-      "textPl": "Rozgrzej {i:oil_frying|olej} na głębokiej patelni i smaż pirożki partiami szwem do dołu, a potem z drugiej strony, aż będą rumiane.",
-      "textUk": "Розігрійте {i:oil_frying|олію} в глибокій пательні й смажте пиріжки партіями спершу швом донизу, потім з іншого боку, до рум'яної скоринки.",
-      "cuePl": "obie strony są złotobrązowe",
-      "cueUk": "обидва боки золотисто-коричневі"
+      "textPl": "Rozgrzej {i:oil_frying|olej} na głębokiej patelni na średnim ogniu. Smaż pirożki partiami najpierw szwem do dołu na rumiany kolor, a potem ostrożnie przewróć łopatką i zrumień drugą stronę.",
+      "textUk": "Розігрійте {i:oil_frying|олію} у глибокій пательні на середньому вогні. Смажте пиріжки партіями спершу швом донизу до рум'яної скоринки, а потім обережно переверніть лопаткою й підрум'яньте з іншого боку.",
+      "cuePl": "obie strony są równomiernie złotobrązowe",
+      "cueUk": "обидва боки рівномірно золотисто-коричневі"
     },
     {
-      "id": "s11",
+      "id": "s12",
       "action": "drain",
       "uses": [],
-      "textPl": "Wyjmuj pirożki na ręcznik papierowy, żeby odsączyć tłuszcz. Podawaj ciepłe.",
-      "textUk": "Викладайте пиріжки на паперовий рушник, щоб стекла олія. Подавайте теплими."
+      "textPl": "Wyjmuj gotowe pirożki na talerz wyłożony ręcznikiem papierowym, żeby odsączyć nadmiar oleju. Podawaj ciepłe.",
+      "textUk": "Викладайте готові пиріжки на тарілку, застелену паперовими рушниками, щоб стекли залишки олії. Подавайте теплими."
     }
   ]
 }

@@ -141,7 +141,25 @@
         },
         {
           "key": "sugar"
-        },
+        }
+      ],
+      "timer": {
+        "minSec": 180,
+        "maxSec": 240,
+        "labelPl": "Miód z masłem",
+        "labelUk": "Мед із маслом"
+      },
+      "textPl": "Włóż do rondelka {i:honey|miód}, {i:butter|masło} oraz {i:sugar|cukier} i podgrzewaj na małym ogniu, mieszając łyżką, aż masło się rozpuści, a cukier roztopi. Zdejmij garnek z ognia.",
+      "textUk": "Покладіть у невелику каструлю {i:honey|мед}, {i:butter|масло} та {i:sugar|цукор} і прогрівайте на малому вогні, помішуючи ложкою, поки масло не розтане, а цукор не розчиниться. Зніміть каструлю з вогню."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
         {
           "key": "cinnamon"
         },
@@ -155,25 +173,16 @@
           "key": "cocoa"
         }
       ],
-      "timer": {
-        "minSec": 180,
-        "maxSec": 240,
-        "labelPl": "Miód",
-        "labelUk": "Мед"
-      },
-      "textPl": "Podgrzej {i:honey|miód}, {i:butter|masło}, {i:sugar|cukier}, {i:cinnamon|cynamon}, {i:ground_ginger|imbir}, {i:cloves_spice|goździki} i {i:cocoa|kakao}, aż masło się rozpuści. Przestudź.",
-      "textUk": "Прогрійте {i:honey|мед}, {i:butter|масло}, {i:sugar|цукор}, {i:cinnamon|корицю}, {i:ground_ginger|імбир}, {i:cloves_spice|гвоздику} та {i:cocoa|какао}, доки масло не розтопиться. Трохи остудіть."
+      "textPl": "Wsyp do ciepłej masy miodowej {i:cinnamon|cynamon}, {i:ground_ginger|imbir}, {i:cloves_spice|goździki} oraz {i:cocoa|kakao} i dokładnie wymieszaj trzepaczką, żeby nie było grudek. Odstaw, aż masa będzie tylko lekko ciepła.",
+      "textUk": "Додайте до теплої медової маси {i:cinnamon|корицю}, {i:ground_ginger|імбир}, {i:cloves_spice|гвоздику} та {i:cocoa|какао} й добре розмішайте вінчиком, щоб не залишилося грудочок. Залиште, поки маса не стане ледь теплою."
     },
     {
-      "id": "s2",
-      "action": "knead",
+      "id": "s3",
+      "action": "mix",
       "tools": [
         "bowl"
       ],
       "uses": [
-        {
-          "key": "eggs"
-        },
         {
           "key": "flour"
         },
@@ -184,38 +193,71 @@
           "key": "salt"
         }
       ],
-      "textPl": "Dodaj {i:eggs|jajko}, {i:flour|mąkę}, {i:baking_soda|sodę} i {i:salt|sól} i zagnieć gładkie ciasto.",
-      "textUk": "Додайте {i:eggs|яйце}, {i:flour|борошно}, {i:baking_soda|соду} та {i:salt|сіль} і замісіть гладке тісто."
+      "textPl": "W dużej misce wymieszaj łyżką {i:flour|mąkę}, {i:baking_soda|sodę oczyszczoną} oraz {i:salt|sól}.",
+      "textUk": "У великій мисці змішайте ложкою {i:flour|борошно}, {i:baking_soda|харчову соду} та {i:salt|сіль}."
     },
     {
-      "id": "s3",
-      "action": "rest",
+      "id": "s4",
+      "action": "knead",
       "tools": [
         "bowl"
       ],
+      "after": [
+        "s2",
+        "s3"
+      ],
+      "uses": [
+        {
+          "key": "eggs"
+        }
+      ],
+      "textPl": "Do lekko ciepłej masy miodowej rozbij {i:eggs|jajko} i wymieszaj. Przelej wszystko do miski z mąką i zagnieć rękami gładkie, miękkie ciasto, po czym owiń je folią spożywczą.",
+      "textUk": "У ледь теплу медову масу розбийте {i:eggs|яйце} й перемішайте. Вилийте цю суміш у миску з борошном і вимісіть руками гладке м'яке тісто, після чого загорніть його в харчову плівку."
+    },
+    {
+      "id": "s5",
+      "action": "rest",
       "background": true,
       "uses": [],
       "timer": {
         "minSec": 3600,
-        "labelPl": "Chłodzenie",
-        "labelUk": "Охолодження"
+        "labelPl": "Chłodzenie ciasta",
+        "labelUk": "Охолодження тіста"
       },
-      "textPl": "Owiń ciasto i włóż do lodówki.",
-      "textUk": "Загорніть тісто й покладіть у холодильник."
+      "textPl": "Włóż ciasto w folii do lodówki, aby zgęstniało i łatwo dawało się wałkować bez klejenia.",
+      "textUk": "Покладіть тісто в плівці в холодильник, щоб воно стало щільнішим і легко розкачувалося без прилипання."
     },
     {
-      "id": "s4",
-      "action": "roll",
+      "id": "s6",
+      "action": "prep",
       "tools": [
-        "baking_tray",
-        "oven"
+        "oven",
+        "baking_tray"
+      ],
+      "after": [
+        "s5"
       ],
       "uses": [],
-      "textPl": "Włącz piekarnik. Rozwałkuj ciasto na grubość 4 mm, wytnij kształty i ułóż na blasze z papierem.",
-      "textUk": "Увімкніть духовку. Розкачайте тісто завтовшки 4 мм, виріжте фігурки й викладіть на деко з пергаментом."
+      "textPl": "Rozgrzej piekarnik do 180 °C i wyłóż blachę papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 180 °C і застеліть деко папером для випікання."
     },
     {
-      "id": "s5",
+      "id": "s7",
+      "action": "roll",
+      "tools": [
+        "cutting_board",
+        "baking_tray"
+      ],
+      "after": [
+        "s5",
+        "s6"
+      ],
+      "uses": [],
+      "textPl": "Rozwałkuj schłodzone ciasto na lekko oprószonym blacie na grubość około 4 mm. Wytnij foremkami kształty i ułóż pierniczki na blasze w niewielkich odstępach.",
+      "textUk": "Розкачайте охолоджене тісто на злегка присипаній борошном поверхні завтовшки приблизно 4 мм. Виріжте формочками фігурки й викладіть печиво на деко з невеликими проміжками."
+    },
+    {
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -233,16 +275,26 @@
         "labelPl": "Pierniczki",
         "labelUk": "Печиво"
       },
-      "textPl": "Piecz partiami. Pierniczki twardnieją po ostygnięciu, więc wyjmij je, gdy brzegi lekko ciemnieją.",
-      "textUk": "Випікайте партіями. Печиво твердне після охолодження, тож виймайте, щойно краї трохи потемніють.",
+      "textPl": "Piecz partiami w nagrzanym piekarniku. Pierniczki twardnieją dopiero po ostygnięciu, więc wyjmij je, gdy brzegi lekko ciemnieją, a środek jest jeszcze miękki.",
+      "textUk": "Випікайте партіями в розігрітій духовці. Печиво твердне вже після охолодження, тому діставайте його, щойно краї трохи потемніють, а серединка ще залишиться м'якою.",
       "cuePl": "brzegi są lekko ciemniejsze",
-      "cueUk": "краї трохи темніші"
+      "cueUk": "краї трохи потемніли"
     },
     {
-      "id": "s6",
+      "id": "s9",
+      "action": "cool",
+      "uses": [],
+      "textPl": "Przełóż upieczone pierniczki na kratkę lub płaski talerz i pozwól im całkowicie ostygnąć przed dekorowaniem.",
+      "textUk": "Перекладіть спечене печиво на решітку або пласку тарілку й дайте йому повністю охолонути перед прикрашанням."
+    },
+    {
+      "id": "s10",
       "action": "spread",
       "tools": [
         "bowl"
+      ],
+      "after": [
+        "s9"
       ],
       "uses": [
         {
@@ -252,8 +304,8 @@
           "key": "lemon"
         }
       ],
-      "textPl": "Ostudzone ozdób lukrem z {i:powdered_sugar|cukru pudru} i soku z {i:lemon|cytryny}. Przechowuj w szczelnej puszce.",
-      "textUk": "Остигле печиво прикрасьте глазур'ю з {i:powdered_sugar|цукрової пудри} та соку {i:lemon|лимона}. Зберігайте в щільно закритій коробці."
+      "textPl": "Jeśli chcesz ozdobić pierniczki, wymieszaj w miseczce {i:powdered_sugar|cukier puder} z wyciśniętym sokiem z {i:lemon|cytryny} (w razie potrzeby dodaj parę kropel wody) na gęsty, gładki lukier. Udekoruj ciasteczka, poczekaj, aż lukier wyschnie, i przechowuj w szczelnej puszce.",
+      "textUk": "Якщо хочете прикрасити печиво, змішайте в мисці {i:powdered_sugar|цукрову пудру} з вичавленим соком {i:lemon|лимона} (за потреби додайте кілька крапель води) до густої гладкої глазурі. Нанесіть її на печиво, дайте підсохнути й зберігайте в щільно закритій коробці."
     }
   ]
 }

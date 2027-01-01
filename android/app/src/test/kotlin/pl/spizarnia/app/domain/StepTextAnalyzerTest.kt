@@ -80,6 +80,21 @@ class StepTextAnalyzerTest {
   }
 
   @Test
+  fun `salt and pepper are found in all their forms and pepper not in turning over`() {
+    fun ing(id: String, pl: String, uk: String) = RecipeIngredient(id, pl, uk, 5.0, "g")
+    val dish = recipe.copy(ingredients = listOf(ing("salt", "Sól", "Сіль"), ing("black_pepper", "Pieprz czarny", "Перець чорний")))
+    fun found(text: String, lang: AppLanguage) = StepTextAnalyzer.mentionedIngredients(text, dish, lang)
+    val both = listOf("salt", "black_pepper")
+    assertEquals(both, found("Dopraw mięso solą i pieprzem.", AppLanguage.PL))
+    assertEquals(both, found("Dodaj sól i czarny pieprz.", AppLanguage.PL))
+    assertEquals(listOf("salt"), found("Dodaj szczyptę soli.", AppLanguage.PL))
+    assertEquals(both, found("Приправте сіллю та чорним перцем.", AppLanguage.UK))
+    assertEquals(both, found("Додайте сіль і перець.", AppLanguage.UK))
+    assertEquals(listOf("salt"), found("Додайте дрібку солі.", AppLanguage.UK))
+    assertEquals(emptyList<String>(), found("Переверніть, перемішайте й перекладіть на тарілку.", AppLanguage.UK))
+  }
+
+  @Test
   fun `fractions and hours with minutes are one wait`() {
     assertEquals(listOf(1800 to 1800), durations("Gotuj 1/2 godziny."))
     assertEquals(listOf(5400 to 5400), durations("Варіть 1½ години."))

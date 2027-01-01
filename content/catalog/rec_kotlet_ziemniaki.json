@@ -205,7 +205,7 @@
         }
       ],
       "textPl": "Pokrój {i:cucumber|ogórki} w cienkie plasterki i wymieszaj ze {i:sour_cream|śmietaną} na mizerię; dopraw ją {i:salt|solą} i {i:black_pepper|pieprzem}.",
-      "textUk": "Наріжте {i:cucumber|огірки} тонкими кружальцями й заправте {i:sour_cream|сметаною} — це мізерія; приправте її {i:salt|сіллю} та {i:black_pepper|перцем}."
+      "textUk": "Наріжте {i:cucumber|огірки} тонкими кружальцями й заправте {i:sour_cream|сметаною}, щоб вийшов салат мізерія. Приправте його {i:salt|сіллю} та {i:black_pepper|перцем}."
     },
     {
       "id": "s7",

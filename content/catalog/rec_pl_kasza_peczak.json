@@ -34,7 +34,9 @@
       "nameUk": "Сіль",
       "quantity": 4,
       "unitCode": "g",
-      "scaling": "to_taste"
+      "scaling": "to_taste",
+      "notePl": "prawie pełna łyżeczka",
+      "noteUk": "майже повна чайна ложка"
     },
     {
       "ingredientId": "butter",
@@ -57,7 +59,7 @@
         }
       ],
       "textPl": "Przepłucz {i:pearl_barley|kaszę} na sitku zimną wodą.",
-      "textUk": "Промийте {i:pearl_barley|крупу} на друшляку холодною водою."
+      "textUk": "Промийте {i:pearl_barley|крупу} в ситі під холодною водою."
     },
     {
       "id": "s2",
@@ -78,8 +80,8 @@
           "part": 0
         }
       ],
-      "textPl": "Zagotuj {q:600 ml} wody z {i:salt|solą}, wsyp {i:pearl_barley|kaszę} i zamieszaj.",
-      "textUk": "Доведіть до кипіння {q:600 ml} води з {i:salt|сіллю}, висипте {i:pearl_barley|крупу} й перемішайте."
+      "textPl": "Zagotuj {q:600 ml} wody z {i:salt|solą}, czyli prawie pełną łyżeczką. Wsyp {i:pearl_barley|kaszę} i zamieszaj.",
+      "textUk": "Доведіть до кипіння {q:600 ml} води із {i:salt|сіллю}, це майже повна чайна ложка. Висипте {i:pearl_barley|крупу} й перемішайте."
     },
     {
       "id": "s3",
@@ -98,7 +100,7 @@
         "labelUk": "Перловка"
       },
       "cuePl": "ziarna są miękkie, a woda wchłonięta",
-      "cueUk": "зернята м'які, а вода вбралася",
+      "cueUk": "зернята м'які, а крупа впитала всю воду",
       "uses": [],
       "textPl": "Zmniejsz ogień i gotuj kaszę pod przykryciem.",
       "textUk": "Зменште вогонь і варіть кашу під кришкою."

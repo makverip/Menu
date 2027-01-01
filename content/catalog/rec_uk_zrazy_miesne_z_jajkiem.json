@@ -129,10 +129,10 @@
         "minSec": 540,
         "maxSec": 600,
         "labelPl": "Jajka na twardo",
-        "labelUk": "Яйця круто"
+        "labelUk": "Яйця вкруту"
       },
       "textPl": "Włóż {i:egg_fill|jajka do farszu} do garnka z zimną wodą i ugotuj na twardo. Następnie przelej zimną wodą i ostudź.",
-      "textUk": "Покладіть {i:egg_fill|яйця для начинки} у каструлю з холодною водою й зваріть круто. Потім облийте холодною водою й остудіть."
+      "textUk": "Покладіть {i:egg_fill|яйця для начинки} у каструлю з холодною водою й зваріть вкруту. Потім облийте холодною водою й остудіть."
     },
     {
       "id": "s2",
@@ -241,7 +241,7 @@
         "labelUk": "Один бік"
       },
       "textPl": "Rozgrzej {i:oil|olej} na patelni i smaż zrazy na średnim ogniu z obu stron na złoty kolor.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді й смажте зрази на середньому вогні з обох боків до золотистого кольору.",
+      "textUk": "Розігрійте {i:oil|олію} на пательні й смажте зрази на середньому вогні з обох боків до золотистого кольору.",
       "cuePl": "skórka jest rumiana i chrupiąca",
       "cueUk": "скоринка рум'яна й хрустка"
     },
@@ -263,7 +263,7 @@
         "labelUk": "Тушкування"
       },
       "textPl": "Zmniejsz ogień, wlej na patelnię {q:60 ml} wody, przykryj i duś zrazy, aż mięso będzie całkiem gotowe w środku.",
-      "textUk": "Зменште вогонь, влийте на сковороду {q:60 ml} води, накрийте кришкою й тушкуйте зрази, доки м'ясо всередині не буде повністю готовим.",
+      "textUk": "Зменште вогонь, влийте на пательню {q:60 ml} води, накрийте кришкою й тушкуйте зрази, доки м'ясо всередині не буде повністю готовим.",
       "cuePl": "mięso jest soczyste i dobrze wypieczone w środku",
       "cueUk": "м'ясо соковите й повністю готове всередині"
     },

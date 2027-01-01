@@ -89,9 +89,11 @@ import pl.spizarnia.app.domain.RecognizedReceiptLine
 import pl.spizarnia.app.domain.RecipeBrowse
 import pl.spizarnia.app.domain.RecipeDiet
 import pl.spizarnia.app.domain.RecipeQuery
+import pl.spizarnia.app.domain.PromoAlertPicker
 import pl.spizarnia.app.domain.UsageStats
 import pl.spizarnia.app.reminders.DEFAULT_REMINDER_HOUR
 import pl.spizarnia.app.reminders.PantryReminderScheduler
+import pl.spizarnia.app.reminders.PromoAlertScheduler
 import pl.spizarnia.app.domain.RecipeSubmissionRules
 import pl.spizarnia.app.domain.RecipeVariants
 import pl.spizarnia.app.domain.WeekOffers
@@ -300,6 +302,9 @@ data class KitchenUiState(
   val remindersInApp: Boolean = true,
   val remindersPush: Boolean = false,
   val remindersHour: Int = DEFAULT_REMINDER_HOUR,
+  val promoAlertsPush: Boolean = false,
+  val promoAlertsHour: Int = PromoAlertPicker.DEFAULT_HOUR,
+  val promoAlertStoreIds: Set<String> = emptySet(),
   /** People the household's usage times are scaled for (the table is written for two). */
   val householdSize: Int = PantryCheckup.BASELINE_HOUSEHOLD,
   val isCheckupOpen: Boolean = false,
@@ -489,7 +494,9 @@ private fun catalogShoppingItem(
     nameUk = variant.nameUk.ifBlank { variant.namePl },
     neededQty = variant.packQty,
     unitCode = variant.packUnit.id,
-    aisleId = variant.aisle.id
+    aisleId = variant.aisle.id,
+    nameEn = variant.nameEn,
+    nameRu = variant.nameRu
   )
   return base.copy(
     ingredientId = variant.ingredientId ?: base.ingredientId,
@@ -501,7 +508,9 @@ private fun catalogShoppingItem(
     attachedPromoId = promo?.id,
     assignedStoreId = promo?.storeId ?: base.assignedStoreId,
     isStoreLocked = if (promo != null) true else base.isStoreLocked,
-    imageUrl = OfferPictures.lastingInstead(variant.imageUrl, before = base.imageUrl)
+    imageUrl = OfferPictures.lastingInstead(variant.imageUrl, before = base.imageUrl),
+    nameEn = variant.nameEn.ifBlank { base.nameEn },
+    nameRu = variant.nameRu.ifBlank { base.nameRu }
   )
 }
 
@@ -586,6 +595,11 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         val remindersPush = db.getSetting(SpizarniaDatabase.KEY_REMINDERS_PUSH, "false") == "true"
         val remindersHour = db.getSetting(SpizarniaDatabase.KEY_REMINDERS_HOUR, "")
           .toIntOrNull()?.coerceIn(0, 23) ?: DEFAULT_REMINDER_HOUR
+        val promoAlertsPush = db.getSetting(SpizarniaDatabase.KEY_PROMO_ALERTS_PUSH, "false") == "true"
+        val promoAlertsHour = db.getSetting(SpizarniaDatabase.KEY_PROMO_ALERTS_HOUR, "")
+          .toIntOrNull()?.coerceIn(8, 21) ?: PromoAlertPicker.DEFAULT_HOUR
+        val promoAlertStores = PromoAlertPicker.parseIdSet(db.getSetting(SpizarniaDatabase.KEY_PROMO_ALERTS_STORES, ""))
+          .ifEmpty { setOf(storeId) }
         val sharesBarcodeNames = db.getSetting(KEY_SHARES_BARCODE_NAMES, "false") == "true"
         val householdSize = db.getSetting(SpizarniaDatabase.KEY_HOUSEHOLD_SIZE, "")
           .toIntOrNull()?.coerceIn(1, 5) ?: PantryCheckup.BASELINE_HOUSEHOLD
@@ -682,6 +696,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
             remindersInApp = remindersInApp,
             remindersPush = remindersPush,
             remindersHour = remindersHour,
+            promoAlertsPush = promoAlertsPush,
+            promoAlertsHour = promoAlertsHour,
+            promoAlertStoreIds = promoAlertStores,
             sharesBarcodeNames = sharesBarcodeNames,
             householdSize = householdSize,
             familyCode = famCode,
@@ -693,6 +710,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       // WorkManager keeps the schedule across restarts; this only repairs it (e.g. after a data clear).
       if (initial.remindersPush) {
         PantryReminderScheduler.apply(getApplication(), true, initial.remindersHour, replace = false)
+      }
+      if (initial.promoAlertsPush) {
+        PromoAlertScheduler.apply(getApplication(), true, initial.promoAlertsHour, replace = false)
       }
 
       // The session can also change outside the screen (a notification's "Stop" / "+1 min").
@@ -1236,7 +1256,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
               nameUk = c.nameUk,
               quantity = entry.qty,
               unitCode = entry.unit.id,
-              aisleId = c.aisle.id
+              aisleId = c.aisle.id,
+              nameEn = c.nameEn,
+              nameRu = c.nameRu
             )
           )
         }
@@ -1485,7 +1507,7 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     val targetLine = cur.items.firstOrNull { it.id == lineId } ?: return
 
     // Only the amount was corrected: the row stays the product it was.
-    val shownName = if (_uiState.value.language == AppLanguage.PL) targetLine.namePl else targetLine.nameUk
+    val shownName = _uiState.value.language.pick(targetLine.namePl, targetLine.nameUk)
     val isSameName = cleanName == shownName.trim()
     val canonical = if (isSameName) null else KitchenEngine.resolveCanonical(cleanName, SeedCatalog.ingredients)
     val finalId = if (isSameName) targetLine.ingredientId else canonical?.id
@@ -1712,7 +1734,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       nameUk = nameUk,
       quantity = KitchenEngine.roundQty(qty),
       unitCode = unit.id,
-      aisleId = aisleId
+      aisleId = aisleId,
+      nameEn = canonical?.nameEn.orEmpty(),
+      nameRu = canonical?.nameRu.orEmpty()
     )
 
     updateState(
@@ -1757,7 +1781,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       nameUk = ingredient.nameUk,
       quantity = KitchenEngine.roundQty(qty),
       unitCode = unit.id,
-      aisleId = ingredient.aisle.id
+      aisleId = ingredient.aisle.id,
+      nameEn = ingredient.nameEn,
+      nameRu = ingredient.nameRu
     )
 
     updateState(
@@ -1841,6 +1867,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
     /** The "is it finished?" questions (the pantry reminder). */
     data object PantryCheckup : LaunchRequest
 
+    /** The store promos tab, optionally focused on [storeId]. */
+    data class Promos(val storeId: String?) : LaunchRequest
+
     /** Receipts another app shared with this one. */
     data class Receipts(val files: List<Uri>) : LaunchRequest
   }
@@ -1878,6 +1907,10 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         selectTab(AppTab.PANTRY)
         _uiState.update { it.copy(checkupItems = checkupsFor(it)) }
         openCheckup()
+      }
+      is LaunchRequest.Promos -> {
+        selectTab(AppTab.PROMOS)
+        if (!request.storeId.isNullOrBlank()) showPromosOf(request.storeId)
       }
       is LaunchRequest.Receipts -> {
         // A receipt being checked stays with what was corrected in it, and the new file joins it.
@@ -2291,7 +2324,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
           packQty = ing.typicalPackQty,
           packUnit = ing.defaultUnit,
           estimatedPricePln = ing.referencePackPricePln,
-          imageUrl = ing.imageUrl
+          imageUrl = ing.imageUrl,
+          nameEn = ing.nameEn,
+          nameRu = ing.nameRu
         )
       }
 
@@ -2319,7 +2354,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       storeId = promo.storeId,
       promo = promo,
       estimatedPricePln = if (promo.hasPrice) promo.promoPrice else canonical?.referencePackPricePln ?: 0.0,
-      imageUrl = promo.imageUrl
+      imageUrl = promo.imageUrl,
+      nameEn = promo.productTitleEn,
+      nameRu = promo.productTitleRu
     )
   }
 
@@ -2407,7 +2444,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       quantity = variant.packQty,
       unitCode = variant.packUnit.id,
       aisleId = variant.aisle.id,
-      stockedAt = System.currentTimeMillis()
+      stockedAt = System.currentTimeMillis(),
+      nameEn = variant.nameEn,
+      nameRu = variant.nameRu
     )
     return base.copy(
       ingredientId = variant.ingredientId ?: base.ingredientId,
@@ -2415,7 +2454,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       nameUk = variant.nameUk.ifBlank { variant.namePl },
       aisleId = variant.aisle.id,
       updatedAt = System.currentTimeMillis(),
-      imageUrl = OfferPictures.lastingInstead(variant.imageUrl, before = base.imageUrl)
+      imageUrl = OfferPictures.lastingInstead(variant.imageUrl, before = base.imageUrl),
+      nameEn = variant.nameEn.ifBlank { base.nameEn },
+      nameRu = variant.nameRu.ifBlank { base.nameRu }
     )
   }
 
@@ -2582,6 +2623,37 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       persistBlock = { db.setSetting(SpizarniaDatabase.KEY_REMINDERS_HOUR, clean.toString()) }
     ) { it.copy(remindersHour = clean) }
     if (on) PantryReminderScheduler.apply(getApplication(), true, clean, replace = true)
+  }
+
+  /** Turns daily store-promotion notifications on or off (permission is asked by the screen first). */
+  fun setPromoAlertsPush(enabled: Boolean) {
+    val hour = _uiState.value.promoAlertsHour
+    updateState(
+      persistBlock = { db.setSetting(SpizarniaDatabase.KEY_PROMO_ALERTS_PUSH, enabled.toString()) }
+    ) { it.copy(promoAlertsPush = enabled) }
+    PromoAlertScheduler.apply(getApplication(), enabled, hour, replace = true)
+  }
+
+  fun setPromoAlertsHour(hour: Int) {
+    val clean = hour.coerceIn(8, 21)
+    val on = _uiState.value.promoAlertsPush
+    updateState(
+      persistBlock = { db.setSetting(SpizarniaDatabase.KEY_PROMO_ALERTS_HOUR, clean.toString()) }
+    ) { it.copy(promoAlertsHour = clean) }
+    if (on) PromoAlertScheduler.apply(getApplication(), true, clean, replace = true)
+  }
+
+  fun togglePromoAlertStore(storeId: String) {
+    val current = _uiState.value.promoAlertStoreIds
+    val next = when {
+      storeId in current && current.size > 1 -> current - storeId
+      storeId !in current -> current + storeId
+      else -> current
+    }
+    if (next == current) return
+    updateState(
+      persistBlock = { db.setSetting(SpizarniaDatabase.KEY_PROMO_ALERTS_STORES, PromoAlertPicker.encodeIdSet(next)) }
+    ) { it.copy(promoAlertStoreIds = next) }
   }
 
   fun setSharesBarcodeNames(isOn: Boolean) = updateState(
@@ -3088,7 +3160,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       nameUk = canonical?.nameUk ?: trimmed,
       quantity = qty,
       unitCode = unit.id,
-      aisleId = (explicitAisle ?: canonical?.aisle ?: AisleCategory.PANTRY_SPICES).id
+      aisleId = (explicitAisle ?: canonical?.aisle ?: AisleCategory.PANTRY_SPICES).id,
+      nameEn = canonical?.nameEn ?: if (_uiState.value.language == AppLanguage.EN) trimmed else "",
+      nameRu = canonical?.nameRu ?: if (_uiState.value.language == AppLanguage.RU) trimmed else ""
     )
 
     updateState(
@@ -3162,7 +3236,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       nameUk = item.nameUk,
       neededQty = restockQty,
       unitCode = restockUnit.id,
-      aisleId = item.aisleId
+      aisleId = item.aisleId,
+      nameEn = item.nameEn.ifBlank { canonical?.nameEn.orEmpty() },
+      nameRu = item.nameRu.ifBlank { canonical?.nameRu.orEmpty() }
     )
     updateState(
       syncCloud = true,
@@ -3202,7 +3278,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       nameUk = canonical?.nameUk ?: clean,
       neededQty = qty,
       unitCode = unit.id,
-      aisleId = (canonical?.aisle ?: AisleCategory.PANTRY_SPICES).id
+      aisleId = (canonical?.aisle ?: AisleCategory.PANTRY_SPICES).id,
+      nameEn = canonical?.nameEn ?: if (_uiState.value.language == AppLanguage.EN) clean else "",
+      nameRu = canonical?.nameRu ?: if (_uiState.value.language == AppLanguage.RU) clean else ""
     )
 
     updateState(
@@ -3245,7 +3323,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         attachedPromoId = promo.id,
         assignedStoreId = promo.storeId,
         isStoreLocked = true,
-        imageUrl = OfferPictures.lasting(promo.imageUrl)
+        imageUrl = OfferPictures.lasting(promo.imageUrl),
+        nameEn = promo.productTitleEn,
+        nameRu = promo.productTitleRu
       ),
       snap.promos.filter { it.storeId == promo.storeId },
       SeedCatalog.ingredients
@@ -3292,7 +3372,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       // (instead of switching the whole app over) is what lets a Biedronka and a Lidl deal coexist.
       assignedStoreId = promo.storeId,
       isStoreLocked = true,
-      imageUrl = OfferPictures.lasting(promo.imageUrl)
+      imageUrl = OfferPictures.lasting(promo.imageUrl),
+      nameEn = promo.productTitleEn,
+      nameRu = promo.productTitleRu
     )
 
     updateState(

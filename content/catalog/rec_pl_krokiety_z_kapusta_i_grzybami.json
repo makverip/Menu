@@ -68,7 +68,7 @@
     {
       "ingredientId": "oil",
       "namePl": "Olej do patelni",
-      "nameUk": "Олія для сковороди",
+      "nameUk": "Олія для пательні",
       "quantity": 20,
       "unitCode": "ml",
       "section": "dough",
@@ -303,9 +303,9 @@
         "labelUk": "Один млинець"
       },
       "textPl": "Smaż cienkie naleśniki na patelni lekko natłuszczonej {i:oil_crepe|olejem}, aż się zarumienią z obu stron. Z ciasta wyjdzie około 10 sztuk.",
-      "textUk": "Смажте тонкі млинці на сковороді, злегка змащеній {i:oil_crepe|олією}, доки не підрум'яняться з обох боків. З тіста вийде близько 10 штук.",
+      "textUk": "Смажте тонкі млинці на пательні, злегка змащеній {i:oil_crepe|олією}, доки не підрум'яняться з обох боків. З тіста вийде близько 10 штук.",
       "cuePl": "brzegi są złote i odchodzą od patelni",
-      "cueUk": "краї золотисті й відстають від сковороди"
+      "cueUk": "краї золотисті й відстають від пательні"
     },
     {
       "id": "s8",
@@ -354,7 +354,7 @@
         "labelUk": "Одна порція"
       },
       "textPl": "Rozgrzej {i:oil_fry|olej} na patelni i smaż krokiety partiami, aż będą złote ze wszystkich stron.",
-      "textUk": "Розігрійте {i:oil_fry|олію} на сковороді й смажте крокети порціями, доки не стануть золотистими з усіх боків.",
+      "textUk": "Розігрійте {i:oil_fry|олію} на пательні й смажте крокети порціями, доки не стануть золотистими з усіх боків.",
       "cuePl": "panierka jest złota i chrupiąca",
       "cueUk": "паніровка золотиста й хрустка"
     },

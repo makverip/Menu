@@ -144,7 +144,7 @@
         }
       ],
       "textPl": "Odstaw sałatkę, żeby cukinia lekko zmiękła i przeszła sosem, a potem posyp ją wiórkami {i:parmesan|parmezanu}.",
-      "textUk": "Залиште салат, щоб кабачок трохи розм'як і увібрав соус, а потім посипте його стружкою {i:parmesan|пармезану}.",
+      "textUk": "Залиште салат, щоб кабачок трохи розм'як і просочився соусом, а потім посипте його стружкою {i:parmesan|пармезану}.",
       "timer": {
         "minSec": 300,
         "maxSec": 600,

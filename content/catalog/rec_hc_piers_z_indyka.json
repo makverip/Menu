@@ -2,7 +2,7 @@
   "id": "rec_hc_piers_z_indyka",
   "schema": 2,
   "titlePl": "Pierś z indyka z patelni",
-  "titleUk": "Філе індички на сковороді",
+  "titleUk": "Філе індички на пательні",
   "categoryId": "lunch",
   "courseId": "main",
   "mealTimes": [
@@ -129,7 +129,7 @@
         "labelUk": "Спеції"
       },
       "textPl": "Natrzyj mięso {i:salt|solą}, {i:black_pepper|pieprzem}, {i:paprika_sweet|papryką} i {i:granulated_garlic|czosnkiem granulowanym}, po czym odstaw, aby przyprawy się wchłonęły.",
-      "textUk": "Натріть м'ясо {i:salt|сіллю}, {i:black_pepper|перцем}, {i:paprika_sweet|паприкою} та {i:granulated_garlic|гранульованим часником} і залиште, щоб спеції вбралися."
+      "textUk": "Натріть м'ясо {i:salt|сіллю}, {i:black_pepper|перцем}, {i:paprika_sweet|паприкою} та {i:granulated_garlic|гранульованим часником} і залиште, щоб спеції добре просочили м'ясо."
     },
     {
       "id": "s3",
@@ -153,7 +153,7 @@
         "labelUk": "Перший бік"
       },
       "textPl": "Rozgrzej {i:oil|olej} na patelni i smaż steki na średnim ogniu z jednej strony.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді й смажте стейки на середньому вогні з одного боку.",
+      "textUk": "Розігрійте {i:oil|олію} на пательні й смажте стейки на середньому вогні з одного боку.",
       "cuePl": "spód jest złocisty",
       "cueUk": "низ золотистий"
     },
@@ -194,7 +194,7 @@
         "labelUk": "Відпочинок"
       },
       "textPl": "Zdejmij patelnię z ognia i zostaw steki na talerzu, aby sok się rozłożył.",
-      "textUk": "Зніміть сковороду з вогню й залиште стейки на тарілці, щоб сік розподілився."
+      "textUk": "Зніміть пательню з вогню й залиште стейки на тарілці, щоб сік розподілився."
     },
     {
       "id": "s6",

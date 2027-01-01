@@ -119,7 +119,7 @@
         "labelUk": "Шпинат"
       },
       "textPl": "Rozpuść {i:butter|masło} na patelni, dodaj {i:spinach|liście szpinaku} i podduś.",
-      "textUk": "Розтопіть {i:butter|вершкове масло} на сковороді, додайте {i:spinach|шпинат} і злегка потушкуйте.",
+      "textUk": "Розтопіть {i:butter|вершкове масло} на пательні, додайте {i:spinach|шпинат} і злегка потушкуйте.",
       "cuePl": "szpinak zwiądł",
       "cueUk": "шпинат зів'яв"
     },
@@ -157,7 +157,7 @@
       "textPl": "Smaż pod przykryciem na małym ogniu.",
       "textUk": "Готуйте під кришкою на слабкому вогні.",
       "cuePl": "frittata wyrosła i całkowicie się ścięła",
-      "cueUk": "фрітата підійнялася й повністю схопилася"
+      "cueUk": "фрітата піднялася, яйця повністю пропеклися і не рідкі"
     }
   ]
 }

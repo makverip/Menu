@@ -156,8 +156,8 @@
           "part": 0.1
         }
       ],
-      "textPl": "Rozkrusz {i:fresh_yeast|drożdże} do ciepłego {i:milk|mleka}, dodaj łyżkę {i:sugar|cukru} i kilka łyżek {i:flour|mąki}, wymieszaj na rzadki zaczyn.",
-      "textUk": "Розкришіть {i:fresh_yeast|дріжджі} в тепле {i:milk|молоко}, додайте трохи {i:sugar|цукру} й кілька ложок {i:flour|борошна}, перемішайте на рідку опару."
+      "textPl": "Podgrzej {i:milk|mleko}, aby było przyjemnie ciepłe, ale nie gorące. Rozkrusz do niego {i:fresh_yeast|drożdże świeże}, dodaj łyżkę {i:sugar|cukru} i trzy łyżki {i:flour|mąki}, a następnie dokładnie rozprowadź łyżką, żeby drożdże się rozpuściły.",
+      "textUk": "Підігрійте {i:milk|молоко}, щоб воно було приємно теплим, але не гарячим. Розкришіть у нього {i:fresh_yeast|свіжі дріжджі}, додайте столову ложку {i:sugar|цукру} і три столові ложки {i:flour|борошна}, а потім ретельно розмішайте ложкою, щоб дріжджі розчинилися."
     },
     {
       "id": "s2",
@@ -170,13 +170,13 @@
       "timer": {
         "minSec": 1200,
         "maxSec": 1800,
-        "labelPl": "Zaczyn",
-        "labelUk": "Опара"
+        "labelPl": "Drożdże wyrastają",
+        "labelUk": "Дріжджі підходять"
       },
-      "textPl": "Przykryj zaczyn i zostaw w cieple. W tym czasie przygotuj masę jajeczną i rodzynki.",
-      "textUk": "Накрийте опару й залиште в теплі. Тим часом приготуйте яєчну масу й родзинки.",
-      "cuePl": "zaczyn jest pienisty i wyraźnie urósł",
-      "cueUk": "опара спінилася й помітно піднялася"
+      "textPl": "Przykryj miskę ściereczką i odstaw w ciepłe miejsce, aż drożdże ruszą i pojawi się puszysta pianka. W tym czasie przygotuj rodzynki, masło i jajka.",
+      "textUk": "Накрийте миску рушником і поставте в тепле місце, щоб дріжджі ожили й зверху з'явилася пишна пінка. Поки вони підходять, підготуйте родзинки, масло та яйця.",
+      "cuePl": "mieszanka jest pienista i wyraźnie urosła",
+      "cueUk": "суміш спінилася й помітно піднялася"
     },
     {
       "id": "s3",
@@ -196,11 +196,43 @@
         "labelPl": "Rodzynki",
         "labelUk": "Родзинки"
       },
-      "textPl": "Zalej {i:raisins|rodzynki} {q:200 ml} wrzątku, a potem odcedź i osusz na ręczniku papierowym.",
-      "textUk": "Залийте {i:raisins|родзинки} {q:200 ml} окропу, потім відцідіть і обсушіть на паперовому рушнику."
+      "textPl": "Zalej {i:raisins|rodzynki} {q:200 ml} gorącej wody, aby zmiękły. Następnie odcedź je na sitku i dokładnie osusz na ręczniku papierowym.",
+      "textUk": "Залийте {i:raisins|родзинки} {q:200 ml} гарячої води, щоб вони стали м'якими. Потім злийте воду через сито й добре обсушіть родзинки на паперовому рушнику."
     },
     {
       "id": "s4",
+      "action": "prep",
+      "tools": [
+        "saucepan"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Roztop {i:butter|masło} w rondelku na małym ogniu i odstaw do lekkiego przestudzenia, żeby przed dodaniem do ciasta było ciepłe, a nie gorące.",
+      "textUk": "Розтопіть {i:butter|вершкове масло} у невеликій каструльці на малому вогні й відставте трохи охолонути, щоб перед додаванням у тісто воно стало теплим, а не гарячим."
+    },
+    {
+      "id": "s5",
+      "action": "prep",
+      "tools": [
+        "bowl",
+        "grater"
+      ],
+      "uses": [
+        {
+          "key": "egg_glaze"
+        },
+        {
+          "key": "lemon"
+        }
+      ],
+      "textPl": "Dokładnie umyj {i:egg_glaze|ostatnie jajko} i polej je gorącą wodą. Oddziel białko od żółtka: białko schowaj do lodówki na lukier, a żółtko włóż do dużej miski. Jeśli używasz {i:lemon|cytryny}, umyj ją i zetrzyj na drobnej tarce tylko żółtą skórkę.",
+      "textUk": "Ретельно вимийте {i:egg_glaze|останнє яйце} й облийте його гарячою водою. Акуратно відділіть білок від жовтка: білок поставте в холодильник для глазурі, а жовток покладіть у велику миску. Якщо використовуєте {i:lemon|лимон}, вимийте його й натріть на дрібній тертці лише жовту цедру."
+    },
+    {
+      "id": "s6",
       "action": "whisk",
       "tools": [
         "bowl",
@@ -211,17 +243,11 @@
           "key": "eggs"
         },
         {
-          "key": "egg_glaze"
-        },
-        {
           "key": "sugar",
           "part": 0.9
         },
         {
           "key": "vanilla_sugar"
-        },
-        {
-          "key": "lemon"
         }
       ],
       "timer": {
@@ -230,31 +256,48 @@
         "labelPl": "Ubijanie",
         "labelUk": "Збивання"
       },
-      "textPl": "Umyj i sparz wrzątkiem {i:egg_glaze|ostatnie jajko}, oddziel białko i schowaj je do lodówki na lukier. Żółtko i {i:eggs|jajka} ubij z resztą {i:sugar|cukru}, {i:vanilla_sugar|cukrem wanilinowym} i startą skórką z {i:lemon|cytryny}.",
-      "textUk": "Вимийте й ошпарте окропом {i:egg_glaze|останнє яйце}, відділіть білок і поставте його в холодильник для глазурі. Жовток і {i:eggs|яйця} збийте з рештою {i:sugar|цукру}, {i:vanilla_sugar|ванільним цукром} і натертою цедрою {i:lemon|лимона}.",
+      "textPl": "Do miski z żółtkiem wbij {i:eggs|jajka}, wsyp resztę {i:sugar|cukru} oraz {i:vanilla_sugar|cukier wanilinowy}. Ubijaj mikserem, aż masa będzie jasna i puszysta.",
+      "textUk": "До миски з жовтком розбийте {i:eggs|яйця}, всипте решту {i:sugar|цукру} та {i:vanilla_sugar|ванільний цукор}. Збивайте міксером, поки маса не стане світлою й пухкою.",
       "cuePl": "masa jest jasna i puszysta",
       "cueUk": "маса світла й пухка"
     },
     {
-      "id": "s5",
+      "id": "s7",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s2",
+        "s6"
+      ],
+      "uses": [
+        {
+          "key": "salt"
+        },
+        {
+          "key": "flour",
+          "part": 0.9
+        }
+      ],
+      "textPl": "Wlej pieniącą się mieszankę drożdżową do ubitych jajek i wymieszaj łyżką. Dodaj startą skórkę z cytryny, {i:salt|sól} i stopniowo dosypuj resztę {i:flour|mąki}, mieszając najpierw łyżką, aż ciasto zbierze się w miękką masę.",
+      "textUk": "Влийте дріжджову суміш із пінкою до збитих яєць і перемішайте ложкою. Додайте натерту цедру лимона, {i:salt|сіль} і поступово всипайте решту {i:flour|борошна}, спершу перемішуючи ложкою, поки тісто не збереться в м'яку масу."
+    },
+    {
+      "id": "s8",
       "action": "knead",
       "tools": [
         "bowl",
         "mixer"
       ],
       "after": [
-        "s2"
+        "s4",
+        "s7"
       ],
       "uses": [
         {
-          "key": "flour",
-          "part": 0.9
-        },
-        {
-          "key": "salt"
-        },
-        {
-          "key": "butter"
+          "key": "butter",
+          "part": 0
         }
       ],
       "timer": {
@@ -263,13 +306,13 @@
         "labelPl": "Wyrabianie ciasta",
         "labelUk": "Замішування тіста"
       },
-      "textPl": "Połącz zaczyn z masą jajeczną, dodaj resztę {i:flour|mąki} i {i:salt|sól}. Wyrabiaj, stopniowo wlewając ciepłe {i:butter|masło}, aż ciasto zacznie odchodzić od rąk.",
-      "textUk": "З'єднайте опару з яєчною масою, додайте решту {i:flour|борошна} й {i:salt|сіль}. Вимішуйте, поступово вливаючи тепле {i:butter|масло}, доки тісто не почне відставати від рук.",
+      "textPl": "Wyrabiaj ciasto rękami lub mikserem z hakami do ciasta, stopniowo wlewając ciepłe roztopione {i:butter|masło}. Wyrabiaj dalej, aż ciasto stanie się miękkie, gładkie, lśniące i zacznie odchodzić od dłoni oraz ścianek miski.",
+      "textUk": "Вимішуйте тісто руками або міксером із насадками для тіста, поступово вливаючи тепле розтоплене {i:butter|масло}. Вимішуйте далі, доки тісто не стане м'яким, гладким, блискучим і не почне легко відставати від рук і стінок миски.",
       "cuePl": "ciasto jest miękkie, lśniące i nie klei się do miski",
       "cueUk": "тісто м'яке, блискуче й не липне до миски"
     },
     {
-      "id": "s6",
+      "id": "s9",
       "action": "rest",
       "tools": [
         "bowl"
@@ -281,23 +324,27 @@
         "labelPl": "Wyrastanie ciasta",
         "labelUk": "Підходження тіста"
       },
-      "textPl": "Przykryj miskę ściereczką i zostaw ciasto w ciepłym miejscu bez przeciągów do wyrośnięcia.",
-      "textUk": "Накрийте миску рушником і залиште тісто в теплому місці без протягів, щоб піднялося.",
+      "textPl": "Przykryj miskę czystą ściereczką i odstaw ciasto w ciepłe miejsce bez przeciągów, aż podwoi objętość.",
+      "textUk": "Накрийте миску чистим рушником і поставте тісто в тепле місце без протягів, доки воно не збільшиться вдвічі.",
       "cuePl": "ciasto podwoiło objętość",
       "cueUk": "тісто збільшилося вдвічі"
     },
     {
-      "id": "s7",
+      "id": "s10",
       "action": "shape",
       "tools": [
         "cake_tin"
       ],
+      "after": [
+        "s3",
+        "s9"
+      ],
       "uses": [],
-      "textPl": "Wmieszaj rodzynki w ciasto. Podziel je na dwie części i włóż do dwóch wysokich form wyłożonych papierem do pieczenia, wypełniając je do jednej trzeciej wysokości.",
-      "textUk": "Вмішайте родзинки в тісто. Розділіть його на дві частини й покладіть у дві високі форми, вистелені папером для випікання, заповнивши їх на третину висоти."
+      "textPl": "Dodaj osuszone rodzynki do ciasta i krótko zagnieć dłońmi, aby równomiernie się rozłożyły. Podziel ciasto na dwie równe części, uformuj gładkie kule i włóż do dwóch wysokich form wyłożonych papierem do pieczenia, wypełniając je do jednej trzeciej wysokości.",
+      "textUk": "Додайте обсушені родзинки в тісто й коротко вимісіть руками, щоб вони рівномірно розподілилися. Розділіть тісто на дві рівні частини, сформуйте гладкі кулі й викладіть у дві високі форми, застелені папером для випікання, заповнивши їх на третину висоти."
     },
     {
-      "id": "s8",
+      "id": "s11",
       "action": "rest",
       "tools": [
         "cake_tin"
@@ -309,13 +356,13 @@
         "labelPl": "Wyrastanie w formach",
         "labelUk": "Підйом у формах"
       },
-      "textPl": "Przykryj formy i zostaw ciasto do ponownego wyrośnięcia. Pod koniec nagrzej piekarnik.",
-      "textUk": "Накрийте форми й залиште тісто, щоб знову піднялося. Наприкінці розігрійте духовку.",
+      "textPl": "Przykryj formy ściereczką i odstaw ciasto w ciepłe miejsce, żeby ponownie urosło. Gdy sięgnie dwóch trzecich wysokości form, rozgrzej piekarnik do 170 °C (grzanie góra i dół).",
+      "textUk": "Накрийте форми рушником і поставте тісто в тепле місце, щоб воно знову піднялося. Коли тісто дійде до двох третин висоти форм, увімкніть духовку на 170 °C (режим верх і низ).",
       "cuePl": "ciasto sięga dwóch trzecich wysokości formy",
-      "cueUk": "тісто піднялося на дві третини форми"
+      "cueUk": "тісто піднялося на дві третини висоти форми"
     },
     {
-      "id": "s9",
+      "id": "s12",
       "action": "bake",
       "oven": {
         "celsius": 170,
@@ -333,13 +380,13 @@
         "labelPl": "Paska",
         "labelUk": "Паска"
       },
-      "textPl": "Piecz paski w nagrzanym piekarniku. Jeśli wierzch za szybko się rumieni, przykryj go folią aluminiową.",
-      "textUk": "Випікайте паски в розігрітій духовці. Якщо верх надто швидко рум'яниться, накрийте його фольгою.",
+      "textPl": "Wstaw formy do piekarnika rozgrzanego do 170 °C i piecz paski. Jeśli wierzch zacznie się rumienić za szybko, przykryj go arkuszem folii aluminiowej. Pod koniec sprawdź środek długim drewnianym patyczkiem: jeśli wychodzi suchy bez surowego ciasta, paski są gotowe.",
+      "textUk": "Поставте форми в розігріту до 170 °C духовку й випікайте паски. Якщо верх почне рум'янитися занадто швидко, прикрийте його зверху фольгою. Наприкінці проткніть середину довгою дерев'яною шпажкою: якщо вона виходить сухою без сирого тіста, паски готові.",
       "cuePl": "drewniany patyczek wbity w środek wychodzi suchy",
       "cueUk": "дерев'яна шпажка, встромлена в середину, виходить сухою"
     },
     {
-      "id": "s10",
+      "id": "s13",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -348,13 +395,13 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Wyjmij paski z form, połóż je ostrożnie na boku na kratce i wystudź całkowicie.",
-      "textUk": "Вийміть паски з форм, обережно покладіть на бік на решітку й повністю охолодіть.",
-      "cuePl": "paska jest zimna w dotyku",
-      "cueUk": "паска холодна на дотик"
+      "textPl": "Wyjmij paski z form, połóż je ostrożnie na boku na kratce lub miękkiej ściereczce i co jakiś czas obracaj, aż całkowicie wystygną.",
+      "textUk": "Вийміть паски з форм, обережно покладіть на бік на решітку або м'який рушник і час від часу перевертайте, доки вони повністю не охолонуть.",
+      "cuePl": "paska jest całkowicie zimna w dotyku",
+      "cueUk": "паска повністю холодна на дотик"
     },
     {
-      "id": "s11",
+      "id": "s14",
       "action": "whisk",
       "tools": [
         "bowl",
@@ -373,13 +420,13 @@
           "part": 0
         }
       ],
-      "textPl": "Ubij białko z {i:egg_glaze|jajka} z {i:powdered_sugar|cukrem pudrem} oraz 1–2 łyżeczkami soku z {i:lemon|cytryny} na gęsty lukier. Rozsmaruj go na wierzchu pasek. Lukier z surowego białka nie jest dla małych dzieci, kobiet w ciąży i osób starszych: dla nich weź białko pasteryzowane albo utrzyj sam cukier puder z sokiem z cytryny.",
-      "textUk": "Збийте білок {i:egg_glaze|яйця} з {i:powdered_sugar|цукровою пудрою} й 1–2 чайними ложками соку {i:lemon|лимона} в густу глазур. Розподіліть її по верху пасок. Глазур із сирого білка не для маленьких дітей, вагітних і літніх людей: для них візьміть пастеризований білок або розітріть лише цукрову пудру з лимонним соком.",
+      "textPl": "Wyjmij z lodówki białko z {i:egg_glaze|jajka} i ubij je mikserem z {i:powdered_sugar|cukrem pudrem} oraz jedną lub dwiema łyżeczkami soku z {i:lemon|cytryny} na gęsty, biały lukier. Rozsmaruj go łyżką na wierzchu ostudzonych pasek. Lukier z surowego białka nie jest dla małych dzieci, kobiet w ciąży i osób starszych: dla nich użyj białka pasteryzowanego albo utrzyj sam cukier puder z sokiem z cytryny.",
+      "textUk": "Дістаньте з холодильника білок {i:egg_glaze|яйця} і збийте його міксером із {i:powdered_sugar|цукровою пудрою} та однією або двома чайними ложками соку {i:lemon|лимона} в густу білу глазур. Розподіліть її ложкою по верху остиглих пасок. Глазур із сирого білка не для маленьких дітей, вагітних і літніх людей: для них візьміть пастеризований білок або розітріть лише цукрову пудру з лимонним соком.",
       "cuePl": "lukier jest biały, gęsty i nie spływa z łyżki",
-      "cueUk": "глазур біла, густа й не стікає"
+      "cueUk": "глазур біла, густа й не стікає з ложки"
     },
     {
-      "id": "s12",
+      "id": "s15",
       "action": "rest",
       "uses": [],
       "timer": {
@@ -388,8 +435,8 @@
         "labelPl": "Lukier",
         "labelUk": "Глазур"
       },
-      "textPl": "Zostaw paski, aż lukier stwardnieje.",
-      "textUk": "Залиште паски, доки глазур не застигне.",
+      "textPl": "Zostaw paski w temperaturze pokojowej, aż lukier całkowicie stwardnieje.",
+      "textUk": "Залиште паски за кімнатної температури, доки глазур повністю не застигне.",
       "cuePl": "lukier nie lepi się do palca",
       "cueUk": "глазур не липне до пальця"
     }

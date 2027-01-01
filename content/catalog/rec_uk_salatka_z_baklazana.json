@@ -98,7 +98,7 @@
       "quantity": 5,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "salt",
@@ -162,7 +162,7 @@
         "labelUk": "Смаження"
       },
       "textPl": "Rozgrzej {i:oil_fry|olej} na szerokiej patelni i smaż bakłażana, mieszając od czasu do czasu, po czym zdejmij z patelni i lekko ostudź.",
-      "textUk": "Розігрійте {i:oil_fry|олію} на широкій сковороді та смажте баклажани, час від часу помішуючи, після чого зніміть зі сковороди й злегка остудіть.",
+      "textUk": "Розігрійте {i:oil_fry|олію} на широкій пательні та смажте баклажани, час від часу помішуючи, після чого зніміть зі пательні й злегка остудіть.",
       "cuePl": "kostki bakłażana są złociste i miękkie",
       "cueUk": "кубики баклажанів золотисті та м'які"
     },

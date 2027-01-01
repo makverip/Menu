@@ -83,11 +83,21 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C i wyłóż płaską blachę o wymiarach około 30 × 40 cm papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 180 °C і застеліть пласке деко розміром приблизно 30 × 40 см пергаментом."
+    },
+    {
+      "id": "s2",
       "action": "whisk",
       "tools": [
         "mixer",
-        "bowl",
-        "oven"
+        "bowl"
       ],
       "uses": [
         {
@@ -97,15 +107,17 @@
           "key": "sugar"
         }
       ],
-      "textPl": "Włącz piekarnik, płaską blachę około 30 × 40 cm wyłóż papierem. Ubij {i:eggs|jajka} z {i:sugar|cukrem} na bardzo puszystą pianę.",
-      "textUk": "Увімкніть духовку, пласке деко приблизно 30 × 40 см застеліть пергаментом. Збийте {i:eggs|яйця} з {i:sugar|цукром} у дуже пишну піну."
+      "textPl": "Rozbij {i:eggs|jajka} do dużej miski, wsyp {i:sugar|cukier} i ubij mikserem na wysokich obrotach na bardzo jasną, gęstą i puszystą pianę.",
+      "textUk": "Розбийте {i:eggs|яйця} у велику миску, всипте {i:sugar|цукор} і збийте міксером на високих обертах у дуже світлу, густу й пишну піну.",
+      "cuePl": "masa jajeczna jest bardzo jasna, gęsta i kilkukrotnie większa",
+      "cueUk": "яєчна маса дуже світла, густа й збільшилася в об'ємі в кілька разів"
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "mix",
       "tools": [
-        "sieve",
-        "baking_tray"
+        "bowl",
+        "sieve"
       ],
       "uses": [
         {
@@ -115,11 +127,31 @@
           "key": "potato_starch"
         }
       ],
-      "textPl": "Delikatnie wmieszaj przesiane {i:flour|mąkę} i {i:potato_starch|mąkę ziemniaczaną} i równo rozsmaruj na blasze.",
-      "textUk": "Обережно вмішайте просіяне {i:flour|борошно} з {i:potato_starch|крохмалем} і рівномірно розрівняйте на деку."
+      "textPl": "W osobnej misce wymieszaj {i:flour|mąkę} z {i:potato_starch|mąką ziemniaczaną} i przesiej je razem przez sitko, żeby nie było grudek.",
+      "textUk": "В окремій мисці змішайте {i:flour|борошно} з {i:potato_starch|картопляним крохмалем} і просійте їх разом через сито, щоб не залишилося грудочок."
     },
     {
-      "id": "s3",
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Wsypuj przesiane składniki stopniowo do ubitych jajek i bardzo delikatnie mieszaj łopatką ruchami od dołu do góry, aż zniknie sucha mąka, a piana pozostanie puszysta.",
+      "textUk": "Поступово всипайте просіяне борошно з крохмалем до збитих яєць і дуже обережно перемішуйте лопаткою рухами знизу вгору, поки не зникне сухе борошно, а маса залишиться пишною."
+    },
+    {
+      "id": "s5",
+      "action": "spread",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Wylej ciasto na przygotowaną blachę i wyrównaj łopatką na cienką, równą warstwę aż do samych rogów.",
+      "textUk": "Вилийте тісто на застелене деко й рівномірно розрівняйте лопаткою тонким шаром до самих кутів."
+    },
+    {
+      "id": "s6",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -137,13 +169,13 @@
         "labelPl": "Biszkopt",
         "labelUk": "Бісквіт"
       },
-      "textPl": "Piecz tylko do lekkiego zezłocenia, bo wysuszony biszkopt będzie pękał.",
-      "textUk": "Випікайте лише до легкої золотистості, бо пересушений бісквіт тріскатиметься.",
-      "cuePl": "środek sprężynuje, a brzegi są jasnozłote",
-      "cueUk": "середина пружинить, а краї світло-золотисті"
+      "textPl": "Piecz biszkopt w nagrzanym piekarniku tylko do lekkiego zezłocenia, bo przesuszony będzie pękał przy zwijaniu.",
+      "textUk": "Випікайте бісквіт у розігрітій духовці лише до легкої золотистості, бо пересушений бісквіт тріскатиметься під час згортання.",
+      "cuePl": "środek sprężynuje przy lekkim dotyku, a brzegi są jasnozłote",
+      "cueUk": "середина пружинить при легкому натисканні, а краї світло-золотисті"
     },
     {
-      "id": "s4",
+      "id": "s7",
       "action": "roll",
       "uses": [
         {
@@ -151,11 +183,11 @@
           "part": 0.5
         }
       ],
-      "textPl": "Gorący biszkopt przerzuć na ściereczkę posypaną połową {i:powdered_sugar|cukru pudru}, zdejmij papier i od razu zwiń razem ze ściereczką.",
-      "textUk": "Гарячий бісквіт перекиньте на рушник, посипаний половиною {i:powdered_sugar|пудри}, зніміть пергамент і одразу згорніть разом із рушником."
+      "textPl": "Rozłóż na blacie czystą ściereczkę i posyp ją równomiernie połową {i:powdered_sugar|cukru pudru}. Przerzuć gorący biszkopt na ściereczkę, ostrożnie zdejmij papier do pieczenia i od razu zwiń ciasto razem ze ściereczką w rulon.",
+      "textUk": "Розстеліть на столі чистий рушник і рівномірно посипте його половиною {i:powdered_sugar|цукрової пудри}. Перекиньте гарячий бісквіт на рушник, обережно зніміть пергамент і одразу згорніть корж разом із рушником у рулет."
     },
     {
-      "id": "s5",
+      "id": "s8",
       "action": "cool",
       "background": true,
       "uses": [],
@@ -164,12 +196,12 @@
         "labelPl": "Studzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Zostaw zwiniętą roladę do całkowitego ostygnięcia.",
-      "textUk": "Залиште рулет згорнутим, доки повністю не охолоне."
+      "textPl": "Zostaw zwinięty biszkopt do całkowitego ostygnięcia, żeby zapamiętał kształt i nie połamał się później.",
+      "textUk": "Залиште бісквіт згорнутим до повного охолодження, щоб він запам'ятав форму й не зламався пізніше."
     },
     {
-      "id": "s6",
-      "action": "spread",
+      "id": "s9",
+      "action": "whisk",
       "tools": [
         "mixer",
         "bowl"
@@ -184,13 +216,23 @@
         {
           "key": "powdered_sugar",
           "part": 0.5
-        },
+        }
+      ],
+      "textPl": "W misce ubij mikserem zimną {i:cream_30|śmietankę} z {i:mascarpone|mascarpone} i resztą {i:powdered_sugar|cukru pudru} na gęsty, gładki krem.",
+      "textUk": "У мисці збийте міксером холодні {i:cream_30|вершки} з {i:mascarpone|маскарпоне} та рештою {i:powdered_sugar|цукрової пудри} у густий гладкий крем.",
+      "cuePl": "krem jest gęsty, gładki i dobrze trzyma kształt",
+      "cueUk": "крем густий, гладкий і добре тримає форму"
+    },
+    {
+      "id": "s10",
+      "action": "assemble",
+      "uses": [
         {
           "key": "raspberry_jam"
         }
       ],
-      "textPl": "Ubij {i:cream_30|śmietankę} z {i:mascarpone|mascarpone} i resztą {i:powdered_sugar|cukru pudru}. Rozwiń biszkopt, posmaruj {i:raspberry_jam|dżemem} i kremem, zwiń ponownie i schłodź przed krojeniem. Przechowuj w lodówce do 2 dni.",
-      "textUk": "Збийте {i:cream_30|вершки} з {i:mascarpone|маскарпоне} та рештою {i:powdered_sugar|пудри}. Розгорніть бісквіт, намастіть {i:raspberry_jam|джемом} і кремом, знову згорніть і охолодіть перед нарізанням. Зберігайте в холодильнику до 2 днів."
+      "textPl": "Ostrożnie rozwiń ostudzony biszkopt, rozsmaruj na nim równą warstwę {i:raspberry_jam|dżemu malinowego}, a na wierzch wyłóż krem. Zwiń roladę ponownie bez ściereczki, schłodź przed krojeniem i przechowuj w lodówce do 2 dni.",
+      "textUk": "Обережно розгорніть охолоджений бісквіт, рівномірно намастіть його {i:raspberry_jam|малиновим джемом}, а зверху викладіть крем. Знову згорніть рулет уже без рушника, охолодіть перед нарізанням і зберігайте в холодильнику до 2 днів."
     }
   ]
 }

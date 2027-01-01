@@ -60,7 +60,7 @@
       "quantity": 45,
       "unitCode": "g",
       "notePl": "ok. 3 łyżek",
-      "noteUk": "близько 3 ст. ложок"
+      "noteUk": "близько 3 столових ложок"
     },
     {
       "ingredientId": "herbs",
@@ -101,7 +101,7 @@
         "labelUk": "Яйця"
       },
       "textPl": "Wrzuć {i:eggs|jajka} do wrzącej wody, ugotuj na twardo, a następnie schłódź w zimnej wodzie i obierz.",
-      "textUk": "Опустіть {i:eggs|яйця} в окріп, зваріть круто, а потім охолодіть у холодній воді й очистіть від шкаралупи.",
+      "textUk": "Опустіть {i:eggs|яйця} у киплячу воду, зваріть вкруту, а потім охолодіть у холодній воді й очистіть від шкаралупи.",
       "cuePl": "żółtko jest całkowicie ścięte",
       "cueUk": "жовток повністю крутий"
     },
@@ -129,8 +129,8 @@
           "key": "black_pepper"
         }
       ],
-      "textPl": "Zetrzyj na drobnych oczkach tarki jajka, {i:hard_cheese|ser} oraz wszystkie {i:crab_sticks|paluszki krabowe} — połowę wiórków odłóż na talerz do obtoczenia. Resztę wymieszaj w misce z serem, jajkami, przeciśniętym przez praskę {i:garlic|czosnkiem}, {i:mayo|majonezem} i {i:black_pepper|pieprzem}.",
-      "textUk": "Натріть на дрібній тертці яйця, {i:hard_cheese|сир} та всі {i:crab_sticks|крабові палички} — половину крабової стружки відкладіть на тарілку для обвалювання. Решту змішайте в мисці з сиром, яйцями, видавленим через прес {i:garlic|часником}, {i:mayo|майонезом} і {i:black_pepper|перцем}."
+      "textPl": "Zetrzyj na drobnych oczkach tarki jajka, {i:hard_cheese|ser} oraz wszystkie {i:crab_sticks|paluszki krabowe}. Połowę wiórków odłóż na talerz do obtoczenia. Resztę wymieszaj w misce z serem, jajkami, przeciśniętym przez praskę {i:garlic|czosnkiem}, {i:mayo|majonezem} i {i:black_pepper|pieprzem}.",
+      "textUk": "Натріть на дрібній тертці яйця, {i:hard_cheese|сир} та всі {i:crab_sticks|крабові палички}. Половину крабової стружки відкладіть на тарілку для обвалювання. Решту змішайте в мисці з сиром, яйцями, видавленим через прес {i:garlic|часником}, {i:mayo|майонезом} і {i:black_pepper|перцем}."
     },
     {
       "id": "s3",

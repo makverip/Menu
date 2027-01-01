@@ -309,6 +309,16 @@ test('legacy text: odd durations read as minutes and seconds, no double brackets
   assert.equal(legacyStepText(plain, recipe, 'pl'), 'Smaż (1 min 30 s – 2 min).');
 });
 
+test('a time in the text asks for a timer, except in a washing step', () => {
+  const warningsFor = (action, textPl, textUk) => {
+    const warnings = [];
+    validateRecipeV2Full({ ...structuredClone(fixture.cases[0].recipe), steps: [{ id: 's1', action, textPl, textUk }] }, 'r', [], warnings, vocab);
+    return warnings.filter((w) => w.includes('mentions a duration'));
+  };
+  assert.equal(warningsFor('boil', 'Gotuj 2 min.', 'Варіть 2 хвилини.').length, 1);
+  assert.deepEqual(warningsFor('wash', 'Płucz na sitku 2 min.', 'Промивайте в ситі 2 хвилини.'), []);
+});
+
 test('tags that the steps contradict are reported', () => {
   const warningsFor = (tags, step) => {
     const warnings = [];

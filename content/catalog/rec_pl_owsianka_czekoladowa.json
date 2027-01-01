@@ -43,7 +43,7 @@
       "quantity": 15,
       "unitCode": "g",
       "notePl": "około 1,5 łyżki",
-      "noteUk": "близько 1,5 ст. ложки"
+      "noteUk": "близько півтори столової ложки"
     },
     {
       "ingredientId": "sugar",
@@ -53,7 +53,7 @@
       "unitCode": "g",
       "scaling": "to_taste",
       "notePl": "około 1 łyżka",
-      "noteUk": "близько 1 ст. ложки"
+      "noteUk": "близько 1 столової ложки"
     },
     {
       "ingredientId": "salt",
@@ -105,7 +105,7 @@
         }
       ],
       "textPl": "Podgrzej w rondlu {i:milk|mleko}, wymieszaj w nim trzepaczką {i:cocoa|kakao}, {i:sugar|cukier} i {i:salt|sól} tak, aby nie było grudek, i doprowadź do wrzenia.",
-      "textUk": "Підігрійте в малій каструлі {i:milk|молоко}, розмішайте в ньому вінчиком {i:cocoa|какао}, {i:sugar|цукор} та {i:salt|сіль} без грудочок і доведіть до кипіння."
+      "textUk": "Підігрійте в невеликій каструлі {i:milk|молоко}, розмішайте в ньому вінчиком {i:cocoa|какао}, {i:sugar|цукор} та {i:salt|сіль} без грудочок і доведіть до кипіння."
     },
     {
       "id": "s2",

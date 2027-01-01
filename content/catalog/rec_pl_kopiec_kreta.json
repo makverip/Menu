@@ -126,11 +126,21 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C i wyłóż dno tortownicy o średnicy 24 cm papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 180 °C і застеліть дно роз'ємної форми діаметром 24 см папером для випікання."
+    },
+    {
+      "id": "s2",
       "action": "whisk",
       "tools": [
         "mixer",
-        "bowl",
-        "oven"
+        "bowl"
       ],
       "uses": [
         {
@@ -144,7 +154,19 @@
         },
         {
           "key": "milk"
-        },
+        }
+      ],
+      "textPl": "Rozbij {i:eggs|jajka} do dużej miski, wsyp {i:sugar|cukier} i ubij mikserem na jasną, puszystą pianę. Następnie zmniejsz obroty, wlej {i:oil|olej} oraz {i:milk|mleko} i krótko wymieszaj.",
+      "textUk": "Розбийте {i:eggs|яйця} у велику миску, всипте {i:sugar|цукор} і збийте міксером до світлої пишної піни. Зменште швидкість, влийте {i:oil|олію} та {i:milk|молоко} і коротко перемішайте."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "sieve"
+      ],
+      "uses": [
         {
           "key": "flour"
         },
@@ -158,11 +180,11 @@
           "key": "salt"
         }
       ],
-      "textPl": "Włącz piekarnik. Ubij {i:eggs|jajka} z {i:sugar|cukrem}, wlej {i:oil|olej} i {i:milk|mleko}, wmieszaj {i:flour|mąkę}, {i:cocoa|kakao}, {i:baking_powder|proszek} i {i:salt|sól}.",
-      "textUk": "Увімкніть духовку. Збийте {i:eggs|яйця} з {i:sugar|цукром}, влийте {i:oil|олію} та {i:milk|молоко}, вмішайте {i:flour|борошно}, {i:cocoa|какао}, {i:baking_powder|розпушувач} і {i:salt|сіль}."
+      "textPl": "W osobnej misce wymieszaj {i:flour|mąkę}, przesiane przez sitko {i:cocoa|kakao}, {i:baking_powder|proszek do pieczenia} i {i:salt|sól}. Dosypuj suche składniki stopniowo do mokrej masy i delikatnie mieszaj łyżką lub łopatką, aż nie będzie grudek.",
+      "textUk": "В окремій мисці змішайте {i:flour|борошно}, просіяне через сито {i:cocoa|какао}, {i:baking_powder|розпушувач} і {i:salt|сіль}. Поступово додавайте цю суміш до рідкої маси й обережно перемішуйте ложкою або лопаткою, щоб не залишилося грудочок."
     },
     {
-      "id": "s2",
+      "id": "s4",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -180,13 +202,13 @@
         "labelPl": "Biszkopt",
         "labelUk": "Корж"
       },
-      "textPl": "Wylej do tortownicy 24 cm i piecz, aż patyczek będzie suchy.",
-      "textUk": "Вилийте в роз'ємну форму 24 см і випікайте, доки паличка не буде сухою.",
-      "cuePl": "patyczek jest suchy",
-      "cueUk": "паличка суха"
+      "textPl": "Przelej ciasto do przygotowanej tortownicy i piecz w nagrzanym piekarniku. Pod koniec wbij w środek wykałaczkę: jeśli wychodzi sucha bez surowego ciasta, biszkopt jest gotowy.",
+      "textUk": "Перелийте тісто в підготовлену форму й випікайте в розігрітій духовці. Наприкінці проткніть середину зубочисткою: якщо вона виходить сухою без сирого тіста, корж готовий.",
+      "cuePl": "wykałaczka ze środka ciasta jest sucha",
+      "cueUk": "зубочистка із середини коржа виходить сухою"
     },
     {
-      "id": "s3",
+      "id": "s5",
       "action": "cool",
       "background": true,
       "uses": [],
@@ -195,15 +217,30 @@
         "labelPl": "Studzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Ostudź zupełnie.",
-      "textUk": "Остудіть повністю."
+      "textPl": "Wyjmij ciasto z piekarnika i ostudź je całkowicie przed wydrążeniem środka.",
+      "textUk": "Дістаньте корж із духовки й дайте йому повністю охолонути перед тим, як вибирати серединку."
     },
     {
-      "id": "s4",
+      "id": "s6",
+      "action": "prep",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s5"
+      ],
+      "uses": [],
+      "textPl": "Łyżką ostrożnie wydrąż środek ostudzonego ciasta, zostawiając brzeg i spód grubości około 1 cm. Wyjęte kawałki ciasta rozkrusz palcami na drobne okruchy do osobnej miski.",
+      "textUk": "Ложкою обережно виберіть середину остиглого коржа, залишивши бортик і дно завтовшки приблизно 1 см. Вийняті шматочки коржа розкришіть руками на дрібну крихту в окрему миску."
+    },
+    {
+      "id": "s7",
       "action": "slice",
       "tools": [
-        "cutting_board",
-        "bowl"
+        "cutting_board"
+      ],
+      "after": [
+        "s6"
       ],
       "uses": [
         {
@@ -213,16 +250,30 @@
           "key": "lemon"
         }
       ],
-      "textPl": "Wydrąż łyżką środek, zostawiając 1 cm brzegu i spodu. Wyjęte ciasto rozkrusz. {i:banana|Banany} przekrój wzdłuż, skrop sokiem z {i:lemon|cytryny} i ułóż w zagłębieniu.",
-      "textUk": "Виберіть ложкою серединку, залишивши 1 см бортика й дна. Вийнятий корж покришіть. {i:banana|Банани} розріжте вздовж, скропіть соком {i:lemon|лимона} й викладіть у заглиблення."
+      "textPl": "Obierz {i:banana|banany}, przekrój je wzdłuż na pół, skrop wyciśniętym sokiem z {i:lemon|cytryny}, aby nie ściemniały, i ciasno ułóż w zagłębieniu ciasta.",
+      "textUk": "Почистьте {i:banana|банани}, розріжте їх уздовж навпіл, збризніть вичавленим соком {i:lemon|лимона}, щоб не потемніли, і щільно викладіть у заглиблення коржа."
     },
     {
-      "id": "s5",
+      "id": "s8",
+      "action": "grate",
+      "tools": [
+        "grater",
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "dark_chocolate"
+        }
+      ],
+      "textPl": "Zetrzyj {i:dark_chocolate|czekoladę} na tarce o grubych oczkach lub drobno ją posiekaj nożem.",
+      "textUk": "Натріть {i:dark_chocolate|шоколад} на крупній тертці або дрібно наріжте ножем."
+    },
+    {
+      "id": "s9",
       "action": "whisk",
       "tools": [
         "mixer",
-        "bowl",
-        "grater"
+        "bowl"
       ],
       "uses": [
         {
@@ -233,16 +284,30 @@
         },
         {
           "key": "powdered_sugar"
-        },
-        {
-          "key": "dark_chocolate"
         }
       ],
-      "textPl": "Ubij {i:cream_30|śmietankę} z {i:mascarpone|mascarpone} i {i:powdered_sugar|cukrem pudrem}, wmieszaj startą {i:dark_chocolate|czekoladę}. Ułóż krem na bananach w kopczyk i oblep okruchami.",
-      "textUk": "Збийте {i:cream_30|вершки} з {i:mascarpone|маскарпоне} та {i:powdered_sugar|цукровою пудрою}, вмішайте тертий {i:dark_chocolate|шоколад}. Викладіть крем на банани гіркою та обліпіть крихтами."
+      "textPl": "Do dużej miski wlej bardzo zimną {i:cream_30|śmietankę}, dodaj zimne {i:mascarpone|mascarpone} oraz {i:powdered_sugar|cukier puder} i ubijaj mikserem, aż krem będzie gęsty, puszysty i dobrze trzymał kształt.",
+      "textUk": "У велику миску влийте дуже холодні {i:cream_30|вершки}, додайте холодне {i:mascarpone|маскарпоне} та {i:powdered_sugar|цукрову пудру} і збивайте міксером, доки крем не стане густим, пишним і не почне добре тримати форму.",
+      "cuePl": "krem jest gęsty i nie spływa z łopatki",
+      "cueUk": "крем густий і не стікає з лопатки"
     },
     {
-      "id": "s6",
+      "id": "s10",
+      "action": "assemble",
+      "tools": [
+        "bowl"
+      ],
+      "after": [
+        "s7",
+        "s8",
+        "s9"
+      ],
+      "uses": [],
+      "textPl": "Wsyp startą czekoladę do kremu i delikatnie wymieszaj łyżką lub łopatką. Wyłóż krem na banany, formując wysoką kopułę, a następnie dokładnie oblep cały wierzch okruchami ciasta.",
+      "textUk": "Додайте тертий шоколад у крем і обережно перемішайте ложкою або лопаткою. Викладіть крем на банани високою гіркою, а потім повністю обсипте й злегка притисніть крихтами коржа."
+    },
+    {
+      "id": "s11",
       "action": "cool",
       "background": true,
       "uses": [],
@@ -251,8 +316,8 @@
         "labelPl": "W lodówce",
         "labelUk": "У холодильнику"
       },
-      "textPl": "Schłodź przed krojeniem i przechowuj w lodówce do 2 dni.",
-      "textUk": "Охолодіть перед нарізанням і зберігайте в холодильнику до 2 днів."
+      "textPl": "Wstaw tort do lodówki, aby krem dobrze stężał przed krojeniem. Przechowuj w lodówce do 2 dni.",
+      "textUk": "Поставте торт у холодильник, щоб крем добре застиг перед нарізанням. Зберігайте в холодильнику до 2 днів."
     }
   ]
 }

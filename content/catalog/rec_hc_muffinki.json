@@ -45,7 +45,7 @@
       "quantity": 10,
       "unitCode": "g",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "salt",
@@ -95,6 +95,31 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C i włóż papierowe papilotki do formy na 12 muffinek.",
+      "textUk": "Увімкніть духовку на 180 °C і вставте паперові формочки у форму для 12 мафінів."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "dark_chocolate"
+        }
+      ],
+      "textPl": "Pokrój {i:dark_chocolate|czekoladę} nożem na małe kawałki, żeby równomiernie rozłożyły się w cieście.",
+      "textUk": "Наріжте {i:dark_chocolate|шоколад} ножем на дрібні шматочки, щоб вони рівномірно розподілилися в тісті."
+    },
+    {
+      "id": "s3",
       "action": "mix",
       "tools": [
         "bowl"
@@ -116,25 +141,11 @@
           "key": "vanilla_sugar"
         }
       ],
-      "textPl": "Wymieszaj w dużej misce {i:flour|mąkę}, {i:sugar|cukier}, {i:baking_powder|proszek do pieczenia}, {i:salt|sól} i {i:vanilla_sugar|cukier wanilinowy}.",
-      "textUk": "Змішайте у великій мисці {i:flour|борошно}, {i:sugar|цукор}, {i:baking_powder|розпушувач}, {i:salt|сіль} та {i:vanilla_sugar|ванільний цукор}."
+      "textPl": "W dużej misce wymieszaj dokładnie łyżką {i:flour|mąkę}, {i:sugar|cukier}, {i:baking_powder|proszek do pieczenia}, {i:salt|sól} i {i:vanilla_sugar|cukier wanilinowy}.",
+      "textUk": "У великій мисці добре перемішайте ложкою {i:flour|борошно}, {i:sugar|цукор}, {i:baking_powder|розпушувач}, {i:salt|сіль} і {i:vanilla_sugar|ванільний цукор}."
     },
     {
-      "id": "s2",
-      "action": "chop",
-      "tools": [
-        "cutting_board"
-      ],
-      "uses": [
-        {
-          "key": "dark_chocolate"
-        }
-      ],
-      "textPl": "Posiekaj {i:dark_chocolate|czekoladę} nożem na drobne kawałki.",
-      "textUk": "Дрібно посічіть {i:dark_chocolate|шоколад} ножем."
-    },
-    {
-      "id": "s3",
+      "id": "s4",
       "action": "whisk",
       "tools": [
         "bowl",
@@ -151,33 +162,48 @@
           "key": "oil"
         }
       ],
-      "textPl": "W drugiej misce roztrzep widelcem {i:eggs|jajka} z {i:milk|mlekiem} i {i:oil|olejem}.",
-      "textUk": "В іншій мисці збийте виделкою {i:eggs|яйця} з {i:milk|молоком} та {i:oil|олією}."
+      "textPl": "W drugiej misce rozbij {i:eggs|jajka}, wlej {i:milk|mleko} oraz {i:oil|olej} i dokładnie roztrzep trzepaczką lub widelcem.",
+      "textUk": "В іншій мисці розбийте {i:eggs|яйця}, влийте {i:milk|молоко} та {i:oil|олію} й добре збийте вінчиком або виделкою."
     },
     {
-      "id": "s4",
+      "id": "s5",
       "action": "mix",
       "tools": [
         "bowl"
       ],
       "uses": [],
-      "textPl": "Wlej mokre składniki do suchych i wymieszaj krótko, tylko do połączenia. Wmieszaj posiekaną czekoladę.",
-      "textUk": "Влийте рідкі інгредієнти до сухих і перемішайте коротко, лише щоб з'єднати. Вмішайте посічений шоколад.",
-      "cuePl": "ciasto jest gęste i lekko grudkowate, nie mieszaj dłużej",
-      "cueUk": "тісто густе й злегка грудкувате, більше не перемішуйте"
+      "textPl": "Wlej mokre składniki do miski z suchymi i krótko, delikatnie wymieszaj łyżką lub łopatką tylko do zniknięcia suchej mąki. Nie mieszaj dłużej, żeby muffinki pozostały puszyste.",
+      "textUk": "Влийте рідку суміш до сухих інгредієнтів і коротко, обережно перемішайте ложкою або лопаткою лише доки не зникне сухе борошно. Не перемішуйте довше, щоб мафіни залишилися пухкими.",
+      "cuePl": "ciasto jest gęste i lekko grudkowate, bez suchych plam mąki",
+      "cueUk": "тісто густе й злегка грудкувате, без сухих ділянок борошна"
     },
     {
-      "id": "s5",
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "dark_chocolate",
+          "part": 0
+        }
+      ],
+      "textPl": "Dodaj pokrojoną {i:dark_chocolate|czekoladę} do ciasta i kilkoma delikatnymi ruchami łyżki równomiernie ją rozprowadź.",
+      "textUk": "Додайте нарізаний {i:dark_chocolate|шоколад} до тіста й кількома обережними рухами ложки рівномірно його розподіліть."
+    },
+    {
+      "id": "s7",
       "action": "pour",
       "tools": [
         "baking_tray"
       ],
       "uses": [],
-      "textPl": "Wyłóż formę na muffiny papierowymi papilotkami i napełnij je ciastem mniej więcej do dwóch trzecich wysokości.",
-      "textUk": "Вистеліть форму для мафінів паперовими формочками й заповніть їх тістом приблизно на дві третини."
+      "textPl": "Nałóż ciasto łyżką do papilotek, wypełniając każdą mniej więcej do dwóch trzecich wysokości, żeby muffinki miały miejsce do wyrośnięcia.",
+      "textUk": "Викладіть тісто ложкою в паперові формочки, заповнюючи кожну приблизно на дві третини висоти, щоб мафіни мали місце піднятися."
     },
     {
-      "id": "s6",
+      "id": "s8",
       "action": "bake",
       "tools": [
         "oven",
@@ -195,13 +221,13 @@
         "labelPl": "Muffinki",
         "labelUk": "Мафіни"
       },
-      "textPl": "Piecz muffinki w nagrzanym piekarniku.",
-      "textUk": "Випікайте мафіни в розігрітій духовці.",
-      "cuePl": "wierzch jest złocisty, a patyczek wbity w środek wychodzi suchy",
-      "cueUk": "верх золотистий, а шпажка з середини виходить сухою"
+      "textPl": "Piecz muffinki w nagrzanym piekarniku. Sprawdź środek wykałaczką: powinna wyjść bez surowego ciasta (ślady roztopionej czekolady są w porządku).",
+      "textUk": "Випікайте мафіни в розігрітій духовці. Проткніть середину зубочисткою: вона має вийти без сирого тіста (сліди розтопленого шоколаду це нормально).",
+      "cuePl": "wierzch jest złocisty, a wykałaczka ze środka wychodzi bez surowego ciasta",
+      "cueUk": "верх золотистий, а зубочистка із середини виходить без сирого тіста"
     },
     {
-      "id": "s7",
+      "id": "s9",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -210,8 +236,8 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Zostaw muffinki w formie na kilka minut, potem przełóż na kratkę do całkowitego wystygnięcia.",
-      "textUk": "Залиште мафіни у формі на кілька хвилин, потім перекладіть на решітку, щоб повністю охололи."
+      "textPl": "Zostaw muffinki krótko w formie, a potem przełóż je na kratkę do całkowitego wystygnięcia.",
+      "textUk": "Залиште мафіни ненадовго у формі, а потім перекладіть їх на решітку до повного охолодження."
     }
   ],
   "imageUrl": "asset:///recipes/rec_hc_muffinki.webp"

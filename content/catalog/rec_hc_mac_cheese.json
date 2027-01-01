@@ -93,9 +93,9 @@
         "labelUk": "Макарони"
       },
       "textPl": "Ugotuj {i:pasta|makaron} al dente w osolonej wodzie i odcedź; najlepiej sprawdzą się kolanka lub świderki.",
-      "textUk": "Відваріть {i:pasta|макарони} до стану al dente в підсоленій воді й відкиньте на друшляк; найкраще підійдуть ріжки або спіральки.",
+      "textUk": "Відваріть {i:pasta|макарони} у підсоленій воді до легкої пружності всередині та злийте воду через сито. Найкраще підійдуть ріжки або спіральки.",
       "cuePl": "makaron jest al dente, sprawdź czas na opakowaniu",
-      "cueUk": "макарони al dente, перевірте час на упаковці"
+      "cueUk": "макарони до легкої пружності всередині, перевірте час на упаковці"
     },
     {
       "id": "s2",
@@ -121,7 +121,7 @@
         "labelUk": "Засмажка"
       },
       "textPl": "W rondlu roztop {i:butter|masło}, wsyp {i:flour|mąkę} i smaż, mieszając.",
-      "textUk": "У малій каструлі розтопіть {i:butter|вершкове масло}, всипте {i:flour|борошно} і смажте, помішуючи."
+      "textUk": "У невеликій каструлі розтопіть {i:butter|вершкове масло}, всипте {i:flour|борошно} і смажте, помішуючи."
     },
     {
       "id": "s3",

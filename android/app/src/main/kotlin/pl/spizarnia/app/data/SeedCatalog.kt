@@ -9,37 +9,49 @@ object SeedCatalog {
       id = "biedronka",
       name = "Biedronka",
       subtitlePl = "Codziennie niskie ceny · Gazetka tygodnia",
-      subtitleUk = "Щоденні низькі ціни · Акції тижня"
+      subtitleUk = "Щоденні низькі ціни · Акції тижня",
+      subtitleEn = "Everyday low prices · Weekly leaflet",
+      subtitleRu = "Ежедневные низкие цены · Акции недели"
     ),
     Store(
       id = "lidl",
       name = "Lidl",
       subtitlePl = "Taniej z Lidl Plus · Oferty tygodniowe",
-      subtitleUk = "Вигідніше з Lidl Plus · Пропозиції тижня"
+      subtitleUk = "Вигідніше з Lidl Plus · Пропозиції тижня",
+      subtitleEn = "Cheaper with Lidl Plus · Weekly offers",
+      subtitleRu = "Выгоднее с Lidl Plus · Предложения недели"
     ),
     Store(
       id = "kaufland",
       name = "Kaufland",
       subtitlePl = "Duży wybór i mocne obniżki",
-      subtitleUk = "Великий вибір та знижки тижня"
+      subtitleUk = "Великий вибір та знижки тижня",
+      subtitleEn = "Wide selection and weekly deals",
+      subtitleRu = "Большой выбор и скидки недели"
     ),
     Store(
       id = "auchan",
       name = "Auchan",
       subtitlePl = "Hipermarket · Tanie zakupy rodzinne",
-      subtitleUk = "Гіпермаркет · Сімейні закупівлі"
+      subtitleUk = "Гіпермаркет · Сімейні закупівлі",
+      subtitleEn = "Hypermarket · Family shopping",
+      subtitleRu = "Гипермаркет · Семейные закупки"
     ),
     Store(
       id = "dino",
       name = "Dino",
       subtitlePl = "Najbliżej domu · Świeże mięso i nabiał",
-      subtitleUk = "Поруч із домом · Свіже м'ясо та молочка"
+      subtitleUk = "Поруч із домом · Свіже м'ясо та молочка",
+      subtitleEn = "Close to home · Fresh meat and dairy",
+      subtitleRu = "Рядом с домом · Свежее мясо и молочка"
     ),
     Store(
       id = "netto",
       name = "Netto",
       subtitlePl = "Duński dyskont · Nowa gazetka co tydzień",
-      subtitleUk = "Данський дискаунтер · Нова газетка щотижня"
+      subtitleUk = "Данський дискаунтер · Нова газетка щотижня",
+      subtitleEn = "Danish discounter · New leaflet weekly",
+      subtitleRu = "Датский дискаунтер · Новый каталог еженедельно"
     )
   )
 
@@ -157,7 +169,15 @@ object SeedCatalog {
   )
 
   /** The one catalog the whole app reads: recipe staples plus the wider shop assortment. */
-  val ingredients: List<CanonicalIngredient> = coreIngredients + ExtendedCatalog.ingredients
+  val ingredients: List<CanonicalIngredient> = (coreIngredients + ExtendedCatalog.ingredients).map { ing ->
+    val tr = CatalogTranslations.enRu[ing.id]
+    val extra = CatalogTranslations.extraAliases[ing.id]
+    if (tr == null && extra == null) ing else ing.copy(
+      nameEn = ing.nameEn.ifBlank { tr?.first.orEmpty() },
+      nameRu = ing.nameRu.ifBlank { tr?.second.orEmpty() },
+      aliases = if (extra == null) ing.aliases else (ing.aliases + extra).distinct()
+    )
+  }
 
   private val byId: Map<String, CanonicalIngredient> =
     HashMap<String, CanonicalIngredient>(ingredients.size * 2).apply { ingredients.forEach { putIfAbsent(it.id, it) } }

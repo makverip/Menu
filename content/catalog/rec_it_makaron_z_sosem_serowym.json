@@ -101,9 +101,9 @@
         "labelUk": "Макарони"
       },
       "cuePl": "makaron jest al dente",
-      "cueUk": "макарони зварені al dente",
+      "cueUk": "макарони зварені до легкої пружності всередині",
       "textPl": "We wrzącej wodzie ({q:1500 ml}) z {i:salt|solą} ugotuj {i:pasta|makaron} al dente i odcedź.",
-      "textUk": "В окропі ({q:1500 ml}) з {i:salt|сіллю} зваріть {i:pasta|макарони} до стану al dente і злийте воду."
+      "textUk": "У киплячій воді ({q:1500 ml}) з {i:salt|сіллю} зваріть {i:pasta|макарони} до легкої пружності всередині і злийте воду."
     },
     {
       "id": "s2",
@@ -144,9 +144,9 @@
         "labelUk": "Сирний соус"
       },
       "cuePl": "ser całkowicie się rozpuścił, a sos jest gładki",
-      "cueUk": "сир повністю розтанув, а соус гладкий",
+      "cueUk": "сир повністю розплавився, а соус став гладким",
       "textPl": "Podgrzej {i:cream_30|śmietankę} na małym ogniu, dorzuć gorgonzolę i mieszaj, aż się rozpuści; dopraw {i:black_pepper|pieprzem}.",
-      "textUk": "Прогрійте {i:cream_30|вершки} на малому вогні, додайте горгонзолу й помішуйте, доки не розтане; приправте {i:black_pepper|перцем}."
+      "textUk": "Прогрійте {i:cream_30|вершки} на малому вогні, додайте горгонзолу й помішуйте, доки сир не розплавиться. Приправте {i:black_pepper|перцем}."
     },
     {
       "id": "s4",

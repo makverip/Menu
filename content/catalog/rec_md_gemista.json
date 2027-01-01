@@ -1,8 +1,8 @@
 {
   "id": "rec_md_gemista",
   "schema": 2,
-  "titlePl": "Gemista — greckie papryki faszerowane ryżem i pomidorami",
-  "titleUk": "Геміста — грецький фарширований перець із рисом і томатами",
+  "titlePl": "Gemista: greckie papryki faszerowane ryżem i pomidorami",
+  "titleUk": "Геміста: грецький фарширований перець із рисом і томатами",
   "categoryId": "lunch",
   "courseId": "main",
   "mealTimes": [
@@ -160,7 +160,7 @@
       "textPl": "Dodaj suchy {i:rice|ryż}, większość startych {i:tomatoes|pomidorów}, posiekane {i:herbs|zioła} i {i:salt|sól} i duś.",
       "textUk": "Додайте сухий {i:rice|рис}, більшу частину натертих {i:tomatoes|помідорів}, посічену {i:herbs|зелень} і {i:salt|сіль} та тушкуйте.",
       "cuePl": "ryż wchłonął część soku",
-      "cueUk": "рис увібрав частину соку"
+      "cueUk": "рис впитав частину соку"
     },
     {
       "id": "s5",

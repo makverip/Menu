@@ -1,7 +1,7 @@
 {
   "id": "rec_md_shakshuka",
   "schema": 2,
-  "titlePl": "Aromatyczna szakszuka — jajka w sosie z pomidorów i papryki",
+  "titlePl": "Aromatyczna szakszuka: jajka w sosie z pomidorów i papryki",
   "titleUk": "Ароматна шакшука (яйця в соусі зі стиглих томатів і перцю)",
   "categoryId": "breakfast",
   "courseId": "breakfast",
@@ -114,7 +114,7 @@
         "labelUk": "Овочі"
       },
       "textPl": "Na średniej patelni zeszklij na {i:oil|oliwie} pokrojone w kostkę {i:onion|cebulę} i {i:bell_pepper|paprykę}, pod koniec dodaj posiekany {i:garlic|czosnek}.",
-      "textUk": "На середній сковороді обсмажте на {i:oil|олії} дрібно нарізані {i:onion|цибулю} й {i:bell_pepper|солодкий перець}, наприкінці додайте подрібнений {i:garlic|часник}.",
+      "textUk": "На середній пательні обсмажте на {i:oil|олії} дрібно нарізані {i:onion|цибулю} й {i:bell_pepper|солодкий перець}, наприкінці додайте подрібнений {i:garlic|часник}.",
       "cuePl": "cebula jest szklista, a papryka miękka",
       "cueUk": "цибуля прозора, перець м'який"
     },
@@ -177,7 +177,7 @@
         "labelUk": "Яйця"
       },
       "textPl": "Posyp pokruszoną {i:feta_cheese|fetą}, przykryj patelnię i duś jajka.",
-      "textUk": "Посипте розкришеною {i:feta_cheese|фетою}, накрийте сковороду кришкою й тушкуйте яйця.",
+      "textUk": "Посипте розкришеною {i:feta_cheese|фетою}, накрийте пательню кришкою й тушкуйте яйця.",
       "cuePl": "białka są ścięte, a żółtka nadal kremowe",
       "cueUk": "білок схопився, а жовток лишився ніжним"
     },

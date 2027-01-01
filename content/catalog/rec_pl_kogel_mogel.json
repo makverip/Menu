@@ -38,7 +38,7 @@
       "quantity": 50,
       "unitCode": "g",
       "notePl": "4 płaskie łyżki",
-      "noteUk": "4 ст. ложки без гірки"
+      "noteUk": "4 столові ложки без гірки"
     },
     {
       "ingredientId": "vanilla_sugar",
@@ -47,7 +47,7 @@
       "quantity": 4,
       "unitCode": "g",
       "notePl": "0,5 łyżeczki",
-      "noteUk": "0,5 ч. ложки"
+      "noteUk": "половина чайної ложки"
     },
     {
       "ingredientId": "cocoa",
@@ -56,7 +56,7 @@
       "quantity": 10,
       "unitCode": "g",
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка",
+      "noteUk": "1 столова ложка",
       "optional": true
     }
   ],
@@ -73,7 +73,7 @@
         }
       ],
       "textPl": "Umyj bardzo świeże {i:eggs|jajka}, przelej skorupki wrzątkiem, a następnie starannie oddziel żółtka od białek i przełóż żółtka do wysokiej miski lub kubka.",
-      "textUk": "Помийте дуже свіжі {i:eggs|яйця}, ошпарте шкаралупу окропом, після чого ретельно відокремте жовтки від білків і викладіть жовтки у глибоку миску чи чашку.",
+      "textUk": "Помийте дуже свіжі {i:eggs|яйця}, ошпарте шкаралупу киплячою водою, після чого ретельно відокремте жовтки від білків і викладіть жовтки у глибоку миску чи чашку.",
       "cuePl": "skorupki są sparzone, a w naczyniu znajdują się same żółtka",
       "cueUk": "шкаралупа ошпарена, а в посудині лише жовтки без білка"
     },

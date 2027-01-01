@@ -53,7 +53,7 @@
       "quantity": 5,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "oil",
@@ -72,23 +72,34 @@
       ],
       "uses": [
         {
-          "key": "flour"
-        },
-        {
           "key": "dry_yeast"
-        },
-        {
-          "key": "salt"
         },
         {
           "key": "sugar"
         }
       ],
-      "textPl": "Wymieszaj w dużej misce {i:flour|mąkę}, {i:dry_yeast|drożdże suszone}, {i:salt|sól} i {i:sugar|cukier}.",
-      "textUk": "Змішайте у великій мисці {i:flour|борошно}, {i:dry_yeast|сухі дріжджі}, {i:salt|сіль} і {i:sugar|цукор}."
+      "textPl": "Wlej do dużej miski {q:330 ml} letniej, przyjemnie ciepłej wody. Wsyp {i:dry_yeast|drożdże suszone} oraz {i:sugar|cukier} i wymieszaj łyżką, aż się rozpuszczą.",
+      "textUk": "Влийте у велику миску {q:330 ml} приємно теплої, не гарячої води. Всипте {i:dry_yeast|сухі дріжджі} та {i:sugar|цукор} і перемішайте ложкою, щоб усе розчинилося."
     },
     {
       "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "salt"
+        }
+      ],
+      "textPl": "Wsyp stopniowo {i:flour|mąkę} i {i:salt|sól}, a następnie wymieszaj dokładnie drewnianą łyżką, aż cała mąka się nawilży i zbierze w miękką kulę ciasta.",
+      "textUk": "Поступово всипте {i:flour|борошно} та {i:salt|сіль} і добре перемішайте ложкою, доки все борошно не зволожиться й не збереться в м'яку грудку тіста."
+    },
+    {
+      "id": "s3",
       "action": "knead",
       "tools": [
         "bowl"
@@ -104,13 +115,13 @@
         "labelPl": "Wyrabianie ciasta",
         "labelUk": "Замішування тіста"
       },
-      "textPl": "Wlej {q:330 ml} letniej wody i {i:oil|olej}, po czym zagniataj ciasto, aż będzie gładkie i elastyczne.",
-      "textUk": "Влийте {q:330 ml} теплої води та {i:oil|олію}, потім місіть тісто, доки воно не стане гладким і еластичним.",
-      "cuePl": "ciasto jest gładkie i elastyczne",
-      "cueUk": "тісто гладке й еластичне"
+      "textPl": "Wlej {i:oil|olej} i wyrabiaj ciasto rękami na lekko oprószonym blacie lub mikserem z hakami, aż stanie się gładkie, miękkie i sprężyste.",
+      "textUk": "Влийте {i:oil|олію} й вимішуйте тісто руками на злегка присипаній борошном поверхні або міксером із гаками, доки воно не стане гладким, м'яким і еластичним.",
+      "cuePl": "ciasto jest gładkie, miękkie i elastyczne",
+      "cueUk": "тісто гладке, м'яке й еластичне"
     },
     {
-      "id": "s3",
+      "id": "s4",
       "action": "rest",
       "tools": [
         "bowl"
@@ -123,29 +134,30 @@
         "labelPl": "Wyrastanie ciasta",
         "labelUk": "Підходження тіста"
       },
-      "textPl": "Przykryj miskę ściereczką i zostaw ciasto w cieple, aby urosło.",
-      "textUk": "Накрийте миску рушником і залиште тісто в теплі, щоб воно піднялося.",
+      "textPl": "Uformuj z ciasta kulę, włóż z powrotem do miski, przykryj czystą ściereczką i zostaw w ciepłym miejscu bez przeciągów, aby wyrosło.",
+      "textUk": "Сформуйте з тіста кулю, покладіть назад у миску, накрийте чистим рушником і залиште в теплому місці без протягів, щоб воно підійшло.",
       "cuePl": "ciasto podwoiło objętość",
       "cueUk": "тісто збільшилося вдвічі"
     },
     {
-      "id": "s4",
+      "id": "s5",
       "action": "shape",
       "tools": [
         "cake_tin"
       ],
       "after": [
-        "s3"
+        "s4"
       ],
       "uses": [],
-      "textPl": "Wyjmij ciasto na lekko oprószony mąką blat, krótko zagnieć i uformuj podłużny bochenek. Włóż go do keksówki wyłożonej papierem do pieczenia.",
-      "textUk": "Викладіть тісто на злегка присипану борошном стільницю, коротко вимісіть і сформуйте видовжений буханець. Покладіть його у форму для кексу, вистелену папером для випікання."
+      "textPl": "Wyłóż keksówkę papierem do pieczenia. Wyjmij wyrośnięte ciasto na lekko oprószony mąką blat, delikatnie ugnieć, aby usunąć nadmiar powietrza, uformuj podłużny bochenek i ułóż go w formie złączeniem do dołu.",
+      "textUk": "Застеліть прямокутну форму для кексу папером для випікання. Викладіть тісто на злегка присипану борошном поверхню, легенько обімніть, сформуйте видовжений буханець і покладіть у форму швом донизу."
     },
     {
-      "id": "s5",
+      "id": "s6",
       "action": "rest",
       "tools": [
-        "cake_tin"
+        "cake_tin",
+        "oven"
       ],
       "background": true,
       "uses": [],
@@ -155,13 +167,13 @@
         "labelPl": "Drugie wyrastanie",
         "labelUk": "Другий підйом"
       },
-      "textPl": "Przykryj formę ściereczką i zostaw chleb do ponownego wyrośnięcia. W tym czasie nagrzej piekarnik.",
-      "textUk": "Накрийте форму рушником і залиште хліб підійти вдруге. Тим часом розігрійте духовку.",
+      "textPl": "Przykryj formę ściereczką i zostaw chleb do ponownego wyrośnięcia, aż sięgnie krawędzi formy. W tym czasie rozgrzej piekarnik do 220 °C (góra i dół).",
+      "textUk": "Накрийте форму рушником і залиште хліб підійти вдруге, доки тісто не підніметься до країв форми. Тим часом увімкніть духовку на 220 °C (верх і низ).",
       "cuePl": "ciasto sięga krawędzi formy",
       "cueUk": "тісто сягає країв форми"
     },
     {
-      "id": "s6",
+      "id": "s7",
       "action": "bake",
       "oven": {
         "celsius": 220,
@@ -179,11 +191,11 @@
         "labelPl": "Chleb, wysoka temperatura",
         "labelUk": "Хліб, висока температура"
       },
-      "textPl": "Wstaw chleb do nagrzanego piekarnika i piecz w wysokiej temperaturze.",
-      "textUk": "Поставте хліб у розігріту духовку та випікайте за високої температури."
+      "textPl": "Wstaw formę z chlebem do gorącego piekarnika i piecz w wysokiej temperaturze, aby chleb ładnie wyrósł i zaczął się rumienić.",
+      "textUk": "Поставте форму з хлібом у гарячу духовку й випікайте за високої температури, щоб хліб добре піднявся й почала утворюватися рум'яна скоринка."
     },
     {
-      "id": "s7",
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 200,
@@ -195,7 +207,7 @@
         "cake_tin"
       ],
       "after": [
-        "s6"
+        "s7"
       ],
       "uses": [],
       "timer": {
@@ -204,13 +216,13 @@
         "labelPl": "Chleb, dopiekanie",
         "labelUk": "Хліб, допікання"
       },
-      "textPl": "Zmniejsz temperaturę i piecz chleb dalej.",
-      "textUk": "Зменште температуру й випікайте хліб далі.",
+      "textPl": "Zmniejsz temperaturę piekarnika do 200 °C i dopiecz chleb na rumiano. Aby sprawdzić gotowość, wyjmij bochenek na chwilę i postukaj w jego spód: powinien brzmieć głucho.",
+      "textUk": "Зменште температуру духовки до 200 °C і допікайте хліб до рум'яної скоринки. Щоб перевірити готовність, обережно вийміть буханець і постукайте по дну: звук має бути глухим.",
       "cuePl": "skórka jest rumiana, a chleb brzmi głucho po postukaniu w spód",
-      "cueUk": "скоринка рум'яна, а хліб лунко звучить, якщо постукати по низу"
+      "cueUk": "скоринка рум'яна, а при постукуванні по дну буханця чути глухий звук"
     },
     {
-      "id": "s8",
+      "id": "s9",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -219,8 +231,8 @@
         "labelPl": "Stygnięcie chleba",
         "labelUk": "Охолодження хліба"
       },
-      "textPl": "Wyjmij chleb z formy i wystudź na kratce przed krojeniem.",
-      "textUk": "Вийміть хліб із форми та охолодіть на решітці перед нарізанням."
+      "textPl": "Wyjmij od razu gorący chleb z formy i wystudź go całkowicie na kratce przed krojeniem, żeby miąższ nie był lepki.",
+      "textUk": "Одразу вийміть гарячий хліб із форми й повністю охолодіть на решітці перед нарізанням, щоб м'якуш не став глевким."
     }
   ]
 }

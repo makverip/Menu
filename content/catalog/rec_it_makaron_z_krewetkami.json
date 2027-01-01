@@ -120,9 +120,9 @@
         "labelUk": "Спагеті"
       },
       "cuePl": "makaron jest al dente",
-      "cueUk": "спагеті зварені al dente",
+      "cueUk": "спагеті зварені до легкої пружності всередині",
       "textPl": "We wrzącej wodzie ({q:1500 ml}) z {i:salt|solą} ugotuj {i:pasta|makaron} al dente i przed odcedzeniem zachowaj odrobinę wody z gotowania.",
-      "textUk": "В окропі ({q:1500 ml}) з {i:salt|сіллю} зваріть {i:pasta|спагеті} до стану al dente, а перед зливанням залиште трохи води з варіння."
+      "textUk": "У киплячій воді ({q:1500 ml}) з {i:salt|сіллю} зваріть {i:pasta|спагеті} до легкої пружності всередині, а перед зливанням залиште трохи води з варіння."
     },
     {
       "id": "s2",
@@ -168,7 +168,7 @@
       "cuePl": "krewetki są różowe i sprężyste",
       "cueUk": "креветки рожеві й пружні",
       "textPl": "Rozgrzej na patelni {i:oil|oliwę} z {i:butter|masłem}, dorzuć czosnek, a po chwili {i:shrimp_seafood|krewetki} i krótko smaż.",
-      "textUk": "Розігрійте на сковороді {i:oil|олію} з {i:butter|маслом}, додайте часник, а за хвилину {i:shrimp_seafood|креветки} і швидко обсмажте."
+      "textUk": "Розігрійте на пательні {i:oil|олію} з {i:butter|маслом}, додайте часник, а за хвилину {i:shrimp_seafood|креветки} і швидко обсмажте."
     },
     {
       "id": "s4",

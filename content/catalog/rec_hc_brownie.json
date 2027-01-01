@@ -74,7 +74,7 @@
       "quantity": 20,
       "unitCode": "g",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     },
     {
       "ingredientId": "salt",
@@ -96,6 +96,34 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "baking_dish"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 175 °C i wyłóż kwadratową formę 20×20 cm papierem do pieczenia tak, aby brzegi lekko wystawały ponad formę.",
+      "textUk": "Увімкніть духовку на 175 °C і застеліть квадратну форму 20×20 см пергаментом так, щоб краї трохи виступали за бортики."
+    },
+    {
+      "id": "s2",
+      "action": "chop",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "walnuts"
+        },
+        {
+          "key": "dark_chocolate"
+        }
+      ],
+      "textPl": "Pokrój grubo nożem {i:walnuts|orzechy włoskie}, a {i:dark_chocolate|czekoladę gorzką} połam na małe kawałki, żeby szybciej się rozpuściła.",
+      "textUk": "Крупно наріжте ножем {i:walnuts|волоські горіхи}, а {i:dark_chocolate|чорний шоколад} поламайте на невеликі шматочки, щоб він швидше розтопився."
+    },
+    {
+      "id": "s3",
       "action": "mix",
       "heat": "low",
       "tools": [
@@ -103,7 +131,8 @@
       ],
       "uses": [
         {
-          "key": "dark_chocolate"
+          "key": "dark_chocolate",
+          "part": 0
         },
         {
           "key": "butter"
@@ -115,13 +144,13 @@
         "labelPl": "Rozpuszczanie czekolady",
         "labelUk": "Розтоплення шоколаду"
       },
-      "textPl": "Rozpuść w rondelku na małym ogniu pokruszoną {i:dark_chocolate|czekoladę} z {i:butter|masłem}, od czasu do czasu mieszając. Zdejmij z ognia i odstaw do lekkiego przestudzenia.",
-      "textUk": "Розтопіть у маленькій каструлі на малому вогні поламаний {i:dark_chocolate|шоколад} з {i:butter|маслом}, час від часу помішуючи. Зніміть з вогню й залиште трохи охолонути.",
-      "cuePl": "masa jest gładka i błyszcząca",
-      "cueUk": "маса гладка й блискуча"
+      "textPl": "Włóż do małego garnka połamaną {i:dark_chocolate|czekoladę} i {i:butter|masło}. Rozpuszczaj na bardzo małym ogniu, często mieszając łyżką, potem zdejmij z ognia i odstaw, żeby masa lekko przestygła i była ciepła, a nie gorąca.",
+      "textUk": "Покладіть у невелику каструлю поламаний {i:dark_chocolate|шоколад} і {i:butter|масло}. Розтоплюйте на дуже малому вогні, часто помішуючи ложкою, потім зніміть із вогню й відставте, щоб маса трохи охолола і стала теплою, а не гарячою.",
+      "cuePl": "masa czekoladowa jest gładka i błyszcząca",
+      "cueUk": "шоколадна маса гладка й блискуча"
     },
     {
-      "id": "s2",
+      "id": "s4",
       "action": "whisk",
       "tools": [
         "bowl",
@@ -144,23 +173,23 @@
         "labelPl": "Ubijanie jajek",
         "labelUk": "Збивання яєць"
       },
-      "textPl": "Ubij mikserem {i:eggs|jajka} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym} na jasną, gęstą masę.",
-      "textUk": "Збийте міксером {i:eggs|яйця} з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром} до світлої густої маси.",
-      "cuePl": "masa jest jasna i gęsta",
-      "cueUk": "маса світла й густа"
+      "textPl": "Rozbij {i:eggs|jajka} do dużej miski, wsyp {i:sugar|cukier} i {i:vanilla_sugar|cukier wanilinowy}, a następnie ubij mikserem na jasną, gęstą i lekko puszystą masę.",
+      "textUk": "Розбийте {i:eggs|яйця} у велику миску, всипте {i:sugar|цукор} і {i:vanilla_sugar|ванільний цукор} та збийте міксером до світлої, густої й злегка пишної маси.",
+      "cuePl": "masa jest jasna, gęsta i lekko puszysta",
+      "cueUk": "маса світла, густа й злегка пишна"
     },
     {
-      "id": "s3",
+      "id": "s5",
       "action": "mix",
       "tools": [
         "bowl"
       ],
       "uses": [],
-      "textPl": "Wlej do jajek letnią masę czekoladową i wymieszaj do połączenia.",
-      "textUk": "Влийте до яєць теплу шоколадну масу та перемішайте до однорідності."
+      "textPl": "Wlej lekko przestudzoną masę czekoladową do ubitych jajek i delikatnie wymieszaj łopatką lub łyżką, aż całość równomiernie się wymiesza.",
+      "textUk": "Влийте злегка охолоджену шоколадну масу до збитих яєць і обережно перемішайте лопаткою або ложкою, поки всі продукти добре не змішаються."
     },
     {
-      "id": "s4",
+      "id": "s6",
       "action": "mix",
       "tools": [
         "bowl",
@@ -175,26 +204,30 @@
         },
         {
           "key": "salt"
-        },
-        {
-          "key": "walnuts"
         }
       ],
-      "textPl": "Przesiej do masy {i:flour|mąkę} z {i:cocoa|kakao} i {i:salt|solą} i delikatnie wymieszaj, tylko do połączenia. Dodaj posiekane {i:walnuts|orzechy}.",
-      "textUk": "Просійте до маси {i:flour|борошно} з {i:cocoa|какао} та {i:salt|сіллю} й обережно вимішайте, лише до однорідності. Додайте подрібнені {i:walnuts|волоські горіхи}."
+      "textPl": "Przesiej przez sitko do osobnej miski {i:flour|mąkę} z {i:cocoa|kakao}, dodaj {i:salt|sól} i wymieszaj łyżką, żeby nie było grudek.",
+      "textUk": "Просійте через сито в окрему миску {i:flour|борошно} з {i:cocoa|какао}, додайте {i:salt|сіль} і перемішайте ложкою, щоб не залишилося грудочок."
     },
     {
-      "id": "s5",
-      "action": "shape",
+      "id": "s7",
+      "action": "mix",
       "tools": [
-        "baking_dish"
+        "bowl"
       ],
-      "uses": [],
-      "textPl": "Przelej ciasto do kwadratowej formy 20×20 cm wyłożonej papierem do pieczenia i wyrównaj wierzch.",
-      "textUk": "Вилийте тісто у квадратну форму 20×20 см, вистелену папером для випікання, і вирівняйте поверхню."
+      "uses": [
+        {
+          "key": "walnuts",
+          "part": 0
+        }
+      ],
+      "textPl": "Wsypuj suche składniki stopniowo do masy czekoladowej i delikatnie mieszaj łyżką lub łopatką tylko do zniknięcia suchej mąki. Dodaj pokrojone {i:walnuts|orzechy włoskie} i lekko przemieszaj.",
+      "textUk": "Поступово всипайте сухі інгредієнти до шоколадної маси й обережно перемішуйте ложкою або лопаткою, поки не зникне сухе борошно. Додайте нарізані {i:walnuts|волоські горіхи} й обережно перемішайте.",
+      "cuePl": "ciasto jest gęste, ciemne i bez grudek mąki",
+      "cueUk": "тісто густе, темне й без грудочок борошна"
     },
     {
-      "id": "s6",
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 175,
@@ -212,13 +245,13 @@
         "labelPl": "Brownie",
         "labelUk": "Брауні"
       },
-      "textPl": "Piecz brownie w nagrzanym piekarniku.",
-      "textUk": "Випікайте брауні в розігрітій духовці.",
-      "cuePl": "wierzch jest suchy i popękany, a patyczek wychodzi z wilgotnymi okruchami",
-      "cueUk": "верх сухий і потрісканий, а шпажка виходить із вологими крихтами"
+      "textPl": "Przelej ciasto do wyłożonej formy, wyrównaj wierzch łopatką i piecz w nagrzanym piekarniku. Sprawdź środek wykałaczką: powinna wyjść z kilkoma wilgotnymi okruchami, ale bez płynnego ciasta.",
+      "textUk": "Вилийте тісто у застелену форму, розрівняйте поверхню лопаткою і випікайте в розігрітій духовці. Перевірте середину зубочисткою: на ній має залишитися кілька вологих крихт, але без рідкого тіста.",
+      "cuePl": "wierzch jest suchy i lekko popękany, a wykałaczka wychodzi z wilgotnymi okruchami",
+      "cueUk": "верх сухий і злегка потрісканий, а зубочистка виходить із вологими крихтами"
     },
     {
-      "id": "s7",
+      "id": "s9",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -227,8 +260,8 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Wystudź brownie w formie, a potem pokrój na 12 kawałków.",
-      "textUk": "Охолодіть брауні у формі, а потім наріжте на 12 шматочків."
+      "textPl": "Wystudź całkowicie brownie w formie, żeby środek dobrze stężał, a potem wyjmij je za papier i pokrój na 12 kawałków.",
+      "textUk": "Повністю охолодіть брауні у формі, щоб середина стала щільнішою, а потім дістаньте його за пергамент і наріжте на 12 шматочків."
     }
   ]
 }

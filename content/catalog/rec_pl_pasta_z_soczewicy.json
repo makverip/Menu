@@ -58,7 +58,7 @@
       "quantity": 25,
       "unitCode": "g",
       "notePl": "1 czubata łyżka",
-      "noteUk": "1 ст. ложка з гіркою"
+      "noteUk": "1 столова ложка з гіркою"
     },
     {
       "ingredientId": "paprika_smoked",
@@ -67,7 +67,7 @@
       "quantity": 3,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "salt",
@@ -173,7 +173,7 @@
         }
       ],
       "textPl": "Przełóż ugotowaną soczewicę i zawartość patelni do wysokiego naczynia, dopraw {i:salt|solą} oraz {i:black_pepper|pieprzem}, zblenduj na gładką pastę i podawaj na kromkach {i:bread|chleba}.",
-      "textUk": "Перекладіть зварену сочевицю та вміст сковороди у високу посудину, приправте {i:salt|сіллю} та {i:black_pepper|перцем}, перебийте блендером на гладку пасту й подавайте на скибках {i:bread|хліба}.",
+      "textUk": "Перекладіть зварену сочевицю та вміст пательні у високу посудину, приправте {i:salt|сіллю} та {i:black_pepper|перцем}, перебийте блендером на гладку пасту й подавайте на скибках {i:bread|хліба}.",
       "cuePl": "pasta jest gęsta, gładka i łatwo się rozsmarowuje",
       "cueUk": "паста густа, однорідна й легко намазується"
     }

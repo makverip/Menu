@@ -129,7 +129,7 @@
         }
       ],
       "textPl": "Pokrój {i:beef_meat|wołowinę} w poprzek włókien w cienkie paski. {i:onion|Cebulę} pokrój w piórka, a {i:mushrooms|pieczarki} w cienkie plastry.",
-      "textUk": "Наріжте {i:beef_meat|яловичину} впоперек волокон тонкими смужками. {i:onion|Цибулю} наріжте тонкими півкільцями, а {i:mushrooms|печериці} — тонкими пластинками."
+      "textUk": "Наріжте {i:beef_meat|яловичину} впоперек волокон тонкими смужками. {i:onion|Цибулю} наріжте тонкими півкільцями, а {i:mushrooms|печериці} наріжте тонкими пластинками."
     },
     {
       "id": "s2",
@@ -156,7 +156,7 @@
         "labelUk": "Яловичина"
       },
       "textPl": "Rozgrzej {i:oil|olej} na dużej patelni i szybko obsmaż wołowinę na dużym ogniu, aby się zrumieniła. Dopraw {i:salt|solą} i {i:black_pepper|pieprzem}, po czym przełóż mięso na talerz.",
-      "textUk": "Розігрійте {i:oil|олію} на великій сковороді й швидко обсмажте яловичину на сильному вогні до рум'яності. Приправте {i:salt|сіллю} та {i:black_pepper|перцем}, після чого перекладіть м'ясо на тарілку."
+      "textUk": "Розігрійте {i:oil|олію} на великій пательні й швидко обсмажте яловичину на сильному вогні до рум'яності. Приправте {i:salt|сіллю} та {i:black_pepper|перцем}, після чого перекладіть м'ясо на тарілку."
     },
     {
       "id": "s3",
@@ -177,7 +177,7 @@
         "labelUk": "Цибуля й печериці"
       },
       "textPl": "Na tej samej patelni roztop {i:butter|masło} i podsmaż cebulę z pieczarkami do miękkości i lekkiego zrumienienia.",
-      "textUk": "На тій самій сковороді розтопіть {i:butter|вершкове масло} й підсмажте цибулю з печерицями до м'якості та легкої рум'яності.",
+      "textUk": "На тій самій пательні розтопіть {i:butter|вершкове масло} й підсмажте цибулю з печерицями до м'якості та легкої рум'яності.",
       "cuePl": "cebula jest złota, a pieczarki odparowały wodę",
       "cueUk": "цибуля золотиста, а рідина з печериць випарувалася"
     },

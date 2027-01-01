@@ -109,7 +109,7 @@
         "labelUk": "Заправка"
       },
       "textPl": "W rondelku roztop {i:butter|masło}, dodaj {i:flour|mąkę} i mieszaj, nie dopuszczając do zbrązowienia.",
-      "textUk": "У малій каструлі розтопіть {i:butter|масло}, додайте {i:flour|борошно} й помішуйте, не даючи підрум'янитися.",
+      "textUk": "У невеликій каструлі розтопіть {i:butter|масло}, додайте {i:flour|борошно} й помішуйте, не даючи підрум'янитися.",
       "cuePl": "masa jest gładka i jasna",
       "cueUk": "маса однорідна й світла"
     },
@@ -182,7 +182,7 @@
       "action": "serve",
       "uses": [],
       "textPl": "Podawaj ciepły do ryby, jajek na twardo lub młodych ziemniaków.",
-      "textUk": "Подавайте теплим до риби, круто звареного яйця чи молодої картоплі."
+      "textUk": "Подавайте теплим до риби, звареного вкруту яйця чи молодої картоплі."
     }
   ],
   "imageUrl": "asset:///recipes/rec_pl_sos_koperkowy.webp"

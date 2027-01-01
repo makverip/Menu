@@ -106,15 +106,16 @@
       "unitCode": "g",
       "section": "filling",
       "notePl": "4 łyżeczki",
-      "noteUk": "4 ч. ложки"
+      "noteUk": "4 чайні ложки"
     }
   ],
   "steps": [
     {
       "id": "s1",
-      "action": "knead",
+      "action": "mix",
       "tools": [
-        "bowl"
+        "bowl",
+        "whisk"
       ],
       "uses": [
         {
@@ -125,13 +126,19 @@
         },
         {
           "key": "sugar"
-        },
-        {
-          "key": "flour"
-        },
-        {
-          "key": "butter"
-        },
+        }
+      ],
+      "textPl": "Wlej ciepłe (nie gorące) {i:milk|mleko} do dużej miski, wsyp {i:dry_yeast|drożdże suszone} i {i:sugar|cukier}, a następnie wymieszaj trzepaczką lub łyżką, aż drożdże się rozpuszczą.",
+      "textUk": "Влийте тепле (не гаряче) {i:milk|молоко} у велику миску, всипте {i:dry_yeast|сухі дріжджі} та {i:sugar|цукор} і перемішайте вінчиком або ложкою, поки дріжджі не розчиняться."
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
+      "tools": [
+        "bowl",
+        "whisk"
+      ],
+      "uses": [
         {
           "key": "eggs"
         },
@@ -139,13 +146,41 @@
           "key": "salt"
         }
       ],
-      "textPl": "Wymieszaj ciepłe {i:milk|mleko} z {i:dry_yeast|drożdżami}, {i:sugar|cukrem} i {i:salt|solą}. Dodaj {i:eggs|jajko}, {i:flour|mąkę} i miękkie {i:butter|masło}, następnie wyrób gładkie, elastyczne ciasto.",
-      "textUk": "Змішайте тепле {i:milk|молоко} з {i:dry_yeast|дріжджами}, {i:sugar|цукром} і {i:salt|сіллю}. Додайте {i:eggs|яйце}, {i:flour|борошно} і м'яке {i:butter|масло}, після чого вимісіть гладке еластичне тісто.",
-      "cuePl": "ciasto odstaje od ścianek miski",
-      "cueUk": "тісто відстає від стінок миски"
+      "textPl": "Rozbij do miski {i:eggs|jajko}, dodaj {i:salt|sól} i krótko wymieszaj trzepaczką lub widelcem.",
+      "textUk": "Розбийте в миску {i:eggs|яйце}, додайте {i:salt|сіль} і коротко перемішайте вінчиком або виделкою."
     },
     {
-      "id": "s2",
+      "id": "s3",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        }
+      ],
+      "textPl": "Wsypuj {i:flour|mąkę} stopniowo w dwóch lub trzech porcjach, mieszając łyżką, aż składniki zaczną się łączyć w miękkie ciasto.",
+      "textUk": "Поступово всипайте {i:flour|борошно} у два або три підходи, перемішуючи ложкою, поки продукти не почнуть збиратися в м'яке тісто."
+    },
+    {
+      "id": "s4",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "butter"
+        }
+      ],
+      "textPl": "Dodaj do ciasta miękkie {i:butter|masło} i wyrabiaj rękami lub mikserem z hakami do ciasta, aż ciasto stanie się gładkie, miękkie i elastyczne.",
+      "textUk": "Додайте в тісто м'яке {i:butter|масло} й добре вимісіть руками або міксером із насадками для тіста, доки воно не стане гладким, м'яким і еластичним.",
+      "cuePl": "ciasto jest gładkie, elastyczne i odstaje od ścianek miski",
+      "cueUk": "тісто гладке, еластичне й легко відстає від стінок миски"
+    },
+    {
+      "id": "s5",
       "action": "rest",
       "uses": [],
       "timer": {
@@ -154,21 +189,19 @@
         "labelPl": "Wyrastanie ciasta",
         "labelUk": "Підходження тіста"
       },
-      "textPl": "Przykryj miskę ściereczką i odstaw ciasto w ciepłe miejsce do wyrośnięcia.",
-      "textUk": "Накрийте миску рушником і поставте тісто в тепле місце, щоб підійшло.",
+      "textPl": "Przykryj miskę czystą ściereczką i odstaw ciasto w ciepłe miejsce bez przeciągów do wyrośnięcia.",
+      "textUk": "Накрийте миску чистим рушником і поставте тісто в тепле місце без протягів, щоб воно підійшло.",
       "cuePl": "ciasto podwoiło objętość",
       "cueUk": "тісто збільшилося вдвічі"
     },
     {
-      "id": "s3",
-      "action": "roll",
+      "id": "s6",
+      "action": "mix",
       "tools": [
-        "cutting_board"
+        "bowl",
+        "baking_dish"
       ],
       "uses": [
-        {
-          "key": "butter_filling"
-        },
         {
           "key": "brown_sugar"
         },
@@ -176,22 +209,41 @@
           "key": "cinnamon"
         }
       ],
-      "textPl": "Rozwałkuj ciasto na prostokąt. Posmaruj je miękkim {i:butter_filling|masłem}, posyp {i:brown_sugar|cukrem brązowym} wymieszanym z {i:cinnamon|cynamonem} i zwiń w ciasny rulon.",
-      "textUk": "Розкачайте тісто в прямокутник. Змастіть його м'яким {i:butter_filling|маслом}, посипте {i:brown_sugar|коричневим цукром}, змішаним із {i:cinnamon|корицею}, і згорніть у щільний рулет."
+      "textPl": "W małej miseczce wymieszaj łyżką {i:brown_sugar|cukier brązowy} z {i:cinnamon|cynamonem}. Formę do pieczenia wyłóż papierem do pieczenia.",
+      "textUk": "У невеликій мисочці перемішайте ложкою {i:brown_sugar|коричневий цукор} із {i:cinnamon|корицею}. Форму для випікання застеліть пергаментом."
     },
     {
-      "id": "s4",
+      "id": "s7",
+      "action": "roll",
+      "tools": [
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "butter_filling"
+        }
+      ],
+      "textPl": "Przełóż wyrośnięte ciasto na lekko oprószony mąką blat i rozwałkuj na równy prostokąt. Posmaruj cały płat miękkim {i:butter_filling|masłem} i równomiernie posyp mieszanką cukru z cynamonem.",
+      "textUk": "Перекладіть тісто, що підійшло, на злегка присипану борошном поверхню й розкачайте в рівний прямокутник. Змастіть увесь пласт м'яким {i:butter_filling|маслом} і рівномірно посипте сумішшю цукру з корицею."
+    },
+    {
+      "id": "s8",
       "action": "slice",
       "tools": [
+        "cutting_board",
         "baking_dish"
       ],
       "uses": [],
-      "textPl": "Pokrój rulon na równe ślimaczki i ułóż w formie wyłożonej papierem do pieczenia, zostawiając małe odstępy.",
-      "textUk": "Наріжте рулет на рівні равлики й викладіть у форму, вистелену пергаментом, залишаючи невеликі відступи."
+      "textPl": "Zwiń ciasto ciasno wzdłuż dłuższego boku w rulon, pokrój ostrym nożem na 12 równych ślimaczków i ułóż je rozcięciem do góry w przygotowanej formie, zostawiając małe odstępy.",
+      "textUk": "Щільно згорніть тісто вздовж довшого краю в рулет, наріжте гострим ножем на 12 рівних шматочків і викладіть їх зрізом догори у підготовлену форму, залишаючи невеликі відступи."
     },
     {
-      "id": "s5",
+      "id": "s9",
       "action": "rest",
+      "tools": [
+        "baking_dish",
+        "oven"
+      ],
       "uses": [],
       "timer": {
         "minSec": 1200,
@@ -199,11 +251,13 @@
         "labelPl": "Drugie wyrastanie",
         "labelUk": "Другий підйом"
       },
-      "textPl": "Przykryj formę i odstaw cynamonki do napuszenia.",
-      "textUk": "Накрийте форму й залиште булочки підійти."
+      "textPl": "Przykryj formę ściereczką i odstaw bułeczki do napuszenia. Pod koniec wyrastania rozgrzej piekarnik do 180 °C.",
+      "textUk": "Накрийте форму рушником і залиште булочки підійти. Наприкінці підходження увімкніть духовку на 180 °C.",
+      "cuePl": "bułeczki wyraźnie podrosły i lekko się stykają",
+      "cueUk": "булочки помітно підросли й злегка торкаються одна одної"
     },
     {
-      "id": "s6",
+      "id": "s10",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -221,10 +275,10 @@
         "labelPl": "Cynamonki",
         "labelUk": "Булочки"
       },
-      "textPl": "Piecz cynamonki w nagrzanym piekarniku, aż ładnie się zarumienią.",
-      "textUk": "Випікайте булочки в розігрітій духовці, доки гарно не зарум'яняться.",
-      "cuePl": "wierzch jest złocisty",
-      "cueUk": "верх золотистий"
+      "textPl": "Piecz cynamonki w nagrzanym piekarniku, aż ładnie się zarumienią. Przed podaniem daj im chwilę lekko przestygnąć.",
+      "textUk": "Випікайте булочки в розігрітій духовці, доки вони гарно не зарум'яняться. Перед подачею дайте їм трохи охолонути.",
+      "cuePl": "wierzch jest złocisty, a ciasto w środku dobrze upieczone",
+      "cueUk": "верх золотистий, а тісто всередині добре пропечене"
     }
   ]
 }

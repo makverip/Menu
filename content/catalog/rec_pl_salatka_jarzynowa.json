@@ -100,7 +100,7 @@
       "quantity": 15,
       "unitCode": "g",
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка"
+      "noteUk": "1 столова ложка"
     },
     {
       "ingredientId": "salt",
@@ -173,7 +173,7 @@
         "labelUk": "Яйця"
       },
       "textPl": "W osobnym rondlu ugotuj {i:eggs|jajka} na twardo.",
-      "textUk": "В окремій малій каструлі зваріть {i:eggs|яйця} круто."
+      "textUk": "В окремій невеликій каструлі зваріть {i:eggs|яйця} вкруту."
     },
     {
       "id": "s3",

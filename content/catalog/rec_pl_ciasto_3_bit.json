@@ -82,7 +82,7 @@
       "unitCode": "g",
       "section": "filling",
       "notePl": "około 3 łyżek",
-      "noteUk": "близько 3 ст. ложок"
+      "noteUk": "близько 3 столових ложок"
     },
     {
       "ingredientId": "butter",
@@ -112,7 +112,7 @@
       "unitCode": "g",
       "section": "topping",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     },
     {
       "ingredientId": "dark_chocolate",
@@ -173,7 +173,7 @@
         "labelUk": "Заварна основа"
       },
       "textPl": "Zagotuj w rondlu pozostałe {i:milk|mleko}, wlej cienkim strumieniem masę żółtkową i gotuj na średnim ogniu, ciągle mieszając, aż powstanie gęsty budyń.",
-      "textUk": "Доведіть у малій каструлі до кипіння решту {i:milk|молока}, влийте тонкою цівкою жовткову суміш і варіть на середньому вогні, постійно помішуючи, доки не утвориться густа заварна основа.",
+      "textUk": "Доведіть у невеликій каструлі до кипіння решту {i:milk|молока}, влийте тонкою цівкою жовткову суміш і варіть на середньому вогні, постійно помішуючи, доки не утвориться густа заварна основа.",
       "cuePl": "budyń wyraźnie gęstnieje i zaczyna powoli bulgotać",
       "cueUk": "маса помітно гусне й починає повільно булькати"
     },
@@ -207,7 +207,7 @@
         }
       ],
       "textPl": "Wyłóż dno prostokątnej formy (około 20 × 30 cm) pierwszą warstwą {i:butter_biscuits|herbatników}, rozprowadź na nich {i:kajmak_spread|masę kajmakową} i przykryj drugą warstwą herbatników (ilość przy tym kroku jest na obie warstwy).",
-      "textUk": "Вистеліть дно прямокутної форми (близько 20 × 30 см) першим шаром {i:butter_biscuits|вершкового печива}, рівномірно розподіліть зверху {i:kajmak_spread|карамельну масу каймак} і накрийте другим шаром печива (кількість у цьому кроці — на обидва шари)."
+      "textUk": "Вистеліть дно прямокутної форми (близько 20 × 30 см) першим шаром {i:butter_biscuits|вершкового печива}, рівномірно розподіліть зверху {i:kajmak_spread|карамельну масу каймак} і накрийте другим шаром печива (кількість у цьому кроці розрахована на обидва шари)."
     },
     {
       "id": "s5",

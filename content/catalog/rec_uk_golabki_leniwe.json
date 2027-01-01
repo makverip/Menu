@@ -170,7 +170,7 @@
         }
       ],
       "textPl": "Drobno poszatkuj {i:cabbage|kapustę}, zalej wrzątkiem i odstaw, a potem odcedź i dobrze odciśnij.",
-      "textUk": "Дрібно нашаткуйте {i:cabbage|капусту}, залийте окропом і залиште, а потім злийте воду й добре відтисніть."
+      "textUk": "Дрібно нашаткуйте {i:cabbage|капусту}, залийте киплячою водою і залиште, а потім злийте воду й добре відтисніть."
     },
     {
       "id": "s3",
@@ -241,7 +241,7 @@
         }
       ],
       "textPl": "Rozgrzej {i:oil|olej} na głębokiej patelni i krótko smaż kotleciki na średnim ogniu, aż się zarumienią z obu stron.",
-      "textUk": "Розігрійте {i:oil|олію} на глибокій сковороді й коротко смажте котлетки на середньому вогні, доки вони не підрум'яняться з обох боків."
+      "textUk": "Розігрійте {i:oil|олію} на глибокій пательні й коротко смажте котлетки на середньому вогні, доки вони не підрум'яняться з обох боків."
     },
     {
       "id": "s6",
@@ -275,7 +275,7 @@
         }
       ],
       "textPl": "Wymieszaj {i:tomato_passata|passatę} z {q:200 ml} wody i resztą {i:salt|soli}, wlej na patelnię, dodaj {i:bay_leaf|liść laurowy}. Przykryj i duś na małym ogniu.",
-      "textUk": "Змішайте {i:tomato_passata|пасату} з {q:200 ml} води та рештою {i:salt|солі}, влийте на сковороду, додайте {i:bay_leaf|лавровий лист}. Накрийте кришкою й тушкуйте на малому вогні."
+      "textUk": "Змішайте {i:tomato_passata|пасату} з {q:200 ml} води та рештою {i:salt|солі}, влийте на пательню, додайте {i:bay_leaf|лавровий лист}. Накрийте кришкою й тушкуйте на малому вогні."
     },
     {
       "id": "s7",

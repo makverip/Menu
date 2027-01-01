@@ -15,6 +15,7 @@ val androidOnly = listOf(
   "**/data/FamilyCodeKeeper.kt",
   "**/domain/PushPolicy.kt",
   "**/reminders/PantryReminders.kt",
+  "**/reminders/PromoAlerts.kt",
   "**/scanner/PdfPages.kt",
   "**/ui/screens/CameraPreview.kt",
   "**/timers/AndroidTimerEffects.kt",

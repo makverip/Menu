@@ -1,0 +1,4 @@
+<resources>
+    <string name="share_receipt_label">Spiżarnia: receipt</string>
+    <string name="share_receipt_nothing">Spiżarnia couldn\'t read this file</string>
+</resources>

@@ -289,7 +289,7 @@
         "labelUk": "Після спливання"
       },
       "textPl": "Wrzucaj pierogi partiami do osolonego wrzątku ({q:3000 ml}) i gotuj, aż wypłyną na powierzchnię, a potem jeszcze przez chwilę.",
-      "textUk": "Опускайте вареники порціями в підсолений окріп ({q:3000 ml}) і варіть, доки не спливуть, а потім ще трохи.",
+      "textUk": "Опускайте вареники порціями в підсолений киплячу воду ({q:3000 ml}) і варіть, доки не спливуть, а потім ще трохи.",
       "cuePl": "pierogi wypłynęły, a ciasto przy brzegu jest miękkie",
       "cueUk": "вареники спливли, а тісто біля краю м'яке"
     },
@@ -302,7 +302,7 @@
         }
       ],
       "textPl": "Odcedź pierogi, polej roztopionym {i:butter|masłem} i podawaj od razu.",
-      "textUk": "Відкиньте вареники на друшляк, полийте розтопленим {i:butter|маслом} і подавайте одразу."
+      "textUk": "Злийте воду з вареників через сито, полийте розтопленим {i:butter|маслом} і подавайте одразу."
     }
   ],
   "imageUrl": "asset:///recipes/rec_pl_pierogi_z_miesem.webp"

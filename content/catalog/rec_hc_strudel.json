@@ -95,11 +95,21 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 190 °C i wyłóż płaską blachę papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 190 °C і застеліть пласке деко пергаментом."
+    },
+    {
+      "id": "s2",
       "action": "dice",
       "tools": [
         "cutting_board",
-        "bowl",
-        "oven"
+        "bowl"
       ],
       "uses": [
         {
@@ -107,7 +117,18 @@
         },
         {
           "key": "lemon"
-        },
+        }
+      ],
+      "textPl": "Obierz {i:apples|jabłka}, wytnij gniazda nasienne, pokrój owoce w cienkie plasterki i przełóż do dużej miski. Wyciśnij na nie sok z {i:lemon|cytryny} i lekko przemieszaj, żeby nie ściemniały.",
+      "textUk": "Очистіть {i:apples|яблука}, виріжте серцевину, наріжте плоди тонкими скибочками й перекладіть у велику миску. Вичавіть зверху сік {i:lemon|лимона} й злегка перемішайте, щоб яблука не потемніли."
+    },
+    {
+      "id": "s3",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "sugar"
         },
@@ -118,15 +139,16 @@
           "key": "raisins"
         }
       ],
-      "textPl": "Obierz {i:apples|jabłka}, pokrój w cienkie kawałki i skrop sokiem z {i:lemon|cytryny}. Dodaj {i:sugar|cukier}, {i:cinnamon|cynamon} i {i:raisins|rodzynki}. Włącz piekarnik.",
-      "textUk": "Очистьте {i:apples|яблука}, наріжте тонкими шматочками й збризніть соком {i:lemon|лимона}. Додайте {i:sugar|цукор}, {i:cinnamon|корицю} та {i:raisins|родзинки}. Увімкніть духовку."
+      "textPl": "Dodaj do jabłek {i:sugar|cukier}, {i:cinnamon|cynamon} i {i:raisins|rodzynki}, a potem delikatnie wymieszaj łyżką, żeby każdy plasterek był równomiernie obtoczony.",
+      "textUk": "Додайте до яблук {i:sugar|цукор}, {i:cinnamon|корицю} та {i:raisins|родзинки} й обережно перемішайте ложкою, щоб усі скибочки рівномірно вкрилися цукром і корицею."
     },
     {
-      "id": "s2",
+      "id": "s4",
       "action": "toast",
       "heat": "medium",
       "tools": [
-        "pan"
+        "pan",
+        "saucepan"
       ],
       "uses": [
         {
@@ -143,14 +165,16 @@
         "labelPl": "Bułka tarta",
         "labelUk": "Сухарі"
       },
-      "textPl": "Na części {i:butter|masła} zrumień {i:breadcrumbs|bułkę tartą}. Resztę masła rozpuść.",
-      "textUk": "На частині {i:butter|масла} підрум'яньте {i:breadcrumbs|сухарі}. Решту масла розтопіть."
+      "textPl": "Rozpuść na patelni na średnim ogniu część {i:butter|masła}, wsyp {i:breadcrumbs|bułkę tartą} i zrumień, ciągle mieszając łyżką, potem przełóż na talerz. Pozostałe masło rozpuść w małym garnku lub w mikrofali do smarowania ciasta.",
+      "textUk": "Розтопіть на пательні на середньому вогні частину {i:butter|масла}, всипте {i:breadcrumbs|панірувальні сухарі} й підрум'яньте, постійно помішуючи ложкою, потім перекладіть на тарілку. Решту масла розтопіть у невеликій каструлі або в мікрохвильовці для змащування тіста.",
+      "cuePl": "bułka tarta jest złocista i pachnąca",
+      "cueUk": "сухарі золотисті й ароматні"
     },
     {
-      "id": "s3",
+      "id": "s5",
       "action": "assemble",
       "tools": [
-        "baking_tray"
+        "cutting_board"
       ],
       "uses": [
         {
@@ -161,11 +185,31 @@
           "part": 0.6
         }
       ],
-      "textPl": "Układaj płaty {i:filo_dough|ciasta filo} jeden na drugim, każdy smarując częścią {i:butter|masła}. Posyp bułką, rozłóż odsączone jabłka wzdłuż dłuższego boku, zwiń, podwijając końce, i ułóż szwem do dołu na blasze.",
-      "textUk": "Складайте листи {i:filo_dough|тіста філо} один на одний, кожен змащуючи частиною {i:butter|масла}. Посипте сухарями, викладіть відціджені яблука вздовж довгого краю, згорніть, підгортаючи кінці, і покладіть на деко швом донизу."
+      "textPl": "Rozłóż arkusze {i:filo_dough|ciasta filo} jeden na drugim na czystym blacie lub papierze, smarując każdy cienką warstwą większej części rozpuszczonego {i:butter|masła} za pomocą pędzelka lub łyżki.",
+      "textUk": "Складіть листи {i:filo_dough|тіста філо} один на одний на чистій поверхні або пергаменті, змащуючи кожен лист тонким шаром більшої частини розтопленого {i:butter|масла} за допомогою пензлика або ложки."
     },
     {
-      "id": "s4",
+      "id": "s6",
+      "action": "assemble",
+      "tools": [
+        "sieve"
+      ],
+      "uses": [],
+      "textPl": "Posyp wierzch ciasta zrumienioną bułką tartą, żeby ciasto nie rozmiękło od soku z jabłek. Odcedź nadmiar soku z jabłek na sitku i ułóż nadzienie równym pasem wzdłuż jednego dłuższego boku.",
+      "textUk": "Посипте верхній лист тіста підрум'яненими сухарями, щоб тісто не розмокло від яблучного соку. Відцідіть зайвий сік із яблук через сито й викладіть начинку рівною смужкою вздовж одного довшого краю."
+    },
+    {
+      "id": "s7",
+      "action": "roll",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Zagnij krótsze brzegi ciasta lekko do środka, żeby nadzienie nie wypadło, zwiń całość ciasno w rulon i przenieś na wyłożoną blachę szwem do dołu.",
+      "textUk": "Загніть коротші краї тіста трохи всередину, щоб начинка не витікала, щільно згорніть рулет і перекладіть його на застелене деко швом донизу."
+    },
+    {
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 190,
@@ -188,15 +232,18 @@
         "labelPl": "Strudel",
         "labelUk": "Штрудель"
       },
-      "textPl": "Posmaruj wierzch resztą {i:butter|masła} i piecz, aż będzie chrupiący i złoty.",
-      "textUk": "Змастіть верх рештою {i:butter|масла} й випікайте, доки не стане хрустким і золотистим.",
-      "cuePl": "wierzch jest złoty, a jabłka miękkie",
-      "cueUk": "верх золотистий, а яблука м'які"
+      "textPl": "Posmaruj wierzch strudla resztą rozpuszczonego {i:butter|masła} i piecz w nagrzanym piekarniku, aż ciasto będzie chrupiące i złociste.",
+      "textUk": "Змастіть верх штруделя рештою розтопленого {i:butter|масла} й випікайте в розігрітій духовці, доки тісто не стане хрустким і золотистим.",
+      "cuePl": "wierzch jest chrupiący i złoty, a jabłka w środku są miękkie",
+      "cueUk": "верх хрусткий і золотистий, а яблука всередині м'які"
     },
     {
-      "id": "s5",
+      "id": "s9",
       "action": "cool",
       "background": true,
+      "tools": [
+        "sieve"
+      ],
       "uses": [
         {
           "key": "powdered_sugar"
@@ -207,8 +254,8 @@
         "labelPl": "Studzenie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Lekko przestudź, posyp {i:powdered_sugar|cukrem pudrem} i krój ostrym nożem.",
-      "textUk": "Трохи остудіть, посипте {i:powdered_sugar|цукровою пудрою} й нарізайте гострим ножем."
+      "textPl": "Lekko przestudź strudel, żeby nadzienie się ustabilizowało, posyp przez sitko {i:powdered_sugar|cukrem pudrem} i pokrój ostrym nożem na kawałki.",
+      "textUk": "Дайте штруделю трохи охолонути, щоб начинка не розтікалася, посипте через сито {i:powdered_sugar|цукровою пудрою} й наріжте гострим ножем на порції."
     }
   ]
 }

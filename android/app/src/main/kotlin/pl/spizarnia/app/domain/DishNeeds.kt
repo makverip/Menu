@@ -160,7 +160,8 @@ data class DishNeeds(val rows: Map<String, Map<String, DishNeed>> = emptyMap()) 
           break
         }
         if (isAdded) continue
-        val aisle = catalog.firstOrNull { it.id == ing.ingredientId }?.aisle ?: AisleCategory.PANTRY_SPICES
+        val canonical = catalog.firstOrNull { it.id == ing.ingredientId }
+        val aisle = canonical?.aisle ?: AisleCategory.PANTRY_SPICES
         wanted += product to ShoppingItem(
           id = "shop-${UUID.randomUUID()}",
           ingredientId = ing.ingredientId,
@@ -168,7 +169,9 @@ data class DishNeeds(val rows: Map<String, Map<String, DishNeed>> = emptyMap()) 
           nameUk = ing.nameUk,
           neededQty = line.missingQty,
           unitCode = ing.unitCode,
-          aisleId = aisle.id
+          aisleId = aisle.id,
+          nameEn = ing.nameEn.ifBlank { canonical?.nameEn.orEmpty() },
+          nameRu = ing.nameRu.ifBlank { canonical?.nameRu.orEmpty() }
         )
       }
       return wanted.map { (_, item) ->

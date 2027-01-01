@@ -112,7 +112,7 @@
         "labelUk": "Курка"
       },
       "textPl": "Pokrój {i:chicken_fillet|kurczaka} w kostkę, dopraw {i:salt|solą} i obsmaż na {i:oil|oliwie} na dużej patelni, a potem przełóż na talerz.",
-      "textUk": "Наріжте {i:chicken_fillet|курку} кубиками, приправте {i:salt|сіллю} й обсмажте на {i:oil|олії} у великій сковороді, а потім перекладіть на тарілку."
+      "textUk": "Наріжте {i:chicken_fillet|курку} кубиками, приправте {i:salt|сіллю} й обсмажте на {i:oil|олії} у великій пательні, а потім перекладіть на тарілку."
     },
     {
       "id": "s2",
@@ -138,7 +138,7 @@
         "labelUk": "Овочі"
       },
       "textPl": "Na tej samej patelni podsmaż posiekaną {i:onion|cebulę}, {i:garlic|czosnek} i {i:bell_pepper|paprykę} w paskach.",
-      "textUk": "На тій самій сковороді підсмажте посічені {i:onion|цибулю}, {i:garlic|часник} і {i:bell_pepper|перець} соломкою."
+      "textUk": "На тій самій пательні підсмажте посічені {i:onion|цибулю}, {i:garlic|часник} і {i:bell_pepper|перець} соломкою."
     },
     {
       "id": "s3",
@@ -195,7 +195,7 @@
       "textPl": "Ułóż kurczaka na wierzchu i gotuj na małym ogniu bez mieszania.",
       "textUk": "Викладіть курку зверху й готуйте на малому вогні без помішування.",
       "cuePl": "ryż wchłonął cały płyn",
-      "cueUk": "рис увібрав усю рідину"
+      "cueUk": "рис впитав у себе всю рідину"
     },
     {
       "id": "s6",
@@ -214,7 +214,7 @@
         "labelUk": "Настоювання"
       },
       "textPl": "Przykryj patelnię ściereczką i odstaw, a potem podawaj z ćwiartkami {i:lemon|cytryny}.",
-      "textUk": "Накрийте сковороду рушником і залиште, а потім подавайте з часточками {i:lemon|лимона}."
+      "textUk": "Накрийте пательню рушником і залиште, а потім подавайте з часточками {i:lemon|лимона}."
     }
   ]
 }

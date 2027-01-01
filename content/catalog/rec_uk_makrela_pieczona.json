@@ -136,7 +136,7 @@
         }
       ],
       "textPl": "Obierz {i:onion|cebulę} i pokrój w półplasterki, {i:lemon|cytrynę} w cienkie plasterki, {i:garlic|czosnek} w plasterki, a {i:herbs|koperek} posiekaj.",
-      "textUk": "Очистіть {i:onion|цибулю} й наріжте півкільцями, {i:lemon|лимон} — тонкими кружальцями, {i:garlic|часник} — пластинками, а {i:herbs|кріп} посічіть."
+      "textUk": "Очистіть {i:onion|цибулю} й наріжте півкільцями. {i:lemon|Лимон} наріжте тонкими кружальцями, {i:garlic|часник} пластинками, а {i:herbs|кріп} посічіть."
     },
     {
       "id": "s4",

@@ -35,7 +35,9 @@
       "nameUk": "Сіль",
       "quantity": 3,
       "unitCode": "g",
-      "scaling": "to_taste"
+      "scaling": "to_taste",
+      "notePl": "ok. pół łyżeczki",
+      "noteUk": "приблизно половина чайної ложки"
     },
     {
       "ingredientId": "butter",
@@ -58,8 +60,8 @@
           "key": "rice"
         }
       ],
-      "textPl": "Przepłucz {i:rice|ryż} na sitku pod zimną wodą, aż woda będzie prawie przejrzysta.",
-      "textUk": "Промийте {i:rice|рис} на друшляку під холодною водою, доки вода не стане майже прозорою."
+      "textPl": "Przepłucz {i:rice|ryż} na sitku pod zimną bieżącą wodą (ok. 1–2 min), aż woda spływająca spod sitka będzie prawie przejrzysta.",
+      "textUk": "Промийте {i:rice|рис} у ситі під холодною проточною водою (приблизно 1–2 хвилини), поки вода, що стікає знизу, не стане майже прозорою."
     },
     {
       "id": "s2",
@@ -82,10 +84,10 @@
         "labelPl": "Ryż",
         "labelUk": "Рис"
       },
-      "textPl": "Zagotuj {q:400 ml} wody z {i:salt|solą}, wsyp ryż i raz zamieszaj. Przykryj pokrywką i gotuj na najmniejszym ogniu.",
-      "textUk": "Закип'ятіть {q:400 ml} води із {i:salt|сіллю}, висипте рис і один раз перемішайте. Накрийте кришкою й варіть на найменшому вогні.",
-      "cuePl": "woda jest wchłonięta",
-      "cueUk": "вода вся увібралася"
+      "textPl": "Zagotuj {q:400 ml} wody z {i:salt|solą}, czyli około pół łyżeczki. Wsyp ryż i raz zamieszaj. Przykryj pokrywką i gotuj na najmniejszym ogniu.",
+      "textUk": "Закип'ятіть {q:400 ml} води із {i:salt|сіллю}, це приблизно половина чайної ложки. Висипте рис і один раз перемішайте. Накрийте кришкою й варіть на найменшому вогні.",
+      "cuePl": "ryż wchłonął całą wodę i na dnie nic nie zostało",
+      "cueUk": "рис впитав у себе всю воду, і на дні її не лишилося"
     },
     {
       "id": "s3",
@@ -112,9 +114,9 @@
         }
       ],
       "textPl": "Rozluźnij ryż widelcem, w razie ochoty dodaj {i:butter|masło} i podawaj.",
-      "textUk": "Розпушіть рис виделкою, за бажання додайте {i:butter|масло} й подавайте.",
-      "cuePl": "ziarna są sypkie i nie kleją się",
-      "cueUk": "зернинки розсипчасті й не злипаються"
+      "textUk": "Перемішайте рис виделкою, за бажання додайте {i:butter|масло} й подавайте.",
+      "cuePl": "ziarna są sypkie i nie kleją się dzięki przepłukaniu",
+      "cueUk": "рис розсипчастий, зернинки не злипаються (завдяки тому, що ви його промили)"
     }
   ],
   "imageUrl": "asset:///recipes/rec_hc_ryz_gotowany.webp"

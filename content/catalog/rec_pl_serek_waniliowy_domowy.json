@@ -40,7 +40,7 @@
       "quantity": 90,
       "unitCode": "g",
       "notePl": "około 3–4 łyżki",
-      "noteUk": "близько 3–4 ст. ложок"
+      "noteUk": "близько 3–4 столових ложок"
     },
     {
       "ingredientId": "powdered_sugar",
@@ -50,7 +50,7 @@
       "unitCode": "g",
       "scaling": "to_taste",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     },
     {
       "ingredientId": "vanilla_sugar",

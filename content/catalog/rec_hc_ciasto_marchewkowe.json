@@ -74,7 +74,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "1,5 łyżeczki",
-      "noteUk": "1,5 ч. ложки"
+      "noteUk": "півтори чайної ложки"
     },
     {
       "ingredientId": "cinnamon",
@@ -84,7 +84,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "walnuts",
@@ -115,6 +115,17 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C i wyłóż okrągłą tortownicę o średnicy 22–24 cm papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 180 °C і застеліть круглу форму діаметром 22–24 см пергаментом."
+    },
+    {
+      "id": "s2",
       "action": "grate",
       "tools": [
         "grater",
@@ -128,12 +139,12 @@
           "key": "walnuts"
         }
       ],
-      "textPl": "Obierz {i:carrot|marchew} i zetrzyj na drobnych oczkach tarki. Grubo posiekaj {i:walnuts|orzechy włoskie}.",
-      "textUk": "Очистіть {i:carrot|моркву} й натріть на дрібній тертці. Крупно посічіть {i:walnuts|волоські горіхи}."
+      "textPl": "Obierz {i:carrot|marchew} i zetrzyj na drobnych oczkach tarki. Grubo pokrój nożem {i:walnuts|orzechy włoskie}.",
+      "textUk": "Очистіть {i:carrot|моркву} й натріть на дрібній тертці. Крупно наріжте ножем {i:walnuts|волоські горіхи}."
     },
     {
-      "id": "s2",
-      "action": "mix",
+      "id": "s3",
+      "action": "whisk",
       "tools": [
         "bowl",
         "whisk"
@@ -147,7 +158,18 @@
         },
         {
           "key": "oil"
-        },
+        }
+      ],
+      "textPl": "Rozbij {i:eggs|jajka} do dużej miski, dodaj {i:sugar|cukier} i {i:oil|olej}, a potem dokładnie ubij trzepaczką lub mikserem, aż masa będzie jasna i gładka.",
+      "textUk": "Розбийте {i:eggs|яйця} у велику миску, додайте {i:sugar|цукор} і {i:oil|олію} та добре збийте вінчиком або міксером, доки маса не стане світлою й гладкою."
+    },
+    {
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "flour"
         },
@@ -158,11 +180,42 @@
           "key": "cinnamon"
         }
       ],
-      "textPl": "W misce roztrzep {i:eggs|jajka} z {i:sugar|cukrem} i {i:oil|olejem}. Wsyp {i:flour|mąkę} z {i:baking_powder|proszkiem do pieczenia} i {i:cinnamon|cynamonem}, wymieszaj, a na koniec dodaj startą marchew i orzechy.",
-      "textUk": "У мисці збийте {i:eggs|яйця} з {i:sugar|цукром} і {i:oil|олією}. Всипте {i:flour|борошно} з {i:baking_powder|розпушувачем} та {i:cinnamon|корицею}, перемішайте й додайте терту моркву з горіхами."
+      "textPl": "W drugiej misce wymieszaj łyżką {i:flour|mąkę}, {i:baking_powder|proszek do pieczenia} i {i:cinnamon|cynamon}, żeby równomiernie się rozprowadziły.",
+      "textUk": "В іншій мисці перемішайте ложкою {i:flour|борошно}, {i:baking_powder|розпушувач} і {i:cinnamon|корицю}, щоб вони рівномірно розподілилися."
     },
     {
-      "id": "s3",
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Wsypuj suche składniki stopniowo do miski z jajkami i delikatnie mieszaj łyżką lub łopatką, aż nie zostanie grudek suchej mąki.",
+      "textUk": "Поступово всипайте сухі інгредієнти до миски з яйцями й обережно перемішуйте ложкою або лопаткою, щоб не залишилося грудочок сухого борошна."
+    },
+    {
+      "id": "s6",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "carrot",
+          "part": 0
+        },
+        {
+          "key": "walnuts",
+          "part": 0
+        }
+      ],
+      "textPl": "Dodaj do ciasta startą {i:carrot|marchew} i pokrojone {i:walnuts|orzechy włoskie}, a potem delikatnie wymieszaj łopatką, aż równomiernie się rozłożą.",
+      "textUk": "Додайте до тіста терту {i:carrot|моркву} і нарізані {i:walnuts|волоські горіхи} та обережно перемішайте лопаткою, щоб вони рівномірно розподілилися.",
+      "cuePl": "ciasto jest gęste, a marchew i orzechy są równomiernie rozłożone",
+      "cueUk": "тісто густе, а морква й горіхи розподілені рівномірно"
+    },
+    {
+      "id": "s7",
       "action": "bake",
       "oven": {
         "celsius": 180,
@@ -180,13 +233,13 @@
         "labelPl": "Ciasto marchewkowe",
         "labelUk": "Морквяний пиріг"
       },
-      "textPl": "Przelej ciasto do tortownicy o średnicy 22–24 cm wyłożonej papierem do pieczenia i piecz w nagrzanym piekarniku.",
-      "textUk": "Перелийте тісто у форму діаметром 22–24 см, вистелену пергаментом, і випікайте в розігрітій духовці.",
-      "cuePl": "wykałaczka wbita w środek jest sucha",
-      "cueUk": "зубочистка, встромлена в середину, суха"
+      "textPl": "Przelej ciasto do przygotowanej formy, wyrównaj wierzch i piecz w nagrzanym piekarniku. Sprawdź środek wykałaczką: jeśli wychodzi sucha bez surowego ciasta, ciasto jest gotowe.",
+      "textUk": "Перелийте тісто у підготовлену форму, розрівняйте верх і випікайте в розігрітій духовці. Проткніть середину зубочисткою: якщо вона виходить сухою без сирого тіста, пиріг готовий.",
+      "cuePl": "wykałaczka wbita w środek wychodzi sucha, bez surowego ciasta",
+      "cueUk": "зубочистка, встромлена в середину, виходить сухою, без сирого тіста"
     },
     {
-      "id": "s4",
+      "id": "s8",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -194,11 +247,11 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Wystudź całkowicie ciasto w formie.",
-      "textUk": "Повністю остудіть пиріг у формі."
+      "textPl": "Wystudź ciasto całkowicie w formie przed nałożeniem kremu, inaczej polewa roztopi się i spłynie.",
+      "textUk": "Повністю охолодіть пиріг у формі перед нанесенням крему, інакше крем розтечеться."
     },
     {
-      "id": "s5",
+      "id": "s9",
       "action": "spread",
       "tools": [
         "bowl"
@@ -211,8 +264,8 @@
           "key": "powdered_sugar"
         }
       ],
-      "textPl": "Wymieszaj {i:cream_cheese|serek śmietankowy} z {i:powdered_sugar|cukrem pudrem} i równomiernie rozsmaruj na ostudzonym cieście. Przechowuj w lodówce do 3 dni.",
-      "textUk": "Змішайте {i:cream_cheese|вершковий крем-сир} із {i:powdered_sugar|цукровою пудрою} та рівномірно розподіліть на охолодженому пирозі. Зберігайте в холодильнику до 3 днів."
+      "textPl": "W miseczce wymieszaj dokładnie łyżką lub trzepaczką {i:cream_cheese|serek śmietankowy} z {i:powdered_sugar|cukrem pudrem} na gładki krem i równomiernie rozsmaruj na ostudzonym cieście. Przechowuj w lodówce do 3 dni.",
+      "textUk": "У мисочці добре перемішайте ложкою або вінчиком {i:cream_cheese|вершковий крем-сир} із {i:powdered_sugar|цукровою пудрою} до гладкого крему й рівномірно намастіть на охолоджений пиріг. Зберігайте в холодильнику до 3 днів."
     }
   ]
 }

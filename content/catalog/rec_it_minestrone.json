@@ -183,7 +183,7 @@
       "textPl": "Wsyp drobny {i:pasta|makaron} i odsączoną {i:canned_beans|fasolę}, dodaj {i:salt|sól} i {i:black_pepper|pieprz} i gotuj dalej.",
       "textUk": "Всипте дрібну {i:pasta|пасту} і промиту {i:canned_beans|консервовану квасолю}, додайте {i:salt|сіль} й {i:black_pepper|перець} та варіть далі.",
       "cuePl": "makaron jest al dente",
-      "cueUk": "паста al dente"
+      "cueUk": "паста до легкої пружності всередині"
     },
     {
       "id": "s5",

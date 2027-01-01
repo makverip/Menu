@@ -133,7 +133,7 @@ test('a step never puts two brackets in a row or one inside another', () => {
   assert.deepEqual(bad, []);
 });
 
-test('everyday recipes: amounts follow the servings and raw liver is not rinsed', () => {
+test('everyday recipes: amounts follow the servings and raw meat is not rinsed', () => {
   const source = readFileSync(join(ROOT, 'android', 'app', 'src', 'main', 'kotlin', 'pl', 'spizarnia', 'app', 'data', 'EverydayHomeRecipes.kt'), 'utf8');
   // step texts are the lines that are one quoted sentence
   const steps = source.split(/\r?\n/).map((l) => l.trim()).filter((l) => /^".*[.!]",?$/.test(l));
@@ -141,7 +141,43 @@ test('everyday recipes: amounts follow the servings and raw liver is not rinsed'
   // an amount typed as text stays the same for 2 and for 8 servings; {q:300 ml} is scaled
   const typed = steps.filter((l) => /\d ?(ml|мл|g|г|l|л)(?![\p{L}}])/u.test(l.replace(/\{q:[^}]*\}/g, '')));
   assert.deepEqual(typed, []);
-  assert.deepEqual(steps.filter((l) => /Opłucz wątrób|Промийте печінку/.test(l)), []);
+  // water splashes the bacteria of raw meat over the kitchen: it is only patted dry
+  const rinsed = /(?:(?<!\p{L})(?:umyj|myj|opłucz|przepłucz|wypłucz|płucz) |(?<!\p{L})(?:по|про|об|ви)?мийте )[^.,]*(?<!\p{L})(?:kurcz|skrzyd|udk|pałk|wątr|mięs|schab|żeber|karków|wieprz|wołow|ryb|куряч|курк|крил|гоміл|стегн|печінк|м'яс|свин|ялович|ребер|фарш|риб)/iu;
+  assert.match('Промийте курячу печінку, зріжте плівки.', rinsed);
+  assert.match('Umyj pierś z kurczaka, osusz ją.', rinsed);
+  assert.doesNotMatch('Помийте помідори і наріжте кубиками приблизно по 2 см.', rinsed);
+  assert.deepEqual(steps.filter((l) => rinsed.test(l)), []);
+});
+
+const WASHES = /(?<!\p{L})(?:umyj|obmyj|wymyj|opłucz|przepłucz|wypłucz|spłucz|płucz|(?:по|про|об|ви)?мийте|(?:о|с|про)?полосніть)(?!\p{L})/giu;
+const firstProduct = (t) => /\{i:(\w+)/.exec(t)?.[1];
+/** What a text washes: the product named after the verb or, when its sentence names none there, the last one before it. */
+const washed = (text) => text.split(/(?<=[.!?])\s+/).flatMap((sentence) => [...sentence.matchAll(WASHES)].map((m) => {
+  const after = sentence.slice(m.index);
+  return firstProduct(after.split(/[,;]/)[0]) ?? firstProduct(after)
+    ?? [...sentence.slice(0, m.index).matchAll(/\{i:(\w+)/g)].at(-1)?.[1];
+}));
+
+test('built-in recipes do not wash raw meat', () => {
+  assert.deepEqual(washed('Oczyść {i:chicken_liver|wątróbkę} z błonek, opłucz i osusz.'), ['chicken_liver']);
+  assert.deepEqual(washed('Покладіть {i:pork_ribs|ребра} в миску. Помийте й наріжте {i:potatoes|картоплю}.'), ['potatoes']);
+  const kotlin = ['SeedCatalog.kt', 'ExtendedCatalogFood.kt']
+    .map((f) => readFileSync(join(ROOT, 'android', 'app', 'src', 'main', 'kotlin', 'pl', 'spizarnia', 'app', 'data', f), 'utf8')).join('\n');
+  const meat = new Set([...kotlin.matchAll(/CanonicalIngredient\(\s*"(\w+)"[\s\S]*?AisleCategory\.(\w+)/g)]
+    .filter((m) => m[2] === 'MEAT_FISH').map((m) => m[1]));
+  assert.ok(['whole_chicken', 'chicken_liver', 'pork_ribs'].every((id) => meat.has(id)), `only ${meat.size} meats found`);
+  // Tripe has to be rinsed. Fish is not checked: some recipes still rinse it.
+  const isLeftOut = (id) => id === 'beef_tripe' || /fish|mackerel|pollock|shrimp|squid/.test(id);
+  const bad = builtIn().flatMap((r) => r.steps.flatMap((s) => [s.textPl, s.textUk].flatMap(washed)
+    .map((key) => r.ingredients.find((i) => (i.key || i.ingredientId) === key)?.ingredientId)
+    .filter((id) => meat.has(id) && !isLeftOut(id)).map((id) => `${r.id} ${s.id}: ${id}`)));
+  assert.deepEqual(bad, []);
+});
+
+test('washing has no timer, even when the step names a time', () => {
+  const timed = builtIn().flatMap((r) => r.steps
+    .filter((s) => s.timer && /płuk|myci|промив|митт/iu.test(`${s.timer.labelPl} ${s.timer.labelUk}`)).map((s) => `${r.id} ${s.id}`));
+  assert.deepEqual(timed, []);
 });
 
 test('bundler orders by _index.json, then by id, and passes unknown fields through', () => {

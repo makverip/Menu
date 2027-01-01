@@ -100,7 +100,7 @@
       "quantity": 10,
       "unitCode": "g",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "salt",
@@ -168,7 +168,7 @@
         "labelUk": "Яйця"
       },
       "textPl": "W rondelku zalej {i:eggs|jajka} {q:800 ml} wody i ugotuj na twardo, a potem ostudź w zimnej wodzie i obierz.",
-      "textUk": "У малій каструлі залийте {i:eggs|яйця} {q:800 ml} води та зваріть круто, а потім остудіть у холодній воді й очистіть."
+      "textUk": "У невеликій каструлі залийте {i:eggs|яйця} {q:800 ml} води та зваріть вкруту, а потім остудіть у холодній воді й очистіть."
     },
     {
       "id": "s3",
@@ -190,7 +190,7 @@
         "labelUk": "Квасоля"
       },
       "textPl": "Odetnij końcówki {i:green_beans_fresh|fasolki szparagowej}, ugotuj we wrzątku ({q:1000 ml}), odcedź na sicie i przelej zimną wodą, aby zachowała zielony kolor.",
-      "textUk": "Відріжте кінчики {i:green_beans_fresh|стручкової квасолі}, зваріть в окропі ({q:1000 ml}), відкиньте на сито й облийте холодною водою, щоб вона зберегла зелений колір.",
+      "textUk": "Відріжте кінчики {i:green_beans_fresh|стручкової квасолі}, зваріть у киплячій воді ({q:1000 ml}), злийте воду через сито й облийте холодною водою, щоб вона зберегла зелений колір.",
       "cuePl": "strąki są miękkie i lekko chrupiące",
       "cueUk": "стручки м'які та злегка хрусткі"
     },

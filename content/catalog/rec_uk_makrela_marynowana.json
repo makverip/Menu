@@ -46,7 +46,7 @@
       "quantity": 30,
       "unitCode": "g",
       "notePl": "2 płaskie łyżki",
-      "noteUk": "2 ст. ложки без гірки"
+      "noteUk": "2 столові ложки без гірки"
     },
     {
       "ingredientId": "sugar",
@@ -55,7 +55,7 @@
       "quantity": 15,
       "unitCode": "g",
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка"
+      "noteUk": "1 столова ложка"
     },
     {
       "ingredientId": "bay_leaf",
@@ -134,7 +134,7 @@
         "labelUk": "Варіння розсолу"
       },
       "textPl": "Zagotuj w rondlu {q:500 ml} wody z {i:salt|solą}, {i:sugar|cukrem}, {i:bay_leaf|liśćmi laurowymi}, {i:allspice|zielem angielskim} i {i:black_pepper|ziarnami pieprzu}, po czym zdejmij z ognia i całkowicie ostudź do temperatury pokojowej.",
-      "textUk": "Доведіть до кипіння в малій каструлі {q:500 ml} води із {i:salt|сіллю}, {i:sugar|цукром}, {i:bay_leaf|лавровим листом}, {i:allspice|духмяним перцем} і {i:black_pepper|перцем горошком}, після чого зніміть з вогню та повністю остудіть до кімнатної температури."
+      "textUk": "Доведіть до кипіння в невеликій каструлі {q:500 ml} води із {i:salt|сіллю}, {i:sugar|цукром}, {i:bay_leaf|лавровим листом}, {i:allspice|духмяним перцем} і {i:black_pepper|перцем горошком}, після чого зніміть з вогню та повністю остудіть до кімнатної температури."
     },
     {
       "id": "s2",
@@ -168,7 +168,7 @@
         "labelUk": "Маринування в холодильнику"
       },
       "textPl": "Zamknij słoik i wstaw do lodówki, aż ryba równomiernie przejdzie solanką i przyprawami. Przechowuj w lodówce i zjedz w ciągu 3 dni.",
-      "textUk": "Закрийте слоїк і поставте в холодильник, щоб риба рівномірно просолилася й увібрала аромат спецій. Зберігайте в холодильнику та з'їжте протягом 3 днів.",
+      "textUk": "Закрийте слоїк і поставте в холодильник, щоб риба рівномірно просолилася й просочилася ароматом спецій. Зберігайте в холодильнику та з'їжте протягом 3 днів.",
       "cuePl": "mięso makreli jest jędrne i aromatyczne",
       "cueUk": "м'якоть скумбрії пружна й ароматна"
     }

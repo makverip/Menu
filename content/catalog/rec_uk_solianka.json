@@ -104,7 +104,7 @@
       "quantity": 40,
       "unitCode": "g",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     },
     {
       "ingredientId": "olives",
@@ -254,7 +254,7 @@
         "labelUk": "Засмажка"
       },
       "textPl": "Rozgrzej {i:oil|olej} na patelni i podsmaż cebulę z marchewką do miękkości.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді й пасеруйте цибулю з морквою до м'якості.",
+      "textUk": "Розігрійте {i:oil|олію} на пательні й пасеруйте цибулю з морквою до м'якості.",
       "cuePl": "cebula jest szklista, a marchew miękka",
       "cueUk": "цибуля прозора, а морква м'яка"
     },
@@ -280,7 +280,7 @@
         "labelUk": "Тушкування"
       },
       "textPl": "Dodaj do patelni ogórki i {i:tomato_paste|koncentrat pomidorowy}, wlej {q:100 ml} zalewy z ogórków i {q:100 ml} wody, wymieszaj i duś pod przykryciem.",
-      "textUk": "Додайте на сковороду огірки та {i:tomato_paste|томатну пасту}, влийте {q:100 ml} розсолу з огірків і {q:100 ml} води, перемішайте й тушкуйте під кришкою.",
+      "textUk": "Додайте на пательню огірки та {i:tomato_paste|томатну пасту}, влийте {q:100 ml} розсолу з огірків і {q:100 ml} води, перемішайте й тушкуйте під кришкою.",
       "cuePl": "sos jest gęsty, a ogórki miękkie",
       "cueUk": "соус густий, а огірки м'які"
     },
@@ -323,7 +323,7 @@
         "labelUk": "Солянка"
       },
       "textPl": "Wróć mięso do garnka, dodaj duszone warzywa z patelni, kiełbasę, szynkę, {i:olives|oliwki} i {i:capers|kapary}. Gotuj na małym ogniu.",
-      "textUk": "Поверніть м'ясо в каструлю, додайте тушковані овочі зі сковороди, ковбасу, шинку, {i:olives|оливки} та {i:capers|капери}. Варіть на малому вогні.",
+      "textUk": "Поверніть м'ясо в каструлю, додайте тушковані овочі зі пательні, ковбасу, шинку, {i:olives|оливки} та {i:capers|капери}. Варіть на малому вогні.",
       "cuePl": "kiełbasa jest ciepła, a smaki się połączyły",
       "cueUk": "ковбаса прогріта, а смаки поєдналися"
     },

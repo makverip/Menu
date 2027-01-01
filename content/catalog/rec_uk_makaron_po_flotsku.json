@@ -132,7 +132,7 @@
         }
       ],
       "textPl": "Rozgrzej {i:oil|olej} na dużej patelni i smaż cebulę z marchewką na średnim ogniu, mieszając.",
-      "textUk": "Розігрійте {i:oil|олію} на великій сковороді й смажте цибулю з морквою на середньому вогні, помішуючи."
+      "textUk": "Розігрійте {i:oil|олію} на великій пательні й смажте цибулю з морквою на середньому вогні, помішуючи."
     },
     {
       "id": "s3",
@@ -201,7 +201,7 @@
         "labelUk": "Макарони"
       },
       "cuePl": "makaron jest al dente",
-      "cueUk": "макарони al dente",
+      "cueUk": "макарони до легкої пружності всередині",
       "uses": [
         {
           "key": "pasta"
@@ -234,7 +234,7 @@
         }
       ],
       "textPl": "Wsyp makaron do patelni z mięsem, wymieszaj i podgrzewaj chwilę, żeby smaki się połączyły. Dopraw {i:salt|solą}.",
-      "textUk": "Висипте макарони на сковороду до фаршу, перемішайте й прогрійте, щоб смаки поєдналися. Приправте {i:salt|сіллю}."
+      "textUk": "Висипте макарони на пательню до фаршу, перемішайте й прогрійте, щоб смаки поєдналися. Приправте {i:salt|сіллю}."
     },
     {
       "id": "s7",

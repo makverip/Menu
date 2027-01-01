@@ -74,7 +74,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "salt",
@@ -101,7 +101,7 @@
       "unitCode": "g",
       "section": "dough",
       "notePl": "3 łyżki",
-      "noteUk": "3 ст. ложки"
+      "noteUk": "3 столові ложки"
     },
     {
       "ingredientId": "powdered_sugar",
@@ -116,6 +116,17 @@
   "steps": [
     {
       "id": "s1",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 170 °C (góra i dół). Wyłóż keksówkę o długości około 30 cm papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 170 °C (верх і низ). Вистеліть прямокутну форму для кексу завдовжки приблизно 30 см папером для випікання."
+    },
+    {
+      "id": "s2",
       "action": "whisk",
       "tools": [
         "bowl",
@@ -138,13 +149,13 @@
         "labelPl": "Ubijanie masła",
         "labelUk": "Збивання масла"
       },
-      "textPl": "Rozgrzej piekarnik do 170°C. Ubij mikserem miękkie {i:butter|masło} z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym} na jasną, puszystą masę.",
-      "textUk": "Розігрійте духовку до 170°C. Збийте міксером м'яке {i:butter|масло} з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром} до світлої пишної маси.",
+      "textPl": "W dużej misce ubij mikserem miękkie {i:butter|masło} w temperaturze pokojowej z {i:sugar|cukrem} i {i:vanilla_sugar|cukrem wanilinowym} na jasną, puszystą masę.",
+      "textUk": "У великій мисці збийте міксером м'яке {i:butter|масло} кімнатної температури з {i:sugar|цукром} і {i:vanilla_sugar|ванільним цукром}, поки маса не стане світлою й пишною.",
       "cuePl": "masa jest jasna i puszysta",
       "cueUk": "маса світла й пишна"
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "whisk",
       "tools": [
         "bowl",
@@ -155,11 +166,11 @@
           "key": "eggs"
         }
       ],
-      "textPl": "Dodawaj {i:eggs|jajka} po jednym, za każdym razem dokładnie miksując.",
-      "textUk": "Додавайте {i:eggs|яйця} по одному, щоразу ретельно збиваючи."
+      "textPl": "Rozbijaj {i:eggs|jajka} do miski po jednym, za każdym razem dokładnie miksując, aby masa pozostała gładka.",
+      "textUk": "Розбивайте {i:eggs|яйця} в миску по одному, щоразу добре збиваючи міксером, щоб маса залишалася гладкою."
     },
     {
-      "id": "s3",
+      "id": "s4",
       "action": "mix",
       "tools": [
         "bowl",
@@ -174,17 +185,28 @@
         },
         {
           "key": "salt"
-        },
+        }
+      ],
+      "textPl": "W osobnej misce przesiej przez sito {i:flour|mąkę}, dodaj {i:baking_powder|proszek do pieczenia} oraz {i:salt|sól} i wymieszaj łyżką.",
+      "textUk": "В окремій мисці просійте через сито {i:flour|борошно}, додайте {i:baking_powder|розпушувач} і {i:salt|сіль} та перемішайте ложкою."
+    },
+    {
+      "id": "s5",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "milk",
           "part": 0.8
         }
       ],
-      "textPl": "Przesiej do masy {i:flour|mąkę} wymieszaną z {i:baking_powder|proszkiem do pieczenia} i {i:salt|solą}, dodaj większość {i:milk|mleka} i krótko wymieszaj.",
-      "textUk": "Просійте до маси {i:flour|борошно}, змішане з {i:baking_powder|розпушувачем} і {i:salt|сіллю}, додайте більшу частину {i:milk|молока} та коротко вимішайте."
+      "textPl": "Dodawaj suche składniki do masy maślanej w dwóch porcjach na przemian z większością {i:milk|mleka}, mieszając delikatnie łyżką lub szpatułką, aż nie zostanie grudek mąki.",
+      "textUk": "Додавайте суху суміш у масляну масу у два заходи, частинами, чергуючи з більшою частиною {i:milk|молока}. Обережно перемішуйте ложкою або лопаткою, щоб не залишилося грудочок борошна."
     },
     {
-      "id": "s4",
+      "id": "s6",
       "action": "mix",
       "tools": [
         "bowl"
@@ -198,21 +220,21 @@
           "part": 0.2
         }
       ],
-      "textPl": "Odłóż około jednej trzeciej ciasta do osobnej miski i wymieszaj z {i:cocoa|kakao} oraz resztą {i:milk|mleka}.",
-      "textUk": "Відкладіть приблизно третину тіста в окрему миску й вимішайте з {i:cocoa|какао} та рештою {i:milk|молока}."
+      "textPl": "Przełóż około jednej trzeciej jasnego ciasta do osobnej miski. Dodaj {i:cocoa|kakao} oraz resztę {i:milk|mleka} i wymieszaj łyżką, aż ciasto nabierze równomiernego czekoladowego koloru.",
+      "textUk": "Відкладіть приблизно третину світлого тіста в окрему миску. Додайте {i:cocoa|какао} й решту {i:milk|молока} та добре перемішайте ложкою, щоб не залишилося грудочок і тісто стало рівномірно шоколадним."
     },
     {
-      "id": "s5",
-      "action": "shape",
+      "id": "s7",
+      "action": "assemble",
       "tools": [
         "cake_tin"
       ],
       "uses": [],
-      "textPl": "Wyłóż keksówkę o długości około 30 cm papierem do pieczenia. Nakładaj łyżkami na przemian jasne i ciemne ciasto, a na koniec raz przeciągnij patyczkiem wzdłuż formy, żeby powstał marmurkowy wzór.",
-      "textUk": "Вистеліть форму для кексу завдовжки близько 30 см папером для випікання. Викладайте ложками по черзі світле й темне тісто, а наприкінці один раз проведіть шпажкою вздовж форми, щоб утворився мармуровий візерунок."
+      "textPl": "Nakładaj do przygotowanej formy łyżkami na przemian porcje jasnego i ciemnego ciasta. Na koniec raz przeciągnij patyczkiem lub końcem noża wzdłuż formy falistym ruchem, żeby powstał marmurkowy wzór.",
+      "textUk": "Викладайте у підготовлену форму ложками по черзі порції світлого й темного тіста. Наприкінці один раз проведіть дерев'яною шпажкою або кінчиком ножа вздовж форми хвилястою лінією, щоб вийшов мармуровий візерунок."
     },
     {
-      "id": "s6",
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 170,
@@ -230,13 +252,13 @@
         "labelPl": "Babka",
         "labelUk": "Кекс"
       },
-      "textPl": "Piecz babkę w nagrzanym piekarniku.",
-      "textUk": "Випікайте кекс у розігрітій духовці.",
+      "textPl": "Piecz babkę w nagrzanym piekarniku. Pod koniec sprawdź środek wykałaczką lub patyczkiem: jeśli wychodzi suchy, bez surowego ciasta, babka jest gotowa.",
+      "textUk": "Випікайте кекс у розігрітій духовці. Наприкінці проткніть середину зубочисткою: якщо вона виходить сухою без сирого тіста, кекс готовий.",
       "cuePl": "patyczek wbity w środek wychodzi suchy",
-      "cueUk": "шпажка, встромлена в середину, виходить сухою"
+      "cueUk": "зубочистка виходить сухою, без сирого тіста"
     },
     {
-      "id": "s7",
+      "id": "s9",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -245,19 +267,19 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Zostaw babkę w formie, aż lekko przestygnie, potem wyjmij ją i wystudź na kratce.",
-      "textUk": "Залиште кекс у формі, доки він трохи охолоне, потім вийміть і охолодіть на решітці."
+      "textPl": "Zostaw babkę w formie, aż lekko przestygnie, a potem ostrożnie wyjmij ją za papier i wystudź całkowicie na kratce.",
+      "textUk": "Залиште кекс у формі, доки він трохи охолоне, а потім обережно дістаньте за краї паперу й повністю охолодіть на решітці."
     },
     {
-      "id": "s8",
+      "id": "s10",
       "action": "serve",
       "uses": [
         {
           "key": "powdered_sugar"
         }
       ],
-      "textPl": "Oprósz wystudzoną babkę {i:powdered_sugar|cukrem pudrem} i pokrój w kromki.",
-      "textUk": "Посипте охолоджений кекс {i:powdered_sugar|цукровою пудрою} та наріжте скибками."
+      "textPl": "Oprósz wystudzoną babkę {i:powdered_sugar|cukrem pudrem} przez małe sitko i pokrój w równe kromki.",
+      "textUk": "Посипте охолоджений кекс {i:powdered_sugar|цукровою пудрою} через дрібне сито й наріжте рівними скибками."
     }
   ]
 }

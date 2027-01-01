@@ -217,7 +217,7 @@
         "labelUk": "Цибуля"
       },
       "textPl": "Rozgrzej {i:oil_filling|olej} na patelni i podsmaż cebulę, mieszając.",
-      "textUk": "Розігрійте {i:oil_filling|олію} на сковороді й підсмажте цибулю, помішуючи.",
+      "textUk": "Розігрійте {i:oil_filling|олію} на пательні й підсмажте цибулю, помішуючи.",
       "cuePl": "cebula jest szklista",
       "cueUk": "цибуля прозора"
     },
@@ -268,9 +268,9 @@
         "labelUk": "Один бік"
       },
       "textPl": "Rozgrzej czystą patelnię, wlej chochlę ciasta, rozprowadź je ruchem patelni i smaż naleśnik z obu stron. Usmaż tak całe ciasto, około 12 naleśników.",
-      "textUk": "Розігрійте чисту сковороду, влийте ополоник тіста, розподіліть його, нахиляючи сковороду, і смажте налисник з обох боків. Так спечіть усе тісто, приблизно 12 налисників.",
+      "textUk": "Розігрійте чисту пательню, влийте ополоник тіста, розподіліть його, нахиляючи пательню, і смажте налисник з обох боків. Так спечіть усе тісто, приблизно 12 налисників.",
       "cuePl": "brzegi są złociste i odchodzą od patelni",
-      "cueUk": "краї золотисті й відстають від сковороди"
+      "cueUk": "краї золотисті й відстають від пательні"
     },
     {
       "id": "s7",
@@ -302,7 +302,7 @@
         "labelUk": "Один бік"
       },
       "textPl": "Roztop {i:butter|masło} na patelni i smaż koperty z obu stron, aż się zarumienią.",
-      "textUk": "Розтопіть {i:butter|масло} на сковороді й обсмажте конвертики з обох боків до рум'янцю.",
+      "textUk": "Розтопіть {i:butter|масло} на пательні й обсмажте конвертики з обох боків до рум'янцю.",
       "cuePl": "koperty są rumiane i chrupiące",
       "cueUk": "конвертики рум'яні й хрусткі"
     },

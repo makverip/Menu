@@ -50,7 +50,7 @@
       "quantity": 45,
       "unitCode": "g",
       "notePl": "około 2 łyżek",
-      "noteUk": "близько 2 ст. ложок"
+      "noteUk": "близько 2 столових ложок"
     },
     {
       "ingredientId": "cocoa",
@@ -59,7 +59,7 @@
       "quantity": 15,
       "unitCode": "g",
       "notePl": "1,5 łyżki",
-      "noteUk": "1,5 ст. ложки"
+      "noteUk": "півтори столової ложки"
     },
     {
       "ingredientId": "coconut_flakes",
@@ -90,7 +90,7 @@
         "labelUk": "Замочування фініків"
       },
       "textPl": "Zalej {i:dried_dates|suszone daktyle} {q:250 ml} wrzątku, odstaw do zmięknięcia, a następnie dobrze odsącz na sicie.",
-      "textUk": "Залийте {i:dried_dates|сушені фініки} {q:250 ml} окропу, залиште розм'якнути, а потім добре відцідіть на ситі.",
+      "textUk": "Залийте {i:dried_dates|сушені фініки} {q:250 ml} киплячої води, залиште розм'якнути, а потім добре відцідіть на ситі.",
       "cuePl": "daktyle są miękkie i elastyczne",
       "cueUk": "фініки м'які та податливі"
     },

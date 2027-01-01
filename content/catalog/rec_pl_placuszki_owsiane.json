@@ -53,7 +53,7 @@
       "quantity": 12,
       "unitCode": "g",
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка",
+      "noteUk": "1 столова ложка",
       "scaling": "to_taste"
     },
     {
@@ -64,7 +64,7 @@
       "unitCode": "g",
       "scaling": "fixed",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "salt",

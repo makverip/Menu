@@ -40,7 +40,7 @@
       "quantity": 45,
       "unitCode": "g",
       "notePl": "3 łyżki",
-      "noteUk": "3 ст. ложки"
+      "noteUk": "3 столові ложки"
     },
     {
       "ingredientId": "mustard",
@@ -50,7 +50,7 @@
       "unitCode": "g",
       "optional": true,
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "herbs",
@@ -103,9 +103,9 @@
         "labelUk": "Яйця"
       },
       "textPl": "Wrzuć {i:eggs|jajka} do wrzącej wody i ugotuj na twardo, a potem ostudź pod zimną wodą.",
-      "textUk": "Опустіть {i:eggs|яйця} в окріп і зваріть круто, а потім охолодіть під холодною водою.",
+      "textUk": "Опустіть {i:eggs|яйця} в киплячу воду і зваріть вкруту, а потім охолодіть під холодною водою.",
       "cuePl": "żółtko jest całkiem ścięte",
-      "cueUk": "жовток повністю зсівся"
+      "cueUk": "жовток повністю зварився і став твердим"
     },
     {
       "id": "s2",

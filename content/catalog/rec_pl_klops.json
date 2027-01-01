@@ -138,7 +138,7 @@
         "labelUk": "Яйця"
       },
       "textPl": "Ugotuj na twardo {i:eggs|jajka}, a resztę zostaw surową. Ugotowane ostudź w zimnej wodzie i obierz. {i:rolls|Bułkę} namocz w {i:milk|mleku}.",
-      "textUk": "Зваріть круто {i:eggs|яйця}, а решту залиште сирими. Зварені охолодіть у холодній воді й очистьте. {i:rolls|Булочку} замочіть у {i:milk|молоці}."
+      "textUk": "Зваріть вкруту {i:eggs|яйця}, а решту залиште сирими. Зварені охолодіть у холодній воді й очистьте. {i:rolls|Булочку} замочіть у {i:milk|молоці}."
     },
     {
       "id": "s2",

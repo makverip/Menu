@@ -138,7 +138,7 @@
         "labelUk": "Картопля"
       },
       "textPl": "Rozgrzej na dużej patelni {i:oil_potato|olej}, wsyp ziemniaki i smaż bez przykrycia, co kilka minut je przewracając.",
-      "textUk": "Розігрійте на великій сковороді {i:oil_potato|олію}, всипте картоплю й смажте без кришки, кілька разів перевертаючи.",
+      "textUk": "Розігрійте на великій пательні {i:oil_potato|олію}, всипте картоплю й смажте без кришки, кілька разів перевертаючи.",
       "cuePl": "ziemniaki są złote z wierzchu i miękkie w środku",
       "cueUk": "картопля золотиста зверху й м'яка всередині"
     },
@@ -165,7 +165,7 @@
         "labelUk": "Печериці з цибулею"
       },
       "textPl": "Na drugiej patelni rozgrzej {i:oil_mush|olej} i podsmażaj cebulę z pieczarkami, aż odparuje woda.",
-      "textUk": "На другій сковороді розігрійте {i:oil_mush|олію} й смажте цибулю з печерицями, доки не википить рідина.",
+      "textUk": "На другій пательні розігрійте {i:oil_mush|олію} й смажте цибулю з печерицями, доки не википить рідина.",
       "cuePl": "woda z pieczarek odparowała, a cebula jest złota",
       "cueUk": "рідина з печериць википіла, а цибуля золотиста"
     },

@@ -88,7 +88,7 @@
       "textPl": "Ugotuj {i:rice|ryż} na {i:milk|mleku} z odrobiną {i:butter|masła} i {i:sugar|cukru}, od czasu do czasu mieszając.",
       "textUk": "Зваріть {i:rice|рис} на {i:milk|молоці} з вершковим {i:butter|маслом} і {i:sugar|цукром}, час від часу помішуючи.",
       "cuePl": "ryż jest miękki, a mleko prawie wchłonięte",
-      "cueUk": "рис м'який, а молоко майже увібралося"
+      "cueUk": "рис м'який і майже весь впитав молоко"
     },
     {
       "id": "s2",
@@ -111,7 +111,7 @@
         }
       ],
       "textPl": "Podduś {i:apples|jabłka} na patelni.",
-      "textUk": "Притушкуйте {i:apples|яблука} на сковороді.",
+      "textUk": "Притушкуйте {i:apples|яблука} на пательні.",
       "timer": {
         "minSec": 300,
         "maxSec": 480,

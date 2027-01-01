@@ -125,7 +125,7 @@
       "unitCode": "g",
       "scaling": "to_taste",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "herbs",
@@ -207,7 +207,7 @@
         "labelUk": "Яйця"
       },
       "textPl": "W osobnym rondelku ugotuj {i:eggs|jajka} na twardo, a po ugotowaniu zalej je zimną wodą.",
-      "textUk": "В окремій малій каструлі зваріть {i:eggs|яйця} круто, а потім залийте холодною водою.",
+      "textUk": "В окремій невеликій каструлі зваріть {i:eggs|яйця} вкруту, а потім залийте холодною водою.",
       "cuePl": "żółtko jest ścięte",
       "cueUk": "жовток щільний"
     },
@@ -244,7 +244,7 @@
         "labelUk": "Щавель"
       },
       "textPl": "Rozpuść {i:butter|masło} na patelni i duś na nim szczaw, aż zmieni kolor na oliwkowy i się rozpadnie.",
-      "textUk": "Розтопіть {i:butter|масло} на сковороді й тушкуйте на ньому щавель, доки він не стане оливкового кольору й не розпадеться.",
+      "textUk": "Розтопіть {i:butter|масло} на пательні й тушкуйте на ньому щавель, доки він не стане оливкового кольору й не розпадеться.",
       "cuePl": "szczaw jest oliwkowy i miękki",
       "cueUk": "щавель оливковий і м'який"
     },

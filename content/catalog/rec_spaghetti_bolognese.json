@@ -193,9 +193,9 @@
         "labelUk": "Макарони"
       },
       "textPl": "Ugotuj {i:pasta|spaghetti} we wrzątku z {i:salt|solą} zgodnie z instrukcją na opakowaniu.",
-      "textUk": "Зваріть {i:pasta|спагеті} в окропі з {i:salt|сіллю} за інструкцією на упаковці.",
+      "textUk": "Зваріть {i:pasta|спагеті} у киплячій воді з {i:salt|сіллю} за інструкцією на упаковці.",
       "cuePl": "makaron jest al dente",
-      "cueUk": "макарони al dente"
+      "cueUk": "макарони до легкої пружності всередині"
     },
     {
       "id": "s6",

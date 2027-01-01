@@ -45,7 +45,7 @@ class AndroidTimerEffects(
         .getOrDefault(AppLanguage.UK)
       val dish = session?.let { s ->
         runCatching { db.loadRecipeTitle(s.recipeId) }.getOrNull()
-          ?.let { (pl, uk) -> if (lang == AppLanguage.PL) pl.ifBlank { uk } else uk.ifBlank { pl } }
+          ?.let { (pl, uk) -> lang.pick(pl, uk) }
       }.orEmpty()
       return TimerRuntime.Display(lang, dish)
     }

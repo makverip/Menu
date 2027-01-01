@@ -36,7 +36,9 @@
       "nameUk": "Сіль",
       "quantity": 3,
       "unitCode": "g",
-      "scaling": "to_taste"
+      "scaling": "to_taste",
+      "notePl": "ok. pół łyżeczki",
+      "noteUk": "приблизно половина чайної ложки"
     },
     {
       "ingredientId": "butter",
@@ -75,8 +77,8 @@
         "labelPl": "Kuskus",
         "labelUk": "Кускус"
       },
-      "cuePl": "woda jest całkowicie wchłonięta",
-      "cueUk": "вода повністю вбралася",
+      "cuePl": "kuskus wchłonął całą wodę i na dnie nic nie zostało",
+      "cueUk": "кускус впитав у себе всю воду, і на дні її не лишилося",
       "uses": [
         {
           "key": "couscous"
@@ -85,8 +87,8 @@
           "key": "salt"
         }
       ],
-      "textPl": "Wsyp {i:couscous|kuskus} do miski, dodaj {i:salt|sól}, zalej wrzątkiem, przykryj talerzem i odstaw.",
-      "textUk": "Висипте {i:couscous|кускус} у миску, додайте {i:salt|сіль}, залийте окропом, накрийте тарілкою й залиште."
+      "textPl": "Wsyp {i:couscous|kuskus} do miski i dodaj {i:salt|sól}, około pół łyżeczki. Zalej wrzątkiem, przykryj talerzem i odstaw.",
+      "textUk": "Висипте {i:couscous|кускус} у миску та додайте {i:salt|сіль}, приблизно половину чайної ложки. Залийте киплячою водою, накрийте тарілкою й залиште."
     },
     {
       "id": "s3",
@@ -104,7 +106,7 @@
         }
       ],
       "textPl": "Dodaj {i:butter|masło} i rozluźnij {i:couscous|kuskus} widelcem, aż będzie sypki.",
-      "textUk": "Додайте {i:butter|масло} й розпушіть {i:couscous|кускус} виделкою, доки не стане розсипчастим."
+      "textUk": "Додайте {i:butter|масло} й обережно перемішайте {i:couscous|кускус} виделкою, щоб зерна не злипалися."
     }
   ]
 }

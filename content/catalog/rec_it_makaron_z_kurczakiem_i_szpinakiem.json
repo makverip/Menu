@@ -116,9 +116,9 @@
         "labelUk": "Макарони"
       },
       "cuePl": "makaron jest al dente",
-      "cueUk": "макарони зварені al dente",
+      "cueUk": "макарони зварені до легкої пружності всередині",
       "textPl": "We wrzącej wodzie ({q:2000 ml}) z {i:salt|solą} ugotuj {i:pasta|makaron} al dente i odcedź.",
-      "textUk": "В окропі ({q:2000 ml}) з {i:salt|сіллю} зваріть {i:pasta|макарони} до стану al dente і злийте воду."
+      "textUk": "У киплячій воді ({q:2000 ml}) з {i:salt|сіллю} зваріть {i:pasta|макарони} до легкої пружності всередині і злийте воду."
     },
     {
       "id": "s2",
@@ -158,7 +158,7 @@
       "cuePl": "kurczak jest złoty i nie ma różowego środka",
       "cueUk": "курка золотиста й не має рожевого всередині",
       "textPl": "Rozgrzej {i:oil|olej} na patelni i smaż kurczaka na średnim ogniu, aż się zrumieni; na koniec dorzuć czosnek.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді й обсмажуйте курку на середньому вогні до рум'яності; наприкінці додайте часник."
+      "textUk": "Розігрійте {i:oil|олію} на пательні й обсмажуйте курку на середньому вогні до рум'яності; наприкінці додайте часник."
     },
     {
       "id": "s4",

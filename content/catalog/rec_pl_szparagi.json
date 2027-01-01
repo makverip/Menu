@@ -103,7 +103,7 @@
         }
       ],
       "textPl": "Zagotuj w szerokim garnku lub głębokiej patelni wodę ({q:1500 ml}) z {i:salt|solą}, włóż {i:asparagus_vegetable|szparagi} i gotuj, a potem wyjmij je na talerz.",
-      "textUk": "Доведіть до кипіння воду ({q:1500 ml}) із {i:salt|сіллю} в широкій каструлі чи глибокій сковорідці, покладіть {i:asparagus_vegetable|спаржу} й варіть, а потім викладіть її на тарілку."
+      "textUk": "Доведіть до кипіння воду ({q:1500 ml}) із {i:salt|сіллю} в широкій каструлі чи глибокій пательні, покладіть {i:asparagus_vegetable|спаржу} й варіть, а потім викладіть її на тарілку."
     },
     {
       "id": "s3",

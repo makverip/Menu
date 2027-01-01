@@ -44,7 +44,7 @@
       "quantity": 3,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "salt",
@@ -192,7 +192,7 @@
         "labelUk": "Лаваш"
       },
       "textPl": "Rozgrzej {i:tortilla|tortille} po kolei na suchej patelni, po chwili z każdej strony, żeby się zrobiły miękkie i giętkie.",
-      "textUk": "Прогрійте {i:tortilla|лаваш} по черзі на сухій сковороді з кожного боку, щоб став м’яким і гнучким.",
+      "textUk": "Прогрійте {i:tortilla|лаваш} по черзі на сухій пательні з кожного боку, щоб став м’яким і гнучким.",
       "cuePl": "placek jest ciepły i giętki",
       "cueUk": "лаваш теплий і гнучкий"
     },

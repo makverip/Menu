@@ -43,7 +43,7 @@
       "quantity": 50,
       "unitCode": "g",
       "notePl": "3 łyżki",
-      "noteUk": "3 ст. ложки"
+      "noteUk": "3 столові ложки"
     },
     {
       "ingredientId": "walnuts",
@@ -113,7 +113,7 @@
         "labelUk": "Чорнослив"
       },
       "textPl": "Zalej {i:prunes|suszone śliwki} wrzątkiem i odstaw, aż zmiękną.",
-      "textUk": "Залийте {i:prunes|чорнослив} окропом і залиште, доки не розм'якне."
+      "textUk": "Залийте {i:prunes|чорнослив} киплячою водою і залиште, доки не розм'якне."
     },
     {
       "id": "s3",

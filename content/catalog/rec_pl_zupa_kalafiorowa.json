@@ -95,7 +95,7 @@
       "unitCode": "g",
       "optional": true,
       "notePl": "3 łyżki",
-      "noteUk": "3 ст. ложки"
+      "noteUk": "3 столові ложки"
     },
     {
       "ingredientId": "sour_cream",
@@ -231,7 +231,7 @@
         "labelUk": "Сухарі"
       },
       "textPl": "Na patelni roztop {i:butter|masło} i zrumień na nim {i:breadcrumbs|bułkę tartą}, mieszając.",
-      "textUk": "На сковороді розтопіть {i:butter|масло} й підрум'яньте на ньому {i:breadcrumbs|панірувальні сухарі}, помішуючи.",
+      "textUk": "На пательні розтопіть {i:butter|масло} й підрум'яньте на ньому {i:breadcrumbs|панірувальні сухарі}, помішуючи.",
       "cuePl": "bułka tarta jest złocista",
       "cueUk": "сухарі золотисті"
     },

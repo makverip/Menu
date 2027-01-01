@@ -104,15 +104,11 @@
   "steps": [
     {
       "id": "s1",
-      "action": "knead",
+      "action": "mix",
       "tools": [
         "bowl"
       ],
       "uses": [
-        {
-          "key": "butter",
-          "part": 0.55
-        },
         {
           "key": "flour",
           "part": 0.95
@@ -126,33 +122,77 @@
         },
         {
           "key": "salt"
-        },
+        }
+      ],
+      "textPl": "Wsyp do dużej miski większość {i:flour|mąki}, {i:baking_powder|proszek do pieczenia}, część {i:sugar|cukru} oraz {i:salt|sól} i wymieszaj łyżką.",
+      "textUk": "Всипте у велику миску більшу частину {i:flour|борошна}, {i:baking_powder|розпушувач}, частину {i:sugar|цукру} та {i:salt|сіль} і перемішайте ложкою."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl",
+        "cutting_board"
+      ],
+      "uses": [
+        {
+          "key": "butter",
+          "part": 0.55
+        }
+      ],
+      "textPl": "Pokrój zimną, większą część {i:butter|masła} w drobną kostkę, wrzuć do miski z mąką i rozcieraj palcami, aż powstaną drobne okruchy.",
+      "textUk": "Наріжте холодну більшу частину {i:butter|масла} дрібними кубиками, додайте до борошна й розітріть пальцями до дрібної крихти."
+    },
+    {
+      "id": "s3",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
         {
           "key": "eggs"
         }
       ],
-      "textPl": "Posiekaj {i:butter|masło} z {i:flour|mąką}, {i:baking_powder|proszkiem}, częścią {i:sugar|cukru}, {i:salt|solą} i żółtkami z {i:eggs|jajek}. Zagnieć i podziel na dwie części.",
-      "textUk": "Посічіть {i:butter|масло} з {i:flour|борошном}, {i:baking_powder|розпушувачем}, частиною {i:sugar|цукру}, {i:salt|сіллю} та жовтками з {i:eggs|яєць}. Замісіть і розділіть на дві частини."
+      "textPl": "Oddziel żółtka od białek z {i:eggs|jajek}, odkładając białka do czystej, suchej miski na bezę. Dodaj żółtka do okruchów, szybko zbierz ciasto rękami w gładką kulę, podziel na dwie równe części i zawiń w folię.",
+      "textUk": "Відокремте жовтки від білків із {i:eggs|яєць}, відклавши білки в чисту суху миску для безе. Додайте жовтки до крихти, швидко зберіть тісто руками в гладку кулю, розділіть на дві рівні частини й загорніть у плівку."
     },
     {
-      "id": "s2",
+      "id": "s4",
       "action": "rest",
       "background": true,
       "uses": [],
       "timer": {
         "minSec": 1800,
-        "labelPl": "Chłodzenie",
-        "labelUk": "Охолодження"
+        "labelPl": "Chłodzenie ciasta",
+        "labelUk": "Охолодження тіста"
       },
-      "textPl": "Włóż ciasto do lodówki.",
-      "textUk": "Покладіть тісто в холодильник."
+      "textPl": "Włóż obie części ciasta do lodówki, aby dobrze się schłodziły.",
+      "textUk": "Покладіть обидві частини тіста в холодильник, щоб вони стали щільними."
     },
     {
-      "id": "s3",
+      "id": "s5",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "cake_tin"
+      ],
+      "after": [
+        "s4"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 170 °C. Wyłóż dwie jednakowe prostokątne formy (około 25 × 35 cm) papierem do pieczenia i wylep dno każdej z nich schłodzonym ciastem.",
+      "textUk": "Увімкніть духовку на 170 °C. Застеліть дві однакові прямокутні форми (приблизно 25 × 35 см) папером для випікання й рівномірно розподіліть по дну кожної охолоджене тісто."
+    },
+    {
+      "id": "s6",
       "action": "whisk",
       "tools": [
         "mixer",
         "bowl"
+      ],
+      "after": [
+        "s3"
       ],
       "uses": [
         {
@@ -160,15 +200,20 @@
           "part": 0.5
         }
       ],
-      "textPl": "Ubij białka na sztywno, dodając po łyżce część {i:sugar|cukru}, aż piana będzie błyszcząca.",
-      "textUk": "Збийте білки до стійких піків, додаючи по ложці частину {i:sugar|цукру}, доки піна не стане блискучою."
+      "textPl": "Ubij odłożone białka mikserem na gęstą pianę, a potem dodawaj po jednej łyżce połowę {i:sugar|cukru}, ubijając bez przerwy, aż piana będzie gęsta, biała, lśniąca i nie wyleje się po przechyleniu miski.",
+      "textUk": "Збийте відкладені білки міксером у пишну піну, а потім по одній ложці додавайте половину {i:sugar|цукру}, збиваючи без зупинки в густу білу блискучу піну, яка тримає форму і не виливається, якщо нахилити миску.",
+      "cuePl": "piana jest gęsta, błyszcząca i trzyma kształt",
+      "cueUk": "піна густа, блискуча й тримає форму"
     },
     {
-      "id": "s4",
+      "id": "s7",
       "action": "spread",
       "tools": [
-        "cake_tin",
-        "oven"
+        "cake_tin"
+      ],
+      "after": [
+        "s5",
+        "s6"
       ],
       "uses": [
         {
@@ -178,11 +223,11 @@
           "key": "almonds"
         }
       ],
-      "textPl": "Włącz piekarnik. Wylep dwie formy tej samej wielkości ciastem, posmaruj {i:raspberry_jam|dżemem}, rozłóż pianę i posyp {i:almonds|migdałami}. Formy o wymiarach około 25 × 35 cm wyłóż wcześniej papierem.",
-      "textUk": "Увімкніть духовку. Викладіть тісто у дві форми однакового розміру, змастіть {i:raspberry_jam|джемом}, розподіліть піну й посипте {i:almonds|мигдалем}. Форми розміром приблизно 25 × 35 см заздалегідь застеліть пергаментом."
+      "textPl": "Posmaruj oba spody {i:raspberry_jam|dżemem}. Na dżem delikatnie wyłóż po połowie ubitej piany białkowej, wyrównaj łyżką i posyp wierzch {i:almonds|migdałami}.",
+      "textUk": "Змастіть обидва коржі {i:raspberry_jam|джемом}. Зверху обережно викладіть по половині збитої білкової піни, розрівняйте ложкою й посипте {i:almonds|мигдалем}."
     },
     {
-      "id": "s5",
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 170,
@@ -197,32 +242,25 @@
       "timer": {
         "minSec": 1800,
         "maxSec": 2100,
-        "labelPl": "Blaty",
-        "labelUk": "Коржі"
+        "labelPl": "Blaty z bezą",
+        "labelUk": "Коржі з безе"
       },
-      "textPl": "Piecz, aż piana się zezłoci i będzie sucha z wierzchu. Upiecz oba blaty i ostudź.",
-      "textUk": "Випікайте, доки піна не стане золотистою й сухою зверху. Випечіть обидва коржі та остудіть.",
-      "cuePl": "beza jest złota i sucha",
-      "cueUk": "безе золотисте й сухе"
+      "textPl": "Piecz blaty w nagrzanym piekarniku, aż beza ładnie się zezłoci i będzie sucha oraz krucha z wierzchu. Upiecz oba blaty i całkowicie je ostudź.",
+      "textUk": "Випікайте коржі в розігрітій духовці, поки безе не стане золотистим, сухим і хрустким зверху. Випечіть обидва коржі й дайте їм повністю охолонути.",
+      "cuePl": "beza jest złota i sucha w dotyku",
+      "cueUk": "безе золотисте й сухе на дотик"
     },
     {
-      "id": "s6",
-      "action": "simmer",
-      "heat": "low",
+      "id": "s9",
+      "action": "mix",
       "tools": [
-        "saucepan",
+        "bowl",
         "whisk"
       ],
       "uses": [
         {
-          "key": "milk"
-        },
-        {
-          "key": "sugar",
+          "key": "milk",
           "part": 0.3
-        },
-        {
-          "key": "vanilla_sugar"
         },
         {
           "key": "cornstarch"
@@ -232,34 +270,63 @@
           "part": 0.05
         }
       ],
+      "textPl": "Przygotuj bazę kremu: w małej misce wymieszaj trzepaczką część zimnego {i:milk|mleka} ze {i:cornstarch|skrobią kukurydzianą} i resztą {i:flour|mąki}, aż nie będzie grudek.",
+      "textUk": "Підготуйте основу для крему: у невеликій мисці розмішайте вінчиком частину холодного {i:milk|молока} з {i:cornstarch|кукурудзяним крохмалем} і рештою {i:flour|борошна}, щоб не залишилося грудочок."
+    },
+    {
+      "id": "s10",
+      "action": "simmer",
+      "heat": "low",
+      "tools": [
+        "saucepan",
+        "whisk"
+      ],
+      "uses": [
+        {
+          "key": "milk",
+          "part": 0.7
+        },
+        {
+          "key": "sugar",
+          "part": 0.3
+        },
+        {
+          "key": "vanilla_sugar"
+        }
+      ],
       "timer": {
         "minSec": 300,
         "maxSec": 480,
         "labelPl": "Budyń",
         "labelUk": "Пудинг"
       },
-      "textPl": "Z {i:milk|mleka} odlej {q:150 ml}, a resztę zagotuj z resztą {i:sugar|cukru} i {i:vanilla_sugar|cukrem wanilinowym}. W odlanej części mleka rozmieszaj {i:cornstarch|skrobię} i resztę {i:flour|mąki}, wlej i gotuj, mieszając, aż zgęstnieje.",
-      "textUk": "Із {i:milk|молока} відлийте {q:150 ml}, а решту закип'ятіть із рештою {i:sugar|цукру} та {i:vanilla_sugar|ванільним цукром}. У відлитій частині молока розмішайте {i:cornstarch|крохмаль} і решту {i:flour|борошна}, влийте й варіть, помішуючи, до загустіння."
+      "textPl": "Resztę {i:milk|mleka} wlej do rondelka, wsyp resztę {i:sugar|cukru} oraz {i:vanilla_sugar|cukier wanilinowy} i zagotuj. Cienkim strumieniem wlej mieszankę ze skrobią, cały czas mieszając trzepaczką, i gotuj na małym ogniu, aż masa zgęstnieje jak budyń.",
+      "textUk": "Решту {i:milk|молока} налийте в каструлю, додайте решту {i:sugar|цукру} та {i:vanilla_sugar|ванільний цукор} і доведіть до кипіння. Тонкою цівкою влийте суміш із крохмалем, постійно помішуючи вінчиком, і варіть на малому вогні до густоти пудингу.",
+      "cuePl": "masa jest gęsta, gładka i powoli bulgocze",
+      "cueUk": "маса густа, гладка й повільно булькає"
     },
     {
-      "id": "s7",
+      "id": "s11",
       "action": "cool",
       "background": true,
       "uses": [],
       "timer": {
         "minSec": 3600,
-        "labelPl": "Studzenie",
-        "labelUk": "Охолодження"
+        "labelPl": "Studzenie budyniu",
+        "labelUk": "Охолодження пудингу"
       },
-      "textPl": "Przykryj budyń folią przy powierzchni i ostudź.",
-      "textUk": "Накрийте пудинг плівкою впритул і остудіть."
+      "textPl": "Przykryj gorący budyń folią spożywczą przy samej powierzchni, żeby nie powstał kożuch, i ostudź go całkowicie do temperatury pokojowej.",
+      "textUk": "Накрийте гарячий пудинг харчовою плівкою впритул до поверхні, щоб не утворилася плівочка, і повністю остудіть до кімнатної температури."
     },
     {
-      "id": "s8",
+      "id": "s12",
       "action": "whisk",
       "tools": [
         "mixer",
         "bowl"
+      ],
+      "after": [
+        "s11"
       ],
       "uses": [
         {
@@ -267,11 +334,22 @@
           "part": 0.45
         }
       ],
-      "textPl": "Utrzyj miękkie {i:butter|masło} i dodawaj po łyżce budyń. Posmaruj jeden blat i przykryj drugim.",
-      "textUk": "Збийте м'яке {i:butter|масло} й додавайте по ложці пудинг. Намастіть один корж і накрийте другим."
+      "textPl": "Utrzyj mikserem miękką resztę {i:butter|masła}, aż stanie się jasna i puszysta. Dodawaj po jednej łyżce ostudzony budyń, miksując po każdej porcji, aż powstanie gładki, lekki krem.",
+      "textUk": "Збийте міксером м'яку решту {i:butter|масла} до світлої пишної маси. Додавайте по одній ложці охолоджений пудинг і щоразу збивайте міксером, поки не вийде гладкий легкий крем."
     },
     {
-      "id": "s9",
+      "id": "s13",
+      "action": "assemble",
+      "after": [
+        "s8",
+        "s12"
+      ],
+      "uses": [],
+      "textPl": "Na jeden całkowicie ostudzony blat (na stronę z bezą) równomiernie rozsmaruj krem waniliowy, a następnie ostrożnie przykryj drugim blatem bezą do góry.",
+      "textUk": "На один повністю остиглий корж (з боку безе) рівномірно розподіліть ванільний крем, а потім обережно накрийте другим коржем безе догори."
+    },
+    {
+      "id": "s14",
       "action": "cool",
       "background": true,
       "uses": [],
@@ -280,8 +358,8 @@
         "labelPl": "W lodówce",
         "labelUk": "У холодильнику"
       },
-      "textPl": "Wstaw do lodówki, żeby krem stężał, i tam przechowuj do 3 dni.",
-      "textUk": "Поставте в холодильник, щоб крем застиг, і зберігайте там до 3 днів."
+      "textPl": "Wstaw ciasto do lodówki, żeby krem stężał i łatwo się kroił. Przechowuj w lodówce do 3 dni.",
+      "textUk": "Поставте пиріг у холодильник, щоб крем добре застиг і легко нарізався. Зберігайте в холодильнику до 3 днів."
     }
   ]
 }

@@ -47,7 +47,7 @@
       "quantity": 5,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "salt",
@@ -56,7 +56,7 @@
       "quantity": 8,
       "unitCode": "g",
       "notePl": "1,5 łyżeczki",
-      "noteUk": "1,5 ч. ложки"
+      "noteUk": "півтори чайної ложки"
     },
     {
       "ingredientId": "oil",
@@ -65,7 +65,7 @@
       "quantity": 45,
       "unitCode": "ml",
       "notePl": "3 łyżki",
-      "noteUk": "3 ст. ложки"
+      "noteUk": "3 столові ложки"
     },
     {
       "ingredientId": "rosemary_dried",
@@ -74,7 +74,7 @@
       "quantity": 3,
       "unitCode": "g",
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     }
   ],
   "steps": [
@@ -86,13 +86,24 @@
       ],
       "uses": [
         {
-          "key": "flour"
-        },
-        {
           "key": "dry_yeast"
         },
         {
           "key": "sugar"
+        }
+      ],
+      "textPl": "Wlej do dużej miski {q:280 ml} ciepłej, ale nie gorącej wody. Wsyp {i:dry_yeast|drożdże} oraz {i:sugar|cukier} i wymieszaj łyżką, aż się rozpuszczą.",
+      "textUk": "Влийте у велику миску {q:280 ml} теплої, але не гарячої води. Всипте {i:dry_yeast|дріжджі} та {i:sugar|цукор} і перемішайте ложкою, щоб усе розчинилося."
+    },
+    {
+      "id": "s2",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
         },
         {
           "key": "salt"
@@ -102,12 +113,27 @@
           "part": 0.5
         }
       ],
-      "textPl": "Wymieszaj {i:flour|mąkę}, {i:dry_yeast|drożdże}, {i:sugar|cukier} i {i:salt|sól}. Dolej {q:280 ml} ciepłej wody i połowę {i:oil|oliwy}, następnie wymieszaj na miękkie, lekko klejące ciasto.",
-      "textUk": "Змішайте {i:flour|борошно}, {i:dry_yeast|дріжджі}, {i:sugar|цукор} і {i:salt|сіль}. Влийте {q:280 ml} теплої води й половину {i:oil|олії}, перемішайте до м'якого, трохи липкого тіста."
+      "textPl": "Wsyp stopniowo {i:flour|mąkę} i {i:salt|sól}, następnie wlej połowę {i:oil|oliwy}. Wymieszaj dokładnie łyżką lub ręką, aż nie zostanie sucha mąka i powstanie miękkie, lekko klejące ciasto.",
+      "textUk": "Всипте поступово {i:flour|борошно} та {i:salt|сіль}, а потім влийте половину {i:oil|олії}. Добре перемішайте ложкою або рукою, щоб не залишилося сухого борошна і вийшло м'яке, трохи липке тісто."
     },
     {
-      "id": "s2",
+      "id": "s3",
+      "action": "knead",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [],
+      "textPl": "Wyrabiaj ciasto ręką w misce, aż stanie się gładkie, sprężyste i zacznie odchodzić od ścianek.",
+      "textUk": "Помісіть тісто рукою прямо в мисці, доки воно не стане гладким, м'яким і не почне відставати від стінок.",
+      "cuePl": "ciasto jest miękkie, gładkie i lekko klejące",
+      "cueUk": "тісто м'яке, гладке й злегка липке"
+    },
+    {
+      "id": "s4",
       "action": "rest",
+      "tools": [
+        "bowl"
+      ],
       "uses": [],
       "timer": {
         "minSec": 3600,
@@ -115,14 +141,41 @@
         "labelPl": "Wyrastanie",
         "labelUk": "Підходження тіста"
       },
-      "textPl": "Przykryj miskę i odstaw ciasto w ciepłe miejsce do wyrośnięcia.",
-      "textUk": "Накрийте миску й поставте тісто в тепле місце, щоб підійшло.",
+      "textPl": "Przykryj miskę czystą ściereczką lub pokrywką i odstaw ciasto w ciepłe miejsce bez przeciągów do wyrośnięcia.",
+      "textUk": "Накрийте миску чистим рушником або кришкою і поставте тісто в тепле місце без протягів, щоб воно підійшло.",
       "cuePl": "ciasto podwoiło objętość",
       "cueUk": "тісто збільшилося вдвічі"
     },
     {
-      "id": "s3",
+      "id": "s5",
       "action": "shape",
+      "tools": [
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Wyłóż blachę papierem do pieczenia, przełóż na nią wyrośnięte ciasto i delikatnie rozciągnij dłońmi w równy placek o grubości około 2 cm.",
+      "textUk": "Застеліть деко папером для випікання, перекладіть на нього тісто й обережно розтягніть руками в рівний пласт завтовшки приблизно 2 см."
+    },
+    {
+      "id": "s6",
+      "action": "rest",
+      "tools": [
+        "baking_tray",
+        "oven"
+      ],
+      "uses": [],
+      "timer": {
+        "minSec": 1200,
+        "maxSec": 1500,
+        "labelPl": "Drugie wyrastanie",
+        "labelUk": "Другий підйом"
+      },
+      "textPl": "Przykryj ciasto luźno ściereczką i odstaw na blasze do lekkiego napuszenia. W tym czasie rozgrzej piekarnik do 210 °C (góra i dół).",
+      "textUk": "Легенько накрийте тісто рушником і залиште на деку, щоб воно ще трохи підросло. Тим часом увімкніть духовку на 210 °C (верх і низ)."
+    },
+    {
+      "id": "s7",
+      "action": "prep",
       "tools": [
         "baking_tray"
       ],
@@ -135,24 +188,11 @@
           "key": "rosemary_dried"
         }
       ],
-      "textPl": "Przełóż ciasto na blachę wyłożoną papierem do pieczenia i rozciągnij dłońmi. Polej resztą {i:oil|oliwy}, zrób palcami charakterystyczne wgłębienia i posyp {i:rosemary_dried|rozmarynem}.",
-      "textUk": "Перекладіть тісто на деко, вистелене пергаментом, і розтягніть руками. Полийте рештою {i:oil|олії}, зробіть пальцями характерні заглиблення й посипте {i:rosemary_dried|розмарином}."
+      "textPl": "Polej wierzch ciasta resztą {i:oil|oliwy}, zrób opuszkami palców wyraźne wgłębienia na całej powierzchni i posyp {i:rosemary_dried|rozmarynem}.",
+      "textUk": "Полийте верх тіста рештою {i:oil|олії}, зробіть кінчиками пальців глибокі заглиблення по всій поверхні й посипте {i:rosemary_dried|розмарином}."
     },
     {
-      "id": "s4",
-      "action": "rest",
-      "uses": [],
-      "timer": {
-        "minSec": 1200,
-        "maxSec": 1500,
-        "labelPl": "Drugie wyrastanie",
-        "labelUk": "Другий підйом"
-      },
-      "textPl": "Odstaw focaccię na blasze do lekkiego napuszenia.",
-      "textUk": "Залиште фокачу на деці, щоб трохи підійшла."
-    },
-    {
-      "id": "s5",
+      "id": "s8",
       "action": "bake",
       "oven": {
         "celsius": 210,
@@ -170,10 +210,10 @@
         "labelPl": "Focaccia",
         "labelUk": "Фокача"
       },
-      "textPl": "Piecz focaccię w nagrzanym piekarniku na złoty kolor.",
-      "textUk": "Випікайте фокачу в розігрітій духовці до золотистого кольору.",
-      "cuePl": "brzegi są chrupiące i rumiane",
-      "cueUk": "краї хрусткі й рум'яні"
+      "textPl": "Wstaw blachę do nagrzanego piekarnika i piecz focaccię na złoty kolor. Po upieczeniu lekko przestudź przed krojeniem.",
+      "textUk": "Поставте деко в розігріту духовку й випікайте фокачу до золотистого кольору. Після випікання дайте їй трохи охолонути перед нарізанням.",
+      "cuePl": "brzegi są chrupiące i rumiane, a wierzch złoty",
+      "cueUk": "краї хрусткі й рум'яні, а верх золотистий"
     }
   ]
 }

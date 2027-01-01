@@ -55,7 +55,7 @@
       "quantity": 45,
       "unitCode": "g",
       "notePl": "3 łyżki",
-      "noteUk": "3 ст. ложки"
+      "noteUk": "3 столові ложки"
     },
     {
       "ingredientId": "cucumber",
@@ -94,7 +94,7 @@
         "labelUk": "Грінки"
       },
       "textPl": "Pokrój {i:baguette|bagietkę} ukośnie na kromki i opiecz na suchej, rozgrzanej patelni lub w tosterze z obu stron.",
-      "textUk": "Наріжте {i:baguette|багет} навскоси скибками й підсмажте на сухій розігрітій сковороді або в тостері з обох боків.",
+      "textUk": "Наріжте {i:baguette|багет} навскоси скибками й підсмажте на сухій розігрітій пательні або в тостері з обох боків.",
       "cuePl": "kromki są złociste i chrupiące",
       "cueUk": "скибки золотисті й хрусткі"
     },

@@ -127,7 +127,7 @@
       "textPl": "Przepłucz {i:buckwheat|kaszę}, wsyp ją do {q:500 ml} wrzącej wody z {i:salt|solą}, przykryj i gotuj na małym ogniu, aż wchłonie wodę.",
       "textUk": "Промийте {i:buckwheat|гречку}, всипте в {q:500 ml} киплячої води з {i:salt|сіллю}, накрийте кришкою й варіть на малому вогні, доки не вбереться вода.",
       "cuePl": "woda jest wchłonięta, a kasza sypka",
-      "cueUk": "вода увібралася, а крупа розсипчаста"
+      "cueUk": "гречка впитала всю воду і стала розсипчастою"
     },
     {
       "id": "s3",
@@ -151,7 +151,7 @@
         "labelUk": "Цибуля"
       },
       "textPl": "Rozgrzej na patelni {i:oil|olej} i zeszklij cebulę.",
-      "textUk": "Розігрійте на сковороді {i:oil|олію} й пасеруйте цибулю до прозорості.",
+      "textUk": "Розігрійте на пательні {i:oil|олію} й пасеруйте цибулю до прозорості.",
       "cuePl": "cebula jest szklista",
       "cueUk": "цибуля прозора"
     },

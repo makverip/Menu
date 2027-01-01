@@ -193,7 +193,7 @@
         "labelUk": "Засмажка"
       },
       "textPl": "Rozgrzej {i:oil|olej} na patelni i podsmaż cebulę z marchewką, od czasu do czasu mieszając.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді й підсмажте цибулю з морквою, час від часу помішуючи.",
+      "textUk": "Розігрійте {i:oil|олію} на пательні й підсмажте цибулю з морквою, час від часу помішуючи.",
       "cuePl": "warzywa są miękkie i złociste",
       "cueUk": "овочі м'які й золотисті"
     },
@@ -217,7 +217,7 @@
         "labelUk": "Яйця"
       },
       "textPl": "W osobnym rondelku ugotuj {i:eggs|jajka} na twardo, a po ugotowaniu zalej je zimną wodą.",
-      "textUk": "В окремій малій каструлі зваріть {i:eggs|яйця} круто, а потім залийте холодною водою.",
+      "textUk": "В окремій невеликій каструлі зваріть {i:eggs|яйця} вкруту, а потім залийте холодною водою.",
       "cuePl": "żółtko jest ścięte",
       "cueUk": "жовток щільний"
     },

@@ -57,7 +57,7 @@
       "quantity": 10,
       "unitCode": "g",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки"
+      "noteUk": "2 столові ложки"
     },
     {
       "ingredientId": "flour",
@@ -66,7 +66,7 @@
       "quantity": 15,
       "unitCode": "g",
       "notePl": "1 łyżka",
-      "noteUk": "1 ст. ложка"
+      "noteUk": "1 столова ложка"
     },
     {
       "ingredientId": "tomato_passata",
@@ -159,7 +159,7 @@
         }
       ],
       "textPl": "Obierz {i:onion|cebulę} i pokrój w kostkę, {i:bell_pepper|paprykę} w grube paski, a {i:garlic|czosnek} posiekaj.",
-      "textUk": "Очистіть {i:onion|цибулю} й наріжте кубиками, {i:bell_pepper|перець} — товстими смужками, а {i:garlic|часник} посічіть."
+      "textUk": "Очистіть {i:onion|цибулю} й наріжте кубиками, {i:bell_pepper|перець} наріжте товстими смужками, а {i:garlic|часник} посічіть."
     },
     {
       "id": "s3",

@@ -78,7 +78,7 @@
       "unitCode": "g",
       "optional": true,
       "notePl": "1 łyżeczka",
-      "noteUk": "1 ч. ложка"
+      "noteUk": "1 чайна ложка"
     },
     {
       "ingredientId": "raisins",
@@ -92,7 +92,18 @@
   "steps": [
     {
       "id": "s1",
-      "action": "mix",
+      "action": "prep",
+      "tools": [
+        "oven",
+        "baking_tray"
+      ],
+      "uses": [],
+      "textPl": "Rozgrzej piekarnik do 180 °C (góra i dół). Wyłóż jedną lub dwie blachy papierem do pieczenia.",
+      "textUk": "Увімкніть духовку на 180 °C (верх і низ). Застеліть одне або два деко папером для випікання."
+    },
+    {
+      "id": "s2",
+      "action": "whisk",
       "tools": [
         "bowl"
       ],
@@ -104,11 +115,13 @@
           "key": "brown_sugar"
         }
       ],
-      "textPl": "Rozgrzej piekarnik do 180°C. Rozetrzyj miękkie {i:butter|masło} z {i:brown_sugar|brązowym cukrem} na gładką masę.",
-      "textUk": "Розігрійте духовку до 180°C. Розітріть м'яке {i:butter|масло} з {i:brown_sugar|коричневим цукром} до однорідної маси."
+      "textPl": "W dużej misce rozetrzyj miękkie {i:butter|masło} w temperaturze pokojowej z {i:brown_sugar|brązowym cukrem} łyżką lub mikserem, aż powstanie miękka, kremowa masa.",
+      "textUk": "У великій мисці розітріть м'яке {i:butter|масло} кімнатної температури з {i:brown_sugar|коричневим цукром} ложкою або міксером, поки маса не стане м'якою й кремовою.",
+      "cuePl": "masa jest miękka i kremowa",
+      "cueUk": "маса м'яка й кремова"
     },
     {
-      "id": "s2",
+      "id": "s3",
       "action": "whisk",
       "tools": [
         "bowl"
@@ -118,11 +131,31 @@
           "key": "eggs"
         }
       ],
-      "textPl": "Dodaj {i:eggs|jajko} i dokładnie wymieszaj.",
-      "textUk": "Додайте {i:eggs|яйце} та ретельно перемішайте."
+      "textPl": "Rozbij do miski {i:eggs|jajko} i dokładnie wymieszaj trzepaczką lub mikserem, aż wszystkie składniki dobrze się połączą.",
+      "textUk": "Розбийте в миску {i:eggs|яйце} й добре перемішайте вінчиком або міксером, поки всі продукти добре не змішаються."
     },
     {
-      "id": "s3",
+      "id": "s4",
+      "action": "mix",
+      "tools": [
+        "bowl"
+      ],
+      "uses": [
+        {
+          "key": "flour"
+        },
+        {
+          "key": "baking_soda"
+        },
+        {
+          "key": "cinnamon"
+        }
+      ],
+      "textPl": "W osobnej misce wymieszaj łyżką {i:flour|mąkę}, {i:baking_soda|sodę} oraz {i:cinnamon|cynamon}, aby soda rozprowadziła się równomiernie.",
+      "textUk": "В окремій мисці перемішайте ложкою {i:flour|борошно}, {i:baking_soda|соду} та {i:cinnamon|корицю}, щоб сода рівномірно розподілилася."
+    },
+    {
+      "id": "s5",
       "action": "mix",
       "tools": [
         "bowl"
@@ -132,33 +165,24 @@
           "key": "oatmeal"
         },
         {
-          "key": "flour"
-        },
-        {
-          "key": "baking_soda"
-        },
-        {
-          "key": "cinnamon"
-        },
-        {
           "key": "raisins"
         }
       ],
-      "textPl": "Wsyp {i:oatmeal|płatki owsiane}, {i:flour|mąkę}, {i:baking_soda|sodę}, {i:cinnamon|cynamon} i {i:raisins|rodzynki}, po czym wymieszaj na zwarte ciasto.",
-      "textUk": "Всипте {i:oatmeal|вівсяні пластівці}, {i:flour|борошно}, {i:baking_soda|соду}, {i:cinnamon|корицю} та {i:raisins|родзинки} і вимісіть щільне тісто."
+      "textPl": "Wsyp do miski z masłem mieszankę mąki, {i:oatmeal|płatki owsiane} oraz {i:raisins|rodzynki}. Wymieszaj dokładnie łyżką lub łopatką na zwarte ciasto bez śladów suchej mąki.",
+      "textUk": "Всипте до масляної маси суміш із борошна, {i:oatmeal|вівсяні пластівці} та {i:raisins|родзинки}. Добре перемішайте ложкою або лопаткою в густе тісто, щоб не залишилося сухого борошна."
     },
     {
-      "id": "s4",
+      "id": "s6",
       "action": "shape",
       "tools": [
         "baking_tray"
       ],
       "uses": [],
-      "textPl": "Formuj z ciasta kulki wielkości orzecha włoskiego i ułóż je na jednej lub dwóch blachach wyłożonych papierem, w sporych odstępach. Lekko je spłaszcz.",
-      "textUk": "Зліпіть з тіста кульки завбільшки з волоський горіх і викладіть їх на одне чи два деко, вистелені папером, з великими відступами. Злегка приплющте."
+      "textPl": "Lekko zwilżonymi dłońmi formuj z ciasta kulki wielkości orzecha włoskiego i układaj je na blachach w sporych odstępach, bo podczas pieczenia się rozpłaszczą. Delikatnie przygnieć każdą kulkę dłonią lub dnem szklanki.",
+      "textUk": "Злегка вологими руками зліпіть із тіста кульки завбільшки з волоський горіх і викладіть на деко з великими відступами, бо під час випікання печиво розтечеться. Легенько приплющте кожну кульку долонею або дном склянки."
     },
     {
-      "id": "s5",
+      "id": "s7",
       "action": "bake",
       "tools": [
         "oven",
@@ -176,13 +200,13 @@
         "labelPl": "Ciasteczka",
         "labelUk": "Печиво"
       },
-      "textPl": "Piecz ciasteczka w nagrzanym piekarniku.",
-      "textUk": "Випікайте печиво в розігрітій духовці.",
+      "textPl": "Piecz ciasteczka w nagrzanym piekarniku, aż brzegi będą złociste, a środek pozostanie jeszcze lekko miękki (podczas stygnięcia stwardnieje).",
+      "textUk": "Випікайте печиво в розігрітій духовці, доки краї не стануть золотистими, а середина ще залишатиметься трохи м'якою (після охолодження вона стане хрусткою).",
       "cuePl": "brzegi są złote, a środek jeszcze lekko miękki",
       "cueUk": "краї золотисті, а середина ще трохи м'яка"
     },
     {
-      "id": "s6",
+      "id": "s8",
       "action": "cool",
       "uses": [],
       "timer": {
@@ -191,8 +215,8 @@
         "labelPl": "Stygnięcie",
         "labelUk": "Охолодження"
       },
-      "textPl": "Zostaw ciasteczka na blasze na kilka minut, potem przełóż na kratkę, żeby stwardniały.",
-      "textUk": "Залиште печиво на деку на кілька хвилин, потім перекладіть на решітку, щоб воно стало хрусткішим."
+      "textPl": "Zostaw ciasteczka chwilę na gorącej blasze, żeby nie kruszyły się przy zdejmowaniu, a potem przełóż je łopatką na kratkę do całkowitego ostygnięcia.",
+      "textUk": "Залиште печиво трохи полежати на теплому деку, щоб воно зміцніло й не ламалося, а потім перекладіть лопаткою на решітку до повного охолодження."
     }
   ],
   "imageUrl": "asset:///recipes/rec_pl_ciasteczka_owsiane.webp"

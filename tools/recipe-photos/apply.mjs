@@ -14,7 +14,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readFileSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import {
-  ASSETS_DIR, CATALOG_DIR, CREDITS_FILE, ROOT, applyGeneratedPhoto, catalogIds, loadRecipe, missingPhotoIds, readJson,
+  ASSETS_DIR, CATALOG_DIR, CREDITS_FILE, MODEL, ROOT, applyGeneratedPhoto, catalogIds, loadRecipe, missingPhotoIds, rawImages, readJson,
 } from './photos-lib.mjs';
 
 const args = process.argv.slice(2);
@@ -23,6 +23,26 @@ const opt = (name) => {
   const i = args.indexOf(name);
   return i >= 0 ? args[i + 1] : undefined;
 };
+
+if (flag('--update-generator')) {
+  const built = rawImages();
+  let credits = readJson(CREDITS_FILE);
+  let updated = 0;
+  for (const c of credits) {
+    if (!c || c.source !== 'generated' || !c.asset?.startsWith('recipes/')) continue;
+    const id = c.asset.replace('recipes/', '').replace(/\.webp$/i, '');
+    if (built.has(id) && c.generator !== MODEL) {
+      c.generator = MODEL;
+      updated++;
+    }
+  }
+  console.log(`${flag('--dry-run') ? 'Would update' : 'Updated'} generator to ${MODEL} on ${updated} credit(s)`);
+  if (!flag('--dry-run') && updated > 0) {
+    const eol = readFileSync(CREDITS_FILE, 'utf8').includes('\r\n') ? '\r\n' : '\n';
+    writeFileSync(CREDITS_FILE, (JSON.stringify(credits, null, 2) + '\n').replace(/\n/g, eol));
+  }
+  process.exit(0);
+}
 
 const candidates = opt('--only') ? opt('--only').split(',').map((s) => s.trim()).filter(Boolean) : missingPhotoIds();
 const known = new Set(catalogIds());

@@ -62,7 +62,7 @@
       "quantity": 30,
       "unitCode": "g",
       "notePl": "2 łyżki",
-      "noteUk": "2 ст. ложки",
+      "noteUk": "2 столові ложки",
       "optional": true
     },
     {
@@ -72,7 +72,7 @@
       "quantity": 10,
       "unitCode": "ml",
       "notePl": "2 łyżeczki",
-      "noteUk": "2 ч. ложки"
+      "noteUk": "2 чайні ложки"
     },
     {
       "ingredientId": "salt",

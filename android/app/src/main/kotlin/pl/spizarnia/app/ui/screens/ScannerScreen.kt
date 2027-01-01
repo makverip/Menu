@@ -676,7 +676,7 @@ private fun ReceiptLineRow(
   onToggle: () -> Unit,
   onOpen: () -> Unit
 ) {
-  val name = if (lang == AppLanguage.PL) line.namePl else line.nameUk
+  val name = lang.pick(line.namePl, line.nameUk)
   Row(modifier = Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
     Box(
       modifier = Modifier
@@ -737,7 +737,7 @@ private fun ReceiptLineEditSheet(
 ) {
   val str = stringsFor(lang)
   var name by remember(line.id) {
-    mutableStateOf(if (lang == AppLanguage.PL) line.namePl else line.nameUk)
+    mutableStateOf(lang.pick(line.namePl, line.nameUk))
   }
   var unit by remember(line.id) { mutableStateOf(line.unit) }
   var qtyText by remember(line.id) { mutableStateOf(qtyFieldText(line.quantity)) }

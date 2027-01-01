@@ -77,7 +77,7 @@
       "quantity": 80,
       "unitCode": "g",
       "notePl": "ok. 4 łyżek",
-      "noteUk": "близько 4 ст. ложок"
+      "noteUk": "близько 4 столових ложок"
     },
     {
       "ingredientId": "herbs",
@@ -129,7 +129,7 @@
         "labelUk": "Курка"
       },
       "textPl": "Zalej {i:chicken_fillet|pierś z kurczaka} w rondlu {q:1000 ml} wody z {i:salt|solą} i ugotuj na średnim ogniu.",
-      "textUk": "Залийте {i:chicken_fillet|куряче філе} у малій каструлі {q:1000 ml} води з {i:salt|сіллю} та зваріть на середньому вогні.",
+      "textUk": "Залийте {i:chicken_fillet|куряче філе} у невеликій каструлі {q:1000 ml} води з {i:salt|сіллю} та зваріть на середньому вогні.",
       "cuePl": "mięso jest miękkie i białe w środku",
       "cueUk": "м'ясо м'яке та біле всередині"
     },
@@ -170,7 +170,7 @@
         "labelUk": "Пасерування"
       },
       "textPl": "Rozgrzej {i:oil|olej} na patelni i podsmaż cebulę razem z marchewką, mieszając od czasu do czasu, po czym przełóż warzywa na talerz.",
-      "textUk": "Розігрійте {i:oil|олію} на сковороді та пасеруйте цибулю разом із морквою, час від часу помішуючи, після чого перекладіть овочі на тарілку.",
+      "textUk": "Розігрійте {i:oil|олію} на пательні та пасеруйте цибулю разом із морквою, час від часу помішуючи, після чого перекладіть овочі на тарілку.",
       "cuePl": "marchewka i cebula są miękkie i złociste",
       "cueUk": "морква й цибуля м'які та золотисті"
     },

@@ -204,7 +204,7 @@
         "labelUk": "Сир"
       },
       "textPl": "Połóż na każdym kotlecie plaster {i:cheddar|sera}, przykryj patelnię i zdejmij kotlety, gdy ser się rozpuści.",
-      "textUk": "Покладіть на кожну котлету скибку {i:cheddar|сиру}, накрийте сковороду й зніміть котлети, коли сир розтане.",
+      "textUk": "Покладіть на кожну котлету скибку {i:cheddar|сиру}, накрийте пательню й зніміть котлети, коли сир розплавиться.",
       "cuePl": "ser jest miękki i spływa po brzegach",
       "cueUk": "сир м’який і стікає по краях"
     },
@@ -230,7 +230,7 @@
         "labelUk": "Булочки"
       },
       "textPl": "Przekrój {i:burger_buns|bułki} i podpiecz je w tej samej patelni stroną ściętą do dołu, najlepiej z odrobiną {i:butter|masła}.",
-      "textUk": "Розріжте {i:burger_buns|булочки} і підсмажте їх на тій самій сковороді зрізом донизу, найкраще з трохи {i:butter|масла}.",
+      "textUk": "Розріжте {i:burger_buns|булочки} і підсмажте їх на тій самій пательні зрізом донизу, найкраще з трохи {i:butter|масла}.",
       "cuePl": "przekrój jest złocisty",
       "cueUk": "зріз золотистий"
     },
