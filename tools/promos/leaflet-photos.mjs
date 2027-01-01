@@ -9,8 +9,8 @@ import sharp from 'sharp';
 import { MAX_PHOTO_BYTES } from '../../lib/chains/feed.js';
 import { fetchBytes } from '../../lib/chains/http.js';
 import { findBoxes, loadPage } from './biedronka-ocr.mjs';
-import { cutFragment, fragmentsBeside, fragmentsOf } from './leaflet-crop.mjs';
-import { createPageReader, hullOf, placesOf } from './lidl-page.mjs';
+import { cutFragment, fragmentsBeside, fragmentsOf, fragmentsOfTiles, tilesOf } from './leaflet-crop.mjs';
+import { createPageReader, hullOf, isTiled, placesOf, placesOnTiles } from './lidl-page.mjs';
 
 /** Raised when the pictures get better, so that the ones already sent are made again. */
 const VERSION = 2;
@@ -95,6 +95,19 @@ async function fromAuchanPages(offers, { onPhoto, log, fetchPicture }) {
   }
 }
 
+async function onPage(bytes, wanted, words, size) {
+  const { places, others } = placesOf(wanted, words, size);
+  // Alone on its page a product stands under its words, large.
+  const opens = wanted.length === 1 && !others.length ? 'round' : 'up';
+  return fragmentsOf(bytes, wanted.map((offer, i) => ({ id: offer, box: places[i], opens })).filter((p) => p.box), others);
+}
+
+async function onTiles(bytes, wanted, words, size) {
+  const tiles = await tilesOf(bytes);
+  const { places, others } = placesOnTiles(wanted, words, size, tiles);
+  return fragmentsOfTiles(bytes, tiles, wanted.flatMap((offer, i) => (places[i] ? [{ id: offer, ...places[i] }] : [])), others);
+}
+
 /** Lidl shows a product first alone on a page of its own, then among others on the next: looked for on both. */
 async function fromLidlPages(offers, { onPhoto, log, fetchPicture, pagesOf, cacheDir, openReader }) {
   const reader = await openReader({ cacheDir });
@@ -120,10 +133,9 @@ async function fromLidlPages(offers, { onPhoto, log, fetchPicture, pagesOf, cach
         try {
           const wanted = [...own, ...again];
           const bytes = await fetchPicture(urls[no - 1]);
-          const { places, others } = placesOf(wanted, await reader.wordsOf(bytes), await sharp(bytes).metadata());
-          // Alone on its page a product stands under its words, large.
-          const opens = wanted.length === 1 && !others.length ? 'round' : 'up';
-          const fragments = await fragmentsOf(bytes, wanted.map((offer, i) => ({ id: offer, box: places[i], opens })).filter((p) => p.box), others);
+          const words = await reader.wordsOf(bytes);
+          const size = await sharp(bytes).metadata();
+          const fragments = await (isTiled(words) ? onTiles : onPage)(bytes, wanted, words, size);
           for (const [offer, box] of fragments) {
             if (box.isAround && !offer.onOtherPage) left.set(offer, { bytes, box });
             else if (!box.isAround || !before.get(offer.original)) {

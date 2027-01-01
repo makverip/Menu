@@ -85,6 +85,11 @@ test('an everyday price', () => {
   assert.equal(read(page(croissant, '1,59', regular('2,49'))).offers.length, 0);
 });
 
+test("a sponsor's slogan is no part of the name", () => {
+  const { offers } = read(page('Oficjalny dostawca', 'świeżych warzyw i owoców', 'dla Reprezentacji Polski', block('', 'Croissant maślany', '60 g', '100 g = 2,65'), regular('1,59')));
+  assert.deepEqual(prices(offers), [['Croissant maślany 60 g', 1.59]]);
+});
+
 test('what cannot be proven is left out', () => {
   const gouda = (unit, old) => block('PILOS', 'Ser gouda', '300 g', unit, old);
   const good = oldPrice('9,99', '1 kg = 33,30');

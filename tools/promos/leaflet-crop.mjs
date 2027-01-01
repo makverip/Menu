@@ -348,8 +348,99 @@ export async function fragmentsOf(bytes, offers, others = []) {
   return found;
 }
 
+/** The foot of a weekly page is the leaflet's small print, no product. */
+const FOOT = 0.938;
+/** So much of a line has to part two colours to be the border of a tile; a package or a sticker may stand over the rest. */
+const BORDER = 0.6;
+/** A ribbon stops short of both edges of its tile by this share of the page's width, or more; a border does not. */
+const EDGE = 0.02;
+/** The smallest tile, as a share of the page's width and height. */
+const LEAST_TILE = 0.12;
+
+/** The smallest package, as a share of the page's width and height: "Produkt mrożony" and the app's badge are smaller. */
+const LEAST_PACKAGE = { w: 0.03, h: 0.045 };
+
+/** Share of the line at `at` across `region` where an even colour ends, or 0 when the line reaches neither side. */
+function borderAt({ data, width }, region, axis, at) {
+  const [across, along] = axis === 'x' ? [1, width] : [width, 1];
+  const [start, count] = axis === 'x' ? [region.y * width + at, region.h] : [at * width + region.x, region.w];
+  const differs = (a, b, least) => [0, 1, 2].some((c) => Math.abs(data[a * 3 + c] - data[b * 3 + c]) > least);
+  const edge = Math.round(EDGE * width);
+  const parts = new Uint8Array(count);
+  for (let k = 0; k < count - 1; k += 1) {
+    const i = start + k * along;
+    const far = i + across * 2;
+    if (differs(i, far, 24) && (!differs(i, i + along, 14) || !differs(far, far + along, 14))) parts[k] = 1;
+  }
+  const inside = parts.subarray(2, count - 2);
+  const share = (list) => list.reduce((n, v) => n + v, 0) / list.length;
+  return Math.max(share(inside.subarray(0, edge)), share(inside.subarray(-edge))) < 0.7 ? 0 : share(inside);
+}
+
+/** Splits `region` along the borders of its tiles, the clearest first. */
+function splitTiles(page, region) {
+  let best = null;
+  for (const axis of ['x', 'y']) {
+    const [from, size, least] = axis === 'x' ? ['x', 'w', page.width * LEAST_TILE] : ['y', 'h', page.height * LEAST_TILE];
+    for (let at = Math.ceil(region[from] + least); at < region[from] + region[size] - least - 2; at += 1) {
+      const share = borderAt(page, region, axis, at);
+      if (share >= BORDER && (!best || share > best.share)) best = { share, axis, at };
+    }
+  }
+  if (!best) return [region];
+  const { axis, at } = best;
+  const parts = axis === 'x'
+    ? [{ ...region, w: at + 1 - region.x }, { ...region, x: at + 2, w: right(region) - at - 2 }]
+    : [{ ...region, h: at + 1 - region.y }, { ...region, y: at + 2, h: bottom(region) - at - 2 }];
+  return parts.flatMap((part) => splitTiles(page, part));
+}
+
+/** The coloured tiles a page of the weekly leaflet is laid out in, in the page's pixels. */
+export async function tilesOf(bytes) {
+  const { width } = await sharp(bytes).metadata();
+  const page = await printedMap(bytes);
+  const scale = width / page.width;
+  return splitTiles(page, { x: 0, y: 0, w: page.width, h: Math.round(page.height * FOOT) })
+    .map((t) => ({ x: Math.round(t.x * scale), y: Math.round(t.y * scale), w: Math.floor(t.w * scale), h: Math.floor(t.h * scale) }));
+}
+
+const isIn = (box, b) => b.x + b.w / 2 >= box.x && b.x + b.w / 2 <= right(box) && b.y + b.h / 2 >= box.y && b.y + b.h / 2 <= bottom(box);
+
+/**
+ * The fragments of a page laid out in tiles: an offer alone on its tile gets all of it, one among others the
+ * packages nearest to it. None is given that shows another product's price, or words only.
+ * @param {Buffer} bytes the page picture
+ * @param {Object[]} tiles what `tilesOf` gives
+ * @param {{id:any, price:Object, words:Object}[]} offers with the places of their price and words, in the page's pixels
+ * @param {Object[]} others the places of what else is sold on the page
+ * @returns {Promise<Map<any,{x:number,y:number,w:number,h:number}>>} id → the fragment, in the page's pixels
+ */
+export async function fragmentsOfTiles(bytes, tiles, offers, others = []) {
+  const { width, height } = await sharp(bytes).metadata();
+  const least = { w: width * LEAST_PACKAGE.w, h: height * LEAST_PACKAGE.h };
+  const found = new Map();
+  for (const tile of tiles) {
+    const own = offers.filter((o) => isIn(tile, o.words));
+    if (!own.length) continue;
+    const strange = others.filter((box) => isIn(tile, box));
+    const moved = (box) => ({ ...box, x: box.x - tile.x, y: box.y - tile.y });
+    const picture = await sharp(bytes).extract({ left: tile.x, top: tile.y, width: tile.w, height: tile.h }).png().toBuffer();
+    const fragments = own.length + strange.length === 1
+      ? new Map([[own[0].id, { x: 0, y: 0, w: tile.w, h: tile.h }]])
+      : await fragmentsBeside(picture, own.map(({ id, price, words }) => ({ id, price: moved(price), words: moved(words) })), strange.map(moved), least);
+    for (const [id, box] of fragments) {
+      const fragment = { ...box, x: box.x + tile.x, y: box.y + tile.y };
+      const foreign = [...own.filter((o) => o.id !== id).map((o) => o.price), ...strange];
+      if (!foreign.some((price) => isIn(fragment, price))) found.set(id, fragment);
+    }
+  }
+  return found;
+}
+
 /** How far from its price or its words a package may stand on a page where every price is known, as a share of the page's width. */
 const BESIDE = 0.07;
+/** The same on a tile, which has fewer products and more room between them. */
+const BESIDE_ON_TILE = 0.1;
 /** A package stands over its price or on the right of it: one as near to the words, or on the left, is likelier someone else's. */
 const LESS_LIKELY = 0.02;
 /** Where a package that has the colour of the ground is looked for round its price, as shares of the page. */
@@ -363,9 +454,10 @@ const BESIDE_SQUARES = 40;
  * @param {Buffer} bytes the page picture
  * @param {{id:any, price:Object, words:Object}[]} offers with the places of their price and words, in the page's pixels
  * @param {Object[]} others the places of the other price boxes
+ * @param {{w:number,h:number}|null} least the smallest package, in the page's pixels: what is smaller is a ribbon or a badge
  * @returns {Promise<Map<any,{x:number,y:number,w:number,h:number}>>} id → the fragment, in the page's pixels
  */
-export async function fragmentsBeside(bytes, offers, others = []) {
+export async function fragmentsBeside(bytes, offers, others = [], least = null) {
   const { width: fullWidth, height: fullHeight } = await sharp(bytes).metadata();
   const page = await printedMap(bytes);
   const scale = page.width / fullWidth;
@@ -379,11 +471,14 @@ export async function fragmentsBeside(bytes, offers, others = []) {
   const whole = { x: 0, y: 0, w: page.width, h: page.height };
   const isBand = (p) => p.x < 3 && right(p) > page.width - 5;
   const all = patchesOf(page, whole, items.flatMap((i) => [i.price, i.words]), groundOf(page));
-  const patches = all.filter((p) => p.squares >= BESIDE_SQUARES && !isBand(p));
+  const isPackage = (p) => p.squares >= BESIDE_SQUARES && (!least || (p.w >= least.w * scale && p.h >= least.h * scale));
+  const patches = all.filter((p) => isPackage(p) && !isBand(p));
   // Nothing under its words is an offer's own.
   const later = LESS_LIKELY * page.width;
-  const farFrom = (patch, item) => (patch.y > bottom(item.words) - 3 && patch.y > bottom(item.price) ? Infinity : Math.min(gapOf(patch, item.price), gapOf(patch, item.words) + later) + (right(patch) <= item.price.x ? later : 0));
-  const reach = BESIDE * page.width;
+  // Between an offer's words and its price stand its dates and its discount.
+  const isOwnRibbon = (patch, item) => least && shared(patch, item.hull) > area(patch) * 0.6;
+  const farFrom = (patch, item) => (isOwnRibbon(patch, item) || (patch.y > bottom(item.words) - 3 && patch.y > bottom(item.price)) ? Infinity : Math.min(gapOf(patch, item.price), gapOf(patch, item.words) + later) + (right(patch) <= item.price.x ? later : 0));
+  const reach = (least ? BESIDE_ON_TILE : BESIDE) * page.width;
   for (const patch of patches) {
     const far = items.map((item) => farFrom(patch, item));
     const least = Math.min(...far);
@@ -398,7 +493,7 @@ export async function fragmentsBeside(bytes, offers, others = []) {
     const x = Math.max(0, Math.floor(item.price.x - ROUND.left * page.width));
     const y = Math.max(0, Math.floor(item.price.y - ROUND.up * page.height));
     const round = { x, y, w: Math.min(page.width, Math.ceil(right(item.price) + ROUND.right * page.width)) - x, h: bottom(item.hull) - y };
-    const own = nearestTo(item, joined(round, 0.3, (px, py) => page.map[py * page.width + px] && isFree(px, py)).filter((p) => p.squares >= BESIDE_SQUARES));
+    const own = nearestTo(item, joined(round, 0.3, (px, py) => page.map[py * page.width + px] && isFree(px, py)).filter(isPackage));
     if (own) item.packs.push(own);
   }
   for (const item of items.filter((i) => !i.packs.length)) {
@@ -409,12 +504,20 @@ export async function fragmentsBeside(bytes, offers, others = []) {
     for (const other of rich) if (other.packs.length > 1) other.packs = other.packs.filter((p) => p !== own);
     item.packs.push(own);
   }
+  // In a tile a package stands over its words or on the right of them: with one there, the one on the left is a neighbour's.
+  for (const item of least ? items : []) {
+    const usual = item.packs.filter((p) => right(p) > item.hull.x + item.hull.w / 2);
+    if (usual.length) item.packs = usual;
+  }
   const found = new Map();
   const pad = 3;
   for (const item of items) {
     if (item.id === undefined || !item.packs.length) continue;
     let box = hullOf([item.hull, ...item.packs]);
     for (const other of items) if (other !== item && shared(other.hull, box)) box = without(box, item.hull, other.hull);
+    // Words alone, or with a neighbour's among them, are no picture of the product.
+    const isSeen = (p) => shared(p, box) > area(p) * 0.6;
+    if (least && (!item.packs.some(isSeen) || items.some((other) => other !== item && shared(other.words, box) > area(other.words) * 0.1))) continue;
     const x = Math.max(0, Math.round((box.x - pad) / scale));
     const y = Math.max(0, Math.round((box.y - pad) / scale));
     found.set(item.id, { x, y, w: Math.min(fullWidth, Math.round((right(box) + pad) / scale)) - x, h: Math.min(fullHeight, Math.round((bottom(box) + pad) / scale)) - y });

@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import sharp from 'sharp';
 import { MAX_PHOTO_BYTES } from '../../lib/chains/feed.js';
 import { addLeafletPhotos } from './collect.mjs';
-import { cutFragment, fragmentsBeside, fragmentsOf } from './leaflet-crop.mjs';
+import { cutFragment, fragmentsBeside, fragmentsOf, fragmentsOfTiles, tilesOf } from './leaflet-crop.mjs';
 import { leafletPhotoId, makeLeafletPhotos } from './leaflet-photos.mjs';
-import { fit, placesOf } from './lidl-page.mjs';
+import { fit, isTiled, placesOf, placesOnTiles } from './lidl-page.mjs';
 
 const PAGE = { width: 1420, height: 2400 };
 const inside = (a, b) => a.x >= b.x && a.y >= b.y && a.x + a.w <= b.x + b.w && a.y + a.h <= b.y + b.h;
@@ -134,6 +134,75 @@ test('beside a price: what stands between two goes to the nearer, also when the 
 test('beside a price: with no package near there is no picture', async () => {
   const milk = priced('milk', 100, 500);
   assert.equal((await fragmentsBeside(await pageOf(packs([700, 1000, 200, 300, '#00f']) + printedPrice(milk), '#d8c08a'), [milk])).size, 0);
+});
+
+/** Words of a product as the weekly leaflet prints them: lines of one colour, the price where `at` says. */
+function onTile(x, y, lines, price, at) {
+  const words = printed(x, y, lines, '').filter((w) => !w.isYellow);
+  return [...words, { text: price, x: at.x, y: at.y, w: 200, h: 130, isYellow: false }];
+}
+const WHOLE = [{ x: 0, y: 0, w: 1420, h: 2250 }];
+const butter = { name: 'Masło ekstra Pilos 200 g', price: 2.99 };
+const lychee = { name: 'Liczi, luzem 100 g', price: 1.99 };
+
+test('a page of the weekly leaflet has no "Cena regularna" in yellow', () => {
+  assert.equal(isTiled(cheese), false);
+  assert.equal(isTiled(onTile(43, 500, ['pilos', 'masło ekstra', '200 g'], '2,99', { x: 43, y: 620 })), true);
+});
+
+test('on a tile: a price between two products goes to the one it is printed for', () => {
+  // The butter's price stands nearer to the words of the lychee.
+  const words = [
+    ...onTile(43, 500, ['pilos', 'masło ekstra', '200 g'], '2,99', { x: 43, y: 740 }),
+    ...onTile(43, 900, ['liczi, luzem', '100 g', '1kg = 19,90'], '1,99', { x: 43, y: 1020 }),
+  ];
+  const { places, others } = placesOnTiles([butter, lychee], words, PAGE, WHOLE);
+  assert.deepEqual(places.map((p) => [p.words.y, p.price.y]), [[500, 740], [900, 1020]]);
+  assert.deepEqual(others, []);
+});
+
+test('on a tile: what is no offer of ours keeps its price, and a second price beside the first is the same offer', () => {
+  const words = [
+    ...onTile(43, 500, ['pilos', 'masło ekstra', '200 g'], '2,99', { x: 43, y: 620 }),
+    { text: '5,98', x: 300, y: 620, w: 200, h: 130, isYellow: false },
+    ...onTile(800, 1500, ['kolendra', '1 szt.', '1szt = 7,99'], '7,99', { x: 800, y: 1640 }),
+  ];
+  const { places, others } = placesOnTiles([butter], words, PAGE, WHOLE);
+  assert.equal(places[0].words.y, 500);
+  assert.deepEqual(others.map((box) => [box.x, box.y]), [[800, 1640]]);
+});
+
+/** Four tiles in two columns, each with its own ground, and a sticker over the middle where they meet. */
+const tiledPage = (inner = '') => sharp(Buffer.from(`<svg width="1000" height="1600"><rect width="500" height="750" fill="#e11"/><rect x="500" width="500" height="750" fill="#fd0"/><rect y="750" width="500" height="850" fill="#07c"/><rect x="500" y="750" width="500" height="850" fill="#f76"/>${inner}<path d="M500 600l150 150l-150 150l-150 -150z" fill="#ff0"/><rect y="1501" width="1000" height="99" fill="#04a"/></svg>`)).png().toBuffer();
+
+test('the tiles of a page are found, also under a sticker where they meet', async () => {
+  const tiles = await tilesOf(await tiledPage());
+  assert.equal(tiles.length, 4, JSON.stringify(tiles));
+  for (const [x, y] of [[250, 300], [750, 300], [250, 1100], [750, 1100]]) {
+    const own = tiles.filter((t) => x > t.x && x < t.x + t.w && y > t.y && y < t.y + t.h);
+    assert.equal(own.length, 1);
+    assert.ok(Math.abs(own[0].x - (x > 500 ? 500 : 0)) < 12 && Math.abs(own[0].w - 500) < 16, JSON.stringify(own[0]));
+  }
+});
+
+test('alone on its tile an offer gets all of it', async () => {
+  const bytes = await tiledPage();
+  const tiles = await tilesOf(bytes);
+  const found = await fragmentsOfTiles(bytes, tiles, [{ id: 'red', price: { x: 30, y: 500, w: 150, h: 100 }, words: { x: 200, y: 500, w: 150, h: 90 } }], [{ x: 530, y: 500, w: 150, h: 100 }]);
+  assert.deepEqual([...found], [['red', tiles.find((t) => t.x < 20 && t.y < 20)]]);
+});
+
+test('among others on its tile an offer gets its package, or nothing when it has none', async () => {
+  const milk = priced('milk', 100, 500);
+  const bread = priced('bread', 600, 500);
+  const tiles = [{ x: 0, y: 0, w: 1000, h: 1400 }];
+  const print = printedPrice(milk) + printedPrice(bread);
+  const both = await fragmentsOfTiles(await pageOf(packs([110, 260, 180, 230, '#00f'], [770, 420, 180, 260, '#0a0']) + print, '#d8c08a'), tiles, [milk, bread]);
+  assert.ok(inside({ x: 110, y: 260, w: 180, h: 230 }, rim(both.get('milk'))), JSON.stringify(both.get('milk')));
+  assert.ok(inside({ x: 770, y: 420, w: 180, h: 260 }, rim(both.get('bread'))), JSON.stringify(both.get('bread')));
+  // The bread has only its badge beside it, too small for a package.
+  const one = await fragmentsOfTiles(await pageOf(packs([110, 260, 180, 230, '#00f'], [770, 520, 60, 40, '#0a0']) + print, '#d8c08a'), tiles, [milk, bread]);
+  assert.deepEqual([...one.keys()], ['milk']);
 });
 
 const dino = (more = {}) => ({ storeId: 'dino', name: 'Kawa Tchibo 250 g', price: 9.99, box: '', leaflet: { id: '388', page: 3 }, picture: { url: 'https://dino.test/kawa.webp', page: null, area: null }, ...more });
