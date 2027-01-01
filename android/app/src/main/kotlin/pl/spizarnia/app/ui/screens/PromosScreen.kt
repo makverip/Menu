@@ -44,14 +44,14 @@ fun PromosScreen(
   val str = stringsFor(lang)
 
   var search by rememberSaveable { mutableStateOf("") }
-  val visiblePromos = remember(state.sortedStorePromos, search) {
+  val visiblePromos = remember(state.sortedStorePromos, search, lang) {
     val q = GroceryClassifier.normalize(search.trim())
     if (q.isEmpty()) {
       state.sortedStorePromos
     } else {
       state.sortedStorePromos.filter { entry ->
-        (entry.variants + entry.promo).any {
-          GroceryClassifier.normalize(it.productTitlePl).contains(q) || GroceryClassifier.normalize(it.productTitleUk).contains(q)
+        (entry.variants + entry.promo).any { promo ->
+          setOf(promo.productTitlePl, promo.productTitleUk, promo.productTitle(lang)).any { GroceryClassifier.normalize(it).contains(q) }
         }
       }
     }

@@ -20,6 +20,12 @@ class PromoTermsTest {
   }
 
   @Test
+  fun `the days of an offer in English and Russian`() {
+    assertEquals(listOf("From 28.12", "Until 03.01"), listOf("Od 28.12", "Do 03.01").map(stringsFor(AppLanguage.EN)::offerDay))
+    assertEquals(listOf("С 28.12", "До 03.01"), listOf("Od 28.12", "Do 03.01").map(stringsFor(AppLanguage.RU)::offerDay))
+  }
+
+  @Test
   fun `a pack of a kilogram is a pack`() {
     assertEquals("До 03.01", subtitle("Mąka Lubella 1 kg", 1000.0, "g", "Do 03.01", AppLanguage.UK))
     assertEquals("Do 03.01", subtitle("Czekolada 100 g", 100.0, "g", "Do 03.01", AppLanguage.PL))

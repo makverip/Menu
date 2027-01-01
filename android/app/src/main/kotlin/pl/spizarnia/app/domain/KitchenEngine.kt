@@ -1583,7 +1583,9 @@ object KitchenEngine {
             lines.sumOf { estimateIngredientQty(gone.ingredientId, it.neededQty, it.recipeIngredient.unit, unit) ?: 0.0 }
           ),
           unitCode = unit.id,
-          aisleId = canonical?.aisle?.id ?: gone.aisleId
+          aisleId = canonical?.aisle?.id ?: gone.aisleId,
+          nameEn = gone.nameEn,
+          nameRu = gone.nameRu
         )
         nextShopping = mergeIntoShopping(nextShopping, incoming, storePromos, catalog)
         addedToShopping++
@@ -1647,7 +1649,9 @@ object KitchenEngine {
     quantity = if (item.buyPackQty > 0.0) item.buyPackQty else item.neededQty,
     unitCode = item.buyPackUnitCode,
     aisleId = item.aisleId,
-    updatedAt = System.currentTimeMillis()
+    updatedAt = System.currentTimeMillis(),
+    nameEn = item.nameEn,
+    nameRu = item.nameRu
   )
 
   /** One product put into the pantry: its row [after], and the same row [before], if there was one. */

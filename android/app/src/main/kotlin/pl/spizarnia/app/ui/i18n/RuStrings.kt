@@ -237,7 +237,7 @@ object RuStrings : AppStrings {
   override val noPriceInLeaflet = "Цены в каталоге нет"
   override fun onlyWithCard(card: String) = "С картой $card"
   override fun offerDay(label: String) = when {
-    label.startsWith("Od ") -> "От " + label.removePrefix("Od ")
+    label.startsWith("Od ") -> "С " + label.removePrefix("Od ")
     label.startsWith("Do ") -> "До " + label.removePrefix("Do ")
     label == "Gazetka tygodnia" -> "Каталог недели"
     else -> label

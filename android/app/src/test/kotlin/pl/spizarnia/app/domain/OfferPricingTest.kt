@@ -54,6 +54,14 @@ class OfferPricingTest {
   }
 
   @Test
+  fun `the limit is told in the phone's language, not in the feed's Polish`() {
+    val served = forThree.copy(limitLabel = "Limit 9 szt.")
+    val told = AppLanguage.entries.associateWith { promoLimit(served, stringsFor(it)) }
+    assertEquals(mapOf(AppLanguage.PL to "Limit: 9 szt.", AppLanguage.UK to "Ліміт: 9 шт", AppLanguage.EN to "Limit: 9 pcs", AppLanguage.RU to "Лимит: 9 шт."), told)
+    assertEquals("Limit na paragon", promoLimit(served.copy(limitPacks = 0, limitLabel = "Limit na paragon"), stringsFor(AppLanguage.EN)))
+  }
+
+  @Test
   fun `the cheapest offer depends on how much is needed`() {
     val plain = offer("plain", 4.49)
     assertEquals("plain", price(200.0, forThree, plain).second?.id)

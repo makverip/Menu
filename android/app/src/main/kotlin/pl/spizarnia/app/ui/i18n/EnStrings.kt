@@ -234,7 +234,7 @@ object EnStrings : AppStrings {
   override fun onlyWithCard(card: String) = "With $card card"
   override fun offerDay(label: String) = when {
     label.startsWith("Od ") -> "From " + label.removePrefix("Od ")
-    label.startsWith("Do ") -> "To " + label.removePrefix("Do ")
+    label.startsWith("Do ") -> "Until " + label.removePrefix("Do ")
     label == "Gazetka tygodnia" -> "Weekly leaflet"
     else -> label
   }

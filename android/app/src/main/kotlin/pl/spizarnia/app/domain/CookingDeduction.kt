@@ -38,7 +38,9 @@ data class DeductionLine(
     get() {
       val item = pantryItem ?: return ingredient
       if (item.ingredientId == null || ingredient.ingredientId == null || item.ingredientId == ingredient.ingredientId) return ingredient
-      return ingredient.copy(ingredientId = item.ingredientId, namePl = item.namePl, nameUk = item.nameUk)
+      return ingredient.copy(
+        ingredientId = item.ingredientId, namePl = item.namePl, nameUk = item.nameUk, nameEn = item.nameEn, nameRu = item.nameRu
+      )
     }
 }
 

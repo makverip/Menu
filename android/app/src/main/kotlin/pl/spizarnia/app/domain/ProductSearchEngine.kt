@@ -665,8 +665,8 @@ object ProductSearchEngine {
           promo = promo,
           estimatedPricePln = if (promo.hasPrice) promo.promoPrice else canonical?.referencePackPricePln ?: 0.0,
           imageUrl = promo.imageUrl,
-          nameEn = canonical?.nameEn.orEmpty(),
-          nameRu = canonical?.nameRu.orEmpty()
+          nameEn = promo.productTitleEn,
+          nameRu = promo.productTitleRu
         )
       )
     }

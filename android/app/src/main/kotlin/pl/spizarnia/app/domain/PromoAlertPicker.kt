@@ -7,6 +7,8 @@ import pl.spizarnia.app.model.PriceKind
 import pl.spizarnia.app.model.ShoppingItem
 import pl.spizarnia.app.model.Store
 import pl.spizarnia.app.model.StorePromo
+import pl.spizarnia.app.ui.i18n.promoConditions
+import pl.spizarnia.app.ui.i18n.promoWeight
 import pl.spizarnia.app.ui.i18n.stringsFor
 
 /**
@@ -164,8 +166,21 @@ object PromoAlertPicker {
   fun formatText(pick: Pick, lang: AppLanguage, stores: List<Store>): Pair<String, String> {
     val str = stringsFor(lang)
     fun storeName(id: String) = stores.firstOrNull { it.id == id }?.name ?: id.replaceFirstChar { it.uppercase() }
-    fun priceText(p: StorePromo): String = if (p.hasPrice) KitchenEngine.formatPln(p.promoPrice) else p.badgeText(lang)
-    fun untilText(p: StorePromo): String = p.validLabel.takeIf { it.isNotBlank() && it != "Gazetka tygodnia" }?.let { str.offerDay(it) }.orEmpty()
+    fun inSentence(text: String) = text.replaceFirstChar { it.lowercase() }
+
+    /** "2,99 zł (за 1 шт при купівлі 3, з карткою Lidl Plus)": a price is never told without what it takes. */
+    fun priceText(p: StorePromo): String {
+      val price = if (p.hasPrice) "${KitchenEngine.formatPln(p.promoPrice)} ${promoWeight(p, lang)}".trim() else p.badgeText(lang)
+      // "1+1 gratis" without a price is a condition already: only the card is left to name.
+      val conditions = when {
+        p.hasPrice -> promoConditions(p, str)
+        p.needsLoyaltyCard -> listOf(str.onlyWithCard(p.loyaltyCard))
+        else -> emptyList()
+      }
+      return if (conditions.isEmpty()) price else "$price (${conditions.joinToString(", ") { inSentence(it) }})"
+    }
+    fun untilText(p: StorePromo): String =
+      p.validLabel.takeIf { it.isNotBlank() && it != "Gazetka tygodnia" }?.let { inSentence(str.offerDay(it)) }.orEmpty()
 
     return when (pick) {
       is Pick.ShoppingMatch -> {

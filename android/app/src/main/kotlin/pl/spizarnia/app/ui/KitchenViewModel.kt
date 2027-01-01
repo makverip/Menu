@@ -1256,7 +1256,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
               nameUk = c.nameUk,
               quantity = entry.qty,
               unitCode = entry.unit.id,
-              aisleId = c.aisle.id
+              aisleId = c.aisle.id,
+              nameEn = c.nameEn,
+              nameRu = c.nameRu
             )
           )
         }
@@ -2322,7 +2324,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
           packQty = ing.typicalPackQty,
           packUnit = ing.defaultUnit,
           estimatedPricePln = ing.referencePackPricePln,
-          imageUrl = ing.imageUrl
+          imageUrl = ing.imageUrl,
+          nameEn = ing.nameEn,
+          nameRu = ing.nameRu
         )
       }
 
@@ -2350,7 +2354,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       storeId = promo.storeId,
       promo = promo,
       estimatedPricePln = if (promo.hasPrice) promo.promoPrice else canonical?.referencePackPricePln ?: 0.0,
-      imageUrl = promo.imageUrl
+      imageUrl = promo.imageUrl,
+      nameEn = promo.productTitleEn,
+      nameRu = promo.productTitleRu
     )
   }
 
@@ -3317,7 +3323,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
         attachedPromoId = promo.id,
         assignedStoreId = promo.storeId,
         isStoreLocked = true,
-        imageUrl = OfferPictures.lasting(promo.imageUrl)
+        imageUrl = OfferPictures.lasting(promo.imageUrl),
+        nameEn = promo.productTitleEn,
+        nameRu = promo.productTitleRu
       ),
       snap.promos.filter { it.storeId == promo.storeId },
       SeedCatalog.ingredients
@@ -3364,7 +3372,9 @@ class KitchenViewModel(application: Application) : AndroidViewModel(application)
       // (instead of switching the whole app over) is what lets a Biedronka and a Lidl deal coexist.
       assignedStoreId = promo.storeId,
       isStoreLocked = true,
-      imageUrl = OfferPictures.lasting(promo.imageUrl)
+      imageUrl = OfferPictures.lasting(promo.imageUrl),
+      nameEn = promo.productTitleEn,
+      nameRu = promo.productTitleRu
     )
 
     updateState(

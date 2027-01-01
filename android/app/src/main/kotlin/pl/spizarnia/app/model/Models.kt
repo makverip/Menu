@@ -1,6 +1,7 @@
 package pl.spizarnia.app.model
 
 import kotlinx.serialization.Serializable
+import pl.spizarnia.app.data.CatalogTranslations
 
 enum class AppLanguage(val code: String, val displayName: String) {
   PL("pl", "Polski"),
@@ -693,7 +694,17 @@ data class StorePromo(
     }
   }
 
-  fun productTitle(lang: AppLanguage): String = lang.pick(productTitlePl, productTitleUk)
+  /**
+   * "Butter · Masło ekstra 200 g": the product's name before the leaflet's own words, as the Ukrainian title
+   * has it. Blank where that one has no name either: a product the app does not know, a box of several.
+   */
+  val productTitleEn: String get() = titleAfter(CatalogTranslations.nameEn(ingredientId))
+  val productTitleRu: String get() = titleAfter(CatalogTranslations.nameRu(ingredientId))
+
+  private fun titleAfter(name: String): String =
+    if (name.isBlank() || productTitleUk.isBlank() || productTitleUk == productTitlePl) "" else "$name · $productTitlePl"
+
+  fun productTitle(lang: AppLanguage): String = lang.pick(productTitlePl, productTitleUk, productTitleEn, productTitleRu)
 }
 
 /** How the server's reading of one chain went. */
