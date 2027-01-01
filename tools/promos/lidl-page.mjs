@@ -64,10 +64,10 @@ export async function createPageReader({ cacheDir } = {}) {
   return { wordsOf, close: () => worker.terminate() };
 }
 
-/** The white words of the page as the leaflet sets them: blocks of lines that begin at one left edge. */
+/** The small words of the page as the leaflet sets them: blocks of lines that begin at one left edge. */
 function textBlocks(words, page) {
   const lines = [];
-  for (const word of words.filter((w) => !w.isYellow && w.h < page.height * 0.02).sort((a, b) => a.x - b.x)) {
+  for (const word of words.filter((w) => w.h < page.height * 0.02).sort((a, b) => a.x - b.x)) {
     const line = lines.find((l) => {
       const last = l.at(-1);
       const together = Math.min(bottom(last), bottom(word)) - Math.max(last.y, word.y);
@@ -88,10 +88,62 @@ function textBlocks(words, page) {
   return blocks;
 }
 
+const isWording = (block) => block.lines.length > 1 && block.lines.some((l) => /\p{L}{4}/u.test(l));
+
+/** The size of a product on a line of its own: "500g", "4x125g", "390g,410g". */
+const SIZE_LINE_RX = /^(?:\d{1,2}x)?\d{1,4}(?:kg|g|ml|l|szt)(?:\d{1,4}(?:kg|g|ml|l))*$/;
+
+/** What else only a product's words have: its old price and its price per kilo. */
+const PRODUCT_LINE_RX = /^(?:cena(?:przed|poza)|najnizszacena|limit|(?:1|100)(?:kg|g|l|ml)=\d)/;
+
+/** The large figures of the page, those of one price together: "18", "99" → "1899". */
+function bigPrices(words, page) {
+  const figures = words.filter((w) => w.h > page.height * 0.03 && w.h < page.height * 0.1 && w.w < page.width * 0.35 && /\d/.test(w.text) && !/\p{L}{2}|%/u.test(w.text));
+  const prices = [];
+  for (const word of figures.sort((a, b) => a.x - b.x)) {
+    const price = prices.find(({ box }) => word.x - right(box) < page.width * 0.03 && Math.abs(word.y - box.y) < page.height * 0.012);
+    const text = word.text.replace(/\D/g, '');
+    if (price) Object.assign(price, { box: hullOf([price.box, word]), digits: price.digits + text });
+    else prices.push({ box: hullOf([word]), digits: text });
+  }
+  return prices;
+}
+
+const gapOf = (a, b) => Math.hypot(Math.max(0, a.x - right(b), b.x - right(a)), Math.max(0, a.y - bottom(b), b.y - bottom(a)));
+
+/**
+ * The products of a page of the weekly leaflet. Its words and prices have the colours of the tile they stand
+ * on. A price goes to the product of its tile that it is printed for, as far as `offers` tell, else to the
+ * nearest; the one over a product's words is mostly the price of the product above.
+ */
+function tiledBlocks(offers, words, page, tiles) {
+  const tileOf = (b) => tiles.findIndex((t) => b.x + b.w / 2 >= t.x && b.x + b.w / 2 <= right(t) && b.y + b.h / 2 >= t.y && b.y + b.h / 2 <= bottom(t));
+  const items = textBlocks(words, page).filter((b) => isWording(b) && b.lines.some((l) => SIZE_LINE_RX.test(l) || PRODUCT_LINE_RX.test(l)))
+    .map((b) => ({ words: b.box, box: b.box, price: null, lines: b.lines, prices: [], tile: tileOf(b.box) }));
+  const prices = bigPrices(words, page);
+  const pairs = prices.flatMap((price) => items.filter((item) => item.tile === tileOf(price.box)).map((item) => {
+    const isIts = offers.some((offer) => fit(offer, { ...item, prices: [price.digits] }) > fit(offer, item));
+    const gap = gapOf(price.box, item.words);
+    return { price, item, gap, far: gap * (isIts ? 0.1 : 1) * (bottom(price.box) < item.words.y ? 3 : 1) };
+  }));
+  const taken = new Set();
+  for (const { price, item, gap } of pairs.sort((a, b) => a.far - b.far)) {
+    if (gap > page.height * 0.12 || taken.has(price) || item.price) continue;
+    taken.add(price);
+    item.prices.push(price.digits);
+    item.price = price.box;
+    item.box = hullOf([item.words, price.box]);
+  }
+  return { items, loose: prices.filter((p) => !taken.has(p)) };
+}
+
+/** Whether the page is one of the weekly leaflet's: the others print "Cena regularna" under their prices. */
+export const isTiled = (words) => !words.some((w) => w.isYellow && /^regul?arna/.test(w.text));
+
 /** Gives every price the block of words it belongs to. A price without one stands for a block of its own. */
 function pricedBlocks(words, page) {
   // Scraps of print on a package are no words of the leaflet.
-  const blocks = textBlocks(words, page).filter((b) => b.lines.length > 1 && b.lines.some((l) => /\p{L}{4}/u.test(l)));
+  const blocks = textBlocks(words.filter((w) => !w.isYellow), page).filter(isWording);
   const yellow = words.filter((w) => w.isYellow);
   const items = [];
   // "Cena regularna" stands under every price.
@@ -154,6 +206,49 @@ export function fit(offer, item) {
   return share + (hasPrice ? 1 : 0) + (hasSize || mayBeSize ? 1 : 0);
 }
 
+/** The place of the whole price where only its last figures were read: "99", small and high, of "6,99". */
+function wholePrice({ price, prices: [digits] }, offer, page) {
+  const missing = Math.max(0, String(Math.round(offer.price * 100)).length - digits.length);
+  const left = Math.min(price.x, missing * page.height * 0.032);
+  return { x: price.x - left, y: price.y, w: price.w + left, h: Math.max(price.h, page.height * 0.056) };
+}
+
+/** The share of the offer's words, by letters, that stand among the item's. */
+function shareOf(offer, item) {
+  const whole = item.lines.join('');
+  const words = plain(offer.name).match(/\p{L}{3,}/gu) ?? [];
+  const letters = (list) => list.reduce((n, w) => n + w.length, 0);
+  return letters(words.filter((w) => whole.includes(w))) / Math.max(1, letters(words));
+}
+
+/**
+ * Pairs what is left by the name alone: the offers are known to be on this page, so one that only one item
+ * resembles is that item, though OCR lost its size and its price.
+ */
+function pairByName(offers, own, left) {
+  for (const [i, offer] of offers.entries()) {
+    if (own[i] || offer.onOtherPage) continue;
+    const near = left.map((item) => ({ item, share: shareOf(offer, item) })).sort((a, b) => b.share - a.share);
+    if (!near.length || near[0].share < 0.45 || near[1]?.share > near[0].share * 0.6) continue;
+    if (offers.some((other, k) => k !== i && !own[k] && shareOf(other, near[0].item) >= near[0].share)) continue;
+    own[i] = near[0].item;
+    left.splice(left.indexOf(near[0].item), 1);
+  }
+}
+
+/** Gives each offer the item it fits best, no item twice. */
+function matched(offers, items) {
+  const pairs = offers.flatMap((offer, i) => items.map((item) => ({ i, item, score: fit(offer, item) }))).filter((p) => p.score).sort((a, b) => b.score - a.score);
+  const own = offers.map(() => null);
+  const taken = new Set();
+  for (const { i, item } of pairs) {
+    if (own[i] || taken.has(item)) continue;
+    own[i] = item;
+    taken.add(item);
+  }
+  return { own, left: items.filter((item) => !taken.has(item)) };
+}
+
 /**
  * @param {{name:string, price:number}[]} offers of one page
  * @param {{width:number, height:number}} page
@@ -161,14 +256,22 @@ export function fit(offer, item) {
  *   the place of each offer, and what else is printed there
  */
 export function placesOf(offers, words, page) {
-  const items = pricedBlocks(words, page);
-  const pairs = offers.flatMap((offer, i) => items.map((item) => ({ i, item, score: fit(offer, item) }))).filter((p) => p.score).sort((a, b) => b.score - a.score);
-  const places = offers.map(() => null);
-  const taken = new Set();
-  for (const { i, item } of pairs) {
-    if (places[i] || taken.has(item)) continue;
-    places[i] = item.box;
-    taken.add(item);
-  }
-  return { places, others: items.filter((item) => !taken.has(item)).map((item) => item.box) };
+  const { own, left } = matched(offers, pricedBlocks(words, page));
+  return { places: own.map((item) => item?.box ?? null), others: left.map((item) => item.box) };
+}
+
+/**
+ * The same for a page of the weekly leaflet, with the price and the words of each offer apart.
+ * @returns {{places:({price:Object, words:Object}|null)[], others:Object[]}}
+ */
+export function placesOnTiles(offers, words, page, tiles) {
+  const { items, loose } = tiledBlocks(offers, words, page, tiles);
+  const { own, left } = matched(offers, items);
+  pairByName(offers, own, left);
+  // "6,99, and 3,49 apiece when you take two" stand side by side: both are the offer's.
+  const isBeside = (price) => own.some((item) => item?.price && Math.abs(bottom(item.price) - bottom(price.box)) < page.height * 0.03 && gapOf(item.price, price.box) < page.width * 0.2);
+  return {
+    places: own.map((item, i) => item && { price: item.price ? wholePrice(item, offers[i], page) : item.words, words: item.words }),
+    others: [...left.map((item) => item.price ?? item.words), ...loose.filter((p) => /^\d{3,4}$/.test(p.digits) && !isBeside(p)).map((p) => p.box)],
+  };
 }
